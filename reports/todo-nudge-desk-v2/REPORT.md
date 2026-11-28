@@ -1,4 +1,4 @@
-# To-do nudge desk v2 — report (STOPPED: everything fits at all four sizes except the third answer's words at 1280)
+# To-do nudge desk v2 — report (built and measured; the dev deploy is held: dev moved to index-BVKPIF2R.js)
 
 Branch `todo-nudge-desk-v2`, cut from `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-nav1-qc1724-ta1-pol1-tnd1` @ `e8727d3b1`. That is the dev line carrying nudge desk v1, at the same commit as `todo-nudge-desk-v1`'s tip. Dev served `index-D6G10n1T.js` at Step 0. Ref: `design-refs/todo-nudge-desk-v2/` (sha256 verified; `todo-nudge-desk-v2.html` = `74307e4a…f47b`). Desktop only.
 
@@ -11,6 +11,34 @@ Branch `todo-nudge-desk-v2`, cut from `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-n
 3. **A compact 1280 layout:** row 1's how-to line folded behind an info mark, the answers as a one-line segmented control, and a slimmer timeline card.
 
 My pick is **1**: it keeps the ref's design intact and only borrows width from a column that is mostly empty on a nudge. Nothing is deployed and the full suite has not run; both wait on this.
+
+## Follow-up 5 ("Earlier / Pick" in compact) — built and measured; the deploy is held by its guard
+
+**Built (`4ec4b7e8a`):**
+- In compact the third answer reads "Earlier" / "Pick" (the date once picked). Everywhere else it reads "Another day" / "Pick the day". Its accessible name is always the full one (`aria-label`).
+- The timeline's labels are held inside the card on both sides. At 1280 "You nudged Today" ran past the right edge, which the earlier top-and-bottom check missed; the measure now checks all four edges. To fit three one-line labels at 1280, labels may use the card's own margin (up to 4px from its edge) and sit 6px apart.
+
+**Measured, final run** (12 passed: every state at 1280×800, 1366×768, 1512×900 and 1920×1080, the frames, the pixel check, and the arrival measures):
+- every state fits with no column scroll (1280: 451/451; 1366: 419/419; 1512: 551/551; 1920: 731/731);
+- no label clipped on any edge or overlapping another label or a point; no answer cut short; the calendar wholly inside the column;
+- the how-to tooltip shows on hover inside the column (1280, 1366);
+- the picked-day line is folded in compact (1280, 1366) and shown at 1512 and 1920;
+- the smallest text on the desk is 12.5px (the timeline labels, unchanged).
+
+**1920 pixel identity: how it was proved.** Text rendering on this machine drifts between some runs: about 5,000 text-edge pixels differ across the whole page, top bar and tray included, most by under 8 colour levels. A pixel check against a set taken hours earlier therefore fails for reasons outside the change. The proof is a same-session control pair: `48b978e24` and then this code, back to back. Done twice, both were byte-identical in all five 1920 states. The second control set is the baseline, and the final run differs from it by 0 pixels. The check is soft (it records the count) for this reason. 1512's pixels changed by design (the 40px band gap).
+
+**Full suite (full clean checkout of `4ec4b7e8a`):**
+- tsc: 0 errors.
+- `vite build --mode development`: exit 0, clean.
+- Vitest, two full runs:
+  - **run 1:** 13,932 passed, 12 failed;
+  - **run 2:** 13,936 passed, 8 failed.
+
+  **Every failure was a timeout** ("Test timed out in 5000ms", one at 120000ms) in heavy source-scanning specs (`pageStructure`, `statusMarksV3Sources`, `domain`, `siteMode`, `stageColours`, `timelineCopy`, `agentReply`). The machine's load average was 8.5 in run 1 and rose to 14.5 in run 2 from other sessions. The failing set differed between runs, and **every failing file passes when run on its own**. No assertion failed. Baseline for comparison: v1's full run on this line, 13,933 passed and 0 failed.
+
+**The deploy is held by its guard.** At Step 0 dev served `index-D6G10n1T.js` (this branch's base line). It now serves `index-BVKPIF2R.js`. Proven: a clean `build:dev` of `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-nav1-qc1724-ta1-pol1-tnd1-qc1725-pol11` @ `3969b67a2` gives exactly that bundle. That line is Query Centre v172.5 and Birds-eye polish v1.1, stacked on my v1 line. The brief's guard refuses unless dev still serves the Step 0 bundle, so nothing was deployed.
+
+`git merge-tree` of `todo-nudge-desk-v2` onto `3969b67a2` conflicts only in `design-refs/.refhashes.json`, where both lines appended entries; a union resolves it. Ready on Nick's word: a new `dev/…-pol11-tnd2` = `3969b67a2` + this branch, gates on the merged tree, a clean build of its pushed tip, and a deploy guarded on `index-BVKPIF2R.js`.
 
 ## Follow-up 4 (one-line labels and no icons in compact) — STOPPED: one answer at 1280 needs shorter copy
 
