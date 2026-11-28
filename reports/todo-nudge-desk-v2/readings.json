@@ -1,0 +1,1232 @@
+{
+ "open-1280": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 234,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 370,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 400,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:607-735",
+   "today:695-736"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "open-1512": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 503,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:762-890",
+   "today:862-899"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "open-1920": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 540,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:928-1055",
+   "today:1042-1080"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "sent-1920": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 540,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:928-1055",
+   "today:1042-1080"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:928-1055",
+   "nudge:1026-1096",
+   "next:1111-1200"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": {
+   "l": 917.765625,
+   "t": 359.421875,
+   "r": 1237.765625,
+   "b": 697.421875,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 608,
+    "t": 250.125,
+    "r": 1287.765625,
+    "b": 1046.125,
+    "w": 679.765625,
+    "h": 796
+   }
+  },
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:928-1055",
+   "nudge:1026-1096",
+   "next:1111-1200"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1920": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Wed 25 Nov. Next reminder 23 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:true:Wed 25 NovWed 25 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:899-965",
+   "ago:932-1064",
+   "nudge:1028-1099",
+   "next:1110-1199"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1920": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "frame-100": {
+  "tookAt": 146
+ },
+ "frame-500": {
+  "tookAt": 571
+ },
+ "frame-1000": {
+  "tookAt": 1075
+ },
+ "sent-1512": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 482,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:762-890",
+   "today:862-899"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:762-890",
+   "nudge:845-916",
+   "next:902-990"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": {
+   "l": 706.21875,
+   "t": 313.3125,
+   "r": 1026.21875,
+   "b": 651.3125,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 520.390625,
+    "t": 250.125,
+    "r": 1064.21875,
+    "b": 866.125,
+    "w": 543.828125,
+    "h": 616
+   }
+  },
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:762-890",
+   "nudge:845-916",
+   "next:902-990"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1512": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Wed 25 Nov. Next reminder 23 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:true:Wed 25 NovWed 25 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:747-813",
+   "ago:763-895",
+   "nudge:847-918",
+   "next:901-989"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1512": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "open-1366": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 308,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 444,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 396,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:532-616",
+   "due:631-738",
+   "ago:662-790",
+   "today:746-788"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "howto-1366": {
+  "visible": true,
+  "inside": true,
+  "text": "From your own email, the way you sent the query: a short note asking if it reached them."
+ },
+ "sent-1366": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 308,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 444,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 396,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:532-616",
+   "due:631-738",
+   "ago:662-790",
+   "today:746-788"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 308,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 444,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 396,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:508-592",
+   "due:598-705",
+   "ago:587-715",
+   "nudge:711-823",
+   "next:721-853"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "pixel-diff": {
+  "another-day-1920.png": 0,
+  "calendar-1920.png": 0,
+  "open-1920.png": 0,
+  "sent-1920.png": 0,
+  "today-1920.png": 0
+ },
+ "howto-1280": {
+  "visible": true,
+  "inside": true,
+  "text": "From your own email, the way you sent the query: a short note asking if it reached them."
+ },
+ "sent-1280": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 234,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 370,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 400,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:607-735",
+   "today:695-736"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 234,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 370,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 400,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:504-632",
+   "nudge:695-807",
+   "next:638-770"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 234,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 370,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 400,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": {
+   "l": 476,
+   "t": 258.953125,
+   "r": 796,
+   "b": 596.953125,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 466,
+    "t": 250.125,
+    "r": 836,
+    "b": 766.125,
+    "w": 370,
+    "h": 516
+   }
+  },
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:504-632",
+   "nudge:695-807",
+   "next:638-770"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1280": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Wed 25 Nov. Next reminder 23 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:true:Wed 25 NovWed 25 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 234,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 370,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 400,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:491-575",
+   "due:581-688",
+   "ago:500-632",
+   "nudge:694-810",
+   "next:638-770"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1280": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "calendar-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 308,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 444,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 396,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": {
+   "l": 562,
+   "t": 258.765625,
+   "r": 882,
+   "b": 596.765625,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 478.046875,
+    "t": 250.125,
+    "r": 922,
+    "b": 734.125,
+    "w": 443.953125,
+    "h": 484
+   }
+  },
+  "labels": [
+   "start:508-592",
+   "due:598-705",
+   "ago:587-715",
+   "nudge:711-823",
+   "next:721-853"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1366": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Wed 25 Nov. Next reminder 23 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:true:Wed 25 NovWed 25 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 308,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 444,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 390,
+  "needH": 396,
+  "preview": {
+   "scale": 0.716,
+   "minText": 8.6,
+   "minBodyText": 8.6
+  },
+  "calendar": null,
+  "labels": [
+   "start:508-592",
+   "due:597-704",
+   "ago:582-714",
+   "nudge:711-826",
+   "next:720-852"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1366": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sat 28 Nov",
+   "yesterday:false:Fri 27 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ }
+}
