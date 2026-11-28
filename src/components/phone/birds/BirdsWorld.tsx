@@ -41,6 +41,7 @@ import { drawWorld } from "./drawWorld";
 import { buzz, shadowStyle, wireMotion, type Motion } from "./worldMotion";
 import { BW_E2E_NOLOOK_KEY, BW_LOOK_RETIRED_KEY, fadeWorld, growIn, type LookHandle } from "./firstLook";
 import { bwRowsOf } from "./bwRows";
+import { shareCardImage } from "../../../lib/shareCardImage";
 import { KeySheet, NoDateSheet, QuickMenu, RecapCard, SearchSheet } from "./BirdsSheets";
 import "./birdsWorld.css";
 
@@ -462,17 +463,7 @@ export const BirdsWorld: React.FC<BirdsWorldProps> = ({ court = null, onList }) 
   const share = async () => {
     const el = recapRef.current;
     if (!el) return;
-    try {
-      const { default: html2canvas } = await import("html2canvas");
-      const canvas = await html2canvas(el, { backgroundColor: null, scale: 2, ignoreElements: (n) => n.getAttribute?.("data-html2canvas-ignore") === "true" });
-      const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, "image/png"));
-      if (!blob) return;
-      const file = new File([blob], "querying-so-far.png", { type: "image/png" });
-      const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
-      if (nav.share && (!nav.canShare || nav.canShare({ files: [file] }))) { await nav.share({ files: [file], title: "Your querying so far" }); return; }
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    } catch { /* a share the writer cancelled, or no picture: nothing to say */ }
+    await shareCardImage(el, "querying-so-far.png", "Your querying so far");
   };
   const recapData = useMemo(() => {
     const w = W.current, stats = recapStats(rows);
