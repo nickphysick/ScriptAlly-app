@@ -37,7 +37,7 @@ const Close: React.FC<{ onClose: () => void }> = ({ onClose }) => <button type="
 /* Phone query sheet v1 — a tap on a bar opens the one query sheet (QuerySheet); v3's timeline sheet is retired. */
 
 /* ── the colour key (ref `openKey`) ── */
-const KEY_STAGES: [string, string][] = [
+export const KEY_STAGES: [string, string][] = [
   [QueryStatus.QUERIED, "Queried"], [QueryStatus.PARTIAL_REQUESTED, "Partial asked for"], [QueryStatus.PARTIAL_SENT, "Partial sent"],
   [QueryStatus.FULL_REQUESTED, "Full asked for"], [QueryStatus.FULL_SENT, "Full sent"], [QueryStatus.OFFER, "Offer"], [QueryStatus.REJECTED, "Closed"],
 ];

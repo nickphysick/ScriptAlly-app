@@ -17,7 +17,7 @@ import { EMPTY172 } from "../../../lib/smart172";
 const base = {
   view: "list", onView: () => {}, loading: false, showing: 88, total: 88, find: "", onFind: () => {},
   sort: { key: "due", desc: false }, onSort: () => {}, group: "attention", onGroup: () => {}, packageOk: false,
-  beGroup: "urgency", onBeGroup: () => {}, beSort: "due", onBeSort: () => {}, onExport: () => {},
+  onExport: () => {},
 } as QcBar153Props;
 const bar = (p: Record<string, unknown>) => renderToStaticMarkup(<QcBar153 {...base} {...(p as Partial<QcBar153Props>)} />).replace(/<[^>]+>/g, "");
 const ctx = { nowMs: 0, pkg: () => "", stars: () => 0, country: () => "" };
@@ -39,8 +39,8 @@ describe("v172.5 · 4b the list toolbar's count", () => {
     expect(bar({ need: 41, showing: 14 })).toMatch(/14 of 88/);
     expect(bar({ need: 41, showing: 14 })).not.toMatch(/need you/);
   });
-  it("Birds-eye keeps “88 queries”", () => {
-    expect(bar({ need: null, view: "birds" })).toMatch(/88 queries/);
+  it("Desktop Birds-eye world v1 — Birds-eye has no count in the bar (its band says “N queries sent”)", () => {
+    expect(bar({ need: null, view: "birds" })).not.toMatch(/88 queries/);
   });
   it("the page passes the Action needed group's count to the bar, and none on Birds-eye", () => {
     const page = readFileSync(new URL("./QcPage151.tsx", import.meta.url), "utf8");

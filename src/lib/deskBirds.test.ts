@@ -1,0 +1,133 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Desktop Birds-eye world v1 — the desktop's layout (lib/deskBirds), the shared day words (lib/birdsWorld `dayState`),
+ * the lifted rows adapter (the phone's output unchanged) and the view's reuse of the phone's rules.
+ */
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { QueryStatus } from "../types";
+import { eyeRows, type EyeRow } from "./qcBirdsEye";
+import type { QcRow } from "./qcSummary";
+import type { V3Query } from "./phoneV3";
+import { DAY, bwGroups, bwRow, bwRowsFromQc, dayState, type BwRow } from "./birdsWorld";
+import { bwRowsOf } from "../components/phone/birds/bwRows";
+import { ANCHOR, DB_LEVELS, anchorDay, cursorDay, dbFigure, dbRecap, dbRuler, dbScale, scrollFor } from "./deskBirds";
+
+const NOW = new Date(2026, 10, 25, 12).getTime();
+const T0 = new Date(2026, 10, 25).getTime();
+const at = (d: number) => T0 + d * DAY;
+const Q = QueryStatus;
+function qc(id: string, spans: [QueryStatus, number][], due: number | null, kind: "reply" | "sendBy" = "reply"): QcRow {
+  const status = spans[spans.length - 1][0];
+  return {
+    id, query: { id, agentId: `a-${id}` }, agentName: `Agent ${id}`, agency: "Hale & Finch", status, expectedMs: due == null ? null : at(due), expectedKind: due == null ? null : kind,
+    stageStartMs: at(spans[spans.length - 1][1]), sentMs: at(spans[0][1]), lastMs: at(spans[spans.length - 1][1]),
+    history: { spans: spans.map(([s, d], i) => ({ status: s, startMs: at(d), endMs: i < spans.length - 1 ? at(spans[i + 1][1]) : null, current: i === spans.length - 1 })), currentStartMs: at(spans[spans.length - 1][1]), dated: true },
+  } as unknown as QcRow;
+}
+const E = (r: QcRow) => ({ id: r.id, row: r, court: "agent" }) as unknown as EyeRow;
+const R = (r: QcRow, closed = false): BwRow => bwRow(E(r), NOW, closed);
+const OPEN = [
+  qc("five", [[Q.QUERIED, -150], [Q.PARTIAL_REQUESTED, -96], [Q.PARTIAL_SENT, -90], [Q.FULL_REQUESTED, -44], [Q.FULL_SENT, -40]], 30),
+  qc("chase", [[Q.QUERIED, -60]], -4),
+  qc("quiet", [[Q.QUERIED, -100]], -58),
+  qc("near", [[Q.QUERIED, -45]], 11),
+  qc("you", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"),
+  qc("offer", [[Q.QUERIED, -95], [Q.FULL_SENT, -55], [Q.OFFER, -3]], null),
+  qc("nodate", [[Q.QUERIED, -20]], null),
+];
+const CLOSED = [qc("passed", [[Q.QUERIED, -120], [Q.REJECTED, -70]], null)];
+const QUIET = 42;
+const rows = () => bwRowsFromQc(OPEN, CLOSED, NOW);
+const by = (id: string) => rows().find((r) => r.id === id)!;
+
+describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone's output unchanged", () => {
+  it("bwRowsOf (the phone) returns exactly what its old body did, now that the body is bwRowsFromQc", () => {
+    const qs = [...OPEN.map((row) => ({ id: row.id, row, court: "agent" })), ...CLOSED.map((row) => ({ id: row.id, row, court: "closed" }))] as unknown as V3Query[];
+    /* the old body, verbatim (bwRows.ts before the lift) */
+    const open = qs.filter((x) => x.court !== "closed"), closed = qs.filter((x) => x.court === "closed");
+    const live = eyeRows(open.map((x) => x.row as QcRow), NOW).map((e) => bwRow(e, NOW));
+    const shut = closed.map((x) => bwRow({ id: x.id, row: x.row as QcRow, court: "agent" } as unknown as EyeRow, NOW, true));
+    expect(bwRowsOf(qs, NOW)).toEqual([...live, ...shut]);
+    expect(bwRowsOf(qs, NOW).length).toBe(8);
+  });
+  it("the view calls the phone's rules from lib/birdsWorld and forks none of them", () => {
+    const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+    const imp = /import \{([^}]+)\} from "\.\.\/\.\.\/\.\.\/lib\/birdsWorld"/.exec(src)?.[1] ?? "";
+    for (const fn of ["bwGroups", "rowSegs", "changes", "tips", "bwCounts", "searchRows", "sheetOf", "dayState", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    /* and defines none of them itself */
+    expect(src).not.toMatch(/function (bwGroups|rowSegs|isGoneQuiet|changes|tips)\b/);
+  });
+});
+
+describe("Desktop Birds-eye world v1 — the levels and the scale", () => {
+  it("the three levels: All 24/16 with no name column, Months 34/22 (250), Weeks 48/32 (270)", () => {
+    expect(DB_LEVELS.map((l) => [l.t, l.rh, l.bh, l.nw])).toEqual([["All", 24, 16, 0], ["Months", 34, 22, 250], ["Weeks", 48, 32, 270]]);
+  });
+  it("All fits the whole campaign to the width; Months shows about 120 days, Weeks about 42", () => {
+    const all = dbScale(rows(), 0, 1100), m = dbScale(rows(), 1, 1100), w = dbScale(rows(), 2, 1100);
+    expect(all.TW).toBe(1098);
+    expect(all.X(all.ext.D1)).toBeCloseTo(1098, 6);
+    expect((1100 - 250) / m.PPD).toBeCloseTo(120, 6);
+    expect((1100 - 270) / w.PPD).toBeCloseTo(42, 6);
+  });
+  it("a level switch keeps its anchor day at 72% across", () => {
+    const s = dbScale(rows(), 2, 1200), vis = 1200 - s.NW;
+    const left = scrollFor(s, -30, vis);
+    expect(anchorDay(s, left, vis)).toBeCloseTo(-30, 6);
+    expect(s.X(-30) - left).toBeCloseTo(vis * ANCHOR, 6);
+  });
+  it("the ruler: months (with the year on January), Monday ticks at Months and Weeks, Monday dates at Weeks only", () => {
+    const pick = (lv: 0 | 1 | 2) => dbRuler(dbScale(rows(), lv, 1200), lv, NOW);
+    const m0 = pick(0);
+    expect(m0.every((m) => m.k === "month")).toBe(true);
+    expect(m0.map((m) => m.t)).toContain("Jan 2027");
+    expect(m0.map((m) => m.t)).toContain("Sep");
+    expect(pick(1).some((m) => m.k === "tick")).toBe(true);
+    expect(pick(1).some((m) => m.k === "day")).toBe(false);
+    const d2 = pick(2).filter((m) => m.k === "day");
+    expect(d2.length).toBeGreaterThan(4);
+    /* the day numbers run forwards */
+    for (let i = 1; i < d2.length; i++) expect(d2[i].d).toBeGreaterThan(d2[i - 1].d);
+  });
+  it("the cursor's words: \"Today\", a weekday and date, the year only in another year", () => {
+    expect(cursorDay(0, NOW)).toBe("Today");
+    expect(cursorDay(-1, NOW)).toBe("Tue 24 Nov");
+    expect(cursorDay(40, NOW)).toBe("Mon 4 Jan 2027");
+  });
+});
+
+describe("Desktop Birds-eye world v1 — the words", () => {
+  it("figures only for past its date, an offer and closed; never for time still to run", () => {
+    expect(dbFigure(by("chase"), QUIET)).toEqual(["4", "days past"]);
+    expect(dbFigure(by("quiet"), QUIET)).toEqual(["", "Gone quiet"]);
+    expect(dbFigure(by("offer"), QUIET)).toEqual(["", "Offer in"]);
+    expect(dbFigure(by("passed"), QUIET)).toEqual(["", "Passed"]);
+    expect(dbFigure(by("near"), QUIET)).toEqual(["", ""]);
+  });
+  it("what a query was doing on a day: from the segments the bars are drawn from", () => {
+    const r = by("five");
+    expect(dayState(r, -160, QUIET, NOW)).toBe("Not sent yet");
+    expect(dayState(r, -100, QUIET, NOW)).toBe("Queried");
+    expect(dayState(r, -92, QUIET, NOW)).toBe("Partial requested");
+    expect(dayState(r, -60, QUIET, NOW)).toBe("Partial sent");
+    expect(dayState(r, 10, QUIET, NOW)).toBe("Waiting, reply by 25 Dec");
+    expect(dayState(by("chase"), -2, QUIET, NOW)).toBe("Past its reply date");
+    expect(dayState(by("quiet"), -5, QUIET, NOW)).toBe("Gone quiet");
+    expect(dayState(by("you"), 2, QUIET, NOW)).toBe("Still to send, by 28 Nov");
+    expect(dayState(by("nodate"), 5, QUIET, NOW)).toBe("Waiting, no reply date");
+    expect(dayState(by("passed"), -60, QUIET, NOW)).toBe("Closed: passed");
+    expect(dayState(by("passed"), -100, QUIET, NOW)).toBe("Queried");
+    for (const r of rows()) for (let d = -200; d <= 60; d += 7) expect(dayState(r, d, QUIET, NOW) ?? "").not.toMatch(/overdue|late/i);
+  });
+  it("the recap: sent over days; asked for more, offers, still open, passes", () => {
+    expect(dbRecap(rows())).toEqual({ sent: 8, days: 150, more: 2, offers: 1, open: 6, passes: 1 });
+  });
+  it("the groups are the phone's, gone quiet last in Needs action", () => {
+    const g = bwGroups(rows(), "all", QUIET);
+    expect(g.map((x) => x.t)).toEqual(["Needs action", "Within their window", "No reply date yet", "Closed"]);
+    expect(g[0].rows[g[0].rows.length - 1].id).toBe("quiet");
+  });
+});

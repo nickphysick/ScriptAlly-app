@@ -30,7 +30,8 @@
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, stageOf, statusBand } from "./stageColours";
 import { STAGE_NAME, tileCourt } from "./qcSummary";
-import type { EyeRow } from "./qcBirdsEye";
+import { eyeRows, type EyeRow } from "./qcBirdsEye";
+import type { QcRow } from "./qcSummary";
 import { beLine } from "./qc150";
 import { MONTHS_SHORT, dayMonth } from "./dates";
 
@@ -96,6 +97,14 @@ export function bwRow(e: EyeRow, nowMs: number, closed = false): BwRow {
     ev, due: closed || line.dueMs == null ? null : dayOf(line.dueMs, today),
     fromMs: line.cur?.fromMs ?? null, toMs: line.cur?.toMs ?? null, pasts: line.past.map((b) => `${b.fromMs}-${b.toMs}`).join(","), dueMs: closed ? null : line.dueMs,
   };
+}
+/** Birds-eye's rows from the open and the closed queries (lifted from the phone's bwRows unchanged, desktop Birds-eye
+ *  world v1, so the phone and the desktop draw the same rows): the open ones through the engine (`eyeRows`), the closed
+ *  ones as closed. */
+export function bwRowsFromQc(open: readonly QcRow[], closed: readonly QcRow[], now: number): BwRow[] {
+  const live = eyeRows(open, now).map((e) => bwRow(e, now));
+  const shut = closed.map((x) => bwRow({ id: x.id, row: x, court: "agent" } as unknown as EyeRow, now, true));
+  return [...live, ...shut];
 }
 const start = (r: BwRow): number => (r.ev.length ? r.ev[r.ev.length - 1].d : 0);
 /** how much of the reply window has gone (ref `kk`); with no date, against 60 days */
@@ -535,6 +544,28 @@ export function scrubLabel(r: BwRow, day: number, quietDays: number): string | n
   const g = rowSegs(r, quietDays).find((s) => day >= s.a && day <= s.b + 0.5);
   if (!g) return null;
   return g.k === "past" ? "Past its date" : g.k === "quiet" ? "Gone quiet" : g.k === "ahead" ? (r.you ? "To send" : "Waiting") : shortName(g.st);
+}
+/** what a row was doing on `day`, in words (desktop Birds-eye world v1: the cursor date's tooltip). Read from the same
+ *  segments the bars are drawn from (`rowSegs`): "Not sent yet", a stage's name ("Queried", "Partial sent"), "Past its
+ *  reply date", "Gone quiet", "Waiting, reply by 14 Jan", "Still to send, by 14 Jan", "Waiting, no reply date",
+ *  "Closed: passed". ⚠️ COPY: never "overdue" or "late". */
+export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number): string | null {
+  const ev = r.ev;
+  if (!ev.length) return null;
+  if (day < ev[0].d) return "Not sent yet";
+  const last = ev[ev.length - 1];
+  const stageAt = (): string => { let e = ev[0]; for (const x of ev) if (x.d <= day) e = x; return STAGE_NAME[e.status as QueryStatus] ?? e.status; };
+  if (r.closed) return day >= last.d ? `Closed: ${r.outcome.toLowerCase()}` : stageAt();
+  if (day > 0) {
+    if (r.due != null && day <= r.due) return `${r.you ? "Still to send, by" : "Waiting, reply by"} ${dm(r.due, nowMs)}`;
+    return r.due == null && !r.you ? "Waiting, no reply date" : null;
+  }
+  if (isNoDate(r)) return stageAt();
+  const g = rowSegs(r, quietDays).find((s) => day >= s.a && day <= s.b + 0.5 && s.k !== "ahead");
+  if (g?.k === "past") return "Past its reply date";
+  if (g?.k === "quiet") return "Gone quiet";
+  if (g?.k === "stage" && r.due != null && r.due >= 0 && day >= last.d) return `${r.you ? "Still to send, by" : "Waiting, reply by"} ${dm(r.due, nowMs)}`;
+  return stageAt();
 }
 /** how many were out on `day` (the scrubber's pill on the fitted view) */
 export const outOn = (rows: readonly BwRow[], day: number): number => rows.filter((r) => r.ev.length && r.ev[0].d <= day && !(r.closed && r.ev[r.ev.length - 1].d < day)).length;

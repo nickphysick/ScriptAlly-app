@@ -200,6 +200,8 @@ import { PIP_AGENCY, PIP_AGENT_LINE, PIP_ID, PIP_NAME, currentPractice, endPract
  * view"). Nothing here states a number or a name the page does not.
  */
 import { QcBirdsDrawer } from "./queries/centre/QcBirdsDrawer";
+import { DeskBirds } from "./queries/centre/DeskBirds";
+import { bwRowsFromQc } from "../lib/birdsWorld";
 import { QcList, QcListSkeleton } from "./queries/centre/QcList";
 import { QcList132, QcList132Skeleton, QcDeadEnd } from "./queries/centre/QcList132";
 /* §2 (v65.6) — `QcOpenCardSkeleton` lost its only consumer when the rail stopped docking the card;
@@ -447,6 +449,10 @@ import { QueriesV4 } from "./phone/v4/QueriesV4";
    page's query panel host; it was loaded here through the retired QueriesPhone, so the bundle keeps it unchanged */
 import "./queries/phone/queriesPhone.css";
 import { QM1_ART } from "./queries/phone/qm1Art";
+
+/** Desktop Birds-eye world v1 — a query is closed for Birds-eye exactly as the phone's court says (quickOf over the
+ *  stamped state), falling back to the status's court on an unstamped row */
+const isClosedBw = (r: QcRow): boolean => quickOfRow(r, () => (tileCourt(r.status) === "closed" ? "closed" : "agent")) === "closed";
 import { queriesSent } from "../lib/dash2";
 
 // Materials are rendered through the single formatQueryMaterial helper (src/lib/materials.ts) —
@@ -8314,8 +8320,6 @@ export const Queries: React.FC<{
               const railBase = qcScoped.filter((r) => (!qcIds || qcIds.has(r.id)) && matchesFilter(r, qcFilter) && matchesFind(r, qcFind) && (!qcCourtOn || tileCourt(r.status) === qcCourtOn));
               /* v156 §2 — the header's line and the collapsed bar's "n of goal" (goal156Of) */
               const goal156 = showGridSkeleton || qcLoadFail ? null : goal156Of(queries.map((q) => anyToMs(q.dateSent)), currentUser?.queryingGoals, now151);
-              const beEmpty = !showGridSkeleton && qcBeOrder.length === 0
-                ? (strip151.length ? "filtered" as const : qcF138.where === "closed" ? "closed" as const : null) : null;
               return (
                 <QcPage151
                   state155={state155}
@@ -8385,22 +8389,18 @@ export const Queries: React.FC<{
                   agentOf={(r) => qcLivingAgents.get(r.query.agentId) ?? null}
                   rail={<QcSmart172 rows={railBase.filter((r) => matches138(r, qcF138, now151))} ctx={ctx172} showing={qcVisible.length} total={qcScoped.length}
                     s={qcSmart} onChange={patchSmart} onClear={() => { clear151(); setQcFind(""); setQcSmart(EMPTY172); }} />}
+                  /* Desktop Birds-eye world v1 — the phone's world, sized for the desktop (DeskBirds): every query the page is
+                     scoped to (the shell's search and the manuscript), open and closed; the toolbar's search flies to a row
+                     and Birds-eye's own filter is in its band, so the List's rail filters are not applied here */
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
-                    <QcBirds150 groups={qcBeGroups} banded={qcBeGroup !== "none"} nowMs={qcNow138} moves={qcMoves}
-                      selectedId={selectedQueryId} closedN={qcBeGroup === "state" ? 0 : beClosedCount(qcVisible, qcNow138)}
-                      lead={(r) => <Track151 row={r.row} />}
-                      act={(id) => { const r = qcById.get(id); return r ? rowAct(r, now151) : null; }}
-                      barKind={(r) => stageOf(r.row.status)}
-                      barFill={(r) => statusBand(r.row.status)}
-                      onOpen={(id) => { cardSetRef.current = qcBeOrder; onOpenQuery?.(id); }}
-                      onAct={(id, mode) => {
-                        const m = mode as DrawerMode | undefined;
-                        if (m && DRAWER_LIVE[m]) { stepRow({ mode: m, queryId: id, ...(m === "close" ? { preset: { closeWhy: "noreply" as const } } : {}) }); return; }
-                        const r = qcById.get(id); const req = r ? trayOpen(null, r) : null; if (req) stepRow(req); else onOpenQuery?.(id);
-                      }} />
+                    <DeskBirds rows={bwRowsFromQc(qcScoped.filter((r) => !isClosedBw(r)), qcScoped.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
+                      lead={(id) => { const r = qcById.get(id); return r ? <Track151 row={r} /> : null; }}
+                      titleOf={(id) => { const r = qcById.get(id); return r ? qcMsTitle.get(r.manuscriptId) ?? null : null; }}
+                      find={qcFind} findEl={() => qcSheetFindRef.current}
+                      onOpen={(id, order) => { cardSetRef.current = order; onOpenQuery?.(id); }}
+                      onExport={() => exportQueriesToCSV(qcScoped.map((r) => r.query), `QueryHawk_Queries_${new Date().toISOString().slice(0, 10)}`)} />
                   ) : null}
-                  birdsEmpty={beEmpty}
-                  beGroup={qcBeGroup} onBeGroup={setQcBeGroup} beSort={qcBeSort} onBeSort={setQcBeSort}
+                  birdsEmpty={null}
                 />
               );
             })() : qc138Header}

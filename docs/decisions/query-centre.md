@@ -4,11 +4,29 @@
 
 ## Current state
 
+- **Birds-eye on the desktop (Desktop Birds-eye world v1, 28 Nov 2026; branch `desktop-birds-eye-world-v1`, NOT merged):** at 768px and up the List | Birds-eye switch opens `DeskBirds` (the phone's world sized for a desktop), not the v150 timeline (`QcBirds150`, still mounted only on the page's non-desk path). Section "Desktop Birds-eye world v1" below.
 - **Colours (Plumage colours v3, 23 Nov 2026; branch `plumage-colours-v3`, NOT merged):** one table, `src/lib/stageColours.ts` (packs design-refs/plumage-colours-v1/, -v2/ and -v3/). The band is the STATUS's shade; nothing outlines a band; Full is slate blue (requested `#d3deea`), the offer flat duck egg on every surface; the only stripes are Revise & Resubmit's, on the grid card's band and the slide-in strip; every grid card names its status on a label on its top edge at the right, outside the frame, which clips again; the paperclip is a materials tile in the Sent box. Section "Plumage colours v3" below has the rules; it supersedes v2's stripes, label place and frame.
 - Newest build on this line: Query Centre v157 (18 Nov 2026; ref design-refs/query-centre-v157.html; report reports/query-centre-v157/REPORT.md; branch `query-centre-v157`, NOT merged). The grid card is `QcCard154.tsx`, styled by qcv154 → qcv1541 → qcv156 → qcv1561 → qcv157.
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Desktop Birds-eye world v1 — the phone's world on the desktop (28 Nov 2026)
+
+Ref: design-refs/desktop-birds-eye-world-v3.html (sha256 b7070813…0c4d). Report: reports/desktop-birds-eye-world-v1/REPORT.md. Branch `desktop-birds-eye-world-v1` (cut from the dev line …-qc1725-pol11), NOT merged.
+
+The rules (Nick's baked decisions; do not reopen):
+1. **One set of rules, the phone's.** Groups and sort (`bwGroups`), segments (`rowSegs`), gone quiet (`isGoneQuiet`: waiting on the agent only, from Settings' "A query goes quiet after"), marks (`markOf`), the news (`changes`), one-liners (`tips`), filter counts (`bwCounts`), search (`searchRows`), the peek's steps (`sheetOf`) and the cursor's day words (`dayState`, new, beside `scrubLabel`) all live in lib/birdsWorld and are called by both. The rows adapter moved there too (`bwRowsFromQc`; the phone's `bwRowsOf` calls it, output proved identical in src/lib/deskBirds.test.ts). lib/deskBirds holds only the desktop's sizes, scale, ruler, figure words and recap figures.
+2. **The toolbar in Birds-eye keeps only List | Birds-eye and search.** Count, Sort, Group and Export are the List's; Export is in the band's ⋯. Birds-eye's old Group and Sort menus (lib/qc150 `BE_GROUPS`/`BE_SORTS` in the bar) are gone from the desktop.
+3. **The sheet takes the list column's full width; the filter rail is hidden in Birds-eye**, and the applied-filters row with it. Birds-eye draws every query the page is scoped to (shell search + manuscript), open and closed; its own filter (All / With you / Needs chasing / Waiting) is in the band. The toolbar search flies to a row instead of narrowing.
+4. **Levels:** All 24px rows / 16px bars, no name column, names in the tooltip; Months ~120 days, 34 / 22, a 250px sticky name column; Weeks ~42 days, 48 / 32, 270px with the agency. A level switch keeps its anchor day at 72% across; arrival puts today there. The switch sits open in the band (the phone keeps its chip).
+5. **The today line** is one element; each heading carries its own piece at the same x, so a stuck heading never breaks it; the name column covers it when scrolled sideways (the headings' piece hides then).
+6. **The sheet's height** is fitted by the component from its own measured top in `.wpg-scroll` to the port's foot, less 24px (at least 420px).
+7. **Arrival on every mount** (as phone polish v1.1): line drops, bars revealed out from today (720ms each, 24ms stagger, capped at 40 rows), names fade, the news pill last. Reduced motion: none. The DEV-only `sa.e2e.bw-nolook` switch skips it for measurements.
+8. **Closed is open on arrival; no "Add dates"; no dashed within-window bars; one filled button per layer.**
+9. `/` is bound inside the sheet (SHORTCUTS.qcFind): the List's key hook stands down when there are no list rows.
+
+Locks: src/lib/deskBirds.test.ts; src/components/queries/centre/qcBar153.test.tsx (Birds-eye's bar); tests/e2e/deskBirdsWorld.measure.ts DBW-0…DBW-10 (DBW-3 proved red with `DBW_MUTATE=headline`).
 
 ## Query Centre v172.5 — the filter panel's "What's next" ring, folding sections, "Stage reached" (28 Nov 2026)
 
