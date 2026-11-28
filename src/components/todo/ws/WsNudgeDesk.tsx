@@ -80,9 +80,14 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
           <div className="twn2-chs" role="radiogroup" aria-label={`When did you send ${first} the nudge?`} data-twn="answers">
             {answers.map((a) => (
               <button key={a.k} type="button" className="twn2-ch" role="radio" aria-checked={nd.when === a.k} data-twn-when={a.k}
-                aria-haspopup={a.k === "other" ? "dialog" : undefined} aria-expanded={a.k === "other" ? otherOpen : undefined}
+                aria-label={a.short ? `${a.title}, ${a.sub}` : undefined} aria-haspopup={a.k === "other" ? "dialog" : undefined} aria-expanded={a.k === "other" ? otherOpen : undefined}
                 disabled={!nd.sent} tabIndex={nd.sent ? 0 : -1} onClick={() => choose(a.k)}>
-                <span className="twn2-ic">{ICON[a.k]}</span><b>{a.title}</b><small>{a.sub}</small>
+                <span className="twn2-ic">{ICON[a.k]}</span>
+                {/* compact on short screens shows the short words (CSS on the hook's flag); the button's name stays the full one */}
+                {a.short ? <>
+                  <b><span className="twn2-full">{a.title}</span><span className="twn2-short" aria-hidden="true">{a.short.title}</span></b>
+                  <small><span className="twn2-full">{a.sub}</span><span className="twn2-short" aria-hidden="true">{a.short.sub}</span></small>
+                </> : <><b>{a.title}</b><small>{a.sub}</small></>}
               </button>
             ))}
             {nd.sent && otherOpen ? (
@@ -118,7 +123,10 @@ const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: Timel
   useLayoutEffect(() => {
     const line = lineRef.current;
     if (!line) return;
-    const W = line.clientWidth, PAD = 18, GAP = 8;
+    /* labels may run past the line's ends into the card's own margin: the line sits 18px in from the card's padding (22px),
+       so 36px keeps them 4px inside the card's edge, 6px apart (measured at 1280: three one-line labels need that room —
+       at 32 and 8 the first ran 1–5px past the card's left edge) */
+    const W = line.clientWidth, PAD = 36, GAP = 6;
     for (const row of ["twn-up", "twn-dn"]) {
       const items = [...line.querySelectorAll<HTMLElement>(`.twn-l.${row}`)].map((el) => {
         el.style.setProperty("--twn-dx", "0px");
@@ -136,6 +144,15 @@ const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: Timel
         const a = items[i - 1], b = items[i];
         const over = a.left + a.dx + a.w + GAP - (b.left + b.dx);
         if (over > 0) b.dx += over;
+      }
+      /* and inside the card on the right too (measured at 1280 in compact: "You nudged Today" ran past the card's edge):
+         the rightmost comes back inside, and any it now meets move left with it */
+      const last = items[items.length - 1];
+      if (last && last.left + last.dx + last.w > W + PAD) last.dx = W + PAD - last.left - last.w;
+      for (let i = items.length - 2; i >= 0; i--) {
+        const a = items[i], b = items[i + 1];
+        const over = a.left + a.dx + a.w + GAP - (b.left + b.dx);
+        if (over > 0) a.dx -= over;
       }
       for (const it of items) it.el.style.setProperty("--twn-dx", `${Math.round(it.dx)}px`);
     }

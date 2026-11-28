@@ -12,7 +12,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -37,10 +37,10 @@
   },
   "calendar": null,
   "labels": [
-   "start:510-594",
-   "due:602-709",
+   "start:492-576",
+   "due:582-689",
    "ago:607-735",
-   "today:717-758"
+   "today:695-736"
   ],
   "points": [
    "start",
@@ -49,10 +49,7 @@
   ],
   "overlaps": [],
   "labelsClipped": [],
-  "truncated": [
-   "other:title Another day",
-   "other:date Pick the day"
-  ]
+  "truncated": []
  },
  "open-1512": {
   "title": "Tom’s timeline",
@@ -67,7 +64,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -119,7 +116,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -171,7 +168,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -223,7 +220,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -277,7 +274,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -354,7 +351,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:true:Wed 25 Nov"
+   "other:true:Wed 25 NovWed 25 Nov"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -404,17 +401,17 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ]
  },
  "frame-100": {
-  "tookAt": 198
+  "tookAt": 146
  },
  "frame-500": {
-  "tookAt": 570
+  "tookAt": 571
  },
  "frame-1000": {
-  "tookAt": 1084
+  "tookAt": 1075
  },
  "sent-1512": {
   "title": "Tom’s timeline",
@@ -429,7 +426,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -481,7 +478,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -535,7 +532,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -612,7 +609,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:true:Wed 25 Nov"
+   "other:true:Wed 25 NovWed 25 Nov"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -639,7 +636,7 @@
   "labels": [
    "start:574-623",
    "due:747-813",
-   "ago:761-893",
+   "ago:763-895",
    "nudge:847-918",
    "next:901-989"
   ],
@@ -662,7 +659,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ]
  },
  "open-1366": {
@@ -678,7 +675,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -735,7 +732,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -787,7 +784,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -812,10 +809,10 @@
   },
   "calendar": null,
   "labels": [
-   "start:522-606",
-   "due:614-721",
-   "ago:585-713",
-   "nudge:729-841",
+   "start:508-592",
+   "due:598-705",
+   "ago:587-715",
+   "nudge:711-823",
    "next:721-853"
   ],
   "points": [
@@ -853,7 +850,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": true,
   "logRightGap": 16,
@@ -878,10 +875,10 @@
   },
   "calendar": null,
   "labels": [
-   "start:510-594",
-   "due:602-709",
+   "start:492-576",
+   "due:582-689",
    "ago:607-735",
-   "today:717-758"
+   "today:695-736"
   ],
   "points": [
    "start",
@@ -890,10 +887,7 @@
   ],
   "overlaps": [],
   "labelsClipped": [],
-  "truncated": [
-   "other:title Another day",
-   "other:date Pick the day"
-  ]
+  "truncated": []
  },
  "today-1280": {
   "title": "Tom’s updated timeline",
@@ -908,7 +902,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -933,11 +927,11 @@
   },
   "calendar": null,
   "labels": [
-   "start:510-594",
-   "due:602-709",
-   "ago:510-638",
-   "nudge:717-829",
-   "next:646-778"
+   "start:492-576",
+   "due:582-689",
+   "ago:504-632",
+   "nudge:695-807",
+   "next:638-770"
   ],
   "points": [
    "start",
@@ -947,10 +941,7 @@
   ],
   "overlaps": [],
   "labelsClipped": [],
-  "truncated": [
-   "other:title Another day",
-   "other:date Pick the day"
-  ]
+  "truncated": []
  },
  "calendar-1280": {
   "title": "Tom’s updated timeline",
@@ -965,7 +956,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -1006,11 +997,11 @@
    }
   },
   "labels": [
-   "start:510-594",
-   "due:602-709",
-   "ago:510-638",
-   "nudge:717-829",
-   "next:646-778"
+   "start:492-576",
+   "due:582-689",
+   "ago:504-632",
+   "nudge:695-807",
+   "next:638-770"
   ],
   "points": [
    "start",
@@ -1020,10 +1011,7 @@
   ],
   "overlaps": [],
   "labelsClipped": [],
-  "truncated": [
-   "other:title Another day",
-   "other:date Pick the day"
-  ]
+  "truncated": []
  },
  "esc-1280": {
   "calendar": false,
@@ -1045,7 +1033,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:true:Wed 25 Nov"
+   "other:true:Wed 25 NovWed 25 Nov"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -1070,11 +1058,11 @@
   },
   "calendar": null,
   "labels": [
-   "start:510-594",
-   "due:602-709",
-   "ago:510-642",
-   "nudge:717-833",
-   "next:650-782"
+   "start:491-575",
+   "due:581-688",
+   "ago:500-632",
+   "nudge:694-810",
+   "next:638-770"
   ],
   "points": [
    "start",
@@ -1084,9 +1072,7 @@
   ],
   "overlaps": [],
   "labelsClipped": [],
-  "truncated": [
-   "other:title Another day"
-  ]
+  "truncated": []
  },
  "unconfirm-1280": {
   "steps": [
@@ -1097,7 +1083,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ]
  },
  "calendar-1366": {
@@ -1113,7 +1099,7 @@
   "answers": [
    "today:true:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -1154,10 +1140,10 @@
    }
   },
   "labels": [
-   "start:522-606",
-   "due:614-721",
-   "ago:585-713",
-   "nudge:729-841",
+   "start:508-592",
+   "due:598-705",
+   "ago:587-715",
+   "nudge:711-823",
    "next:721-853"
   ],
   "points": [
@@ -1190,7 +1176,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:true:Wed 25 Nov"
+   "other:true:Wed 25 NovWed 25 Nov"
   ],
   "logDisabled": false,
   "logRightGap": 16,
@@ -1215,10 +1201,10 @@
   },
   "calendar": null,
   "labels": [
-   "start:522-606",
-   "due:614-721",
-   "ago:580-712",
-   "nudge:729-844",
+   "start:508-592",
+   "due:597-704",
+   "ago:582-714",
+   "nudge:711-826",
    "next:720-852"
   ],
   "points": [
@@ -1240,7 +1226,7 @@
   "answers": [
    "today:false:Sat 28 Nov",
    "yesterday:false:Fri 27 Nov",
-   "other:false:Pick the day"
+   "other:false:Pick the dayPick"
   ]
  }
 }

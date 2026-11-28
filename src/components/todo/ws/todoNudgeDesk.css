@@ -155,6 +155,11 @@
   /* no icons in compact (Nick, 28 Nov): measured with them, every answer's title or date was cut short at 1280 and 1366 */
   .tws .twn2[data-compact] .twn2-ch .twn2-ic { display: none; }
   .tws .twn2[data-compact] .twn2-ch :is(b, small) { grid-column: 1; }
+  /* the third answer's short words in compact (Nick, 28 Nov): "Earlier" / "Pick" (measured at 1280: "Another day" and
+     "Pick the day" were cut short); once a day is picked, the date, as everywhere */
+  .tws .twn2-short { display: none; }
+  .tws .twn2[data-compact] .twn2-full { display: none; }
+  .tws .twn2[data-compact] .twn2-short { display: inline; }
   /* one-line timeline labels in compact (Nick, 28 Nov), same size: two lines did not fit 26px above and 28px below the
      line (measured: the lower labels cut by 5px, "Next reminder" 13px into the band) */
   .tws .twn2[data-compact] .twn-l b { display: inline; margin-left: 4px; }

@@ -73,8 +73,11 @@ describe("the nudge desk renders: overdue, then the two steps", () => {
     expect(desk, "the how-to line is the info mark's description").toContain(`<small id="${howId}" class="twn2-how" data-twn="how" role="note">From your own email, the way you sent the query: a short note asking if it reached them.</small>`);
     expect(desk).toMatch(/class="sp-btn sp-btn--line twn2-sent" data-twn="sent" aria-pressed="false">I’ve sent it</);
     expect(desk).toMatch(/data-st="off" data-twn-step="when" aria-disabled="true"/);
-    const ans = [...desk.matchAll(/data-twn-when="(\w+)"[^>]*? disabled="" tabindex="-1"><span class="twn2-ic">[\s\S]*?<\/span><b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((m) => `${m[1]}|${m[2]}`);
+    const ans = [...desk.matchAll(/data-twn-when="(\w+)"[^>]*? disabled="" tabindex="-1"><span class="twn2-ic">[\s\S]*?<\/span><b>(?:<span class="twn2-full">)?([^<]+)/g)].map((m) => `${m[1]}|${m[2]}`);
     expect(ans).toEqual(["today|Today", "yesterday|Yesterday", "other|Another day"]);
+    /* the third answer carries both words; compact shows the short ones; its name is the full one */
+    expect(desk).toContain('<b><span class="twn2-full">Another day</span><span class="twn2-short" aria-hidden="true">Earlier</span></b><small><span class="twn2-full">Pick the day</span><span class="twn2-short" aria-hidden="true">Pick</span></small>');
+    expect(desk).toMatch(/data-twn-when="other"[^>]*aria-label="Another day, Pick the day"/);
     expect(desk, "v1's sentence is gone").not.toContain("I nudged William");
     expect(desk, "v1's quiet line is gone").not.toContain("It goes on");
     const foot = /data-tws="footer"[\s\S]*?<\/div>/.exec(html)?.[0] ?? "";
@@ -155,6 +158,9 @@ describe("the words (pure)", () => {
   it("the answers' days, the day word, the ago words", () => {
     expect(nudgeAnswers(today, null).map((x) => x.sub)).toEqual(["Sat 28 Nov", "Fri 27 Nov", "Pick the day"]);
     expect(nudgeAnswers(today, new Date(2026, 10, 25))[2].sub).toBe("Wed 25 Nov");
+    expect(nudgeAnswers(today, null)[2].short, "compact: Earlier / Pick").toEqual({ title: "Earlier", sub: "Pick" });
+    expect(nudgeAnswers(today, new Date(2026, 10, 25))[2].short, "picked: the date").toEqual({ title: "Earlier", sub: "Wed 25 Nov" });
+    expect(nudgeAnswers(today, null).slice(0, 2).map((x) => x.short), "Today and Yesterday keep their words").toEqual([null, null]);
     expect(nudgeDayWord(today, today)).toBe("today");
     expect(nudgeDayWord(new Date(2026, 10, 27), today)).toBe("yesterday");
     expect(nudgeDayWord(new Date(2026, 10, 25), today)).toBe("on Wed 25 Nov");
@@ -260,6 +266,9 @@ describe("compact on short screens (logic)", () => {
       ".tws .twn2[data-compact] .twn2-ch { height: 50px; box-sizing: border-box; padding: 0 6px; grid-template-columns: minmax(0, 1fr); text-align: center; }",
       ".tws .twn2[data-compact] .twn2-ch .twn2-ic { display: none; }",
       ".tws .twn2[data-compact] .twn-l b { display: inline; margin-left: 4px; }",
+      ".tws .twn2-short { display: none; }",
+      ".tws .twn2[data-compact] .twn2-full { display: none; }",
+      ".tws .twn2[data-compact] .twn2-short { display: inline; }",
       ".tws .twn2[data-compact] .twn2-tx:has(.twn2-info:hover, .twn2-info:focus-visible) .twn2-how { display: block; animation: twn2-tip 0.15s ease-out both; }",
     ]) expect(css, rule).toContain(rule);
     expect(css, "compact: the picked-day line is folded").toContain('.tws .twn2[data-compact] [data-twn="nudged"] { display: none; }');

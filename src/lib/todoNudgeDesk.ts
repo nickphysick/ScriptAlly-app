@@ -82,14 +82,19 @@ export function nudgeFacts(q: Query, agent: Agent | null | undefined, first: str
 /* ── the answers and the sentence ──────────────────────────────────────────────────────────────────────────────── */
 
 export type NudgeWhen = "today" | "yesterday" | "other";
-export interface NudgeAnswer { k: NudgeWhen; title: string; sub: string; key: string }
+export interface NudgeAnswer {
+  k: NudgeWhen; title: string; sub: string; key: string;
+  /** compact on short screens (Nick, 28 Nov): the words where the full ones are cut short (measured at 1280: "Another
+   *  day" / "Pick the day"); null where the full words are kept */
+  short: { title: string; sub: string } | null;
+}
 /** the three clean answers: the day under each, a number key (v2: "Another day" shows the picked day once chosen) */
 export function nudgeAnswers(today: Date, other: Date | null): NudgeAnswer[] {
   const y = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
   return [
-    { k: "today", title: "Today", sub: dowDate(today), key: "1" },
-    { k: "yesterday", title: "Yesterday", sub: dowDate(y), key: "2" },
-    { k: "other", title: "Another day", sub: other ? dowDate(other) : "Pick the day", key: "3" },
+    { k: "today", title: "Today", sub: dowDate(today), key: "1", short: null },
+    { k: "yesterday", title: "Yesterday", sub: dowDate(y), key: "2", short: null },
+    { k: "other", title: "Another day", sub: other ? dowDate(other) : "Pick the day", key: "3", short: { title: "Earlier", sub: other ? dowDate(other) : "Pick" } },
   ];
 }
 /** the sentence's day: "today", "yesterday", "on Wed 25 Nov" */
