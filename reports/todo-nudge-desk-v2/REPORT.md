@@ -1,6 +1,16 @@
-# To-do nudge desk v2 — report (built and measured; the dev deploy is held: dev moved to index-BVKPIF2R.js)
+# To-do nudge desk v2 — report (built, measured and deployed to dev: index-CUj838Y1.js)
 
 Branch `todo-nudge-desk-v2`, cut from `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-nav1-qc1724-ta1-pol1-tnd1` @ `e8727d3b1`. That is the dev line carrying nudge desk v1, at the same commit as `todo-nudge-desk-v1`'s tip. Dev served `index-D6G10n1T.js` at Step 0. Ref: `design-refs/todo-nudge-desk-v2/` (sha256 verified; `todo-nudge-desk-v2.html` = `74307e4a…f47b`). Desktop only.
+
+## Deployed to dev (28 Nov) — current state
+
+On Nick's word, merged onto the line dev served and deployed.
+
+- **Branch:** `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-nav1-qc1724-ta1-pol1-tnd1-qc1725-pol11-tnd2` @ `713a3ff26` = `3969b67a2` (Query Centre v172.5 + Birds-eye polish v1.1, serving `index-BVKPIF2R.js`) + `todo-nudge-desk-v2` @ `43780402b`. Pushed.
+- **The one conflict:** `design-refs/.refhashes.json`, both sides appended entries; resolved as the union (polish v1.1's entry, then the eight nudge desk v2 entries). The file parses.
+- **Gates on the merged tip, in a full clean checkout:** tsc 0 errors; `build:dev` clean (no error or warning lines); the full Vitest suite 990 files, **13,974 passed, 0 failed** (4 skipped) — this time with no load timeouts.
+- **Deploy:** a clean checkout of the pushed tip, `npm run build:dev` → `index-CUj838Y1.js`; the guard confirmed dev still served `index-BVKPIF2R.js`, then `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`. **Dev now serves `index-CUj838Y1.js`**, matching the build.
+- **Not merged to main; nothing to prod.**
 
 ## The stop
 
@@ -225,9 +235,7 @@ The snooze pop-up's `MonthCal` looks forward and could become `MonthGrid` with `
 - "Pick the day" under "Another day" before a day is chosen (as v1).
 - The timeline's first point says what started the wait: "Queried", "Partial sent" or "Full sent" (as v1).
 
-## Not done (waiting on the 1280 decision)
+## Not done
 
-- The 1280 fit.
-- The full suite (in a full checkout).
-- The dev deploy.
-- Removing this worktree.
+- Nothing from the brief. The worktree `/Users/nickphysick/ScriptAlly-tnd2` and the scratch deploy checkout were removed after this commit.
+- Follow-up note (from Nick's compact decision): the card preview's small text at 1280.
