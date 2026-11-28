@@ -62,14 +62,16 @@ describe("Phone Birds-eye world — the frame", () => {
     expect(two).toMatch(/<small>Hale &amp; Finch<\/small>/);
     expect(two).not.toContain("Eleanor <Voss>");
   });
-  it("earlier stages are faded; the current stage runs straight on into its tail with no gap; a tick on the reply date", () => {
+  it("earlier stages are faded; the current stage runs straight on into its tail with no gap; no mark at the bar's end", () => {
     const { f } = at(48);
     const bars = tags(f.html, "bar").filter((t) => t.includes('data-row="three"'));
     expect(bars.find((t) => t.includes('data-cur="0"'))!).toContain(`background:${fadedBand(Q.QUERIED)}`);
     const cur = bars.find((t) => t.includes('data-k="stage"') && t.includes('data-cur="1"'))!, tail = bars.find((t) => t.includes('data-k="ahead"'))!;
     expect(Math.abs(num(cur, "left") + num(cur, "width") - num(tail, "left"))).toBeLessThan(0.02);
     expect(segBg(rowSegs(ROWS[0], 42)[3])).not.toContain("inset 0 0 0 1px");
-    expect(tags(f.html, "tick").length).toBeGreaterThan(0);
+    /* Dashboard "Coming up" v1: no vertical end mark at any zoom (the bar's rounded end is the date) */
+    for (const z of [0, 18, 27, 48]) expect(tags((z ? at(z).f : drawWorld(world(), world().fitView(), O())).html, "tick"), String(z)).toEqual([]);
+    expect(f.html).not.toContain("bw-tick");
   });
   it("past its date: hatched from an \"!\" at the reply date; gone quiet fades out; a plain dot on thin rows", () => {
     const { f } = at(48, "quiet");

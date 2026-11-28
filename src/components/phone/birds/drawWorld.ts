@@ -147,7 +147,7 @@ function inRow(W: World, r: BwRow, ry: number, rp: number, X: (x: number) => num
       out.push(`<i class="bw-evmk ${k === "pass" ? "pass" : "mat"}${named ? "" : " sm"}" data-bw="evmark" data-k="${k}" data-row="${esc(r.id)}" data-day="${e.d}" title="${MARK_TITLE[k]}" style="left:${px(ex)};top:${px(cy)};--s:${px(sz)}">${MARK_SVG[k]}</i>`);
     }
   }
-  if (named && rt == null && r.due != null && r.due >= 0) out.push(`<i class="bw-tick" data-bw="tick" style="left:${px(X(W.wxd(r.due)))};top:${px(by - 3)};height:${px(th + 6)}"></i>`);
+  /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any zoom — the bar's rounded end is the date */
   if (glow && o.glow!.d != null) out.push(`<i class="bw-chpt" data-bw="change" style="left:${px(X(W.wxd(o.glow!.d!)))};top:${px(by + th / 2)}"></i>`);
   if (o.scrub != null && named && scrubDay != null) out.push(scrubTag(r, o.scrub, by, th, scrubDay, o.quietDays));
   if (!one || x0 == null || x1 == null) return;

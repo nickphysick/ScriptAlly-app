@@ -539,8 +539,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
         }
       });
     }
-    /* the reply date's tick, within the window (Months and Weeks) */
-    if (lv > 0 && !r.closed && r.due != null && r.due >= 0) out.push(<i key="tick" className="dbw-tick" data-dbw="tick" style={{ left: px(X(r.due)), top: px(y - 3), height: px(th + 6) }} />);
+    /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any level — the bar's rounded end is the date */
     /* the marks, at every level: materials asked for, and a pass */
     r.ev.forEach((e, i) => {
       const k = markOf(e.status);
