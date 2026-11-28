@@ -9,7 +9,7 @@ import { matchesFind } from "../../../lib/qcSummary";
 const base: QcBar153Props = {
   view: "list", onView: () => {}, loading: false, showing: 26, total: 26, find: "", onFind: () => {},
   sort: { key: "due", desc: false }, onSort: () => {}, group: "attention", onGroup: () => {}, packageOk: false,
-  beGroup: "urgency", onBeGroup: () => {}, beSort: "due", onBeSort: () => {}, onExport: () => {},
+  onExport: () => {},
 };
 const html = (p: Partial<QcBar153Props>) => renderToStaticMarkup(<QcBar153 {...base} {...p} />);
 const text = (p: Partial<QcBar153Props>) => renderToStaticMarkup(<QcBar153 {...base} {...p} />).replace(/<[^>]+>/g, "");
@@ -31,11 +31,18 @@ describe("the slim bar", () => {
     /* a sort the menu does not offer, set elsewhere, is still named */
     expect(html({ sort: { key: "agency", desc: false } })).toMatch(/data-sc="field">Agency</);
   });
-  it("List filters v1 — Group is labelled; ungrouped reads None; Birds-eye's two buttons take the same look", () => {
+  it("List filters v1 — Group is labelled; ungrouped reads None", () => {
     expect(html({})).toMatch(/data-qc153="group"[^>]*><span class="lf-ic" aria-hidden="true">▤<\/span><em class="lf-lab">Group:<\/em><b>Action<\/b><svg class="lf-cv"/);
     expect(html({ group: "none" })).toMatch(/<em class="lf-lab">Group:<\/em><b>None<\/b>/);
-    const be = html({ view: "birds" });
-    expect(be).toMatch(/data-qc153="sort"[^>]*><span class="lf-ic" aria-hidden="true">⇅<\/span><em class="lf-lab">Sort:<\/em><b>Due date<\/b>/);
+  });
+  it("Desktop Birds-eye world v1 — in Birds-eye the bar keeps only the switch and the search: no count, Sort, Group or Export", () => {
+    const be = html({ view: "birds", showing: 12 });
+    expect(be).toMatch(/data-qc151="switch"/);
+    expect(be).toMatch(/data-qc151="find"/);
+    expect(be).not.toMatch(/data-qc153="(sort|group|export|count)"/);
+    /* the List keeps all four */
+    const list = html({ showing: 12 });
+    for (const k of ["sort", "group", "export", "count"]) expect(list).toMatch(new RegExp(`data-qc153="${k}"`));
   });
   it("List filters v1 — Export is in the bar: \"↓ Export\", named by the old label, disabled at 0", () => {
     expect(html({ showing: 12 })).toMatch(/<button type="button" class="qc153-dd lf-exp" data-qc153="export" aria-label="Export 12 queries" title="Export 12 queries"><span aria-hidden="true">↓<\/span><b class="lf-expw" aria-hidden="true">Export<\/b><\/button>/);

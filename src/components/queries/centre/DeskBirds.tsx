@@ -1,0 +1,724 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Desktop Birds-eye world v1 (design-refs/desktop-birds-eye-world-v3.html) — the Query Centre's Birds-eye at 768px and
+ * up: the phone's world (phone world v3.3, first look v1, polish v1 / v1.1), sized for a big screen. It replaces the
+ * v150 timeline (QcBirds150) in the list column; the phone (components/phone/birds) and the List view are untouched.
+ *   - THE RULES ARE THE PHONE'S, CALLED, NEVER COPIED (lib/birdsWorld): the groups and their sort, the segments, gone
+ *     quiet (waiting on the agent only, from the writer's setting), the marks, the news, the one-liners, the filter, the
+ *     search, the timeline steps, the replay's clock and the day words. lib/deskBirds holds only the desktop's sizes,
+ *     scale and ruler.
+ *   - ONE WHITE SHEET: a 56px navy band (hawk, "N queries sent", the four-stage track, the filter chip, the news pill,
+ *     All · Months · Weeks, back to today, the filter menu, ⋯), a 32px sticky ruler, then the groups. The sheet scrolls in
+ *     both directions inside itself; headings stick under the ruler; at Months and Weeks the name column sticks left.
+ *   - THE TODAY LINE is one element down the world, and each heading carries its own piece at the same x, so a stuck
+ *     heading never breaks it. The name column (z above the line) covers it when the world scrolls sideways.
+ *   - NOTHING RE-RENDERS PER POINTER MOVE: the cursor line, its ruler chip, the tooltip, the drag and the edge chip are
+ *     set on refs.
+ *   - ARRIVAL (every mount, as phone polish v1.1): the line drops in, each bar is revealed outward from today, staggered,
+ *     the names fade in, and the news pill comes last. Reduced motion: it all just appears.
+ * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
+ */
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { QueryStatus } from "../../../types";
+import {
+  PILLS, PILL_LABEL, REPLAY_MS, aheadTx, bandOf, bwCounts, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
+  fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel, sheetOf,
+  shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
+} from "../../../lib/birdsWorld";
+import {
+  DB_LEVELS, DB_RULER, anchorDay, cursorDay, dbFigure, dbRecap, dbRuler, dbScale, nextWord, scrollFor, stageWord,
+  type DbLevel, type DbScale,
+} from "../../../lib/deskBirds";
+import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
+import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
+import { shareCardImage } from "../../../lib/shareCardImage";
+import { MARK_SVG, QUIET_FADE, hatchAt, segBg } from "../../phone/birds/drawWorld";
+import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
+import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
+import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
+import { Track4, furthestStage } from "../../phone/birds/MyQueriesCard";
+import "./deskBirds.css";
+
+/** the groups folded on this device (a JSON list of group ids; the phone's own key is its own) */
+export const DBW_FOLD_KEY = "dbw1.folded";
+const store = {
+  get: (k: string): string | null => { try { return window.localStorage.getItem(k); } catch { return null; } },
+  set: (k: string, v: string): void => { try { window.localStorage.setItem(k, v); } catch { /* storage refused: the view still works */ } },
+};
+const readFolded = (): Set<string> => { try { const v = JSON.parse(store.get(DBW_FOLD_KEY) ?? "[]"); return new Set(keepFolds(Array.isArray(v) ? v.map(String) : [])); } catch { return new Set(); } };
+const calm = (): boolean => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+const px = (n: number) => `${Math.round(n * 100) / 100}px`;
+
+const SV = (d: string, w = 2) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />;
+const IC = {
+  filt: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  more: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  tick: '<path d="M5 12l5 5 9-10"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  key: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>',
+  exp: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+  tgt: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+};
+const FILTER_SHORT: Record<BwFilter, string> = PILL_LABEL;
+
+export interface DeskBirdsProps {
+  /** Birds-eye's rows (lib/birdsWorld `bwRowsFromQc`) over the queries the page is scoped to */
+  rows: readonly BwRow[];
+  nowMs: number;
+  /** the writer's "A query goes quiet after", in weeks (Settings) */
+  quietWeeks: number;
+  /** the row's status track (the List's own, Track151) */
+  lead: (id: string) => React.ReactNode;
+  /** the manuscript's title, for news lines that would start with the same agent's name (the phone's rule) */
+  titleOf?: (id: string) => string | null | undefined;
+  /** the toolbar's search: typing flies to the first match */
+  find: string;
+  /** the toolbar's search field, for Enter */
+  findEl: () => HTMLInputElement | null;
+  /** open the slide-out query card (the List's), with Birds-eye's order as the card's set */
+  onOpen: (id: string, order: string[]) => void;
+  onExport: () => void;
+}
+
+type Menu = null | "filter" | "more" | "key";
+interface Peek { id: string; x: number; y: number }
+
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, lead, titleOf, find, findEl, onOpen, onExport }) => {
+  const quietDays = quietWeeks * 7;
+  const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
+  const counts = useMemo(() => bwCounts(rows), [rows]);
+  const far = useMemo(() => furthestStage(rows), [rows]);
+  const total = useMemo(() => rows.filter((r) => r.ev.length).length, [rows]);
+
+  const [lv, setLvState] = useState<DbLevel>(0);
+  const [f, setF] = useState<BwFilter>("all");
+  const [folded, setFolded] = useState<Set<string>>(readFolded);
+  const [menu, setMenu] = useState<Menu>(null);
+  const [bub, setBub] = useState(-1);
+  const [peek, setPeek] = useState<Peek | null>(null);
+  const [recap, setRecap] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [glow, setGlow] = useState(false);
+  const [flyId, setFlyId] = useState<string | null>(null);
+  const [sheetW, setSheetW] = useState(0);
+  const [arrive, setArrive] = useState(true);
+  const [replaying, setReplaying] = useState(false);
+
+  const groups = useMemo(() => bwGroups(rows, f, quietDays), [rows, f, quietDays]);
+  const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
+  const L = DB_LEVELS[lv];
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, lv, sheetW) : null), [rows, lv, sheetW]);
+
+  /* ── the news: since this device last opened Birds-eye (the phone's key: same writer, same device) ── */
+  const [seenMs] = useState<number | null>(() => { const v0 = Number(store.get(BW_SEEN_KEY)); return Number.isFinite(v0) && v0 > 0 ? v0 : null; });
+  const seenDay = seenMs == null ? 0 : dayFromMs(seenMs, nowMs);
+  const news = useMemo(() => (seenMs == null ? [] : changes(rows, seenDay, titleOf)), [seenMs, rows, seenDay, titleOf]);
+  const newsIds = useMemo(() => new Set(news.map((c) => c.id)), [news]);
+  const [newsDone, setNewsDone] = useState(false);
+  const recordVisit = useCallback(() => store.set(BW_SEEN_KEY, String(Date.now())), []);
+  useEffect(() => {
+    const away = () => { if (document.visibilityState === "hidden") recordVisit(); };
+    document.addEventListener("visibilitychange", away);
+    return () => { document.removeEventListener("visibilitychange", away); recordVisit(); };
+  }, [recordVisit]);
+  const lines = useMemo(() => tips(rows, quietDays), [rows, quietDays]);
+
+  /* ── refs ── */
+  const root = useRef<HTMLDivElement>(null);
+  const sc = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const hl = useRef<HTMLElement>(null);
+  const hc = useRef<HTMLSpanElement>(null);
+  const tp = useRef<HTMLSpanElement>(null);
+  const tedge = useRef<HTMLButtonElement>(null);
+  const tipEl = useRef<HTMLDivElement>(null);
+  const recapRef = useRef<HTMLDivElement>(null);
+  const pendingDay = useRef<number | null>(null);
+  const pendingFly = useRef<string | null>(null);
+  const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean } | null>(null);
+  const moved = useRef(false);
+  const hday = useRef<number | null>(null);
+  const wheelLock = useRef(0);
+  const scaleRef = useRef(scale); scaleRef.current = scale;
+  const lvRef = useRef(lv); lvRef.current = lv;
+
+  /* ── the sheet's height, and the arrival's page scroll. The world is a fixed-height sheet that scrolls inside itself,
+     so it is sized to the room under the toolbar once the toolbar is stuck. On arrival the page scrolls (instantly)
+     until the toolbar sticks; the toolbar's stuck foot is then MEASURED (the page's collapsed header arrives with the
+     scroll and moves it), the sheet is sized from the foot to the port's bottom less 24px (at least 420px), and the
+     page is nudged so the sheet's top sits 10px under the foot — measured positions, never a constant offset from the
+     viewport. Re-fitted on a resize while the toolbar is stuck. ── */
+  const footRef = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const port = el.closest<HTMLElement>(".wpg-scroll");
+    const tb = el.closest(".qc151")?.querySelector<HTMLElement>(".qc154-tbw") ?? null;
+    const bar = tb?.querySelector<HTMLElement>(".qc153-bar") ?? tb;
+    if (!port || !tb || !bar) { el.style.height = `${Math.max(420, window.innerHeight - 24)}px`; return undefined; }
+    const rel = (r: DOMRect) => r.top - port.getBoundingClientRect().top;
+    const stuck = () => Math.abs(rel(tb.getBoundingClientRect()) - (parseFloat(getComputedStyle(tb).top) || 0)) < 1;
+    const size = () => {
+      const foot = footRef.current;
+      if (foot == null) return;
+      const h = Math.max(420, Math.round(port.clientHeight - foot - 10 - 24));
+      if (el.style.height !== `${h}px`) el.style.height = `${h}px`;
+      Object.assign(el.dataset, { foot: String(Math.round(foot)), portH: String(port.clientHeight) });
+    };
+    const settle = () => {
+      /* the toolbar's stuck foot, read where it is now (stuck) */
+      footRef.current = bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top;
+      size();
+      const off = rel(el.getBoundingClientRect()) - (footRef.current + 10);
+      if (Math.abs(off) > 0.5) port.scrollTop += off;
+      el.dataset.arrived = "1";
+    };
+    /* arrival: scroll until the toolbar sticks, then settle once the page has laid out with its collapsed header */
+    const delta = rel(tb.getBoundingClientRect()) - (parseFloat(getComputedStyle(tb).top) || 0);
+    if (delta > 1) port.scrollTop += delta;
+    let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(settle); });
+    const again = () => { if (stuck()) { footRef.current = bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top; } size(); };
+    window.addEventListener("resize", again);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(again);
+    ro?.observe(port);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", again); ro?.disconnect(); };
+  }, []);
+
+  /* ── the sheet's width (the track fills what the scroll box shows, less its own scrollbar) ── */
+  useLayoutEffect(() => {
+    const el = sc.current;
+    if (!el) return undefined;
+    const read = () => setSheetW(el.clientWidth);
+    read();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(read); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  /* ── the edges: the "← Today" / "Today →" chip, and the headings' piece of the line under the name column ── */
+  const edges = useCallback(() => {
+    const el = sc.current, s = scaleRef.current, b = tedge.current;
+    if (!el || !s) return;
+    const l = el.scrollLeft, vis = el.clientWidth - s.NW, tx = s.X(0);
+    const off = tx < l + 4 ? -1 : tx > l + vis - 4 ? 1 : 0;
+    if (b) {
+      b.hidden = !off;
+      b.dataset.off = String(off);
+      if (off) { b.textContent = off < 0 ? "← Today" : "Today →"; b.style.left = off < 0 ? px(s.NW + 8) : "auto"; b.style.right = off > 0 ? "12px" : "auto"; }
+    }
+    el.querySelectorAll<HTMLElement>("[data-dbw=\"head-line\"]").forEach((g) => { g.style.visibility = s.NW > 0 && tx < l ? "hidden" : "visible"; });
+    if (root.current) root.current.dataset.todayoff = String(off);
+  }, []);
+  const toToday = useCallback((smooth: boolean) => {
+    const el = sc.current, s = scaleRef.current;
+    if (!el || !s) return;
+    el.scrollTo({ left: scrollFor(s, 0, el.clientWidth - s.NW), behavior: smooth && !calm() ? "smooth" : "auto" });
+  }, []);
+
+  /* a level switch keeps its anchor day at 72% (arrival: today) — applied once the new scale has laid out */
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    const el = sc.current;
+    if (!el || !scale) return;
+    if (first.current) { first.current = false; el.scrollLeft = scrollFor(scale, 0, el.clientWidth - scale.NW); }
+    else if (pendingDay.current != null) { el.scrollLeft = scrollFor(scale, pendingDay.current, el.clientWidth - scale.NW); }
+    pendingDay.current = null;
+    edges();
+    if (root.current) Object.assign(root.current.dataset, { level: L.t, nw: String(scale.NW), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2) });
+  }, [scale, edges, L.t]);
+
+  const setLv = useCallback((i: number, day?: number) => {
+    const el = sc.current, s = scaleRef.current;
+    const n = Math.max(0, Math.min(2, i)) as DbLevel;
+    if (n === lvRef.current || !el || !s) return;
+    pendingDay.current = day ?? anchorDay(s, el.scrollLeft, el.clientWidth - s.NW);
+    setPeek(null);
+    setLvState(n);
+  }, []);
+
+  /* ── arrival (every mount): the line drops in, the bars grow out from today, the names fade in, the pill last ── */
+  const arrived = useRef(false);
+  const arriveEnd = useRef(0);
+  useLayoutEffect(() => {
+    if (arrived.current || !scale || !inner.current) return undefined;
+    arrived.current = true;
+    const e2eNoLook = import.meta.env.MODE !== "production" && store.get(BW_E2E_NOLOOK_KEY) === "1";
+    if (calm() || e2eNoLook) { setArrive(false); if (root.current) root.current.dataset.arrival = "none"; return undefined; }
+    if (root.current) root.current.dataset.arrival = "running";
+    const tx = scale.X(0), TW = scale.TW;
+    inner.current.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]").forEach((t, i) => {
+      t.animate?.([{ clipPath: `inset(-4px ${px(TW - tx)} -4px ${px(tx)})` }, { clipPath: "inset(-4px 0px -4px 0px)" }],
+        { duration: 720, delay: 120 + Math.min(i, 40) * 24, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    });
+    /* ⚠️ the end is NOT cleared when the scale changes (a resize during the arrival): only on unmount, below */
+    arriveEnd.current = window.setTimeout(() => { setArrive(false); if (root.current) root.current.dataset.arrival = "done"; }, 2200);
+    return undefined;
+  }, [scale]);
+  useEffect(() => () => window.clearTimeout(arriveEnd.current), []);
+
+  /* ── the hawk's one-liner: cycles on each click, gone after 6s ── */
+  useEffect(() => { if (bub < 0) return undefined; const t = window.setTimeout(() => setBub(-1), 6000); return () => window.clearTimeout(t); }, [bub]);
+  useEffect(() => { if (!toast) return undefined; const t = window.setTimeout(() => setToast(null), 2600); return () => window.clearTimeout(t); }, [toast]);
+
+  /* ── folding ── */
+  const fold = (t: string) => setFolded((s) => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
+
+  /* ── search flies to the first match: unfold its group, clear a filter if it hides it, then the navy edge ── */
+  const fly = useCallback((q: string) => {
+    const hit = q.trim() ? searchRows(rows, q, 1)[0] : undefined;
+    if (!hit) return;
+    const inGroups = bwGroups(rows, f, quietDays).find((g) => g.rows.some((r) => r.id === hit.id));
+    const g = inGroups ?? bwGroups(rows, "all", quietDays).find((x) => x.rows.some((r) => r.id === hit.id));
+    if (!inGroups) setF("all");
+    if (g && folded.has(g.t)) setFolded((s) => { const n = new Set(s); n.delete(g.t); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
+    pendingFly.current = hit.id;
+    setFlyId(hit.id);
+  }, [rows, f, quietDays, folded]);
+  useLayoutEffect(() => {
+    const id = pendingFly.current, el = sc.current, s = scaleRef.current;
+    if (!id || !el || !s) return;
+    const row = el.querySelector<HTMLElement>(`[data-dbw="row"][data-id="${CSS.escape(id)}"]`);
+    if (!row) return;
+    pendingFly.current = null;
+    const r = byId.get(id);
+    el.scrollTo({ top: Math.max(0, row.offsetTop - 120), left: Math.max(0, s.X(r?.ev[0]?.d ?? 0) - 60), behavior: calm() ? "auto" : "smooth" });
+  });
+  const lastFind = useRef(find);
+  useEffect(() => { if (find !== lastFind.current) { lastFind.current = find; if (find.trim()) fly(find); else setFlyId(null); } }, [find, fly]);
+  useEffect(() => {
+    const el = findEl();
+    if (!el) return undefined;
+    const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); fly(el.value); } };
+    el.addEventListener("keydown", k);
+    return () => el.removeEventListener("keydown", k);
+  }, [findEl, fly]);
+
+  /* "/" focuses the toolbar's search (SHORTCUTS.qcFind): the List's key hook walks list rows and Birds-eye has none, so
+     the sheet binds the one shortcut it needs, on the same definition and under the same guards */
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (!root.current?.offsetParent || isEditableTarget(e.target) || modalOpen() || escapeDepth() > 0) return;
+      if (matchesShortcut(SHORTCUTS.qcFind, e)) { const el = findEl(); if (el) { e.preventDefault(); el.focus(); } }
+    };
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [findEl]);
+
+  /* ── the cursor date, the tooltip and the drag (refs only) ── */
+  const showTip = (r: BwRow | null, e?: { clientX: number; clientY: number }) => {
+    const t = tipEl.current;
+    if (!t) return;
+    if (!r || !e) { t.hidden = true; return; }
+    const [n, u] = dbFigure(r, quietDays), d = hday.current;
+    const now = `${stageWord(r.status)}${hasFig(r) && u ? ` · ${n ? `${n} ` : ""}${u}` : ""}`;
+    const st = d != null ? dayState(r, d, quietDays, nowMs) : null;
+    t.innerHTML = "";
+    const b = document.createElement("b"); b.textContent = r.name; t.appendChild(b);
+    t.appendChild(document.createTextNode(`${r.agency ? `, ${r.agency}` : ""}`));
+    t.appendChild(document.createElement("br"));
+    t.appendChild(document.createTextNode(`Now: ${now}`));
+    if (d != null && st) { const i = document.createElement("i"); const ib = document.createElement("b"); ib.textContent = `${cursorDay(d, nowMs)}:`; i.appendChild(ib); i.appendChild(document.createTextNode(` ${st}`)); t.appendChild(i); }
+    t.hidden = false;
+    t.dataset.id = r.id; t.dataset.day = d == null ? "" : String(d);
+    t.style.left = px(Math.min(window.innerWidth - 300, e.clientX + 14)); t.style.top = px(e.clientY + 16);
+  };
+  const hover = (e: { clientX: number; clientY: number } | null) => {
+    const el = sc.current, s = scaleRef.current, line = hl.current, chip = hc.current;
+    if (!el || !s || !line || !chip) return;
+    const r = el.getBoundingClientRect();
+    const x = e ? e.clientX - r.left + el.scrollLeft - s.NW : -1;
+    const inside = !!e && e.clientX >= r.left + s.NW && e.clientX <= r.left + el.clientWidth && e.clientY >= r.top + DB_RULER && e.clientY <= r.bottom && x >= 0 && x <= s.TW;
+    const marks = el.querySelectorAll<HTMLElement>("[data-dbw=\"rm\"]");
+    if (!inside || drag.current?.moved || replaying) {
+      line.hidden = chip.hidden = true; if (tp.current) tp.current.style.opacity = "1";
+      marks.forEach((m) => { m.style.opacity = "1"; });
+      hday.current = null; if (root.current) root.current.dataset.cursor = ""; return;
+    }
+    const d = s.dayAt(x), cx = s.X(d);
+    hday.current = d;
+    line.hidden = chip.hidden = false;
+    line.style.left = px(s.NW + cx);
+    chip.style.left = px(cx); chip.textContent = cursorDay(d, nowMs);
+    const cw = chip.offsetWidth / 2 + 6;
+    marks.forEach((m) => { const ml = m.offsetLeft, mr = ml + m.offsetWidth + 6; m.style.opacity = mr > cx - cw && ml < cx + cw ? "0" : "1"; });
+    if (tp.current) tp.current.style.opacity = Math.abs(cx - s.X(0)) < 70 && d !== 0 ? "0.25" : "1";
+    if (root.current) root.current.dataset.cursor = String(d);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    hover(e);
+    if (drag.current) return;
+    const tr = (e.target as Element).closest<HTMLElement>("[data-dbw=\"row\"]");
+    showTip(tr && !peek && !menu ? byId.get(tr.dataset.id ?? "") ?? null : null, e);
+  };
+  const onLeave = () => { showTip(null); hover(null); };
+  const onDown = (e: React.PointerEvent) => {
+    const el = sc.current;
+    if (!el || e.button !== 0 || (e.target as Element).closest("button")) return;
+    drag.current = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop, moved: false };
+    moved.current = false;
+  };
+  useEffect(() => {
+    const mv = (e: PointerEvent) => {
+      const d = drag.current, el = sc.current;
+      if (!d || !el) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.hypot(dx, dy) > 5) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); }
+      if (d.moved) { el.scrollLeft = d.l - dx; el.scrollTop = d.t - dy; }
+    };
+    const up = () => { if (drag.current) sc.current?.classList.remove("drag"); drag.current = null; window.setTimeout(() => { moved.current = false; }, 0); };
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+    return () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+  /* Ctrl/⌘ + scroll steps the level at the cursor (a non-passive listener: the page must not zoom) */
+  useEffect(() => {
+    const el = sc.current;
+    if (!el) return undefined;
+    const w = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelLock.current < 350) return;
+      wheelLock.current = now;
+      const s = scaleRef.current; if (!s) return;
+      const r = el.getBoundingClientRect(), day = (e.clientX - r.left - s.NW + el.scrollLeft) / s.PPD + s.ext.D0;
+      setLv(lvRef.current + (e.deltaY < 0 ? 1 : -1), day);
+    };
+    el.addEventListener("wheel", w, { passive: false });
+    return () => el.removeEventListener("wheel", w);
+  }, [setLv]);
+  const onDbl = (e: React.MouseEvent) => {
+    const el = sc.current, s = scaleRef.current;
+    if (!el || !s || !(e.target as Element).closest("[data-dbw=\"track\"]")) return;
+    setPeek(null);
+    const r = el.getBoundingClientRect();
+    setLv(lvRef.current < 2 ? lvRef.current + 1 : 0, (e.clientX - r.left - s.NW + el.scrollLeft) / s.PPD + s.ext.D0);
+  };
+
+  /* ── a click on a row (never a drag) opens the peek near the cursor ── */
+  const openPeek = (id: string, cx: number, cy: number) => {
+    const rt = root.current?.getBoundingClientRect();
+    if (!rt) return;
+    showTip(null); setMenu(null); setBub(-1);
+    setPeek({ id, x: Math.min(rt.width - 356, Math.max(12, cx - rt.left + 16)), y: Math.max(64, cy - rt.top - 40) });
+  };
+  const onRowClick = (e: React.MouseEvent, id: string) => {
+    if (moved.current) return;
+    if (peek?.id === id) { setPeek(null); return; }
+    openPeek(id, e.clientX, e.clientY);
+  };
+  /* keep the peek inside the sheet once its height is known */
+  const peekRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const p = peekRef.current, rt = root.current;
+    if (!p || !rt || !peek) return;
+    const maxY = rt.clientHeight - p.offsetHeight - 12;
+    if (peek.y > maxY) p.style.top = px(Math.max(64, maxY));
+    p.querySelector<HTMLButtonElement>("[data-dbw=\"peek-open\"]")?.focus({ preventScroll: true });
+  }, [peek]);
+
+  /* ── replay: at All, a navy line sweeps from the first query to today, revealing the bars; it ends on the recap ── */
+  const rpl = useRef<{ raf: number; line: HTMLDivElement | null }>({ raf: 0, line: null });
+  const stopReplay = useCallback((end: boolean) => {
+    cancelAnimationFrame(rpl.current.raf);
+    rpl.current.line?.remove(); rpl.current.line = null;
+    inner.current?.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]").forEach((t) => { t.style.clipPath = ""; });
+    setReplaying(false);
+    if (root.current) root.current.dataset.replay = end ? "done" : "idle";
+    if (end) setRecap(true);
+  }, []);
+  const startReplay = useCallback(() => {
+    setMenu(null); setPeek(null); setRecap(false); setBub(-1);
+    if (calm()) { setRecap(true); return; }
+    setReplaying(true);
+    sc.current?.scrollTo({ top: 0, left: 0 });
+    if (lvRef.current !== 0) setLvState(0);
+  }, []);
+  useLayoutEffect(() => {
+    if (!replaying || lv !== 0 || !scale || !inner.current || rpl.current.line) return;
+    const box = inner.current, s = scale;
+    const trs = [...box.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]")];
+    trs.forEach((t) => { t.getAnimations?.().forEach((a) => a.finish()); t.style.clipPath = "inset(-4px 100% -4px 0)"; });
+    const ln = document.createElement("div");
+    ln.className = "dbw-scrub"; ln.dataset.dbw = "replay-line"; ln.style.top = px(DB_RULER); ln.style.bottom = "0";
+    ln.appendChild(document.createElement("b"));
+    box.appendChild(ln); rpl.current.line = ln;
+    if (root.current) root.current.dataset.replay = "running";
+    const t0 = replayStart(rows, s.ext.D0), st = performance.now();
+    const step = (n: number) => {
+      const k = Math.min(1, (n - st) / REPLAY_MS), day = replayAt(t0, k), x = s.X(day);
+      trs.forEach((t) => { t.style.clipPath = `inset(-4px ${px(s.TW - x)} -4px 0)`; });
+      ln.style.left = px(s.NW + x); (ln.firstChild as HTMLElement).textContent = dm(Math.round(day), nowMs);
+      if (root.current) root.current.dataset.rt = day.toFixed(2);
+      if (k < 1) rpl.current.raf = requestAnimationFrame(step); else stopReplay(true);
+    };
+    rpl.current.raf = requestAnimationFrame(step);
+  }, [replaying, lv, scale, rows, nowMs, stopReplay]);
+  useEffect(() => () => cancelAnimationFrame(rpl.current.raf), []);
+
+  /* ── Escape closes the top layer: the peek, then a menu, the key or the hawk's words, then the recap or replay ── */
+  const anyOpen = !!peek || !!menu || bub >= 0 || recap || replaying;
+  useEscapeLayer(anyOpen, () => {
+    if (peek) { setPeek(null); return; }
+    if (menu || bub >= 0) { setMenu(null); setBub(-1); return; }
+    if (replaying) { stopReplay(false); return; }
+    setRecap(false);
+  }, ESC_LEVEL.page);
+  /* a click outside a menu or the peek closes it */
+  useEffect(() => {
+    if (!menu && !peek) return undefined;
+    const c = (e: MouseEvent) => {
+      const t = e.target as Element;
+      if (t.closest?.("[data-dbw-layer], [data-dbw-opener], [data-dbw=\"row\"]")) return;
+      setMenu(null); setPeek(null);
+    };
+    document.addEventListener("click", c);
+    return () => document.removeEventListener("click", c);
+  }, [menu, peek]);
+
+  const showMe = () => {
+    if (glow) { setGlow(false); setNewsDone(true); recordVisit(); return; }
+    setGlow(true);
+    window.setTimeout(() => {
+      const el = sc.current, r = el?.querySelector<HTMLElement>("[data-dbw=\"row\"][data-glow=\"1\"]");
+      if (el && r) el.scrollTo({ top: Math.max(0, r.offsetTop - 90), behavior: calm() ? "auto" : "smooth" });
+    }, 50);
+  };
+
+  const recapData = useMemo(() => dbRecap(rows), [rows]);
+  const share = async () => { const el = recapRef.current; if (el) await shareCardImage(el, "querying-so-far.png", "Your querying so far"); };
+
+  /* ── drawing ── */
+  const s = scale;
+  const NW = s?.NW ?? L.nw, TW = s?.TW ?? 0, X = s?.X ?? (() => 0), tx = X(0);
+  const filtered = f !== "all";
+  const showNews = news.length > 0 && !newsDone && !filtered;
+  const ruler = s ? dbRuler(s, lv, nowMs) : [];
+  const months = ruler.filter((m) => m.k === "month");
+  let rowIx = 0;
+
+  const bar = (r: BwRow): React.ReactNode[] => {
+    if (!s) return [];
+    const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, cy = L.rh / 2;
+    const weeks = lv === 2;
+    let end = r.closed ? 0 : tx;
+    if (isNoDate(r)) {
+      /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
+      const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
+      out.push(<i key="nd" className="dbw-bar" data-dbw="bar" data-k="nodate" style={{ left: px(a), width: px(Math.max(3, b - a)), top: px(y), height: px(th), background: bandOf(Q), boxShadow: `inset 0 0 0 1px ${edgeOf(Q)}`, borderRadius: `${px(rad)} 0 0 ${px(rad)}` }} />);
+      out.push(<i key="ndt" className="dbw-ndt" data-dbw="ndt" style={{ left: px(b), width: px(Math.max(0, X(28) - b)), top: px(y), height: px(th), borderColor: edgeOf(Q) }} />);
+      end = b;
+    } else {
+      let segs: BwSeg[] = rowSegs(r, quietDays);
+      /* closed: the bar ends at the closing (the phone's short grey cap is dropped; the pass's own mark sits there) */
+      if (r.closed && segs.length > 1) { segs = segs.slice(0, -1); const l = segs[segs.length - 1]; segs[segs.length - 1] = { ...l, last: true, cont: false }; }
+      segs.forEach((g, i) => {
+        const a = X(g.a), b = X(g.b);
+        if (b - a < 1) return;
+        end = Math.max(end, b);
+        const k = `${i}`, e = edgeOf(g.st);
+        if (g.k === "stage") {
+          const gap = g.last ? 0 : 2, w = Math.max(3, b - a - gap), rr = g.last && !g.cont;
+          let words: React.ReactNode = null;
+          if (weeks) { const nm = shortName(g.st), dt = dm(g.a, nowMs), t = stageTx(nm, dt, w); words = t === "both" ? <><b>{nm}</b><small>{dt}</small></> : t === "name" ? <b>{nm}</b> : t === "date" ? <small>{dt}</small> : null; }
+          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0}
+            style={{ left: px(a), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
+        } else if (g.k === "ahead") {
+          const w = Math.max(2, b - a), t = weeks ? aheadTx(r.sendBy ? "Send by" : "Reply by", dm(g.d, nowMs), w) : "";
+          out.push(<i key={k} className="dbw-bar ah" data-dbw="bar" data-k="ahead" data-st={g.st}
+            style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <small>{t}</small> : null}</i>);
+        } else {
+          const w = Math.max(2, b - a), quiet = g.k === "quiet";
+          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st}
+            style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
+          if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" title="Past its reply date" style={{ left: px(a), top: px(cy), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
+        }
+      });
+    }
+    /* the reply date's tick, within the window (Months and Weeks) */
+    if (lv > 0 && !r.closed && r.due != null && r.due >= 0) out.push(<i key="tick" className="dbw-tick" data-dbw="tick" style={{ left: px(X(r.due)), top: px(y - 3), height: px(th + 6) }} />);
+    /* the marks, at every level: materials asked for, and a pass */
+    r.ev.forEach((e, i) => {
+      const k = markOf(e.status);
+      if (!k) return;
+      out.push(<i key={`m${i}`} className={`dbw-mk${k === "pass" ? " pass" : ""}`} data-dbw="evmark" data-k={k} data-day={e.d} style={{ left: px(X(e.d)), top: px(cy), width: px(L.mk), height: px(L.mk) }} dangerouslySetInnerHTML={{ __html: MARK_SVG[k] }} />);
+    });
+    /* the figure, just after the bar (Months and Weeks): only past its date, an offer, or closed */
+    if (lv > 0 && hasFig(r)) {
+      const [n, t] = dbFigure(r, quietDays);
+      if (t) out.push(<span key="fig" className="dbw-fig" data-dbw="figure" style={{ left: px(end + 12), top: px(cy) }}>{n ? <b>{n}</b> : null}{t}</span>);
+    }
+    return out;
+  };
+
+  const peekRow = peek ? byId.get(peek.id) ?? null : null;
+  const peekBody = peekRow ? (() => {
+    const sh = sheetOf(peekRow, quietDays, nowMs), [n, u] = dbFigure(peekRow, quietDays);
+    return (
+      <div ref={peekRef} className="dbw-peek" data-dbw="peek" data-dbw-layer="" data-id={peekRow.id} role="dialog" aria-label={`${peekRow.name}: the query's timeline`} style={{ left: px(peek!.x), top: px(peek!.y) }}>
+        <div className="dbw-ph">
+          {lead(peekRow.id)}
+          <div><b>{peekRow.name}</b>{peekRow.agency ? <small>{peekRow.agency}</small> : null}</div>
+          <button type="button" className="dbw-x" data-dbw="peek-close" aria-label="Close" onClick={() => setPeek(null)}>{SV(IC.x)}</button>
+        </div>
+        <span className="dbw-stl" data-dbw="peek-stage" style={{ background: bandOf(peekRow.status), boxShadow: `inset 0 0 0 1px ${edgeOf(peekRow.status)}` }}>{stageWord(peekRow.status)}{u ? ` · ${n ? `${n} ` : ""}${u}` : ""}</span>
+        <ul className="dbw-vt" data-dbw="peek-steps">
+          {sh.steps.map((st, i) => st.k === "done"
+            ? <li key={i} data-k="done"><i style={{ background: bandOf(st.status!), boxShadow: `inset 0 0 0 1px ${edgeOf(st.status!)}` }} />{stageWord(st.status!)}<span>{dm(st.d, nowMs)}</span></li>
+            : st.k === "nosendby"
+              ? <li key={i} className="nx" data-k="next"><i />No send-by date yet<span /></li>
+              : <li key={i} className="nx" data-k="next"><i />{nextWord(peekRow)}<span>{dm(st.d, nowMs)}</span></li>)}
+          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date given<span /></li> : null}
+        </ul>
+        <button type="button" className="dbw-cta" data-dbw="peek-open" onClick={() => { const id = peekRow.id; setPeek(null); onOpen(id, order); }}>Open query card</button>
+      </div>
+    );
+  })() : null;
+
+  return (
+    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" data-level={L.t} data-filter={f} data-arrival="pending" data-replay="idle"
+      data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
+      {/* ── the band: one 56px navy line ── */}
+      <div className="dbw-band" data-dbw="band">
+        <button type="button" className="dbw-hk" data-dbw="hawk" data-dbw-opener="" aria-label="What the hawk has noticed" onClick={() => { setMenu(null); setPeek(null); setBub((b) => (lines.length ? b + 1 : -1)); }}>
+          <img src={BW_HAWK} alt="" />
+        </button>
+        <span className="dbw-ttl" data-dbw="title" data-n={total}>{total} {total === 1 ? "query" : "queries"} sent</span>
+        <span className="dbw-trk"><Track4 far={far} size={18} /></span>
+        {filtered ? <button type="button" className="dbw-fchip" data-dbw="filter-chip" data-k={f} aria-label={`${FILTER_SHORT[f]}: clear the filter`} onClick={() => setF("all")}>{FILTER_SHORT[f]} <span aria-hidden="true">✕</span></button> : null}
+        <span className="dbw-sp" />
+        {showNews ? (
+          <button type="button" className={`dbw-since${arrive ? " in" : ""}`} data-dbw="since" onClick={showMe}>
+            <i aria-hidden="true" /><span>{news.length} {news.length === 1 ? "thing" : "things"} changed since {seenLabel(seenDay, nowMs)}</span><b>{glow ? "Done" : "Show me"}</b>
+          </button>
+        ) : null}
+        <div className="dbw-lvl" role="group" aria-label="Zoom level" data-dbw="levels">
+          {DB_LEVELS.map((l, i) => <button key={l.t} type="button" data-dbw="level" data-t={l.t} aria-pressed={lv === i} onClick={() => setLv(i)}>{l.t}</button>)}
+        </div>
+        <button type="button" className="dbw-ib" data-dbw="to-today" aria-label="Back to today" title="Back to today" onClick={() => toToday(true)}>{SV(IC.tgt, 1.8)}</button>
+        <button type="button" className={`dbw-ib${menu === "filter" ? " on" : ""}`} data-dbw="filter" data-dbw-opener="" aria-label="Filter" aria-haspopup="menu" aria-expanded={menu === "filter"} onClick={() => { setBub(-1); setMenu((m) => (m === "filter" ? null : "filter")); }}>
+          {SV(IC.filt, 1.8)}{filtered ? <i className="dbw-fdot" data-dbw="filter-dot" aria-hidden="true" /> : null}
+        </button>
+        <button type="button" className={`dbw-ib${menu === "more" ? " on" : ""}`} data-dbw="more" data-dbw-opener="" aria-label="More" aria-haspopup="menu" aria-expanded={menu === "more"} onClick={() => { setBub(-1); setMenu((m) => (m === "more" ? null : "more")); }}>{SV(IC.more, 2.4)}</button>
+      </div>
+
+      {/* ── the world ── */}
+      <div ref={sc} className="dbw-sc" data-dbw="scroll" onScroll={edges} onPointerMove={onMove} onPointerLeave={onLeave} onPointerDown={onDown} onDoubleClick={onDbl}>
+        <div ref={inner} className="dbw-inner" style={{ width: px(NW + TW) }}>
+          <div className="dbw-ruler" data-dbw="ruler" style={{ width: px(NW + TW) }}>
+            {NW ? <div className="dbw-corner" style={{ width: px(NW) }} /> : null}
+            <div className="dbw-rt" style={{ width: px(TW) }}>
+              <span className="dbw-fz" style={{ left: px(tx), right: 0 }} />
+              {ruler.map((m) => m.k === "month"
+                ? <React.Fragment key={`m${m.d}`}><span className="dbw-rk m" style={{ left: px(m.x) }} /><span className="dbw-rm" data-dbw="rm" data-k="month" style={{ left: px(m.x) }}>{m.t}</span></React.Fragment>
+                : m.k === "tick" ? <span key={`t${m.d}`} className="dbw-rk" style={{ left: px(m.x) }} />
+                  : <span key={`d${m.d}`} className="dbw-rm wk" data-dbw="rm" data-k="day" style={{ left: px(m.x - 2) }}>{m.t}</span>)}
+              <span ref={tp} className="dbw-tpill" data-dbw="today-pill" style={{ left: px(tx) }}>Today</span>
+              <span ref={hc} className="dbw-hchip" data-dbw="cursor-chip" hidden />
+            </div>
+          </div>
+          {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(NW + m.x) }} />)}
+          <span className="dbw-fz dbw-fzw" style={{ left: px(NW + tx), width: px(Math.max(0, TW - tx)) }} />
+          {groups.length === 0 ? <p className="dbw-none" data-dbw="none">{filtered ? `Nothing ${FILTER_SHORT[f] === "Waiting" ? "waiting" : `in ${FILTER_SHORT[f]}`} just now.` : "No queries yet. Log one and it lands here, every stage on its own dates."}</p> : null}
+          {groups.map((g) => {
+            const shut = folded.has(g.t);
+            return (
+              <React.Fragment key={g.t}>
+                <div className={`dbw-gh${shut ? " shut" : ""}`} data-dbw="group" data-g={g.t} data-n={g.rows.length} data-folded={shut ? 1 : 0} style={{ width: px(NW + TW) }}>
+                  <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(NW + tx) }} />
+                  <div className="dbw-ghl">
+                    <button type="button" data-dbw="fold" aria-expanded={!shut} onClick={() => fold(g.t)}>{SV(IC.chev, 2.4)}{g.label} <em data-dbw="group-count">{g.rows.length}</em></button>
+                  </div>
+                </div>
+                {shut ? null : g.rows.map((r) => {
+                  const i = rowIx++;
+                  return (
+                    <div key={r.id} className={`dbw-row${g.t === "Closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
+                      data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0}
+                      style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
+                      onClick={(e) => onRowClick(e, r.id)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + NW + 24, b.top + b.height / 2); } }}>
+                      {NW ? (
+                        <div className={`dbw-nc${arrive ? " grow" : ""}`} data-dbw="name-col" style={{ width: px(NW), animationDelay: `${Math.min(i, 40) * 24}ms` }}>
+                          {lead(r.id)}
+                          <span className="dbw-nm"><b>{r.name}</b>{lv === 2 && r.agency ? <small>{r.agency}</small> : null}</span>
+                        </div>
+                      ) : null}
+                      <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
+                    </div>
+                  );
+                })}
+              </React.Fragment>
+            );
+          })}
+          <div style={{ height: 24 }} />
+          <i ref={hl} className="dbw-hl" data-dbw="cursor-line" hidden />
+          <span className={`dbw-tline${arrive ? " in" : ""}`} data-dbw="today-line" style={{ left: px(NW + tx) }} />
+        </div>
+      </div>
+      <button ref={tedge} type="button" className="dbw-tedge" data-dbw="today-edge" hidden onClick={() => toToday(true)} />
+
+      {/* ── the layers ── */}
+      {menu === "filter" ? (
+        <div className="dbw-menu" data-dbw="filter-menu" data-dbw-layer="" role="menu" aria-label="Filter" style={{ right: 60 }}>
+          {PILLS.map((k) => (
+            <button key={k} type="button" role="menuitemradio" aria-checked={f === k} data-dbw="filter-pick" data-k={k} data-n={counts[k]} onClick={() => { setF(k); setMenu(null); }}>
+              <i>{f === k ? SV(IC.tick, 2.4) : null}</i><span>{PILL_LABEL[k]}</span><b>{counts[k]}</b>
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {menu === "more" ? (
+        <div className="dbw-menu" data-dbw="more-menu" data-dbw-layer="" role="menu" aria-label="More" style={{ right: 12 }}>
+          <button type="button" role="menuitem" data-dbw="replay" onClick={startReplay}>{SV(IC.play, 1.8)}<span>Replay your campaign</span></button>
+          <button type="button" role="menuitem" data-dbw="key-btn" onClick={() => setMenu("key")}>{SV(IC.key, 1.8)}<span>What the colours mean</span></button>
+          <button type="button" role="menuitem" data-dbw="export" onClick={() => { setMenu(null); onExport(); }}>{SV(IC.exp, 1.8)}<span>Export</span></button>
+        </div>
+      ) : null}
+      {menu === "key" ? (
+        <div className="dbw-key" data-dbw="key" data-dbw-layer="" role="dialog" aria-label="What the colours mean">
+          <div className="dbw-kh"><h4>What the colours mean</h4><button type="button" className="dbw-x" aria-label="Close" onClick={() => setMenu(null)}>{SV(IC.x)}</button></div>
+          {KEY_STAGES.map(([st, t]) => <div key={st} className="dbw-kr" data-dbw="swatch"><i style={{ background: bandOf(st), boxShadow: `inset 0 0 0 1px ${edgeOf(st)}` }} />{t}</div>)}
+          <div className="dbw-kr"><i style={{ background: fadedBand(QueryStatus.PARTIAL_SENT), boxShadow: `inset 0 0 0 1px ${fadedEdge(QueryStatus.PARTIAL_SENT)}` }} />An earlier stage</div>
+          <div className="dbw-kr"><i style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 0 0 1px ${edgeOf(QueryStatus.QUERIED)}` }} />Past its reply date</div>
+          <div className="dbw-kr"><i data-dbw="key-quiet" style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 1px 0 ${edgeOf(QueryStatus.QUERIED)},inset 0 -1px 0 ${edgeOf(QueryStatus.QUERIED)}`, WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE }} />Gone quiet</div>
+          <div className="dbw-kr"><span className="dbw-km" dangerouslySetInnerHTML={{ __html: MARK_SVG.partial }} />Materials asked for</div>
+          <div className="dbw-kr"><span className="dbw-km pass" dangerouslySetInnerHTML={{ __html: MARK_SVG.pass }} />A pass came in</div>
+        </div>
+      ) : null}
+      {bub >= 0 && lines.length ? (
+        <div className="dbw-bub" data-dbw="bubble" data-dbw-layer="" data-i={bub % lines.length} role="status">{lines[bub % lines.length]}<small>Click the hawk again for another</small></div>
+      ) : null}
+      {peekBody}
+      {recap ? (
+        <div ref={recapRef} className="dbw-recap" data-dbw="recap" data-dbw-layer="" role="dialog" aria-label="Your campaign so far">
+          <h4>Your campaign so far</h4>
+          <div className="dbw-big"><b data-dbw="recap-sent">{recapData.sent}</b>{recapData.sent === 1 ? "query" : "queries"} sent over {recapData.days} {recapData.days === 1 ? "day" : "days"}</div>
+          <div className="dbw-rg">
+            <div><b>{recapData.more}</b>asked for more</div>
+            <div><b>{recapData.offers}</b>{recapData.offers === 1 ? "offer" : "offers"}</div>
+            <div><b>{recapData.open}</b>still open</div>
+            <div><b>{recapData.passes}</b>{recapData.passes === 1 ? "pass" : "passes"}</div>
+          </div>
+          <div className="dbw-rb" data-html2canvas-ignore="true">
+            <button type="button" className="a" data-dbw="recap-share" onClick={() => void share()}>Share</button>
+            <button type="button" className="b" data-dbw="recap-done" onClick={() => setRecap(false)}>Done</button>
+          </div>
+        </div>
+      ) : null}
+      {toast ? <div className="dbw-toast" data-dbw="toast" role="status">{toast}</div> : null}
+      {typeof document === "undefined" ? null : createPortal(<div ref={tipEl} className="dbw-tip" data-dbw="tooltip" hidden />, document.body)}
+    </div>
+  );
+};
+
+/** a `segBg` string ("background:…;box-shadow:…") as a style object */
+function cssOf(decl: string): React.CSSProperties {
+  const o: Record<string, string> = {};
+  for (const part of decl.split(";")) { const i = part.indexOf(":"); if (i > 0) o[part.slice(0, i).trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = part.slice(i + 1).trim(); }
+  return o as React.CSSProperties;
+}

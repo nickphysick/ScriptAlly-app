@@ -20,7 +20,6 @@ import { QueryStatus, type Agent } from "../../../types";
 import { StatusDot } from "../../StatusDot";
 import { usePinCover } from "../../shell/stickyStack";
 import { whereItStands, type QcRow, type WhereKey } from "../../../lib/qcSummary";
-import type { BeGroup, BeSort } from "../../../lib/qc150";
 import type { GroupBy } from "../../../lib/qcCalView";
 import { TAB_LABEL, isClosedRow, lastHeardMs, pressSort, trackOf, type Section, type Sort151, type SortKey151 } from "../../../lib/qc151";
 import { dayLine, pillWords, yearSplit, type PillGroup } from "../../../lib/qc1511";
@@ -79,10 +78,6 @@ export const QcSwitch151: React.FC<{ view: View151; onView: (v: View151) => void
 
 /* ── §1 the header's figures (v151.2's count line; v153.1 reads its count and its manuscript) ── */
 export interface CountLine1512 { ms: string | null; sent: number; active: number; heardPct: number }
-
-/* ── §9 Birds-eye's Group and Sort menus' lines ── */
-const BE_GROUP_LINE: Record<BeGroup, string> = { state: "Needs action, within their window, waiting with no reply date, closed", urgency: "Overdue, upcoming, watch and wait", status: "Where each query stands", none: "One timeline" };
-const BE_SORT_LINE: Record<BeSort, string> = { due: "Soonest first", wait: "Oldest query first", agent: "By name" };
 
 
 export interface QcPage151Props {
@@ -148,10 +143,6 @@ export interface QcPage151Props {
   /* §9 Birds-eye */
   birds: React.ReactNode;
   birdsEmpty: "closed" | "filtered" | null;
-  beGroup: BeGroup;
-  onBeGroup: (g: BeGroup) => void;
-  beSort: BeSort;
-  onBeSort: (s: BeSort) => void;
   /** v155 — the list's state, decided by the page from the data (lib/qc155): null is the everyday list */
   state155?: State155 | null;
 }
@@ -408,7 +399,6 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
     <QcBar153 view={p.view} onView={p.onView} loading={p.loading} showing={p.showing} total={p.total} need={birds ? null : p.need}
       find={p.find} onFind={p.onFind} findRef={p.findRef} sort={p.sort} onSort={p.onSort}
       group={p.group} onGroup={p.onGroup} packageOk={p.packageOk}
-      beGroup={p.beGroup} onBeGroup={p.onBeGroup} beSort={p.beSort} onBeSort={p.onBeSort}
       stuckGroup={birds ? null : tbGrp} stuckOn={!birds && tbOn} onExport={p.onExport} />
   );
   /* v156 §3 — not while loading (its figures arrive with the data) */
@@ -429,10 +419,10 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
           {/* v154 §6 — the slim bar sticks on a strip of the page's own ground that ends in a 22px fade */}
           <div className="qc154-tbw" data-qc154="toolbar" ref={tbRef}>{controlLine}</div>
           {/* List filters v1 — the applied row: under the bar, only while a filter or a search is set */}
-          {p.applied.length > 0 && !first155 && !loading155 ? <AppliedRow hook="data-qc1511" className="lf-ap--q" chips={p.applied} onClearAll={p.onClearApplied} /> : null}
+          {p.applied.length > 0 && !birds && !first155 && !loading155 ? <AppliedRow hook="data-qc1511" className="lf-ap--q" chips={p.applied} onClearAll={p.onClearApplied} /> : null}
 
           {birds && !first155 && !loading155 && !error155 ? (
-            <div className="qc151-be sa-slip" data-qc151="birds-card"><div className="sa-slip-in">
+            <div className="qc151-be sa-slip dbw-host" data-qc151="birds-card"><div className="sa-slip-in">
               {p.birdsEmpty ? (
                 <div className="qc151-emp" data-qc151="birds-empty">
                   <b>Nothing on the timeline</b>

@@ -310,7 +310,11 @@ describe("Plumage colours v1 · the Query Centre's stylesheets restate the table
   });
   it("Phase 2: the log-a-query slip keeps its stage tone; each Birds-eye current bar takes its status's band inline", () => {
     expect(readFileSync("src/components/queries/centre/QcSlip153.tsx", "utf8")).toContain("data-tone={slipTone(r.status)}");
-    expect(readFileSync("src/components/Queries.tsx", "utf8")).toContain("barFill={(r) => statusBand(r.row.status)}");
+    /* Desktop Birds-eye world v1: the desktop's Birds-eye is DeskBirds, whose bars take their status's band inline through
+       lib/birdsWorld (bandOf = statusBand); QcBirds150 keeps its fill for the page's non-desk path */
+    const desk = readFileSync("src/components/queries/centre/DeskBirds.tsx", "utf8");
+    expect(desk).toMatch(/background: bandOf\(g\.st\)/);
+    expect(readFileSync("src/lib/birdsWorld.ts", "utf8")).toContain("export const bandOf = (status: string): string => statusBand(status);");
     expect(readFileSync("src/components/queries/centre/QcBirds150.tsx", "utf8")).toContain("...(barFill ? { background: barFill(r) } : {})");
     expect(css("qcv153.css")).not.toMatch(/\.qc150-bar--cur\[data-sk="[a-z]+"\]\s*\{[^}]*#[0-9a-f]{6}/);
     const all = css("qcv150.css") + css("qcv151.css") + css("qcv153.css");
