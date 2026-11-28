@@ -1,0 +1,141 @@
+{
+  "population": {
+    "rows": 88,
+    "groups": [
+      "Needs action:61",
+      "Within their window:3",
+      "No reply date yet:6",
+      "Closed:18"
+    ],
+    "past": 46,
+    "quiet": 38,
+    "nodate": 6,
+    "pass": 15,
+    "offers": 2,
+    "title": "88 queries sent"
+  },
+  "fit": {
+    "sheetTop": 254,
+    "sheetBottom": 768,
+    "portBottom": 792,
+    "h": 514,
+    "innerH": 800,
+    "footOwn": "sheet",
+    "band": {
+      "bandTop": 254,
+      "toolbarFoot": 244,
+      "hawkOnTop": true
+    }
+  },
+  "firstRow": {
+    "toFirstRow": 132,
+    "band": 56,
+    "ruler": 32
+  },
+  "all": {
+    "pitch": [
+      24
+    ],
+    "bars": [
+      16
+    ],
+    "nameCols": 0
+  },
+  "sideways": {
+    "sw": 1112,
+    "cw": 1112
+  },
+  "todayLine": {
+    "top": {
+      "lineX": 1071.05,
+      "pillX": 1071.05,
+      "headX": [
+        1071.05,
+        1071.05,
+        1071.05,
+        1071.05
+      ],
+      "lastRowBottom": 2320,
+      "samples": 106,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 1
+    },
+    "stuck": {
+      "lineX": 1071.05,
+      "pillX": 1071.05,
+      "headX": [
+        1071.05,
+        1071.05,
+        1071.05,
+        1071.05
+      ],
+      "lastRowBottom": 782,
+      "samples": 106,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 2
+    }
+  },
+  "cursor": [
+    {
+      "x": 342,
+      "want": "Sat 21 Feb",
+      "got": "Sat 21 Feb"
+    },
+    {
+      "x": 732,
+      "want": "Tue 21 Jul",
+      "got": "Tue 21 Jul"
+    },
+    {
+      "x": 1121,
+      "want": "Thu 17 Dec",
+      "got": "Thu 17 Dec"
+    }
+  ],
+  "months": {
+    "rh": [
+      34,
+      34,
+      34,
+      34,
+      34,
+      34
+    ],
+    "bh": [
+      22
+    ],
+    "nc": 88,
+    "agency": 0
+  },
+  "anchor": {
+    "months": -85.51,
+    "weeks": -85.5
+  },
+  "weeks": {
+    "rh": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "bh": [
+      32
+    ],
+    "agency": 86,
+    "todayoff": "1"
+  },
+  "edge": "Today →",
+  "peek": {
+    "steps": 5,
+    "buttons": [
+      "Close",
+      "Open query card"
+    ],
+    "last": "No send-by date yet"
+  },
+  "errors": []
+}
