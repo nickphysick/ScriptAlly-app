@@ -60,8 +60,10 @@ import { FirstWinStamp } from "../fv1/FirstWinStamp";
 import { Dash2Band } from "../v2/Dash2Band";
 import { UNDATED_FROM, wholeWeeksQuerying } from "../../../lib/dash2";
 import { queriesForIds } from "../../../lib/queriesFilterParam";
-import { expectedBack, howItsGoing, stageMarks, withoutContradictions } from "../../../lib/dash3";
-import { Dash3Expected } from "../v3/Dash3Expected";
+import { howItsGoing, stageMarks, withoutContradictions } from "../../../lib/dash3";
+import { ComingUp } from "../cu1/ComingUp";
+import { CU_BIRDS_SEARCH, comingUp } from "../../../lib/comingUp";
+import { quietWeeksOf } from "../../../lib/queryState";
 import { Dash3GsRow } from "../v3/Dash3GsRow";
 import { Dash3Reminder } from "../v3/Dash3Reminder";
 import { Dash2Next } from "../v2/Dash2Next";
@@ -345,8 +347,10 @@ export const Dash58: React.FC<Dash58Props> = ({
     [queries, agents, scopedQueries, scopedActivities, now],
   );
 
-  /* Dashboard v3, Phase 4b: Expected back — the Query Centre's own clock, read off the same rows */
-  const expected = useMemo(() => expectedBack(taskCtx.qcRows, now.getTime()), [taskCtx, now]);
+  /* Dashboard "Coming up" v1: a slice of Birds-eye over the same rows — what's due from 14 days ago to 42 ahead.
+     Gone quiet is the writer's setting (Settings › "A query goes quiet after"), in days, as Birds-eye reads it. */
+  const quietDays = quietWeeksOf(currentUser) * 7;
+  const coming = useMemo(() => comingUp(taskCtx.qcRows, now.getTime(), quietDays), [taskCtx, now, quietDays]);
 
   const run = (a: ListAction) => {
     /* Record a response v1 — a response is the query's card and its composer, over the dashboard */
@@ -683,7 +687,7 @@ export const Dash58: React.FC<Dash58Props> = ({
           {loadFail ? <LoadFailed words={loadFail.words} onRetry={loadFail.retry} busy={loadFail.busy} probe="dashboard" /> : (
           <div className="d2-grid" data-d2="grid">
             {/* ⚠️ DASHBOARD v3 (ref design-refs/dashboard-v3.html), Phase 2: left — Next up, Agents on file, Getting started;
-                middle — the chart, then Expected back; right — the feed */}
+                middle — the chart, then Coming up (Expected back until 28 Nov); right — the feed */}
             <div className="d2-col d2-left" data-d2="left" data-gs={gsPlace}>
               {/* Dashboard v3, Phase 5: Getting started by stage — before the first query the full card leads and Next up is
                   not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
@@ -716,9 +720,11 @@ export const Dash58: React.FC<Dash58Props> = ({
                   activeCount={activeCount} undatedCount={loading ? 0 : undatedLiveCount(scopedQueries)} now={now} going={going}
                   onAddDates={(ids) => navigate(queriesForIds(ids, UNDATED_FROM))} />
               )}
-              {/* before the first query, a labelled example; afterwards, the clock's own rows. A row opens its query's card. */}
-              <Dash3Expected loading={loading} model={pre ? null : expected}
-                onOpen={(id) => openQueryPanel(id, "dashboard")} onAll={() => onNavigate("queries")} />
+              {/* Dashboard "Coming up" v1 (ref design-refs/dashboard-coming-up-v6.html), in Expected back's slot: a row opens
+                  its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
+                  empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
+              <ComingUp loading={loading} items={pre ? [] : coming} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
+                onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
             </div>
             <div className="d2-right" data-d2="right">
               <div className="d2-feed" data-d2="feed">

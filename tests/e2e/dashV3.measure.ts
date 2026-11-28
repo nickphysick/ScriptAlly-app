@@ -85,10 +85,11 @@ const read = (page: Page) => page.evaluate(() => {
     navy,
     heads: {
       next: bg(q('[data-d2-card="next"] .os-band')), nextStage: q('[data-d2-card="next"]')?.getAttribute("data-stage") ?? null,
-      expected: bg(q('[data-d2-card="expected"] .os-band')), chart: bg(q('[data-d2-card="active"] .os-band')),
+      expected: bg(q('[data-d2-card="coming-up"] .os-band')), chart: bg(q('[data-d2-card="active"] .os-band')),
       agents: bg(q('[data-d60="agents-hoop"] .os-band')),
     },
-    expected: { rows: qa('[data-d3="ex-row"]').length, past: qa('[data-d3="ex-past"]').length, say: q('[data-d3="ex-say"]')?.textContent ?? q('.d3-exsay')?.textContent ?? "" },
+    /* Dashboard "Coming up" v1 (28 Nov): Expected back's slot holds Coming up (its own lock: dashComingUp.measure.ts) */
+    expected: { rows: qa('[data-cu="row"]').length },
     gsPlace: q('[data-d2="left"]')?.getAttribute("data-gs"),
     clippers, cards, navyFilled,
     hScroll: port ? port.scrollWidth - port.clientWidth : -1,
@@ -127,7 +128,7 @@ for (const s of STATES) for (const vp of SIZES) {
     const lo = m.order.left.join(" > ");
     if (s.key === "day-one") check("L4", where, m.gsPlace === "lead" && m.order.left[0] === "gs-slot" && !lo.includes("next"), lo);
     else check("L4", where, m.order.left[0] === "next", lo);
-    check("L5", where, m.order.mid.indexOf("expected") > 0, m.order.mid.join(" > "));
+    check("L5", where, m.order.mid.indexOf("coming-up") > 0, m.order.mid.join(" > "));
     check("L6", where, m.navyFilled.length <= 1 && (s.key === "day-one" || m.navyFilled.every((t) => NEXT_UP_BUTTONS.test(t))), JSON.stringify(m.navyFilled));
 
     /* C · heads */

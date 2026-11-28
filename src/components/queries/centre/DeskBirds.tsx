@@ -35,7 +35,7 @@ import {
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { shareCardImage } from "../../../lib/shareCardImage";
-import { MARK_SVG, QUIET_FADE, hatchAt, segBg } from "../../phone/birds/drawWorld";
+import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
@@ -716,9 +716,3 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   );
 };
 
-/** a `segBg` string ("background:…;box-shadow:…") as a style object */
-function cssOf(decl: string): React.CSSProperties {
-  const o: Record<string, string> = {};
-  for (const part of decl.split(";")) { const i = part.indexOf(":"); if (i > 0) o[part.slice(0, i).trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = part.slice(i + 1).trim(); }
-  return o as React.CSSProperties;
-}

@@ -74,6 +74,13 @@ export function segBg(s: BwSeg): string {
   if (s.last) return `background:${bandOf(s.st)};box-shadow:${s.cont ? `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset 1px 0 0 ${e}` : `inset 0 0 0 1px ${e}`}`;
   return `background:${fadedBand(s.st)};box-shadow:inset 0 0 0 1px ${fadedEdge(s.st)}`;
 }
+/** a `segBg` string ("background:…;box-shadow:…") as a style object (lifted from DeskBirds, Dashboard "Coming up" v1,
+ *  so the desktop Birds-eye and the Dashboard's slice of it read one helper) */
+export function cssOf(decl: string): Record<string, string> {
+  const o: Record<string, string> = {};
+  for (const part of decl.split(";")) { const i = part.indexOf(":"); if (i > 0) o[part.slice(0, i).trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = part.slice(i + 1).trim(); }
+  return o;
+}
 /** the hatching with its stripes' phase anchored to the screen's x (v3.3), so a row's hatched stretch and its quiet
  *  stretch, two elements, continue one pattern with no seam. At 135deg a stripe's phase at (x, y) in an element is
  *  (x + y) / √2 from its top-left corner; shifting the stops by its left (a) / √2, mod the 7px period, aligns them. */

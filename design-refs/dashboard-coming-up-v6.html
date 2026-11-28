@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk dashboard: Coming up, one rule for the words v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* A design review board. The app's own parts: Birds-eye bars, Plumage stage colours, the framed Dashboard card,
+   Special Elite titles and numerals, Source Serif 4 body. Light only, as the app is. */
+:root{--oat:#f7f4ef;--navy:#2a3a52;--ink:#1c130f;--body:#4a4f5a;--muted:#6b6f78;--rule:#ece7df;--edge:#e2ddd3;
+ --type:"Special Elite","Courier New",monospace;--serif:"Source Serif 4",Georgia,serif;color-scheme:light;
+ --sh:0 0 0 1px rgba(31,38,51,.07),0 1px 2px rgba(31,38,51,.05);--shr:0 0 0 1px rgba(31,38,51,.06),0 12px 32px rgba(31,38,51,.18)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}[hidden]{display:none!important}
+body{background:#e4dfd7;color:var(--ink);font:400 16px/1.5 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+h1{font:400 34px/1.15 var(--type);margin:0 0 8px;text-wrap:balance}h2{font:400 24px/1.2 var(--type);margin:40px 0 12px}
+p{margin:0 0 12px;max-width:74ch}.lede{font-size:18px}
+.rev{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:20px 0}
+.rev>span{display:flex;align-items:center;gap:8px}.rev .k{font:600 15px var(--serif);color:var(--body)}
+.sw{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:18px;background:#fff;box-shadow:var(--sh)}
+.sw button{height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:600 14px var(--serif);color:var(--body);white-space:nowrap}
+.sw button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rbtn{height:40px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:var(--sh);font:600 15px var(--serif)}
+.stage{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:32px;align-items:start}
+.desk{padding:24px;border-radius:18px;background:var(--oat);box-shadow:0 20px 50px rgba(31,38,51,.14)}
+.col{display:flex;flex-direction:column;gap:20px;width:480px;max-width:100%;transition:width .25s ease-out}
+.col.big{width:620px}.col.narrow{width:400px}
+.notes h3{font:400 22px/1.2 var(--type);margin:0 0 4px}.notes .pick{display:inline-block;margin:0 0 12px;padding:2px 10px;border-radius:999px;background:var(--navy);color:#fff;font:600 13px var(--serif)}
+.notes h4{font:600 15px var(--serif);margin:16px 0 4px}.notes p,.notes li{font-size:15px}.notes ul{margin:0;padding-left:18px}.notes li{margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:18px 20px}.card h3{margin:0 0 8px;font:400 20px var(--type)}.card ul{margin:0;padding-left:18px}.card li{margin-bottom:6px;font-size:15px}
+
+/* the Dashboard's framed card */
+.dcard{background:#fff;border-radius:20px;padding:6px;box-shadow:0 0 0 1px rgba(31,38,51,.05),0 2px 12px rgba(31,38,51,.07)}
+.dframe{border:1px solid var(--edge);border-radius:15px;overflow:hidden}
+.dhead{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px}
+.dhead h5{flex:1;margin:0;font:400 21px var(--type);white-space:nowrap}
+.dhead a{font:600 14px var(--serif);color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}.dhead a:hover{text-decoration:underline}
+.b-sand{background:#ede4d6}.b-blue{background:#d5dde8}.b-navy{background:var(--navy);color:#fff}
+.dbody{position:relative;padding:14px 16px 16px}
+/* the chart above, for context only */
+.chart .dhead{background:var(--navy);color:#fff}.chart small{font:600 14px var(--serif);color:#e9b9a6;margin-left:10px}
+.chart .seg{display:flex;padding:3px;border-radius:9px;background:rgba(255,255,255,.1);font:600 13px var(--serif)}.chart .seg i{font-style:normal;padding:3px 10px;border-radius:7px;color:#c9d2df}.chart .seg i:first-child{background:#fff;color:var(--ink)}
+.chart svg{display:block;width:100%;height:110px}
+
+/* shared Birds-eye parts */
+.tr{position:relative;flex:1}
+.pc{position:absolute;display:flex;align-items:center;padding:0 8px 0 12px;overflow:hidden;white-space:nowrap;font:600 12px var(--serif);font-style:normal;color:var(--ink)}
+.ovd{position:absolute;z-index:3;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/18px var(--serif);text-align:center;box-shadow:0 0 0 2px #fff}
+.dtick{position:absolute;width:2px;margin-left:-1px;border-radius:1px;background:var(--navy)}
+.mk{position:absolute;z-index:2;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--navy);box-shadow:0 0 0 1px rgba(31,38,51,.2),0 1px 2px rgba(31,38,51,.15);transform:translate(-50%,-50%)}.mk svg{width:62%;height:62%}
+.tline{position:absolute;width:2px;margin-left:-1px;background:var(--navy);z-index:4;pointer-events:none;transform-origin:top}
+.tpill{position:absolute;top:1px;transform:translateX(-50%);height:20px;padding:0 9px;border-radius:999px;background:var(--navy);color:#fff;font:600 12px/20px var(--serif);white-space:nowrap;z-index:5}
+.fz{position:absolute;top:0;bottom:0;background:rgba(31,38,51,.035);pointer-events:none}
+.rt{position:relative;height:22px}
+.rm{position:absolute;top:3px;transform:translateX(-50%);font:400 12px var(--serif);color:var(--muted);white-space:nowrap}.rm b{font-weight:600;color:var(--ink)}
+.rk{position:absolute;bottom:0;width:1px;height:5px;background:#cfc8bb}
+.gl{display:grid;place-items:center;flex:none;border-radius:50%}.gl svg{width:78%;height:78%}
+.fig{font:400 13px var(--serif);color:var(--body);white-space:nowrap}.fig b{font:400 19px/1 var(--type);color:var(--ink);margin-right:4px}
+.row{cursor:pointer;border-radius:10px}
+.fade{-webkit-mask:linear-gradient(90deg,transparent,#000 26px);mask:linear-gradient(90deg,transparent,#000 26px)}
+
+/* 2 · A slice of the world */
+.sl{position:relative}
+.sl .row{display:flex;align-items:center;height:44px}
+.who .two{display:flex;flex-direction:column;line-height:1.25;padding-right:8px}.who .two b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.who .two small{font:400 13px var(--serif);color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.sl .row:hover{background:#faf8f5}
+.who{flex:none;display:flex;align-items:center;gap:8px;font:600 14px var(--serif);white-space:nowrap}.who span{overflow:hidden;text-overflow:ellipsis}
+.sl .tr{height:44px}
+.wh{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;white-space:nowrap}.wh b{font:600 14px var(--serif)}.wh small{font:400 13px var(--serif);color:var(--muted)}
+.hl{position:absolute;width:1px;background:rgba(42,58,82,.45);z-index:5;pointer-events:none}
+.hchip{position:absolute;top:1px;transform:translateX(-50%);height:20px;padding:0 9px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy),0 0 0 6px #fff;font:600 12px/20px var(--serif);white-space:nowrap;z-index:6;pointer-events:none}
+.arr .grow{animation:grow .72s cubic-bezier(.22,1,.36,1) both}.arr .tline{animation:drop .35s ease-out both}
+
+.tip{position:fixed;z-index:50;padding:8px 12px;border-radius:10px;background:#fff;box-shadow:var(--shr);font:400 14px/1.35 var(--serif);pointer-events:none;max-width:280px}.tip b{font-weight:600}
+.toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff;font:400 15px var(--serif);box-shadow:var(--shr);animation:rise .2s ease-out}
+@keyframes grow{from{clip-path:inset(-6px calc(100% - var(--tx)) -6px var(--tx))}to{clip-path:inset(-6px 0 -6px 0)}}
+@keyframes sx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{transform:scaleY(0)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:980px){.stage{grid-template-columns:1fr}.desk{padding:14px}.col,.col.big{width:100%}}
+
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.pre button{height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:var(--sh);font:600 15px var(--serif);color:var(--ink)}
+.pre button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 20px;margin:12px 0 24px}
+.sws>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sws .k{font:600 15px var(--serif);color:var(--body);min-width:92px}
+.sws .off{opacity:.4;pointer-events:none}
+.seal{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:600 12px var(--serif);letter-spacing:.02em}
+.endl{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font:400 13px var(--serif);color:var(--body);white-space:nowrap;pointer-events:none}
+.endl b{font-weight:600;color:var(--ink)}.endl.num b{font:400 18px/1 var(--type);margin-right:4px}
+.inl{position:absolute;top:50%;transform:translateY(-50%);z-index:3;display:flex;align-items:center;gap:7px;font:400 13px var(--serif);color:var(--body);white-space:nowrap;overflow:hidden;pointer-events:none}
+.inl b{font:600 14px var(--serif);color:var(--ink)}.inl .t{overflow:hidden;text-overflow:ellipsis}.inl .gl{background:#fff!important}
+.ab .lb{display:flex;align-items:center;gap:8px;height:24px;font:400 14px var(--serif);color:var(--body);white-space:nowrap}
+.ab .lb b{font-weight:600;font-size:15px;color:var(--ink)}.ab .lb span.t{flex:1;overflow:hidden;text-overflow:ellipsis}.ab .lb em{font-style:normal;color:var(--muted)}
+.ab .row{display:block;height:auto;padding:2px 0 8px}.ab .row:hover{background:none}.ab .row:hover .lb b{text-decoration:underline}
+.ab .tl{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--navy);z-index:4}
+.arr .endl,.arr .inl{animation:fin .4s ease-out .5s both}
+.who .two i{font:italic 400 13px var(--serif);color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.who .two small{margin-top:2px}.who .two small b,.endl b{font-weight:600;color:var(--ink)}
+.endl em,.who .two small em{font-style:normal;color:var(--muted)}.endl.nodate em{display:none}
+.cap{position:absolute;z-index:3;font:400 13px/16px var(--serif);color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cap b{font-weight:600;color:var(--ink)}.cap.nodate em{display:none}.cap em{font-style:normal;color:var(--muted)}
+.vcol{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.25;white-space:nowrap;padding-left:12px}
+.vcol b{font:600 14px var(--serif)}.vcol small{font:400 13px var(--serif);color:var(--muted)}
+.endl.inb b{color:var(--ink)}.endl.inb .rest{color:#3d4250}.endl .rest em{font-style:normal;color:var(--muted)}
+.endl.stack{line-height:1.2}.endl.stack b{display:block}.endl.stack em{display:none}
+.endl.lift,.endl.drop{transform:none;top:auto;font-size:12px;line-height:14px;z-index:6;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.endl.lift b,.endl.drop b{font-size:12px}.endl.lift em,.endl.drop em{display:none}
+.bars{position:absolute;inset:0}
+.sg{flex:none;display:grid;place-items:center;width:15px;height:15px;margin-right:2px}.sg svg{width:100%;height:100%}
+.sws{grid-template-columns:repeat(auto-fit,minmax(340px,max-content))}
+</style></head><body><div class="wrap">
+<h1>Coming up: dates at the bar's end</h1>
+<p class="lede">Your picks applied. The agent sits above the agency on the left, the bar ends where the date is with no vertical mark, and what's needed is written at the bar's end in plain words.</p>
+<div class="sws" id="sws"></div>
+<div class="stage">
+ <div class="desk"><div class="col" id="col">
+  <div class="dcard chart"><div class="dframe"><div class="dhead"><h5>20 active queries</h5><span class="seg"><i>Active</i><i>Sent</i><i>How it's going</i></span></div>
+   <svg viewBox="0 0 480 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6779"/><stop offset="1" stop-color="#9a9fa9"/></linearGradient></defs><path d="M0 62 40 66 90 56 130 38 200 34 260 34 300 30 400 30 440 20 470 16 480 16V110H0Z" fill="url(#g)"/><path d="M0 62 40 66 90 56 130 38 200 34 260 34 300 30 400 30 440 20 470 16" fill="none" stroke="#1c130f" stroke-width="2"/></svg></div></div>
+  <div class="dcard"><div class="dframe"><div class="dhead b-sand" id="head"><h5>Coming up</h5><a id="be" role="button" tabindex="0">Birds-eye view →</a></div><div class="dbody" id="body"></div></div></div>
+ </div></div>
+ <div class="notes" id="notes"></div>
+</div>
+<p style="margin-top:12px;font-size:14px;color:var(--muted)">Sample campaign; today is Saturday 28 November 2026. The chart is a stand-in for the one on your Dashboard. Point at the bars for the date under the cursor.</p>
+</div>
+<script>
+{
+const NOW=new Date(2026,10,28),INK="#1c130f";
+const SEAL="M12 3.2A2.55 2.55 0 0 1 16.4 4.38A2.55 2.55 0 0 1 19.62 7.6A2.55 2.55 0 0 1 20.8 12A2.55 2.55 0 0 1 19.62 16.4A2.55 2.55 0 0 1 16.4 19.62A2.55 2.55 0 0 1 12 20.8A2.55 2.55 0 0 1 7.6 19.62A2.55 2.55 0 0 1 4.38 16.4A2.55 2.55 0 0 1 3.2 12A2.55 2.55 0 0 1 4.38 7.6A2.55 2.55 0 0 1 7.6 4.38A2.55 2.55 0 0 1 12 3.2Z";
+const STAR="M12 7.8L13.12 10.66L16.18 10.84L13.81 12.79L14.59 15.76L12 14.1L9.41 15.76L10.19 12.79L7.82 10.84L10.88 10.66Z";
+const TGL=[`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/></svg>`,
+ `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M12 5.5A6.5 6.5 0 0 0 12 18.5Z" fill="${INK}"/></svg>`,
+ `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/><circle cx="12" cy="12" r="6" fill="${INK}"/></svg>`,
+ `<svg viewBox="0 0 24 24"><path d="${SEAL}${STAR}" fill="${INK}" fill-rule="evenodd"/></svg>`];
+const BAND={q:"#efe6d6",preq:"#f1d9cf",psent:"#e8c0af",freq:"#d3deea",fsent:"#b9c9da"};
+const EDGE={q:"#e0d2bb",preq:"#e2b09c",psent:"#e2b09c",freq:"#9fb3c8",fsent:"#9fb3c8"};
+const LABEL={q:"Queried",preq:"Partial requested",psent:"Partial sent",freq:"Full requested",fsent:"Full sent"};
+const SHORT={q:"Queried",preq:"Partial asked",psent:"Partial sent",freq:"Full asked",fsent:"Full sent"};
+const STAGE={q:0,preq:1,psent:1,freq:2,fsent:2};
+const PAGE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>';
+/* name, agency, steps [days ago, stage], the date coming (days from today) */
+const Q=[["Imogen Hartley","Hartley Literary",[[63,"q"]],-7],["Daniel O'Rourke","Hale & Finch",[[40,"q"],[11,"preq"]],3],["Greg Panetta","Panetta & Rowe",[[32,"q"],[4,"preq"]],10],
+ ["Jonathan Marsh","The Marsh Agency",[[56,"q"],[34,"preq"],[30,"psent"],[5,"freq"]],16],["Priya Kapoor","Kapoor Agency",[[24,"q"]],32],["Ruth Penhallow","Penhallow Literary",[[30,"q"],[8,"preq"],[4,"psent"]],38]]
+ .map(([name,agency,ev,due],id)=>{ev=ev.map(([d,s])=>({d:-d,s}));const st=ev[ev.length-1].s;return{id,name,agency,ev,st,last:ev[ev.length-1].d,due,you:st==="preq"||st==="freq"}});
+const S={lay:"cap",gl:"on",dt:"off",band:"sand",past:"show",w:"lap"};
+let A0=0,A1=1,PPD=1,ARR=true;
+const body=document.getElementById("body"),col=document.getElementById("col");
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D=(n)=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return d};
+const dm=(n)=>D(n).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const wd=(n)=>D(n).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const X=(d)=>(Math.max(A0,Math.min(A1,d))-A0)*PPD;
+const mix=(h,k)=>{const n=parseInt(h.slice(1),16),f=(c)=>Math.round(c*k+255*(1-k));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const hatch=(s)=>`repeating-linear-gradient(135deg,${BAND[s]} 0 4px,#fff 4px 7px)`;
+const kind=(q)=>q.st==="freq"?"full":"partial";
+const what=(q)=>q.you?`Send your ${kind(q)}`:q.due<0?"Worth a nudge":"Reply expected";
+function figure(q){const a=Math.abs(q.due),u=a>=14?[Math.round(a/7),"wks"]:[a,a===1?"day":"days"];return[u[0],u[1]+(q.due<0?" past":" to go")]}
+const figH=(q)=>{const[n,u]=figure(q);return`<b>${n}</b>${u}`};
+const sentence=(q)=>q.you?`Send ${q.name} your ${kind(q)} by ${wd(q.due)}.`:q.due<0?`${q.name}'s reply date was ${-q.due} days ago.`:`${q.name} should reply by ${wd(q.due)}.`;
+const glyph=(q,g)=>`<i class="gl" style="width:${g}px;height:${g}px;background:${BAND[q.st]};box-shadow:0 0 0 1px ${EDGE[q.st]}">${TGL[STAGE[q.st]]}</i>`;
+function track(st){const cur=STAGE[st];return`<span class="gt">${TGL.map((s,i)=>`${i?`<u class="${i<=cur?"on":""}"></u>`:""}<i class="${i<cur?"done":i===cur?"now":""}" style="${i===cur?`background:${BAND[st]};box-shadow:0 0 0 2px ${BAND[st]}`:""}">${s}</i>`).join("")}</span>`}
+const list=()=>Q.filter(q=>S.past==="show"||q.due>=0).sort((a,b)=>a.due-b.due).slice(0,5);
+
+
+
+/* what's needed, in plain words: the thing in bold, then when */
+function phrase(q){const n=Math.abs(q.due),span=n>=14?`${Math.round(n/7)} weeks`:n===1?"1 day":`${n} days`;
+ const verb=q.you?`Send ${kind(q)}`:q.due<0?"Nudge":"Reply due",when=q.due<0?`was due ${span} ago`:n===0?"today":n===1?"tomorrow":`in ${span}`;
+ return{verb,when,date:wd(q.due)}}
+/* Birds-eye's bar: earlier stages faded, the current one carrying on in its own colour to its date, hatched past it */
+function bar(q,bh,y,lab,marks){const r=bh/2,mid=y+bh/2,P=[];
+ q.ev.forEach((e,i)=>{if(i<q.ev.length-1)P.push({a:e.d,b:q.ev[i+1].d,s:e.s,k:"old"});
+  else{P.push({a:e.d,b:Math.min(0,q.due),s:e.s,k:"stage"});P.push(q.due>0?{a:0,b:q.due,s:e.s,k:"ahead"}:{a:q.due,b:0,s:e.s,k:"past"})}});
+ const V=P.filter(p=>X(p.b)-X(p.a)>=1);let h="";
+ V.forEach((p,i)=>{const first=i===0&&p.a>=A0,last=i===V.length-1,a=X(p.a),w=X(p.b)-a-(p.k==="old"?2:0),ed=p.k==="old"?mix(EDGE[p.s],.5):EDGE[p.s];
+  const bg=p.k==="old"?mix(BAND[p.s],.45):p.k==="past"?hatch(p.s):BAND[p.s],sh=[`inset 0 1px 0 ${ed}`,`inset 0 -1px 0 ${ed}`];
+  if(first)sh.push(`inset 1px 0 0 ${ed}`);if(last)sh.push(`inset -1px 0 0 ${ed}`);
+  const mk=marks&&(p.s==="preq"||p.s==="freq")&&p.a>A0+2,pad=mk?16:10,tx=lab&&p.k!=="ahead"&&p.k!=="past"&&w>SHORT[p.s].length*6.4+pad+6?SHORT[p.s]:"";
+  h+=`<i class="pc" style="left:${a}px;width:${Math.max(3,w)}px;top:${y}px;height:${bh}px;padding:0 ${tx?8:0}px 0 ${tx?pad:0}px;background:${bg};box-shadow:${sh.join(",")};border-radius:${first?r:0}px ${last?r:0}px ${last?r:0}px ${first?r:0}px">${tx}</i>`});
+ if(q.due<0)h+=`<span class="ovd" style="left:${Math.max(10,X(q.due))}px;top:${mid}px">!</span>`;;
+ if(marks)q.ev.forEach(e=>{if((e.s==="preq"||e.s==="freq")&&e.d>A0+2)h+=`<span class="mk" style="left:${X(e.d)}px;top:${mid}px;${bh<20?"width:16px;height:16px":""}">${PAGE}</span>`});
+ return h}
+/* Mondays on the ruler; the first label of each month carries the month */
+function ruler(tw,pill){let h="",seen=false,lastX=-99;for(let d=A0;d<=A1;d++){const dt=D(d);if(dt.getDay()!==1)continue;const x=X(d);h+=`<span class="rk" style="left:${x}px"></span>`;
+  if((pill&&Math.abs(x-X(0))<52)||x<20||x>tw-20||x-lastX<50)continue;const m=!seen||dt.getDate()<=7;seen=true;lastX=x;h+=`<span class="rm" style="left:${x}px">${m?`<b>${dm(d)}</b>`:dt.getDate()}</span>`}
+ if(pill){const tx=Math.max(24,Math.min(tw-24,X(0)));h+=`<span class="tpill" style="left:${tx}px">Today</span>`}return h}
+
+
+const rowA=(q)=>`class="row" role="button" tabindex="0" data-id="${q.id}"`;
+/* One rule for every row, at every width.
+   Caption: the words sit on the name's line, starting just after the today line; the bar sits on the agency's line beneath.
+   Column: the bars stay clean and the words sit in a right-hand column, the same place on every row. */
+function slice(L,W){const gl=S.gl==="on",cap=S.lay==="cap",NW=Math.round(Math.max(gl?168:150,W*.31)),RW=cap?0:(S.dt==="on"?118:112),TW=W-NW-RW;
+ const rh=cap?50:52,bh=cap?16:22,y=cap?28:(rh-bh)/2;A0=-14;A1=42;PPD=TW/(A1-A0);const t=NW+X(0),c0=X(0)+8;
+ const words=(q)=>{const p=phrase(q);return`<b>${p.verb}</b> ${p.when}${S.dt==="on"?`<em> · ${p.date}</em>`:""}`};
+ return`<div class="sl${cap?" capl":""}" data-nw="${NW}" data-tw="${TW}"><div style="display:flex"><span style="flex:none;width:${NW}px"></span><div class="rt" style="width:${TW}px">${ruler(TW,true)}<span class="hchip" id="hc" hidden></span></div></div>
+ <span class="fz" style="left:${t}px;width:${TW-X(0)}px;top:22px"></span>
+ ${L.map((q,i)=>{const p=phrase(q);return`<div ${rowA(q)} style="height:${rh}px"><span class="who" style="width:${NW}px">${gl?`<i class="sg" aria-label="${LABEL[q.st]}">${TGL[STAGE[q.st]]}</i>`:""}<span class="two"><b>${esc(q.name)}</b><i>${esc(q.agency)}</i></span></span><div class="tr grow" style="width:${TW}px;height:${rh}px;flex:none;--tx:${X(0)}px;animation-delay:${i*60}ms"><div class="bars${q.ev[0].d<A0?" fade":""}">${bar(q,bh,y,false,true)}</div>${cap?`<span class="cap" style="left:${c0}px;top:${y-21}px;max-width:${TW-c0}px">${words(q)}</span>`:""}</div>${cap?"":`<span class="vcol" style="width:${RW}px"><b>${p.verb}</b><small>${p.when}${S.dt==="on"?` · ${dm(q.due)}`:""}</small></span>`}</div>`}).join("")}
+ <i class="hl" id="hl" hidden style="top:22px;bottom:0"></i><span class="tline" style="left:${t}px;top:22px;bottom:0"></span></div>`}
+/* a caption never moves: if it's too long for the space after the today line, the date drops first, then it ends in "…" */
+function place(){const sl=body.querySelector(".sl");if(!sl)return;sl.querySelectorAll(".cap").forEach(c=>{if(c.scrollWidth>c.clientWidth+1)c.classList.add("nodate")})}
+function render(){const W=body.clientWidth-32;body.classList.toggle("arr",ARR&&!matchMedia("(prefers-reduced-motion:reduce)").matches);
+ body.innerHTML=slice(list(),W);notes();place();clearTimeout(window._at);if(ARR)window._at=setTimeout(()=>{ARR=false;body.classList.remove("arr")},1800);
+ document.getElementById("head").className="dhead b-"+S.band;sync();notes()}
+const SW=[["lay","Where the words go",[["cap","Caption above the bar"],["col","Right-hand column"]]],["gl","Status glyph",[["on","Small glyph"],["off","None"]]],["dt","Add the date",[["off","No"],["on","Yes"]]],
+ ["band","Header band",[["sand","Sand"],["navy","Navy"],["blue","Blue"]]],["past","Past their date",[["show","Show"],["hide","Leave to Next up"]]],["w","Card width",[["narrow","Narrow"],["lap","Laptop"],["big","Big monitor"]]]];
+function build(){document.getElementById("sws").innerHTML=SW.map(([k,t,o])=>`<span data-k="${k}"><span class="k" style="min-width:120px">${t}</span><span class="sw">${o.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</span></span>`).join("");
+ document.getElementById("sws").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.closest("[data-k]").dataset.k;S[k]=b.dataset.v;if(k==="w"){col.classList.toggle("big",S.w==="big");col.classList.toggle("narrow",S.w==="narrow");sync();return}if(k==="lay")ARR=true;render()};render()}
+function sync(){document.querySelectorAll("#sws [data-k]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[g.dataset.k]===b.dataset.v)))}
+function notes(){document.getElementById("notes").innerHTML=(S.lay==="cap"?`<h3>Caption above the bar</h3><span class="pick">My pick</span>
+ <p>One rule for every row: the words never go in, beside or after the bar. They sit on the same line as the agent's name, starting just after the today line, and the bar runs underneath on the agency's line.</p>
+ <h4>Why it holds up</h4><ul><li>Every caption starts in the same place, so the bold words read down the card as one column, however long or short the bars are.</li><li>Nothing ever overlaps the bar, its end, the asked-for marks or the today line, so there's no fallback to design and nothing changes at a narrow or wide card.</li><li>It's how timeline tools like Linear and Notion label their bars: the label is anchored to a fixed point and the bar stays a clean shape.</li><li>The words and the bar beneath them both start at the today line, so the bar shows the "in 2 weeks" the words describe.</li></ul>
+ <h4>What changes</h4><ul><li>The bars are a little slimmer (16px), level with the agency, so each row is about the same height as before.</li><li>A caption never moves. If it's ever longer than the space after the today line (a very narrow card with the date on), the date drops off first, and only then does it end in "…". The full words are always one hover away.</li></ul>`
+ :`<h3>Right-hand column</h3><p>For comparison: the bars stay clean in the middle and the words sit in a fixed column on the right, what's needed on top and when underneath. This is the list-row pattern (label, bar, value) most dashboards use.</p>
+ <h4>Trade-off</h4><ul><li>Completely consistent and the easiest to scan as a list.</li><li>But the words sit away from the bars they describe, and the bars lose about 110px of width. It's close to the version you moved away from in the first round.</li></ul>`)
+ +`<h4>Still open</h4><ul><li>Status glyph: on or off.</li><li>Header band: sand, navy or blue.</li><li>Queries past their date: shown here, or left to Next up.</li></ul>`}
+function toast(t){const o=document.querySelector(".toast");if(o)o.remove();const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const tipEl=document.createElement("div");tipEl.className="tip";tipEl.hidden=true;document.body.appendChild(tipEl);
+function tip(q,e){if(!q){tipEl.hidden=true;return}tipEl.innerHTML=`<b>${esc(q.name)}</b>, ${esc(q.agency)}<br>${LABEL[q.st]} ${dm(q.last)} · ${q.you?"send by":q.due<0?"reply was due":"reply by"} ${wd(q.due)}`;tipEl.hidden=false;
+ tipEl.style.left=Math.min(innerWidth-290,e.clientX+14)+"px";tipEl.style.top=e.clientY+18+"px"}
+function clearHover(sl){sl.querySelector("#hl").hidden=sl.querySelector("#hc").hidden=true;sl.querySelector(".tpill").style.opacity=1;sl.querySelectorAll(".rm").forEach(m=>m.style.opacity=1)}
+body.addEventListener("pointermove",e=>{const r=e.target.closest(".row");tip(r?Q[+r.dataset.id]:null,e);
+ const sl=body.querySelector(".sl");if(!sl)return;const b=sl.getBoundingClientRect(),nw=+sl.dataset.nw,tw=+sl.dataset.tw,x=e.clientX-b.left-nw,hl=sl.querySelector("#hl"),hc=sl.querySelector("#hc"),tp=sl.querySelector(".tpill");
+ if(x<0||x>tw){clearHover(sl);return}
+ const d=Math.round(x/PPD+A0);hl.hidden=hc.hidden=false;hl.style.left=nw+X(d)+"px";hc.style.left=Math.max(34,Math.min(tw-34,X(d)))+"px";hc.textContent=d===0?"Today":wd(d);
+ tp.style.opacity=d!==0&&Math.abs(X(d)-X(0))<70?0:1;sl.querySelectorAll(".rm").forEach(m=>m.style.opacity=Math.abs(parseFloat(m.style.left)-X(d))<58?0:1)});
+body.addEventListener("pointerleave",()=>{tip(null);const sl=body.querySelector(".sl");if(sl)clearHover(sl)});
+function act(t){const r=t.closest(".row");if(r)toast(`${Q[+r.dataset.id].name}'s query card slides out here`)}
+body.addEventListener("click",e=>act(e.target));
+const be=document.getElementById("be");be.onclick=()=>toast("The Queries page opens here in Birds-eye view");
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[role=button]")){e.preventDefault();e.target===be?be.onclick():act(e.target)}});
+let lastW=0;new ResizeObserver(()=>{const w=body.clientWidth;if(w!==lastW&&lastW){lastW=w;render()}lastW=w}).observe(body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!ARR)render();else place()});
+build();
+}
+</script></body></html>
