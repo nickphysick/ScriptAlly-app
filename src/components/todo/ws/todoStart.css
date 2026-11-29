@@ -42,3 +42,69 @@
   .tws .twr-b[data-quiet] .twr-disc em { background: #d9d5cf; color: var(--tw-ink); }
   @media (prefers-reduced-motion: reduce) { .tws .tws-ws[data-twr-ease] { transition: none; } }
 }
+
+/* ── Phase 2 · the summary's look (screens/01): one banded card — the nudge timeline's `.twn-tl` / `.twn-band`, sized for
+   the overview here — the headline, the piles in colour, the waiting line in colour. Layout and counts are arrival v1's. ── */
+@media (min-width: 768px) {
+  /* the card fills the run-through; the run-through stays the size container its rules read */
+  .tws .twn-tl.twa-card {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 0 22px 12px; border-radius: 16px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px #e3dbcf, 0 4px 16px rgba(42, 58, 82, 0.06);
+  }
+  .tws .twn-band.twa-head { flex: none; min-height: 50px; margin: 0 -22px; padding: 0 22px; gap: 14px; background: #efe9dd; }
+  .tws .twn-band.twa-head h2.twa-h { font: var(--sp-h-card) !important; }
+
+  /* the headline: the hawk, the headline in the typewriter face, one serif sub-line under it; Start on the right */
+  .tws .twa-top { height: 76px; min-height: 0; margin-top: 0; }
+  .tws .twa-headline { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; }
+  .tws .twa-headline img { width: 48px; max-height: 72px; object-fit: contain; flex: none; mix-blend-mode: multiply; }
+  .tws .twa-headline > div { min-width: 0; }
+  .tws .twa-headline h3.twa-hl { margin: 0 0 5px; font: var(--sp-h-section) !important; color: var(--tw-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tws .twa-headline[data-small] h3.twa-hl { font: var(--sp-h-card) !important; }
+  .tws .twa-headline p { margin: 0; font: 17px/1.3 var(--tw-serif); color: var(--sp-quiet); }
+  /* its outline while loading: the hawk and two bars, in the same box */
+  .tws .twl-run .twl-hl [data-twl="hl"] { width: 360px; max-width: 100%; height: 20px; border-radius: 6px; margin-bottom: 9px; }
+  .tws .twl-run .twl-hl [data-twl="hsub"] { width: 280px; max-width: 80%; height: 13px; border-radius: 6px; }
+  .tws .twl-run .twl-hl [data-twl="hawk"] { width: 32px; height: 48px; }
+  /* the band's heading box while loading: --sp-h-card's own line (1.25), so its top is the loaded heading's to the pixel */
+  .tws .twl-run .twn-band.twa-head h2.twa-h { min-height: 1.25em; }
+
+  /* the piles in colour: each its own fill and edge, a large typewriter number, its title, a round arrow bottom right */
+  .tws .twa-pile { display: flex; flex-direction: column; min-height: 164px; background: var(--twa-pf, #fff); }
+  .tws .twa-ph { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .tws .twa-pile .twa-big { font: 400 52px/0.9 var(--tw-type); }
+  .tws .twa-pile .twa-pt { align-self: center; font: 600 19px/1.25 var(--tw-serif); }
+  .tws .twa-pile .twa-sub { margin-top: 8px; color: var(--sp-muted); }
+  .tws .twa-pile .twa-discs { margin-top: auto; padding: 12px 44px 0 0; }
+  .tws .twa-pile .tws-av.twa-av { box-shadow: inset 0 0 0 1px var(--tw-hair), 0 0 0 2px var(--twa-pf, #fff); }
+  .tws .twa-pile .tws-av.twa-av[data-tws58-stage] { box-shadow: inset 0 0 0 1px var(--tws58-edge), 0 0 0 2px var(--twa-pf, #fff); }
+  .tws .twa-pile .twa-more { color: var(--sp-muted); }
+  .tws .twa-cv {
+    position: absolute; right: 14px; bottom: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px var(--twa-pe); color: var(--tw-navy); transition: background 0.15s, color 0.15s, transform 0.15s;
+  }
+  .tws .twa-cv svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .twa-pile:hover .twa-cv, .tws .twa-pile:focus-visible .twa-cv { background: var(--tw-navy); color: #fff; transform: translateX(2px); }
+  .tws .twa-pile[data-twa-pile="wait"] { --twa-pf: #f6e5dc; --twa-pe: #dab29f; }
+  .tws .twa-pile[data-twa-pile="nudge"] { --twa-pf: #f1ebdf; --twa-pe: #d8ccb6; }
+  .tws .twa-pile[data-twa-pile="yours"] { --twa-pf: #ffffff; --twa-pe: #d9d2c6; }
+  .tws .twa-pile[data-twa-pile="house"] { --twa-pf: #e9edf2; --twa-pe: #cdd4dd; }
+  /* not in the ref (it draws four groups): Gone quiet a stone between nudges and housekeeping; "Everything else" white */
+  .tws .twa-pile[data-twa-pile="quiet"] { --twa-pf: #eeebe6; --twa-pe: #d3cdc4; }
+  .tws .twa-pile[data-twa-pile="rest"] { --twa-pf: #ffffff; --twa-pe: #d9d2c6; }
+  /* a narrow pile (1280, four piles): the title under the number, the sub-line the card's whole width */
+  @container twapile (max-width: 240px) {
+    .tws .twa-ph { flex-wrap: wrap; row-gap: 4px; }
+  }
+
+  /* the waiting line in colour: a 6px rounded track from slate at Today to rust at the old end, no tick marks; day counts
+     past 56 in rust; the discs ringed in the card's white */
+  .tws .twa-run .twa-axis { top: 60px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #cfd8e3 0%, #e9dcd2 45%, #e7b49c 100%); }
+  .tws .twa-run .twa-tmark { display: none; }
+  .tws .twa-lab[data-old] i { color: var(--sp-rust); font-weight: 600; }
+  .tws .twa-dot { box-shadow: 0 0 0 2px #fff; }
+  .tws .twa-dot:hover, .tws .twa-dot[data-lit] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tw-navy); }
+  .tws .twl-run .twa-axis { background: var(--twl-bar); }
+
+  @media (prefers-reduced-motion: reduce) { .tws .twa-cv { transition: none; } .tws .twa-pile:hover .twa-cv { transform: none; } }
+}

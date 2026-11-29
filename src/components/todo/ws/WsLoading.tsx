@@ -105,13 +105,16 @@ export const TrayFailed: React.FC<{ onRetry: () => void; busy?: boolean }> = ({ 
  * To-do arrival v1 · Phase 3 — the desk while loading when the page will open on "Where to start" (no task asked for):
  * the run-through's shape, on the run-through's own classes (`.twa-run`, `.twa-head`, `.twa-top`, `.twa-piles`,
  * `.twa-pile`, `.twa-line`), so its heading and its piles sit where the loaded ones will: a bar for the heading and the
- * date, the hawk and its bubble, the button, three piles, the line. Still, like the desk's; the same timings and fade.
+ * date, the hawk and its bubble, the button, three piles, the line. To-do start v2: inside the overview's banded card, the
+ * hawk beside two bars (the headline and its sub-line). Still, like the desk's; the same timings and fade.
  */
 export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => (
   <div className="twa-run twl-run" data-twl-out="run" data-on={on ? "" : undefined} aria-hidden="true">
-    <div className="twa-head twl-in"><h2 className="twa-h"><Bar k="rhead" /></h2><Bar k="rdate" /></div>
+    {/* To-do start v2 · Phase 2: the card and its band, as the loaded overview has them */}
+    <div className="twn-tl twa-card">
+    <div className="twn-band twa-head"><h2 className="twa-h twl-in"><Bar k="rhead" /></h2><span className="twl-in"><Bar k="rdate" /></span></div>
     <div className="twa-top twl-in">
-      <div className="tws-mnote twa-mnote twl-mnote"><Bar k="hawk" /><Bar k="bubble" block /></div>
+      <div className="twa-headline twl-hl"><Bar k="hawk" /><div><Bar k="hl" block /><Bar k="hsub" block /></div></div>
       <Bar k="rbtn" block />
     </div>
     <div className="twa-piles twl-in">
@@ -123,6 +126,7 @@ export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => (
       ))}
     </div>
     <div className="twa-line twl-in"><Bar k="lhead" /><div className="twa-track"><span className="twa-axis" /></div></div>
+    </div>
   </div>
 );
 

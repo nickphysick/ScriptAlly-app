@@ -173,3 +173,94 @@ test("S2 · every door unfolds the list with its own task open; Esc folds it bac
   note("S2-wayback", viaRow);
   expect(viaRow.rail, "the way-back row folds the list back to the rail").toBe(true);
 });
+
+/* ── Phase 2 · the summary's look ──────────────────────────────────────────────────────────────────────────────── */
+
+/** WCAG contrast of two rgb() strings (the foreground composited on the background where it has alpha) */
+const LOOK = () => {
+  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+  const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+  const lum = (c: number[]) => { const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const over = (fg: number[], bg: number[]) => { const a = fg[3] ?? 1; return [0, 1, 2].map((i) => fg[i] * a + bg[i] * (1 - a)); };
+  const ratio = (fg: string, bg: string) => { const b = rgb(bg), f = over(rgb(fg), b); const [x, y] = [lum(f), lum(b)].sort((m, n) => n - m); return Math.round(((x + 0.05) / (y + 0.05)) * 100) / 100; };
+  const R = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height } : null; };
+  const card = root.querySelector<HTMLElement>('[data-twa="card"]'), band = root.querySelector<HTMLElement>('[data-twa="card"] > [data-twa="head"]');
+  const deskCol = root.querySelector<HTMLElement>('[data-tws="desk-col"]');
+  const run = root.querySelector<HTMLElement>('[data-twa="run"]')!;
+  const hl = root.querySelector<HTMLElement>('[data-twa="hl"]'), sub = root.querySelector<HTMLElement>('[data-twa="sub"]');
+  const cs = (e: Element) => getComputedStyle(e);
+  const piles = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")].map((p) => {
+    const bg = cs(p).backgroundColor;
+    const texts = [".twa-big", ".twa-pt", ".twa-sub", ".twa-more"].map((s) => p.querySelector(s)).filter(Boolean) as HTMLElement[];
+    return { id: p.getAttribute("data-twa-pile"), bg, edge: cs(p).boxShadow, contrast: texts.map((t) => ({ el: t.className, fg: cs(t).color, ratio: ratio(cs(t).color, bg) })), arrow: !!p.querySelector(".twa-cv") };
+  });
+  /* "filled": a control whose own ground is opaque and dark */
+  const filled = [...run.querySelectorAll<HTMLElement>('button, [role="button"], a')].filter((b) => { const c = rgb(cs(b).backgroundColor); return (c[3] ?? 1) > 0.9 && lum(c) < 0.25; })
+    .map((b) => b.getAttribute("data-twa") ?? b.className);
+  const axis = run.querySelector<HTMLElement>(".twa-axis");
+  const labs = [...run.querySelectorAll<HTMLElement>(".twa-lab")].map((l) => { const i = l.querySelector("i")!; return { days: Number((i.textContent ?? "").replace(/\D/g, "")), old: l.hasAttribute("data-old"), colour: cs(i).color, weight: cs(i).fontWeight }; });
+  return {
+    card: card ? { ...R(card)!, radius: cs(card).borderRadius, shadow: cs(card).boxShadow, bg: cs(card).backgroundColor } : null,
+    band: band ? { ...R(band)!, bg: cs(band).backgroundColor, font: cs(band.querySelector("h2")!).fontFamily, size: cs(band.querySelector("h2")!).fontSize, date: band.querySelector("em")?.textContent ?? null } : null,
+    deskCol: R(deskCol),
+    hl: hl ? { text: hl.textContent, font: cs(hl).fontFamily, size: cs(hl).fontSize, h: hl.getBoundingClientRect().height, lh: parseFloat(cs(hl).lineHeight), over: hl.scrollWidth > hl.clientWidth + 0.5, small: !!hl.closest("[data-small]") } : null,
+    sub: sub ? { text: sub.textContent, font: cs(sub).fontFamily } : null,
+    or: root.querySelector(".twa-or")?.textContent ?? null,
+    piles, filled,
+    axis: axis ? { h: axis.getBoundingClientRect().height, image: cs(axis).backgroundImage, radius: cs(axis).borderRadius } : null,
+    ticks: run.querySelectorAll(".twa-tmark").length, ticksShown: [...run.querySelectorAll<HTMLElement>(".twa-tmark")].filter((t) => cs(t).display !== "none").length,
+    labs, rust: getComputedStyle(document.documentElement).getPropertyValue("--sp-rust").trim(),
+    run: { scrollH: run.scrollHeight, clientH: run.clientHeight },
+  };
+};
+const PILE_FILL: Record<string, string> = { wait: "rgb(246, 229, 220)", nudge: "rgb(241, 235, 223)", yours: "rgb(255, 255, 255)", house: "rgb(233, 237, 242)", quiet: "rgb(238, 235, 230)", rest: "rgb(255, 255, 255)" };
+
+for (const vp of SIZES) {
+  test(`S3–S6 · the card, the headline, the piles in colour, the line in colour at ${vp.width}`, async ({ page }) => {
+    test.skip(!want("S3"));
+    await openStart(page, vp);
+    const L = await page.evaluate(LOOK);
+    note(`S3-${vp.width}`, L);
+    await page.screenshot({ path: `${DIR}/shots/start-${vp.width}.png` });
+    /* S3 · one card with a band */
+    expect(L.card, "the card").not.toBeNull();
+    expect.soft(L.card!.radius).toBe("16px");
+    expect.soft(L.card!.bg).toBe("rgb(255, 255, 255)");
+    expect.soft(L.card!.shadow, "a hairline edge and a soft shadow").toMatch(/inset/);
+    expect.soft(L.card!.l).toBeGreaterThanOrEqual(L.deskCol!.l - 0.5);
+    expect.soft(L.card!.r).toBeLessThanOrEqual(L.deskCol!.r + 0.5);
+    expect(L.band, "the band").not.toBeNull();
+    expect.soft(Math.abs(L.band!.t - L.card!.t), "the band across the card's top").toBeLessThanOrEqual(0.5);
+    expect.soft(Math.abs(L.band!.l - L.card!.l) + Math.abs(L.band!.r - L.card!.r), "the band the card's full width").toBeLessThanOrEqual(1);
+    expect.soft(L.band!.h).toBeGreaterThanOrEqual(50);
+    expect.soft(L.band!.bg, "the cream band").toBe("rgb(239, 233, 221)");
+    expect.soft(L.band!.font, "Where to start in the typewriter face").toMatch(/Special Elite/i);
+    expect.soft(L.run.scrollH, "the overview fits its height").toBeLessThanOrEqual(L.run.clientH + 1);
+    /* S4 · the headline: typewriter, one line, never cut; one serif sub-line */
+    expect.soft((L.hl?.text ?? "").length).toBeGreaterThan(0);
+    expect.soft((L.sub?.text ?? "").length).toBeGreaterThan(0);
+    expect.soft(L.hl!.font).toMatch(/Special Elite/i);
+    expect.soft(L.sub!.font).toMatch(/Source Serif/i);
+    expect.soft(L.hl!.h, `the headline on one line (${L.hl!.h} / ${L.hl!.lh})`).toBeLessThanOrEqual(L.hl!.lh * 1.2);
+    expect.soft(L.hl!.over, "the headline is not cut").toBe(false);
+    expect.soft(L.or).toBe("or choose a group on the left");
+    /* S5 · the piles in colour, every text on them at 4.5:1 at least */
+    expect(L.piles.length, "piles to check").toBeGreaterThan(0);
+    for (const p of L.piles) {
+      expect.soft(p.bg, `${p.id}: its fill`).toBe(PILE_FILL[p.id!]);
+      expect.soft(p.arrow, `${p.id}: its arrow`).toBe(true);
+      expect.soft(p.contrast.length).toBeGreaterThan(0);
+      for (const c of p.contrast) expect.soft(c.ratio, `${p.id} ${c.el}: ${c.fg} on ${p.bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+    /* S6 · exactly one filled button: Start */
+    expect.soft(L.filled, "one filled button on the overview").toEqual(["start"]);
+    /* the waiting line in colour */
+    if (L.axis) {
+      expect.soft(Math.round(L.axis.h)).toBe(6);
+      expect.soft(L.axis.image).toMatch(/linear-gradient/);
+      expect.soft(L.ticksShown, "no tick marks on the track").toBe(0);
+      for (const l of L.labs) if (l.days > 56) expect.soft(l.old, `${l.days}d in rust`).toBe(true);
+      for (const l of L.labs) if (l.days <= 56) expect.soft(l.old).toBe(false);
+    }
+  });
+}

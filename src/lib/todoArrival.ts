@@ -57,9 +57,6 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 export const longDay = (d: Date): string => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 /** by local time: Morning before 12:00, Afternoon to 18:00, Evening after */
 export const greetingFor = (d: Date): "Morning" | "Afternoon" | "Evening" => (d.getHours() < 12 ? "Morning" : d.getHours() < 18 ? "Afternoon" : "Evening");
-const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-/** a count as a sentence starts it: "Three", or the figure past twelve */
-export const numberWord = (n: number): string => WORDS[n] ?? String(n);
 const s = (n: number, one: string, many: string) => (n === 1 ? one : many);
 const firstName = (n: string | null | undefined): string => (n ?? "").trim().split(/\s+/)[0] || "";
 /** the agent's first name for a task, or null where it has none (an own task) */
@@ -130,40 +127,54 @@ export function runPiles(sections: readonly { id: string; tasks: WsTask[] }[]): 
   ];
 }
 
-/* ── the hawk's line ─────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── the hawk's headline ─────────────────────────────────────────────────────────────────────────────────────────────── */
 
+/* ── the headline (To-do start v2 · Phase 2) ─────────────────────────────────────────────────────────────────────────
+   The hawk's line, split: a headline (the one thing to know) and one sub-line (the greeting, then the first move). The
+   first pile decides, as before; the facts are the same ones the line stated. Counts in the headline are words up to ten
+   and numerals above (`headNumber`). ⚠️ The hawk never says it will watch, check or keep an eye out. */
+
+const TEN = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+/** a count as a headline starts it: a word up to ten, the numeral above */
+export const headNumber = (n: number): string => TEN[n] ?? String(n);
+
+export interface HawkHead { head: string; sub: string }
 /**
- * One line, from the data, in a person's voice: "{Greeting}, {first name}. {what comes first}." The first pile decides.
- * Agents waiting and Nudges are Nick's templates; Gone quiet and Your tasks are written here (REPORT §copy).
+ * The first pile's headline and sub-line. "{Greeting}, {first name}." opens the sub-line (no name: "{Greeting}.").
+ * "…so start with {First}" is said only where Start opens that agent's task (the pile's first task, which is the tray's
+ * first in the default grouping).
  */
-export function hawkLine(piles: readonly Pile[], userFirst: string, now: Date): string {
+export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date): HawkHead {
   const hi = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
   const p = piles[0];
-  if (!p || !p.tasks.length) return hi;
-  const n = p.tasks.length, N = numberWord(n);
+  if (!p || !p.tasks.length) return { head: "Nothing urgent today.", sub: hi };
+  const n = p.tasks.length, N = headNumber(n);
+  const lead = p.tasks[0];
   switch (p.id) {
     case "wait": {
-      const t = p.tasks[0];
-      const who = agentFirst(t) ?? "The agent";
-      const days = daysWaiting(t, now.getTime());
-      if (p.tasks.every(forPages)) {
-        return `${hi} ${N} ${s(n, "agent is", "agents are")} waiting on you for pages, so ${s(n, "that comes", "they come")} first.${days != null ? ` ${who} asked ${ago(days)}.` : ""}`;
-      }
-      return `${hi} ${N} ${s(n, "agent is", "agents are")} waiting on you, so ${s(n, "that comes", "they come")} first.${days != null && forPages(t) ? ` ${who} asked ${ago(days)}.` : ""}`;
+      const who = agentFirst(lead) ?? "the agent";
+      const days = daysWaiting(lead, now.getTime());
+      const pages = p.tasks.every(forPages);
+      const head = pages ? `${N} ${s(n, "agent is", "agents are")} waiting for pages.` : `${N} ${s(n, "agent is", "agents are")} waiting on you.`;
+      const asked = days != null && forPages(lead) ? `${cap(who)} asked ${ago(days)}, so start with ${who}.` : `Start with ${who}.`;
+      return { head, sub: `${hi} ${asked}` };
     }
     case "nudge": {
       const nowMs = now.getTime();
       const longest = [...p.tasks].sort((a, b) => (lineDays(b, nowMs) ?? -1) - (lineDays(a, nowMs) ?? -1))[0];
       const who = longest ? agentFirst(longest) : null;
-      return `${hi} ${N} ${s(n, "nudge is", "nudges are")} due.${who ? ` ${who} has waited longest.` : ""}`;
+      const head = `${N} ${s(n, "reply is", "replies are")} overdue.`;
+      if (!who) return { head, sub: hi };
+      return { head, sub: `${hi} ${who}’s is the oldest${longest === lead ? `, so start with ${who}` : ""}.` };
     }
-    case "quiet": return `${hi} ${N} ${s(n, "query has", "queries have")} gone quiet. Each one needs a decision from you: a nudge, or closing it.`;
-    case "yours": return `${hi} ${N} of your own tasks ${s(n, "is", "are")} on the list, so start there.`;
-    case "house": return `${hi} Only housekeeping is left, and none of it is urgent.`;
-    case "rest": return hi;
+    case "quiet": return { head: `${N} ${s(n, "query has", "queries have")} gone quiet.`, sub: `${hi} Each one needs a decision from you: a nudge, or closing it.` };
+    case "yours": return { head: `${N} of your own tasks to do.`, sub: `${hi} Nothing from agents needs you today.` };
+    case "house": return { head: "Nothing urgent today.", sub: `${hi} ${headNumber(n)} ${s(n, "record", "records")} to tidy when you have time.` };
+    case "rest": return { head: `${N} ${s(n, "task", "tasks")} on your list.`, sub: hi };
     default: { const unhandled: never = p.id; return unhandled; }
   }
 }
+const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1) : x);
 
 /** the Start button: "Start with {agent first name} →", or "Start →" when the first task has no agent */
 export const startLabel = (t: WsTask | null | undefined): string => {

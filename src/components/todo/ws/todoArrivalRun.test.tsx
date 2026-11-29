@@ -14,7 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../../types";
 import {
-  forgetTodoTask, greetingFor, hawkLine, lineAxis, lineLabels, longDay, numberWord, pileSub, runPiles, startLabel, type LinePoint, type Pile,
+  forgetTodoTask, greetingFor, hawkHead, headNumber, lineAxis, lineLabels, longDay, pileSub, runPiles, startLabel, type LinePoint, type Pile,
 } from "../../../lib/todoArrival";
 import type { WsTask } from "../../../lib/todoWs";
 
@@ -33,7 +33,7 @@ const QUERIES = [
   query("q2", "a2", QueryStatus.FULL_REQUESTED, { fullRequestedDate: iso(-4).slice(0, 10) } as Partial<Query>),
   query("q3", "a3", QueryStatus.QUERIED),
 ];
-const seed: { tasks: Task[]; queries: Query[]; agents: Agent[] } = { tasks: [], queries: [], agents: [] };
+const seed: { tasks: Task[]; queries: Query[]; agents: Agent[]; userTasks: unknown[] } = { tasks: [], queries: [], agents: [], userTasks: [] };
 
 vi.mock("../../../lib/firebase", () => ({ db: {}, auth: {}, OperationType: { GET: "GET", WRITE: "WRITE", DELETE: "DELETE" }, handleFirestoreError: () => {} }));
 vi.mock("firebase/firestore", () => ({
@@ -43,7 +43,7 @@ vi.mock("firebase/firestore", () => ({
 vi.mock("../../../lib/db", () => ({
   useScriptAllyDb: () => ({
     collectionsReady: true, tasksReady: true, tasksReadFailed: false,
-    tasks: seed.tasks, userTasks: [], queries: seed.queries, agents: seed.agents, manuscripts: [{ id: "m1", userId: "u1", title: "The Marsh" }], packages: [], versions: [], activities: [], taskFlags: [],
+    tasks: seed.tasks, userTasks: seed.userTasks, queries: seed.queries, agents: seed.agents, manuscripts: [{ id: "m1", userId: "u1", title: "The Marsh" }], packages: [], versions: [], activities: [], taskFlags: [],
     currentUser: { id: "u1", name: "Nick Physick", plan: UserPlan.FREE },
     entitlement: { basis: "founding", pro: true, prompts: false, trialEndsMs: null },
     addUserTask: async () => undefined, updateUserTask: async () => undefined, deleteUserTask: async () => undefined, restoreUserTask: async () => undefined,
@@ -66,9 +66,11 @@ describe("Where to start renders, populated (smoke)", () => {
     const d = desk(html);
     expect(d).toContain(">Where to start</h2>");
     expect(d).toContain(`>${longDay(new Date())}</em>`);
-    expect(text(d)).toMatch(new RegExp(`${greetingFor(new Date())}, Nick\\. Two agents are waiting on you for pages, so they come first\\. (Greg|Jonathan) asked \\d+ days ago\\.`));
+    /* RE-POINTED (To-do start v2 · Phase 2): the line is a headline and one sub-line, the same facts */
+    expect(text(d)).toContain("Two agents are waiting for pages.");
+    expect(text(d)).toMatch(new RegExp(`${greetingFor(new Date())}, Nick\\. (Greg|Jonathan) asked \\d+ days ago, so start with \\1\\.`));
     expect(text(d)).toMatch(/Start with (Greg|Jonathan)/);
-    expect(text(d)).toContain("or choose any task from the list");
+    expect(text(d)).toContain("or choose a group on the left");
     const piles = [...d.matchAll(/data-twa-pile="([^"]+)"/g)].map((m) => m[1]);
     expect(piles).toEqual(["wait", "nudge"]);
     expect(text(d)).toContain("They asked for pages. Send them, then log it.");
@@ -81,17 +83,30 @@ describe("Where to start renders, populated (smoke)", () => {
     expect(d).not.toContain('class="tws-wsx');
     expect(d).not.toContain('class="tws-wh');
   });
-  it("the hawk wears the first task's stage colour (the desk's own .tws-mnote)", () => {
+  /* RE-POINTED (To-do start v2 · Phase 2): the bubble (and its stage colour) is gone; the hawk stands beside the headline,
+     on the banded card */
+  it("the hawk beside the headline, on the banded card; no bubble", () => {
     const d = desk(populated());
-    expect(d).toMatch(/class="tws-mnote twa-mnote" data-tws="hawk" data-twa="hawk" data-tws58-stage="(partial|full)"/);
+    expect(d).toMatch(/class="twn-tl twa-card" data-twa="card"[\s\S]*?class="twn-band twa-head"/);
+    expect(d).toMatch(/class="twa-headline" data-twa="hawk"><img[^>]*><div data-twa="say"><h3 class="twa-hl" data-twa="hl">/);
+    expect(d).not.toContain("twa-mnote");
   });
   it("the hawk never says it will watch or keep an eye out", () => {
     const lib = readFileSync(join(__dirname, "..", "..", "..", "lib", "todoArrival.ts"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
     expect(lib).not.toMatch(/\bwatch|keep an eye|keep track|I'll check|I’ll check/i);
   });
+  /* To-do start v2 · Phase 2: the headline's other lead cases, on the rendered workspace (the e2e harness has one) */
+  it("your own tasks first: its headline and sub-line", () => {
+    seed.agents = AGENTS; seed.queries = []; seed.tasks = [];
+    seed.userTasks = [{ id: "u9", userId: "u1", text: "Print the pages", done: false, dueDate: new Date().toISOString().slice(0, 10), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
+    const t = text(desk(render()));
+    expect(t).toContain("One of your own tasks to do.");
+    expect(t).toMatch(/(Morning|Afternoon|Evening), Nick\. Nothing from agents needs you today\./);
+    seed.userTasks = [];
+  });
   it("a nudge first: its own line", () => {
     seed.agents = AGENTS; seed.queries = QUERIES; seed.tasks = [task("t3", "nudge_overdue", "q3")];
-    expect(text(desk(render()))).toMatch(/One nudge is due\. William has waited longest\./);
+    expect(text(desk(render()))).toMatch(/One reply is overdue\. .*William’s is the oldest, so start with William\./);
   });
 });
 
@@ -103,8 +118,9 @@ describe("the run-through's parts (pure)", () => {
     expect(greetingFor(at(17, 59))).toBe("Afternoon");
     expect(greetingFor(at(18))).toBe("Evening");
     expect(longDay(at(9))).toBe("Saturday 28 November");
-    expect(numberWord(3)).toBe("Three");
-    expect(numberWord(14)).toBe("14");
+    expect(headNumber(3)).toBe("Three");
+    expect(headNumber(10)).toBe("Ten");
+    expect(headNumber(11)).toBe("11");
   });
   const T = (key: string, group: WsTask["group"], kind: WsTask["kind"] = "own", extra: Partial<WsTask> = {}) => ({ key, group, kind, title: key, first: "", agentName: "", agency: "", ...extra } as WsTask);
   it("piles: groups with tasks, in the tray's order, housekeeping last; past four, the fourth is Everything else", () => {
@@ -126,12 +142,15 @@ describe("the run-through's parts (pure)", () => {
     expect(startLabel(T("y1", "yours"))).toBe("Start");
     expect(startLabel(T("w1", "wait", "send", { agentName: "Greg Panetta", first: "Greg" }))).toBe("Start with Greg");
   });
-  it("hawk lines for the groups Nick did not write", () => {
+  it("the headline and sub-line for each group that can lead (To-do start v2 · Phase 2)", () => {
     const now = new Date(2026, 10, 28, 9);
     const pile = (id: Pile["id"], tasks: WsTask[]): Pile[] => [{ id, name: "", sub: "", tasks, quiet: false, groups: [] }];
-    expect(hawkLine(pile("quiet", [T("q1", "quiet", "quiet"), T("q2", "quiet", "quiet")]), "Nick", now)).toBe("Morning, Nick. Two queries have gone quiet. Each one needs a decision from you: a nudge, or closing it.");
-    expect(hawkLine(pile("yours", [T("y1", "yours")]), "Nick", now)).toBe("Morning, Nick. One of your own tasks is on the list, so start there.");
-    expect(hawkLine(pile("yours", [T("y1", "yours")]), "", now)).toBe("Morning. One of your own tasks is on the list, so start there.");
+    expect(hawkHead(pile("quiet", [T("q1", "quiet", "quiet"), T("q2", "quiet", "quiet")]), "Nick", now)).toEqual({ head: "Two queries have gone quiet.", sub: "Morning, Nick. Each one needs a decision from you: a nudge, or closing it." });
+    expect(hawkHead(pile("yours", [T("y1", "yours")]), "Nick", now)).toEqual({ head: "One of your own tasks to do.", sub: "Morning, Nick. Nothing from agents needs you today." });
+    expect(hawkHead(pile("yours", [T("y1", "yours")]), "", now)).toEqual({ head: "One of your own tasks to do.", sub: "Morning. Nothing from agents needs you today." });
+    expect(hawkHead(pile("house", [T("h1", "house", "fix"), T("h2", "house", "fix")]), "Nick", now)).toEqual({ head: "Nothing urgent today.", sub: "Morning, Nick. Two records to tidy when you have time." });
+    const twelve = Array.from({ length: 12 }, (_, i) => T(`q${i}`, "quiet", "quiet"));
+    expect(hawkHead(pile("quiet", twelve), "Nick", now).head).toBe("12 queries have gone quiet.");
   });
   it("the axis: Today to the oldest rounded up to the next 30 (at least 30), a tick every 30", () => {
     expect(lineAxis([])).toEqual({ max: 30, ticks: [0, 30] });
@@ -154,10 +173,12 @@ describe("Phase 3 — the load outline takes the run-through's shape", () => {
   const strip = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "");
   it("the outline is built on the run-through's own classes, so the heading and the piles sit where the loaded ones will", () => {
     const ld = readFileSync(join(__dirname, "WsLoading.tsx"), "utf8");
-    for (const c of ['className="twa-run twl-run"', 'className="twa-head twl-in"', 'className="twa-top twl-in"', 'className="twa-piles twl-in"', 'className="twa-pile twl-pile"', 'className="twa-line twl-in"']) expect(ld).toContain(c);
+    /* RE-POINTED (To-do start v2 · Phase 2): the heading row is the card's band, as on the loaded overview */
+    for (const c of ['className="twa-run twl-run"', 'className="twn-tl twa-card"', 'className="twn-band twa-head"', 'className="twa-top twl-in"', 'className="twa-piles twl-in"', 'className="twa-pile twl-pile"', 'className="twa-line twl-in"']) expect(ld).toContain(c);
   });
-  it("the hawk's row holds the same height loading and loaded (two lines of bubble)", () => {
-    const css = strip(readFileSync(join(__dirname, "todoArrival.css"), "utf8"));
-    expect(css).toMatch(/\.tws \.twa-top \{ min-height: 64px; \}/);
+  /* RE-POINTED (To-do start v2 · Phase 2): the headline's row is one fixed height, loading and loaded */
+  it("the hawk's row holds the same height loading and loaded (a fixed 76px row)", () => {
+    const css = strip(readFileSync(join(__dirname, "todoStart.css"), "utf8"));
+    expect(css).toMatch(/\.tws \.twa-top \{ height: 76px; min-height: 0; margin-top: 0; \}/);
   });
 });
