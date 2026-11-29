@@ -303,6 +303,10 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await shot(page, `faded-mark-${vp.width}`);
 
     /* V12-8 — bar-only opening, background drag */
+    /* the whole sheet on screen first: a peek with no room scrolls the page (v1.1's wholeOnScreen), which would leave the
+       points read below stale for the drag */
+    await page.locator('[data-dbw="sheet"]').evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" as ScrollBehavior }));
+    await page.waitForTimeout(200);
     const target = await page.locator('[data-dbw="scroll"]').evaluate((s) => {
       const v = s.getBoundingClientRect();
       for (const r of s.querySelectorAll<HTMLElement>('[data-dbw="row"][data-closed="0"]')) {
