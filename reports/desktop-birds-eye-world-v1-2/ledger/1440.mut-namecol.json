@@ -1,0 +1,962 @@
+{
+ "rows": [
+  {
+   "lock": "V12-1",
+   "where": "card l",
+   "ok": true,
+   "detail": "birds 408 list 408"
+  },
+  {
+   "lock": "V12-1",
+   "where": "card r",
+   "ok": true,
+   "detail": "birds 1400 list 1400"
+  },
+  {
+   "lock": "V12-1",
+   "where": "card t",
+   "ok": true,
+   "detail": "birds 487.13 list 487.13"
+  },
+  {
+   "lock": "V12-1",
+   "where": "card w",
+   "ok": true,
+   "detail": "birds 992 list 992"
+  },
+  {
+   "lock": "V12-0",
+   "where": "at least 25 queries",
+   "ok": true,
+   "detail": "88"
+  },
+  {
+   "lock": "V12-0",
+   "where": "every open group",
+   "ok": true,
+   "detail": "[\"Needs action:61\",\"Within their window:3\",\"No reply date yet:6\",\"Closed:18\"]"
+  },
+  {
+   "lock": "V12-0",
+   "where": "past",
+   "ok": true,
+   "detail": "46"
+  },
+  {
+   "lock": "V12-0",
+   "where": "quiet",
+   "ok": true,
+   "detail": "39"
+  },
+  {
+   "lock": "V12-0",
+   "where": "nodate",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "lock": "V12-0",
+   "where": "offer",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V12-3",
+   "where": "arrival: bars 16",
+   "ok": true,
+   "detail": "[16]"
+  },
+  {
+   "lock": "V12-3",
+   "where": "arrival: rows 24 apart (68 across a heading)",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "lock": "V12-3",
+   "where": "arrival: no sideways scroll",
+   "ok": true,
+   "detail": "{\"pitch\":[24],\"bars\":[16],\"sw\":976,\"cw\":976,\"names\":0}"
+  },
+  {
+   "lock": "V12-2",
+   "where": "no name column (fit)",
+   "ok": false,
+   "detail": "{\"cols\":0,\"bad\":[{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250}],\"n\":40}"
+  },
+  {
+   "lock": "V12-10",
+   "where": "\"See it all\" hidden at fit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-11",
+   "where": "heading \"No reply date set\"",
+   "ok": true,
+   "detail": "[\"Needs action\\n61\",\"Within their window\\n3\",\"No reply date set\\n6\",\"Closed\\n18\"]"
+  },
+  {
+   "lock": "V12-9",
+   "where": "Ctrl + scroll at 40% zooms in",
+   "ok": true,
+   "detail": "{\"z0\":1,\"z1\":6.05}"
+  },
+  {
+   "lock": "V12-9",
+   "where": "the day under the cursor stays (40%)",
+   "ok": true,
+   "detail": "{\"day0\":-194.82511257723323,\"day1\":-194.70737220659862}"
+  },
+  {
+   "lock": "V12-9",
+   "where": "Ctrl + scroll at 80% zooms in",
+   "ok": true,
+   "detail": "{\"z0\":6.05,\"z1\":13.309}"
+  },
+  {
+   "lock": "V12-9",
+   "where": "the day under the cursor stays (80%)",
+   "ok": true,
+   "detail": "{\"day0\":-166.5055859011264,\"day1\":-166.50819672131146}"
+  },
+  {
+   "lock": "V12-10",
+   "where": "\"See it all\" shows zoomed in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-10",
+   "where": "\"See it all\" at the bottom centre",
+   "ok": true,
+   "detail": "{\"dx\":0,\"bottom\":18,\"text\":\"See it all\"}"
+  },
+  {
+   "lock": "V12-10",
+   "where": "\"See it all\" returns to fit all",
+   "ok": true,
+   "detail": "{\"z\":1,\"zmax\":13.309,\"rh\":24,\"bh\":16,\"ppd\":2.29176,\"d0\":-365,\"tx\":836.49,\"tw\":974,\"sl\":0,\"st\":76,\"cw\":976,\"sw\":976}"
+  },
+  {
+   "lock": "V12-3",
+   "where": "after See it all: bars 16",
+   "ok": true,
+   "detail": "[16]"
+  },
+  {
+   "lock": "V12-3",
+   "where": "after See it all: rows 24 apart (68 across a heading)",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "lock": "V12-3",
+   "where": "after See it all: no sideways scroll",
+   "ok": true,
+   "detail": "{\"pitch\":[24],\"bars\":[16],\"sw\":976,\"cw\":976,\"names\":0}"
+  },
+  {
+   "lock": "V12-4",
+   "where": "a one-line zoom reached",
+   "ok": true,
+   "detail": "{\"z\":1.6,\"zmax\":13.309,\"rh\":35,\"bh\":24,\"ppd\":3.66682,\"d0\":-365,\"tx\":1338.39,\"tw\":1558.4,\"sl\":422,\"st\":91,\"cw\":976,\"sw\":1558}"
+  },
+  {
+   "lock": "V12-2",
+   "where": "no name column (one line)",
+   "ok": false,
+   "detail": "{\"cols\":0,\"bad\":[{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250}],\"n\":40}"
+  },
+  {
+   "lock": "V12-4",
+   "where": "visible rows read",
+   "ok": true,
+   "detail": "16"
+  },
+  {
+   "lock": "V12-4",
+   "where": "every visible row shows its name",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-4",
+   "where": "each inside or just beside its bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-4",
+   "where": "one line (no agency)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-5",
+   "where": "a two-line zoom reached",
+   "ok": true,
+   "detail": "{\"z\":4.096,\"zmax\":13.309,\"rh\":56,\"bh\":41,\"ppd\":9.38707,\"d0\":-365,\"tx\":3426.28,\"tw\":3989.5,\"sl\":2177,\"st\":120,\"cw\":976,\"sw\":3990}"
+  },
+  {
+   "lock": "V12-2",
+   "where": "no name column (two lines)",
+   "ok": false,
+   "detail": "{\"cols\":0,\"bad\":[{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250},{\"first\":true,\"dx\":250}],\"n\":40}"
+  },
+  {
+   "lock": "V12-5",
+   "where": "every visible row shows its name, two lines (the agency)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-5",
+   "where": "rows with an agency show it",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "lock": "V12-5",
+   "where": "stage labels shown",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "lock": "V12-5",
+   "where": "no stage label clipped mid-word",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-6",
+   "where": "the pan moved 300px",
+   "ok": true,
+   "detail": "{\"from\":2177,\"to\":1877}"
+  },
+  {
+   "lock": "V12-6",
+   "where": "every visible name inside the card's visible area",
+   "ok": false,
+   "detail": "[{\"id\":\"cv25-q-08\",\"name\":true,\"out\":\"in\",\"beside\":true,\"inCard\":false,\"two\":true,\"agency\":true,\"l\":882,\"w\":241},{\"id\":\"cv25-q-07\",\"name\":true,\"out\":\"before\",\"beside\":true,\"inCard\":false,\"two\":true,\"agency\":true,\"l\":761,\"w\":273},{\"id\":\"msv12-q-3\",\"name\":true,\"out\":\"before\",\"beside\":true,\"inCard\":false,\"two\":true,\"agency\":true,\"l\":770,\"w\":227}]"
+  },
+  {
+   "lock": "V12-5",
+   "where": "after the pan, no stage label clipped mid-word",
+   "ok": false,
+   "detail": "[\"19 Aug\",\"Partial asked\",\"2 Sep\"]"
+  },
+  {
+   "lock": "V12-7",
+   "where": "a mark sits under a name",
+   "ok": true,
+   "detail": "{\"total\":88,\"under\":23,\"clear\":53,\"underOps\":[0.14],\"clearOps\":[1]}"
+  },
+  {
+   "lock": "V12-7",
+   "where": "every mark under a name: opacity ≤ 0.2, and it is under the name's box",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-7",
+   "where": "every mark clear of a name (open rows): opacity 1, and clear of the box",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-8",
+   "where": "a row with a stage segment and a background point on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-8",
+   "where": "pointer on a bar part",
+   "ok": true,
+   "detail": "{\"bar\":\"pointer\",\"bg\":\"grab\",\"name\":\"pointer\"}"
+  },
+  {
+   "lock": "V12-8",
+   "where": "grab on the background",
+   "ok": true,
+   "detail": "{\"bar\":\"pointer\",\"bg\":\"grab\",\"name\":\"pointer\"}"
+  },
+  {
+   "lock": "V12-8",
+   "where": "a click on the row background opens nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-8",
+   "where": "a click on a stage segment opens the peek",
+   "ok": true,
+   "detail": "seed-query-20"
+  },
+  {
+   "lock": "V12-8",
+   "where": "the peek keeps \"Open query card\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-8",
+   "where": "a click on the background closes the open peek",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-8",
+   "where": "a drag from a bar pans sideways",
+   "ok": true,
+   "detail": "{\"dx\":-96,\"dy\":-32,\"dragging\":{\"drag\":true,\"cursor\":\"grabbing\"}}"
+  },
+  {
+   "lock": "V12-8",
+   "where": "and down",
+   "ok": true,
+   "detail": "{\"dx\":-96,\"dy\":-32,\"dragging\":{\"drag\":true,\"cursor\":\"grabbing\"}}"
+  },
+  {
+   "lock": "V12-8",
+   "where": "grabbing while dragging",
+   "ok": true,
+   "detail": "{\"drag\":true,\"cursor\":\"grabbing\"}"
+  },
+  {
+   "lock": "V12-8",
+   "where": "a drag opens nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V12-11",
+   "where": "cursor line: \"Waiting, they reply by {date}\"",
+   "ok": false,
+   "detail": "Hester Blaine, Blaine & Vole\nNow: Queried\nClick to open [chip Sun 27 Dec; {\"hidden\":false,\"day\":\"28\",\"id\":\"seed-cal-soon-q\",\"text\":\"Hester Blaine, Blaine & Vole\\nNow: Queried\\nClick to open\",\"at\":\"I.dbw-bar ah two[bar]\"}; {\"x\":1088.265625,\"y\":410.125,\"inView\":true,\"self\":true}]"
+  },
+  {
+   "lock": "V12-11",
+   "where": "cursor line: \"Waiting, no reply date set\"",
+   "ok": true,
+   "detail": "Daniel O’Rourke, Inkwell & Stone\nNow: Queried\nWed 30 Dec: Waiting, no reply date set\nClick to open [chip Wed 30 Dec; {\"hidden\":false,\"day\":\"31\",\"id\":\"cv25-q-04\",\"text\":\"Daniel O’Rourke, Inkwell & Stone\\nNow: Queried\\nWed 30 Dec: Waiting, no reply date set\\nClick to open\",\"at\":\"I.dbw-ndt[ndt]\"}; {\"x\":1118.265625,\"y\":410.125,\"inView\":true,\"self\":true}]"
+  },
+  {
+   "lock": "V12-11",
+   "where": "inside the bar ahead: \"They reply by {date}\"",
+   "ok": true,
+   "detail": "[\"They reply by 7 Jan\"]"
+  },
+  {
+   "lock": "V12-11",
+   "where": "figures: over / Offer received",
+   "ok": true,
+   "detail": "[\"8wks over\",\"Offer received\",\"6wks over\",\"2wks over\",\"3wks over\",\"Gone quiet\",\"Passed\",\"Withdrawn\",\"No reply\"]"
+  },
+  {
+   "lock": "V12-11",
+   "where": "peek, last step: \"No reply date set\"",
+   "ok": true,
+   "detail": "No reply date set"
+  },
+  {
+   "lock": "V12-11",
+   "where": "colour key: \"Agent passed\"",
+   "ok": true,
+   "detail": "What the colours mean\nQueried\nPartial asked for\nPartial sent\nFull asked for\nFull sent\nOffer\nClosed\nAn earlier stage\nPast its reply date\nGone quiet\nMaterials asked for\nAgent passed"
+  },
+  {
+   "lock": "V12-11",
+   "where": "no old wording in Birds-eye (desktop)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-10",
+   "where": "the band carries the zoom control, no levels, one line",
+   "ok": true,
+   "detail": "{\"overflow\":0,\"rows\":1,\"zoom\":true,\"levels\":0}"
+  },
+  {
+   "lock": "V12-0",
+   "where": "a pass (Closed picked in the panel)",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "lock": "V12-*",
+   "where": "no page errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "data": {
+  "card": {
+   "list": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.13,
+    "w": 992
+   },
+   "birds": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.13,
+    "w": 992
+   }
+  },
+  "population": {
+   "rows": 88,
+   "groups": [
+    "Needs action:61",
+    "Within their window:3",
+    "No reply date yet:6",
+    "Closed:18"
+   ],
+   "past": 46,
+   "quiet": 39,
+   "nodate": 6,
+   "offer": 2,
+   "n": 88
+  },
+  "fit-arrival": {
+   "pitch": [
+    24
+   ],
+   "bars": [
+    16
+   ],
+   "sw": 976,
+   "cw": 976,
+   "names": 0
+  },
+  "flush-fit": {
+   "cols": 0,
+   "bad": [
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    }
+   ],
+   "n": 40
+  },
+  "heads": [
+   "Needs action\n61",
+   "Within their window\n3",
+   "No reply date set\n6",
+   "Closed\n18"
+  ],
+  "ctrlScroll": [
+   {
+    "k": 0.4,
+    "z0": 1,
+    "z1": 6.05,
+    "day0": -194.83,
+    "day1": -194.71
+   },
+   {
+    "k": 0.8,
+    "z0": 6.05,
+    "z1": 13.309,
+    "day0": -166.51,
+    "day1": -166.51
+   }
+  ],
+  "seeItAll": {
+   "dx": 0,
+   "bottom": 18,
+   "text": "See it all"
+  },
+  "fit-after See it all": {
+   "pitch": [
+    24
+   ],
+   "bars": [
+    16
+   ],
+   "sw": 976,
+   "cw": 976,
+   "names": 0
+  },
+  "oneLine": {
+   "z": 1.6,
+   "zmax": 13.309,
+   "rh": 35,
+   "bh": 24,
+   "ppd": 3.66682,
+   "d0": -365,
+   "tx": 1338.39,
+   "tw": 1558.4,
+   "sl": 422,
+   "st": 91,
+   "cw": 976,
+   "sw": 1558
+  },
+  "flush-one line": {
+   "cols": 0,
+   "bad": [
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    }
+   ],
+   "n": 40
+  },
+  "names1": [
+   {
+    "id": "seed-query-9",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 650,
+    "w": 144
+   },
+   {
+    "id": "seed-query-20",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 753,
+    "w": 152
+   },
+   {
+    "id": "seed-query-12",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 548,
+    "w": 148
+   },
+   {
+    "id": "cv25-q-08",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 815,
+    "w": 141
+   },
+   {
+    "id": "cv25-q-06",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 856,
+    "w": 175
+   },
+   {
+    "id": "seed-query-11",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 650,
+    "w": 131
+   },
+   {
+    "id": "cor-move-a",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 727,
+    "w": 154
+   },
+   {
+    "id": "rj-dupe",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 669,
+    "w": 148
+   },
+   {
+    "id": "cv25-q-07",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 885,
+    "w": 154
+   },
+   {
+    "id": "msv12-q-3",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 870,
+    "w": 134
+   },
+   {
+    "id": "rj-send",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 705,
+    "w": 150
+   },
+   {
+    "id": "probe-dangling-pkg",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 922,
+    "w": 144
+   },
+   {
+    "id": "probe-un-noms",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 922,
+    "w": 144
+   },
+   {
+    "id": "seed-query-23",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": true,
+    "two": false,
+    "agency": false,
+    "l": 702,
+    "w": 171
+   },
+   {
+    "id": "probe-goalstress-today",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 933,
+    "w": 144
+   },
+   {
+    "id": "msv12-q-4",
+    "name": true,
+    "out": "in",
+    "beside": true,
+    "inCard": false,
+    "two": false,
+    "agency": false,
+    "l": 874,
+    "w": 145
+   }
+  ],
+  "figures": [
+   "8wks over",
+   "Offer received",
+   "6wks over",
+   "2wks over",
+   "3wks over",
+   "Gone quiet",
+   "Passed",
+   "Withdrawn",
+   "No reply"
+  ],
+  "twoLine": {
+   "z": 4.096,
+   "zmax": 13.309,
+   "rh": 56,
+   "bh": 41,
+   "ppd": 9.38707,
+   "d0": -365,
+   "tx": 3426.28,
+   "tw": 3989.5,
+   "sl": 2177,
+   "st": 120,
+   "cw": 976,
+   "sw": 3990
+  },
+  "flush-two lines": {
+   "cols": 0,
+   "bad": [
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    },
+    {
+     "first": true,
+     "dx": 250
+    }
+   ],
+   "n": 40
+  },
+  "labels": {
+   "bars": 23,
+   "shown": [
+    "Full asked",
+    "19 Aug",
+    "Queried",
+    "Partial asked",
+    "19 Aug",
+    "Full asked",
+    "Full sent",
+    "Offer",
+    "19 Aug",
+    "Offer",
+    "22 Aug",
+    "Partial asked",
+    "2 Sep",
+    "R&R asked",
+    "8 Jul",
+    "Queried",
+    "29 Jul",
+    "Partial sent",
+    "Partial asked",
+    "7 Sep",
+    "Queried",
+    "13 Jul",
+    "Full asked",
+    "9 Sep",
+    "Partial asked",
+    "10 Sep",
+    "Partial asked",
+    "12 Sep"
+   ],
+   "clipped": []
+  },
+  "ahead": [
+   "They reply by 7 Jan"
+  ],
+  "pan": {
+   "from": 2177,
+   "to": 1877,
+   "names": [
+    {
+     "id": "seed-query-9",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 460,
+     "w": 240
+    },
+    {
+     "id": "seed-query-20",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 722,
+     "w": 237
+    },
+    {
+     "id": "seed-query-12",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 262,
+     "w": 253
+    },
+    {
+     "id": "cv25-q-08",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": false,
+     "two": true,
+     "agency": true,
+     "l": 882,
+     "w": 241
+    },
+    {
+     "id": "cv25-q-06",
+     "name": true,
+     "out": "before",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 684,
+     "w": 275
+    },
+    {
+     "id": "seed-query-11",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 460,
+     "w": 223
+    },
+    {
+     "id": "cor-move-a",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 657,
+     "w": 262
+    },
+    {
+     "id": "rj-dupe",
+     "name": true,
+     "out": "in",
+     "beside": true,
+     "inCard": true,
+     "two": true,
+     "agency": true,
+     "l": 507,
+     "w": 245
+    },
+    {
+     "id": "cv25-q-07",
+     "name": true,
+     "out": "before",
+     "beside": true,
+     "inCard": false,
+     "two": true,
+     "agency": true,
+     "l": 761,
+     "w": 273
+    },
+    {
+     "id": "msv12-q-3",
+     "name": true,
+     "out": "before",
+     "beside": true,
+     "inCard": false,
+     "two": true,
+     "agency": true,
+     "l": 770,
+     "w": 227
+    }
+   ]
+  },
+  "marks": {
+   "total": 88,
+   "under": 23,
+   "clear": 53,
+   "underOps": [
+    0.14
+   ],
+   "clearOps": [
+    1
+   ]
+  },
+  "clickTarget": {
+   "id": "seed-query-20",
+   "sx": 1136.375,
+   "sy": 530.625,
+   "bx": 668,
+   "by": 488.125,
+   "cx": 1191.078125,
+   "cy": 514.125
+  },
+  "cursor": {
+   "bar": "pointer",
+   "bg": "grab",
+   "name": "pointer"
+  },
+  "drag": {
+   "dx": -96,
+   "dy": -32,
+   "dragging": {
+    "drag": true,
+    "cursor": "grabbing"
+   }
+  },
+  "tips": {
+   "waiting": "Hester Blaine, Blaine & Vole\nNow: Queried\nClick to open [chip Sun 27 Dec; {\"hidden\":false,\"day\":\"28\",\"id\":\"seed-cal-soon-q\",\"text\":\"Hester Blaine, Blaine & Vole\\nNow: Queried\\nClick to open\",\"at\":\"I.dbw-bar ah two[bar]\"}; {\"x\":1088.265625,\"y\":410.125,\"inView\":true,\"self\":true}]",
+   "nodate": "Daniel O’Rourke, Inkwell & Stone\nNow: Queried\nWed 30 Dec: Waiting, no reply date set\nClick to open [chip Wed 30 Dec; {\"hidden\":false,\"day\":\"31\",\"id\":\"cv25-q-04\",\"text\":\"Daniel O’Rourke, Inkwell & Stone\\nNow: Queried\\nWed 30 Dec: Waiting, no reply date set\\nClick to open\",\"at\":\"I.dbw-ndt[ndt]\"}; {\"x\":1118.265625,\"y\":410.125,\"inView\":true,\"self\":true}]"
+  },
+  "peekNodate": "No reply date set",
+  "key": "What the colours mean\nQueried\nPartial asked for\nPartial sent\nFull asked for\nFull sent\nOffer\nClosed\nAn earlier stage\nPast its reply date\nGone quiet\nMaterials asked for\nAgent passed",
+  "hawk": [
+   "16 things are waiting on you. The ball’s in your court.",
+   "1 reply is due this week. Fingers crossed.",
+   "Rosalind Vale has gone quiet. A nudge, or time to let it go?",
+   "955 days on the hunt. Most searches take months, not weeks. Keep going."
+  ],
+  "band": {
+   "overflow": 0,
+   "rows": 1,
+   "zoom": true,
+   "levels": 0
+  },
+  "passWithClosed": 15,
+  "errors": []
+ }
+}
