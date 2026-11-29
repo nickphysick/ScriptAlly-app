@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "lock": "V12-12",
+   "where": "phone heading \"No reply date set\"",
+   "ok": true,
+   "detail": "[\"Needs action\",\"Within their window\",\"No reply date set\",\"Closed\"]"
+  },
+  {
+   "lock": "V12-12",
+   "where": "phone in-bar: \"They reply by\" / \"Send by\", never \"Reply by\"",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V12-12",
+   "where": "no old wording in the phone's Birds-eye",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "data": {
+  "heads": [
+   "Needs action",
+   "Within their window",
+   "No reply date set",
+   "Closed"
+  ],
+  "aheadByLevel": {
+   "Weeks": [],
+   "Months": [],
+   "All": []
+  }
+ }
+}

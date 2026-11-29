@@ -1,0 +1,127 @@
+{
+  "population": {
+    "rows": 88,
+    "groups": [
+      "Needs action:61",
+      "Within their window:3",
+      "No reply date yet:6",
+      "Closed:18"
+    ],
+    "past": 47,
+    "quiet": 38,
+    "nodate": 6,
+    "pass": 15,
+    "offers": 2,
+    "title": "88 queries sent"
+  },
+  "fit": {
+    "sheetTop": 246,
+    "sheetBottom": 860,
+    "portBottom": 892,
+    "h": 614,
+    "innerH": 900,
+    "footOwn": "sheet",
+    "band": {
+      "bandTop": 246,
+      "toolbarFoot": 244,
+      "hawkOnTop": true
+    }
+  },
+  "firstRow": {
+    "toFirstRow": -948,
+    "band": 56,
+    "ruler": 32
+  },
+  "all": {
+    "pitch": [
+      24
+    ],
+    "bars": [
+      16
+    ],
+    "nameCols": 0
+  },
+  "sideways": {
+    "sw": 976,
+    "cw": 976
+  },
+  "todayLine": {
+    "top": {
+      "lineX": 1311.36,
+      "pillX": 1311.36,
+      "headX": [
+        1311.36,
+        1311.36,
+        1311.36,
+        1311.36
+      ],
+      "lastRowBottom": 1240,
+      "samples": 131,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 1
+    },
+    "stuck": {
+      "lineX": 1311.36,
+      "pillX": 1311.36,
+      "headX": [
+        1311.36,
+        1311.36,
+        1311.36,
+        1311.36
+      ],
+      "lastRowBottom": 782,
+      "samples": 131,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 2
+    }
+  },
+  "cursor": [
+    {
+      "x": 611,
+      "want": "Mon 21 Oct 2024",
+      "got": "Mon 21 Oct 2024"
+    },
+    {
+      "x": 953,
+      "want": "Fri 31 Oct 2025",
+      "got": "Fri 31 Oct 2025"
+    },
+    {
+      "x": 1294,
+      "want": "Tue 10 Nov",
+      "got": "Tue 10 Nov"
+    }
+  ],
+  "anchor": {
+    "a0": {
+      "day": -211.57980055352982,
+      "rh": 24,
+      "bh": 16,
+      "z": 1
+    },
+    "a1": {
+      "day": -211.7380270862077,
+      "rh": 35,
+      "bh": 24,
+      "z": 1.6
+    },
+    "a2": {
+      "day": -211.92400029172904,
+      "rh": 45,
+      "bh": 32,
+      "z": 2.56
+    }
+  },
+  "edge": "Today →",
+  "peek": {
+    "steps": 3,
+    "buttons": [
+      "Close",
+      "Open query card"
+    ],
+    "last": "Send by4 Oct"
+  },
+  "errors": []
+}

@@ -1,0 +1,794 @@
+{
+ "rows": [
+  {
+   "lock": "V13-1",
+   "where": "card l",
+   "ok": true,
+   "detail": "birds 408 list 408"
+  },
+  {
+   "lock": "V13-1",
+   "where": "card r",
+   "ok": true,
+   "detail": "birds 1400 list 1400"
+  },
+  {
+   "lock": "V13-1",
+   "where": "card t",
+   "ok": true,
+   "detail": "birds 487.13 list 487.13"
+  },
+  {
+   "lock": "V13-1",
+   "where": "card w",
+   "ok": true,
+   "detail": "birds 992 list 992"
+  },
+  {
+   "lock": "V13-0",
+   "where": "at least 25 queries",
+   "ok": true,
+   "detail": "88"
+  },
+  {
+   "lock": "V13-0",
+   "where": "quiet",
+   "ok": true,
+   "detail": "38"
+  },
+  {
+   "lock": "V13-0",
+   "where": "pastYou",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V13-0",
+   "where": "offer",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V13-0",
+   "where": "pass",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "lock": "V13-0",
+   "where": "nodate",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "lock": "V13-0",
+   "where": "beforeOld",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-5",
+   "where": "fit: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":13,\"hits\":[]}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "fit: every bar's left edge ≥ 24px inside the card",
+   "ok": true,
+   "detail": "{\"minDx\":25.81,\"near\":[]}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "fit: every first event inside the axis (no row clipped)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-3",
+   "where": "fit: every bar shows its rounded start",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-3",
+   "where": "fit: no sideways scroll, and the right end inside the card",
+   "ok": true,
+   "detail": "{\"sw\":976,\"cw\":976,\"maxR\":930.9}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-5",
+   "where": "middle: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":28,\"hits\":[]}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close-panned: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close-panned: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "close-panned: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle-after-close: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle-after-close: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "middle-after-close: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit-after-zoom: rows checked",
+   "ok": true,
+   "detail": "{\"n\":49,\"offers\":2}"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit-after-zoom: no bar pixel right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-2",
+   "where": "fit-after-zoom: the figure sits just after the line",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-3",
+   "where": "start: left fade on exactly when scrollLeft > 0",
+   "ok": true,
+   "detail": "{\"sl\":0,\"more\":true,\"l\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "start: right fade on exactly when there is more off the right",
+   "ok": true,
+   "detail": "{\"sl\":0,\"more\":true,\"l\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "start: 28px, below the ruler, at the card's sides, white to clear",
+   "ok": true,
+   "detail": "{\"sl\":0,\"more\":true,\"l\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "middle: left fade on exactly when scrollLeft > 0",
+   "ok": true,
+   "detail": "{\"sl\":600,\"more\":true,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "middle: right fade on exactly when there is more off the right",
+   "ok": true,
+   "detail": "{\"sl\":600,\"more\":true,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "middle: 28px, below the ruler, at the card's sides, white to clear",
+   "ok": true,
+   "detail": "{\"sl\":600,\"more\":true,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "end: left fade on exactly when scrollLeft > 0",
+   "ok": true,
+   "detail": "{\"sl\":1443,\"more\":false,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "end: right fade on exactly when there is more off the right",
+   "ok": true,
+   "detail": "{\"sl\":1443,\"more\":false,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "end: 28px, below the ruler, at the card's sides, white to clear",
+   "ok": true,
+   "detail": "{\"sl\":1443,\"more\":false,\"l\":{\"op\":1,\"on\":\"1\",\"w\":28,\"l\":0,\"r\":948,\"top\":32,\"bg\":\"linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"},\"r\":{\"op\":0,\"on\":\"0\",\"w\":28,\"l\":948,\"r\":0,\"top\":32,\"bg\":\"linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))\"}}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "names: some slide along the left edge",
+   "ok": true,
+   "detail": "{\"n\":11,\"slid\":[28],\"min\":28}"
+  },
+  {
+   "lock": "V13-3",
+   "where": "names: a sliding name's box sits 28px inside (16 + 12)",
+   "ok": true,
+   "detail": "[28]"
+  },
+  {
+   "lock": "V13-3",
+   "where": "names: none nearer the left edge than 16px",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "lock": "V13-4",
+   "where": "the row carries a piece, a mark, a name and a figure",
+   "ok": true,
+   "detail": "[\"bar\",\"due-mark\",\"evmark\",\"name\",\"figure\"]"
+  },
+  {
+   "lock": "V13-4",
+   "where": "every piece, mark, name and figure moves −2px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-4",
+   "where": "the shadow is at opacity 1, under the bar's full length",
+   "ok": true,
+   "detail": "{\"shd\":{\"dbw\":\"shadow\",\"top\":487.625,\"left\":957.3125,\"w\":270.375,\"op\":1,\"filter\":\"none\",\"tr\":\"0px -2px\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, opacity\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"},\"l\":957.3125,\"r\":1227.671875}"
+  },
+  {
+   "lock": "V13-4",
+   "where": "the bar brightens (never darkens)",
+   "ok": true,
+   "detail": "[\"brightness(1.02) saturate(1.08)\"]"
+  },
+  {
+   "lock": "V13-4",
+   "where": "another row changes nothing (place, size, opacity, filter, translate)",
+   "ok": true,
+   "detail": "{\"before\":[{\"dbw\":\"hit\",\"top\":444.625,\"left\":861.75,\"w\":365.953125,\"op\":1,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0s\",\"prop\":\"none\",\"tf\":\"ease\"},{\"dbw\":\"shadow\",\"top\":444.625,\"left\":861.75,\"w\":365.953125,\"op\":0,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0s\",\"prop\":\"none\",\"tf\":\"ease\"}],\"after\":[{\"dbw\":\"hit\",\"top\":444.625,\"left\":861.75,\"w\":365.953125,\"op\":1,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, opacity\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"},{\"dbw\":\"shadow\",\"top\":444.625,\"left\":861.75,\"w\":365.953125,\"op\":0,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, opacity\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"}]}"
+  },
+  {
+   "lock": "V13-4",
+   "where": "the lift and the shadow take .16s, eased out",
+   "ok": true,
+   "detail": "[{\"dbw\":\"hit\",\"top\":489.625,\"left\":957.3125,\"w\":270.375,\"op\":1,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, opacity\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"},{\"dbw\":\"shadow\",\"top\":489.625,\"left\":957.3125,\"w\":270.375,\"op\":0,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, opacity\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"},{\"dbw\":\"bar\",\"top\":489.625,\"left\":957.3125,\"w\":30.625,\"op\":1,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, filter\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"},{\"dbw\":\"bar\",\"top\":489.625,\"left\":989.9375,\"w\":107.21875,\"op\":1,\"filter\":\"none\",\"tr\":\"none\",\"dur\":\"0.16s, 0.16s\",\"prop\":\"translate, filter\",\"tf\":\"cubic-bezier(0.22, 1, 0.36, 1), ease\"}]"
+  },
+  {
+   "lock": "V13-4",
+   "where": "in the lifted bar's bottom 1px, at its rounded start: still lifted",
+   "ok": true,
+   "detail": "{\"hov\":true,\"under\":\"hit\"}"
+  },
+  {
+   "lock": "V13-4",
+   "where": "a click there opens its peek",
+   "ok": true,
+   "detail": "{\"opened\":\"seed-query-7\",\"want\":\"seed-query-7\"}"
+  },
+  {
+   "lock": "V13-4",
+   "where": "reduced motion: nothing moves",
+   "ok": true,
+   "detail": "[0,0,0,0,0,0,0]"
+  },
+  {
+   "lock": "V13-4",
+   "where": "reduced motion: the shadow still shows",
+   "ok": true,
+   "detail": "{\"still\":[0,0,0,0,0,0,0],\"shd\":1}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "the ruler's background is the List header's",
+   "ok": true,
+   "detail": "{\"ruler\":\"rgb(232, 189, 180)\",\"list\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "no hairline under the ruler",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "lock": "V13-5",
+   "where": "labels (months and week numbers) ≥ 4.5:1",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V13-5",
+   "where": "ticks at 22% ink, month lines at 10%",
+   "ok": true,
+   "detail": "{\"ticks\":[\"rgba(28, 19, 15, 0.22)\"],\"months\":[\"rgba(28, 19, 15, 0.1)\"]}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "the Today pill: navy, white words",
+   "ok": true,
+   "detail": "{\"bg\":\"rgb(42, 58, 82)\",\"c\":\"rgb(255, 255, 255)\"}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "the cursor chip: white, navy words, a 1.5px navy outline and no halo",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"bg\":\"rgb(255, 255, 255)\",\"c\":\"rgb(42, 58, 82)\",\"sh\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"inTop\":true,\"inBot\":true}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "the cursor chip sits inside the ruler",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"bg\":\"rgb(255, 255, 255)\",\"c\":\"rgb(42, 58, 82)\",\"sh\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"inTop\":true,\"inBot\":true}"
+  },
+  {
+   "lock": "V13-5",
+   "where": "the edge chip: navy, white words",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"t\":\"Today →\",\"bg\":\"rgb(42, 58, 82)\",\"c\":\"rgb(255, 255, 255)\"}"
+  },
+  {
+   "lock": "V13-1",
+   "where": "no page errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "data": {
+  "card": {
+   "list": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.13,
+    "w": 992
+   },
+   "birds": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.13,
+    "w": 992
+   }
+  },
+  "population": {
+   "rows": 88,
+   "quiet": 38,
+   "pastYou": 2,
+   "offer": 2,
+   "pass": 15,
+   "nodate": 6,
+   "beforeOld": 2,
+   "d0": -957,
+   "oldD0": -365
+  },
+  "p1-fit": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 16
+  },
+  "months-fit": {
+   "n": 13,
+   "hits": []
+  },
+  "left-fit": {
+   "n": 88,
+   "d0": -957,
+   "cw": 976,
+   "sw": 976,
+   "minDx": 25.81,
+   "near": [],
+   "square": [],
+   "outside": [],
+   "maxR": 930.9
+  },
+  "p1-middle": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 24
+  },
+  "months-middle": {
+   "n": 28,
+   "hits": []
+  },
+  "p1-close": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 41
+  },
+  "p1-close-panned": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 41
+  },
+  "p1-middle-after-close": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 24
+  },
+  "p1-fit-after-zoom": {
+   "n": 49,
+   "offers": 2,
+   "bad": [],
+   "figs": [],
+   "bh": 16
+  },
+  "fades-start": {
+   "sl": 0,
+   "more": true,
+   "l": {
+    "op": 0,
+    "on": "0",
+    "w": 28,
+    "l": 0,
+    "r": 948,
+    "top": 32,
+    "bg": "linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   },
+   "r": {
+    "op": 1,
+    "on": "1",
+    "w": 28,
+    "l": 948,
+    "r": 0,
+    "top": 32,
+    "bg": "linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   }
+  },
+  "fades-middle": {
+   "sl": 600,
+   "more": true,
+   "l": {
+    "op": 1,
+    "on": "1",
+    "w": 28,
+    "l": 0,
+    "r": 948,
+    "top": 32,
+    "bg": "linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   },
+   "r": {
+    "op": 1,
+    "on": "1",
+    "w": 28,
+    "l": 948,
+    "r": 0,
+    "top": 32,
+    "bg": "linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   }
+  },
+  "fades-end": {
+   "sl": 1443,
+   "more": false,
+   "l": {
+    "op": 1,
+    "on": "1",
+    "w": 28,
+    "l": 0,
+    "r": 948,
+    "top": 32,
+    "bg": "linear-gradient(90deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   },
+   "r": {
+    "op": 0,
+    "on": "0",
+    "w": 28,
+    "l": 948,
+    "r": 0,
+    "top": 32,
+    "bg": "linear-gradient(270deg, rgb(255, 255, 255), rgba(255, 255, 255, 0))"
+   }
+  },
+  "names": {
+   "n": 11,
+   "slid": [
+    28
+   ],
+   "min": 28,
+   "panTo": {
+    "id": "seed-cal-passed865-q",
+    "a": 31.5,
+    "b": 3593.1,
+    "sl": 192
+   }
+  },
+  "hover": {
+   "id": "seed-query-7",
+   "other": "seed-pkgq-3",
+   "kinds": [
+    "bar",
+    "due-mark",
+    "evmark",
+    "name",
+    "figure"
+   ],
+   "moved": [
+    {
+     "dbw": "bar",
+     "dy": -2
+    },
+    {
+     "dbw": "bar",
+     "dy": -2
+    },
+    {
+     "dbw": "bar",
+     "dy": -2
+    },
+    {
+     "dbw": "due-mark",
+     "dy": -2
+    },
+    {
+     "dbw": "evmark",
+     "dy": -2
+    },
+    {
+     "dbw": "name",
+     "dy": -2
+    },
+    {
+     "dbw": "figure",
+     "dy": -2
+    }
+   ],
+   "shd": {
+    "dbw": "shadow",
+    "top": 487.625,
+    "left": 957.3125,
+    "w": 270.375,
+    "op": 1,
+    "filter": "none",
+    "tr": "0px -2px",
+    "dur": "0.16s, 0.16s",
+    "prop": "translate, opacity",
+    "tf": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+   },
+   "timing": [
+    {
+     "dbw": "hit",
+     "top": 489.625,
+     "left": 957.3125,
+     "w": 270.375,
+     "op": 1,
+     "filter": "none",
+     "tr": "none",
+     "dur": "0.16s, 0.16s",
+     "prop": "translate, opacity",
+     "tf": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+     "dbw": "shadow",
+     "top": 489.625,
+     "left": 957.3125,
+     "w": 270.375,
+     "op": 0,
+     "filter": "none",
+     "tr": "none",
+     "dur": "0.16s, 0.16s",
+     "prop": "translate, opacity",
+     "tf": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+     "dbw": "bar",
+     "top": 489.625,
+     "left": 957.3125,
+     "w": 30.625,
+     "op": 1,
+     "filter": "none",
+     "tr": "none",
+     "dur": "0.16s, 0.16s",
+     "prop": "translate, filter",
+     "tf": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+     "dbw": "bar",
+     "top": 489.625,
+     "left": 989.9375,
+     "w": 107.21875,
+     "op": 1,
+     "filter": "none",
+     "tr": "none",
+     "dur": "0.16s, 0.16s",
+     "prop": "translate, filter",
+     "tf": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    }
+   ]
+  },
+  "held": {
+   "hov": true,
+   "under": "hit",
+   "opened": "seed-query-7",
+   "edgePt": {
+    "x": 975.3125,
+    "y": 520.625
+   }
+  },
+  "calm": {
+   "still": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "shd": 1
+  },
+  "ruler": {
+   "bg": "rgb(232, 189, 180)",
+   "bb": "0px",
+   "labels": [
+    {
+     "t": "22",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "29",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "May",
+     "k": "month",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "6",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "13",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "20",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "27",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "Jun",
+     "k": "month",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "10",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "17",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "24",
+     "k": "day",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    },
+    {
+     "t": "Jul",
+     "k": "month",
+     "c": "rgb(28, 19, 15)",
+     "cr": 10.76
+    }
+   ],
+   "ticks": [
+    "rgba(28, 19, 15, 0.22)"
+   ],
+   "months": [
+    "rgba(28, 19, 15, 0.1)"
+   ],
+   "tp": {
+    "bg": "rgb(42, 58, 82)",
+    "c": "rgb(255, 255, 255)"
+   },
+   "listPink": "rgb(232, 189, 180)"
+  },
+  "chip": {
+   "hidden": false,
+   "bg": "rgb(255, 255, 255)",
+   "c": "rgb(42, 58, 82)",
+   "sh": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "inTop": true,
+   "inBot": true
+  },
+  "edge": {
+   "hidden": false,
+   "t": "Today →",
+   "bg": "rgb(42, 58, 82)",
+   "c": "rgb(255, 255, 255)"
+  }
+ }
+}
