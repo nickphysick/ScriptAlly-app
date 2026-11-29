@@ -2,6 +2,8 @@
 
 Branch `todo-journeys-v1-1`, from `e701b522d`: the line dev served (`…-dhv1-tjv1`, index-CkR6FVFL.js), which holds To-do journeys v1. Dev only, desktop only. Nothing merged to main; nothing to prod. Housekeeping untouched.
 
+**Deployed to dev (hosting only):** `dev/bew33-…-dhv1-tjv1-ebv2-tj11` @ `e7e117c38`. That is the line dev then served (`…-tjv1-ebv2` @ `6a2cd7874`, index-CdSSLvG5.js: Dashboard Expected back v2 over v1) with this branch merged cleanly. Dev serves **index-BABEDjMe.js**, matching the build. K1–K8 on the merged tree: 13 of 13.
+
 ## False premises (against the code)
 
 1. **The reply-time control on the To-do desk is not shared, but the slider inside it is.** The control was v1's own composition, used only by the send desk and the close desk. Its slider is the app's `WeekSlider`, used in about twenty places, the phone among them. Its capitals come from the shared form CSS (`forms.css`), not from the To-do desk. Restyling `WeekSlider` itself would change the phone, which this work may not touch, and would also change Record a response, Log a query, the Card journeys and the agent card. So **the slider is not forked:** `WsReplyTime` wraps the one `WeekSlider`. Inside the To-do card only, it hides the slider's label row and end words and draws the date, chip, marks and notch around it. `WeekSlider` looks unchanged everywhere else.
