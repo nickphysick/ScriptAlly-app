@@ -18,9 +18,9 @@
  *   CU-7  the empty state's words, the Log a query link and the Today pill
  *
  * RED FIRST: `CU_MUTATE=<name>` injects one CSS fault after load (see MUT); each must turn its own lock red.
- * `CU_BASELINE=1` on the pre-change build (the line dev served, ec741d647) writes the other cards' places to
- * reports/dashboard-coming-up-v1/baseline-<w>x<h>.json, which CU-5 then compares against — and runs every lock, which
- * must go red there (no Coming up card; Birds-eye still draws the tick).
+ * `CU_BASELINE=1` writes the other cards' places to reports/dashboard-coming-up-v1/baseline-<w>x<h>.json, which CU-5
+ * then compares against. First recorded on the build before Coming up v1 (ec741d647, where every lock went red);
+ * RE-RECORDED on today's Dashboard in Expected back v2.1, so CU-5 guards the page as it is now.
  * ⚠️ IT WRITES TO THE EMULATOR (two manuscripts, seven agents, seven queries, all `cu1-` ids) and deletes them all in
  *    afterAll; every e2e:emu run imports a fresh snapshot and exports nothing anyway.
  *
@@ -143,17 +143,30 @@ const overlaps = (a: { left: number; right: number; top: number; bottom: number 
 const birdsTicks = (page: Page, scope: string) => page.evaluate((sel) => {
   const roots = [...document.querySelectorAll<HTMLElement>(sel)].filter((e) => e.getBoundingClientRect().width > 0);
   let cls = 0, shape = 0, bars = 0, named = 0;
+  const seen: string[] = [];
   for (const r of roots) {
     cls += r.querySelectorAll('.dbw-tick, .bw-tick, [data-dbw="tick"], [data-bw="tick"]').length;
     bars += r.querySelectorAll('[data-dbw="bar"], [data-bw="bar"]').length;
     named += r.querySelectorAll('[data-bw="name"], [data-dbw="row"]').length;
-    shape += [...r.querySelectorAll("i, span, div")].filter((e) => {
+    /* Expected back v2.1 — REFRESHED: an end mark is a thin upright AT A BAR'S END (within 3px of its right edge, across
+       its height). Birds-eye v1.3 draws other thin uprights of its own (the today line's pieces, the lift, guides), and
+       the old "any thin upright outside the ruler" counted 29 — every one a short stage's own bar sliver. */
+    const barBoxes = [...r.querySelectorAll('[data-dbw="bar"], [data-bw="bar"]')].map((e) => e.getBoundingClientRect());
+    const hits = [...r.querySelectorAll("i, span, div")].filter((e) => {
       const b = e.getBoundingClientRect();
       if (!(b.width > 0 && b.width <= 3 && b.height >= 8 && b.height <= 40)) return false;
-      return !e.closest('[data-dbw="ruler"], [data-bw="ruler"], .dbw-ruler, .bw-ruler');
-    }).length;
+      if (e.closest('[data-dbw="ruler"], [data-bw="ruler"], .dbw-ruler, .bw-ruler')) return false;
+      /* a bar is never its own end mark, nor are its hit area and shadow: Birds-eye v1.3 draws a short stage as a bar
+         sliver 3px wide or less, with its hit area and shadow the same width (the old detector counted 29 of them) */
+      if (e.matches('[data-dbw="bar"], [data-bw="bar"], [data-dbw="hit"], [data-bw="hit"], [data-dbw="shadow"], [data-bw="shadow"]')) return false;
+      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      return barBoxes.some((x) => Math.abs(cx - x.right) <= 3 && cy >= x.top - 4 && cy <= x.bottom + 4);
+    });
+    shape += hits.length;
+    /* what they are, for the ledger: the tag, class and data attributes of each kind found */
+    for (const e of hits) { const d = `${e.tagName.toLowerCase()}.${(e.getAttribute("class") ?? "").trim().replace(/\s+/g, ".")}${[...e.attributes].filter((a) => a.name.startsWith("data-")).map((a) => `[${a.name}=${a.value}]`).join("")}`; if (!seen.includes(d)) seen.push(d); }
   }
-  return { roots: roots.length, cls, shape, bars, named };
+  return { roots: roots.length, cls, shape, bars, named, seen: seen.slice(0, 6) };
 }, scope);
 
 /* not serial: a red in one test must not skip the others (the baseline is meant to go red everywhere); a restarted worker
@@ -215,7 +228,9 @@ for (const mut of MUTS) for (const vp of mut ? [SIZES[0]] : SIZES) {
     ];
     L.check("CU-4", where, m.rows.length > 0 && cut.length === 0, cut.length ? cut.join(" · ") : `${m.rows.length * 3 + m.ruler.length} text boxes whole`);
 
-    /* CU-5 · the other cards stay put */
+    /* CU-5 · the other cards stay put. Expected back v2.1 — the baseline files were RE-RECORDED on today's Dashboard
+       (CU_BASELINE=1 on dashboard-expected-back-v2-1): the ones from before Coming up v1 counted every later change
+       (v1.1's heads, With you) as "moved" */
     const bf = `${DIR}/baseline-${where}.json`;
     if (BASELINE && !mut) writeFileSync(bf, JSON.stringify({ others: m.others, grid: m.grid }, null, 1));
     const base = existsSync(bf) ? JSON.parse(readFileSync(bf, "utf8")) as Pick<Dash, "others" | "grid"> : null;
@@ -261,7 +276,8 @@ test(`CU · the empty state${BASELINE ? " · baseline" : ""}`, async ({ page }) 
   mkdirSync(`${DIR}/shots`, { recursive: true });
   if (await card.count()) await card.screenshot({ path: `${DIR}/shots/${tag()}-empty-1280x800.png` });
   L.check("CU-7", where, m.present && m.empty === "1" && m.rows.length === 0
-    && m.emptyText[0] === "Nothing with a date in the next six weeks." && m.emptyText[1] === "Dates show here once a query has a reply time, or an agent asks for more." && m.emptyText[2] === "Log a query" && m.pill === "Today",
+    /* Expected back v2.1 — REFRESHED to the words v1.1 gave the empty card (lib/comingUp CU_EMPTY_HEAD / CU_EMPTY_LINE) */
+    && m.emptyText[0] === "No replies expected in the next six weeks." && m.emptyText[1] === "Reply dates show here once a query has one. Two weeks past its date, a query moves to With you." && m.emptyText[2] === "Log a query" && m.pill === "Today",
     JSON.stringify({ present: m.present, empty: m.empty, text: m.emptyText, pill: m.pill }));
   L.write(`${tag()}-empty`);
   const reds = L.reds();
@@ -281,7 +297,7 @@ test(`CU-3 · no end mark on the desktop Birds-eye view or the phone world${BASE
     if (await b.count()) { await b.first().click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(900); }
     const t = await birdsTicks(page, '[data-dbw="sheet"]');
     if (lv === "Months") await page.screenshot({ path: `${DIR}/shots/${tag()}-desk-birds-months.png` });
-    L.check("CU-3b", `desktop ${lv}`, t.roots > 0 && t.bars > 0 && t.cls === 0 && t.shape === 0, `sheet ${t.roots}, ${t.bars} bars, class ${t.cls}, shape ${t.shape}`);
+    L.check("CU-3b", `desktop ${lv}`, t.roots > 0 && t.bars > 0 && t.cls === 0 && t.shape === 0, `sheet ${t.roots}, ${t.bars} bars, class ${t.cls}, shape ${t.shape}${t.seen.length ? ` · ${t.seen.join(" ")}` : ""}`);
   }
   /* the phone world, at every level; then again under "With you" — few enough rows that they are NAMED (the old tick
      drew only on a named row, rows 24px or more apart, with its date still ahead), so the lock has rows that could carry it */
