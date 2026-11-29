@@ -1,0 +1,138 @@
+{
+ "L2": [
+  {
+   "key": "went",
+   "h": 46,
+   "oneLine": 46,
+   "titleTop": 503,
+   "summaryTop": 505
+  },
+  {
+   "key": "when",
+   "h": 43,
+   "oneLine": 42,
+   "titleTop": 548,
+   "summaryTop": 550
+  }
+ ],
+ "L3.1280": {
+  "send": {
+   "rail": true,
+   "on": [
+    "wait"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  },
+  "rr": {
+   "rail": true,
+   "on": [
+    "wait"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  },
+  "offer": {
+   "rail": true,
+   "on": [
+    "wait"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  },
+  "nudge": {
+   "rail": true,
+   "on": [
+    "nudge"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  },
+  "quiet": {
+   "rail": true,
+   "on": [
+    "quiet"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  },
+  "own": {
+   "rail": true,
+   "on": [
+    "yours"
+   ],
+   "rows": 0,
+   "unfoldName": "Open the list"
+  }
+ },
+ "L3.1512": {
+  "rail": false,
+  "rows": 57
+ },
+ "L5": {
+  "s0": {
+   "steps": "went:done when:done reply:on",
+   "rail": false,
+   "date": "Sun 24 Jan"
+  },
+  "s1": {
+   "steps": "went:done when:done reply:on",
+   "rail": true,
+   "date": "Sun 24 Jan"
+  },
+  "s2": {
+   "steps": "went:done when:done reply:on",
+   "rail": false,
+   "date": "Sun 24 Jan"
+  }
+ },
+ "L6.send": {
+  "words": [
+   "Snooze",
+   "Dismiss"
+  ],
+  "over": 0
+ },
+ "L6.nudge": {
+  "words": [
+   "Snooze",
+   "Dismiss"
+  ],
+  "over": 0
+ },
+ "L6.offer": {
+  "words": [
+   "Snooze",
+   "Dismiss"
+  ],
+  "over": 0
+ },
+ "L6.quiet": {
+  "words": [
+   "Snooze",
+   "Dismiss"
+  ],
+  "over": 0
+ },
+ "L7.success": {
+  "w": {
+   "l": 208,
+   "r": 1240,
+   "t": 236,
+   "b": 780
+  },
+  "body": {
+   "l": 208,
+   "r": 1240,
+   "t": 236,
+   "b": 780
+  },
+  "rail": {
+   "l": 112,
+   "r": 208,
+   "t": 178,
+   "b": 780
+  }
+ },
+ "L7.signed": true
+}

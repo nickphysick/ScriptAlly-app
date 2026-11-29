@@ -56,7 +56,9 @@ export async function openList(page: Page, vp: { width: number; height: number }
   await openRoute(page, "/todo", vp);
   await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
   await page.locator(`${PG} [data-twr="unfold"]`).click();
-  await expect(page.locator(`${PG} [data-tws-row][aria-current="true"]`)).toBeVisible({ timeout: 20_000 });
+  /* RE-POINTED (To-do journeys v1.2 · Phase 4): below 1459px an open task shows the list as its rail, so the desk is
+     waited for, not an open row */
+  await expect(page.locator(`${PG} [data-tws="desk-title"]`)).toBeVisible({ timeout: 20_000 });
   await settle(page, 900);
   await pin(page);
 }
@@ -157,6 +159,14 @@ if (want("J2")) for (const vp of SIZES) test(`J2 · list, desk and card as one f
   const f = await flowRead(page);
   note(`J2.${vp.width}`, f);
   await page.screenshot({ path: `${DIR}/shots/J2-flow-${vp.width}.png` });
+  /* RE-POINTED (v1.2 · Phase 4): below 1459px an open task shows the rail, so there is no open row to join the desk;
+     the rail and the desk's other parts are checked there */
+  if (vp.width < 1459) {
+    expect.soft(await page.locator(`${PG} [data-twr="rail"][data-twr-mode="desk"]`).count(), "below the breakpoint: the rail").toBe(1);
+    expect.soft(f.colBg, "the questions column is white").toBe("rgb(255, 255, 255)");
+    expect.soft(f.marks, "the preview card is unmarked").toEqual([]);
+    return;
+  }
   expect(f.open && f.tray && f.desk, "an open row, the tray and the desk").toBeTruthy();
   expect.soft(Math.abs(f.open!.r - f.tray!.r), "the open row runs to the list's right edge").toBeLessThanOrEqual(1);
   expect.soft(f.deskLeftGap!, "the desk starts where the list ends").toBeLessThanOrEqual(1);
@@ -203,8 +213,12 @@ const deskRead = (page: Page) => page.evaluate(() => {
   };
 });
 async function openKind(page: Page, kind: string): Promise<boolean> {
+  /* RE-POINTED (v1.2 · Phase 4): where the list is the rail, its rows are reached through the list opened over the desk */
+  if (await page.locator(`${PG} [data-twr="rail"][data-twr-mode="desk"]`).count() && !(await page.locator(`${PG} [data-tj="list-over"]`).count())) {
+    await page.locator(`${PG} [data-twr="unfold"]`).click(); await page.waitForTimeout(400);
+  }
   const row = page.locator(`${PG} [data-tws-row][data-kind="${kind}"]`).first();
-  if (!(await row.count())) return false;
+  if (!(await row.count())) { if (await page.locator(`${PG} [data-tj="list-over"]`).count()) await page.keyboard.press("Escape"); return false; }
   await row.click();
   await settle(page, 700);
   return true;

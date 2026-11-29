@@ -60,13 +60,19 @@ async function openList(page: Page, vp: { width: number; height: number }) {
   await openRoute(page, "/todo", vp);
   await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
   await page.locator(`${PG} [data-twr="unfold"]`).click();
-  await expect(page.locator(`${PG} [data-tws-row][aria-current="true"]`)).toBeVisible({ timeout: 20_000 });
+  /* RE-POINTED (To-do journeys v1.2 · Phase 4): below 1459px an open task shows the list as its rail, so the desk is
+     waited for, not an open row */
+  await expect(page.locator(`${PG} [data-tws="desk-title"]`)).toBeVisible({ timeout: 20_000 });
   await settle(page, 900);
   await pin(page);
 }
 async function openKind(page: Page, kind: string): Promise<boolean> {
+  /* RE-POINTED (v1.2 · Phase 4): where the list is the rail, its rows are reached through the list opened over the desk */
+  if (await page.locator(`${PG} [data-twr="rail"][data-twr-mode="desk"]`).count() && !(await page.locator(`${PG} [data-tj="list-over"]`).count())) {
+    await page.locator(`${PG} [data-twr="unfold"]`).click(); await page.waitForTimeout(400);
+  }
   const row = page.locator(`${PG} [data-tws-row][data-kind="${kind}"]`).first();
-  if (!(await row.count())) return false;
+  if (!(await row.count())) { if (await page.locator(`${PG} [data-tj="list-over"]`).count()) await page.keyboard.press("Escape"); return false; }
   await row.click(); await settle(page, 700);
   return true;
 }
