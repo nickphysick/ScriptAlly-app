@@ -330,3 +330,24 @@ describe("Desktop Birds-eye world v1.3 — the left edge", () => {
     expect(dbFades(2000, 1000, 3000)).toEqual({ l: true, r: false });
   });
 });
+
+describe("Desktop Birds-eye world v1.3 — lift on hover", () => {
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  it("the whole bar lifts 2px with the translate property (never a transform that fights the marks' centring)", () => {
+    expect(css).toContain(".dbw-row.hov .dbw-tr > * { translate: 0 -2px; }");
+    expect(css).toMatch(/\.dbw-tr > \* \{ transition: translate \.16s cubic-bezier\(\.22, 1, \.36, 1\)/);
+    expect(css).not.toMatch(/\.hov[^{]*\{[^}]*transform:/);
+  });
+  it("a shadow under the bar's full length, shaped to its ends, shows on the lifted row only", () => {
+    expect(css).toMatch(/\.dbw-shd \{[^}]*box-shadow: 0 8px 18px -4px rgba\(31, 38, 51, \.28\), 0 2px 5px rgba\(31, 38, 51, \.12\)/);
+    expect(css).toContain(".dbw-row.hov .dbw-shd { opacity: 1; }");
+    expect(desk).toMatch(/className="dbw-shd"[^>]*borderRadius: px\(rad\)/);
+  });
+  it("the bar brightens a touch and never darkens; no other row dims; reduced motion keeps it still", () => {
+    expect(css).toContain(".dbw-row.hov .dbw-bar { filter: brightness(1.02) saturate(1.08); }");
+    expect(css).not.toMatch(/brightness\(\.9/);
+    expect(css).not.toMatch(/:not\(\.hov\)/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.dbw-row\.hov \.dbw-tr > \* \{ translate: none !important; \} \}/);
+  });
+});

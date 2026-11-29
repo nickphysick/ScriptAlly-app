@@ -103,10 +103,9 @@
 .dbw-row.glow .dbw-tr { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
 .dbw-row.fly .dbw-tr:first-child { box-shadow: inset 3px 0 0 var(--dbw-navy); }
 .dbw-tr { position: relative; flex: none; }
-/* v1.2: only a bar's parts are live — a pointer over them, and the bar tints slightly darker; the background grabs */
+/* v1.2: only a bar's parts are live — a pointer over them; the background grabs */
 .dbw-bar, .dbw-ndt, .dbw-mk, .dbw-ovd, .dbw-inm { cursor: pointer; }
-.dbw-row.hov .dbw-bar { filter: brightness(.97) saturate(1.15); }
-.dbw-bar { position: absolute; display: flex; align-items: center; padding: 0; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; transition: filter .12s; }
+.dbw-bar { position: absolute; display: flex; align-items: center; padding: 0; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; }
 .dbw-bar small { font: 400 12px var(--dbw-serif); color: var(--dbw-body); }
 /* v1.3: a piece has NO side padding (with it, any piece under 32px was drawn 32px wide — past its end, past today);
    its words carry it, in a child the piece clips (`place` sets that child's padding, never the piece's) */
@@ -131,10 +130,22 @@
 .dbw-inm:not(.two) .qc151-st > span, .dbw-inm:not(.two) .qc151-st > span > svg { width: 12px !important; height: 12px !important; }
 .dbw-inm:not(.two) .qc151-cn { width: 4px; }
 /* a mark under a name's text fades to a whisper so the name reads; it comes back as the name slides past */
-.dbw-mk, .dbw-ovd { transition: opacity .2s ease-out; }
 .dbw-row .dbw-mk.under, .dbw-row .dbw-ovd.under { opacity: .14; }
 .dbw-fig { position: absolute; transform: translateY(-50%); font: 400 13px var(--dbw-serif); color: var(--dbw-body); white-space: nowrap; pointer-events: none; }
 .dbw-fig b { font: 400 16px var(--dbw-type); color: var(--dbw-ink); margin-right: 3px; }
+/* v1.3 — LIFT ON HOVER (ref `.row.hov`): pointing at a bar part lifts that whole bar — its pieces, marks, "!", name and
+   figure — 2px together over 0.16s, eased out, with a soft shadow under its full length (`.dbw-shd`, shaped to its
+   rounded ends) fading in over the same time; the bar brightens a touch, never darkens; no other row changes. The lift
+   is the `translate` property, so the marks' own `transform` centring is untouched. Reduced motion: no movement and no
+   fade — the shadow simply shows. */
+.dbw-tr > * { transition: translate .16s cubic-bezier(.22, 1, .36, 1), opacity .16s; }
+.dbw-tr > .dbw-bar { transition: translate .16s cubic-bezier(.22, 1, .36, 1), filter .16s; }
+.dbw-tr > .dbw-mk, .dbw-tr > .dbw-ovd { transition: translate .16s cubic-bezier(.22, 1, .36, 1), opacity .2s ease-out; }
+.dbw-shd { position: absolute; pointer-events: none; opacity: 0; box-shadow: 0 8px 18px -4px rgba(31, 38, 51, .28), 0 2px 5px rgba(31, 38, 51, .12); }
+.dbw-row.hov .dbw-tr > * { translate: 0 -2px; }
+.dbw-row.hov .dbw-shd { opacity: 1; }
+.dbw-row.hov .dbw-bar { filter: brightness(1.02) saturate(1.08); }
+@media (prefers-reduced-motion: reduce) { .dbw-row.hov .dbw-tr > * { translate: none !important; } }
 
 /* ── the layers ── */
 .dbw-tip { position: fixed; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; max-width: 280px; }

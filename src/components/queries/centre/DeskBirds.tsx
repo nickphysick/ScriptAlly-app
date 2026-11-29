@@ -434,7 +434,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (tp.current) tp.current.style.opacity = Math.abs(cx - s.X(0)) < 70 && d !== 0 ? "0.25" : "1";
     if (root.current) root.current.dataset.cursor = String(d);
   };
-  /* v1.2: pointing at a bar part shows its tooltip and tints that bar slightly darker; the background shows neither */
+  /* v1.2: pointing at a bar part shows its tooltip and marks its row `.hov`; the background does neither. v1.3: `.hov`
+     lifts that whole bar 2px over a shadow and brightens it a touch (deskBirds.css); no other row changes */
   const hovRow = useRef<HTMLElement | null>(null);
   const tint = (row: HTMLElement | null) => {
     if (hovRow.current === row) return;
@@ -629,13 +630,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const bar = (r: BwRow): React.ReactNode[] => {
     if (!s) return [];
     const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, cy = L.rh / 2, my = two ? y + 10 : cy;
-    let end = r.closed ? 0 : tx, a0: number | null = null, b0 = 0;
+    let end = r.closed ? 0 : tx, a0: number | null = null, b0 = 0, sb = 0;
     if (isNoDate(r)) {
       /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
       const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
       out.push(<i key="nd" className="dbw-bar" data-dbw="bar" data-k="nodate" style={{ left: px(a), width: px(Math.max(3, b - a)), top: px(y), height: px(th), background: bandOf(Q), boxShadow: `inset 0 0 0 1px ${edgeOf(Q)}`, borderRadius: `${px(rad)} 0 0 ${px(rad)}` }} />);
       out.push(<i key="ndt" className="dbw-ndt" data-dbw="ndt" style={{ left: px(b), width: px(Math.max(0, X(28) - b)), top: px(y), height: px(th), borderColor: edgeOf(Q) }} />);
-      end = b; a0 = a; b0 = b + (X(28) - b) * 0.5;
+      end = b; a0 = a; b0 = b + (X(28) - b) * 0.5; sb = a + Math.max(3, b - a);
     } else {
       let segs: BwSeg[] = rowSegs(r, quietDays);
       /* closed: the bar ends at the closing (the phone's short grey cap is dropped; the pass's own mark sits there) */
@@ -649,7 +650,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
         const k = `${i}`, e = edgeOf(g.st);
         if (g.k === "stage") {
           const gap = g.last ? 0 : 2, bx = dbPieceBox(a, b - gap, 3), w = bx.w, rr = g.last && !g.cont;
-          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
+          end = Math.max(end, b); b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
           let words: React.ReactNode = null;
           /* two lines: the stage's short name and date along the bottom, where they fit whole (`place` hides one that
              a pan has made too tight). The words carry the padding, never the piece (v1.3) */
@@ -658,19 +659,22 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
             style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
         } else if (g.k === "ahead") {
           const bx = dbPieceBox(a, b, 2), w = bx.w, lead = aheadLead(r), full = `${lead} ${dm(g.d, nowMs)}`;
-          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
+          end = Math.max(end, b); b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
           const t = two && aheadTx(lead, dm(g.d, nowMs), w) === full ? full : "";
           out.push(<i key={k} className={`dbw-bar ah${two ? " two" : ""}`} data-dbw="bar" data-k="ahead" data-st={g.st} data-b={b.toFixed(1)}
             style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <span className="dbw-pw"><small>{t}</small></span> : null}</i>);
         } else {
           const bx = dbPieceBox(a, b, 2), w = bx.w, quiet = g.k === "quiet";
-          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
+          end = Math.max(end, b); b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
           out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st} data-b={b.toFixed(1)}
             style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
           if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" data-x={a.toFixed(1)} data-r={sz / 2} title="Past its reply date" style={{ left: px(a), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
         }
       });
     }
+    /* v1.3 (ref `.shd`): the lift's shadow, under the bar's full length and shaped to its rounded ends — first in the
+       row so every piece draws over it; it shows only while the row is lifted (`.hov`) */
+    if (a0 != null && sb > a0) out.unshift(<i key="shd" className="dbw-shd" data-dbw="shadow" aria-hidden="true" style={{ left: px(a0), width: px(sb - a0), top: px(y), height: px(th), borderRadius: px(rad) }} />);
     /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any level — the bar's rounded end is the date */
     /* the marks, at every zoom: materials asked for, and a pass */
     r.ev.forEach((e, i) => {
