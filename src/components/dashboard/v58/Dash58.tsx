@@ -697,7 +697,8 @@ export const Dash58: React.FC<Dash58Props> = ({
               {/* Dashboard v3, Phase 5: Getting started by stage — before the first query the full card leads and Next up is
                   not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
                   all done or hidden, gone */}
-              {!pre && <Dash2Next loading={loading} plan={nextPlan} ctx={taskCtx} onView={viewTask} onStep={stepTask} onSeeAll={() => onNavigate(plan.all.tab, plan.all.sub)} />}
+              {!pre && <Dash2Next loading={loading} plan={nextPlan} ctx={taskCtx} onView={viewTask} onStep={stepTask} onSeeAll={() => onNavigate(plan.all.tab, plan.all.sub)}
+                nextBack={back.items[0] ? { name: back.items[0].r.name, when: back.items[0].when } : null} />}
               {(gsPlace === "lead" || gsPlace === "under-next") && (
                 <div className="d2-gs" data-d2="gs-slot">
                   <GsSheet loading={loading} rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />

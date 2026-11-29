@@ -50,7 +50,8 @@ describe("Coming up v1 — the card", () => {
     const h = render(ITEMS), body = h.slice(h.indexOf('data-cu="body"'), h.indexOf('data-cu="foot"'));
     expect(body).not.toContain("<button");
   });
-  it("the empty state: its words and the Log a query link", () => {
+  it("the empty state (With you + Expected back v1, Phase 3): its words and the Log a query link", () => {
+    expect([CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK]).toEqual(["No replies expected in the next six weeks.", "Reply dates show here once a query has one. Anything past its date is in With you.", "Log a query"]);
     const h = render([]);
     for (const w of [CU_EMPTY_HEAD, CU_EMPTY_LINE, `>${CU_EMPTY_LINK}<`]) expect(h, w).toContain(w);
     expect(h).toContain('data-empty="1"');

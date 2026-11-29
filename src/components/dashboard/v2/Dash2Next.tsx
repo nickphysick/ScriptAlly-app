@@ -23,13 +23,12 @@ import React, { useMemo } from "react";
 import type { QueryStatus } from "../../../types";
 import type { ListAction, ListItem, ListPlan } from "../../../lib/dashList";
 import type { TaskCtx } from "../../../lib/dashTaskCard";
-import { CAUGHT_UP } from "../v71/Dash71Task";
 import { StatusDot } from "../../StatusDot";
 import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
-import { WY_SEE_ALL, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, type WyWhen } from "../../../lib/withYou";
+import { WY_NEXT_LEAD, WY_NOTHING, WY_SEE_ALL, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, type WyWhen } from "../../../lib/withYou";
 import "./nextUp.css";
 
 export const SEE_ALL = WY_SEE_ALL;
@@ -114,7 +113,9 @@ export const Dash2Next: React.FC<{
   /** a lead button: opens the slide-out at the task's step, filled in and waiting (rows' `onView` where omitted) */
   onStep?: (a: ListAction) => void;
   onSeeAll: () => void;
-}> = ({ loading, plan, ctx, onView, onStep = onView, onSeeAll }) => {
+  /** the first reply Expected back shows, for the empty panel's second line; null when Expected back is empty too */
+  nextBack?: { name: string; when: string } | null;
+}> = ({ loading, plan, ctx, onView, onStep = onView, onSeeAll, nextBack = null }) => {
   /* the measurement's review aid (development builds only; the MODE literal is replaced at build time, so production
      ships none of it): `window.__SA_NEXT_LEAD = "<kind>"` puts that kind's first task in the lead, the rest in order,
      so every kind can be measured leading on one seeded account. The plan and its order are untouched. */
@@ -142,7 +143,12 @@ export const Dash2Next: React.FC<{
         {loading ? (
           <div className="d2-nup d2-sk" aria-hidden="true"><span className="d2-skl" /></div>
         ) : !top || !lead ? (
-          <p className="d2-empty" data-d2="next-empty">{CAUGHT_UP}</p>
+          /* Dashboard "With you" + "Expected back" v1, Phase 3: the last fallback — no task, no housekeeping, no agent
+             ready to query. In the journey card's place, a soft slate panel; the next reply only while Expected back has one. */
+          <div className="nu-nothing" data-d2="next-empty">
+            <p data-nu="nothing">{WY_NOTHING}</p>
+            {nextBack ? <span data-nu="next-back">{WY_NEXT_LEAD}<b>{nextBack.name}</b>, {nextBack.when}.</span> : null}
+          </div>
         ) : (
           <>
             <div className="d2-nup nu-lead" data-d2="next-top" data-key={top.key} data-kind={lead.kind}

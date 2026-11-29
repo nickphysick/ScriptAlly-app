@@ -11,7 +11,7 @@ import type { EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import { DAY, bwRow, type BwRow } from "./birdsWorld";
 import {
-  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB,
+  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB,
 } from "./comingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime(); // Sat 28 Nov 2026
@@ -94,3 +94,15 @@ describe("Coming up v1 — the slice", () => {
     expect(r.labels.every((l) => (l.month ? /^\d+ \w+$/.test(l.text) : /^\d+$/.test(l.text)))).toBe(true);
   });
 });
+
+describe("Expected back — the empty ruler (Phase 3)", () => {
+  it("the whole body's width, a week back to six ahead; Today 7 of 49 days in; the pill clear of every label", () => {
+    const s = cuEmptyScale(440), r = cuRuler(s, NOW);
+    expect([s.NW, s.TW, s.D0]).toEqual([0, 440, -7]);
+    expect(s.tx).toBeCloseTo(440 * 7 / 49, 5);
+    expect(r.ticks.length).toBe(7);
+    for (const l of r.labels) expect(Math.abs(l.x - s.tx), l.text).toBeGreaterThanOrEqual(52);
+    expect(r.pill).toBeCloseTo(Math.max(24, s.tx), 5);
+  });
+});
+

@@ -84,3 +84,20 @@ describe("NU1-card · the rows beneath (With you + Expected back v1: matched 52p
     expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-cnt" data-d2="count">4<\/span><span class="d2-meta"><button[^>]*>See all →</);
   });
 });
+
+describe("With you (With you + Expected back v1, Phase 3) — the empty panel", () => {
+  const empty = (nextBack: { name: string; when: string } | null) => renderToStaticMarkup(
+    <Dash2Next loading={false} plan={plan([])} ctx={ctx} onView={() => {}} onSeeAll={() => {}} nextBack={nextBack} />);
+  it("no task: the soft slate panel in the journey card's place, and the next reply expected", () => {
+    const h = empty({ name: "Priya Kapoor", when: "in 6 days" });
+    expect(h).toContain('class="nu-nothing" data-d2="next-empty"><p data-nu="nothing">Nothing for you to do.</p><span data-nu="next-back">Next reply expected: <b>Priya Kapoor</b>, in 6 days.</span>');
+    expect(h).not.toContain('data-d2="next-top"');
+    expect(h).toContain('data-d2="count">0<');
+  });
+  it("…and no second line when Expected back is empty too", () => {
+    const h = empty(null);
+    expect(h).toContain(">Nothing for you to do.<");
+    expect(h).not.toContain("Next reply expected");
+  });
+});
+

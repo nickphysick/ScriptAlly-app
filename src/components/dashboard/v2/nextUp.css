@@ -73,6 +73,14 @@
 .d58.d2 .nu-when { flex: none; margin-left: auto; text-align: right; line-height: 1.25; white-space: nowrap; font-size: 13px; color: #6b6f78; }
 .d58.d2 .nu-when b { font-weight: 600; font-size: 14px; color: var(--d2-ink); }
 
+/* With you's empty panel (ref v4 `.nothing`) */
+.d58.d2 .nu-nothing { padding: 20px 18px; border-radius: 14px; background: #eef1f5; font-family: var(--d58-serif); }
+.d58.d2 .nu-nothing :is(p, span, b) { font-family: inherit; }
+.d58.d2 .nu-nothing p { margin: 0 0 6px; font-family: var(--d58-type) !important; font-size: 22px; line-height: 1.25; color: var(--d2-ink); }
+.d58.d2 .nu-nothing p:last-child { margin-bottom: 0; }
+.d58.d2 .nu-nothing span { display: block; font-size: 15px; line-height: 1.4; color: #4a4f5a; }
+.d58.d2 .nu-nothing b { font-weight: 600; color: var(--d2-ink); }
+
 /* ── Phase 3 · the buttons: one filled (`.d2-open`, the filled primitive), gone quiet's second the outline primitive ── */
 .d58.d2 .nu-acts .nu-out { flex: none; }
 

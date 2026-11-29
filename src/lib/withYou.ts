@@ -18,6 +18,9 @@ import { spanDays } from "./phoneV5";
 
 export const WY_TITLE = "With you";
 export const WY_SEE_ALL = "See all →";
+/** the empty panel (Phase 3): the card's last fallback, after its tasks, housekeeping and agents ready to query */
+export const WY_NOTHING = "Nothing for you to do.";
+export const WY_NEXT_LEAD = "Next reply expected: ";
 
 /** With you's tasks, in the plan's order (the journey card's lead first) */
 export function withYouItems(plan: ListPlan): readonly ListItem[] {

@@ -85,12 +85,19 @@ export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: R
 }
 
 /* ── the slice's scale ── */
-export interface CuScale { W: number; NW: number; TW: number; PPD: number; X: (d: number) => number; tx: number; c0: number }
+export interface CuScale { W: number; NW: number; TW: number; PPD: number; X: (d: number) => number; tx: number; c0: number; D0: number }
 /** W: the card body's inner width. The name column is max(168, 31% of it); the track takes the rest. */
 export function cuScale(W: number): CuScale {
   const NW = Math.round(Math.max(CU_NAME_MIN, W * CU_NAME_SHARE)), TW = Math.max(0, W - NW), PPD = TW / (CU_AHEAD + CU_BACK);
   const X = (d: number) => (Math.max(-CU_BACK, Math.min(CU_AHEAD, d)) + CU_BACK) * PPD;
-  return { W, NW, TW, PPD, X, tx: X(0), c0: X(0) + CU_CAP_GAP };
+  return { W, NW, TW, PPD, X, tx: X(0), c0: X(0) + CU_CAP_GAP, D0: -CU_BACK };
+}
+/** the empty state's ruler (ref v4): the whole body's width, a week back to six weeks ahead, no name column */
+export const CU_EMPTY_BACK = 7;
+export function cuEmptyScale(W: number): CuScale {
+  const PPD = W / (CU_AHEAD + CU_EMPTY_BACK);
+  const X = (d: number) => (Math.max(-CU_EMPTY_BACK, Math.min(CU_AHEAD, d)) + CU_EMPTY_BACK) * PPD;
+  return { W, NW: 0, TW: W, PPD, X, tx: X(0), c0: X(0) + CU_CAP_GAP, D0: -CU_EMPTY_BACK };
 }
 
 /* ── the ruler: a tick on each Monday; the first label in a month is "d Mon" (600), the rest the day ── */
@@ -99,7 +106,7 @@ export interface CuLabel { x: number; d: number; text: string; month: boolean }
 export function cuRuler(s: CuScale, nowMs: number): { ticks: CuTick[]; labels: CuLabel[]; pill: number } {
   const ticks: CuTick[] = [], labels: CuLabel[] = [];
   let seen = false, lastX = -99;
-  for (let d = -CU_BACK; d <= CU_AHEAD; d++) {
+  for (let d = s.D0; d <= CU_AHEAD; d++) {
     const t = dateOf(d, nowMs);
     if (t.getDay() !== 1) continue;
     const x = s.X(d);
@@ -118,8 +125,8 @@ export const cuDayAt = (s: CuScale, x: number): number => Math.round(x / (s.PPD 
 /* ── the card's words ── */
 export const CU_TITLE = "Expected back";
 export const CU_BIRDS = "Birds-eye view →";
-export const CU_EMPTY_HEAD = "Nothing with a date in the next six weeks.";
-export const CU_EMPTY_LINE = "Dates show here once a query has a reply time, or an agent asks for more.";
+export const CU_EMPTY_HEAD = "No replies expected in the next six weeks.";
+export const CU_EMPTY_LINE = "Reply dates show here once a query has one. Anything past its date is in With you.";
 export const CU_EMPTY_LINK = "Log a query";
 /** the footnote (ref v4, Info icon "Footnote") and its "more" line: "2 more, from Tue 5 Jan →" */
 export const EB_FOOT = "Past its reply date? It moves to With you.";

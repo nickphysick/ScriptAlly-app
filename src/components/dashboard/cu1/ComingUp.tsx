@@ -29,7 +29,7 @@ import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_BIRDS, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  EB_FOOT, cuDayAt, cuRuler, cuScale, ebMore, type CuItem, type CuScale, type ExpectedBack,
+  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebMore, type CuItem, type CuScale, type ExpectedBack,
 } from "../../../lib/comingUp";
 import { EbInfo } from "./EbInfo";
 import "./comingUp.css";
@@ -148,16 +148,24 @@ export const ComingUp: React.FC<{
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
           {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty ? (
+            /* Dashboard "With you" + "Expected back" v1, Phase 3 (ref v4): the words, the link, then the empty ruler with
+               the Today pill across the whole body, a week back to six weeks ahead */
             <>
-              {s ? (
-                <div className="cu-sl is-empty" data-cu="slice">
-                  {rulerRow}
-                  <span className="cu-fz" style={{ left: px(s.NW + s.tx), width: px(s.TW - s.tx), top: px(CU_RULER), height: px(10) }} />
-                </div>
-              ) : null}
               <p className="cu-eh" data-cu="empty-head">{CU_EMPTY_HEAD}</p>
               <p className="cu-el" data-cu="empty-line">{CU_EMPTY_LINE}</p>
               <button type="button" className="d2-link cu-log" data-cu="log" onClick={onLog}>{CU_EMPTY_LINK}</button>
+              {W > 0 ? (() => {
+                const es = cuEmptyScale(W), er = cuRuler(es, nowMs);
+                return (
+                  <div className="cu-er" data-cu="empty-ruler">
+                    <div className="cu-rt" data-cu="ruler" style={{ width: px(es.TW), height: px(CU_RULER) }}>
+                      {er.ticks.map((t) => <span key={`k${t.d}`} className="cu-rk" style={{ left: px(t.x) }} />)}
+                      {er.labels.map((l) => <span key={`l${l.d}`} className="cu-rm" data-cu="rm" style={{ left: px(l.x) }}>{l.month ? <b>{l.text}</b> : l.text}</span>)}
+                      <span className="cu-pill" data-cu="today-pill" style={{ left: px(er.pill) }}>Today</span>
+                    </div>
+                  </div>
+                );
+              })() : null}
             </>
           ) : (
             <div className={`cu-sl${arr ? " arr" : ""}`} data-cu="slice" data-nw={s?.NW} data-tw={s?.TW} data-tx={s ? Math.round(s.tx * 100) / 100 : undefined}
