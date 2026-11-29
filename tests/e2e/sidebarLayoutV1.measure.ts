@@ -365,7 +365,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       let cur = "";
       document.querySelectorAll(".ws-pin .ws-nav > *").forEach((e) => {
         if (e.classList.contains("ws-glabel")) { cur = (e.textContent ?? "").trim(); out[cur] = []; }
-        else if (e.classList.contains("ws-ni") && cur) out[cur].push(e.getAttribute("aria-label") ?? "");
+        else if (e.classList.contains("ws-ni") && cur) out[cur].push((e.querySelector(".ws-lbl")?.textContent ?? "").trim());
       });
       return out;
     });

@@ -99,7 +99,7 @@ export const railCount = (n: number): string => (n > 99 ? "99" : String(n));
  *  rail. The view below is the rail itself, hook-free, so a source test can call it as a function. */
 export const SidebarRail: React.FC<SidebarRailProps> = (props) => {
   const rm = useRailMenu({
-    sections: props.sections, hit: props.hit, locked: props.locked, onGo: props.onGo,
+    sections: props.sections, icons: props.icons, hit: props.hit, locked: props.locked, onGo: props.onGo,
     disabled: props.expanded || props.settingsMode,
   });
   return <SidebarRailView {...props} rm={rm} />;

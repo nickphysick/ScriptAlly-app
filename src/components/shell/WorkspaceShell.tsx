@@ -36,6 +36,7 @@ import { EdgeFadeScroll } from "../EdgeFadeScroll";
 import { planLine, resolveScopedManuscript } from "../../lib/shellSidebar";
 import {
   ShellSection, barPageName, openForHit, sectionClick, sectionRowState, shellHitFor, sidebarLabel,
+  inkCount,
 } from "../../lib/workspaceShell";
 import { searchShortcut } from "./primitives";
 import { TabStrip, StripTab } from "./FolderTab";
@@ -150,10 +151,9 @@ export function msMeta(ms: { genre?: string; wordCount?: number }): string {
   return bits.join(" · ");
 }
 
-/** The to-do pill's figure — "99+" above 99 (ink shell v1). */
-export function inkCount(n: number): string {
-  return n > 99 ? "99+" : String(n);
-}
+/* The to-do pill's figure ("99+" above 99) moved to lib/workspaceShell (sidebar layout v1), so the rail's page panels
+   print the same figure; re-exported for its existing importers. */
+export { inkCount };
 
 /** The feedback mark — the speech bubble the ref draws, shared by the card, the button and the icon. */
 const FEEDBACK_ICON = (
