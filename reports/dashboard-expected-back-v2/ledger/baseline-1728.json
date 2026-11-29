@@ -1,0 +1,344 @@
+[
+ {
+  "id": "EB-1",
+  "where": "1728 · A",
+  "ok": false,
+  "note": "eb2-a-p00: \"Reply due today\" [b \"Reply due\" 600] | eb2-a-p01: \"Reply due tomorrow\" [b \"Reply due\" 600] | eb2-a-p06: \"Reply due in 6 days\" [b \"Reply due\" 600] | eb2-a-p13: \"Reply due in 13 days\" [b \"Reply due\" 600] | eb2-a-p14: \"Reply due in 2 weeks\" [b \"Reply due\" 600]"
+ },
+ {
+  "id": "EB-2",
+  "where": "1728 · A",
+  "ok": false,
+  "note": "Reply due todayEleanor VossVo | Reply due tomorrowSamuel Osei | Reply due in 6 daysRuth Penha | Reply due in 13 daysPriya Kap | Reply due in 2 weeksiNo reply"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":879.765625,\"r\":1143.15625,\"b\":933.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":931.765625,\"r\":1147.8125,\"b\":985.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":983.765625,\"r\":1128.984375,\"b\":1037.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":1035.765625,\"r\":1146.609375,\"b\":1089.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": false,
+  "note": "box {\"l\":879.296875,\"t\":1087.765625,\"r\":1141.453125,\"b\":1141.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · edge",
+  "ok": false,
+  "note": "box {\"l\":1265.96875,\"t\":1110.765625,\"r\":1528.125,\"b\":1164.546875} in 1728×1117"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · focus",
+  "ok": false,
+  "note": "no tooltip on focus"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · Escape",
+  "ok": true,
+  "note": "after Escape"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · blur",
+  "ok": false,
+  "note": "after blur"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · scroll",
+  "ok": false,
+  "note": "open, then scrolled"
+ },
+ {
+  "id": "EB-1",
+  "where": "1728 · B",
+  "ok": false,
+  "note": "eb2-b-m10: \"Reply was due 10 days ago\" [b \"Reply was due\" 600] | eb2-b-m01: \"Reply was due yesterday\" [b \"Reply was due\" 600] | eb2-b-p18: \"Reply due in 3 weeks\" [b \"Reply due\" 600] | eb2-b-p36: \"Reply due in 5 weeks\" [b \"Reply due\" 600]"
+ },
+ {
+  "id": "EB-2",
+  "where": "1728 · B",
+  "ok": false,
+  "note": "Reply was due 10 days agoNadia Br | Reply was due yesterdayFelix Amar | Reply due in 3 weeksMira Cast | Reply due in 5 weeksiNo reply"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":879.765625,\"r\":1144.140625,\"b\":933.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":931.765625,\"r\":1138.09375,\"b\":985.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":983.765625,\"r\":1142.453125,\"b\":1037.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": false,
+  "note": "null \"null\" null \"\" · null, null · null"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":1035.765625,\"r\":1159.296875,\"b\":1108.4375} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · edge",
+  "ok": false,
+  "note": "box {\"l\":1265.96875,\"t\":1058.765625,\"r\":1545.96875,\"b\":1131.4375} in 1728×1117"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · focus",
+  "ok": false,
+  "note": "no tooltip on focus"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · Escape",
+  "ok": true,
+  "note": "after Escape"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · blur",
+  "ok": false,
+  "note": "after blur"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · scroll",
+  "ok": false,
+  "note": "open, then scrolled"
+ },
+ {
+  "id": "EB-6",
+  "where": "1728 · Grace Tolland (no reply means no)",
+  "ok": true,
+  "note": "{\"where\":\"row\",\"kind\":\"Consider closing\",\"primary\":\"Consider closing\",\"alt\":[]}"
+ },
+ {
+  "id": "EB-6",
+  "where": "1728 · Imogen Hartley (replies to everyone)",
+  "ok": true,
+  "note": "{\"where\":\"lead\",\"kind\":\"nudge\",\"primary\":\"Log the nudge\",\"alt\":[]}"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Grace Tolland row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb2-b-no14\",\"kind\":\"quiet\",\"title\":\"Grace’s gone quiet\"}]"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Imogen Hartley row",
+  "ok": true,
+  "note": "[{\"key\":\"task-nudge-eb2-b-all14\",\"kind\":\"nudge\",\"title\":\"Nudge Imogen\"}]"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Grace Tolland desk",
+  "ok": true,
+  "note": "close: Grace hasn’t replied.Close the query, or give it longer.Grace’s timelineNothing sinceTodayQueried4 Oct6 weeks up15 NovWhat do you want to do?Tolland & Rye says "
+ },
+ {
+  "id": "EB-8",
+  "where": "1728 · Grace Tolland",
+  "ok": false,
+  "note": "{\"id\":\"eb2-b-no14\",\"next\":\"Nudge\"}"
+ },
+ {
+  "id": "EB-8",
+  "where": "1728 · Imogen Hartley",
+  "ok": true,
+  "note": "{\"id\":\"eb2-b-all14\",\"next\":\"Nudge\"}"
+ }
+]

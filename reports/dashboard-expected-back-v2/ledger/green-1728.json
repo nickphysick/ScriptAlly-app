@@ -1,0 +1,344 @@
+[
+ {
+  "id": "EB-1",
+  "where": "1728 · A",
+  "ok": true,
+  "note": "eb2-a-p00: \"Today\" [b \"Today\" 600] | eb2-a-p01: \"Tomorrow\" [b \"Tomorrow\" 600] | eb2-a-p06: \"Next 6 days\" [b \"6 days\" 600] | eb2-a-p13: \"Next 13 days\" [b \"13 days\" 600] | eb2-a-p14: \"Next 2 weeks\" [b \"2 weeks\" 600]"
+ },
+ {
+  "id": "EB-2",
+  "where": "1728 · A",
+  "ok": true,
+  "note": "none"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "no \"No reply means no\" ✕ \"If nothing comes by Sun 29 Nov, treat it as a pass.\" · Rosalind Ashby, Ashby & Lowe · Queried 30 Oct · reply by Sun 29 Nov"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":879.765625,\"r\":1149.296875,\"b\":1018.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p00",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "all \"Replies to everyone\" ✓ \"If nothing comes, a nudge is worth sending.\" · Eleanor Voss, Voss & Hart · Queried 30 Oct · reply by Mon 30 Nov"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":931.765625,\"r\":1149.296875,\"b\":1070.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p01",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "un \"Reply policy not recorded\" ? \"\" · Samuel Osei, Blackfriars · Queried 30 Oct · reply by Sat 5 Dec"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":983.765625,\"r\":1149.296875,\"b\":1086.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p06",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "no \"No reply means no\" ✕ \"If nothing comes by Sat 12 Dec, treat it as a pass.\" · Ruth Penhallow, Penhallow Literary · Queried 30 Oct · reply by Sat 12 Dec"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":866.765625,\"r\":1149.296875,\"b\":1005.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p13",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "all \"Replies to everyone\" ✓ \"If nothing comes, a nudge is worth sending.\" · Priya Kapoor, Kapoor Agency · Queried 30 Oct · reply by Sun 13 Dec"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":918.765625,\"r\":1149.296875,\"b\":1057.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · A · eb2-a-p14",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · A · edge",
+  "ok": true,
+  "note": "box {\"l\":1265.96875,\"t\":941.765625,\"r\":1535.96875,\"b\":1080.921875} in 1728×1117"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · focus",
+  "ok": true,
+  "note": "eb2-a-p00 {\"l\":855.296875,\"t\":887.765625,\"r\":1125.296875,\"b\":1026.921875}"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · Escape",
+  "ok": true,
+  "note": "after Escape"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · blur",
+  "ok": true,
+  "note": "after blur"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · A · scroll",
+  "ok": true,
+  "note": "open, then scrolled"
+ },
+ {
+  "id": "EB-1",
+  "where": "1728 · B",
+  "ok": true,
+  "note": "eb2-b-m10: \"Was due 10 days ago\" [b \"10 days ago\" 600] | eb2-b-m01: \"Was due yesterday\" [b \"yesterday\" 600] | eb2-b-p18: \"Next 3 weeks\" [b \"3 weeks\" 600] | eb2-b-p36: \"Next 6 weeks\" [b \"6 weeks\" 600]"
+ },
+ {
+  "id": "EB-2",
+  "where": "1728 · B",
+  "ok": true,
+  "note": "none"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "un \"Reply policy not recorded\" ? \"\" · Tom Ellery, Ellery Bright · Queried 30 Oct · reply by Thu 19 Nov"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":879.765625,\"r\":1149.296875,\"b\":982.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-m10",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "no \"No reply means no\" ✕ \"If nothing comes by Sat 28 Nov, treat it as a pass.\" · Nadia Brook, Brook & Vale · Queried 30 Oct · reply by Sat 28 Nov"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":931.765625,\"r\":1149.296875,\"b\":1070.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-m01",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "all \"Replies to everyone\" ✓ \"If nothing comes, a nudge is worth sending.\" · Felix Amari, Amari Books · Queried 30 Oct · reply by Thu 17 Dec"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":814.765625,\"r\":1149.296875,\"b\":953.921875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-p18",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "un \"Reply policy not recorded\" ? \"\" · Mira Castell, Castell House · Queried 30 Oct · reply by Mon 4 Jan 2027"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "box {\"l\":879.296875,\"t\":902.765625,\"r\":1149.296875,\"b\":1005.546875} in 1728×1117 cut=false"
+ },
+ {
+  "id": "EB-3c",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "tint rgb(250, 248, 245) cursor-line true"
+ },
+ {
+  "id": "EB-4",
+  "where": "1728 · B · eb2-b-p36",
+  "ok": true,
+  "note": "after leave"
+ },
+ {
+  "id": "EB-3b",
+  "where": "1728 · B · edge",
+  "ok": true,
+  "note": "box {\"l\":1265.96875,\"t\":925.765625,\"r\":1535.96875,\"b\":1028.546875} in 1728×1117"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · focus",
+  "ok": true,
+  "note": "eb2-b-m10 {\"l\":855.296875,\"t\":887.765625,\"r\":1125.296875,\"b\":990.546875}"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · Escape",
+  "ok": true,
+  "note": "after Escape"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · blur",
+  "ok": true,
+  "note": "after blur"
+ },
+ {
+  "id": "EB-5",
+  "where": "1728 · B · scroll",
+  "ok": true,
+  "note": "open, then scrolled"
+ },
+ {
+  "id": "EB-6",
+  "where": "1728 · Grace Tolland (no reply means no)",
+  "ok": true,
+  "note": "{\"where\":\"row\",\"kind\":\"Consider closing\",\"primary\":\"Consider closing\",\"alt\":[]}"
+ },
+ {
+  "id": "EB-6",
+  "where": "1728 · Imogen Hartley (replies to everyone)",
+  "ok": true,
+  "note": "{\"where\":\"lead\",\"kind\":\"nudge\",\"primary\":\"Log the nudge\",\"alt\":[]}"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Grace Tolland row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb2-b-no14\",\"kind\":\"quiet\",\"title\":\"Grace’s gone quiet\"}]"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Imogen Hartley row",
+  "ok": true,
+  "note": "[{\"key\":\"task-nudge-eb2-b-all14\",\"kind\":\"nudge\",\"title\":\"Nudge Imogen\"}]"
+ },
+ {
+  "id": "EB-7",
+  "where": "1728 · Grace Tolland desk",
+  "ok": true,
+  "note": "close: Grace hasn’t replied.Close the query, or give it longer.Grace’s timelineNothing sinceTodayQueried4 Oct6 weeks up15 NovWhat do you want to do?Tolland & Rye says "
+ },
+ {
+  "id": "EB-8",
+  "where": "1728 · Grace Tolland",
+  "ok": true,
+  "note": "{\"id\":\"eb2-b-no14\",\"next\":\"Consider closing\"}"
+ },
+ {
+  "id": "EB-8",
+  "where": "1728 · Imogen Hartley",
+  "ok": true,
+  "note": "{\"id\":\"eb2-b-all14\",\"next\":\"Nudge\"}"
+ }
+]
