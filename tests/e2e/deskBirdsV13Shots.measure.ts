@@ -49,6 +49,9 @@ test("desktop Birds-eye v1.3 screens", async ({ page }) => {
   await page.locator('[data-dbw="scroll"]').evaluate((s) => { (s as HTMLElement).scrollLeft = Math.max(0, (s as HTMLElement).scrollLeft - 400); });
   await page.waitForTimeout(250);
   await page.keyboard.press("Minus"); await page.waitForTimeout(300); await page.keyboard.press("Minus"); await page.waitForTimeout(400);
+  /* back to today (at 72% across), so both builds show the same stretch */
+  await page.locator('[data-dbw="scroll"]').evaluate((s) => { const e = s as HTMLElement, d = (e.closest('[data-dbw="sheet"]') as HTMLElement).dataset; e.scrollLeft = Math.max(0, Number(d.tx) - e.clientWidth * 0.72); e.scrollTop = 0; });
+  await page.waitForTimeout(300);
   await sheet.screenshot({ path: `${DIR}/bug-middle-after.png` });
   await page.locator('[data-dbw="scroll"]').evaluate((s) => { (s as HTMLElement).scrollLeft = 600; });
   await page.waitForTimeout(300);
