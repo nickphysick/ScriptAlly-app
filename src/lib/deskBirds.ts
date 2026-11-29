@@ -94,6 +94,8 @@ export const keepDayAt = (s: DbScale, day: number, px: number): number => Math.m
 export interface DbMark { x: number; t: string; k: "month" | "day" | "tick"; d: number }
 export const DB_TICKS_PPD = 5, DB_DATES_PPD = 14;
 const dateAt = (d: number, nowMs: number): Date => { const t = new Date(nowMs); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + d); return t; };
+/** a ruler label's width on screen, estimated (600 13px serif, 6px in from its line) — for the collision test only */
+export const dbLabelW = (t: string): number => 6 + t.length * 7.4;
 export function dbRuler(s: DbScale, nowMs: number): DbMark[] {
   const out: DbMark[] = [], x0 = s.X(0), ticks = s.PPD >= DB_TICKS_PPD, dates = s.PPD >= DB_DATES_PPD;
   for (let d = s.ext.D0; d <= s.ext.D1; d++) {
@@ -101,7 +103,15 @@ export function dbRuler(s: DbScale, nowMs: number): DbMark[] {
     if (t.getDate() === 1) {
       /* clear of the Today pill, and never overhanging the track's end (v1.1: a narrow card scrolled sideways by 4px) */
       if (Math.abs(x - x0) < 56 || x > s.TW - 64) continue;
-      out.push({ x, t: `${MONTHS_SHORT[t.getMonth()]}${t.getMonth() === 0 ? ` ${t.getFullYear()}` : ""}`, k: "month", d });
+      const label = `${MONTHS_SHORT[t.getMonth()]}${t.getMonth() === 0 ? ` ${t.getFullYear()}` : ""}`;
+      /* v1.3: a label that would run into the one before keeps its month line and drops its words — except a January
+         (it carries the year), which takes the place of the label before it */
+      const prev = [...out].reverse().find((m) => m.k === "month" && m.t);
+      if (prev && x < prev.x + dbLabelW(prev.t) + 8) {
+        if (t.getMonth() === 0 && !/\d/.test(prev.t)) prev.t = "";
+        else { out.push({ x, t: "", k: "month", d }); continue; }
+      }
+      out.push({ x, t: label, k: "month", d });
     } else if (ticks && t.getDay() === 1) {
       out.push({ x, t: "", k: "tick", d });
       if (dates && d !== 0 && t.getDate() > 3 && Math.abs(x - x0) > 40) out.push({ x, t: String(t.getDate()), k: "day", d });
@@ -117,7 +127,7 @@ export const DB_NAMED = 21;
 export const DB_TWO = 40;
 export const dbNamed = (bh: number): boolean => bh >= DB_NAMED;
 export const dbTwoLine = (bh: number): boolean => bh >= DB_TWO;
-/** v1.3: how far in from the visible area's left edge a sliding name's edge sits (px) */
+/** v1.3: how far in from the visible area's edges a name's edge sits (px), clear of the 28px fades — left and right */
 export const DB_NAME_IN = 16;
 /** where a name sits (ref `place`), in track px: 12px in from the bar's start or from the visible area's left edge,
  *  whichever is further right (so it slides along the edge as the world pans); a bar too short for it puts the name
@@ -127,13 +137,13 @@ export const DB_NAME_IN = 16;
 export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinity): { x: number; out: "in" | "before" | "after" } {
   /* v1.3 (ref `place`): the left edge a name slides along sits 16px in, clear of the 28px edge fade */
   const e = l + DB_NAME_IN;
-  const lo = Math.max(a, e) + 12, hi = Math.min(b - 10, r - 12) - w;
+  const lo = Math.max(a, e) + 12, hi = Math.min(b - 10, r - DB_NAME_IN - 12) - w;
   if (lo <= hi) return { x: lo, out: "in" };
   /* no room inside — before the bar on the white, where it fits on screen. v1.3: a bar that starts off the visible
      area's right edge (panned past today) keeps its name against that edge, never past it (v1.2's rule) */
-  if (a - w - 14 >= e) return { x: Math.min(a - w - 14, r - 12 - w), out: "before" };
+  if (a - w - 14 >= e) return { x: Math.min(a - w - 14, r - DB_NAME_IN - 12 - w), out: "before" };
   /* the bar runs off the right and starts too near it: against the right edge, over the bar */
-  if (b - 10 > r - 12) return { x: Math.max(e + 12, r - 12 - w), out: "in" };
+  if (b - 10 > r - DB_NAME_IN - 12) return { x: Math.max(e + 12, r - DB_NAME_IN - 12 - w), out: "in" };
   return { x: Math.max(b, e) + 12, out: "after" };
 }
 /** v1.3: the edge fades' width (px); each shows only while there is more of the world off its side */

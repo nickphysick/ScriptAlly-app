@@ -156,6 +156,15 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     for (const k of ["quiet", "pastYou", "offer", "pass", "nodate", "beforeOld"] as const) L.check("V13-0", k, pop[k] > 0, pop[k]);
 
     /* V13-2 — Phase 1, at every zoom */
+    /* the ruler's month labels never run into each other (the axis can now span years) */
+    const overlap = async (tag: string) => {
+      const o = await page.evaluate(() => {
+        const ls = [...document.querySelectorAll<HTMLElement>('[data-dbw="rm"][data-k="month"]')].filter((m) => m.textContent).map((m) => { const r = m.getBoundingClientRect(); return { t: m.textContent, l: r.left, r: r.right }; }).sort((a, b) => a.l - b.l);
+        return { n: ls.length, hits: ls.slice(1).filter((m, i) => m.l < ls[i].r + 2).map((m, i) => `${ls[i].t}|${m.t}`) };
+      });
+      L.data[`months-${tag}`] = o;
+      L.check("V13-5", `${tag}: no month label runs into the next`, o.n > 3 && o.hits.length === 0, o);
+    };
     const p1 = async (tag: string) => {
       const p = await pastToday(page);
       L.data[`p1-${tag}`] = { n: p.n, offers: p.offers, bad: p.bad.slice(0, 8), figs: p.figs.slice(0, 4), bh: (await meta(page)).bh };
@@ -164,12 +173,14 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       L.check("V13-2", `${tag}: the figure sits just after the line`, p.figs.length === 0, p.figs.slice(0, 4));
     };
     await p1("fit");
+    await overlap("fit");
     await fitLeft("fit");
     await shot(page, `fit-${vp.width}`);
     if (SHOTS) { const b = (await page.locator('[data-dbw="sheet"]').boundingBox())!; await shot(page, `fit-left-edge-${vp.width}`, { x: b.x, y: b.y, width: 420, height: Math.min(520, b.height) }); }
 
     await zoomToBar(page, 24);
     await p1("middle");
+    await overlap("middle");
     await shot(page, `middle-${vp.width}`);
     await zoomToBar(page, 40);
     await p1("close");

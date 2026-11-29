@@ -14,7 +14,7 @@ import type { V3Query } from "./phoneV3";
 import { DAY, aheadLead, bwGroups, rowSegs, setAxis, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
-  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbAxis, dbFades, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbAxis, dbFades, dbLabelW, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
   dbTwoLine, dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
 } from "./deskBirds";
 
@@ -154,7 +154,7 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     /* panned so the white before it is off screen too: against the right edge */
     expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 928, out: "in" });
     /* v1.3: a bar that starts off the right edge (panned past today): its name, before it, against that edge */
-    expect(dbNameAt(1100, 1400, 120, 0, 1000)).toEqual({ x: 868, out: "before" });
+    expect(dbNameAt(1100, 1400, 120, 0, 1000)).toEqual({ x: 852, out: "before" });
   });
   it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
     expect(dbUnder(150, 8, 112, 120)).toBe(true);
@@ -380,5 +380,18 @@ describe("Desktop Birds-eye world v1.3 — the pink dates bar", () => {
     expect(chip).toMatch(/background: #fff;/);
     expect(chip).toMatch(/box-shadow: inset 0 0 0 1\.5px var\(--dbw-navy\);/);
     expect(chip).toMatch(/color: var\(--dbw-navy\)/);
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — the ruler's month labels never run into each other", () => {
+  it("on a long axis at fit all, each label clears the next; a January keeps its year; every month keeps its line", () => {
+    const old = R(qc("old", [[Q.QUERIED, -960], [Q.REJECTED, -900]], null), true);
+    for (const w of [900, 1100, 1400]) {
+      const s = dbScale([...rows(), old], 1, w), m = dbRuler(s, NOW).filter((x) => x.k === "month");
+      const shown = m.filter((x) => x.t);
+      for (let i = 1; i < shown.length; i++) expect(shown[i].x).toBeGreaterThanOrEqual(shown[i - 1].x + dbLabelW(shown[i - 1].t) + 8);
+      expect(shown.some((x) => /^Jan \d{4}$/.test(x.t))).toBe(true);
+      expect(m.length).toBeGreaterThan(shown.length);
+    }
   });
 });
