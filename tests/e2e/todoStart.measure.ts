@@ -152,6 +152,10 @@ test("S2 · every door unfolds the list with its own task open; Esc folds it bac
     await el.click();
     await page.waitForTimeout(700);
     const opened = await listState(page);
+    /* and still there a moment later */
+    await page.waitForTimeout(2000);
+    const later = await listState(page);
+    expect(later.openInView, `${d}: its row still in view 2s later`).toBe(true);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(500);
     const back = await listState(page);
@@ -323,7 +327,11 @@ test("S7 · Log it on a nudge: the corner card; a hover holds it past 7 seconds;
   const card = page.locator(`${PG} [data-twc="corner"]`);
   await expect.soft(card, "the corner card rises after Log it").toBeVisible({ timeout: 10_000 });
   const c = await cornerRead(page);
-  note("S7-card", c);
+  /* the list stayed open where it was: the save never folded it to the rail (which remounted it at its top) */
+  const st = await listState(page);
+  note("S7-card", { ...c, list: st });
+  expect.soft(st.rail, "the list never folds to the rail on Log it").toBe(false);
+  expect.soft(st.openInView, "the logged nudge's row still in the list's view").toBe(true);
   await page.screenshot({ path: `${DIR}/shots/corner-1512.png` });
   expect.soft(c.text ?? "").toMatch(/^Nudge logged .+’s next reminder is \d{1,2} [A-Z][a-z]{2}\. (Next: \S+|Where to start) Undo$/);
   expect.soft(c.role).toBe("status");
@@ -405,3 +413,4 @@ test("S9 · the last nudge: the link reads Where to start, and after 7 seconds t
   expect.soft(s.run, "after 7 seconds, Where to start").toBe(true);
   expect.soft(s.rail, "the list folded to the rail").toBe(true);
 });
+

@@ -541,7 +541,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* To-do start v2 · Phase 1 — THE LIST'S ONE FOLD, three states: open, the « strip (the writer's choice, saved), and the
      rail (while "Where to start" shows; also while the tasks load with no task asked for, so arrival never animates the
      list shut; a failed load opens the list, where Retry is). One grid column and one transition on `.tws-ws`. */
-  const fold: "open" | "strip" | "rail" = (loaded ? running : load.phase !== "failed" && !taskAsked()) ? "rail" : slim ? "strip" : "open";
+  /* ⚠️ THE RAIL NEEDS NO TASK CHOSEN (`selKey`), NOT MERELY NONE FOUND (`sel`). A save's local snapshot drops the task a
+     moment before the desk holds it (Log it, Mark done) or moves on (Snooze, Dismiss); keyed on `sel`, the list folded
+     to the rail for that render and came back remounted at its top. */
+  const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
   const railEase = useRef(false);
