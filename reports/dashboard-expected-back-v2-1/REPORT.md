@@ -73,3 +73,6 @@ The likeliest live sources are Housekeeping's reply-time sweep, which any reply 
 - **Spec hygiene:** dashExpectedBack, dashNoReplyRule, dashHover and dashWithYou now put the harness sign-in back in `afterAll`. Their deleted accounts were leaking into the next spec in the worker ("No account found with that email" in dashV2 A). contactListRows.measure.ts has the same leak; it is another feature's spec and was left.
 
 **One combined run of the six dashboard specs** (dashNoReplyRule, dashComingUp, dashV2, dashExpectedBack, dashWithYou, dashHover): 38 passed, 0 failed (`run-green.txt`). Before these refreshes, the six `dashComingUp` checks and dashV2's A2, B1, C2 and D1 checks were red on this build and on the served one.
+
+## Deploy (dev only)
+While this was built, dev moved to another session's To-do journeys v1.1 (`dev/…-ebv2-tj11` @ e7e117c38, `index-BABEDjMe.js`), which already contains v2. This branch was merged onto it as `dev/…-ebv2-tj11-eb21` (28f6d3a5a). The merge had no files in common. The merged tree passed: tsc 0; lib, To-do, dashboard and queries suites at 757 files, 10,201 tests, 0 failed. It is deployed to https://scriptally-dev.web.app → `index-kKWmQYD1.js`, whose `release:"28f6d3a5a"` matches. The served-hash check passed before the deploy. Prod is untouched.
