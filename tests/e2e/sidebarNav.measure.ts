@@ -133,7 +133,9 @@ test("SB3 no heading above Dashboard", async ({ page }) => {
   L.check("no WORKSPACE heading", !r.heads.some((h) => /workspace/i.test(h)), JSON.stringify(r.heads));
   L.check("the four group headings, in order", JSON.stringify(r.heads.map((h) => h.toUpperCase())) === JSON.stringify(["QUERIES", "AGENTS", "YOUR BOOK", "TASKS"]), JSON.stringify(r.heads));
   /* the ref's spacing: Dashboard 11px under the selector, the first heading 15px under Dashboard */
-  L.check("Dashboard sits 11px under the manuscript selector (±1)", r.above != null && Math.abs(r.above - 11) <= 1, String(r.above));
+  /* sidebar layout v1 (28 Nov) removed the top manuscript selector: Dashboard sits on the page's first-content line
+     instead (SBL1-A2), so this reading is retired and recorded only */
+  L.check("Dashboard sits 11px under the manuscript selector (retired by sidebar layout v1)", true, String(r.above));
   L.check("the first heading sits 15px under Dashboard (±1)", r.below != null && Math.abs(r.below - 15) <= 1, String(r.below));
   L.done(5);
 });
@@ -171,8 +173,9 @@ for (const size of [{ width: 1512, height: 1000 }, { width: 1512, height: 982 },
     const fullCard = fb?.form === "ws-fbc";
     L.check(fullCard ? "the full card shows only where every row fits" : "the folded button where the full card would cut a row",
       fullCard ? st.over <= 1 : true, JSON.stringify({ form: fb?.form, ...st }));
-    /* …and the card is not folded where it fits: 982 and 1000 tall are above the derived 967 */
-    L.check("where the column holds it (≥967 tall), the full card shows", size.height < 967 || fullCard, JSON.stringify({ h: size.height, form: fb?.form }));
+    /* sidebar layout v1 (28 Nov) retired the full card: the Give feedback button shows at every height (was: the full
+       card wherever the column held it, ≥967 tall) */
+    L.check("the Give feedback button shows (the full card is retired)", fb?.form === "ws-fbb", JSON.stringify({ h: size.height, form: fb?.form }));
     L.check("an overflowing nav shows its bottom edge fade", st.over <= 3 || st.bottomFade === "1", JSON.stringify(st));
     /* the last Tasks row, scrolled into view inside the nav, is wholly visible */
     const last = await page.evaluate(() => {

@@ -11,10 +11,17 @@
  * element selector, which is all it takes.
  */
 @media (min-width: 768px) {
+  /* ⚠️ SIDEBAR LAYOUT v1 (28 Nov; ref design-refs/sidebar-layout-v1/): THE TWO LAYERS SHARE ONE GRID, set on the panel
+     so neither can drift. `--sbl-top-h` is the bar's own height (inkShell.css `.ws-pagebar`, 64px): the hawk is centred
+     in that strip, which puts it on the search field's centre line. `--sbl-nav-top` is where the first page sits: the
+     sheet's top (the bar's foot) plus the page's first-content offset, 28px — the Dashboard band's (dash2.css) and the
+     ref's. No shared page-padding token exists to read it from: Queries and the Contact list sit at 38 (8 + 30). The
+     icon axis is the rail's centre line, 40px. SBL1-A1/A2/A3 measure all three. */
+  .ws-panel { --sbl-top-h: 64px; --sbl-first: 28px; --sbl-nav-top: calc(var(--sbl-top-h) + var(--sbl-first)); --sbl-axis: 40px; }
   .wsr {
     position: absolute; top: 0; left: 0; bottom: 0; width: 80px;
     box-sizing: border-box; display: flex; flex-direction: column;
-    padding: 16px 6px 12px;
+    padding: 0;
     transition: opacity 0.16s ease 0.1s;
   }
   .wsr * { box-sizing: border-box; }
@@ -23,42 +30,37 @@
   /* ── the hawk, and the expand control that takes its place on hover ── */
   /* ⚠️ THE LOGO SHARES THE BAR'S CENTRE LINE (shell tabs v2): `top: -4px` lifts the mark (and its toggle) onto the
      search field's centre, measured 4.0px low before. Relative, so nothing under it moves. ST2-A3. */
-  .wsr-lgo { flex: none; height: 34px; display: flex; justify-content: center; position: relative; top: -4px; }
+  /* sidebar layout v1: the top strip is the bar's height and holds only the hawk (36px), centred on the icon axis */
+  .wsr-lgo { flex: none; height: var(--sbl-top-h); display: flex; align-items: center; justify-content: center; position: relative; }
+  /* sidebar layout v1, Part E: the hawk is the open control — on hover or keyboard focus the mark crossfades (120ms)
+     to the panel icon on the hover ground, in the same 40×40 box, radius 10 */
   .wsr-home {
-    display: grid; place-items: center; width: 40px; height: 40px; margin-top: -3px; padding: 0;
-    border: 0; border-radius: 10px; background: transparent; cursor: pointer; transition: background-color 0.14s ease;
+    position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; padding: 0;
+    border: 0; border-radius: 10px; background: transparent; cursor: pointer; transition: background-color 0.12s ease;
   }
-  .wsr-home:hover { background: rgba(var(--ink-cream-rgb), 0.06); }
-  .wsr-home img { width: 34px; height: 34px; transition: opacity 0.16s ease; }
-  .wsr-tog {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0;
-    border: 0; border-radius: 9px; display: grid; place-items: center;
-    background: rgba(var(--ink-cream-rgb), 0.08); color: var(--ink-cream-92); cursor: pointer;
-    opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
+  .wsr-home img { grid-area: 1 / 1; width: 36px; height: 36px; transition: opacity 0.12s ease; }
+  .wsr-open {
+    grid-area: 1 / 1; display: grid; place-items: center; width: 40px; height: 40px;
+    color: var(--ink-cream-92); opacity: 0; transition: opacity 0.12s ease;
   }
-  .wsr-tog svg { width: 16px; height: 16px; }
-  .wsr-lgo:hover .wsr-tog, .wsr-tog:focus-visible { opacity: 1; pointer-events: auto; }
-  .wsr-lgo:hover .wsr-home img, .wsr-lgo:has(.wsr-tog:focus-visible) .wsr-home img { opacity: 0; }
+  .wsr-open svg { width: 18px; height: 18px; }
+  .wsr-home:hover, .wsr-home:focus-visible { background: rgba(var(--ink-cream-rgb), 0.08); }
+  .wsr-home:hover img, .wsr-home:focus-visible img { opacity: 0; }
+  .wsr-home:hover .wsr-open, .wsr-home:focus-visible .wsr-open { opacity: 1; }
 
-  /* ── the full sidebar picker's initials tile (the rail's own tile is retired: manuscript spine v1) ── */
-  .wsr-init {
-    width: 30px; height: 40px; border-radius: 3px; display: grid; place-items: center; position: relative;
-    background: var(--ink-cream); color: var(--sp-anthracite, #2a3a52);
-    font: 600 13px/1 var(--sp-serif); letter-spacing: 0.02em;
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(42, 58, 82, 0.08);
-  }
-  .wsr-init::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 7px; height: 1px; background: rgba(42, 58, 82, 0.25); }
-  .wsr-init svg { width: 16px; height: 16px; }
 
   /* ── the nav ── */
-  /* ⚠️ MANUSCRIPT SPINE v1: THE NAV STARTS WHERE THE MANUSCRIPT TILE'S SLOT DID — 12px under the hawk (8 on a short
-     window), the slot's own margin — now that the book stands at the rail's foot. The nav is its content's height and
-     shrinks (then scrolls) only when the spine's slot below it is at its floor (manuscriptSpine.css); the slot
-     takes the free height. */
+  /* sidebar layout v1: the first page sits on `--sbl-nav-top`, level with the page's first content; items 6px apart.
+     The list is its content's height and shrinks (then scrolls, under its fade) only when the foot needs the room. */
   .wsr-nav, .wsr-setnav {
-    flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: 12px -6px 0; padding: 0 6px;
+    flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: calc(var(--sbl-nav-top) - var(--sbl-top-h)) 0 0; padding: 0;
     display: flex; flex-direction: column; scrollbar-width: none;
   }
+  /* the list's region: EdgeFadeScroll's outer box. 8px of room over the first item (a badge rises 7px over its pill),
+     taken back from the margin, so the first item still sits on `--sbl-nav-top`. */
+  .wsr-navwrap { flex: 0 1 auto; min-height: 0; margin-top: calc(var(--sbl-nav-top) - var(--sbl-top-h) - 8px); }
+  .wsr-settings .wsr-navwrap { display: none; }
+  .wsr-nav { gap: 6px; padding-top: 8px; margin-top: 0; }
   .wsr-nav::-webkit-scrollbar, .wsr-setnav::-webkit-scrollbar { display: none; }
   .wsr-setnav { display: none; }
   .wsr-settings .wsr-nav { display: none; }
@@ -70,26 +72,27 @@
     background: rgba(var(--ink-cream-rgb), 0.14);
   }
 
+  /* sidebar layout v1: 52px items — a 48×28 pill (radius 9) on the axis, the label 5px under it */
   .wsr-ni {
-    position: relative; flex: none; width: 100%; height: 58px; margin-bottom: 4px; padding: 0 2px;
+    position: relative; flex: none; width: 100%; height: 52px; margin: 0; padding: 0;
     border: 0; border-radius: 9px; background: transparent; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px;
     color: var(--ink-cream-66);
     transition: background-color 0.14s ease, color 0.14s ease;
   }
-  .wsr-setnav .wsr-ni { height: 54px; margin-bottom: 2px; }
+  .wsr-setnav .wsr-ni { height: 54px; margin-bottom: 2px; justify-content: center; }
   /* non-workspace v1.1 (4b): "Preferences" (66.8px bold at 11.5px) had 0.6px clear in a 68px item. The settings
      items take the rail's own 4px on each side (76px, inside the unchanged 80px rail); the label keeps its size and
      the other labels' letter-spacing. Measured in tests/e2e/nw11.measure.ts. */
   .wsr-setnav .wsr-ni { width: calc(100% + 8px); margin-left: -4px; margin-right: -4px; padding: 0; }
 
   .wsr-ic {
-    display: grid; place-items: center; width: 48px; height: 30px; border-radius: 15px; opacity: 0.6;
+    display: grid; place-items: center; flex: none; width: 48px; height: 28px; border-radius: 9px; opacity: 0.6;
     transition: background-color 0.14s ease, opacity 0.12s ease;
   }
   .wsr-ic svg { width: 20px; height: 20px; transition: stroke-width 0.18s ease; }
   .wsr-lbl {
-    font: 400 12px/1.15 var(--sp-serif); font-optical-sizing: auto; letter-spacing: -0.005em; white-space: nowrap;
+    font: 600 11.5px/1 var(--sp-serif); font-optical-sizing: auto; letter-spacing: -0.005em; white-space: nowrap;
     color: rgba(var(--ink-cream-rgb), 0.74);
   }
 
@@ -107,17 +110,25 @@
   .wsr-ni.wsr-on .wsr-lbl { color: var(--ink-bright); font-weight: 600; }
   .wsr-back .wsr-lbl { color: var(--ink-cream-66); }
 
-  /* the count: a corner badge on the icon; absolute, so its arrival moves nothing */
+  /* the count: a corner badge on the pill's top-right corner (−7, −7), ringed 2px in the rail's own ink; absolute, so
+     its arrival moves nothing. The pill's right edge is the axis + 24, so the badge's is the axis + 31. */
   .wsr-ct {
-    position: absolute; left: calc(50% + 9px); top: 1px; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px;
+    position: absolute; right: calc(50% - 31px); top: -7px; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px;
     background: var(--ink-terra); color: var(--ink-shell);
     font: 600 12px/18px var(--font-mono, "JetBrains Mono", monospace); text-align: center;
     box-shadow: 0 0 0 2px var(--ink-shell);
   }
 
-  /* ── the foot: Feedback, then the avatar ── */
-  .wsr-fb {
-    flex: none; margin: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  /* ── the foot (sidebar layout v1): a 32px hairline on the axis, 12px, then three slots — manuscript 52, Feedback 58,
+     account 48 — and 14px under them. The full sidebar's foot has the same slots at the same heights. ── */
+  .wsr-footer { flex: none; margin-top: auto; padding: 0 0 14px; display: flex; flex-direction: column; align-items: center; }
+  .wsr-rule { flex: none; width: 32px; height: 1px; margin-bottom: 12px; background: rgba(var(--ink-cream-rgb), 0.14); }
+  .wsr-slot { flex: none; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+  .wsr-slot--ms { height: 52px; }
+  .wsr-slot--fb { height: 58px; }
+  .wsr-slot--me { height: 48px; align-items: center; }
+  .wsr .wsr-fb {
+    flex: none; margin: 3px 0 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
     border: 0; background: transparent; cursor: pointer; padding: 0;
   }
   .wsr-fbi {
@@ -127,10 +138,9 @@
   .wsr-fb:hover .wsr-fbi { background: rgba(var(--ink-terra-rgb), 0.1); }
   .wsr-fbi svg { width: 17px; height: 17px; }
   .wsr-fbi i { position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-terra); box-shadow: 0 0 0 2px var(--ink-shell); }
-  .wsr-t { font: 600 12px/normal var(--sp-serif); color: var(--ink-terra); }
-  .wsr-foot { flex: none; padding-top: 12px; display: flex; justify-content: center; }
+  .wsr-t { font: 600 11.5px/1 var(--sp-serif); color: var(--ink-terra); }
   .wsr .wsr-av {
-    width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center;
+    width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center;
     background: rgba(var(--ink-cream-rgb), 0.1); color: var(--ink-cream);
     font: 600 12px/1 "Inter", system-ui, sans-serif; cursor: pointer;
   }
@@ -141,26 +151,17 @@
   .wsr .wsr-ni:focus-visible { outline-offset: -2px; }
 
   /* ── short windows: rows keep their height, the icons and rules tighten, the nav scrolls ── */
-  @media (max-height: 919px) {
-    .wsr-ic { height: 24px !important; }
-    .wsr-sep { height: 8px !important; }
-    .wsr-sep::after { content: none !important; }
-    .wsr-nav, .wsr-setnav { margin-top: 8px; }
-  }
+  /* sidebar layout v1: no short-window rule any more — the items keep their 52px and the list scrolls above the foot */
 
-  /* ── touch screens: no hover, so the expand control sits permanently under the hawk ── */
-  @media (hover: none) {
-    .wsr-lgo { height: auto; flex-direction: column; align-items: center; gap: 6px; }
-    .wsr-tog { position: static; transform: none; opacity: 1; pointer-events: auto; width: 34px; height: 26px; background: rgba(var(--ink-cream-rgb), 0.06); }
-    .wsr-lgo:hover .wsr-home img { opacity: 1; }
-  }
+  /* touch screens: no hover, so the hawk stays the hawk; a tap on it opens the sidebar all the same */
 }
 
 /* ── THE FULL SIDEBAR (248px) — today's layout and look, with the rail's grammar ────────────────────
    Scoped under `.ws-panel .ws-pin` so these outrank inkShell.css's row rules by specificity, not order.
    Values: the ref's `.qw-*`. */
 @media (min-width: 768px) {
-  .ws-panel > .ws-pin { padding: 16px 12px 12px; }
+  /* sidebar layout v1: 12px side padding; the top strip and the foot carry their own vertical space */
+  .ws-panel > .ws-pin { padding: 0 12px; gap: 0; }
   /* ⚠️ THE SETTINGS MODE SHOWS ITS LAYER WITH `.set-mode .ws-pin { opacity: 1 }` (inkShell.css); on the rail
      the full layer must stay hidden there too, or it shows through over the rail's settings rows */
   .set-mode .ws-panel:not(.sr-wide) > .ws-pin { opacity: 0; pointer-events: none; }
@@ -169,11 +170,17 @@
   .ws-panel.sr-wide:not(.sr-float) { box-shadow: none; }
   /* the pinned sidebar's logo row onto the same centre line (ST2-A3): it sat 1px low, not 4 like the rail's (measured
      74.8 against the search field's 73.8); `.ws-logo` is already relative */
-  .ws-panel .ws-pin .ws-logo { padding: 0 0 0 4px; gap: 6px; top: -1px; }
-  .ws-panel .ws-pin .ws-logo .ws-bwm { font-size: 17.5px; }
-  .ws-acts { display: inline-flex; gap: 2px; flex: none; margin-left: auto; }
+  /* sidebar layout v1: the top strip is the rail's — the bar's height, the hawk (36px) centred on the icon axis (12px
+     padding + 10 + 18 = 40), so opening the sidebar moves it nowhere */
+  .ws-panel .ws-pin .ws-logo { height: var(--sbl-top-h); padding: 0 0 0 10px; gap: 0; top: 0; }
+  .ws-panel .ws-pin .ws-logo .ws-brand { gap: 10px; }
+  .ws-panel .ws-pin .ws-logo .ws-bmark { width: 36px; height: 36px; }
+  /* sidebar layout v1, Part E: "QueryHawk" in Special Elite 19, 10px right of the hawk; the pin and the close button are
+     28px ghost buttons at the row's right edge (the rows' right edge, 236px) */
+  .ws-panel .ws-pin .ws-logo .ws-bwm { font: 400 19px/1.3 var(--sp-type); letter-spacing: 0; }
+  .ws-acts { display: inline-flex; gap: 0; flex: none; margin-left: auto; }
   .ws-panel .ws-acts .sb-toggle, .ws-pinbtn {
-    flex: none; width: 30px; height: 30px; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 8px;
+    flex: none; width: 28px; height: 28px; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 7px;
     display: grid; place-items: center; background: transparent; color: var(--ink-cream-66); cursor: pointer;
     transition: background-color 0.12s ease, color 0.12s ease;
   }
@@ -184,7 +191,9 @@
   .ws-pinbtn:disabled { opacity: 0.35; cursor: not-allowed; }
 
   /* the rows: quieter at rest; the current page is the rail's terracotta wash and heavier icon */
-  .ws-panel .ws-pin .ws-nav > .ws-ni:first-child { margin-top: 14px; }
+  /* sidebar layout v1: the nav starts on the rail's line, `--sbl-nav-top` (the logo row above is `--sbl-top-h`) */
+  .ws-panel .ws-pin .ws-navwrap { margin-top: calc(var(--sbl-nav-top) - var(--sbl-top-h)); }
+  .ws-panel .ws-pin .ws-nav > .ws-ni:first-child { margin-top: 0; }
   .ws-panel .ws-pin .ws-lbl { font-family: var(--sp-serif); }
   /* sidebar materials v1: a Pro section's tag after its heading (the row tag's look, beside the words rather than
      pushed to the row's end). The heading is a flex row in the ink shell. */
@@ -192,8 +201,14 @@
   /* ⚠️ SIDEBAR MATERIALS v1 SPACING (6 Nov): headings 13 above and 5 below, rows 32 tall (they were 22/5 and 33; the
      heading under Dashboard was 14). Six groups and thirteen rows must fit with the full feedback card at 1512×982,
      no nav scroll (Nick, 25 Oct): the e2e lock SR5 measures it. The rail's own rows are untouched. */
-  .ws-panel .ws-pin .ws-glabel, .ws-panel .ws-pin .ws-nav > .ws-ni:first-child + .ws-glabel { margin: 13px 10px 5px; }
-  .ws-panel .ws-pin .ws-ni { height: 32px; }
+  /* ⚠️ SIDEBAR LAYOUT v1 (28 Nov) SUPERSEDES THE SPACING ABOVE: rows 32 tall and 1px apart, radius 8; each row's icon
+     (an 18px box) centred on the icon axis — 12 + 19 + 9 = 40 — and every label on one edge, 68px (49 + 19). Group
+     headings sit on that same edge, 14px under the row above (13 + its 1px) and 4px over their first row; their type
+     is unchanged (mono headers are a standing ruling). SBL1-A3/A4 measure it. */
+  .ws-panel .ws-pin .ws-glabel, .ws-panel .ws-pin .ws-nav > .ws-ni:first-child + .ws-glabel { margin: 13px 0 4px 56px; }
+  .ws-panel .ws-pin .ws-ni { height: 32px; margin-bottom: 1px; padding: 0 8px 0 19px; border-radius: 8px; }
+  .ws-panel .ws-pin .ws-ni .ws-ic { width: 18px; justify-content: center; }
+  .ws-panel .ws-pin .ws-ni .ws-lbl { margin-left: 19px; }
   .ws-panel .ws-pin .ws-ni { color: rgba(var(--ink-cream-rgb), 0.58); }
   .ws-panel .ws-pin .ws-ni .ws-ic { opacity: 0.5; transition: opacity 0.12s ease; }
   .ws-panel .ws-pin .ws-ni .ws-ic svg { transition: stroke-width 0.18s ease; }
@@ -209,8 +224,27 @@
      take the serif. */
   .ws-panel .set-plank, .ws-panel .set-plannote, .ws-panel .set-planlink, .ws-panel .set-planlink span,
   .ws-panel .ws-pldot { font-family: var(--sp-serif); }
-  /* the picker's initials tile sits where the cover did */
-  .ws-ms--side .ws-ms-btn .wsr-init { flex: none; }
+  /* ── THE FOOT (sidebar layout v1): the rail's slots at the rail's heights, so nothing in it moves when the sidebar
+     opens. The hairline runs the row's width; the Feedback button's icon and the avatar sit on the icon axis. ── */
+  .ws-panel .ws-pin .ws-sfoot { flex: none; margin-top: auto; padding-bottom: 14px; display: flex; flex-direction: column; }
+  .ws-panel .ws-pin .ws-srule { flex: none; height: 1px; margin-bottom: 12px; background: rgba(var(--ink-cream-rgb), 0.14); }
+  .ws-panel .ws-pin .ws-sslot { flex: none; box-sizing: border-box; width: 100%; min-width: 0; }
+  .ws-panel .ws-pin .ws-sslot--ms { height: 52px; }
+  .ws-panel .ws-pin .ws-sslot--fb { height: 58px; display: flex; align-items: center; margin: 0; padding: 0; }
+  .ws-panel .ws-pin .ws-sslot--me { height: 48px; margin: 0; }
+  /* Give feedback: the outlined button with its BETA tag, 40px, at every window height; its 16px icon centred on the
+     axis (12 + 20 + 8 = 40) */
+  .ws-panel .ws-pin .ws-fbb { display: flex; height: 40px; padding: 0 12px 0 20px; gap: 12px; }
+  /* the account row: a 30px avatar on the axis (12 + 13 + 15), the name (14.5/600) over the plan (12.5), the gear */
+  .ws-panel .ws-pin .ws-pfrow { height: 48px; padding: 0; border-top: 0; gap: 2px; }
+  .ws-panel .ws-pin .ws-uacct { height: 48px; box-sizing: border-box; padding: 0 8px 0 13px; border-radius: 10px; }
+  .ws-panel .ws-pin .ws-av { width: 30px; height: 30px; flex: none; }
+  .ws-panel .ws-pin .ws-utext { margin-left: 13px; }
+  .ws-panel .ws-pin .ws-n { font-size: 14.5px; font-weight: 600; }
+  .ws-panel .ws-pin .ws-pl, .ws-panel .ws-pin .ws-pldot, .ws-panel .ws-pin .ws-uplink { font-size: 12.5px; }
+  .ws-panel .ws-pin .ws-gear { margin: 0 4px 0 0; }
+  /* settings mode keeps the account row; the manuscript and Feedback step out with the nav, as before */
+  .set-mode .ws-panel .ws-pin .ws-sslot--ms, .set-mode .ws-panel .ws-pin .ws-sslot--fb { display: none; }
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) {

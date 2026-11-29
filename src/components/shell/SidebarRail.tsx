@@ -26,6 +26,7 @@ import { ShellHit, ShellSection } from "../../lib/workspaceShell";
 import { railSectionFor, railTargetFor, SETTINGS_RAIL_LABELS } from "../../lib/workspaceNav";
 import { ACCOUNT_ROUTES, AccountSectionId } from "../../lib/accountRoutes";
 import { RailMenuApi, useRailMenu } from "./RailMenu";
+import { EdgeFadeScroll } from "../EdgeFadeScroll";
 import "./sidebarRail.css";
 
 /** The handlers a rail anchor takes for its tooltip — the shell's `railTipFor`, already bound. */
@@ -40,11 +41,11 @@ export interface SidebarRailProps {
   /** Pro entitlements the user does NOT have: decides where a row's click lands (`railTargetFor`). */
   locked: ReadonlySet<string>;
   onGo: (path: string) => void;
-  /** The expand control (the panel glyph under the hawk). */
+  /** The hawk's click: opens the floating sidebar (sidebar layout v1). */
   onExpand: () => void;
   expandRef?: React.Ref<HTMLButtonElement>;
   expanded: boolean;
-  /** The manuscript spine — the shell's BarSwitcher in its rail placement, drawn between the nav and Feedback. */
+  /** The manuscript — the shell's BarSwitcher in its rail placement, in the foot's first slot. */
   switcher: React.ReactNode;
   markSrc: string;
   settingsMode: boolean;
@@ -98,7 +99,7 @@ export const railCount = (n: number): string => (n > 99 ? "99" : String(n));
  *  rail. The view below is the rail itself, hook-free, so a source test can call it as a function. */
 export const SidebarRail: React.FC<SidebarRailProps> = (props) => {
   const rm = useRailMenu({
-    sections: props.sections, hit: props.hit, locked: props.locked, onGo: props.onGo,
+    sections: props.sections, icons: props.icons, hit: props.hit, locked: props.locked, onGo: props.onGo,
     disabled: props.expanded || props.settingsMode,
   });
   return <SidebarRailView {...props} rm={rm} />;
@@ -111,7 +112,7 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
 }) => {
   const lit = settingsMode ? null : railSectionFor(sections, hit);
 
-  const row = (sec: ShellSection, i: number) => {
+  const row = (sec: ShellSection) => {
     const on = sec.id === lit;
     const count = sec.id === "tasks" ? todoCount : 0;
     return (
@@ -130,34 +131,36 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
           {/* v51.1 — the badge is the "needs you" count (boardFigures' cards), not the To-do list's rows: its tooltip says so */}
           {count > 0 && <span className="wsr-ct" data-shell="count" aria-label={`${count} need you now`} title={`${count} need you now`}>{railCount(count)}</span>}
         </button>
-        {i === 0 && <div className="wsr-sep" aria-hidden="true" />}
       </React.Fragment>
     );
   };
 
   return (
     <div className={`wsr${settingsMode ? " wsr-settings" : ""}`} data-shell="rail">
+      {/* ══ SIDEBAR LAYOUT v1, PART E: THE HAWK OPENS THE SIDEBAR. On hover or keyboard focus it crossfades (120ms) to
+          the panel icon on the hover ground, in the same 40×40 box; its tip reads "Open sidebar ⌘\" (Ctrl+\ off a
+          Mac); a click opens the floating sidebar. The rail has no other expand control (the separate panel button
+          under the hawk is retired), and Dashboard is the Dashboard row's job. */}
       <div className="wsr-lgo">
-        <button type="button" className="wsr-home" onClick={() => onGo("/dashboard")} aria-label="QueryHawk, go to Dashboard" {...tip("QueryHawk · go to Dashboard")}>
-          <img src={markSrc} alt="" aria-hidden="true" width={34} height={34} />
-        </button>
         <button
           ref={expandRef}
           type="button"
-          className="wsr-tog"
+          className="wsr-home"
           onClick={onExpand}
-          aria-label="Expand sidebar"
+          aria-label="Open sidebar"
           aria-expanded={expanded}
           aria-controls="ws-sidebar"
-          aria-keyshortcuts="BracketLeft Meta+Backslash Control+Backslash"
-          {...tip("Expand sidebar", undefined, `[  ${toggleKbd}`)}
+          aria-keyshortcuts="Meta+Backslash Control+Backslash BracketLeft"
+          {...tip("Open sidebar", undefined, toggleKbd)}
         >
-          {PANEL_ICON}
+          <img src={markSrc} alt="" aria-hidden="true" width={36} height={36} />
+          <span className="wsr-open" data-sbl="open-icon" aria-hidden="true">{PANEL_ICON}</span>
         </button>
       </div>
-      <nav className="wsr-nav" aria-label="Main">
+      {/* sidebar layout v1: the list scrolls in its own region and fades (24px) where it is cut, above the foot */}
+      <EdgeFadeScroll fade="var(--ink-shell, #1b2433)" fadePx={24} bottomFadeProbe="sbl-fade" outerClassName="wsr-navwrap" scrollClassName="wsr-nav" scrollAs="nav" aria-label="Main">
         {sections.map(row)}
-      </nav>
+      </EdgeFadeScroll>
       {rm.menu}
       <nav className="wsr-setnav" aria-label="Settings">
         <button type="button" className="wsr-ni wsr-back" onClick={onBack} aria-label="Back to the app">
@@ -183,19 +186,25 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
           );
         })}
       </nav>
-      {/* MANUSCRIPT SPINE v1: the book stands at the foot of the rail, on its shelf line above Feedback. It comes
-          after both navs in the DOM, so the tab order is the visual order: the nav, the spine, Feedback, the initials. */}
-      {switcher}
-      {onFeedback && (
-        <button ref={feedbackRef} type="button" className="wsr-fb" data-probe="feedback-rail" onClick={onFeedback} aria-expanded={feedbackOpen} aria-label="Give feedback" {...tip("Give feedback")}>
-          <span className="wsr-fbi">{FEEDBACK_ICON}{newReplies > 0 ? <i aria-hidden="true" data-probe="feedback-dot" /> : null}</span>
-          <span className="wsr-t">Feedback</span>
-        </button>
-      )}
-      <div className="wsr-foot">
-        <button type="button" className="wsr-av" aria-haspopup="menu" aria-label="Account" onClick={(e) => onAccount?.(e.currentTarget)} {...tip(who || "Account", planLabel)}>
-          {initials}
-        </button>
+      {/* ══ SIDEBAR LAYOUT v1 — THE FOOT, the same three slots in both states (the full sidebar's is WorkspaceShell's):
+          a hairline, then the manuscript (52), Feedback (58) and the account (48), 14px off the bottom. It comes after
+          both navs in the DOM, so the tab order is the visual order. SBL1-A5/B1 measure it. */}
+      <div className="wsr-footer" data-sbl="foot">
+        <div className="wsr-rule" data-sbl="rule" aria-hidden="true" />
+        <div className="wsr-slot wsr-slot--ms" data-sbl="ms">{switcher}</div>
+        {onFeedback && (
+          <div className="wsr-slot wsr-slot--fb" data-sbl="fb">
+            <button ref={feedbackRef} type="button" className="wsr-fb" data-probe="feedback-rail" onClick={onFeedback} aria-expanded={feedbackOpen} aria-label="Give feedback" {...tip("Give feedback")}>
+              <span className="wsr-fbi">{FEEDBACK_ICON}{newReplies > 0 ? <i aria-hidden="true" data-probe="feedback-dot" /> : null}</span>
+              <span className="wsr-t">Feedback</span>
+            </button>
+          </div>
+        )}
+        <div className="wsr-slot wsr-slot--me wsr-foot" data-sbl="me">
+          <button type="button" className="wsr-av" aria-haspopup="menu" aria-label="Account" onClick={(e) => onAccount?.(e.currentTarget)} {...tip(who || "Account", planLabel)}>
+            {initials}
+          </button>
+        </div>
       </div>
     </div>
   );

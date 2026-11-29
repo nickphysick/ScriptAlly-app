@@ -46,8 +46,9 @@ export function isEditableTarget(t: EventTarget | null): boolean {
 }
 
 /**
- * The keyboard grammar, pure so it is testable in the node environment:
- *   · ⌘\ / Ctrl+\ — always (a chord cannot be typed into a field by accident);
+ * The keyboard grammar, pure so it is testable in the node environment (the live binding, useSidebarState, reads it):
+ *   · ⌘\ / Ctrl+\ — outside editables (sidebar layout v1, 28 Nov: it used to work anywhere; it now stands down while
+ *                   typing, as the registry's `inFields: "stands down"` always said);
  *   · bare `[`   — only outside editables, with no modifier held.
  * Recon note: `[` was bound nowhere; ⌘\ was bound to the swept ghost and is claimed by its
  * successor rather than shared with it.
@@ -59,11 +60,9 @@ export function sidebarShortcut(e: {
   altKey: boolean;
   target: EventTarget | null;
 }): "toggle" | null {
-  /* the keys are the registry's (lib/shortcuts.ts): the ⌘\\ chord works anywhere, `[` stands down in a field */
-  const [chord, bare] = SHORTCUTS.sidebar.chords;
-  if (matchesShortcut({ ...SHORTCUTS.sidebar, chords: [chord] }, e)) return "toggle";
-  if (matchesShortcut({ ...SHORTCUTS.sidebar, chords: [bare] }, e) && !isEditableTarget(e.target)) return "toggle";
-  return null;
+  /* the keys are the registry's (lib/shortcuts.ts); both stand down in a field */
+  if (isEditableTarget(e.target)) return null;
+  return matchesShortcut(SHORTCUTS.sidebar, e) ? "toggle" : null;
 }
 
 export interface SidebarCollapsedState {

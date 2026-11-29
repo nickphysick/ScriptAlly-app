@@ -74,6 +74,11 @@ export interface ShellSection {
 /** The text the SIDEBAR prints for a row — its short `navLabel` where it has one, else its full `label`. */
 export const sidebarLabel = (ch: Pick<ShellChild, "label" | "navLabel">): string => ch.navLabel ?? ch.label;
 
+/** The to-do pill's figure — "99+" above 99 (ink shell v1): the full sidebar's rows and the rail's page panels. */
+export function inkCount(n: number): string {
+  return n > 99 ? "99+" : String(n);
+}
+
 /** What the route says is lit. `child` is absent for childless sections. */
 export interface ShellHit {
   section: string;

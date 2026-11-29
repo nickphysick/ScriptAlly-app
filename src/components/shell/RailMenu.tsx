@@ -5,14 +5,15 @@
  * RailMenu — a section's pages beside the rail (shell rail menu v1, 14 Nov; ref design-refs/shell-rail-menu-v1.html,
  * the `.rmenu` / `.rm-row` layer). Hovering a rail row whose section has more than one page (Queries, Agents,
  * Materials, Tasks) opens a small menu of that section's pages in nav order; choosing one goes straight there. A
- * shortcut over the folder tabs, never a replacement for them: no heading, no icons, no counts, no other section.
+ * shortcut over the folder tabs, never a replacement for them: no heading and no other section. (Sidebar layout v1,
+ * 28 Nov, gave the rows the full sidebar's icons, labels and counts, and the timings and offsets below.)
  *
- *   · opens 120ms after the pointer enters a row; closes 220ms after it has left both the row and the menu;
+ *   · opens 80ms after the pointer enters a row (or keyboard focus lands on it); closes 220ms after it has left both;
  *   · with one menu open, another row's menu takes over at once (no opening delay);
  *   · closes on a choice, on any navigation, on Escape (focus back to the row), and on a click outside;
  *   · never opens while the full sidebar is floating or pinned, in the settings rail, below 768px, or on a touch
  *     screen (`hover: none`), where the row simply navigates;
- *   · placed 8px right of the rail, its top 8px above the row's top, shifted up to stay inside the window.
+ *   · placed 4px right of the rail, its top 6px above the row's top, shifted up to stay inside the window.
  *
  * ⚠️ NO DEAD GAP. The menu's `::before` bridges the space between the row's right edge and the menu, so a pointer crossing
  * from the row to the menu is over one or the other at every step; the 220ms close is the second safety, not the
@@ -33,16 +34,20 @@
  */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ShellChild, ShellHit, ShellSection } from "../../lib/workspaceShell";
+import { inkCount, sidebarLabel, type ShellChild, type ShellHit, type ShellSection } from "../../lib/workspaceShell";
 import { isPageLocked } from "../../lib/workspaceNav";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
 import "./railMenu.css";
 
-export const RAIL_MENU_OPEN_MS = 120;
+/* SIDEBAR LAYOUT v1 (28 Nov; ref design-refs/sidebar-layout-v1/, screens/03): the panel opens 80ms after the pointer
+   arrives, sits 4px right of the rail with its top 6px above the item, and lists exactly the pages, icons, labels and
+   counts the item's group shows in the full sidebar — the same `children`, through the same `sidebarLabel`, icon map
+   and `inkCount`. Keyboard focus on an item opens it too (a pointer's focus does not); arrows go in, Enter goes. */
+export const RAIL_MENU_OPEN_MS = 80;
 export const RAIL_MENU_CLOSE_MS = 220;
-/** The ref's offsets: the menu's left edge from the rail's right edge, and its top above the row's top. */
-export const RAIL_MENU_GAP = 8;
-export const RAIL_MENU_LIFT = 8;
+/** The menu's left edge from the rail's right edge, and its top above the row's top. */
+export const RAIL_MENU_GAP = 4;
+export const RAIL_MENU_LIFT = 6;
 
 /** A section's menu rows: its pages in nav order, or null when it has only one page (Dashboard). */
 export function railMenuPages(section: ShellSection): ShellChild[] | null {
@@ -61,6 +66,9 @@ export interface RailMenuRowProps {
   onPointerEnter?: () => void;
   onPointerLeave?: () => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
+  onFocus?: () => void;
+  onBlur?: (e: React.FocusEvent<HTMLButtonElement>) => void;
+  onPointerDown?: () => void;
 }
 
 export interface RailMenuApi {
@@ -75,8 +83,10 @@ export const NO_RAIL_MENU: RailMenuApi = { rowProps: () => ({}), menu: null, clo
  * The rail's one menu. `rowProps(section)` goes on that section's rail row; `menu` is rendered once by the rail.
  * `close()` is for the row's own click, which navigates as before (`railTargetFor`).
  */
-export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
+export function useRailMenu({ sections, icons = {}, hit, locked, onGo, disabled }: {
   sections: ShellSection[];
+  /** the shell's icon map — the full sidebar's rows read the same one */
+  icons?: Record<string, React.ReactNode>;
   hit: ShellHit | null;
   locked: ReadonlySet<string>;
   onGo: (path: string) => void;
@@ -90,6 +100,8 @@ export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const focusOnOpen = useRef(false);
+  /* a focus that follows a pointer press, or the refocus after Escape, does not open the panel */
+  const quietFocus = useRef(false);
   const [pos, setPos] = useState<{ left: number; top: number; bridge: number } | null>(null);
 
   const clear = () => { if (timer.current !== undefined) { window.clearTimeout(timer.current); timer.current = undefined; } };
@@ -97,7 +109,7 @@ export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
     clear();
     const was = openRef.current;
     setOpenId(null);
-    if (refocus && was) rows.current.get(was)?.focus({ preventScroll: true });
+    if (refocus && was) { quietFocus.current = true; rows.current.get(was)?.focus({ preventScroll: true }); quietFocus.current = false; }
   }, []);
   const show = (id: string, focus = false) => {
     if (disabled || !isDesktop()) return;
@@ -156,7 +168,24 @@ export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
   const enterMenu = () => { clear(); };
 
   const onRowKey = (id: string) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); show(id, true); }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      /* already open (keyboard focus opened it): move into it */
+      if (openRef.current === id && panel.current) {
+        (panel.current.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.current.querySelector<HTMLElement>('[role="menuitem"]'))?.focus({ preventScroll: true });
+      } else show(id, true);
+    }
+  };
+  const focusRow = (id: string) => {
+    if (quietFocus.current) { quietFocus.current = false; return; }
+    if (disabled || !isDesktop()) return;
+    clear();
+    if (openRef.current !== id) show(id);
+  };
+  const blurRow = (e: React.FocusEvent<HTMLButtonElement>) => {
+    const to = e.relatedTarget as Node | null;
+    if (to && panel.current?.contains(to)) return;
+    if (!canHover() || !(e.currentTarget.matches(":hover"))) close();
   };
   const onMenuKey = (e: React.KeyboardEvent) => {
     const items = [...(panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
@@ -183,6 +212,10 @@ export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
       onPointerEnter: () => enterRow(section.id),
       onPointerLeave: leave,
       onKeyDown: onRowKey(section.id),
+      /* the press's own focus lands before this timeout runs, so only that focus is quiet (Safari focuses nothing) */
+      onPointerDown: () => { quietFocus.current = true; window.setTimeout(() => { quietFocus.current = false; }, 0); },
+      onFocus: () => focusRow(section.id),
+      onBlur: blurRow,
     };
   };
 
@@ -215,8 +248,12 @@ export function useRailMenu({ sections, hit, locked, onGo, disabled }: {
             aria-current={cur ? "page" : undefined}
             onClick={() => choose(p.path)}
           >
-            <span className="rm-lbl">{p.label}</span>
+            <span className="rm-ic" aria-hidden="true">{icons[p.icon ?? p.id] ?? icons[sec.icon ?? sec.id]}</span>
+            <span className="rm-lbl">{sidebarLabel(p)}</span>
             {isPageLocked(p, locked) && <span className="rm-pro" data-shell="pro">Pro</span>}
+            {typeof p.count === "number" && p.count > 0 && (
+              <span className="rm-ct" data-shell="count" aria-label={`${p.count} need you now`}>{inkCount(p.count)}</span>
+            )}
           </button>
         );
       })}

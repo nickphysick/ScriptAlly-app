@@ -10,10 +10,12 @@
 .rmenu {
   /* ⚠️ NO `overflow` HERE: it would clip the ::before bridge below, and the gap it covers would close the menu (SRM-E3
      caught exactly that). The longest menu is five rows, 204px. */
-  position: fixed; z-index: 72; box-sizing: border-box; width: 224px;
-  padding: 8px; border-radius: 14px; background: #1f2a3b;
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6), 0 6px 14px -6px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.08);
-  display: flex; flex-direction: column; gap: 2px;
+  /* sidebar layout v1: at least 214px, 6px padding, radius 12, a 1px hairline border and a soft shadow, on the app's
+     raised dark ground (the retired More panel's, unchanged) */
+  position: fixed; z-index: 72; box-sizing: border-box; width: auto; min-width: 214px;
+  padding: 6px; border-radius: 12px; background: #1f2a3b; border: 1px solid rgba(var(--ink-cream-rgb), 0.1);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55), 0 4px 12px -6px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; gap: 0;
   font-family: var(--sp-serif);
   opacity: 0; transform: translateX(-6px);
 }
@@ -22,23 +24,50 @@
 /* the bridge: the space between the row's right edge and the menu belongs to the menu, so the pointer never
    crosses a dead gap on its way over (RailMenu.tsx sets --rm-bridge from the measured row) */
 .rmenu::before {
-  content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--rm-bridge, 8px);
+  /* sidebar layout v1: +1px for the panel's own 1px border — the bridge is placed from the padding box, so without it
+     the pointer crossed a 1px dead line at the rail's edge (SRM-E3 / SBL1-D1 caught it) */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: calc(var(--rm-bridge, 8px) + 1px);
 }
 .rmenu *, .rmenu *::before, .rmenu *::after { box-sizing: border-box; }
 .rmenu :where(span, p, div, button) { font-family: inherit; }
 .rmenu .rm-row {
-  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; height: 36px;
-  padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: rgba(var(--ink-cream-rgb), 0.86);
-  font: 400 15px/1 var(--sp-serif); text-align: left; white-space: nowrap; cursor: pointer;
+  flex: none; display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: 32px;
+  padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: rgba(var(--ink-cream-rgb), 0.86);
+  font: 400 14.5px/1 var(--sp-serif); text-align: left; white-space: nowrap; cursor: pointer;
+}
+/* the icon, then the label; the count (or the Pro tag) at the right edge */
+.rmenu .rm-ic { flex: none; width: 18px; display: grid; place-items: center; opacity: 0.6; color: inherit; }
+.rmenu .rm-ic svg { width: 15px; height: 15px; }
+.rmenu .rm-row.cur .rm-ic { opacity: 1; color: var(--ink-terra); }
+.rmenu .rm-row > :is(.rm-pro, .rm-ct) { margin-left: auto; }
+.rmenu .rm-row > .rm-pro + .rm-ct { margin-left: 6px; }
+.rmenu .rm-ct {
+  flex: none; min-width: 22px; height: 18px; padding: 0 6px; border-radius: 9px; background: var(--ink-terra); color: var(--ink-shell);
+  font: 600 10px/18px "JetBrains Mono", monospace; text-align: center;
 }
 .rmenu .rm-row:hover { background: rgba(var(--ink-cream-rgb), 0.07); color: rgba(var(--ink-cream-rgb), 0.95); }
 .rmenu .rm-row.cur { background: rgba(var(--ink-terra-rgb), 0.2); color: var(--ink-bright); font-weight: 600; }
 .rmenu .rm-row:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
-.rmenu .rm-lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: inherit; color: inherit; }
+.rmenu .rm-lbl { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: inherit; color: inherit; padding-right: 12px; }
 .rmenu .rm-pro {
   flex: none; padding: 0 5px; height: 15px; border-radius: 4px;
   font: 600 9px/15px Inter, system-ui, sans-serif; letter-spacing: 0.02em; color: rgba(var(--ink-cream-rgb), 0.78);
   box-shadow: inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.32);
 }
+
+/* ── the manuscript tile's panel (sidebar layout v1, Part C): the same panel, opening upwards from the rail tile — the
+   title in Special Elite 16, the book's status line at 13, a hairline, "Add a manuscript · coming soon". Nothing in it
+   takes focus or a click; it stays mounted and `hidden` while closed. ── */
+.rmenu[hidden] { display: none; }
+.rmenu.rmenu--ms { width: auto; min-width: 214px; max-width: 300px; }
+.rmenu .rmenu-msh { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px 9px; min-width: 0; }
+.rmenu .rmenu-mst { font: 400 16px/1.2 var(--sp-type); color: var(--ink-cream); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rmenu .rmenu-mss { font: 400 13px/1.3 var(--sp-serif); color: var(--ink-cream-66); white-space: nowrap; }
+.rmenu .rmenu-mss em { font-style: normal; font-family: inherit; color: var(--ink-terra); }
+.rmenu .rmenu-hr { display: block; height: 1px; margin: 0 10px 6px; width: 32px; background: rgba(var(--ink-cream-rgb), 0.14); }
+.rmenu .rm-row.rm-row--soon { cursor: default; justify-content: flex-start; color: rgba(var(--ink-cream-rgb), 0.58); }
+.rmenu .rm-row.rm-row--soon:hover { background: transparent; color: rgba(var(--ink-cream-rgb), 0.58); }
+.rmenu .rm-row--soon .rm-ic { flex: none; width: 16px; height: 16px; opacity: 0.7; }
+.rmenu .rm-row--soon .rm-soon { margin-left: auto; padding-left: 12px; font: italic 400 12.5px/1 var(--sp-serif); color: rgba(var(--ink-cream-rgb), 0.42); }
 
 @media (prefers-reduced-motion: reduce) { .rmenu, .rmenu.is-in { transition: none; transform: none; } }

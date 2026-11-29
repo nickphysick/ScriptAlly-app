@@ -46,14 +46,15 @@ async function readGeo(page: Page, id: string): Promise<Geo> {
     return { rail: { right: rail.right }, row: { top: r.top }, menu: m ? { left: m.left, top: m.top, width: m.width, bottom: m.bottom } : null, vh: innerHeight };
   }, id);
 }
-/** SRM-E1's rule: 8px right of the rail, top 8px above the row, 224px wide, inside the window. */
+/** SRM-E1's rule: 4px right of the rail, top 6px above the row, at least 214px wide, inside the window (sidebar layout
+ *  v1, 28 Nov — it was 8, 8 and 224). */
 function geoProblems(g: Geo, expectTop = true): string[] {
   const out: string[] = [];
   if (!g.menu) return ["no menu"];
   const dl = g.menu.left - g.rail.right, dt = g.row.top - g.menu.top;
-  if (Math.abs(dl - 8) > 0.5) out.push(`left edge is ${dl.toFixed(1)}px from the rail, not 8`);
-  if (expectTop && Math.abs(dt - 8) > 0.5) out.push(`top is ${dt.toFixed(1)}px above the row, not 8`);
-  if (Math.abs(g.menu.width - 224) > 0.5) out.push(`width is ${g.menu.width}, not 224`);
+  if (Math.abs(dl - 4) > 0.5) out.push(`left edge is ${dl.toFixed(1)}px from the rail, not 4`);
+  if (expectTop && Math.abs(dt - 6) > 0.5) out.push(`top is ${dt.toFixed(1)}px above the row, not 6`);
+  if (g.menu.width < 214 - 0.5) out.push(`width is ${g.menu.width}, under 214`);
   if (g.menu.bottom > g.vh - 7.5) out.push(`bottom ${g.menu.bottom.toFixed(1)} runs past the window (${g.vh})`);
   if (g.menu.top < 7.5) out.push(`top ${g.menu.top.toFixed(1)} runs above the window`);
   return out;
@@ -64,7 +65,7 @@ const menuRows = (page: Page) => page.locator(`${MENU} [role="menuitem"]`).evalu
 test.describe("shell rail menu v1 — the rail's menu, measured", () => {
   test.beforeEach(async ({ page }) => { await sidebarMode(page, "rail"); });
 
-  test("SRM-E1 at 1512×982 hovering Queries shows the menu 8px right of the rail, 8px above the row; Responses goes there and the menu is gone", async ({ page }) => {
+  test("SRM-E1 at 1512×982 hovering Queries shows the menu 4px right of the rail, 6px above the row; Responses goes there and the menu is gone", async ({ page }) => {
     await openRoute(page, "/dashboard", WIDE);
     await park(page);
     await hoverRow(page, "queries");
@@ -86,7 +87,9 @@ test.describe("shell rail menu v1 — the rail's menu, measured", () => {
     await hoverRow(page, "queries");
     const rows = await menuRows(page);
     console.log("[SRM-E2]", JSON.stringify(rows));
-    expect(rows.map((r) => r.text)).toEqual(["Query Centre", "Responses", "Analytics"]);
+    /* sidebar layout v1 (28 Nov): the panel prints the full sidebar's own labels (`sidebarLabel`), so Query Centre reads
+       "Queries" there, as it does in the expanded sidebar */
+    expect(rows.map((r) => r.text)).toEqual(["Queries", "Responses", "Analytics"]);
     expect(rows.filter((r) => r.cur).map((r) => r.text)).toEqual(["Responses"]);
     expect(rows.filter((r) => /\bcur\b/.test(r.cls)).map((r) => r.text)).toEqual(["Responses"]);
   });
@@ -143,7 +146,8 @@ test.describe("shell rail menu v1 — the rail's menu, measured", () => {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(200);
     expect(await menuCount(page)).toBe(1);
-    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Query Centre");
+    /* sidebar layout v1: the row reads the sidebar's label, "Queries" (see SRM-E2) */
+    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Queries");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await page.waitForTimeout(600);

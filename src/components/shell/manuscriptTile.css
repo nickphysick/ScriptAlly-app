@@ -1,0 +1,59 @@
+/*
+ * Sidebar layout v1 (28 Nov; ref design-refs/sidebar-layout-v1/, the "With a label" pick) — the manuscript's tile, which
+ * replaces manuscript spine v1's cloth spine and its label. Geometry is the ref's; the surface, ink and faces are the
+ * app's: the tile is the full sidebar's existing initials tile (`--ink-cream` ground, anthracite initials, the serif).
+ *
+ *   rail   30×30, radius 7; initials serif 700 11.5px, nudged up 2px; a 1px rule at 35% ink, 8px in from each side
+ *          and 5px off the foot; "Manuscript" under it in the rail labels' type. Hover: a 1.5px ring in the rail's
+ *          own ink, then cream at 45%.
+ *   side   36×36, radius 8, in the full sidebar's 52px foot row, centred on the icon axis; the title in Special Elite
+ *          14 on the label edge (68px), the status line under it at 12.5, the up-down chevron at the right.
+ *
+ * Desktop only — neither sidebar layer exists under 768px.
+ */
+@media (min-width: 768px) {
+  .sbl-mstile {
+    position: relative; flex: none; box-sizing: border-box; display: grid; place-items: center;
+    background: var(--ink-cream); color: var(--sp-anthracite, #2a3a52);
+    font-family: var(--sp-serif); font-weight: 700; letter-spacing: 0.02em; line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(42, 58, 82, 0.08);
+    transition: box-shadow 0.14s ease;
+  }
+  .sbl-mstile-t { position: relative; top: -2px; font: inherit; color: inherit; }
+  .sbl-mstile::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 5px; height: 1px; background: rgba(42, 58, 82, 0.35); }
+  .sbl-mstile--rail { width: 30px; height: 30px; border-radius: 7px; font-size: 11.5px; }
+  .sbl-mstile--side { width: 36px; height: 36px; border-radius: 8px; font-size: 13px; }
+  .sbl-mstile--add { font-weight: 400; font-size: 16px; }
+  .sbl-mstile--add::after { content: none; }
+
+  /* ── the rail: the tile and its label, in the foot's 52px slot ── */
+  .wsr .wsr-msb {
+    margin: 3px 0 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .wsr .wsr-msb .wsr-lbl { color: rgba(var(--ink-cream-rgb), 0.58); }
+  .wsr .wsr-msb:hover .wsr-lbl, .wsr .ws-ms--rail.is-open .wsr-lbl { color: rgba(var(--ink-cream-rgb), 0.9); }
+  .wsr .wsr-msb:hover .sbl-mstile, .wsr .wsr-msb:focus-visible .sbl-mstile, .wsr .ws-ms--rail.is-open .sbl-mstile {
+    box-shadow: 0 0 0 1.5px var(--ink-shell), 0 0 0 3px rgba(var(--ink-cream-rgb), 0.45);
+  }
+  .wsr .wsr-msb:focus-visible { outline: none; }
+
+  /* ── the full sidebar: the 52px foot row ── */
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side { margin: 0; width: 100%; }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn {
+    height: 52px; padding: 0 8px 0 10px; gap: 10px; border-radius: 10px;
+    background: transparent; box-shadow: none;
+  }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn:hover { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: none; }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side.is-open .ws-ms-btn { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: inset 0 0 0 1.5px rgba(var(--ink-cream-rgb), 0.42); }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-tx { gap: 2px; }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-t { font: 400 14px/1.2 var(--sp-type); }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-m {
+    font: 400 12.5px/1.35 var(--sp-serif); letter-spacing: 0; text-transform: none; color: var(--ink-cream-66);
+  }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-m em { font-family: inherit; }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .sbl-mstile { transition: none; }
+}

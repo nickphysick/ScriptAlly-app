@@ -2,30 +2,25 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Manuscript spine v1 — the label's facts line. Four cases, as the brief names them: many with a date, one with a
- * date, some without a date, none. The date is `queryingSince` (the earliest sent date) through `dayMonth`.
+ * The manuscript menu's facts line. (Manuscript spine v1's `spineFacts` and its four cases are retired with the spine
+ * by sidebar layout v1, 28 Nov: the rail tile's panel shows the book's status line instead. The menu's line stays.)
  */
 import { describe, it, expect } from "vitest";
-import { spineFacts, switcherFacts } from "./BarSwitcher";
+import { switcherFacts, tileInitials } from "./BarSwitcher";
 
 const q = (dateSent?: string) => ({ dateSent }) as { dateSent?: string };
 
-describe("spineFacts", () => {
-  it("many with a date: the count, then the earliest sent day", () => {
-    const qs = [q("2025-12-09"), q("2025-12-05"), ...Array.from({ length: 26 }, () => q("2026-01-14"))];
-    expect(qs).toHaveLength(28);
-    expect(spineFacts(qs)).toBe("28 queries since 5 Dec");
-  });
-  it("one with a date: singular", () => {
-    expect(spineFacts([q("2025-12-05")])).toBe("1 query since 5 Dec");
-  });
-  it("some without a date: the count alone", () => {
-    expect(spineFacts([q(), q(), q()])).toBe("3 queries");
-  });
-  it("none", () => {
-    expect(spineFacts([])).toBe("No queries yet");
-  });
+describe("switcherFacts", () => {
   it("leaves the menu's line as it was", () => {
     expect(switcherFacts([q("2025-12-05"), q("2026-01-02")])).toBe("Querying since 5 Dec · 2 queries");
+  });
+});
+
+describe("tileInitials (sidebar layout v1)", () => {
+  it("two words' initials, articles skipped; one letter when there are none", () => {
+    expect(tileInitials("Murphy's Day Out")).toBe("MD");
+    expect(tileInitials("The Glass Orchard")).toBe("GO");
+    expect(tileInitials("1984")).toBe("1");
+    expect(tileInitials(null)).toBe("");
   });
 });

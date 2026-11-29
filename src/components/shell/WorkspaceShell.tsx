@@ -36,6 +36,7 @@ import { EdgeFadeScroll } from "../EdgeFadeScroll";
 import { planLine, resolveScopedManuscript } from "../../lib/shellSidebar";
 import {
   ShellSection, barPageName, openForHit, sectionClick, sectionRowState, shellHitFor, sidebarLabel,
+  inkCount,
 } from "../../lib/workspaceShell";
 import { searchShortcut } from "./primitives";
 import { TabStrip, StripTab } from "./FolderTab";
@@ -43,7 +44,6 @@ import { isPageLocked, tabLabelOf } from "../../lib/workspaceNav";
 import { inkTabAid } from "./inkTabAid";
 import { markPinnedToolbars } from "./pinnedToolbar";
 import { BarSwitcher } from "./BarSwitcher";
-import { FEEDBACK_FAB } from "../../lib/beta";
 import { useSidebarState, SidebarMode } from "./useSidebarState";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
 import { formatSidebarName, getInitials } from "../../lib/displayName";
@@ -73,7 +73,6 @@ import { AnchoredPortal, useAnchoredPopover } from "./useAnchoredPopover";
 import { HelpMenu } from "./HelpMenu";
 import { registerFeedbackAnchor, setFeedbackPage } from "../../lib/feedbackStore";
 import { SidebarRail } from "./SidebarRail";
-import { railTile } from "../../lib/railTile";
 import { railCountAid } from "../../lib/railReviewAid";
 import { navLockedFor, planColumn } from "../../lib/entitlements";
 
@@ -152,10 +151,9 @@ export function msMeta(ms: { genre?: string; wordCount?: number }): string {
   return bits.join(" · ");
 }
 
-/** The to-do pill's figure — "99+" above 99 (ink shell v1). */
-export function inkCount(n: number): string {
-  return n > 99 ? "99+" : String(n);
-}
+/* The to-do pill's figure ("99+" above 99) moved to lib/workspaceShell (sidebar layout v1), so the rail's page panels
+   print the same figure; re-exported for its existing importers. */
+export { inkCount };
 
 /** The feedback mark — the speech bubble the ref draws, shared by the card, the button and the icon. */
 const FEEDBACK_ICON = (
@@ -821,21 +819,6 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
     };
   }, []);
 
-  /* the rail's manuscript tile: the book's initials on a cream title page, a stack for every book, the
-     Library glyph for a title with no letters (lib/railTile) */
-  const railTileNode = (title: string | null) => {
-    const t = railTile(title);
-    if (t.kind === "initials") return <span className="wsr-init" aria-hidden="true">{t.text}</span>;
-    return (
-      <span className={`wsr-init wsr-init--${t.kind}`} aria-hidden="true">
-        {t.kind === "stack" ? (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>
-        )}
-      </span>
-    );
-  };
   const plan = planLine(entitlement);
   /* the To-do board's total — the only count in the nav, carried on the To-do list row */
   const boardCount = sections.find((sx) => sx.id === "tasks")?.children?.find((c) => c.id === "list")?.count ?? 0;
@@ -986,6 +969,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
                 aria-controls="ws-sidebar"
                 aria-keyshortcuts="BracketLeft Meta+Backslash Control+Backslash"
                 aria-label="Close sidebar"
+                /* sidebar layout v1: "Close sidebar ⌘\" (Ctrl+\ off a Mac), as the rail hawk's tip shows the key */
+                {...railTipFor("Close sidebar", undefined, toggleKbd, 250, wide)}
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" />
@@ -994,21 +979,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             </span>
           </div>
 
-          {/* ══ THE MANUSCRIPT SELECTOR, moved here from the bar (ink shell v1). It switches exactly as it
-              did: `pickMs` writes the shared key and re-opens the route; the menu, the M key, the shelved
-              group and "Now showing…" are the switcher's own. Its menu portals past the panel's clip. */}
-          <BarSwitcher
-            placement="side"
-            collapsed={false}
-            manuscripts={manuscripts}
-            queries={queries}
-            activeId={activeMs?.id ?? null}
-            onPick={pickMs}
-            onAdd={() => onNavigate?.("manuscripts", "Add a manuscript")}
-            /* the active book's own page — the existing route and its `?m=` view param */
-            onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
-            railTileFor={railTileNode}
-          />
+          {/* ⚠️ SIDEBAR LAYOUT v1 (28 Nov): THE TOP MANUSCRIPT SELECTOR IS GONE. The manuscript sits in the foot, in both
+              states, with the same menu (Part C); nothing about the manuscript stands above the nav. */}
 
           {/* ⚠️ "LOG A QUERY" HAS LEFT THE SIDEBAR FOR THE BAR (ink shell v1, Phase 2) — see the bar below.
               One home: a copy here would be two capture buttons for one job (INK8). */}
@@ -1028,7 +1000,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
               `flex: 1; min-height: 0; overflow-y: auto` — but with the scrollbar hidden and no fade, a row cut at the
               region's foot read as a row the feedback card was covering, and the rows below it as gone. The fade is
               `EdgeFadeScroll`'s (the shell had none), in the sidebar's own ground, and the scroll element stays a <nav>. */}
-          <EdgeFadeScroll fade="var(--ink-shell, #1b2433)" outerClassName="ws-navwrap" scrollClassName="ws-nav" scrollAs="nav" aria-label="Main" scrollProbe="navscroll">
+          <EdgeFadeScroll fade="var(--ink-shell, #1b2433)" fadePx={24} bottomFadeProbe="sbl-fade" outerClassName="ws-navwrap" scrollClassName="ws-nav" scrollAs="nav" aria-label="Main" scrollProbe="navscroll">
             {sections.map((sec) => (
               <React.Fragment key={sec.id}>
                 {/* ⚠️ EVERY GROUP GETS ITS HEADING NOW, DASHBOARD'S INCLUDED (sidebar metrics pass) —
@@ -1124,34 +1096,33 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             onExit={leaveSettings}
             plan={planColumn(entitlement)}
           />
+          {/* ══ SIDEBAR LAYOUT v1 — THE FOOT, the rail's three slots at the rail's heights: a hairline the row's width,
+              12px, the manuscript (52), Feedback (58), the account (48), 14px off the bottom. The founding-member card
+              and the collapsed icon form are retired: Feedback is the outlined Give feedback button with its BETA tag,
+              at every window height. "See your notes" left with the card; Your notes stays in the account menu. ══ */}
+          <div className="ws-sfoot" data-sbl="foot">
+          <div className="ws-srule" data-sbl="rule" aria-hidden="true" />
+          <div className="ws-sslot ws-sslot--ms" data-sbl="ms">
+            <BarSwitcher
+              placement="side"
+              collapsed={false}
+              manuscripts={manuscripts}
+              queries={queries}
+              activeId={activeMs?.id ?? null}
+              onPick={pickMs}
+              onAdd={() => onNavigate?.("manuscripts", "Add a manuscript")}
+              onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
+            />
+          </div>
           {onOpenFeedback && (
-            <div className="ws-fbk" data-shell="feedback">
-              <div className="ws-fbc">
-                <span className="ws-fbm">FOUNDING MEMBER</span>
-                <b className="ws-fbh">Shape QueryHawk</b>
-                <span className="ws-fbl">A snag, or a wish? Tell us.</span>
-                <button ref={fbAnchor} type="button" className="ws-fbtn" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
-                  {FEEDBACK_ICON}<span>Give feedback</span>
-                </button>
-                {/* Your notes v1 — the way to the record of every note, with the replies not yet seen */}
-                <button type="button" className="ws-fblink" data-probe="your-notes" onClick={() => onNavigatePath("/your-notes")}>
-                  <span>See your notes</span>{newReplies > 0 ? <i data-probe="your-notes-new">{newReplies} new</i> : null}
-                </button>
-              </div>
-              <button ref={fbAnchor} type="button" className="ws-fbb" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
+            <div className="ws-sslot ws-sslot--fb ws-fbk" data-sbl="fb" data-shell="feedback">
+              <button ref={fbAnchor} type="button" className="ws-fbb" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
                 {FEEDBACK_ICON}<span className="ws-fbb-l">Give feedback</span><em>BETA</em>
-              </button>
-              <button
-                ref={fbAnchor} type="button" className="ws-fbi" onClick={onOpenFeedback} aria-expanded={feedbackOpen}
-                aria-label={FEEDBACK_FAB}
-                {...railTipFor(FEEDBACK_FAB, undefined, undefined, 120, false)}
-              >
-                {FEEDBACK_ICON}<i aria-hidden="true" />
               </button>
             </div>
           )}
 
-          <div className="ws-pfoot">
+          <div className="ws-sslot ws-sslot--me ws-pfoot" data-sbl="me">
             {/* v3: the hairline is the user row's own `border-top` now — one element drawing its own
                 edge, as the ref's `.me` does — so the separate divider element is retired. */}
             {/* ⚠️ POLISH §6 — ONE INTERACTIVE ROW, not two text lines. The name gets the full row
@@ -1237,6 +1208,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             </div>
             {/* ⚠️ THE FULL-WIDTH UPGRADE ROW (`.ws-upgrow`) IS RETIRED by ink shell v1 — see the plan line
                 above, where "Upgrade" now sits. */}
+          </div>
           </div>
         </div>
 

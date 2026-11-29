@@ -35,6 +35,10 @@ export interface EdgeFadeScrollProps {
   "aria-label"?: string;
   /** The scroll element's tag — "div" by default; the sidebar passes "nav" so its landmark stays a <nav>. */
   scrollAs?: "div" | "nav";
+  /** The fades' height (default 28). The sidebar's list uses 24 (sidebar layout v1). */
+  fadePx?: number;
+  /** A probe on the BOTTOM fade (`data-fade-probe`) — inert, never styled. */
+  bottomFadeProbe?: string;
   children: React.ReactNode;
 }
 
@@ -50,6 +54,8 @@ export const EdgeFadeScroll: React.FC<EdgeFadeScrollProps> = ({
   role,
   "aria-label": ariaLabel,
   scrollAs = "div",
+  fadePx = 28,
+  bottomFadeProbe,
   children,
 }) => {
   const Scroll = scrollAs;
@@ -105,7 +111,7 @@ export const EdgeFadeScroll: React.FC<EdgeFadeScrollProps> = ({
     left: 0,
     right: 0,
     [edge]: 0,
-    height: 28,
+    height: fadePx,
     pointerEvents: "none",
     zIndex: 2,
     background: `linear-gradient(to ${edge === "top" ? "bottom" : "top"}, ${fade}, transparent)`,
@@ -128,7 +134,7 @@ export const EdgeFadeScroll: React.FC<EdgeFadeScrollProps> = ({
       >
         {children}
       </Scroll>
-      <div aria-hidden="true" style={overlay("bottom", edgeFade.bottom)} />
+      <div aria-hidden="true" data-fade-probe={bottomFadeProbe} style={overlay("bottom", edgeFade.bottom)} />
     </div>
   );
 };

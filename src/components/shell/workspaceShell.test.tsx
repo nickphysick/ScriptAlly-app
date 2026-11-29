@@ -440,7 +440,8 @@ describe("the sidebar", () => {
   it("⚠️ SB5 the foot is a hairline over the user row AND the gear, as siblings — and the nav has no Settings", () => {
     /* RE-ANCHORED (follow-up 2): the settings rail now mounts INSIDE the column, above the foot, so the
        foot's end anchor is the account menu mounted after the panel */
-    const foot = sliceBetween(srcCode, 'className="ws-pfoot"', "{accountMenu}", "the sidebar foot");
+    /* sidebar layout v1: the foot row is the account slot of the shared foot (`ws-sslot--me ws-pfoot`) */
+    const foot = sliceBetween(srcCode, 'ws-sslot--me ws-pfoot"', "{accountMenu}", "the sidebar foot");
     const row = foot.indexOf('className="ws-pfrow"');
     const user = foot.indexOf('className="ws-uacct"');
     const gear = foot.indexOf('className="ws-gear"');

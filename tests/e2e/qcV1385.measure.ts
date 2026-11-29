@@ -446,7 +446,7 @@ test.describe("QC138.5", () => {
       L.check("G1", `${w} unpinned: the sidebar as it was before`, near(after.side, before.side, 1), `${after.side} vs ${before.side}`);
       L.check("G1", `${w} unpinned: the header back`, after.header, `${after.header}`);
       /* put the writer's own setting back (collapsed, the toggle only shows on hover, so press it directly) */
-      if (pre === "collapsed") { await page.evaluate(() => document.querySelector<HTMLElement>('[aria-label="Expand sidebar"]')?.click()); await page.waitForTimeout(500); }
+      if (pre === "collapsed") { await page.evaluate(() => document.querySelector<HTMLElement>('[aria-label="Open sidebar"]')?.click()); await page.waitForTimeout(500); }
     }
     L.done(14);
   });

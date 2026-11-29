@@ -25,8 +25,8 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { releaseSidebarHolds, sidebarHeld, sidebarInstant, subscribeSidebarHold } from "./sidebarForce";
-import { SIDEBAR_COLLAPSED_KEY, isEditableTarget } from "./useSidebarCollapsed";
-import { SHORTCUTS, matchesShortcut } from "../../lib/shortcuts";
+import { SIDEBAR_COLLAPSED_KEY } from "./useSidebarCollapsed";
+import { SHORTCUTS, matchesShortcut, shortcutBlocked } from "../../lib/shortcuts";
 
 export type SidebarMode = "rail" | "float" | "pinned";
 
@@ -124,17 +124,19 @@ export function useSidebarState(): SidebarState {
   /* a hold arriving while the sidebar floats puts the float away */
   useEffect(() => { if (held) setFloating(false); }, [held]);
 
-  /* `[` (ignored while typing) and ⌘\ toggle — the shortcut the collapse used, unchanged */
+  /* ⌘\ / Ctrl+\ and `[` toggle between the rail and the floating sidebar (sidebar layout v1, 28 Nov):
+     · never while typing (input, textarea, select, contenteditable), and never while a dialog is open — the
+       registry's own guard for its global keys, `shortcutBlocked` (`sidebarShortcut` states the same grammar, pure);
+     · ⚠️ NEVER CHANGES THE PINNED SETTING: on a pinned sidebar the keys do nothing (the pin button and the close button
+       are how it is unpinned). From the float, closing goes back to the rail, which leaves the stored pin as it was. */
   const toggleRef = useRef(toggle);
   toggleRef.current = toggle;
   useEffect(() => {
-    const [chord, bare] = SHORTCUTS.sidebar.chords;
     const onKey = (e: KeyboardEvent) => {
-      const hit = matchesShortcut({ ...SHORTCUTS.sidebar, chords: [chord] }, e)
-        || (matchesShortcut({ ...SHORTCUTS.sidebar, chords: [bare] }, e) && !isEditableTarget(e.target));
-      if (!hit) return;
+      if (!matchesShortcut(SHORTCUTS.sidebar, e) || shortcutBlocked(e)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (modeRef.current === "pinned") return;
       toggleRef.current();
     };
     window.addEventListener("keydown", onKey, true);

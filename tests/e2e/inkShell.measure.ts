@@ -224,7 +224,9 @@ test.describe("ink shell", () => {
      ⚠️ AMENDED TWICE (7 Oct): the fold stayed at 920px, and — superseding the filled version of the earlier
      follow-up — the folded state is the reference's `.fbb`: no fill, a 1.5px terracotta ring, a cream
      label, a terracotta icon, the BETA tag on an 18% wash. Asserted at 900 (inside the fold) and 800. */
-  test("INK13 · the card opens FeedbackDock; below 967px the outlined .fbb; collapsed, the icon with its dot", async ({ page }) => {
+  /* ⚠️ RETIRED BY SIDEBAR LAYOUT v1 (28 Nov): the founding-member card and the collapsed icon form are gone; the full
+     sidebar's foot carries the outlined Give feedback button at every height (SBL1-A3/B1/B2, sidebarNav SB4). */
+  test.skip("INK13 · the card opens FeedbackDock; below 967px the outlined .fbb; collapsed, the icon with its dot", async ({ page }) => {
     await inkOpen(page, "/queries", 1440, { height: 1000, scope: "ink13" });
     await expect(page.locator(".ws-fbc"), "the card at 1000px tall").toBeVisible();
     await expect(page.locator(".ws-fbb")).toBeHidden();
