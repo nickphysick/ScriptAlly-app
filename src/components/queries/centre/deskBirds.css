@@ -27,14 +27,13 @@
 .dbw-band { flex: none; position: relative; z-index: 9; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px 0 14px; background: var(--dbw-navy); color: #fff; }
 .dbw-hk { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; padding: 0; background: #f4eee5; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); overflow: hidden; display: grid; place-items: center; }
 .dbw-hk img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 20%; }
-.dbw-ttl { font: 400 21px var(--dbw-type); white-space: nowrap; }
+.dbw-ttl { font: 400 21px var(--dbw-type); white-space: nowrap; flex: none; }
 .dbw-trk { display: inline-flex; color: #fff; margin-left: 4px; }
 .dbw-trk .bwq-t4l { background: #fff; opacity: .6; }
 .dbw-trk .bwq-t4l.f { opacity: .25; }
 .dbw-trk .bwq-t4n.f { opacity: .35; }
 .dbw-sp { flex: 1; }
-.dbw-fchip { height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; color: var(--dbw-navy) !important; font: 600 14px var(--dbw-serif) !important; white-space: nowrap; }
-.dbw-since { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 6px 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font: 400 15px var(--dbw-serif) !important; white-space: nowrap; min-width: 0; }
+.dbw-since { flex: 0 1 auto; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 6px 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font: 400 15px var(--dbw-serif) !important; white-space: nowrap; min-width: 0; }
 .dbw-since > span { overflow: hidden; text-overflow: ellipsis; }
 .dbw-since i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f2c4c0; }
 .dbw-since b { flex: none; height: 28px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--dbw-navy); font: 600 14px/28px var(--dbw-serif); }
@@ -44,12 +43,11 @@
 .dbw-ib { flex: none; position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #fff !important; display: grid; place-items: center; }
 .dbw-ib:hover, .dbw-ib.on { background: rgba(255, 255, 255, .14); }
 .dbw-ib svg { width: 22px; height: 22px; }
-.dbw-fdot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #f2c4c0; box-shadow: 0 0 0 2px var(--dbw-navy); }
 
 /* ── the world ── */
-.dbw-sc { flex: 1; min-height: 0; overflow: auto; position: relative; cursor: grab; scrollbar-width: thin; overscroll-behavior: contain; }
+.dbw-sc { flex: 1; min-height: 0; overflow: auto; position: relative; cursor: grab; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .dbw-sc.drag { cursor: grabbing; user-select: none; }
-.dbw-inner { position: relative; min-height: 100%; }
+.dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
 .dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: #fff; border-bottom: 1px solid var(--dbw-rule); }
 .dbw-corner { position: sticky; left: 0; z-index: 2; flex: none; background: #fff; border-right: 1px solid var(--dbw-rule); }
 .dbw-rt { position: relative; flex: none; height: 100%; }
@@ -175,9 +173,27 @@
 @media (prefers-reduced-motion: reduce) { .dbw *, .dbw { animation: none !important; transition: none !important; } }
 
 /* a narrow sheet: the news pill keeps its button, its words go */
-@media (max-width: 1100px) { .dbw-since > span { display: none; } }
+/* v1.1: as the CARD narrows the "since you last looked" pill drops its words first (the dot and "Show me" stay) */
+.dbw { container: dbw / inline-size; }
+@container dbw (max-width: 1080px) { .dbw-since > span { display: none; } }
+/* then, narrower still (a 200% zoom puts the card near 500px): the track logo goes and the band tightens; then "sent",
+   and the back-to-today button (the edge chip still brings today back) */
+@container dbw (max-width: 760px) {
+  .dbw-band { gap: 8px; }
+  .dbw-trk { display: none; }
+  .dbw-lvl button { padding: 0 10px; }
+}
+@container dbw (max-width: 600px) {
+  .dbw-ttl { font-size: 18px; }
+  .dbw-ttl-s { display: none; }
+  .dbw-hk { width: 32px; height: 32px; }
+  .dbw-hk img { width: 30px; height: 30px; }
+  .dbw-ib { width: 36px; height: 36px; }
+  .dbw-ib[data-dbw="to-today"] { display: none; }
+  .dbw-lvl button { padding: 0 8px; }
+}
 
-/* ── the page around it, in Birds-eye: the sheet takes the list column's full width (the filter rail is the List's) ── */
-.qc151.qc153[data-view="birds"] .qc153-cl { grid-template-columns: minmax(0, 1fr); }
-.qc151.qc153[data-view="birds"] .qc153-cl > .qc153-railcol { display: none; }
-.qc151 .qc153-main > .qc151-be.sa-slip.dbw-host { margin-bottom: 24px; }
+/* v1.1: Birds-eye sits in the list's own slot; the page around it (header, toolbar, filter panel) is the List's,
+   unchanged — no page rule here */
+/* the list card's own top margin (qcv169 `.qc169-card`: 18px), so the toggle moves nothing */
+.qc151 .qc153-main > .qc151-be.sa-slip.dbw-host { margin-top: 18px; margin-bottom: 24px; }

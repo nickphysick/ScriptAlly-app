@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  PILLS, PILL_LABEL, REPLAY_MS, aheadTx, bandOf, bwCounts, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
+  REPLAY_MS, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
   fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel, sheetOf,
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
@@ -54,7 +54,6 @@ const px = (n: number) => `${Math.round(n * 100) / 100}px`;
 
 const SV = (d: string, w = 2) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />;
 const IC = {
-  filt: '<path d="M4 6h16M7 12h10M10 18h4"/>',
   more: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   chev: '<path d="M6 9l6 6 6-6"/>',
@@ -64,7 +63,6 @@ const IC = {
   exp: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
   tgt: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 };
-const FILTER_SHORT: Record<BwFilter, string> = PILL_LABEL;
 
 export interface DeskBirdsProps {
   /** Birds-eye's rows (lib/birdsWorld `bwRowsFromQc`) over the queries the page is scoped to */
@@ -85,18 +83,18 @@ export interface DeskBirdsProps {
   onExport: () => void;
 }
 
-type Menu = null | "filter" | "more" | "key";
+type Menu = null | "more" | "key";
 interface Peek { id: string; x: number; y: number }
 
 export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, lead, titleOf, find, findEl, onOpen, onExport }) => {
   const quietDays = quietWeeks * 7;
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
-  const counts = useMemo(() => bwCounts(rows), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
   const total = useMemo(() => rows.filter((r) => r.ev.length).length, [rows]);
 
   const [lv, setLvState] = useState<DbLevel>(0);
-  const [f, setF] = useState<BwFilter>("all");
+  /* v1.1: Birds-eye is filtered by the page's filter panel (its rows arrive filtered); the band's own filter is gone */
+  const f: BwFilter = "all";
   const [folded, setFolded] = useState<Set<string>>(readFolded);
   const [menu, setMenu] = useState<Menu>(null);
   const [bub, setBub] = useState(-1);
@@ -147,47 +145,62 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const scaleRef = useRef(scale); scaleRef.current = scale;
   const lvRef = useRef(lv); lvRef.current = lv;
 
-  /* ── the sheet's height, and the arrival's page scroll. The world is a fixed-height sheet that scrolls inside itself,
-     so it is sized to the room under the toolbar once the toolbar is stuck. On arrival the page scrolls (instantly)
-     until the toolbar sticks; the toolbar's stuck foot is then MEASURED (the page's collapsed header arrives with the
-     scroll and moves it), the sheet is sized from the foot to the port's bottom less 24px (at least 420px), and the
-     page is nudged so the sheet's top sits 10px under the foot — measured positions, never a constant offset from the
-     viewport. Re-fitted on a resize while the toolbar is stuck. ── */
+  /* ── the sheet's height (v1.1). Birds-eye takes the list's place and moves nothing else, so the page is never scrolled
+     for it. The world is a fixed-height sheet that scrolls inside itself, sized to the room under the toolbar once the
+     toolbar is stuck: the port's height, less the stuck toolbar's foot (measured when it sticks; before then the
+     sticky top it will stick at plus its own height), less 10px between and 24px under — measured positions, never a
+     constant offset from the viewport. A wheel over the sheet scrolls the PAGE first until the toolbar sticks (as the
+     List does), then the world; at the world's top a wheel up hands back to the page. ── */
   const footRef = useRef<number | null>(null);
   useLayoutEffect(() => {
-    const el = root.current;
+    const el = root.current, sheetSc = sc.current;
     if (!el) return undefined;
     const port = el.closest<HTMLElement>(".wpg-scroll");
     const tb = el.closest(".qc151")?.querySelector<HTMLElement>(".qc154-tbw") ?? null;
     const bar = tb?.querySelector<HTMLElement>(".qc153-bar") ?? tb;
     if (!port || !tb || !bar) { el.style.height = `${Math.max(420, window.innerHeight - 24)}px`; return undefined; }
     const rel = (r: DOMRect) => r.top - port.getBoundingClientRect().top;
-    const stuck = () => Math.abs(rel(tb.getBoundingClientRect()) - (parseFloat(getComputedStyle(tb).top) || 0)) < 1;
-    const size = () => {
-      const foot = footRef.current;
-      if (foot == null) return;
-      const h = Math.max(420, Math.round(port.clientHeight - foot - 10 - 24));
+    const stickyTop = () => parseFloat(getComputedStyle(tb).top) || 0;
+    const stuck = () => rel(tb.getBoundingClientRect()) - stickyTop() < 1;
+    const fit = () => {
+      if (stuck() || footRef.current == null) footRef.current = stuck() ? bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top : stickyTop() + bar.offsetHeight;
+      const h = Math.max(420, Math.round(port.clientHeight - footRef.current - 10 - 24));
       if (el.style.height !== `${h}px`) el.style.height = `${h}px`;
-      Object.assign(el.dataset, { foot: String(Math.round(foot)), portH: String(port.clientHeight) });
+      Object.assign(el.dataset, { foot: String(Math.round(footRef.current)), portH: String(port.clientHeight) });
     };
-    const settle = () => {
-      /* the toolbar's stuck foot, read where it is now (stuck) */
-      footRef.current = bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top;
-      size();
-      const off = rel(el.getBoundingClientRect()) - (footRef.current + 10);
-      if (Math.abs(off) > 0.5) port.scrollTop += off;
-      el.dataset.arrived = "1";
+    fit();
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; fit(); }); };
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      /* down: the page until the sheet sits under the stuck toolbar; up at the world's top: the page */
+      const room = rel(el.getBoundingClientRect()) - (footRef.current ?? 0) - 10;
+      if (e.deltaY > 0 && room > 1) { e.preventDefault(); port.scrollTop += Math.min(e.deltaY, room); }
+      else if (e.deltaY < 0 && sheetSc && sheetSc.scrollTop <= 0 && port.scrollTop > 0) { e.preventDefault(); port.scrollTop += e.deltaY; }
     };
-    /* arrival: scroll until the toolbar sticks, then settle once the page has laid out with its collapsed header */
-    const delta = rel(tb.getBoundingClientRect()) - (parseFloat(getComputedStyle(tb).top) || 0);
-    if (delta > 1) port.scrollTop += delta;
-    let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(settle); });
-    const again = () => { if (stuck()) { footRef.current = bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top; } size(); };
-    window.addEventListener("resize", again);
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(again);
+    port.addEventListener("scroll", onScroll, { passive: true });
+    sheetSc?.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("resize", fit);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
     ro?.observe(port);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", again); ro?.disconnect(); };
+    return () => { cancelAnimationFrame(raf); port.removeEventListener("scroll", onScroll); sheetSc?.removeEventListener("wheel", wheel); window.removeEventListener("resize", fit); ro?.disconnect(); };
   }, []);
+  /** bring the whole sheet on screen: scroll the page until the toolbar sticks with the sheet under it (for the replay,
+   *  and a peek with no room in the part on screen) — never on the toggle */
+  const wholeOnScreen = () => {
+    const el = root.current, port = el?.closest<HTMLElement>(".wpg-scroll");
+    if (!el || !port || footRef.current == null) return;
+    const off = el.getBoundingClientRect().top - port.getBoundingClientRect().top - (footRef.current + 10);
+    if (off > 1) port.scrollTop += off;
+  };
+  /** the part of the sheet on screen (the port and the window), in the sheet's own coordinates */
+  const visible = (): { top: number; bottom: number } => {
+    const el = root.current;
+    if (!el) return { top: 0, bottom: 0 };
+    const r = el.getBoundingClientRect(), port = el.closest<HTMLElement>(".wpg-scroll")?.getBoundingClientRect();
+    const top = Math.max(r.top, port?.top ?? 0, 0), bottom = Math.min(r.bottom, port ? port.top + (el.closest<HTMLElement>(".wpg-scroll")!.clientHeight) : innerHeight, innerHeight);
+    return { top: top - r.top, bottom: bottom - r.top };
+  };
 
   /* ── the sheet's width (the track fills what the scroll box shows, less its own scrollbar) ── */
   useLayoutEffect(() => {
@@ -274,7 +287,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (!hit) return;
     const inGroups = bwGroups(rows, f, quietDays).find((g) => g.rows.some((r) => r.id === hit.id));
     const g = inGroups ?? bwGroups(rows, "all", quietDays).find((x) => x.rows.some((r) => r.id === hit.id));
-    if (!inGroups) setF("all");
     if (g && folded.has(g.t)) setFolded((s) => { const n = new Set(s); n.delete(g.t); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
     pendingFly.current = hit.id;
     setFlyId(hit.id);
@@ -343,8 +355,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     hday.current = d;
     line.hidden = chip.hidden = false;
     line.style.left = px(s.NW + cx);
-    chip.style.left = px(cx); chip.textContent = cursorDay(d, nowMs);
-    const cw = chip.offsetWidth / 2 + 6;
+    chip.textContent = cursorDay(d, nowMs);
+    /* the chip stays inside the track at its ends (the line itself is not moved) */
+    const half = chip.offsetWidth / 2, cw = half + 6;
+    chip.style.left = px(Math.max(half + 2, Math.min(s.TW - half - 2, cx)));
     marks.forEach((m) => { const ml = m.offsetLeft, mr = ml + m.offsetWidth + 6; m.style.opacity = mr > cx - cw && ml < cx + cw ? "0" : "1"; });
     if (tp.current) tp.current.style.opacity = Math.abs(cx - s.X(0)) < 70 && d !== 0 ? "0.25" : "1";
     if (root.current) root.current.dataset.cursor = String(d);
@@ -416,8 +430,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   useLayoutEffect(() => {
     const p = peekRef.current, rt = root.current;
     if (!p || !rt || !peek) return;
-    const maxY = rt.clientHeight - p.offsetHeight - 12;
-    if (peek.y > maxY) p.style.top = px(Math.max(64, maxY));
+    /* inside the sheet AND the part of it on screen: under the band where there is room, over it where there is not,
+       and with no room at all the page first brings the whole sheet on screen */
+    let v = visible();
+    if (v.bottom - v.top < p.offsetHeight + 24) { wholeOnScreen(); v = visible(); }
+    const hi = Math.min(rt.clientHeight, v.bottom) - p.offsetHeight - 12, lo = Math.min(Math.max(64, v.top + 12), Math.max(v.top + 12, hi));
+    p.style.top = px(Math.max(lo, Math.min(peek.y, hi)));
     p.querySelector<HTMLButtonElement>("[data-dbw=\"peek-open\"]")?.focus({ preventScroll: true });
   }, [peek]);
 
@@ -433,6 +451,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   }, []);
   const startReplay = useCallback(() => {
     setMenu(null); setPeek(null); setRecap(false); setBub(-1);
+    wholeOnScreen();
     if (calm()) { setRecap(true); return; }
     setReplaying(true);
     sc.current?.scrollTo({ top: 0, left: 0 });
@@ -490,13 +509,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   };
 
   const recapData = useMemo(() => dbRecap(rows), [rows]);
+  /* the recap sits in the middle of the part of the sheet on screen (v1.1: the sheet can run below the window) */
+  const [recapTop, setRecapTop] = useState<number | null>(null);
+  useLayoutEffect(() => { if (!recap) return; const v = visible(); setRecapTop((v.top + v.bottom) / 2); }, [recap]); // eslint-disable-line react-hooks/exhaustive-deps
   const share = async () => { const el = recapRef.current; if (el) await shareCardImage(el, "querying-so-far.png", "Your querying so far"); };
 
   /* ── drawing ── */
   const s = scale;
   const NW = s?.NW ?? L.nw, TW = s?.TW ?? 0, X = s?.X ?? (() => 0), tx = X(0);
-  const filtered = f !== "all";
-  const showNews = news.length > 0 && !newsDone && !filtered;
+  const showNews = news.length > 0 && !newsDone;
   const ruler = s ? dbRuler(s, lv, nowMs) : [];
   const months = ruler.filter((m) => m.k === "month");
   let rowIx = 0;
@@ -587,9 +608,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
         <button type="button" className="dbw-hk" data-dbw="hawk" data-dbw-opener="" aria-label="What the hawk has noticed" onClick={() => { setMenu(null); setPeek(null); setBub((b) => (lines.length ? b + 1 : -1)); }}>
           <img src={BW_HAWK} alt="" />
         </button>
-        <span className="dbw-ttl" data-dbw="title" data-n={total}>{total} {total === 1 ? "query" : "queries"} sent</span>
+        <span className="dbw-ttl" data-dbw="title" data-n={total}>{total} {total === 1 ? "query" : "queries"}<span className="dbw-ttl-s"> sent</span></span>
         <span className="dbw-trk"><Track4 far={far} size={18} /></span>
-        {filtered ? <button type="button" className="dbw-fchip" data-dbw="filter-chip" data-k={f} aria-label={`${FILTER_SHORT[f]}: clear the filter`} onClick={() => setF("all")}>{FILTER_SHORT[f]} <span aria-hidden="true">✕</span></button> : null}
         <span className="dbw-sp" />
         {showNews ? (
           <button type="button" className={`dbw-since${arrive ? " in" : ""}`} data-dbw="since" onClick={showMe}>
@@ -597,12 +617,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           </button>
         ) : null}
         <div className="dbw-lvl" role="group" aria-label="Zoom level" data-dbw="levels">
-          {DB_LEVELS.map((l, i) => <button key={l.t} type="button" data-dbw="level" data-t={l.t} aria-pressed={lv === i} onClick={() => setLv(i)}>{l.t}</button>)}
+          {DB_LEVELS.map((l, i) => <button key={l.t} type="button" data-dbw="level" data-t={l.t} aria-pressed={lv === i} onClick={() => setLv(i, 0)}>{l.t}</button>)}
         </div>
         <button type="button" className="dbw-ib" data-dbw="to-today" aria-label="Back to today" title="Back to today" onClick={() => toToday(true)}>{SV(IC.tgt, 1.8)}</button>
-        <button type="button" className={`dbw-ib${menu === "filter" ? " on" : ""}`} data-dbw="filter" data-dbw-opener="" aria-label="Filter" aria-haspopup="menu" aria-expanded={menu === "filter"} onClick={() => { setBub(-1); setMenu((m) => (m === "filter" ? null : "filter")); }}>
-          {SV(IC.filt, 1.8)}{filtered ? <i className="dbw-fdot" data-dbw="filter-dot" aria-hidden="true" /> : null}
-        </button>
         <button type="button" className={`dbw-ib${menu === "more" ? " on" : ""}`} data-dbw="more" data-dbw-opener="" aria-label="More" aria-haspopup="menu" aria-expanded={menu === "more"} onClick={() => { setBub(-1); setMenu((m) => (m === "more" ? null : "more")); }}>{SV(IC.more, 2.4)}</button>
       </div>
 
@@ -623,7 +640,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           </div>
           {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(NW + m.x) }} />)}
           <span className="dbw-fz dbw-fzw" style={{ left: px(NW + tx), width: px(Math.max(0, TW - tx)) }} />
-          {groups.length === 0 ? <p className="dbw-none" data-dbw="none">{filtered ? `Nothing ${FILTER_SHORT[f] === "Waiting" ? "waiting" : `in ${FILTER_SHORT[f]}`} just now.` : "No queries yet. Log one and it lands here, every stage on its own dates."}</p> : null}
+          {groups.length === 0 ? <p className="dbw-none" data-dbw="none">No queries match these filters.</p> : null}
           {groups.map((g) => {
             const shut = folded.has(g.t);
             return (
@@ -663,15 +680,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       <button ref={tedge} type="button" className="dbw-tedge" data-dbw="today-edge" hidden onClick={() => toToday(true)} />
 
       {/* ── the layers ── */}
-      {menu === "filter" ? (
-        <div className="dbw-menu" data-dbw="filter-menu" data-dbw-layer="" role="menu" aria-label="Filter" style={{ right: 60 }}>
-          {PILLS.map((k) => (
-            <button key={k} type="button" role="menuitemradio" aria-checked={f === k} data-dbw="filter-pick" data-k={k} data-n={counts[k]} onClick={() => { setF(k); setMenu(null); }}>
-              <i>{f === k ? SV(IC.tick, 2.4) : null}</i><span>{PILL_LABEL[k]}</span><b>{counts[k]}</b>
-            </button>
-          ))}
-        </div>
-      ) : null}
       {menu === "more" ? (
         <div className="dbw-menu" data-dbw="more-menu" data-dbw-layer="" role="menu" aria-label="More" style={{ right: 12 }}>
           <button type="button" role="menuitem" data-dbw="replay" onClick={startReplay}>{SV(IC.play, 1.8)}<span>Replay your campaign</span></button>
@@ -695,7 +703,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       ) : null}
       {peekBody}
       {recap ? (
-        <div ref={recapRef} className="dbw-recap" data-dbw="recap" data-dbw-layer="" role="dialog" aria-label="Your campaign so far">
+        <div ref={recapRef} className="dbw-recap" data-dbw="recap" data-dbw-layer="" role="dialog" aria-label="Your campaign so far" style={recapTop == null ? undefined : { top: px(recapTop) }}>
           <h4>Your campaign so far</h4>
           <div className="dbw-big"><b data-dbw="recap-sent">{recapData.sent}</b>{recapData.sent === 1 ? "query" : "queries"} sent over {recapData.days} {recapData.days === 1 ? "day" : "days"}</div>
           <div className="dbw-rg">

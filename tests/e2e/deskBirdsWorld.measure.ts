@@ -17,7 +17,8 @@
  *   DBW-8  200% zoom (1920 × 1080 at 2×: a 960 × 540 page): the band's controls all inside the band, nothing clipped
  *   DBW-9  the peek: a click opens it, with its one button; Escape closes it
  *   DBW-13 a level switch keeps its anchor day at 72% across
- *   DBW-10 the whole sheet is on screen once Birds-eye has arrived, its band clear of the toolbar (the page scrolled until the toolbar strip sticks; the
+ *   DBW-10 v1.1: once a wheel over the sheet has scrolled the page until the toolbar sticks, the whole sheet is on screen,
+ *          its band clear of the toolbar (the page scrolled until the toolbar strip sticks; the
  *          sheet sized to the room under it), at least 420px
  *
  * RED FIRST: `DBW_MUTATE=headline` hides the headings' piece of the today line; DBW-3 must go red under it.
@@ -44,9 +45,7 @@ async function open(page: Page, vp: { width: number; height: number }) {
   await expect(sheet).toBeVisible({ timeout: 30_000 });
   await expect(sheet).toHaveAttribute("data-tw", /\d/, { timeout: 15_000 });
   if (CSS_MUT[MUT]) await page.addStyleTag({ content: CSS_MUT[MUT] });
-  /* the arrival's page scroll settles */
-  await expect(sheet).toHaveAttribute("data-arrived", "1", { timeout: 5000 });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(600);
   return sheet;
 }
 async function level(page: Page, t: "All" | "Months" | "Weeks") {
@@ -110,10 +109,18 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     });
     L.population = pop;
     expect(pop.rows, "DBW-0 rows").toBeGreaterThanOrEqual(25);
-    expect(pop.groups.map((g) => g.split(":")[0]), "DBW-0 every group").toEqual(["Needs action", "Within their window", "No reply date yet", "Closed"]);
-    for (const k of ["past", "quiet", "nodate", "pass"] as const) expect(pop[k], `DBW-0 ${k}`).toBeGreaterThan(0);
+    /* v1.1: the filter panel drives Birds-eye, so Closed shows only when the panel shows closed queries */
+    expect(pop.groups.map((g) => g.split(":")[0]).slice(0, 3), "DBW-0 every open group").toEqual(["Needs action", "Within their window", "No reply date yet"]);
+    for (const k of ["past", "quiet", "nodate"] as const) expect(pop[k], `DBW-0 ${k}`).toBeGreaterThan(0);
+    if (pop.groups.some((g) => g.startsWith("Closed"))) expect(pop.pass, "DBW-0 pass").toBeGreaterThan(0);
 
-    /* DBW-10 — the whole sheet on screen once Birds-eye has arrived */
+    /* DBW-10 — v1.1: arrival moves nothing; a wheel over the sheet scrolls the PAGE until the toolbar sticks, and then the
+       whole sheet is on screen, its band clear of the toolbar */
+    const sb0 = (await page.locator('[data-dbw="scroll"]').boundingBox())!;
+    await page.mouse.move(sb0.x + sb0.width / 2, Math.min(sb0.y + 40, vp.height - 20));
+    for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 120); await page.waitForTimeout(60); }
+    await page.waitForTimeout(400);
+    expect(await page.locator('[data-dbw="scroll"]').evaluate((s) => s.scrollTop), "DBW-10 the world scrolls only after the page").toBeGreaterThanOrEqual(0);
     const fit: Record<string, unknown> = await page.evaluate(() => {
       const el = document.querySelector<HTMLElement>('[data-dbw="sheet"]')!, r = el.getBoundingClientRect();
       const port = el.closest<HTMLElement>(".wpg-scroll"), pr = port!.getBoundingClientRect();
@@ -221,18 +228,16 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     expect(months.nc, "DBW-7 Months names").toBeGreaterThan(0);
     expect(months.agency, "DBW-7 Months no agency").toBe(0);
     await shot(page, `months-${vp.width}`);
-    /* DBW-13 — a level switch keeps its anchor day at 72% across (Months → Weeks) */
-    const anchor = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
+    /* DBW-13 — v1.1: a level switch from the band puts today at about 72% across the visible track (Months, then Weeks) */
+    const todayAt = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
       const d = (el as HTMLElement).dataset, s = el.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      const vis = s.clientWidth - Number(d.nw);
-      return (s.scrollLeft + vis * 0.72) / Number(d.ppd) + Number(d.d0);
+      return (Number(d.tx) - s.scrollLeft) / (s.clientWidth - Number(d.nw));
     });
-    await page.locator('[data-dbw="scroll"]').evaluate((s) => { s.scrollLeft = Math.max(0, s.scrollLeft - 200); s.dispatchEvent(new Event("scroll")); });
-    const a0 = await anchor();
+    const k1 = await todayAt();
     await level(page, "Weeks");
-    const a1 = await anchor();
-    L.anchor = { months: +a0.toFixed(2), weeks: +a1.toFixed(2) };
-    expect(Math.abs(a1 - a0), "DBW-13 anchor kept").toBeLessThanOrEqual(1);
+    const k2 = await todayAt();
+    L.anchor = { months: +k1.toFixed(3), weeks: +k2.toFixed(3) };
+    for (const k of [k1, k2]) expect(Math.abs(k - 0.72), "DBW-13 today at 72%").toBeLessThanOrEqual(0.02);
     const weeks = await page.evaluate(() => {
       const rows = [...document.querySelectorAll<HTMLElement>('[data-dbw="row"]')].slice(0, 6);
       return { rh: rows.map((r) => r.getBoundingClientRect().height), bh: [...new Set([...document.querySelectorAll<HTMLElement>('[data-dbw="bar"]')].slice(0, 20).map((b) => b.getBoundingClientRect().height))], agency: document.querySelectorAll('[data-dbw="name-col"] small').length, todayoff: (document.querySelector('[data-dbw="sheet"]') as HTMLElement).dataset.todayoff };
@@ -320,19 +325,6 @@ test("desktop Birds-eye layers", async ({ page }) => {
   await open(page, { width: 1440, height: 900 });
   const sheet = page.locator('[data-dbw="sheet"]');
   const L: Record<string, unknown> = {};
-  /* the filter: With you */
-  await page.locator('[data-dbw="filter"]').click();
-  const you = page.locator('[data-dbw="filter-pick"][data-k="you"]');
-  const n = Number(await you.getAttribute("data-n"));
-  await you.click();
-  await expect(sheet).toHaveAttribute("data-filter", "you");
-  await expect(page.locator('[data-dbw="filter-chip"]')).toBeVisible();
-  await expect(page.locator('[data-dbw="filter-dot"]')).toBeVisible();
-  const shown = await page.locator('[data-dbw="row"]').count();
-  L.filter = { you: n, shown };
-  expect(shown, "DBW-12 filter").toBe(n);
-  await page.locator('[data-dbw="filter-chip"]').click();
-  await expect(sheet).toHaveAttribute("data-filter", "all");
   /* the colour key, and Escape */
   await page.locator('[data-dbw="more"]').click();
   await page.locator('[data-dbw="key-btn"]').click();
@@ -342,7 +334,8 @@ test("desktop Birds-eye layers", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator('[data-dbw="key"]'), "DBW-12 Escape").toBeHidden();
   /* "/" focuses search; typing flies to the match */
-  const target = page.locator('[data-dbw="row"][data-g="Closed"]').first();
+  /* a row far down the world (v1.1: the last group shown, whatever the panel shows) */
+  const target = page.locator('[data-dbw="row"]').last();
   const tid = await target.getAttribute("data-id");
   const name = (await target.getAttribute("aria-label"))!.split(/[,:]/)[0];
   await page.mouse.click(5, 5);

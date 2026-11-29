@@ -419,7 +419,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
           {/* v154 §6 — the slim bar sticks on a strip of the page's own ground that ends in a 22px fade */}
           <div className="qc154-tbw" data-qc154="toolbar" ref={tbRef}>{controlLine}</div>
           {/* List filters v1 — the applied row: under the bar, only while a filter or a search is set */}
-          {p.applied.length > 0 && !birds && !first155 && !loading155 ? <AppliedRow hook="data-qc1511" className="lf-ap--q" chips={p.applied} onClearAll={p.onClearApplied} /> : null}
+          {p.applied.length > 0 && !first155 && !loading155 ? <AppliedRow hook="data-qc1511" className="lf-ap--q" chips={p.applied} onClearAll={p.onClearApplied} /> : null}
 
           {birds && !first155 && !loading155 && !error155 ? (
             <div className="qc151-be sa-slip dbw-host" data-qc151="birds-card"><div className="sa-slip-in">
