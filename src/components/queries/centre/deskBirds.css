@@ -147,7 +147,11 @@
 .dbw-tr > .dbw-bar { transition: translate .16s cubic-bezier(.22, 1, .36, 1), filter .16s; }
 .dbw-tr > .dbw-mk, .dbw-tr > .dbw-ovd { transition: translate .16s cubic-bezier(.22, 1, .36, 1), opacity .2s ease-out; }
 .dbw-shd { position: absolute; pointer-events: none; opacity: 0; box-shadow: 0 8px 18px -4px rgba(31, 38, 51, .28), 0 2px 5px rgba(31, 38, 51, .12); }
-.dbw-row.hov .dbw-tr > * { translate: 0 -2px; }
+.dbw-row.hov .dbw-tr > *:not(.dbw-hit) { translate: 0 -2px; }
+/* the lifted bar's ground (`.dbw-hit`, its unlifted box): live only while lifted, so the lift never moves the bar out
+   from under the pointer that lifted it */
+.dbw-hit { position: absolute; pointer-events: none; }
+.dbw-row.hov .dbw-hit { pointer-events: auto; cursor: pointer; }
 .dbw-row.hov .dbw-shd { opacity: 1; }
 .dbw-row.hov .dbw-bar { filter: brightness(1.02) saturate(1.08); }
 @media (prefers-reduced-motion: reduce) { .dbw-row.hov .dbw-tr > * { translate: none !important; } }

@@ -129,8 +129,9 @@ export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinit
   const e = l + DB_NAME_IN;
   const lo = Math.max(a, e) + 12, hi = Math.min(b - 10, r - 12) - w;
   if (lo <= hi) return { x: lo, out: "in" };
-  /* no room inside — before the bar on the white, where it fits on screen */
-  if (a - w - 14 >= e) return { x: a - w - 14, out: "before" };
+  /* no room inside — before the bar on the white, where it fits on screen. v1.3: a bar that starts off the visible
+     area's right edge (panned past today) keeps its name against that edge, never past it (v1.2's rule) */
+  if (a - w - 14 >= e) return { x: Math.min(a - w - 14, r - 12 - w), out: "before" };
   /* the bar runs off the right and starts too near it: against the right edge, over the bar */
   if (b - 10 > r - 12) return { x: Math.max(e + 12, r - 12 - w), out: "in" };
   return { x: Math.max(b, e) + 12, out: "after" };

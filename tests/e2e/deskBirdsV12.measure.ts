@@ -246,6 +246,22 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       }
       return { bars: bars.length, shown, clipped };
     });
+    /* v1.3: fit all now reaches back to every start (the harness's oldest query is 2.6 years old), so the first 40px zoom
+       is wider in time: zoom on, still two lines, until an "ahead" line fits whole; then bring the widest labelled stage
+       piece of a row on screen to the card's left (at the arrival scroll only past-date hatching may be in view) */
+    for (let i = 0; i < 6; i++) {
+      const m = await meta(page);
+      if ((await page.locator('[data-dbw="bar"][data-k="ahead"] small').count()) > 0 || m.z >= m.zmax - 1e-3) break;
+      await page.keyboard.press("Equal"); await page.waitForTimeout(250);
+    }
+    await page.locator('[data-dbw="scroll"]').evaluate((s) => {
+      const sc = s as HTMLElement, v = sc.getBoundingClientRect();
+      const ps = [...sc.querySelectorAll<HTMLElement>('[data-dbw="bar"][data-k="stage"].two')].filter((b) => b.querySelector(".dbw-pw") && (() => { const r = b.getBoundingClientRect(); return r.top >= v.top + 32 && r.bottom <= v.top + sc.clientHeight; })());
+      const w = ps.sort((x, y) => parseFloat(y.style.width) - parseFloat(x.style.width))[0];
+      if (w) sc.scrollLeft = Math.max(0, parseFloat(w.style.left) - 120);
+    });
+    await page.waitForTimeout(250);
+    L.data.twoLineLabels = await meta(page);
     const lb = await labels();
     L.data.labels = { bars: lb.bars, shown: lb.shown.slice(0, 30), clipped: lb.clipped };
     L.check("V12-5", "stage labels shown", lb.shown.length > 0, lb.bars);
@@ -307,6 +323,19 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
        points read below stale for the drag */
     await page.locator('[data-dbw="sheet"]').evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" as ScrollBehavior }));
     await page.waitForTimeout(200);
+    /* v1.3: a stage piece wider than 60px and narrower than the card, of a row in view, centred first (the longer axis
+       moves what the earlier steps leave on screen) */
+    await page.locator('[data-dbw="scroll"]').evaluate((s) => {
+      const sc = s as HTMLElement, v = sc.getBoundingClientRect();
+      for (const r of sc.querySelectorAll<HTMLElement>('[data-dbw="row"][data-closed="0"]')) {
+        const rr = r.getBoundingClientRect();
+        if (rr.top < v.top + 90 || rr.bottom > v.top + sc.clientHeight - 30) continue;
+        const b = [...r.querySelectorAll<HTMLElement>('[data-dbw="bar"][data-k="stage"]')].find((x) => { const w = parseFloat(x.style.width); return w > 90 && w < sc.clientWidth - 500; });
+        /* centred, with room to drag the world 96px further right (the drag below pans that way) */
+        if (b) { sc.scrollLeft = Math.min(sc.scrollWidth - sc.clientWidth - 150, Math.max(0, parseFloat(b.style.left) + parseFloat(b.style.width) / 2 - sc.clientWidth / 2)); return; }
+      }
+    });
+    await page.waitForTimeout(250);
     const target = await page.locator('[data-dbw="scroll"]').evaluate((s) => {
       const v = s.getBoundingClientRect();
       for (const r of s.querySelectorAll<HTMLElement>('[data-dbw="row"][data-closed="0"]')) {
@@ -316,7 +345,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
         if (!seg) continue;
         /* a point on the stage segment that is the segment itself (not the name over it) */
         let sx = -1;
-        for (let x = seg.left + 4; x < seg.right - 4; x += 6) { const h = document.elementFromPoint(x, seg.top + seg.height - 4) as HTMLElement | null; if (h?.dataset.dbw === "bar" && h.dataset.k === "stage") { sx = x; break; } }
+        for (let x = seg.left + 4; x < seg.right - 4; x += 6) { const h = document.elementFromPoint(x, seg.top + seg.height - 4) as HTMLElement | null; if (h?.closest<HTMLElement>('[data-dbw="bar"]')?.dataset.k === "stage") { sx = x; break; } }
         /* and a point in the same row that is background */
         let bx = -1;
         for (let x = v.left + 6; x < v.left + s.clientWidth - 6; x += 6) { const h = document.elementFromPoint(x, rr.top + 2) as HTMLElement | null; if (h && h.closest('[data-dbw="track"]') && !h.closest('[data-dbw="bar"], [data-dbw="ndt"], [data-dbw="evmark"], [data-dbw="due-mark"], [data-dbw="name"]')) { bx = x; break; } }
@@ -338,10 +367,16 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       await page.mouse.click(target.bx, target.by);
       await page.waitForTimeout(250);
       L.check("V12-8", "a click on the row background opens nothing", await peek.isHidden());
+      const under = await page.evaluate(([x, y]) => { const h = document.elementFromPoint(x, y) as HTMLElement | null; return h ? `${h.tagName}.${h.className}[${h.dataset.dbw ?? ""}]` : null; }, [target.sx, target.sy]);
+      await page.evaluate(() => { const w = window as unknown as { __pk: string[] }; w.__pk = []; const t0 = performance.now(); const log = (m: string) => w.__pk.push(`${Math.round(performance.now() - t0)} ${m}`);
+        for (const ev of ["pointerdown", "pointerup", "click"]) document.addEventListener(ev, (e) => log(`${ev} ${(e.target as HTMLElement).className} sy=${Math.round(scrollY)}`), true);
+        const mo = new MutationObserver(() => log(`peek=${!!document.querySelector('[data-dbw="peek"]')}`)); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 1500); });
       await page.mouse.click(target.sx, target.sy);
       await expect(peek).toBeVisible({ timeout: 3000 }).catch(() => {});
-      L.check("V12-8", "a click on a stage segment opens the peek", (await peek.isVisible()) && (await peek.getAttribute("data-id")) === target.id, await peek.getAttribute("data-id"));
-      L.check("V12-8", "the peek keeps \"Open query card\"", (await page.locator('[data-dbw="peek-open"]').textContent()) === "Open query card");
+      L.data.peekTrace = await page.evaluate(() => [...new Set((window as unknown as { __pk: string[] }).__pk)].slice(0, 30));
+      const pid = (await peek.count()) ? await peek.getAttribute("data-id", { timeout: 1000 }) : null;
+      L.check("V12-8", "a click on a stage segment opens the peek", pid === target.id, { pid, want: target.id, under });
+      L.check("V12-8", "the peek keeps \"Open query card\"", pid != null && (await page.locator('[data-dbw="peek-open"]').textContent({ timeout: 1000 })) === "Open query card");
       await shot(page, `peek-${vp.width}`);
       await page.mouse.click(target.bx, target.by);
       await page.waitForTimeout(250);

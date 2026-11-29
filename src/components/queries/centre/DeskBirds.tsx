@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, aheadLead, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
+  REPLAY_MS, aheadLead, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
   fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel, sheetOf,
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
@@ -88,7 +88,7 @@ export interface DeskBirdsProps {
 type Menu = null | "more" | "key";
 /** v1.2 — the parts of a bar that open its query (and show its tooltip): the stage segments, the hatched or fading part,
  *  the no-date tail, the marks, the "!" and the in-bar name. Everything else in the world is background, for dragging. */
-export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"evmark\"], [data-dbw=\"due-mark\"], [data-dbw=\"name\"]";
+export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"evmark\"], [data-dbw=\"due-mark\"], [data-dbw=\"name\"], [data-dbw=\"hit\"]";
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
@@ -301,7 +301,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     }
     pendingZoom.current = null;
     edges(); place();
-    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2), gut: String(DB_GUT) });
+    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2), gut: String(DB_GUT), d0p: String(setAxis(rows).D0) });
   }, [scale, edges, place]);
 
   /** zoom to `z` about a point in the world (client px; none: the day at 72% across and the top row) — ref `zoomTo` */
@@ -674,7 +674,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     }
     /* v1.3 (ref `.shd`): the lift's shadow, under the bar's full length and shaped to its rounded ends — first in the
        row so every piece draws over it; it shows only while the row is lifted (`.hov`) */
-    if (a0 != null && sb > a0) out.unshift(<i key="shd" className="dbw-shd" data-dbw="shadow" aria-hidden="true" style={{ left: px(a0), width: px(sb - a0), top: px(y), height: px(th), borderRadius: px(rad) }} />);
+    if (a0 != null && sb > a0) {
+      out.unshift(<i key="shd" className="dbw-shd" data-dbw="shadow" aria-hidden="true" style={{ left: px(a0), width: px(sb - a0), top: px(y), height: px(th), borderRadius: px(rad) }} />);
+      /* the lifted bar's ground: its own box, NOT lifted, live only while its row is lifted — so the pointer that lifted it
+         (in its bottom 2px, or a rounded corner the lift moves away) still holds it and still opens it */
+      out.unshift(<i key="hit" className="dbw-hit" data-dbw="hit" aria-hidden="true" style={{ left: px(a0), width: px(sb - a0), top: px(y), height: px(th), borderRadius: px(rad) }} />);
+    }
     /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any level — the bar's rounded end is the date */
     /* the marks, at every zoom: materials asked for, and a pass */
     r.ev.forEach((e, i) => {
@@ -777,7 +782,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
                 {shut ? null : g.rows.map((r) => {
                   return (
                     <div key={r.id} className={`dbw-row${g.t === "Closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
-                      data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0}
+                      data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>

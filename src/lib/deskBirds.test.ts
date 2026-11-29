@@ -153,6 +153,8 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     expect(dbNameAt(940, 3000, 120, 0, 1000)).toEqual({ x: 806, out: "before" });
     /* panned so the white before it is off screen too: against the right edge */
     expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 928, out: "in" });
+    /* v1.3: a bar that starts off the right edge (panned past today): its name, before it, against that edge */
+    expect(dbNameAt(1100, 1400, 120, 0, 1000)).toEqual({ x: 868, out: "before" });
   });
   it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
     expect(dbUnder(150, 8, 112, 120)).toBe(true);
@@ -183,7 +185,8 @@ describe("Desktop Birds-eye world v1.2 — only bars open queries, the backgroun
   it("the bar parts are the segments, the no-date tail, the marks, the \"!\" and the name — and nothing else", () => {
     const line = src.split("\n").find((l) => l.startsWith("export const DBW_BARPART = ")) ?? "";
     const parts = [...line.matchAll(/data-dbw=\\"([a-z-]+)\\"/g)].map((x) => x[1]);
-    expect(parts).toEqual(["bar", "ndt", "evmark", "due-mark", "name"]);
+    /* v1.3: and the lifted bar's ground (`hit`), live only while its row is lifted */
+    expect(parts).toEqual(["bar", "ndt", "evmark", "due-mark", "name", "hit"]);
   });
   it("a row has no click of its own: the world's one click handler opens a bar part and closes on the background", () => {
     const row = src.slice(src.indexOf('data-dbw="row" data-id={r.id}'), src.indexOf('data-dbw="track"'));
@@ -335,7 +338,9 @@ describe("Desktop Birds-eye world v1.3 — lift on hover", () => {
   const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
   it("the whole bar lifts 2px with the translate property (never a transform that fights the marks' centring)", () => {
-    expect(css).toContain(".dbw-row.hov .dbw-tr > * { translate: 0 -2px; }");
+    expect(css).toContain(".dbw-row.hov .dbw-tr > *:not(.dbw-hit) { translate: 0 -2px; }");
+    expect(css).toMatch(/\.dbw-hit \{ position: absolute; pointer-events: none; \}/);
+    expect(css).toContain(".dbw-row.hov .dbw-hit { pointer-events: auto; cursor: pointer; }");
     expect(css).toMatch(/\.dbw-tr > \* \{ transition: translate \.16s cubic-bezier\(\.22, 1, \.36, 1\)/);
     expect(css).not.toMatch(/\.hov[^{]*\{[^}]*transform:/);
   });
