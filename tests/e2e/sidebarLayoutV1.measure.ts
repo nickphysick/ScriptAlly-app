@@ -8,9 +8,10 @@
  * Run on the emulators: `npm run e2e:emu -- tests/e2e/sidebarLayoutV1.measure.ts --project=measure --workers=1`.
  *
  *   SBL1_SHOTS=<dir>   write the report's screenshots there.
- *   SBL1_MUTATE=<id>   inject that lock's mutation into the page before measuring (the mutation proofs: A1 A2 A3 A4
- *                      B2 D1 D2). The mutations needing code (A5/B1/C1 restore the selector or the spine; E1 fires the
- *                      shortcut in inputs) were proved red on the pre-change line instead: see the report.
+ *   SBL1_MUTATE=all    each lock injects its OWN mutation into the page before measuring, so every lock listed in
+ *                      MUTATIONS must go red in one run (the mutation proofs: A1 A2 A3 A4 B2 D1 D2). The mutations that
+ *                      need code (A5/B1/C1 restore the selector or the spine; E1 fires the shortcut in inputs) were
+ *                      proved red on the pre-change line instead: see the report.
  *
  * ⚠️ EVERY SELECTOR BELOW ALSO RESOLVES ON THE PRE-CHANGE LINE (the class names are kept), so the red run read real
  * numbers rather than "missing".
@@ -30,12 +31,21 @@ const MENU = '[data-shell="rail-menu"]';
 const FIRST_CONTENT = 28;
 
 const MUTATIONS: Record<string, string> = {
-  A1: ".wsr-nav, .ws-pin .ws-navwrap { position: relative !important; top: 0 !important; } .wsr-nav { margin-top: 2px !important; } .wsr { --sbl-nav-top: 2px !important; } .ws-pin { --sbl-nav-top: 2px !important; }",
-  A2: ".wsr, .ws-pin { --sbl-nav-top: calc(var(--sbl-top-h) + 0px) !important; }",
+  /* the nav back at 2px from the top */
+  A1: ".wsr .wsr-navwrap, .ws-pin .ws-navwrap { margin-top: calc(2px - var(--sbl-top-h)) !important; }",
+  /* 28 off the nav's top margin */
+  A2: ".wsr .wsr-navwrap { margin-top: -8px !important; } .ws-pin .ws-navwrap { margin-top: 0 !important; }",
+  /* the expanded rows at 8px left padding */
   A3: ".ws-panel .ws-pin .ws-nav .ws-ni { padding-left: 8px !important; }",
+  /* the headings 9px left */
   A4: ".ws-panel .ws-pin .ws-glabel { margin-left: 47px !important; }",
+  /* the list's overflow removed */
   B2: ".wsr-nav, .ws-pin .ws-nav { overflow: visible !important; }",
+  /* ⚠️ "anchor to the item's own width" cannot show here — the rail's items ARE its width (80px) — so the panel is
+     moved off its anchor by the same 4px instead (reported) */
+  D2: "[data-shell='rail-menu'], [data-shell='ms-panel'] { margin-left: 4px !important; }",
 };
+const mutating = (id: string) => MUTATE === "all" || MUTATE === id;
 
 async function sidebarMode(page: Page, mode: "rail" | "pinned") {
   await page.addInitScript((m) => {
@@ -46,9 +56,9 @@ async function sidebarMode(page: Page, mode: "rail" | "pinned") {
   }, mode);
 }
 async function park(page: Page) { await page.mouse.move(900, 600); await page.waitForTimeout(350); }
-async function open(page: Page, route: string, vp: { width: number; height: number }) {
+async function open(page: Page, route: string, vp: { width: number; height: number }, lock = "") {
   await openRoute(page, route, vp);
-  if (MUTATE && MUTATIONS[MUTATE]) await page.addStyleTag({ content: MUTATIONS[MUTATE] });
+  if (lock && mutating(lock) && MUTATIONS[lock]) await page.addStyleTag({ content: MUTATIONS[lock] });
   await park(page);
 }
 /** The full sidebar, floating. ⌘\ / Ctrl+\ with focus on the page (both lines bind it). */
@@ -78,7 +88,7 @@ interface Layer {
   order: { name: string; top: number }[];
   msAboveNav: boolean;
   navRows: { name: string; top: number; bottom: number }[];
-  navClip: { top: number; bottom: number; scroll: boolean };
+  navClip: { top: number; bottom: number; scroll: boolean; overflow: string };
   fadeShown: boolean;
 }
 
@@ -165,7 +175,7 @@ function readLayer(page: Page): Promise<Layer> {
       barBottom: bar.bottom, searchCy: search.top + search.height / 2, sheetTop: win.top,
       hawk: box(hawkEl), dash: box(dashEl), ms: box(msEl), fb: box(fbEl), me: box(meEl), rule: box(ruleEl),
       icons, labels, stripIntruders, order, msAboveNav, navRows,
-      navClip: { top: clip.top, bottom: clip.bottom, scroll: !!scroller && scroller.scrollHeight > scroller.clientHeight + 1 },
+      navClip: { top: clip.top, bottom: clip.bottom, scroll: !!scroller && scroller.scrollHeight > scroller.clientHeight + 1, overflow: scroller ? getComputedStyle(scroller).overflowY : "" },
       fadeShown,
     } as Layer;
   });
@@ -224,7 +234,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
 
   for (const [name, vp] of SIZES) {
     test(`SBL1-A1 ${name}: the hawk is level with Search, and the top strip holds only the hawk, wordmark, pin and close`, async ({ page }) => {
-      await open(page, "/dashboard", vp);
+      await open(page, "/dashboard", vp, "A1");
       const probs: string[] = [];
       for (const st of ["rail", "expanded"]) {
         if (st === "expanded") await expand(page);
@@ -239,7 +249,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     test(`SBL1-A2 ${name}: the Dashboard row's top is the sheet's top + ${FIRST_CONTENT}, on the Dashboard and Queries`, async ({ page }) => {
       const probs: string[] = [];
       for (const route of ["/dashboard", "/queries"]) {
-        await open(page, route, vp);
+        await open(page, route, vp, "A2");
         for (const st of ["rail", "expanded"]) {
           if (st === "expanded") await expand(page);
           const L = await readLayer(page);
@@ -252,7 +262,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     });
 
     test(`SBL1-A3 ${name}: the hawk, every nav icon, the tile, Feedback and the avatar sit on the icon axis`, async ({ page }) => {
-      await open(page, "/dashboard", vp);
+      await open(page, "/dashboard", vp, "A3");
       const probs: string[] = [];
       for (const st of ["rail", "expanded"]) {
         if (st === "expanded") await expand(page);
@@ -265,7 +275,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     });
 
     test(`SBL1-A4 ${name}: every expanded label and group heading starts at one x`, async ({ page }) => {
-      await open(page, "/dashboard", vp);
+      await open(page, "/dashboard", vp, "A4");
       await expand(page);
       const L = await readLayer(page);
       const x0 = L.labels[0]?.x ?? NaN;
@@ -307,7 +317,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     });
 
     test(`SBL1-B2 ${name}: the nav and the foot fit, and a cut list fades`, async ({ page }) => {
-      await open(page, "/dashboard", vp);
+      await open(page, "/dashboard", vp, "B2");
       const probs: string[] = [];
       for (const st of ["rail", "expanded"]) {
         if (st === "expanded") await expand(page);
@@ -317,6 +327,9 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         console.log(`[SBL1-B2] ${name} ${st}`, JSON.stringify({ clip: L.navClip, footTop, lastRow, fade: L.fadeShown, rows: L.navRows.length }));
         if (!L.rule) probs.push(`${st}: no hairline`);
         if (L.navClip.bottom > footTop + 0.5) probs.push(`${st}: the list (to ${L.navClip.bottom.toFixed(1)}) runs under the foot (${footTop.toFixed(1)})`);
+        /* a row that reaches past the list's foot must be clipped by it, never painted over the foot */
+        const past = L.navRows.filter((r) => r.bottom > L.navClip.bottom + 0.5);
+        if (past.length && L.navClip.overflow === "visible") probs.push(`${st}: ${past.length} row(s) reach past the list unclipped (overflow visible), over the foot`);
         if (name === "1512") {
           const cut = L.navRows.filter((r) => r.bottom > L.navClip.bottom + 0.5 || r.bottom > footTop + 0.5);
           if (cut.length) probs.push(`${st}: rows cut at 1512×982: ${cut.map((r) => r.name).join(", ")}`);
@@ -334,7 +347,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         if (st === "expanded") await expand(page);
         const layer = st === "rail" ? ".wsr" : ".ws-pin";
         const tile = page.locator(`${layer} [data-ms="tile"]`);
-        const tb = await tile.boundingBox().catch(() => null);
+        const tb = (await tile.count()) ? await tile.first().boundingBox({ timeout: 3000 }).catch(() => null) : null;
         const want = st === "rail" ? 30 : 36;
         console.log(`[SBL1-C1] ${name} ${st} tile`, JSON.stringify(tb));
         if (!tb || off(tb.width, want) || off(tb.height, want)) probs.push(`${st}: tile ${tb ? `${tb.width}×${tb.height}` : "missing"}, want ${want}`);
@@ -344,7 +357,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         }
         const btn = page.locator(`${layer} [data-sbl="ms"] button`).first();
         if (await btn.count()) {
-          await btn.click();
+          await btn.click({ timeout: 5000 });
           await page.waitForTimeout(350);
           const menu = await page.locator(".ws-ms-menu--port").isVisible().catch(() => false);
           if (!menu) probs.push(`${st}: the click opened no manuscript menu`);
@@ -378,6 +391,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       const b = (await page.locator(`.wsr-nav [data-go="${id}"]`).boundingBox())!;
       await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
       await page.waitForTimeout(350);
+      if (mutating("D1") && id === "materials") await page.evaluate(() => document.querySelector('[data-shell="rail-menu"] [data-go="m-ver"]')?.remove());
       const rows = await page.locator(`${MENU} [role="menuitem"] .rm-lbl`).allTextContents();
       console.log(`[SBL1-D1] ${id}`, JSON.stringify(rows), "expanded", JSON.stringify(groups[label]));
       if (JSON.stringify(rows.map((r) => r.trim())) !== JSON.stringify(groups[label])) probs.push(`${id}: panel ${JSON.stringify(rows)} ≠ group ${JSON.stringify(groups[label])}`);
@@ -419,7 +433,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
 
   for (const [name, vp] of SIZES) {
     test(`SBL1-D2 ${name}: the panel is 4px right of the rail and 6px above the item; the manuscript panel opens upwards inside the window`, async ({ page }) => {
-      await open(page, "/dashboard", vp);
+      await open(page, "/dashboard", vp, "D2");
       const probs: string[] = [];
       for (const id of ["queries", "materials"]) {
         const b = (await page.locator(`.wsr-nav [data-go="${id}"]`).boundingBox())!;
@@ -483,7 +497,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     await shot(page, "05-rail-hover-hawk-1512");
     if (hov.iconOpacity < 0.9) probs.push(`panel icon opacity ${hov.iconOpacity}`);
     if (!/^Open sidebar\s*(⌘\\|Ctrl\+\\)$/.test((hov.tip ?? "").trim())) probs.push(`tooltip ${JSON.stringify(hov.tip)}`);
-    await hawk.click();
+    await hawk.click({ timeout: 5000 }).catch((e) => probs.push(`hawk click: ${String(e).slice(0, 80)}`));
     await page.waitForTimeout(500);
     const m1 = await page.locator(".ws-panel").getAttribute("data-sidebar");
     if (m1 !== "float") probs.push(`hawk click left the sidebar ${m1}`);
@@ -497,7 +511,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     await page.waitForTimeout(400);
     /* typing in Search: the shortcut stands down */
     const field = page.locator(".ws-search input, .ws-search").first();
-    await field.click();
+    await field.click({ timeout: 5000 }).catch((e) => probs.push(`search click: ${String(e).slice(0, 80)}`));
     await page.waitForTimeout(400);
     const inField = await page.evaluate(() => { const a = document.activeElement; return !!a && !!a.closest("input, textarea, [contenteditable]"); });
     if (!inField) probs.push("no editable field took focus from Search");
