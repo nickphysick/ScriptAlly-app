@@ -414,3 +414,65 @@ test("S9 · the last nudge: the link reads Where to start, and after 7 seconds t
   expect.soft(s.rail, "the list folded to the rail").toBe(true);
 });
 
+/* ── Phase 4 · the preview card at a slight angle ────────────────────────────────────────────────────────────────── */
+const tilt = (page: Page) => page.evaluate(() => {
+  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+  const z = root.querySelector<HTMLElement>('[data-tws="preview-card"]');
+  const wp = z?.closest<HTMLElement>(".tws-wp");
+  if (!z || !wp) return null;
+  const m = getComputedStyle(z).transform;
+  const v = m.startsWith("matrix(") ? m.slice(7, -1).split(",").map(Number) : [1, 0];
+  const deg = Math.round((Math.atan2(v[1], v[0]) * 180) / Math.PI * 100) / 100;
+  const zr = z.getBoundingClientRect(), wr = wp.getBoundingClientRect();
+  const cs = getComputedStyle(wp);
+  /* the column's padding box: the card's rotated box must sit inside it (no clip), and the column must not scroll */
+  const inner = { l: wr.left + parseFloat(cs.borderLeftWidth), r: wr.right - parseFloat(cs.borderRightWidth), t: wr.top, b: wr.bottom };
+  return {
+    kind: root.querySelector('[data-tws="preview"]')?.getAttribute("data-kind") ?? null, deg,
+    card: { l: zr.left, r: zr.right, t: zr.top, b: zr.bottom }, col: inner,
+    inside: zr.left >= inner.l - 0.5 && zr.right <= inner.r + 0.5 && zr.top >= inner.t - 0.5 && zr.bottom <= inner.b + 0.5,
+    scrollY: wp.scrollHeight - wp.clientHeight, scrollX: wp.scrollWidth - wp.clientWidth,
+    pageScrollX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    wash: cs.backgroundImage,
+  };
+});
+for (const vp of SIZES) {
+  test(`S10 · the preview card at 1.6°, every task type; straight on hover and focus; no clip or scrollbar at ${vp.width}`, async ({ page }) => {
+    test.skip(!want("S10"));
+    await openStart(page, vp);
+    const groups = await page.evaluate(() => [...[...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!.querySelectorAll("[data-twr-group]")].map((e) => e.getAttribute("data-twr-group")!));
+    expect(groups.length, "groups to open").toBeGreaterThan(0);
+    const out: Record<string, unknown> = {};
+    for (const g of groups) {
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(400);
+      await page.locator(`${PG} [data-twr-group="${g}"]`).click();
+      await page.waitForTimeout(900);
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(500);
+      const rest = await tilt(page);
+      if (!rest) { out[g] = { preview: false }; continue; }
+      await page.screenshot({ path: `${DIR}/shots/tilt-${g}-${vp.width}.png` });
+      await page.locator(`${PG} [data-tws="preview"]`).hover();
+      await page.waitForTimeout(600);
+      const hovered = await tilt(page);
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(600);
+      await page.locator(`${PG} [data-tws="preview"]`).focus();
+      await page.waitForTimeout(600);
+      const focused = await tilt(page);
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      out[g] = { rest, hovered: hovered?.deg, focused: focused?.deg };
+      expect.soft(rest.deg, `${g} (${rest.kind}): at 1.6°`).toBe(1.6);
+      expect.soft(rest.inside, `${g}: the turned card inside the column`).toBe(true);
+      expect.soft(rest.scrollY, `${g}: no column scrollbar (y)`).toBeLessThanOrEqual(0);
+      expect.soft(rest.scrollX, `${g}: no column scrollbar (x)`).toBeLessThanOrEqual(0);
+      expect.soft(rest.pageScrollX, `${g}: no page scrollbar (x)`).toBeLessThanOrEqual(0);
+      expect.soft(rest.wash, `${g}: the paper wash`).toMatch(/linear-gradient/);
+      expect.soft(hovered?.deg, `${g}: straight on hover`).toBe(0);
+      expect.soft(focused?.deg, `${g}: straight on keyboard focus`).toBe(0);
+    }
+    note(`S10-${vp.width}`, out);
+    expect(Object.values(out).filter((o) => (o as { rest?: unknown }).rest).length, "previews measured").toBeGreaterThan(0);
+  });
+}

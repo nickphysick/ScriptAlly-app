@@ -138,3 +138,17 @@
     .tws .twc-drain { animation: none; }
   }
 }
+
+/* ── Phase 4 · the preview card at a slight angle: the To-do desk's preview (`.tws-pvslot`, every task type) sits 1.6°
+   clockwise, lifted, on a faint paper wash; it straightens on hover and on keyboard focus within it (400ms). Nothing
+   inside the card changes; the slide-in query card elsewhere is a different element and is not touched. The rotation
+   is about the card's centre, so its corners stay inside the column's own padding (measured: no clip, no scrollbar). ── */
+@media (min-width: 768px) {
+  .tws .tws-wp { background: linear-gradient(180deg, var(--tw-cream), #fff 70%); }
+  .tws .tws-pvslot .tws-pvz {
+    transform-origin: 50% 50%; transform: rotate(1.6deg); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 14px 18px rgba(42, 58, 82, 0.12)) drop-shadow(0 2px 3px rgba(42, 58, 82, 0.06));
+  }
+  .tws .tws-pvslot:hover .tws-pvz, .tws .tws-pvslot:focus-within .tws-pvz { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .tws .tws-pvslot .tws-pvz { transition: none; } }
+}

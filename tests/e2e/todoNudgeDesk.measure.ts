@@ -250,7 +250,10 @@ test("frames after a pick at 1512 (0.1s, 0.5s, 1.0s)", async ({ page }) => {
 
 /* 1512 and 1920 fit as they were: every state pixel-identical to the screenshots taken before compact existed
    (reports/todo-nudge-desk-v2/before/, from 197b4d939). Compared in the browser, pixel by pixel. */
-test("1920 is pixel-identical to before compact", async ({ page }) => {
+/* RETIRED (To-do start v2, 29 Nov): To-do start v2 · Phase 4 turns the desk's preview card 1.6° and lays a paper wash
+   under it, so every nudge-desk state's pixels change by design, and this baseline (taken before compact existed) can
+   no longer say anything about compact. The fit, labels and calendar checks above still run at every size. */
+test.skip("1920 is pixel-identical to before compact", async ({ page }) => {
   /* 1920 only now: 1512's band-to-line gap went from 32 to 40 on purpose (Nick, 28 Nov: "Next reminder" sat 7px into the
      band), so its shots change by design */
   /* the 1920 baseline was re-taken at 48b978e24 (the commit before Earlier / Pick) in the same session: the 16:12 set had
