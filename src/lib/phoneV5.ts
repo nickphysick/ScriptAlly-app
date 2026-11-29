@@ -340,8 +340,8 @@ export const dragLabel = (dx: number): { l: number; r: number } => ({ l: Math.mi
 const ymdUtc = (ymd: string): number => { const [y, m, d] = ymd.slice(0, 10).split("-").map(Number); return Date.UTC(y, (m || 1) - 1, d || 1); };
 const ymdOfMs = (ms: number): string => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const dayDiff = (fromYmd: string, toYmd: string): number => Math.round((ymdUtc(toYmd) - ymdUtc(fromYmd)) / DAY_MS);
-/** "8 days", "3 weeks", "2 months" — whole days between two calendar days */
-function spanDays(d: number): string {
+/** "8 days", "3 weeks", "2 months" — whole days between two calendar days (Dashboard "Coming up" v1 reads it too) */
+export function spanDays(d: number): string {
   if (d < 14) return `${d} ${d === 1 ? "day" : "days"}`;
   if (d < 63) return `${Math.round(d / 7)} weeks`;
   const m = Math.max(1, Math.round(d / 30.44));

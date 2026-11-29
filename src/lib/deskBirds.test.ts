@@ -131,3 +131,16 @@ describe("Desktop Birds-eye world v1 — the words", () => {
     expect(g[0].rows[g[0].rows.length - 1].id).toBe("quiet");
   });
 });
+
+describe("Dashboard \"Coming up\" v1 — no end-of-bar mark on any Birds-eye view", () => {
+  it("the desktop sheet draws no vertical mark at a bar's end (the bar's rounded end is the date); the !, today line, cursor line and marks stay", () => {
+    const tsx = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+    expect(tsx).not.toMatch(/dbw-tick|data-dbw="tick"/);
+    expect(css).not.toMatch(/\.dbw-tick\b/);
+    for (const keep of ['data-dbw="due-mark"', 'data-dbw="evmark"', "dbw-scrub"]) expect(tsx, keep).toContain(keep);
+    const phone = readFileSync(new URL("../components/phone/birds/drawWorld.ts", import.meta.url), "utf8")
+      + readFileSync(new URL("../components/phone/birds/birdsWorld.css", import.meta.url), "utf8");
+    expect(phone).not.toMatch(/bw-tick|data-bw="tick"/);
+  });
+});

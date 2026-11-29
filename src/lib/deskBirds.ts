@@ -84,7 +84,10 @@ export function dbRuler(s: DbScale, lv: DbLevel, nowMs: number): DbMark[] {
 }
 /** the cursor date's words (ref `wday`): "Tue 13 Oct", with the year when it is not this year; "Today" on today */
 export function cursorDay(d: number, nowMs: number): string {
-  if (d === 0) return "Today";
+  return d === 0 ? "Today" : weekdayDay(d, nowMs);
+}
+/** "Tue 13 Oct" for any day, today included (the year when it is not this year) — the Dashboard's Coming up tooltip */
+export function weekdayDay(d: number, nowMs: number): string {
   const t = dateAt(d, nowMs), y = new Date(nowMs).getFullYear();
   return `${WEEKDAY[t.getDay()]} ${dayMonth(t)}${t.getFullYear() !== y ? ` ${t.getFullYear()}` : ""}`;
 }

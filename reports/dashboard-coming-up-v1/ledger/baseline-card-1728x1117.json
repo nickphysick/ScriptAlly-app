@@ -1,0 +1,74 @@
+[
+ {
+  "id": "P",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "card false, 0 rows, today line null"
+ },
+ {
+  "id": "CU-6a",
+  "where": "1728x1117",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "CU-6b",
+  "where": "1728x1117",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "CU-6c",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "[]"
+ },
+ {
+  "id": "CU-6d",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "[]"
+ },
+ {
+  "id": "CU-6e",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "fades ; \"!\" 0; page marks 0"
+ },
+ {
+  "id": "CU-1",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "lefts  · today undefined"
+ },
+ {
+  "id": "CU-2",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "0 bar boxes, none under a caption"
+ },
+ {
+  "id": "CU-3a",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "class 0, shape 0"
+ },
+ {
+  "id": "CU-4",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "0 text boxes whole"
+ },
+ {
+  "id": "CU-5",
+  "where": "1728x1117",
+  "ok": false,
+  "note": "every other card in place · grid +0.0px on the baseline · card inside the grid false"
+ },
+ {
+  "id": "E",
+  "where": "1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

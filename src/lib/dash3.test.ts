@@ -8,8 +8,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { QueryStatus, type Query } from "../types";
 import { STAGE_COLOURS } from "./stageColours";
-import { expectedBack, expectedHeading, goingHeading, goingSub, howItsGoing, moreLine, pastHeading, stageMarks, weekEndMs, withoutContradictions } from "./dash3";
-import type { QcRow } from "./qcSummary";
+import { goingHeading, goingSub, howItsGoing, stageMarks, withoutContradictions } from "./dash3";
 import type { ListItem, ListPlan } from "./dashList";
 
 const q = (id: string, status: QueryStatus, agentId = `ag-${id}`): Query => ({ id, status, agentId, manuscriptId: "ms-1", dateSent: "2026-09-01" } as unknown as Query);
@@ -43,39 +42,6 @@ describe("DB3-3 · card heads read the one stage table", () => {
 });
 
 const NOW = new Date(2026, 10, 18, 12).getTime(); // Wed 18 Nov 2026
-const DAY = 86_400_000;
-const row = (id: string, expDays: number | null, court: QcRow["court"] = "agent", startDays = -40): QcRow =>
-  ({ id, court, expectedMs: expDays == null ? null : NOW + expDays * DAY, stageStartMs: NOW + startDays * DAY, sentMs: NOW + startDays * DAY, agentName: `Agent ${id}`, agency: `Agency ${id}` } as unknown as QcRow);
-
-describe("DB3-4b · Expected back reads only the Query Centre's clock", () => {
-  it("this week runs to Sunday night; three soonest, two past oldest first, the rest counted", () => {
-    expect(new Date(weekEndMs(NOW)).getDay()).toBe(1);
-    const rows = [row("a", 1), row("b", 3), row("c", 2), row("d", 9), row("e", 30), row("p1", -5), row("p2", -40), row("p3", -1), row("x", null), row("y", 2, "you"), row("z", -9, "closed")];
-    const e = expectedBack(rows, NOW);
-    expect(e.thisWeek).toBe(3); // a (Thu), c (Fri), b (Sat)
-    expect(e.soon.map((r) => r.id)).toEqual(["a", "c", "b"]);
-    expect(e.soon[0].when).toBe("by Thu 19 Nov");
-    expect(e.soon.every((r) => r.progress! > 0.9 && r.progress! <= 1)).toBe(true);
-    expect(e.pastCount).toBe(3);
-    expect(e.past.map((r) => r.id)).toEqual(["p2", "p1"]);
-    expect(e.past[0].when).toBe("since 9 Oct");
-    expect(e.past.every((r) => r.progress === null)).toBe(true);
-    expect(e.more).toBe(2);
-    expect([expectedHeading(e), pastHeading(3), moreLine(2)]).toEqual(["3 replies expected this week.", "3 are past their date", "2 more are within their reply window."]);
-  });
-  it("nothing due this week says so; one past reads in the singular", () => {
-    const e = expectedBack([row("a", 20)], NOW);
-    expect(expectedHeading(e)).toBe("Nothing due back this week.");
-    expect([pastHeading(1), moreLine(1)]).toEqual(["1 is past its date", "1 more is within its reply window."]);
-  });
-  it("never says overdue, late or watching", () => {
-    const src = readFileSync(new URL("./dash3.ts", import.meta.url), "utf8") + readFileSync(new URL("../components/dashboard/v3/Dash3Expected.tsx", import.meta.url), "utf8");
-    /* the copy: every string and template literal (comments are not copy) */
-    const copy = (src.match(/"[^"\n]*"|`[^`]*`/g) ?? []).join(" ");
-    expect(copy).toContain("reply window");
-    for (const w of [/\boverdue\b/i, /\blate\b/i, /\bwatch(ing)?\b/i, /keep an eye/i]) expect(copy, String(w)).not.toMatch(w);
-  });
-});
 
 describe("DB3-4a · How it's going", () => {
   it("counts history rungs: sent, ever asked for more, ever an offer", () => {

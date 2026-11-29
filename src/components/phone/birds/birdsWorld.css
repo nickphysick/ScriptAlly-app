@@ -85,7 +85,6 @@
   .bw-bar.ahead { background: none; border: 1.5px dashed; border-left: 0; border-radius: 0 999px 999px 0; }
   .bw-bar.ahead.tx { justify-content: flex-end; }
   .bw-bar.ahead.tx small { color: var(--pa-muted); }
-  .bw-tick { position: absolute; width: 2px; margin-left: -1px; background: var(--pa-navy); }
   .bw-nmrow { position: absolute; display: flex; align-items: center; white-space: nowrap; pointer-events: none; }
   .bw-nm { white-space: nowrap; font: 600 16px/1.2 var(--pa-sans); color: var(--pa-ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
   .bw-nm.sm { font-size: 14px; }

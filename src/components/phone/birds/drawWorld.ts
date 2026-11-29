@@ -74,6 +74,13 @@ export function segBg(s: BwSeg): string {
   if (s.last) return `background:${bandOf(s.st)};box-shadow:${s.cont ? `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset 1px 0 0 ${e}` : `inset 0 0 0 1px ${e}`}`;
   return `background:${fadedBand(s.st)};box-shadow:inset 0 0 0 1px ${fadedEdge(s.st)}`;
 }
+/** a `segBg` string ("background:…;box-shadow:…") as a style object (lifted from DeskBirds, Dashboard "Coming up" v1,
+ *  so the desktop Birds-eye and the Dashboard's slice of it read one helper) */
+export function cssOf(decl: string): Record<string, string> {
+  const o: Record<string, string> = {};
+  for (const part of decl.split(";")) { const i = part.indexOf(":"); if (i > 0) o[part.slice(0, i).trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = part.slice(i + 1).trim(); }
+  return o;
+}
 /** the hatching with its stripes' phase anchored to the screen's x (v3.3), so a row's hatched stretch and its quiet
  *  stretch, two elements, continue one pattern with no seam. At 135deg a stripe's phase at (x, y) in an element is
  *  (x + y) / √2 from its top-left corner; shifting the stops by its left (a) / √2, mod the 7px period, aligns them. */
@@ -140,7 +147,7 @@ function inRow(W: World, r: BwRow, ry: number, rp: number, X: (x: number) => num
       out.push(`<i class="bw-evmk ${k === "pass" ? "pass" : "mat"}${named ? "" : " sm"}" data-bw="evmark" data-k="${k}" data-row="${esc(r.id)}" data-day="${e.d}" title="${MARK_TITLE[k]}" style="left:${px(ex)};top:${px(cy)};--s:${px(sz)}">${MARK_SVG[k]}</i>`);
     }
   }
-  if (named && rt == null && r.due != null && r.due >= 0) out.push(`<i class="bw-tick" data-bw="tick" style="left:${px(X(W.wxd(r.due)))};top:${px(by - 3)};height:${px(th + 6)}"></i>`);
+  /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any zoom — the bar's rounded end is the date */
   if (glow && o.glow!.d != null) out.push(`<i class="bw-chpt" data-bw="change" style="left:${px(X(W.wxd(o.glow!.d!)))};top:${px(by + th / 2)}"></i>`);
   if (o.scrub != null && named && scrubDay != null) out.push(scrubTag(r, o.scrub, by, th, scrubDay, o.quietDays));
   if (!one || x0 == null || x1 == null) return;

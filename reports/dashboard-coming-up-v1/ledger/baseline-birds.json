@@ -1,0 +1,62 @@
+[
+ {
+  "id": "CU-3b",
+  "where": "desktop All",
+  "ok": true,
+  "note": "sheet 1, 227 bars, class 0, shape 0"
+ },
+ {
+  "id": "CU-3b",
+  "where": "desktop Months",
+  "ok": false,
+  "note": "sheet 1, 227 bars, class 7, shape 7"
+ },
+ {
+  "id": "CU-3b",
+  "where": "desktop Weeks",
+  "ok": false,
+  "note": "sheet 1, 227 bars, class 7, shape 7"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone all All",
+  "ok": true,
+  "note": "world 1, 239 bars, 0 named, class 0, shape 0"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone all Months",
+  "ok": true,
+  "note": "world 1, 73 bars, 25 named, class 0, shape 0"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone all Weeks",
+  "ok": true,
+  "note": "world 1, 58 bars, 18 named, class 0, shape 0"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone you All",
+  "ok": true,
+  "note": "world 1, 43 bars, 0 named, class 0, shape 0"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone you Months",
+  "ok": false,
+  "note": "world 1, 43 bars, 18 named, class 2, shape 2"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone you Weeks",
+  "ok": false,
+  "note": "world 1, 43 bars, 18 named, class 2, shape 0"
+ },
+ {
+  "id": "CU-3c",
+  "where": "phone population",
+  "ok": true,
+  "note": "79 named rows across the six views"
+ }
+]

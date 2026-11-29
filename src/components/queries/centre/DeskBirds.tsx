@@ -35,7 +35,7 @@ import {
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { shareCardImage } from "../../../lib/shareCardImage";
-import { MARK_SVG, QUIET_FADE, hatchAt, segBg } from "../../phone/birds/drawWorld";
+import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
@@ -539,8 +539,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
         }
       });
     }
-    /* the reply date's tick, within the window (Months and Weeks) */
-    if (lv > 0 && !r.closed && r.due != null && r.due >= 0) out.push(<i key="tick" className="dbw-tick" data-dbw="tick" style={{ left: px(X(r.due)), top: px(y - 3), height: px(th + 6) }} />);
+    /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any level — the bar's rounded end is the date */
     /* the marks, at every level: materials asked for, and a pass */
     r.ev.forEach((e, i) => {
       const k = markOf(e.status);
@@ -716,9 +715,3 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   );
 };
 
-/** a `segBg` string ("background:…;box-shadow:…") as a style object */
-function cssOf(decl: string): React.CSSProperties {
-  const o: Record<string, string> = {};
-  for (const part of decl.split(";")) { const i = part.indexOf(":"); if (i > 0) o[part.slice(0, i).trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = part.slice(i + 1).trim(); }
-  return o as React.CSSProperties;
-}

@@ -34,7 +34,7 @@ describe("DB3-5 · Getting started by stage", () => {
     expect(at(h, 'data-fv2="gs"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
     expect(h).not.toContain('data-d2-card="next"');
     /* the first-visit pieces the tour stops on are still on the page */
-    for (const s of ['data-fv2="start-card"', 'data-fv2="empty-feed"', 'data-d2-card="expected"']) expect(h, s).toContain(s);
+    for (const s of ['data-fv2="start-card"', 'data-fv2="empty-feed"', 'data-d2-card="coming-up"']) expect(h, s).toContain(s);
   });
   it("queries logged, two or more steps left: the full card directly under Next up", () => {
     const h = page(Q);

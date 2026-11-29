@@ -575,9 +575,12 @@ export const Queries: React.FC<{
    */
   view?: "cards" | "detail";
   onSelectView?: (view: "cards" | "detail") => void;
+  /** Dashboard "Coming up" v1 — the route's `?view=`, on the same seam as `statusFilter`: `calendar` (readBirdsEyeOpen) opens
+   *  the desktop list on Birds-eye each time it arrives, the page being mounted already (every workspace page stays mounted). */
+  viewParam?: string | null;
   /** opening a card is a NAVIGATION — it sets `?q=<id>`, which is what puts the page in detail view */
   onOpenQuery?: (id: string) => void;
-}> = ({ searchQuery, onNavigate, activeSubPage, inShell = false, createSeed, onCreateSeedConsumed, routeActive = false, statusFilter, idsFilter = null, idsLabel = null, view = "cards", onSelectView, onOpenQuery }) => {
+}> = ({ searchQuery, onNavigate, activeSubPage, inShell = false, createSeed, onCreateSeedConsumed, routeActive = false, statusFilter, idsFilter = null, idsLabel = null, view = "cards", onSelectView, onOpenQuery, viewParam = null }) => {
   const {
     currentUser,
     manuscripts,
@@ -4127,6 +4130,12 @@ export const Queries: React.FC<{
     return readView150();
   });
   const pickView150 = (v: QcView150) => { setQcView150(v); writeView150(v); };
+  /* Dashboard "Coming up" v1 — "Birds-eye view →" navigates to `?view=calendar`; re-applied only when the PARAM changes
+     (like `statusFilter`), so a switch back to List afterwards survives */
+  useEffect(() => {
+    if (viewParam && readBirdsEyeOpen(`?view=${encodeURIComponent(viewParam)}`)) pickView150("birds");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewParam]);
   /* v150 D — on the desktop the old drawer is retired: a remembered `?view=calendar` opens the view, never the drawer */
   useEffect(() => { if (qcDesk && beOpen) setBeOpen(false); }, [qcDesk, beOpen]);
   /* v150 D8 — Birds-eye's own grouping and sort: separate from the list's, and never written to the list's memory */

@@ -2,12 +2,12 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * DASHBOARD v3 (ref design-refs/dashboard-v3.html) — the page's four new readings, each composed from an existing
+ * DASHBOARD v3 (ref design-refs/dashboard-v3.html) — the page's readings (Expected back's went with its card, 28 Nov:
+ * Dashboard "Coming up" v1, lib/comingUp), each composed from an existing
  * derivation and nowhere re-derived:
  *
  *   - `stageMarks`    the header's marks: current-stage counts (`stageOf` over the derived `status`, as the Query Centre)
  *   - `howItsGoing`   the chart's third view: queries sent, asked for more, offers (`analytics.buildRows`' history rungs)
- *   - `expectedBack`  the Expected back card: the Query Centre's ONE clock (`buildQcRows` → `expectedFor`)
  *   - `withoutContradictions`  Next up never offers a nudge (or a close) to an agent who has asked for materials
  *
  * ⚠️ FACTS ONLY. Nothing here grades a figure, compares it with anyone else's or calls a date late.
@@ -16,8 +16,6 @@ import type { Activity, Agent, Query } from "../types";
 import { QueryStatus } from "../types";
 import { stageOf, type Stage } from "./stageColours";
 import { buildRows as analyticsRows } from "./analytics";
-import type { QcRow } from "./qcSummary";
-import { shortDay, shortWeekDay } from "./qcSummary";
 import type { ListPlan } from "./dashList";
 
 /* ── the header's stage marks ─────────────────────────────────────────────────────────────── */
@@ -90,75 +88,6 @@ export function goingSub(g: HowItsGoing): string {
     : " Nothing closed yet.";
   return lead + closed;
 }
-
-/* ── Expected back ────────────────────────────────────────────────────────────────────────── */
-
-export const EXPECTED_SHOWN = 3;
-export const PAST_SHOWN = 2;
-
-export interface ExpectedRow {
-  id: string;
-  agent: string;
-  agency: string;
-  ms: number;
-  /** last step → expected date, 0–1; null for a row past its date (no bar) */
-  progress: number | null;
-  /** "by Wed 18 Nov" or "since 12 Oct" */
-  when: string;
-}
-
-export interface ExpectedBack {
-  /** due by the end of this Monday–Sunday week (and not yet past) */
-  thisWeek: number;
-  /** the soonest due, up to three */
-  soon: ExpectedRow[];
-  /** past their date, oldest first */
-  pastCount: number;
-  past: ExpectedRow[];
-  /** due, beyond the rows shown */
-  more: number;
-  /** waiting on an agent with a date at all */
-  waiting: number;
-}
-
-/** midnight at the start of next Monday, local time */
-export function weekEndMs(nowMs: number): number {
-  const d = new Date(nowMs);
-  const sinceMon = (d.getDay() + 6) % 7;
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate() - sinceMon + 7).getTime();
-}
-
-/**
- * ⚠️ ONLY THE QUERY CENTRE'S CLOCK: a row counts when its court is the agent's and `expectedFor` gave it a date. A
- * query with no stated window has no date here, exactly as on its card.
- */
-export function expectedBack(qcRows: readonly QcRow[], nowMs: number): ExpectedBack {
-  const waiting = qcRows.filter((r) => r.court === "agent" && r.expectedMs != null);
-  const due = waiting.filter((r) => (r.expectedMs as number) > nowMs).sort((a, b) => (a.expectedMs as number) - (b.expectedMs as number));
-  const pastAll = waiting.filter((r) => (r.expectedMs as number) <= nowMs).sort((a, b) => (a.expectedMs as number) - (b.expectedMs as number));
-  const end = weekEndMs(nowMs);
-  const soon = due.slice(0, EXPECTED_SHOWN).map((r): ExpectedRow => {
-    const ms = r.expectedMs as number;
-    const from = r.stageStartMs ?? r.sentMs;
-    const progress = from != null && ms > from ? Math.min(1, Math.max(0, (nowMs - from) / (ms - from))) : 0;
-    return { id: r.id, agent: r.agentName, agency: r.agency, ms, progress, when: `by ${shortWeekDay(ms)}` };
-  });
-  const past = pastAll.slice(0, PAST_SHOWN).map((r): ExpectedRow => {
-    const ms = r.expectedMs as number;
-    return { id: r.id, agent: r.agentName, agency: r.agency, ms, progress: null, when: `since ${shortDay(ms)}` };
-  });
-  return {
-    thisWeek: due.filter((r) => (r.expectedMs as number) < end).length,
-    soon, pastCount: pastAll.length, past,
-    more: Math.max(0, due.length - soon.length),
-    waiting: waiting.length,
-  };
-}
-
-export const expectedHeading = (e: ExpectedBack): string =>
-  e.thisWeek > 0 ? `${e.thisWeek.toLocaleString("en-GB")} ${plural(e.thisWeek, "reply", "replies")} expected this week.` : "Nothing due back this week.";
-export const pastHeading = (n: number): string => `${n.toLocaleString("en-GB")} ${plural(n, "is", "are")} past ${plural(n, "its", "their")} date`;
-export const moreLine = (n: number): string => `${n.toLocaleString("en-GB")} more ${plural(n, "is", "are")} within ${plural(n, "its", "their")} reply window.`;
 
 /* ── Next up: no two tasks that contradict each other for one agent ───────────────────────── */
 
