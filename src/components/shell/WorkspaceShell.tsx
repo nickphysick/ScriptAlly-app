@@ -72,7 +72,6 @@ import { AnchoredPortal, useAnchoredPopover } from "./useAnchoredPopover";
 import { HelpMenu } from "./HelpMenu";
 import { registerFeedbackAnchor, setFeedbackPage } from "../../lib/feedbackStore";
 import { SidebarRail } from "./SidebarRail";
-import { railTile } from "../../lib/railTile";
 import { railCountAid } from "../../lib/railReviewAid";
 import { navLockedFor, planColumn } from "../../lib/entitlements";
 
@@ -820,21 +819,6 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
     };
   }, []);
 
-  /* the rail's manuscript tile: the book's initials on a cream title page, a stack for every book, the
-     Library glyph for a title with no letters (lib/railTile) */
-  const railTileNode = (title: string | null) => {
-    const t = railTile(title);
-    if (t.kind === "initials") return <span className="wsr-init" aria-hidden="true">{t.text}</span>;
-    return (
-      <span className={`wsr-init wsr-init--${t.kind}`} aria-hidden="true">
-        {t.kind === "stack" ? (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>
-        )}
-      </span>
-    );
-  };
   const plan = planLine(entitlement);
   /* the To-do board's total — the only count in the nav, carried on the To-do list row */
   const boardCount = sections.find((sx) => sx.id === "tasks")?.children?.find((c) => c.id === "list")?.count ?? 0;
@@ -1126,7 +1110,6 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
               onPick={pickMs}
               onAdd={() => onNavigate?.("manuscripts", "Add a manuscript")}
               onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
-              railTileFor={railTileNode}
             />
           </div>
           {onOpenFeedback && (

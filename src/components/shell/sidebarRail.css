@@ -48,22 +48,10 @@
   .wsr-lgo:hover .wsr-tog, .wsr-tog:focus-visible { opacity: 1; pointer-events: auto; }
   .wsr-lgo:hover .wsr-home img, .wsr-lgo:has(.wsr-tog:focus-visible) .wsr-home img { opacity: 0; }
 
-  /* ── the full sidebar picker's initials tile (the rail's own tile is retired: manuscript spine v1) ── */
-  .wsr-init {
-    width: 30px; height: 40px; border-radius: 3px; display: grid; place-items: center; position: relative;
-    background: var(--ink-cream); color: var(--sp-anthracite, #2a3a52);
-    font: 600 13px/1 var(--sp-serif); letter-spacing: 0.02em;
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(42, 58, 82, 0.08);
-  }
-  .wsr-init::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 7px; height: 1px; background: rgba(42, 58, 82, 0.25); }
-  .wsr-init svg { width: 16px; height: 16px; }
 
   /* ── the nav ── */
-  /* ⚠️ MANUSCRIPT SPINE v1: THE NAV STARTS WHERE THE MANUSCRIPT TILE'S SLOT DID — 12px under the hawk (8 on a short
-     window), the slot's own margin — now that the book stands at the rail's foot. The nav is its content's height and
-     shrinks (then scrolls) only when the spine's slot below it is at its floor (manuscriptSpine.css); the slot
-     takes the free height. */
-  /* sidebar layout v1: the first page sits on `--sbl-nav-top`, level with the page's first content; items 6px apart */
+  /* sidebar layout v1: the first page sits on `--sbl-nav-top`, level with the page's first content; items 6px apart.
+     The list is its content's height and shrinks (then scrolls, under its fade) only when the foot needs the room. */
   .wsr-nav, .wsr-setnav {
     flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: calc(var(--sbl-nav-top) - var(--sbl-top-h)) 0 0; padding: 0;
     display: flex; flex-direction: column; scrollbar-width: none;
@@ -139,7 +127,7 @@
   .wsr-slot--ms { height: 52px; }
   .wsr-slot--fb { height: 58px; }
   .wsr-slot--me { height: 48px; align-items: center; }
-  .wsr-fb {
+  .wsr .wsr-fb {
     flex: none; margin: 3px 0 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
     border: 0; background: transparent; cursor: pointer; padding: 0;
   }
@@ -260,8 +248,6 @@
   .ws-panel .ws-pin .ws-gear { margin: 0 4px 0 0; }
   /* settings mode keeps the account row; the manuscript and Feedback step out with the nav, as before */
   .set-mode .ws-panel .ws-pin .ws-sslot--ms, .set-mode .ws-panel .ws-pin .ws-sslot--fb { display: none; }
-  /* the picker's initials tile sits where the cover did */
-  .ws-ms--side .ws-ms-btn .wsr-init { flex: none; }
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) {

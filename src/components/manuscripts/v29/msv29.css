@@ -10,7 +10,7 @@
  *
  * ⚠️ THE NAVY HEADER'S BOX IS NOT TOUCHED HERE. Only its right block's contents (`.ms29-vit`, inside the shared
  *    header's `right` slot) and the header button's fill are this page's.
- * ⚠️ THE CLOTH ON THE ACTIVE TILE IS THE RAIL SPINE'S (shell/manuscriptSpine.css: #34425c, its 1px cream edge), with
+ * ⚠️ THE CLOTH ON THE ACTIVE TILE IS THE RAIL SPINE'S (shell/manuscriptSpine.css, retired 28 Nov by sidebar layout v1: #34425c, its 1px cream edge), with
  *    the ref's weave and darker spine strip over it.
  */
 @media (min-width: 768px) {

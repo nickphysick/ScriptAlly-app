@@ -24,7 +24,7 @@
  */
 import { menuRows } from "../../lib/menuKeys";
 import "./shellMenus.css";
-import "./manuscriptSpine.css";
+import "./manuscriptTile.css";
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Manuscript, Query } from "../../types";
@@ -36,7 +36,7 @@ import { queryingSince } from "../../lib/manuscriptSummary";
 import { dayMonth } from "../../lib/dates";
 import { SHORTCUTS, matchesShortcut, shortcutBlocked, shortcutLabel } from "../../lib/shortcuts";
 import { useOptionalToast } from "../toast/ToastProvider";
-import { SpineLabel } from "./SpineLabel";
+import { railTile } from "../../lib/railTile";
 
 /** `StagePage` listens for this and replays its entrance — the existing animation, not a new one. */
 export const STAGE_REPLAY_EVENT = "sa:stage-replay";
@@ -50,7 +50,7 @@ export function switcherMeta(ms: { genre?: string; wordCount?: number }): string
 }
 
 /**
- * ⚠️ ADDING A SECOND MANUSCRIPT IS SWITCHED OFF IN THE BETA. The spine's label (manuscript spine v1) reads this
+ * ⚠️ ADDING A SECOND MANUSCRIPT IS SWITCHED OFF IN THE BETA. The rail tile's hover panel (sidebar layout v1) reads this
  * and ends with "Add a manuscript · coming soon" while it is true. The menu's "Add a manuscript" row is the same
  * condition but is drawn disabled and tagged SOON unconditionally today: switching adding on means flipping this
  * AND enabling that row, in one change.
@@ -70,18 +70,27 @@ export function switcherFacts(msQueries: readonly Pick<Query, "dateSent">[]): st
 }
 
 /**
- * The spine label's facts (manuscript spine v1): "28 queries since 5 Dec", "1 query since 5 Dec", "3 queries" when
- * nothing has a sent date, or "No queries yet". The same derivations as `switcherFacts` (the book's queries,
- * `queryingSince`, `dayMonth`) in the label's own order; the menu keeps `switcherFacts`.
+ * The manuscript's tile (sidebar layout v1, the "With a label" pick): a cream title-page tile with the book's initials
+ * and a 1px rule near its foot — 30px on the rail, 36px in the full sidebar. Initials always: an uploaded cover is not
+ * drawn here. The initials are `railTile`'s (articles skipped, two words); a title with none shows its first letter.
  */
-export function spineFacts(msQueries: readonly Pick<Query, "dateSent">[]): string {
-  const n = msQueries.length;
-  if (n === 0) return "No queries yet";
-  const count = `${n} ${n === 1 ? "query" : "queries"}`;
-  const since = queryingSince(msQueries);
-  const day = since ? dayMonth(since) : "";
-  return day ? `${count} since ${day}` : count;
+export function tileInitials(title: string | null | undefined): string {
+  const t = railTile(title);
+  if (t.kind === "initials") return t.text;
+  return (title ?? "").trim().charAt(0).toUpperCase();
 }
+export const MsTile: React.FC<{ title: string | null; size: "rail" | "side"; add?: boolean }> = ({ title, size, add = false }) => (
+  <span className={`sbl-mstile sbl-mstile--${size}${add ? " sbl-mstile--add" : ""}`} data-ms="tile" aria-hidden="true">
+    <span className="sbl-mstile-t">{add ? "+" : tileInitials(title)}</span>
+  </span>
+);
+
+/** The rail tile's hover panel: opens this long after the pointer arrives, closes this long after it leaves both. */
+export const MS_PANEL_OPEN_MS = 80;
+export const MS_PANEL_CLOSE_MS = 220;
+/** The panel's left edge from the rail's right edge, and how far its foot sits below the slot's foot. */
+export const MS_PANEL_GAP = 4;
+export const MS_PANEL_DROP = 6;
 
 /**
  * The title-page cover (ink shell v1): a typed title page with a terracotta paperclip, drawn entirely in
@@ -125,25 +134,17 @@ export interface BarSwitcherProps {
    * off at the panel's edge. Default `"bar"` keeps any other mount as it was.
    */
   placement?: "bar" | "side" | "rail";
-  /** Side placement (sidebar rail v1): the initials tile the full sidebar's picker wears in place of the cover.
-   *  ⚠️ The rail no longer reads it (manuscript spine v1): the collapsed rail is always the cloth spine. */
-  railTileFor?: (title: string | null) => React.ReactNode;
   /** The sidebar is collapsed: the tile shows its cover only, and the menu opens to its right. */
   collapsed?: boolean;
 }
 
-export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries = [], activeId, onPick, onAdd, onOpenActive, placement = "bar", collapsed = false, railTileFor }) => {
-  /* the rail's spine is the side switcher's menu and data with its own button (manuscript spine v1) */
+export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries = [], activeId, onPick, onAdd, onOpenActive, placement = "bar", collapsed = false }) => {
+  /* the rail's tile is the side switcher's menu and data with its own button (sidebar layout v1) */
   const rail = placement === "rail";
   const side = placement === "side" || rail;
   const active = manuscripts.find((m) => m.id === activeId) ?? null;
-  /* ⚠️ ONE MANUSCRIPT ON THE RAIL (the beta): the spine is a door to that book's page, not a menu. Click,
-     Enter, Space and M all call `onOpenActive`; with two or more they open the menu as before. */
-  const railSingle = rail && !!active && manuscripts.length === 1;
-  const railSingleRef = useRef(railSingle);
-  railSingleRef.current = railSingle;
-  const openActiveRef = useRef(onOpenActive);
-  openActiveRef.current = onOpenActive;
+  /* ⚠️ SIDEBAR LAYOUT v1: THE RAIL TILE OPENS THE MENU, as the full sidebar's selector always did — with one manuscript
+     too. (The spine it replaces was a door to the book's page when there was only one.) */
   const [open, setOpen] = useState(false);
   /* the portalled menu's place — measured from the tile when it opens, and on resize */
   const [at, setAt] = useState<{ left: number; top: number } | null>(null);
@@ -154,23 +155,48 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
   const menuRef = useRef<HTMLDivElement>(null);
   const notify = useOptionalToast();
   /* ⚠️ BELOW `open`: it reads `open` during render (TDZ, CLAUDE.md) */
-  /* the spine's cloth label (manuscript spine v1): shown on pointer hover and on :focus-visible; hidden at once on
-     pointer leave, blur, Escape, click, and whenever the menu is open */
-  const labelId = `ms-spine-label-${useId().replace(/:/g, "")}`;
-  const [tip, setTip] = useState(false);
-  const showTip = rail && tip && !open;
+  /* ══ THE RAIL TILE'S HOVER PANEL (sidebar layout v1): the rail's page panels' look (RailMenu), opening UPWARDS from the
+     tile — the book's title, its status line, a hairline, "Add a manuscript · coming soon". It opens 80ms after the
+     pointer arrives (or on keyboard focus) and closes 220ms after the pointer has left both the tile and the panel; a
+     bridge on the panel covers the 4px gap. It is hidden whenever the menu is open, and on Escape. Nothing in it is
+     focusable: the tile's click (the menu) is the way in. */
+  const [peek, setPeek] = useState(false);
+  const peekTimer = useRef<number | undefined>(undefined);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [peekAt, setPeekAt] = useState<{ left: number; top: number } | null>(null);
+  const clearPeek = () => { if (peekTimer.current !== undefined) { window.clearTimeout(peekTimer.current); peekTimer.current = undefined; } };
+  const peekIn = () => { if (!rail) return; clearPeek(); peekTimer.current = window.setTimeout(() => setPeek(true), MS_PANEL_OPEN_MS); };
+  const peekOut = () => { clearPeek(); peekTimer.current = window.setTimeout(() => setPeek(false), MS_PANEL_CLOSE_MS); };
+  const peekNow = (v: boolean) => { clearPeek(); setPeek(v); };
+  useEffect(() => () => clearPeek(), []);
+  const showPeek = rail && peek && !open;
   useEffect(() => {
-    if (!showTip) return undefined;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setTip(false); };
+    if (!showPeek) return undefined;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") peekNow(false); };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [showTip]);
-  const tipProps = {
-    "aria-describedby": labelId,
-    onPointerEnter: () => setTip(true),
-    onPointerLeave: () => setTip(false),
-    onFocus: (e: React.FocusEvent<HTMLElement>) => { if (e.currentTarget.matches(":focus-visible")) setTip(true); },
-    onBlur: () => setTip(false),
+  }, [showPeek]);
+  useLayoutEffect(() => {
+    if (!showPeek) return undefined;
+    const place = () => {
+      const slot = rootRef.current?.closest<HTMLElement>("[data-sbl='ms']") ?? rootRef.current;
+      const railBox = rootRef.current?.closest<HTMLElement>(".wsr")?.getBoundingClientRect();
+      const r = slot?.getBoundingClientRect();
+      const h = panelRef.current?.offsetHeight ?? 0;
+      if (!r) return;
+      /* upwards: its foot 6px below the slot's foot (the page panels' top sits 6px above their item), inside the window */
+      const top = Math.max(8, Math.min(r.bottom + MS_PANEL_DROP - h, window.innerHeight - 8 - h));
+      setPeekAt({ left: (railBox?.right ?? r.right) + MS_PANEL_GAP, top });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [showPeek]);
+  const peekProps = {
+    onPointerEnter: peekIn,
+    onPointerLeave: peekOut,
+    onFocus: (e: React.FocusEvent<HTMLElement>) => { if (e.currentTarget.matches(":focus-visible")) peekNow(true); },
+    onBlur: () => peekNow(false),
   };
 
   /* rows a person can choose — Add a manuscript (SOON) is never an arrow-key stop */
@@ -210,7 +236,9 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
         setAt({ left: r.right + 10, top: Math.max(8, r.bottom - h) });
         return;
       }
-      setAt(collapsed ? { left: r.right + 10, top: r.top } : { left: r.left, top: r.bottom + 8 });
+      /* sidebar layout v1: the row sits in the foot, so the menu opens UPWARDS from it, inside the window */
+      const h = menuRef.current?.offsetHeight ?? 0;
+      setAt(collapsed ? { left: r.right + 10, top: r.top } : { left: r.left, top: Math.max(8, r.top - 8 - h) });
     };
     place();
     window.addEventListener("resize", place);
@@ -228,7 +256,6 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
       /* ⚠️ both sidebar layers stay mounted (sidebar rail v1): the hidden one is `inert`, and has a box */
       if (btnRef.current.closest("[inert]")) return;
       e.preventDefault();
-      if (railSingleRef.current) { openActiveRef.current(); return; }
       openMenu();
     };
     window.addEventListener("keydown", onKey);
@@ -255,17 +282,54 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
     else if (e.key === "Tab") close(false);
   };
 
+  /* the rail tile's hover panel — portalled, as the menu is: the rail clips */
+  const peekPanel = (title: string, st: { status: string | null; withYou: number | null } | null) => {
+    if (!rail || typeof document === "undefined") return null;
+    return createPortal(
+      <div
+        ref={panelRef}
+        className={`rmenu rmenu--ms${showPeek ? " is-in" : ""}`}
+        data-shell="ms-panel"
+        hidden={!showPeek}
+        style={peekAt ? { left: peekAt.left, top: peekAt.top } : undefined}
+        onPointerEnter={() => clearPeek()}
+        onPointerLeave={peekOut}
+      >
+        <div className="rmenu-msh">
+          <b className="rmenu-mst">{title}</b>
+          {st?.status && (
+            <span className="rmenu-mss" data-ms="standing">
+              {st.status}
+              {st.withYou !== null && <> · <em>{st.withYou} with you</em></>}
+            </span>
+          )}
+        </div>
+        {ADD_MANUSCRIPT_SOON && (
+          <>
+            <span className="rmenu-hr" aria-hidden="true" />
+            <span className="rm-row rm-row--soon" aria-disabled="true">
+              <svg className="rm-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <span className="rm-lbl">Add a manuscript</span>
+              <i className="rm-soon">coming soon</i>
+            </span>
+          </>
+        )}
+      </div>,
+      document.body,
+    );
+  };
+
   /* ⚠️ NO BOOK YET: the switcher is the door to adding one. */
   if (!active) {
     if (rail) {
-      /* manuscript spine v1, THE EMPTY SPINE: a dashed outline with a plus, standing on the shelf */
+      /* sidebar layout v1, NO BOOK YET: the tile carries a plus and is the door to adding one */
       return (
-        <div className="ws-ms ws-ms--rail ms-shelfwrap" data-shell="switcher" data-placement={placement}>
-          <button ref={emptyRef} type="button" className="ms-spine-btn" data-ms="spine-empty" aria-label="Add a manuscript" {...tipProps} onClick={() => { setTip(false); onAdd(); }}>
-            <span className="ms-spine ms-spine--empty" aria-hidden="true">+</span>
+        <div className="ws-ms ws-ms--rail" data-shell="switcher" data-placement={placement} ref={rootRef}>
+          <button ref={emptyRef} type="button" className="wsr-msb" aria-label="Add a manuscript" {...peekProps} onClick={() => { peekNow(false); onAdd(); }}>
+            <MsTile title={null} size="rail" add />
+            <span className="wsr-lbl">Manuscript</span>
           </button>
-          <span className="ms-shelf" aria-hidden="true" />
-          <SpineLabel id={labelId} anchor={emptyRef} show={showTip} title="Add your manuscript" lines={[]} soon={false} />
+          {peekPanel("Add your manuscript", null)}
         </div>
       );
     }
@@ -346,40 +410,29 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
   );
   const menuNode = side && typeof document !== "undefined" ? createPortal(menu, document.body) : menu;
 
-  /* ══ MANUSCRIPT SPINE v1 (ref design-refs/shell/manuscript-spine-v1.html): on the collapsed rail the book is a navy
-     cloth spine standing on a shelf line above Feedback. It is always cloth — an uploaded cover is not drawn here.
-     The full title is the accessible name; a long one is cut off with an ellipsis on the spine itself. With one
-     manuscript there is no menu at all. */
+  /* ══ SIDEBAR LAYOUT v1: on the rail the book is a cream title-page tile with its initials, labelled "Manuscript", in
+     the foot's first slot. Its click opens the same menu as the full sidebar's row (upwards, beside the rail); hovering
+     it shows the panel. The full title is the accessible name. */
   if (rail) {
     return (
-      <div className={`ws-ms ws-ms--rail ms-shelfwrap${open ? " is-open" : ""}`} data-shell="switcher" data-placement={placement} ref={rootRef}>
+      <div className={`ws-ms ws-ms--rail${open ? " is-open" : ""}`} data-shell="switcher" data-placement={placement} ref={rootRef}>
         <button
           ref={btnRef}
           type="button"
-          className="ms-spine-btn"
-          data-ms="spine"
+          className="wsr-msb"
           aria-label={`Manuscript: ${active.title}`}
           aria-keyshortcuts={shortcutLabel("switchManuscript")}
-          {...(railSingle ? {} : { "aria-haspopup": "menu" as const, "aria-expanded": open })}
-          {...tipProps}
-          onClick={() => { setTip(false); if (railSingle) onOpenActive(); else if (open) close(true); else openMenu(); }}
-          onKeyDown={railSingle ? undefined : onSpineKey}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          {...peekProps}
+          onClick={() => { peekNow(false); if (open) close(true); else openMenu(); }}
+          onKeyDown={onSpineKey}
         >
-          <span className="ms-spine" aria-hidden="true">
-            <span className="ms-spine-title">{active.title}</span>
-            <span className="ms-spine-orn" />
-          </span>
+          <MsTile title={active.title} size="rail" />
+          <span className="wsr-lbl">Manuscript</span>
         </button>
-        <span className="ms-shelf" aria-hidden="true" />
-        <SpineLabel
-          id={labelId}
-          anchor={btnRef}
-          show={showTip}
-          title={active.title}
-          lines={[switcherMeta(active), spineFacts(byMs(active.id))].filter(Boolean)}
-          soon={ADD_MANUSCRIPT_SOON}
-        />
-        {railSingle ? null : menuNode}
+        {peekPanel(active.title, standing)}
+        {menuNode}
       </div>
     );
   }
@@ -399,7 +452,8 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
         onKeyDown={onBtnKey}
       >
         {/* sidebar rail v1: the full sidebar's picker wears the rail's initials tile */}
-        {side && railTileFor ? railTileFor(active.title) : <Cover ms={active} size="tile" titlePage={side} />}
+        {/* sidebar layout v1: the full sidebar's row wears the rail's tile, at 36px */}
+        {side ? <MsTile title={active.title} size="side" /> : <Cover ms={active} size="tile" titlePage={side} />}
         <span className="ws-ms-tx">
           <b className="ws-ms-t">{active.title}</b>
           {standing.status && (

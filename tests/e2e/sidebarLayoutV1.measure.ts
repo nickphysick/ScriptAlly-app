@@ -458,7 +458,8 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       else {
         if (mg.kind !== "ms-panel") probs.push(`the manuscript hover is the ${mg.kind}, not the rail panel`);
         if (mg.panel.b > mg.vh || mg.panel.t < 0) probs.push("manuscript panel outside the window");
-        if (mg.panel.b > mg.item.b + 0.5) probs.push(`manuscript panel does not open upwards (bottom ${mg.panel.b.toFixed(1)} below the item's ${mg.item.b.toFixed(1)})`);
+        /* upwards: its foot 6px below the slot's foot (the ref's), its top above the slot's top */
+        if (mg.panel.t >= mg.item.t || mg.panel.b > mg.item.b + 6.5) probs.push(`manuscript panel does not open upwards (${mg.panel.t.toFixed(1)}–${mg.panel.b.toFixed(1)} against the slot's ${mg.item.t.toFixed(1)}–${mg.item.b.toFixed(1)})`);
         if (off(mg.panel.l, mg.railRight + 4)) probs.push(`manuscript panel left ${mg.panel.l.toFixed(1)}`);
       }
       expect(probs).toEqual([]);
