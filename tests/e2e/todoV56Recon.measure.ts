@@ -63,7 +63,8 @@ for (const vp of SIZES) {
     await openRoute(page, "/todo", vp);
     /* RE-POINTED (To-do arrival v1): arrival opens no task; Start opens the one it used to */
     await startFirstTodoTask(page);
-    await expect(page.locator('[data-tws="page"]:visible [data-tws-row]').first()).toBeVisible({ timeout: 60_000 });
+    /* RE-POINTED (To-do start v2): the list arrives as the rail, so arrival waits for a row OR the rail */
+    await expect(page.locator('[data-tws="page"]:visible :is([data-tws-row], [data-twr="rail"])').first()).toBeVisible({ timeout: 60_000 });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(3000);
     /* a request task, so the desk shows its questions and the Next button */

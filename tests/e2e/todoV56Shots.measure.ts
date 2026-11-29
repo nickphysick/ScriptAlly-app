@@ -57,7 +57,8 @@ for (const vp of SIZES) {
     await toScroll(page, ".cl27", 600);
     await page.screenshot({ path: `${OUT}/${TAG}-cl-scrolled-${vp.width}.png` });
     await openRoute(page, "/todo", vp);
-    await expect(page.locator('[data-tws="page"]:visible [data-tws-row]').first()).toBeVisible({ timeout: 60_000 });
+    /* RE-POINTED (To-do start v2): the list arrives as the rail, so arrival waits for a row OR the rail */
+    await expect(page.locator('[data-tws="page"]:visible :is([data-tws-row], [data-twr="rail"])').first()).toBeVisible({ timeout: 60_000 });
     await ready(page);
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${OUT}/${TAG}-todo-rest-${vp.width}.png` });
@@ -69,7 +70,7 @@ for (const vp of SIZES) {
 test(`shots · ${TAG} · the ring alone (1280)`, async ({ page }) => {
   test.skip(TAG === "ref", "the ref's narrow state is a container query on its own page");
   await openRoute(page, "/todo", { width: 1280, height: 800 });
-  await expect(page.locator('[data-tws="page"]:visible [data-tws-row]').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('[data-tws="page"]:visible :is([data-tws-row], [data-twr="rail"])').first()).toBeVisible({ timeout: 60_000 });
   await ready(page);
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `${OUT}/${TAG}-todo-rest-1280.png` });
