@@ -38,7 +38,8 @@ async function open(page: Page, vp: { width: number; height: number }) {
   /* RE-POINTED (To-do arrival v1): arrival opens no task; Start opens the one it used to */
   await startFirstTodoTask(page);
   await expect(page.locator(PG)).toHaveCount(1, { timeout: 30_000 });
-  await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 });
+  /* RE-POINTED (To-do start v2): the list arrives as the rail, so arrival waits for a row OR the rail */
+  await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(500);
 }
 

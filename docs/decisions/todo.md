@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do start v2, 29 Nov 2026 — branch `todo-start-v2`, on dev, NOT merged; report reports/todo-start-v2/REPORT.md)
+
+- **The list's one fold has three states** (`fold` in TodoWorkspace): open, the « strip (the saved choice), and the **rail** (96px, `WsRail.tsx`). The rail shows while Where to start shows and **no task is chosen (`selKey`, never `sel`)** — keyed on `sel`, a save's local snapshot folded the list for one render and remounted it at its top. It also shows while loading with no task asked for, so nothing moves when the tasks land; a failed load opens the list.
+- Every door on Where to start goes through `openFromStart`: opens the task, opens its folded group, unfolds the « strip for the visit, re-reveals the row after the unfold.
+- Where to start is one banded card (the nudge timeline's `.twn-tl` / `.twn-band`); `hawkHead` (lib/todoArrival) gives a headline (never wraps: steps down to `--sp-h-card`) and one sub-line; `hawkLine` is gone. Piles carry fixed fills (no tokens); counts past `OLD_DAYS` (56) read in `--sp-rust`.
+- **Log it on a nudge raises the corner card** (`WsCorner.tsx`) instead of the snackbar and milestone; other task types keep "stamp, then on". Its 7-second clock is a timer (pauses on hover/focus, runs under reduced motion); Esc is one layer on the page's escape stack; Undo is the save's own.
+- The desk's preview card sits at 1.6° (straight on hover/focus); below 1400 wide the preview column may narrow to 380px (proposed, flagged for Nick).
+- Locks: `tests/e2e/todoStart.measure.ts` S1–S12 (`TS2_ONLY=S1,S7…`); S7/S9 write and restore (`tests/e2e/todoStartHistory.mjs`, `restore`). Rendered-page unit specs open the list first through `listOpenForTest.ts`.
+
 ## Current state (To-do list v57, 18 Nov 2026)
 
 - **v57 is one stylesheet, `src/components/todo/ws/todoWs57.css`, imported last in `TodoWorkspace.tsx`** — a byte-for-byte port of `design-refs/todo-list-v57/todoWs57.css` (sha256 `b6d8e8db…6c75532`); desktop only (≥768px); never fold it back into todoWs/54/55/56.

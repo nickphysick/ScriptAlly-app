@@ -63,7 +63,8 @@ async function open(page: Page, vp: { width: number; height: number }, cap?: num
   /* RE-POINTED (To-do arrival v1): arrival opens no task; Start opens the one it used to */
   await startFirstTodoTask(page);
   await expect(page.locator(PG)).toHaveCount(1, { timeout: 30_000 });
-  await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 });
+  /* RE-POINTED (To-do start v2): the list arrives as the rail, so arrival waits for a row OR the rail */
+  await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(500);
   await mutate(page);
 }
@@ -293,7 +294,7 @@ test("L7 · guidelines pre-fill (sample too); with none saved, the two choices a
   const rows = await batchHead(page);
   const a1 = rows[0].agent, a2 = rows.find((r) => r.agent && r.agent !== a1)!.agent;
   setGuidelines({ [a1]: ASK_3CH, [a2]: [] });
-  await page.reload(); await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 }); await mutate(page);
+  await page.reload(); await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 }); await mutate(page);
   await openBatch(page);
   if ((await view(page)) !== "one") await switchTo(page, "one");
   const step = page.locator(`${PG} [data-tws54="step"][data-step="what"]`);
@@ -340,7 +341,7 @@ test("L8 · the same-week and same-asks pre-ticks, one Log for all of them, Undo
     for (const [k, v] of Object.entries(before)) if (!(k in restoreDates)) restoreDates[k] = v;
   }
   const agentAsks = seed("read", [...new Set(rows.map((r) => r.agent).filter(Boolean))]) as Record<string, string[]>;
-  await page.reload(); await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 }); await mutate(page);
+  await page.reload(); await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 }); await mutate(page);
   await openBatch(page);
   if ((await view(page)) !== "one") await switchTo(page, "one");
   await page.locator(`${PG} [data-tws="primary"]`).click();
@@ -462,7 +463,7 @@ test("L11 · a sample that differs from the guidelines: the note, and the answer
   await openBatch(page);
   const rows = await batchHead(page);
   setGuidelines({ [rows[0].agent]: ASK_3CH });
-  await page.reload(); await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 });
+  await page.reload(); await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 });
   await openBatch(page);
   if ((await view(page)) !== "one") await switchTo(page, "one");
   const step = page.locator(`${PG} [data-tws54="step"][data-step="what"]`);

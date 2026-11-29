@@ -28,7 +28,8 @@ async function open(page: Page, vp: { width: number; height: number }, cap = 0) 
   /* RE-POINTED (To-do arrival v1): arrival opens no task; Start opens the one it used to */
   await startFirstTodoTask(page);
   await expect(page.locator(PG)).toHaveCount(1, { timeout: 30_000 });
-  await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 });
+  /* RE-POINTED (To-do start v2): the list arrives as the rail, so arrival waits for a row OR the rail */
+  await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(700);
 }
 const scroller = (page: Page) => page.locator(".wpg-scroll:visible").first();
@@ -70,7 +71,7 @@ async function fixture(page: Page) {
   const a1 = rows[0], a2 = rows.find((a) => a && a !== a1)!;
   const before = seed("set", { [a1]: ["Query letter", "Synopsis", "First 3 chapters"], [a2]: [] });
   for (const [k, v] of Object.entries(before)) if (!(k in restore)) restore[k] = v;
-  await page.reload(); await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 30_000 });
+  await page.reload(); await expect(page.locator(`${PG} :is([data-tws-row], [data-twr="rail"])`).first()).toBeVisible({ timeout: 30_000 });
   await openBatch(page);
 }
 const pick = async (page: Page, v: "one" | "table") => { const b = page.locator(`${PG} [data-tws54="view-switch"] [data-v="${v}"]`); if ((await b.getAttribute("aria-checked")) !== "true") { await b.click(); await page.waitForTimeout(300); } };
