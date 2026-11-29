@@ -30,3 +30,27 @@ describe("Phase 1 — the rail", () => {
     expect(css).toContain(".tws .tws-ws.tws-ws[data-rail] { grid-template-columns: 96px minmax(0, 1fr); }");
   });
 });
+
+describe("Phase 3 — the corner card", () => {
+  it("its words: Nudge logged, the next reminder, Next: {First} (or Where to start on the last), Undo; announced politely", async () => {
+    const React = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { WsCorner, CORNER_MS } = await import("./WsCorner");
+    const html = (nextFirst: string | null) => renderToStaticMarkup(React.createElement(WsCorner, { first: "William", next: "28 Dec", nextFirst, onNext: () => {}, onUndo: () => {} }));
+    const a = html("Daniel");
+    expect(a).toContain(">Nudge logged</h3>");
+    expect(a).toContain("William’s next reminder is 28 Dec.");
+    expect(a).toContain(">Next: Daniel</button>");
+    expect(a).toContain(">Undo</button>");
+    expect(a).toMatch(/role="status" aria-live="polite"/);
+    expect(a).toContain("/images/dash/courier.png");
+    expect(html(null)).toContain(">Where to start</button>");
+    expect(CORNER_MS).toBe(7000);
+  });
+  it("only the nudge desk's Log it raises it; Esc is one layer on the page's escape stack", () => {
+    const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
+    expect(src).toContain("const logNudge = flow.nudgeDesk ?? null;");
+    expect(src.match(/setCorner\(\{/g)?.length, "one place sets it").toBe(1);
+    expect(src).toContain("useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);");
+  });
+});

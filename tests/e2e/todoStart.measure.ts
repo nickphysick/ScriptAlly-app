@@ -15,6 +15,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { openRoute } from "./measure";
 
 test.describe.configure({ mode: "default" });
@@ -264,3 +266,142 @@ for (const vp of SIZES) {
     }
   });
 }
+
+/* ── Phase 3 · the corner card when a nudge is logged ────────────────────────────────────────────────────────────────
+   ⚠️ THESE WRITE. Each nudge logged is put back in the same run: by the card's own Undo (S7), or — where the card leaves
+   by itself, so there is no Undo to press (S9) — by todoStartHistory.mjs `restore`, from the history read before Log it.
+   afterAll restores any history not yet confirmed equal (a failed run included). Nothing navigates between a Log it and
+   its Undo. */
+const history = (qid: string): string => execFileSync("node", ["tests/e2e/todoStartHistory.mjs", qid], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60_000 }).trim().split("\n").pop()!;
+const pending = new Map<string, string>();
+/* the history read before Log it, kept outside the repo (it is the account's own data) */
+const remember = (qid: string, before: string) => { const f = join(tmpdir(), `sa-todo-start-history-${qid}.json`); writeFileSync(f, before); pending.set(qid, f); };
+const restore = (qid: string): string => {
+  const f = pending.get(qid)!;
+  const out = execFileSync("node", ["tests/e2e/todoStartHistory.mjs", qid, "restore", f], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60_000 }).trim().split("\n").pop()!;
+  return out;
+};
+test.afterAll(() => {
+  for (const [qid, f] of pending) {
+    const now = history(qid), before = readFileSync(f, "utf8");
+    if (now !== before) { const after = restore(qid); note(`restored-${qid}`, { equal: after === before }); }
+  }
+  const file = `${DIR}/readings.json`;
+  const prev = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown> : {};
+  writeFileSync(file, JSON.stringify({ ...prev, ...readings }, null, 1));
+});
+const openKey = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!.querySelector('[data-tws-row][aria-current="true"]')?.getAttribute("data-tws-row") ?? null);
+async function logTheNudge(page: Page) {
+  await page.locator(`${PG} [data-twn="sent"]`).click();
+  await page.locator(`${PG} [data-twn-when="today"]`).click();
+  await page.locator(`${PG} [data-tws="footer"] [data-log]`).click();
+}
+const cornerRead = (page: Page) => page.evaluate(() => {
+  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+  const c = root.querySelector<HTMLElement>('[data-twc="corner"]');
+  const R = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height } : null; };
+  return {
+    shown: !!c, text: c ? (c.innerText ?? "").replace(/\s+/g, " ").trim() : null, role: c?.getAttribute("role") ?? null, live: c?.getAttribute("aria-live") ?? null,
+    next: c?.querySelector('[data-twc="next"]')?.textContent ?? null, img: c?.querySelector("img")?.getAttribute("src") ?? null,
+    card: R(c), desk: R(root.querySelector('[data-tws="desk"]')), footer: R(root.querySelector('[data-tws="footer"]')),
+    logged: root.querySelector('[data-tws="footer"] [data-log]')?.textContent ?? null,
+    radius: c ? getComputedStyle(c).borderRadius : null,
+  };
+});
+
+test("S7 · Log it on a nudge: the corner card; a hover holds it past 7 seconds; Undo puts the history back (1512)", async ({ page }) => {
+  test.skip(!want("S7"));
+  await openStart(page, SIZES[1]);
+  await page.locator(`${PG} [data-twr-group="nudge"]`).click();
+  await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
+  const key = (await openKey(page))!;
+  const qid = key.replace(/^task-nudge-/, "");
+  expect(key.startsWith("task-nudge-"), key).toBe(true);
+  const before = history(qid);
+  remember(qid, before);
+  await logTheNudge(page);
+  const card = page.locator(`${PG} [data-twc="corner"]`);
+  await expect.soft(card, "the corner card rises after Log it").toBeVisible({ timeout: 10_000 });
+  const c = await cornerRead(page);
+  note("S7-card", c);
+  await page.screenshot({ path: `${DIR}/shots/corner-1512.png` });
+  expect.soft(c.text ?? "").toMatch(/^Nudge logged .+’s next reminder is \d{1,2} [A-Z][a-z]{2}\. (Next: \S+|Where to start) Undo$/);
+  expect.soft(c.role).toBe("status");
+  expect.soft(c.live).toBe("polite");
+  expect.soft(c.img ?? "").toContain("/images/dash/courier.png");
+  expect.soft(c.logged ?? "").toContain("Logged");
+  if (c.card && c.desk && c.footer) {
+    expect.soft(Math.round(c.card.w)).toBe(370);
+    expect.soft(c.radius).toBe("18px");
+    expect.soft(c.card.r, "inside the desk").toBeLessThanOrEqual(c.desk.r + 0.5);
+    expect.soft(c.card.b, "above the footer").toBeLessThanOrEqual(c.footer.t + 0.5);
+  }
+  /* the pause: hovered, it is still there well past 7 seconds */
+  if (c.shown) {
+    await card.hover();
+    await page.waitForTimeout(8500);
+    expect.soft(await card.isVisible(), "a hover holds the card past 7 seconds").toBe(true);
+    expect.soft(await openKey(page), "and the desk stays on the logged nudge").toBe(key);
+    if (await card.isVisible()) await page.locator(`${PG} [data-twc="undo"]`).click();
+  }
+  await page.waitForTimeout(2500);
+  const after = history(qid);
+  note("S7-undo", { equal: after === before, key, open: await openKey(page) });
+  expect.soft(await card.count(), "Undo removes the card").toBe(0);
+  expect(after, "Undo leaves the query's history as it was").toBe(before);
+  pending.delete(qid);
+  expect.soft(await openKey(page), "the nudge is back, open").toBe(key);
+});
+
+test("S8 · another task type keeps stamp, then on: no corner card (own task, Mark done, then its Undo) (1512)", async ({ page }) => {
+  test.skip(!want("S8"));
+  await openStart(page, SIZES[1]);
+  await page.locator(`${PG} [data-twr-group="yours"]`).click();
+  await page.waitForTimeout(700);
+  const key = (await openKey(page))!;
+  expect(key, "an own task is open").toBeTruthy();
+  await page.locator(`${PG} [data-tws="footer"] [data-tws="primary"]`).click();
+  let sawCorner = false;
+  for (let i = 0; i < 12; i++) { if (await page.locator(`${PG} [data-twc="corner"]`).count()) sawCorner = true; await page.waitForTimeout(150); }
+  /* the snackbar is drawn over the page (the workspace root's layer), not inside the page element */
+  const undo = page.locator('[data-tws="toast"]:visible [data-tws="undo"]');
+  await expect(undo, "the snackbar's Undo (stamp, then on)").toBeVisible({ timeout: 10_000 });
+  await undo.click();
+  await page.waitForTimeout(2000);
+  const back = await page.evaluate((k) => !![...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!.querySelector(`[data-tws-row="${k}"]`), key);
+  note("S8", { key, sawCorner, back });
+  expect(sawCorner, "no corner card on another task type").toBe(false);
+  expect(back, "the own task is back after its Undo").toBe(true);
+});
+
+test("S9 · the last nudge: the link reads Where to start, and after 7 seconds the desk is Where to start (1512, reduced motion)", async ({ page }) => {
+  test.skip(!want("S9"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openStart(page, SIZES[1]);
+  await page.locator(`${PG} [data-twr-group="nudge"]`).click();
+  await page.waitForTimeout(700);
+  const last = page.locator(`${PG} [data-tws-row][data-kind="nudge"]`).last();
+  await last.click();
+  await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
+  const key = (await openKey(page))!;
+  const qid = key.replace(/^task-nudge-/, "");
+  const before = history(qid);
+  remember(qid, before);
+  await logTheNudge(page);
+  await expect(page.locator(`${PG} [data-twc="corner"]`)).toBeVisible({ timeout: 10_000 });
+  await page.mouse.move(2, 2);
+  const c = await cornerRead(page);
+  await page.waitForTimeout(5000);
+  const at5 = await page.locator(`${PG} [data-twc="corner"]`).count();
+  await page.waitForTimeout(3000);
+  const s = await listState(page);
+  note("S9", { key, next: c.next, at5, after8: s });
+  await page.screenshot({ path: `${DIR}/shots/corner-last-1512.png` });
+  const after = restore(qid);
+  expect(after, "the history put back").toBe(before);
+  pending.delete(qid);
+  expect.soft(c.next, "the last nudge's link").toBe("Where to start");
+  expect.soft(at5, "still there at 5 seconds").toBe(1);
+  expect.soft(s.run, "after 7 seconds, Where to start").toBe(true);
+  expect.soft(s.rail, "the list folded to the rail").toBe(true);
+});

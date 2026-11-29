@@ -62,7 +62,7 @@ import "./todoWs57.css";
 import "./todoWs58.css";
 import { WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
 import { filterLine, stripCounts } from "../../../lib/todoTrayHead55";
-import { escGoesBack, wayBackShown } from "../../../lib/todoNudgeDesk";
+import { escGoesBack, shortDate, wayBackShown } from "../../../lib/todoNudgeDesk";
 import { aheadSteps, asksLine, deskMode, tuckFigure, rememberTodoTask, rememberedTodoTask, selectedTask, storedAsks, todoTaskScope } from "../../../lib/todoArrival";
 import { CJ_SPECS } from "../../queries/centre/cardJourneySpecs";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
@@ -71,6 +71,7 @@ import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
 import { WsRail } from "./WsRail";
+import { WsCorner } from "./WsCorner";
 import { WsNudgeDesk } from "./WsNudgeDesk";
 import "./todoArrival.css";
 import "./todoNudgeDesk.css";
@@ -126,6 +127,8 @@ const MILESTONE: Partial<Record<string, { head: string; msg: string }>> = {
 interface Toast { msg: string; sub?: string; undo?: () => Promise<void>; id: number }
 /** v53 (D10): the task just logged, held on the desk and in the tray while it is stamped and slides out */
 interface Held { task: WsTask; phase: "stamp" | "leave" }
+/** To-do start v2 · Phase 3: the corner card's facts, taken when the nudge is logged */
+interface Corner { key: string; first: string; next: string; nextKey: string | null; nextFirst: string | null; undo: (() => Promise<void>) | null }
 /** v53 (D10): the celebration, for a milestone only — a group emptied, or the whole list */
 interface Mile { head: string; msg: string; btn: string }
 
@@ -244,7 +247,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const [fadeKey, setFadeKey] = useState<string | null>(null);
   /* To-do nudge desk v2: whether the nudge desk's "Another day" picker is open (closed whenever another task opens) */
   const [nudgeOther, setNudgeOther] = useState(false);
+  /* To-do start v2 · Phase 3: the corner card after Log it on a nudge; while it (or the logged nudge it left) is on the
+     desk, the logged task is held there. Any move off it ends the hold. */
+  const [corner, setCorner] = useState<Corner | null>(null);
+  const cornerHold = useRef(false);
   const go = useCallback((key: string | null) => {
+    if (cornerHold.current) { cornerHold.current = false; setHeld(null); }
+    setCorner(null);
     setFadeKey(key && !selRef.current ? key : null);
     setNudgeOther(false);
     setSelKey(key); setA({}); setQi(0); setMile(null); setAdding(false); setPop(null); setLinkPicking(false); batch.resetSkip(); setBatchView(null); setBatchFocus(null);
@@ -428,6 +437,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const next = nextKeyAfter(t);
     const ms = milestoneFor(all, t);
     const groupGone = ms === "group", listGone = ms === "list";
+    const logNudge = flow.nudgeDesk ?? null;
     try {
       const d = await flow.commit();
       /* a batch with more to go: the snackbar, and the next query opens; the stamp waits for the last */
@@ -438,12 +448,34 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         flash(d.snack?.msg ?? d.msg, d.undo ? async () => { await d.undo!(); batch.unmarkSaved(qid); } : undefined, d.snack?.sub);
         return;
       }
+      /* To-do start v2 · Phase 3 — THE CORNER CARD, on the nudge desk only: the nudge is saved as now, the button reads
+         "Logged" and the new bubble lands in the card (the held stamp, unchanged), and the card rises in the corner. It
+         replaces the snackbar and the milestone: its own Undo, then the next nudge (or Where to start after the last). */
+      if (logNudge) {
+        const i = order.findIndex((x) => x.key === t.key);
+        const nextNudge = order.slice(i + 1).find((x) => x.kind === "nudge" && x.key !== t.key) ?? null;
+        cornerHold.current = true;
+        setHeld({ task: t, phase: "stamp" });
+        setCorner({ key: t.key, first: t.first, next: shortDate(logNudge.then), nextKey: nextNudge?.key ?? null, nextFirst: nextNudge?.first ?? null, undo: d.undo ?? null });
+        return;
+      }
       finish(t, next, d, groupGone, listGone);
     } catch (e) {
       console.error("[to-do] the save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
     } finally { setBusy(false); }
   };
+  /* the corner card's ways out: on (Next, or 7 seconds), Undo (the save's own, and the task back where it was), Esc */
+  const cornerOn = () => { const c = corner; go(c?.nextKey ?? null); };
+  const cornerUndo = async () => {
+    const c = corner;
+    if (!c) return;
+    setCorner(null);
+    try { if (c.undo) await c.undo(); } catch { flash("Couldn’t undo that."); }
+    cornerHold.current = false; setHeld(null);
+    go(c.key);
+  };
+  useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);
   const ownDone = async (t: WsTask) => {
     const u = t.userTask;
     if (!u || busy || held) return;
@@ -1003,6 +1035,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           <DismissPop t={t} ruleWord={(() => { const r = (t.item.card as BoardCard & { sweepRule?: string }).sweepRule; return r && r in RULE_PLAIN ? RULE_PLAIN[r] : null; })()}
             opener={pop.opener} onClose={() => setPop(null)} onSnoozeInstead={() => setPop({ kind: "snooze", opener: snzRef.current })} onChoose={(c) => void doDismiss(t, c)} />
         ) : null}
+        {corner && corner.key === t.key ? <WsCorner key={corner.key} first={corner.first} next={corner.next} nextFirst={corner.nextFirst} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
       </div>
     );
   })();
