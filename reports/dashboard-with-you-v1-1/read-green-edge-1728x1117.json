@@ -1,0 +1,163 @@
+{
+ "you": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl",
+    "d2-meta"
+   ],
+   "left": 0,
+   "rightGap": 0,
+   "count": false
+  },
+  "title": "With you",
+  "meta": "See all 2 →",
+  "metaFont": "\"Source Serif 4\" 600",
+  "qids": "wy1-e-p14 wy1-e-w20",
+  "keys": [
+   "task-nudge-wy1-e-p14",
+   "task-nudge-wy1-e-w20"
+  ],
+  "leadKind": "nudge",
+  "rows": [
+   {
+    "key": "task-nudge-wy1-e-w20",
+    "h": 52,
+    "text": "NudgeTom Ellery · Ellery Bright3 weeks ago"
+   }
+  ],
+  "nothing": "",
+  "nextBack": null,
+  "panelBg": null,
+  "lead": true,
+  "clipped": []
+ },
+ "back": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl",
+    "d2-meta"
+   ],
+   "left": 0,
+   "rightGap": 0,
+   "count": false
+  },
+  "title": "Expected back",
+  "meta": "See all 4 →",
+  "metaFont": "\"Source Serif 4\" 600",
+  "rows": [
+   {
+    "id": "wy1-e-p13",
+    "d": -13,
+    "h": 52,
+    "cap": "Reply was due 13 days ago",
+    "capB": "Reply was due",
+    "past": 1,
+    "mark": "!",
+    "markInTrack": true
+   },
+   {
+    "id": "wy1-e-p01",
+    "d": -1,
+    "h": 52,
+    "cap": "Reply was due yesterday",
+    "capB": "Reply was due",
+    "past": 1,
+    "mark": "!",
+    "markInTrack": true
+   },
+   {
+    "id": "wy1-e-today",
+    "d": 0,
+    "h": 52,
+    "cap": "Reply due today",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   },
+   {
+    "id": "wy1-e-tom",
+    "d": 1,
+    "h": 52,
+    "cap": "Reply due tomorrow",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   }
+  ],
+  "foot": {
+   "text": "No reply two weeks after its date? It moves to With you.",
+   "iFirst": true,
+   "i": {
+    "left": 654.296875,
+    "top": 1066.375,
+    "right": 669.296875,
+    "bottom": 1081.375,
+    "w": 15,
+    "h": 15
+   }
+  },
+  "more": null,
+  "moreText": false,
+  "empty": [
+   "",
+   "",
+   ""
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1688,
+   "bottom": 359.78125,
+   "w": 1576,
+   "h": 62
+  },
+  "chart": {
+   "left": 629.296875,
+   "top": 375.78125,
+   "right": 1280.984375,
+   "bottom": 725.78125,
+   "w": 651.6875,
+   "h": 350
+  },
+  "feed": {
+   "left": 1296.984375,
+   "top": 375.78125,
+   "right": 1687.984375,
+   "bottom": 1318.15625,
+   "w": 391,
+   "h": 942.375
+  },
+  "right": {
+   "left": 1296.984375,
+   "top": 375.78125,
+   "right": 1687.984375,
+   "bottom": 1318.15625,
+   "w": 391,
+   "h": 942.375
+  },
+  "agents": {
+   "left": 112,
+   "top": 1104.15625,
+   "right": 613.296875,
+   "bottom": 1318.15625,
+   "w": 501.296875,
+   "h": 214
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 613.296875,
+   "bottom": 783.28125,
+   "w": 501.296875,
+   "h": 407.5
+  }
+ }
+}

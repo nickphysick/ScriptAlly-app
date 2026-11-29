@@ -1,0 +1,32 @@
+[
+ {
+  "id": "WY-14",
+  "where": "edge 1280x800 To-do",
+  "ok": true,
+  "note": "nudge tasks for [wy1-e-p14 wy1-e-w20] · want [wy1-e-p14 wy1-e-w20] · 4 rows: data-twr-open=task-nudge-wy1-e-w20 data-twa-open=task-nudge-wy1-e-w20 data-twa-dot=task-nudge-wy1-e-p14 data-twa-dot=task-nudge-wy1-e-w20"
+ },
+ {
+  "id": "WY-14",
+  "where": "edge 1280x800 Query Centre",
+  "ok": true,
+  "note": "next column {\"wy1-e-tom\":\"\",\"wy1-e-today\":\"\",\"wy1-e-p01\":\"\",\"wy1-e-p13\":\"\",\"wy1-e-p14\":\"Nudge→\",\"wy1-e-w20\":\"Nudge→\"} · \"Nudge due\" 2 · want nudge [wy1-e-p14 wy1-e-w20]"
+ },
+ {
+  "id": "WY-14",
+  "where": "edge 1280x800 the card's Next box wy1-e-p13",
+  "ok": true,
+  "note": "card {\"state\":\"agent\",\"phase\":\"\",\"foot\":\"Record a response\",\"waiting\":true} · want agent, Waiting on …, Record a response"
+ },
+ {
+  "id": "WY-14",
+  "where": "edge 1280x800 the card's Next box wy1-e-p14",
+  "ok": true,
+  "note": "card {\"state\":\"nudge\",\"phase\":\"\",\"foot\":\"Nudge\",\"waiting\":false} · want nudge, Nudge"
+ },
+ {
+  "id": "WY-14",
+  "where": "edge 1280x800 Birds-eye (recorded)",
+  "ok": true,
+  "note": "groups {\"wy1-e-tom\":\"Within their window\",\"wy1-e-today\":\"Within their window\",\"wy1-e-p01\":\"Needs action\",\"wy1-e-p13\":\"Needs action\",\"wy1-e-p14\":\"Needs action\",\"wy1-e-w20\":\"Needs action\"}"
+ }
+]

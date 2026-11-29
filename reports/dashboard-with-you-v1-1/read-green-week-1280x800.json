@@ -1,0 +1,179 @@
+{
+ "you": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl",
+    "d2-meta"
+   ],
+   "left": 0,
+   "rightGap": 0,
+   "count": false
+  },
+  "title": "With you",
+  "meta": "See all 5 →",
+  "metaFont": "\"Source Serif 4\" 600",
+  "qids": "wy1-q-freq wy1-q-preq wy1-q-past1 wy1-q-past2 wy1-q-close",
+  "keys": [
+   "task-full-wy1-q-freq",
+   "task-partial-wy1-q-preq",
+   "task-nudge-wy1-q-past1"
+  ],
+  "leadKind": "full",
+  "rows": [
+   {
+    "key": "task-partial-wy1-q-preq",
+    "h": 52,
+    "text": "Send partialDaniel O'Rourke · Hale & Finchin 3 days"
+   },
+   {
+    "key": "task-nudge-wy1-q-past1",
+    "h": 52,
+    "text": "NudgeImogen Hartley · Hartley Literary3 weeks ago"
+   }
+  ],
+  "nothing": "",
+  "nextBack": null,
+  "panelBg": null,
+  "lead": true,
+  "clipped": []
+ },
+ "back": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl",
+    "d2-meta"
+   ],
+   "left": 0,
+   "rightGap": 0,
+   "count": false
+  },
+  "title": "Expected back",
+  "meta": "See all 8 →",
+  "metaFont": "\"Source Serif 4\" 600",
+  "rows": [
+   {
+    "id": "wy1-q-gap",
+    "d": -7,
+    "h": 52,
+    "cap": "Reply was due 7 days ago",
+    "capB": "Reply was due",
+    "past": 1,
+    "mark": "!",
+    "markInTrack": true
+   },
+   {
+    "id": "wy1-q-r02",
+    "d": 2,
+    "h": 52,
+    "cap": "Reply due in 2 days",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   },
+   {
+    "id": "wy1-q-r06",
+    "d": 6,
+    "h": 52,
+    "cap": "Reply due in 6 days",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   },
+   {
+    "id": "wy1-q-r10",
+    "d": 10,
+    "h": 52,
+    "cap": "Reply due in 10 days",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   },
+   {
+    "id": "wy1-q-r15",
+    "d": 15,
+    "h": 52,
+    "cap": "Reply due in 2 weeks",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   }
+  ],
+  "foot": {
+   "text": "No reply two weeks after its date? It moves to With you.",
+   "iFirst": true,
+   "i": {
+    "left": 508.84375,
+    "top": 1118.375,
+    "right": 523.84375,
+    "bottom": 1133.375,
+    "w": 15,
+    "h": 15
+   }
+  },
+  "more": null,
+  "moreText": false,
+  "empty": [
+   "",
+   "",
+   ""
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1240,
+   "bottom": 359.78125,
+   "w": 1128,
+   "h": 62
+  },
+  "chart": {
+   "left": 483.84375,
+   "top": 375.78125,
+   "right": 946.4375,
+   "bottom": 725.78125,
+   "w": 462.59375,
+   "h": 350
+  },
+  "feed": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1401.84375,
+   "w": 277.5625,
+   "h": 1026.0625
+  },
+  "right": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1401.84375,
+   "w": 277.5625,
+   "h": 1026.0625
+  },
+  "agents": {
+   "left": 112,
+   "top": 1203.84375,
+   "right": 467.84375,
+   "bottom": 1401.84375,
+   "w": 355.84375,
+   "h": 198
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 467.84375,
+   "bottom": 835.28125,
+   "w": 355.84375,
+   "h": 459.5
+  }
+ }
+}

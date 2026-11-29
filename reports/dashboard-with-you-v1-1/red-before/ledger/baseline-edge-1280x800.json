@@ -1,0 +1,74 @@
+[
+ {
+  "id": "WY-1",
+  "where": "edge 1280x800",
+  "ok": true,
+  "note": "both: [] · with you [wy1-e-p14] · expected back [wy1-e-today wy1-e-tom]"
+ },
+ {
+  "id": "WY-2",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "rows [[\"wy1-e-today\",0],[\"wy1-e-tom\",1]] · want [[\"wy1-e-p13\",-13],[\"wy1-e-p01\",-1],[\"wy1-e-today\",0],[\"wy1-e-tom\",1]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "\"With you\" | \"See all →\" (want 2) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true} · \"Expected back\" | \"Birds-eye view →\" (want 4) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true}"
+ },
+ {
+  "id": "WY-4",
+  "where": "edge 1280x800",
+  "ok": true,
+  "note": "more element \"null\" · \"N more, from\" text false"
+ },
+ {
+  "id": "WY-5",
+  "where": "edge 1280x800",
+  "ok": true,
+  "note": "heights 52.0 52.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "{\"text\":\"Past its reply date? It moves to With you.\",\"iFirst\":true,\"i\":{\"left\":508.84375,\"top\":962.375,\"right\":523.84375,\"bottom\":977.375,\"w\":15,\"h\":15}}"
+ },
+ {
+  "id": "WY-8",
+  "where": "edge 1280x800",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-11",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "wy1-e-tom:back wy1-e-today:back wy1-e-p01:NEITHER wy1-e-p13:NEITHER wy1-e-p14:you wy1-e-w20:NEITHER"
+ },
+ {
+  "id": "WY-12",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "[null,null]"
+ },
+ {
+  "id": "WY-12",
+  "where": "edge 1280x800 ahead",
+  "ok": true,
+  "note": "[{\"id\":\"wy1-e-today\",\"d\":0,\"past\":0,\"cap\":\"Reply due today\"},{\"id\":\"wy1-e-tom\",\"d\":1,\"past\":0,\"cap\":\"Reply due tomorrow\"}]"
+ },
+ {
+  "id": "WY-13",
+  "where": "edge 1280x800",
+  "ok": false,
+  "note": "lead task-nudge-wy1-e-p14 (nudge) · rows []"
+ },
+ {
+  "id": "ERR",
+  "where": "edge 1280x800",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

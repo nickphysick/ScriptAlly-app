@@ -1,0 +1,62 @@
+[
+ {
+  "id": "WY-1",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "both: [] · with you [] · expected back [wy1-q-y06 wy1-q-y20]"
+ },
+ {
+  "id": "WY-2",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "rows [[\"wy1-q-y06\",6],[\"wy1-q-y20\",20]] · want [[\"wy1-q-y06\",6],[\"wy1-q-y20\",20]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "\"With you\" | \"\" (want 0) null {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\"],\"left\":0,\"rightGap\":null,\"count\":true} · \"Expected back\" | \"Birds-eye view →\" (want 2) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true}"
+ },
+ {
+  "id": "WY-4",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "more element \"null\" · \"N more, from\" text false"
+ },
+ {
+  "id": "WY-5",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "heights 52.0 52.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "{\"text\":\"Past its reply date? It moves to With you.\",\"iFirst\":true,\"i\":{\"left\":654.296875,\"top\":962.375,\"right\":669.296875,\"bottom\":977.375,\"w\":15,\"h\":15}}"
+ },
+ {
+  "id": "WY-8",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-10",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "\"Nothing for you to do.\" · \"Next reply expected: Priya Kapoor, in 6 days.\" (want \"Next reply expected: Priya Kapoor, in 6 days.\") · rgb(238, 241, 245)"
+ },
+ {
+  "id": "WY-11",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "wy1-q-gap in neither · beyond the window: none"
+ },
+ {
+  "id": "ERR",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

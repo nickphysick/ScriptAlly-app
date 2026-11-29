@@ -1,0 +1,133 @@
+{
+ "you": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl"
+   ],
+   "left": 0,
+   "rightGap": null,
+   "count": false
+  },
+  "title": "With you",
+  "meta": "",
+  "metaFont": null,
+  "qids": "",
+  "keys": [],
+  "leadKind": null,
+  "rows": [],
+  "nothing": "Nothing for you to do.",
+  "nextBack": "Next reply expected: Priya Kapoor, in 6 days.",
+  "panelBg": "rgb(238, 241, 245)",
+  "lead": false,
+  "clipped": []
+ },
+ "back": {
+  "present": true,
+  "head": {
+   "kids": [
+    "os-cardttl d2-cardttl",
+    "d2-meta"
+   ],
+   "left": 0,
+   "rightGap": 0,
+   "count": false
+  },
+  "title": "Expected back",
+  "meta": "See all 2 →",
+  "metaFont": "\"Source Serif 4\" 600",
+  "rows": [
+   {
+    "id": "wy1-q-y06",
+    "d": 6,
+    "h": 52,
+    "cap": "Reply due in 6 days",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   },
+   {
+    "id": "wy1-q-y20",
+    "d": 20,
+    "h": 52,
+    "cap": "Reply due in 3 weeks",
+    "capB": "Reply due",
+    "past": 0,
+    "mark": "",
+    "markInTrack": null
+   }
+  ],
+  "foot": {
+   "text": "No reply two weeks after its date? It moves to With you.",
+   "iFirst": true,
+   "i": {
+    "left": 508.84375,
+    "top": 962.375,
+    "right": 523.84375,
+    "bottom": 977.375,
+    "w": 15,
+    "h": 15
+   }
+  },
+  "more": null,
+  "moreText": false,
+  "empty": [
+   "",
+   "",
+   ""
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1240,
+   "bottom": 359.78125,
+   "w": 1128,
+   "h": 62
+  },
+  "chart": {
+   "left": 483.84375,
+   "top": 375.78125,
+   "right": 946.4375,
+   "bottom": 725.78125,
+   "w": 462.59375,
+   "h": 350
+  },
+  "feed": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1159.84375,
+   "w": 277.5625,
+   "h": 784.0625
+  },
+  "right": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1159.84375,
+   "w": 277.5625,
+   "h": 784.0625
+  },
+  "agents": {
+   "left": 112,
+   "top": 961.84375,
+   "right": 467.84375,
+   "bottom": 1159.84375,
+   "w": 355.84375,
+   "h": 198
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 467.84375,
+   "bottom": 593.28125,
+   "w": 355.84375,
+   "h": 217.5
+  }
+ }
+}

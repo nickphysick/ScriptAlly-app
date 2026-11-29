@@ -1,0 +1,56 @@
+[
+ {
+  "id": "WY-1",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "both: [] · with you [wy1-q-freq wy1-q-preq wy1-q-past1 wy1-q-past2 wy1-q-close] · expected back [wy1-q-r02 wy1-q-r06 wy1-q-r10 wy1-q-r15 wy1-q-r22]"
+ },
+ {
+  "id": "WY-2",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "rows [[\"wy1-q-r02\",2],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10],[\"wy1-q-r15\",15],[\"wy1-q-r22\",22]] · want [[\"wy1-q-gap\",-7],[\"wy1-q-r02\",2],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10],[\"wy1-q-r15\",15]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "\"With you\" | \"See all →\" (want 5) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true} · \"Expected back\" | \"Birds-eye view →\" (want 8) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true}"
+ },
+ {
+  "id": "WY-4",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "more element \"2 more, from Tue 29 Dec →\" · \"N more, from\" text true"
+ },
+ {
+  "id": "WY-5",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "heights 52.0 52.0 52.0 52.0 52.0 52.0 52.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "{\"text\":\"Past its reply date? It moves to With you.\",\"iFirst\":true,\"i\":{\"left\":654.296875,\"top\":1118.375,\"right\":669.296875,\"bottom\":1133.375,\"w\":15,\"h\":15}}"
+ },
+ {
+  "id": "WY-8",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-11",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "wy1-q-gap in neither · beyond the window: none"
+ },
+ {
+  "id": "ERR",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

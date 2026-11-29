@@ -1,0 +1,62 @@
+[
+ {
+  "id": "WY-1",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "both: [] · with you [wy1-q-b03] · expected back []"
+ },
+ {
+  "id": "WY-2",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "rows [] · want []"
+ },
+ {
+  "id": "WY-3",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "\"With you\" | \"See all 1 →\" (want 1) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":false} · \"Expected back\" | \"\" (want 0) null {\"kids\":[\"os-cardttl d2-cardttl\"],\"left\":0,\"rightGap\":null,\"count\":false}"
+ },
+ {
+  "id": "WY-4",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "more element \"null\" · \"N more, from\" text false"
+ },
+ {
+  "id": "WY-5",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "heights "
+ },
+ {
+  "id": "WY-8",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-9",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "moved [] · agents gap 320.9 (baseline 320.9) · agents h 214.0 (baseline 214.0) · left first card h 349.5 (baseline 349.5)"
+ },
+ {
+  "id": "WY-10",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "[\"No replies expected in the next six weeks.\",\"Reply dates show here once a query has one. Two weeks past its date, a query moves to With you.\",\"Log a query\"] · pill \"Today\" · foot false"
+ },
+ {
+  "id": "WY-11",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "wy1-q-gap in neither · beyond the window: wy1-q-b60"
+ },
+ {
+  "id": "ERR",
+  "where": "back0 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

@@ -316,24 +316,48 @@ if (!MUTS.length) test(`WY-14 · To-do, the Query Centre and Birds-eye agree · 
     .filter((e) => e.getBoundingClientRect().width > 0).map((e) => Object.fromEntries(attrs.map((a) => [a, e.getAttribute(a) ?? ""]))), { sel, attrs });
   /* To-do: which edge queries carry a nudge task (the task key names its query: `task-nudge-<id>`) */
   await openRoute(page, "/todo", vp); await page.waitForTimeout(4000);
-  const todo = [...await visible("[data-tws-row]", ["data-tws-row", "data-kind"]), ...await visible("[data-rowkey]", ["data-rowkey"])];
-  const todoKeys = todo.map((t) => t["data-tws-row"] ?? t["data-rowkey"] ?? "");
+  /* every visible element with an attribute naming an edge query (the page's own keys: `task-nudge-<id>`, …) */
+  const named = () => page.evaluate((ids) => {
+    const out: string[] = [];
+    for (const e of document.querySelectorAll<HTMLElement>("*")) {
+      if (e.getBoundingClientRect().width === 0) continue;
+      for (const a of e.attributes) if (a.name !== "class" && ids.some((id) => a.value.includes(id))) out.push(`${a.name}=${a.value}`);
+    }
+    return [...new Set(out)];
+  }, EDGE_IDS);
+  const todoKeys = await named();
   const todoNudge = EDGE_IDS.filter((id) => todoKeys.some((k) => k.includes("nudge") && k.endsWith(id)));
   L.check("WY-14", `${where} To-do`, JSON.stringify(todoNudge.sort()) === JSON.stringify([...nudge].sort()), `nudge tasks for [${todoNudge.join(" ")}] · want [${nudge.join(" ")}] · ${todoKeys.length} rows: ${todoKeys.join(" ")}`);
   /* the Query Centre's list: the six states (data-state) */
   await openRoute(page, "/queries", vp); await page.waitForTimeout(4000);
-  const qc = await visible('[data-qc151="row"]', ["data-id", "data-state"]);
-  const qcState = Object.fromEntries(qc.map((r) => [r["data-id"], r["data-state"]]));
-  const qcNudge = EDGE_IDS.filter((id) => qcState[id] === "nudge");
-  L.check("WY-14", `${where} Query Centre`, EDGE_IDS.every((id) => id in qcState) && JSON.stringify(qcNudge.sort()) === JSON.stringify([...nudge].sort()), `states ${JSON.stringify(qcState)} · want nudge [${nudge.join(" ")}]`);
+  /* the list's rows (`#query-row-<id>`): each row's Next column is the query's next move (lib/queryActions/entry
+     `leadDoors` over `nudgePhase`); the six states' "Nudge due" count is the filter's */
+  const qc = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => {
+    const r = [...document.querySelectorAll<HTMLElement>(`[id="query-row-${id}"]`)].find((e) => e.getBoundingClientRect().width > 0);
+    const next = r ? [...r.querySelectorAll<HTMLElement>("button")].map((x) => (x.textContent ?? "").trim()).filter(Boolean).pop() ?? "" : null;
+    return [id, next];
+  })), EDGE_IDS);
+  const qcNudge = EDGE_IDS.filter((id) => (qc[id] ?? "").startsWith("Nudge"));
+  const nudgeDue = await page.evaluate(() => { const t = [...document.querySelectorAll<HTMLElement>("*")].find((e) => e.getBoundingClientRect().width > 0 && e.children.length === 0 && (e.textContent ?? "").trim() === "Nudge due"); const row = t?.parentElement; return row ? (row.textContent ?? "").replace("Nudge due", "").trim() : null; });
+  writeFileSync(`${DIR}/qc-rows-${tag()}.json`, JSON.stringify({ qc, nudgeDue }, null, 1));
+  await page.screenshot({ path: `${DIR}/shots/${tag()}-edge-queries-${vp.width}x${vp.height}.png` }).catch(() => {});
+  L.check("WY-14", `${where} Query Centre`, EDGE_IDS.every((id) => qc[id] != null) && JSON.stringify(qcNudge.sort()) === JSON.stringify([...nudge].sort()) && nudgeDue === String(nudge.length),
+    `next column ${JSON.stringify(qc)} · "Nudge due" ${nudgeDue} · want nudge [${nudge.join(" ")}]`);
   /* the card's Next box, for one either side of the edge: open its card from the list */
   for (const id of ["wy1-e-p13", "wy1-e-p14"]) {
-    const row = page.locator(`[data-qc151="row"][data-id="${id}"]:visible`).first();
+    const row = page.locator(`[id="query-row-${id}"]:visible`).first();
     if (!(await row.count())) { L.check("WY-14", `${where} Next box ${id}`, false, "no list row"); continue; }
     await row.click(); await page.waitForTimeout(1500);
-    const nx = await visible('[data-qc154="fact"][data-k="next"]', ["data-state"]);
-    const want = nudge.includes(id) ? "over" : "other";
-    L.check("WY-14", `${where} Next box ${id}`, nx.length > 0 && nx[0]["data-state"] === want, `next box ${JSON.stringify(nx)} · want "${want}"`);
+    /* the open card (QcCard152): its state, and its foot — the Next box: "Waiting on …" + Record a response, or Nudge */
+    const card = await page.evaluate((id) => {
+      const c = [...document.querySelectorAll<HTMLElement>(`[data-id="${id}"][data-state]`)].find((e) => e.getBoundingClientRect().width > 0);
+      const btns = c ? [...c.querySelectorAll<HTMLElement>("button")].filter((b) => b.getBoundingClientRect().width > 0).map((b) => (b.textContent ?? "").trim()) : [];
+      return c ? { state: c.dataset.state ?? "", phase: c.dataset.phase ?? "", foot: btns[btns.length - 1] ?? "", waiting: (c.textContent ?? "").includes("Waiting on") } : null;
+    }, id);
+    const isNudge = nudge.includes(id);
+    L.check("WY-14", `${where} the card's Next box ${id}`, !!card && card.state === (isNudge ? "nudge" : "agent") && (isNudge ? card.foot.startsWith("Nudge") : card.waiting && card.foot === "Record a response"),
+      `card ${JSON.stringify(card)} · want ${isNudge ? "nudge, Nudge" : "agent, Waiting on …, Record a response"}`);
+    await page.screenshot({ path: `${DIR}/shots/${tag()}-edge-card-${id}-${vp.width}x${vp.height}.png` }).catch(() => {});
     await page.keyboard.press("Escape"); await page.waitForTimeout(600);
   }
   /* Birds-eye: recorded, not asserted (v1.1 stopped short of its grouping) */

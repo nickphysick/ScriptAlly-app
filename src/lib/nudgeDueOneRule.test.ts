@@ -68,6 +68,17 @@ describe("v1.1 · one nudge-due rule — every reader agrees at the edges", () =
     const row = buildQcRows([w.q], [noWindow], [], NOW)[0];
     expect(replyTaskFor(w.q, noWindow, NOW, undefined, { expectedMs: row.expectedMs } as never)).toBe("nudge");
   });
+  it("⚠️ THE NAMED GAP THAT REMAINS: a query nudged and waiting again, past the 14 days, before its Consider-closing date, is in neither card", () => {
+    const w = world(20);
+    const q = { ...w.q, lastNudgeSentDate: iso(NOW - 3 * DAY), closePlan: iso(NOW + 25 * DAY) } as unknown as Query;
+    const row = buildQcRows([q], [w.agent], [], NOW)[0];
+    /* as the To-do generator (db.tsx) asks it: with the query's Consider-closing date (the `replyTaskFor` adapter does
+       not pass `closePlan`, and says "nudge" — a second disagreement, named in the report) */
+    expect(replyTask({ status: q.status, expectedMs: row.expectedMs, dateSent: q.dateSent, responseTimeWeeks: 6, noResponseMeansNo: false,
+      lastNudgeSentDate: q.lastNudgeSentDate, closePlan: q.closePlan, now: NOW } as never)).toBe("none");
+    expect(replyTaskFor(q, w.agent, NOW, undefined, { expectedMs: row.expectedMs } as never)).toBe("nudge");
+    expect(cuEligible(bwRow({ id: "q", row, court: "agent" } as unknown as EyeRow, NOW) as BwRow, NONE, NOW as never)).toBe(false);
+  });
   it("an agent's stated date takes the same 14 days when the cards' date is passed (no fork for agent-dated replies)", () => {
     const stated = NOW - 5 * DAY;
     expect(replyTask({ status: QueryStatus.QUERIED, replyDateMs: stated, expectedMs: stated, responseTimeWeeks: 6, noResponseMeansNo: false, now: NOW } as never)).toBe("none");

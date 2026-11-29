@@ -1,0 +1,62 @@
+[
+ {
+  "id": "WY-1",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "both: [] · with you [] · expected back []"
+ },
+ {
+  "id": "WY-2",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "rows [] · want []"
+ },
+ {
+  "id": "WY-3",
+  "where": "both0 1280x800",
+  "ok": false,
+  "note": "\"With you\" | \"\" (want 0) null {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\"],\"left\":0,\"rightGap\":null,\"count\":true} · \"Expected back\" | \"Birds-eye view →\" (want 0) \"Source Serif 4\" 600 {\"kids\":[\"os-cardttl d2-cardttl\",\"d2-cnt\",\"d2-meta\"],\"left\":0,\"rightGap\":0,\"count\":true}"
+ },
+ {
+  "id": "WY-4",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "more element \"null\" · \"N more, from\" text false"
+ },
+ {
+  "id": "WY-5",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "heights "
+ },
+ {
+  "id": "WY-8",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-10",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "\"Nothing for you to do.\" · \"null\" (want \"null\") · rgb(238, 241, 245)"
+ },
+ {
+  "id": "WY-10",
+  "where": "both0 1280x800",
+  "ok": false,
+  "note": "[\"No replies expected in the next six weeks.\",\"Reply dates show here once a query has one. Anything past its date is in With you.\",\"Log a query\"] · pill \"Today\" · foot false"
+ },
+ {
+  "id": "WY-11",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "wy1-q-gap in neither · beyond the window: wy1-q-n60"
+ },
+ {
+  "id": "ERR",
+  "where": "both0 1280x800",
+  "ok": true,
+  "note": "no page errors"
+ }
+]
