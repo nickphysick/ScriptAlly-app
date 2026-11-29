@@ -47,6 +47,7 @@
 /* ── the world ── */
 .dbw-sc { flex: 1; min-height: 0; overflow: auto; position: relative; cursor: grab; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .dbw-sc.drag { cursor: grabbing; user-select: none; }
+.dbw-sc.drag * { cursor: grabbing !important; }
 .dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
 .dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: #fff; border-bottom: 1px solid var(--dbw-rule); }
 .dbw-rt { position: relative; flex: none; height: 100%; }
@@ -79,11 +80,14 @@
 /* rows */
 .dbw-row { display: flex; position: relative; }
 .dbw-row:focus-visible { outline-offset: -2px; }
-.dbw-row:hover .dbw-tr { background-color: #faf8f5; }
 .dbw-row.sel .dbw-tr { background-color: #f1f3f6; }
 .dbw-row.glow .dbw-tr { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
 .dbw-row.fly .dbw-tr:first-child { box-shadow: inset 3px 0 0 var(--dbw-navy); }
-.dbw-tr { position: relative; flex: none; cursor: pointer; }
+.dbw-tr { position: relative; flex: none; }
+/* v1.2: only a bar's parts are live — a pointer over them, and the bar tints slightly darker; the background grabs */
+.dbw-bar, .dbw-ndt, .dbw-mk, .dbw-ovd, .dbw-inm { cursor: pointer; }
+.dbw-bar { transition: filter .12s; }
+.dbw-row.hov .dbw-bar { filter: brightness(.97) saturate(1.15); }
 .dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; }
 .dbw-bar small { font: 400 12px var(--dbw-serif); color: var(--dbw-body); }
 /* v1.2: two lines — the stage words sit along the bottom; a label a pan has made too tight is hidden, never cut */
@@ -115,6 +119,7 @@
 .dbw-tip b { font-weight: 600; }
 .dbw-tip i { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; font-style: normal; color: #4a4f5a; }
 .dbw-tip i b { color: #1c130f; }
+.dbw-tip small { display: block; margin-top: 4px; font-size: 12px; color: #6b6f78; }
 .dbw-menu { position: absolute; z-index: 30; top: 52px; width: 250px; border-radius: 14px; background: #fff; box-shadow: var(--dbw-shr); overflow: hidden; animation: dbw-pop .15s ease-out; }
 .dbw-menu button { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 16px; border: 0; border-top: 1px solid #f0ebe3; background: none; font: 400 16px var(--dbw-serif) !important; text-align: left; }
 .dbw-menu button:first-child { border-top: 0; }

@@ -84,6 +84,10 @@ export interface DeskBirdsProps {
 }
 
 type Menu = null | "more" | "key";
+/** v1.2 — the parts of a bar that open its query (and show its tooltip): the stage segments, the hatched or fading part,
+ *  the no-date tail, the marks, the "!" and the in-bar name. Everything else in the world is background, for dragging. */
+export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"evmark\"], [data-dbw=\"due-mark\"], [data-dbw=\"name\"]";
+const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
 export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, lead, titleOf, find, findEl, onOpen, onExport }) => {
@@ -360,6 +364,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     t.appendChild(document.createElement("br"));
     t.appendChild(document.createTextNode(`Now: ${now}`));
     if (d != null && st) { const i = document.createElement("i"); const ib = document.createElement("b"); ib.textContent = `${cursorDay(d, nowMs)}:`; i.appendChild(ib); i.appendChild(document.createTextNode(` ${st}`)); t.appendChild(i); }
+    const sm = document.createElement("small"); sm.textContent = "Click to open"; t.appendChild(sm);
     t.hidden = false;
     t.dataset.id = r.id; t.dataset.day = d == null ? "" : String(d);
     t.style.left = px(Math.min(window.innerWidth - 300, e.clientX + 14)); t.style.top = px(e.clientY + 16);
@@ -388,13 +393,22 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (tp.current) tp.current.style.opacity = Math.abs(cx - s.X(0)) < 70 && d !== 0 ? "0.25" : "1";
     if (root.current) root.current.dataset.cursor = String(d);
   };
+  /* v1.2: pointing at a bar part shows its tooltip and tints that bar slightly darker; the background shows neither */
+  const hovRow = useRef<HTMLElement | null>(null);
+  const tint = (row: HTMLElement | null) => {
+    if (hovRow.current === row) return;
+    hovRow.current?.classList.remove("hov");
+    row?.classList.add("hov");
+    hovRow.current = row;
+  };
   const onMove = (e: React.PointerEvent) => {
     hover(e);
     if (drag.current) return;
-    const tr = (e.target as Element).closest<HTMLElement>("[data-dbw=\"row\"]");
-    showTip(tr && !peek && !menu ? byId.get(tr.dataset.id ?? "") ?? null : null, e);
+    const row = partOf(e.target)?.closest<HTMLElement>("[data-dbw=\"row\"]") ?? null;
+    tint(row);
+    showTip(row && !peek && !menu ? byId.get(row.dataset.id ?? "") ?? null : null, e);
   };
-  const onLeave = () => { showTip(null); hover(null); };
+  const onLeave = () => { showTip(null); hover(null); tint(null); };
   const onDown = (e: React.PointerEvent) => {
     const el = sc.current;
     if (!el || e.button !== 0 || (e.target as Element).closest("button")) return;
@@ -406,7 +420,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       const d = drag.current, el = sc.current;
       if (!d || !el) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.moved && Math.hypot(dx, dy) > 5) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); }
+      /* a move of 4px or more pans, in both directions, wherever it started (a bar included: it then opens nothing) */
+      if (!d.moved && Math.hypot(dx, dy) >= 4) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); tint(null); }
       if (d.moved) { el.scrollLeft = d.l - dx; el.scrollTop = d.t - dy; }
     };
     const up = () => { if (drag.current) sc.current?.classList.remove("drag"); drag.current = null; window.setTimeout(() => { moved.current = false; }, 0); };
@@ -432,7 +447,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   }, [setLv]);
   const onDbl = (e: React.MouseEvent) => {
     const el = sc.current, s = scaleRef.current;
-    if (!el || !s || !(e.target as Element).closest("[data-dbw=\"track\"]")) return;
+    /* the background only: a double-click on a bar does nothing more than its clicks */
+    if (!el || !s || partOf(e.target) || (e.target as Element).closest("button")) return;
     setPeek(null);
     const r = el.getBoundingClientRect();
     setLv(lvRef.current < 2 ? lvRef.current + 1 : 0, (e.clientX - r.left - s.NW + el.scrollLeft) / s.PPD + s.ext.D0);
@@ -445,8 +461,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     showTip(null); setMenu(null); setBub(-1);
     setPeek({ id, x: Math.min(rt.width - 356, Math.max(12, cx - rt.left + 16)), y: Math.max(64, cy - rt.top - 40) });
   };
-  const onRowClick = (e: React.MouseEvent, id: string) => {
-    if (moved.current) return;
+  /* v1.2: only a bar part opens its query; a plain click anywhere else in the world closes an open peek or menu (a drag
+     is never a click) */
+  const onWorldClick = (e: React.MouseEvent) => {
+    if (moved.current || (e.target as Element).closest("button")) return;
+    const row = partOf(e.target)?.closest<HTMLElement>("[data-dbw=\"row\"]");
+    const id = row?.dataset.id;
+    if (!id) { setPeek(null); setMenu(null); setBub(-1); return; }
     if (peek?.id === id) { setPeek(null); return; }
     openPeek(id, e.clientX, e.clientY);
   };
@@ -517,7 +538,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (!menu && !peek) return undefined;
     const c = (e: MouseEvent) => {
       const t = e.target as Element;
-      if (t.closest?.("[data-dbw-layer], [data-dbw-opener], [data-dbw=\"row\"]")) return;
+      /* the world's own clicks are its handler's (a bar opens, the background closes) */
+      if (t.closest?.("[data-dbw-layer], [data-dbw-opener], [data-dbw=\"scroll\"]")) return;
       setMenu(null); setPeek(null);
     };
     document.addEventListener("click", c);
@@ -659,7 +681,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       </div>
 
       {/* ── the world ── */}
-      <div ref={sc} className="dbw-sc" data-dbw="scroll" onScroll={() => { edges(); place(); }} onPointerMove={onMove} onPointerLeave={onLeave} onPointerDown={onDown} onDoubleClick={onDbl}>
+      <div ref={sc} className="dbw-sc" data-dbw="scroll" onScroll={() => { edges(); place(); }} onPointerMove={onMove} onPointerLeave={onLeave} onPointerDown={onDown} onDoubleClick={onDbl} onClick={onWorldClick}>
         <div ref={inner} className="dbw-inner" style={{ width: px(NW + TW) }}>
           <div className="dbw-ruler" data-dbw="ruler" style={{ width: px(NW + TW) }}>
             <div className="dbw-rt" style={{ width: px(TW) }}>
@@ -690,7 +712,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
                     <div key={r.id} className={`dbw-row${g.t === "Closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
                       data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
-                      onClick={(e) => onRowClick(e, r.id)}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + NW + 24, b.top + b.height / 2); } }}>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
                     </div>

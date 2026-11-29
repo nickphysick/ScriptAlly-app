@@ -123,6 +123,24 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
   });
 });
 
+describe("Desktop Birds-eye world v1.2 — only bars open queries, the background drags", () => {
+  const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  it("the bar parts are the segments, the no-date tail, the marks, the \"!\" and the name — and nothing else", () => {
+    const line = src.split("\n").find((l) => l.startsWith("export const DBW_BARPART = ")) ?? "";
+    const parts = [...line.matchAll(/data-dbw=\\"([a-z-]+)\\"/g)].map((x) => x[1]);
+    expect(parts).toEqual(["bar", "ndt", "evmark", "due-mark", "name"]);
+  });
+  it("a row has no click of its own: the world's one click handler opens a bar part and closes on the background", () => {
+    const row = src.slice(src.indexOf('data-dbw="row" data-id={r.id}'), src.indexOf('data-dbw="track"'));
+    expect(row).not.toMatch(/onClick=/);
+    expect(src).toMatch(/onClick=\{onWorldClick\}/);
+    expect(src).toMatch(/if \(!id\) \{ setPeek\(null\); setMenu\(null\);/);
+  });
+  it("a move of 4px or more is a drag, wherever it started", () => {
+    expect(src).toMatch(/Math\.hypot\(dx, dy\) >= 4/);
+  });
+});
+
 describe("Desktop Birds-eye world v1 — the words", () => {
   it("figures only for past its date, an offer and closed; never for time still to run", () => {
     expect(dbFigure(by("chase"), QUIET)).toEqual(["4", "days past"]);
