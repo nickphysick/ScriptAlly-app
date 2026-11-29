@@ -361,7 +361,9 @@ test("S7 · Log it on a nudge: the corner card; a hover holds it past 7 seconds;
   expect.soft(await openKey(page), "the nudge is back, open").toBe(key);
 });
 
-test("S8 · another task type keeps stamp, then on: no corner card (own task, Mark done, then its Undo) (1512)", async ({ page }) => {
+/* RE-POINTED (To-do journeys v1 · Phase 7): an own task now ends with the corner card too ("Ticked off"), its Undo the
+   finish path's own; what S8 kept — no corner card on another task type — no longer holds for any desk the brief built */
+test("S8 · an own task: Mark as done raises the corner card, and its Undo brings the task back (1512)", async ({ page }) => {
   test.skip(!want("S8"));
   await openStart(page, SIZES[1]);
   await page.locator(`${PG} [data-twr-group="yours"]`).click();
@@ -369,16 +371,14 @@ test("S8 · another task type keeps stamp, then on: no corner card (own task, Ma
   const key = (await openKey(page))!;
   expect(key, "an own task is open").toBeTruthy();
   await page.locator(`${PG} [data-tws="footer"] [data-tws="primary"]`).click();
-  let sawCorner = false;
-  for (let i = 0; i < 12; i++) { if (await page.locator(`${PG} [data-twc="corner"]`).count()) sawCorner = true; await page.waitForTimeout(150); }
-  /* the snackbar is drawn over the page (the workspace root's layer), not inside the page element */
-  const undo = page.locator('[data-tws="toast"]:visible [data-tws="undo"]');
-  await expect(undo, "the snackbar's Undo (stamp, then on)").toBeVisible({ timeout: 10_000 });
-  await undo.click();
+  const corner = page.locator(`${PG} [data-twc="corner"]`);
+  await expect(corner, "the corner card").toBeVisible({ timeout: 10_000 });
+  const title = await corner.locator(".twc-h").textContent();
+  await corner.locator('[data-twc="undo"]').click();
   await page.waitForTimeout(2000);
   const back = await page.evaluate((k) => !![...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!.querySelector(`[data-tws-row="${k}"]`), key);
-  note("S8", { key, sawCorner, back });
-  expect(sawCorner, "no corner card on another task type").toBe(false);
+  note("S8", { key, title, back });
+  expect(title).toBe("Ticked off");
   expect(back, "the own task is back after its Undo").toBe(true);
 });
 
@@ -468,7 +468,10 @@ for (const vp of SIZES) {
       expect.soft(rest.scrollY, `${g}: no column scrollbar (y)`).toBeLessThanOrEqual(0);
       expect.soft(rest.scrollX, `${g}: no column scrollbar (x)`).toBeLessThanOrEqual(0);
       expect.soft(rest.pageScrollX, `${g}: no page scrollbar (x)`).toBeLessThanOrEqual(0);
-      expect.soft(rest.wash, `${g}: the paper wash`).toMatch(/linear-gradient/);
+      /* RE-POINTED (To-do journeys v1 · Phase 2): the card column's ground is the stage thread (the stage tint fading to
+         #f6f2ec) where the task has a stage, and plain #f6f2ec where it has none (housekeeping) */
+      if (g === "house") expect.soft(rest.wash, `${g}: the neutral ground, no stage`).toBe("none");
+      else expect.soft(rest.wash, `${g}: the stage's ground`).toMatch(/linear-gradient/);
       expect.soft(hovered?.deg, `${g}: straight on hover`).toBe(0);
       expect.soft(focused?.deg, `${g}: straight on keyboard focus`).toBe(0);
     }

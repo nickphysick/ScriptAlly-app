@@ -10,8 +10,6 @@
  *   · a journey task's "steps ahead" lines.
  * ⚠️ THE HAWK NEVER SAYS IT WILL WATCH, CHECK OR KEEP AN EYE OUT (v53 D12): every line here states what is on the list.
  */
-import type { StepMaterial } from "./qc152Write";
-import { matLabel } from "./qc152Write";
 import { QueryStatus } from "../types";
 import { daysWaiting, trayFigure, type WsGroupId, type WsTask } from "./todoWs";
 
@@ -229,64 +227,6 @@ export function lineLabels(points: readonly (LinePoint & { x: number })[], width
   /* a label never sits under the bracket's own line (it spans its discs, 16px beyond each end) */
   if (bracket) for (const p of points) if (labelled.has(p.task.key) && p.x > bracket.from - 16 - LABEL_CLEAR_PX / 2 && p.x < bracket.to + 16 + LABEL_CLEAR_PX / 2) labelled.delete(p.task.key);
   return { labelled, bracket };
-}
-
-/* ── steps ahead (a journey task on the desk) ───────────────────────────────────────────────────────────────────── */
-
-const REQ: readonly string[] = [QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT];
-/**
- * What the agent asked for, as STORED: the request's own step on the log (its materials), else the query's request
- * fields (materialsRequestedType / Quantity, requestSynopsis). Null when nothing is stored — no default is invented.
- */
-export function storedAsks(q: { materialsRequestedType?: unknown; materialsRequestedQuantity?: unknown; requestSynopsis?: unknown } | null | undefined,
-  log: readonly { resultingStatus?: unknown; materials?: unknown }[]): StepMaterial[] | null {
-  const row = [...log].reverse().find((x) => REQ.includes(String(x.resultingStatus ?? "")));
-  const raw = row?.materials;
-  const stored = Array.isArray(raw) ? raw.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x) : [];
-  if (stored.length) return stored;
-  if (!q) return null;
-  const u = String(q.materialsRequestedType ?? "").toLowerCase();
-  const n = Number(q.materialsRequestedQuantity);
-  const out: StepMaterial[] = [];
-  if (u === "pages" || u === "chapters" || u === "words") out.push({ kind: "sample", unit: u, n: Number.isFinite(n) && n > 0 ? n : undefined });
-  if (q.requestSynopsis) out.push({ kind: "synopsis" });
-  return out.length ? out : null;
-}
-const lowerFirst = (x: string) => (x ? x[0].toLowerCase() + x.slice(1) : x);
-/** "{First} asked for 10 pages and a synopsis", each item from the journey's own `matLabel` */
-export function asksLine(first: string, asks: readonly StepMaterial[] | null): string | null {
-  if (!asks || !asks.length) return null;
-  const items = asks.map((m) => {
-    if (m.kind === "synopsis" && !m.name) return m.pages ? `a ${m.pages}-page synopsis` : "a synopsis";
-    if (m.kind === "letter" && !m.name) return "a query letter";
-    if (m.kind === "full") return lowerFirst(`the ${lowerFirst(matLabel(m))}`);
-    if (m.kind === "sample") return lowerFirst(matLabel(m));
-    return matLabel(m);
-  });
-  const list = items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-  return `${first} asked for ${list}`;
-}
-export interface AheadStep { key: string; text: string; strong?: string; sub?: string | null; done?: boolean }
-/**
- * Each journey stage as one plain line. agent / went / sent / reply / log are Nick's; the offer's, close's and reopen's
- * own stages are written here (REPORT §copy). Nothing is answered on the desk: only the agent is "done".
- */
-export function aheadSteps(stages: readonly string[], who: { name: string; first: string }, asks: string | null): AheadStep[] {
-  return stages.map((k): AheadStep => {
-    switch (k) {
-      case "agent": return { key: k, strong: who.name, text: " · the agent", done: true };
-      case "went": return { key: k, text: "What went", sub: asks };
-      case "sent": return { key: k, text: "When you sent it" };
-      case "reply": return { key: k, text: `When ${who.first} might reply` };
-      case "log": return { key: k, text: "Check it, then log it" };
-      case "answer": return { key: k, text: `Your answer to ${who.first}` };
-      case "when": return { key: k, text: "When it happened" };
-      case "others": return { key: k, text: "Telling the other agents" };
-      case "why": return { key: k, text: "Why" };
-      case "nudge": return { key: k, text: "Whether to plan a nudge" };
-      default: return { key: k, text: k };
-    }
-  });
 }
 
 /* ── the list's figure, tucked (Phase 5) ─────────────────────────────────────────────────────────────────────────── */

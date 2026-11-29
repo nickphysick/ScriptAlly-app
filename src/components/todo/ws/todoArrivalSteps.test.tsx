@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * To-do arrival v1 · Phase 4 — STEPS AHEAD ON A JOURNEY TASK'S DESK. The workspace is rendered with the card journey
- * hosted (the desktop) and not (the phone), a send task and a nudge opened as the writer opens them, and the pure step
- * lines called as the page calls them.
+ * To-do arrival v1 · Phase 4, REPLACED by To-do journeys v1 · Phase 4 — A JOURNEY TASK ON THE DESK. The workspace is
+ * rendered with the card journey hosted (the desktop) and not (the phone), a send task and a nudge opened as the writer
+ * opens them.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
@@ -12,8 +12,7 @@ import { firstTaskKey, rowKeyByTitle, withListOpen } from "./listOpenForTest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../../types";
-import { aheadSteps, asksLine, forgetTodoTask, rememberTodoTask, storedAsks, todoTaskScope } from "../../../lib/todoArrival";
-import { CJ_SPECS } from "../../queries/centre/cardJourneySpecs";
+import { forgetTodoTask, rememberTodoTask, todoTaskScope } from "../../../lib/todoArrival";
 
 const DAY = 86400000;
 const iso = (d: number) => new Date(Date.now() + d * DAY).toISOString();
@@ -69,60 +68,53 @@ const GREG = () => {
   seed.tasks = [task("t1", "partial_requested", "q1"), task("t3", "nudge_overdue", "q3")];
 };
 
-describe("a send task on the desktop: steps ahead, and one button", () => {
-  it("the lead, the journey's stages none answered (the agent ticked), the asks from what is stored, and the door under them", () => {
+/* To-do journeys v1 · Phase 4 REPLACES arrival v1's "steps ahead" (a door to the Mark sent journey): on the desktop
+   the send is asked on the desk, the journey's own questions in place, and saved through the journey's own save. */
+describe("a send task on the desktop: asked on the desk", () => {
+  it("the headline names the thing asked for; the three steps; the tiles ticked from what was asked; Log it disabled, three steps to go", () => {
     GREG();
     const html = openRow("Send Greg your partial");
+    expect(html).toContain('data-tj-kind="send"');
+    expect(html).toMatch(/<h2>Greg is waiting for your <em>partial<\/em>\.<\/h2><p>Send it yourself, then log it below\.<\/p>/);
+    const steps = [...html.matchAll(/data-st="(on|done|off)" data-tj-step="([^"]+)"/g)].map((m) => `${m[2]}:${m[1]}`);
+    expect(steps).toEqual(["went:on", "when:off", "reply:off"]);
     const t = text(html);
-    expect(t).toContain("Mark sent takes you through this, one step at a time:");
-    const steps = [...html.matchAll(/data-st="(done|todo)" data-twa-step="([^"]+)"/g)].map((m) => `${m[2]}:${m[1]}`);
-    expect(steps).toEqual(["agent:done", "went:todo", "sent:todo", "reply:todo", "log:todo"]);
-    expect(t).toContain("Greg Panetta · the agent");
-    expect(t).toContain("What went Greg asked for 10 pages and a synopsis");
-    expect(t).toContain("When you sent it");
-    expect(t).toContain("When Greg might reply");
-    expect(t).toContain("Check it, then log it");
-    expect(html.match(/data-twa="door"/g)?.length).toBe(1);
-  });
-  it("the footer keeps Snooze and Dismiss and drops its copy of the door: one button for the one action", () => {
-    GREG();
-    const html = openRow("Send Greg your partial");
+    expect(t).toContain("Tick what went");
+    expect(t).toContain("Greg asked for 10 pages and a synopsis. Send it from your own email, then tick what went.");
+    expect(t).toContain("When did you send it?");
+    expect(t).toContain("When might Greg reply?");
+    expect(html).toMatch(/data-tj-tile="main"[^>]*><button[^>]*aria-checked="true"/);
+    expect(html).toMatch(/data-tj-tile="syn"[^>]*><button[^>]*aria-checked="true"/);
+    expect(t).toContain("+ Something else went too");
     const f = footer(html);
+    expect(f).toMatch(/data-tj="left">Three steps to go</);
+    expect(f).toMatch(/data-log="" disabled="">Log it</);
     expect(f).toContain("Snooze");
     expect(f).toContain("Dismiss");
-    expect(f).not.toContain("Mark sent");
-    expect(html.match(/>Mark sent</g)?.length, "the label once on the page").toBe(1);
+    expect(html, "no door to the journey").not.toContain(">Mark sent<");
   });
-  it("every other task's footer is unchanged: a nudge keeps Next in the footer and shows no steps ahead", () => {
+  it("a nudge keeps its own desk: Log it disabled, two steps to go", () => {
     GREG();
     const html = openRow("Nudge William");
-    /* RE-POINTED (To-do nudge desk v1): a nudge is one step now — its footer holds Log it (disabled until a day is
-       picked) where Next was; still no steps ahead */
+    expect(footer(html)).toMatch(/data-tj="left">Two steps to go</);
     expect(footer(html)).toMatch(/data-log="" disabled="">Log it</);
-    expect(footer(html)).not.toContain("Next →");
-    expect(html).not.toContain('data-twa="ahead"');
   });
   it("the phone (the journey not hosted) keeps its inline flow", () => {
     GREG(); seed.hosted = false;
     const html = openRow("Send Greg your partial");
-    expect(html).not.toContain('data-twa="ahead"');
+    expect(html).not.toContain('data-tj-kind="send"');
     expect(html).toContain('data-tws="rail"');
   });
 });
 
-describe("the step lines (pure)", () => {
-  it("the journeys' live stages, as listed by CJ_SPECS before anything is answered", () => {
-    expect(CJ_SPECS.send!.stages({} as never, { othersN: 0 } as never)).toEqual(["agent", "went", "sent", "reply", "log"]);
-    expect(CJ_SPECS.offer!.stages({} as never, { othersN: 0 } as never)).toEqual(["agent", "answer", "when", "log"]);
-    const offer = aheadSteps(["agent", "answer", "when", "log"], { name: "Greg Panetta", first: "Greg" }, null).map((s) => `${s.strong ?? ""}${s.text}`);
-    expect(offer).toEqual(["Greg Panetta · the agent", "Your answer to Greg", "When it happened", "Check it, then log it"]);
-  });
-  it("asks: nothing stored, no sub-line; stored on the log or the query, the journey's own labels", () => {
-    expect(storedAsks({}, [])).toBeNull();
-    expect(asksLine("Greg", storedAsks({}, []))).toBeNull();
-    expect(asksLine("Greg", storedAsks({ materialsRequestedType: "pages", materialsRequestedQuantity: 10, requestSynopsis: true }, []))).toBe("Greg asked for 10 pages and a synopsis");
-    const log = [{ resultingStatus: QueryStatus.PARTIAL_REQUESTED, materials: [{ kind: "sample", unit: "chapters", n: 3 }] }];
-    expect(asksLine("Clara", storedAsks({ materialsRequestedType: "pages" }, log))).toBe("Clara asked for first 3 chapters");
-    expect(asksLine("Clara", [{ kind: "full" }])).toBe("Clara asked for the full manuscript");
+describe("the ask, in a sentence (pure)", () => {
+  it("what the agent asked for, from the journey's own state", async () => {
+    const { askSentence } = await import("./WsJourneyDesks");
+    const base = { went: { main: true, syn: false, x: [] }, wentOk: false, wsamp: { unit: "pages", amt: 10, from: 1, sect: false, fu: null }, synId: null, verId: null,
+      sentMs: null, wk: 8, wkNone: false, replyOk: false, nudge: true, askMs: 0 } as never as import("../../queries/centre/cjSend").SendState;
+    expect(askSentence({ ...base, k: "partial", asked: [{ kind: "sample", unit: "pages", n: 10 }, { kind: "synopsis" }] }, "Greg")).toBe("Greg asked for 10 pages and a synopsis.");
+    expect(askSentence({ ...base, k: "partial", asked: [{ kind: "sample", unit: "chapters", n: 3 }] }, "Clara")).toBe("Clara asked for the first 3 chapters.");
+    expect(askSentence({ ...base, k: "full", asked: [{ kind: "full" }] }, "Jonathan")).toBe("Jonathan asked for the full manuscript.");
+    expect(askSentence({ ...base, k: "rr", asked: [{ kind: "full" }] }, "Daniel")).toBe("Daniel asked you to revise and send it again.");
   });
 });

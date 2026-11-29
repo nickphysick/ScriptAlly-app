@@ -15,8 +15,9 @@ import { openingMonth } from "../../../lib/monthGrid";
 import { calendarShift, needsCompact } from "../../../lib/todoNudgeDesk";
 import { MonthGrid } from "../../shared/MonthGrid";
 import { nudgeAnswers, nudgeDayWord, nudgeTimeline, shortDate, type TimelineShape } from "../../../lib/todoNudgeDesk";
-import { stageVars, type WsTask } from "../../../lib/todoWs";
-import { STAGE_COLOURS, type Stage } from "../../../lib/stageColours";
+import type { WsTask } from "../../../lib/todoWs";
+import type { Stage } from "../../../lib/stageColours";
+import { DeskTimeline, type TlPoint, type TlSeg } from "./WsDeskParts";
 import type { NudgeDesk } from "./wsFlows";
 
 const MENTOR = "/images/todo/mentor.webp";
@@ -56,7 +57,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
 
       {/* the timeline, there from the start; a pick adds the nudge and the next reminder */}
       <NudgeTimeline first={first} picked={nd.picked} shape={nudgeTimeline(nd.facts, nd.picked, nd.then, today)}
-        style={stageVars(stage, t.query?.status) as Record<string, string> | undefined} stage={stage} />
+        status={t.query?.status ?? "Queried"} stage={stage} />
 
       {/* 2 and 3 · you send it yourself and confirm it; then tell us when */}
       <div className="twn2-steps" data-twn="steps">
@@ -101,91 +102,29 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
   );
 };
 
-/** the plumage colours the line reads (lib/stageColours): slate for the wait, blush and rust for the overdue stretch */
-const PLUMAGE = {
-  "--twn-slate": STAGE_COLOURS.full.rim, "--twn-slate-l": STAGE_COLOURS.full.edge,
-  "--twn-hatch-a": STAGE_COLOURS.partial.edge, "--twn-hatch-b": STAGE_COLOURS.partial.bandRequested, "--twn-rust": STAGE_COLOURS.partial.rim,
-};
 const ymd = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
 /**
- * v2 Phase 2 — THE TIMELINE, THERE FROM THE START. The banded card (white, the hairline, a soft shadow, radius 14, the
- * band in the query card head's stage colour), full width. "{First}'s timeline" until a day is picked, then "{First}'s
- * updated timeline". On a pick (or a changed day) only the new parts animate: the title cross-fades, "You nudged" drops
- * in, the dashed run draws, the next reminder pops in. They are keyed by the day, so a changed day replays them; the card
- * itself never replays or moves.
+ * v2 Phase 2 — THE TIMELINE, THERE FROM THE START, "{First}'s timeline" until a day is picked, then "{First}'s updated
+ * timeline". To-do journeys v1 · Phase 3: drawn by the desks' shared timeline (WsDeskParts `DeskTimeline`) — the send
+ * as its StatusDot glyph, the expected date a plain ring, the line in the query's stage colour (hatched where it is
+ * overdue), Today the typing dots until a day is picked, then "You nudged" (the nudge's glyph) drops in and the next
+ * reminder is the nudge glyph at 55%. The shape (lib/todoNudgeDesk `nudgeTimeline`, locked) is unchanged.
  */
-const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; style: Record<string, string> | undefined; stage: Stage | null }> = ({ first, picked, shape: s, style, stage }) => {
-  const pc = (n: number) => `${n}%`;
-  const day = picked ? ymd(picked) : "none";
-  /* labels in one row slide apart when dates sit close (nudge desk v1's pass, measured: they collided at 1280 and 1512) */
-  const lineRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const line = lineRef.current;
-    if (!line) return;
-    /* labels may run past the line's ends into the card's own margin: the line sits 18px in from the card's padding (22px),
-       so 36px keeps them 4px inside the card's edge, 6px apart (measured at 1280: three one-line labels need that room —
-       at 32 and 8 the first ran 1–5px past the card's left edge) */
-    const W = line.clientWidth, PAD = 36, GAP = 6;
-    for (const row of ["twn-up", "twn-dn"]) {
-      const items = [...line.querySelectorAll<HTMLElement>(`.twn-l.${row}`)].map((el) => {
-        el.style.setProperty("--twn-dx", "0px");
-        const x = (parseFloat(el.dataset.twnX ?? "0") / 100) * W, w = el.offsetWidth;
-        const left = el.classList.contains("twn-end") ? x + 8 - w : el.classList.contains("twn-lft") ? x - 8 : x - w / 2;
-        return { el, left, w, dx: 0 };
-      }).sort((a, b) => a.left - b.left);
-      for (let i = items.length - 2; i >= 0; i--) {
-        const a = items[i], b = items[i + 1];
-        const over = a.left + a.dx + a.w + GAP - (b.left + b.dx);
-        if (over > 0) a.dx -= over;
-        if (a.left + a.dx < -PAD) a.dx = -PAD - a.left;
-      }
-      for (let i = 1; i < items.length; i++) {
-        const a = items[i - 1], b = items[i];
-        const over = a.left + a.dx + a.w + GAP - (b.left + b.dx);
-        if (over > 0) b.dx += over;
-      }
-      /* and inside the card on the right too (measured at 1280 in compact: "You nudged Today" ran past the card's edge):
-         the rightmost comes back inside, and any it now meets move left with it */
-      const last = items[items.length - 1];
-      if (last && last.left + last.dx + last.w > W + PAD) last.dx = W + PAD - last.left - last.w;
-      for (let i = items.length - 2; i >= 0; i--) {
-        const a = items[i], b = items[i + 1];
-        const over = a.left + a.dx + a.w + GAP - (b.left + b.dx);
-        if (over > 0) a.dx -= over;
-      }
-      for (const it of items) it.el.style.setProperty("--twn-dx", `${Math.round(it.dx)}px`);
-    }
-  });
-  return (
-    <div className="twn-tl" data-twn="timeline" data-twn-picked={picked ? "" : undefined} data-tws58-stage={stage ?? undefined} style={{ ...(style ?? {}), ...PLUMAGE } as React.CSSProperties}>
-      <h5 className="twn-band" data-twn="band"><span key={picked ? "upd" : "now"} className="twn-ttl">{first}’s {picked ? "updated timeline" : "timeline"}</span></h5>
-      <div className="twn-line" data-twn="line" ref={lineRef}>
-        <span className="twn-seg twn-s1" style={{ left: pc(s.solid.from), width: pc(s.solid.to - s.solid.from) }} />
-        {s.hatch ? <span className="twn-seg twn-s2" style={{ left: pc(s.hatch.from), width: pc(s.hatch.to - s.hatch.from) }} /> : null}
-        <span className="twn-p" data-twn-pt="start" style={{ left: pc(s.start.x) }} />
-        <span className="twn-l twn-dn twn-lft" data-twn-lab="start" data-twn-x={s.start.x} style={{ left: pc(s.start.x) }}>{s.start.label}<b>{s.start.date}</b></span>
-        {s.due ? <>
-          <span className="twn-p" data-twn-pt="due" style={{ left: pc(s.due.x) }} />
-          <span className="twn-l twn-dn" data-twn-lab="due" data-twn-x={s.due.x} style={{ left: pc(s.due.x) }}>{s.due.label}<b>{s.due.date}</b></span>
-        </> : null}
-        {s.hatch ? <span className="twn-l twn-up twn-ago" data-twn-lab="ago" data-twn-x={(s.hatch.from + s.hatch.to) / 2} style={{ left: pc((s.hatch.from + s.hatch.to) / 2) }}><i>No reply for {s.hatch.ago}</i></span> : null}
-        {s.today ? <>
-          <span className="twn-p twn-now" data-twn-pt="today" style={{ left: pc(s.today.x) }} />
-          <span className="twn-l twn-dn" data-twn-lab="today" data-twn-x={s.today.x} style={{ left: pc(s.today.x) }}><b>Today</b></span>
-        </> : null}
-        {s.nudge && s.next && s.dashed ? (
-          <React.Fragment key={day}>
-            <span className="twn-seg twn-s3" style={{ left: pc(s.dashed.from), width: pc(s.dashed.to - s.dashed.from) }} />
-            <span className="twn-p twn-nud" data-twn-pt="nudge" style={{ left: pc(s.nudge.x) }} />
-            <span className="twn-l twn-dn twn-nw" data-twn-lab="nudge" data-twn-x={s.nudge.x} style={{ left: pc(s.nudge.x) }}>You nudged<b>{s.nudge.date}</b></span>
-            <span className="twn-p twn-next" data-twn-pt="next" style={{ left: pc(s.next.x) }} />
-            <span className="twn-l twn-up twn-end" data-twn-lab="next" data-twn-x={s.next.x} style={{ left: `calc(${pc(s.next.x)} + 8px)` }}>Next reminder<b>{s.next.date}</b></span>
-          </React.Fragment>
-        ) : null}
-      </div>
-    </div>
-  );
+const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null }> = ({ first, picked, shape: s, status, stage }) => {
+  const st = stage ?? "queried";
+  const points: TlPoint[] = [{ key: "start", x: s.start.x, glyph: { k: "status", status }, label: s.start.label, date: s.start.date, row: "dn", align: "lft" }];
+  if (s.due) points.push({ key: "due", x: s.due.x, glyph: { k: "ring" }, label: s.due.label, date: s.due.date, row: "dn" });
+  if (s.nudge) points.push({ key: "nudge", x: s.nudge.x, glyph: { k: "nudge" }, label: "You nudged", date: s.nudge.date, row: "dn", fresh: true });
+  if (s.nudge && s.next) points.push({ key: "next", x: s.next.x, glyph: { k: "nudge" }, label: "Next reminder", date: s.next.date, row: "up", align: "end", fresh: true, later: true });
+  const segs: TlSeg[] = [{ key: "solid", from: s.solid.from, to: s.solid.to, kind: "solid", stage: st }];
+  if (s.hatch) segs.push({ key: "hatch", from: s.hatch.from, to: s.hatch.to, kind: "hatch", stage: st });
+  if (s.nudge && s.dashed) segs.push({ key: "dashed", from: s.dashed.from, to: s.dashed.to, kind: "dash", stage: st });
+  return <DeskTimeline updKey={picked ? ymd(picked) : ""} shape={{
+    title: `${first}’s ${picked ? "updated timeline" : "timeline"}`, points, segs,
+    today: s.today && !s.nudge ? { x: s.today.x } : null,
+    note: s.hatch ? { x: (s.hatch.from + s.hatch.to) / 2, text: <>No reply for {s.hatch.ago}</> } : null,
+  }} />;
 };
 
 /**
@@ -195,7 +134,9 @@ const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: Timel
  * are not open. A pick closes it and sets the answer; a click outside, or Esc, closes it and changes nothing — Esc is the
  * popover's own layer (ESC_LEVEL.page), so it never reaches the page's "Where to start" Esc while the popover is open.
  */
-const NudgeCalendar: React.FC<{ today: Date; min: Date; value: Date | null; onPick: (d: Date) => void; onClose: () => void }> = ({ today, min, value, onPick, onClose }) => {
+export const NudgeCalendar: React.FC<{ today: Date; min: Date; value: Date | null; onPick: (d: Date) => void; onClose: () => void;
+  /** To-do journeys v1: every desk's "Another day" opens this popover, with its own words */
+  label?: string; footnote?: string }> = ({ today, min, value, onPick, onClose, label = "The day the nudge went", footnote = "The day the nudge went. Later days aren’t open." }) => {
   const [month, setMonth] = useState(() => openingMonth(value, min, today));
   const ref = useRef<HTMLDivElement>(null);
   useEscapeLayer(true, onClose, ESC_LEVEL.page);
@@ -220,9 +161,9 @@ const NudgeCalendar: React.FC<{ today: Date; min: Date; value: Date | null; onPi
     return () => document.removeEventListener("pointerdown", away, true);
   }, [onClose]);
   return (
-    <div ref={ref} className="twn2-cal" role="dialog" aria-label="The day the nudge went" data-twn="calendar">
+    <div ref={ref} className="twn2-cal" role="dialog" aria-label={label} data-twn="calendar">
       <MonthGrid month={month} onMonth={setMonth} min={min} max={today} today={today} value={value} onPick={onPick}
-        label="The day the nudge went" footnote="The day the nudge went. Later days aren’t open." />
+        label={label} footnote={footnote} />
     </div>
   );
 };

@@ -51,14 +51,14 @@ describe("arrival opens no task (the page)", () => {
     /* RE-POINTED (To-do nudge desk v1): the way back row wears the open look while Where to start shows; no TASK row does */
     expect(html, "no task row is open").not.toMatch(/data-tws-row="[^"]*"[^>]*aria-current="true"/);
     expect(html, "no task's desk").not.toContain('data-tws="desk-title"');
-    expect(html).not.toContain("Mark done");
+    expect(html).not.toContain("Mark as done") /* To-do journeys v1 · Phase 7: the button reads "Mark as done" */;
   });
   it("coming back in the same visit reopens the task that was open", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
     rememberTodoTask(SCOPE, "t2");
     const html = render();
     expect(html).toContain('data-tws="desk-title">Print the pages<');
-    expect(html).toContain("Mark done");
+    expect(html).toContain("Mark as done") /* To-do journeys v1 · Phase 7: the button reads "Mark as done" */;
     /* RE-POINTED (To-do nudge desk v1): "Where to start" is also the tray's way-back row; the desk is what is asserted */
     expect(html).not.toContain('data-twa="run"');
   });

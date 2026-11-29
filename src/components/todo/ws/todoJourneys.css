@@ -1,0 +1,303 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do journeys v1 (design-refs/todo-journeys-v1/) — the list, the flow from list to desk to card, and every task's
+ * desk at the nudge desk's standard. Desktop only (768px and up). Sizes, type and spacing are the app's tokens and the
+ * workspace's own; the reference is the oracle for arrangement, colour, wording and motion.
+ */
+@media (min-width: 768px) {
+
+  /* ── Phase 1 · the list: each group one white tray on the list's paper, a band across its top in the group's colour
+     (the Where to start pile tokens, todoStart.css `--tsv-*`), the count in the typewriter face, the name in semibold
+     serif, the fold chevron; no rule line. A folded group is its band alone, fully rounded. ── */
+  .tws .tjl-tray { --tj-f: var(--tsv-rest-f); --tj-e: var(--tsv-rest-e);
+    position: relative; margin-top: 14px; border-radius: 14px; background: #fff;
+    box-shadow: inset 0 0 0 1px var(--tw-hair), 0 2px 8px rgba(42, 58, 82, 0.06); }
+  .tws .tjl-tray[data-band="wait"] { --tj-f: var(--tsv-wait-f); --tj-e: var(--tsv-wait-e); }
+  .tws .tjl-tray[data-band="nudge"] { --tj-f: var(--tsv-nudge-f); --tj-e: var(--tsv-nudge-e); }
+  .tws .tjl-tray[data-band="quiet"] { --tj-f: var(--tsv-quiet-f); --tj-e: var(--tsv-quiet-e); }
+  .tws .tjl-tray[data-band="yours"] { --tj-f: var(--tsv-yours-f); --tj-e: var(--tsv-yours-e); }
+  .tws .tjl-tray[data-band="house"] { --tj-f: var(--tsv-house-f); --tj-e: var(--tsv-house-e); }
+  .tws .tjl-tray .tws-gbw, .tws .tjl-tray .tws-gbw:first-child { margin: 0; }
+  .tws .tjl-tray .tws-gb, .tws .tjl-tray .tws-gb[data-band] {
+    display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 12px 0 14px; border-radius: 14px 14px 0 0;
+    background: var(--tj-f); box-shadow: inset 0 0 0 1px var(--tj-e); color: var(--tw-ink); }
+  .tws .tjl-tray[data-shut] .tws-gb { border-radius: 14px; }
+  .tws .tjl-tray .tws-gb b { font: 600 16px/1.2 var(--tw-serif); color: var(--tw-ink); }
+  .tws .tjl-tray .tws-gb em, .tws .tjl-tray .tws-gb[data-band] em {
+    order: -1; min-width: 18px; padding: 3px 0 0; font: normal 400 22px/1 var(--tw-type); color: var(--tw-ink); background: none; box-shadow: none; opacity: 1; }
+  .tws .tjl-tray[data-band="house"] .tws-gb :is(b, em) { color: var(--sp-quiet); }
+  .tws .tjl-tray .tws-gb .tws58-rule { visibility: hidden; flex: 1; margin: 0; }
+  .tws .tjl-tray .tws-gb .tws-cv { margin: 0 2px 0 0; color: var(--tw-ink); opacity: 1; }
+  .tws .tjl-tray .tws-gb:hover b { text-decoration: none; }
+  .tws .tjl-tray .tws-gb:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+
+  /* rows sit inside the tray, hairline dividers inset from the glyph; the last row rounds with the tray */
+  .tws .tjl-tray .tws-ti { margin: 0; padding: 9px 12px; border-radius: 0; }
+  .tws .tjl-tray .tws-ti:not([aria-current="true"]) + .tws-ti:not([aria-current="true"])::before { left: 55px; right: 12px; }
+  .tws .tjl-tray .tws-ti:hover:not([aria-current="true"]) { background: #faf7f2; box-shadow: none; }
+  .tws .tjl-tray > :last-child:is(.tws-ti, .tws-more, .tws-addt) { border-radius: 0 0 14px 14px; }
+  .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover {
+    margin: 0; background: #fff; box-shadow: inset 0 1px 0 var(--tw-hair), inset 0 -1px 0 var(--tw-hair); }
+  .tws .tjl-tray .tws-ti[aria-current="true"]::after { top: 0; bottom: 0; width: 4px; border-radius: 0; }
+  .tws .tjl-tray .tws-more { border-top: 1px solid #ece6dc; }
+  .tws .tjl-tray .tws-addt { width: calc(100% - 24px); margin: 8px 12px 12px; }
+  .tws .tjl-tray .tws-qfb { right: 40px; }
+
+  /* the figure as a chip: "{n} days" in a 26px pill; navy with white text on the open row */
+  .tws .tws-ti .tws-du.tjl-chip { display: inline-flex; flex-direction: row; align-items: center; gap: 0; height: 26px; padding: 0 10px; border-radius: 13px;
+    background: #f4f0e8; box-shadow: inset 0 0 0 1px var(--tw-hair); white-space: nowrap; min-width: 0; }
+  .tws .tws-ti .tws-du.tjl-chip .tws-du1 { font: 14px/26px var(--tw-serif); color: var(--tw-ink); }
+  .tws .tws-ti .tws-du.tjl-chip .tws-du1 b { font: 400 15px/26px var(--tw-type); color: var(--tw-ink); }
+  .tws .tws-ti[aria-current="true"] .tws-du.tjl-chip { background: var(--tw-navy); box-shadow: none; }
+  .tws .tws-ti[aria-current="true"] .tws-du.tjl-chip :is(.tws-du1, .tws-du1 b) { color: #fff; }
+
+  /* the "Where to start" row: a white card */
+  .tws .tws-tl > .twn-back { margin-top: 10px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--tw-hair), 0 1px 3px rgba(42, 58, 82, 0.05); }
+  .tws .tws-tl > .twn-back:hover { background: #fbf9f5; }
+}
+
+/* ── Phase 2 · list, desk and card as one flow ── */
+@media (min-width: 768px) {
+  /* stepped depth: the list on a slightly darker paper with a soft inner shadow along its right edge; no hairlines
+     between the three columns */
+  .tws .tws-tray:not([data-slim]) { background: #f4f0e8; border-right: 0; box-shadow: inset -14px 0 18px -16px rgba(42, 58, 82, 0.26); }
+  .tws .tws-tray .tws-tl { overflow-x: hidden; padding-right: var(--tj-lpr, 11px); }
+  .tws .tjl-tray .tws-ti:hover:not([aria-current="true"]) { background: #faf7f2; }
+
+  /* the open row joins the desk: it runs to the list's right edge (past the list's own right padding), no right border,
+     a 4px navy edge on its left, and opens straight into the desk's white */
+  .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover {
+    z-index: 1; width: calc(100% + var(--tj-lpr, 11px)); margin-right: calc(0px - var(--tj-lpr, 11px)); padding-right: calc(12px + var(--tj-lpr, 11px)); }
+
+  /* the desk with a task open sits flush against the list: no inset, no separate card look */
+  .tws .tws-desk:has(> [data-tws="desk"]) { padding: 0; background: #fff; }
+  .tws .tws-desk > .tws-wsx[data-tws="desk"] { border-radius: 0; box-shadow: none; }
+
+  /* the questions column is the white sheet on top, its soft shadow falling onto the card column */
+  .tws [data-tws="desk"] .tws-wcol { position: relative; z-index: 2; background: #fff; box-shadow: 14px 0 26px -16px rgba(42, 58, 82, 0.26); }
+
+  /* the card column's ground: neutral, or the stage's tint at the top fading to #f6f2ec. Room round the angled card so
+     its whole shadow shows: the drop shadow reaches 18px to the sides and 32px below, and the 1.6° turn widens the card's
+     box (measured at 1920 with 28px: 17.4px clear at each side, cut), so 32px */
+  .tws [data-tws="desk"] .tws-wp { border-left: 0; background: #f6f2ec; padding: 16px 32px 40px 32px; }
+  .tws [data-tws="desk"][data-tj-thread] .tws-wp { background: linear-gradient(180deg, var(--tj-tint) 0, #f6f2ec 78%); }
+
+  /* the stage thread under the navy bar: a 4px line in the query's status band */
+  .tws [data-tws="desk"][data-tj-thread] > .tws-wh { box-shadow: inset 0 -4px 0 var(--tj-band); }
+
+  /* the preview card is unmarked: no hover caption over it, no ring while it previews the future */
+  .tws [data-tws="desk"] .tws-pvopen { display: none; }
+  .tws [data-tws="desk"] .tws-wp[data-future] .tws-pvz .spanel.qsp.qsp.tws-pvpanel:has(> .spanel-own > [data-qc152]) { box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 22px 40px -22px rgba(28, 19, 15, 0.32); }
+
+  /* opening a task from the list: the desk eases in from the list's side, 10px over 300ms */
+  .tws .tws-wsx.tws-in[data-tj-in] { animation: tj-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes tj-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tws .tws-wsx.tws-in[data-tj-in] { animation: none; } }
+}
+
+/* ── Phase 3 · the desks' shared parts (WsDeskParts), drawn the nudge desk's way and applied to it ── */
+@media (min-width: 768px) {
+  /* every desk's questions column: the nudge desk's padding and rhythm */
+  .tws .tws-wq:has(> .tjd) { padding: 24px 30px 16px; overflow-x: hidden; }
+  .tws .tjd { display: flex; flex-direction: column; gap: 18px; }
+
+  /* the headline: the emphasis word is the thing in question, in the typewriter face, in rust */
+  .tws :is(.twn2-ctx, .tjd-ctx) h2 em { font: normal 400 1.04em/1 var(--tw-type); letter-spacing: -0.01em; color: var(--sp-rust); }
+
+  /* the timeline's band takes the query's stage colour (the preview card's strip); neutral where there is none */
+  .tws .tjt .twn-band { background: var(--tj-band, #efe9dd); }
+  .tws .tjt-line { margin-top: 54px; margin-bottom: 56px; }
+  .tws .tjt .twn-l.twn-dn { top: 21px; }
+  .tws .tjt .twn-l.twn-up { bottom: 19px; }
+  /* each stretch in the colour of the stage the query was in; hatched where it waited; dashed ahead */
+  .tws .tjt-seg[data-k="solid"] { background: var(--tjt-a); }
+  .tws .tjt-seg[data-k="hatch"] { background: repeating-linear-gradient(135deg, var(--tjt-a) 0 6px, var(--tjt-b) 6px 12px); }
+  .tws .tjt-seg[data-k="dash"] { height: 0; top: 2px; border-top: 2px dashed var(--tw-navy); animation: twn-draw 0.5s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  /* each event its StatusDot glyph at 26px; a future reminder the nudge glyph at 55% */
+  .tws .tjt-g { position: absolute; top: -10px; width: 26px; height: 26px; border-radius: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    background: #fff; box-shadow: 0 0 0 2.5px #fff; line-height: 0; }
+  .tws .tjt-g > * { width: 26px; height: 26px; }
+  .tws .tjt-nm { display: grid; place-items: center; border-radius: 50%; background: var(--tsv-nudge-f); box-shadow: inset 0 0 0 1.5px var(--tsv-nudge-e); }
+  .tws .tjt-nm svg { width: 15px; height: 15px; }
+  .tws .tjt-g[data-later] { opacity: 0.55; }
+  .tws .tjt-g[data-fresh] { animation: tjt-drop 0.45s 0.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  .tws .tjt-g[data-later][data-fresh] { animation: tjt-pop 0.3s 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  @keyframes tjt-drop { from { transform: translate(-50%, -16px); opacity: 0; } to { transform: translate(-50%, 0); } }
+  @keyframes tjt-pop { from { transform: translateX(-50%) scale(0.3); opacity: 0; } to { transform: translateX(-50%); opacity: 0.55; } }
+  /* Today, before the writer answers: a small white pill with the three blinking dots the preview card's thread shows */
+  .tws .tjt-now { position: absolute; top: -10px; width: 40px; height: 26px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 3px;
+    border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1.5px #d9cfc0, 0 0 0 2.5px #fff; }
+  .tws .tjt-now i { width: 5px; height: 5px; border-radius: 50%; background: #9a8f82; animation: tjt-blink 1.2s infinite; }
+  .tws .tjt-now i:nth-child(2) { animation-delay: 0.2s; }
+  .tws .tjt-now i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes tjt-blink { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+  /* the steps: a finished step's Change; a step's controls span the text column and the right */
+  .tws .tjs-chg { all: unset; cursor: pointer; margin-left: 8px; font: 14.5px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .tws .tjs-chg:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjs-body { grid-column: 2 / -1; margin-top: 12px; min-width: 0; }
+  .tws .tjs-stp[data-solo] { grid-template-columns: minmax(0, 1fr) auto; }
+  .tws .tjs-stp[data-solo] .tjs-body { grid-column: 1 / -1; }
+  .tws .tjs-stp[data-st="off"] { padding-top: 14px; padding-bottom: 14px; }
+  .tws .tjs-body .twn2-chs { margin-top: 0; }
+  /* choice rows: one line each, the consequence underneath */
+  .tws .tjs-rows { display: grid; gap: 8px; }
+  .tws .tjs-rows[data-cols="2"] { grid-template-columns: 1fr 1fr; }
+  .tws .tjs-rows[data-cols="3"] { grid-template-columns: 1fr 1fr 1fr; }
+  .tws .tjs-row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; align-items: center;
+    padding: 12px 14px; border-radius: 12px; background: #fff; color: var(--tw-ink); box-shadow: inset 0 0 0 1.5px var(--tw-hair); transition: box-shadow 0.15s, background 0.15s, transform 0.15s; }
+  .tws .tjs-row svg { grid-row: 1 / span 2; width: 21px; height: 21px; fill: none; stroke: var(--tw-navy); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjs-row b { font: 600 16px/1.3 var(--tw-serif); }
+  .tws .tjs-row small { grid-column: 2; font: 14px/1.35 var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjs-row:hover:not([aria-checked="true"]) { box-shadow: inset 0 0 0 1.5px var(--tw-navy), 0 4px 12px rgba(42, 58, 82, 0.08); transform: translateY(-1px); }
+  .tws .tjs-row:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjs-row[aria-checked="true"] { background: var(--tw-navy); color: #fff; box-shadow: none; }
+  .tws .tjs-row[aria-checked="true"] small { color: #d6dbe3; }
+  .tws .tjs-row[aria-checked="true"] svg { stroke: #fff; }
+
+  /* the footer: Snooze and Dismiss plain text (no outline, quiet colour); "n steps to go" beside a disabled filled button */
+  .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back) { box-shadow: none; background: none; padding: 0 12px; font-weight: 400; color: var(--sp-quiet); }
+  .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back) :is(svg, kbd) { display: none; }
+  .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back):hover { background: #f4f1ec; color: var(--tw-ink); }
+  .tws .tws-wf .tj-left { margin: 0 6px 0 auto; font: italic 15px var(--tw-serif); color: var(--sp-quiet); white-space: nowrap; }
+  .tws .tws-wf .tj-left + .tws-go[data-tws="primary"] { margin-left: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tws .tjt-now i, .tws .tjt-g, .tws .tjt-seg { animation: none !important; }
+    .tws .tjt-g[data-later] { opacity: 0.55; }
+    .tws .tjs-row { transition: none; }
+  }
+}
+
+/* ── Phases 4–5 · sending, and answering an offer ── */
+@media (min-width: 768px) {
+  /* what went: the material tiles (the app's material icons), ticked from what the agent asked for */
+  .tws .tjm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tws .tjm-tile { display: inline-flex; align-items: center; gap: 4px; height: 46px; padding: 0 12px 0 0; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tw-hair); transition: box-shadow 0.15s, background 0.15s; }
+  .tws .tjm-tile[data-on] { background: #f6f8fb; box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
+  .tws .tjm-t { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 4px 0 10px; border-radius: 12px;
+    font: 600 15.5px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjm-tile[data-on] .tjm-t { color: var(--tw-ink); }
+  .tws .tjm-t:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjm-t:disabled { cursor: default; }
+  .tws .tjm-t small { font: 400 14px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjm-ic { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 7px; }
+  .tws .tjm-tile[data-on] .tjm-ic { background: var(--tw-navy); color: #fff; }
+  .tws .tjm-ic svg { width: 16px; height: 16px; }
+  .tws .tjm-tile[data-on] .tjm-ic svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjm-doc { display: block; width: 12px; height: 15px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--sp-quiet); }
+  .tws .tjm-tile .tjs-chg { margin: 0 0 0 2px; }
+  .tws .tjm-add { all: unset; box-sizing: border-box; cursor: pointer; height: 46px; padding: 0 14px; border-radius: 12px; font: 600 15.5px var(--tw-serif); color: var(--tw-navy); box-shadow: inset 0 0 0 1.5px #d4cabd; }
+  .tws .tjm-add:hover { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
+  .tws .tjm-add:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjm-pop { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #faf7f2; box-shadow: inset 0 0 0 1px #ece4d7; animation: twn-fadein 0.2s both; }
+  .tws .tjm-else { display: flex; align-items: center; gap: 10px; }
+  .tws .tjm-field { position: relative; flex: 1; min-width: 220px; }
+  .tws .tjm-field input { box-sizing: border-box; width: 100%; height: 38px; padding: 0 56px 0 12px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #d4cabd; font: 16px var(--tw-serif); color: var(--tw-ink); outline: 0; }
+  .tws .tjm-field input:focus { box-shadow: inset 0 0 0 2px var(--tw-navy); }
+  .tws .tjm-field i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: normal 13px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjm-field i[data-full] { color: var(--sp-rust); font-weight: 600; }
+  .tws .tjm-sug { all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #d4cabd; font: 14.5px var(--tw-serif); color: var(--tw-ink); white-space: nowrap; }
+  .tws .tjm-sug:hover { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
+  .tws .tjm-sug:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  /* the reply-time slider, its reading, the reminder tick and "That's right" */
+  .tws .tjm-sld { padding: 14px 16px; border-radius: 12px; background: #faf7f2; box-shadow: inset 0 0 0 1px #ece4d7; }
+  /* wraps in a narrow column (measured at 1512: one line ran 74px past the card, and focusing "That's right" scrolled
+     the questions column sideways) */
+  .tws .tjm-sldf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; min-width: 0; }
+  .tws .tjm-sldf > button { margin-left: auto; }
+  .tws .tjm-sldf > b { font: 600 15.5px var(--tw-serif); color: var(--tw-ink); white-space: nowrap; }
+  .tws .tjm-sldf > span { flex: 1; }
+  .tws .tjm-rm { display: inline-flex; align-items: center; gap: 8px; font: 15px var(--tw-serif); color: var(--tw-ink); cursor: pointer; white-space: nowrap; }
+  .tws .tjm-rm input { width: 18px; height: 18px; accent-color: var(--tw-navy); }
+  .tws .tjm-ok { height: 36px; }
+  .tws .tjm-ok svg, .tws .twn2-sent svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjs-stp .twn2-sent:disabled { opacity: 0.4; cursor: default; }
+
+  /* the full-screen moment after "I accepted": navy, washing out from the footer's button */
+  .tws-root .tjf { position: fixed; z-index: 60; display: grid; place-items: center; background: #2d3a50; color: #fff;
+    background-image: radial-gradient(900px 500px at 30% 40%, rgba(255, 255, 255, 0.07), transparent 70%); animation: tjf-wash 0.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  @keyframes tjf-wash { from { clip-path: circle(0 at 78% 96%); } to { clip-path: circle(150% at 78% 96%); } }
+  .tws-root .tjf-in { display: grid; grid-template-columns: auto minmax(0, 620px); align-items: center; column-gap: 72px; padding: 0 60px; }
+  .tws-root .tjf-ill { border-radius: 16px; opacity: 0.85; }
+  .tws-root .tjf-tx > * { animation: tjf-rise 0.45s both; }
+  .tws-root .tjf-tx > :nth-child(2) { animation-delay: 0.42s; } .tws-root .tjf-tx > :nth-child(3) { animation-delay: 0.5s; }
+  .tws-root .tjf-tx > :nth-child(4) { animation-delay: 0.58s; } .tws-root .tjf-tx > :nth-child(5) { animation-delay: 0.66s; }
+  @keyframes tjf-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .tws-root .tjf-stamp { display: inline-block; padding: 8px 18px 5px; border: 2.5px solid #e9b9a1; border-radius: 10px; color: #f0c7b3; font: 400 24px/1.1 var(--tw-type); transform: rotate(-5deg);
+    text-align: center; animation: tjf-thump 0.42s 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .tws-root .tjf-stamp small { display: block; font: 400 12.5px var(--tw-type); letter-spacing: 0.04em; margin-top: 2px; }
+  @keyframes tjf-thump { 0% { transform: rotate(-12deg) scale(2); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(-5deg) scale(1); opacity: 1; } }
+  .tws-root .tjf h2.tjf-h.tjf-h2 { margin: 22px 0 10px; font: 400 44px/1.15 var(--tw-type) !important; color: #fff !important; }
+  .tws-root .tjf p { margin: 0; font: 18px/1.5 var(--tw-serif); color: #cfd5de; }
+  .tws-root .tjf p.tjf-o { margin-top: 10px; }
+  .tws-root .tjf-acts { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+  .tws-root .tjf-go { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #fff; color: var(--tw-navy); font: 600 15px var(--tw-serif); cursor: pointer; }
+  .tws-root .tjf-go:hover { background: #eef1f5; }
+  .tws-root .tjf-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tws-root .tjf-lk { all: unset; cursor: pointer; font: 600 15px var(--tw-serif); color: #dfe3e9; text-decoration: underline; text-underline-offset: 3px; }
+  .tws-root :is(.tjf-go, .tjf-lk):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .tws-root .tjf { animation: twn-fadein 0.2s both; }
+    .tws-root .tjf-tx > *, .tws-root .tjf-stamp { animation: none; }
+  }
+}
+
+/* ── Phase 7 · your own task: one column, the task a paper slip ── */
+@media (min-width: 768px) {
+  .tws .tws-wq:has(> .tjd[data-tj-kind="own"]) { display: flex; flex-direction: column; }
+  .tws .tjd[data-tj-kind="own"] { flex: 1; min-height: 0; }
+  .tws .tws-wq:has(> .tjd[data-tj-kind="own"]) > * { max-width: none; }
+  .tws .tjo-wrap { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px 0 18px;
+    background: radial-gradient(520px 300px at 50% 46%, #faf6ef, rgba(250, 246, 239, 0) 72%); }
+  .tws .tjo-slip { position: relative; box-sizing: border-box; width: min(620px, 100%); padding: 30px 34px 24px; border-radius: 6px; background-color: #fffdf8;
+    box-shadow: inset 0 0 0 1px #e6dccb, 0 18px 44px rgba(42, 58, 82, 0.14), 0 2px 6px rgba(42, 58, 82, 0.06);
+    transform: rotate(-1.4deg); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tws .tjo-slip:hover, .tws .tjo-slip:focus-within { transform: none; }
+  .tws .tjo-slip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 6px 6px 0 0; background: var(--tsv-wait-f); }
+  .tws .tjo-h { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; margin: 6px 0 4px; }
+  .tws .tjo-tk { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 2px var(--tw-navy); transition: background 0.2s; }
+  .tws .tjo-tk svg { width: 20px; height: 20px; fill: none; stroke: var(--tw-navy); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.25; transition: opacity 0.15s; }
+  .tws .tjo-tk:hover svg, .tws .tjo-tk:focus-visible svg { opacity: 1; }
+  .tws .tjo-tk:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 3px; }
+  .tws .tjo-slip[data-done] .tjo-tk { background: var(--tw-navy); }
+  .tws .tjo-slip[data-done] .tjo-tk svg { stroke: #fff; opacity: 1; }
+  .tws .tjo-h .tws-ott { margin: 0; padding: 2px 4px; border: 0; border-radius: 6px; background: transparent; resize: none; overflow: hidden; width: 100%;
+    font: 400 27px/1.3 var(--tw-type) !important; color: var(--tw-ink); outline: 0; }
+  .tws .tjo-h .tws-ott:focus { background: #f4efe6; }
+  .tws .tjo-slip[data-done] .tws-ott { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--sp-quiet); }
+  .tws .tjo-meta { margin: 0 0 0 60px; font: italic 15px/36px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjo-note { display: block; box-sizing: border-box; width: calc(100% - 60px); height: 72px; margin: 0 0 0 60px; padding: 0; border: 0; resize: none; outline: 0;
+    background: repeating-linear-gradient(180deg, transparent 0 35px, #efe7d9 35px 36px); font: 16px/36px var(--tw-serif); color: var(--tw-ink); }
+  .tws .tjo-note::placeholder { color: #a79c8f; font-style: italic; }
+  .tws .tjo-steps { margin: 6px 0 0 60px; display: grid; gap: 2px; }
+  .tws .tjo-ft { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0 60px; }
+  .tws .tjo-lk { all: unset; cursor: pointer; font: 600 15px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .tws .tjo-lk:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjo-about { font: 15px var(--tw-serif); color: var(--sp-quiet); display: inline-flex; gap: 8px; align-items: baseline; }
+  .tws .tjo-about b { color: var(--tw-ink); font-weight: 600; }
+  .tws .tjo-stepin { display: inline-flex; align-items: center; gap: 6px; font: 15px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjo-stepin input { width: 150px; border: 0; background: transparent; outline: 0; font: 15px var(--tw-serif); color: var(--tw-ink); }
+  .tws .tjo-held { height: 36px; margin-left: auto; }
+  .tws .tjo-stamp { position: absolute; right: 30px; bottom: 26px; display: inline-block; padding: 8px 18px 5px; border: 2.5px solid var(--sp-rust); border-radius: 10px;
+    background: rgba(255, 253, 248, 0.9); color: var(--sp-rust); font: 400 24px/1.1 var(--tw-type); transform: rotate(-5deg); text-align: center;
+    animation: tjf-thump 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .tws .tjo-stamp small { display: block; font: 400 12.5px var(--tw-type); letter-spacing: 0.04em; margin-top: 2px; }
+  .tws .tjo-slip .tws-oddm { z-index: 9; }
+  @media (prefers-reduced-motion: reduce) { .tws .tjo-slip { transition: none; } .tws .tjo-stamp { animation: none; } }
+}
+
+/* ── Phase 1 follow-up · a narrow list (the tray is its named size container, `tws581tray`): measured at 1280, the trays'
+   own padding and the one-line chip wrapped six short titles ("Send David your partial") that kept one line before.
+   Under 360px the list, the rows and the chip give back ~30px; the open row still runs to the list's edge. ── */
+@media (min-width: 768px) {
+  @container tws581tray (max-width: 360px) {
+    .tws .tws-tray .tws-tl { --tj-lpr: 6px; padding-left: 8px; }
+    .tws .tjl-tray .tws-ti { padding: 9px 7px 9px 9px; gap: 8px; }
+    .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover { padding-right: calc(7px + var(--tj-lpr, 11px)); }
+    .tws .tws-ti .tws-du.tjl-chip { padding: 0 8px; }
+    .tws .tjl-tray .tws-ti:not([aria-current="true"]) + .tws-ti:not([aria-current="true"])::before { left: 49px; right: 7px; }
+  }
+}

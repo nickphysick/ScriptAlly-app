@@ -203,18 +203,21 @@ describe("Phase 2 — the timeline, there from the start", () => {
     expect(desk.indexOf('data-twn="context"')).toBeLessThan(desk.indexOf('data-twn="timeline"'));
     expect(desk.indexOf('data-twn="timeline"')).toBeLessThan(desk.indexOf('data-twn="steps"'));
   });
+  /* RE-POINTED (To-do journeys v1 · Phase 3): the timeline is the desks' shared one (WsDeskParts); its new parts are
+     keyed by the day and animate (the glyph drops, the dashed run draws, the reminder pops in at 55%); reduced motion
+     stills them, and the dots */
   it("only the new parts animate on a pick, keyed by the day; reduced motion: none", () => {
-    const css = readFileSync(join(__dirname, "todoNudgeDesk.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const css = readFileSync(join(__dirname, "todoJourneys.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const rule of [
-      ".tws .twn-nud { animation: twn-drop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }",
-      ".tws .twn-s3 { animation: twn-draw 0.5s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }",
-      ".tws .twn-next { animation: twn-popin 0.3s 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }",
-      ".tws .twn-l.twn-end { animation: twn-fadein 0.3s 0.75s both; }",
-      ".tws .twn-tl *, .tws .twn-ttl { animation: none !important; }",
+      ".tws .tjt-g[data-fresh] { animation: tjt-drop 0.45s 0.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }",
+      ".tws .tjt-g[data-later][data-fresh] { animation: tjt-pop 0.3s 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }",
+      ".tws .tjt-now i, .tws .tjt-g, .tws .tjt-seg { animation: none !important; }",
     ]) expect(css, rule).toContain(rule);
-    expect(css, "the card has no animation of its own").not.toMatch(/\.twn-tl\s*\{[^}]*animation/);
+    expect(css, "the dashed run draws").toMatch(/\.tws \.tjt-seg\[data-k="dash"\] \{[^}]*animation: twn-draw/);
+    const parts = readFileSync(join(__dirname, "WsDeskParts.tsx"), "utf8");
+    expect(parts).toContain("<React.Fragment key={p.fresh ? `${p.key}|${updKey}` : p.key}>");
     const src = readFileSync(join(__dirname, "WsNudgeDesk.tsx"), "utf8");
-    expect(src).toContain("<React.Fragment key={day}>");
+    expect(src).toContain('updKey={picked ? ymd(picked) : ""}');
   });
 });
 

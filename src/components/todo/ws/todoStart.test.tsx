@@ -35,8 +35,9 @@ describe("Phase 3 — the corner card", () => {
   it("its words: Nudge logged, the next reminder, Next: {First} (or Where to start on the last), Undo; announced politely", async () => {
     const React = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
-    const { WsCorner, CORNER_MS } = await import("./WsCorner");
-    const html = (nextFirst: string | null) => renderToStaticMarkup(React.createElement(WsCorner, { first: "William", next: "28 Dec", nextFirst, onNext: () => {}, onUndo: () => {} }));
+    const { WsCorner, CORNER_MS, nudgeCorner } = await import("./WsCorner");
+    /* To-do journeys v1: the card takes its words; the nudge desk's are nudgeCorner's, unchanged */
+    const html = (nextFirst: string | null) => renderToStaticMarkup(React.createElement(WsCorner, { ...nudgeCorner("William", "28 Dec", nextFirst), onNext: () => {}, onUndo: () => {} }));
     const a = html("Daniel");
     expect(a).toContain(">Nudge logged</h3>");
     expect(a).toContain("William’s next reminder is 28 Dec.");
@@ -47,10 +48,13 @@ describe("Phase 3 — the corner card", () => {
     expect(html(null)).toContain(">Where to start</button>");
     expect(CORNER_MS).toBe(7000);
   });
-  it("only the nudge desk's Log it raises it; Esc is one layer on the page's escape stack", () => {
+  /* RE-POINTED (To-do journeys v1 · Phase 3): every desk now ends with the corner card — the nudge desk's Log it, and
+     the journey desks' (raiseCorner); Esc is still one layer */
+  it("the nudge desk's Log it and the journey desks raise it; Esc is one layer on the page's escape stack", () => {
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
     expect(src).toContain("const logNudge = flow.nudgeDesk ?? null;");
-    expect(src.match(/setCorner\(\{/g)?.length, "one place sets it").toBe(1);
+    expect(src.match(/setCorner\(\{/g)?.length, "two places set it: the nudge, and raiseCorner").toBe(2);
+    expect(src).toContain("const raiseCorner = (t: WsTask, w: { title: string; line: string }, undo: (() => Promise<void>) | null) => {");
     expect(src).toContain("useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);");
   });
 });

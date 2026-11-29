@@ -44,23 +44,25 @@ test("card journeys v1 · the Dashboard's Next up opens the journey over the pag
   L.done(4);
 });
 
-test("card journeys v1 · the To-do desk's send task opens the journey", async ({ page }) => {
+/* RE-POINTED (To-do journeys v1 · Phase 4): the To-do desk no longer opens the Mark sent journey; it asks the journey's
+   own questions in place (WsJourneyDesks) and saves through the journey's own save. Locked in todoJourneys.measure.ts J4. */
+test("card journeys v1 · the To-do desk's send task is asked on the desk, not opened as a journey", async ({ page }) => {
   test.setTimeout(180_000);
   const L = new Ledger("doors-todo");
   await openApp(page, "/todo", VP);
+  /* the list arrives as the rail (To-do start v2): unfold it first */
+  const unfold = page.locator('[data-twr="unfold"]').filter({ visible: true }).first();
+  if (await unfold.count()) { await unfold.click(); await settle(page, 900); }
   const row = page.locator('[data-tws-row][data-kind="send"], [data-tws-row][data-kind="rr"]').filter({ visible: true }).first();
   L.check("G2 · subject", (await row.count()) === 1, `${await row.count()} send rows`);
   if (!(await row.count())) { L.done(1); return; }
   await row.click(); await settle(page, 900);
+  const desk = await page.locator('[data-tj-kind="send"]').filter({ visible: true }).count();
+  L.check("G2 · the send desk asks in place", desk === 1, `${desk}`);
   const primary = page.locator('[data-tws="primary"]').filter({ visible: true }).first();
   const label = (await primary.innerText().catch(() => "")).trim();
-  L.check("G2 · the desk's button", /^Mark (sent|resubmitted)$/.test(label), `"${label}"`);
-  const before = await state(page);
-  await primary.click(); await settle(page, 1200);
+  L.check("G2 · the desk's button is Log it, disabled until answered", label === "Log it" && (await primary.isDisabled()), `"${label}"`);
   const on = await state(page);
-  L.check("G2 · a journey over the To-do page", on.journey === "send" && !on.card, JSON.stringify(on));
-  L.check("G2 · the path does not change", on.path === before.path, `${before.path} → ${on.path}`);
-  await page.keyboard.press("Escape"); await settle(page, 800);
-  L.check("G2 · Escape closes it", !(await state(page)).journey, JSON.stringify(await state(page)));
-  L.done(5);
+  L.check("G2 · no journey over the page", !on.journey, JSON.stringify(on));
+  L.done(4);
 });

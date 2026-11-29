@@ -38,9 +38,14 @@ describe("the figure's words: only the leading days moves up", () => {
 
 describe("the row and the sheet", () => {
   const strip = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "");
-  it("the row draws the number and its unit on one line, the rest under it", () => {
+  /* To-do journeys v1 · Phase 1 supersedes the tucked second line: the row's figure is a chip, "{n} days", with the whole
+     wording as its title and accessible name (measured: tests/e2e/todoJourneys.measure.ts J1) */
+  it("the row draws the number and its unit as a chip, named by the whole wording", () => {
     const ws = readFileSync(join(__dirname, "TodoWorkspace.tsx"), "utf8");
-    expect(ws).toContain('<span className="tws-du1"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>{f.rest ? <small>{f.rest}</small> : null}');
+    expect(ws).toContain('<span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>');
+    expect(ws).toContain('const full = [fig.n, fig.words].filter(Boolean).join(" ")');
+    expect(ws).toContain('title={full} aria-label={full}');
+    expect(ws).not.toContain("{f.rest ? <small>{f.rest}</small> : null}");
   });
   it("no width threshold: tucked at every tray width, the rest italic at the secondary size", () => {
     const css = strip(readFileSync(join(__dirname, "todoWs58.css"), "utf8"));
