@@ -56,7 +56,8 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
   it("the view calls the phone's rules from lib/birdsWorld and forks none of them", () => {
     const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
     const imp = /import \{([^}]+)\} from "\.\.\/\.\.\/\.\.\/lib\/birdsWorld"/.exec(src)?.[1] ?? "";
-    for (const fn of ["bwGroups", "rowSegs", "changes", "tips", "bwCounts", "searchRows", "sheetOf", "dayState", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    /* v1.1: bwCounts left with the band's own filter (the page's filter panel filters Birds-eye) */
+    for (const fn of ["bwGroups", "rowSegs", "changes", "tips", "searchRows", "sheetOf", "dayState", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
     /* and defines none of them itself */
     expect(src).not.toMatch(/function (bwGroups|rowSegs|isGoneQuiet|changes|tips)\b/);
   });

@@ -4055,6 +4055,9 @@ export const Queries: React.FC<{
     country: (r) => String(qcLivingAgents.get(r.query.agentId)?.country ?? ""),
   };
   const qcFiltered = qcScoped.filter((r) => (!qcIds || qcIds.has(r.id)) && matchesFilter(r, qcFilter) && matchesFind(r, qcFind) && (!qcCourtOn || tileCourt(r.status) === qcCourtOn) && (!qcDesk || matches138(r, qcF138, qcNow138)) && (!qcDesk || pass172(r, qcSmart, ctx172)));
+  /* Desktop Birds-eye world v1.1 — Birds-eye's rows: the filter panel's set, exactly the List's less the toolbar's search
+     (which flies to a row in Birds-eye instead of narrowing it) */
+  const qcBeRows = qcScoped.filter((r) => (!qcIds || qcIds.has(r.id)) && matchesFilter(r, qcFilter) && (!qcCourtOn || tileCourt(r.status) === qcCourtOn) && (!qcDesk || matches138(r, qcF138, qcNow138)) && (!qcDesk || pass172(r, qcSmart, ctx172)));
   /* v138 §C — on the desk the headings sort; the phone keeps the v126 sort */
   const qcVisible = qcDesk
     ? sort138(qcFiltered, qcSort138, {
@@ -8398,16 +8401,15 @@ export const Queries: React.FC<{
                   agentOf={(r) => qcLivingAgents.get(r.query.agentId) ?? null}
                   rail={<QcSmart172 rows={railBase.filter((r) => matches138(r, qcF138, now151))} ctx={ctx172} showing={qcVisible.length} total={qcScoped.length}
                     s={qcSmart} onChange={patchSmart} onClear={() => { clear151(); setQcFind(""); setQcSmart(EMPTY172); }} />}
-                  /* Desktop Birds-eye world v1 — the phone's world, sized for the desktop (DeskBirds): every query the page is
-                     scoped to (the shell's search and the manuscript), open and closed; the toolbar's search flies to a row
-                     and Birds-eye's own filter is in its band, so the List's rail filters are not applied here */
+                  /* Desktop Birds-eye world v1 / v1.1 — the phone's world, sized for the desktop (DeskBirds), in the list's own
+                     slot: the filter panel's rows (qcBeRows), open and closed; the toolbar's search flies to a row */
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
-                    <DeskBirds rows={bwRowsFromQc(qcScoped.filter((r) => !isClosedBw(r)), qcScoped.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
+                    <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
                       lead={(id) => { const r = qcById.get(id); return r ? <Track151 row={r} /> : null; }}
                       titleOf={(id) => { const r = qcById.get(id); return r ? qcMsTitle.get(r.manuscriptId) ?? null : null; }}
                       find={qcFind} findEl={() => qcSheetFindRef.current}
                       onOpen={(id, order) => { cardSetRef.current = order; onOpenQuery?.(id); }}
-                      onExport={() => exportQueriesToCSV(qcScoped.map((r) => r.query), `QueryHawk_Queries_${new Date().toISOString().slice(0, 10)}`)} />
+                      onExport={() => exportQueriesToCSV(qcBeRows.map((r) => r.query), `QueryHawk_Queries_${new Date().toISOString().slice(0, 10)}`)} />
                   ) : null}
                   birdsEmpty={null}
                 />

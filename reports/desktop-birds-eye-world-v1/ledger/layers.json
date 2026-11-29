@@ -1,0 +1,14 @@
+{
+  "filter": {
+    "you": 16,
+    "shown": 16
+  },
+  "keyRows": 12,
+  "slash": "find",
+  "search": {
+    "typed": "Elinor Hale",
+    "target": "seed-query-1",
+    "flown": "seed-query-ms2-a"
+  },
+  "recap": "Your campaign so far\n88\nqueries sent over 954 days\n24\nasked for more\n2\noffers\n68\nstill open\n15\npasses\nShare\nDone"
+}

@@ -73,7 +73,8 @@ export function dbRuler(s: DbScale, lv: DbLevel, nowMs: number): DbMark[] {
   for (let d = s.ext.D0; d <= s.ext.D1; d++) {
     const t = dateAt(d, nowMs), x = s.X(d);
     if (t.getDate() === 1) {
-      if (Math.abs(x - x0) < 56) continue;
+      /* clear of the Today pill, and never overhanging the track's end (v1.1: a narrow card scrolled sideways by 4px) */
+      if (Math.abs(x - x0) < 56 || x > s.TW - 64) continue;
       out.push({ x, t: `${MONTHS_SHORT[t.getMonth()]}${t.getMonth() === 0 ? ` ${t.getFullYear()}` : ""}`, k: "month", d });
     } else if (lv > 0 && t.getDay() === 1) {
       out.push({ x, t: "", k: "tick", d });
