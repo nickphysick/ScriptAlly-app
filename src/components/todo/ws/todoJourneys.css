@@ -379,3 +379,16 @@
     .tws .tws-wf .tj-left { margin-right: 2px; font-size: 14px; }
   }
 }
+
+/* ── v1.2 · Phase 3 · a finished step that is not the card's last takes one line (design-refs/todo-journeys-v1-2,
+   `body[data-tight="1"]`): its title then its summary on one baseline, the tick disc at 26px, the row's padding 8px,
+   the Sent button small; Change stays a link on the line. A long summary wraps to a second line, never cut. Every desk:
+   the shared steps (`.tjs-stp`) and the nudge desk's own (`.twn2-stp`). The card's last step, an open one and one not
+   reached are unchanged. Type keeps its size (the ref's 16px title is not taken: no type shrinks for the fit). ── */
+@media (min-width: 768px) {
+  .tws .twn2-stp[data-st="done"]:not(:last-child) { padding-top: 8px; padding-bottom: 8px; }
+  .tws .twn2-stp[data-st="done"]:not(:last-child) .twn2-tx { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; row-gap: 0; min-width: 0; }
+  .tws .twn2-stp[data-st="done"]:not(:last-child) .twn2-tx > small { margin: 0; min-width: 0; }
+  .tws .twn2-stp[data-st="done"]:not(:last-child) .twn2-num { width: 26px; height: 26px; justify-self: center; }
+  .tws .twn2-stp[data-st="done"]:not(:last-child) .twn2-sent.twn2-sent { height: 30px; min-height: 0; padding: 0 12px; font-size: 14px !important; }
+}
