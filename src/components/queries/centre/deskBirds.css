@@ -14,6 +14,9 @@
 .dbw {
   --dbw-navy: #2a3a52; --dbw-ink: #1c130f; --dbw-body: #4a4f5a; --dbw-muted: #6b6f78; --dbw-onnavy: #c9d2df;
   --dbw-rule: #ece7df; --dbw-edge: #e2ddd3;
+  /* v1.3: the dates bar's pink IS the Query Centre List view's list header (qcv169.css v19 `.qc169-th`, #e8bdb4 —
+     a stated colour there, not a token; deskBirds.test.ts fails if the two part), so List ↔ Birds-eye reads as one page */
+  --dbw-ruler: #e8bdb4;
   --dbw-type: var(--sp-type); --dbw-serif: var(--sp-serif);
   --dbw-shr: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18);
   position: relative; display: flex; flex-direction: column; min-height: 420px; height: 640px;
@@ -58,19 +61,27 @@
 .dbw-sc.drag { cursor: grabbing; user-select: none; }
 .dbw-sc.drag * { cursor: grabbing !important; }
 .dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
-.dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: #fff; border-bottom: 1px solid var(--dbw-rule); }
+/* v1.3 (ref theme b): the navy band over a pink dates bar, with no hairline under it. On the pink: months in ink, the
+   week numbers in ink too (the muted ink measures 2.97:1 there, under 4.5), ticks at 22% ink, month lines at 10% */
+.dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: var(--dbw-ruler); border-bottom: 0; }
 .dbw-rt { position: relative; flex: none; height: 100%; }
 .dbw-rm { position: absolute; top: 7px; font: 600 13px var(--dbw-serif); color: var(--dbw-ink); white-space: nowrap; padding-left: 6px; }
-.dbw-rm.wk { font-weight: 400; color: var(--dbw-muted); transform: translateX(-50%); padding-left: 0; }
-.dbw-rk { position: absolute; bottom: 0; width: 1px; height: 8px; background: #cfc8bb; }
-.dbw-rk.m { height: 32px; background: var(--dbw-rule); }
+.dbw-rm.wk { font-weight: 400; color: var(--dbw-ink); transform: translateX(-50%); padding-left: 0; }
+.dbw-rk { position: absolute; bottom: 0; width: 1px; height: 8px; background: rgba(28, 19, 15, .22); }
+.dbw-rk.m { height: 32px; background: rgba(28, 19, 15, .1); }
 .dbw-tpill { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: var(--dbw-navy); color: #fff; font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 2; }
-.dbw-hchip { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--dbw-navy); box-shadow: inset 0 0 0 1.5px var(--dbw-navy), 0 0 0 8px #fff; font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 3; pointer-events: none; }
+.dbw-hchip { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--dbw-navy); box-shadow: inset 0 0 0 1.5px var(--dbw-navy); font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 3; pointer-events: none; }
 .dbw-fz { position: absolute; top: 0; bottom: 0; background: rgba(31, 38, 51, .03); pointer-events: none; }
 .dbw-fzw { top: 32px; }
 .dbw-gridl { position: absolute; top: 32px; bottom: 0; width: 1px; background: rgba(31, 38, 51, .05); pointer-events: none; }
 .dbw-tline { position: absolute; top: 32px; bottom: 0; width: 2px; margin-left: -1px; background: var(--dbw-navy); z-index: 5; pointer-events: none; transform-origin: top; }
 .dbw-hl { position: absolute; top: 32px; bottom: 0; width: 1px; margin-left: -.5px; background: rgba(42, 58, 82, .45); z-index: 7; pointer-events: none; }
+/* v1.3: the edge fades (ref `.efd`): 28px, white to clear, over the chart and below the ruler (z 6: above bars, names
+   and the today line, under the headings and the ruler); `place` sets their top, foot and right, and turns each on */
+.dbw-efd { position: absolute; z-index: 6; top: 88px; bottom: 0; width: 28px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.dbw-efd.l { left: 0; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
+.dbw-efd.r { right: 0; background: linear-gradient(270deg, #fff, rgba(255, 255, 255, 0)); }
+.dbw-efd.on { opacity: 1; }
 .dbw-tedge { position: absolute; z-index: 9; top: 62px; height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 12px/22px var(--dbw-serif) !important; box-shadow: 0 2px 8px rgba(31, 38, 51, .25); }
 /* v1.2: zoomed in, "See it all" floats at the card's bottom centre; the drag / pinch hint sits bottom right, then goes */
 .dbw-fit { position: absolute; z-index: 9; left: 50%; bottom: 18px; transform: translateX(-50%); height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 14px var(--dbw-serif) !important; box-shadow: var(--dbw-shr); }
@@ -97,16 +108,19 @@
 .dbw-row.glow .dbw-tr { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
 .dbw-row.fly .dbw-tr:first-child { box-shadow: inset 3px 0 0 var(--dbw-navy); }
 .dbw-tr { position: relative; flex: none; }
-/* v1.2: only a bar's parts are live — a pointer over them, and the bar tints slightly darker; the background grabs */
+/* v1.2: only a bar's parts are live — a pointer over them; the background grabs */
 .dbw-bar, .dbw-ndt, .dbw-mk, .dbw-ovd, .dbw-inm { cursor: pointer; }
-.dbw-row.hov .dbw-bar { filter: brightness(.97) saturate(1.15); }
-.dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; transition: filter .12s; }
+.dbw-bar { position: absolute; display: flex; align-items: center; padding: 0; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; }
 .dbw-bar small { font: 400 12px var(--dbw-serif); color: var(--dbw-body); }
+/* v1.3: a piece has NO side padding (with it, any piece under 32px was drawn 32px wide — past its end, past today);
+   its words carry it, in a child the piece clips (`place` sets that child's padding, never the piece's) */
+.dbw-pw { flex: none; display: flex; align-items: inherit; gap: 6px; padding: 0 10px 0 24px; }
 /* v1.2: two lines — the stage words sit along the bottom; a label a pan has made too tight is hidden, never cut */
-.dbw-bar.two { align-items: flex-end; padding-bottom: 5px; padding-left: 24px; }
+.dbw-bar.two { align-items: flex-end; padding-bottom: 5px; }
 .dbw-bar.two.tight { color: transparent; }
 .dbw-bar.two.tight small { visibility: hidden; }
-.dbw-bar.ah { justify-content: flex-end; padding-left: 10px; }
+.dbw-bar.ah { justify-content: flex-end; }
+.dbw-bar.ah > .dbw-pw { padding-left: 10px; }
 .dbw-row.closedg .dbw-bar, .dbw-row.closedg .dbw-mk { opacity: .55; }
 .dbw-ovd { position: absolute; z-index: 2; transform: translate(-50%, -50%); border-radius: 50%; background: var(--dbw-navy); color: #fff; font-weight: 700; font-family: var(--dbw-serif); font-style: normal; text-align: center; box-shadow: 0 0 0 2px #fff; }
 .dbw-ndt { position: absolute; box-sizing: border-box; border-top: 1.5px dashed; border-bottom: 1.5px dashed; -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent); mask-image: linear-gradient(90deg, #000 20%, transparent); }
@@ -121,10 +135,26 @@
 .dbw-inm:not(.two) .qc151-st > span, .dbw-inm:not(.two) .qc151-st > span > svg { width: 12px !important; height: 12px !important; }
 .dbw-inm:not(.two) .qc151-cn { width: 4px; }
 /* a mark under a name's text fades to a whisper so the name reads; it comes back as the name slides past */
-.dbw-mk, .dbw-ovd { transition: opacity .2s ease-out; }
 .dbw-row .dbw-mk.under, .dbw-row .dbw-ovd.under { opacity: .14; }
 .dbw-fig { position: absolute; transform: translateY(-50%); font: 400 13px var(--dbw-serif); color: var(--dbw-body); white-space: nowrap; pointer-events: none; }
 .dbw-fig b { font: 400 16px var(--dbw-type); color: var(--dbw-ink); margin-right: 3px; }
+/* v1.3 — LIFT ON HOVER (ref `.row.hov`): pointing at a bar part lifts that whole bar — its pieces, marks, "!", name and
+   figure — 2px together over 0.16s, eased out, with a soft shadow under its full length (`.dbw-shd`, shaped to its
+   rounded ends) fading in over the same time; the bar brightens a touch, never darkens; no other row changes. The lift
+   is the `translate` property, so the marks' own `transform` centring is untouched. Reduced motion: no movement and no
+   fade — the shadow simply shows. */
+.dbw-tr > * { transition: translate .16s cubic-bezier(.22, 1, .36, 1), opacity .16s; }
+.dbw-tr > .dbw-bar { transition: translate .16s cubic-bezier(.22, 1, .36, 1), filter .16s; }
+.dbw-tr > .dbw-mk, .dbw-tr > .dbw-ovd { transition: translate .16s cubic-bezier(.22, 1, .36, 1), opacity .2s ease-out; }
+.dbw-shd { position: absolute; pointer-events: none; opacity: 0; box-shadow: 0 8px 18px -4px rgba(31, 38, 51, .28), 0 2px 5px rgba(31, 38, 51, .12); }
+.dbw-row.hov .dbw-tr > *:not(.dbw-hit) { translate: 0 -2px; }
+/* the lifted bar's ground (`.dbw-hit`, its unlifted box): live only while lifted, so the lift never moves the bar out
+   from under the pointer that lifted it */
+.dbw-hit { position: absolute; pointer-events: none; }
+.dbw-row.hov .dbw-hit { pointer-events: auto; cursor: pointer; }
+.dbw-row.hov .dbw-shd { opacity: 1; }
+.dbw-row.hov .dbw-bar { filter: brightness(1.02) saturate(1.08); }
+@media (prefers-reduced-motion: reduce) { .dbw-row.hov .dbw-tr > * { translate: none !important; } }
 
 /* ── the layers ── */
 .dbw-tip { position: fixed; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; max-width: 280px; }

@@ -11,10 +11,10 @@ import { QueryStatus } from "../types";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
-import { DAY, aheadLead, bwGroups, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
+import { DAY, aheadLead, bwGroups, rowSegs, setAxis, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
-  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbSizes,
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbAxis, dbFades, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
   dbTwoLine, dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
 } from "./deskBirds";
 
@@ -67,10 +67,11 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
 });
 
 describe("Desktop Birds-eye world v1.2 — one smooth zoom", () => {
-  it("zoom 1 fits the whole campaign to the card, edge to edge (no name column)", () => {
+  it("zoom 1 fits the whole campaign to the card (no name column); v1.3: a 24px margin inside it on both sides", () => {
     const s = dbScale(rows(), 1, 1100);
     expect(s.TW).toBe(1098);
-    expect(s.X(s.ext.D1)).toBeCloseTo(1098, 6);
+    expect(s.X(s.ext.D0)).toBe(24);
+    expect(s.X(s.ext.D1)).toBeCloseTo(1098 - 24, 6);
     expect([s.rh, s.bh, s.mk]).toEqual([24, 16, 16]);
   });
   it("the most zoom is about one month across the card, and it clamps there", () => {
@@ -96,7 +97,8 @@ describe("Desktop Birds-eye world v1.2 — one smooth zoom", () => {
   it("a zoom keeps the day under its point; arrival and + / − use 72% across", () => {
     const a = dbScale(rows(), 2, 1200), b = dbScale(rows(), 3.7, 1200);
     const day = anchorDay(a, 140, 1200, 300 / 1200);
-    expect((keepDayAt(b, day, 300) + 300) / b.PPD + b.ext.D0).toBeCloseTo(day, 6);
+    expect(anchorDay(b, keepDayAt(b, day, 300), 1200, 300 / 1200)).toBeCloseTo(day, 6);
+    expect(b.X(day) - keepDayAt(b, day, 300)).toBeCloseTo(300, 6);
     const left = scrollFor(b, -30, 1200);
     expect(anchorDay(b, left, 1200)).toBeCloseTo(-30, 6);
     expect(b.X(-30) - left).toBeCloseTo(1200 * ANCHOR, 6);
@@ -135,7 +137,8 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
   });
   it("a name sits 12px in from its bar's start, slides along the visible left edge, and never leaves its bar while it fits", () => {
     expect(dbNameAt(100, 600, 120, 0)).toEqual({ x: 112, out: "in" });
-    expect(dbNameAt(100, 600, 120, 300)).toEqual({ x: 312, out: "in" });
+    /* v1.3: the edge it slides along sits 16px in (clear of the 28px fade): 300 + 16 + 12 */
+    expect(dbNameAt(100, 600, 120, 300)).toEqual({ x: 328, out: "in" });
   });
   it("a bar too short for its name: just before the bar on the white, else just after it", () => {
     expect(dbNameAt(400, 450, 120, 0)).toEqual({ x: 266, out: "before" });
@@ -149,7 +152,9 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     /* the bar starts 60px from the right edge: no room inside on screen, so before it */
     expect(dbNameAt(940, 3000, 120, 0, 1000)).toEqual({ x: 806, out: "before" });
     /* panned so the white before it is off screen too: against the right edge */
-    expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 912, out: "in" });
+    expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 928, out: "in" });
+    /* v1.3: a bar that starts off the right edge (panned past today): its name, before it, against that edge */
+    expect(dbNameAt(1100, 1400, 120, 0, 1000)).toEqual({ x: 868, out: "before" });
   });
   it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
     expect(dbUnder(150, 8, 112, 120)).toBe(true);
@@ -180,7 +185,8 @@ describe("Desktop Birds-eye world v1.2 — only bars open queries, the backgroun
   it("the bar parts are the segments, the no-date tail, the marks, the \"!\" and the name — and nothing else", () => {
     const line = src.split("\n").find((l) => l.startsWith("export const DBW_BARPART = ")) ?? "";
     const parts = [...line.matchAll(/data-dbw=\\"([a-z-]+)\\"/g)].map((x) => x[1]);
-    expect(parts).toEqual(["bar", "ndt", "evmark", "due-mark", "name"]);
+    /* v1.3: and the lifted bar's ground (`hit`), live only while its row is lifted */
+    expect(parts).toEqual(["bar", "ndt", "evmark", "due-mark", "name", "hit"]);
   });
   it("a row has no click of its own: the world's one click handler opens a bar part and closes on the background", () => {
     const row = src.slice(src.indexOf('data-dbw="row" data-id={r.id}'), src.indexOf('data-dbw="track"'));
@@ -269,5 +275,110 @@ describe("Desktop Birds-eye world v1.2 — the final wording, at its one source 
     expect(desk).toContain(">Agent passed<");
     expect(desk).toContain("No reply date set<span />");
     expect(code(bird)).toContain("Past its reply date");
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — nothing of a query past its date is drawn right of today", () => {
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  it("an open query's pieces end at today at the latest; the part still to come and a closed query keep their ends", () => {
+    expect(dbPieceEnd({ b: 3, k: "stage" }, false)).toBe(0);
+    expect(dbPieceEnd({ b: 0, k: "quiet" }, false)).toBe(0);
+    expect(dbPieceEnd({ b: -5, k: "past" }, false)).toBe(-5);
+    expect(dbPieceEnd({ b: 9, k: "ahead" }, false)).toBe(9);
+    expect(dbPieceEnd({ b: 4, k: "stage" }, true)).toBe(4);
+  });
+  it("the engine's offer runs on past today (the phone's 3-day least); the desktop ends it at today", () => {
+    const fresh = R(qc("o1", [[Q.QUERIED, -40], [Q.OFFER, -1]], null));
+    const last = rowSegs(fresh, QUIET).at(-1)!;
+    expect(last.b).toBeGreaterThan(0);
+    expect(dbPieceEnd(last, fresh.closed)).toBe(0);
+  });
+  it("a piece drawn wider than its span grows left from its end, never past it", () => {
+    expect(dbPieceBox(100, 101, 3)).toEqual({ left: 98, w: 3 });
+    expect(dbPieceBox(100, 160, 3)).toEqual({ left: 100, w: 60 });
+    for (const [a, b] of [[0, 0.4], [50, 51.5], [10, 10]]) { const x = dbPieceBox(a, b, 2); expect(x.left + x.w).toBeLessThanOrEqual(b + 1e-9); }
+  });
+  it("a piece carries no side padding; its words do, and place pads the words, never the piece", () => {
+    const rule = css.match(/^\.dbw-bar \{[^}]*\}/m)![0];
+    expect(rule).toMatch(/padding: 0;/);
+    expect(css).toMatch(/\.dbw-pw \{[^}]*padding: 0 10px 0 24px/);
+    expect(css).not.toMatch(/\.dbw-bar\.two \{[^}]*padding-left/);
+    expect(desk).toContain('querySelectorAll<HTMLElement>(".dbw-bar.two > .dbw-pw")');
+    expect(desk).not.toMatch(/\bb\.style\.padding(Left|Right)/);
+    expect(desk).toMatch(/X\(dbPieceEnd\(g, r\.closed\)\)/);
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — the left edge", () => {
+  it("fit all's axis starts before every drawn query's first event — closed ones and ones older than a year too", () => {
+    const old = R(qc("old", [[Q.QUERIED, -420], [Q.REJECTED, -380]], null), true);
+    const all = [...rows(), old];
+    /* the phone's span leaves the closed query out (and caps at a year): its start falls before the axis */
+    expect(setAxis(all).D0).toBeGreaterThan(old.ev[0].d);
+    const ax = dbAxis(all);
+    for (const r of all.filter((x) => x.ev.length)) expect(ax.D0).toBeLessThan(r.ev[0].d);
+    const s = dbScale(all, 1, 1100);
+    for (const r of all.filter((x) => x.ev.length)) expect(s.X(r.ev[0].d)).toBeGreaterThanOrEqual(24);
+    /* the open campaign alone keeps the phone's span */
+    expect(dbAxis(rows()).D0).toBe(Math.min(setAxis(rows()).D0, ...rows().filter((x) => x.ev.length).map((x) => x.ev[0].d - 2)));
+  });
+  it("the margin holds at every zoom: day D0 at 24px, D1 24px before the track's end", () => {
+    for (const z of [1, 1.7, 3, 8, 1e6]) { const s = dbScale(rows(), z, 1200); expect(s.X(s.ext.D0)).toBe(24); expect(s.TW - s.X(s.ext.D1)).toBeCloseTo(24, 6); }
+  });
+  it("each fade shows only while there is more of the world off its side", () => {
+    expect(dbFades(0, 1000, 1000)).toEqual({ l: false, r: false });
+    expect(dbFades(0, 1000, 3000)).toEqual({ l: false, r: true });
+    expect(dbFades(400, 1000, 3000)).toEqual({ l: true, r: true });
+    expect(dbFades(2000, 1000, 3000)).toEqual({ l: true, r: false });
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — lift on hover", () => {
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  it("the whole bar lifts 2px with the translate property (never a transform that fights the marks' centring)", () => {
+    expect(css).toContain(".dbw-row.hov .dbw-tr > *:not(.dbw-hit) { translate: 0 -2px; }");
+    expect(css).toMatch(/\.dbw-hit \{ position: absolute; pointer-events: none; \}/);
+    expect(css).toContain(".dbw-row.hov .dbw-hit { pointer-events: auto; cursor: pointer; }");
+    expect(css).toMatch(/\.dbw-tr > \* \{ transition: translate \.16s cubic-bezier\(\.22, 1, \.36, 1\)/);
+    expect(css).not.toMatch(/\.hov[^{]*\{[^}]*transform:/);
+  });
+  it("a shadow under the bar's full length, shaped to its ends, shows on the lifted row only", () => {
+    expect(css).toMatch(/\.dbw-shd \{[^}]*box-shadow: 0 8px 18px -4px rgba\(31, 38, 51, \.28\), 0 2px 5px rgba\(31, 38, 51, \.12\)/);
+    expect(css).toContain(".dbw-row.hov .dbw-shd { opacity: 1; }");
+    expect(desk).toMatch(/className="dbw-shd"[^>]*borderRadius: px\(rad\)/);
+  });
+  it("the bar brightens a touch and never darkens; no other row dims; reduced motion keeps it still", () => {
+    expect(css).toContain(".dbw-row.hov .dbw-bar { filter: brightness(1.02) saturate(1.08); }");
+    expect(css).not.toMatch(/brightness\(\.9/);
+    expect(css).not.toMatch(/:not\(\.hov\)/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.dbw-row\.hov \.dbw-tr > \* \{ translate: none !important; \} \}/);
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — the pink dates bar", () => {
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  const list = readFileSync(new URL("../components/queries/centre/qcv169.css", import.meta.url), "utf8");
+  const lum = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const pink = css.match(/--dbw-ruler: (#[0-9a-f]{6});/)![1];
+  it("the dates bar's pink is the List view's list header's, and the bar has no hairline", () => {
+    const head = list.match(/\.qc151 \.qc169\.qc169 \.qc169-th \{[^}]*background: (#[0-9a-f]{6})/)![1];
+    expect(pink).toBe(head);
+    expect(css).toMatch(/\.dbw-ruler \{[^}]*background: var\(--dbw-ruler\); border-bottom: 0;/);
+  });
+  it("on the pink: labels in ink (≥ 4.5:1 — the muted ink fails), ticks 22% and month lines 10% ink", () => {
+    expect(ratio("#1c130f", pink)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio("#6b6f78", pink)).toBeLessThan(4.5);
+    expect(css).toMatch(/\.dbw-rm\.wk \{[^}]*color: var\(--dbw-ink\)/);
+    expect(css).toMatch(/\.dbw-rk \{[^}]*background: rgba\(28, 19, 15, \.22\)/);
+    expect(css).toMatch(/\.dbw-rk\.m \{[^}]*background: rgba\(28, 19, 15, \.1\)/);
+  });
+  it("the cursor chip: white, a 1.5px navy outline, navy words, and no halo", () => {
+    const chip = css.match(/\.dbw-hchip \{[^}]*\}/)![0];
+    expect(chip).toMatch(/background: #fff;/);
+    expect(chip).toMatch(/box-shadow: inset 0 0 0 1\.5px var\(--dbw-navy\);/);
+    expect(chip).toMatch(/color: var\(--dbw-navy\)/);
   });
 });
