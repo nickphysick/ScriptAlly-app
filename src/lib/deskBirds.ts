@@ -123,6 +123,21 @@ export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinit
 /** a mark (centre `mx`, radius `r`) under a name's box [x, x + w] (4px clear each side) fades so the name reads */
 export const dbUnder = (mx: number, r: number, x: number, w: number): boolean => mx + r > x - 4 && mx - r < x + w + 4;
 
+/* ── v1.3 (design-refs/desktop-birds-eye-world-v9.html): NOTHING OF A QUERY PAST ITS DATE IS DRAWN RIGHT OF TODAY. A
+   piece's day span is the engine's (`rowSegs`, the phone's); the desktop adds two guards. An open query's pieces other
+   than the part still to come ("ahead") end at today at the latest (the engine runs an offer on 3 days at least — the
+   phone keeps that; the desktop ends it at today). And a piece drawn wider than its span (its 2–3px least width) grows
+   LEFT from its end, never past it. The v1.2 fault was CSS, not these spans: a piece's side padding made it 32px wide
+   at least, and `place` padded two-line pieces inline, which outlived a zoom back out — so a piece carries no padding;
+   its words do (`.dbw-pw`). ── */
+/** the day a piece ends on the desktop: an open query's stage, past and quiet pieces stop at today */
+export const dbPieceEnd = (g: { b: number; k: string }, closed: boolean): number => (closed || g.k === "ahead" ? g.b : Math.min(g.b, 0));
+/** a piece's left and width in px from its span [a, b]: at least `min` wide, and never reaching past b */
+export function dbPieceBox(a: number, b: number, min: number): { left: number; w: number } {
+  const w = Math.max(min, b - a);
+  return { left: Math.min(a, b - w), w };
+}
+
 /** the cursor date's words (ref `wday`): "Tue 13 Oct", with the year when it is not this year; "Today" on today */
 export function cursorDay(d: number, nowMs: number): string {
   return d === 0 ? "Today" : weekdayDay(d, nowMs);

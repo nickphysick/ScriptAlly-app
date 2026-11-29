@@ -11,10 +11,10 @@ import { QueryStatus } from "../types";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
-import { DAY, aheadLead, bwGroups, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
+import { DAY, aheadLead, bwGroups, rowSegs, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
-  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbSizes,
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
   dbTwoLine, dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
 } from "./deskBirds";
 
@@ -269,5 +269,37 @@ describe("Desktop Birds-eye world v1.2 — the final wording, at its one source 
     expect(desk).toContain(">Agent passed<");
     expect(desk).toContain("No reply date set<span />");
     expect(code(bird)).toContain("Past its reply date");
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — nothing of a query past its date is drawn right of today", () => {
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  it("an open query's pieces end at today at the latest; the part still to come and a closed query keep their ends", () => {
+    expect(dbPieceEnd({ b: 3, k: "stage" }, false)).toBe(0);
+    expect(dbPieceEnd({ b: 0, k: "quiet" }, false)).toBe(0);
+    expect(dbPieceEnd({ b: -5, k: "past" }, false)).toBe(-5);
+    expect(dbPieceEnd({ b: 9, k: "ahead" }, false)).toBe(9);
+    expect(dbPieceEnd({ b: 4, k: "stage" }, true)).toBe(4);
+  });
+  it("the engine's offer runs on past today (the phone's 3-day least); the desktop ends it at today", () => {
+    const fresh = R(qc("o1", [[Q.QUERIED, -40], [Q.OFFER, -1]], null));
+    const last = rowSegs(fresh, QUIET).at(-1)!;
+    expect(last.b).toBeGreaterThan(0);
+    expect(dbPieceEnd(last, fresh.closed)).toBe(0);
+  });
+  it("a piece drawn wider than its span grows left from its end, never past it", () => {
+    expect(dbPieceBox(100, 101, 3)).toEqual({ left: 98, w: 3 });
+    expect(dbPieceBox(100, 160, 3)).toEqual({ left: 100, w: 60 });
+    for (const [a, b] of [[0, 0.4], [50, 51.5], [10, 10]]) { const x = dbPieceBox(a, b, 2); expect(x.left + x.w).toBeLessThanOrEqual(b + 1e-9); }
+  });
+  it("a piece carries no side padding; its words do, and place pads the words, never the piece", () => {
+    const rule = css.match(/^\.dbw-bar \{[^}]*\}/m)![0];
+    expect(rule).toMatch(/padding: 0;/);
+    expect(css).toMatch(/\.dbw-pw \{[^}]*padding: 0 10px 0 24px/);
+    expect(css).not.toMatch(/\.dbw-bar\.two \{[^}]*padding-left/);
+    expect(desk).toContain('querySelectorAll<HTMLElement>(".dbw-bar.two > .dbw-pw")');
+    expect(desk).not.toMatch(/\bb\.style\.padding(Left|Right)/);
+    expect(desk).toMatch(/X\(dbPieceEnd\(g, r\.closed\)\)/);
   });
 });

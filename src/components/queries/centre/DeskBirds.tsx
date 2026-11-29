@@ -29,7 +29,7 @@ import {
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_RULER, DB_ZOOM_STEP, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbTwoLine,
+  ANCHOR, DB_RULER, DB_ZOOM_STEP, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbTwoLine,
   dbUnder, keepDayAt, nextWord, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
@@ -258,16 +258,17 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       const f = row.querySelector<HTMLElement>("[data-dbw=\"figure\"]");
       if (f) f.style.left = px(Math.max(Number(f.dataset.b) + 12, p.out === "after" ? p.x + w + 12 : 0));
     });
-    const bars = [...el.querySelectorAll<HTMLElement>(".dbw-bar.two")];
+    const words = [...el.querySelectorAll<HTMLElement>(".dbw-bar.two > .dbw-pw")];
     /* the words stay inside the visible area at both edges: padded in from the left edge, and from the right edge when
-       the bar runs past it — then hidden if they no longer fit whole */
-    bars.forEach((b) => {
-      const a = parseFloat(b.style.left), z = a + parseFloat(b.style.width);
-      if (!b.classList.contains("ah")) b.style.paddingLeft = px(a < l ? l - a + 24 : 24);
-      b.style.paddingRight = px(z > rr ? z - rr + 10 : 10);
+       the bar runs past it — then hidden if they no longer fit whole. v1.3: the padding is the WORDS' (a child the piece
+       clips), never the piece's — a piece padded wider than itself grew past today, and kept it after a zoom out */
+    words.forEach((t) => {
+      const b = t.parentElement!, a = parseFloat(b.style.left), z = a + parseFloat(b.style.width);
+      if (!b.classList.contains("ah")) t.style.paddingLeft = px(a < l ? l - a + 24 : 24);
+      t.style.paddingRight = px(z > rr ? z - rr + 10 : 10);
     });
-    const tight = bars.map((b) => b.scrollWidth > b.clientWidth + 1);
-    bars.forEach((b, i) => { b.classList.toggle("tight", tight[i]); });
+    const tight = words.map((t) => t.offsetWidth > t.parentElement!.clientWidth + 1);
+    words.forEach((t, i) => { t.parentElement!.classList.toggle("tight", tight[i]); });
   }, []);
   useLayoutEffect(() => { place(); });
   const toToday = useCallback((smooth: boolean) => {
@@ -631,27 +632,32 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       /* closed: the bar ends at the closing (the phone's short grey cap is dropped; the pass's own mark sits there) */
       if (r.closed && segs.length > 1) { segs = segs.slice(0, -1); const l = segs[segs.length - 1]; segs[segs.length - 1] = { ...l, last: true, cont: false }; }
       segs.forEach((g, i) => {
-        const a = X(g.a), b = X(g.b);
-        if (b - a < 1) return;
-        end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = a;
+        /* v1.3: an open query's pieces (all but the part still to come) end at today; a piece wider than its span grows
+           left from its end (`dbPieceEnd`, `dbPieceBox`) — so nothing of a query past its date is drawn right of today */
+        const a = X(g.a), b = X(dbPieceEnd(g, r.closed));
+        /* the current stage of a query that reached it today keeps its 3px least width, ending at today */
+        if (b - a < 1 && !(g.k === "stage" && g.last)) return;
         const k = `${i}`, e = edgeOf(g.st);
         if (g.k === "stage") {
-          const gap = g.last ? 0 : 2, w = Math.max(3, b - a - gap), rr = g.last && !g.cont;
+          const gap = g.last ? 0 : 2, bx = dbPieceBox(a, b - gap, 3), w = bx.w, rr = g.last && !g.cont;
+          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
           let words: React.ReactNode = null;
           /* two lines: the stage's short name and date along the bottom, where they fit whole (`place` hides one that
-             a pan has made too tight) */
-          if (two) { const nm = shortName(g.st), dt = dm(g.a, nowMs), t = stageTx(nm, dt, w - 30); words = t === "both" ? <><b>{nm}</b><small>{dt}</small></> : t === "name" ? <b>{nm}</b> : null; }
-          out.push(<i key={k} className={`dbw-bar${two ? " two" : ""}`} data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0}
-            style={{ left: px(a), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
+             a pan has made too tight). The words carry the padding, never the piece (v1.3) */
+          if (two) { const nm = shortName(g.st), dt = dm(g.a, nowMs), t = stageTx(nm, dt, w - 30); words = t === "both" ? <span className="dbw-pw"><b>{nm}</b><small>{dt}</small></span> : t === "name" ? <span className="dbw-pw"><b>{nm}</b></span> : null; }
+          out.push(<i key={k} className={`dbw-bar${two ? " two" : ""}`} data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0} data-b={b.toFixed(1)}
+            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
         } else if (g.k === "ahead") {
-          const w = Math.max(2, b - a), lead = aheadLead(r), full = `${lead} ${dm(g.d, nowMs)}`;
+          const bx = dbPieceBox(a, b, 2), w = bx.w, lead = aheadLead(r), full = `${lead} ${dm(g.d, nowMs)}`;
+          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
           const t = two && aheadTx(lead, dm(g.d, nowMs), w) === full ? full : "";
-          out.push(<i key={k} className={`dbw-bar ah${two ? " two" : ""}`} data-dbw="bar" data-k="ahead" data-st={g.st}
-            style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <small>{t}</small> : null}</i>);
+          out.push(<i key={k} className={`dbw-bar ah${two ? " two" : ""}`} data-dbw="bar" data-k="ahead" data-st={g.st} data-b={b.toFixed(1)}
+            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <span className="dbw-pw"><small>{t}</small></span> : null}</i>);
         } else {
-          const w = Math.max(2, b - a), quiet = g.k === "quiet";
-          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st}
-            style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
+          const bx = dbPieceBox(a, b, 2), w = bx.w, quiet = g.k === "quiet";
+          end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = bx.left;
+          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st} data-b={b.toFixed(1)}
+            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
           if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" data-x={a.toFixed(1)} data-r={sz / 2} title="Past its reply date" style={{ left: px(a), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
         }
       });
