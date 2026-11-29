@@ -8,6 +8,7 @@
 import { SubmissionMethod, QueryStatus, type Agent, type Query } from "../../../types";
 import { addDays, dayOf, toDay, up, ymd } from "../../../lib/queryActions/dates";
 import { expectedFor } from "../../../lib/qcSummary";
+import { nrmnFor } from "../../../lib/taskPrecedence";
 
 /** The three methods the drawer offers, in the mock's words, and the stored value each writes. */
 export const VIA: [SubmissionMethod, string][] = [
@@ -60,9 +61,9 @@ export function whoLine(a: Agent | null | undefined, q: Query | null | undefined
   return [agency, wks, viaLabel(a?.submissionMethod).toUpperCase()].filter(Boolean).join(" · ");
 }
 
-/** Does no reply mean no — this query's own answer first, else the agent's guidelines. */
-export const nrmnOf = (q: Query | null | undefined, a: Agent | null | undefined): boolean =>
-  typeof q?.nrmnOverride === "boolean" ? q.nrmnOverride : !!a?.noResponseMeansNo;
+/** Does no reply mean no — this query's own answer first, else the agent's guidelines: the one read, lib/taskPrecedence
+ *  `nrmnFor` (v2.1), under the name the journeys already use */
+export const nrmnOf = (q: Query | null | undefined, a: Agent | null | undefined): boolean => nrmnFor(q, a);
 
 /** The day the reply window closes — the Query Centre's own clock, so the two cannot disagree. */
 export function windowDay(q: Query, a: Agent | null | undefined): Date | null {

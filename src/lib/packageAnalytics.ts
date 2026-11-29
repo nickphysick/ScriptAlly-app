@@ -28,7 +28,7 @@
  * Analytics tab, the To-do board and the dashboard can never disagree about who is overdue.
  */
 import { Query, Agent, SubmissionPackage, ManuscriptVersion } from "../types";
-import { replyTask } from "./taskPrecedence";
+import { nrmnFor, replyTask } from "./taskPrecedence";
 import { isResponse, isRequest, materialUsage, MaterialUsage, meetsSampleThreshold } from "./packageMetrics";
 
 
@@ -63,7 +63,7 @@ export function overdueSends(queries: Query[], agents: Agent[], now: number): Ov
       dateSent: q.dateSent,
       responseDeadline: q.responseDeadline,
       responseTimeWeeks: agent?.responseTimeWeeks,
-      noResponseMeansNo: !!agent?.noResponseMeansNo,
+      noResponseMeansNo: nrmnFor(q, agent), // the one policy read (v2.1)
       lastNudgeSentDate: q.lastNudgeSentDate,
       now,
     });
@@ -270,7 +270,7 @@ export function composition(queries: Query[], agents: Agent[], now: number): Com
       dateSent: q.dateSent,
       responseDeadline: q.responseDeadline,
       responseTimeWeeks: agent?.responseTimeWeeks,
-      noResponseMeansNo: !!agent?.noResponseMeansNo,
+      noResponseMeansNo: nrmnFor(q, agent), // the one policy read (v2.1)
       lastNudgeSentDate: q.lastNudgeSentDate,
       now,
     });

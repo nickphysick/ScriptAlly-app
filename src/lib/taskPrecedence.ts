@@ -119,6 +119,24 @@ const ms = (iso?: string): number => (iso ? new Date(iso).getTime() : NaN);
  */
 const AWAITING: ReadonlySet<QueryStatus> = new Set([QueryStatus.QUERIED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED]);
 
+/**
+ * ══ EXPECTED BACK v2.1 · THE ONE NUDGE-OR-CLOSE RULE ══════════════════════════════════════════════════════════════
+ *
+ * `nrmnFor` is the ONE read of "does silence mean no?" for a query: the query's own answer (`nrmnOverride`, set in the
+ * drawer) first, then the agent's `noResponseMeansNo`; anything not an explicit `true` is no. `policyCloses` is the ONE
+ * place that turns it into a close: at EVERY stage waiting on the agent (Queried, Partial sent, Full sent, Resubmitted —
+ * v2.1 widened it from Queried only). The task engine (`replyTask`, through db.tsx and `replyTaskFor`), the Query
+ * Centre's states (lib/queryState `clockState`, `closeLeads`, `stampRows` → the Next box, the row button, the card footer,
+ * the phone's sheet and lists) and every other reader call these two; none keeps a copy (src/lib/nudgeCloseOneRule.test.ts).
+ */
+export function nrmnFor(q: { nrmnOverride?: unknown } | null | undefined, a: { noResponseMeansNo?: unknown } | null | undefined): boolean {
+  return typeof q?.nrmnOverride === "boolean" ? q.nrmnOverride : a?.noResponseMeansNo === true;
+}
+/** is this a stage that waits on the agent? */
+export const awaitsAgent = (status: QueryStatus | string): boolean => AWAITING.has(status as QueryStatus);
+/** past the date, does the policy make this a close rather than a nudge? */
+export const policyCloses = (status: QueryStatus | string, nrmn: boolean): boolean => nrmn && awaitsAgent(status);
+
 export function replyDeadlineMs(inp: ReplyTaskInput): number {
   const { status, responseTimeWeeks } = inp;
   const awaiting = status === QueryStatus.QUERIED || status === QueryStatus.PARTIAL_SENT || status === QueryStatus.FULL_SENT || status === QueryStatus.RESUBMITTED;
@@ -226,7 +244,7 @@ export function replyTask(inp: ReplyTaskInput): ReplyTask {
      reply either: `noResponseMeansNo` says what SILENCE means, and this is not silence. */
   const repliedSince = dated || (inp.repliedSinceMs != null && inp.repliedSinceMs > deadlineMs);
 
-  if (noResponseMeansNo) return repliedSince ? "none" : "close"; // stated pass — never nudge
+  if (policyCloses(inp.status, !!noResponseMeansNo)) return repliedSince ? "none" : "close"; // stated pass — never nudge
 
   // noResponseMeansNo === false: nudge, unless the nudge was ignored or the hard ceiling is hit.
   const nudgeMs = ms(inp.lastNudgeSentDate);
@@ -253,7 +271,7 @@ export function replyTask(inp: ReplyTaskInput): ReplyTask {
  * same reason an unstated one is — never a default window, which would invent a deadline.
  */
 export function replyTaskFor(
-  query: { status: QueryStatus; dateSent?: string; responseDeadline?: string; lastNudgeSentDate?: string; nudgeDate?: string },
+  query: { status: QueryStatus; dateSent?: string; responseDeadline?: string; lastNudgeSentDate?: string; nudgeDate?: string; nrmnOverride?: boolean },
   agent: { responseTimeWeeks?: number; noResponseMeansNo?: boolean } | null | undefined,
   now: number,
   /* §3 — a future reminder on this query, from the caller's own task store. Optional so the
@@ -273,7 +291,8 @@ export function replyTaskFor(
     dateSent: query.dateSent,
     responseDeadline: query.responseDeadline,
     responseTimeWeeks: agent.responseTimeWeeks,
-    noResponseMeansNo: !!agent.noResponseMeansNo,
+    /* v2.1 — the query's own answer first (it was ignored here, so this adapter disagreed with db.tsx's task) */
+    noResponseMeansNo: nrmnFor(query, agent),
     lastNudgeSentDate: query.lastNudgeSentDate,
     /* the writer's own reminder, from the field it is stored in — one name, one place */
     writerNudgeDate: entry?.reminderMs != null ? new Date(entry.reminderMs).toISOString() : query.nudgeDate,

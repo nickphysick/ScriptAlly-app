@@ -11,6 +11,7 @@
  * timeline style rather than diverging. The dashboard "Story so far" is a separate global card-feed,
  * intentionally not this pipeline presentation.
  */
+import { nrmnFor } from "../../lib/taskPrecedence";
 import React, { useState, useRef } from "react";
 import { useFixedMenu } from "../forms/useFixedMenu";
 import { StatusDot } from "../StatusDot";
@@ -830,7 +831,8 @@ export const QueryTimeline: React.FC<QueryTimelineProps & {
     dismissed: (query as { closureOfferDismissed?: boolean }).closureOfferDismissed === true,
     /* §1 (policy pack) — the agency's own position, which is a second route in. Absent and `false`
        both mean "they have not said silence is a no", and both leave the nudge route to decide. */
-    policy: agent?.noResponseMeansNo,
+    /* v2.1 — through the one policy read (the query's own answer first, lib/taskPrecedence `nrmnFor`) */
+    policy: nrmnFor(query, agent),
     /* §3 — and a chase the writer has already booked supersedes both routes. Same `reminder` the
        ghost rung draws, so the offer and the rung cannot contradict each other on one card. */
     reminderScheduled: !!reminder,
@@ -1058,7 +1060,7 @@ export const QueryTimeline: React.FC<QueryTimelineProps & {
                    bare uppercase day and month. "their window expired 23 JUL" mid-sentence reads as a
                    system tag; `elapsed.ts` is where this app spells a date in full, and the note at
                    the head of this file says exactly why a second formatter is not written here. */
-                policy: agent?.noResponseMeansNo, who, windowExpiredMs: waiting.expMs ?? null, now, formatDate: exactDate,
+                policy: nrmnFor(query, agent), who, windowExpiredMs: waiting.expMs ?? null, now, formatDate: exactDate,
                 repliedSinceMs: lastHoldingReplyMs,
               });
               return policy ? <div className="tl-conv">{policy}</div> : null;

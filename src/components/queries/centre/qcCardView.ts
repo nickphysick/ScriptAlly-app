@@ -31,6 +31,7 @@ import { storedLabels, TOLD_TYPE, type StepMaterial } from "../../../lib/qc152Wr
 import { materialIconKind, stepMaterialIcon } from "../../../lib/materialIcon";
 import { bookVersionsOf } from "../../../lib/bookVersions";
 import { hrefFor } from "../../../lib/quickAdd";
+import { nrmnFor } from "../../../lib/taskPrecedence";
 import { fieldDay, type CardStep } from "./QcQueryCard149";
 import type { QcCard152Data } from "./QcCard152";
 import { mut168 } from "./QcEdit168";
@@ -187,7 +188,7 @@ export function buildCardView(i: CardViewIn) {
         tSteps.push({ key: FIELD_NUDGE_KEY, status: null, kind: "nudge", ms: nf, chips: [], via: methodQualifier(q.sendMethod) });
       }
     }
-    const nrmnRaw = typeof (q as { nrmnOverride?: unknown }).nrmnOverride === "boolean" ? (q as { nrmnOverride?: boolean }).nrmnOverride! : ag?.noResponseMeansNo;
+    const nrmnRaw = nrmnFor(q, ag); // the one policy read (lib/taskPrecedence, v2.1)
     const state = stateOf(row) ?? qsOf({ ...row, nrmn: !!nrmnRaw }, { quietWeeks, nowMs: now });
     const heard = [...tSteps].reverse().find((x) => x.ms != null && side152(x) === "them");
     const lastMs = [...tSteps].reverse().find((x) => x.ms != null)?.ms ?? null;

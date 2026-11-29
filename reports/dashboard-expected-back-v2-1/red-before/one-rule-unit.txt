@@ -1,0 +1,1877 @@
+
+ RUN  v3.2.7 /Users/nickphysick/ScriptAlly-eb21
+
+ ❯ src/lib/nudgeCloseOneRule.test.ts (9 tests | 5 failed) 8ms
+   ✓ v2.1 — one nudge-or-close rule, every surface agrees > q-nrmn (Queried, agent no reply means no) → close 1ms
+   × v2.1 — one nudge-or-close rule, every surface agrees > p-nrmn (Partial Sent, agent no reply means no) → close 3ms
+     → expected { …(4) } to deeply equal { …(4) }
+   × v2.1 — one nudge-or-close rule, every surface agrees > f-nrmn (Full Sent, agent no reply means no) → close 0ms
+     → expected { …(4) } to deeply equal { …(4) }
+   × v2.1 — one nudge-or-close rule, every surface agrees > q-over-no (Queried, agent replies, override true) → close 0ms
+     → expected { …(4) } to deeply equal { …(4) }
+   × v2.1 — one nudge-or-close rule, every surface agrees > q-over-all (Queried, agent no reply means no, override false) → nudge 0ms
+     → expected { …(4) } to deeply equal { …(4) }
+   ✓ v2.1 — one nudge-or-close rule, every surface agrees > q-all (Queried, agent replies) → nudge 0ms
+   ✓ v2.1 — one nudge-or-close rule, every surface agrees > q-unset (Queried, agent unset) → nudge 0ms
+   ✓ v2.1 — one nudge-or-close rule, every surface agrees > p-all (Partial Sent, agent replies) → nudge 0ms
+   × v2.1 — one nudge-or-close rule, every surface agrees > the separate copies are gone: every reader goes through nrmnFor / policyCloses 2ms
+     → expected '/**\n * @license\n * SPDX-License-Ide…' to match /noResponseMeansNo: nrmnFor\(q, agent\)/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/nudgeCloseOneRule.test.ts > v2.1 — one nudge-or-close rule, every surface agrees > p-nrmn (Partial Sent, agent no reply means no) → close
+ FAIL  src/lib/nudgeCloseOneRule.test.ts > v2.1 — one nudge-or-close rule, every surface agrees > f-nrmn (Full Sent, agent no reply means no) → close
+ FAIL  src/lib/nudgeCloseOneRule.test.ts > v2.1 — one nudge-or-close rule, every surface agrees > q-over-no (Queried, agent replies, override true) → close
+ FAIL  src/lib/nudgeCloseOneRule.test.ts > v2.1 — one nudge-or-close rule, every surface agrees > q-over-all (Queried, agent no reply means no, override false) → nudge
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "Query Centre Next box": "close",
+-   "Query Centre row button": "close",
+-   "card footer and phone sheet": "close",
++   "Query Centre Next box": "nudge",
++   "Query Centre row button": "nudge",
++   "card footer and phone sheet": "nudge",
+    "task (With you, To-do)": "close",
+  }
+
+ ❯ src/lib/nudgeCloseOneRule.test.ts:76:17
+     74|     it(`${c.id} (${c.status}${c.agent != null ? `, agent ${c.agent ? "…
+     75|       const s = surfaces(c);
+     76|       expect(s).toEqual(Object.fromEntries(Object.keys(s).map((k) => […
+       |                 ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/nudgeCloseOneRule.test.ts > v2.1 — one nudge-or-close rule, every surface agrees > the separate copies are gone: every reader goes through nrmnFor / policyCloses
+AssertionError: expected '/**\n * @license\n * SPDX-License-Ide…' to match /noResponseMeansNo: nrmnFor\(q, agent\)/
+
+- Expected: 
+/noResponseMeansNo: nrmnFor\(q, agent\)/
+
++ Received: 
+"/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { freeWriterAid } from \"./railReviewAid\";
+import { MONTHS_SHORT } from \"./dates\";
+import { findExistingAgent } from \"./importDuplicates\";
+import React, { createContext, useCallback, useContext, useMemo, useState, useEffect, useRef } from \"react\";
+import {
+  User,
+  UserPlan,
+  SmartImportUsage,
+  Manuscript,
+  ManuscriptStatus,
+  ManuscriptVersion,
+  ComponentType,
+  SubmissionPackage,
+  type BookVersion,
+  Agent,
+  SubmissionStatus,
+  SubmissionMethod,
+  Query,
+  QueryStatus,
+  type EventKey,
+  Activity,
+  ActivityType,
+  JournalEntry,
+  Note,
+  StoredNoteColour,
+  UserTask,
+  TaskStep,
+  SurfaceOffset,
+  DismissedTask,
+  TaskFlag,
+  Task,
+  CommunityAgent
+} from \"../types\";
+
+import {
+  seedManuscripts,
+  seedVersions,
+  seedPackages,
+  seedAgents,
+  seedQueries,
+  seedActivities,
+  seedJournalEntries
+} from \"./seeds\";
+
+import { seedCommunityAgentsIfEmpty, localSeedCommunityAgents } from \"./seedCommunityAgents\";
+import { narratesManuscriptWrite } from \"./manuscriptFeed\";
+import { packagesUnlocked, resolveEntitlement, type Entitlement } from \"./entitlements\";
+import { manuscriptLimitError } from \"./manuscripts\";
+import { versionAtLogging } from \"./versionsV2\";
+
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut,
+  onAuthStateChanged
+} from \"firebase/auth\";
+
+import {
+  doc,
+  setDoc as _setDoc,
+  getDoc,
+  getDocFromServer,
+  updateDoc as _updateDoc,
+  deleteDoc as _deleteDoc,
+  collection,
+  onSnapshot,
+  getDocs,
+  query as fsQuery,
+  where,
+  deleteField,
+  writeBatch as _writeBatch,
+  Timestamp,
+  serverTimestamp,
+  type DocumentReference
+} from \"firebase/firestore\";
+
+import { tracked, trackWrite } from \"./saveSignal\";
+
+/* ⚠️ THE WRITE PRIMITIVES ARE INSTRUMENTED AT THE IMPORT BOUNDARY, not at their call sites. The
+   bar's status whisper must never claim \"saved\" while a write is in the air, and this file makes
+   roughly a hundred writes — aliasing the four primitives once catches every one of them without
+   editing (or missing) a single call. Reads are deliberately NOT tracked: fetching is not saving,
+   and a whisper that said \"Saving…\" while a list loaded would be lying in the other direction.
+
+   `writeBatch` is wrapped by its COMMIT, because a batch is one write when it commits and no
+   write at all if it is built and abandoned. */
+const setDoc: typeof _setDoc = tracked(_setDoc) as typeof _setDoc;
+const updateDoc: typeof _updateDoc = tracked(_updateDoc) as typeof _updateDoc;
+const deleteDoc: typeof _deleteDoc = tracked(_deleteDoc as (...a: unknown[]) => Promise<void>) as typeof _deleteDoc;
+const writeBatch: typeof _writeBatch = ((...args: Parameters<typeof _writeBatch>) => {
+  const batch = _writeBatch(...args);
+  const commit = batch.commit.bind(batch);
+  batch.commit = () => trackWrite(commit());
+  return batch;
+}) as typeof _writeBatch;
+
+import { db, auth, app, handleFirestoreError, OperationType } from \"./firebase\";
+/**
+ * ⚠️ THE FIRST `firebase/storage` IMPORT IN `src/`. Until this commit the upload fence was ABSENCE
+ * — no import, no bucket block, no rules — and several comments cited that absence as the reason
+ * the attachments panel rendered empty. Those comments are now wrong wherever they still say it;
+ * the fence is `storage.rules`, which is a real control rather than a missing dependency.
+ */
+import { getStorage, ref as storageRef, uploadBytesResumable, deleteObject, getDownloadURL } from \"firebase/storage\";
+import { Attachment } from \"../types\";
+import { attachmentStoragePath, newAttachmentId } from \"./attachments\";
+import { TodoWriteError, classifyWriteError } from \"./todoWrite\";
+import { deriveQueryFields, getActivityTime, normalizeResultingStatus } from \"./queryDerivation\";
+import { queriesForManuscript, queriesForAgent, activityIdsForQueries, flagIdsForCascade, cascadePlan, chunkArray } from \"./cascade\";
+import { recomputeQuery as recomputeQueryOnline, subcollectionDocToDerivable, monotonicEventTime } from \"./recomputeQuery\";
+import { importedSentDate, seedsOwnHistory } from \"./addQueryShape\";
+import { buildNudgeWrites, reconcileNudge, NUDGE_NESTED_TYPE, type StoredNudge } from \"./logNudge\";
+import { writeActivity } from \"./activityWrite\";
+import { createManuscript, updateManuscriptFields } from \"./manuscriptWrite\";
+import { narrate } from \"./narrate\";
+import { agentSubject, agentUpdateActivity, manuscriptChange, manuscriptSubject, removedOf } from \"./feedHouse\";
+import { commitNudge } from \"./nudgeWrite\";
+import { undoNudge as undoNudgeWrite } from \"./nudgeUndo\";
+import { resolveGenre, matchKey } from \"./genres\";
+import { commitAgentEdits, AgentEditPatch, AgentExtraWrite, SaveAgentResult } from \"./saveAgentEdits\";
+import { computeAgentDeadlineWrites } from \"./computeAgentDeadlineWrites\";
+import { computeResponseDeadline } from \"./responseDeadline\";
+/* ⚠️ THE SAME PREDICATE THE PAGE READS. `deleteVersion`'s last check and the material sheet's
+   usage line must agree about \"does a package hold this\", so both go through one function rather
+   than each filtering the three slot fields for itself. */
+import { packagesUsingVersion, isPackageLocked, LOCKED_PACKAGE_FIELDS, LOCKED_NOTE, LOCKED_WHY, materialsLinkWrites } from \"./packageMetrics\";
+import { contentsChanged } from \"./packageEditions\";
+import { contentWriteAllowed, isVersionSent } from \"./versionLock\";
+import { letterFixed } from \"./compUsage\";
+import { writerExpectedWrite, WRITER_EXPECTED_FIELD, WRITER_EXPECTED_SET_AT_FIELD } from \"./expectedDate\";
+import { withReminderStamp } from \"./reminderStamp\";
+import { AGENT_REPLY_NESTED_TYPE, AGENT_REPLY_TYPE, LEGACY_HOLDING_NESTED_TYPE, readNestedReply, replyDayIso, buildAgentReplyWrites, entryDatesFor, latestFeedReplies, isAgentReplyFeed, REPLY_DATE_FIELD, REPLY_KIND_FIELD, type AgentReplyInput, type ReplyKind } from \"./agentReply\";
+/* §1 (provenance pack) — the one-time move of the expected date into the field that names its owner. */
+import { planExpectedDateMigration, type MigrationQuery } from \"./expectedDate\";
+import { planSampleRetirement, retirementReport } from \"./retireSamples\";
+import { replyTask } from \"./taskPrecedence\";
+import { expectedFor } from \"./qcSummary\";
+/* §3 — the suggestion's wording and its suppression both need these: `scheduledReminder` is the
+   same predicate the tracker's ghost rung uses, and `elapsedPhrase` is the app's one scaled figure. */
+import { scheduledReminder } from \"./nudgeState\";
+import { elapsedPhrase, daysBetween } from \"./elapsed\";
+import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, MUTED_UNTIL, subjectChange } from \"./taskFlags\";
+import { homeCountrySeed } from \"./territory\";
+import { agentDataQualityNeeds } from \"./agentDataQuality\";
+import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID } from \"./queryMaterialsGap\";
+import { agentPrimary } from \"./agentDisplay\";
+import { taskSurvivesMute } from \"./todoHousekeeping\";
+import { buildOfferDecisionWrites, hasOfferDecision, OfferDecision } from \"./offerDecision\";
+import { applyUserPaths, type UserPaths } from \"./userPaths\";
+import { noteFirstWin } from \"./firstWin\";
+import { activeManuscriptOf, eventPath, logEvent } from \"./events\";
+import { manuscriptComps } from \"./comps\";
+import { isFirstAgentWin, isFirstQueryWin, winCopy } from \"./dashFirstVisit\";
+import { identifyForErrors } from \"./sentry\";
+import { isNotInvited, NotInvitedError } from \"./notInvited\";
+
+// Connection validation test on boot as requested by skill
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, \"test\", \"connection\"));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes(\"the client is offline\")) {
+      console.error(\"Please check your Firebase configuration; offline mode triggered.\");
+    }
+  }
+}
+testConnection();
+
+/**
+ * DEV-ONLY REVIEW AID (overnight fixes v1, Part 2): `window.__SA_LF = { fail: [\"queries\"], mutate?: \"emptyonerror\" }`
+ * makes a collection listener take its error path instead of subscribing, so the LF locks can show a failed read on
+ * the emulator. `mutate: \"emptyonerror\"` is the lock's named mutation: the old behaviour, where an error drew an empty
+ * list. Read at subscribe time, so \"Try again\" after the fault is lifted subscribes for real. Each caller gates on
+ * `import.meta.env.MODE !== \"production\"` at the call site, so a production build never reaches this.
+ */
+type ForcedRead = \"queries\" | \"agents\" | \"manuscripts\";
+function forcedReadFault(name: ForcedRead): null | { mutate: boolean } {
+  if (typeof window === \"undefined\") return null;
+  const aid = (window as unknown as { __SA_LF?: { fail?: readonly string[]; mutate?: string } }).__SA_LF;
+  if (!aid?.fail?.includes(name)) return null;
+  return { mutate: aid.mutate === \"emptyonerror\" };
+}
+
+/**
+ * Single source of truth for the MATERIALS_SENT activity description. Used by both
+ * updateQueryStatus (sequence skips + direct change) and recordMaterialsSent so the timeline
+ * wording can never diverge. A resubmission reads \"Revised manuscript (v2) resubmitted to …\".
+ */
+function materialsSentDescription(
+  targetStatus: QueryStatus,
+  agent: { name?: string; agency?: string } | undefined,
+  opts?: { resubmit?: boolean; round?: number }
+): string {
+  const name = agent?.name || \"the agent\";
+  const agency = agent?.agency || \"agency\";
+  if (opts?.resubmit) {
+    return `Revised manuscript (v${opts.round ?? 2}) resubmitted to ${name} at ${agency}`;
+  }
+  if (targetStatus === QueryStatus.PARTIAL_SENT) {
+    return `Partial manuscript sent to ${name} at ${agency}`;
+  }
+  return `Full manuscript sent to ${name} at ${agency}`;
+}
+
+/**
+ * Human-readable note for a status-reconstruction log entry — used when seeding the per-query
+ * log for an advanced-status import (addQuery) and when healing a query with an empty
+ * authoritative log (backfill). The note is display text only; derivation reads the stamped
+ * `resultingStatus`, never this string.
+ */
+function statusReconstructionNote(status: QueryStatus): string {
+  switch (status) {
+    case QueryStatus.PARTIAL_REQUESTED: return \"Partial manuscript requested\";
+    case QueryStatus.PARTIAL_SENT:      return \"Partial manuscript sent\";
+    case QueryStatus.FULL_REQUESTED:    return \"Full manuscript requested\";
+    case QueryStatus.FULL_SENT:         return \"Full manuscript sent\";
+    case QueryStatus.REVISE_RESUBMIT:   return \"Revise & resubmit requested\";
+    case QueryStatus.OFFER:             return \"Offer of representation received\";
+    case QueryStatus.REJECTED:          return \"Rejection received\";
+    case QueryStatus.WITHDRAWN:         return \"Query withdrawn\";
+    case QueryStatus.NO_RESPONSE:       return \"Query closed — no response\";
+    default:                            return \"Query sent\";
+  }
+}
+
+function formatHumanDate(dateInput: string | Date | undefined): string {
+  if (!dateInput) return \"unknown date\";
+  const d = new Date(dateInput);
+  if (isNaN(d.getTime())) return \"unknown date\";
+  
+  const day = d.getDate();
+  const months = MONTHS_SHORT;
+  const month = months[d.getMonth()];
+  const year = d.getFullYear();
+  return `${day} ${month} ${year}`;
+}
+
+/**
+ * What a caller is asking `dismissTask` to do.
+ *
+ * ⚠️ `\"lift\"` IS THE INVERSE, AND IT IS A MEMBER RATHER THAN A CONVENTION. Every dismiss and
+ * snooze on the To-do surfaces flashes an Undo, and before this existed those undos passed
+ * `(\"fixed snooze\", 0)` — a nearest neighbour that resolved to \"keep the existing snooze\". A type
+ * that cannot express a choice the UI offers is the wrong type; see `dismissTask` for the measure.
+ */
+export type DismissType = \"permanent\" | \"fixed snooze\" | \"custom date\" | \"lift\";
+
+/** Query actions v1 — additive options for `addQuery`: the seed's event key and its details line. */
+export interface AddQueryOpts {
+  eventKey?: EventKey;
+  details?: string;
+  /**
+   * Stamp the attached package's `firstSentAt` when it has none — the same lock `setQueryPackage`
+   * sets for the pane (packages-journey §A2, 28 Sep). ⚠️ ONE-WAY UNDER TODAY'S PACKAGE RULES: an
+   * undo of the log cannot lift it. Nick's ruling: stamp now; Part B, which owns package rules,
+   * lets an undo lift a stamp no query still points at.
+   */
+  stampPackage?: boolean;
+  /**
+   * The query arrives by import (import fixes, 10 Oct). No sent date is defaulted to now and no
+   * history is seeded here: the import writes the history itself, with the file's own dates. See
+   * `addQueryShape.ts` for what the \"now\" steps did to an imported query.
+   */
+  imported?: boolean;
+}
+
+interface DbContextType {
+  currentUser: User | null;
+  smartImportUsage: SmartImportUsage | null;
+  /** Plan rules v1 — what this account has: founding flag, then plan, then the 14-day trial (lib/entitlements). */
+  entitlement: Entitlement;
+  authReady: boolean;
+  collectionsReady: boolean;
+  /** ADDITIVE (To-do load v1, Phase B1): the To-do list's own \"loaded\" — true once the task list has been computed with
+   *  every read it is computed from in hand (manuscripts, agents and queries — `collectionsReady` — plus the activity
+   *  feed, the writer's own tasks and the task flags). `collectionsReady` can be true a render before the tasks exist
+   *  (they are computed in an effect from those collections), and own tasks and flags were never part of it.
+   *  Optional so test contexts need not carry it: absent, a page reads `collectionsReady` as before. */
+  tasksReady?: boolean;
+  /** ADDITIVE (To-do load v1): the own-tasks or task-flags listener errored (Firestore ends a listener on its error) */
+  tasksReadFailed?: boolean;
+  /** ADDITIVE (Contact list principles v1): how the agents listener stands — \"failed\" once it errored (the listener is
+   *  dead: Firestore ends a listener on its error), \"retrying\" while `retryAgents` waits for its first loaded snapshot.
+   *  Optional so the page sandboxes and test contexts need not carry it (absent reads as \"ok\"). */
+  agentsRead?: \"ok\" | \"failed\" | \"retrying\";
+  /** re-subscribe the agents listener after it failed (the Contact list's \"Try again\") */
+  retryAgents?: () => void;
+  /** ADDITIVE (overnight fixes v1, Part 2): the queries and manuscripts listeners, as `agentsRead` — a failed read never
+   *  resolves to an empty list a page could take for a blank account. Absent reads as \"ok\". */
+  queriesRead?: \"ok\" | \"failed\" | \"retrying\";
+  manuscriptsRead?: \"ok\" | \"failed\" | \"retrying\";
+  /** re-subscribe every collection listener that failed (the error's \"Try again\") */
+  retryReads?: () => void;
+  /** ADDITIVE (Query Centre v11): the global activity feed has delivered — or failed, or the net fired. */
+  activitiesReady: boolean;
+  manuscripts: Manuscript[];
+  versions: ManuscriptVersion[];
+  packages: SubmissionPackage[];
+  agents: Agent[];
+  communityAgents: CommunityAgent[];
+  /** ADDITIVE (Discover v1): the community catalogue read has answered — with the catalogue, or with the local seed
+   *  fallback. Optional so a page smoke's hand-made context need not state it; absent reads as answered. */
+  communityAgentsReady?: boolean;
+  queries: Query[];
+  activities: Activity[];
+  journalEntries: JournalEntry[];
+  notes: Note[];
+  dismissedTasks: DismissedTask[];
+  // The user's stance on derived tasks (snooze/commit/skip/resolve). Absorbs dismissedTasks.
+  taskFlags: TaskFlag[];
+  upsertTaskFlag: (key: TaskFlagKey, patch: { snoozedUntil?: string | null; committedDate?: string | null; skippedAt?: string | null; resolvedAt?: string | null; bumpSnooze?: boolean; unbumpSnooze?: boolean }) => Promise<void>;
+  snoozeTaskFlag: (key: TaskFlagKey, days: number) => Promise<void>;
+  resolveTaskFlag: (key: TaskFlagKey) => Promise<void>;
+  migrateDismissedTasks: () => Promise<number>;
+  tasks: Task[];
+  /** v5.1 §I.5 — `tasks` before the rule mutes (`mutedTaskRules`) are applied: what a switched-off rule would raise */
+  tasksIgnoringMutes: Task[];
+  /** v5.1 §I.4 — a flag put back exactly as it was (whole, or absent) */
+  restoreTaskFlag: (id: string, flag: TaskFlag | null) => Promise<void>;
+  login: (email: string, password?: string) => Promise<boolean>;
+  signup: (name: string, email: string, password?: string) => Promise<boolean>;
+  resetPassword: (email: string) => Promise<void>;
+  logout: () => Promise<void>;
+  // ⚠️ NO upgradeToPro / downgradeToFree, DELIBERATELY. They wrote `plan` straight from the
+  // browser, and `plan` is no longer in the rules' user-update allowlist — so re-adding them
+  // would produce a silent permission denial rather than an upgrade. A plan change is a billing
+  // event and needs a server with a payment processor behind it.
+
+  // Manuscript Actions
+  addManuscript: (m: Omit<Manuscript, \"id\" | \"userId\" | \"statusChangedDate\"> & { id?: string }, bypassLimits?: boolean) => Promise<{ success: boolean; error?: string; id?: string }>;
+  updateManuscript: (id: string, fields: Partial<Manuscript>) => Promise<void>;
+  /**
+   * The same write with NO activity entry. `updateManuscript` appends a MANUSCRIPT_UPDATED
+   * (\"You updated a manuscript's details\") on every call, which is right for a details edit and
+   * wrong for field maintenance: inline plate editing and the pitch shelf would put three identical
+   * entries in the global feed for one writer polishing a blurb three times. The feed records the
+   * QUERY JOURNEY, not keystrokes. Precedent: `setActivePackage`, a few lines below.
+   *
+   * ⚠️ ADDITIVE — `updateManuscript` is untouched and still owns every edit that IS an event.
+   */
+  updateManuscriptQuiet: (id: string, fields: Partial<Manuscript>) => Promise<void>;
+  deleteManuscript: (id: string) => Promise<void>;
+
+  // Attachment Actions — the blob lives in Storage, the record in Firestore.
+  /** The records, straight from the snapshot listener. A pending upload is NEVER in here. */
+  attachments: Attachment[];
+  /**
+   * ⚠️ THESE TWO THROW. Every other write in this file swallows into `handleFirestoreError`, which
+   * is right for a fire-and-forget field edit and WRONG here: the upload UI has to be able to tell
+   * a file that landed from one that did not, and a swallowed rejection is indistinguishable from
+   * success. That is the exact silent-discard the pitch field had for months.
+   */
+  addAttachment: (manuscriptId: string, file: File, onProgress?: (pct: number) => void) => Promise<Attachment>;
+  deleteAttachment: (id: string) => Promise<void>;
+  attachmentUrl: (a: Attachment) => Promise<string>;
+  /** Shelve/reactivate — a reversible lifecycle overlay (hides from picker/suggestions; keeps everything). */
+  setManuscriptShelved: (id: string, shelved: boolean) => Promise<void>;
+  
+  // Version Actions
+  addVersion: (v: Omit<ManuscriptVersion, \"id\" | \"userId\" | \"createdDate\">) => Promise<string>;
+  /** `unknown` values so a mode switch can pass `deleteField()` to UNSET rather than write a zero. */
+  updateVersion: (id: string, fields: Partial<Record<\"versionName\" | \"contentDraft\" | \"fileAttached\" | \"fileName\" | \"notes\" | \"contentType\" | \"contentLink\" | \"wordCount\" | \"compIds\" | \"changes\", unknown>>, opts?: { restoring?: boolean }) => Promise<string | null>;
+  /**
+   * Delete a material outright. Returns `false` WITHOUT writing when a package still holds it.
+   *
+   * ⚠️ THE CALLER DECIDES BETWEEN THIS AND `archiveVersion`, and it decides from `removalChoice`
+   * (lib/packagesOverview.ts) — the same derivation the material's usage line prints. This guard is
+   * a last check before an irreversible act, not the model: \"refuse while any package references
+   * it\" is a predicate over a COLLECTION, and Firestore rules have no query capability, so it could
+   * never be enforced anywhere but here. That is why archiving exists (broadsheet Ruling 2).
+   */
+  deleteVersion: (id: string) => Promise<boolean>;
+  /**
+   * Put a material away — one field on one document, which is a thing the rules CAN hold.
+   *
+   * ⚠️ IT STAYS RESOLVABLE BY EVERY PACKAGE THAT HOLDS IT. Archiving removes it from the working
+   * list and changes nothing else; a package built with it still names it. See `RecordStatus`.
+   *
+   * ⚠️ THE INVERSE ARRIVED WITH ITS SURFACE (F-H, closed). This note used to say there was none,
+   * because \"a writer that no surface can reach is a claim that the feature exists\". The shelf and
+   * the packages grid now carry a `Show archived` toggle with Restore on each row, so the claim is
+   * true and `restoreVersion` is written. The reasoning stands and is why it waited.
+   */
+  archiveVersion: (id: string) => Promise<void>;
+  /** Bring an archived material back to the working list. One field, one document — the exact
+   *  inverse of `archiveVersion`, and it changes nothing else. */
+  restoreVersion: (id: string) => Promise<void>;
+
+  // Package Actions
+  addPackage: (p: Omit<SubmissionPackage, \"id\" | \"userId\" | \"status\" | \"createdDate\">) => Promise<{ success: boolean; error?: string; id?: string }>;
+  /**
+   * ⚠️ `otherMaterials` IS PASSED AS A PLAIN STRING AND UNSET BY THIS FUNCTION, not by the caller.
+   * Blank means \"the writer cleared it\", which on Firestore is `deleteField()` and never `\"\"` — a
+   * stored empty string would be a claim that the question was answered. Keeping that conversion
+   * here means the two callers cannot disagree about what empty means.
+   */
+  updatePackage: (id: string, fields: Partial<Pick<SubmissionPackage, \"packageName\" | \"queryLetterVersionId\" | \"synopsisVersionId\" | \"samplePagesVersionId\" | \"otherMaterials\" | \"bookVersionId\" | \"note\" | \"noteEditedAt\" | \"icon\" | \"colour\" | \"extraIds\">>) => Promise<string | null>;
+  /* ⚠️ `markPackageSent` IS RETIRED — it never had a caller. It was written in anticipation of a
+     stamping surface that turned out not to need it: both real paths stamp INSIDE their own atomic
+     batch (`commitQueryEdits` for the drawer, `setQueryPackage` for the pane), because a stamp that
+     is not in the same commit as the link can drift from it. A standalone stamp had nowhere safe to
+     be called from, which is exactly why nothing called it. */
+  /**
+   * Point a query at a package — or at none — and stamp the package in the SAME write.
+   *
+   * ⚠️ WHICH PACKAGE A QUERY POINTS AT IS THAT QUERY'S OWN FIELD, and correcting it rewrites
+   * nothing about the package's contents. That is why it stays editable while the contents do not.
+   */
+  setQueryPackage: (queryId: string, packageId: string) => Promise<string | null>;
+  retirePackage: (id: string) => Promise<void>;
+  /** Puts a package back exactly as it was before an edit that started an edition (the edit's undo). */
+  revertPackageEdition: (prev: SubmissionPackage) => Promise<string | null>;
+  /** Lifts the first-sent lock from each package no query points at, and restores it on one that is. */
+  reconcileStamps: (pkgIds: string[]) => Promise<{ lifted: string[]; stamped: string[] }>;
+  /** Bring an archived package back. Its scorecard and history were never touched. */
+  restorePackage: (id: string) => Promise<void>;
+  /**
+   * Delete a package outright. Returns `false` WITHOUT writing when any query was sent with it.
+   *
+   * ⚠️ SAME SHAPE AS `deleteVersion`, SAME REASON (broadsheet Ruling 2). A sent package is the
+   * record of what was in an envelope, and `Query.packageId` is a real reference the analytics read
+   * through — deleting it would leave those queries pointing at nothing and lose the answer to
+   * \"what did I actually send them\" for correspondence already out in the world. The protection is
+   * `retirePackage`, a single-document field update, because a rule cannot ask \"does any query
+   * reference this\": that is a predicate over a collection and rules have no query capability.
+   */
+  deletePackage: (id: string) => Promise<boolean>;
+  // The user-chosen active package for a manuscript (single writer — one field, last write wins).
+  // Pass \"\" to clear. Pre-fills packageId on newly logged queries; never auto-set by the app.
+  setActivePackage: (manuscriptId: string, packageId: string) => Promise<void>;
+  
+  // Agent Actions
+  addAgent: (a: Omit<Agent, \"id\" | \"userId\" | \"dateAdded\" | \"lastCheckedDate\"> & { id?: string }, bypassLimits?: boolean) => Promise<{ success: boolean; error?: string; id?: string }>;
+  updateAgent: (id: string, fields: Partial<Agent>, opts?: { quiet?: boolean }) => Promise<void>;
+  saveAgentEdits: (agentId: string, patch: AgentEditPatch, extraWrites?: AgentExtraWrite[]) => Promise<SaveAgentResult>;
+  deleteAgent: (id: string) => Promise<void>;
+  /** Set aside / bring back — reversible: drops from suggestions + idle bucket, keeps queries/history. */
+  setAgentSetAside: (id: string, setAside: boolean) => Promise<void>;
+  
+  // Query Actions
+  addQuery: (q: Omit<Query, \"id\" | \"userId\" | \"status\" | \"dateSent\" | \"responseDeadline\" | \"nudgeDate\"> & { status?: QueryStatus; dateSent?: string; id?: string }, bypassLimits?: boolean, opts?: AddQueryOpts) => Promise<{ success: boolean; error?: string; id?: string }>;
+  updateQueryStatus: (id: string, newStatus: QueryStatus, systemNotes?: string) => Promise<void>;
+  /**
+   * Writer-side \"I've sent the materials\" action (Partial Sent / Full Sent). Distinct from
+   * recording an agent response: it never stamps responseReceivedAt and never counts as a
+   * response. One MATERIALS_SENT activity is appended, reusing the same descriptions as
+   * updateQueryStatus. A Revise & Resubmit → Full Sent bumps the display-only revisionRound.
+   */
+  recordMaterialsSent: (args: {
+    queryId: string;
+    targetStatus: QueryStatus.PARTIAL_SENT | QueryStatus.FULL_SENT | QueryStatus.RESUBMITTED;
+    sentDate: string; // ISO
+    isResubmit?: boolean;
+    writerExpectedDate?: string; // ISO — optional; §2: the writer stating when they expect a reply
+    nudgeDate?: string; // ISO — optional, set when a nudge reminder is chosen
+    /**
+     * Which BOOK version this send carried (Part E, D6). Optional, and absent means NOT RECORDED.
+     *
+     * ⚠️ THE TWO-ACTIVITY-TYPE RULE IS ENFORCED BY `targetStatus`'S TYPE, not by a check. That
+     * parameter is already `PARTIAL_SENT | FULL_SENT` and nothing else, so this seam cannot put a
+     * version on any other kind of event — the strongest form the restriction can take, and it was
+     * here before the feature was.
+     *
+     * ⚠️ AND IT IS PAYLOAD. `recomputeQuery` does not read it, so a version can never move a
+     * status, a count or a date.
+     */
+    bookVersionId?: string;
+  }) => Promise<void>;
+  /** §3 (respond-nudge) — the SAME write, with the undo's receipt. `recordMaterialsSent` keeps its
+   void signature for the To-do flows' handler table; this name is for callers that offer Undo. */
+  markSentWithReceipt: (args: {
+    queryId: string;
+    targetStatus: QueryStatus.PARTIAL_SENT | QueryStatus.FULL_SENT | QueryStatus.RESUBMITTED;
+    sentDate: string; // ISO
+    isResubmit?: boolean;
+    writerExpectedDate?: string; // ISO — optional; §2: the writer stating when they expect a reply
+    nudgeDate?: string; // ISO — optional, set when a nudge reminder is chosen
+    /**
+     * Which BOOK version this send carried (Part E, D6). Optional, and absent means NOT RECORDED.
+     *
+     * ⚠️ THE TWO-ACTIVITY-TYPE RULE IS ENFORCED BY `targetStatus`'S TYPE, not by a check. That
+     * parameter is already `PARTIAL_SENT | FULL_SENT` and nothing else, so this seam cannot put a
+     * version on any other kind of event — the strongest form the restriction can take, and it was
+     * here before the feature was.
+     *
+     * ⚠️ AND IT IS PAYLOAD. `recomputeQuery` does not read it, so a version can never move a
+     * status, a count or a date.
+     */
+    note?: string;
+    bookVersionId?: string;
+  }) => Promise<{ activityId: string; prior: { writerExpectedDate?: string; writerExpectedSetAt?: string; nudgeDate?: string; nudgeSetAt?: string } } | void>;
+  /** Controls: entry v1 — the agent's reply that moves nothing (a chaser, a holding reply, a note). See lib/agentReply.ts. */
+  recordAgentReply: (
+    queryId: string,
+    input: AgentReplyInput,
+  ) => Promise<{ success: boolean; error?: string; undo: () => Promise<void> }>;
+  undoQueryStatus: (id: string, previousStatus: QueryStatus, newStatus: QueryStatus) => Promise<void>;
+  updateQuery: (id: string, fields: Partial<Query>, opts?: { stampPackage?: string }) => Promise<void>;
+  /**
+   * Versions v2 — ONE batched write of a manuscript's version fields (lib/bookVersions' `VersionFields`), with any
+   * package or query `bookVersionId`s the change carries (a delete clearing packages; the picker; Undo). `null` clears
+   * a key. Atomic, so a first save, a delete and every Undo land whole or not at all. Quiet: no feed narration.
+   */
+  writeVersionChange: (
+    msId: string,
+    fields: { bookVersions?: BookVersion[] | null; inUseBookVersionId?: string | null; bookVersionSeq?: number | null } | null,
+    extra?: { packages?: { id: string; bookVersionId: string | null }[]; queries?: { id: string; bookVersionId: string | null }[] },
+  ) => Promise<boolean>;
+  deleteQuery: (id: string) => Promise<void>;
+  
+  // Journal Actions
+  addJournalEntry: (queryId: string, entryText: string) => Promise<void>;
+  deleteJournalEntry: (id: string) => Promise<void>;
+  updateJournalEntry: (id: string, entryText: string) => Promise<void>;
+  /** §1c — pin/unpin one note. Its own writer: see the note on the implementation. */
+  pinJournalEntry: (id: string, pinned: boolean) => Promise<void>;
+
+  // Note Actions (user-authored desk notes / dated tasks)
+  addNote: (fields: { text: string; colour?: Note[\"colour\"]; dueDate?: string | null }) => Promise<void>;
+  // Genre taxonomy (src/lib/genres.ts): resolve a typed genre to a stored id, creating a personal
+  // genre (on the user doc) + a promotion-queue entry only when nothing canonical/personal matches.
+  addPersonalGenre: (rawLabel: string) => Promise<{ ok: true; id: string; label: string } | { ok: false; reason: string }>;
+  updateNote: (id: string, fields: Partial<Pick<Note, \"text\" | \"colour\" | \"dueDate\" | \"done\" | \"doneAt\">>) => Promise<void>;
+  deleteNote: (id: string) => Promise<void>;
+  // To-do page Notes stream — the only stored to-do records.
+  // User tasks — the canonical stored to-do object (record-scoped; read by the To-do board + the
+  // per-record \"View tasks\" popovers). Badge counts stay derived.
+  userTasks: UserTask[];
+  addUserTask: (fields: { id?: string; text?: string; detail?: string; queryId?: string; agentId?: string; manuscriptId?: string; dueDate?: string; surfaceOffset?: SurfaceOffset; tags?: string[]; createdAt?: string }) => Promise<string | undefined>;
+  updateUserTask: (id: string, fields: Partial<Pick<UserTask, \"text\" | \"done\">> & { completedAt?: string | null; detail?: string | null; dueDate?: string | null; surfaceOffset?: SurfaceOffset | null; committedDate?: string | null; tags?: string[] | null; estimateMin?: number | null; steps?: TaskStep[] | null; pinned?: boolean | null; queryId?: string | null; agentId?: string | null; manuscriptId?: string | null }) => Promise<void>;
+  deleteUserTask: (id: string) => Promise<void>;
+  /** ⚠️ THE UNDO'S WRITE — the captured document, VERBATIM. A restore through addUserTask loses
+   *  whatever that builder does not know about (it stamped createdAt once, then committedDate and
+   *  estimateMin were silently dropped by the field list); this puts back exactly what was
+   *  removed, byte for byte, and takes the caller's word that it held the document. */
+  restoreUserTask: (task: UserTask) => Promise<void>;
+  /* ⚠️ THE ONE WRITE ON THIS OBJECT THAT ANSWERS. Every other user-task write routes its error
+     through handleFirestoreError and returns void, which is right for them and wrong for this:
+     `colour` is not yet in the deployed rules allowlist, so the write CAN be denied, and a
+     swatch that silently does nothing is worse than no swatch. It returns whether it landed. */
+  setUserTaskColour: (id: string, colour: StoredNoteColour) => Promise<boolean>;
+
+  // Activity Actions
+  addActivity: (act: Omit<Activity, \"id\" | \"userId\"> & { id?: string }) => Promise<{ success: boolean; error?: string }>;
+  deleteActivity: (id: string) => Promise<void>;
+  /** Correction primitive: one query's raw activity documents, for previewing a move's other side. */
+  readQueryActivity: (queryId: string) => Promise<{ id: string; data: Record<string, unknown> }[]>;
+  /** Correction primitive: move one entry between queries atomically, with a reversal for both. */
+  moveActivity: (
+    activityId: string, fromQueryId: string, toQueryId: string, patch?: { note?: string },
+  ) => Promise<{ success: boolean; error?: string; undo: () => Promise<void> }>;
+  /** Correction primitive: remove entries and return the closure that puts them back. */
+  deleteActivities: (ids: string[]) => Promise<() => Promise<void>>;
+  /** Correction primitive: patch an entry in a query's activity log, then recompute its derived fields. */
+  editActivity: (
+    queryId: string,
+    activityId: string,
+    /**
+     * ⚠️ `bookVersionId` TAKES `null` TO MEAN \"CLEAR IT\", not `\"\"`.
+     *
+     * Checked rather than assumed (D1): `\"\"` is a FORM-level value here — the modal's select uses it
+     * for \"none\" and the write path turns it into an omitted key. Package SLOTS are the opposite,
+     * because `isValidPackage` requires all three keys present, so `UNFILLED_SLOT` is a stored `\"\"`.
+     * Two conventions in one feature area, and copying the wrong one would store a version id of the
+     * empty string that every reader would then have to special-case.
+     */
+    patch: Partial<Pick<Activity, \"description\" | \"details\" | \"date\" | \"resultingStatus\">>
+      & { bookVersionId?: string | null }
+      /** Controls: entry v1 — an agent-reply entry's kind, new date (\"YYYY-MM-DD\"; null clears) and words (null clears) */
+      & { reply?: { kind?: ReplyKind; date?: string | null; words?: string | null } }
+  ) => Promise<void>;
+
+  // User Actions
+  updateUserProfile: (fields: Partial<User>) => Promise<void>;
+  /** Write LEAVES of the user doc by dotted path (\"todoPrefs.types.send\") — siblings untouched.
+   *  `lib/userPaths` says why: a whole-map write of a shared map wipes the other owners. */
+  updateUserPaths: (paths: UserPaths) => Promise<void>;
+  
+  // Task Actions
+  dismissTask: (taskType: string, relatedRecordId: string, dismissType: DismissType, snoozeDays?: number) => Promise<void>;
+  /**
+   * Log a nudge: writes a non-status NUDGE_SENT activity, sets nudgeDate (+ lastNudgeSentDate),
+   * and hides-and-resurfaces the nudge_overdue task on the chosen check-back date. Never touches
+   * status or responseDeadline and never counts as a response. (Distinct from dismissTask.)
+   */
+  /* ⚠️ `checkBackDate` IS OPTIONAL — absent is \"Don't ask again\" (journey round, Phase 5): the nudge
+     is recorded, no `nudgeDate` is written, and the dismissal is PERMANENT rather than dated. */
+  logNudge: (queryId: string, args: { checkBackDate?: string; note?: string; eventDate?: string }) => Promise<{ success: boolean; error?: string; activityId?: string; prior?: { nudgeDate?: string; nudgeSetAt?: string; lastNudgeSentDate?: string } }>;
+  /** Undo a nudge by the row id `logNudge` returned, putting the nudge fields back from `prior` — one batch, never through the feed (lib/nudgeUndo). Rejects if nothing changed. */
+  undoNudge: (queryId: string, activityId: string, prior: { nudgeDate?: string; lastNudgeSentDate?: string }) => Promise<void>;
+  recordOfferDecision: (queryId: string, decision: OfferDecision) => Promise<{ success: boolean; error?: string }>;
+
+  // ⚠️ NO cleanDuplicates / wipeAndResetDatabase / seedUserDatabase. They backed two panels on the
+  // /import page that were reachable by every signed-in user, with no plan, admin or DEV gate —
+  // and /import is a direct onboarding exit. \"Wipe & Recreate Data\" deleted every document in nine
+  // subcollections behind a single in-page toggle and replaced them with demo seed data; there was
+  // no typed confirmation and no undo. A destructive account-wide operation needs a real guard
+  // (ConfirmDestroy's manifest pattern) before it can exist again, not a red button.
+}
+
+/**
+ * ⚠️ EXPORTED FOR THE DEV LABS ONLY, AND THE APP NEVER READS IT DIRECTLY. `DbProvider` is the one
+ * writer in every shipped path; the export exists so a `#/…-lab` route can mount a REAL page
+ * against a stub state instead of reconstructing that page's chrome. That distinction has cost
+ * this repo whole sessions — a reconstruction agrees with itself while describing a page the app
+ * never serves — and a first-run state is otherwise unreachable on any account that has data.
+ * If you are reaching for this from `src/components/**` outside a lab, you want `useScriptAllyDb`.
+ */
+export const DbContext = createContext<DbContextType | undefined>(undefined);
+
+export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  // Smart Import entitlement usage — read-only mirror of the admin-only subdoc
+  // users/{uid}/private/entitlement (the client never writes it). null === not yet loaded / absent,
+  // which the entitlement helper reads as \"not used\".
+  const [smartImportUsage, setSmartImportUsage] = useState<SmartImportUsage | null>(null);
+  /* Plan rules v1 — the entitlement's three facts. The private doc's first snapshot (present or absent) is what makes the
+     founding answer known; until then the resolver says `pending`. The creation time is the sign-in account's own. */
+  const [entitlementLoaded, setEntitlementLoaded] = useState(false);
+  const [accountCreatedMs, setAccountCreatedMs] = useState<number | null>(null);
+  const [entitlementNowMs, setEntitlementNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    /* The trial ends while the app may be open: re-read the clock every ten minutes. */
+    const t = setInterval(() => setEntitlementNowMs(Date.now()), 10 * 60 * 1000);
+    return () => clearInterval(t);
+  }, []);
+  const entitlement = useMemo(() => {
+    /* ⚠️ the review aid is gated HERE, at the call site, so a production build drops it (lib/railReviewAid) */
+    const asFree = import.meta.env.MODE !== \"production\" && freeWriterAid();
+    return resolveEntitlement({
+      founding: !currentUser || !entitlementLoaded ? null : asFree ? false : smartImportUsage?.founding === true,
+      plan: currentUser?.plan,
+      createdMs: asFree ? 0 : accountCreatedMs,
+      nowMs: entitlementNowMs,
+    });
+  }, [currentUser, entitlementLoaded, smartImportUsage, accountCreatedMs, entitlementNowMs]);
+
+  const [manuscripts, setManuscripts] = useState<Manuscript[]>([]);
+  const [versions, setVersions] = useState<ManuscriptVersion[]>([]);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [packages, setPackages] = useState<SubmissionPackage[]>([]);
+  const [agents, setAgents] = useState<Agent[]>([]);
+  const [communityAgents, setCommunityAgents] = useState<CommunityAgent[]>([]);
+  const [communityAgentsReady, setCommunityAgentsReady] = useState<boolean>(false);
+  const [queries, setQueries] = useState<Query[]>([]);
+  // Boot-state flags that drive the clean dashboard load:
+  //  · authReady   — false until the first onAuthStateChanged resolves (and, for a signed-in user,
+  //                  the user doc loads). While false the app shows a neutral splash, never the landing.
+  //  · collectionsReady — false until the signed-in user's manuscripts, agents AND queries have each
+  //                  delivered their first snapshot. Lets the dashboard tell \"loading\" from \"empty\".
+  const [authReady, setAuthReady] = useState<boolean>(false);
+  const [collectionsReady, setCollectionsReady] = useState<boolean>(false);
+  /* To-do load v1 (B1): the two task reads `collectionsReady` never covered, and the computed list's own readiness */
+  const [userTasksReady, setUserTasksReady] = useState<boolean>(false);
+  const [taskFlagsReady, setTaskFlagsReady] = useState<boolean>(false);
+  const [tasksReady, setTasksReady] = useState<boolean>(false);
+  const [tasksReadFailed, setTasksReadFailed] = useState<boolean>(false);
+  const [agentsRead, setAgentsRead] = useState<\"ok\" | \"failed\" | \"retrying\">(\"ok\");
+  /* the agents listener's own (re)subscribe, set by the auth effect for the signed-in user; null when signed out */
+  const resubAgentsRef = useRef<(() => void) | null>(null);
+  const retryAgents = useCallback(() => { resubAgentsRef.current?.(); }, []);
+  /* overnight fixes v1, Part 2 — the same for queries and manuscripts */
+  const [queriesRead, setQueriesRead] = useState<\"ok\" | \"failed\" | \"retrying\">(\"ok\");
+  const [manuscriptsRead, setManuscriptsRead] = useState<\"ok\" | \"failed\" | \"retrying\">(\"ok\");
+  const resubQueriesRef = useRef<(() => void) | null>(null);
+  const resubManuscriptsRef = useRef<(() => void) | null>(null);
+  const readStateRef = useRef({ agents: \"ok\", queries: \"ok\", manuscripts: \"ok\" } as Record<\"agents\" | \"queries\" | \"manuscripts\", string>);
+  readStateRef.current = { agents: agentsRead, queries: queriesRead, manuscripts: manuscriptsRead };
+  /* re-run each read that failed, and only those (a live listener is not torn down to retry a dead one) */
+  const retryReads = useCallback(() => {
+    const r = readStateRef.current;
+    if (r.agents === \"failed\") resubAgentsRef.current?.();
+    if (r.queries === \"failed\") resubQueriesRef.current?.();
+    if (r.manuscripts === \"failed\") resubManuscriptsRef.current?.();
+  }, []);
+  /**
+   * ⚠️ ADDITIVE, AND SEPARATE FROM `collectionsReady` ON PURPOSE (Query Centre v11, 19 Sep). That flag
+   * is the dashboard's \"loading or empty?\" answer and must not start waiting on a fourth collection.
+   * The Query Centre's gauges and calendar date every stage from the activity feed, so drawn before
+   * the feed lands they would re-lay themselves out a moment later. This says the feed has delivered
+   * a first snapshot — or errored, or the same 6s safety net fired: it can never hold a page for ever.
+   */
+  const [activitiesReady, setActivitiesReady] = useState<boolean>(false);
+  /** Cleared with the listeners — see `readinessNet` below. */
+  const readinessNetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [userTasks, setUserTasks] = useState<UserTask[]>([]);
+  const [dismissedTasks, setDismissedTasks] = useState<DismissedTask[]>([]);
+  const [taskFlags, setTaskFlags] = useState<TaskFlag[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasksIgnoringMutes, setTasksIgnoringMutes] = useState<Task[]>([]);
+
+  // Temporary buffer to retain signup pen names
+  const signupTempNameRef = useRef<string | null>(null);
+
+  // Synchronous database tracking in active real-time subscriber model
+  useEffect(() => {
+    let unsubUser: () => void = () => {};
+    let unsubEntitlement: () => void = () => {};
+    let unsubManuscripts: () => void = () => {};
+    let unsubVersions: () => void = () => {};
+    let unsubAttachments: () => void = () => {};
+    let unsubPackages: () => void = () => {};
+    let unsubAgents: () => void = () => {};
+    let unsubQueries: () => void = () => {};
+    let unsubActivities: () => void = () => {};
+    let unsubJournal: () => void = () => {};
+    let unsubNotes: () => void = () => {};
+    let unsubUserTasks: () => void = () => {};
+    let unsubDismissed: () => void = () => {};
+    let unsubTaskFlags: () => void = () => {};
+
+    const unsubAuth = onAuthStateChanged(auth, async (firebaseUser) => {
+      /* Crash reporting v1: error reports carry the uid and nothing else, and none once signed out */
+      identifyForErrors(firebaseUser ? firebaseUser.uid : null);
+      if (!firebaseUser) {
+        // No authenticated user — show the Auth screen
+        setCurrentUser(null);
+        setSmartImportUsage(null);
+        setEntitlementLoaded(false);
+        setAccountCreatedMs(null);
+        setAuthReady(true);          // auth resolved: definitively logged out
+        setCollectionsReady(false);  // next sign-in starts in the loading state
+        setUserTasksReady(false); setTaskFlagsReady(false); setTasksReady(false); setTasksReadFailed(false);
+        setAgentsRead(\"ok\");
+        resubAgentsRef.current = null;
+        setQueriesRead(\"ok\"); setManuscriptsRead(\"ok\");
+        resubQueriesRef.current = null; resubManuscriptsRef.current = null;
+        setActivitiesReady(false);
+        if (readinessNetRef.current) { clearTimeout(readinessNetRef.current); readinessNetRef.current = null; }
+        try { localStorage.removeItem(\"scriptally_was_authed\"); } catch {}
+
+        // Clean up any active listeners
+        unsubUser();
+        unsubEntitlement();
+        unsubManuscripts();
+        unsubVersions();
+      unsubAttachments();
+        unsubAttachments();
+        unsubPackages();
+        unsubAgents();
+        unsubQueries();
+        unsubActivities();
+        unsubJournal();
+        unsubNotes();
+        unsubDismissed();
+        unsubTaskFlags();
+        return;
+      }
+
+      const uid = firebaseUser.uid;
+      { const t = Date.parse(firebaseUser.metadata.creationTime ?? \"\"); setAccountCreatedMs(Number.isNaN(t) ? null : t); }
+
+      // Track first-load of the collections the dashboard's empty-state depends on, so the UI can
+      // tell \"still loading\" from \"genuinely empty\" (kills the empty-state flicker on boot).
+      setCollectionsReady(false);
+      setActivitiesReady(false);
+      setUserTasksReady(false); setTaskFlagsReady(false); setTasksReady(false); setTasksReadFailed(false);
+      let mLoaded = false, aLoaded = false, qLoaded = false;
+      const markCollectionsLoaded = () => {
+        if (mLoaded && aLoaded && qLoaded) setCollectionsReady(true);
+      };
+
+      /**
+       * ⚠️ AN EMPTY SNAPSHOT FROM CACHE IS NOT A LOADED COLLECTION. `onSnapshot` can raise a first
+       * snapshot from the local cache before the server replies, and marking loaded on it makes
+       * readiness true while the data is still in flight — a second way for a falsy array to mean
+       * both \"not loaded\" and \"loaded and empty\", which is the fault this whole pack is about.
+       *
+       * ⚠️ A CACHED SNAPSHOT WITH DOCUMENTS *IS* LOADED, though. Cached data is real data; refusing
+       * it would hold the skeleton over a page that has everything it needs to render.
+       *
+       * ⚠️ AND OFFLINE MUST STILL RESOLVE. With no connection every snapshot is `fromCache`, so a
+       * strict rule would skeleton forever. The safety net below marks everything loaded after a
+       * few seconds regardless: a stale-but-real answer beats a spinner that never ends.
+       */
+      const snapshotIsLoaded = (snap: { metadata?: { fromCache?: boolean }; size?: number }): boolean =>
+        !snap.metadata?.fromCache || (snap.size ?? 0) > 0;
+
+      /* the net itself — cleared on sign-out with the listeners, so it cannot fire into a torn-down
+         session and declare a signed-out account ready. */
+      const readinessNet = setTimeout(() => {
+        mLoaded = aLoaded = qLoaded = true;
+        markCollectionsLoaded();
+        setActivitiesReady(true);
+        setUserTasksReady(true); setTaskFlagsReady(true);
+      }, 6000);
+      readinessNetRef.current = readinessNet;
+
+      // Seed community agents once after authenticated session is established. Writes are
+      // admin-only (FINDING-1) — the helper no-ops for non-admin uids, so this only writes
+      // when the admin signs in; everyone else just reads the already-populated pool.
+      seedCommunityAgentsIfEmpty(uid).catch(err => {
+        console.error(\"Error running community agents seeding check:\", err);
+      });
+
+      try {
+        const userDocRef = doc(db, \"users\", uid);
+        let userDoc = await getDoc(userDocRef);
+
+        if (!userDoc.exists()) {
+          const emailPrefix = (firebaseUser.email || \"\").split(\"@\")[0] || \"Writer\";
+          const freshUser: User = {
+            id: uid,
+            name: signupTempNameRef.current || firebaseUser.displayName || emailPrefix,
+            email: firebaseUser.email || \"\",
+            plan: UserPlan.FREE,
+            trialStartDate: new Date().toISOString(),
+            subscriptionStatus: \"trialing\",
+            onboardingComplete: false,
+            // Silent home-market guess from the browser locale (never IP); omits the key when it can't
+            // resolve so the stored value is never null/\"\" — getHomeCountry() covers absent at read time.
+            ...homeCountrySeed(),
+          };
+          await setDoc(userDocRef, freshUser);
+          signupTempNameRef.current = null;
+        } else if (signupTempNameRef.current && userDoc.data()?.onboardingComplete === undefined) {
+          await updateDoc(userDocRef, { onboardingComplete: false });
+          signupTempNameRef.current = null;
+        } else {
+          signupTempNameRef.current = null;
+        }
+
+        // Active listener bindings for user document
+        unsubUser = onSnapshot(userDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data() as User;
+            setCurrentUser(data);
+            setAuthReady(true); // auth resolved AND user doc loaded — safe to leave the splash
+            try { localStorage.setItem(\"scriptally_was_authed\", \"1\"); } catch {}
+          }
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}`);
+        });
+
+        // Smart Import entitlement usage — read-only mirror of the admin-only subdoc. Absent doc
+        // (never imported) → null, which reads as \"not used\". A read error must never hang anything;
+        // the server gate is the real enforcement, so we just log and leave usage null.
+        unsubEntitlement = onSnapshot(doc(db, \"users\", uid, \"private\", \"entitlement\"), (snap) => {
+          setSmartImportUsage(snap.exists() ? (snap.data() as SmartImportUsage) : null);
+          setEntitlementLoaded(true);
+        }, (error) => {
+          /* A read error leaves the founding answer unknown for good; resolve it as \"not founding\" rather than hang in
+             `pending` (which opens everything). The server enforces its own gates either way. */
+          setEntitlementLoaded(true);
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/private/entitlement`);
+        });
+
+        // Manuscripts reader snap — a function, so the error's \"Try again\" can re-subscribe it (overnight fixes v1, Part 2)
+        const subManuscripts = () => {
+          unsubManuscripts();
+          const forced = import.meta.env.MODE !== \"production\" ? forcedReadFault(\"manuscripts\") : null;
+          if (forced) { unsubManuscripts = () => {}; setManuscripts([]); mLoaded = true; markCollectionsLoaded(); setManuscriptsRead(forced.mutate ? \"ok\" : \"failed\"); return; }
+          unsubManuscripts = onSnapshot(collection(db, \"users\", uid, \"manuscripts\"), (snap) => {
+            const arr: Manuscript[] = [];
+            snap.forEach(d => arr.push(d.data() as Manuscript));
+            setManuscripts(arr);
+            if (snapshotIsLoaded(snap)) { mLoaded = true; markCollectionsLoaded(); setManuscriptsRead(\"ok\"); }
+          }, (error) => {
+            mLoaded = true; markCollectionsLoaded(); // don't hang the loading state on a read error
+            setManuscriptsRead(\"failed\");
+            handleFirestoreError(error, OperationType.GET, `users/${uid}/manuscripts`);
+          });
+        };
+        setManuscriptsRead(\"ok\");
+        subManuscripts();
+        resubManuscriptsRef.current = () => { setManuscriptsRead(\"retrying\"); subManuscripts(); };
+
+        // Versions snapshot reader
+        unsubVersions = onSnapshot(collection(db, \"users\", uid, \"versions\"), (snap) => {
+          const arr: ManuscriptVersion[] = [];
+          snap.forEach(d => arr.push(d.data() as ManuscriptVersion));
+          setVersions(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/versions`);
+        });
+
+        // Attachments snapshot reader
+        //
+        // ⚠️ THIS LISTENER IS THE ONLY SOURCE THE LIST RENDERS FROM, WHICH IS THE STRUCTURAL HALF OF
+        // \"a denied upload cannot render as success\". A pending row is held in component state and
+        // is never merged into this array, so a file appears in the list only once Firestore has
+        // acknowledged its record. Optimism cannot leak in, because there is nowhere to put it.
+        unsubAttachments = onSnapshot(collection(db, \"users\", uid, \"attachments\"), (snap) => {
+          const arr: Attachment[] = [];
+          snap.forEach(d => arr.push(d.data() as Attachment));
+          setAttachments(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/attachments`);
+        });
+
+        // Packages snapshot reader
+        unsubPackages = onSnapshot(collection(db, \"users\", uid, \"packages\"), (snap) => {
+          const arr: SubmissionPackage[] = [];
+          snap.forEach(d => arr.push(d.data() as SubmissionPackage));
+          setPackages(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/packages`);
+        });
+
+        // Agents snapshot reader — a function, so the Contact list's \"Try again\" can re-subscribe it after an error
+        // (Firestore ends a listener on its error; Contact list principles v1)
+        const subAgents = () => {
+          unsubAgents();
+          const forced = import.meta.env.MODE !== \"production\" ? forcedReadFault(\"agents\") : null;
+          if (forced) { unsubAgents = () => {}; setAgents([]); aLoaded = true; markCollectionsLoaded(); setAgentsRead(forced.mutate ? \"ok\" : \"failed\"); return; }
+          unsubAgents = onSnapshot(collection(db, \"users\", uid, \"agents\"), (snap) => {
+            const arr: Agent[] = [];
+            snap.forEach(d => arr.push(d.data() as Agent));
+            setAgents(arr);
+            if (snapshotIsLoaded(snap)) { aLoaded = true; markCollectionsLoaded(); setAgentsRead(\"ok\"); }
+          }, (error) => {
+            aLoaded = true; markCollectionsLoaded();
+            setAgentsRead(\"failed\");
+            handleFirestoreError(error, OperationType.GET, `users/${uid}/agents`);
+          });
+        };
+        setAgentsRead(\"ok\");
+        subAgents();
+        resubAgentsRef.current = () => { setAgentsRead(\"retrying\"); subAgents(); };
+
+        // Queries snapshot reader — a function, so the error's \"Try again\" can re-subscribe it (overnight fixes v1, Part 2)
+        const subQueries = () => {
+          unsubQueries();
+          const forced = import.meta.env.MODE !== \"production\" ? forcedReadFault(\"queries\") : null;
+          if (forced) { unsubQueries = () => {}; setQueries([]); qLoaded = true; markCollectionsLoaded(); setQueriesRead(forced.mutate ? \"ok\" : \"failed\"); return; }
+          unsubQueries = onSnapshot(collection(db, \"users\", uid, \"queries\"), (snap) => {
+            const arr: Query[] = [];
+            snap.forEach(d => arr.push(d.data() as Query));
+            setQueries(arr);
+            if (snapshotIsLoaded(snap)) { qLoaded = true; markCollectionsLoaded(); setQueriesRead(\"ok\"); }
+          }, (error) => {
+            qLoaded = true; markCollectionsLoaded();
+            setQueriesRead(\"failed\");
+            handleFirestoreError(error, OperationType.GET, `users/${uid}/queries`);
+          });
+        };
+        setQueriesRead(\"ok\");
+        subQueries();
+        resubQueriesRef.current = () => { setQueriesRead(\"retrying\"); subQueries(); };
+
+        // Activities snapshot reader
+        unsubActivities = onSnapshot(collection(db, \"users\", uid, \"activities\"), (snap) => {
+          const arr: Activity[] = [];
+          snap.forEach(d => arr.push(d.data() as Activity));
+          const migratedArr = arr.map(actDoc => {
+            const seedMatch = seedActivities.find(sAct => sAct.id === actDoc.id);
+            let cleanedDesc = actDoc.description || \"\";
+            if (cleanedDesc && (cleanedDesc.toLowerCase().includes(\"initial query packet dispatched\") || cleanedDesc.toLowerCase().includes(\"dispatched to\"))) {
+              cleanedDesc = cleanedDesc
+                .replace(/Initial Query packet dispatched to /gi, \"Query sent to \")
+                .replace(/Initial Query packet sent to /gi, \"Query sent to \")
+                .replace(/dispatched to /gi, \"sent to \");
+            }
+            if (seedMatch) {
+              return {
+                ...actDoc,
+                description: seedMatch.description,
+                details: seedMatch.details
+              };
+            }
+            if (cleanedDesc !== actDoc.description) {
+              return {
+                ...actDoc,
+                description: cleanedDesc
+              };
+            }
+            return actDoc;
+          });
+          setActivities(migratedArr);
+          if (snapshotIsLoaded(snap)) setActivitiesReady(true);
+        }, (error) => {
+          setActivitiesReady(true); /* a feed that failed must not hold the page; the stages read as undated */
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/activities`);
+        });
+
+        // JournalEntries snap
+        unsubJournal = onSnapshot(collection(db, \"users\", uid, \"journalEntries\"), (snap) => {
+          const arr: JournalEntry[] = [];
+          snap.forEach(d => arr.push(d.data() as JournalEntry));
+          setJournalEntries(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/journalEntries`);
+        });
+
+        // Notes snap (user-authored desk notes / dated tasks)
+        unsubNotes = onSnapshot(collection(db, \"users\", uid, \"notes\"), (snap) => {
+          const arr: Note[] = [];
+          snap.forEach(d => arr.push(d.data() as Note));
+          setNotes(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/notes`);
+        });
+
+        // User tasks snap (users/{uid}/tasks) — the canonical stored, user-authored to-do object
+        // (interaction layer): the To-do board AND the per-record \"View tasks\" popovers read this
+        // ONE store. Record scope (queryId/agentId/manuscriptId) is set at creation.
+        unsubUserTasks = onSnapshot(collection(db, \"users\", uid, \"tasks\"), (snap) => {
+          const arr: UserTask[] = [];
+          snap.forEach(d => arr.push(d.data() as UserTask));
+          setUserTasks(arr);
+          if (snapshotIsLoaded(snap)) setUserTasksReady(true);
+        }, (error) => {
+          setUserTasksReady(true); setTasksReadFailed(true); /* To-do load v1: a dead listener is a failed load, never an empty list */
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/tasks`);
+        });
+
+        // Dismissed snap
+        unsubDismissed = onSnapshot(collection(db, \"users\", uid, \"dismissedTasks\"), (snap) => {
+          const arr: DismissedTask[] = [];
+          snap.forEach(d => arr.push(d.data() as DismissedTask));
+          setDismissedTasks(arr);
+        }, (error) => {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/dismissedTasks`);
+        });
+
+        // Task-flags snap (the user's stance on derived tasks — absorbs dismissedTasks)
+        unsubTaskFlags = onSnapshot(collection(db, \"users\", uid, \"taskFlags\"), (snap) => {
+          const arr: TaskFlag[] = [];
+          snap.forEach(d => arr.push(d.data() as TaskFlag));
+          setTaskFlags(arr);
+          if (snapshotIsLoaded(snap)) setTaskFlagsReady(true);
+        }, (error) => {
+          setTaskFlagsReady(true); setTasksReadFailed(true); /* To-do load v1 */
+          handleFirestoreError(error, OperationType.GET, `users/${uid}/taskFlags`);
+        });
+
+      } catch (err) {
+        console.error(\"Bootstrapping/authentication loading failures:\", err);
+        setAuthReady(true);          // never strand the app on the boot splash
+        setCollectionsReady(true);   // …or on the loading skeleton
+        setActivitiesReady(true);
+      }
+    });
+
+    return () => {
+      unsubAuth();
+      unsubUser();
+      unsubEntitlement();
+      unsubManuscripts();
+      unsubVersions();
+      unsubAttachments();
+      unsubPackages();
+      unsubAgents();
+      unsubQueries();
+      unsubActivities();
+      unsubJournal();
+      unsubNotes();
+      unsubUserTasks();
+      unsubDismissed();
+      unsubTaskFlags();
+    };
+  }, []);
+
+  // Load/fetch community agents from Firestore (fallback to local seeds on error / no user)
+  useEffect(() => {
+    if (!currentUser) {
+      setCommunityAgents(localSeedCommunityAgents);
+      setCommunityAgentsReady(true);
+      return;
+    }
+    setCommunityAgentsReady(false);
+
+    const fetchCommunityAgents = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, \"communityAgents\"));
+        const list: CommunityAgent[] = [];
+        querySnapshot.forEach((docSnap) => {
+          list.push(docSnap.data() as CommunityAgent);
+        });
+        setCommunityAgents(list);
+      } catch (error) {
+        console.error(\"[QueryHawk] Failed to fetch community agents from Firestore: \", error);
+        // Fallback to local seeds
+        setCommunityAgents(localSeedCommunityAgents);
+      }
+      setCommunityAgentsReady(true);
+    };
+
+    fetchCommunityAgents();
+    /* ⚠️ KEYED ON THE ID, NOT THE OBJECT. Every user-doc snapshot (and every optimistic
+       `setCurrentUser`) makes a new object, so `[currentUser]` re-read the whole communityAgents
+       collection on every write to the user doc. The list does not depend on anything in the user
+       doc, only on who is signed in, so it is read once per sign-in. */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser?.id]);
+
+  // Compute Tasks periodically based on records
+  useEffect(() => {
+    if (!currentUser) return;
+
+    const calculatedTasks: Task[] = [];
+
+    /**
+
+     * PHASE 5 — the newest holding reply per query, from the global feed.
+
+     *
+
+     * ⚠️ BUILT ONCE, NOT PER QUERY. A `.filter()` inside the loop below would walk the whole
+
+     * activity feed for every query on the account, which is the shape that turns a hundred
+
+     * queries into ten thousand passes.
+
+     */
+
+    const holdingReplyByQuery = new Map<string, number>();
+
+    for (const a of activities) {
+
+      if (!isAgentReplyFeed(a) || !a.queryId) continue;
+
+      const t = new Date(a.date as string).getTime();
+
+      if (Number.isNaN(t)) continue;
+
+      const prev = holdingReplyByQuery.get(a.queryId);
+
+      if (prev === undefined || t > prev) holdingReplyByQuery.set(a.queryId, t);
+
+    }
+
+    const lastHoldingReplyFor = (id: string): number | null => holdingReplyByQuery.get(id) ?? null;
+    /* Controls: entry v1 — every query's latest reply entry, once, for the read-through below (lib/agentReply) */
+    const latestReplies = latestFeedReplies(activities);
+    const now = new Date();
+    const todayISO = now.toISOString().slice(0, 10);
+
+    queries.forEach(q => {
+      const manuscript = manuscripts.find(m => m.id === q.manuscriptId);
+      const agent = agents.find(a => a.id === q.agentId);
+      if (!manuscript || !agent) return;
+
+      const mTitle = manuscript.title;
+      // THE CANONICAL DISPLAY FIELD, not the raw column (workspace P0B). Validity here is \"name
+      // OR agency\", so an agency-only record has an EMPTY name — and every one of the titles
+      // below interpolates this straight into a sentence, producing \"Nudge due: \" with nothing
+      // after the colon. agentPrimary exists precisely to answer \"what do I call this record\",
+      // falling back to the agency; the engine was the one derivation still going around it.
+      const aName = agentPrimary(agent);
+
+      if (q.status === QueryStatus.OFFER && !hasOfferDecision(q.id, activities)) {
+        calculatedTasks.push({
+          id: `task-offer-${q.id}`,
+          priority: \"urgent\",
+          title: `Offer received from ${aName}!`,
+          description: `You have an active offer on '${mTitle}'. It's time to notify other agents.`,
+          manuscriptTitle: mTitle,
+          context: `With agent ${aName}`,
+          relatedRecordId: q.id,
+          taskType: \"offer_received\",
+          actionLabel: \"View Query\",
+          actionPath: \"queries\"
+        });
+      }
+
+      /* ⚠️ QUERY ACTIONS v1 (K3) — FIVE TASKS DERIVED FROM THE DRAWER'S FLAT FIELDS, never stored.
+         Change the field and the task changes with it; undo, edit and delete stay honest for free. */
+      const offerRef = q.offerRefQueryId ? queries.find((x) => x.id === q.offerRefQueryId) : undefined;
+      const liveOther = ![QueryStatus.REJECTED, QueryStatus.WITHDRAWN, QueryStatus.NO_RESPONSE, QueryStatus.SIGNED].includes(q.status);
+      /* ⚠️ v152.2 §6.1 (Nick, 6 Nov) — ONE CARD PER OFFER replaces the per-agent \"Tell {agent}\" cards, and it appears only
+         once the writer chose \"Do it later\" / \"Do the rest later\" (or accepted with the to-do ticked): the flag is
+         `tellLater` on the offer's step. The count is never stored — the other queries marked with this offer and not
+         yet told — and the card completes itself at 0. */
+      if ((q.status === QueryStatus.OFFER || q.status === QueryStatus.SIGNED)
+        && activities.some((a) => a.queryId === q.id && (a.resultingStatus === QueryStatus.OFFER) && (a as { tellLater?: unknown }).tellLater === true)) {
+        const left = queries.filter((x) => x.offerRefQueryId === q.id && x.offerTold === false).length;
+        if (left > 0) {
+          const by = q.status === QueryStatus.OFFER && q.offerResponseDeadline ? new Date(String(q.offerResponseDeadline)) : null;
+          const byWords = by && !Number.isNaN(by.getTime()) ? ` · answer by ${by.getDate()} ${MONTHS_SHORT[by.getMonth()]}` : \"\";
+          calculatedTasks.push({
+            id: `task-offer-tell-all-${q.id}`, priority: \"urgent\",
+            title: q.status === QueryStatus.SIGNED ? `Tell ${left} ${left === 1 ? \"agent\" : \"agents\"} you’ve signed with ${aName}` : `Tell ${left} ${left === 1 ? \"agent\" : \"agents\"} about ${aName}’s offer${byWords}`,
+            description: `You have an offer on '${mTitle}'.`,
+            manuscriptTitle: mTitle, context: `With agent ${aName}`, relatedRecordId: q.id,
+            taskType: \"offer_tell_all\", actionLabel: \"Tell them\", actionPath: \"queries\",
+          });
+        }
+      }
+      if (offerRef && q.offerReply === \"full\" && liveOther
+        && [QueryStatus.QUERIED, QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_REQUESTED].includes(q.status)) {
+        calculatedTasks.push({
+          id: `task-offer-full-${q.id}`, priority: \"urgent\",
+          title: `Send the full to ${aName}`,
+          description: `${aName} wants the full of '${mTitle}' before your offer deadline.`,
+          manuscriptTitle: mTitle, context: `Request from ${aName}`, relatedRecordId: q.id,
+          taskType: \"offer_send_full\", actionLabel: \"Log it\", actionPath: \"queries\",
+        });
+      }
+      if (q.status === QueryStatus.WITHDRAWN && q.withdrawTold === false && (q.closingReason === \"withdrew\" || q.closingReason === \"accepted_offer\")) {
+        const signed = q.closingReason === \"accepted_offer\";
+        calculatedTasks.push({
+          id: `task-${signed ? \"signed\" : \"withdraw\"}-tell-${q.id}`, priority: \"suggested\",
+          title: signed ? `Tell ${aName} you've signed` : `Tell ${aName} you've withdrawn`,
+          description: signed ? `You accepted an offer for '${mTitle}'. Let ${aName} know.` : `You withdrew '${mTitle}'. Let ${aName} know.`,
+          manuscriptTitle: mTitle, context: `With agent ${aName}`, relatedRecordId: q.id,
+          taskType: signed ? \"signed_tell\" : \"withdraw_tell\", actionLabel: \"Mark as told\", actionPath: \"queries\",
+        });
+      }
+      if (q.agentRecheckOn && new Date(q.agentRecheckOn).getTime() <= Date.now()) {
+        calculatedTasks.push({
+          id: `task-recheck-${q.id}`, priority: \"suggested\",
+          title: `Check on ${aName}`,
+          description: `${aName} had stopped taking queries. See whether they've reopened, or where they've moved to.`,
+          manuscriptTitle: mTitle, context: `With agent ${aName}`, relatedRecordId: q.id,
+          taskType: \"agent_recheck\", actionLabel: \"Open the agent\", actionPath: \"agents\",
+        });
+      }
+
+      if (q.status === QueryStatus.PARTIAL_REQUESTED) {
+        calculatedTasks.push({
+          id: `task-partial-${q.id}`,
+          priority: \"urgent\",
+          title: `${aName} requested a partial manuscript`,
+          description: `Outstanding partial draft request for '${mTitle}'. Send your sample chapters!`,
+          manuscriptTitle: mTitle,
+          context: `Request from ${aName}`,
+          relatedRecordId: q.id,
+          taskType: \"partial_requested\",
+          actionLabel: \"Submit Chapters\",
+          actionPath: \"queries\"
+        });
+      }
+
+      if (q.status === QueryStatus.FULL_REQUESTED) {
+        calculatedTasks.push({
+          id: `task-full-${q.id}`,
+          priority: \"urgent\",
+          title: `Full script requested by ${aName}! 🎉`,
+          description: `An spectacular milestone! Transmit the master copy of '${mTitle}' immediately.`,
+          manuscriptTitle: mTitle,
+          context: `Request from ${aName}`,
+          relatedRecordId: q.id,
+          taskType: \"full_requested\",
+          actionLabel: \"Submit Details\",
+          actionPath: \"queries\"
+        });
+      }
+
+      if (q.status === QueryStatus.REVISE_RESUBMIT) {
+        calculatedTasks.push({
+          id: `task-rr-${q.id}`,
+          priority: \"urgent\",
+          title: `R&R Invitation from ${aName}`,
+          description: `${aName} has invited a Revise & Resubmit. Check notes for guidelines.`,
+          manuscriptTitle: mTitle,
+          context: `Revise and Resubmit with ${aName}`,
+          relatedRecordId: q.id,
+          taskType: \"revise_resubmit\",
+          actionLabel: \"Review Comments\",
+          actionPath: \"queries\"
+        });
+      }
+
+      // Nudge/close precedence: one decision, one task (close SUCCEEDS nudge, never competes).
+      // No reply window → neither fires (only a nudge the writer booked, Log a query v1.3); the data_quality_poor
+      // \"set a window\" item does instead.
+      /* Controls: entry v1 — the dates as the agent's latest reply entry moves them: the cards' own read-through */
+      const entry = entryDatesFor(q, null, latestReplies.get(q.id) ?? null);
+      const reply = replyTask({
+        status: q.status,
+        replyDateMs: entry.replyDateMs,
+        /* Dashboard v1.1 — THE CARDS' REPLY-BY DATE (`expectedFor`, the Query Centre's and Expected back's): the nudge is
+           due 14 days after it, whoever set it (the writer's own date needs no agency window), so a query leaves
+           Expected back on the day it arrives here and is never in neither card */
+        expectedMs: expectedFor(q, agent, latestReplies.get(q.id) ?? null).ms,
+        dateSent: q.dateSent,
+        responseDeadline: q.responseDeadline,
+        responseTimeWeeks: agent.responseTimeWeeks,
+        /* Query actions v1 — this query's own answer first, else the agent's guidelines. */
+        noResponseMeansNo: typeof q.nrmnOverride === \"boolean\" ? q.nrmnOverride : agent.noResponseMeansNo,
+        lastNudgeSentDate: q.lastNudgeSentDate,
+        closePlan: q.closePlan,
+        /* the writer's own reminder date — raises the SAME nudge when it arrives (Phase 2) */
+        writerNudgeDate: entry.reminderMs != null ? new Date(entry.reminderMs).toISOString() : q.nudgeDate,
+        /* §3 — a nudge the writer has already scheduled supersedes both answers. The predicate is
+           `scheduledReminder`'s, which is what the tracker's ghost rung draws from, so the feed and
+           the timeline cannot disagree about whether a chase is booked. */
+        reminderScheduled: !!scheduledReminder(userTasks, q.id, todayISO),
+        /**
+         * ⚠️ PHASE 5 (D6) · A HOLDING REPLY CLEARS THE CLOSE SUGGESTION. Read from the GLOBAL feed
+         * rather than the per-query subcollection, because that is the store this generator has —
+         * and the twin is written from the same build under the same id, so the two cannot disagree
+         * about whether a reply exists. It does not clear the nudge: chasing an agent who
+         * acknowledged you a month ago and then went quiet again is reasonable.
+         */
+        repliedSinceMs: lastHoldingReplyFor(q.id),
+        now: now.getTime(),
+      });
+      if (reply === \"close\") {
+        /**
+         * ⚠️ §3 · \"No response limit hit\" WAS SYSTEM JARGON — a limit is a thing the app keeps, and
+         * a writer reading their own to-do list has no limit in mind. The sentence now states the
+         * fact and asks the question, with the elapsed figure from the app's one scaled formatter.
+         *
+         * ⚠️ MEASURED FROM THE SEND, NOT THE DEADLINE. \"No response for two years\" is a statement
+         * about the silence, which began when the query went out; counting from the window's close
+         * would state a smaller number for the same silence and call it the same thing.
+         */
+        const silentDays = q.dateSent ? daysBetween(new Date(q.dateSent).getTime(), now.getTime()) : null;
+        calculatedTasks.push({
+          id: `task-no-res-close-${q.id}`,
+          priority: \"suggested\",
+          title: silentDays != null
+            ? `No response from ${aName} for ${elapsedPhrase(silentDays)}. Consider closing?`
+            : `No response from ${aName}. Consider closing?`,
+          description: `Their stated window has passed with no reply.`,
+          manuscriptTitle: mTitle,
+          context: `Archiving recommendation`,
+          relatedRecordId: q.id,
+          taskType: \"no_response_close\",
+          /* the silence itself — see `TaskReason`. Stated even though this type has only one
+             feeder, so a consumer reading `reason` never has to special-case which types set it. */
+          reason: \"no-reply\" as const,
+          actionLabel: \"Close Query\",
+          actionPath: \"queries\"
+        });
+      } else if (reply === \"nudge\") {
+        calculatedTasks.push({
+          id: `task-nudge-${q.id}`,
+          priority: \"overdue\",
+          title: `Nudge due: ${aName}`,
+          /* v1.1 — a writer-set date needs no agency window, so the weeks may be unknown */
+          description: agent.responseTimeWeeks
+            ? `It's been ${agent.responseTimeWeeks} weeks since submission. Time to send a polite nudge letter!`
+            : `No reply two weeks after the reply date. Time to send a polite nudge letter!`,
+          manuscriptTitle: mTitle,
+          context: `Follow-up needed`,
+          relatedRecordId: q.id,
+          taskType: \"nudge_overdue\",
+          /* ⚠️ THE TWO FEEDERS, SEPARATED HERE AND NOWHERE ELSE (QC-chassis round, Phase 2).
+             `replyTask` answers \"nudge\" both for a first chase and for a check-in the writer booked
+             on a query they have ALREADY nudged; the type cannot tell them apart, and the second is
+             a silence rather than a nudge. `logNudge` always writes `lastNudgeSentDate` — that is
+             what \"the nudge did happen\" means — while `nudgeDate` is absent where the writer
+             declined a check-in, so it cannot serve. This derivation has the query in hand, so it
+             answers once, here, instead of every surface reaching for the query to re-derive it. */
+          reason: q.lastNudgeSentDate ? (\"nudge-again\" as const) : (\"nudge-first\" as const),
+          actionLabel: \"Log Nudge\",
+          actionPath: \"queries\"
+        });
+      }
+    });
+
+    /* ── SENDS THAT RECORDED NOTHING (missing-materials pack, Phase 4) ────────────────────────
+       ⚠️ DERIVED AT READ TIME, LIKE EVERY OTHER TASK HERE — nothing is stored to make this bucket
+       exist. The predicate lives in `queryMaterialsGap` so it stays pure and testable without
+       firebase; this loop only turns each gap into the engine's own Task shape.
+
+       ⚠️ IT IS NOT `dq_materials`. That rule asks whether an AGENT has stated what they want;
+       this asks whether a SEND recorded what actually went. Two subjects, two fixes — see the
+       reconciliation invariants in `queryMaterialsGap.test.ts`.
+
+       ⚠️ AND THE SINGLES ARE SUPPRESSED AT OR ABOVE THE THRESHOLD. Above it the board shows ONE
+       bulk task instead, so a gap is never both a row and a member of a group — the same
+       double-count `boardColumns` guards for sweeps. */
+    const materialsGaps = queriesMissingMaterials({
+      queries, activities, agents, manuscripts, displayName: agentPrimary,
+    });
+    if (isBulkMaterialsGap(materialsGaps.length)) {
+      calculatedTasks.push({
+        id: \"task-materials-bulk\",
+        priority: \"suggested\",
+        title: `${materialsGaps.length} queries have no record of what you sent`,
+        description: `Fill them in together — the oldest first, where the details are hardest to recover.`,
+        manuscriptTitle: \"\",
+        context: `Record gap`,
+        relatedRecordId: MATERIALS_BULK_RECORD_ID,
+        taskType: \"materials_unrecorded_bulk\",
+        actionLabel: \"Record materials\",
+        actionPath: \"todo\"
+      });
+    } else {
+      materialsGaps.forEach(g => {
+        calculatedTasks.push({
+          id: `task-materials-${g.queryId}`,
+          priority: \"suggested\",
+          title: `No record of what you sent ${g.agentName}`,
+          description: `The query on '${g.manuscriptTitle}' went out without its materials recorded.`,
+          manuscriptTitle: g.manuscriptTitle,
+          context: `Record gap`,
+          relatedRecordId: g.queryId,
+          taskType: \"materials_unrecorded\",
+          actionLabel: \"Record materials\",
+          actionPath: \"todo\"
+        });
+      });
+    }
+
+    manuscripts.forEach(m => {
+      const qCount = queries.filter(q => q.manuscriptId === m.id).length;
+      if (m.status === ManuscriptStatus.READY_TO_QUERY && qCount === 0) {
+        calculatedTasks.push({
+          id: `task-query-start-${m.id}`,
+          priority: \"overdue\",
+          title: `Start querying for '${m.title}'`,
+          description: `Your manuscript status is 'Ready to Query' but you haven't sent any submissions yet.`,
+          manuscriptTitle: m.title,
+          context: `Manuscript prepared`,
+          relatedRecordId: m.id,
+          taskType: \"querying_unstarted\",
+          actionLabel: \"Find Agents\",
+          actionPath: \"agents\"
+        });
+      }
+    });
+
+    agents.forEach(a => {
+      // Dream-agent nudge: 5★, stated open (the line says \"is open to subs\"), and not set aside.
+      if (a.starRating === 5 && a.submissionStatus === SubmissionStatus.OPEN && !a.setAside) {
+        const hasQuery = queries.some(q => q.agentId === a.id);
+        if (!hasQuery) {
+          calculatedTasks.push({
+            id: `task-dream-agent-${a.id}`,
+            priority: \"suggested\",
+            title: `Query Dream Agent: ${agentPrimary(a)}`,
+            description: `${agentPrimary(a)} is a 5★ fit for your catalog and is open to subs. Build a pitch!`,
+            manuscriptTitle: manuscripts[0]?.title || \"Your manuscript\",
+            context: `High-value match`,
+            relatedRecordId: a.id,
+            taskType: \"dream_agent_unqueried\",
+            actionLabel: \"Send Query\",
+            actionPath: \"queries\"
+          });
+        }
+      }
+
+      // Shared predicate — the SAME per-field list drives the drawer's needs-highlight + clearing.
+      if (agentDataQualityNeeds(a).length > 0) {
+        calculatedTasks.push({
+          id: `task-dq-${a.id}`,
+          priority: \"suggested\",
+          title: `Complete MSWL details for ${agentPrimary(a)}`,
+          description: `Keep submission rules clean. Add guidelines or MSWL cues to secure your pitch.`,
+          manuscriptTitle: \"\",
+          context: `Research clean-up`,
+          relatedRecordId: a.id,
+          taskType: \"data_quality_poor\",
+          actionLabel: \"Edit Agent\",
+          actionPath: \"agents\"
+        });
+      }
+    });
+
+    // Suppression is now taskFlags-based (dismissedTasks absorbed): a derived task is hidden while a
+    // matching flag is snoozed into the future (a far-future snooze reads as an indefinite mute).
+    const nowMs = now.getTime();
+    const mutedRules = currentUser?.mutedTaskRules ?? [];
+    /* v5.1 §I.5 — the same list with the writer's STANCES applied but not the rule MUTES: what each switched-off rule
+       would raise if it were back on (\"Would raise · n tasks\"), derived here because this is where tasks are made */
+    const stanceKept = (t: Task) => {
+      const flag = taskFlags.find(f => flagMatchesTask(f, t.taskType, t.relatedRecordId));
+      return !(flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== \"offer_received\");
+    };
+    setTasksIgnoringMutes(calculatedTasks.filter(stanceKept));
+    const activeTasks = calculatedTasks.filter(t => {
+      const flag = taskFlags.find(f => flagMatchesTask(f, t.taskType, t.relatedRecordId));
+      // Offers are EXEMPT from snooze-HIDING (journey-logic P4): \"I need time\" renders the card
+      // QUIETER, never hidden — the flag survives to the board, which derives quiet/wake.
+      /* v5.1 §I.2 — a dismissal holds only while nothing newer is stored on its query (`subjectChange`) */
+      if (flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== \"offer_received\") return false;
+      // Rule-scope mute (\"Stop asking → All of them\"): silence the reminder everywhere from this one
+      // point. data_quality_poor dies only when ALL its remaining gaps are muted (todoHousekeeping).
+      const ag = t.taskType === \"data_quality_poor\" ? agents.find(a => a.id === t.relatedRecordId) : undefined;
+      return taskSurvivesMute(t.taskType, ag, mutedRules);
+    });
+
+    setTasks(activeTasks);
+    /* To-do load v1 (B1) — ⚠️ SET HERE, IN THE SAME EFFECT AS `setTasks`, so the two commit together: \"ready\" can never
+       be true over a list computed without every read it needs, nor a render before the list exists. */
+    setTasksReady(collectionsReady && activitiesReady && userTasksReady && taskFlagsReady);
+    /* ⚠️ `userTasks` IS A DEPENDENCY SINCE §3 — the close suggestion is suppressed by a scheduled
+       reminder, so completing or deleting that reminder has to re-run this. Without it the
+       suggestion would reappear only on the next unrelated change, which is the shape of a bug
+       nobody can reproduce. */
+  }, [queries, manuscripts, agents, taskFlags, activities, currentUser, userTasks, collectionsReady, activitiesReady, userTasksReady, taskFlagsReady]);
+
+  /**
+   * ══ §1 (provenance pack) · THE ONE-TIME EXPECTED-DATE MIGRATION ═════════════════════════════
+   *
+   * ⚠️ IT MOVES A FACT OUT OF THE WRONG FIELD, ONCE. Every stored `responseDeadline` is either the
+   * AGENCY's window written down at create time — derivable now, so it goes — or something the
+   * agency's window cannot explain, which as far as anything can tell is the writer's date and is
+   * copied into the field that says so.
+   *
+   * ⚠️ THE PLAN IS LOGGED WHETHER OR NOT THE WRITES LAND, because until the rules carrying
+   * `writerExpectedDate` are deployed every adopt is silently denied — and a migration that cannot
+   * report what it intended is a migration nobody can check.
+   *
+   * ⚠️ SAFE TO RUN TWICE. A query that already carries a writer's date is only ever dropped, never
+   * re-adopted, so a second pass cannot overwrite the first.
+   *
+   * ⚠️ AND IT NEEDS BOTH STORES LOADED. Running with `agents` empty would derive no window for any
+   * query and adopt the entire database into the writer's field — the exact wrong attribution this
+   * section exists to avoid, applied to everything at once.
+   */
+  const migratedExpected = useRef(false);
+  useEffect(() => {
+    if (!currentUser || migratedExpected.current) return;
+    if (queries.length === 0 || agents.length === 0) return;
+    migratedExpected.current = true;
+
+    const plan = planExpectedDateMigration(
+      queries as unknown as MigrationQuery[],
+      (agentId) => agents.find((a) => a.id === agentId)?.responseTimeWeeks,
+    );
+    console.log(
+      `[QueryHawk] expected-date migration — ${plan.drop.length} agency-derived date${plan.drop.length === 1 ? \"\" : \"s\"} dropped, `
+      + `${plan.adopt.length} adopted as the writer's, of which ${plan.unresolvable.length} `
+      + `unresolvable (agent states no window now, so the stored date is either the writer's or debris from a cleared one)`,
+    );
+
+    void (async () => {
+      for (const id of plan.drop) {
+        try {
+          await updateDoc(doc(db, \"users\", currentUser.id, \"queries\", id), { responseDeadline: deleteField() });
+        } catch (e) { handleFirestoreError(e, OperationType.UPDATE, `users/${currentUser.id}/queries/${id}`); }
+      }
+      for (const { id, iso } of plan.adopt) {
+        try {
+          await updateDoc(doc(db, \"users\", currentUser.id, \"queries\", id), { writerExpectedDate: iso, responseDeadline: deleteField() });
+        } catch (e) { handleFirestoreError(e, OperationType.UPDATE, `users/${currentUser.id}/queries/${id}`); }
+      }
+      console.log(\"[QueryHawk] expected-date migration — writes attempted\");
+    })();
+  }, [currentUser, queries, agents]);
+
+  /**
+   * ⚠️ SAMPLE PAGES IS RETIRED AS A MATERIAL TYPE (D9) — the materials are ARCHIVED, never deleted.
+   *
+   * The writer wrote that text. Archiving puts it in the shelf's archive drawer where they can
+   * still read it and restore it; deleting it would take a piece of their own writing away to tidy
+   * a model. Nothing else about it moves — the stored `bookVersionId` on an archived sample stays
+   * exactly where it is (F-BH), because a migration that rewrites archived data is a worse thing
+   * than a field nobody reads.
+   *
+   * ⚠️ AND NO PACKAGE DOCUMENT IS TOUCHED. `planSampleRetirement` reports which packages hold a
+   * sample slot so the count can be checked against the recon, and writes none of them: the rules
+   * freeze a sent package's slots so it keeps reporting what the agent actually received, and
+   * dropping a slot from one would change that record. The slot simply stops being read.
+   *
+   * ⚠️ SAFE TO RUN TWICE — it only ever selects samples that are not already `Retired`.
+   *
+   * ⚠️ AND IT NEEDS THE STORES LOADED. Running with `versions` empty would plan nothing and report
+   * zero, which reads exactly like \"there were none\" — so it waits, the same guard the
+   * expected-date migration needs for the same reason.
+   */
+  const retiredSamples = useRef(false);
+  useEffect(() => {
+    if (!currentUser || retiredSamples.current) return;
+    if (versions.length === 0) return;
+    retiredSamples.current = true;
+
+    const plan = planSampleRetirement(versions, packages);
+    console.log(retirementReport(plan));
+    if (plan.archive.length === 0) return;
+
+    void (async () => {
+      for (const id of plan.archive) {
+        try {
+          await updateDoc(doc(db, \"users\", currentUser.id, \"versions\", id), { status: \"Retired\" });
+        } catch (e) { handleFirestoreError(e, OperationType.UPDATE, `users/${currentUser.id}/versions/${id}`); }
+      }
+      console.log(`[QueryHawk] sample-pages retirement — ${plan.archive.length} archive write${plan.archive.length === 1 ? \"\" : \"s\"} attempted`);
+    })();
+  }, [currentUser, versions, packages]);
+
+  /* ⚠️ THE RUNTIME REPAIR THAT LIVED HERE IS DELETED (clean-up pass, 28 Sep; Nick: \"nothing is written
+     behind the writer's back after every change\"). It re-ran 1.5s after ANY change to agents,
+     activities, manuscripts or queries, read every closed query's log each time, and wrote three
+     things: an \"Added\" row for an agent matched by NAME (so a renamed agent got a second one), an
+     \"Added\" row for a manuscript, and a status step for any query whose log had none — which
+     re-created steps the writer had just deleted.
+     - New records carry their own history: adding an agent writes `act-added-agent-<id>`, adding a
+       manuscript writes its row with the manuscript's id, and imports seed their starting status.
+     - The historical gaps are closed ONCE, by tests/e2e/migrateRecordCleanup.mts (reversible,
+       counted): a starting step flagged `reconstructed` for an empty log, and \"Added\" rows by id.
+     - Nothing remains to run \"once per session\": any backfill that ran on a reload would bring back
+       an \"Added\" row the writer deleted, which the ruling forbids. */
+
+  // The timer-based \"cleanupCorruptedData\" self-healing script that used to live here is
+  // retired. Status, the pipeline dates, revisionRound, and hasAgentResponded are now DERIVED
+  // from the activity log by recomputeQuery — the only writer of those fields — so the
+  // status-vs-log desyncs it patched (leftover dates after undo, duplicate timeline rows,
+  // contradictory entries) are structurally impossible rather than reactively repaired.
+
+  // Translate raw Firebase auth error codes into clear, actionable messages.
+  const friendlyAuthError = (code?: string): string => {
+    switch (code) {
+      case \"auth/invalid-email\":
+        return \"That email address doesn't look valid. Please check and try again.\";
+      case \"auth/invalid-credential\":
+      case \"auth/wrong-password\":
+        return \"Incorrect email or password. Try again, or reset your password using “Forgot secret?”.\";
+      case \"auth/user-not-found\":
+        return \"No account found with that email. Switch to “Sign up” to create one.\";
+      case \"auth/email-already-in-use\":
+        return \"An account with this email already exists. Try logging in instead.\";
+      case \"auth/missing-password\":
+        return \"Please enter your password.\";
+      case \"auth/weak-password\":
+        return \"Please choose a password of at least 6 characters.\";
+      case \"auth/too-many-requests\":
+        return \"Too many attempts. Please wait a moment and try again.\";
+      case \"auth/network-request-failed\":
+        return \"Network error. Check your connection and try again.\";
+      default:
+        return \"Something went wrong while signing you in. Please try again.\";
+    }
+  };
+
+  const login = async (email: string, password?: string): Promise<boolean> => {
+    const pass = password || \"\";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      return true;
+    } catch (error: any) {
+      // A failed sign-in is just a failed sign-in — surface a clear message and create nothing.
+      // (Account creation lives only in signup().)
+      console.error(\"Authentication login failures:\", error);
+      throw new Error(friendlyAuthError(error?.code));
+    }
+  };
+
+  const resetPassword = async (email: string): Promise<void> => {
+    if (!email) {
+      throw new Error(\"Enter your email address first, then tap “Forgot secret?”.\");
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+    } catch (error: any) {
+      throw new Error(friendlyAuthError(error?.code));
+    }
+  };
+
+  const signup = async (name: string, email: string, password?: string): Promise<boolean> => {
+    try {
+      signupTempNameRef.current = name;
+      sessionStorage.setItem(\"scriptally_new_signup\", \"true\");
+      const pass = password || \"\";
+      await createUserWithEmailAndPassword(auth, email, pass);
+      return true;
+    } catch (error: any) {
+      console.error(\"Sign up failure:\", error);
+      if (isNotInvited(error)) throw new NotInvitedError();
+      throw new Error(friendlyAuthError(error?.code));
+    }
+  };
+
+  /**
+   * ⚠️ SIGNING OUT LANDS ON THE LANDING PAGE, NOT THE SIGN-IN FORM. Clearing the session alone left
+   * the writer on `<Auth/>` — the app's answer to \"who are you\", offered to someone who had just
+   * said they were leaving. `/` is a real page now (About, Pricing, Contact, the features), so the
+   * way out ends somewhere you can read rather than at a form you just declined.
+   *
+   * ⚠️ IT IS A HARD NAVIGATION BECAUSE THE ROUTER IS NOT AVAILABLE HERE, and that is structural
+   * rather than a preference: `DbProvider` is mounted ABOVE `BrowserRouter` in App.tsx, so this
+   * function has no router context to navigate with. The reload is a fair price — it guarantees no
+   * in-memory state outlives the account it belonged to, which is exactly the guarantee wanted at
+   * this moment. `localStorage` survives it, so interface preferences (`sa.*`) are kept; the auth
+   * listener has already dropped `scriptally_was_authed` and torn down every collection listener.
+   *
+   * ⚠️ ONE IMPLEMENTATION, EVERY ENTRY POINT. The account menu, the settings row and the mobile
+   * \"you\" menu all call this — so where sign-out leaves you cannot differ by the door you used.
+   */
+  const logout = async () => {
+    try {
+      await signOut(auth);
+    } catch (e) {
+      console.error(\"Sign out process error:\", e);
+    } finally {
+      // `finally`, not the try: a failed signOut still means the writer asked to leave, and
+      // stranding them on a page for an account they believe they have left is the worse outcome.
+      window.location.assign(\"/\");
+    }
+  };
+
+
+  // Add Manuscript Action with limits checks
+  const addManuscript = async (
+    m: Omit<Manuscript, \"id\" | \"userId\" | \"statusChangedDate\"> & { id?: string },
+    bypassLimits: boolean = false
+  ): Promise<{ success: boolean; error?: string; id?: string }> => {
+    if (!currentUser) return { success: false, error: \"Authentication status required.\" };
+
+    const limitErr = bypassLimits ? null : manuscriptLimitError(entitlement.pro, manuscripts.length);
+    if (limitErr) return { success: false, error: limitErr };
+
+    /* ⚠️ SUCCESS IS THE MANUSCRIPT WRITE ALONE (timeline writer fix v1) — lib/manuscriptWrite.ts.
+       The feed entry is narration: a failed one no longer reports a landed save as a failure, so the
+       form's retry can no longer make a second manuscript. */
+    return createManuscript(
+      db, currentUser.id, m,
+      (newMs) => addActivity({
+        activityType: ActivityType.MANUSCRIPT_ADDED,
+        description: `You added a new title ${newMs.title} to your manuscripts`,
+        manuscriptId: newMs.id,
+        ...manuscriptSubject(newMs),
+        queryId: \"\",
+        date: new Date().toISOString(),
+        details: \"\"
+      }),
+      (e, op, path) => handleFirestoreError(e, op === \"write\" ? OperationType.WRITE : OperationType.UPDATE, path),
+    );
+  };
+
+  const updateManuscript = async (id: string, fields: Partial<Manuscript>) => {
+    if (!currentUser) return;
+    const existingMs = manuscripts.find(m => m.id === id);
+    if (!existingMs) return;
+    const msTitle = existingMs.title;
+
+    const hasStatusChanged = fields.status && fields.status !== existingMs?.status;
+    const msChange = manuscriptChange(existingMs, fields as Record<string, unknown>);
+    const updates = {
+      ...fields,
+      ...(hasStatusChanged ? { statusChangedDate: new Date().toISOString() } : {})
+    };
+    /* ⚠️ THE UPDATE DECIDES, THE FEED NARRATES (timeline writer fix v1) — lib/manuscriptWrite.ts.
+       A comps-only write is list maintenance and narrates nothing — lib/manuscriptFeed.ts. */
+    const landed = await updateManuscriptFields(
+      db, currentUser.id, id, updates,
+      /* Feed wording v1: what the save changed (title, status, else details); a save that changed nothing narrates nothing */
+      narratesManuscriptWrite(fields) && msChange.changed.length > 0
+        ? () => addActivity({
+            activityType: ActivityType.MANUSCRIPT_UPDATED,
+            description: \"You updated a manuscript's details\",
+            manuscriptId: id,
+            ...manuscriptSubject({ title: typeof fields.title === \"string\" ? fields.title : msTitle }),
+            changed: msChange.changed,
+            ...(msChange.previousName ? { previousName: msChange.previousName } : {}),
+            ...(msChange.changedTo ? { changedTo: msChange.changedTo } : {}),
+            queryId: \"\",
+            date: new Date().toISOString(),
+            details: \"\"
+          })
+        : null,
+      (e, op, path) => handleFirestoreError(e, op === \"write\" ? OperationType.WRITE : OperationType.UPDATE, path),
+    );
+    /* first visit v2 (Part I): the writer's first comparable title, on any manuscript */
+    if (landed && Array.isArray(fields.comps) && fields.comps.length > 0 && manuscripts.every((m) => manuscriptComps(m).length === 0)) {
+      logEvent(currentUser.id, \"first_comp\", eventPath(currentUser, existingMs));
+    }
+  };
+
+  /**
+   * A manuscript write that does NOT narrate itself into the activity feed. See the interface note.
+   *
+   * ⚠️ IT STILL STAMPS `statusChangedDate` when the status moves, because that stamp is DATA the
+   * plate and the tiles read — not narration. Dropping it here would make a quiet status change
+   * produce a manuscript whose stamp disagrees with its status.
+   */
+  const updateManuscriptQuiet = async (id: string, fields: Partial<Manuscript>) => {
+    if (!currentUser) return;
+    const existingMs = manuscripts.find(m => m.id === id);
+    if (!existingMs) return;
+    try {
+      const hasStatusChanged = fields.status && fields.status !== existingMs.status;
+      await updateDoc(doc(db, \"users\", currentUser.id, \"manuscripts\", id), {
+        ...fields,
+        ...(hasStatusChanged ? { statusChangedDate: new Date().toISOString() } : {}),
+      });
+    } catch (e) {
+      handleFirestoreError(e, OperationType.UPDATE, `users/${currentUser.id}/manuscripts/${id}`);
+    }
+  };
+
+  // Set (or clear, with \"\") the manuscript's chosen active package. Direct write — no MANUSCRIPT_UPDATED
+  // activity (this is a quiet preference, not an edit). One field = inherently single-writer.
+  const setActivePackage = async (manuscriptId: string, packageId: string) => {
+    if (!currentUser) return;
+    try {
+      /* \"\" means NONE, and none is the key's absence (packages v2): a stored \"\" would be a second way of
+         saying it, and `resolveActivePackage` would have to know both */
+      await updateDoc(doc(db, \"users\", currentUser.id, \"manuscripts\", manuscriptId), { activePackageId: packageId || deleteField() });
+    } catch (e) {
+      handleFirestoreError(e, OperationType.UPDATE, `users/${currentUser.id}/manuscripts/${manuscriptId}`);
+    }
+  };
+
+  // Delete a list of doc refs, batched (Firestore caps a batch at 500 writes, so larger cascades
+  // split). Callers order the PARENT ref LAST so a mid-way failure leaves the parent — and a clean
+  // retry — intact rather than half-deleting it (D2: no un-batched sequential half-deletes).
+  const commitDeletesInBatches = async (refs: DocumentReference[]) => {
+    for (const chunk of chunkArray(refs, 450)) {
+      const batch = writeBatch(db);
+      for (const ref of chunk) batch.delete(ref);
+      await batch.commit();
+    }
+  };
+
+  const deleteManuscript = async (id: string) => {
+    if (!currentUser) return;
+    const uid = c...
+
+ ❯ src/lib/nudgeCloseOneRule.test.ts:81:29
+     79|   it("the separate copies are gone: every reader goes through nrmnFor …
+     80|     const src = (p: string) => readFileSync(new URL(p, import.meta.url…
+     81|     expect(src("./db.tsx")).toMatch(/noResponseMeansNo: nrmnFor\(q, ag…
+       |                             ^
+     82|     expect(src("./queryState.ts")).not.toMatch(/r\.nrmn && r\.status =…
+     83|     expect(src("./queryState.ts")).toMatch(/policyCloses\(r\.status, r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (9)
+   Start at  21:20:22
+   Duration  404ms (transform 141ms, setup 0ms, collect 180ms, tests 8ms, environment 0ms, prepare 39ms)
+
