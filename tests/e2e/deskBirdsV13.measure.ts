@@ -317,7 +317,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     L.check("V13-4", "reduced motion: the shadow still shows", calm.find((a) => a.dbw === "shadow")?.op === 1, L.data.calm);
     await page.mouse.move(target.x, target.y - 120); await page.waitForTimeout(150);
 
-    /* V13-5 — the pink dates bar */
+    /* V13-5 — the pink dates bar, read at the closest zoom, where it carries ticks and week numbers as well as months */
+    for (let i = 0; i < 10; i++) { const m = await meta(page); if (m.ppd >= 14 && m.z >= 2) break; await page.keyboard.press("Equal"); await page.waitForTimeout(220); }
+    await page.waitForTimeout(250);
     const ruler = await page.evaluate(() => {
       const r = document.querySelector<HTMLElement>('[data-dbw="ruler"]')!, cs = getComputedStyle(r);
       const labels = [...r.querySelectorAll<HTMLElement>('[data-dbw="rm"]')].map((m) => ({ t: m.textContent, k: m.dataset.k, c: getComputedStyle(m).color }));
@@ -333,8 +335,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     L.data.ruler = { ...ruler, listPink, labels: cr.slice(0, 12) };
     L.check("V13-5", "the ruler's background is the List header's", !!listPink && ruler.bg === listPink, { ruler: ruler.bg, list: listPink });
     L.check("V13-5", "no hairline under the ruler", ruler.bb === "0px", ruler.bb);
-    L.check("V13-5", "labels (months and week numbers) ≥ 4.5:1", cr.length > 0 && cr.some((l) => l.k === "month") && cr.every((l) => l.cr >= 4.5), cr.filter((l) => l.cr < 4.5).slice(0, 4));
-    L.check("V13-5", "ticks at 22% ink, month lines at 10%", ruler.ticks.every((t) => t === "rgba(28, 19, 15, 0.22)") && ruler.months.every((t) => t === "rgba(28, 19, 15, 0.1)") && ruler.months.length > 0, { ticks: ruler.ticks, months: ruler.months });
+    L.check("V13-5", "labels (months and week numbers) ≥ 4.5:1", cr.some((l) => l.k === "month") && cr.some((l) => l.k === "day") && cr.every((l) => l.cr >= 4.5), cr.filter((l) => l.cr < 4.5).slice(0, 4));
+    L.check("V13-5", "ticks at 22% ink, month lines at 10%", ruler.ticks.length > 0 && ruler.months.length > 0 && ruler.ticks.every((t) => t === "rgba(28, 19, 15, 0.22)") && ruler.months.every((t) => t === "rgba(28, 19, 15, 0.1)"), { ticks: ruler.ticks, months: ruler.months });
     L.check("V13-5", "the Today pill: navy, white words", ruler.tp.bg === "rgb(42, 58, 82)" && ruler.tp.c === "rgb(255, 255, 255)", ruler.tp);
     /* the cursor chip over the chart */
     const sb = (await page.locator('[data-dbw="scroll"]').boundingBox())!;
