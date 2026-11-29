@@ -143,6 +143,14 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     /* panned past the bar's start: no room before it on screen, so after it */
     expect(dbNameAt(400, 450, 120, 300)).toEqual({ x: 462, out: "after" });
   });
+  it("a name never runs off the visible right edge: inside the bar while it fits, else just before the bar", () => {
+    /* a long bar running off the right, starting on screen: the name stays at the start, inside */
+    expect(dbNameAt(100, 3000, 120, 0, 1000)).toEqual({ x: 112, out: "in" });
+    /* the bar starts 60px from the right edge: no room inside on screen, so before it */
+    expect(dbNameAt(940, 3000, 120, 0, 1000)).toEqual({ x: 806, out: "before" });
+    /* panned so the white before it is off screen too: against the right edge */
+    expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 912, out: "in" });
+  });
   it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
     expect(dbUnder(150, 8, 112, 120)).toBe(true);
     expect(dbUnder(244, 8, 112, 120)).toBe(false);

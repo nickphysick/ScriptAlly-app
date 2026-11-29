@@ -108,11 +108,16 @@ export const dbNamed = (bh: number): boolean => bh >= DB_NAMED;
 export const dbTwoLine = (bh: number): boolean => bh >= DB_TWO;
 /** where a name sits (ref `place`), in track px: 12px in from the bar's start or from the visible area's left edge,
  *  whichever is further right (so it slides along the edge as the world pans); a bar too short for it puts the name
- *  just before the bar on the white, and with no room there, just after the bar. `l` is the visible area's left edge. */
-export function dbNameAt(a: number, b: number, w: number, l: number): { x: number; out: "in" | "before" | "after" } {
-  const x = Math.max(a, l) + 12;
-  if (x + w <= b - 10) return { x, out: "in" };
+ *  just before the bar on the white, and with no room there, just after the bar. `l` / `r` are the visible area's left
+ *  and right edges. v1.2 (the brief's rule, past the ref): a name never runs off the visible area's right edge either —
+ *  in a bar that runs off the right, it moves left inside the bar while it fits there, else just before the bar. */
+export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinity): { x: number; out: "in" | "before" | "after" } {
+  const lo = Math.max(a, l) + 12, hi = Math.min(b - 10, r - 12) - w;
+  if (lo <= hi) return { x: lo, out: "in" };
+  /* no room inside — before the bar on the white, where it fits on screen */
   if (a - w - 14 >= l) return { x: a - w - 14, out: "before" };
+  /* the bar runs off the right and starts too near it: against the right edge, over the bar */
+  if (b - 10 > r - 12) return { x: Math.max(l + 12, r - 12 - w), out: "in" };
   return { x: Math.max(b, l) + 12, out: "after" };
 }
 /** a mark (centre `mx`, radius `r`) under a name's box [x, x + w] (4px clear each side) fades so the name reads */

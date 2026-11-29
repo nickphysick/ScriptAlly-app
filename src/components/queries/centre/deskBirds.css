@@ -99,9 +99,8 @@
 .dbw-tr { position: relative; flex: none; }
 /* v1.2: only a bar's parts are live — a pointer over them, and the bar tints slightly darker; the background grabs */
 .dbw-bar, .dbw-ndt, .dbw-mk, .dbw-ovd, .dbw-inm { cursor: pointer; }
-.dbw-bar { transition: filter .12s; }
 .dbw-row.hov .dbw-bar { filter: brightness(.97) saturate(1.15); }
-.dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; }
+.dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; transition: filter .12s; }
 .dbw-bar small { font: 400 12px var(--dbw-serif); color: var(--dbw-body); }
 /* v1.2: two lines — the stage words sit along the bottom; a label a pan has made too tight is hidden, never cut */
 .dbw-bar.two { align-items: flex-end; padding-bottom: 5px; padding-left: 24px; }

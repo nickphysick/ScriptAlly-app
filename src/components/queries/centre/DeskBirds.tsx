@@ -245,10 +245,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const place = useCallback(() => {
     const el = sc.current;
     if (!el) return;
-    const l = el.scrollLeft;
+    const l = el.scrollLeft, rr = l + el.clientWidth;
     const names = [...el.querySelectorAll<HTMLElement>("[data-dbw=\"name\"]")], ws = names.map((n) => n.offsetWidth);
     names.forEach((n, i) => {
-      const w = ws[i], p = dbNameAt(Number(n.dataset.a), Number(n.dataset.b), w, l), row = n.parentElement;
+      const w = ws[i], p = dbNameAt(Number(n.dataset.a), Number(n.dataset.b), w, l, rr), row = n.parentElement;
       n.style.left = px(p.x); n.dataset.out = p.out;
       if (!row) return;
       row.querySelectorAll<HTMLElement>("[data-dbw=\"evmark\"], [data-dbw=\"due-mark\"]").forEach((m) => {
@@ -259,7 +259,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       if (f) f.style.left = px(Math.max(Number(f.dataset.b) + 12, p.out === "after" ? p.x + w + 12 : 0));
     });
     const bars = [...el.querySelectorAll<HTMLElement>(".dbw-bar.two")];
-    bars.forEach((b) => { if (!b.classList.contains("ah")) { const a = parseFloat(b.style.left); b.style.paddingLeft = px(a < l ? l - a + 24 : 24); } });
+    /* the words stay inside the visible area at both edges: padded in from the left edge, and from the right edge when
+       the bar runs past it — then hidden if they no longer fit whole */
+    bars.forEach((b) => {
+      const a = parseFloat(b.style.left), z = a + parseFloat(b.style.width);
+      if (!b.classList.contains("ah")) b.style.paddingLeft = px(a < l ? l - a + 24 : 24);
+      b.style.paddingRight = px(z > rr ? z - rr + 10 : 10);
+    });
     const tight = bars.map((b) => b.scrollWidth > b.clientWidth + 1);
     bars.forEach((b, i) => { b.classList.toggle("tight", tight[i]); });
   }, []);
