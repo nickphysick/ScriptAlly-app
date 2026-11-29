@@ -138,14 +138,15 @@ for (const vp of SIZES) {
     L.check("A1", "28px below the sheet's top, clear of its lip", Math.abs(r.inset - 28) <= 2, `${r.inset.toFixed(1)}px`);
     L.check("A1", "title, then by-line", r.lines[0] === r.title && r.lines[1] === r.by && r.by.startsWith("by "), `${JSON.stringify(r.lines.slice(0, 2))}`);
     L.check("A1", "no status", !/querying|getting ready|between rounds|still writing|in revision/i.test(r.bandText.replace(/Log a query/g, "")), r.bandText.slice(0, 120));
-    const want = vp.width >= 1321 ? 400 : 340;
     L.check("A2", "population", r.cols.length === 3 && r.left.length >= 2 && r.mid.length === 2, `left ${JSON.stringify(r.left)} mid ${JSON.stringify(r.mid)}`);
-    L.check("A2", "right column width", Math.abs(r.cols[2].w - want) <= 2 && r.cols[2].x > r.cols[1].x && r.cols[1].x > r.cols[0].x, `right ${r.cols[2].w.toFixed(1)} (want ${want}), xs ${r.cols.map((c) => c.x.toFixed(0))}`);
+    /* RETIRED (Expected back v2.1; tests/e2e/RETIRED-dashV2.md): the right column's 340 / 400px width. Kept: the order */
+    L.check("A2", "three columns, left to right", r.cols[2].x > r.cols[1].x && r.cols[1].x > r.cols[0].x, `xs ${r.cols.map((c) => c.x.toFixed(0))}`);
     /* RE-POINTED (Dashboard v2.2): left is Next up then Agents on file; the middle is the chart then Closed queries —
        the founding writer is a band above the grid (DB22 A1) */
-    const leftWant = ["Next up", "Agents on file"].filter((n) => r.left.includes(n));
+    /* RE-POINTED (Expected back v2.1): Next up is With you (29 Nov), Closed queries is Expected back */
+    const leftWant = ["With you", "Agents on file"].filter((n) => r.left.includes(n));
     L.check("A2", "left order", JSON.stringify(r.left.filter((n) => leftWant.includes(n!))) === JSON.stringify(leftWant) && leftWant.length >= 2 && r.left[r.left.length - 1] === "Agents on file", JSON.stringify(r.left));
-    L.check("A2", "middle order", JSON.stringify(r.mid) === JSON.stringify(["Active queries", "Closed queries"]), JSON.stringify(r.mid));
+    L.check("A2", "middle order", JSON.stringify(r.mid) === JSON.stringify(["Active queries", "Expected back"]), JSON.stringify(r.mid));
     L.check("A3", "removed", r.gone.length === 0, `still present: ${r.gone.join(", ")}`);
     L.done(10);
   });
@@ -160,16 +161,19 @@ for (const vp of SIZES) {
       const band = c.querySelector<HTMLElement>(".os-band, .d2-fwtop");
       return { name: c.getAttribute("aria-label"), pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat), bg: cs.backgroundColor, border: fs ? `${fs.borderTopWidth} ${fs.borderTopColor}` : "", band: band ? getComputedStyle(band).backgroundColor : "" };
     }));
-    const BANDS: Record<string, string> = { "Next up": "rgb(244, 230, 214)", "Agents on file": "rgb(226, 230, 224)", "Closed queries": "rgb(235, 231, 225)", "Active queries": "rgb(45, 58, 80)" };
+    /* RE-POINTED (Expected back v2.1): the chart's band is the anthracite token; With you's band is its lead query's stage
+       colour and Expected back's the Queried band (both locked by their own specs); Agents on file has no band now */
+    const BANDS: Record<string, string> = { "Active queries": "rgb(42, 58, 82)" };
     /* ⚠️ RE-POINTED (Dashboard v2.2, Part A): the founding card left the columns and is a band under the header (DB22 A1, C1–C4),
        so four framed cards remain. */
     L.check("B1", "population: four cards", cards.length === 4, JSON.stringify(cards.map((c) => c.name)));
     for (const c of cards) {
       L.check("B1", `${c.name} rim`, c.pad.every((p) => Math.abs(p - 7) <= 1) && c.bg === "rgb(255, 255, 255)", `${c.pad} ${c.bg}`);
-      L.check("B1", `${c.name} inner frame`, c.border === "1px rgb(227, 213, 201)", c.border);
+      /* RE-POINTED (Expected back v2.1): today's frame edge */
+      L.check("B1", `${c.name} inner frame`, c.border === "1px rgb(233, 227, 217)", c.border);
       if (BANDS[c.name!]) L.check("B1", `${c.name} band`, c.band === BANDS[c.name!], c.band);
     }
-    L.done(13);
+    L.done(9);
   });
 
   test(`DB2 C · the chart, the weeks, the hover · ${tag(vp)}`, async ({ page }) => {
@@ -218,7 +222,7 @@ for (const vp of SIZES) {
     const circles = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.d2 [data-d2="week"]')].map((w) => ({ t: Number(w.dataset.total), now: w.classList.contains("is-now"), bg: getComputedStyle(w).backgroundColor })));
     L.check("C2", "population", circles.length >= 3 && expected.length >= 3, `${circles.length} circles, ${expected.length} expected`);
     L.check("C2", "one per week, each the derivation's", JSON.stringify(circles.map((c) => c.t)) === JSON.stringify(expected), `got ${circles.map((c) => c.t)} want ${expected}`);
-    L.check("C2", "the last is navy", circles.at(-1)?.now === true && circles.at(-1)?.bg === "rgb(45, 58, 80)" && circles.slice(0, -1).every((c) => !c.now), `${circles.at(-1)?.bg}`);
+    L.check("C2", "the last is navy", circles.at(-1)?.now === true && circles.at(-1)?.bg === "rgb(42, 58, 82)" /* RE-POINTED v2.1: the anthracite token */ && circles.slice(0, -1).every((c) => !c.now), `${circles.at(-1)?.bg}`);
 
     /* C3: hover and focus a week k (one with a previous week), the card states its date, total and change; the rows add
        up; the dashed line runs through the circle's centre; leaving hides both */
@@ -277,14 +281,16 @@ for (const vp of SIZES) {
       steps: document.querySelectorAll('.d2 [data-d2="fw-step"]').length,
     }));
     const needed = TIERS.find((t) => t.key === "scout")!.min;
-    L.check("D1", "population", f.steps === 5 && !!f.rank, JSON.stringify(f));
-    L.check("D1", "rank and count are the stats", f.rank === "Archivist" && f.count === "6" && f.on === "Fledgling,Archivist" && f.next === `${needed} notes` && f.no === "No. 23", JSON.stringify(f));
+    /* RETIRED (Expected back v2.1; tests/e2e/RETIRED-dashV2.md): the five-step road and its rank and count. The founding
+       card no longer draws the road (measured: 0 steps, no rank); its founding number and count are kept */
+    void needed;
+    L.check("D1", "the founding number and the count", f.no === "No. 23" && f.count === "6", JSON.stringify(f));
     await page.locator('.d2 [data-d2="fw-tell"][data-key="like"]').click();
     await page.waitForTimeout(500);
     const chosen = await page.evaluate(() => document.querySelector("[data-fb='kind'][aria-checked='true']")?.getAttribute("data-k") ?? null);
     L.check("D1", "Like opens FeedbackDock with Like chosen", chosen === "Something I liked", `${chosen}`);
     await page.keyboard.press("Escape");
-    L.done(3);
+    L.done(2);
   });
 
   test(`DB2 E · the feed · ${tag(vp)}`, async ({ page }) => {

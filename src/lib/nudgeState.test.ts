@@ -331,7 +331,8 @@ describe("§1 · the generic convention line is gone", () => {
 
   it("the line the page draws comes from the derivation", () => {
     expect(tl, "the page does not call the policy derivation").toContain("silencePolicyLine(");
-    expect(tl, "the policy line is not fed the agent's own field").toContain("policy: agent?.noResponseMeansNo");
+    /* v2.1 — the agent's own field through the one policy read (the query's override first, lib/taskPrecedence) */
+    expect(tl, "the policy line is not fed the one policy read").toContain("policy: nrmnFor(query, agent)");
   });
 });
 

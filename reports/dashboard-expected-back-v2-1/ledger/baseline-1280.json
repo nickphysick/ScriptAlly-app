@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-n-q (Queried) → close",
+  "ok": false,
+  "note": "lead quiet [Close it, Log a nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-q (Queried) → close · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb21-n-q\",\"kind\":\"quiet\"}]"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-q (Queried) → close · desk",
+  "ok": true,
+  "note": "close: [Close it | Give it longer | Rosalind replied]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-n-q (Queried) → close · Next box",
+  "ok": true,
+  "note": "Consider closing"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-n-q (Queried) → close · card footer",
+  "ok": false,
+  "note": "{\"act\":\"close\",\"button\":\"Close it\",\"link\":\"Nudge\",\"replied\":true}"
+ },
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-n-p (Partial Sent) → close",
+  "ok": false,
+  "note": "lead quiet [Close it, Log a nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-p (Partial Sent) → close · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb21-n-p\",\"kind\":\"quiet\"}]"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-p (Partial Sent) → close · desk",
+  "ok": true,
+  "note": "close: [Close it | Give it longer | Eleanor replied]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-n-p (Partial Sent) → close · Next box",
+  "ok": false,
+  "note": "Nudge"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-n-p (Partial Sent) → close · card footer",
+  "ok": false,
+  "note": "{\"act\":\"nudge\",\"button\":\"Nudge\",\"link\":\"Close it\",\"replied\":true}"
+ },
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-n-f (Full Sent) → close",
+  "ok": false,
+  "note": "lead quiet [Close it, Log a nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-f (Full Sent) → close · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb21-n-f\",\"kind\":\"quiet\"}]"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-n-f (Full Sent) → close · desk",
+  "ok": true,
+  "note": "close: [Close it | Give it longer | Samuel replied]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-n-f (Full Sent) → close · Next box",
+  "ok": false,
+  "note": "Nudge"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-n-f (Full Sent) → close · card footer",
+  "ok": false,
+  "note": "{\"act\":\"nudge\",\"button\":\"Nudge\",\"link\":\"Close it\",\"replied\":true}"
+ },
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-o-no (Queried) → close",
+  "ok": false,
+  "note": "lead quiet [Close it, Log a nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-o-no (Queried) → close · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-no-res-close-eb21-o-no\",\"kind\":\"quiet\"}]"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-o-no (Queried) → close · desk",
+  "ok": true,
+  "note": "close: [Close it | Give it longer | Ruth replied]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-o-no (Queried) → close · Next box",
+  "ok": true,
+  "note": "Consider closing"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-o-no (Queried) → close · card footer",
+  "ok": false,
+  "note": "{\"act\":\"close\",\"button\":\"Close it\",\"link\":\"Nudge\",\"replied\":true}"
+ },
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-o-all (Queried) → nudge",
+  "ok": true,
+  "note": "lead nudge [Log the nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-o-all (Queried) → nudge · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-nudge-eb21-o-all\",\"kind\":\"nudge\"}]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-o-all (Queried) → nudge · Next box",
+  "ok": true,
+  "note": "Nudge"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-o-all (Queried) → nudge · card footer",
+  "ok": true,
+  "note": "{\"act\":\"nudge\",\"button\":\"Nudge\",\"link\":\"Close it\",\"replied\":true}"
+ },
+ {
+  "id": "R-1",
+  "where": "1280 · eb21-c-all (Queried) → nudge",
+  "ok": true,
+  "note": "lead nudge [Log the nudge] · 0 rows under it"
+ },
+ {
+  "id": "R-2",
+  "where": "1280 · eb21-c-all (Queried) → nudge · row",
+  "ok": true,
+  "note": "[{\"key\":\"task-nudge-eb21-c-all\",\"kind\":\"nudge\"}]"
+ },
+ {
+  "id": "R-3",
+  "where": "1280 · eb21-c-all (Queried) → nudge · Next box",
+  "ok": true,
+  "note": "Nudge"
+ },
+ {
+  "id": "R-4",
+  "where": "1280 · eb21-c-all (Queried) → nudge · card footer",
+  "ok": true,
+  "note": "{\"act\":\"nudge\",\"button\":\"Nudge\",\"link\":\"Close it\",\"replied\":true}"
+ }
+]

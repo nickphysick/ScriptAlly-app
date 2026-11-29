@@ -1254,37 +1254,6 @@ export const Queries: React.FC<{
   /* widened for §4: a nudge's rung matches on its row TYPE ("Nudge sent"), not a status */
   const [deskFreshStatus, setDeskFreshStatus] = useState<{ toStatus: string; at: number } | null>(null);
 
-  /** The picker's inline quick-add — lifted verbatim from the retired popup, so a brand-new agent
-   *  is born with exactly the defaults (and schema-valid shape) it always was. */
-  const handleCreateAgentInline = async (d: { name: string; agency: string; email: string; responseTimeWeeks?: number; starRating?: number }) => {
-    const payload = {
-      name: d.name.trim(),
-      agency: d.agency.trim(),
-      email: d.email.trim(),
-      website: "",
-      genres: [] as string[],
-      mswlNotes: "",
-      starRating: ((d.starRating ?? 3) as 1 | 2 | 3 | 4 | 5),
-      submissionStatus: SubmissionStatus.OPEN,
-      responseTimeWeeks: d.responseTimeWeeks ?? 0,
-      noResponseMeansNo: false,
-      submissionMethod: SubmissionMethod.EMAIL,
-      materialsWanted: ["Query Letter"],
-      notes: "",
-      agentNotes: "",
-    };
-    const result = await addAgent(payload);
-    if (!result.success || !result.id) return { ok: false, error: result.error };
-    const agent: Agent = {
-      ...payload,
-      id: result.id,
-      userId: currentUser?.id || "",
-      dateAdded: new Date().toISOString(),
-      lastCheckedDate: new Date().toISOString(),
-    };
-    return { ok: true, agent };
-  };
-
   /* ⚠️ THE DISCARD IS NOT DEFERRED INTO A REF WAITING ON SOMETHING ELSE'S MOTION. It once was —
      parked and fired by the draft row's height transitionend — and when that row was deleted the
      closure was never called, so Cancel did nothing at all: create mode simply refused to close,

@@ -192,7 +192,13 @@ const centre = async (page: Page, sel: string) => {
 };
 
 test.beforeAll(async () => { await unseed(); await seed(); });
-test.afterAll(async () => { await unseed(); });
+/* ⚠️ the sign-in this spec points the harness at is put back when it is done: its account is deleted, and a later spec in
+   the same worker would otherwise sign in as it ("No account found with that email", dashV2 A, Expected back v2.1) */
+const ENV0 = { email: process.env.SA_E2E_EMAIL, password: process.env.SA_E2E_PASSWORD };
+test.afterAll(async () => {
+  await unseed();
+  for (const [k, v] of [["SA_E2E_EMAIL", ENV0.email], ["SA_E2E_PASSWORD", ENV0.password]] as const) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+});
 
 for (const vp of SIZES) {
   const where = `${vp.width}x${vp.height}`;

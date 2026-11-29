@@ -139,7 +139,7 @@ import { AGENT_REPLY_NESTED_TYPE, AGENT_REPLY_TYPE, LEGACY_HOLDING_NESTED_TYPE, 
 /* §1 (provenance pack) — the one-time move of the expected date into the field that names its owner. */
 import { planExpectedDateMigration, type MigrationQuery } from "./expectedDate";
 import { planSampleRetirement, retirementReport } from "./retireSamples";
-import { replyTask } from "./taskPrecedence";
+import { nrmnFor, replyTask } from "./taskPrecedence";
 import { expectedFor } from "./qcSummary";
 /* §3 — the suggestion's wording and its suppression both need these: `scheduledReminder` is the
    same predicate the tracker's ghost rung uses, and `elapsedPhrase` is the app's one scaled figure. */
@@ -1277,7 +1277,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         responseDeadline: q.responseDeadline,
         responseTimeWeeks: agent.responseTimeWeeks,
         /* Query actions v1 — this query's own answer first, else the agent's guidelines. */
-        noResponseMeansNo: typeof q.nrmnOverride === "boolean" ? q.nrmnOverride : agent.noResponseMeansNo,
+        noResponseMeansNo: nrmnFor(q, agent),
         lastNudgeSentDate: q.lastNudgeSentDate,
         closePlan: q.closePlan,
         /* the writer's own reminder date — raises the SAME nudge when it arrives (Phase 2) */

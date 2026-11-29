@@ -39,8 +39,10 @@ describe("v2 — no reply means no: Close it, not a nudge, 14 days past the date
     expect(queryState(row(13, false), c4)).toBe("agent");
     expect(NUDGE_GRACE_DAYS).toBe(14);
   });
-  it("past the Queried stage the policy does not count (Nick's v152.2 ruling): a partial out keeps nudge-or-close", () => {
-    expect(closeLeads(row(14, true, QueryStatus.PARTIAL_SENT), c4)).toBe(false);
+  it("v2.1 (replaces v152.2's Queried-only ruling): every stage waiting on the agent closes, not only Queried", () => {
+    expect(closeLeads(row(14, true, QueryStatus.PARTIAL_SENT), c4)).toBe(true);
+    expect(closeLeads(row(14, true, QueryStatus.FULL_SENT), c4)).toBe(true);
+    expect(closeLeads(row(14, false, QueryStatus.PARTIAL_SENT), c4)).toBe(false);
   });
   it("the stamped row, and the Next box say close", () => {
     const base = { id: "q1", status: QueryStatus.QUERIED, expectedMs: NOW - 14 * DAY, stageStartMs: NOW - 60 * DAY, sentMs: NOW - 60 * DAY,

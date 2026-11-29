@@ -31,7 +31,7 @@ import type { ContactDraft } from "./contactEdit";
 import { expectedFor } from "./qcSummary";
 import { anyToMs } from "./qcStages";
 import { resolveExpectedDate } from "./expectedDate";
-import { NUDGE_GRACE_DAYS } from "./taskPrecedence";
+import { NUDGE_GRACE_DAYS, nrmnFor } from "./taskPrecedence";
 import { addDays, dayOf, dm, offWeekend } from "./queryActions/dates";
 
 const DAY = 86_400_000;
@@ -105,8 +105,8 @@ export function fromWindow(q: Query, weeks: number | null): boolean {
 }
 /** where the log-time rule puts the nudge for an expected date: a week on, off the weekend (`logDefaults`) */
 export const defaultNudgeMs = (expMs: number): number => offWeekend(addDays(dayOf(expMs), 7)).getTime();
-const silenceIsNo = (q: Query, draft: ContactDraft): boolean =>
-  typeof q.nrmnOverride === "boolean" ? q.nrmnOverride : draft.noResponseMeansNo === true;
+/* the one policy read (lib/taskPrecedence `nrmnFor`), against the card's draft of the agent */
+const silenceIsNo = (q: Query, draft: ContactDraft): boolean => nrmnFor(q, draft);
 
 function nudgeFor(q: Query, draft: ContactDraft, oldExp: number, newExp: number, nowMs: number): NudgeMove | null {
   const today = dayOf(nowMs).getTime();

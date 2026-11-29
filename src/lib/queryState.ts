@@ -30,7 +30,7 @@
 import { QueryStatus } from "../types";
 import { courtOf } from "./qcSummary";
 import { CLOSE_UNDATED_DAYS } from "./nudgeWindow";
-import { pastGrace } from "./taskPrecedence";
+import { nrmnFor, pastGrace, policyCloses } from "./taskPrecedence";
 import { anyToMs } from "./qcStages";
 import { nudgeSetAtMs } from "./reminderStamp";
 import { queryClock, CLOCK_DEFAULTS, CLOCK_QUIET_PATH, QUIET_CHOICES } from "./queryClock";
@@ -145,9 +145,9 @@ function clockState(r: StateInput, c: Ctx): QueryState {
   /* v1.1 — nudge due 14 days past the reply date (`pastGrace`), the To-do task's and Expected back's own edge: until
      then it is with the agent */
   if (!pastGrace(r.expectedMs, c.nowMs)) return reminded ? "nudge" : "agent";
-  /* v152.2 (Nick, 6 Nov) — "no reply means no" counts at the Queried stage only: a partial or full the agent asked for
-     is still waiting on them, whatever their silence policy for queries */
-  if (r.nrmn && r.status === QueryStatus.QUERIED) return "quiet";
+  /* Expected back v2.1 (Nick, 29 Nov; replaces v152.2's "Queried only") — "no reply means no" counts at every stage that
+     waits on the agent: the one rule, lib/taskPrecedence `policyCloses` */
+  if (policyCloses(r.status, r.nrmn)) return "quiet";
   return c.nowMs - r.expectedMs > win ? "quiet" : "nudge";
 }
 
@@ -169,16 +169,17 @@ export function daysQuiet(r: StateInput, c: Ctx): number | null {
 /**
  * v152.2 §3.2 — on a Gone quiet query, does Close it lead (else Nudge)? The quiet window decides when a query is Gone
  * quiet; this decides what it asks for: a nudged query, or one 8 weeks past its reply date (an undated stage counts
- * from its own day, and is past the 84-day mark by the time it is quiet), leads with Close it — and (v2) a queried one
- * whose agent says no reply means no, always.
+ * from its own day, and is past the 84-day mark by the time it is quiet), leads with Close it — and (v2, widened v2.1)
+ * one whose policy says no reply means no (`policyCloses`: every stage waiting on the agent), always.
  */
 export const CLOSE_LEADS_DAYS = 56;
 export function closeLeads(r: StateInput, c: Ctx): boolean {
   if (queryState(r, c) !== "quiet") return false;
   /* ⚠️ Expected back v2 (29 Nov) — NO REPLY MEANS NO IS CLOSED, NOT NUDGED. The agent's own policy makes the silence a
-     pass, so at the Queried stage (where `clockState` counts the policy) Close it leads from the day it goes quiet — 14
-     days past the date — as the To-do task (`replyTask`) already says. Nudging them goes against their own policy. */
-  if (r.nrmn && r.status === QueryStatus.QUERIED) return true;
+     pass, so at every stage waiting on the agent (v2.1, the one rule `policyCloses`) Close it leads from the day it goes
+     quiet — 14 days past the date — as the To-do task (`replyTask`, the same rule) says. Nudging them goes against their
+     own policy. */
+  if (policyCloses(r.status, r.nrmn)) return true;
   if (nudgeMsOf(r, c.nowMs) != null) return true;
   if (r.expectedMs == null) return true;
   return c.nowMs - r.expectedMs >= CLOSE_LEADS_DAYS * DAY;
@@ -209,10 +210,9 @@ export type StampableRow = { status: QueryStatus | string; expectedMs: number | 
 export function stampRows<T extends StampableRow>(
   rows: readonly T[], agents: readonly { id: string; noResponseMeansNo?: boolean }[], c: Ctx,
 ): (T & Stamped)[] {
-  const nrmnOf = new Map(agents.map((a) => [a.id, !!a.noResponseMeansNo]));
+  const byId = new Map(agents.map((a) => [a.id, a]));
   return rows.map((r) => {
-    const o = r.query.nrmnOverride;
-    const inp: StateInput = { ...r, nrmn: typeof o === "boolean" ? o : nrmnOf.get(r.query.agentId ?? "") ?? false };
+    const inp: StateInput = { ...r, nrmn: nrmnFor(r.query, byId.get(r.query.agentId ?? "")) };
     const qs = queryState(inp, c);
     return { ...r, qs, quietDays: qs === "quiet" ? daysQuiet(inp, c) : null, replyMs: replyExpectedMs(inp, c),
       closeLeads: qs === "quiet" && closeLeads(inp, c), nudged: nudgeMsOf(inp, c.nowMs) != null };
