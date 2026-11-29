@@ -7,12 +7,12 @@
  *
  *   L1 the heading row: deeper blush (#e8bdb4), Special Elite 18px at 1512 / 16px at 1280; "Sent by" starts where its
  *      column starts (±2px).
- *   L2 Birds-eye opens on All: every bar inside the card; no names column; a row's name label shows on hover.
- *   L3 the overdue chip at 3M: on every overdue row, centred on its bar (±2px), its centre ≥ 40px left of today.
  *   L4 the list's groups (Group = Action, v172.5): Action needed (taking in the waiting with no reply date) · Within
- *      their window · Closed last; Birds-eye keeps its own four; the first Action-needed row is an offer when one exists.
- *   L5 the panel: Stage Queried leaves only queries whose furthest stage is Queried; the reply date's "Not dated" count
- *      is Birds-eye's "Waiting, no reply date" count; reply + send-by together never shows fewer than either alone.
+ *      their window · Closed last; the first Action-needed row is an offer when one exists.
+ *   L5 the panel: Stage Queried leaves only queries whose furthest stage is Queried; reply + send-by together never
+ *      shows fewer than either alone.
+ *   (L2, L3 and the Birds-eye halves of L4 and L5 read the v150 timeline and are retired with it:
+ *    tests/e2e/RETIRED-desktop-birds-eye-world-v1.md.)
  *   L6 the panel's type sizes: every text node is 12, 14, 16, 18 or 20px — the ranges' scale numbers and the icon
  *      glyphs (★ ▾ ▴ ✓) excepted; a pill's words are the shell's filter-pill token (--sp-fpill-size, 14.5px).
  *
@@ -56,11 +56,6 @@ async function openList(page: Page, vp: { width: number; height: number }) {
   await openQc(page, vp, { group: "attention" });
   return visiblePage(page);
 }
-async function toView(page: Page, v: "list" | "birds") {
-  const V = await visiblePage(page);
-  await page.locator(`${V}[data-qc151='switch'] [data-v='${v}']`).click();
-  await page.waitForTimeout(1200);
-}
 const n = (s: string | null | undefined) => Number(String(s ?? "").replace(/[^\d]/g, "") || NaN);
 
 test("L1 · the heading row: deeper blush, Special Elite 18 / 16, Sent by over its column", async ({ page }) => {
@@ -98,78 +93,9 @@ test("L1 · the heading row: deeper blush, Special Elite 18 / 16, Sent by over i
   L.done(12);
 });
 
-test("L2 · Birds-eye opens on All: every bar inside the card, no names column, the name on hover", async ({ page }) => {
-  const L = new Ledger("L2");
-  await openList(page, WIDE);
-  await toView(page, "birds");
-  const V = await visiblePage(page);
-  const r = await page.evaluate((V) => {
-    const be = document.querySelector<HTMLElement>(`${V}[data-qc150='birds']`);
-    if (!be) return null;
-    const box = be.getBoundingClientRect();
-    const bars = [...be.querySelectorAll<HTMLElement>(".qc150-bar")].map((b) => b.getBoundingClientRect()).filter((b) => b.width > 0);
-    const out = bars.filter((b) => b.left < box.left - 0.5 || b.right > box.right + 0.5).length;
-    const ags = [...be.querySelectorAll<HTMLElement>(".qc150-ag")];
-    const agShown = ags.filter((a) => a.getBoundingClientRect().width > 0).length;
-    return { zoom: be.dataset.zoom, bars: bars.length, out, rows: be.querySelectorAll("[data-qc150='be-track']").length, ags: ags.length, agShown };
-  }, V);
-  L.check("birds-eye drawn", !!r, "[data-qc150='birds'] in the visible page");
-  if (r) {
-    L.check("population", r.bars > 0 && r.rows > 0, `${r.rows} rows, ${r.bars} bars`);
-    L.check("opens on All", r.zoom === "all", `data-zoom=${r.zoom}`);
-    L.check("every bar inside the card", r.out === 0, `${r.out} of ${r.bars} outside`);
-    L.check("no names column", r.ags > 0 && r.agShown === 0, `${r.agShown} of ${r.ags} name cells drawn`);
-  }
-  const row = page.locator(`${V}[data-qc150='be-track']`).nth(2);
-  await row.hover();
-  await page.waitForTimeout(300);
-  const lab = await page.evaluate((V) => {
-    const shown = [...document.querySelectorAll<HTMLElement>(`${V}.qc169-nm`)].filter((e) => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().width > 0);
-    return shown.map((e) => e.textContent?.trim() ?? "");
-  }, V);
-  L.check("hover shows one name label", lab.length === 1 && lab[0].length > 2, JSON.stringify(lab));
-  L.done(6);
-});
 
-test("L3 · the overdue chip at 3M: on every overdue row, centred, ≥ 40px left of today", async ({ page }) => {
-  const L = new Ledger("L3");
-  await openList(page, WIDE);
-  await toView(page, "birds");
-  const V = await visiblePage(page);
-  await page.locator(`${V}[data-qc150='zoom'] [data-z='3m']`).click();
-  await page.waitForTimeout(1200);
-  /* ⚠️ 3M from All centres on the middle of the campaign, where today is off screen and its line is display:none
-     (a rect at x 0). Back to today first, and a hidden line is a failed reading, never x 0. */
-  await page.locator(`${V}[data-qc150='today']`).click();
-  await page.waitForTimeout(1200);
-  const r = await page.evaluate((V) => {
-    const be = document.querySelector<HTMLElement>(`${V}[data-qc150='birds']`)!;
-    const tl = be.querySelector<HTMLElement>("[data-qc150='today-line']")!;
-    const t = tl.getBoundingClientRect();
-    const shown = getComputedStyle(tl).display !== "none" && t.height > 0;
-    const today = t.left + t.width / 2;
-    const rows = [...be.querySelectorAll<HTMLElement>("[data-qc150='be-track']")].map((tr) => {
-      const bar = tr.querySelector<HTMLElement>("[data-qc150='be-bar'].qc150-bar--o");
-      const chip = tr.querySelector<HTMLElement>("[data-qc150='be-due']");
-      if (!bar) return null;
-      const b = bar.getBoundingClientRect();
-      const c = chip?.getBoundingClientRect();
-      return { chip: !!chip, title: chip?.title ?? "", dy: c ? Math.abs((c.top + c.height / 2) - (b.top + b.height / 2)) : NaN, gap: c ? today - (c.left + c.width / 2) : NaN };
-    }).filter((x): x is NonNullable<typeof x> => !!x);
-    return { zoom: be.dataset.zoom, rows, shown, today };
-  }, V);
-  L.check("at 3M", r.zoom === "3m", `data-zoom=${r.zoom}`);
-  L.check("the today line is drawn", r.shown, `display/height of today-line; x ${r.today.toFixed(1)}`);
-  L.check("population", r.rows.length > 0, `${r.rows.length} overdue rows`);
-  r.rows.forEach((x, i) => {
-    L.check(`row ${i} chip`, x.chip && /^Reply was due \d{1,2} [A-Z][a-z]+$/.test(x.title), x.title || "no chip");
-    L.check(`row ${i} centred`, x.dy <= 2, `${x.dy.toFixed(2)}px off the bar's centre`);
-    L.check(`row ${i} clear of today`, x.gap >= 39.5, `${x.gap.toFixed(1)}px left of today`);
-  });
-  L.done(5);
-});
 
-test("L4 · the list's groups: Action needed takes in the undated; Closed last; Birds-eye keeps its own; an offer first", async ({ page }) => {
+test("L4 · the list's groups: Action needed takes in the undated; Closed last; an offer first", async ({ page }) => {
   const L = new Ledger("L4");
   const V = await openList(page, WIDE);
   const list = await page.evaluate((V) => {
@@ -179,17 +105,11 @@ test("L4 · the list's groups: Action needed takes in the undated; Closed last; 
     const actionN = document.querySelectorAll(`${V}[data-qc1511='group'][data-k='action'] [data-qc172='row']`).length;
     return { keys, actionN, offers: all.filter((e) => e.dataset.status === "Offer").length, first: first?.dataset.status ?? null };
   }, V);
-  await toView(page, "birds");
-  const be = await page.evaluate((V) => [...document.querySelectorAll<HTMLElement>(`${V}[data-qc150='be-group']`)].map((e) => ({ k: e.dataset.group ?? "", n: e.querySelectorAll("[data-qc150='be-track']").length })), V);
-  const beN = (k: string) => be.find((g) => g.k === k)?.n ?? 0;
-  L.check("population", list.keys.length >= 2 && be.length >= 2 && beN("nodate") > 0, `list ${JSON.stringify(list.keys)} · birds-eye ${JSON.stringify(be)}`);
+  L.check("population", list.keys.length >= 2, `list ${JSON.stringify(list.keys)}`);
   L.check("the list's three groups only, in order", JSON.stringify(list.keys) === JSON.stringify(["action", "window", "closed"].filter((k) => list.keys.includes(k))), JSON.stringify(list.keys));
-  L.check("Action needed = Birds-eye's Needs action + Waiting, no reply date", list.actionN === beN("action") + beN("nodate"), `list ${list.actionN} · birds-eye ${beN("action")} + ${beN("nodate")}`);
-  L.check("Birds-eye keeps its own four", be.every((g) => ["action", "window", "nodate", "closed"].includes(g.k)), JSON.stringify(be.map((g) => g.k)));
   L.check("Closed last (list)", !list.keys.includes("closed") || list.keys[list.keys.length - 1] === "closed", JSON.stringify(list.keys));
-  L.check("Closed last (birds-eye)", !be.some((g) => g.k === "closed") || be[be.length - 1].k === "closed", JSON.stringify(be.map((g) => g.k)));
   L.check("an offer leads Action needed", list.offers === 0 || list.first === "Offer", `${list.offers} offers; first is ${list.first}`);
-  L.done(7);
+  L.done(4);
 });
 
 /** set a range input the way a drag does: the native setter, then an input event React hears */
@@ -212,7 +132,7 @@ async function clearPanel(page: Page, V: string) {
   if (await b.count()) { await b.click(); await page.waitForTimeout(500); }
 }
 
-test("L5 · the panel: Stage Queried, Not dated = Birds-eye's no-reply-date, reply + send-by never fewer", async ({ page }) => {
+test("L5 · the panel: Stage Queried, reply + send-by never fewer", async ({ page }) => {
   const L = new Ledger("L5");
   const V = await openList(page, WIDE);
   /* a — Stage Queried: every row left reached Queried and no further (R&R counts as Full) */
@@ -227,17 +147,6 @@ test("L5 · the panel: Stage Queried, Not dated = Birds-eye's no-reply-date, rep
   L.check("Stage Queried · population", st.n > 0, `${st.n} rows`);
   L.check("Stage Queried · only Queried", st.bad.length === 0, `${st.bad.length} later: ${st.bad.slice(0, 4).join(", ")}`);
   await clearPanel(page, V);
-
-  /* b — the reply date's Not dated count against Birds-eye's group */
-  const nd = await page.evaluate((V) => {
-    const sec = [...document.querySelectorAll<HTMLElement>(`${V}.qs172-s`)].find((s) => s.querySelector(".qs172-ft b")?.textContent?.includes("reply date"));
-    return sec?.querySelector(".qs172-ck em")?.textContent ?? null;
-  }, V);
-  await toView(page, "birds");
-  const beN = await page.evaluate((V) => document.querySelectorAll(`${V}[data-qc150='be-group'][data-group='nodate'] [data-qc150='be-track']`).length, V);
-  L.check("Not dated · population", n(nd) > 0, `panel ${nd}`);
-  L.check("Not dated = Waiting, no reply date", n(nd) === beN, `panel ${nd} · birds-eye ${beN}`);
-  await toView(page, "list");
 
   /* c — reply date and send-by date: each alone, then both (a query passes on either) */
   const all = await showing(page, V);
@@ -261,7 +170,7 @@ test("L5 · the panel: Stage Queried, Not dated = Birds-eye's no-reply-date, rep
     L.check(`${a} + ${b} · population`, got[a] + got[b] > 0 && got[a] < all, `all ${all}; ${a} ${got[a]}; ${b} ${got[b]}`);
     L.check(`${a} + ${b} · never fewer`, both >= Math.max(got[a], got[b]), `both ${both}; ${a} ${got[a]}; ${b} ${got[b]}`);
   }
-  L.done(8);
+  L.done(6);
 });
 
 test("L6 · the panel's type sizes: 12, 14, 16, 18 or 20px only", async ({ page }) => {

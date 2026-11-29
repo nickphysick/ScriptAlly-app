@@ -6,10 +6,11 @@
  * retired; its outline, v1-hex, "With you", card height and rim readings are carried here).
  *
  *   PC3-1  no gradient on any offer surface: the grid band, the slide-in strip, its bubbles, the Stage filter, the Offers
- *          heading's count, Birds-eye and Responses all compute flat duck egg #c5e0d8, words and marks in ink
+ *          heading's count and Responses all compute flat duck egg #c5e0d8, words and marks in ink
  *   PC3-2  the Revise & resubmit stripes on its grid band and its slide-in strip, and on nothing else on the page
- *   PC3-3  the band per status: grid band, slide-in strip, Birds-eye bar (R&R flat #d3deea off the card bands;
- *          Resubmitted #b9c9da; Full requested #d3deea); no outline; no v1/v2-gone hex
+ *   PC3-3  the band per status: grid band, slide-in strip (R&R flat #d3deea off the card bands;
+ *          Resubmitted #b9c9da; Full requested #d3deea); no outline; no v1/v2-gone hex. (The v150 Birds-eye bar
+ *          checks are retired with that timeline: tests/e2e/RETIRED-desktop-birds-eye-world-v1.md.)
  *   PC3-4  the label: one per grid card, the card's status name, its centre on the frame's top edge, 14px in from the
  *          band's right edge, the JSON's look; drawn outside the frame; the frame clips (overflow hidden); no ancestor
  *          clips the label and its top edge line is on screen in pixels
@@ -483,22 +484,8 @@ test.describe("Plumage colours v3 — the rendered locks", () => {
     L3.check("none computes a gone hex (v1's Full and navy offer, v2's Full requested and stripe paper)", sweep.hits.length === 0, sweep.hits.slice(0, 6).join(" | ") || "none");
     L2.check("the stripes are drawn only on R&R grid bands and its slide-in strip", sweep.rrOn.every((w) => w === "band"), sweep.rrOn.join(", ") || "none");
 
-    /* Birds-eye: each bar flat in its status's band; R&R flat #d3deea; never striped */
-    const statusById = new Map(cards.map((c) => [c.id, c.status]));
-    await openQc(page, "birds");
-    await page.locator(`${PAGE} [data-qc150="be-bar"]`).first().waitFor({ timeout: 30_000 });
-    const bars = await page.evaluate((root) => [...document.querySelectorAll<HTMLElement>(`${root} [data-qc150="be-row"]`)].flatMap((r) => {
-      const b = r.querySelector<HTMLElement>('[data-qc150="be-bar"]'); if (!b) return [];
-      const cs = getComputedStyle(b); return [{ id: r.dataset.id ?? "", bg: cs.backgroundColor, img: cs.backgroundImage, shadow: cs.boxShadow }];
-    }), PAGE);
-    const known = bars.filter((b) => statusById.has(b.id));
-    L3.check("Birds-eye bars with a known status: population", known.length >= 10, `${known.length} of ${bars.length}`);
-    L3.check("Birds-eye: an R&R bar among them", known.some((b) => statusById.get(b.id) === "Revise & Resubmit"), "");
-    for (const b of known) {
-      const s = statusById.get(b.id)!;
-      L3.check(`Birds-eye ${s} ${b.id}: bar ${statusBand(s)}, flat, no outline`, b.bg === rgb(statusBand(s)) && b.img === "none" && !/3px inset/.test(b.shadow), `${b.bg} / ${b.img} / ${b.shadow}`);
-      if (OFFER_STATUS.has(s)) L1.check(`Birds-eye ${s} ${b.id}: flat duck egg`, b.bg === rgb(DUCK) && b.img === "none", `${b.bg} / ${b.img}`);
-    }
+    /* Birds-eye's bars on the v150 timeline are retired with it (tests/e2e/RETIRED-desktop-birds-eye-world-v1.md); the
+       desktop world's bars read the same table (src/lib/stageColours.test.ts) */
 
     /* Responses: the strip per answer; an offer's flat duck egg; the grid cards there carry the label and the tile */
     await openRoute(page, "/queries/responses", DESK);
@@ -516,7 +503,7 @@ test.describe("Plumage colours v3 — the rendered locks", () => {
       L2.check(`Responses strip (${r.status}): no stripes`, !/repeating-linear-gradient/.test(r.img), r.img.slice(0, 50));
       if (r.status === "offer") L1.check("Responses strip (offer): flat duck egg", r.bg === rgb(DUCK) && r.img === "none", `${r.bg} / ${r.img}`);
     } else L3.note("Responses strip", "no response open to read");
-    L1.done(4); L2.done(4); L3.done(30);
+    L1.done(4); L2.done(4); L3.done(18);
   });
 
   if (run("5")) test("PC3-5 · the label clears the track, seal, name, facts and the heading above, at 1280, 1512 and 1920; one card height", async ({ page }) => {

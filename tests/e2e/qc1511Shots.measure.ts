@@ -100,9 +100,6 @@ for (const vp of SIZES) {
     await scrollTo(page, "[data-qc1511='quick-row']", 20);
     await page.waitForTimeout(300);
     await shot(page, "11-birdseye", w);
-    const br = page.locator("[data-qc150='be-row']").nth(1);
-    await br.hover({ position: { x: 600, y: 20 } }).catch(() => {});
-    await page.waitForTimeout(800);
-    await shot(page, "12-birdseye-hover", w);
+    /* 12-birdseye-hover (a v150 timeline row) is retired with it: tests/e2e/RETIRED-desktop-birds-eye-world-v1.md */
   });
 }

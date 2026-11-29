@@ -6,8 +6,8 @@
  * 1512 × 900. Each asserts its population first and was red first: against the v150.1 build it replaces
  * (QC151_BASE=1) and against its named mutation (QC151_MUTATE=L<n>, applied in the page unless marked SOURCE).
  *
- *   L1 width · L2 removed · L4 filter panel · L6 group menu · L10 track · L12 sign-off · L14 Birds-eye alignment
- *   L15 Birds-eye dress · L16 phone unchanged (390 × 844, against a capture of the base build: QC151_CAPTURE=1)
+ *   (L14 Birds-eye alignment and L15 Birds-eye dress retired: tests/e2e/RETIRED-desktop-birds-eye-world-v1.md)
+ *   L1 width · L2 removed · L4 filter panel · L6 group menu · L10 track · L12 sign-off · L16 phone unchanged (390 × 844, against a capture of the base build: QC151_CAPTURE=1)
  *
  * ⚠️ v151.1 RETIRED L3, L5, L7, L8, L9, L11 AND L13, and re-pointed L1 (tests/e2e/RETIRED-query-centre-v151-1.md): the
  *    toolbar row, the active strip, the eight-column table, its one-line rows, the Next move column, the hover timeline
@@ -57,10 +57,6 @@ const PAGE_MUT: Record<string, { css?: string; js?: string }> = {
   L10: { js: `(() => { const go = () => { for (const t of document.querySelectorAll('.qc151-trk--x:not([data-m])')) { t.setAttribute('data-m', ''); const s = t.querySelector('[data-qc151="step"]'); while (t.querySelectorAll('[data-qc151="step"]').length < 4) t.append(s.cloneNode(true)); t.setAttribute('data-n', '4'); } }; go(); new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); })()` },
   /* the sign-off always shown */
   L12: { js: `(() => { let keep = null; new MutationObserver(() => { const s = document.querySelector('[data-qc151="signoff"]'); if (s) keep = s.cloneNode(true); else if (keep) { const p = document.querySelector('[data-qc151="page"]'); if (p && !p.querySelector('[data-qc151="signoff"]')) p.append(keep.cloneNode(true)); } }).observe(document.body, { childList: true, subtree: true }); })()` },
-  /* the list's display:flex reaching Birds-eye's row track */
-  L14: { css: `.qc151 .qc150-tl.qc150-tl { display: flex !important; } .qc151 .qc150-trk.qc150-trk { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }` },
-  /* the navy group bars restored */
-  L15: { css: `.qc151 .qc150-be .qc150-gb.qc150-gb { background: #2a3a52 !important; color: #f4eee5 !important; }` },
 };
 async function mutate(page: Page) {
   const m = PAGE_MUT[MUT];
@@ -278,79 +274,7 @@ for (const vp of SIZES) {
       L.done(6);
     });
 
-    test("L14 · Birds-eye alignment: bar end, dot and today line agree after load, drag, back-to-today and each zoom; tracks = axis", async ({ page }) => {
-      test.skip(!run("L14"));
-      const L = new Ledger(`L14-${vp.width}`);
-      await open(page, vp, { view: "birds" });
-      await page.waitForTimeout(800);
-      const read = (when: string) => page.evaluate((w) => {
-        const be = document.querySelector<HTMLElement>("[data-qc150='birds']");
-        const today = be?.querySelector<HTMLElement>("[data-qc150='today-line']")?.getBoundingClientRect().left ?? null;
-        const ax = be?.querySelector<HTMLElement>("[data-qc150='axis']");
-        const out: { where: string; ok: boolean; detail: string }[] = [];
-        const rows = [...(be?.querySelectorAll<HTMLElement>("[data-qc150='be-row']") ?? [])];
-        let overdue = 0;
-        for (const r of rows) {
-          const tl = r.querySelector<HTMLElement>("[data-qc150='be-track']");
-          /* the TRACKS, not the scrollers: an axis label may hang past the axis track and widen its scroller */
-          const tk = tl?.querySelector<HTMLElement>(".qc150-trk"), at = ax?.querySelector<HTMLElement>(".qc150-axt");
-          if (tl && ax && tk && at) out.push({ where: `${w} track width`, ok: Math.abs(tk.offsetWidth - at.offsetWidth) <= 1 && Math.abs(tl.clientWidth - ax.clientWidth) <= 1, detail: `${tk.offsetWidth}/${tl.clientWidth} vs ${at.offsetWidth}/${ax.clientWidth}` });
-          const bar = r.querySelector<HTMLElement>(".qc150-bar--o"); const dot = r.querySelector<HTMLElement>("[data-qc150='be-dot']");
-          if (!bar || !dot || today == null || !tl) continue;
-          const tb = tl.getBoundingClientRect(); const br = bar.getBoundingClientRect(); const dr = dot.getBoundingClientRect();
-          if (today < tb.left + 2 || today > tb.right - 2) continue;
-          overdue += 1;
-          const dc = dr.left + dr.width / 2;
-          out.push({ where: `${w} ${r.getAttribute("data-id")}`, ok: Math.abs(br.right - today) <= 1.5 && Math.abs(dc - today) <= 1.5, detail: `bar ${br.right.toFixed(1)} dot ${dc.toFixed(1)} today ${today.toFixed(1)}` });
-        }
-        return { out, overdue, rows: rows.length };
-      }, when);
-      const take = async (w: string) => { const r = await read(w); L.check(`${w} population`, r.rows > 0 && r.overdue > 0, `${r.rows} rows, ${r.overdue} overdue in view`); for (const o of r.out) L.check(o.where, o.ok, o.detail); };
-      await take("load");
-      const ax = await page.locator("[data-qc150='axis']").first().boundingBox({ timeout: 5_000 }).catch(() => null);
-      if (ax) { await page.mouse.move(ax.x + ax.width / 2, ax.y + 40); await page.mouse.down(); await page.mouse.move(ax.x + ax.width / 2 - 140, ax.y + 40, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(1200); }
-      await take("drag");
-      await click(page, "[data-qc150='today']"); await page.waitForTimeout(1000);
-      await take("today");
-      for (const z of ["6w", "6m", "3m"]) {
-        await page.evaluate((zz) => ([...document.querySelectorAll<HTMLElement>("[data-qc150='zoom'] button")].find((b) => b.textContent?.trim().toLowerCase() === zz))?.click(), z);
-        await page.waitForTimeout(1000);
-        await take(`zoom ${z}`);
-      }
-      L.done(20);
-    });
 
-    test("L15 · Birds-eye dress: the track in place of the disc; plain headings; Group and Sort menus; the Closed tab's card", async ({ page }) => {
-      test.skip(!run("L15"));
-      const L = new Ledger(`L15-${vp.width}`);
-      await open(page, vp, { view: "birds" });
-      const r = await page.evaluate(() => ({
-        rows: document.querySelectorAll("[data-qc150='be-row']").length,
-        tracks: document.querySelectorAll("[data-qc150='be-row'] .qc150-ag [data-qc151='track']").length,
-        discs: document.querySelectorAll("[data-qc150='be-row'] .qc150-d").length,
-        heads: [...document.querySelectorAll<HTMLElement>("[data-qc150='be-band']")].map((h) => getComputedStyle(h).backgroundColor),
-        headTxt: [...document.querySelectorAll<HTMLElement>("[data-qc150='be-band'] b")].map((h) => h.textContent),
-      }));
-      L.check("population", r.rows > 0 && r.heads.length > 0, JSON.stringify({ rows: r.rows, heads: r.heads.length }));
-      L.check("a track on every row", r.tracks === r.rows, `${r.tracks}/${r.rows}`);
-      L.check("no disc", r.discs === 0, `${r.discs}`);
-      L.check("headings transparent", r.heads.every((b) => b === "rgba(0, 0, 0, 0)"), [...new Set(r.heads)].join(","));
-      L.check("urgency groups", r.headTxt.every((t) => ["Overdue", "Upcoming", "Watch and wait", "No date"].includes(t ?? "")), r.headTxt.join("|"));
-      const menu = async (btn: string, k: string) => {
-        await click(page, `[data-qc151='${btn}']`); await page.waitForTimeout(300);
-        const m = await page.evaluate((kk) => { const el = document.querySelector(`[data-qc151='menu'][data-k='${kk}']`); return { title: el?.querySelector(".qc140-mh")?.textContent, opts: [...(el?.querySelectorAll("[data-qc151='menu-opt']") ?? [])].map((o) => `${o.querySelector("b")?.textContent}·${o.querySelector("small")?.textContent}`) }; }, k);
-        await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-        return m;
-      };
-      const g = await menu("be-group", "be-group");
-      L.check("Group menu", /group birds-eye by/i.test(g.title ?? "") && JSON.stringify(g.opts) === JSON.stringify(["Urgency·Overdue, upcoming, watch and wait", "Status·Where each query stands", "None·One timeline"]), JSON.stringify(g));
-      const s = await menu("be-sort", "be-sort");
-      L.check("Sort menu", /sort within groups by/i.test(s.title ?? "") && JSON.stringify(s.opts) === JSON.stringify(["Due date·Soonest first", "Waiting longest·Oldest query first", "Agent A–Z·By name"]), JSON.stringify(s));
-      await click(page, "[data-qc151='tabs'] [data-k='closed']"); await page.waitForTimeout(600);
-      const c = await page.evaluate(() => ({ t: document.querySelector("[data-qc151='birds-empty'] b")?.textContent, back: !!document.querySelector("[data-qc151='back-to-list']") }));
-      L.check("Closed tab: Nothing on the timeline", c.t === "Nothing on the timeline" && c.back, JSON.stringify(c));
-      L.done(8);
-    });
   });
 }
 

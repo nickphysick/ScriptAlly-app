@@ -73,13 +73,8 @@ for (const vp of SIZES) {
     await shot(page, "09-filters-open", w);
     await open(page, vp, "birds", "attention");
     await scrollTo(page, "[data-qc1511='quick-row']", 20); await page.waitForTimeout(600);
-    await page.addStyleTag({ content: ".qc150-be .qc150-xa { opacity: 1 !important; }" });
-    await page.waitForTimeout(300);
-    await shot(page, "10-birdseye-buttons-shown", w);
-    await page.evaluate(() => document.querySelectorAll("style").forEach((s) => { if (s.textContent?.includes("opacity: 1 !important")) s.remove(); }));
-    const br = page.locator("[data-qc150='be-row']").nth(2);
-    await br.hover({ position: { x: 600, y: 20 } }).catch(() => {});
-    await page.waitForTimeout(800);
-    await shot(page, "11-birdseye-hover", w);
+    await shot(page, "10-birdseye", w);
+    /* 10-birdseye-buttons-shown and 11-birdseye-hover (the v150 timeline's hover buttons) are retired with it:
+       tests/e2e/RETIRED-desktop-birds-eye-world-v1.md */
   });
 }

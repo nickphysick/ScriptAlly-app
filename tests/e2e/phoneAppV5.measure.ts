@@ -168,7 +168,7 @@ async function touchDrag(page: Page, x0: number, y0: number, x1: number, y1: num
 /* ══ the mutations: each the smallest change on the rendered page that should turn exactly its own lock red ══ */
 const MUT_LOCK: Record<string, [string, string]> = {
   badge: ["today", "PA5-1"], nodiscover: ["reach", "PA5-2"], tabsaway: ["today", "PA5-3"],
-  recompute: ["view", "PA5-9"], swipedone: ["todo", "PA5-10"], direct: ["gaps", "PA5-11"], phoneresults: ["materials", "PA5-12"],
+  swipedone: ["todo", "PA5-10"], direct: ["gaps", "PA5-11"], phoneresults: ["materials", "PA5-12"],
   shrinktabs: ["sizes", "PA5-13"], overdue: ["words", "PA5-14"], shared: ["desktop", "PA5-15"],
 };
 const CSS_MUT: Record<string, string> = {
@@ -184,8 +184,6 @@ async function mutate(page: Page) {
     const w = window as unknown as { __pa5mut?: boolean; __v: (s: string) => HTMLElement[] };
     /* PA5-1: the badge on Today instead of To do */
     if (m === "badge") { const b = document.querySelector('[data-pa5="badge"]'); const t = document.querySelector('[data-pa5="dock-tab"][data-tab="today"] .pa5-dic'); if (b && t) t.appendChild(b); }
-    /* PA5-9: the phone dates its own bars (each current stage three days later) */
-    if (m === "recompute") for (const r of document.querySelectorAll<HTMLElement>('[data-bw="row"]')) if (r.dataset.from) r.dataset.from = String(Number(r.dataset.from) + 3 * 86400000);
     /* PA5-12: the phone counts its own result (every query sent with the package counted as asking for more) */
     if (m === "phoneresults") for (const c of document.querySelectorAll<HTMLElement>('[data-pa5="pkg-card"], [data-pa5="mat-header-pkg"]')) if (c.dataset.sent) c.dataset.requests = c.dataset.sent;
     /* PA5-14: a group labelled "Overdue" */
@@ -364,8 +362,8 @@ group("reach", "PA5-2", async (page, info) => {
   L.done(REACH.length + 1, MUT_LOCK[MUT]?.[1]);
 });
 
-/* ══ PA5-8 density · PA5-9 engine · PA5-6/7 in the full view · landscape ══ */
-group("view", "PA5-9 (view: the world's rows) · 844x390 is the desktop", async (page, info) => {
+/* ══ PA5-8 density · PA5-6/7 in the full view · landscape (PA5-9 retired) ══ */
+group("view", "the world opens from the card · 844x390 is the desktop", async (page, info) => {
   const L = new Ledger(`view-${info.project.name}`);
   const vp = isWebKit(page) ? WK_PHONE : PHONES[0];
   await openPhone(page, "/dashboard", vp);
@@ -383,38 +381,18 @@ group("view", "PA5-9 (view: the world's rows) · 844x390 is the desktop", async 
   await page.locator('[data-bw="world"]').first().waitFor();
   await page.waitForTimeout(800);
   await mutate(page);
-  const phone = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-bw="row"]')].map((r) => [r.dataset.id!, { from: Number(r.dataset.from || NaN), to: Number(r.dataset.to || NaN), pasts: r.dataset.pasts ?? "" }])));
 
-  /* PA5-9 (view half) against the desktop Birds-eye at 1512 */
+  /* PA5-9's view half compared the phone's rows with the v150 desktop timeline, which the desktop no longer draws; it is
+     retired with that timeline (tests/e2e/RETIRED-desktop-birds-eye-world-v1.md). Both sides now call one engine
+     (lib/birdsWorld `bwRowsFromQc`), and src/lib/deskBirds.test.ts locks the phone's rows to it. */
   if (!isWebKit(page)) {
-    await page.setViewportSize({ width: 1512, height: 982 });
-    await page.goto("/queries?view=calendar");
-    await page.locator('[data-qc150="be-row"]').first().waitFor({ timeout: 30_000 });
-    await page.waitForTimeout(2500);
-    const desk = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-qc150="be-row"]')].map((r) => {
-      const c = r.querySelector<HTMLElement>('[data-qc150="be-bar"]');
-      return [r.dataset.id!, { from: Number(c?.dataset.from ?? NaN), title: c?.getAttribute("title") ?? "", pasts: [...r.querySelectorAll<HTMLElement>('[data-qc150="be-past"]')].map((p) => `${p.dataset.from}-${p.dataset.to}`).join(",") }];
-    })));
-    const dm = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-    for (const [where, set] of [["view", phone]] as const) {
-      const ids = Object.keys(set); let same = 0; const off: string[] = [];
-      for (const id of ids) {
-        const p = set[id], d = desk[id];
-        if (!d) { off.push(`${id}: not on the desktop`); continue; }
-        const endWords = /→ (.+)$/.exec(d.title)?.[1]?.trim() ?? "";
-        const ok = (Number.isNaN(p.from) && Number.isNaN(d.from)) || (p.from === d.from && dm(p.to) === endWords && p.pasts === d.pasts);
-        if (ok) same++; else off.push(`${id}: ${p.from}/${dm(p.to)}/${p.pasts} vs ${d.from}/${endWords}/${d.pasts}`);
-      }
-      L.check("PA5-9", `${where}: open queries (population ${ids.length} phone, ${Object.keys(desk).length} desktop)`, ids.length > 0 && ids.length === Object.keys(desk).length, "");
-      L.check("PA5-9", `${where}: every current bar's start and end, and every earlier stage, equal the desktop's`, off.length === 0 && same === ids.length, off.slice(0, 4).join(" | "));
-    }
     /* 844 × 390 is the desktop (false premise) */
     await page.setViewportSize(WIDE_LAND);
     await page.goto("/dashboard"); await page.waitForTimeout(3500);
     const wide = await page.evaluate(() => ({ dock: !!document.querySelector('[data-pa5="dock"]'), today: !!(window as unknown as { __v: (s: string) => HTMLElement[] }).__v('[data-pa5="today"]').length, mobile: matchMedia("(max-width: 767.98px)").matches }));
     L.check("PA5-8", "844x390 is the desktop layout (no dock, no phone Today)", !wide.dock && !wide.today && !wide.mobile, JSON.stringify(wide));
   }
-  L.done(isWebKit(page) ? 0 : 3, MUT_LOCK[MUT]?.[1]);
+  L.done(isWebKit(page) ? 0 : 1, MUT_LOCK[MUT]?.[1]);
 });
 
 /* ══ PA5-10 the card: the verb and a right swipe open the same journey; cancel records nothing; save; Undo ══ */

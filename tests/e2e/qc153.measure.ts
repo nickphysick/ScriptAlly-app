@@ -6,9 +6,9 @@
  *   S2  slips: there are some, each is one control named "agent, agency, status", the header's tint is the stage's.
  *   S3  the hover CTA: hidden at rest, shown on hover, 8px slide.
  *   S4  a slip opens the card; Escape closes it and focus comes back to that slip.
- *   S5  no rust or late colour in any text on the page (List and Birds-eye).
- *   S6  Birds-eye renders inside the framed card, its trailing labels in sentence case.
- *   Screens to reports/qc-v153/: list-top, list-hover, card-open, birds, and the ref's list and Birds-eye.
+ *   S5  no rust or late colour in any text on the List.
+ *   (S6 and S5's Birds-eye half read the v150 timeline and are retired with it: tests/e2e/RETIRED-desktop-birds-eye-world-v1.md.)
+ *   Screens to reports/qc-v153/: list-top, list-hover, card-open, and the ref's list and Birds-eye.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -131,30 +131,6 @@ for (const vp of SIZES) {
     L.done(8);
   });
 
-  test(`v153 birds-eye · ${vp.width}`, async ({ page }) => {
-    const L = new Ledger(`birds-${vp.width}`);
-    await openRoute(page, "/queries", vp);
-    await page.waitForSelector(`${PAGE} [data-qc153="bar"]`, { timeout: 60_000 });
-    await page.locator(`${PAGE} [data-qc153="bar"] button[data-v="birds"]`).click();
-    await page.waitForSelector(`${PAGE} [data-qc150="be-row"]`, { timeout: 30_000 });
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: `${DIR}/birds-${vp.width}.png` });
-    const r = await page.evaluate(([sel, rust]) => {
-      const card = document.querySelector(`${sel} .qc151-be`);
-      const marks = [...document.querySelectorAll<HTMLElement>(`${sel} [data-qc150="be-mark"]`)].map((e) => ({ t: e.textContent ?? "", tt: getComputedStyle(e).textTransform, ls: getComputedStyle(e).letterSpacing }));
-      const rusty: string[] = [];
-      document.querySelectorAll<HTMLElement>(`${sel} .qc151-be *`).forEach((e) => {
-        const cs = getComputedStyle(e);
-        for (const v of [cs.color, cs.backgroundColor, cs.borderLeftColor]) if ((rust as string[]).some((x) => v.includes(x))) rusty.push(`${e.className} ${v}`);
-      });
-      return { framed: !!card?.classList.contains("sa-slip") && !!card.querySelector(":scope > .sa-slip-in"), marks, rusty };
-    }, [PAGE, RUST] as const);
-    L.check("S6 Birds-eye is in the framed card", r.framed, `${r.framed}`);
-    L.check("S6 there are trailing labels", r.marks.length > 0, `${r.marks.length}`);
-    for (const m of r.marks) L.check(`S6 "${m.t}"`, m.t === m.t.toLowerCase().replace(/^./, (c) => m.t[0]) && m.tt === "none" && (m.ls === "normal" || m.ls === "0px"), `${m.tt} ${m.ls}`);
-    L.check("S5 no rust in Birds-eye", r.rusty.length === 0, r.rusty.slice(0, 5).join(" | "));
-    L.done(4);
-  });
 }
 
 test("the ref, for the side-by-side", async ({ page }) => {

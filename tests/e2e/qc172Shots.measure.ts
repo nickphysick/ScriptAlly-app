@@ -44,28 +44,7 @@ test("QC172 shots", async ({ page }) => {
     await page.mouse.move(2, 2);
     await page.screenshot({ path: `${DIR}/${name}.png` });
   }
-  const V = await list(page, { width: 1512, height: 982 });
-  await toCard(page, V);
-  await page.locator(`${V}[data-qc151='switch'] [data-v='birds']`).click();
-  await page.waitForTimeout(1500);
-  await page.mouse.move(2, 2);
-  /* All, with a row pointed at so its name label shows */
-  await page.locator(`${V}[data-qc150='be-track']`).nth(10).hover();
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: `${DIR}/04-birds-all.png` });
-  await page.locator(`${V}[data-qc150='zoom'] [data-z='3m']`).click();
-  await page.waitForTimeout(1500);
-  await page.mouse.move(2, 2);
-  await page.screenshot({ path: `${DIR}/05-birds-3m.png` });
-  await page.evaluate((V) => { const sc = document.querySelector<HTMLElement>(`${V}[data-qc150='birds']`)?.closest<HTMLElement>(".wpg-scroll"); if (sc) sc.scrollTop += 600; }, V);
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: `${DIR}/06-birds-3m-scrolled.png` });
-  /* not a ref: 3M brought back to today, where the overdue chips sit (the seed's campaign is longer than the mock's) */
-  await page.evaluate((V) => { const sc = document.querySelector<HTMLElement>(`${V}[data-qc150='birds']`)?.closest<HTMLElement>(".wpg-scroll"); if (sc) sc.scrollTop -= 600; }, V);
-  await page.locator(`${V}[data-qc150='today']`).click();
-  await page.waitForTimeout(1200);
-  await page.mouse.move(2, 2);
-  await page.screenshot({ path: `${DIR}/05b-birds-3m-today.png` });
+  /* 04–06 and 05b, the v150 Birds-eye timeline's screens, are retired with it (tests/e2e/RETIRED-desktop-birds-eye-world-v1.md) */
 
   /* the panel set (ref 07): Stage Partial and the reply date overdue; then folded open at its foot */
   const W = await list(page, { width: 1512, height: 982 });

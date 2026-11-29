@@ -87,7 +87,7 @@ const OLD_SAND = "rgb(230, 217, 198)";
 
 for (const vp of SIZES) {
   test.describe(`QC1521 §1 @ ${vp.width}`, () => {
-    test("L1 · queried: Queried caps #f2ebe0, its status header #f4eee5, its Birds-eye bars #f2ebe0 / #f7f2ea, and #e6d9c6 nowhere", async ({ page }) => {
+    test("L1 · queried: Queried caps #f2ebe0, its status header #f4eee5, and #e6d9c6 nowhere", async ({ page }) => {
       test.skip(!run("L1"));
       const L = new Ledger(`L1-${vp.width}`);
       /* the old colour, anywhere on the page: every element's own colours (backgrounds, text, borders, shadows) */
@@ -136,22 +136,9 @@ for (const vp of SIZES) {
       const s3 = await sweep();
       L.check("no element grouped by status computes to #e6d9c6", s3.hits.length === 0, JSON.stringify(s3.hits.slice(0, 6)));
 
-      /* Birds-eye: Queried's current bars */
-      await open(page, vp);
-      const queried = new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc151='row']")]
-        .filter((r) => /Queried/.test(r.querySelector("[data-qc1512='cap']")?.parentElement?.textContent ?? "")).map((r) => r.dataset.id ?? "")));
-      await click(page, "[data-qc151='switch'] [data-v='birds']"); await page.waitForTimeout(1500);
-      const bars = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc150='be-row']")].map((row) => ({
-        id: row.dataset.id ?? "", when: row.dataset.when ?? "",
-        cur: [...row.querySelectorAll<HTMLElement>("[data-qc150='be-bar']")].map((e) => getComputedStyle(e).backgroundColor)[0] ?? "",
-      })));
-      const qb = bars.filter((b) => queried.has(b.id) && b.cur);
-      L.check("population: Queried bars, watching and not", qb.some((b) => b.when === "watch") && qb.some((b) => b.when !== "watch"), JSON.stringify(qb.map((b) => b.when)));
-      L.check("Queried bars are #f2ebe0", qb.filter((b) => b.when !== "watch").every((b) => b.cur === "rgb(242, 235, 224)"), JSON.stringify([...new Set(qb.filter((b) => b.when !== "watch").map((b) => b.cur))]));
-      L.check("watch-and-wait Queried bars are #f7f2ea", qb.filter((b) => b.when === "watch").every((b) => b.cur === "rgb(247, 242, 234)"), JSON.stringify([...new Set(qb.filter((b) => b.when === "watch").map((b) => b.cur))]));
-      const s4 = await sweep();
-      L.check("no element on Birds-eye computes to #e6d9c6", s4.hits.length === 0, JSON.stringify(s4.hits.slice(0, 6)));
-      L.done(12);
+      /* the Birds-eye half (Queried's current bars on the v150 timeline) is retired with it:
+         tests/e2e/RETIRED-desktop-birds-eye-world-v1.md */
+      L.done(8);
     });
   });
 }

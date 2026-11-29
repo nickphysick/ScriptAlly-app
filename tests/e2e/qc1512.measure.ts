@@ -7,7 +7,8 @@
  * and against its named mutation (QC1512_MUTATE=L<n>, applied in the page).
  *
  *   L1 banner · L2 group cards · L3 header colours · L4 tags · L5 pills · L6 next number · L7 buttons · L8 rows
- *   L9 Birds-eye header · L10 bars · L11 filter panel. (L12 is the QC1511 and QC151 suites.)
+ *   L11 filter panel. (L12 is the QC1511 and QC151 suites.) L9 Birds-eye header, L10 bars and L7's Birds-eye half
+ *   are retired with the v150 timeline (tests/e2e/RETIRED-desktop-birds-eye-world-v1.md); L7 has no mutation now.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -61,14 +62,8 @@ const PAGE_MUT: Record<string, { css?: string; js?: string }> = {
   L5: { css: `[data-status="Queried"] .qc1512-cap.qc1512-cap { background: #f1f0ee !important; }` },
   /* the v151.1 phrase restored */
   L6: { js: observe(`for (const c of document.querySelectorAll('[data-qc151="next"]:not([data-m6])')) { c.setAttribute('data-m6', ''); const t = c.textContent.replace(/\\s+/g, ' ').trim(); c.textContent = t; }`) },
-  /* Birds-eye's buttons left pink */
-  L7: { css: `.qc151 .qc150-be .qc150-xa button[data-tone] { background: #f3c8ba !important; color: #1c130f !important; box-shadow: none !important; }` },
   /* tinted row ends restored */
   L8: { css: `.qc1511-tbl td.qc1512-tk { background: #f3e3dc !important; }` },
-  /* the white date header restored */
-  L9: { css: `.qc151 .qc150-be .qc150-bvh.qc150-bvh { background: #fff !important; } .qc151 .qc150-be .qc150-tdy.qc150-tdy { background: #1c130f !important; color: #f4eee5 !important; }` },
-  /* the old bar tints restored */
-  L10: { css: `.qc151 .qc150-be .qc150-bar--cur.qc150-bar--cur.qc150-t-q { background: #f4eee4 !important; } .qc151 .qc150-be .qc150-bar--cur.qc150-bar--cur.qc150-t-r { background: #f2e4df !important; } .qc151 .qc150-be .qc150-bar--cur.qc150-bar--cur.qc150-t-s { background: #e4e7e1 !important; } .qc151 .qc150-be .qc150-bar--cur.qc150-bar--cur.qc150-t-o { background: #dde3ea !important; }` },
   /* the colour squares restored */
   L11: { js: observe(`for (const c of document.querySelectorAll('[data-qc141="where-opt"]:not([data-m11])')) { c.setAttribute('data-m11', ''); const s = document.createElement('span'); s.className = 'qc141-m'; s.style.cssText = 'display:inline-block;width:10px;height:10px;border-radius:2px;background:#2a3a52;margin-right:6px'; c.prepend(s); }`) },
 };
@@ -276,7 +271,7 @@ for (const vp of SIZES) {
       L.done(6);
     });
 
-    test("L7 · buttons: navy yours, outlined Nudge, none else; Birds-eye's hover button is the list's", async ({ page }) => {
+    test("L7 · buttons: navy yours, outlined Nudge, none else", async ({ page }) => {
       test.skip(!run("L7"));
       const L = new Ledger(`L7-${vp.width}`);
       await open(page, vp);
@@ -289,22 +284,9 @@ for (const vp of SIZES) {
       L.check("Nudge / Close it: white, navy text, outlined #c9cfd8", nudge.length > 0 && nudge.every((x) => (x.btn!.label === "Nudge" || x.btn!.label === "Close it") && x.btn!.bg === WHITE && x.btn!.fg === NAVY && /rgb\(201, 207, 216\)/.test(x.btn!.sh)), JSON.stringify(nudge.slice(0, 2)));
       L.check("every Your move row has a button; gone quiet's is Close it", by("you").every((x) => !!x.btn) && by("quiet").every((x) => x.btn?.tone === "nudge" && x.btn?.label === "Close it"), "");
       L.check("With the agent and Closed: none", [...by("agent"), ...by("closed")].every((x) => !x.btn), "");
-      const list = new Map(rows.map((x) => [x.id, x]));
-      await click(page, "[data-qc151='switch'] [data-v='birds']"); await page.waitForTimeout(1500);
-      const be = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc150='be-row']")].map((row) => {
-        const b = row.querySelector<HTMLElement>("[data-qc150='be-act']");
-        const cs = b ? getComputedStyle(b) : null;
-        return { id: row.dataset.id ?? "", b: b ? { tone: b.dataset.tone ?? "", label: (b.childNodes[0]?.textContent ?? "").trim(), bg: cs!.backgroundColor, fg: cs!.color, sh: cs!.boxShadow } : null };
-      }));
-      L.check("Birds-eye population", be.length > 3 && be.filter((x) => x.b).length > 3, `${be.length}`);
-      const bad = be.filter((x) => {
-        const l = list.get(x.id);
-        if (!l || !x.b) return false;
-        if (!l.btn) return !(x.b.tone === "plain" && x.b.label === "Record a response" && x.b.bg === WHITE && x.b.fg === "rgb(91, 79, 71)");
-        return !(x.b.tone === l.btn.tone && x.b.label === l.btn.label && x.b.bg === l.btn.bg && x.b.fg === l.btn.fg);
-      });
-      L.check("Birds-eye: the list's colour and words for the same query", bad.length === 0, JSON.stringify(bad.slice(0, 3).map((x) => [x.b, list.get(x.id)?.btn])));
-      L.done(7);
+      /* Birds-eye's half (its hover button, the list's words and colour) retired with the v150 timeline:
+         tests/e2e/RETIRED-desktop-birds-eye-world-v1.md */
+      L.done(5);
     });
 
     test("L8 · rows: every row 68 ±1, closed too; no tinted start", async ({ page }) => {
@@ -321,60 +303,7 @@ for (const vp of SIZES) {
       L.done(4);
     });
 
-    test("L9 · Birds-eye's date header is navy; TODAY white; today's line on the TODAY tag after load, a drag and each zoom", async ({ page }) => {
-      test.skip(!run("L9"));
-      const L = new Ledger(`L9-${vp.width}`);
-      await open(page, vp, { view: "birds" });
-      await page.waitForTimeout(800);
-      const look = await page.evaluate(() => {
-        const h = document.querySelector<HTMLElement>("[data-qc150='daterow']"), t = document.querySelector<HTMLElement>("[data-qc150='today-tag']");
-        const mo = [...document.querySelectorAll<HTMLElement>("[data-qc150='month'] span")].map((s) => getComputedStyle(s).color);
-        return { h: !!h, bg: h ? getComputedStyle(h).backgroundColor : "", tBg: t ? getComputedStyle(t).backgroundColor : "", tFg: t ? getComputedStyle(t).color : "", mo };
-      });
-      L.check("population", look.h && look.mo.length > 0, JSON.stringify(look));
-      L.check("the date header navy", look.bg === NAVY, look.bg);
-      L.check("TODAY white with navy text", look.tBg === WHITE && look.tFg === NAVY, `${look.tBg} ${look.tFg}`);
-      L.check("month names white", look.mo.every((c) => c === WHITE), JSON.stringify([...new Set(look.mo)]));
-      const align = async (w: string) => {
-        const a = await page.evaluate(() => {
-          const line = document.querySelector<HTMLElement>("[data-qc150='today-line']")?.getBoundingClientRect();
-          const tag = document.querySelector<HTMLElement>("[data-qc150='today-tag']")?.getBoundingClientRect();
-          const ax = document.querySelector<HTMLElement>("[data-qc150='axis']")?.getBoundingClientRect();
-          return line && tag && ax ? { line: line.left, tag: tag.left + tag.width / 2, inView: tag.left >= ax.left && tag.right <= ax.right } : null;
-        });
-        L.check(`${w}: today's line on the TODAY tag ±1`, !!a && a.inView && Math.abs(a.line - a.tag) <= 1, JSON.stringify(a));
-      };
-      await align("load");
-      const ax = await page.locator("[data-qc150='axis']").first().boundingBox({ timeout: 5_000 }).catch(() => null);
-      if (ax) { await page.mouse.move(ax.x + ax.width / 2, ax.y + 40); await page.mouse.down(); await page.mouse.move(ax.x + ax.width / 2 - 140, ax.y + 40, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(1200); }
-      await align("drag");
-      for (const z of ["6w", "6m", "3m"]) {
-        await page.evaluate((zz) => ([...document.querySelectorAll<HTMLElement>("[data-qc150='zoom'] button")].find((b) => b.textContent?.trim().toLowerCase() === zz))?.click(), z);
-        await page.waitForTimeout(1000);
-        await align(`zoom ${z}`);
-      }
-      L.done(9);
-    });
 
-    test("L10 · bars: the current stage in its status colour (paler on watch-and-wait); the past grey", async ({ page }) => {
-      test.skip(!run("L10"));
-      const L = new Ledger(`L10-${vp.width}`);
-      await open(page, vp);
-      const status = new Map((await readRows(page)).map((x) => [x.id, x.st]));
-      await click(page, "[data-qc151='switch'] [data-v='birds']"); await page.waitForTimeout(1500);
-      const b = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc150='be-row']")].map((row) => ({
-        id: row.dataset.id ?? "", when: row.dataset.when ?? "",
-        cur: [...row.querySelectorAll<HTMLElement>("[data-qc150='be-bar']")].map((e) => getComputedStyle(e).backgroundColor),
-        past: [...row.querySelectorAll<HTMLElement>("[data-qc150='be-past']")].map((e) => getComputedStyle(e).backgroundColor),
-      })));
-      const cur = b.filter((x) => x.cur.length && status.has(x.id));
-      L.check("population", cur.length > 4 && cur.some((x) => x.when === "watch") && cur.some((x) => x.when !== "watch"), `${cur.length}`);
-      const bad = cur.filter((x) => { const c = STATUS_RGB[status.get(x.id)!]; return x.cur[0] !== (x.when === "watch" ? PALE[c] : c); });
-      L.check("current bars: the status colour", bad.length === 0, JSON.stringify(bad.slice(0, 3).map((x) => [status.get(x.id), x.when, x.cur[0]])));
-      const past = b.flatMap((x) => x.past);
-      L.check("past bars grey", past.length > 0 && past.every((c) => c === "rgb(233, 233, 228)"), JSON.stringify([...new Set(past)]));
-      L.done(3);
-    });
 
     test("L11 · filter panel: the Where it stands chips have no colour squares", async ({ page }) => {
       test.skip(!run("L11"));
