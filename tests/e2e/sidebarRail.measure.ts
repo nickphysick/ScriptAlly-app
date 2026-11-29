@@ -503,7 +503,8 @@ test.describe("sidebar materials v1 — the regrouped rail", () => {
     const labels = (await page.locator(".wsr-nav .wsr-ni .wsr-lbl").allTextContents()).map((t) => t.trim());
     console.log("[SR6.1] rail", JSON.stringify(labels));
     expect(labels).toEqual(["Dashboard", "Queries", "Agents", "Materials", "Tasks"]);
-    await expect(page.locator(".wsr-nav .wsr-sep")).toHaveCount(1);
+    /* sidebar layout v1 (28 Nov): the separator under Dashboard is gone — items are 6px apart with nothing between */
+    await expect(page.locator(".wsr-nav .wsr-sep")).toHaveCount(0);
     await expect(page.locator('[data-go="more"]')).toHaveCount(0);
     await page.locator('.wsr-ni[data-go="materials"]').click();
     await expect(page).toHaveURL(/\/materials\/letters$/);

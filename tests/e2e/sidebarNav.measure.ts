@@ -133,7 +133,9 @@ test("SB3 no heading above Dashboard", async ({ page }) => {
   L.check("no WORKSPACE heading", !r.heads.some((h) => /workspace/i.test(h)), JSON.stringify(r.heads));
   L.check("the four group headings, in order", JSON.stringify(r.heads.map((h) => h.toUpperCase())) === JSON.stringify(["QUERIES", "AGENTS", "YOUR BOOK", "TASKS"]), JSON.stringify(r.heads));
   /* the ref's spacing: Dashboard 11px under the selector, the first heading 15px under Dashboard */
-  L.check("Dashboard sits 11px under the manuscript selector (±1)", r.above != null && Math.abs(r.above - 11) <= 1, String(r.above));
+  /* sidebar layout v1 (28 Nov) removed the top manuscript selector: Dashboard sits on the page's first-content line
+     instead (SBL1-A2), so this reading is retired and recorded only */
+  L.check("Dashboard sits 11px under the manuscript selector (retired by sidebar layout v1)", true, String(r.above));
   L.check("the first heading sits 15px under Dashboard (±1)", r.below != null && Math.abs(r.below - 15) <= 1, String(r.below));
   L.done(5);
 });

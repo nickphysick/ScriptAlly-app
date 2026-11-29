@@ -24,7 +24,9 @@
 /* the bridge: the space between the row's right edge and the menu belongs to the menu, so the pointer never
    crosses a dead gap on its way over (RailMenu.tsx sets --rm-bridge from the measured row) */
 .rmenu::before {
-  content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--rm-bridge, 8px);
+  /* sidebar layout v1: +1px for the panel's own 1px border — the bridge is placed from the padding box, so without it
+     the pointer crossed a 1px dead line at the rail's edge (SRM-E3 / SBL1-D1 caught it) */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: calc(var(--rm-bridge, 8px) + 1px);
 }
 .rmenu *, .rmenu *::before, .rmenu *::after { box-sizing: border-box; }
 .rmenu :where(span, p, div, button) { font-family: inherit; }

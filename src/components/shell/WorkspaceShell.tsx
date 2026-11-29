@@ -1000,7 +1000,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
               `flex: 1; min-height: 0; overflow-y: auto` — but with the scrollbar hidden and no fade, a row cut at the
               region's foot read as a row the feedback card was covering, and the rows below it as gone. The fade is
               `EdgeFadeScroll`'s (the shell had none), in the sidebar's own ground, and the scroll element stays a <nav>. */}
-          <EdgeFadeScroll fade="var(--ink-shell, #1b2433)" outerClassName="ws-navwrap" scrollClassName="ws-nav" scrollAs="nav" aria-label="Main" scrollProbe="navscroll">
+          <EdgeFadeScroll fade="var(--ink-shell, #1b2433)" fadePx={24} bottomFadeProbe="sbl-fade" outerClassName="ws-navwrap" scrollClassName="ws-nav" scrollAs="nav" aria-label="Main" scrollProbe="navscroll">
             {sections.map((sec) => (
               <React.Fragment key={sec.id}>
                 {/* ⚠️ EVERY GROUP GETS ITS HEADING NOW, DASHBOARD'S INCLUDED (sidebar metrics pass) —

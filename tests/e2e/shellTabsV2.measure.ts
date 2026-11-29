@@ -140,7 +140,9 @@ async function a3Problems(page: Page): Promise<string[]> {
   const lc = s.logo.y + s.logo.h / 2, sc = s.search.y + s.search.h / 2;
   return Math.abs(lc - sc) <= 1 ? [] : [`the logo's centre ${lc.toFixed(1)} is ${(lc - sc).toFixed(1)} from the search field's ${sc.toFixed(1)}`];
 }
-const A3_BREAK = `.wsr-lgo, .ws-panel .ws-pin .ws-logo { top: 0 !important; }`;
+/* sidebar layout v1 (28 Nov): the logo is centred in a strip the bar's own height (`--sbl-top-h`), so the old fix (a
+   `top: -4px` nudge) is gone and removing it breaks nothing; the mutation now moves the strip 4px instead */
+const A3_BREAK = `.wsr-lgo, .ws-panel .ws-pin .ws-logo { position: relative !important; top: 4px !important; }`;
 
 async function proveLock(page: Page, label: string, problems: (p: Page) => Promise<string[]>, breakCss: string, mustRed = true) {
   const clean = await problems(page);

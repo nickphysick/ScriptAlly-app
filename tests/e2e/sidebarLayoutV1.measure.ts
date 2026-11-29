@@ -359,7 +359,8 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         if (await btn.count()) {
           await btn.click({ timeout: 5000 });
           await page.waitForTimeout(350);
-          const menu = await page.locator(".ws-ms-menu--port").isVisible().catch(() => false);
+          /* both layers mount a switcher, so there are two portalled menus: count the open one */
+          const menu = (await page.locator('.ws-ms-menu--port[data-open="true"]').count()) === 1;
           if (!menu) probs.push(`${st}: the click opened no manuscript menu`);
           await page.keyboard.press("Escape");
           await page.waitForTimeout(300);
@@ -490,7 +491,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
     await page.waitForTimeout(500);
     const hov = await page.evaluate(() => {
       const icon = document.querySelector<HTMLElement>(".wsr-lgo [data-sbl='open-icon'], .wsr-lgo .wsr-tog");
-      const tip = [...document.querySelectorAll<HTMLElement>("[role='tooltip']")].find((t) => t.getBoundingClientRect().width > 0);
+      const tip = [...document.querySelectorAll<HTMLElement>(".dk-tip--rail[role='tooltip']")].find((t) => t.getBoundingClientRect().width > 0);
       return { iconOpacity: icon ? parseFloat(getComputedStyle(icon).opacity) : 0, tip: tip?.textContent ?? null };
     });
     console.log("[SBL1-E1] hover", JSON.stringify(hov));

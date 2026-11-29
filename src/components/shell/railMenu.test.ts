@@ -52,7 +52,8 @@ describe("shell rail menu v1 — the rows", () => {
     for (const v of ["min-width: 214px", "padding: 6px", "border-radius: 12px", "background: #1f2a3b", "border: 1px solid"]) expect(menu, v).toContain(v);
     /* an overflow on the menu clips its ::before bridge and opens a dead gap (SRM-E3 found it) */
     expect(menu).not.toMatch(/overflow/);
-    expect(rule(".rmenu::before")).toContain("width: var(--rm-bridge");
+    /* sidebar layout v1: the bridge also spans the panel's 1px border */
+    expect(rule(".rmenu::before")).toContain("width: calc(var(--rm-bridge, 8px) + 1px)");
     const row = rule(".rmenu .rm-row");
     /* sidebar layout v1: 32px rows, serif 14.5, icon then label (was 36, 15, label and tag spread apart) */
     for (const v of ["height: 32px", "padding: 0 10px", "border-radius: 8px", "font: 400 14.5px/1 var(--sp-serif)"]) expect(row, v).toContain(v);

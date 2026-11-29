@@ -87,7 +87,9 @@ test.describe("shell rail menu v1 — the rail's menu, measured", () => {
     await hoverRow(page, "queries");
     const rows = await menuRows(page);
     console.log("[SRM-E2]", JSON.stringify(rows));
-    expect(rows.map((r) => r.text)).toEqual(["Query Centre", "Responses", "Analytics"]);
+    /* sidebar layout v1 (28 Nov): the panel prints the full sidebar's own labels (`sidebarLabel`), so Query Centre reads
+       "Queries" there, as it does in the expanded sidebar */
+    expect(rows.map((r) => r.text)).toEqual(["Queries", "Responses", "Analytics"]);
     expect(rows.filter((r) => r.cur).map((r) => r.text)).toEqual(["Responses"]);
     expect(rows.filter((r) => /\bcur\b/.test(r.cls)).map((r) => r.text)).toEqual(["Responses"]);
   });
@@ -144,7 +146,8 @@ test.describe("shell rail menu v1 — the rail's menu, measured", () => {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(200);
     expect(await menuCount(page)).toBe(1);
-    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Query Centre");
+    /* sidebar layout v1: the row reads the sidebar's label, "Queries" (see SRM-E2) */
+    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Queries");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await page.waitForTimeout(600);
