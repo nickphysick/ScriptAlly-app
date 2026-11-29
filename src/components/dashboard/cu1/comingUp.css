@@ -92,6 +92,18 @@
 @media (prefers-reduced-motion: reduce) { .eb-pop, .eb-pop.on { transition: none; } }
 
 /* the tooltip (portalled to <body>) */
-.cu-tip { position: fixed; z-index: 1000; max-width: 280px; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, 0.06), 0 12px 32px rgba(31, 38, 51, 0.18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; }
-.cu-tip b { font-weight: 600; }
-.cu-tip i { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; font-style: normal; color: #4a4f5a; }
+/* Expected back v2 (ref .rtip) — the row's tooltip: fixed to the page (portalled to <body>, placed by `placeTip`, so
+   never clipped and never past the window), 270px, then a hairline and the agent's reply policy with a small round icon.
+   It fades and rises 4px in once each time it opens (150ms); under reduced motion it simply shows. */
+.cu-tip { position: fixed; z-index: 1000; box-sizing: border-box; width: 270px; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, 0.06), 0 12px 32px rgba(31, 38, 51, 0.18); font: 400 14px/1.4 var(--sp-serif); color: #4a4f5a; pointer-events: none; animation: cu-tip-in 150ms ease-out both; }
+.cu-tip b { font-weight: 600; color: #1c130f; }
+.cu-tip .cu-tip-ag { font-style: italic; }
+.cu-tip .cu-tip-more { display: block; margin-top: 4px; color: #4a4f5a; }
+.cu-tip .cu-pol { display: flex; gap: 9px; margin-top: 9px; padding-top: 9px; border-top: 1px solid #ece7df; }
+.cu-tip .cu-pol-ic { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; font: 700 11px/1 var(--sp-serif); font-style: normal; }
+.cu-tip .cu-pol.is-no .cu-pol-ic { background: #2a3a52; color: #fff; }
+.cu-tip .cu-pol.is-all .cu-pol-ic { background: #eef1f5; color: #2a3a52; box-shadow: inset 0 0 0 1px #c9d2df; }
+.cu-tip .cu-pol.is-un .cu-pol-ic { background: #f3efe9; color: #8b8478; }
+.cu-tip .cu-pol small { display: block; font-size: 13px; color: #6b6f78; }
+@keyframes cu-tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cu-tip { animation: none; } }

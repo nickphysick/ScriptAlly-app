@@ -21,7 +21,7 @@
  * v1.1: the head is the title and "See all N →" (Birds-eye); the footnote is the "i" and its sentence, no "N more".
  * Dashboard hover v1: a hovered row tints and one sheen runs along its bar from the today line to the reply date.
  */
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Frame } from "../v2/Frame";
 import { StatusDot } from "../../StatusDot";
@@ -31,10 +31,11 @@ import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebCapText, type CuItem, type CuScale,
+  EB_FOOT, EB_POLICY_ICON, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebCapText, ebPolicyLine, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
 import { seeAllParts } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
+import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import "./comingUp.css";
 
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
@@ -73,7 +74,18 @@ function cuBar(it: CuItem, s: CuScale, quietDays: number): React.ReactNode[] {
   return out;
 }
 
+/** the tooltip's anchor: the pointer, or (keyboard focus) the row's own corner. The tooltip is placed from it after it has
+ *  been measured (`placeTip`), so it always sits wholly inside the window. */
 interface Tip { id: string; x: number; y: number; more: string | null }
+/** Expected back v2 — keep the tooltip inside the window: right of and below the anchor; flipped left / above when it
+ *  would cross the window's edge; never closer than 8px to any edge */
+export const TIP_EDGE = 8;
+export function placeTip(x: number, y: number, w: number, h: number, vw: number, vh: number): { left: number; top: number } {
+  let left = x + 14, top = y + 18;
+  if (left + w > vw - TIP_EDGE) left = Math.max(TIP_EDGE, Math.min(vw - TIP_EDGE - w, x - 14 - w));
+  if (top + h > vh - TIP_EDGE) top = Math.max(TIP_EDGE, y - 12 - h);
+  return { left: Math.max(TIP_EDGE, left), top: Math.max(TIP_EDGE, top) };
+}
 
 export const ComingUp: React.FC<{
   loading: boolean;
@@ -125,7 +137,30 @@ export const ComingUp: React.FC<{
     setTip({ id: row.dataset.id ?? "", x: e.clientX, y: e.clientY, more: cut ? cap!.textContent : null });
   };
   const onLeave = () => { setHover(null); setTip(null); };
+  /* v2 — the keyboard opens it too: focusing a row shows its tooltip under the row's name column */
+  const onFocusRow = (e: React.FocusEvent<HTMLDivElement>) => {
+    const row = e.currentTarget, box = row.getBoundingClientRect();
+    setTip({ id: row.dataset.id ?? "", x: box.left + (s ? s.NW : 0), y: box.bottom - 18, more: null });
+  };
+  /* …and it hides on blur, Escape (the app's one Escape handler, as a page's own pop-up) and any scroll */
+  useEscapeLayer(!!tip, () => setTip(null), ESC_LEVEL.page);
+  useEffect(() => {
+    if (!tip) return undefined;
+    const hide = () => setTip(null);
+    window.addEventListener("scroll", hide, { capture: true, passive: true });
+    window.addEventListener("resize", hide);
+    return () => { window.removeEventListener("scroll", hide, { capture: true }); window.removeEventListener("resize", hide); };
+  }, [!!tip]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tipRef = useRef<HTMLDivElement | null>(null);
   const tipItem = tip ? items.find((it) => it.r.id === tip.id) ?? null : null;
+  /* placed after it is measured, before the paint: never clipped, never past the window (set here, not in the JSX, so
+     React's own render never puts it back where it was) */
+  useLayoutEffect(() => {
+    const el = tipRef.current;
+    if (!el || !tip) return;
+    const { left, top } = placeTip(tip.x, tip.y, el.offsetWidth, el.offsetHeight, window.innerWidth, window.innerHeight);
+    el.style.left = px(left); el.style.top = px(top);
+  });
   const hx = s && hover != null ? s.X(hover) : null;
 
   const rulerRow = s && ruler ? (
@@ -176,7 +211,7 @@ export const ComingUp: React.FC<{
               {items.map((it, i) => (
                 <div key={it.r.id} className="cu-row" data-cu="row" data-id={it.r.id} data-d={it.d} role="button" tabIndex={0}
                   aria-label={`${it.tip[0]}. ${ebCapText(it.cap)}.`} style={{ height: px(CU_ROW) }}
-                  onClick={() => onOpen(it.r.id)}
+                  onClick={() => onOpen(it.r.id)} onFocus={onFocusRow} onBlur={() => setTip(null)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(it.r.id); } }}>
                   <span className="cu-who" style={s ? { width: px(s.NW) } : undefined}>
                     <span className="cu-sg" data-cu="glyph"><StatusDot status={it.r.status} overrideSize={15} decorative /></span>
@@ -209,11 +244,20 @@ export const ComingUp: React.FC<{
           ) : null}
         </div>
       </div>
-      {tip && tipItem && typeof document !== "undefined" ? createPortal(
-        <div className="cu-tip" data-cu="tip" style={{ left: px(Math.min(window.innerWidth - 290, tip.x + 14)), top: px(tip.y + 18) }}>
-          <b>{tipItem.r.name}</b>{tipItem.r.agency ? `, ${tipItem.r.agency}` : ""}<br />{tipItem.tip[1]}
-          {tip.more ? <i>{tip.more}</i> : null}
-        </div>, document.body) : null}
+      {tip && tipItem && typeof document !== "undefined" ? (() => {
+        /* Expected back v2 (ref): who and where it stands, then a hairline and the agent's reply policy, from their card */
+        const pl = ebPolicyLine(tipItem.pol, tipItem.d, nowMs);
+        return createPortal(
+          <div ref={tipRef} className="cu-tip" data-cu="tip" data-id={tipItem.r.id} data-pol={tipItem.pol} role="tooltip">
+            <b data-cu="tip-name">{tipItem.r.name}</b>{tipItem.r.agency ? <>, <i className="cu-tip-ag" data-cu="tip-agency">{tipItem.r.agency}</i></> : null}<br />
+            <span data-cu="tip-line">{tipItem.tip[1]}</span>
+            {tip.more ? <span className="cu-tip-more">{tip.more}</span> : null}
+            <div className={`cu-pol is-${tipItem.pol}`} data-cu="tip-pol" data-pol={tipItem.pol}>
+              <i className="cu-pol-ic" data-cu="tip-icon" aria-hidden="true">{EB_POLICY_ICON[tipItem.pol]}</i>
+              <span><b data-cu="tip-pol-title">{pl.title}</b>{pl.sub ? <small data-cu="tip-pol-sub">{pl.sub}</small> : null}</span>
+            </div>
+          </div>, document.body);
+      })() : null}
     </Frame>
   );
 };

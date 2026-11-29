@@ -355,7 +355,7 @@ export const Dash58: React.FC<Dash58Props> = ({
      query With you holds. */
   const quietDays = quietWeeksOf(currentUser) * 7;
   const withYou = useMemo(() => withYouItems(nextPlan), [nextPlan]);
-  const back = useMemo(() => expectedBack(taskCtx.qcRows, now.getTime(), withYouIds(withYou)), [taskCtx, now, withYou]);
+  const back = useMemo(() => expectedBack(taskCtx.qcRows, now.getTime(), withYouIds(withYou), agents), [taskCtx, now, withYou, agents]);
 
   const run = (a: ListAction) => {
     /* Record a response v1 — a response is the query's card and its composer, over the dashboard */

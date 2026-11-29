@@ -11,7 +11,7 @@ import type { EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import { DAY, bwRow, type BwRow } from "./birdsWorld";
 import {
-  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, ebCap, ebCapText,
+  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, ebCap, ebCapText, ebPolicyOf, ebPolicyLine, EB_POLICY_ICON,
 } from "./comingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime(); // Sat 28 Nov 2026
@@ -124,3 +124,30 @@ describe("Expected back — the empty ruler (Phase 3)", () => {
   });
 });
 
+
+describe("Expected back v2 — the agent's reply policy on the tooltip", () => {
+  it("maps the one field (Agent.noResponseMeansNo), the query's own answer first; anything else is not recorded", () => {
+    expect(ebPolicyOf({}, { noResponseMeansNo: true })).toBe("no");
+    expect(ebPolicyOf({}, { noResponseMeansNo: false })).toBe("all");
+    expect(ebPolicyOf({}, {})).toBe("un");
+    expect(ebPolicyOf(undefined, undefined)).toBe("un");
+    expect(ebPolicyOf({}, { noResponseMeansNo: "yes" })).toBe("un");
+    expect(ebPolicyOf({ nrmnOverride: false }, { noResponseMeansNo: true })).toBe("all");
+    expect(ebPolicyOf({ nrmnOverride: true }, {})).toBe("no");
+  });
+  it("the three lines, in the ref's words; only not-recorded has no sub-line", () => {
+    expect(ebPolicyLine("no", 10, NOW)).toEqual({ title: "No reply means no", sub: "If nothing comes by Tue 8 Dec, treat it as a pass." });
+    expect(ebPolicyLine("all", 10, NOW)).toEqual({ title: "Replies to everyone", sub: "If nothing comes, a nudge is worth sending." });
+    expect(ebPolicyLine("un", 10, NOW)).toEqual({ title: "Reply policy not recorded", sub: "" });
+    expect(EB_POLICY_ICON).toEqual({ no: "✕", all: "✓", un: "?" });
+  });
+  it("expectedBack reads each row's agent", () => {
+    const rows = [qc("a", [[Q.QUERIED, -20]], 6), qc("b", [[Q.QUERIED, -20]], 8), qc("c", [[Q.QUERIED, -20]], 9)];
+    (rows[0].query as { agentId?: string }).agentId = "ag-no";
+    (rows[1].query as { agentId?: string }).agentId = "ag-all";
+    (rows[2].query as { agentId?: string }).agentId = "ag-none";
+    const agents = [{ id: "ag-no", noResponseMeansNo: true }, { id: "ag-all", noResponseMeansNo: false }, { id: "ag-none" }];
+    expect(expectedBack(rows, NOW, NONE, agents).items.map((x) => [x.r.id, x.pol])).toEqual([["a", "no"], ["b", "all"], ["c", "un"]]);
+    expect(expectedBack(rows, NOW, NONE).items.every((x) => x.pol === "un")).toBe(true);
+  });
+});

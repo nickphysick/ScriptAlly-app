@@ -48,6 +48,8 @@ export interface CuItem {
   cap: EbCap;
   /** the tooltip's two lines */
   tip: [string, string];
+  /** Expected back v2 — the agent's reply policy, for the tooltip's last line (`ebPolicyOf`) */
+  pol: EbPolicy;
 }
 
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
@@ -83,6 +85,30 @@ export function cuTip(r: BwRow, nowMs: number): [string, string] {
   return [`${r.name}${r.agency ? `, ${r.agency}` : ""}`, `${stageWord(r.status)} ${dm(last.d, nowMs)} · reply by ${weekdayDay(d, nowMs)}`];
 }
 
+/**
+ * Expected back v2 — THE AGENT'S REPLY POLICY, from the one field the app keeps it in: `Agent.noResponseMeansNo`
+ * (absent = not stated; true = no reply means a pass; false = they reply either way), with the query's own answer
+ * (`Query.nrmnOverride`, the drawer's) first — the same precedence the To-do task reads (db.tsx), so the tooltip and the
+ * task never disagree. Three forms, nothing else: "no" (No reply means no), "all" (Replies to everyone), "un" (not
+ * recorded — absent, or anything that is not a boolean).
+ */
+export type EbPolicy = "no" | "all" | "un";
+export function ebPolicyOf(q: { nrmnOverride?: unknown } | null | undefined, a: { noResponseMeansNo?: unknown } | null | undefined): EbPolicy {
+  const v = typeof q?.nrmnOverride === "boolean" ? q.nrmnOverride : a?.noResponseMeansNo;
+  return v === true ? "no" : v === false ? "all" : "un";
+}
+/** the tooltip's policy line: its title, and a sub-line (13px muted) or "" for none */
+export function ebPolicyLine(p: EbPolicy, d: number, nowMs: number): { title: string; sub: string } {
+  switch (p) {
+    case "no": return { title: "No reply means no", sub: `If nothing comes by ${weekdayDay(d, nowMs)}, treat it as a pass.` };
+    case "all": return { title: "Replies to everyone", sub: "If nothing comes, a nudge is worth sending." };
+    case "un": return { title: "Reply policy not recorded", sub: "" };
+    default: { const unhandled: never = p; return unhandled; }
+  }
+}
+/** the policy's round icon: ✕ on navy, ✓ on pale, ? on pale */
+export const EB_POLICY_ICON: Record<EbPolicy, string> = { no: "✕", all: "✓", un: "?" };
+
 export interface ExpectedBack {
   /** the rows shown: five at most, soonest first */
   items: CuItem[];
@@ -91,11 +117,18 @@ export interface ExpectedBack {
 }
 
 /** Expected back, from the Query Centre's rows (`buildQcRows`); `withYou` is every query id With you holds */
-export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: ReadonlySet<string>): ExpectedBack {
+export function expectedBack(
+  qcRows: readonly QcRow[], nowMs: number, withYou: ReadonlySet<string>,
+  /* v2 — the writer's agents, for each row's reply policy (`ebPolicyOf`); left out, every row reads "not recorded" */
+  agents: readonly { id: string; noResponseMeansNo?: unknown }[] = [],
+): ExpectedBack {
+  const byQ = new Map(qcRows.map((r) => [r.id, r.query]));
+  const byA = new Map(agents.map((a) => [a.id, a]));
   const all = bwRowsFromQc(qcRows, [], nowMs)
     .filter((r) => cuEligible(r, withYou, nowMs))
     .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id));
-  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, cap: ebCap(r.due as number), tip: cuTip(r, nowMs) }));
+  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, cap: ebCap(r.due as number), tip: cuTip(r, nowMs),
+    pol: ebPolicyOf(byQ.get(r.id), byA.get(byQ.get(r.id)?.agentId ?? "")) }));
   return { items, total: all.length };
 }
 
