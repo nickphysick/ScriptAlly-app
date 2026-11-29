@@ -2,20 +2,22 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * DASHBOARD "COMING UP" v1 (28 Nov; ref design-refs/dashboard-coming-up-v6.html) — the model behind the card that
- * replaced Expected back: a slice of Birds-eye, 14 days back to 42 ahead, at most five rows.
+ * DASHBOARD "COMING UP" v1 (28 Nov; ref design-refs/dashboard-coming-up-v6.html) — the model behind the middle column's
+ * second card: a slice of Birds-eye, 14 days back to 42 ahead, at most five rows. DASHBOARD "WITH YOU" + "EXPECTED BACK"
+ * v1 (29 Nov; ref design-refs/dashboard-with-you-expected-back-v4.html) gives the card one job: it is Expected back.
  *
  * ⚠️ THE ROWS ARE BIRDS-EYE'S OWN (`bwRowsFromQc` over the Query Centre's rows) and the bar is drawn by Birds-eye's
  * rules (`rowSegs`), so the card and the Queries page can never disagree about a date.
  *
- *   which    open, with a date from 14 days ago to 42 ahead: a requested partial or full's send-by date (with you), or
- *            the agent's reply-by date (waiting). Never closed, an offer, no date, or gone quiet (Next up has those).
- *   order    soonest date first (so past dates lead), then the name; five at most.
- *   words    "Send partial" / "Send full" / "Reply due" / "Nudge", then the timing: "today", "tomorrow", "in N days" up
- *            to 13, "in N weeks" after (spanDays); past: "was due N days ago". No word that scolds a date (CLAUDE.md copy).
+ *   which    ONLY a query waiting on the agent whose reply-by date is today or up to 42 days ahead. Never a send-by
+ *            (a requested partial or full), a date already passed, an offer, a closed query, a query with no date —
+ *            and never a query With you holds (`withYou` ids: its nudges, closes and the rest). One job per card.
+ *   order    soonest date first, then the name; five rows at most. The header counts every match.
+ *   words    "Reply due", then "today", "tomorrow", "in N days" up to 13, "in N weeks" after (spanDays). No word
+ *            that scolds a date (CLAUDE.md copy).
  */
 import { QueryStatus } from "../types";
-import { bwRowsFromQc, dateOf, dm, isGoneQuiet, type BwRow } from "./birdsWorld";
+import { bwRowsFromQc, dateOf, dm, type BwRow } from "./birdsWorld";
 import { stageWord, weekdayDay } from "./deskBirds";
 import { spanDays } from "./phoneV5";
 import { dayMonth } from "./dates";
@@ -32,12 +34,10 @@ export const CU_NAME_MIN = 168, CU_NAME_SHARE = 0.31;
 /** the ruler: no label within this of the Today pill (the prompt's 52; the ref's 50 between labels) */
 export const CU_PILL_CLEAR = 52, CU_LABEL_GAP = 50, CU_EDGE = 20;
 
-export type CuKind = "send-partial" | "send-full" | "reply" | "nudge";
 export interface CuItem {
   r: BwRow;
-  /** the date the row is about, in days from today (`r.due`) */
+  /** the reply-by date, in days from today (`r.due`) */
   d: number;
-  kind: CuKind;
   /** the caption: the first part in 600 ink, then the rest */
   verb: string;
   when: string;
@@ -46,44 +46,41 @@ export interface CuItem {
 }
 
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
-const ASKED = new Set<string>([QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED]);
 
-/** the timing: "today", "tomorrow", "in 6 days", "in 3 weeks"; past: "was due 4 days ago" */
+/** the timing: "today", "tomorrow", "in 6 days", "in 3 weeks" */
 export function cuWhen(d: number): string {
-  if (d < 0) return `was due ${spanDays(-d)} ago`;
-  return d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${spanDays(d)}`;
+  return d <= 0 ? "today" : d === 1 ? "tomorrow" : `in ${spanDays(d)}`;
 }
+export const CU_VERB = "Reply due";
 
-export function cuKind(r: BwRow): CuKind {
-  if (r.you) return r.status === QueryStatus.FULL_REQUESTED ? "send-full" : "send-partial";
-  return (r.due ?? 0) < 0 ? "nudge" : "reply";
-}
-export const CU_VERB: Record<CuKind, string> = { "send-partial": "Send partial", "send-full": "Send full", reply: "Reply due", nudge: "Nudge" };
-
-/** is this row one of the card's? (before the window and the cap) */
-export function cuEligible(r: BwRow, quietDays: number): boolean {
-  if (r.closed || r.due == null || !r.ev.length || isOffer(r.status)) return false;
-  if (r.you && !ASKED.has(r.status)) return false;
-  if (isGoneQuiet(r, quietDays)) return false;
-  return r.due >= -CU_BACK && r.due <= CU_AHEAD;
+/** is this row Expected back's? (before the cap) — the agent's move, a reply-by date from today to 42 days ahead */
+export function cuEligible(r: BwRow, withYou: ReadonlySet<string>): boolean {
+  if (r.closed || r.you || r.sendBy || r.due == null || !r.ev.length || isOffer(r.status)) return false;
+  if (withYou.has(r.id)) return false;
+  return r.due >= 0 && r.due <= CU_AHEAD;
 }
 
 export function cuTip(r: BwRow, nowMs: number): [string, string] {
   const d = r.due as number, last = r.ev[r.ev.length - 1];
-  const which = r.you ? "send by" : d < 0 ? "reply was due" : "reply by";
-  return [`${r.name}${r.agency ? `, ${r.agency}` : ""}`, `${stageWord(r.status)} ${dm(last.d, nowMs)} · ${which} ${weekdayDay(d, nowMs)}`];
+  return [`${r.name}${r.agency ? `, ${r.agency}` : ""}`, `${stageWord(r.status)} ${dm(last.d, nowMs)} · reply by ${weekdayDay(d, nowMs)}`];
 }
 
-/** the card's rows, from the Query Centre's rows (`buildQcRows`) */
-export function comingUp(qcRows: readonly QcRow[], nowMs: number, quietDays: number): CuItem[] {
-  return bwRowsFromQc(qcRows, [], nowMs)
-    .filter((r) => cuEligible(r, quietDays))
-    .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id))
-    .slice(0, CU_MAX)
-    .map((r): CuItem => {
-      const kind = cuKind(r);
-      return { r, d: r.due as number, kind, verb: CU_VERB[kind], when: cuWhen(r.due as number), tip: cuTip(r, nowMs) };
-    });
+export interface ExpectedBack {
+  /** the rows shown: five at most, soonest first */
+  items: CuItem[];
+  /** every query matching the rule (the header's count) */
+  total: number;
+  /** past five: how many more, and the sixth's reply-by date in days from today */
+  more: { n: number; d: number } | null;
+}
+
+/** Expected back, from the Query Centre's rows (`buildQcRows`); `withYou` is every query id With you holds */
+export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: ReadonlySet<string>): ExpectedBack {
+  const all = bwRowsFromQc(qcRows, [], nowMs)
+    .filter((r) => cuEligible(r, withYou))
+    .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id));
+  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, verb: CU_VERB, when: cuWhen(r.due as number), tip: cuTip(r, nowMs) }));
+  return { items, total: all.length, more: all.length > CU_MAX ? { n: all.length - CU_MAX, d: all[CU_MAX].due as number } : null };
 }
 
 /* ── the slice's scale ── */

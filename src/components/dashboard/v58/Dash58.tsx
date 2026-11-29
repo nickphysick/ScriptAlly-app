@@ -62,7 +62,8 @@ import { UNDATED_FROM, wholeWeeksQuerying } from "../../../lib/dash2";
 import { queriesForIds } from "../../../lib/queriesFilterParam";
 import { howItsGoing, stageMarks, withoutContradictions } from "../../../lib/dash3";
 import { ComingUp } from "../cu1/ComingUp";
-import { CU_BIRDS_SEARCH, comingUp } from "../../../lib/comingUp";
+import { CU_BIRDS_SEARCH, expectedBack } from "../../../lib/comingUp";
+import { withYouIds, withYouItems } from "../../../lib/withYou";
 import { quietWeeksOf } from "../../../lib/queryState";
 import { Dash3GsRow } from "../v3/Dash3GsRow";
 import { Dash3Reminder } from "../v3/Dash3Reminder";
@@ -347,10 +348,14 @@ export const Dash58: React.FC<Dash58Props> = ({
     [queries, agents, scopedQueries, scopedActivities, now],
   );
 
-  /* Dashboard "Coming up" v1: a slice of Birds-eye over the same rows — what's due from 14 days ago to 42 ahead.
-     Gone quiet is the writer's setting (Settings › "A query goes quiet after"), in days, as Birds-eye reads it. */
+  /* Dashboard "Coming up" v1: a slice of Birds-eye over the same rows. Gone quiet is the writer's setting (Settings ›
+     "A query goes quiet after"), in days, as Birds-eye reads it (the bars use it).
+     Dashboard "With you" + "Expected back" v1 — one job per card: With you is the writer's move (Next up's tasks, its
+     "Coming up" fallback dropped); Expected back is the agent's (reply-by dates today to 42 days ahead), and never a
+     query With you holds. */
   const quietDays = quietWeeksOf(currentUser) * 7;
-  const coming = useMemo(() => comingUp(taskCtx.qcRows, now.getTime(), quietDays), [taskCtx, now, quietDays]);
+  const withYou = useMemo(() => withYouItems(nextPlan), [nextPlan]);
+  const back = useMemo(() => expectedBack(taskCtx.qcRows, now.getTime(), withYouIds(withYou)), [taskCtx, now, withYou]);
 
   const run = (a: ListAction) => {
     /* Record a response v1 — a response is the query's card and its composer, over the dashboard */
@@ -723,7 +728,7 @@ export const Dash58: React.FC<Dash58Props> = ({
               {/* Dashboard "Coming up" v1 (ref design-refs/dashboard-coming-up-v6.html), in Expected back's slot: a row opens
                   its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
                   empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
-              <ComingUp loading={loading} items={pre ? [] : coming} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
+              <ComingUp loading={loading} items={pre ? [] : back.items} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
                 onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
             </div>
             <div className="d2-right" data-d2="right">

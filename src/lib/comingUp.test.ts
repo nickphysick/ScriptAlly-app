@@ -11,7 +11,7 @@ import type { EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import { DAY, bwRow, type BwRow } from "./birdsWorld";
 import {
-  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, comingUp, cuEligible, cuKind, cuRuler, cuScale, cuTip, cuWhen, CU_VERB,
+  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB,
 } from "./comingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime(); // Sat 28 Nov 2026
@@ -29,51 +29,46 @@ function qc(id: string, spans: [QueryStatus, number][], due: number | null, kind
 const R = (row: QcRow): BwRow => bwRow({ id: row.id, row, court: "agent" } as unknown as EyeRow, NOW);
 const QUIET = 42;
 
-describe("Coming up v1 — which queries", () => {
-  it("open with a date from 14 days ago to 42 ahead; never offers, no date, gone quiet, or outside the window", () => {
-    const ok = (row: QcRow) => cuEligible(R(row), QUIET);
+const NONE = new Set<string>();
+
+describe("Expected back (With you + Expected back v1) — which queries", () => {
+  it("waiting on the agent, a reply-by date from today to 42 ahead; never a send-by, a past date, an offer, no date, or beyond", () => {
+    const ok = (row: QcRow) => cuEligible(R(row), NONE);
     expect(ok(qc("reply", [[Q.QUERIED, -20]], 10))).toBe(true);
-    expect(ok(qc("edge-back", [[Q.QUERIED, -60]], -CU_BACK))).toBe(true);
+    expect(ok(qc("today", [[Q.QUERIED, -20]], 0))).toBe(true);
     expect(ok(qc("edge-ahead", [[Q.QUERIED, -6]], CU_AHEAD))).toBe(true);
-    expect(ok(qc("too-old", [[Q.QUERIED, -60]], -CU_BACK - 1))).toBe(false);
     expect(ok(qc("too-far", [[Q.QUERIED, -6]], CU_AHEAD + 1))).toBe(false);
+    expect(ok(qc("past", [[Q.QUERIED, -60]], -1))).toBe(false);
     expect(ok(qc("nodate", [[Q.QUERIED, -20]], null))).toBe(false);
     expect(ok(qc("offer", [[Q.QUERIED, -60], [Q.OFFER, -3]], 5))).toBe(false);
-    /* gone quiet (waiting, more than the setting's days past the date) stays with Next up */
-    expect(cuEligible(R(qc("quiet", [[Q.QUERIED, -60]], -10)), 7)).toBe(false);
-    expect(cuEligible(R(qc("quiet", [[Q.QUERIED, -60]], -10)), 42)).toBe(true);
-    /* with you: only a requested partial or full, by its send-by date */
-    expect(ok(qc("partial", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"))).toBe(true);
-    expect(ok(qc("full", [[Q.QUERIED, -40], [Q.FULL_REQUESTED, -5]], 16, "sendBy"))).toBe(true);
+    expect(ok(qc("partial", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"))).toBe(false);
+    expect(ok(qc("full", [[Q.QUERIED, -40], [Q.FULL_REQUESTED, -5]], 16, "sendBy"))).toBe(false);
+    /* a query With you holds (a booked nudge, a recheck) is never Expected back's */
+    expect(cuEligible(R(qc("held", [[Q.QUERIED, -20]], 10)), new Set(["held"]))).toBe(false);
   });
-  it("soonest first (past dates lead), five at most, through Birds-eye's own rows", () => {
+  it("soonest first, five rows; the count is every match and the more line names the sixth's date", () => {
     const rows = [
       qc("c", [[Q.QUERIED, -24]], 32), qc("a", [[Q.QUERIED, -63]], -7), qc("b", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"),
-      qc("d", [[Q.QUERIED, -32], [Q.PARTIAL_REQUESTED, -4]], 10, "sendBy"), qc("e", [[Q.QUERIED, -30], [Q.PARTIAL_REQUESTED, -8], [Q.PARTIAL_SENT, -4]], 38),
-      qc("f", [[Q.QUERIED, -56], [Q.FULL_REQUESTED, -5]], 16, "sendBy"), qc("g", [[Q.QUERIED, -10]], null),
+      qc("d", [[Q.QUERIED, -32]], 10), qc("e", [[Q.QUERIED, -30], [Q.PARTIAL_REQUESTED, -8], [Q.PARTIAL_SENT, -4]], 38),
+      qc("f", [[Q.QUERIED, -56]], 16), qc("g", [[Q.QUERIED, -10]], null), qc("h", [[Q.QUERIED, -12]], 6), qc("i", [[Q.QUERIED, -12]], 40),
     ];
-    const got = comingUp(rows, NOW, QUIET);
-    expect(got.length).toBe(CU_MAX);
-    expect(got.map((x) => x.r.id)).toEqual(["a", "b", "d", "f", "c"]);
-    expect(got.map((x) => x.d)).toEqual([-7, 3, 10, 16, 32]);
+    const got = expectedBack(rows, NOW, NONE);
+    expect(got.items.length).toBe(CU_MAX);
+    expect(got.items.map((x) => x.r.id)).toEqual(["h", "d", "f", "c", "e"]);
+    expect(got.items.map((x) => x.d)).toEqual([6, 10, 16, 32, 38]);
+    expect(got.total).toBe(6);
+    expect(got.more).toEqual({ n: 1, d: 40 });
+    expect(expectedBack(rows.slice(0, 3), NOW, NONE).more).toBeNull();
   });
 });
 
-describe("Coming up v1 — the words", () => {
-  it("the timing: today, tomorrow, in N days to 13, then weeks; past: was due N days ago", () => {
+describe("Expected back — the words", () => {
+  it("Reply due, then today, tomorrow, in N days to 13, then weeks", () => {
+    expect(CU_VERB).toBe("Reply due");
     expect([0, 1, 2, 13, 14, 16, 18, 32, 42].map(cuWhen)).toEqual(["today", "tomorrow", "in 2 days", "in 13 days", "in 2 weeks", "in 2 weeks", "in 3 weeks", "in 5 weeks", "in 6 weeks"]);
-    expect([-1, -7, -14].map(cuWhen)).toEqual(["was due 1 day ago", "was due 7 days ago", "was due 2 weeks ago"]);
   });
-  it("the first part: Send partial / Send full with you; Reply due or Nudge waiting", () => {
-    expect(CU_VERB[cuKind(R(qc("p", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy")))]).toBe("Send partial");
-    expect(CU_VERB[cuKind(R(qc("f", [[Q.QUERIED, -40], [Q.FULL_REQUESTED, -5]], 16, "sendBy")))]).toBe("Send full");
-    expect(CU_VERB[cuKind(R(qc("r", [[Q.QUERIED, -20]], 10)))]).toBe("Reply due");
-    expect(CU_VERB[cuKind(R(qc("n", [[Q.QUERIED, -63]], -7)))]).toBe("Nudge");
-  });
-  it("the tooltip: Name, Agency / Stage d Mon · reply by / send by / reply was due Ddd d Mon", () => {
+  it("the tooltip: Name, Agency / Stage d Mon · reply by Ddd d Mon", () => {
     expect(cuTip(R(qc("r", [[Q.QUERIED, -20]], 10)), NOW)).toEqual(["Agent r, Hale & Finch", "Queried 8 Nov · reply by Tue 8 Dec"]);
-    expect(cuTip(R(qc("n", [[Q.QUERIED, -63]], -7)), NOW)[1]).toBe("Queried 26 Sep · reply was due Sat 21 Nov");
-    expect(cuTip(R(qc("p", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy")), NOW)[1]).toBe("Partial requested 17 Nov · send by Tue 1 Dec");
   });
   it("never says overdue or late, and never tap", () => {
     const src = readFileSync(new URL("./comingUp.ts", import.meta.url), "utf8") + readFileSync(new URL("../components/dashboard/cu1/ComingUp.tsx", import.meta.url), "utf8");

@@ -23,6 +23,7 @@ import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
+import { withYouItems } from "../../../lib/withYou";
 import "./nextUp.css";
 
 export const SEE_ALL = "See all";
@@ -80,12 +81,10 @@ const Lead: React.FC<{ lead: NextLead; children: React.ReactNode }> = ({ lead, c
 );
 
 /** dev only: see the review aid in Dash2Next. A kind with no task leaves the plan as it is. */
-function leadFirst(items: readonly ListItem[], ctx: TaskCtx): readonly ListItem[] {
+function leadFirst(items: readonly ListItem[]): readonly ListItem[] {
   const want = typeof window !== "undefined" ? (window as unknown as { __SA_NEXT_LEAD?: string }).__SA_NEXT_LEAD : undefined;
   if (!want) return items;
-  /* "coming": the one "other" item about a query (Coming up), told apart by its track */
-  const key = (it: ListItem) => { const k = nextKind(it); return k === "other" && nextLead(it, ctx).track ? "coming" : k; };
-  const at = items.findIndex((it) => key(it) === want);
+  const at = items.findIndex((it) => nextKind(it) === want);
   return at > 0 ? [items[at], ...items.slice(0, at), ...items.slice(at + 1)] : items;
 }
 
@@ -102,7 +101,9 @@ export const Dash2Next: React.FC<{
   /* the measurement's review aid (development builds only; the MODE literal is replaced at build time, so production
      ships none of it): `window.__SA_NEXT_LEAD = "<kind>"` puts that kind's first task in the lead, the rest in order,
      so every kind can be measured leading on one seeded account. The plan and its order are untouched. */
-  const items = import.meta.env.MODE !== "production" ? leadFirst(plan.items, ctx) : plan.items;
+  /* Dashboard "With you" + "Expected back" v1: the plan's "Coming up" fallback is Expected back's job, never this card's */
+  const own = withYouItems(plan);
+  const items = import.meta.env.MODE !== "production" ? leadFirst(own) : own;
   const n = items.length;
   const top = items[0] ?? null;
   const lead = useMemo(() => (top ? nextLead(top, ctx) : null), [top, ctx]);

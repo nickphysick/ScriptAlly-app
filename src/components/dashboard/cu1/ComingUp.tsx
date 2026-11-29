@@ -153,7 +153,7 @@ export const ComingUp: React.FC<{
               {rulerRow}
               {s ? <span className="cu-fz" data-cu="future" style={{ left: px(s.NW + s.tx), width: px(s.TW - s.tx), top: px(CU_RULER), bottom: 0 }} /> : null}
               {items.map((it, i) => (
-                <div key={it.r.id} className="cu-row" data-cu="row" data-id={it.r.id} data-kind={it.kind} data-d={it.d} role="button" tabIndex={0}
+                <div key={it.r.id} className="cu-row" data-cu="row" data-id={it.r.id} data-d={it.d} role="button" tabIndex={0}
                   aria-label={`${it.tip[0]}. ${it.verb} ${it.when}.`} style={{ height: px(CU_ROW) }}
                   onClick={() => onOpen(it.r.id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(it.r.id); } }}>
