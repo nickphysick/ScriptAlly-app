@@ -476,3 +476,64 @@ for (const vp of SIZES) {
     expect(Object.values(out).filter((o) => (o as { rest?: unknown }).rest).length, "previews measured").toBeGreaterThan(0);
   });
 }
+
+/* ── Phase 5 · the fit, and the side-by-sides ───────────────────────────────────────────────────────────────────── */
+const fit = (page: Page) => page.evaluate(() => {
+  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+  const q = (s: string) => root.querySelector<HTMLElement>(s);
+  const R = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? { t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width) } : null; };
+  const wq = q('[data-tws="questions"]'), run = q('[data-twa="run"]');
+  return {
+    vh: innerHeight, desk: R(q('[data-tws="desk"]')), footer: R(q('[data-tws="footer"]')), preview: R(root.querySelector(".tws-wp")), qcol: R(q('[data-tws="qcol"]')),
+    wq: wq ? { scrollH: wq.scrollHeight, clientH: wq.clientHeight } : null, run: run ? { scrollH: run.scrollHeight, clientH: run.clientHeight } : null,
+    pageX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+});
+const FIT_SIZES = [{ width: 1280, height: 800 }, { width: 1512, height: 982 }, { width: 1920, height: 1080 }];
+for (const vp of FIT_SIZES) {
+  test(`S11 · the fit at ${vp.width}×${vp.height}: Where to start, a nudge open, a nudge ready to log`, async ({ page }) => {
+    test.skip(!want("S11"));
+    await openStart(page, vp);
+    const start = await fit(page);
+    await page.locator(`${PG} [data-twr-group="nudge"]`).click();
+    await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
+    await settle(page);
+    const open = await fit(page);
+    await page.screenshot({ path: `${DIR}/shots/nudge-open-${vp.width}.png` });
+    await page.locator(`${PG} [data-twn="sent"]`).click();
+    await page.locator(`${PG} [data-twn-when="today"]`).click();
+    await settle(page);
+    const ready = await fit(page);
+    await page.screenshot({ path: `${DIR}/shots/nudge-ready-${vp.width}.png` });
+    note(`S11-${vp.width}x${vp.height}`, { start, open, ready });
+    expect.soft(start.run!.scrollH, "Where to start fits").toBeLessThanOrEqual(start.run!.clientH + 1);
+    for (const [k, f] of [["open", open], ["ready", ready]] as const) {
+      expect.soft(f.footer!.b, `${k}: the footer inside the window`).toBeLessThanOrEqual(f.vh);
+      expect.soft(f.desk!.b, `${k}: the desk inside the window`).toBeLessThanOrEqual(f.vh);
+      expect.soft(f.pageX, `${k}: no page scroll across`).toBeLessThanOrEqual(0);
+      if (vp.width < 1400) expect.soft(f.preview!.w, `${k}: the preview column no narrower than 380`).toBeGreaterThanOrEqual(380);
+    }
+  });
+}
+
+test("S12 · side-by-sides against the four screens (1512)", async ({ page }) => {
+  test.skip(!want("S12"));
+  const REF = "design-refs/todo-start-v2/screens";
+  const pairs: [string, string][] = [
+    ["01-where-to-start-rail.png", "start-1512.png"], ["02-nudge-open-list-unfolded.png", "nudge-open-1512.png"],
+    ["03-nudge-ready-to-log.png", "nudge-ready-1512.png"], ["04-corner-card.png", "corner-1512.png"],
+  ];
+  mkdirSync(`${DIR}/side-by-side`, { recursive: true });
+  await page.setViewportSize({ width: 2400, height: 760 });
+  let made = 0;
+  for (const [ref, ours] of pairs) {
+    if (!existsSync(`${DIR}/shots/${ours}`)) continue;
+    const img = (f: string) => `data:image/png;base64,${readFileSync(f).toString("base64")}`;
+    await page.setContent(`<body style="margin:0;display:flex;gap:16px;background:#ddd;font:14px sans-serif">
+      <figure style="margin:0;width:1192px"><figcaption>Reference: ${ref}</figcaption><img src="${img(`${REF}/${ref}`)}" style="width:1192px"></figure>
+      <figure style="margin:0;width:1192px"><figcaption>Built: ${ours}</figcaption><img src="${img(`${DIR}/shots/${ours}`)}" style="width:1192px"></figure></body>`);
+    await page.screenshot({ path: `${DIR}/side-by-side/${ref.replace(/\.png$/, "")}.png`, fullPage: true });
+    made++;
+  }
+  expect(made, "side-by-sides made").toBe(4);
+});

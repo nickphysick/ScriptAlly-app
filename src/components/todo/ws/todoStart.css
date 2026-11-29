@@ -152,3 +152,11 @@
   .tws .tws-pvslot:hover .tws-pvz, .tws .tws-pvslot:focus-within .tws-pvz { transform: none; }
   @media (prefers-reduced-motion: reduce) { .tws .tws-pvslot .tws-pvz { transition: none; } }
 }
+
+/* ── Phase 5 · the fit (proposed for Nick's ruling, built and flagged): below 1400 wide the desk's preview column may
+   narrow to 380px (v57's floor is 390), giving the questions column the width. Where the desk is still too short, the
+   questions column already scrolls inside the desk (`.tws-wq`, overflow-y auto) and the footer, outside it, stays
+   pinned; the page itself does not grow. ── */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .tws .tws-wp { width: clamp(380px, 42cqw, 568px); }
+}

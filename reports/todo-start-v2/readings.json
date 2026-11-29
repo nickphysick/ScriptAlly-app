@@ -1,0 +1,6122 @@
+{
+ "S1-1280": {
+  "st": {
+   "trayW": 96,
+   "rail": true,
+   "run": true,
+   "wsRail": true,
+   "wsSlim": false,
+   "openKey": null,
+   "openInView": false,
+   "deskTitle": null
+  },
+  "r": {
+   "buttons": [
+    {
+     "id": "unfold",
+     "w": 80,
+     "h": 40,
+     "tab": 0,
+     "label": "Open the list",
+     "word": "",
+     "disc": false,
+     "count": null,
+     "badgeBg": null,
+     "on": false
+    },
+    {
+     "id": "start",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Where to start",
+     "word": "Start",
+     "disc": true,
+     "count": null,
+     "badgeBg": null,
+     "on": true
+    },
+    {
+     "id": "wait",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Agents are waiting, 16 tasks",
+     "word": "Waiting",
+     "disc": true,
+     "count": "16",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "nudge",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Nudges, 8 tasks",
+     "word": "Nudges",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "quiet",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Gone quiet, 22 tasks",
+     "word": "Quiet",
+     "disc": true,
+     "count": "22",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "yours",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Your tasks, 8 tasks",
+     "word": "Tasks",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "house",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Housekeeping, 52 tasks",
+     "word": "Tidy",
+     "disc": true,
+     "count": "52",
+     "badgeBg": "rgb(217, 213, 207)",
+     "on": false
+    }
+   ],
+   "pileCounts": [
+    {
+     "id": "wait",
+     "n": 16
+    },
+    {
+     "id": "nudge",
+     "n": 8
+    },
+    {
+     "id": "quiet",
+     "n": 22
+    },
+    {
+     "id": "rest",
+     "n": 60
+    }
+   ]
+  }
+ },
+ "S1-1512": {
+  "st": {
+   "trayW": 96,
+   "rail": true,
+   "run": true,
+   "wsRail": true,
+   "wsSlim": false,
+   "openKey": null,
+   "openInView": false,
+   "deskTitle": null
+  },
+  "r": {
+   "buttons": [
+    {
+     "id": "unfold",
+     "w": 80,
+     "h": 40,
+     "tab": 0,
+     "label": "Open the list",
+     "word": "",
+     "disc": false,
+     "count": null,
+     "badgeBg": null,
+     "on": false
+    },
+    {
+     "id": "start",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Where to start",
+     "word": "Start",
+     "disc": true,
+     "count": null,
+     "badgeBg": null,
+     "on": true
+    },
+    {
+     "id": "wait",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Agents are waiting, 16 tasks",
+     "word": "Waiting",
+     "disc": true,
+     "count": "16",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "nudge",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Nudges, 8 tasks",
+     "word": "Nudges",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "quiet",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Gone quiet, 22 tasks",
+     "word": "Quiet",
+     "disc": true,
+     "count": "22",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "yours",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Your tasks, 8 tasks",
+     "word": "Tasks",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "house",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Housekeeping, 52 tasks",
+     "word": "Tidy",
+     "disc": true,
+     "count": "52",
+     "badgeBg": "rgb(217, 213, 207)",
+     "on": false
+    }
+   ],
+   "pileCounts": [
+    {
+     "id": "wait",
+     "n": 16
+    },
+    {
+     "id": "nudge",
+     "n": 8
+    },
+    {
+     "id": "quiet",
+     "n": 22
+    },
+    {
+     "id": "rest",
+     "n": 60
+    }
+   ]
+  }
+ },
+ "S1-1920": {
+  "st": {
+   "trayW": 96,
+   "rail": true,
+   "run": true,
+   "wsRail": true,
+   "wsSlim": false,
+   "openKey": null,
+   "openInView": false,
+   "deskTitle": null
+  },
+  "r": {
+   "buttons": [
+    {
+     "id": "unfold",
+     "w": 80,
+     "h": 40,
+     "tab": 0,
+     "label": "Open the list",
+     "word": "",
+     "disc": false,
+     "count": null,
+     "badgeBg": null,
+     "on": false
+    },
+    {
+     "id": "start",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Where to start",
+     "word": "Start",
+     "disc": true,
+     "count": null,
+     "badgeBg": null,
+     "on": true
+    },
+    {
+     "id": "wait",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Agents are waiting, 16 tasks",
+     "word": "Waiting",
+     "disc": true,
+     "count": "16",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "nudge",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Nudges, 8 tasks",
+     "word": "Nudges",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "quiet",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Gone quiet, 22 tasks",
+     "word": "Quiet",
+     "disc": true,
+     "count": "22",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "yours",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Your tasks, 8 tasks",
+     "word": "Tasks",
+     "disc": true,
+     "count": "8",
+     "badgeBg": "rgb(42, 58, 82)",
+     "on": false
+    },
+    {
+     "id": "house",
+     "w": 80,
+     "h": 67.6,
+     "tab": 0,
+     "label": "Housekeeping, 52 tasks",
+     "word": "Tidy",
+     "disc": true,
+     "count": "52",
+     "badgeBg": "rgb(217, 213, 207)",
+     "on": false
+    }
+   ],
+   "pileCounts": [
+    {
+     "id": "wait",
+     "n": 16
+    },
+    {
+     "id": "nudge",
+     "n": 8
+    },
+    {
+     "id": "quiet",
+     "n": 22
+    },
+    {
+     "id": "rest",
+     "n": 60
+    }
+   ]
+  }
+ },
+ "S2-1512": [
+  {
+   "door": "[data-twr-group=\"wait\"]",
+   "key": "task-full-seed-pkgq-3",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-full-seed-pkgq-3",
+    "openInView": true,
+    "deskTitle": "Send Marcus your full"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twr-group=\"nudge\"]",
+   "key": "task-nudge-seed-query-2",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-nudge-seed-query-2",
+    "openInView": true,
+    "deskTitle": "Nudge Tom"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twr-group=\"quiet\"]",
+   "key": "task-no-res-close-thin-q-close",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-no-res-close-thin-q-close",
+    "openInView": true,
+    "deskTitle": "Rosalind’s gone quiet"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twr-group=\"yours\"]",
+   "key": "seed-cal-carried",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "seed-cal-carried",
+    "openInView": true,
+    "deskTitle": "Chase the Blaine partial"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twr-group=\"house\"]",
+   "key": "materials-batch",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "materials-batch",
+    "openInView": true,
+    "deskTitle": "Fill in what you sent"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa-pile=\"wait\"]",
+   "key": "task-full-seed-pkgq-3",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-full-seed-pkgq-3",
+    "openInView": true,
+    "deskTitle": "Send Marcus your full"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa-pile=\"nudge\"]",
+   "key": "task-nudge-seed-query-2",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-nudge-seed-query-2",
+    "openInView": true,
+    "deskTitle": "Nudge Tom"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa-pile=\"quiet\"]",
+   "key": "task-no-res-close-thin-q-close",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-no-res-close-thin-q-close",
+    "openInView": true,
+    "deskTitle": "Rosalind’s gone quiet"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa-pile=\"rest\"]",
+   "key": "seed-cal-carried",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "seed-cal-carried",
+    "openInView": true,
+    "deskTitle": "Chase the Blaine partial"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa-dot=\"task-nudge-qc150l9-q\"]",
+   "key": "task-nudge-qc150l9-q",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-nudge-qc150l9-q",
+    "openInView": true,
+    "deskTitle": "Nudge Wren"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twa=\"start\"]",
+   "key": "task-full-seed-pkgq-3",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-full-seed-pkgq-3",
+    "openInView": true,
+    "deskTitle": "Send Marcus your full"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  },
+  {
+   "door": "[data-twr=\"unfold\"]",
+   "key": "task-full-seed-pkgq-3",
+   "opened": {
+    "trayW": 394.4,
+    "rail": false,
+    "run": false,
+    "wsRail": false,
+    "wsSlim": false,
+    "openKey": "task-full-seed-pkgq-3",
+    "openInView": true,
+    "deskTitle": "Send Marcus your full"
+   },
+   "back": {
+    "trayW": 96,
+    "rail": true,
+    "run": true,
+    "wsRail": true,
+    "wsSlim": false,
+    "openKey": null,
+    "openInView": false,
+    "deskTitle": null
+   }
+  }
+ ],
+ "S2-wayback": {
+  "trayW": 96,
+  "rail": true,
+  "run": true,
+  "wsRail": true,
+  "wsSlim": false,
+  "openKey": null,
+  "openInView": false,
+  "deskTitle": null
+ },
+ "S3-1280": {
+  "card": {
+   "l": 234,
+   "t": 192.125,
+   "r": 1212,
+   "b": 766.125,
+   "w": 978,
+   "h": 574,
+   "radius": "16px",
+   "shadow": "rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(42, 58, 82, 0.06) 0px 4px 16px 0px",
+   "bg": "rgb(255, 255, 255)"
+  },
+  "band": {
+   "l": 234,
+   "t": 192.125,
+   "r": 1212,
+   "b": 242.125,
+   "w": 978,
+   "h": 50,
+   "bg": "rgb(239, 233, 221)",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "20px",
+   "date": "Sunday 29 November"
+  },
+  "deskCol": {
+   "l": 208,
+   "t": 178.125,
+   "r": 1240,
+   "b": 780.125,
+   "w": 1032,
+   "h": 602
+  },
+  "hl": {
+   "text": "16 agents are waiting on you.",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "24px",
+   "h": 28.796875,
+   "lh": 28.8,
+   "over": false,
+   "small": false
+  },
+  "sub": {
+   "text": "Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+   "font": "\"Source Serif 4\", Georgia, serif"
+  },
+  "or": "or choose a group on the left",
+  "piles": [
+   {
+    "id": "wait",
+    "bg": "rgb(246, 229, 220)",
+    "edge": "rgb(218, 178, 159) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "nudge",
+    "bg": "rgb(241, 235, 223)",
+    "edge": "rgb(216, 204, 182) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "quiet",
+    "bg": "rgb(238, 235, 230)",
+    "edge": "rgb(211, 205, 196) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "rest",
+    "bg": "rgb(255, 255, 255)",
+    "edge": "rgb(217, 210, 198) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     }
+    ],
+    "arrow": true
+   }
+  ],
+  "filled": [
+   "start"
+  ],
+  "axis": {
+   "h": 6,
+   "image": "linear-gradient(90deg, rgb(207, 216, 227), rgb(233, 220, 210) 45%, rgb(231, 180, 156))",
+   "radius": "3px"
+  },
+  "ticks": 17,
+  "ticksShown": 0,
+  "labs": [
+   {
+    "days": 19,
+    "old": false,
+    "colour": "rgb(107, 96, 88)",
+    "weight": "400"
+   },
+   {
+    "days": 60,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 99,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 133,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 181,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 264,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 469,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   }
+  ],
+  "rust": "#7a3f31",
+  "run": {
+   "scrollH": 574,
+   "clientH": 574
+  }
+ },
+ "S3-1512": {
+  "card": {
+   "l": 234,
+   "t": 192.125,
+   "r": 1444,
+   "b": 948.125,
+   "w": 1210,
+   "h": 756,
+   "radius": "16px",
+   "shadow": "rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(42, 58, 82, 0.06) 0px 4px 16px 0px",
+   "bg": "rgb(255, 255, 255)"
+  },
+  "band": {
+   "l": 234,
+   "t": 192.125,
+   "r": 1444,
+   "b": 242.125,
+   "w": 1210,
+   "h": 50,
+   "bg": "rgb(239, 233, 221)",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "20px",
+   "date": "Sunday 29 November"
+  },
+  "deskCol": {
+   "l": 208,
+   "t": 178.125,
+   "r": 1472,
+   "b": 962.125,
+   "w": 1264,
+   "h": 784
+  },
+  "hl": {
+   "text": "16 agents are waiting on you.",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "24px",
+   "h": 28.796875,
+   "lh": 28.8,
+   "over": false,
+   "small": false
+  },
+  "sub": {
+   "text": "Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+   "font": "\"Source Serif 4\", Georgia, serif"
+  },
+  "or": "or choose a group on the left",
+  "piles": [
+   {
+    "id": "wait",
+    "bg": "rgb(246, 229, 220)",
+    "edge": "rgb(218, 178, 159) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "nudge",
+    "bg": "rgb(241, 235, 223)",
+    "edge": "rgb(216, 204, 182) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "quiet",
+    "bg": "rgb(238, 235, 230)",
+    "edge": "rgb(211, 205, 196) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "rest",
+    "bg": "rgb(255, 255, 255)",
+    "edge": "rgb(217, 210, 198) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     }
+    ],
+    "arrow": true
+   }
+  ],
+  "filled": [
+   "start"
+  ],
+  "axis": {
+   "h": 6,
+   "image": "linear-gradient(90deg, rgb(207, 216, 227), rgb(233, 220, 210) 45%, rgb(231, 180, 156))",
+   "radius": "3px"
+  },
+  "ticks": 17,
+  "ticksShown": 0,
+  "labs": [
+   {
+    "days": 19,
+    "old": false,
+    "colour": "rgb(107, 96, 88)",
+    "weight": "400"
+   },
+   {
+    "days": 56,
+    "old": false,
+    "colour": "rgb(107, 96, 88)",
+    "weight": "400"
+   },
+   {
+    "days": 86,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 118,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 148,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 181,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 264,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 469,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   }
+  ],
+  "rust": "#7a3f31",
+  "run": {
+   "scrollH": 756,
+   "clientH": 756
+  }
+ },
+ "S3-1920": {
+  "card": {
+   "l": 320,
+   "t": 192.125,
+   "r": 1766,
+   "b": 1046.125,
+   "w": 1446,
+   "h": 854,
+   "radius": "16px",
+   "shadow": "rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(42, 58, 82, 0.06) 0px 4px 16px 0px",
+   "bg": "rgb(255, 255, 255)"
+  },
+  "band": {
+   "l": 320,
+   "t": 192.125,
+   "r": 1766,
+   "b": 242.125,
+   "w": 1446,
+   "h": 50,
+   "bg": "rgb(239, 233, 221)",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "20px",
+   "date": "Sunday 29 November"
+  },
+  "deskCol": {
+   "l": 294,
+   "t": 178.125,
+   "r": 1794,
+   "b": 1060.125,
+   "w": 1500,
+   "h": 882
+  },
+  "hl": {
+   "text": "16 agents are waiting on you.",
+   "font": "\"Special Elite\", \"Courier New\", Courier, monospace",
+   "size": "24px",
+   "h": 28.796875,
+   "lh": 28.8,
+   "over": false,
+   "small": false
+  },
+  "sub": {
+   "text": "Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+   "font": "\"Source Serif 4\", Georgia, serif"
+  },
+  "or": "or choose a group on the left",
+  "piles": [
+   {
+    "id": "wait",
+    "bg": "rgb(246, 229, 220)",
+    "edge": "rgb(218, 178, 159) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 14.93
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.47
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "nudge",
+    "bg": "rgb(241, 235, 223)",
+    "edge": "rgb(216, 204, 182) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.39
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.66
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "quiet",
+    "bg": "rgb(238, 235, 230)",
+    "edge": "rgb(211, 205, 196) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 15.37
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 6.65
+     }
+    ],
+    "arrow": true
+   },
+   {
+    "id": "rest",
+    "bg": "rgb(255, 255, 255)",
+    "edge": "rgb(217, 210, 198) 0px 0px 0px 1px inset",
+    "contrast": [
+     {
+      "el": "twa-big",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-pt",
+      "fg": "rgb(28, 19, 15)",
+      "ratio": 18.27
+     },
+     {
+      "el": "twa-sub",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     },
+     {
+      "el": "twa-more",
+      "fg": "rgb(91, 79, 71)",
+      "ratio": 7.91
+     }
+    ],
+    "arrow": true
+   }
+  ],
+  "filled": [
+   "start"
+  ],
+  "axis": {
+   "h": 6,
+   "image": "linear-gradient(90deg, rgb(207, 216, 227), rgb(233, 220, 210) 45%, rgb(231, 180, 156))",
+   "radius": "3px"
+  },
+  "ticks": 17,
+  "ticksShown": 0,
+  "labs": [
+   {
+    "days": 19,
+    "old": false,
+    "colour": "rgb(107, 96, 88)",
+    "weight": "400"
+   },
+   {
+    "days": 48,
+    "old": false,
+    "colour": "rgb(107, 96, 88)",
+    "weight": "400"
+   },
+   {
+    "days": 78,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 102,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 125,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 148,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 181,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 264,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   },
+   {
+    "days": 469,
+    "old": true,
+    "colour": "rgb(122, 63, 49)",
+    "weight": "600"
+   }
+  ],
+  "rust": "#7a3f31",
+  "run": {
+   "scrollH": 854,
+   "clientH": 854
+  }
+ },
+ "S4-books": [
+  {
+   "id": "cv25-ms",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "db60-pre",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "msv12-ms",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "seed-ms-1",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "seed-ms-2",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "thin-ms",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  },
+  {
+   "id": "cv25-ms-empty",
+   "run": true,
+   "first": "wait",
+   "head": "16 agents are waiting on you.",
+   "sub": "Morning, harness. Marcus asked 162 days ago, so start with Marcus.",
+   "oneLine": true,
+   "cut": false
+  }
+ ],
+ "S7-card": {
+  "shown": true,
+  "text": "Nudge logged Tom’s next reminder is 28 Dec. Next: Imogen Undo",
+  "role": "status",
+  "live": "polite",
+  "next": "Next: Imogen",
+  "img": "/images/dash/courier.png?v=9c2a4371",
+  "card": {
+   "l": 1066,
+   "t": 738.125,
+   "r": 1436,
+   "b": 866.125,
+   "w": 370,
+   "h": 128
+  },
+  "desk": {
+   "l": 520.390625,
+   "t": 192.125,
+   "r": 1458,
+   "b": 948.125,
+   "w": 937.609375,
+   "h": 756
+  },
+  "footer": {
+   "l": 520.390625,
+   "t": 883.125,
+   "r": 1064.21875,
+   "b": 948.125,
+   "w": 543.828125,
+   "h": 65
+  },
+  "logged": "Logged",
+  "radius": "18px",
+  "list": {
+   "trayW": 394.4,
+   "rail": false,
+   "run": false,
+   "wsRail": false,
+   "wsSlim": false,
+   "openKey": "task-nudge-seed-query-2",
+   "openInView": true,
+   "deskTitle": "Nudge Tom"
+  }
+ },
+ "S7-undo": {
+  "equal": true,
+  "key": "task-nudge-seed-query-2",
+  "open": "task-nudge-seed-query-2"
+ },
+ "S9": {
+  "key": "task-nudge-qc150l9-q",
+  "next": "Where to start",
+  "at5": 1,
+  "after8": {
+   "trayW": 96,
+   "rail": true,
+   "run": true,
+   "wsRail": true,
+   "wsSlim": false,
+   "openKey": null,
+   "openInView": false,
+   "deskTitle": null
+  }
+ },
+ "S8": {
+  "key": "seed-cal-carried",
+  "sawCorner": false,
+  "back": true
+ },
+ "arrival-1280": {
+  "openRows": 0,
+  "deskCards": 0,
+  "navyBars": 0,
+  "run": {
+   "top": 192.1,
+   "bottom": 766.1,
+   "left": 222,
+   "right": 1226,
+   "h": 574
+  },
+  "runScrollH": 574,
+  "runClientH": 574,
+  "deskCol": {
+   "top": 178.1,
+   "bottom": 780.1,
+   "left": 208,
+   "right": 1240,
+   "h": 602
+  },
+  "deskPadTop": 14,
+  "head": {
+   "top": 204.6,
+   "bottom": 229.6,
+   "left": 256,
+   "right": 401.8,
+   "h": 25
+  },
+  "headRow": {
+   "top": 192.1,
+   "bottom": 242.1,
+   "left": 234,
+   "right": 1212,
+   "h": 50
+  },
+  "piles": [
+   {
+    "id": "wait",
+    "top": 350.1,
+    "bottom": 567.8,
+    "left": 256,
+    "right": 477.5,
+    "h": 217.7,
+    "count": "16",
+    "discs": 5,
+    "more": "and 11 more"
+   },
+   {
+    "id": "nudge",
+    "top": 350.1,
+    "bottom": 567.8,
+    "left": 493.5,
+    "right": 715,
+    "h": 217.7,
+    "count": "8",
+    "discs": 5,
+    "more": "and 3 more"
+   },
+   {
+    "id": "quiet",
+    "top": 350.1,
+    "bottom": 567.8,
+    "left": 731,
+    "right": 952.5,
+    "h": 217.7,
+    "count": "22",
+    "discs": 5,
+    "more": "and 17 more"
+   },
+   {
+    "id": "rest",
+    "top": 350.1,
+    "bottom": 567.8,
+    "left": 968.5,
+    "right": 1190,
+    "h": 217.7,
+    "count": "60",
+    "discs": 5,
+    "more": "and 55 more"
+   }
+  ],
+  "line": {
+   "top": 583.8,
+   "bottom": 711.8,
+   "left": 256,
+   "right": 1190,
+   "h": 128,
+   "visible": true,
+   "dots": 50,
+   "labels": [
+    "Wren 19d",
+    "60d",
+    "Tom 99d",
+    "Ana 133d",
+    "Elinor 181d",
+    "Mira 264d",
+    "Rosalind 469d"
+   ],
+   "bracket": false
+  },
+  "hawk": "16 agents are waiting on you.Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+  "start": "Start with Marcus ",
+  "pageScroll": {
+   "scrollH": 909,
+   "clientH": 686,
+   "top": 223
+  },
+  "workspace": {
+   "top": 178.1,
+   "bottom": 780.1,
+   "left": 112,
+   "right": 1240,
+   "h": 602
+  }
+ },
+ "pile-1280": {
+  "pid": "wait",
+  "railLit": [
+   "wait"
+  ],
+  "pileLit": true
+ },
+ "start-1280": {
+  "start": "Start with Marcus ",
+  "title": "Send Marcus your full",
+  "ahead": true,
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD",
+  "run": false,
+  "lit": 0
+ },
+ "tray-1280": [
+  {
+   "key": "task-full-seed-pkgq-3",
+   "title": "Send Marcus your full",
+   "titleLines": 1,
+   "txRight": 356.7,
+   "duLeft": 367.7,
+   "fig": "163 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-query-9",
+   "title": "Send Ana your full",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-20",
+   "title": "Send David your partial",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-cv25-q-08",
+   "title": "Answer Tom’s offer",
+   "titleLines": 1,
+   "txRight": 323.8,
+   "duLeft": 334.8,
+   "fig": "99 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-06",
+   "title": "Send Clara your partial",
+   "titleLines": 1,
+   "txRight": 378,
+   "duLeft": 389,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-dupe",
+   "title": "Send Tobias your full",
+   "titleLines": 1,
+   "txRight": 364.9,
+   "duLeft": 375.9,
+   "fig": "81 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-07",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 378,
+   "duLeft": 389,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-send",
+   "title": "Send Imogen your full",
+   "titleLines": 1,
+   "txRight": 365.1,
+   "duLeft": 376.1,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-msv12-q-3",
+   "title": "Send Edda your partial",
+   "titleLines": 1,
+   "txRight": 365.1,
+   "duLeft": 376.1,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-msv12-q-4",
+   "title": "Send Theo your full",
+   "titleLines": 1,
+   "txRight": 365.5,
+   "duLeft": 376.5,
+   "fig": "71 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-cv25-q-09",
+   "title": "Send Jonathan your full",
+   "titleLines": 1,
+   "txRight": 378,
+   "duLeft": 389,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-7",
+   "title": "Send Rachel your partial",
+   "titleLines": 2,
+   "txRight": 336.5,
+   "duLeft": 347.5,
+   "fig": "56 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-offer-seed-query-12",
+   "title": "Answer Noah’s offer",
+   "titleLines": 1,
+   "txRight": 323.8,
+   "duLeft": 334.8,
+   "fig": "102 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-cal-passed865-q",
+   "title": "Send Ottoline your full",
+   "titleLines": 1,
+   "txRight": 378,
+   "duLeft": 389,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cor-move-a",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 364.2,
+   "duLeft": 375.2,
+   "fig": "84 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-rr-seed-query-11",
+   "title": "Send Iris your revision",
+   "titleLines": 1,
+   "txRight": 356.6,
+   "duLeft": 367.6,
+   "fig": "154 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-query-2",
+   "title": "Nudge Tom",
+   "titleLines": 1,
+   "txRight": 296,
+   "duLeft": 307,
+   "fig": "86 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-remind",
+   "title": "Nudge Imogen",
+   "titleLines": 1,
+   "txRight": 296,
+   "duLeft": 307,
+   "fig": "72 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-bang-q",
+   "title": "Nudge Alasdair",
+   "titleLines": 1,
+   "txRight": 296,
+   "duLeft": 307,
+   "fig": "56 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-soon-q",
+   "title": "Nudge Hester",
+   "titleLines": 1,
+   "txRight": 296,
+   "duLeft": 307,
+   "fig": "48 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-gap-solo",
+   "title": "Nudge Devendra",
+   "titleLines": 1,
+   "txRight": 336.5,
+   "duLeft": 347.5,
+   "fig": "45 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-2",
+   "title": "Nudge Douglas",
+   "titleLines": 1,
+   "txRight": 336.5,
+   "duLeft": 347.5,
+   "fig": "40 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-1",
+   "title": "Nudge Mira",
+   "titleLines": 1,
+   "txRight": 336.5,
+   "duLeft": 347.5,
+   "fig": "29 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-qc150l9-q",
+   "title": "Nudge Wren",
+   "titleLines": 1,
+   "txRight": 336.5,
+   "duLeft": 347.5,
+   "fig": "19 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-close",
+   "title": "Rosalind’s gone quiet",
+   "titleLines": 1,
+   "txRight": 355.6,
+   "duLeft": 366.6,
+   "fig": "469 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-msv12-q-7",
+   "title": "Mira’s gone quiet",
+   "titleLines": 1,
+   "txRight": 355.8,
+   "duLeft": 366.8,
+   "fig": "264 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-3",
+   "title": "Imogen’s gone quiet",
+   "titleLines": 1,
+   "txRight": 357.2,
+   "duLeft": 368.2,
+   "fig": "251 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-4",
+   "title": "Devendra’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356,
+   "duLeft": 367,
+   "fig": "242 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-a",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-b",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-undo",
+   "title": "Sam’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.1,
+   "duLeft": 367.1,
+   "fig": "148 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-9",
+   "title": "Ana’s gone quiet",
+   "titleLines": 1,
+   "txRight": 357.1,
+   "duLeft": 368.1,
+   "fig": "133 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-chase",
+   "title": "Tobias’ gone quiet",
+   "titleLines": 1,
+   "txRight": 356.5,
+   "duLeft": 367.5,
+   "fig": "129 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-10",
+   "title": "Peter’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "128 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-2",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 357.2,
+   "duLeft": 368.2,
+   "fig": "125 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-5",
+   "title": "Joan’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.9,
+   "duLeft": 367.9,
+   "fig": "123 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-move-b",
+   "title": "Priya’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.3,
+   "duLeft": 367.3,
+   "fig": "118 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-7",
+   "title": "Rachel’s gone quiet",
+   "titleLines": 1,
+   "txRight": 357.4,
+   "duLeft": 368.4,
+   "fig": "117 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-pair",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 357,
+   "duLeft": 368,
+   "fig": "113 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-near-q",
+   "title": "Wren’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.7,
+   "duLeft": 367.7,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-3",
+   "title": "Marcus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 356.7,
+   "duLeft": 367.7,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-passed20-q",
+   "title": "Cormac’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.1,
+   "duLeft": 367.1,
+   "fig": "110 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-22",
+   "title": "Bea’s gone quiet",
+   "titleLines": 1,
+   "txRight": 356.1,
+   "duLeft": 367.1,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-23",
+   "title": "Rufus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 356.1,
+   "duLeft": 367.1,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-8",
+   "title": "David’s gone quiet",
+   "titleLines": 1,
+   "txRight": 364.9,
+   "duLeft": 375.9,
+   "fig": "99 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-rj-nudge",
+   "title": "Tamsin’s gone quiet",
+   "titleLines": 1,
+   "txRight": 364.8,
+   "duLeft": 375.8,
+   "fig": "69 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-carried",
+   "title": "Chase the Blaine partial",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "67 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "seed-cal-task",
+   "title": "Reread the O'Rourke pages before Thursday",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "60 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t1",
+   "title": "Read chapters 1–3 aloud",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "45 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-n5",
+   "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "44 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvd0hg51",
+   "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "42 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvgv7nze",
+   "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "40 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t2",
+   "title": "Book a one-to-one at the writing festival",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "37 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t3",
+   "title": "Update the bio paragraph",
+   "titleLines": 2,
+   "txRight": 344.6,
+   "duLeft": 355.6,
+   "fig": "34 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  }
+ ],
+ "send-1280": {
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD"
+ },
+ "nudge-1280": {
+  "title": "Nudge Tom",
+  "footer": "SnoozeSDismissDLog it",
+  "ahead": false
+ },
+ "arrival-1512": {
+  "openRows": 0,
+  "deskCards": 0,
+  "navyBars": 0,
+  "run": {
+   "top": 192.1,
+   "bottom": 866.1,
+   "left": 222,
+   "right": 1458,
+   "h": 674
+  },
+  "runScrollH": 674,
+  "runClientH": 674,
+  "deskCol": {
+   "top": 178.1,
+   "bottom": 880.1,
+   "left": 208,
+   "right": 1472,
+   "h": 702
+  },
+  "deskPadTop": 14,
+  "head": {
+   "top": 204.6,
+   "bottom": 229.6,
+   "left": 256,
+   "right": 401.8,
+   "h": 25
+  },
+  "headRow": {
+   "top": 192.1,
+   "bottom": 242.1,
+   "left": 234,
+   "right": 1444,
+   "h": 50
+  },
+  "piles": [
+   {
+    "id": "wait",
+    "top": 350.1,
+    "bottom": 540,
+    "left": 256,
+    "right": 535.5,
+    "h": 189.9,
+    "count": "16",
+    "discs": 5,
+    "more": "and 11 more"
+   },
+   {
+    "id": "nudge",
+    "top": 350.1,
+    "bottom": 540,
+    "left": 551.5,
+    "right": 831,
+    "h": 189.9,
+    "count": "8",
+    "discs": 5,
+    "more": "and 3 more"
+   },
+   {
+    "id": "quiet",
+    "top": 350.1,
+    "bottom": 540,
+    "left": 847,
+    "right": 1126.5,
+    "h": 189.9,
+    "count": "22",
+    "discs": 5,
+    "more": "and 17 more"
+   },
+   {
+    "id": "rest",
+    "top": 350.1,
+    "bottom": 540,
+    "left": 1142.5,
+    "right": 1422,
+    "h": 189.9,
+    "count": "60",
+    "discs": 5,
+    "more": "and 55 more"
+   }
+  ],
+  "line": {
+   "top": 556,
+   "bottom": 684,
+   "left": 256,
+   "right": 1422,
+   "h": 128,
+   "visible": true,
+   "dots": 50,
+   "labels": [
+    "Wren 19d",
+    "Rachel 56d",
+    "Tom 86d",
+    "Priya 118d",
+    "Sam 148d",
+    "Elinor 181d",
+    "Mira 264d",
+    "Rosalind 469d"
+   ],
+   "bracket": false
+  },
+  "hawk": "16 agents are waiting on you.Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+  "start": "Start with Marcus ",
+  "pageScroll": {
+   "scrollH": 1009,
+   "clientH": 786,
+   "top": 223
+  },
+  "workspace": {
+   "top": 178.1,
+   "bottom": 880.1,
+   "left": 112,
+   "right": 1472,
+   "h": 702
+  }
+ },
+ "pile-1512": {
+  "pid": "wait",
+  "railLit": [
+   "wait"
+  ],
+  "pileLit": true
+ },
+ "start-1512": {
+  "start": "Start with Marcus ",
+  "title": "Send Marcus your full",
+  "ahead": true,
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD",
+  "run": false,
+  "lit": 0
+ },
+ "tray-1512": [
+  {
+   "key": "task-full-seed-pkgq-3",
+   "title": "Send Marcus your full",
+   "titleLines": 1,
+   "txRight": 411.1,
+   "duLeft": 422.1,
+   "fig": "163 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-query-9",
+   "title": "Send Ana your full",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-20",
+   "title": "Send David your partial",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-cv25-q-08",
+   "title": "Answer Tom’s offer",
+   "titleLines": 1,
+   "txRight": 378.1,
+   "duLeft": 389.1,
+   "fig": "99 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-06",
+   "title": "Send Clara your partial",
+   "titleLines": 1,
+   "txRight": 432.4,
+   "duLeft": 443.4,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-dupe",
+   "title": "Send Tobias your full",
+   "titleLines": 1,
+   "txRight": 419.3,
+   "duLeft": 430.3,
+   "fig": "81 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-07",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 432.4,
+   "duLeft": 443.4,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-send",
+   "title": "Send Imogen your full",
+   "titleLines": 1,
+   "txRight": 419.5,
+   "duLeft": 430.5,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-msv12-q-3",
+   "title": "Send Edda your partial",
+   "titleLines": 1,
+   "txRight": 419.5,
+   "duLeft": 430.5,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-msv12-q-4",
+   "title": "Send Theo your full",
+   "titleLines": 1,
+   "txRight": 419.9,
+   "duLeft": 430.9,
+   "fig": "71 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-cv25-q-09",
+   "title": "Send Jonathan your full",
+   "titleLines": 1,
+   "txRight": 432.4,
+   "duLeft": 443.4,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-7",
+   "title": "Send Rachel your partial",
+   "titleLines": 1,
+   "txRight": 390.9,
+   "duLeft": 401.9,
+   "fig": "56 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-seed-query-12",
+   "title": "Answer Noah’s offer",
+   "titleLines": 1,
+   "txRight": 378.1,
+   "duLeft": 389.1,
+   "fig": "102 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-cal-passed865-q",
+   "title": "Send Ottoline your full",
+   "titleLines": 1,
+   "txRight": 432.4,
+   "duLeft": 443.4,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cor-move-a",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 418.6,
+   "duLeft": 429.6,
+   "fig": "84 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-rr-seed-query-11",
+   "title": "Send Iris your revision",
+   "titleLines": 1,
+   "txRight": 411,
+   "duLeft": 422,
+   "fig": "154 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-query-2",
+   "title": "Nudge Tom",
+   "titleLines": 1,
+   "txRight": 350.4,
+   "duLeft": 361.4,
+   "fig": "86 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-remind",
+   "title": "Nudge Imogen",
+   "titleLines": 1,
+   "txRight": 350.4,
+   "duLeft": 361.4,
+   "fig": "72 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-bang-q",
+   "title": "Nudge Alasdair",
+   "titleLines": 1,
+   "txRight": 350.4,
+   "duLeft": 361.4,
+   "fig": "56 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-soon-q",
+   "title": "Nudge Hester",
+   "titleLines": 1,
+   "txRight": 350.4,
+   "duLeft": 361.4,
+   "fig": "48 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-gap-solo",
+   "title": "Nudge Devendra",
+   "titleLines": 1,
+   "txRight": 390.9,
+   "duLeft": 401.9,
+   "fig": "45 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-2",
+   "title": "Nudge Douglas",
+   "titleLines": 1,
+   "txRight": 390.9,
+   "duLeft": 401.9,
+   "fig": "40 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-1",
+   "title": "Nudge Mira",
+   "titleLines": 1,
+   "txRight": 390.9,
+   "duLeft": 401.9,
+   "fig": "29 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-qc150l9-q",
+   "title": "Nudge Wren",
+   "titleLines": 1,
+   "txRight": 390.9,
+   "duLeft": 401.9,
+   "fig": "19 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-close",
+   "title": "Rosalind’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410,
+   "duLeft": 421,
+   "fig": "469 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-msv12-q-7",
+   "title": "Mira’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.2,
+   "duLeft": 421.2,
+   "fig": "264 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-3",
+   "title": "Imogen’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.6,
+   "duLeft": 422.6,
+   "fig": "251 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-4",
+   "title": "Devendra’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.4,
+   "duLeft": 421.4,
+   "fig": "242 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-a",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-b",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-undo",
+   "title": "Sam’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.5,
+   "duLeft": 421.5,
+   "fig": "148 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-9",
+   "title": "Ana’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.5,
+   "duLeft": 422.5,
+   "fig": "133 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-chase",
+   "title": "Tobias’ gone quiet",
+   "titleLines": 1,
+   "txRight": 410.9,
+   "duLeft": 421.9,
+   "fig": "129 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-10",
+   "title": "Peter’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "128 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-2",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.6,
+   "duLeft": 422.6,
+   "fig": "125 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-5",
+   "title": "Joan’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.3,
+   "duLeft": 422.3,
+   "fig": "123 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-move-b",
+   "title": "Priya’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.7,
+   "duLeft": 421.7,
+   "fig": "118 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-7",
+   "title": "Rachel’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.8,
+   "duLeft": 422.8,
+   "fig": "117 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-pair",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.3,
+   "duLeft": 422.3,
+   "fig": "113 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-near-q",
+   "title": "Wren’s gone quiet",
+   "titleLines": 1,
+   "txRight": 411.1,
+   "duLeft": 422.1,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-3",
+   "title": "Marcus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 411.1,
+   "duLeft": 422.1,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-passed20-q",
+   "title": "Cormac’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.5,
+   "duLeft": 421.5,
+   "fig": "110 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-22",
+   "title": "Bea’s gone quiet",
+   "titleLines": 1,
+   "txRight": 410.5,
+   "duLeft": 421.5,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-23",
+   "title": "Rufus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 410.5,
+   "duLeft": 421.5,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-8",
+   "title": "David’s gone quiet",
+   "titleLines": 1,
+   "txRight": 419.3,
+   "duLeft": 430.3,
+   "fig": "99 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-rj-nudge",
+   "title": "Tamsin’s gone quiet",
+   "titleLines": 1,
+   "txRight": 419.2,
+   "duLeft": 430.2,
+   "fig": "69 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-carried",
+   "title": "Chase the Blaine partial",
+   "titleLines": 1,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "67 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-task",
+   "title": "Reread the O'Rourke pages before Thursday",
+   "titleLines": 2,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "60 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t1",
+   "title": "Read chapters 1–3 aloud",
+   "titleLines": 1,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "45 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "cbseed-n5",
+   "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+   "titleLines": 2,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "44 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvd0hg51",
+   "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+   "titleLines": 2,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "42 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvgv7nze",
+   "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+   "titleLines": 2,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "40 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t2",
+   "title": "Book a one-to-one at the writing festival",
+   "titleLines": 2,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "37 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t3",
+   "title": "Update the bio paragraph",
+   "titleLines": 1,
+   "txRight": 399,
+   "duLeft": 410,
+   "fig": "34 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  }
+ ],
+ "send-1512": {
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD"
+ },
+ "nudge-1512": {
+  "title": "Nudge Tom",
+  "footer": "SnoozeSDismissDLog it",
+  "ahead": false
+ },
+ "arrival-1920": {
+  "openRows": 0,
+  "deskCards": 0,
+  "navyBars": 0,
+  "run": {
+   "top": 192.1,
+   "bottom": 1046.1,
+   "left": 308,
+   "right": 1780,
+   "h": 854
+  },
+  "runScrollH": 854,
+  "runClientH": 854,
+  "deskCol": {
+   "top": 178.1,
+   "bottom": 1060.1,
+   "left": 294,
+   "right": 1794,
+   "h": 882
+  },
+  "deskPadTop": 14,
+  "head": {
+   "top": 204.6,
+   "bottom": 229.6,
+   "left": 342,
+   "right": 487.8,
+   "h": 25
+  },
+  "headRow": {
+   "top": 192.1,
+   "bottom": 242.1,
+   "left": 320,
+   "right": 1766,
+   "h": 50
+  },
+  "piles": [
+   {
+    "id": "wait",
+    "top": 350.1,
+    "bottom": 514.1,
+    "left": 342,
+    "right": 680.5,
+    "h": 164,
+    "count": "16",
+    "discs": 5,
+    "more": "and 11 more"
+   },
+   {
+    "id": "nudge",
+    "top": 350.1,
+    "bottom": 514.1,
+    "left": 696.5,
+    "right": 1035,
+    "h": 164,
+    "count": "8",
+    "discs": 5,
+    "more": "and 3 more"
+   },
+   {
+    "id": "quiet",
+    "top": 350.1,
+    "bottom": 514.1,
+    "left": 1051,
+    "right": 1389.5,
+    "h": 164,
+    "count": "22",
+    "discs": 5,
+    "more": "and 17 more"
+   },
+   {
+    "id": "rest",
+    "top": 350.1,
+    "bottom": 514.1,
+    "left": 1405.5,
+    "right": 1744,
+    "h": 164,
+    "count": "60",
+    "discs": 5,
+    "more": "and 55 more"
+   }
+  ],
+  "line": {
+   "top": 530.1,
+   "bottom": 658.1,
+   "left": 342,
+   "right": 1744,
+   "h": 128,
+   "visible": true,
+   "dots": 50,
+   "labels": [
+    "Wren 19d",
+    "Hester 48d",
+    "Edda 78d",
+    "Bea 102d",
+    "Tom 125d",
+    "Sam 148d",
+    "Elinor 181d",
+    "Mira 264d",
+    "Rosalind 469d"
+   ],
+   "bracket": false
+  },
+  "hawk": "16 agents are waiting on you.Afternoon, harness. Marcus asked 163 days ago, so start with Marcus.",
+  "start": "Start with Marcus ",
+  "pageScroll": {
+   "scrollH": 1189,
+   "clientH": 966,
+   "top": 223
+  },
+  "workspace": {
+   "top": 178.1,
+   "bottom": 1060.1,
+   "left": 198,
+   "right": 1794,
+   "h": 882
+  }
+ },
+ "pile-1920": {
+  "pid": "wait",
+  "railLit": [
+   "wait"
+  ],
+  "pileLit": true
+ },
+ "start-1920": {
+  "start": "Start with Marcus ",
+  "title": "Send Marcus your full",
+  "ahead": true,
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD",
+  "run": false,
+  "lit": 0
+ },
+ "tray-1920": [
+  {
+   "key": "task-full-seed-pkgq-3",
+   "title": "Send Marcus your full",
+   "titleLines": 1,
+   "txRight": 498.7,
+   "duLeft": 509.7,
+   "fig": "163 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-query-9",
+   "title": "Send Ana your full",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-20",
+   "title": "Send David your partial",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "103 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-cv25-q-08",
+   "title": "Answer Tom’s offer",
+   "titleLines": 1,
+   "txRight": 465.8,
+   "duLeft": 476.8,
+   "fig": "99 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-06",
+   "title": "Send Clara your partial",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-dupe",
+   "title": "Send Tobias your full",
+   "titleLines": 1,
+   "txRight": 506.9,
+   "duLeft": 517.9,
+   "fig": "81 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-07",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-send",
+   "title": "Send Imogen your full",
+   "titleLines": 1,
+   "txRight": 507.1,
+   "duLeft": 518.1,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-msv12-q-3",
+   "title": "Send Edda your partial",
+   "titleLines": 1,
+   "txRight": 507.1,
+   "duLeft": 518.1,
+   "fig": "78 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-msv12-q-4",
+   "title": "Send Theo your full",
+   "titleLines": 1,
+   "txRight": 507.5,
+   "duLeft": 518.5,
+   "fig": "71 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-cv25-q-09",
+   "title": "Send Jonathan your full",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-7",
+   "title": "Send Rachel your partial",
+   "titleLines": 1,
+   "txRight": 478.5,
+   "duLeft": 489.5,
+   "fig": "56 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-seed-query-12",
+   "title": "Answer Noah’s offer",
+   "titleLines": 1,
+   "txRight": 465.8,
+   "duLeft": 476.8,
+   "fig": "102 days since it came in",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-cal-passed865-q",
+   "title": "Send Ottoline your full",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cor-move-a",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 506.2,
+   "duLeft": 517.2,
+   "fig": "84 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-rr-seed-query-11",
+   "title": "Send Iris your revision",
+   "titleLines": 1,
+   "txRight": 498.6,
+   "duLeft": 509.6,
+   "fig": "154 days waiting",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-query-2",
+   "title": "Nudge Tom",
+   "titleLines": 1,
+   "txRight": 438,
+   "duLeft": 449,
+   "fig": "86 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-remind",
+   "title": "Nudge Imogen",
+   "titleLines": 1,
+   "txRight": 438,
+   "duLeft": 449,
+   "fig": "72 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-bang-q",
+   "title": "Nudge Alasdair",
+   "titleLines": 1,
+   "txRight": 438,
+   "duLeft": 449,
+   "fig": "56 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-soon-q",
+   "title": "Nudge Hester",
+   "titleLines": 1,
+   "txRight": 438,
+   "duLeft": 449,
+   "fig": "48 days since your reminder",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-gap-solo",
+   "title": "Nudge Devendra",
+   "titleLines": 1,
+   "txRight": 478.5,
+   "duLeft": 489.5,
+   "fig": "45 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-2",
+   "title": "Nudge Douglas",
+   "titleLines": 1,
+   "txRight": 478.5,
+   "duLeft": 489.5,
+   "fig": "40 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-1",
+   "title": "Nudge Mira",
+   "titleLines": 1,
+   "txRight": 478.5,
+   "duLeft": 489.5,
+   "fig": "29 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-qc150l9-q",
+   "title": "Nudge Wren",
+   "titleLines": 1,
+   "txRight": 478.5,
+   "duLeft": 489.5,
+   "fig": "19 days past expected",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-close",
+   "title": "Rosalind’s gone quiet",
+   "titleLines": 1,
+   "txRight": 497.6,
+   "duLeft": 508.6,
+   "fig": "469 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-msv12-q-7",
+   "title": "Mira’s gone quiet",
+   "titleLines": 1,
+   "txRight": 497.8,
+   "duLeft": 508.8,
+   "fig": "264 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-3",
+   "title": "Imogen’s gone quiet",
+   "titleLines": 1,
+   "txRight": 499.2,
+   "duLeft": 510.2,
+   "fig": "251 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-4",
+   "title": "Devendra’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498,
+   "duLeft": 509,
+   "fig": "242 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-a",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-b",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "181 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-undo",
+   "title": "Sam’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.1,
+   "duLeft": 509.1,
+   "fig": "148 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-9",
+   "title": "Ana’s gone quiet",
+   "titleLines": 1,
+   "txRight": 499.1,
+   "duLeft": 510.1,
+   "fig": "133 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-chase",
+   "title": "Tobias’ gone quiet",
+   "titleLines": 1,
+   "txRight": 498.5,
+   "duLeft": 509.5,
+   "fig": "129 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-10",
+   "title": "Peter’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "128 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-2",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 499.2,
+   "duLeft": 510.2,
+   "fig": "125 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-5",
+   "title": "Joan’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.9,
+   "duLeft": 509.9,
+   "fig": "123 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-move-b",
+   "title": "Priya’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.3,
+   "duLeft": 509.3,
+   "fig": "118 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-7",
+   "title": "Rachel’s gone quiet",
+   "titleLines": 1,
+   "txRight": 499.4,
+   "duLeft": 510.4,
+   "fig": "117 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-pair",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 499,
+   "duLeft": 510,
+   "fig": "113 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-near-q",
+   "title": "Wren’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.7,
+   "duLeft": 509.7,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-3",
+   "title": "Marcus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 498.7,
+   "duLeft": 509.7,
+   "fig": "112 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-passed20-q",
+   "title": "Cormac’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.1,
+   "duLeft": 509.1,
+   "fig": "110 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-22",
+   "title": "Bea’s gone quiet",
+   "titleLines": 1,
+   "txRight": 498.1,
+   "duLeft": 509.1,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-23",
+   "title": "Rufus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 498.1,
+   "duLeft": 509.1,
+   "fig": "102 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-8",
+   "title": "David’s gone quiet",
+   "titleLines": 1,
+   "txRight": 506.9,
+   "duLeft": 517.9,
+   "fig": "99 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-rj-nudge",
+   "title": "Tamsin’s gone quiet",
+   "titleLines": 1,
+   "txRight": 506.8,
+   "duLeft": 517.8,
+   "fig": "69 days quiet",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-carried",
+   "title": "Chase the Blaine partial",
+   "titleLines": 1,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "67 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-task",
+   "title": "Reread the O'Rourke pages before Thursday",
+   "titleLines": 2,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "60 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t1",
+   "title": "Read chapters 1–3 aloud",
+   "titleLines": 1,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "45 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "cbseed-n5",
+   "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+   "titleLines": 2,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "44 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvd0hg51",
+   "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+   "titleLines": 2,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "42 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvgv7nze",
+   "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+   "titleLines": 2,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "40 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t2",
+   "title": "Book a one-to-one at the writing festival",
+   "titleLines": 2,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "37 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t3",
+   "title": "Update the bio paragraph",
+   "titleLines": 1,
+   "txRight": 486.6,
+   "duLeft": 497.6,
+   "fig": "34 days past its date",
+   "figDir": "column",
+   "agencyCut": false,
+   "h": 58
+  }
+ ],
+ "tray-1920-control": [
+  {
+   "key": "task-full-seed-pkgq-3",
+   "title": "Send Marcus your full",
+   "titleLines": 1,
+   "txRight": 445.1,
+   "duLeft": 456.1,
+   "fig": "163 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-seed-query-9",
+   "title": "Send Ana your full",
+   "titleLines": 1,
+   "txRight": 444.8,
+   "duLeft": 455.8,
+   "fig": "103 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-20",
+   "title": "Send David your partial",
+   "titleLines": 1,
+   "txRight": 444.8,
+   "duLeft": 455.8,
+   "fig": "103 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-offer-cv25-q-08",
+   "title": "Answer Tom’s offer",
+   "titleLines": 1,
+   "txRight": 401.4,
+   "duLeft": 412.4,
+   "fig": "99 days since it came in",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-06",
+   "title": "Send Clara your partial",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-dupe",
+   "title": "Send Tobias your full",
+   "titleLines": 1,
+   "txRight": 453.3,
+   "duLeft": 464.3,
+   "fig": "81 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cv25-q-07",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-rj-send",
+   "title": "Send Imogen your full",
+   "titleLines": 1,
+   "txRight": 453.5,
+   "duLeft": 464.5,
+   "fig": "78 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-msv12-q-3",
+   "title": "Send Edda your partial",
+   "titleLines": 1,
+   "txRight": 453.5,
+   "duLeft": 464.5,
+   "fig": "78 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-msv12-q-4",
+   "title": "Send Theo your full",
+   "titleLines": 1,
+   "txRight": 454,
+   "duLeft": 465,
+   "fig": "71 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-full-cv25-q-09",
+   "title": "Send Jonathan your full",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-seed-query-7",
+   "title": "Send Rachel your partial",
+   "titleLines": 2,
+   "txRight": 414.5,
+   "duLeft": 425.5,
+   "fig": "56 days past expected",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-offer-seed-query-12",
+   "title": "Answer Noah’s offer",
+   "titleLines": 2,
+   "txRight": 392.6,
+   "duLeft": 403.6,
+   "fig": "102 days since it came in",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-full-seed-cal-passed865-q",
+   "title": "Send Ottoline your full",
+   "titleLines": 1,
+   "txRight": 520,
+   "duLeft": 531,
+   "fig": "",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-partial-cor-move-a",
+   "title": "Send Marcus your partial",
+   "titleLines": 1,
+   "txRight": 452.7,
+   "duLeft": 463.7,
+   "fig": "84 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-rr-seed-query-11",
+   "title": "Send Iris your revision",
+   "titleLines": 1,
+   "txRight": 445,
+   "duLeft": 456,
+   "fig": "154 days waiting",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-query-2",
+   "title": "Nudge Tom",
+   "titleLines": 1,
+   "txRight": 370,
+   "duLeft": 381,
+   "fig": "86 days since your reminder",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-remind",
+   "title": "Nudge Imogen",
+   "titleLines": 1,
+   "txRight": 370.8,
+   "duLeft": 381.8,
+   "fig": "72 days since your reminder",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-seed-cal-bang-q",
+   "title": "Nudge Alasdair",
+   "titleLines": 2,
+   "txRight": 370.9,
+   "duLeft": 381.9,
+   "fig": "56 days since your reminder",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-nudge-seed-cal-soon-q",
+   "title": "Nudge Hester",
+   "titleLines": 1,
+   "txRight": 369.6,
+   "duLeft": 380.6,
+   "fig": "48 days since your reminder",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-thin-q-gap-solo",
+   "title": "Nudge Devendra",
+   "titleLines": 1,
+   "txRight": 414.2,
+   "duLeft": 425.2,
+   "fig": "45 days past expected",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-2",
+   "title": "Nudge Douglas",
+   "titleLines": 1,
+   "txRight": 413.1,
+   "duLeft": 424.1,
+   "fig": "40 days past expected",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-msv12-q-1",
+   "title": "Nudge Mira",
+   "titleLines": 1,
+   "txRight": 414,
+   "duLeft": 425,
+   "fig": "29 days past expected",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-nudge-qc150l9-q",
+   "title": "Nudge Wren",
+   "titleLines": 1,
+   "txRight": 414.1,
+   "duLeft": 425.1,
+   "fig": "19 days past expected",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-close",
+   "title": "Rosalind’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.4,
+   "duLeft": 470.4,
+   "fig": "469 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-msv12-q-7",
+   "title": "Mira’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.5,
+   "duLeft": 470.5,
+   "fig": "264 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-3",
+   "title": "Imogen’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.9,
+   "duLeft": 471.9,
+   "fig": "251 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-cohort-4",
+   "title": "Devendra’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.7,
+   "duLeft": 470.7,
+   "fig": "242 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-a",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.1,
+   "duLeft": 471.1,
+   "fig": "181 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-ms2-b",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.1,
+   "duLeft": 471.1,
+   "fig": "181 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-undo",
+   "title": "Sam’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.8,
+   "duLeft": 470.8,
+   "fig": "148 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-9",
+   "title": "Ana’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.9,
+   "duLeft": 471.9,
+   "fig": "133 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-thin-q-chase",
+   "title": "Tobias’ gone quiet",
+   "titleLines": 1,
+   "txRight": 460.2,
+   "duLeft": 471.2,
+   "fig": "129 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-10",
+   "title": "Peter’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460,
+   "duLeft": 471,
+   "fig": "128 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-2",
+   "title": "Tom’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.9,
+   "duLeft": 471.9,
+   "fig": "125 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-5",
+   "title": "Joan’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.6,
+   "duLeft": 471.6,
+   "fig": "123 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-move-b",
+   "title": "Priya’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.1,
+   "duLeft": 471.1,
+   "fig": "118 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-pkgq-7",
+   "title": "Rachel’s gone quiet",
+   "titleLines": 1,
+   "txRight": 461.1,
+   "duLeft": 472.1,
+   "fig": "117 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-cor-pair",
+   "title": "Elinor’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.7,
+   "duLeft": 471.7,
+   "fig": "113 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-near-q",
+   "title": "Wren’s gone quiet",
+   "titleLines": 1,
+   "txRight": 460.4,
+   "duLeft": 471.4,
+   "fig": "112 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-3",
+   "title": "Marcus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 460.4,
+   "duLeft": 471.4,
+   "fig": "112 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-cal-passed20-q",
+   "title": "Cormac’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.9,
+   "duLeft": 470.9,
+   "fig": "110 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-22",
+   "title": "Bea’s gone quiet",
+   "titleLines": 1,
+   "txRight": 459.8,
+   "duLeft": 470.8,
+   "fig": "102 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-23",
+   "title": "Rufus’ gone quiet",
+   "titleLines": 1,
+   "txRight": 459.8,
+   "duLeft": 470.8,
+   "fig": "102 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-seed-query-8",
+   "title": "David’s gone quiet",
+   "titleLines": 1,
+   "txRight": 468.6,
+   "duLeft": 479.6,
+   "fig": "99 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "task-no-res-close-rj-nudge",
+   "title": "Tamsin’s gone quiet",
+   "titleLines": 1,
+   "txRight": 468.5,
+   "duLeft": 479.5,
+   "fig": "69 days quiet",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 58
+  },
+  {
+   "key": "seed-cal-carried",
+   "title": "Chase the Blaine partial",
+   "titleLines": 2,
+   "txRight": 425.6,
+   "duLeft": 436.6,
+   "fig": "67 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "seed-cal-task",
+   "title": "Reread the O'Rourke pages before Thursday",
+   "titleLines": 2,
+   "txRight": 424.8,
+   "duLeft": 435.8,
+   "fig": "60 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t1",
+   "title": "Read chapters 1–3 aloud",
+   "titleLines": 2,
+   "txRight": 425.5,
+   "duLeft": 436.5,
+   "fig": "45 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-n5",
+   "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+   "titleLines": 2,
+   "txRight": 424.4,
+   "duLeft": 435.4,
+   "fig": "44 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvd0hg51",
+   "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+   "titleLines": 2,
+   "txRight": 425,
+   "duLeft": 436,
+   "fig": "42 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "task-zztd51i3mvgv7nze",
+   "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+   "titleLines": 2,
+   "txRight": 424.4,
+   "duLeft": 435.4,
+   "fig": "40 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t2",
+   "title": "Book a one-to-one at the writing festival",
+   "titleLines": 2,
+   "txRight": 426.1,
+   "duLeft": 437.1,
+   "fig": "37 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  },
+  {
+   "key": "cbseed-t3",
+   "title": "Update the bio paragraph",
+   "titleLines": 2,
+   "txRight": 425.2,
+   "duLeft": 436.2,
+   "fig": "34 days past its date",
+   "figDir": "row",
+   "agencyCut": false,
+   "h": 74
+  }
+ ],
+ "send-1920": {
+  "steps": [
+   "Marcus Reed · the agent",
+   "2What went",
+   "3When you sent it",
+   "4When Marcus might reply",
+   "5Check it, then log it"
+  ],
+  "doors": 1,
+  "footer": "SnoozeSDismissD"
+ },
+ "nudge-1920": {
+  "title": "Nudge Tom",
+  "footer": "SnoozeSDismissDLog it",
+  "ahead": false
+ },
+ "title-wraps-new": {
+  "1280": [],
+  "1512": [],
+  "1920": []
+ },
+ "load": {
+  "loading": {
+   "phase": "outline",
+   "outline": "run",
+   "head": 427.63,
+   "headRow": 415.13,
+   "piles": [
+    573.13,
+    573.13,
+    573.13
+   ]
+  },
+  "loaded": {
+   "phase": "loaded",
+   "outline": null,
+   "head": 427.63,
+   "headRow": 415.13,
+   "piles": [
+    573.13,
+    573.13,
+    573.13,
+    573.13
+   ]
+  },
+  "clsAll": [
+   {
+    "t": 248,
+    "v": 0.0000010032662470566644
+   },
+   {
+    "t": 364,
+    "v": 0.0000017355157369303461
+   }
+  ],
+  "clsAfterOutline": []
+ },
+ "open-1280": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 244,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 380,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 400,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:614-741",
+   "today:695-736"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "howto-1280": {
+  "visible": true,
+  "inside": true,
+  "text": "From your own email, the way you sent the query: a short note asking if it reached them."
+ },
+ "sent-1280": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 244,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 380,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 400,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:614-741",
+   "today:695-736"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 244,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 380,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 400,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:514-641",
+   "nudge:695-807",
+   "next:648-780"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 244,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 380,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 400,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": {
+   "l": 486,
+   "t": 258.953125,
+   "r": 806,
+   "b": 596.953125,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 466,
+    "t": 250.125,
+    "r": 846,
+    "b": 766.125,
+    "w": 380,
+    "h": 516
+   }
+  },
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:514-641",
+   "nudge:695-807",
+   "next:648-780"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1280": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1280": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Thu 26 Nov. Next reminder 24 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:true:Thu 26 NovThu 26 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 244,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 451,
+   "clientH": 451
+  },
+  "colW": 380,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 400,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:492-576",
+   "due:582-689",
+   "ago:509-642",
+   "nudge:696-811",
+   "next:647-779"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1280": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "open-1366": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 318,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 454,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 396,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:532-616",
+   "due:636-743",
+   "ago:669-797",
+   "today:756-797"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "howto-1366": {
+  "visible": true,
+  "inside": true,
+  "text": "From your own email, the way you sent the query: a short note asking if it reached them."
+ },
+ "sent-1366": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 318,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 454,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 396,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:532-616",
+   "due:636-743",
+   "ago:669-797",
+   "today:756-797"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 318,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 454,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 396,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:518-602",
+   "due:608-715",
+   "ago:596-724",
+   "nudge:721-833",
+   "next:730-862"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 318,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 454,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 396,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": {
+   "l": 572,
+   "t": 258.765625,
+   "r": 892,
+   "b": 596.765625,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 478.046875,
+    "t": 250.125,
+    "r": 932,
+    "b": 734.125,
+    "w": 453.953125,
+    "h": 484
+   }
+  },
+  "labels": [
+   "start:518-602",
+   "due:608-715",
+   "ago:596-724",
+   "nudge:721-833",
+   "next:730-862"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1366": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1366": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Thu 26 Nov. Next reminder 24 Dec.",
+  "nudgedShown": false,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:true:Thu 26 NovThu 26 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 318,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 419,
+   "clientH": 419
+  },
+  "colW": 454,
+  "compact": true,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 380,
+  "needH": 396,
+  "preview": {
+   "scale": 0.696,
+   "minText": 8.4,
+   "minBodyText": 8.4
+  },
+  "calendar": null,
+  "labels": [
+   "start:516-600",
+   "due:606-713",
+   "ago:591-723",
+   "nudge:719-834",
+   "next:730-862"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1366": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "open-1512": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 503,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:764-892",
+   "today:865-902"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "sent-1512": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 482,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:764-892",
+   "today:865-902"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:764-892",
+   "nudge:848-919",
+   "next:902-990"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": {
+   "l": 706.21875,
+   "t": 313.3125,
+   "r": 1026.21875,
+   "b": 651.3125,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 520.390625,
+    "t": 250.125,
+    "r": 1064.21875,
+    "b": 866.125,
+    "w": 543.828125,
+    "h": 616
+   }
+  },
+  "labels": [
+   "start:574-623",
+   "due:739-805",
+   "ago:764-892",
+   "nudge:848-919",
+   "next:902-990"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1512": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1512": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Thu 26 Nov. Next reminder 24 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:true:Thu 26 NovThu 26 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 408,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 551,
+   "clientH": 551
+  },
+  "colW": 544,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 394,
+  "needH": 495,
+  "preview": {
+   "scale": 0.676,
+   "minText": 8.1,
+   "minBodyText": 8.1
+  },
+  "calendar": null,
+  "labels": [
+   "start:574-623",
+   "due:746-811",
+   "ago:763-895",
+   "nudge:848-919",
+   "next:901-989"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1512": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "open-1920": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "sentBtn": "I’ve sent it",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 540,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:930-1057",
+   "today:1047-1084"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "sent-1920": {
+  "title": "Tom’s timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:on"
+  ],
+  "sentBtn": "Sent",
+  "nudged": null,
+  "nudgedShown": null,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": true,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 540,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:930-1057",
+   "today:1047-1084"
+  ],
+  "points": [
+   "start",
+   "due",
+   "today"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "today-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:930-1057",
+   "nudge:1030-1101",
+   "next:1111-1200"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "calendar-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom today. Next reminder 28 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:true:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": {
+   "l": 917.765625,
+   "t": 359.421875,
+   "r": 1237.765625,
+   "b": 697.421875,
+   "w": 320,
+   "h": 338,
+   "inside": true,
+   "col": {
+    "l": 608,
+    "t": 250.125,
+    "r": 1287.765625,
+    "b": 1046.125,
+    "w": 679.765625,
+    "h": 796
+   }
+  },
+  "labels": [
+   "start:670-718",
+   "due:889-955",
+   "ago:930-1057",
+   "nudge:1030-1101",
+   "next:1111-1200"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "esc-1920": {
+  "calendar": false,
+  "desk": [
+   "send:done",
+   "when:done"
+  ]
+ },
+ "another-day-1920": {
+  "title": "Tom’s updated timeline",
+  "headline": "Tom’s reply is overdue.",
+  "steps": [
+   "send:done",
+   "when:done"
+  ],
+  "sentBtn": "Sent",
+  "nudged": "You nudged Tom on Thu 26 Nov. Next reminder 24 Dec.",
+  "nudgedShown": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:true:Thu 26 NovThu 26 Nov"
+  ],
+  "logDisabled": false,
+  "logRightGap": 16,
+  "logLeftOfDismiss": 544,
+  "footPadRight": 16,
+  "column": {
+   "scrollH": 731,
+   "clientH": 731
+  },
+  "colW": 680,
+  "compact": false,
+  "deskMinText": {
+   "px": 12.5,
+   "who": "twn-l twn-dn twn-lft"
+  },
+  "cardColW": 492,
+  "needH": 553,
+  "preview": {
+   "scale": 0.857,
+   "minText": 10.3,
+   "minBodyText": 10.3
+  },
+  "calendar": null,
+  "labels": [
+   "start:670-718",
+   "due:897-963",
+   "ago:931-1063",
+   "nudge:1029-1100",
+   "next:1110-1199"
+  ],
+  "points": [
+   "start",
+   "due",
+   "nudge",
+   "next"
+  ],
+  "overlaps": [],
+  "labelsClipped": [],
+  "truncated": []
+ },
+ "unconfirm-1920": {
+  "steps": [
+   "send:on",
+   "when:off"
+  ],
+  "logDisabled": true,
+  "answers": [
+   "today:false:Sun 29 Nov",
+   "yesterday:false:Sat 28 Nov",
+   "other:false:Pick the dayPick"
+  ]
+ },
+ "frame-100": {
+  "tookAt": 167
+ },
+ "frame-500": {
+  "tookAt": 559
+ },
+ "frame-1000": {
+  "tookAt": 1083
+ },
+ "pixel-diff": {
+  "another-day-1920.png": 221543,
+  "calendar-1920.png": 220310,
+  "open-1920.png": 221613,
+  "sent-1920.png": 221613,
+  "today-1920.png": 217715
+ },
+ "S10-1280": {
+  "wait": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 854.2276000976562,
+     "r": 1218.7723388671875,
+     "t": 259.3202819824219,
+     "b": 758.9296875
+    },
+    "col": {
+     "l": 847,
+     "r": 1226,
+     "t": 250.125,
+     "b": 766.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "nudge": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 854.2276000976562,
+     "r": 1218.7723388671875,
+     "t": 259.3202819824219,
+     "b": 758.9296875
+    },
+    "col": {
+     "l": 847,
+     "r": 1226,
+     "t": 250.125,
+     "b": 766.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "quiet": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 854.2276000976562,
+     "r": 1218.7723388671875,
+     "t": 259.3202819824219,
+     "b": 758.9296875
+    },
+    "col": {
+     "l": 847,
+     "r": 1226,
+     "t": 250.125,
+     "b": 766.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "yours": {
+   "preview": false
+  },
+  "house": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 855.0652465820312,
+     "r": 1217.9346923828125,
+     "t": 301.5585632324219,
+     "b": 741.19140625
+    },
+    "col": {
+     "l": 847,
+     "r": 1226,
+     "t": 292.375,
+     "b": 766.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  }
+ },
+ "S10-1512": {
+  "wait": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1069.908203125,
+     "r": 1453.529296875,
+     "t": 259.1603088378906,
+     "b": 941.0897521972656
+    },
+    "col": {
+     "l": 1065.21875,
+     "r": 1458,
+     "t": 250.125,
+     "b": 948.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "nudge": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1069.908203125,
+     "r": 1453.529296875,
+     "t": 259.1603088378906,
+     "b": 941.0897521972656
+    },
+    "col": {
+     "l": 1065.21875,
+     "r": 1458,
+     "t": 250.125,
+     "b": 948.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "quiet": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1069.908203125,
+     "r": 1453.529296875,
+     "t": 259.1603088378906,
+     "b": 941.0897521972656
+    },
+    "col": {
+     "l": 1065.21875,
+     "r": 1458,
+     "t": 250.125,
+     "b": 948.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "yours": {
+   "preview": false
+  },
+  "house": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1070.7598876953125,
+     "r": 1452.6776123046875,
+     "t": 301.3984069824219,
+     "b": 922.3515319824219
+    },
+    "col": {
+     "l": 1065.21875,
+     "r": 1458,
+     "t": 292.375,
+     "b": 948.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  }
+ },
+ "S10-1920": {
+  "wait": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1292.1060791015625,
+     "r": 1776.4251708984375,
+     "t": 257.8112487792969,
+     "b": 1040.4386901855469
+    },
+    "col": {
+     "l": 1288.765625,
+     "r": 1780,
+     "t": 250.125,
+     "b": 1046.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "nudge": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1292.1060791015625,
+     "r": 1776.4251708984375,
+     "t": 257.8112487792969,
+     "b": 1040.4386901855469
+    },
+    "col": {
+     "l": 1288.765625,
+     "r": 1780,
+     "t": 250.125,
+     "b": 1046.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "quiet": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1292.1060791015625,
+     "r": 1776.4251708984375,
+     "t": 257.8112487792969,
+     "b": 1040.4386901855469
+    },
+    "col": {
+     "l": 1288.765625,
+     "r": 1780,
+     "t": 250.125,
+     "b": 1046.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  },
+  "yours": {
+   "preview": false
+  },
+  "house": {
+   "rest": {
+    "kind": "query",
+    "deg": 1.6,
+    "card": {
+     "l": 1292.9576416015625,
+     "r": 1775.5736083984375,
+     "t": 300.0493469238281,
+     "b": 1021.7005920410156
+    },
+    "col": {
+     "l": 1288.765625,
+     "r": 1780,
+     "t": 292.375,
+     "b": 1046.125
+    },
+    "inside": true,
+    "scrollY": 0,
+    "scrollX": 0,
+    "pageScrollX": 0,
+    "wash": "linear-gradient(rgb(250, 248, 244), rgb(255, 255, 255) 70%)"
+   },
+   "hovered": 0,
+   "focused": 0
+  }
+ },
+ "S11-1280x800": {
+  "start": {
+   "vh": 800,
+   "desk": null,
+   "footer": null,
+   "preview": null,
+   "qcol": null,
+   "wq": null,
+   "run": {
+    "scrollH": 574,
+    "clientH": 574
+   },
+   "pageX": 0
+  },
+  "open": {
+   "vh": 800,
+   "desk": {
+    "t": 192,
+    "b": 766,
+    "w": 760
+   },
+   "footer": {
+    "t": 701,
+    "b": 766,
+    "w": 380
+   },
+   "preview": {
+    "t": 250,
+    "b": 766,
+    "w": 380
+   },
+   "qcol": {
+    "t": 250,
+    "b": 766,
+    "w": 380
+   },
+   "wq": {
+    "scrollH": 451,
+    "clientH": 451
+   },
+   "run": null,
+   "pageX": 0
+  },
+  "ready": {
+   "vh": 800,
+   "desk": {
+    "t": 192,
+    "b": 766,
+    "w": 760
+   },
+   "footer": {
+    "t": 701,
+    "b": 766,
+    "w": 380
+   },
+   "preview": {
+    "t": 250,
+    "b": 766,
+    "w": 380
+   },
+   "qcol": {
+    "t": 250,
+    "b": 766,
+    "w": 380
+   },
+   "wq": {
+    "scrollH": 451,
+    "clientH": 451
+   },
+   "run": null,
+   "pageX": 0
+  }
+ },
+ "S11-1512x982": {
+  "start": {
+   "vh": 982,
+   "desk": null,
+   "footer": null,
+   "preview": null,
+   "qcol": null,
+   "wq": null,
+   "run": {
+    "scrollH": 756,
+    "clientH": 756
+   },
+   "pageX": 0
+  },
+  "open": {
+   "vh": 982,
+   "desk": {
+    "t": 192,
+    "b": 948,
+    "w": 938
+   },
+   "footer": {
+    "t": 883,
+    "b": 948,
+    "w": 544
+   },
+   "preview": {
+    "t": 250,
+    "b": 948,
+    "w": 394
+   },
+   "qcol": {
+    "t": 250,
+    "b": 948,
+    "w": 544
+   },
+   "wq": {
+    "scrollH": 633,
+    "clientH": 633
+   },
+   "run": null,
+   "pageX": 0
+  },
+  "ready": {
+   "vh": 982,
+   "desk": {
+    "t": 192,
+    "b": 948,
+    "w": 938
+   },
+   "footer": {
+    "t": 883,
+    "b": 948,
+    "w": 544
+   },
+   "preview": {
+    "t": 250,
+    "b": 948,
+    "w": 394
+   },
+   "qcol": {
+    "t": 250,
+    "b": 948,
+    "w": 544
+   },
+   "wq": {
+    "scrollH": 633,
+    "clientH": 633
+   },
+   "run": null,
+   "pageX": 0
+  }
+ },
+ "S11-1920x1080": {
+  "start": {
+   "vh": 1080,
+   "desk": null,
+   "footer": null,
+   "preview": null,
+   "qcol": null,
+   "wq": null,
+   "run": {
+    "scrollH": 854,
+    "clientH": 854
+   },
+   "pageX": 0
+  },
+  "open": {
+   "vh": 1080,
+   "desk": {
+    "t": 192,
+    "b": 1046,
+    "w": 1172
+   },
+   "footer": {
+    "t": 981,
+    "b": 1046,
+    "w": 680
+   },
+   "preview": {
+    "t": 250,
+    "b": 1046,
+    "w": 492
+   },
+   "qcol": {
+    "t": 250,
+    "b": 1046,
+    "w": 680
+   },
+   "wq": {
+    "scrollH": 731,
+    "clientH": 731
+   },
+   "run": null,
+   "pageX": 0
+  },
+  "ready": {
+   "vh": 1080,
+   "desk": {
+    "t": 192,
+    "b": 1046,
+    "w": 1172
+   },
+   "footer": {
+    "t": 981,
+    "b": 1046,
+    "w": 680
+   },
+   "preview": {
+    "t": 250,
+    "b": 1046,
+    "w": 492
+   },
+   "qcol": {
+    "t": 250,
+    "b": 1046,
+    "w": 680
+   },
+   "wq": {
+    "scrollH": 731,
+    "clientH": 731
+   },
+   "run": null,
+   "pageX": 0
+  }
+ }
+}
