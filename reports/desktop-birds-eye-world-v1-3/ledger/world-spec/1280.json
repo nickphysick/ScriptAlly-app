@@ -1,0 +1,127 @@
+{
+  "population": {
+    "rows": 88,
+    "groups": [
+      "Needs action:61",
+      "Within their window:3",
+      "No reply date yet:6",
+      "Closed:18"
+    ],
+    "past": 47,
+    "quiet": 38,
+    "nodate": 6,
+    "pass": 15,
+    "offers": 2,
+    "title": "88 queries sent"
+  },
+  "fit": {
+    "sheetTop": 246,
+    "sheetBottom": 760,
+    "portBottom": 792,
+    "h": 514,
+    "innerH": 800,
+    "footOwn": "sheet",
+    "band": {
+      "bandTop": 246,
+      "toolbarFoot": 244,
+      "hawkOnTop": true
+    }
+  },
+  "firstRow": {
+    "toFirstRow": -948,
+    "band": 56,
+    "ruler": 32
+  },
+  "all": {
+    "pitch": [
+      24
+    ],
+    "bars": [
+      16
+    ],
+    "nameCols": 0
+  },
+  "sideways": {
+    "sw": 816,
+    "cw": 816
+  },
+  "todayLine": {
+    "top": {
+      "lineX": 1160.8,
+      "pillX": 1160.8,
+      "headX": [
+        1160.8,
+        1160.8,
+        1160.8,
+        1160.8
+      ],
+      "lastRowBottom": 1240,
+      "samples": 106,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 1
+    },
+    "stuck": {
+      "lineX": 1160.8,
+      "pillX": 1160.8,
+      "headX": [
+        1160.8,
+        1160.8,
+        1160.8,
+        1160.8
+      ],
+      "lastRowBottom": 782,
+      "samples": 106,
+      "gaps": [],
+      "gapN": 0,
+      "stuck": 2
+    }
+  },
+  "cursor": [
+    {
+      "x": 579,
+      "want": "Fri 18 Oct 2024",
+      "got": "Fri 18 Oct 2024"
+    },
+    {
+      "x": 865,
+      "want": "Sat 1 Nov 2025",
+      "got": "Sat 1 Nov 2025"
+    },
+    {
+      "x": 1150,
+      "want": "Sun 15 Nov",
+      "got": "Sun 15 Nov"
+    }
+  ],
+  "anchor": {
+    "a0": {
+      "day": -208.83218268720123,
+      "rh": 24,
+      "bh": 16,
+      "z": 1
+    },
+    "a1": {
+      "day": -208.9189119665424,
+      "rh": 35,
+      "bh": 24,
+      "z": 1.6
+    },
+    "a2": {
+      "day": -208.87482496447433,
+      "rh": 45,
+      "bh": 32,
+      "z": 2.56
+    }
+  },
+  "edge": "Today →",
+  "peek": {
+    "steps": 3,
+    "buttons": [
+      "Close",
+      "Open query card"
+    ],
+    "last": "Send by4 Oct"
+  },
+  "errors": []
+}
