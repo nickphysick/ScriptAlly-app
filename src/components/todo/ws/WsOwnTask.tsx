@@ -153,7 +153,7 @@ export const WsOwnTask: React.FC<{
               </ul>
             </div>
           ) : null}
-          {slip.done ? <span className="tjo-stamp" data-tj="slip-stamp" aria-hidden="true">Done<small>{today.getDate()} {fmt(today).split(" ")[2]} {today.getFullYear()}</small></span> : null}
+          {/* To-do journeys v1.1: the Done stamp is the success screen's; it no longer lands on the slip as well */}
         </div>
       </div>
     );

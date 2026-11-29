@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do journeys v1.1, 29 Nov 2026 — branch `todo-journeys-v1-1`, on dev, NOT merged; report reports/todo-journeys-v1-1/REPORT.md)
+
+- **The success screen** (`WsSuccess.tsx`, `.tjw`) replaces the corner card on every To-do desk (WsCorner is deleted): it covers the desk's body below the navy bar (both columns, never the list), on the new stage's band (lib/stageColours; the neutral #f6f2ec for "Give it longer" and an own task), 4.5 seconds (`SUCCESS_MS`), paused by any pointer over it (it appears under the pointer, so no pointerenter comes) or focus within it. Undo returns to the desk with its answers. "I accepted" keeps the full-screen Signed moment.
+- **Reply time** on the To-do desk is `WsReplyTime.tsx` (`.tjr`): the date first, the weeks chip, the app's `WeekSlider` (not forked; its head and ends hidden only inside `.tjr`), week marks, a rust notch at the start value, the switch, "I don't know". The close desk's "How much longer?" uses it ("It comes back on"). WeekSlider's own look elsewhere is unchanged.
+- The send timeline's note is "Waited {n} days" / "Sent the day {First} asked" once the day is set (`waitedWords`).
+- "Give it longer" says what it does: "It comes back on", "Back on your list" (a ring), no new bubble.
+- Where to start's waiting line spreads discs 22px apart (`spreadDiscs`), or the widest even gap that fits where 22 cannot (52 harness discs at 1280: 17.4px).
+- Locks: `tests/e2e/todoJourneys11.measure.ts` K1–K8; start v2's S7–S9 retired into K3/K4.
+
 ## Current state (To-do journeys v1, 29 Nov 2026 — branch `todo-journeys-v1`, on dev, NOT merged; report reports/todo-journeys-v1/REPORT.md)
 
 - **The list:** each group is a tray (`.tjl-tray`) whose band is its Where to start pile colour, read from the shared tokens `--tsv-*` (todoStart.css); the figure is a 26px chip, its whole wording the chip's `title`/`aria-label`. The open row joins the desk (runs to the list's edge, 4px navy left edge); the desk sits flush; the questions column is the white sheet; the card column's ground and a 4px line under the navy bar carry the query's stage (`lib/todoDeskParts` `stageThread`); the preview card is unmarked.

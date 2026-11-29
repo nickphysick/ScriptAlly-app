@@ -202,6 +202,27 @@ export function lineAxis(points: readonly { days: number }[]): { max: number; ti
   for (let d = 0; d <= max; d += 30) ticks.push(d);
   return { max, ticks };
 }
+/**
+ * To-do journeys v1.1 · Phase 5 — DISCS NEVER SIT ON EACH OTHER. Where two discs would be less than `gap` apart (centre to
+ * centre), they are spread along the line so each is at least `want` from its neighbour, keeping their order and staying
+ * between `lo` and `hi`; discs already apart do not move. Each keeps its own click target and tooltip. Where the line is
+ * too short for every disc at `want`, the gap is the widest even one that fits.
+ */
+export function spreadDiscs<T extends { x: number }>(points: readonly T[], want: number, lo: number, hi: number): T[] {
+  const out = [...points].sort((a, b) => a.x - b.x).map((p) => ({ ...p }));
+  /* where the line cannot hold every disc `want` apart (52 tasks on a 1280 screen need ~1,120px), the widest even gap
+     that fits, so no two discs ever sit on each other */
+  const gap = out.length > 1 ? Math.min(want, (hi - lo) / (out.length - 1)) : want;
+  for (let i = 1; i < out.length; i++) if (out[i].x - out[i - 1].x < gap) out[i].x = out[i - 1].x + gap;
+  if (out.length && out[out.length - 1].x > hi) {
+    out[out.length - 1].x = hi;
+    for (let i = out.length - 2; i >= 0; i--) if (out[i + 1].x - out[i].x < gap) out[i].x = out[i + 1].x - gap;
+  }
+  for (const p of out) p.x = Math.max(lo, Math.min(hi, p.x));
+  return out;
+}
+export const DISC_SPREAD_PX = 22;
+
 export const LABEL_CLEAR_PX = 64;
 export const BRACKET_SPAN_DAYS = 20;
 /**

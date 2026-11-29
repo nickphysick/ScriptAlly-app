@@ -15,9 +15,9 @@ import React from "react";
 import { QueryStatus, type Query } from "../../../types";
 import { addDays, dm, fmt } from "../../../lib/queryActions/dates";
 import type { QuietFacts, WsTask } from "../../../lib/todoWs";
-import { WeekSlider } from "../../forms/WeekSlider";
+import { WsReplyTime } from "./WsReplyTime";
 import { stageOf } from "../../../lib/stageColours";
-import { ChoiceRows, DeskHead, DeskSteps, DeskTimeline, ROW_ICON, TICK, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { ChoiceRows, DeskHead, DeskSteps, DeskTimeline, ROW_ICON, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
 
 export type CloseAct = "close" | "wait" | "replied";
 export interface CloseAnswers { act: CloseAct | null; weeks: number; wkOk: boolean }
@@ -47,7 +47,8 @@ function closeShape(t: WsTask, q: Query, f: QuietFacts, a: CloseAnswers, today: 
   if (closed) points.push({ key: "closed", x: 82, glyph: { k: "status", status: QueryStatus.NO_RESPONSE }, label: "Closed", date: "Today", row: "dn", fresh: true });
   if (longer) {
     segs.push({ key: "longer", from: 82, to: 97, kind: "dash" });
-    points.push({ key: "next", x: 97, glyph: { k: "nudge" }, label: "Next reminder", date: dm(addDays(today, a.weeks * 7)), row: "up", align: "end", fresh: true, later: true });
+    /* v1.1 · Phase 4: nothing is added to the query; the task comes back to the list on that day */
+    points.push({ key: "next", x: 97, glyph: { k: "ring" }, label: "Back on your list", date: dm(addDays(today, a.weeks * 7)), row: "up", align: "end", fresh: true });
   }
   return {
     title: `${t.first}’s ${closed || longer ? "updated timeline" : "timeline"}`, points, segs,
@@ -70,16 +71,10 @@ export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: 
   }];
   if (a.act === "wait") steps.push({
     key: "longer", title: "How much longer?", state: a.wkOk ? "done" : "on",
-    small: a.wkOk ? <>Next reminder <b>{fmt(next)}</b>.</> : null,
-    body: (
-      <div className="tjm-sld" data-tj="longer-slider">
-        <WeekSlider label="Give it another" value={a.weeks} min={1} max={Math.min(12, maxWeeks)} readout={(n) => `${n} ${n === 1 ? "week" : "weeks"}`} onChange={(n) => set({ weeks: n, wkOk: false })} />
-        <div className="tjm-sldf">
-          <b data-tj="longer-read">Next reminder {fmt(next)}</b><span />
-          <button type="button" className={a.wkOk ? "sp-btn sp-btn--fill tjm-ok" : "sp-btn sp-btn--line tjm-ok"} data-tj="longer-ok" aria-pressed={a.wkOk} onClick={() => set({ wkOk: true })}>{a.wkOk ? <>{TICK}Set</> : "That’s right"}</button>
-        </div>
-      </div>
-    ),
+    small: a.wkOk ? <>It comes back on <b>{fmt(next)}</b>.</> : null,
+    /* v1.1 · Phases 2 and 4 — the same control, saying what this does: the task comes back on that day (the hold) */
+    body: <WsReplyTime data="longer" label="Give it another" hero="It comes back on" weeks={a.weeks} min={1} max={Math.min(12, maxWeeks)}
+      start={{ weeks: 4, title: "Four weeks" }} date={next} onWeeks={(n) => set({ weeks: n, wkOk: false })} ok={a.wkOk} onOk={() => set({ wkOk: true })} />,
   });
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="close">
@@ -90,9 +85,9 @@ export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: 
   );
 };
 
-/** the corner card's words once done */
-export function closeCorner(a: CloseAnswers, first: string, stillOut: number, today: Date): { title: string; line: string } {
+/** v1.1 · Phase 3 — the success screen's words once done */
+export function closeSuccess(a: CloseAnswers, first: string, stillOut: number, today: Date): { stamp: string; on: Date; line: string; sub: string } {
   return a.act === "wait"
-    ? { title: "Reminder set", line: `I’ll remind you about ${first} on ${dm(addDays(today, a.weeks * 7))}.` }
-    : { title: "Query closed", line: `It’s marked as no reply. ${stillOut} ${stillOut === 1 ? "query is" : "queries are"} still with agents.` };
+    ? { stamp: "Set", on: today, line: `You’re giving ${first} longer.`, sub: `This comes back to your list on ${dm(addDays(today, a.weeks * 7))}.` }
+    : { stamp: "Closed", on: today, line: `${first}’s query is closed.`, sub: `It’s marked as no reply. ${stillOut} ${stillOut === 1 ? "query is" : "queries are"} still with agents.` };
 }

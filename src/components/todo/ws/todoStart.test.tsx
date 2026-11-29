@@ -31,30 +31,29 @@ describe("Phase 1 — the rail", () => {
   });
 });
 
-describe("Phase 3 — the corner card", () => {
-  it("its words: Nudge logged, the next reminder, Next: {First} (or Where to start on the last), Undo; announced politely", async () => {
+/* RE-POINTED (To-do journeys v1.1 · Phase 3): the corner card is retired; every To-do desk ends with the success screen */
+describe("Phase 3 — the corner card, retired for the success screen", () => {
+  it("the success screen's words: the stamp and its day, the line, the sub-line, Next and Undo; announced politely; 4.5 seconds", async () => {
     const React = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
-    const { WsCorner, CORNER_MS, nudgeCorner } = await import("./WsCorner");
-    /* To-do journeys v1: the card takes its words; the nudge desk's are nudgeCorner's, unchanged */
-    const html = (nextFirst: string | null) => renderToStaticMarkup(React.createElement(WsCorner, { ...nudgeCorner("William", "28 Dec", nextFirst), onNext: () => {}, onUndo: () => {} }));
-    const a = html("Daniel");
-    expect(a).toContain(">Nudge logged</h3>");
-    expect(a).toContain("William’s next reminder is 28 Dec.");
-    expect(a).toContain(">Next: Daniel</button>");
-    expect(a).toContain(">Undo</button>");
-    expect(a).toMatch(/role="status" aria-live="polite"/);
-    expect(a).toContain("/images/dash/courier.png");
-    expect(html(null)).toContain(">Where to start</button>");
-    expect(CORNER_MS).toBe(7000);
+    const { WsSuccess, SUCCESS_MS } = await import("./WsSuccess");
+    const html = renderToStaticMarkup(React.createElement(WsSuccess, { stamp: "Nudged", on: new Date(2026, 10, 29), line: "Your nudge is with William.", sub: "William’s next reminder is 28 Dec.",
+      ground: "#efe6d6", origin: { x: 80, y: 95 }, nextLabel: "Next: Nudge Daniel", onNext: () => {}, onUndo: () => {} }));
+    expect(html).toContain(">Nudged<small>29 Nov 2026</small>");
+    expect(html).toContain(">Your nudge is with William.</h2>");
+    expect(html).toContain("William’s next reminder is 28 Dec.");
+    expect(html).toContain(">Next: Nudge Daniel ");
+    expect(html).toContain(">Undo</button>");
+    expect(html).toMatch(/role="status" aria-live="polite"/);
+    expect(html).toContain("/images/dash/courier.png");
+    expect(SUCCESS_MS).toBe(4500);
   });
-  /* RE-POINTED (To-do journeys v1 · Phase 3): every desk now ends with the corner card — the nudge desk's Log it, and
-     the journey desks' (raiseCorner); Esc is still one layer */
-  it("the nudge desk's Log it and the journey desks raise it; Esc is one layer on the page's escape stack", () => {
+  it("one place raises it for every desk; Esc is one layer on the page's escape stack; the corner card is gone", () => {
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
     expect(src).toContain("const logNudge = flow.nudgeDesk ?? null;");
-    expect(src.match(/setCorner\(\{/g)?.length, "two places set it: the nudge, and raiseCorner").toBe(2);
-    expect(src).toContain("const raiseCorner = (t: WsTask, w: { title: string; line: string }, undo: (() => Promise<void>) | null) => {");
+    expect(src.match(/setCorner\(\{/g)?.length, "one place sets it: raiseSuccess").toBe(1);
+    expect(src).toContain("const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null) => {");
     expect(src).toContain("useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);");
+    expect(src).not.toContain("WsCorner");
   });
 });
