@@ -19,6 +19,7 @@
  * matched to With you's; under the rows, a hairline and the footnote: the "i" (EbInfo), the rule in one line, and past
  * five rows "N more, from Ddd d Mon →", which opens Birds-eye.
  * v1.1: the head is the title and "See all N →" (Birds-eye); the footnote is the "i" and its sentence, no "N more".
+ * Dashboard hover v1: a hovered row tints and one sheen runs along its bar from the today line to the reply date.
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,7 +33,7 @@ import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
   EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
-import { seeAllN } from "../../../lib/withYou";
+import { seeAllParts } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
 import "./comingUp.css";
 
@@ -144,7 +145,7 @@ export const ComingUp: React.FC<{
   return (
     <Frame tone="sand" bandStyle={{ background: STAGE_COLOURS.queried.band }} title={CU_TITLE} label={CU_TITLE} probe="coming-up" loading={loading} className="cu1"
       /* v1.1 — title left, "See all N →" right (it opens Birds-eye, as "Birds-eye view →" did); no separate count */
-      meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllN(total)}</button> : null}>
+      meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllParts(total)[0]}<span className="d2-ar">{seeAllParts(total)[1]}</span></button> : null}>
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
           {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty ? (
@@ -184,6 +185,11 @@ export const ComingUp: React.FC<{
                   {s ? (
                     <div className="cu-tr" data-cu="track" style={{ width: px(s.TW), height: px(CU_ROW), ["--tx" as string]: px(s.tx), animationDelay: `${i * 60}ms` } as React.CSSProperties}>
                       <div className={`cu-bars${it.r.ev[0].d < -CU_BACK ? " fade" : ""}`} data-cu="bars" data-fade={it.r.ev[0].d < -CU_BACK ? 1 : 0}>{cuBar(it, s, quietDays)}</div>
+                      {/* Dashboard hover v1 (ref "Sheen only"): one light band sweeps the time still to go — the today line to
+                          the reply date — once per hover. Only on a date ahead (never a hatched, past-date bar); under the
+                          caption, the "!" and the page marks (comingUp.css z-order) */}
+                      {it.d > 0 ? <i className="cu-sheen" data-cu="sheen" aria-hidden="true"
+                        style={{ left: px(s.tx), width: px(s.X(it.d) - s.tx), top: px(CU_BAR_TOP), height: px(CU_BAR), borderRadius: `0 ${px(CU_BAR / 2)} ${px(CU_BAR / 2)} 0` }} /> : null}
                       <span className="cu-cap" data-cu="caption" style={{ left: px(s.c0), top: px(CU_CAP_TOP), height: px(CU_CAP_H), maxWidth: px(Math.max(0, s.TW - s.c0)) }}>
                         <b>{it.verb}</b> {it.when}
                       </span>

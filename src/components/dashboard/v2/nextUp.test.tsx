@@ -82,7 +82,7 @@ describe("NU1-card · the rows beneath (With you + Expected back v1: matched 52p
     expect(rest).not.toContain("nu-go");
     expect(rest).not.toContain("sa-disc");
     /* v1.1 — the title alone on the left, then "See all N →" (N every task); no separate count */
-    expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-meta"><button[^>]*data-n="4"[^>]*>See all 4 →</);
+    expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-meta"><button[^>]*data-n="4"[^>]*>See all 4 <span class="d2-ar">→<\/span></);
     expect(h).not.toContain("d2-cnt");
   });
 });

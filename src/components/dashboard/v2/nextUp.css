@@ -39,13 +39,32 @@
 /* 3 · the track: four stops, edge to edge; the line fills to the ringed one */
 .d58.d2 .nu-track { position: relative; display: flex; justify-content: space-between; margin-top: 18px; padding-left: 6px; background: inherit; }
 .d58.d2 .nu-line { position: absolute; left: 20px; right: 14px; top: 13px; height: 2px; background: color-mix(in srgb, var(--sp-anthracite) 18%, transparent); }
-.d58.d2 .nu-fill { display: block; height: 100%; background: var(--sp-anthracite); text-decoration: none; transform-origin: left center; animation: nu-draw 700ms ease-out both; }
+/* the fill (first stop → the current one) is its own element over the faint full-length guide (`.nu-line`). At rest it is
+   full and solid; Dashboard hover v1 removed its draw on mount (nothing plays on load) — it draws on arrival instead, below */
+.d58.d2 .nu-fill { display: block; height: 100%; background: var(--sp-anthracite); text-decoration: none; transform-origin: left center; }
 .d58.d2 .nu-track.is-quiet .nu-fill { background: repeating-linear-gradient(90deg, var(--sp-anthracite) 0 3px, transparent 3px 9px); }
 .d58.d2 .nu-stp { position: relative; z-index: 1; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: inherit; color: var(--sp-anthracite); }
 .d58.d2 .nu-stp.is-faint { color: color-mix(in srgb, var(--sp-anthracite) 32%, transparent); }
 .d58.d2 .nu-stp.is-cur { background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--sp-anthracite); }
+/* ── Dashboard hover v1 · draw the journey, once per arrival (`[data-play]`, set by Dash2Next `playJourney`) ──
+   the line draws left → right (450ms); each reached stop pops 1 → 1.18 → 1 (280ms), 140ms apart from 60ms in; the current
+   stop also sends out one ring 0 → 14px, fading (500ms, the same stagger); the filled button lifts 2px and returns (500ms
+   from 550ms). Unreached stops are still. Every keyframe plays once. ⚠️ LITERAL VALUES ONLY IN THE KEYFRAMES (`var()`
+   inside `@keyframes` fails silently): #2a3a52 is --sp-anthracite. */
+.d58.d2 [data-d2-card="next"][data-play] .nu-fill { animation: nu-draw 450ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+.d58.d2 [data-d2-card="next"][data-play] .nu-stp[data-reached="1"] { animation: nu-pop 280ms ease-out both; animation-delay: calc(var(--i) * 140ms + 60ms); }
+.d58.d2 [data-d2-card="next"][data-play] .nu-stp.is-cur { animation: nu-pop 280ms ease-out both, nu-ring 500ms ease-out both; animation-delay: calc(var(--i) * 140ms + 60ms); }
+.d58.d2 [data-d2-card="next"][data-play] .nu-lead .d2-open { animation: nu-lift 500ms ease-out 550ms both; }
 @keyframes nu-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .d58.d2 .nu-fill { animation: none; } }
+@keyframes nu-pop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes nu-ring {
+  0% { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2a3a52, 0 0 0 3.5px rgba(42, 58, 82, 0.3); }
+  100% { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2a3a52, 0 0 0 14px rgba(42, 58, 82, 0); }
+}
+@keyframes nu-lift { 0%, 100% { transform: none; } 40% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .d58.d2 [data-d2-card="next"][data-play] :is(.nu-fill, .nu-stp, .d2-open) { animation: none; }
+}
 
 /* 4 · the label: one line, what the current stop is and when */
 .d58.d2 .nu-lab { margin-top: 10px; min-height: 19px; font-size: 14px; line-height: 1.35; color: var(--d2-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -64,6 +83,10 @@
 .d58.d2 .nu-row { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: calc(100% + 16px); min-height: 52px; margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left; font-family: var(--d58-serif); color: var(--d2-ink); }
 .d58.d2 .nu-row :is(span, b, i) { font-family: inherit; }
 .d58.d2 .nu-row:hover { background: #faf8f5; }
+/* Dashboard hover v1 (ref "Slide right"): the task and who slide 4px right on hover and come back on leave (200ms) */
+.d58.d2 .nu-row .nu-two { transition: transform 200ms ease; }
+.d58.d2 .nu-row:hover .nu-two { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .d58.d2 .nu-row .nu-two { transition: none; } .d58.d2 .nu-row:hover .nu-two { transform: none; } }
 .d58.d2 .nu-row:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 .d58.d2 .nu-sg { flex: none; display: grid; place-items: center; width: 15px; height: 15px; margin-right: 2px; }
 .d58.d2 .nu-two { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }

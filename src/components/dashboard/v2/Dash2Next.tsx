@@ -28,7 +28,7 @@ import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
-import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllN, type WyWhen } from "../../../lib/withYou";
+import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllParts, type WyWhen } from "../../../lib/withYou";
 import "./nextUp.css";
 
 /** how many tasks the card shows: the top one and the next two */
@@ -41,7 +41,8 @@ export const NextTrack: React.FC<{ track: Track }> = ({ track }) => (
   <div className={`nu-track${track.quiet ? " is-quiet" : ""}`} data-nu="track" data-cur={track.cur}>
     <span className="nu-line" aria-hidden="true"><u className="nu-fill" style={{ width: `${(track.cur / 3) * 100}%` }} /></span>
     {track.stops.map((s, i) => (
-      <span key={i} className={`nu-stp${i === track.cur ? " is-cur" : ""}${s.reached ? "" : " is-faint"}`} data-nu="stop" data-reached={s.reached ? "1" : "0"}>
+      <span key={i} className={`nu-stp${i === track.cur ? " is-cur" : ""}${s.reached ? "" : " is-faint"}`} data-nu="stop" data-reached={s.reached ? "1" : "0"}
+        style={{ ["--i" as string]: i } as React.CSSProperties}>
         <StatusDot status={s.status} overrideSize={22} reached={s.reached} tone={s.reached ? undefined : "inherit"} decorative />
       </span>
     ))}
@@ -83,6 +84,24 @@ const Lead: React.FC<{ lead: NextLead; children: React.ReactNode }> = ({ lead, c
     <div className="nu-acts" data-nu="acts">{children}</div>
   </>
 );
+
+/**
+ * Dashboard hover v1 (ref design-refs/dashboard-hover-v1.html, "Draw the journey"): each time the pointer ARRIVES on the
+ * card the journey plays once — the line draws, each reached stop pops, the current one rings, the button lifts (nextUp.css
+ * `[data-play]`). `data-play` is set on the section outside React's attributes (so a re-render never cuts it short),
+ * cleared and re-set with a reflow between so the next arrival replays it, and dropped on leave. A pointer moving inside
+ * the card fires no enter, so it never re-fires. Nothing under prefers-reduced-motion; `data-plays` counts arrivals for
+ * the measurement (tests/e2e/dashHover.measure.ts).
+ */
+export function playJourney(e: React.PointerEvent<HTMLElement>): void {
+  const el = e.currentTarget;
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  el.removeAttribute("data-play");
+  void el.offsetWidth;
+  el.setAttribute("data-play", "1");
+  el.dataset.plays = String(Number(el.dataset.plays ?? 0) + 1);
+}
+export const endJourney = (e: React.PointerEvent<HTMLElement>): void => { e.currentTarget.removeAttribute("data-play"); };
 
 const DAY = 86_400_000;
 const dayStart = (ms: number) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
@@ -134,10 +153,10 @@ export const Dash2Next: React.FC<{
   const quietHead = lead?.kind === "quiet" && stage !== "offer";
   const head = stage ? (quietHead ? quietBackground(st) : statusBand(st)) : null;
   return (
-    <Frame tone="paper" title={WY_TITLE} label={WY_TITLE} probe="next" loading={loading}
+    <Frame tone="paper" title={WY_TITLE} label={WY_TITLE} probe="next" loading={loading} onPointerEnter={playJourney} onPointerLeave={endJourney}
       bandStyle={head ? { background: head } : undefined} data={{ stage: stage ?? "none" }}
       /* v1.1 — title left, "See all N →" right; no separate count. None to see, no link (the empty panel says so) */
-      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={n} onClick={onSeeAll}>{seeAllN(n)}</button> : null}>
+      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={n} onClick={onSeeAll}>{seeAllParts(n)[0]}<span className="d2-ar">{seeAllParts(n)[1]}</span></button> : null}>
       <div className="d2-body d2-next" data-d2="next" data-n={n}
         /* the measurement's probe: every query With you holds (tests/e2e/dashWithYou.measure.ts, WY-1) */
         data-qids={items.map(queryIdOf).filter(Boolean).join(" ")}>

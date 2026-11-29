@@ -19,6 +19,8 @@ import { spanDays } from "./phoneV5";
 export const WY_TITLE = "With you";
 /** v1.1 — the head's one link, both cards: "See all N →", N the card's total (Source Serif 600, right) */
 export const seeAllN = (n: number): string => `See all ${n} →`;
+/** …split so the "→" is drawn in a span of its own and can step on hover (Dashboard hover v1); the text is unchanged */
+export const seeAllParts = (n: number): [string, string] => { const s = seeAllN(n); return [s.slice(0, -1), s.slice(-1)]; };
 /** the empty panel (Phase 3): the card's last fallback, after its tasks, housekeeping and agents ready to query */
 export const WY_NOTHING = "Nothing for you to do.";
 export const WY_NEXT_LEAD = "Next reply expected: ";

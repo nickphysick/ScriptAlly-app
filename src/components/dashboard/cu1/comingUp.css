@@ -31,6 +31,13 @@
 /* a row: [glyph] [name over agency] [track] */
 .d58.d2 .cu1 .cu-row { display: flex; align-items: center; border-radius: 10px; cursor: pointer; }
 .d58.d2 .cu1 .cu-row:hover { background: #faf8f5; }
+/* Dashboard hover v1 (ref design-refs/dashboard-hover-v1.html, Expected back rows "Sheen only"): one light band sweeps the
+   bar from the today line to the reply date, left → right, once per hover (700ms ease-out). z-index 1: over the bar, under
+   the page marks (2), the "!" (3) and the caption (3). Off under prefers-reduced-motion; the tint stays. */
+.d58.d2 .cu1 .cu-sheen { position: absolute; z-index: 1; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.85) 50%, transparent 100%) no-repeat; background-size: 40% 100%; background-position: -60% 0; }
+.d58.d2 .cu1 .cu-row:hover .cu-sheen { animation: cu-sheen 700ms ease-out both; }
+@keyframes cu-sheen { 0% { opacity: 1; background-position: -60% 0; } 100% { opacity: 1; background-position: 160% 0; } }
+@media (prefers-reduced-motion: reduce) { .d58.d2 .cu1 .cu-sheen { display: none; } }
 .d58.d2 .cu1 .cu-row:focus-visible { outline: 2px solid var(--cu-navy); outline-offset: 2px; }
 .d58.d2 .cu1 .cu-who { flex: none; display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
 .d58.d2 .cu1 .cu-sg { flex: none; display: grid; place-items: center; width: 15px; height: 15px; margin-right: 2px; }
