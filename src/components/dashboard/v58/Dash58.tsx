@@ -729,7 +729,7 @@ export const Dash58: React.FC<Dash58Props> = ({
               {/* Dashboard "Coming up" v1 (ref design-refs/dashboard-coming-up-v6.html), in Expected back's slot: a row opens
                   its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
                   empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
-              <ComingUp loading={loading} items={pre ? [] : back.items} total={pre ? 0 : back.total} more={pre ? null : back.more} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
+              <ComingUp loading={loading} items={pre ? [] : back.items} total={pre ? 0 : back.total} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
                 onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
             </div>
             <div className="d2-right" data-d2="right">

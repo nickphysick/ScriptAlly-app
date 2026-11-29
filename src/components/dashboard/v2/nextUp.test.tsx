@@ -81,7 +81,9 @@ describe("NU1-card · the rows beneath (With you + Expected back v1: matched 52p
     expect(rest.match(/data-nu="row-glyph"><span aria-hidden="true" style="width:15px/g)?.length).toBe(2);
     expect(rest).not.toContain("nu-go");
     expect(rest).not.toContain("sa-disc");
-    expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-cnt" data-d2="count">4<\/span><span class="d2-meta"><button[^>]*>See all →</);
+    /* v1.1 — the title alone on the left, then "See all N →" (N every task); no separate count */
+    expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-meta"><button[^>]*data-n="4"[^>]*>See all 4 →</);
+    expect(h).not.toContain("d2-cnt");
   });
 });
 
@@ -92,7 +94,7 @@ describe("With you (With you + Expected back v1, Phase 3) — the empty panel", 
     const h = empty({ name: "Priya Kapoor", when: "in 6 days" });
     expect(h).toContain('class="nu-nothing" data-d2="next-empty"><p data-nu="nothing">Nothing for you to do.</p><span data-nu="next-back">Next reply expected: <b>Priya Kapoor</b>, in 6 days.</span>');
     expect(h).not.toContain('data-d2="next-top"');
-    expect(h).toContain('data-d2="count">0<');
+    expect(h).not.toContain('data-d2="see-all"');
   });
   it("…and no second line when Expected back is empty too", () => {
     const h = empty(null);

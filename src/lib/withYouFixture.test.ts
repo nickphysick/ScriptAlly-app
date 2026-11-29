@@ -26,8 +26,8 @@ const SEND = new Set<string>([QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_RE
 
 describe("With you + Expected back v1 — the e2e fixture, dry-run", () => {
   for (const state of WY1_STATES as string[]) {
-    const want = (WY1_EXPECT as unknown as Record<string, { you: string[]; back: [string, number][]; total: number; more: [number, number] | null; neither: string[] }>)[state];
-    it(`${state}: With you's tasks, Expected back's rows, its count and its more line`, () => {
+    const want = (WY1_EXPECT as unknown as Record<string, { you: string[]; back: [string, number][]; total: number; neither: string[] }>)[state];
+    it(`${state}: With you's tasks, Expected back's rows and its count`, () => {
       const { agents, queries } = load(state);
       const you = queries.filter((q) => {
         if (SEND.has(q.status)) return true;
@@ -37,7 +37,6 @@ describe("With you + Expected back v1 — the e2e fixture, dry-run", () => {
       const back = expectedBack(buildQcRows(queries, agents, [], NOW), NOW, new Set(you));
       expect(back.items.map((x) => [x.r.id, x.d])).toEqual(want.back);
       expect(back.total).toBe(want.total);
-      expect(back.more ? [back.more.n, back.more.d] : null).toEqual(want.more);
       /* in neither card: not a task, not a row */
       const ids = new Set([...you, ...back.items.map((x) => x.r.id), ...(back.total > back.items.length ? ["(more)"] : [])]);
       for (const id of want.neither) expect(ids.has(id), id).toBe(false);

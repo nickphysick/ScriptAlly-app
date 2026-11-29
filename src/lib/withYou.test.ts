@@ -81,15 +81,13 @@ describe("WY1 · one job per card", () => {
     const { back } = cards();
     expect(back.items.map((x) => [x.r.id, x.d, x.verb, x.when])).toEqual([["q-psent", 0, "Reply due", "today"], ["q-reply", 10, "Reply due", "in 10 days"]]);
     expect(back.total).toBe(2);
-    expect(back.more).toBeNull();
     expect(back.items.every((x) => !x.r.sendBy && !x.r.you && x.d >= 0)).toBe(true);
   });
-  it("past five: the header counts all, five rows show, and the more line names the sixth's date", () => {
+  it("past five: the head's See all N → counts all, five rows show", () => {
     const extra = [11, 14, 18, 25, 32, 38].map((d, i) => ({ ...queries.find((q) => q.id === "q-reply")!, id: `q-x${i}`, agentId: "q-reply-ag", writerExpectedDate: iso(d) })) as Query[];
     const { back } = cards([...queries, ...extra]);
     expect(back.total).toBe(8);
     expect(back.items.map((x) => x.d)).toEqual([0, 10, 11, 14, 18]);
-    expect(back.more).toEqual({ n: 3, d: 25 });
   });
   it("the coming-up fallback is Expected back's: a plan of only dated events gives With you nothing; housekeeping stays", () => {
     const { you, back } = cards(queries.filter((q) => q.id === "q-reply"), []);

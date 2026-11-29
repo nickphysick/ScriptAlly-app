@@ -69,10 +69,8 @@ export function cuTip(r: BwRow, nowMs: number): [string, string] {
 export interface ExpectedBack {
   /** the rows shown: five at most, soonest first */
   items: CuItem[];
-  /** every query matching the rule (the header's count) */
+  /** every query matching the rule (the head's "See all N →") */
   total: number;
-  /** past five: how many more, and the sixth's reply-by date in days from today */
-  more: { n: number; d: number } | null;
 }
 
 /** Expected back, from the Query Centre's rows (`buildQcRows`); `withYou` is every query id With you holds */
@@ -81,7 +79,7 @@ export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: R
     .filter((r) => cuEligible(r, withYou))
     .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id));
   const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, verb: CU_VERB, when: cuWhen(r.due as number), tip: cuTip(r, nowMs) }));
-  return { items, total: all.length, more: all.length > CU_MAX ? { n: all.length - CU_MAX, d: all[CU_MAX].due as number } : null };
+  return { items, total: all.length };
 }
 
 /* ── the slice's scale ── */
@@ -124,13 +122,12 @@ export const cuDayAt = (s: CuScale, x: number): number => Math.round(x / (s.PPD 
 
 /* ── the card's words ── */
 export const CU_TITLE = "Expected back";
-export const CU_BIRDS = "Birds-eye view →";
 export const CU_EMPTY_HEAD = "No replies expected in the next six weeks.";
 export const CU_EMPTY_LINE = "Reply dates show here once a query has one. Anything past its date is in With you.";
 export const CU_EMPTY_LINK = "Log a query";
-/** the footnote (ref v4, Info icon "Footnote") and its "more" line: "2 more, from Tue 5 Jan →" */
+/** the footnote (ref v4, Info icon "Footnote"): the "i" and one sentence. v1.1: no "N more" line (the head's
+    "See all N →" opens Birds-eye) */
 export const EB_FOOT = "Past its reply date? It moves to With you.";
-export const ebMore = (n: number, d: number, nowMs: number): string => `${n} more, from ${weekdayDay(d, nowMs)} →`;
 /** the info popover. ⚠️ The ref's last sentence ("Log a nudge and it comes back here.") is not said: logging a nudge
     sets no new reply-by date (saveNudgeSent; expectedFor), so the query would not come back. */
 export const EB_INFO_LABEL = "How Expected back works";

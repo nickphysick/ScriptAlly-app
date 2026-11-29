@@ -18,6 +18,7 @@
  * is Expected back — the agent's move only (lib/comingUp `expectedBack`). The head counts every match; rows are 52px,
  * matched to With you's; under the rows, a hairline and the footnote: the "i" (EbInfo), the rule in one line, and past
  * five rows "N more, from Ddd d Mon →", which opens Birds-eye.
+ * v1.1: the head is the title and "See all N →" (Birds-eye); the footnote is the "i" and its sentence, no "N more".
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -28,9 +29,10 @@ import { bandOf, edgeOf, markOf, rowSegs } from "../../../lib/birdsWorld";
 import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
-  CU_BACK, CU_BAR, CU_BAR_TOP, CU_BIRDS, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebMore, type CuItem, type CuScale, type ExpectedBack,
+  CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
+  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
+import { seeAllN } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
 import "./comingUp.css";
 
@@ -77,8 +79,6 @@ export const ComingUp: React.FC<{
   items: readonly CuItem[];
   /** every query matching Expected back's rule (the head's count) */
   total: number;
-  /** past five rows: how many more, and the sixth's reply-by date */
-  more: ExpectedBack["more"];
   nowMs: number;
   quietDays: number;
   /** the Dashboard is the page on screen and loaded: each time this turns true the bars grow out of the today line */
@@ -86,7 +86,7 @@ export const ComingUp: React.FC<{
   onOpen: (queryId: string) => void;
   onBirds: () => void;
   onLog: () => void;
-}> = ({ loading, items, total, more, nowMs, quietDays, active, onOpen, onBirds, onLog }) => {
+}> = ({ loading, items, total, nowMs, quietDays, active, onOpen, onBirds, onLog }) => {
   /* the slice is laid out from the body's measured width (a callback ref: the body can mount after the first render) */
   const [W, setW] = useState(0);
   const ro = useRef<ResizeObserver | null>(null);
@@ -143,8 +143,8 @@ export const ComingUp: React.FC<{
 
   return (
     <Frame tone="sand" bandStyle={{ background: STAGE_COLOURS.queried.band }} title={CU_TITLE} label={CU_TITLE} probe="coming-up" loading={loading} className="cu1"
-      after={loading ? null : <span className="d2-cnt" data-d2="count">{total}</span>}
-      meta={<button type="button" className="d2-link cu-be" data-cu="birds" onClick={onBirds}>{CU_BIRDS}</button>}>
+      /* v1.1 — title left, "See all N →" right (it opens Birds-eye, as "Birds-eye view →" did); no separate count */
+      meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllN(total)}</button> : null}>
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
           {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty ? (
@@ -199,7 +199,6 @@ export const ComingUp: React.FC<{
             <p className="cu-foot" data-cu="foot">
               <EbInfo />
               <span className="cu-ft" data-cu="foot-text">{EB_FOOT}</span>
-              {more ? <button type="button" className="d2-link cu-more" data-cu="more" onClick={onBirds}>{ebMore(more.n, more.d, nowMs)}</button> : null}
             </p>
           ) : null}
         </div>

@@ -55,7 +55,6 @@
 .d58.d2 .cu1 .cu-foot { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #ece7df; font-size: 13px; line-height: 1.4; color: var(--cu-muted); }
 /* the rule is never cut: beside the more link at a narrow column it wraps (ref `.foot span`) */
 .d58.d2 .cu1 .cu-ft { min-width: 0; }
-.d58.d2 .cu1 .cu-more { flex: none; margin-left: auto; font-size: 13px; color: var(--cu-ink); white-space: nowrap; }
 /* the "i": 15px, a 1px muted ring, an italic serif "i" (ref `.ib.sm`) */
 .d58.d2 .cu1 .eb-ib { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 15px; height: 15px; padding: 0; border: 1px solid #b5aea3; border-radius: 50%; background: none; color: #8b8478; font-style: italic; font-weight: 700; font-size: 10px; line-height: 1; cursor: pointer; }
 .d58.d2 .cu1 .eb-ib:hover, .d58.d2 .cu1 .eb-ib[aria-expanded="true"] { border-color: var(--cu-ink); color: var(--cu-ink); }

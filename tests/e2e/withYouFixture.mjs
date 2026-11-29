@@ -59,12 +59,12 @@ const ROWS = {
 };
 
 /** what each state must show. `you`: the query ids With you holds (its count); `back`: Expected back's rows in order
-    (days ahead), `total` its count, `more` the "N more" line's [n, days ahead of the sixth] */
+    (days ahead), `total` its count (the head's "See all N →") */
 export const WY1_EXPECT = {
-  week: { you: ["wy1-q-close", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-preq"], back: [["wy1-q-r02", 2], ["wy1-q-r06", 6], ["wy1-q-r10", 10], ["wy1-q-r15", 15], ["wy1-q-r22", 22]], total: 7, more: [2, 30], neither: ["wy1-q-gap"] },
-  you0: { you: [], back: [["wy1-q-y06", 6], ["wy1-q-y20", 20]], total: 2, more: null, neither: [], next: ["Priya Kapoor", "in 6 days"] },
-  back0: { you: ["wy1-q-b03"], back: [], total: 0, more: null, neither: ["wy1-q-b60"] },
-  both0: { you: [], back: [], total: 0, more: null, neither: ["wy1-q-n60"], next: null },
+  week: { you: ["wy1-q-close", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-preq"], back: [["wy1-q-r02", 2], ["wy1-q-r06", 6], ["wy1-q-r10", 10], ["wy1-q-r15", 15], ["wy1-q-r22", 22]], total: 7, neither: ["wy1-q-gap"] },
+  you0: { you: [], back: [["wy1-q-y06", 6], ["wy1-q-y20", 20]], total: 2, neither: [], next: ["Priya Kapoor", "in 6 days"] },
+  back0: { you: ["wy1-q-b03"], back: [], total: 0, neither: ["wy1-q-b60"] },
+  both0: { you: [], back: [], total: 0, neither: ["wy1-q-n60"], next: null },
 };
 /** the past-date and send-by queries: never an Expected back row */
 export const WY1_NEVER_BACK = ["wy1-q-preq", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-close", "wy1-q-gap", "wy1-q-b03"];

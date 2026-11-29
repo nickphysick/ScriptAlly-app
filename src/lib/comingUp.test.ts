@@ -46,7 +46,7 @@ describe("Expected back (With you + Expected back v1) — which queries", () => 
     /* a query With you holds (a booked nudge, a recheck) is never Expected back's */
     expect(cuEligible(R(qc("held", [[Q.QUERIED, -20]], 10)), new Set(["held"]))).toBe(false);
   });
-  it("soonest first, five rows; the count is every match and the more line names the sixth's date", () => {
+  it("soonest first, five rows; the count is every match", () => {
     const rows = [
       qc("c", [[Q.QUERIED, -24]], 32), qc("a", [[Q.QUERIED, -63]], -7), qc("b", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"),
       qc("d", [[Q.QUERIED, -32]], 10), qc("e", [[Q.QUERIED, -30], [Q.PARTIAL_REQUESTED, -8], [Q.PARTIAL_SENT, -4]], 38),
@@ -57,8 +57,6 @@ describe("Expected back (With you + Expected back v1) — which queries", () => 
     expect(got.items.map((x) => x.r.id)).toEqual(["h", "d", "f", "c", "e"]);
     expect(got.items.map((x) => x.d)).toEqual([6, 10, 16, 32, 38]);
     expect(got.total).toBe(6);
-    expect(got.more).toEqual({ n: 1, d: 40 });
-    expect(expectedBack(rows.slice(0, 3), NOW, NONE).more).toBeNull();
   });
 });
 
