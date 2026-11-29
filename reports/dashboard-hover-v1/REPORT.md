@@ -92,3 +92,9 @@ H-3, H-7 and H-8 pass on the dev build too, which is expected: nothing moved the
 
 - The dashed future segment's march (false premise 4).
 - The other Dashboard cards: v59's lift still names selectors that no longer render. Whether the other cards should lift is a separate decision.
+
+## Deploy
+
+Dev moved while this was built: another session had deployed Desktop Birds-eye world v1.3 (`…-dwy11-dbw13`, release c215d843a, `index-JA7Jny4E.js`) on top of v1.1. I merged this branch onto that line as `dev/…-dwy11-dbw13-dhv1` (7c7ac69c2, a clean merge with no dashboard files in common). Before deploying, the merged tree passed tsc (0 errors) and the touched tests (59 files, 544 tests, 0 failed).
+
+Dev now serves `index-CO2-3aQ1.js` (release 7c7ac69c2) at https://scriptally-dev.web.app. The hover measurement ran on this branch's own build, not the merged one.
