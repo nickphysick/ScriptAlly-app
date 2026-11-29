@@ -30,12 +30,35 @@ export function closeAfterDays(windowWeeks: number): number {
 
 const DAY = 86400000;
 
+/**
+ * ══ DASHBOARD "WITH YOU" + "EXPECTED BACK" v1.1 · THE ONE NUDGE-DUE TEST ════════════════════════════════════════════
+ *
+ * Fourteen days (NUDGE_GRACE_DAYS) past the reply-by date the cards use — the Query Centre's `expectedFor`
+ * (lib/qcSummary): the writer's own date or the agent's latest stated one, whichever was said last, else the agency's
+ * window (a partial or full: the house 12 weeks). Before it a waiting query is Expected back's; from it, With you's.
+ *
+ * ⚠️ EVERY "IS A NUDGE DUE?" READS THIS, so no query can fall between the cards: To-do's task (`replyTask`, when its
+ *    caller passes `expectedMs`), the Query Centre's row lead and calendar (`nudgePhase`, lib/nudgeWindow), the six
+ *    states behind the card's band and the phone (`queryState`), and Expected back's window (lib/comingUp). The edge is
+ *    `>=`: fourteen days to the instant is With you's.
+ */
+export function pastGrace(expectedMs: number | null | undefined, nowMs: number): boolean {
+  return expectedMs != null && Number.isFinite(expectedMs) && nowMs >= expectedMs + NUDGE_GRACE_DAYS * DAY;
+}
+
 export type ReplyTask = "nudge" | "close" | "none";
 
 export interface ReplyTaskInput {
   /** Controls: entry v1 — the new reply date the agent gave in a reply entry after the latest send (lib/agentReply
    *  `entryDatesFor`): it IS the deadline, the nudge is due on it and not before, and it ends the case for closing */
   replyDateMs?: number | null;
+  /**
+   * v1.1 — THE REPLY-BY DATE THE CARDS USE (`expectedFor`, lib/qcSummary), `null` when there is none. Passed, it IS the
+   * deadline (it already weighs the agent's stated date and the writer's own), it needs no agency window, and the nudge
+   * is due 14 days after it (`pastGrace`) whoever set it — the agent's stated date included. Left out (`undefined`),
+   * the older arithmetic stands: only lib/packageAnalytics still leaves it out (its "gone quiet" analytics, deferred).
+   */
+  expectedMs?: number | null;
   status: QueryStatus;
   dateSent?: string; // ISO
   responseDeadline?: string; // ISO — stored; else computed from dateSent + window
@@ -100,6 +123,8 @@ export function replyDeadlineMs(inp: ReplyTaskInput): number {
   const { status, responseTimeWeeks } = inp;
   const awaiting = status === QueryStatus.QUERIED || status === QueryStatus.PARTIAL_SENT || status === QueryStatus.FULL_SENT || status === QueryStatus.RESUBMITTED;
   if (!awaiting) return NaN;
+  /* v1.1 — the cards' own reply-by date, when the caller has it: one date for both cards and the nudge */
+  if (inp.expectedMs !== undefined) return inp.expectedMs != null && Number.isFinite(inp.expectedMs) ? inp.expectedMs : NaN;
   /* Controls: entry v1 — the agent's own new date outranks the stored deadline and the window: it needs no window */
   if (inp.replyDateMs != null && Number.isFinite(inp.replyDateMs)) return inp.replyDateMs;
   if (!responseTimeWeeks || responseTimeWeeks <= 0) return NaN;
@@ -188,9 +213,11 @@ export function replyTask(inp: ReplyTaskInput): ReplyTask {
     return repliedAfterNudge ? "none" : "close";
   }
 
-  /* Controls: entry v1 — a date the agent gave is due ON that date: no grace after it, and nothing before it */
+  /* Controls: entry v1 — a date the agent gave is due ON that date: no grace after it, and nothing before it.
+     ⚠️ v1.1: not when the caller passes the cards' date — then every date takes the same 14 days (`pastGrace`), so
+     Expected back holds an agent-dated query until then too, and nothing falls between the cards. */
   const dated = inp.replyDateMs != null && Number.isFinite(inp.replyDateMs);
-  if (now < deadlineMs + (dated ? 0 : NUDGE_GRACE_DAYS * DAY)) return "none"; // still inside window + grace
+  if (inp.expectedMs !== undefined ? !pastGrace(deadlineMs, now) : now < deadlineMs + (dated ? 0 : NUDGE_GRACE_DAYS * DAY)) return "none"; // still inside window + grace
 
   const sentMs = ms(inp.dateSent);
 
@@ -234,12 +261,14 @@ export function replyTaskFor(
   reminderScheduled?: boolean,
   /* Controls: entry v1 — the query's dates as its latest reply entry moves them (lib/agentReply `entryDatesFor`, or a
      Query Centre row's `replyDateMs`); optional so a caller with no feed keeps its old answer */
-  entry?: { replyDateMs?: number | null; reminderMs?: number | null },
+  entry?: { replyDateMs?: number | null; reminderMs?: number | null; expectedMs?: number | null },
 ): ReplyTask {
   if (!agent) return "none";
   return replyTask({
     reminderScheduled,
     replyDateMs: entry?.replyDateMs ?? null,
+    /* v1.1 — the cards' reply-by date, when the caller has it (`undefined` keeps the older arithmetic) */
+    ...(entry && entry.expectedMs !== undefined ? { expectedMs: entry.expectedMs } : {}),
     status: query.status,
     dateSent: query.dateSent,
     responseDeadline: query.responseDeadline,

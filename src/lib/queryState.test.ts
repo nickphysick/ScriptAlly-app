@@ -32,13 +32,16 @@ describe("queryState — the six states (v152 §1.1–1.2)", () => {
     expect(queryState(agentRow({ replyAgo: -5 }), c4)).toBe("agent");
     expect(queryState({ ...agentRow(), expectedMs: NOW }, c4)).toBe("agent");
   });
-  it("not nudged: Nudge due from the reply date, Gone quiet once the window has passed since it", () => {
-    expect(queryState(agentRow({ replyAgo: 1 }), c4)).toBe("nudge");
+  it("not nudged: Nudge due 14 days past the reply date (Dashboard v1.1), Gone quiet once the window has passed since it", () => {
+    expect(queryState(agentRow({ replyAgo: 1 }), c4)).toBe("agent");
+    expect(queryState(agentRow({ replyAgo: 13 }), c4)).toBe("agent");
+    expect(queryState(agentRow({ replyAgo: 14 }), c4)).toBe("nudge");
     expect(queryState(agentRow({ replyAgo: 28 }), c4)).toBe("nudge");
     expect(queryState(agentRow({ replyAgo: 29 }), c4)).toBe("quiet");
   });
-  it("no reply means no: Gone quiet on the reply date, never Nudge due", () => {
-    expect(queryState(agentRow({ replyAgo: 1, nrmn: true }), c4)).toBe("quiet");
+  it("no reply means no: Gone quiet 14 days past the reply date (Dashboard v1.1), never Nudge due", () => {
+    expect(queryState(agentRow({ replyAgo: 1, nrmn: true }), c4)).toBe("agent");
+    expect(queryState(agentRow({ replyAgo: 14, nrmn: true }), c4)).toBe("quiet");
     expect(queryState(agentRow({ replyAgo: -1, nrmn: true }), c4)).toBe("agent");
   });
   it("nudged: with the agent until the nudge plus the window, then Gone quiet — and the window is the setting's", () => {
@@ -79,7 +82,7 @@ describe("queryState — the six states (v152 §1.1–1.2)", () => {
     expect(quietWeeksOf({ todoPrefs: { queries: { quietWeeks: 5 } } })).toBe(4);
   });
   it("stampRows applies the agent's no-reply-means-no, and the query's override over it", () => {
-    const base = { ...agentRow({ replyAgo: 2 }), query: { ...agentRow({ replyAgo: 2 }).query, agentId: "a1" } };
+    const base = { ...agentRow({ replyAgo: 16 }), query: { ...agentRow({ replyAgo: 16 }).query, agentId: "a1" } };
     const [plain] = stampRows([base], [{ id: "a1", noResponseMeansNo: false }], c4);
     const [nrmn] = stampRows([base], [{ id: "a1", noResponseMeansNo: true }], c4);
     const [over] = stampRows([{ ...base, query: { ...base.query, nrmnOverride: false } }], [{ id: "a1", noResponseMeansNo: true }], c4);

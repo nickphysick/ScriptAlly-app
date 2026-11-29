@@ -18,7 +18,7 @@ const NOW = Date.parse("2026-11-12T12:00:00Z");
 /* A seeded spread: one query in each time-driven state, plus closed and offer (proved below to cover them). */
 const SEED = [
   { status: "Queried", expectedMs: NOW + 10 * DAY },                       // with the agent
-  { status: "Queried", expectedMs: NOW - 5 * DAY },                        // nudge due
+  { status: "Queried", expectedMs: NOW - 20 * DAY },                       // nudge due (Dashboard v1.1: from 14 days past)
   { status: "Queried", expectedMs: NOW - 40 * DAY },                       // gone quiet (4 weeks)
   { status: "Queried", expectedMs: NOW - 70 * DAY, nudge: NOW - 10 * DAY }, // nudged, inside the window
   { status: "Queried", expectedMs: NOW - 90 * DAY, nudge: NOW - 35 * DAY }, // nudged, quiet

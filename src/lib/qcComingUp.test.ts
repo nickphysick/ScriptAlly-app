@@ -139,9 +139,10 @@ describe("v126.2 · the Birds-eye row's one next move", () => {
   it("is the row's own next move, whatever card is raised", async () => {
     const { nextMove } = await import("./qcComingUp");
     const { QueryStatus: S } = await import("../types");
-    /* v141.1 — "past the date" is an expected date 5 days gone: inside the nudge window */
+    /* v141.1 — "past the date" is an expected date 20 days gone: inside the nudge window (Dashboard v1.1: the window
+       opens 14 days past the date, `pastGrace`) */
     const r = (status: string, court: string, o: { pastExpected?: boolean } = {}) =>
-      ({ id: "q1", status, court, dayN: 30, ...o, expectedMs: o.pastExpected ? Date.now() - 5 * DAY : Date.now() + 20 * DAY } as unknown as QcRow);
+      ({ id: "q1", status, court, dayN: 30, ...o, expectedMs: o.pastExpected ? Date.now() - 20 * DAY : Date.now() + 20 * DAY } as unknown as QcRow);
     for (const t of Object.values(TYPE_FOR)) {
       expect(nextMove(card(t), r(S.QUERIED, "agent"), NOW)).toEqual({ label: "Record a response", request: { mode: "resp", queryId: "q1" } });
       expect(nextMove(card(t), r(S.QUERIED, "agent", { pastExpected: true }), NOW)).toEqual({ label: "Nudge", request: { mode: "nudge", queryId: "q1" } });
@@ -169,11 +170,11 @@ describe("Query panel v1 · the tray's label is the panel's primary", () => {
   it("one label for one act, from the panel's own table", async () => {
     const { QueryStatus: S } = await import("../types");
     const { panelDoors } = await import("./queryActions/entry");
-    /* v141.1 — the lead is the nudge window's (lib/nudgeWindow), so a row carries an expected date: past it by 5 days
-       is a nudge, by 40 days (the old "a year with the agent" case, 400) gone quiet */
+    /* v141.1 — the lead is the nudge window's (lib/nudgeWindow), so a row carries an expected date: past it by 20 days
+       is a nudge (v1.1: from 14 days past), by 40 days (the old "a year with the agent" case, 400) gone quiet */
     const now = Date.now();
     const row = (status: string, court = "you", dayN: number | null = 10, pastExpected = false) =>
-      ({ status, court, dayN, pastExpected, expectedMs: pastExpected ? now - 5 * DAY : dayN != null && dayN > 365 ? now - 40 * DAY : now + 20 * DAY } as never);
+      ({ status, court, dayN, pastExpected, expectedMs: pastExpected ? now - 20 * DAY : dayN != null && dayN > 365 ? now - 40 * DAY : now + 20 * DAY } as never);
     expect(trayLabel("send", row(S.FULL_REQUESTED))).toBe("Mark full sent");
     expect(trayLabel("send", row(S.PARTIAL_REQUESTED))).toBe("Mark partial sent");
     expect(trayLabel("decide", row(S.OFFER, "offer"))).toBe("Record your answer");
@@ -200,8 +201,12 @@ describe("one next move for every row (ruling, 13 Oct)", () => {
   /* every state the rule names, and what leads in it */
   const STATES: [string, never, string, string][] = [
     ["waiting, inside the date", mk("Queried", "agent", 20), "Record a response", "Waiting"],
-    ["past the reply date, inside the nudge window", mk("Queried", "agent", 90, { over: 5 }), "Nudge", "Nudge"],
-    ["inside the window, kept", mk("Full Sent", "agent", 200, { over: 5, kept: true }), "Nudge", "Nudge"],
+    /* Dashboard v1.1 — past the date but inside its two weeks: still waiting (Expected back's), not yet a nudge */
+    ["past the reply date, inside its two weeks", mk("Queried", "agent", 90, { over: 5 }), "Record a response", "Waiting"],
+    ["13.9 days past the reply date", mk("Queried", "agent", 90, { over: 13.9 }), "Record a response", "Waiting"],
+    ["14 days past the reply date: the nudge window opens", mk("Queried", "agent", 90, { over: 14 }), "Nudge", "Nudge"],
+    ["past the reply date, inside the nudge window", mk("Queried", "agent", 90, { over: 20 }), "Nudge", "Nudge"],
+    ["inside the window, kept", mk("Full Sent", "agent", 200, { over: 20, kept: true }), "Nudge", "Nudge"],
     ["past the nudge window", mk("Queried", "agent", 400, { over: 40 }), "Close query", "Consider closing"],
     ["no date ever, long in the stage", mk("Partial Sent", "agent", 400, { over: null }), "Close query", "Consider closing"],
     ["past the nudge window, kept", mk("Queried", "agent", 400, { over: 40, kept: true }), "Record a response", "Waiting"],

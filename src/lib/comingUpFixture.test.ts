@@ -19,12 +19,13 @@ const agents = fx.agents.map(([, a]) => a as unknown as Agent);
 const qs = (ms: string) => fx.queries.map(([, q]) => q as unknown as Query).filter((q) => q.manuscriptId === ms);
 
 describe("Coming up v1 — the e2e fixture, dry-run", () => {
-  it("cu1-ms gives the replies the measurement asserts, soonest first; the past date, send-bys and no-date stay out", () => {
+  it("cu1-ms gives the replies the measurement asserts, soonest first (v1.1: the week-past date first); send-bys and no-date stay out", () => {
     const got = expectedBack(buildQcRows(qs(CU1_MS), agents, [], NOW), NOW, new Set()).items;
     expect(got.map((x) => ({ id: x.r.id, d: x.d, verb: x.verb, when: x.when, fade: x.r.ev[0].d < -14 }))).toEqual(CU1_EXPECT);
-    /* the branches: a stage change inside the window, a page mark inside it; nothing past its date */
+    /* the branches: a stage change inside the window, a page mark inside it; v1.1: the past date hatched, with the "!" */
     const segs = got.map((x) => rowSegs(x.r, 42));
-    expect(segs.some((s) => s.some((g) => g.k === "past"))).toBe(false);
+    expect(segs[0].some((g) => g.k === "past" && g.mark)).toBe(true);
+    expect(segs.slice(1).some((s) => s.some((g) => g.k === "past"))).toBe(false);
     expect(got.some((x) => x.r.ev.some((e, i) => i > 0 && e.d > -14))).toBe(true);
   });
   it("cu1-empty has a query and nothing with a date: the empty state", () => {

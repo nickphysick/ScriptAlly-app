@@ -28,8 +28,10 @@ const ROWS = [
 const EMPTY_ROWS = [["cu1-q-empty", "Selina Okafor", "Okafor & Webb", "Queried", { dateSent: -9 }]];
 
 /** what the card must show for `cu1-ms`, soonest first. Dashboard "With you" + "Expected back" v1: only the replies
-    still inside their window — the past date and the two send-bys are With you's. */
+    the agent owes — the two send-bys are With you's; v1.1: a date passed under 14 days ago stays here, first. */
 export const CU1_EXPECT = [
+  /* Dashboard v1.1 — a week past its date is still Expected back's (until 14 days past it), first, hatched with the "!" */
+  { id: "cu1-q-past", d: -7, verb: "Reply was due", when: "7 days ago", fade: true },
   { id: "cu1-q-reply", d: 10, verb: "Reply due", when: "in 10 days", fade: true },
   { id: "cu1-q-psent", d: 38, verb: "Reply due", when: "in 5 weeks", fade: true },
 ];

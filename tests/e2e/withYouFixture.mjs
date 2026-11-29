@@ -11,12 +11,17 @@
  *    time, materials, genres, a wishlist, an agency, open), so housekeeping has nothing to raise, and every agent has a
  *    query on the book, so nobody is "ready to query". What is left in With you is exactly the fixture's tasks.
  *
- *   week     "A normal week": two send-bys, two past-date nudges, one close, seven reply-by dates ahead (so the "more"
- *            line shows), and one query a week past its reply date that raises no task yet (the nudge waits 14 days
- *            past the agent's window: NUDGE_GRACE_DAYS) — in neither card, as the code stands.
+ *   week     "A normal week": two send-bys, two past-date nudges, one close, seven reply-by dates ahead (more than
+ *            five rows), and one query a week past its reply date: v1 raised no task for it yet (the nudge waits 14
+ *            days: NUDGE_GRACE_DAYS) and dropped it from Expected back, so it was in neither card; v1.1 keeps it in
+ *            Expected back, first.
  *   you0     "Nothing with you": two replies ahead.
  *   back0    "Nothing expected": one send-by, one reply beyond six weeks.
  *   both0    nothing in either: one reply beyond six weeks.
+ *   edge     v1.1 — a query at each edge of the one rule (Expected back until 14 days past the reply-by date, then With
+ *            you as a nudge): reply date tomorrow, today, 1, 13 and 14 days past (the agent's 6-week window, sent at
+ *            today's time of day less a minute, so each date is that many days to the minute), and a writer-set date 20
+ *            days past on an agent whose own window is still ahead.
  *
  * Dry-run through the real derivation in src/lib/withYouFixture.test.ts before it is ever written.
  */
@@ -24,7 +29,7 @@ const DAY = 86_400_000;
 /** noon, `d` days from today (local), as the app stores dates */
 export const isoAt = (nowMs, d) => { const t = new Date(nowMs); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + d); return t.toISOString(); };
 
-export const WY1_STATES = ["week", "you0", "back0", "both0"];
+export const WY1_STATES = ["week", "you0", "back0", "both0", "edge"];
 export const wy1Ms = (state) => `wy1-${state}-ms`;
 export const wy1Email = (state) => `wy1-${state}@scriptally.test`;
 
@@ -56,18 +61,31 @@ const ROWS = {
   both0: [
     ["wy1-q-n60", "Nadia Brook", "Brook & Vale", "Queried", 16, { dateSent: -10, writerExpectedDate: 60 }],
   ],
+  /* `replyAt`: the reply-by date in days from now, to the minute (dateSent = now + replyAt days − the window − 1 min) */
+  edge: [
+    ["wy1-e-tom", "Rosalind Ashby", "Ashby & Lowe", "Queried", 6, { replyAt: 1 }],
+    ["wy1-e-today", "Eleanor Voss", "Voss & Hart", "Queried", 6, { replyAt: 0 }],
+    ["wy1-e-p01", "Samuel Osei", "Blackfriars", "Queried", 6, { replyAt: -1 }],
+    ["wy1-e-p13", "Ruth Penhallow", "Penhallow Literary", "Queried", 6, { replyAt: -13 }],
+    ["wy1-e-p14", "Imogen Hartley", "Hartley Literary", "Queried", 6, { replyAt: -14 }],
+    ["wy1-e-w20", "Tom Ellery", "Ellery Bright", "Queried", 12, { dateSent: -24, writerExpectedDate: -20 }],
+  ],
 };
 
 /** what each state must show. `you`: the query ids With you holds (its count); `back`: Expected back's rows in order
     (days ahead), `total` its count (the head's "See all N →") */
 export const WY1_EXPECT = {
-  week: { you: ["wy1-q-close", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-preq"], back: [["wy1-q-r02", 2], ["wy1-q-r06", 6], ["wy1-q-r10", 10], ["wy1-q-r15", 15], ["wy1-q-r22", 22]], total: 7, neither: ["wy1-q-gap"] },
+  week: { you: ["wy1-q-close", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-preq"], back: [["wy1-q-gap", -7], ["wy1-q-r02", 2], ["wy1-q-r06", 6], ["wy1-q-r10", 10], ["wy1-q-r15", 15]], total: 8, neither: [] },
   you0: { you: [], back: [["wy1-q-y06", 6], ["wy1-q-y20", 20]], total: 2, neither: [], next: ["Priya Kapoor", "in 6 days"] },
   back0: { you: ["wy1-q-b03"], back: [], total: 0, neither: ["wy1-q-b60"] },
   both0: { you: [], back: [], total: 0, neither: ["wy1-q-n60"], next: null },
+  /* v1.1: 1 and 13 days past are Expected back's (hatched, "!"); 14 days past and the writer's 20 are With you's nudges */
+  edge: { you: ["wy1-e-p14", "wy1-e-w20"], back: [["wy1-e-p13", -13], ["wy1-e-p01", -1], ["wy1-e-today", 0], ["wy1-e-tom", 1]], total: 4, neither: [], nudge: ["wy1-e-p14", "wy1-e-w20"], hatched: ["wy1-e-p13", "wy1-e-p01"] },
 };
-/** the past-date and send-by queries: never an Expected back row */
-export const WY1_NEVER_BACK = ["wy1-q-preq", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-close", "wy1-q-gap", "wy1-q-b03"];
+/** what the build before v1.1 does with the edge state: these three are in neither card (the red-before) */
+export const WY1_EDGE_NEITHER_BEFORE = ["wy1-e-p01", "wy1-e-p13", "wy1-e-w20"];
+/** the send-bys and the queries 14 days or more past their date: never an Expected back row */
+export const WY1_NEVER_BACK = ["wy1-q-preq", "wy1-q-freq", "wy1-q-past1", "wy1-q-past2", "wy1-q-close", "wy1-q-b03", "wy1-e-p14", "wy1-e-w20"];
 
 /** plain documents for one state's account: { manuscripts, agents, queries }, each [id, data] */
 export function wy1Fixture(state, uid, nowMs) {
@@ -79,6 +97,13 @@ export function wy1Fixture(state, uid, nowMs) {
       materialsWanted: ["Query Letter", "Synopsis"], genres: ["Literary"], mswlNotes: "Quiet, character-led literary fiction.",
     }]);
     const q = { id, userId: uid, agentId, manuscriptId: ms, status, sendMethod: "Email" };
+    if (days.replyAt != null) {
+      /* to the minute: the reply-by date (dateSent + the window) is `replyAt` days from now, less a minute */
+      const sent = new Date(nowMs + days.replyAt * DAY - weeks * 7 * DAY - 60_000).toISOString();
+      q.dateSent = sent; q.lastStatusChange = sent;
+      queries.push([id, q]);
+      continue;
+    }
     for (const [k, d] of Object.entries(days)) q[k] = isoAt(nowMs, d);
     if (days.writerExpectedDate != null) q.writerExpectedSetAt = isoAt(nowMs, days.dateSent + 1);
     const last = Math.max(...Object.entries(days).filter(([k]) => k !== "writerExpectedDate" && k !== "expectedSendDate").map(([, d]) => d));
@@ -88,4 +113,3 @@ export function wy1Fixture(state, uid, nowMs) {
   const manuscripts = [[ms, { id: ms, userId: uid, title: "The Salt Orchard", status: "Querying", genre: "Literary", ageCategory: "Adult", wordCount: 92000 }]];
   return { manuscripts, agents, queries };
 }
-void DAY;

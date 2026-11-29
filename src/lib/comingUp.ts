@@ -9,12 +9,15 @@
  * ⚠️ THE ROWS ARE BIRDS-EYE'S OWN (`bwRowsFromQc` over the Query Centre's rows) and the bar is drawn by Birds-eye's
  * rules (`rowSegs`), so the card and the Queries page can never disagree about a date.
  *
- *   which    ONLY a query waiting on the agent whose reply-by date is today or up to 42 days ahead. Never a send-by
- *            (a requested partial or full), a date already passed, an offer, a closed query, a query with no date —
- *            and never a query With you holds (`withYou` ids: its nudges, closes and the rest). One job per card.
- *   order    soonest date first, then the name; five rows at most. The header counts every match.
- *   words    "Reply due", then "today", "tomorrow", "in N days" up to 13, "in N weeks" after (spanDays). No word
- *            that scolds a date (CLAUDE.md copy).
+ *   which    ONLY a query waiting on the agent, from its send until 14 days past its reply-by date (v1.1: `pastGrace`,
+ *            lib/taskPrecedence — the instant To-do raises its nudge, so it is never in neither card), and up to 42 days
+ *            ahead. Never a send-by (a requested partial or full), an offer, a closed query, a query with no date — and
+ *            never a query With you holds (`withYou` ids: its nudges, closes and the rest). One job per card.
+ *   order    soonest date first (so a date already passed leads), then the name; five rows at most. The head counts
+ *            every match.
+ *   words    "Reply due", then "today", "tomorrow", "in N days" up to 13, "in N weeks" after (spanDays); past the date,
+ *            "Reply was due" "yesterday" / "N days ago", the bar hatched past the date with the "!" (Birds-eye's
+ *            `rowSegs`). No word that scolds a date (CLAUDE.md copy).
  */
 import { QueryStatus } from "../types";
 import { bwRowsFromQc, dateOf, dm, type BwRow } from "./birdsWorld";
@@ -22,6 +25,7 @@ import { stageWord, weekdayDay } from "./deskBirds";
 import { spanDays } from "./phoneV5";
 import { dayMonth } from "./dates";
 import type { QcRow } from "./qcSummary";
+import { pastGrace } from "./taskPrecedence";
 
 /** the window, in days from today */
 export const CU_BACK = 14, CU_AHEAD = 42;
@@ -48,17 +52,22 @@ export interface CuItem {
 
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
 
-/** the timing: "today", "tomorrow", "in 6 days", "in 3 weeks" */
+/** the timing: "today", "tomorrow", "in 6 days", "in 3 weeks"; past the date (v1.1) "yesterday", "6 days ago" */
 export function cuWhen(d: number): string {
-  return d <= 0 ? "today" : d === 1 ? "tomorrow" : `in ${spanDays(d)}`;
+  if (d < 0) return d === -1 ? "yesterday" : `${spanDays(-d)} ago`;
+  return d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${spanDays(d)}`;
 }
 export const CU_VERB = "Reply due";
+/** v1.1 — a reply-by date already passed (still inside its 14 days): "Reply was due 6 days ago" */
+export const CU_VERB_PAST = "Reply was due";
+export const cuVerb = (d: number): string => (d < 0 ? CU_VERB_PAST : CU_VERB);
 
-/** is this row Expected back's? (before the cap) — the agent's move, a reply-by date from today to 42 days ahead */
-export function cuEligible(r: BwRow, withYou: ReadonlySet<string>): boolean {
-  if (r.closed || r.you || r.sendBy || r.due == null || !r.ev.length || isOffer(r.status)) return false;
+/** is this row Expected back's? (before the cap) — the agent's move, until 14 days past its reply-by date (the nudge's
+ *  own edge, `pastGrace`) and up to 42 days ahead */
+export function cuEligible(r: BwRow, withYou: ReadonlySet<string>, nowMs: number): boolean {
+  if (r.closed || r.you || r.sendBy || r.due == null || r.dueMs == null || !r.ev.length || isOffer(r.status)) return false;
   if (withYou.has(r.id)) return false;
-  return r.due >= 0 && r.due <= CU_AHEAD;
+  return !pastGrace(r.dueMs, nowMs) && r.due >= -CU_BACK && r.due <= CU_AHEAD;
 }
 
 export function cuTip(r: BwRow, nowMs: number): [string, string] {
@@ -76,9 +85,9 @@ export interface ExpectedBack {
 /** Expected back, from the Query Centre's rows (`buildQcRows`); `withYou` is every query id With you holds */
 export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: ReadonlySet<string>): ExpectedBack {
   const all = bwRowsFromQc(qcRows, [], nowMs)
-    .filter((r) => cuEligible(r, withYou))
+    .filter((r) => cuEligible(r, withYou, nowMs))
     .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id));
-  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, verb: CU_VERB, when: cuWhen(r.due as number), tip: cuTip(r, nowMs) }));
+  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, verb: cuVerb(r.due as number), when: cuWhen(r.due as number), tip: cuTip(r, nowMs) }));
   return { items, total: all.length };
 }
 
@@ -123,15 +132,15 @@ export const cuDayAt = (s: CuScale, x: number): number => Math.round(x / (s.PPD 
 /* ── the card's words ── */
 export const CU_TITLE = "Expected back";
 export const CU_EMPTY_HEAD = "No replies expected in the next six weeks.";
-export const CU_EMPTY_LINE = "Reply dates show here once a query has one. Anything past its date is in With you.";
+export const CU_EMPTY_LINE = "Reply dates show here once a query has one. Two weeks past its date, a query moves to With you.";
 export const CU_EMPTY_LINK = "Log a query";
 /** the footnote (ref v4, Info icon "Footnote"): the "i" and one sentence. v1.1: no "N more" line (the head's
     "See all N →" opens Birds-eye) */
-export const EB_FOOT = "Past its reply date? It moves to With you.";
-/** the info popover. ⚠️ The ref's last sentence ("Log a nudge and it comes back here.") is not said: logging a nudge
-    sets no new reply-by date (saveNudgeSent; expectedFor), so the query would not come back. */
+export const EB_FOOT = "No reply two weeks after its date? It moves to With you.";
+/** the info popover (v1.1 wording). ⚠️ The ref's last sentence ("Log a nudge and it comes back here.") is not said:
+    logging a nudge sets no new reply-by date (saveNudgeSent; expectedFor), so the query would not come back. */
 export const EB_INFO_LABEL = "How Expected back works";
 export const EB_INFO_HEAD = "Replies you're waiting on, soonest first.";
-export const EB_INFO_TEXT = "When a reply date passes, the query moves to With you so you can nudge or close it.";
+export const EB_INFO_TEXT = "Two weeks after a reply date passes, the query moves to With you so you can nudge or close it.";
 /** the Queries page, opened on Birds-eye (`readBirdsEyeOpen`: `?view=calendar`) */
 export const CU_BIRDS_SEARCH = "?view=calendar";

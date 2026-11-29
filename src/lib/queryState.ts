@@ -24,10 +24,13 @@
  *
  * ⚠️ THE EDGES are `nudgePhase`'s: the reply date itself is still inside the reply time (`<`), and the last day of the
  *    window is still inside it (`>`). An undated stage keeps the 84-day rule (CLOSE_UNDATED_DAYS).
+ * ⚠️ DASHBOARD v1.1 (29 Nov) — "nudge" (and a "no reply means no" query's "quiet") starts 14 days past the reply date
+ *    (`pastGrace`, lib/taskPrecedence), not the day after; the quiet window still counts from the date itself.
  */
 import { QueryStatus } from "../types";
 import { courtOf } from "./qcSummary";
 import { CLOSE_UNDATED_DAYS } from "./nudgeWindow";
+import { pastGrace } from "./taskPrecedence";
 import { anyToMs } from "./qcStages";
 import { nudgeSetAtMs } from "./reminderStamp";
 import { queryClock, CLOCK_DEFAULTS, CLOCK_QUIET_PATH, QUIET_CHOICES } from "./queryClock";
@@ -119,7 +122,7 @@ export function queryState(r: StateInput, c: Ctx): QueryState {
   if (c.nowMs - r.heardMs > heardWindow(r, c)) return base;
   const nudge = nudgeMsOf(r, c.nowMs);
   if (nudge != null && r.heardMs >= nudge) return "agent";
-  return r.expectedMs != null && r.expectedMs < c.nowMs ? "nudge" : "agent";
+  return pastGrace(r.expectedMs, c.nowMs) ? "nudge" : "agent";
 }
 /** how long a reply entry holds Gone quiet off: the quiet window, or the undated stage's own mark */
 function heardWindow(r: StateInput, c: Ctx): number {
@@ -139,7 +142,9 @@ function clockState(r: StateInput, c: Ctx): QueryState {
     const inStage = r.stageStartMs != null ? (c.nowMs - r.stageStartMs) / DAY : 0;
     return inStage > CLOSE_UNDATED_DAYS ? "quiet" : reminded ? "nudge" : "agent";
   }
-  if (!(r.expectedMs < c.nowMs)) return reminded ? "nudge" : "agent";
+  /* v1.1 — nudge due 14 days past the reply date (`pastGrace`), the To-do task's and Expected back's own edge: until
+     then it is with the agent */
+  if (!pastGrace(r.expectedMs, c.nowMs)) return reminded ? "nudge" : "agent";
   /* v152.2 (Nick, 6 Nov) — "no reply means no" counts at the Queried stage only: a partial or full the agent asked for
      is still waiting on them, whatever their silence policy for queries */
   if (r.nrmn && r.status === QueryStatus.QUERIED) return "quiet";

@@ -22,7 +22,8 @@ const rows = [
   at("offer-1", QueryStatus.OFFER, "offer", { expectedMs: null }),
   at("req-1", QueryStatus.FULL_REQUESTED, "you", { expectedMs: NOW + 6 * DAY }),
   at("req-2", QueryStatus.PARTIAL_REQUESTED, "you", { expectedMs: NOW - 2 * DAY }),
-  at("nudge-1", QueryStatus.QUERIED, "agent", { expectedMs: NOW - 3 * DAY, stageStartMs: NOW - 60 * DAY }),
+  /* Dashboard v1.1 — a nudge is due 14 days past the reply date, so the nudge row is 20 days past */
+  at("nudge-1", QueryStatus.QUERIED, "agent", { expectedMs: NOW - 20 * DAY, stageStartMs: NOW - 60 * DAY }),
   at("nodate-1", QueryStatus.QUERIED, "agent", { expectedMs: null, stageStartMs: NOW - 5 * DAY }),
   at("close-1", QueryStatus.QUERIED, "agent", { expectedMs: null, stageStartMs: NOW - 120 * DAY }),
   at("window-1", QueryStatus.QUERIED, "agent", { expectedMs: NOW + 20 * DAY }),

@@ -33,7 +33,7 @@ const rows = [
   row(QueryStatus.FULL_REQUESTED, NOW + 7 * DAY, { name: "Jonathan Marsh" }),
   row(QueryStatus.QUERIED, NOW + 3 * DAY),                 /* with the agent, due this week */
   row(QueryStatus.QUERIED, NOW + 30 * DAY),                /* with the agent, later */
-  row(QueryStatus.QUERIED, NOW - 10 * DAY),                /* past the reply date, inside the nudge window: Your move */
+  row(QueryStatus.QUERIED, NOW - 20 * DAY),                /* past the reply date, inside the nudge window (Dashboard v1.1: 14+ days): Your move */
   row(QueryStatus.QUERIED, NOW - 60 * DAY),                /* gone quiet, never nudged */
   row(QueryStatus.FULL_SENT, NOW - 90 * DAY, { nudged: true }), /* gone quiet, nudged */
   row(QueryStatus.REJECTED, null), row(QueryStatus.REJECTED, null), row(QueryStatus.WITHDRAWN, null),
@@ -54,7 +54,7 @@ describe("v150 B — the stat cards", () => {
     expect(many[1].more).toBe(4);
   });
   it("Your move names the most urgent: the agent's thing and when", () => {
-    expect(cards[0].next).toEqual({ who: expect.stringContaining("nudge"), what: "10 days over" });
+    expect(cards[0].next).toEqual({ who: expect.stringContaining("nudge"), what: "20 days over" });
   });
   it("With the agent counts replies due within 7 days", () => {
     expect(cards[1].detail).toEqual({ kind: "due", n: 1 });

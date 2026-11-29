@@ -27,6 +27,7 @@ import { rowFigure, daysSince, waitAnchorMs, RowFigure, cardBucket } from "./tod
 import { snoozedCards, boardEligible, flagForCard } from "./todoColumns";
 import { taskDue, type DueFact } from "./taskDue";
 import { entryDatesFor, entryYmd } from "./agentReply";
+import { expectedFor } from "./qcSummary";
 import { queriesMissingMaterials } from "./queryMaterialsGap";
 import { recordSweepRow, type RecordSweepRow } from "./materialsSweep";
 import { sendSpecFor } from "./todoDock";
@@ -221,6 +222,8 @@ export function dueFor(c: BoardCard, db: TaskData, flags: TaskFlag[]): DueFact {
       lastReplyAt: isoOf(q.responseReceivedAt),
       sendByAt: entryYmd(en?.sendByMs ?? null),
       replyDateAt: entryYmd(en?.replyDateMs ?? null),
+      /* Dashboard v1.1 — the cards' reply-by date, the one a nudge's 14 days count from */
+      expectedAt: entryYmd(expectedFor(q, ag, en?.reply ?? null).ms),
     } } : {}),
     ...(ag ? { agent: { responseTimeWeeks: ag.responseTimeWeeks, noResponseMeansNo: ag.noResponseMeansNo } } : {}),
     ...(ut ? { userTask: { dueDate: ut.dueDate } } : {}),

@@ -32,7 +32,10 @@ describe("whereItStands — four disjoint sets covering every query, on the nudg
   });
   it("an agent-court query moves along the timeline: wait, nudge (With you), close (Gone quiet)", () => {
     expect(whereItStands(row(QueryStatus.QUERIED, -1), NOW)).toBe("agent");
-    expect(whereItStands(row(QueryStatus.QUERIED, 1), NOW)).toBe("you");
+    /* Dashboard v1.1 — the nudge is due 14 days past the date (`pastGrace`); before that it is still with the agent */
+    expect(whereItStands(row(QueryStatus.QUERIED, 1), NOW)).toBe("agent");
+    expect(whereItStands(row(QueryStatus.QUERIED, 13), NOW)).toBe("agent");
+    expect(whereItStands(row(QueryStatus.QUERIED, 14), NOW)).toBe("you");
     expect(whereItStands(row(QueryStatus.QUERIED, CLOSE_OVER_DAYS), NOW)).toBe("you");
     expect(whereItStands(row(QueryStatus.QUERIED, CLOSE_OVER_DAYS + 1), NOW)).toBe("quiet");
     expect(whereItStands(row(QueryStatus.FULL_SENT, 40), NOW)).toBe("quiet");

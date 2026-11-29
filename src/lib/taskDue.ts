@@ -86,6 +86,9 @@ export interface DueQuery {
   sendByAt?: string;
   /** Controls: entry v1 — the new reply date from the agent's latest reply entry, when it moves this wait */
   replyDateAt?: string;
+  /** Dashboard v1.1 — the reply-by date the cards use (`expectedFor`, lib/qcSummary): the date a nudge's 14 days count
+   *  from, so the task's date is the one Expected back showed */
+  expectedAt?: string;
 }
 
 export interface DueInput {
@@ -259,6 +262,8 @@ export function taskDue(i: DueInput): DueFact {
          query in hand, so it is read, not re-decided. */
       const n = ymdOf(q?.nudgeDate);
       if (n) return fact(n, card.reason === "nudge-again" ? "check-in" : "reminder");
+      /* v1.1 — the cards' reply-by date (it already weighs the agent's stated date against the writer's own) */
+      { const e = ymdOf(q?.expectedAt); if (e) return fact(e, e === ymdOf(q?.replyDateAt) ? "reply" : "window"); }
       /* Controls: entry v1 — the date the agent gave in a reply entry: the nudge is due on it, not before */
       { const r = ymdOf(q?.replyDateAt); if (r) return fact(r, "reply"); }
       return fact(windowYmd(q, agent), "window");
@@ -268,6 +273,7 @@ export function taskDue(i: DueInput): DueFact {
       /* the expected reply: the booked check-in once the query has been chased, else the window */
       const n = q?.lastNudgeSentDate ? ymdOf(q?.nudgeDate) : null;
       if (n) return fact(n, "check-in");
+      { const e = ymdOf(q?.expectedAt); if (e) return fact(e, e === ymdOf(q?.replyDateAt) ? "reply" : "window"); }
       { const r = ymdOf(q?.replyDateAt); if (r) return fact(r, "reply"); }
       return fact(windowYmd(q, agent), "window");
     }

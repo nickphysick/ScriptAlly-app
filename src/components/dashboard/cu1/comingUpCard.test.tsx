@@ -51,7 +51,7 @@ describe("Coming up v1 — the card", () => {
     expect(body).not.toContain("<button");
   });
   it("the empty state (With you + Expected back v1, Phase 3): its words and the Log a query link", () => {
-    expect([CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK]).toEqual(["No replies expected in the next six weeks.", "Reply dates show here once a query has one. Anything past its date is in With you.", "Log a query"]);
+    expect([CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK]).toEqual(["No replies expected in the next six weeks.", "Reply dates show here once a query has one. Two weeks past its date, a query moves to With you.", "Log a query"]);
     const h = render([]);
     for (const w of [CU_EMPTY_HEAD, CU_EMPTY_LINE, `>${CU_EMPTY_LINK}<`]) expect(h, w).toContain(w);
     expect(h).toContain('data-empty="1"');
@@ -83,7 +83,9 @@ describe("Expected back (With you + Expected back v1) — the head and the footn
   });
   it("the popover says only what the code does: no promise that a nudge brings the query back", () => {
     expect(EB_INFO_HEAD).toBe("Replies you're waiting on, soonest first.");
-    expect(EB_INFO_TEXT).toBe("When a reply date passes, the query moves to With you so you can nudge or close it.");
+    /* v1.1 wording: the 14 days the nudge waits (`pastGrace`), in the footnote and the popover alike */
+    expect(EB_INFO_TEXT).toBe("Two weeks after a reply date passes, the query moves to With you so you can nudge or close it.");
+    expect(EB_FOOT).toBe("No reply two weeks after its date? It moves to With you.");
     expect(EB_INFO_TEXT).not.toMatch(/comes back/);
   });
   it("⚠️ the popover is on the page, never in the card: portalled, fixed, on the Escape stack", () => {

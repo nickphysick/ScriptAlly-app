@@ -25,7 +25,8 @@ let n = 0;
 const at = (status: QueryStatus, court: string, extra: Record<string, unknown> = {}): QcRow =>
   ({ ...row154(status, court, { stageStartMs: NOW - 5 * DAY, furthest: "queried", ...extra }), id: `r${++n}` } as QcRow);
 const req = () => at(QueryStatus.FULL_REQUESTED, "you", { expectedMs: NOW + 6 * DAY });
-const nudge = () => at(QueryStatus.QUERIED, "agent", { expectedMs: NOW - 3 * DAY, stageStartMs: NOW - 60 * DAY });
+/* Dashboard v1.1 — a nudge is due 14 days past the reply date, so the nudge row is 20 days past */
+const nudge = () => at(QueryStatus.QUERIED, "agent", { expectedMs: NOW - 20 * DAY, stageStartMs: NOW - 60 * DAY });
 const nodate = () => at(QueryStatus.QUERIED, "agent", { expectedMs: null, stageStartMs: NOW - 5 * DAY });
 const close = () => at(QueryStatus.QUERIED, "agent", { expectedMs: null, stageStartMs: NOW - 120 * DAY });
 const win = () => at(QueryStatus.QUERIED, "agent", { expectedMs: NOW + 20 * DAY });

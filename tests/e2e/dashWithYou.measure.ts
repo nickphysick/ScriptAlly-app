@@ -3,25 +3,35 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Dashboard "With you" + "Expected back" v1 — THE LOCKS, measured on the rendered page
- * (design-refs/dashboard-with-you-expected-back-v4.html) at 1280 × 800 and 1728 × 1117, over four seeded accounts
+ * (design-refs/dashboard-with-you-expected-back-v4.html) at 1280 × 800 and 1728 × 1117, over five seeded accounts
  * (tests/e2e/withYouFixture.mjs, dry-run in src/lib/withYouFixture.test.ts): a normal week, nothing with you, nothing
- * expected, nothing in either.
+ * expected, nothing in either, and (v1.1) a query at each edge of the one rule.
+ *
+ * v1.1 (29 Nov) — the head is the title and "See all N →"; no "N more" line; Expected back keeps a query until 14 days past
+ * its reply-by date (hatched, "!", "Reply was due …"), then it is With you's as a nudge; nothing in both, nothing in neither.
  *
  *   WY-1  no query id in both cards
- *   WY-2  Expected back has no past-date or send-by row (every row today or ahead; none of the fixture's past/send-by ids)
- *   WY-3  the header counts: With you's is every task it holds (the fixture's); Expected back's every match (the fixture's)
- *   WY-4  "N more, from Ddd d Mon →": N and the sixth query's reply date
+ *   WY-2  Expected back's rows are the fixture's, in order: nothing 14 or more days past its date, no send-by
+ *   WY-3  the heads: the title alone on the left; on the right "See all N →", N every task With you holds / every
+ *         Expected back match (no link when N is 0); no separate count
+ *   WY-4  no "N more" line in either card
  *   WY-5  every row in both cards is 52px: one rhythm
  *   WY-6  the popover opens on hover, focus and click; a click pins it; Escape and a click away close it; open, it is
- *         wholly inside the window and nothing covers it
- *   WY-7  the footnote: the "i", then "Past its reply date? It moves to With you."
+ *         wholly inside the window and nothing covers it; its words (v1.1)
+ *   WY-7  the footnote: the "i", then "No reply two weeks after its date? It moves to With you."
  *   WY-8  no text clipped in either card except where it ends in "…"
  *   WY-9  the Dashboard's other cards are where the baseline build put them: the founding band, the chart, the feed, and
  *         Agents on file at the same distance under the left column's first card
  *   WY-10 the empty states: With you's panel (with and without the next reply), Expected back's words, link and ruler
+ *   WY-11 (edge) every open waiting query is in exactly one card; none is in neither (every state)
+ *   WY-12 (edge) 1 and 13 days past: Expected back rows, hatched past the date with the "!", "Reply was due …"
+ *   WY-13 (edge) 14 days past, and the writer's own date 20 days past: With you as nudges
+ *   WY-14 (edge) the same queries elsewhere: To-do raises the nudge for exactly those two; the Query Centre's list (the six
+ *         states, which the card's band and Next box read) says "nudge" for exactly those two; Birds-eye's Needs action
+ *         is RECORDED, not asserted — it groups by "past the date" from day one and v1.1 stopped short of it (report)
  *
- * RED FIRST: `WY_BASELINE=1` on the pre-change build (the line dev served, 317af9fe2) writes the other cards' places to
- * reports/dashboard-with-you-v1/baseline-<w>x<h>.json, which WY-9 then compares against, and runs every lock (all but
+ * RED FIRST: `WY_BASELINE=1` on the pre-change build (v1.1: the line dev served, cb2bcb60b / 0aa6f8ddd) writes the other cards' places to
+ * reports/dashboard-with-you-v1-1/baseline-<w>x<h>-<state>.json, which WY-9 then compares against, and runs every lock (all but
  * WY-8 and WY-9 must go red there). `WY_MUTATE=<name>|all` injects one CSS fault after load (see MUT), for the two locks
  * the baseline cannot redden; each must turn its own lock red.
  * ⚠️ IT WRITES TO THE EMULATOR: four accounts of its own (Auth emulator, a password made for this run and never written
@@ -36,7 +46,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { openRoute } from "./measure";
 import { WY1_EXPECT, WY1_NEVER_BACK, WY1_STATES, isoAt, wy1Fixture, wy1Ms } from "./withYouFixture.mjs";
 
-const DIR = "reports/dashboard-with-you-v1";
+const DIR = "reports/dashboard-with-you-v1-1";
 const SIZES = [{ width: 1280, height: 800 }, { width: 1728, height: 1117 }] as const;
 const EMU = "http://127.0.0.1:8085/v1/projects/demo-scriptally/databases/(default)/documents";
 const AUTH = "http://127.0.0.1:9095/identitytoolkit.googleapis.com/v1";
@@ -51,9 +61,9 @@ const MUT: Record<string, { lock: string; css: string }> = {
 };
 if (MUT_NAME && MUT_NAME !== "all" && !MUT[MUT_NAME]) throw new Error(`WY_MUTATE=${MUT_NAME}: no such mutation (${Object.keys(MUT).join(", ")})`);
 const MUTS: string[] = MUT_NAME === "all" ? Object.keys(MUT) : MUT_NAME ? [MUT_NAME] : [];
-type State = "week" | "you0" | "back0" | "both0";
-type Want = { you: string[]; back: [string, number][]; total: number; more: [number, number] | null; neither: string[]; next?: [string, string] | null };
-const WANT = WY1_EXPECT as Record<State, Want>;
+type State = "week" | "you0" | "back0" | "both0" | "edge";
+type Want = { you: string[]; back: [string, number][]; total: number; neither: string[]; next?: [string, string] | null; nudge?: string[]; hatched?: string[] };
+const WANT = WY1_EXPECT as unknown as Record<State, Want>;
 
 /* ── the accounts: one per state, per worker process (a restarted worker re-runs beforeAll) ── */
 const PW = randomBytes(18).toString("base64url");
@@ -117,9 +127,10 @@ class Ledger {
 }
 const tag = (mut = "") => (BASELINE ? "baseline" : mut ? `mut-${mut}` : "green");
 
-/** the "more" line's date, as the app says it (lib/deskBirds `weekdayDay`) */
-const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const weekdayDay = (d: number) => { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + d); return `${WD[t.getDay()]} ${t.getDate()} ${MON[t.getMonth()]}${t.getFullYear() !== n.getFullYear() ? ` ${t.getFullYear()}` : ""}`; };
+/** v1.1 · the edge state's open waiting queries (every one must be in exactly one card) */
+const EDGE_IDS = ["wy1-e-tom", "wy1-e-today", "wy1-e-p01", "wy1-e-p13", "wy1-e-p14", "wy1-e-w20"];
+/** the caption a past-date row must carry (lib/comingUp `cuVerb` + `cuWhen`) */
+const pastCap = (d: number) => `Reply was due ${d === -1 ? "yesterday" : `${-d} days ago`}`;
 
 async function openDash(page: Page, s: State, vp: { width: number; height: number }, mut = "") {
   process.env.SA_E2E_EMAIL = email(s);
@@ -159,20 +170,27 @@ const readDash = (page: Page) => page.evaluate(() => {
   const place = (sel: string) => R(root.querySelector(sel));
   return {
     you: {
-      present: !!you, cntGap: (() => { const t = you?.querySelector(".os-cardttl"), c = you?.querySelector('[data-d2="count"]'); return t && c ? c.getBoundingClientRect().left - t.getBoundingClientRect().right : null; })(),
-      title: txt(you?.querySelector(".os-cardttl")), count: you?.querySelector('[data-d2="count"]') ? txt(you.querySelector('[data-d2="count"]')) : null,
-      meta: txt(you?.querySelector(".d2-meta")), qids: youBody?.dataset.qids ?? null, keys,
+      present: !!you, head: (() => { const band = you?.querySelector(".os-bandrow"), t = band?.querySelector(".os-cardttl"), m = band?.querySelector(".d2-meta"); return { kids: band ? [...band.children].map((c) => c.className) : [], left: t ? R(t)!.left - R(band!)!.left : null, rightGap: m ? R(band!)!.right - R(m)!.right : null, count: !!band?.querySelector('[data-d2="count"], .d2-cnt') }; })(),
+      title: txt(you?.querySelector(".os-cardttl")),
+      meta: txt(you?.querySelector(".d2-meta")), metaFont: you?.querySelector(".d2-meta button") ? (() => { const cs = getComputedStyle(you.querySelector(".d2-meta button")!); return `${cs.fontFamily.split(",")[0]} ${cs.fontWeight}`; })() : null,
+      qids: youBody?.dataset.qids ?? null, keys,
+      leadKind: you?.querySelector<HTMLElement>('[data-d2="next-top"]')?.dataset.kind ?? null,
       rows: [...(you?.querySelectorAll<HTMLElement>('[data-d2="next-row"]') ?? [])].map((r) => ({ key: r.dataset.key ?? "", h: r.getBoundingClientRect().height, text: txt(r) })),
       nothing: txt(you?.querySelector('[data-nu="nothing"]')), nextBack: you?.querySelector('[data-nu="next-back"]') ? txt(you.querySelector('[data-nu="next-back"]')) : null,
       panelBg: you?.querySelector(".nu-nothing") ? getComputedStyle(you.querySelector(".nu-nothing")!).backgroundColor : null,
       lead: !!you?.querySelector('[data-d2="next-top"]'), clipped: clipped(you),
     },
     back: {
-      present: !!back, cntGap: (() => { const t = back?.querySelector(".os-cardttl"), c = back?.querySelector('[data-d2="count"]'); return t && c ? c.getBoundingClientRect().left - t.getBoundingClientRect().right : null; })(),
-      title: txt(back?.querySelector(".os-cardttl")), count: back?.querySelector('[data-d2="count"]') ? txt(back.querySelector('[data-d2="count"]')) : null,
-      rows: [...(back?.querySelectorAll<HTMLElement>('[data-cu="row"]') ?? [])].map((r) => ({ id: r.dataset.id ?? "", d: Number(r.dataset.d), h: r.getBoundingClientRect().height })),
+      present: !!back, head: (() => { const band = back?.querySelector(".os-bandrow"), t = band?.querySelector(".os-cardttl"), m = band?.querySelector(".d2-meta"); return { kids: band ? [...band.children].map((c) => c.className) : [], left: t ? R(t)!.left - R(band!)!.left : null, rightGap: m ? R(band!)!.right - R(m)!.right : null, count: !!band?.querySelector('[data-d2="count"], .d2-cnt') }; })(),
+      title: txt(back?.querySelector(".os-cardttl")),
+      meta: txt(back?.querySelector(".d2-meta")), metaFont: back?.querySelector(".d2-meta button") ? (() => { const cs = getComputedStyle(back.querySelector(".d2-meta button")!); return `${cs.fontFamily.split(",")[0]} ${cs.fontWeight}`; })() : null,
+      rows: [...(back?.querySelectorAll<HTMLElement>('[data-cu="row"]') ?? [])].map((r) => ({ id: r.dataset.id ?? "", d: Number(r.dataset.d), h: r.getBoundingClientRect().height,
+        cap: txt(r.querySelector('[data-cu="caption"]')), capB: txt(r.querySelector('[data-cu="caption"] b')),
+        past: r.querySelectorAll('[data-cu="bar"][data-k="past"]').length, mark: txt(r.querySelector('[data-cu="due-mark"]')),
+        markInTrack: (() => { const m = r.querySelector('[data-cu="due-mark"]'), t = r.querySelector('[data-cu="track"]'); if (!m || !t) return null; const a = m.getBoundingClientRect(), b = t.getBoundingClientRect(); return a.left >= b.left - 0.5 && a.right <= b.right + 0.5; })() })),
       foot: back?.querySelector('[data-cu="foot"]') ? { text: txt(back.querySelector('[data-cu="foot-text"]')), iFirst: !!back.querySelector('[data-cu="foot"] > [data-eb="info"]:first-child'), i: R(back.querySelector('[data-eb="info"]')) } : null,
       more: back?.querySelector('[data-cu="more"]') ? txt(back.querySelector('[data-cu="more"]')) : null,
+      moreText: txt(back).includes(" more, from") || txt(you).includes(" more, from"),
       empty: [txt(back?.querySelector('[data-cu="empty-head"]')), txt(back?.querySelector('[data-cu="empty-line"]')), txt(back?.querySelector('[data-cu="log"]'))],
       emptyPill: txt(back?.querySelector('[data-cu="empty-ruler"] [data-cu="today-pill"]')),
       clipped: clipped(back),
@@ -218,23 +236,25 @@ for (const run of MUTS.length ? MUTS.map((m) => ({ s: "week" as State, vp: SIZES
     if (s === "week") await page.locator('[data-d2="grid"]:visible').first().screenshot({ path: `${DIR}/shots/${tag(mut)}-week-grid-${vp.width}x${vp.height}.png` }).catch(() => {});
 
     /* which query ids With you holds: the probe, or (the baseline has none) the fixture ids its drawn tasks name */
-    const allIds = [...want.you, ...want.back.map(([id]) => id), ...want.neither, ...WY1_NEVER_BACK];
+    const allIds = [...want.you, ...want.back.map(([id]) => id), ...want.neither, ...WY1_NEVER_BACK, ...EDGE_IDS];
     const youIds = d.you.qids != null ? d.you.qids.split(" ").filter(Boolean) : [...new Set(allIds.filter((id) => d.you.keys.some((k) => k.endsWith(id))))];
     const backIds = d.back.rows.map((r) => r.id);
 
     L.check("WY-1", where, d.you.present && d.back.present && backIds.every((id) => !youIds.includes(id)), `both: [${backIds.filter((id) => youIds.includes(id)).join(", ")}] · with you [${youIds.join(" ")}] · expected back [${backIds.join(" ")}]`);
-    L.check("WY-2", where, d.back.present && d.back.rows.every((r) => r.d >= 0 && !WY1_NEVER_BACK.includes(r.id)) && JSON.stringify(d.back.rows.map((r) => [r.id, r.d])) === JSON.stringify(want.back),
+    L.check("WY-2", where, d.back.present && d.back.rows.every((r) => r.d > -14 && !WY1_NEVER_BACK.includes(r.id)) && JSON.stringify(d.back.rows.map((r) => [r.id, r.d])) === JSON.stringify(want.back),
       `rows ${JSON.stringify(d.back.rows.map((r) => [r.id, r.d]))} · want ${JSON.stringify(want.back)}`);
-    L.check("WY-3", where, d.you.title === "With you" && d.back.title === "Expected back" && d.you.count === String(want.you.length) && d.back.count === String(want.total)
-      && JSON.stringify([...youIds].sort()) === JSON.stringify(want.you) && (d.you.meta === "See all →" || want.you.length === 0)
-      /* the count sits right after its title (the band row's 10px gap), with or without a link to its right */
-      && [d.you.cntGap, d.back.cntGap].every((g) => g != null && Math.abs(g - 10) < 0.5),
-      `"${d.you.title}" ${d.you.count} (want ${want.you.length}) +${d.you.cntGap?.toFixed(1)}px meta "${d.you.meta}" · "${d.back.title}" ${d.back.count} (want ${want.total}) +${d.back.cntGap?.toFixed(1)}px`);
-    const moreWant = want.more ? `${want.more[0]} more, from ${weekdayDay(want.more[1])} →` : null;
-    L.check("WY-4", where, d.back.more === moreWant, `"${d.back.more}" · want "${moreWant}"`);
+    /* v1.1 · the heads: title (the band row's first child, at its left edge), then the meta at its right edge reading
+       "See all N →" in Source Serif 600; no count element; no link at all when N is 0 */
+    const headOk = (h: Dash["you"]["head"], meta: string, font: string | null, n: number) =>
+      !h.count && h.kids[0]?.includes("os-cardttl") && h.left != null && Math.abs(h.left) < 0.5
+      && (n === 0 ? meta === "" : meta === `See all ${n} →` && h.rightGap != null && Math.abs(h.rightGap) < 0.5 && !!font && font.includes("Source Serif") && font.endsWith(" 600"));
+    L.check("WY-3", where, d.you.title === "With you" && d.back.title === "Expected back" && JSON.stringify([...youIds].sort()) === JSON.stringify(want.you)
+      && headOk(d.you.head, d.you.meta, d.you.metaFont, want.you.length) && headOk(d.back.head, d.back.meta, d.back.metaFont, want.total),
+      `"${d.you.title}" | "${d.you.meta}" (want ${want.you.length}) ${d.you.metaFont} ${JSON.stringify(d.you.head)} · "${d.back.title}" | "${d.back.meta}" (want ${want.total}) ${d.back.metaFont} ${JSON.stringify(d.back.head)}`);
+    L.check("WY-4", where, d.back.more == null && !d.back.moreText, `more element "${d.back.more}" · "N more, from" text ${d.back.moreText}`);
     const hs = [...d.you.rows.map((r) => r.h), ...d.back.rows.map((r) => r.h)];
     L.check("WY-5", where, hs.length > 0 ? hs.every((h) => Math.abs(h - 52) < 0.5) : (want.you.length < 2 && want.back.length === 0), `heights ${hs.map((h) => h.toFixed(1)).join(" ")}`);
-    if (want.back.length) L.check("WY-7", where, !!d.back.foot && d.back.foot.iFirst && d.back.foot.text === "Past its reply date? It moves to With you." && Math.round(d.back.foot.i?.w ?? 0) === 15,
+    if (want.back.length) L.check("WY-7", where, !!d.back.foot && d.back.foot.iFirst && d.back.foot.text === "No reply two weeks after its date? It moves to With you." && Math.round(d.back.foot.i?.w ?? 0) === 15,
       JSON.stringify(d.back.foot));
     const cut = [...d.you.clipped, ...d.back.clipped];
     L.check("WY-8", where, cut.length === 0, cut.length ? JSON.stringify(cut) : "nothing cut without an ellipsis");
@@ -255,10 +275,28 @@ for (const run of MUTS.length ? MUTS.map((m) => ({ s: "week" as State, vp: SIZES
       L.check("WY-10", where, !d.you.lead && d.you.nothing === "Nothing for you to do." && d.you.nextBack === nb && d.you.panelBg === "rgb(238, 241, 245)", `"${d.you.nothing}" · "${d.you.nextBack}" (want "${nb}") · ${d.you.panelBg}`);
     }
     if (s === "back0" || s === "both0") {
-      const w = ["No replies expected in the next six weeks.", "Reply dates show here once a query has one. Anything past its date is in With you.", "Log a query"];
+      const w = ["No replies expected in the next six weeks.", "Reply dates show here once a query has one. Two weeks past its date, a query moves to With you.", "Log a query"];
       L.check("WY-10", where, JSON.stringify(d.back.empty) === JSON.stringify(w) && d.back.emptyPill === "Today" && !d.back.foot, `${JSON.stringify(d.back.empty)} · pill "${d.back.emptyPill}" · foot ${!!d.back.foot}`);
     }
-    if (s === "week") L.check("WY-x", where, want.neither.every((id) => !youIds.includes(id) && !backIds.includes(id)), `in neither card: ${want.neither.join(", ")} (past its reply date, no task yet)`);
+    /* WY-11 · nothing in neither: the fixture's "neither" list is empty for every state that has a waiting query inside the
+       window (v1 listed wy1-q-gap here), and on the edge account every one of the six is in exactly one card */
+    L.check("WY-11", where, s === "edge"
+      ? EDGE_IDS.every((id) => Number(youIds.includes(id)) + Number(backIds.includes(id)) === 1)
+      : want.neither.every((id) => !youIds.includes(id) && !backIds.includes(id)) && (s !== "week" || [...youIds, ...backIds].includes("wy1-q-gap")),
+      s === "edge" ? EDGE_IDS.map((id) => `${id}:${youIds.includes(id) ? "you" : ""}${backIds.includes(id) ? "back" : ""}${!youIds.includes(id) && !backIds.includes(id) ? "NEITHER" : ""}`).join(" ")
+        : `wy1-q-gap ${youIds.includes("wy1-q-gap") ? "with you" : backIds.includes("wy1-q-gap") ? "expected back" : "in neither"} · beyond the window: ${want.neither.join(", ") || "none"}`);
+    if (s === "edge") {
+      /* WY-12 · 1 and 13 days past: rows, hatched with the "!", "Reply was due …" in bold then the time */
+      const hat = (want.hatched ?? []).map((id) => d.back.rows.find((r) => r.id === id));
+      L.check("WY-12", where, hat.length === 2 && hat.every((r) => !!r && r.past > 0 && r.mark === "!" && r.markInTrack === true && r.capB === "Reply was due" && r.cap === pastCap(r.d)),
+        JSON.stringify(hat.map((r) => r && { id: r.id, d: r.d, past: r.past, mark: r.mark, inTrack: r.markInTrack, cap: r.cap })));
+      /* …and the rows still ahead (today, tomorrow) carry no hatch and the plain caption */
+      const ahead = d.back.rows.filter((r) => r.d >= 0);
+      L.check("WY-12", `${where} ahead`, ahead.length === 2 && ahead.every((r) => r.past === 0 && !r.mark && r.capB === "Reply due"), JSON.stringify(ahead.map((r) => ({ id: r.id, d: r.d, past: r.past, cap: r.cap }))));
+      /* WY-13 · 14 days past and the writer's 20: With you, as nudges (the lead's kind, or a row whose task is "Nudge") */
+      const nudgeIn = (id: string) => (d.you.keys[0]?.endsWith(id) && d.you.leadKind === "nudge") || d.you.rows.some((r) => r.key.endsWith(id) && r.text.startsWith("Nudge"));
+      L.check("WY-13", where, (want.nudge ?? []).every((id) => youIds.includes(id) && nudgeIn(id)), `lead ${d.you.keys[0]} (${d.you.leadKind}) · rows ${JSON.stringify(d.you.rows.map((r) => [r.key, r.text.slice(0, 40)]))}`);
+    }
     L.check("ERR", where, errs.length === 0, errs.join(" | ") || "no page errors");
     L.write(`${tag(mut)}-${s}-${vp.width}x${vp.height}`);
     if (mut) {
@@ -267,6 +305,46 @@ for (const run of MUTS.length ? MUTS.map((m) => ({ s: "week" as State, vp: SIZES
     } else expect(L.reds().map((r) => `${r.id} ${r.note}`)).toEqual([]);
   });
 }
+
+/* WY-14 · the edge queries on the other surfaces, on the edge account at 1280: To-do, the Query Centre's list (the six
+   states: the card's band and Next box read them, lib/qc154 `nextBox154`), and Birds-eye (recorded only — see the head) */
+if (!MUTS.length) test(`WY-14 · To-do, the Query Centre and Birds-eye agree · edge 1280x800${BASELINE ? " · baseline" : ""}`, async ({ page }) => {
+  test.setTimeout(300_000);
+  const L = new Ledger(), vp = SIZES[0], where = "edge 1280x800", nudge = WANT.edge.nudge ?? [];
+  await openDash(page, "edge", vp);
+  const visible = (sel: string, attrs: string[]) => page.evaluate(({ sel, attrs }) => [...document.querySelectorAll<HTMLElement>(sel)]
+    .filter((e) => e.getBoundingClientRect().width > 0).map((e) => Object.fromEntries(attrs.map((a) => [a, e.getAttribute(a) ?? ""]))), { sel, attrs });
+  /* To-do: which edge queries carry a nudge task (the task key names its query: `task-nudge-<id>`) */
+  await openRoute(page, "/todo", vp); await page.waitForTimeout(4000);
+  const todo = [...await visible("[data-tws-row]", ["data-tws-row", "data-kind"]), ...await visible("[data-rowkey]", ["data-rowkey"])];
+  const todoKeys = todo.map((t) => t["data-tws-row"] ?? t["data-rowkey"] ?? "");
+  const todoNudge = EDGE_IDS.filter((id) => todoKeys.some((k) => k.includes("nudge") && k.endsWith(id)));
+  L.check("WY-14", `${where} To-do`, JSON.stringify(todoNudge.sort()) === JSON.stringify([...nudge].sort()), `nudge tasks for [${todoNudge.join(" ")}] · want [${nudge.join(" ")}] · ${todoKeys.length} rows: ${todoKeys.join(" ")}`);
+  /* the Query Centre's list: the six states (data-state) */
+  await openRoute(page, "/queries", vp); await page.waitForTimeout(4000);
+  const qc = await visible('[data-qc151="row"]', ["data-id", "data-state"]);
+  const qcState = Object.fromEntries(qc.map((r) => [r["data-id"], r["data-state"]]));
+  const qcNudge = EDGE_IDS.filter((id) => qcState[id] === "nudge");
+  L.check("WY-14", `${where} Query Centre`, EDGE_IDS.every((id) => id in qcState) && JSON.stringify(qcNudge.sort()) === JSON.stringify([...nudge].sort()), `states ${JSON.stringify(qcState)} · want nudge [${nudge.join(" ")}]`);
+  /* the card's Next box, for one either side of the edge: open its card from the list */
+  for (const id of ["wy1-e-p13", "wy1-e-p14"]) {
+    const row = page.locator(`[data-qc151="row"][data-id="${id}"]:visible`).first();
+    if (!(await row.count())) { L.check("WY-14", `${where} Next box ${id}`, false, "no list row"); continue; }
+    await row.click(); await page.waitForTimeout(1500);
+    const nx = await visible('[data-qc154="fact"][data-k="next"]', ["data-state"]);
+    const want = nudge.includes(id) ? "over" : "other";
+    L.check("WY-14", `${where} Next box ${id}`, nx.length > 0 && nx[0]["data-state"] === want, `next box ${JSON.stringify(nx)} · want "${want}"`);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(600);
+  }
+  /* Birds-eye: recorded, not asserted (v1.1 stopped short of its grouping) */
+  await openRoute(page, "/queries?view=calendar", vp); await page.waitForTimeout(4000);
+  const bw = await visible('[data-dbw="row"]', ["data-id", "data-g"]);
+  const bwG = Object.fromEntries(bw.map((r) => [r["data-id"], r["data-g"]]));
+  L.check("WY-14", `${where} Birds-eye (recorded)`, true, `groups ${JSON.stringify(Object.fromEntries(EDGE_IDS.map((id) => [id, bwG[id] ?? "(not drawn)"])))}`);
+  await page.screenshot({ path: `${DIR}/shots/${tag()}-edge-birds-${vp.width}x${vp.height}.png` }).catch(() => {});
+  L.write(`${tag()}-edge-surfaces-${vp.width}x${vp.height}`);
+  expect(L.reds().map((r) => `${r.id} ${r.where} ${r.note}`)).toEqual([]);
+});
 
 /* WY-6 · the popover, on the normal week */
 if (!MUTS.length) for (const vp of SIZES) {
@@ -302,7 +380,7 @@ if (!MUTS.length) for (const vp of SIZES) {
       await page.mouse.click(Math.round(vp.width / 2), 12); await page.waitForTimeout(300);
       const away = await readPop(page);
       L.check("WY-6", `${where} click away`, !!away && !away.open && !away.shown, JSON.stringify({ open: away?.open, shown: away?.shown }));
-      L.check("WY-6", `${where} words`, !!hov && hov.text === "Replies you're waiting on, soonest first. When a reply date passes, the query moves to With you so you can nudge or close it.", hov?.text ?? "");
+      L.check("WY-6", `${where} words`, !!hov && hov.text === "Replies you're waiting on, soonest first. Two weeks after a reply date passes, the query moves to With you so you can nudge or close it.", hov?.text ?? "");
     }
     L.write(`${tag()}-popover-${vp.width}x${vp.height}`);
     expect(L.reds().map((r) => `${r.id} ${r.where} ${r.note}`)).toEqual([]);

@@ -60,7 +60,7 @@ const OWED_WORD: Partial<Record<QueryStatus, string>> = {
 
 /** The queries whose nudge is due — the To-do generator's own rule. */
 export function nudgesDue(ctx: PressingContext): QcRow[] {
-  return ctx.rows.filter((r) => r.court === "agent" && replyTaskFor(r.query, ctx.agentsById.get(r.query.agentId), ctx.nowMs, undefined, { replyDateMs: (r as { replyDateMs?: number | null }).replyDateMs ?? null, reminderMs: reminderOf(r as never) }) === "nudge");
+  return ctx.rows.filter((r) => r.court === "agent" && replyTaskFor(r.query, ctx.agentsById.get(r.query.agentId), ctx.nowMs, undefined, { replyDateMs: (r as { replyDateMs?: number | null }).replyDateMs ?? null, reminderMs: reminderOf(r as never), expectedMs: r.expectedMs }) === "nudge");
 }
 
 /**

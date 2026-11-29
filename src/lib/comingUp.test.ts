@@ -11,7 +11,7 @@ import type { EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import { DAY, bwRow, type BwRow } from "./birdsWorld";
 import {
-  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB,
+  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB, cuVerb,
 } from "./comingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime(); // Sat 28 Nov 2026
@@ -32,19 +32,24 @@ const QUIET = 42;
 const NONE = new Set<string>();
 
 describe("Expected back (With you + Expected back v1) — which queries", () => {
-  it("waiting on the agent, a reply-by date from today to 42 ahead; never a send-by, a past date, an offer, no date, or beyond", () => {
-    const ok = (row: QcRow) => cuEligible(R(row), NONE);
+  it("waiting on the agent, until 14 days past its reply-by date (v1.1) and up to 42 ahead; never a send-by, an offer, no date, or beyond", () => {
+    const ok = (row: QcRow) => cuEligible(R(row), NONE, NOW);
     expect(ok(qc("reply", [[Q.QUERIED, -20]], 10))).toBe(true);
     expect(ok(qc("today", [[Q.QUERIED, -20]], 0))).toBe(true);
     expect(ok(qc("edge-ahead", [[Q.QUERIED, -6]], CU_AHEAD))).toBe(true);
     expect(ok(qc("too-far", [[Q.QUERIED, -6]], CU_AHEAD + 1))).toBe(false);
-    expect(ok(qc("past", [[Q.QUERIED, -60]], -1))).toBe(false);
+    /* v1.1 — a date already passed stays until the nudge is due: 14 days past it, to the instant (`pastGrace`) */
+    expect(ok(qc("past", [[Q.QUERIED, -60]], -1))).toBe(true);
+    expect(ok(qc("past13", [[Q.QUERIED, -60]], -13))).toBe(true);
+    expect(ok({ ...qc("just-in", [[Q.QUERIED, -60]], -14), expectedMs: NOW - 14 * DAY + 1 })).toBe(true);
+    expect(ok({ ...qc("just-out", [[Q.QUERIED, -60]], -14), expectedMs: NOW - 14 * DAY })).toBe(false);
+    expect(ok(qc("past20", [[Q.QUERIED, -60]], -20))).toBe(false);
     expect(ok(qc("nodate", [[Q.QUERIED, -20]], null))).toBe(false);
     expect(ok(qc("offer", [[Q.QUERIED, -60], [Q.OFFER, -3]], 5))).toBe(false);
     expect(ok(qc("partial", [[Q.QUERIED, -40], [Q.PARTIAL_REQUESTED, -11]], 3, "sendBy"))).toBe(false);
     expect(ok(qc("full", [[Q.QUERIED, -40], [Q.FULL_REQUESTED, -5]], 16, "sendBy"))).toBe(false);
     /* a query With you holds (a booked nudge, a recheck) is never Expected back's */
-    expect(cuEligible(R(qc("held", [[Q.QUERIED, -20]], 10)), new Set(["held"]))).toBe(false);
+    expect(cuEligible(R(qc("held", [[Q.QUERIED, -20]], 10)), new Set(["held"]), NOW)).toBe(false);
   });
   it("soonest first, five rows; the count is every match", () => {
     const rows = [
@@ -54,9 +59,11 @@ describe("Expected back (With you + Expected back v1) — which queries", () => 
     ];
     const got = expectedBack(rows, NOW, NONE);
     expect(got.items.length).toBe(CU_MAX);
-    expect(got.items.map((x) => x.r.id)).toEqual(["h", "d", "f", "c", "e"]);
-    expect(got.items.map((x) => x.d)).toEqual([6, 10, 16, 32, 38]);
-    expect(got.total).toBe(6);
+    /* v1.1 — "a", 7 days past its date, is still Expected back's and sorts first */
+    expect(got.items.map((x) => x.r.id)).toEqual(["a", "h", "d", "f", "c"]);
+    expect(got.items.map((x) => x.d)).toEqual([-7, 6, 10, 16, 32]);
+    expect(got.items.map((x) => [x.verb, x.when])[0]).toEqual(["Reply was due", "7 days ago"]);
+    expect(got.total).toBe(7);
   });
 });
 
@@ -64,6 +71,10 @@ describe("Expected back — the words", () => {
   it("Reply due, then today, tomorrow, in N days to 13, then weeks", () => {
     expect(CU_VERB).toBe("Reply due");
     expect([0, 1, 2, 13, 14, 16, 18, 32, 42].map(cuWhen)).toEqual(["today", "tomorrow", "in 2 days", "in 13 days", "in 2 weeks", "in 2 weeks", "in 3 weeks", "in 5 weeks", "in 6 weeks"]);
+  });
+  it("v1.1 — past the date: Reply was due yesterday, then N days ago", () => {
+    expect([-1, -2, -13].map((d) => `${cuVerb(d)} ${cuWhen(d)}`)).toEqual(["Reply was due yesterday", "Reply was due 2 days ago", "Reply was due 13 days ago"]);
+    expect(`${cuVerb(0)} ${cuWhen(0)}`).toBe("Reply due today");
   });
   it("the tooltip: Name, Agency / Stage d Mon · reply by Ddd d Mon", () => {
     expect(cuTip(R(qc("r", [[Q.QUERIED, -20]], 10)), NOW)).toEqual(["Agent r, Hale & Finch", "Queried 8 Nov · reply by Tue 8 Dec"]);

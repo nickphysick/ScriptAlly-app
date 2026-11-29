@@ -62,7 +62,7 @@ describe("the Next-action groups", () => {
     const rows = [
       row({ status: QueryStatus.QUERIED, expected: at(30), name: "wait" }),
       row({ status: QueryStatus.QUERIED, expected: at(3), name: "soon" }),
-      row({ status: QueryStatus.QUERIED, expected: at(-5), name: "nudge" }),
+      row({ status: QueryStatus.QUERIED, expected: at(-20), name: "nudge" }),
       row({ status: QueryStatus.QUERIED, expected: at(-60), name: "quiet" }),
       row({ status: QueryStatus.REJECTED, name: "closed" }),
       row({ status: QueryStatus.OFFER, expected: at(2), name: "offer" }),
@@ -95,7 +95,10 @@ describe("the row's one action and its tag", () => {
     expect(rowAct(row({ status: QueryStatus.FULL_REQUESTED }), NOW)?.label).toBe("Send your full");
     expect(rowAct(row({ status: QueryStatus.OFFER }), NOW)).toEqual({ tone: "navy", label: "Answer the offer", mode: "offer" });
     expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(-60) }), NOW)).toEqual({ tone: "nudge", label: "Nudge", mode: "nudge" });
-    expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(-5) }), NOW)?.tone).toBe("nudge");
+    /* Dashboard v1.1 — 13 days past the date is still a reply to wait for; 14 is the nudge (`pastGrace`) */
+    expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(-13) }), NOW)?.tone).not.toBe("nudge");
+    expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(-14) }), NOW)?.tone).toBe("nudge");
+    expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(-20) }), NOW)?.tone).toBe("nudge");
     expect(rowAct(row({ status: QueryStatus.QUERIED, expected: at(20) }), NOW)).toEqual({ tone: "plain", label: "Record a response", mode: "resp" });
     expect(rowAct(row({ status: QueryStatus.REJECTED }), NOW)).toBeNull();
   });

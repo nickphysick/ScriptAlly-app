@@ -30,7 +30,10 @@ describe("panelDoors", () => {
     const now = Date.UTC(2026, 9, 20, 12), D = 86_400_000;
     const r = (daysPast: number | null, extra: object = {}) => ({ status: QueryStatus.QUERIED, court: "agent", dayN: 10, expectedMs: daysPast == null ? null : now - daysPast * D, stageStartMs: now - 10 * D, ...extra });
     expect(agentLead(r(-1), now)).toBeNull();
-    expect(agentLead(r(1), now)).toBe("nudge");
+    /* Dashboard v1.1 — the nudge window opens 14 days past the date (`pastGrace`) */
+    expect(agentLead(r(1), now)).toBeNull();
+    expect(agentLead(r(13), now)).toBeNull();
+    expect(agentLead(r(14), now)).toBe("nudge");
     expect(agentLead(r(CLOSE_OVER_DAYS), now)).toBe("nudge");
     expect(agentLead(r(CLOSE_OVER_DAYS + 1), now)).toBe("close");
     expect(agentLead(r(null), now), "an undated query ten days in is not a silent one").toBeNull();

@@ -140,6 +140,7 @@ import { AGENT_REPLY_NESTED_TYPE, AGENT_REPLY_TYPE, LEGACY_HOLDING_NESTED_TYPE, 
 import { planExpectedDateMigration, type MigrationQuery } from "./expectedDate";
 import { planSampleRetirement, retirementReport } from "./retireSamples";
 import { replyTask } from "./taskPrecedence";
+import { expectedFor } from "./qcSummary";
 /* §3 — the suggestion's wording and its suppression both need these: `scheduledReminder` is the
    same predicate the tracker's ghost rung uses, and `elapsedPhrase` is the app's one scaled figure. */
 import { scheduledReminder } from "./nudgeState";
@@ -1268,6 +1269,10 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       const reply = replyTask({
         status: q.status,
         replyDateMs: entry.replyDateMs,
+        /* Dashboard v1.1 — THE CARDS' REPLY-BY DATE (`expectedFor`, the Query Centre's and Expected back's): the nudge is
+           due 14 days after it, whoever set it (the writer's own date needs no agency window), so a query leaves
+           Expected back on the day it arrives here and is never in neither card */
+        expectedMs: expectedFor(q, agent, latestReplies.get(q.id) ?? null).ms,
         dateSent: q.dateSent,
         responseDeadline: q.responseDeadline,
         responseTimeWeeks: agent.responseTimeWeeks,
@@ -1324,7 +1329,10 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           id: `task-nudge-${q.id}`,
           priority: "overdue",
           title: `Nudge due: ${aName}`,
-          description: `It's been ${agent.responseTimeWeeks} weeks since submission. Time to send a polite nudge letter!`,
+          /* v1.1 — a writer-set date needs no agency window, so the weeks may be unknown */
+          description: agent.responseTimeWeeks
+            ? `It's been ${agent.responseTimeWeeks} weeks since submission. Time to send a polite nudge letter!`
+            : `No reply two weeks after the reply date. Time to send a polite nudge letter!`,
           manuscriptTitle: mTitle,
           context: `Follow-up needed`,
           relatedRecordId: q.id,
