@@ -111,7 +111,7 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
 }) => {
   const lit = settingsMode ? null : railSectionFor(sections, hit);
 
-  const row = (sec: ShellSection, i: number) => {
+  const row = (sec: ShellSection) => {
     const on = sec.id === lit;
     const count = sec.id === "tasks" ? todoCount : 0;
     return (
@@ -130,7 +130,6 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
           {/* v51.1 — the badge is the "needs you" count (boardFigures' cards), not the To-do list's rows: its tooltip says so */}
           {count > 0 && <span className="wsr-ct" data-shell="count" aria-label={`${count} need you now`} title={`${count} need you now`}>{railCount(count)}</span>}
         </button>
-        {i === 0 && <div className="wsr-sep" aria-hidden="true" />}
       </React.Fragment>
     );
   };

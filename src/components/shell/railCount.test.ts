@@ -20,6 +20,8 @@ describe("the rail count badge", () => {
     const rule = /\.wsr-ct \{([^}]*)\}/.exec(css)?.[1] ?? "";
     expect(rule).toMatch(/font: 600 12px\/18px/);
     expect(rule).toMatch(/min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px/);
-    expect(rule).toMatch(/left: calc\(50% \+ 9px\); top: 1px/);
+    /* sidebar layout v1 (28 Nov) moved it onto the 48×28 pill's top-right corner, (−7, −7): it was `left: calc(50% + 9px);
+       top: 1px` on the 30px pill. Its size and type are unchanged. SBL1-A measures the corner. */
+    expect(rule).toMatch(/right: calc\(50% - 31px\); top: -7px/);
   });
 });
