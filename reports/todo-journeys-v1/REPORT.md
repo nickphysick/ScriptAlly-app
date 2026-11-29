@@ -2,6 +2,8 @@
 
 Branch `todo-journeys-v1`, from `b214a24d7` (the tip of the line dev served, `…-dbw12-tsv2-dwy11`, index-f6eW-ThX.js, which already holds To-do start v2). Dev only, desktop only. Nothing merged to main; nothing to prod.
 
+**Deployed to dev (hosting only):** `dev/bew33-…-dwy11-dbw13-dhv1-tjv1` @ `e701b522d`. That is the line dev served (`…-dhv1` @ `7c7ac69c2`, index-CO2-3aQ1.js: Desktop Birds-eye v1.3 and Dashboard hover v1 over this branch's base) with this branch merged cleanly. Dev serves **index-CkR6FVFL.js** (`release:"e701b522d"`), matching the build. J1–J9 on the merged tree: 14 of 14.
+
 ## False premises (against the code)
 
 1. **There is no path that sets a fresh reminder on a query without logging a nudge.** The only writers of `nudgeDate` are a send, a nudge, an agent-card reply-time move and Log a query. What the app has is the task's own hold: the Gone quiet desk's "Keep waiting" snoozes the task until a day (lib/taskDue names that source "hold — give it longer"). **"Give it longer" is built on that hold** (in weeks, 1–12, capped by the snooze ceiling). It is a task hold, not a reminder on the query. **Needs a ruling:** keep it on the hold, or leave the choice out.
