@@ -2,11 +2,20 @@
 
 ## Current state
 
-- Newest recorded build: Dashboard v60 / v60.1 — first use and the two hoops (17 Oct; ref design-refs/dashboard-v60*/, reports reports/dashboard-v60*/), on v59's right column and v58's one-screen page.
+- **Newest: Dashboard "Coming up" v1 (28 Nov; branch `dashboard-coming-up-v1`, NOT merged) — the middle column's second card is Coming up, a five-row slice of Birds-eye; Expected back is deleted.** Section below.
+- Earlier recorded build: Dashboard v60 / v60.1 — first use and the two hoops (17 Oct; ref design-refs/dashboard-v60*/, reports reports/dashboard-v60*/), on v59's right column and v58's one-screen page.
 - `dashboard-v60` is a branch one commit ahead of main (11 Nov check).
 - The v33/v34/v16/v37 sections are older builds; their notes hold only where v58–v60 kept the part (the chart card).
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Dashboard "Coming up" v1 — a slice of Birds-eye in Expected back's slot (28 Nov; ref = design-refs/dashboard-coming-up-v6.html at its defaults; report reports/dashboard-coming-up-v1/REPORT.md; branch `dashboard-coming-up-v1`, NOT merged)
+- **The card is `dashboard/cu1/ComingUp.tsx` over `lib/comingUp.ts`; its rows are Birds-eye's own (`bwRowsFromQc` over `buildQcRows`) and its bar is Birds-eye's rules (`rowSegs`, `segBg`, `hatchAt`, `markOf`, `MARK_SVG`).** Open queries with a date from 14 days ago to 42 ahead: a requested partial or full by its send-by date, or the agent's reply-by date. Never closed, an offer, no date, or gone quiet (the writer's setting; Next up has those). A with-you query that is not a requested partial or full (Revise & Resubmit) is left out: the card has no words for it. Soonest first, then the name; five at most.
+- **⚠️ ONE RULE FOR THE WORDS (baked by Nick): every caption sits on the name's line from today-line + 8px, the bar runs beneath on the agency's line.** Never in, beside or after the bar; never moved; too long, it ends in "…" and the tooltip carries it whole. No date on the caption.
+- **No vertical mark at a bar's end on any Birds-eye view** (desktop DeskBirds at Months and Weeks, the phone world at every named zoom): the bar's rounded end is the date. The "!", the today line, the cursor line and the asked-for/pass marks stay.
+- **"Birds-eye view →" navigates to `/queries?view=calendar`.** The Queries page stays mounted, so the param arrives as the `viewParam` prop (App.tsx, on `statusFilter`'s seam) and switches the desktop list to Birds-eye each time it changes; a switch back to List afterwards survives.
+- The stage glyph is `StatusDot` at 15px with no disc (so a requested stage draws the dashed ring; the ref's sketch used solid rings).
+- **Locks:** `tests/e2e/dashComingUp.measure.ts` CU-1…CU-7 at 1280×800 and 1728×1117 over `tests/e2e/comingUpFixture.mjs` (dry-run `src/lib/comingUpFixture.test.ts`; seeded and removed in the run); `CU_MUTATE=<name>` and `CU_BASELINE=1`. Units `lib/comingUp.test.ts`, `cu1/comingUpCard.test.tsx`, the end-mark source lock in `lib/deskBirds.test.ts`, `drawWorld.test.ts`.
 
 ## Branch-only (not on main): `dashboard-v60`
 

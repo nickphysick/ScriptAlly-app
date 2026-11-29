@@ -1,0 +1,74 @@
+[
+ {
+  "id": "P",
+  "where": "1280x800",
+  "ok": true,
+  "note": "card true, 5 rows, today line 738.09375"
+ },
+ {
+  "id": "CU-6a",
+  "where": "1280x800",
+  "ok": true,
+  "note": "cu1-q-past > cu1-q-sendby > cu1-q-reply > cu1-q-full > cu1-q-psent"
+ },
+ {
+  "id": "CU-6b",
+  "where": "1280x800",
+  "ok": true,
+  "note": "Nudge was due 7 days ago | Send partial in 3 days | Reply due in 10 days | Send full in 2 weeks | Reply due in 5 weeks"
+ },
+ {
+  "id": "CU-6c",
+  "where": "1280x800",
+  "ok": true,
+  "note": "[{\"w\":15,\"bg\":\"rgba(0, 0, 0, 0)\",\"radius\":\"0px\"},{\"w\":15,\"bg\":\"rgba(0, 0, 0, 0)\",\"radius\":\"0px\"},{\"w\":15,\"bg\":\"rgba(0, 0, 0, 0)\",\"radius\":\"0px\"},{\"w\":15,\"bg\":\"rgba(0, 0, 0, 0)\",\"radius\":\"0px\"},{\"w\":15,\"bg\":\"rgba(0, 0, 0, 0)\",\"radius\":\"0px\"}]"
+ },
+ {
+  "id": "CU-6d",
+  "where": "1280x800",
+  "ok": true,
+  "note": "[[\"13px/16px\",\"15px 600\",\"13px italic\"],[\"13px/16px\",\"15px 600\",\"13px italic\"],[\"13px/16px\",\"15px 600\",\"13px italic\"],[\"13px/16px\",\"15px 600\",\"13px italic\"],[\"13px/16px\",\"15px 600\",\"13px italic\"]]"
+ },
+ {
+  "id": "CU-6e",
+  "where": "1280x800",
+  "ok": true,
+  "note": "fades true,true,true,true,true; \"!\" 1; page marks 3"
+ },
+ {
+  "id": "CU-1",
+  "where": "1280x800",
+  "ok": true,
+  "note": "lefts 746.1,746.1,746.1,746.1,746.1 · today 738.1"
+ },
+ {
+  "id": "CU-2",
+  "where": "1280x800",
+  "ok": true,
+  "note": "18 bar boxes, none under a caption"
+ },
+ {
+  "id": "CU-3a",
+  "where": "1280x800",
+  "ok": true,
+  "note": "class 0, shape 0"
+ },
+ {
+  "id": "CU-4",
+  "where": "1280x800",
+  "ok": true,
+  "note": "18 text boxes whole"
+ },
+ {
+  "id": "CU-5",
+  "where": "1280x800",
+  "ok": false,
+  "note": "every other card in place · grid +337.9px on the baseline · card inside the grid true"
+ },
+ {
+  "id": "E",
+  "where": "1280x800",
+  "ok": true,
+  "note": "no page errors"
+ }
+]
