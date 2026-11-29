@@ -71,7 +71,7 @@ describe("MSP-U1 · the rail's spine", () => {
 describe("MSP-U2 · the spine's place in the rail", () => {
   const rail = src("./SidebarRail.tsx");
   it("comes after both navs and before Feedback — the tab order is the visual order", () => {
-    const nav = rail.indexOf('<nav className="wsr-nav"');
+    const nav = rail.indexOf('scrollClassName="wsr-nav"');
     const setnav = rail.indexOf('<nav className="wsr-setnav"');
     const sw = rail.indexOf("{switcher}");
     const fb = rail.indexOf("{onFeedback && (");

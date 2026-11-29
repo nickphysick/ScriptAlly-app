@@ -159,10 +159,11 @@ describe("the feedback dock", () => {
        and both halves are still pinned: the control exists and is labelled, and the bar holds none. */
     const html = bar(true);
     expect(html).toContain('data-shell="feedback"');
-    expect(html).toContain("FOUNDING MEMBER");
+    /* ⚠️ SIDEBAR LAYOUT v1 (28 Nov) RETIRED THE FOUNDING-MEMBER CARD AND ITS COLLAPSED ICON FORM: the full sidebar's
+       foot carries the outlined Give feedback button (with BETA) at every height, and the rail its own labelled
+       Feedback button. The law is unchanged — a visible, labelled route — so the label is what is pinned. */
     expect(html).toContain(">Give feedback</span>");
-    /* the collapsed form is an icon, so its accessible name is on the button itself */
-    expect(html).toContain(`aria-label="${FEEDBACK_FAB}"`);
+    expect(html).toContain('aria-label="Give feedback"');
     expect(FEEDBACK_FAB).toBe("Give feedback");
     const theBar = html.slice(html.indexOf('data-probe="navrow"'), html.indexOf("</header>"));
     expect(theBar, "the bar must still draw its header").not.toBe("");
@@ -171,7 +172,7 @@ describe("the feedback dock", () => {
     /* and the card is in the sidebar, after the nav and before the foot */
     const nav = html.indexOf('class="ws-nav"'); // the nav's class, wherever EdgeFadeScroll puts it (25 Oct)
     const card = html.indexOf('data-shell="feedback"');
-    const foot = html.indexOf('class="ws-pfoot"');
+    const foot = html.indexOf('ws-sslot--me ws-pfoot"'); // sidebar layout v1: the account slot of the shared foot
     expect(nav).toBeGreaterThan(-1);
     expect(card).toBeGreaterThan(nav);
     expect(foot).toBeGreaterThan(card);

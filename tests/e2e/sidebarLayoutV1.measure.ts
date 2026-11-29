@@ -157,7 +157,7 @@ function readLayer(page: Page): Promise<Layer> {
     const clip = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: 0 };
     const navRows = [...root.querySelectorAll(wide ? ".ws-nav .ws-ni" : ".wsr-nav .wsr-ni")].filter(shown)
       .map((r) => { const b = r.getBoundingClientRect(); return { name: r.getAttribute("aria-label") ?? "", top: b.top, bottom: b.bottom }; });
-    const fadeEl = root.querySelector<HTMLElement>('[data-sbl="fade"], .ws-navwrap [data-edge-fade="bottom"], .ws-navwrap .ef-fade--bottom');
+    const fadeEl = root.querySelector<HTMLElement>('[data-fade-probe="sbl-fade"]');
     const fadeShown = !!fadeEl && shown(fadeEl);
     return {
       state: wide ? "expanded" : "rail",

@@ -43,7 +43,6 @@ import { isPageLocked, tabLabelOf } from "../../lib/workspaceNav";
 import { inkTabAid } from "./inkTabAid";
 import { markPinnedToolbars } from "./pinnedToolbar";
 import { BarSwitcher } from "./BarSwitcher";
-import { FEEDBACK_FAB } from "../../lib/beta";
 import { useSidebarState, SidebarMode } from "./useSidebarState";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
 import { formatSidebarName, getInitials } from "../../lib/displayName";
@@ -994,21 +993,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             </span>
           </div>
 
-          {/* ══ THE MANUSCRIPT SELECTOR, moved here from the bar (ink shell v1). It switches exactly as it
-              did: `pickMs` writes the shared key and re-opens the route; the menu, the M key, the shelved
-              group and "Now showing…" are the switcher's own. Its menu portals past the panel's clip. */}
-          <BarSwitcher
-            placement="side"
-            collapsed={false}
-            manuscripts={manuscripts}
-            queries={queries}
-            activeId={activeMs?.id ?? null}
-            onPick={pickMs}
-            onAdd={() => onNavigate?.("manuscripts", "Add a manuscript")}
-            /* the active book's own page — the existing route and its `?m=` view param */
-            onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
-            railTileFor={railTileNode}
-          />
+          {/* ⚠️ SIDEBAR LAYOUT v1 (28 Nov): THE TOP MANUSCRIPT SELECTOR IS GONE. The manuscript sits in the foot, in both
+              states, with the same menu (Part C); nothing about the manuscript stands above the nav. */}
 
           {/* ⚠️ "LOG A QUERY" HAS LEFT THE SIDEBAR FOR THE BAR (ink shell v1, Phase 2) — see the bar below.
               One home: a copy here would be two capture buttons for one job (INK8). */}
@@ -1124,34 +1110,34 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             onExit={leaveSettings}
             plan={planColumn(entitlement)}
           />
+          {/* ══ SIDEBAR LAYOUT v1 — THE FOOT, the rail's three slots at the rail's heights: a hairline the row's width,
+              12px, the manuscript (52), Feedback (58), the account (48), 14px off the bottom. The founding-member card
+              and the collapsed icon form are retired: Feedback is the outlined Give feedback button with its BETA tag,
+              at every window height. "See your notes" left with the card; Your notes stays in the account menu. ══ */}
+          <div className="ws-sfoot" data-sbl="foot">
+          <div className="ws-srule" data-sbl="rule" aria-hidden="true" />
+          <div className="ws-sslot ws-sslot--ms" data-sbl="ms">
+            <BarSwitcher
+              placement="side"
+              collapsed={false}
+              manuscripts={manuscripts}
+              queries={queries}
+              activeId={activeMs?.id ?? null}
+              onPick={pickMs}
+              onAdd={() => onNavigate?.("manuscripts", "Add a manuscript")}
+              onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
+              railTileFor={railTileNode}
+            />
+          </div>
           {onOpenFeedback && (
-            <div className="ws-fbk" data-shell="feedback">
-              <div className="ws-fbc">
-                <span className="ws-fbm">FOUNDING MEMBER</span>
-                <b className="ws-fbh">Shape QueryHawk</b>
-                <span className="ws-fbl">A snag, or a wish? Tell us.</span>
-                <button ref={fbAnchor} type="button" className="ws-fbtn" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
-                  {FEEDBACK_ICON}<span>Give feedback</span>
-                </button>
-                {/* Your notes v1 — the way to the record of every note, with the replies not yet seen */}
-                <button type="button" className="ws-fblink" data-probe="your-notes" onClick={() => onNavigatePath("/your-notes")}>
-                  <span>See your notes</span>{newReplies > 0 ? <i data-probe="your-notes-new">{newReplies} new</i> : null}
-                </button>
-              </div>
-              <button ref={fbAnchor} type="button" className="ws-fbb" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
+            <div className="ws-sslot ws-sslot--fb ws-fbk" data-sbl="fb" data-shell="feedback">
+              <button ref={fbAnchor} type="button" className="ws-fbb" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
                 {FEEDBACK_ICON}<span className="ws-fbb-l">Give feedback</span><em>BETA</em>
-              </button>
-              <button
-                ref={fbAnchor} type="button" className="ws-fbi" onClick={onOpenFeedback} aria-expanded={feedbackOpen}
-                aria-label={FEEDBACK_FAB}
-                {...railTipFor(FEEDBACK_FAB, undefined, undefined, 120, false)}
-              >
-                {FEEDBACK_ICON}<i aria-hidden="true" />
               </button>
             </div>
           )}
 
-          <div className="ws-pfoot">
+          <div className="ws-sslot ws-sslot--me ws-pfoot" data-sbl="me">
             {/* v3: the hairline is the user row's own `border-top` now — one element drawing its own
                 edge, as the ref's `.me` does — so the separate divider element is retired. */}
             {/* ⚠️ POLISH §6 — ONE INTERACTIVE ROW, not two text lines. The name gets the full row
@@ -1237,6 +1223,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             </div>
             {/* ⚠️ THE FULL-WIDTH UPGRADE ROW (`.ws-upgrow`) IS RETIRED by ink shell v1 — see the plan line
                 above, where "Upgrade" now sits. */}
+          </div>
           </div>
         </div>
 
