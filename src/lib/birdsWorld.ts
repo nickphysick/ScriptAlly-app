@@ -25,7 +25,7 @@
  *     its reply date; Waiting is with the agent and not past it, no-date queries included.
  *   - GONE QUIET starts at the writer's own setting (`quietWeeks`, Settings › "A query goes quiet after"; the phone reads
  *     it through useV3), counted from the reply date.
- * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks past".
+ * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks over" (v1.2).
  */
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, stageOf, statusBand } from "./stageColours";
@@ -151,8 +151,11 @@ export function chipForCourt(court: string | null | undefined): BwFilter {
    you" fold into one group, Needs action. These are the groups' ids (and their fold keys); a heading follows the pill. */
 export const BW_GROUPS = ["Needs action", "Within their window", "No reply date yet", "Closed"] as const;
 export type BwGroupName = (typeof BW_GROUPS)[number];
-/** a group's heading under a pill: Needs action reads "With you" under With you and "Needs chasing" under Needs chasing */
+/** a group's heading under a pill: Needs action reads "With you" under With you and "Needs chasing" under Needs chasing.
+ *  Desktop Birds-eye world v1.2 (final wording, phone and desktop): the no-date group's heading is "No reply date set";
+ *  its id (the fold key, and the phone Today card's row) stays "No reply date yet". */
 export function groupLabel(t: BwGroupName, f: BwFilter): string {
+  if (t === "No reply date yet") return "No reply date set";
   if (t !== "Needs action") return t;
   return f === "you" ? PILL_LABEL.you : f === "chase" ? PILL_LABEL.chase : t;
 }
@@ -243,7 +246,8 @@ export function num(r: Pick<BwRow, "due" | "closed" | "outcome" | "status">): [s
   if (isOffer(r.status)) return ["", "Offer"];
   const d = r.due;
   if (d == null) return ["", ""];
-  if (d < 0) { const w = Math.round(-d / 7); return w >= 2 ? [String(w), "wks past"] : [String(-d), -d === 1 ? "day past" : "days past"]; }
+  /* v1.2 final wording: "over", never "past" (and never "overdue" or "late") */
+  if (d < 0) { const w = Math.round(-d / 7); return w >= 2 ? [String(w), "wks over"] : [String(-d), -d === 1 ? "day over" : "days over"]; }
   const w = Math.round(d / 7);
   return d >= 14 ? [String(w), "wks to go"] : [String(d), d === 1 ? "day to go" : "days to go"];
 }
@@ -272,7 +276,10 @@ export type StageWords = "both" | "name" | "date" | "none";
 export function stageTx(name: string, date: string, w: number): StageWords {
   return w >= tw(name, 7.4) + tw(date, 6.6) + 24 ? "both" : w >= tw(name, 7.4) + 18 ? "name" : w >= tw(date, 6.6) + 18 ? "date" : "none";
 }
-/** the still-to-come part's words (ref `inBar` "ahead"): "Reply by 14 Jan", then the date, then nothing */
+/** the still-to-come part's lead word, phone and desktop (v1.2 final wording): the writer's own date is "Send by", the
+ *  agent's "They reply by" */
+export const aheadLead = (r: Pick<BwRow, "sendBy">): string => (r.sendBy ? "Send by" : "They reply by");
+/** the still-to-come part's words (ref `inBar` "ahead"): "They reply by 14 Jan", then the date, then nothing */
 export function aheadTx(lead: string, date: string, w: number): string {
   const t = `${lead} ${date}`;
   return w >= tw(t, 6.6) + 20 ? t : w >= tw(date, 6.6) + 20 ? date : "";
@@ -547,7 +554,7 @@ export function scrubLabel(r: BwRow, day: number, quietDays: number): string | n
 }
 /** what a row was doing on `day`, in words (desktop Birds-eye world v1: the cursor date's tooltip). Read from the same
  *  segments the bars are drawn from (`rowSegs`): "Not sent yet", a stage's name ("Queried", "Partial sent"), "Past its
- *  reply date", "Gone quiet", "Waiting, reply by 14 Jan", "Still to send, by 14 Jan", "Waiting, no reply date",
+ *  reply date", "Gone quiet", "Waiting, they reply by 14 Jan", "Send by 14 Jan", "Waiting, no reply date set",
  *  "Closed: passed". ⚠️ COPY: never "overdue" or "late". */
 export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number): string | null {
   const ev = r.ev;
@@ -557,14 +564,14 @@ export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number
   const stageAt = (): string => { let e = ev[0]; for (const x of ev) if (x.d <= day) e = x; return STAGE_NAME[e.status as QueryStatus] ?? e.status; };
   if (r.closed) return day >= last.d ? `Closed: ${r.outcome.toLowerCase()}` : stageAt();
   if (day > 0) {
-    if (r.due != null && day <= r.due) return `${r.you ? "Still to send, by" : "Waiting, reply by"} ${dm(r.due, nowMs)}`;
-    return r.due == null && !r.you ? "Waiting, no reply date" : null;
+    if (r.due != null && day <= r.due) return `${r.you ? "Send by" : "Waiting, they reply by"} ${dm(r.due, nowMs)}`;
+    return r.due == null && !r.you ? "Waiting, no reply date set" : null;
   }
   if (isNoDate(r)) return stageAt();
   const g = rowSegs(r, quietDays).find((s) => day >= s.a && day <= s.b + 0.5 && s.k !== "ahead");
   if (g?.k === "past") return "Past its reply date";
   if (g?.k === "quiet") return "Gone quiet";
-  if (g?.k === "stage" && r.due != null && r.due >= 0 && day >= last.d) return `${r.you ? "Still to send, by" : "Waiting, reply by"} ${dm(r.due, nowMs)}`;
+  if (g?.k === "stage" && r.due != null && r.due >= 0 && day >= last.d) return `${r.you ? "Send by" : "Waiting, they reply by"} ${dm(r.due, nowMs)}`;
   return stageAt();
 }
 /** how many were out on `day` (the scrubber's pill on the fitted view) */

@@ -11,7 +11,7 @@
  *   - v1.2 (design-refs/desktop-birds-eye-world-v6.html): ONE SMOOTH ZOOM, from the whole campaign fitted to the card to
  *     about a month across it; rows and bars grow with it, which brings in the names and then the two-line detail. No
  *     name column at any zoom. Arrival, back to today and + / − put their day at 72% across (`ANCHOR`).
- * ⚠️ COPY: never "overdue" or "late" — "wks past", "Past its reply date".
+ * ⚠️ COPY: never "overdue" or "late" — "wks over", "Past its reply date".
  */
 import { QueryStatus } from "../types";
 import { STAGE_NAME } from "./qcSummary";
@@ -130,10 +130,10 @@ export function weekdayDay(d: number, nowMs: number): string {
 
 /* ── figures: only past its date, an offer or closed (the phone's `hasFig`); the desktop's words (ref `figure`) ── */
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
-/** [number, words]: ["3", "wks past"], ["", "Gone quiet"], ["", "Offer in"], ["", "Passed"]; ["", ""] for time still to run */
+/** [number, words]: ["3", "wks over"], ["", "Gone quiet"], ["", "Offer received"], ["", "Passed"]; ["", ""] for time still to run */
 export function dbFigure(r: BwRow, quietDays: number): [string, string] {
   if (r.closed) return ["", r.outcome];
-  if (isOffer(r.status)) return ["", "Offer in"];
+  if (isOffer(r.status)) return ["", "Offer received"];
   if (isGoneQuiet(r, quietDays)) return ["", "Gone quiet"];
   if (r.due != null && r.due < 0) return num(r);
   return ["", ""];

@@ -11,7 +11,7 @@ import { QueryStatus } from "../types";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
-import { DAY, bwGroups, bwRow, bwRowsFromQc, dayState, type BwRow } from "./birdsWorld";
+import { DAY, aheadLead, bwGroups, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
   ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbSizes,
@@ -187,9 +187,9 @@ describe("Desktop Birds-eye world v1.2 — only bars open queries, the backgroun
 
 describe("Desktop Birds-eye world v1 — the words", () => {
   it("figures only for past its date, an offer and closed; never for time still to run", () => {
-    expect(dbFigure(by("chase"), QUIET)).toEqual(["4", "days past"]);
+    expect(dbFigure(by("chase"), QUIET)).toEqual(["4", "days over"]);
     expect(dbFigure(by("quiet"), QUIET)).toEqual(["", "Gone quiet"]);
-    expect(dbFigure(by("offer"), QUIET)).toEqual(["", "Offer in"]);
+    expect(dbFigure(by("offer"), QUIET)).toEqual(["", "Offer received"]);
     expect(dbFigure(by("passed"), QUIET)).toEqual(["", "Passed"]);
     expect(dbFigure(by("near"), QUIET)).toEqual(["", ""]);
   });
@@ -199,11 +199,11 @@ describe("Desktop Birds-eye world v1 — the words", () => {
     expect(dayState(r, -100, QUIET, NOW)).toBe("Queried");
     expect(dayState(r, -92, QUIET, NOW)).toBe("Partial requested");
     expect(dayState(r, -60, QUIET, NOW)).toBe("Partial sent");
-    expect(dayState(r, 10, QUIET, NOW)).toBe("Waiting, reply by 25 Dec");
+    expect(dayState(r, 10, QUIET, NOW)).toBe("Waiting, they reply by 25 Dec");
     expect(dayState(by("chase"), -2, QUIET, NOW)).toBe("Past its reply date");
     expect(dayState(by("quiet"), -5, QUIET, NOW)).toBe("Gone quiet");
-    expect(dayState(by("you"), 2, QUIET, NOW)).toBe("Still to send, by 28 Nov");
-    expect(dayState(by("nodate"), 5, QUIET, NOW)).toBe("Waiting, no reply date");
+    expect(dayState(by("you"), 2, QUIET, NOW)).toBe("Send by 28 Nov");
+    expect(dayState(by("nodate"), 5, QUIET, NOW)).toBe("Waiting, no reply date set");
     expect(dayState(by("passed"), -60, QUIET, NOW)).toBe("Closed: passed");
     expect(dayState(by("passed"), -100, QUIET, NOW)).toBe("Queried");
     for (const r of rows()) for (let d = -200; d <= 60; d += 7) expect(dayState(r, d, QUIET, NOW) ?? "").not.toMatch(/overdue|late/i);
@@ -228,5 +228,38 @@ describe("Dashboard \"Coming up\" v1 — no end-of-bar mark on any Birds-eye vie
     const phone = readFileSync(new URL("../components/phone/birds/drawWorld.ts", import.meta.url), "utf8")
       + readFileSync(new URL("../components/phone/birds/birdsWorld.css", import.meta.url), "utf8");
     expect(phone).not.toMatch(/bw-tick|data-bw="tick"/);
+  });
+});
+
+describe("Desktop Birds-eye world v1.2 — the final wording, at its one source for phone and desktop", () => {
+  const bird = readFileSync(new URL("./birdsWorld.ts", import.meta.url), "utf8");
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const draw = readFileSync(new URL("../components/phone/birds/drawWorld.ts", import.meta.url), "utf8");
+  const code = (t: string) => t.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  it("the no-date group's heading is \"No reply date set\" (its id, the fold key, stays)", () => {
+    expect(groupLabel("No reply date yet", "all")).toBe("No reply date set");
+    expect(bwGroups(rows()).map((g) => g.label)).toContain("No reply date set");
+  });
+  it("inside the bar ahead of today: \"They reply by\" for the agent's date, \"Send by\" for the writer's — the phone and the desktop both call aheadLead", () => {
+    expect(aheadLead({ sendBy: false })).toBe("They reply by");
+    expect(aheadLead({ sendBy: true })).toBe("Send by");
+    expect(code(desk)).toMatch(/aheadLead\(r\)/);
+    expect(code(draw)).toMatch(/aheadTx\(aheadLead\(r\)/);
+  });
+  it("figures: N days / 1 day / N wks over, and an offer is \"Offer received\"", () => {
+    const at = (due: number) => num({ due, closed: false, outcome: "", status: QueryStatus.QUERIED });
+    expect([at(-1), at(-9), at(-21)]).toEqual([["1", "day over"], ["9", "days over"], ["3", "wks over"]]);
+  });
+  it("the old words are gone from Birds-eye's code, phone and desktop; \"Past its reply date\" stays", () => {
+    for (const old of ["wks past", "days past", "day past", "Offer in\"", "Waiting, reply by", "Still to send", "Waiting, no reply date\"", "No reply date given", "A pass came in"]) {
+      expect(code(bird), old).not.toContain(old);
+      expect(code(desk), old).not.toContain(old);
+      expect(code(draw), old).not.toContain(old);
+    }
+    expect(code(desk)).not.toMatch(/"Reply by"/);
+    expect(code(draw)).not.toMatch(/"Reply by"/);
+    expect(desk).toContain(">Agent passed<");
+    expect(desk).toContain("No reply date set<span />");
+    expect(code(bird)).toContain("Past its reply date");
   });
 });

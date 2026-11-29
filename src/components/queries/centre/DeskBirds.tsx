@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
+  REPLAY_MS, aheadLead, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
   fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel, sheetOf,
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
@@ -638,7 +638,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           out.push(<i key={k} className={`dbw-bar${two ? " two" : ""}`} data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0}
             style={{ left: px(a), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
         } else if (g.k === "ahead") {
-          const w = Math.max(2, b - a), lead = r.sendBy ? "Send by" : "Reply by", full = `${lead} ${dm(g.d, nowMs)}`;
+          const w = Math.max(2, b - a), lead = aheadLead(r), full = `${lead} ${dm(g.d, nowMs)}`;
           const t = two && aheadTx(lead, dm(g.d, nowMs), w) === full ? full : "";
           out.push(<i key={k} className={`dbw-bar ah${two ? " two" : ""}`} data-dbw="bar" data-k="ahead" data-st={g.st}
             style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <small>{t}</small> : null}</i>);
@@ -688,7 +688,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
             : st.k === "nosendby"
               ? <li key={i} className="nx" data-k="next"><i />No send-by date yet<span /></li>
               : <li key={i} className="nx" data-k="next"><i />{nextWord(peekRow)}<span>{dm(st.d, nowMs)}</span></li>)}
-          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date given<span /></li> : null}
+          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date set<span /></li> : null}
         </ul>
         <button type="button" className="dbw-cta" data-dbw="peek-open" onClick={() => { const id = peekRow.id; setPeek(null); onOpen(id, order); }}>Open query card</button>
       </div>
@@ -788,7 +788,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           <div className="dbw-kr"><i style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 0 0 1px ${edgeOf(QueryStatus.QUERIED)}` }} />Past its reply date</div>
           <div className="dbw-kr"><i data-dbw="key-quiet" style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 1px 0 ${edgeOf(QueryStatus.QUERIED)},inset 0 -1px 0 ${edgeOf(QueryStatus.QUERIED)}`, WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE }} />Gone quiet</div>
           <div className="dbw-kr"><span className="dbw-km" dangerouslySetInnerHTML={{ __html: MARK_SVG.partial }} />Materials asked for</div>
-          <div className="dbw-kr"><span className="dbw-km pass" dangerouslySetInnerHTML={{ __html: MARK_SVG.pass }} />A pass came in</div>
+          <div className="dbw-kr"><span className="dbw-km pass" dangerouslySetInnerHTML={{ __html: MARK_SVG.pass }} />Agent passed</div>
         </div>
       ) : null}
       {bub >= 0 && lines.length ? (

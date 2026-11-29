@@ -125,7 +125,8 @@ describe("Phone Birds-eye world — the frame", () => {
   });
   it("v3 no reply date yet: its own group; the bar to today, then the dashed fade; zoomed in, the name and the chip", () => {
     const w = world(), html = drawWorld(w, w.fitView(), O()).html;
-    expect(html).toMatch(/data-t="No reply date yet" data-g="No reply date yet" data-n="1"/);
+    /* v1.2 final wording: the heading reads "No reply date set"; its id (the fold key) stays */
+    expect(html).toMatch(/data-t="No reply date set" data-g="No reply date yet" data-n="1"/);
     expect(html).toMatch(/data-bw="bar" data-k="nodate"[^>]*data-row="nodate"/);
     expect(html).toMatch(/data-bw="ndt" data-row="nodate"/);
     expect(world("chase").G.some((g) => g.t === "No reply date yet")).toBe(false);
