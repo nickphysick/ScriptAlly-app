@@ -29,11 +29,12 @@ const EMPTY_ROWS = [["cu1-q-empty", "Selina Okafor", "Okafor & Webb", "Queried",
 
 /** what the card must show for `cu1-ms`, soonest first. Dashboard "With you" + "Expected back" v1: only the replies
     the agent owes — the two send-bys are With you's; v1.1: a date passed under 14 days ago stays here, first. */
+/* Expected back v2 — the caption is the window (lib/comingUp `ebCap`): the lead-in, then the bold part */
 export const CU1_EXPECT = [
   /* Dashboard v1.1 — a week past its date is still Expected back's (until 14 days past it), first, hatched with the "!" */
-  { id: "cu1-q-past", d: -7, verb: "Reply was due", when: "7 days ago", fade: true },
-  { id: "cu1-q-reply", d: 10, verb: "Reply due", when: "in 10 days", fade: true },
-  { id: "cu1-q-psent", d: 38, verb: "Reply due", when: "in 5 weeks", fade: true },
+  { id: "cu1-q-past", d: -7, pre: "Was due ", b: "7 days ago", fade: true },
+  { id: "cu1-q-reply", d: 10, pre: "Next ", b: "10 days", fade: true },
+  { id: "cu1-q-psent", d: 38, pre: "Next ", b: "6 weeks", fade: true },
 ];
 
 /** plain documents: { manuscripts, agents, queries }, each [id, data] */

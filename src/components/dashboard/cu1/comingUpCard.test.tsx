@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryStatus } from "../../../types";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
 import { DAY, type BwRow } from "../../../lib/birdsWorld";
-import { CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_TITLE, CU_VERB, EB_FOOT, EB_INFO_HEAD, EB_INFO_TEXT, cuWhen, type CuItem } from "../../../lib/comingUp";
+import { CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_TITLE, EB_FOOT, EB_INFO_HEAD, EB_INFO_TEXT, ebCap, type CuItem } from "../../../lib/comingUp";
 import { ComingUp } from "./ComingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime();
@@ -20,7 +20,7 @@ const row = (id: string, status: string, ev: [number, string][], due: number, yo
   id, name: `Agent ${id}`, agency: `Agency ${id}`, status, you, sendBy: you, closed: false, outcome: "", ev: ev.map(([d, s]) => ({ d, status: s })), due,
   fromMs: null, toMs: null, pasts: "", dueMs: NOW + due * DAY,
 });
-const item = (r: BwRow): CuItem => ({ r, d: r.due!, verb: CU_VERB, when: cuWhen(r.due!), tip: [`${r.name}, ${r.agency}`, "Queried 1 Nov · reply by Tue 8 Dec"] });
+const item = (r: BwRow): CuItem => ({ r, d: r.due!, cap: ebCap(r.due!), tip: [`${r.name}, ${r.agency}`, "Queried 1 Nov · reply by Tue 8 Dec"] });
 const ITEMS = [
   item(row("a", QueryStatus.QUERIED, [[-63, QueryStatus.QUERIED]], 4)),
   item(row("b", QueryStatus.PARTIAL_SENT, [[-40, QueryStatus.QUERIED], [-11, QueryStatus.PARTIAL_REQUESTED], [-6, QueryStatus.PARTIAL_SENT]], 30)),

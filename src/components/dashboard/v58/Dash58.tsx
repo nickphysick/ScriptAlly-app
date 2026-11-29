@@ -62,7 +62,7 @@ import { UNDATED_FROM, wholeWeeksQuerying } from "../../../lib/dash2";
 import { queriesForIds } from "../../../lib/queriesFilterParam";
 import { howItsGoing, stageMarks, withoutContradictions } from "../../../lib/dash3";
 import { ComingUp } from "../cu1/ComingUp";
-import { CU_BIRDS_SEARCH, expectedBack } from "../../../lib/comingUp";
+import { CU_BIRDS_SEARCH, cuWhen, expectedBack } from "../../../lib/comingUp";
 import { withYouIds, withYouItems } from "../../../lib/withYou";
 import { quietWeeksOf } from "../../../lib/queryState";
 import { Dash3GsRow } from "../v3/Dash3GsRow";
@@ -698,7 +698,7 @@ export const Dash58: React.FC<Dash58Props> = ({
                   not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
                   all done or hidden, gone */}
               {!pre && <Dash2Next loading={loading} plan={nextPlan} ctx={taskCtx} onView={viewTask} onStep={stepTask} onSeeAll={() => onNavigate(plan.all.tab, plan.all.sub)}
-                nextBack={back.items[0] ? { name: back.items[0].r.name, when: back.items[0].when } : null} />}
+                nextBack={back.items[0] ? { name: back.items[0].r.name, when: cuWhen(back.items[0].d) } : null} />}
               {(gsPlace === "lead" || gsPlace === "under-next") && (
                 <div className="d2-gs" data-d2="gs-slot">
                   <GsSheet loading={loading} rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />

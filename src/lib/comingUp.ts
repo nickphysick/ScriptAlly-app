@@ -15,15 +15,16 @@
  *            never a query With you holds (`withYou` ids: its nudges, closes and the rest). One job per card.
  *   order    soonest date first (so a date already passed leads), then the name; five rows at most. The head counts
  *            every match.
- *   words    "Reply due", then "today", "tomorrow", "in N days" up to 13, "in N weeks" after (spanDays); past the date,
- *            "Reply was due" "yesterday" / "N days ago", the bar hatched past the date with the "!" (Birds-eye's
- *            `rowSegs`). No word that scolds a date (CLAUDE.md copy).
+ *   words    Expected back v2 (ref dashboard-expected-back-v2): every row is a reply, so no "Reply due" — the caption gives
+ *            the window (`ebCap`): "Tomorrow", "Next N days" to 13, "Next N weeks" after (weeks rounded UP, so it always
+ *            holds: 18 days is "Next 3 weeks"), "Today"; past the date "Was due yesterday" / "Was due N days ago", the bar
+ *            hatched past the date with the "!" (Birds-eye's `rowSegs`). No word that scolds a date (CLAUDE.md copy).
  */
 import { QueryStatus } from "../types";
 import { bwRowsFromQc, dateOf, dm, type BwRow } from "./birdsWorld";
 import { stageWord, weekdayDay } from "./deskBirds";
-import { spanDays } from "./phoneV5";
 import { dayMonth } from "./dates";
+import { spanDays } from "./phoneV5";
 import type { QcRow } from "./qcSummary";
 import { pastGrace } from "./taskPrecedence";
 
@@ -43,24 +44,31 @@ export interface CuItem {
   r: BwRow;
   /** the reply-by date, in days from today (`r.due`) */
   d: number;
-  /** the caption: the first part in 600 ink, then the rest */
-  verb: string;
-  when: string;
+  /** the caption (`ebCap`): the muted lead-in, then the part in 600 ink */
+  cap: EbCap;
   /** the tooltip's two lines */
   tip: [string, string];
 }
 
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
 
-/** the timing: "today", "tomorrow", "in 6 days", "in 3 weeks"; past the date (v1.1) "yesterday", "6 days ago" */
+/** the timing, as With you's empty panel says it ("Next reply expected: Name, in 6 days"): "today", "tomorrow",
+ *  "in 6 days", "in 3 weeks"; past the date "yesterday", "6 days ago". Expected back's own rows say `ebCap`. */
 export function cuWhen(d: number): string {
   if (d < 0) return d === -1 ? "yesterday" : `${spanDays(-d)} ago`;
   return d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${spanDays(d)}`;
 }
-export const CU_VERB = "Reply due";
-/** v1.1 — a reply-by date already passed (still inside its 14 days): "Reply was due 6 days ago" */
-export const CU_VERB_PAST = "Reply was due";
-export const cuVerb = (d: number): string => (d < 0 ? CU_VERB_PAST : CU_VERB);
+/** Expected back v2 — a row's caption: [the lead-in in body colour, the part in 600 ink]. A window, not a promise:
+ *  "Tomorrow", "Next 6 days", "Next 3 weeks" (weeks round up, so 14 days is "Next 2 weeks" and 18 is "Next 3 weeks"),
+ *  "Today"; a date passed (still inside its 14 days) "Was due yesterday" / "Was due 6 days ago". */
+export type EbCap = [string, string];
+export function ebCap(d: number): EbCap {
+  if (d < 0) return ["Was due ", d === -1 ? "yesterday" : `${-d} days ago`];
+  if (d === 0) return ["", "Today"];
+  if (d === 1) return ["", "Tomorrow"];
+  return d <= 13 ? ["Next ", `${d} days`] : ["Next ", `${Math.ceil(d / 7)} weeks`];
+}
+export const ebCapText = (c: EbCap): string => c[0] + c[1];
 
 /** is this row Expected back's? (before the cap) — the agent's move, until 14 days past its reply-by date (the nudge's
  *  own edge, `pastGrace`) and up to 42 days ahead */
@@ -87,7 +95,7 @@ export function expectedBack(qcRows: readonly QcRow[], nowMs: number, withYou: R
   const all = bwRowsFromQc(qcRows, [], nowMs)
     .filter((r) => cuEligible(r, withYou, nowMs))
     .sort((a, b) => (a.due as number) - (b.due as number) || a.name.localeCompare(b.name, "en-GB") || a.id.localeCompare(b.id));
-  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, verb: cuVerb(r.due as number), when: cuWhen(r.due as number), tip: cuTip(r, nowMs) }));
+  const items = all.slice(0, CU_MAX).map((r): CuItem => ({ r, d: r.due as number, cap: ebCap(r.due as number), tip: cuTip(r, nowMs) }));
   return { items, total: all.length };
 }
 

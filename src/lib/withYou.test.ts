@@ -79,7 +79,7 @@ describe("WY1 · one job per card", () => {
   });
   it("Expected back holds only replies still inside their window, soonest first: today to 42 days ahead", () => {
     const { back } = cards();
-    expect(back.items.map((x) => [x.r.id, x.d, x.verb, x.when])).toEqual([["q-psent", 0, "Reply due", "today"], ["q-reply", 10, "Reply due", "in 10 days"]]);
+    expect(back.items.map((x) => [x.r.id, x.d, ...x.cap])).toEqual([["q-psent", 0, "", "Today"], ["q-reply", 10, "Next ", "10 days"]]);
     expect(back.total).toBe(2);
     expect(back.items.every((x) => !x.r.sendBy && !x.r.you && x.d >= 0)).toBe(true);
   });

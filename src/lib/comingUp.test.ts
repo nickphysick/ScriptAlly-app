@@ -11,7 +11,7 @@ import type { EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import { DAY, bwRow, type BwRow } from "./birdsWorld";
 import {
-  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, CU_VERB, cuVerb,
+  CU_AHEAD, CU_BACK, CU_MAX, CU_NAME_MIN, cuEmptyScale, expectedBack, cuEligible, cuRuler, cuScale, cuTip, cuWhen, ebCap, ebCapText,
 } from "./comingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime(); // Sat 28 Nov 2026
@@ -62,19 +62,28 @@ describe("Expected back (With you + Expected back v1) — which queries", () => 
     /* v1.1 — "a", 7 days past its date, is still Expected back's and sorts first */
     expect(got.items.map((x) => x.r.id)).toEqual(["a", "h", "d", "f", "c"]);
     expect(got.items.map((x) => x.d)).toEqual([-7, 6, 10, 16, 32]);
-    expect(got.items.map((x) => [x.verb, x.when])[0]).toEqual(["Reply was due", "7 days ago"]);
+    expect(got.items.map((x) => x.cap)[0]).toEqual(["Was due ", "7 days ago"]);
     expect(got.total).toBe(7);
   });
 });
 
 describe("Expected back — the words", () => {
-  it("Reply due, then today, tomorrow, in N days to 13, then weeks", () => {
-    expect(CU_VERB).toBe("Reply due");
-    expect([0, 1, 2, 13, 14, 16, 18, 32, 42].map(cuWhen)).toEqual(["today", "tomorrow", "in 2 days", "in 13 days", "in 2 weeks", "in 2 weeks", "in 3 weeks", "in 5 weeks", "in 6 weeks"]);
+  it("Expected back v2 — the window: Tomorrow, Next N days to 13, then Next N weeks rounded up", () => {
+    expect([1, 2, 6, 13, 14, 15, 18, 21, 22, 36, 42].map((d) => ebCapText(ebCap(d)))).toEqual([
+      "Tomorrow", "Next 2 days", "Next 6 days", "Next 13 days", "Next 2 weeks", "Next 3 weeks", "Next 3 weeks", "Next 3 weeks",
+      "Next 4 weeks", "Next 6 weeks", "Next 6 weeks"]);
+    /* the bold part is the window itself */
+    expect(ebCap(18)).toEqual(["Next ", "3 weeks"]);
+    expect(ebCap(1)).toEqual(["", "Tomorrow"]);
   });
-  it("v1.1 — past the date: Reply was due yesterday, then N days ago", () => {
-    expect([-1, -2, -13].map((d) => `${cuVerb(d)} ${cuWhen(d)}`)).toEqual(["Reply was due yesterday", "Reply was due 2 days ago", "Reply was due 13 days ago"]);
-    expect(`${cuVerb(0)} ${cuWhen(0)}`).toBe("Reply due today");
+  it("v2 — today, and a date passed: Was due yesterday, then N days ago; never Reply due", () => {
+    expect(ebCap(0)).toEqual(["", "Today"]);
+    expect([-1, -2, -10, -13].map((d) => ebCapText(ebCap(d)))).toEqual(["Was due yesterday", "Was due 2 days ago", "Was due 10 days ago", "Was due 13 days ago"]);
+    expect(ebCap(-10)).toEqual(["Was due ", "10 days ago"]);
+    for (let d = -14; d <= 42; d++) expect(ebCapText(ebCap(d))).not.toMatch(/Reply due|overdue|late/i);
+  });
+  it("With you's empty panel keeps its own words (cuWhen): today, tomorrow, in N days, in N weeks", () => {
+    expect([0, 1, 2, 13, 14, 18, 42, -1, -6].map(cuWhen)).toEqual(["today", "tomorrow", "in 2 days", "in 13 days", "in 2 weeks", "in 3 weeks", "in 6 weeks", "yesterday", "6 days ago"]);
   });
   it("the tooltip: Name, Agency / Stage d Mon · reply by Ddd d Mon", () => {
     expect(cuTip(R(qc("r", [[Q.QUERIED, -20]], 10)), NOW)).toEqual(["Agent r, Hale & Finch", "Queried 8 Nov · reply by Tue 8 Dec"]);

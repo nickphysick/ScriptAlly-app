@@ -184,9 +184,9 @@ for (const mut of MUTS) for (const vp of mut ? [SIZES[0]] : SIZES) {
     L.check("P", where, m.present && m.rows.length === CU1_EXPECT.length && m.todayX != null, `card ${m.present}, ${m.rows.length} rows, today line ${m.todayX}`);
 
     /* CU-6 · the rows */
-    const want = (CU1_EXPECT as { id: string; verb: string; when: string; fade: boolean }[]);
+    const want = (CU1_EXPECT as { id: string; pre: string; b: string; fade: boolean }[]);
     L.check("CU-6a", where, m.rows.map((r) => r.id).join(",") === want.map((w) => w.id).join(","), m.rows.map((r) => r.id).join(" > "));
-    L.check("CU-6b", where, m.rows.length === want.length && m.rows.every((r, i) => r.text.trim() === `${want[i].verb} ${want[i].when}` && r.verb === want[i].verb), m.rows.map((r) => r.text).join(" | "));
+    L.check("CU-6b", where, m.rows.length === want.length && m.rows.every((r, i) => r.text.trim() === `${want[i].pre}${want[i].b}` && r.verb === want[i].b), m.rows.map((r) => r.text).join(" | "));
     L.check("CU-6c", where, m.rows.length > 0 && m.rows.every((r) => Math.abs(r.glyph.w - 15) < 0.5 && (r.glyph.bg === "rgba(0, 0, 0, 0)" || r.glyph.bg === "transparent") && (r.glyph.radius === "0px" || r.glyph.radius === "")), JSON.stringify(m.rows.map((r) => r.glyph)));
     L.check("CU-6d", where, m.rows.length > 0 && m.rows.every((r) => r.capFont === "13px/16px" && r.name?.font === "15px 600" && r.agency?.font === "13px italic"), JSON.stringify(m.rows.map((r) => [r.capFont, r.name?.font, r.agency?.font])));
     L.check("CU-6e", where, m.rows.length > 0 && m.rows.every((r, i) => r.fade === want[i]?.fade) && m.rows.some((r) => r.bars.some((b) => b.k === "due-mark")) && m.rows.some((r) => r.bars.some((b) => b.k === "evmark")),

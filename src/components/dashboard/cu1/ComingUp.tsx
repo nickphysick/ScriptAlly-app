@@ -31,7 +31,7 @@ import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, type CuItem, type CuScale,
+  EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebCapText, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
 import { seeAllParts } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
@@ -175,7 +175,7 @@ export const ComingUp: React.FC<{
               {s ? <span className="cu-fz" data-cu="future" style={{ left: px(s.NW + s.tx), width: px(s.TW - s.tx), top: px(CU_RULER), bottom: 0 }} /> : null}
               {items.map((it, i) => (
                 <div key={it.r.id} className="cu-row" data-cu="row" data-id={it.r.id} data-d={it.d} role="button" tabIndex={0}
-                  aria-label={`${it.tip[0]}. ${it.verb} ${it.when}.`} style={{ height: px(CU_ROW) }}
+                  aria-label={`${it.tip[0]}. ${ebCapText(it.cap)}.`} style={{ height: px(CU_ROW) }}
                   onClick={() => onOpen(it.r.id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(it.r.id); } }}>
                   <span className="cu-who" style={s ? { width: px(s.NW) } : undefined}>
@@ -191,7 +191,7 @@ export const ComingUp: React.FC<{
                       {it.d > 0 ? <i className="cu-sheen" data-cu="sheen" aria-hidden="true"
                         style={{ left: px(s.tx), width: px(s.X(it.d) - s.tx), top: px(CU_BAR_TOP), height: px(CU_BAR), borderRadius: `0 ${px(CU_BAR / 2)} ${px(CU_BAR / 2)} 0` }} /> : null}
                       <span className="cu-cap" data-cu="caption" style={{ left: px(s.c0), top: px(CU_CAP_TOP), height: px(CU_CAP_H), maxWidth: px(Math.max(0, s.TW - s.c0)) }}>
-                        <b>{it.verb}</b> {it.when}
+                        {it.cap[0]}<b>{it.cap[1]}</b>
                       </span>
                     </div>
                   ) : null}

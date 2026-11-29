@@ -8,7 +8,7 @@
  * expected, nothing in either, and (v1.1) a query at each edge of the one rule.
  *
  * v1.1 (29 Nov) — the head is the title and "See all N →"; no "N more" line; Expected back keeps a query until 14 days past
- * its reply-by date (hatched, "!", "Reply was due …"), then it is With you's as a nudge; nothing in both, nothing in neither.
+ * its reply-by date (hatched, "!", "Was due …"), then it is With you's as a nudge; nothing in both, nothing in neither.
  *
  *   WY-1  no query id in both cards
  *   WY-2  Expected back's rows are the fixture's, in order: nothing 14 or more days past its date, no send-by
@@ -24,7 +24,7 @@
  *         Agents on file at the same distance under the left column's first card
  *   WY-10 the empty states: With you's panel (with and without the next reply), Expected back's words, link and ruler
  *   WY-11 (edge) every open waiting query is in exactly one card; none is in neither (every state)
- *   WY-12 (edge) 1 and 13 days past: Expected back rows, hatched past the date with the "!", "Reply was due …"
+ *   WY-12 (edge) 1 and 13 days past: Expected back rows, hatched past the date with the "!", "Was due …"
  *   WY-13 (edge) 14 days past, and the writer's own date 20 days past: With you as nudges
  *   WY-14 (edge) the same queries elsewhere: To-do raises the nudge for exactly those two; the Query Centre's list (the six
  *         states, which the card's band and Next box read) says "nudge" for exactly those two; Birds-eye's Needs action
@@ -129,8 +129,8 @@ const tag = (mut = "") => (BASELINE ? "baseline" : mut ? `mut-${mut}` : "green")
 
 /** v1.1 · the edge state's open waiting queries (every one must be in exactly one card) */
 const EDGE_IDS = ["wy1-e-tom", "wy1-e-today", "wy1-e-p01", "wy1-e-p13", "wy1-e-p14", "wy1-e-w20"];
-/** the caption a past-date row must carry (lib/comingUp `cuVerb` + `cuWhen`) */
-const pastCap = (d: number) => `Reply was due ${d === -1 ? "yesterday" : `${-d} days ago`}`;
+/** the caption a past-date row must carry (lib/comingUp `ebCap`, Expected back v2) */
+const pastCap = (d: number) => `Was due ${d === -1 ? "yesterday" : `${-d} days ago`}`;
 
 async function openDash(page: Page, s: State, vp: { width: number; height: number }, mut = "") {
   process.env.SA_E2E_EMAIL = email(s);
@@ -286,13 +286,13 @@ for (const run of MUTS.length ? MUTS.map((m) => ({ s: "week" as State, vp: SIZES
       s === "edge" ? EDGE_IDS.map((id) => `${id}:${youIds.includes(id) ? "you" : ""}${backIds.includes(id) ? "back" : ""}${!youIds.includes(id) && !backIds.includes(id) ? "NEITHER" : ""}`).join(" ")
         : `wy1-q-gap ${youIds.includes("wy1-q-gap") ? "with you" : backIds.includes("wy1-q-gap") ? "expected back" : "in neither"} · beyond the window: ${want.neither.join(", ") || "none"}`);
     if (s === "edge") {
-      /* WY-12 · 1 and 13 days past: rows, hatched with the "!", "Reply was due …" in bold then the time */
+      /* WY-12 · 1 and 13 days past: rows, hatched with the "!", "Was due" then the time in bold (Expected back v2) */
       const hat = (want.hatched ?? []).map((id) => d.back.rows.find((r) => r.id === id));
-      L.check("WY-12", where, hat.length === 2 && hat.every((r) => !!r && r.past > 0 && r.mark === "!" && r.markInTrack === true && r.capB === "Reply was due" && r.cap === pastCap(r.d)),
+      L.check("WY-12", where, hat.length === 2 && hat.every((r) => !!r && r.past > 0 && r.mark === "!" && r.markInTrack === true && r.capB === (r.d === -1 ? "yesterday" : `${-r.d} days ago`) && r.cap === pastCap(r.d)),
         JSON.stringify(hat.map((r) => r && { id: r.id, d: r.d, past: r.past, mark: r.mark, inTrack: r.markInTrack, cap: r.cap })));
       /* …and the rows still ahead (today, tomorrow) carry no hatch and the plain caption */
       const ahead = d.back.rows.filter((r) => r.d >= 0);
-      L.check("WY-12", `${where} ahead`, ahead.length === 2 && ahead.every((r) => r.past === 0 && !r.mark && r.capB === "Reply due"), JSON.stringify(ahead.map((r) => ({ id: r.id, d: r.d, past: r.past, cap: r.cap }))));
+      L.check("WY-12", `${where} ahead`, ahead.length === 2 && ahead.every((r) => r.past === 0 && !r.mark && !!r.cap && !/Reply due/.test(r.cap)), JSON.stringify(ahead.map((r) => ({ id: r.id, d: r.d, past: r.past, cap: r.cap }))));
       /* WY-13 · 14 days past and the writer's 20: With you, as nudges (the lead's kind, or a row whose task is "Nudge") */
       const nudgeIn = (id: string) => (d.you.keys[0]?.endsWith(id) && d.you.leadKind === "nudge") || d.you.rows.some((r) => r.key.endsWith(id) && r.text.startsWith("Nudge"));
       L.check("WY-13", where, (want.nudge ?? []).every((id) => youIds.includes(id) && nudgeIn(id)), `lead ${d.you.keys[0]} (${d.you.leadKind}) · rows ${JSON.stringify(d.you.rows.map((r) => [r.key, r.text.slice(0, 40)]))}`);
