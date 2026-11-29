@@ -8,6 +8,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
+import { firstTaskKey, rowKeyByTitle, withListOpen } from "./listOpenForTest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../../types";
@@ -49,8 +50,8 @@ import { TodoWorkspace } from "./TodoWorkspace";
 const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/todo"]}><TodoWorkspace onNavigate={() => {}} /></MemoryRouter>);
 /** open the row whose title matches, as the writer does (the visit's memory, read on mount) */
 const openRow = (title: string) => {
-  const html = render();
-  const k = [...html.matchAll(/data-tws-row="([^"]+)"[^>]*title="([^"]+)"/g)].find((m) => m[2] === title)?.[1] ?? null;
+  /* RE-POINTED (To-do start v2): the list arrives as a rail (no rows until a task is open), so the list is opened first */
+  const k = rowKeyByTitle(render, todoTaskScope("u1", "m1"), title);
   expect(k, title).not.toBeNull();
   rememberTodoTask(todoTaskScope("u1", "m1"), k);
   return render();

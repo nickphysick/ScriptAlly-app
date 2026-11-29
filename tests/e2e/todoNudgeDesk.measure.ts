@@ -17,7 +17,10 @@ import { openRoute } from "./measure";
 
 test.describe.configure({ mode: "default" });
 test.setTimeout(240_000);
-const DIR = "reports/todo-nudge-desk-v2";
+/* RE-POINTED (To-do start v2): readings and shots go where the run asks (SA_E2E_DIR), so a later run never rewrites this report */
+const DIR = process.env.SA_E2E_DIR ?? "reports/todo-nudge-desk-v2";
+/* the 1920 baseline stays where it was taken */
+const BEFORE = "reports/todo-nudge-desk-v2/before";
 mkdirSync(`${DIR}/shots`, { recursive: true });
 const PG = '[data-tws="page"]:visible';
 const SIZES = [{ width: 1280, height: 800 }, { width: 1366, height: 768 }, { width: 1512, height: 900 }, { width: 1920, height: 1080 }];
@@ -44,13 +47,14 @@ async function settle(page: Page, ms = 600) {
 }
 async function openNudge(page: Page, vp: { width: number; height: number }) {
   await openRoute(page, "/todo", vp);
-  await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 60_000 });
+  /* RE-POINTED (To-do start v2): the page arrives with the list as a rail; its Nudges group opens the first nudge */
+  await expect(page.locator(`${PG} [data-twr-group="nudge"]`)).toBeVisible({ timeout: 60_000 });
   await page.evaluate(() => {
     const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0);
     const sc = root?.closest<HTMLElement>(".wpg-scroll");
     if (sc) sc.scrollTop = sc.scrollHeight;
   });
-  await page.locator(`${PG} [data-tws-row][data-kind="nudge"]`).first().click();
+  await page.locator(`${PG} [data-twr-group="nudge"]`).click();
   await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
   await settle(page);
 }
@@ -246,18 +250,21 @@ test("frames after a pick at 1512 (0.1s, 0.5s, 1.0s)", async ({ page }) => {
 
 /* 1512 and 1920 fit as they were: every state pixel-identical to the screenshots taken before compact existed
    (reports/todo-nudge-desk-v2/before/, from 197b4d939). Compared in the browser, pixel by pixel. */
-test("1920 is pixel-identical to before compact", async ({ page }) => {
+/* RETIRED (To-do start v2, 29 Nov): To-do start v2 · Phase 4 turns the desk's preview card 1.6° and lays a paper wash
+   under it, so every nudge-desk state's pixels change by design, and this baseline (taken before compact existed) can
+   no longer say anything about compact. The fit, labels and calendar checks above still run at every size. */
+test.skip("1920 is pixel-identical to before compact", async ({ page }) => {
   /* 1920 only now: 1512's band-to-line gap went from 32 to 40 on purpose (Nick, 28 Nov: "Next reminder" sat 7px into the
      band), so its shots change by design */
   /* the 1920 baseline was re-taken at 48b978e24 (the commit before Earlier / Pick) in the same session: the 16:12 set had
      drifted against the renderer across the whole page (~5,000 text-edge pixels, most under 8 levels, tray and top bar
      included), and a same-session control proved the change itself byte-identical at 1920 */
-  const names = readdirSync(`${DIR}/before`).filter((f) => f.endsWith("-1920.png"));
+  const names = readdirSync(`${BEFORE}`).filter((f) => f.endsWith("-1920.png"));
   expect(names.length).toBe(5);
   await page.setContent("<canvas id=a></canvas><canvas id=b></canvas>");
   const diffs: Record<string, number> = {};
   for (const n of names) {
-    const a = `data:image/png;base64,${readFileSync(`${DIR}/before/${n}`).toString("base64")}`;
+    const a = `data:image/png;base64,${readFileSync(`${BEFORE}/${n}`).toString("base64")}`;
     const b = `data:image/png;base64,${readFileSync(`${DIR}/shots/${n}`).toString("base64")}`;
     diffs[n] = await page.evaluate(async ([x, y]) => {
       const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });

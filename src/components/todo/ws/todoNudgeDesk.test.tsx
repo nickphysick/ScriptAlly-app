@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../../types";
+import { withListOpen } from "./listOpenForTest";
 import { forgetTodoTask, rememberTodoTask, todoTaskScope } from "../../../lib/todoArrival";
 import { agoWords, calendarShift, needsCompact, nudgeAnswers, nudgeDayWord, nudgeFacts, nudgeTimeline } from "../../../lib/todoNudgeDesk";
 import { addDays, offWeekend } from "../../../lib/queryActions/dates";
@@ -53,7 +54,8 @@ const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/todo"
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const WILL = () => { seed.agents = [agent("a3", "William Fox", { responseTimeWeeks: 8 } as Partial<Agent>)]; seed.queries = [query("q3", "a3", QueryStatus.QUERIED)]; seed.tasks = [task("t3", "nudge_overdue", "q3")]; };
 const openNudge = () => {
-  const k = /data-tws-row="([^"]+)"[^>]*data-kind="nudge"/.exec(render())?.[1] ?? null;
+  /* RE-POINTED (To-do start v2): the list arrives as a rail (no rows until a task is open), so the list is opened first */
+  const k = /data-tws-row="([^"]+)"[^>]*data-kind="nudge"/.exec(withListOpen(render, todoTaskScope("u1", "m1")))?.[1] ?? null;
   expect(k).not.toBeNull();
   rememberTodoTask(todoTaskScope("u1", "m1"), k);
   return render();

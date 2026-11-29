@@ -49,9 +49,13 @@ describe("the To-do workspace renders", () => {
   it("with a task of your own: the row, and the desk opens on Where to start", () => {
     seed.userTasks = [{ id: "t1", userId: "u1", text: "Tighten the synopsis", done: false, dueDate: today, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
     const html = render();
-    expect(html).toContain("Tighten the synopsis");
-    expect(html).toContain("Your tasks");
+    /* RE-POINTED (To-do start v2): the list arrives as a rail — its "Tasks" group, its count — and the row is drawn
+       once the list is open */
+    expect(html).toMatch(/data-twr-group="yours"[^>]*aria-label="Your tasks, 1 task"/);
     expect(html).toContain("Where to start");
+    rememberTodoTask(todoTaskScope("u1", null), "t1");
+    expect(render()).toContain("Tighten the synopsis");
+    forgetTodoTask();
     expect(html).not.toContain("Mark done");
     expect(html).not.toContain("Nothing to do yet");
   });
