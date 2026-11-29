@@ -25,8 +25,12 @@ export const DB_DAY = 86_400_000;
    whole campaign to the card; the most is about a month across it (`DB_ZOOM_DAYS`). Zoom sets the time scale AND the
    rows: 24px rows and 16px bars at 1, growing by the zoom's log position to about 60 / 44 by ×5 (ref `scale`). ── */
 export const DB_ZOOM_DAYS = 32;
+/** v1.3: the chart keeps this margin (px) inside the card on both sides at every zoom (ref `GUT`) */
+export const DB_GUT = 24;
+/** fit all's px a day: the span across the visible track, less a margin each side */
+const fitPpd = (span: number, vis: number): number => (vis - 2 - 2 * DB_GUT) / span;
 /** the most zoom for a span of days in a visible track `vis` px wide: about a month across (never under ×2) */
-export const dbZoomMax = (span: number, vis: number): number => Math.max(2, (vis / DB_ZOOM_DAYS) / ((vis - 2) / span));
+export const dbZoomMax = (span: number, vis: number): number => Math.max(2, (vis / DB_ZOOM_DAYS) / fitPpd(span, vis));
 /** the row, bar and mark sizes at a zoom (ref `scale`): full size by ×5, or by the most zoom when that is less */
 export function dbSizes(z: number, zmax: number): { rh: number; bh: number; mk: number } {
   const k = Math.min(1, Math.max(0, Math.log(z) / Math.log(Math.min(zmax, 5))));
@@ -60,21 +64,28 @@ export interface DbScale {
   /** an x on the track → its day, snapped */
   dayAt: (x: number) => number;
 }
-/** the time scale at a zoom in a sheet `sheetW` wide (ref `scale`): 1 fits, more opens the track out past the card */
+/** v1.3: the desktop's span — the phone's (`setAxis`), its start moved earlier when any query drawn (a closed one
+ *  too, which `setAxis` leaves out, and one older than its year's cap) started before it, so fit all shows every start */
+export function dbAxis(rows: readonly BwRow[]): BwExt {
+  const ext = setAxis(rows), firsts = rows.filter((r) => r.ev.length).map((r) => r.ev[0].d);
+  return { D0: Math.min(ext.D0, ...firsts.map((d) => d - 2)), D1: ext.D1 };
+}
+/** the time scale at a zoom in a sheet `sheetW` wide (ref `scale`): 1 fits, more opens the track out past the card.
+ *  v1.3: day D0 sits `DB_GUT` in from the track's start and D1 as far from its end */
 export function dbScale(rows: readonly BwRow[], zoom: number, sheetW: number): DbScale {
-  const ext = setAxis(rows), vis = Math.max(120, sheetW), span = ext.D1 - ext.D0, fit = (vis - 2) / span;
+  const ext = dbAxis(rows), vis = Math.max(120, sheetW), span = ext.D1 - ext.D0, fit = fitPpd(span, vis);
   const zmax = dbZoomMax(span, vis), z = Math.max(1, Math.min(zmax, zoom));
-  const PPD = fit * z, TW = Math.max(vis - 2, span * PPD);
+  const PPD = fit * z, TW = Math.max(vis - 2, span * PPD + 2 * DB_GUT);
   return {
     ext, z, zmax, TW, PPD, ...dbSizes(z, zmax),
-    X: (d: number) => (Math.max(ext.D0, Math.min(ext.D1, d)) - ext.D0) * PPD,
-    dayAt: (x: number) => Math.round(x / PPD + ext.D0),
+    X: (d: number) => DB_GUT + (Math.max(ext.D0, Math.min(ext.D1, d)) - ext.D0) * PPD,
+    dayAt: (x: number) => Math.round((x - DB_GUT) / PPD + ext.D0),
   };
 }
 /** the scrollLeft that puts `day` at the anchor across the visible track */
 export const scrollFor = (s: DbScale, day: number, vis: number): number => Math.max(0, s.X(day) - vis * ANCHOR);
 /** the day at `at` (0…1) across the visible track for a scroll position */
-export const anchorDay = (s: DbScale, scrollLeft: number, vis: number, at = ANCHOR): number => (scrollLeft + vis * at) / s.PPD + s.ext.D0;
+export const anchorDay = (s: DbScale, scrollLeft: number, vis: number, at = ANCHOR): number => (scrollLeft + vis * at - DB_GUT) / s.PPD + s.ext.D0;
 /** the scrollLeft that keeps `day` under the same point `px` across after a zoom (ref `zoomTo`) */
 export const keepDayAt = (s: DbScale, day: number, px: number): number => Math.max(0, s.X(day) - px);
 
@@ -106,20 +117,28 @@ export const DB_NAMED = 21;
 export const DB_TWO = 40;
 export const dbNamed = (bh: number): boolean => bh >= DB_NAMED;
 export const dbTwoLine = (bh: number): boolean => bh >= DB_TWO;
+/** v1.3: how far in from the visible area's left edge a sliding name's edge sits (px) */
+export const DB_NAME_IN = 16;
 /** where a name sits (ref `place`), in track px: 12px in from the bar's start or from the visible area's left edge,
  *  whichever is further right (so it slides along the edge as the world pans); a bar too short for it puts the name
  *  just before the bar on the white, and with no room there, just after the bar. `l` / `r` are the visible area's left
  *  and right edges. v1.2 (the brief's rule, past the ref): a name never runs off the visible area's right edge either —
  *  in a bar that runs off the right, it moves left inside the bar while it fits there, else just before the bar. */
 export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinity): { x: number; out: "in" | "before" | "after" } {
-  const lo = Math.max(a, l) + 12, hi = Math.min(b - 10, r - 12) - w;
+  /* v1.3 (ref `place`): the left edge a name slides along sits 16px in, clear of the 28px edge fade */
+  const e = l + DB_NAME_IN;
+  const lo = Math.max(a, e) + 12, hi = Math.min(b - 10, r - 12) - w;
   if (lo <= hi) return { x: lo, out: "in" };
   /* no room inside — before the bar on the white, where it fits on screen */
-  if (a - w - 14 >= l) return { x: a - w - 14, out: "before" };
+  if (a - w - 14 >= e) return { x: a - w - 14, out: "before" };
   /* the bar runs off the right and starts too near it: against the right edge, over the bar */
-  if (b - 10 > r - 12) return { x: Math.max(l + 12, r - 12 - w), out: "in" };
-  return { x: Math.max(b, l) + 12, out: "after" };
+  if (b - 10 > r - 12) return { x: Math.max(e + 12, r - 12 - w), out: "in" };
+  return { x: Math.max(b, e) + 12, out: "after" };
 }
+/** v1.3: the edge fades' width (px); each shows only while there is more of the world off its side */
+export const DB_FADE = 28;
+export const dbFades = (scrollLeft: number, clientWidth: number, scrollWidth: number): { l: boolean; r: boolean } =>
+  ({ l: scrollLeft > 0.5, r: scrollLeft + clientWidth < scrollWidth - 0.5 });
 /** a mark (centre `mx`, radius `r`) under a name's box [x, x + w] (4px clear each side) fades so the name reads */
 export const dbUnder = (mx: number, r: number, x: number, w: number): boolean => mx + r > x - 4 && mx - r < x + w + 4;
 

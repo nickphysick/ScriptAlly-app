@@ -210,7 +210,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       await page.mouse.move(x, y);
       await page.waitForTimeout(80);
       const sl = await page.locator('[data-dbw="scroll"]').evaluate((s) => s.scrollLeft);
-      const day = Math.round((x - box.x + sl) / Number(meta.ppd) + Number(meta.d0));
+      const day = Math.round((x - box.x + sl - Number(meta.gut ?? 0)) / Number(meta.ppd) + Number(meta.d0));
       reads.push({ x, want: cursorDay(day, now), got: await page.locator('[data-dbw="cursor-chip"]').textContent() });
       if (k === 0.55) await shot(page, `cursor-${vp.width}`);
     }
@@ -222,7 +222,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     const at72 = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
       const d = (el as HTMLElement).dataset, s = el.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      return { day: (s.scrollLeft + s.clientWidth * 0.72) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
+      return { day: (s.scrollLeft + s.clientWidth * 0.72 - Number(d.gut ?? 0)) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
     });
     const a0 = await at72();
     await zoomIn(page);

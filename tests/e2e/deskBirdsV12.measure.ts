@@ -71,7 +71,7 @@ const shot = async (page: Page, name: string, whole = false) => {
 };
 const meta = (page: Page) => page.locator('[data-dbw="sheet"]').evaluate((s) => {
   const d = (s as HTMLElement).dataset, sc = s.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-  return { z: +d.z!, zmax: +d.zmax!, rh: +d.rh!, bh: +d.bh!, ppd: +d.ppd!, d0: +d.d0!, tx: +d.tx!, tw: +d.tw!, sl: sc.scrollLeft, st: sc.scrollTop, cw: sc.clientWidth, sw: sc.scrollWidth };
+  return { z: +d.z!, zmax: +d.zmax!, rh: +d.rh!, bh: +d.bh!, ppd: +d.ppd!, d0: +d.d0!, gut: +(d.gut ?? 0), tx: +d.tx!, tw: +d.tw!, sl: sc.scrollLeft, st: sc.scrollTop, cw: sc.clientWidth, sw: sc.scrollWidth };
 });
 /** press "=" (zoom in ×1.6) until the bars are at least `bh` tall */
 async function zoomToBar(page: Page, bh: number) {
@@ -180,13 +180,13 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     const zooms: unknown[] = [];
     for (const k of [0.4, 0.8]) {
       const m0 = await meta(page), x = Math.round(sbox.x + sbox.width * k), y = Math.round(sbox.y + 160);
-      const day0 = (x - sbox.x + m0.sl) / m0.ppd + m0.d0;
+      const day0 = (x - sbox.x + m0.sl - m0.gut) / m0.ppd + m0.d0;
       await page.mouse.move(x, y);
       await page.keyboard.down("Control");
       for (let i = 0; i < 3; i++) { await page.mouse.wheel(0, -60); await page.waitForTimeout(60); }
       await page.keyboard.up("Control");
       await page.waitForTimeout(400);
-      const m1 = await meta(page), day1 = (x - sbox.x + m1.sl) / m1.ppd + m1.d0;
+      const m1 = await meta(page), day1 = (x - sbox.x + m1.sl - m1.gut) / m1.ppd + m1.d0;
       zooms.push({ k, z0: m0.z, z1: m1.z, day0: +day0.toFixed(2), day1: +day1.toFixed(2) });
       L.check("V12-9", `Ctrl + scroll at ${Math.round(k * 100)}% zooms in`, m1.z > m0.z * 1.2, { z0: m0.z, z1: m1.z });
       L.check("V12-9", `the day under the cursor stays (${Math.round(k * 100)}%)`, Math.abs(day1 - day0) <= 1, { day0, day1 });

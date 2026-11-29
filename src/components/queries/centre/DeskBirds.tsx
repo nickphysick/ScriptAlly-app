@@ -29,7 +29,7 @@ import {
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_RULER, DB_ZOOM_STEP, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbTwoLine,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, cursorDay, dbFades, dbFigure, dbNameAt, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbTwoLine,
   dbUnder, keepDayAt, nextWord, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
@@ -145,6 +145,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const hc = useRef<HTMLSpanElement>(null);
   const tp = useRef<HTMLSpanElement>(null);
   const tedge = useRef<HTMLButtonElement>(null);
+  const efl = useRef<HTMLElement>(null), efr = useRef<HTMLElement>(null);
   const tipEl = useRef<HTMLDivElement>(null);
   const recapRef = useRef<HTMLDivElement>(null);
   /** a zoom's anchor, applied once the new scale has laid out: the day under a point across stays under it, and the
@@ -258,6 +259,14 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       const f = row.querySelector<HTMLElement>("[data-dbw=\"figure\"]");
       if (f) f.style.left = px(Math.max(Number(f.dataset.b) + 12, p.out === "after" ? p.x + w + 12 : 0));
     });
+    /* v1.3: the edge fades — over the chart below the ruler, clear of a scrollbar, each on only while there is more of
+       the world off its side (`dbFades`) */
+    const fd = dbFades(l, el.clientWidth, el.scrollWidth), top = px(el.offsetTop + DB_RULER), foot = px(el.offsetHeight - el.clientHeight);
+    for (const [f, on] of [[efl.current, fd.l], [efr.current, fd.r]] as const) {
+      if (!f) continue;
+      f.classList.toggle("on", on); f.dataset.on = on ? "1" : "0"; f.style.top = top; f.style.bottom = foot;
+    }
+    if (efr.current) efr.current.style.right = px(el.offsetWidth - el.clientWidth);
     const words = [...el.querySelectorAll<HTMLElement>(".dbw-bar.two > .dbw-pw")];
     /* the words stay inside the visible area at both edges: padded in from the left edge, and from the right edge when
        the bar runs past it — then hidden if they no longer fit whole. v1.3: the padding is the WORDS' (a child the piece
@@ -292,7 +301,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     }
     pendingZoom.current = null;
     edges(); place();
-    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2) });
+    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2), gut: String(DB_GUT) });
   }, [scale, edges, place]);
 
   /** zoom to `z` about a point in the world (client px; none: the day at 72% across and the top row) — ref `zoomTo` */
@@ -779,6 +788,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           <span className={`dbw-tline${arrive ? " in" : ""}`} data-dbw="today-line" style={{ left: px(tx) }} />
         </div>
       </div>
+      {/* v1.3: a 28px fade from white over each side of the chart (below the ruler) while there is more off that side */}
+      <i ref={efl} className="dbw-efd l" data-dbw="fade-l" data-on="0" aria-hidden="true" />
+      <i ref={efr} className="dbw-efd r" data-dbw="fade-r" data-on="0" aria-hidden="true" />
       <button ref={tedge} type="button" className="dbw-tedge" data-dbw="today-edge" hidden onClick={() => toToday(true)} />
       {/* v1.2: zoomed in, a navy "See it all" floats at the card's bottom centre and returns to fit all */}
       <button type="button" className="dbw-fit" data-dbw="fit" hidden={!zoomed} onClick={fitAll}>See it all</button>

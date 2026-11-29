@@ -71,6 +71,12 @@
 .dbw-gridl { position: absolute; top: 32px; bottom: 0; width: 1px; background: rgba(31, 38, 51, .05); pointer-events: none; }
 .dbw-tline { position: absolute; top: 32px; bottom: 0; width: 2px; margin-left: -1px; background: var(--dbw-navy); z-index: 5; pointer-events: none; transform-origin: top; }
 .dbw-hl { position: absolute; top: 32px; bottom: 0; width: 1px; margin-left: -.5px; background: rgba(42, 58, 82, .45); z-index: 7; pointer-events: none; }
+/* v1.3: the edge fades (ref `.efd`): 28px, white to clear, over the chart and below the ruler (z 6: above bars, names
+   and the today line, under the headings and the ruler); `place` sets their top, foot and right, and turns each on */
+.dbw-efd { position: absolute; z-index: 6; top: 88px; bottom: 0; width: 28px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.dbw-efd.l { left: 0; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
+.dbw-efd.r { right: 0; background: linear-gradient(270deg, #fff, rgba(255, 255, 255, 0)); }
+.dbw-efd.on { opacity: 1; }
 .dbw-tedge { position: absolute; z-index: 9; top: 62px; height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 12px/22px var(--dbw-serif) !important; box-shadow: 0 2px 8px rgba(31, 38, 51, .25); }
 /* v1.2: zoomed in, "See it all" floats at the card's bottom centre; the drag / pinch hint sits bottom right, then goes */
 .dbw-fit { position: absolute; z-index: 9; left: 50%; bottom: 18px; transform: translateX(-50%); height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 14px var(--dbw-serif) !important; box-shadow: var(--dbw-shr); }

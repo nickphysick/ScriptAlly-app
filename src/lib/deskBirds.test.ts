@@ -11,10 +11,10 @@ import { QueryStatus } from "../types";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
-import { DAY, aheadLead, bwGroups, rowSegs, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
+import { DAY, aheadLead, bwGroups, rowSegs, setAxis, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
-  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbAxis, dbFades, dbNamed, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
   dbTwoLine, dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
 } from "./deskBirds";
 
@@ -67,10 +67,11 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
 });
 
 describe("Desktop Birds-eye world v1.2 — one smooth zoom", () => {
-  it("zoom 1 fits the whole campaign to the card, edge to edge (no name column)", () => {
+  it("zoom 1 fits the whole campaign to the card (no name column); v1.3: a 24px margin inside it on both sides", () => {
     const s = dbScale(rows(), 1, 1100);
     expect(s.TW).toBe(1098);
-    expect(s.X(s.ext.D1)).toBeCloseTo(1098, 6);
+    expect(s.X(s.ext.D0)).toBe(24);
+    expect(s.X(s.ext.D1)).toBeCloseTo(1098 - 24, 6);
     expect([s.rh, s.bh, s.mk]).toEqual([24, 16, 16]);
   });
   it("the most zoom is about one month across the card, and it clamps there", () => {
@@ -96,7 +97,8 @@ describe("Desktop Birds-eye world v1.2 — one smooth zoom", () => {
   it("a zoom keeps the day under its point; arrival and + / − use 72% across", () => {
     const a = dbScale(rows(), 2, 1200), b = dbScale(rows(), 3.7, 1200);
     const day = anchorDay(a, 140, 1200, 300 / 1200);
-    expect((keepDayAt(b, day, 300) + 300) / b.PPD + b.ext.D0).toBeCloseTo(day, 6);
+    expect(anchorDay(b, keepDayAt(b, day, 300), 1200, 300 / 1200)).toBeCloseTo(day, 6);
+    expect(b.X(day) - keepDayAt(b, day, 300)).toBeCloseTo(300, 6);
     const left = scrollFor(b, -30, 1200);
     expect(anchorDay(b, left, 1200)).toBeCloseTo(-30, 6);
     expect(b.X(-30) - left).toBeCloseTo(1200 * ANCHOR, 6);
@@ -135,7 +137,8 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
   });
   it("a name sits 12px in from its bar's start, slides along the visible left edge, and never leaves its bar while it fits", () => {
     expect(dbNameAt(100, 600, 120, 0)).toEqual({ x: 112, out: "in" });
-    expect(dbNameAt(100, 600, 120, 300)).toEqual({ x: 312, out: "in" });
+    /* v1.3: the edge it slides along sits 16px in (clear of the 28px fade): 300 + 16 + 12 */
+    expect(dbNameAt(100, 600, 120, 300)).toEqual({ x: 328, out: "in" });
   });
   it("a bar too short for its name: just before the bar on the white, else just after it", () => {
     expect(dbNameAt(400, 450, 120, 0)).toEqual({ x: 266, out: "before" });
@@ -149,7 +152,7 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     /* the bar starts 60px from the right edge: no room inside on screen, so before it */
     expect(dbNameAt(940, 3000, 120, 0, 1000)).toEqual({ x: 806, out: "before" });
     /* panned so the white before it is off screen too: against the right edge */
-    expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 912, out: "in" });
+    expect(dbNameAt(940, 3000, 120, 900, 1000)).toEqual({ x: 928, out: "in" });
   });
   it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
     expect(dbUnder(150, 8, 112, 120)).toBe(true);
@@ -301,5 +304,29 @@ describe("Desktop Birds-eye world v1.3 — nothing of a query past its date is d
     expect(desk).toContain('querySelectorAll<HTMLElement>(".dbw-bar.two > .dbw-pw")');
     expect(desk).not.toMatch(/\bb\.style\.padding(Left|Right)/);
     expect(desk).toMatch(/X\(dbPieceEnd\(g, r\.closed\)\)/);
+  });
+});
+
+describe("Desktop Birds-eye world v1.3 — the left edge", () => {
+  it("fit all's axis starts before every drawn query's first event — closed ones and ones older than a year too", () => {
+    const old = R(qc("old", [[Q.QUERIED, -420], [Q.REJECTED, -380]], null), true);
+    const all = [...rows(), old];
+    /* the phone's span leaves the closed query out (and caps at a year): its start falls before the axis */
+    expect(setAxis(all).D0).toBeGreaterThan(old.ev[0].d);
+    const ax = dbAxis(all);
+    for (const r of all.filter((x) => x.ev.length)) expect(ax.D0).toBeLessThan(r.ev[0].d);
+    const s = dbScale(all, 1, 1100);
+    for (const r of all.filter((x) => x.ev.length)) expect(s.X(r.ev[0].d)).toBeGreaterThanOrEqual(24);
+    /* the open campaign alone keeps the phone's span */
+    expect(dbAxis(rows()).D0).toBe(Math.min(setAxis(rows()).D0, ...rows().filter((x) => x.ev.length).map((x) => x.ev[0].d - 2)));
+  });
+  it("the margin holds at every zoom: day D0 at 24px, D1 24px before the track's end", () => {
+    for (const z of [1, 1.7, 3, 8, 1e6]) { const s = dbScale(rows(), z, 1200); expect(s.X(s.ext.D0)).toBe(24); expect(s.TW - s.X(s.ext.D1)).toBeCloseTo(24, 6); }
+  });
+  it("each fade shows only while there is more of the world off its side", () => {
+    expect(dbFades(0, 1000, 1000)).toEqual({ l: false, r: false });
+    expect(dbFades(0, 1000, 3000)).toEqual({ l: false, r: true });
+    expect(dbFades(400, 1000, 3000)).toEqual({ l: true, r: true });
+    expect(dbFades(2000, 1000, 3000)).toEqual({ l: true, r: false });
   });
 });
