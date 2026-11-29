@@ -83,6 +83,10 @@
 .d58.d2 .nu-row { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: calc(100% + 16px); min-height: 52px; margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left; font-family: var(--d58-serif); color: var(--d2-ink); }
 .d58.d2 .nu-row :is(span, b, i) { font-family: inherit; }
 .d58.d2 .nu-row:hover { background: #faf8f5; }
+/* Dashboard hover v1 (ref "Slide right"): the task and who slide 4px right on hover and come back on leave (200ms) */
+.d58.d2 .nu-row .nu-two { transition: transform 200ms ease; }
+.d58.d2 .nu-row:hover .nu-two { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .d58.d2 .nu-row .nu-two { transition: none; } .d58.d2 .nu-row:hover .nu-two { transform: none; } }
 .d58.d2 .nu-row:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 .d58.d2 .nu-sg { flex: none; display: grid; place-items: center; width: 15px; height: 15px; margin-right: 2px; }
 .d58.d2 .nu-two { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
