@@ -351,3 +351,29 @@ describe("Desktop Birds-eye world v1.3 — lift on hover", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.dbw-row\.hov \.dbw-tr > \* \{ translate: none !important; \} \}/);
   });
 });
+
+describe("Desktop Birds-eye world v1.3 — the pink dates bar", () => {
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  const list = readFileSync(new URL("../components/queries/centre/qcv169.css", import.meta.url), "utf8");
+  const lum = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const pink = css.match(/--dbw-ruler: (#[0-9a-f]{6});/)![1];
+  it("the dates bar's pink is the List view's list header's, and the bar has no hairline", () => {
+    const head = list.match(/\.qc151 \.qc169\.qc169 \.qc169-th \{[^}]*background: (#[0-9a-f]{6})/)![1];
+    expect(pink).toBe(head);
+    expect(css).toMatch(/\.dbw-ruler \{[^}]*background: var\(--dbw-ruler\); border-bottom: 0;/);
+  });
+  it("on the pink: labels in ink (≥ 4.5:1 — the muted ink fails), ticks 22% and month lines 10% ink", () => {
+    expect(ratio("#1c130f", pink)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio("#6b6f78", pink)).toBeLessThan(4.5);
+    expect(css).toMatch(/\.dbw-rm\.wk \{[^}]*color: var\(--dbw-ink\)/);
+    expect(css).toMatch(/\.dbw-rk \{[^}]*background: rgba\(28, 19, 15, \.22\)/);
+    expect(css).toMatch(/\.dbw-rk\.m \{[^}]*background: rgba\(28, 19, 15, \.1\)/);
+  });
+  it("the cursor chip: white, a 1.5px navy outline, navy words, and no halo", () => {
+    const chip = css.match(/\.dbw-hchip \{[^}]*\}/)![0];
+    expect(chip).toMatch(/background: #fff;/);
+    expect(chip).toMatch(/box-shadow: inset 0 0 0 1\.5px var\(--dbw-navy\);/);
+    expect(chip).toMatch(/color: var\(--dbw-navy\)/);
+  });
+});

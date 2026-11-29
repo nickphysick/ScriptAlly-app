@@ -14,6 +14,9 @@
 .dbw {
   --dbw-navy: #2a3a52; --dbw-ink: #1c130f; --dbw-body: #4a4f5a; --dbw-muted: #6b6f78; --dbw-onnavy: #c9d2df;
   --dbw-rule: #ece7df; --dbw-edge: #e2ddd3;
+  /* v1.3: the dates bar's pink IS the Query Centre List view's list header (qcv169.css v19 `.qc169-th`, #e8bdb4 —
+     a stated colour there, not a token; deskBirds.test.ts fails if the two part), so List ↔ Birds-eye reads as one page */
+  --dbw-ruler: #e8bdb4;
   --dbw-type: var(--sp-type); --dbw-serif: var(--sp-serif);
   --dbw-shr: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18);
   position: relative; display: flex; flex-direction: column; min-height: 420px; height: 640px;
@@ -58,14 +61,16 @@
 .dbw-sc.drag { cursor: grabbing; user-select: none; }
 .dbw-sc.drag * { cursor: grabbing !important; }
 .dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
-.dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: #fff; border-bottom: 1px solid var(--dbw-rule); }
+/* v1.3 (ref theme b): the navy band over a pink dates bar, with no hairline under it. On the pink: months in ink, the
+   week numbers in ink too (the muted ink measures 2.97:1 there, under 4.5), ticks at 22% ink, month lines at 10% */
+.dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: var(--dbw-ruler); border-bottom: 0; }
 .dbw-rt { position: relative; flex: none; height: 100%; }
 .dbw-rm { position: absolute; top: 7px; font: 600 13px var(--dbw-serif); color: var(--dbw-ink); white-space: nowrap; padding-left: 6px; }
-.dbw-rm.wk { font-weight: 400; color: var(--dbw-muted); transform: translateX(-50%); padding-left: 0; }
-.dbw-rk { position: absolute; bottom: 0; width: 1px; height: 8px; background: #cfc8bb; }
-.dbw-rk.m { height: 32px; background: var(--dbw-rule); }
+.dbw-rm.wk { font-weight: 400; color: var(--dbw-ink); transform: translateX(-50%); padding-left: 0; }
+.dbw-rk { position: absolute; bottom: 0; width: 1px; height: 8px; background: rgba(28, 19, 15, .22); }
+.dbw-rk.m { height: 32px; background: rgba(28, 19, 15, .1); }
 .dbw-tpill { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: var(--dbw-navy); color: #fff; font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 2; }
-.dbw-hchip { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--dbw-navy); box-shadow: inset 0 0 0 1.5px var(--dbw-navy), 0 0 0 8px #fff; font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 3; pointer-events: none; }
+.dbw-hchip { position: absolute; top: 6px; transform: translateX(-50%); height: 20px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--dbw-navy); box-shadow: inset 0 0 0 1.5px var(--dbw-navy); font: 600 12px/20px var(--dbw-serif); white-space: nowrap; z-index: 3; pointer-events: none; }
 .dbw-fz { position: absolute; top: 0; bottom: 0; background: rgba(31, 38, 51, .03); pointer-events: none; }
 .dbw-fzw { top: 32px; }
 .dbw-gridl { position: absolute; top: 32px; bottom: 0; width: 1px; background: rgba(31, 38, 51, .05); pointer-events: none; }
