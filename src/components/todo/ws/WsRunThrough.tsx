@@ -86,7 +86,7 @@ export const WsRunThrough: React.FC<RunThroughProps> = ({ now, userFirst, all, s
         </div>
         <div className="twa-go">
           <small className="twa-or">or choose any task from the list</small>
-          {first ? <button type="button" className="tws-go" data-twa="start" onClick={() => onOpen(first.key)}>{startLabel(first)} {ARROW}</button> : null}
+          {first ? <button type="button" className="tws-go" data-twa="start" data-twa-open={first.key} onClick={() => onOpen(first.key)}>{startLabel(first)} {ARROW}</button> : null}
         </div>
       </div>
 
@@ -94,7 +94,7 @@ export const WsRunThrough: React.FC<RunThroughProps> = ({ now, userFirst, all, s
         {piles.map((p) => {
           const more = p.tasks.length - PILE_DISCS;
           return (
-            <button key={p.id} type="button" className="twa-pile" data-twa-pile={p.id} data-quiet={p.quiet ? "" : undefined}
+            <button key={p.id} type="button" className="twa-pile" data-twa-pile={p.id} data-twa-open={p.tasks[0]?.key} data-quiet={p.quiet ? "" : undefined}
               data-lit={lit?.src === "pile" && lit.id === p.id ? "" : undefined}
               onClick={() => { if (p.tasks[0]) onOpen(p.tasks[0].key); }}
               onMouseEnter={() => onLight({ src: "pile", id: p.id, keys: pileKeys(p) })} onMouseLeave={off}

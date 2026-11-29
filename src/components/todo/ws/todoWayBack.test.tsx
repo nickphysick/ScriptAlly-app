@@ -45,16 +45,23 @@ const openTaskRows = (html: string) => [...html.matchAll(/<div class="tws-ti"[^>
 afterEach(() => { store.userTasks = []; forgetTodoTask(); });
 
 describe("the way back row (the page)", () => {
-  it("present with tasks, pinned above the first group heading, wearing the open look while Where to start shows", () => {
+  /* RE-POINTED (To-do start v2): while Where to start shows, the list is a rail and its "Start" is the current one; the
+     way-back row is the open list's, so it is read with a task open */
+  it("while Where to start shows: the rail's Start is the current one, and no task row is drawn", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
     const html = render();
-    const tag = backTag(html);
-    expect(tag).not.toBeNull();
-    expect(tag).toContain('aria-current="true"');
+    expect(html).toMatch(/data-twr="start"[^>]*aria-current="page"/);
+    expect(backTag(html)).toBeNull();
+    expect(openTaskRows(html), "no task row is open").toEqual([]);
+  });
+  it("present with the list open, pinned above the first group heading", () => {
+    store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
+    rememberTodoTask(SCOPE, "t1");
+    const html = render();
+    expect(backTag(html)).not.toBeNull();
     expect(html.indexOf('data-twn="back"')).toBeLessThan(html.indexOf("data-tws-group="));
     expect(html).toContain("<b>Where to start</b><span>Your day at a glance</span>");
     expect(html).toMatch(/<kbd class="twn-kbd"[^>]*>Esc<\/kbd>/);
-    expect(openTaskRows(html), "no task row is open").toEqual([]);
   });
   it("with a task open, the open look moves to that task's row", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];

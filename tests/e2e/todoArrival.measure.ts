@@ -22,7 +22,8 @@ import { openRoute } from "./measure";
 
 test.describe.configure({ mode: "default" });
 test.setTimeout(240_000);
-const DIR = "reports/todo-arrival-v1";
+/* RE-POINTED (To-do start v2): readings and shots go where the run asks (SA_E2E_DIR), so a later run never rewrites this report */
+const DIR = process.env.SA_E2E_DIR ?? "reports/todo-arrival-v1";
 mkdirSync(`${DIR}/shots`, { recursive: true });
 const PG = '[data-tws="page"]:visible';
 const SIZES = [{ width: 1280, height: 800 }, { width: 1512, height: 900 }, { width: 1920, height: 1080 }];
@@ -58,7 +59,8 @@ async function pin(page: Page) {
 }
 async function openTodo(page: Page, vp: { width: number; height: number }) {
   await openRoute(page, "/todo", vp);
-  await expect(page.locator(`${PG} [data-tws-row]`).first()).toBeVisible({ timeout: 60_000 });
+  /* RE-POINTED (To-do start v2): the list arrives as the rail, so no row is drawn until a task opens */
+  await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
   await expect(page.locator(`${PG} [data-twa="run"]`)).toBeVisible({ timeout: 30_000 });
   await settle(page);
 }
@@ -127,33 +129,16 @@ for (const vp of SIZES) {
     const pid = await pile.getAttribute("data-twa-pile");
     await pile.hover();
     await page.waitForTimeout(300);
+    /* RE-POINTED (To-do start v2): no rows show beside the overview; the pile lights its rail group */
     const lit = await page.evaluate(() => {
       const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
-      const rows = [...root.querySelectorAll<HTMLElement>('[data-tws="list"] [data-tws-row]')];
-      return { lit: rows.filter((r) => r.hasAttribute("data-twa-lit")).length, litOpacity: [...new Set(rows.filter((r) => r.hasAttribute("data-twa-lit")).map((r) => getComputedStyle(r).opacity))], restOpacity: [...new Set(rows.filter((r) => !r.hasAttribute("data-twa-lit")).map((r) => getComputedStyle(r).opacity))], pileLit: !!root.querySelector("[data-twa-pile][data-lit]") };
+      return { railLit: [...root.querySelectorAll("[data-twr-group][data-lit]")].map((e) => e.getAttribute("data-twr-group")), pileLit: !!root.querySelector("[data-twa-pile][data-lit]") };
     });
     note(`pile-${vp.width}`, { pid, ...lit });
     await page.screenshot({ path: `${DIR}/shots/pile-hover-${vp.width}.png` });
-    expect(lit.lit).toBeGreaterThan(0);
-    expect(lit.litOpacity).toEqual(["1"]);
-    if (lit.restOpacity.length) expect(lit.restOpacity).toEqual(["0.45"]);
+    if (pid !== "rest") expect(lit.railLit).toEqual([pid]);
     expect(lit.pileLit).toBe(true);
     await page.mouse.move(2, 2);
-
-    /* the tray, close up, while Where to start shows */
-    await page.locator(`${PG} [data-tws="tray"]`).screenshot({ path: `${DIR}/shots/tray-${vp.width}.png` });
-    const rows = await trayRows(page);
-    note(`tray-${vp.width}`, rows);
-    for (const r of rows) if (r.duLeft != null) expect(r.duLeft, `${r.title}: figure clear of the title column`).toBeGreaterThanOrEqual(r.txRight - 0.5);
-    for (const r of rows) if (r.fig && r.fig.includes(" ")) expect(r.figDir, `${r.title} tucked`).toBe("column");
-    if (vp.width === 1920) {
-      /* the control: the old one-line figure (v58.1 · 4 above 360px), restored in-page, at 1920 */
-      const tag = await page.addStyleTag({ content: ".tws .tws-ti .tws-du { flex-direction: row !important; align-items: baseline !important; gap: 5px !important; } .tws .tws-ti .tws-du small { font: 13.5px var(--tw-serif) !important; }" });
-      await page.waitForTimeout(300);
-      note("tray-1920-control", await trayRows(page));
-      await tag.evaluate((n) => (n as Element).remove());
-      await page.waitForTimeout(300);
-    }
 
     /* Start: the first task opens with the 220ms fade */
     const start = (await page.locator(`${PG} [data-twa="start"]`).textContent()) ?? "";
@@ -172,6 +157,21 @@ for (const vp of SIZES) {
     });
     note(`start-${vp.width}`, { start, ...opened });
     await page.screenshot({ path: `${DIR}/shots/start-opened-${vp.width}.png` });
+    /* the tray, close up, once Start has unfolded it (RE-POINTED, To-do start v2: the rail stands in for it before) */
+    await page.locator(`${PG} [data-tws="tray"]`).screenshot({ path: `${DIR}/shots/tray-${vp.width}.png` });
+    const rows = await trayRows(page);
+    note(`tray-${vp.width}`, rows);
+    for (const r of rows) if (r.duLeft != null) expect(r.duLeft, `${r.title}: figure clear of the title column`).toBeGreaterThanOrEqual(r.txRight - 0.5);
+    for (const r of rows) if (r.fig && r.fig.includes(" ")) expect(r.figDir, `${r.title} tucked`).toBe("column");
+    if (vp.width === 1920) {
+      /* the control: the old one-line figure (v58.1 · 4 above 360px), restored in-page, at 1920 */
+      const tag = await page.addStyleTag({ content: ".tws .tws-ti .tws-du { flex-direction: row !important; align-items: baseline !important; gap: 5px !important; } .tws .tws-ti .tws-du small { font: 13.5px var(--tw-serif) !important; }" });
+      await page.waitForTimeout(300);
+      note("tray-1920-control", await trayRows(page));
+      await tag.evaluate((n) => (n as Element).remove());
+      await page.waitForTimeout(300);
+    }
+
     expect(opened.run).toBe(false);
     expect(opened.lit, "nothing lights once a task is open").toBe(0);
     if (opened.ahead) {

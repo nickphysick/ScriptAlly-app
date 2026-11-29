@@ -53,7 +53,10 @@ describe("while loading, no empty state", () => {
     expect(html).toContain('data-tws56="art"');
     expect(html).toContain("+ Add a task");
     expect(html).toContain("Quick fill");
-    expect(html).toMatch(/data-tws55-tab="todo"[^>]*>\s*To do<\/button>/);
+    /* RE-POINTED (To-do start v2): with no task asked for, the list is drawn as the rail from the start (so nothing moves
+       when the tasks land); no count is drawn anywhere until they are in */
+    expect(html).toContain('data-twr="rail"');
+    expect(html).not.toContain('data-twr="count"');
     expect(html).not.toContain('data-tws="todo-count"');
     /* RE-POINTED (To-do arrival v1 · Phase 3): with no task asked for the page will open on "Where to start", so the
        outline is the run-through's (no navy bar); with a task asked for, the desk's navy bar as before */
@@ -64,6 +67,9 @@ describe("while loading, no empty state", () => {
     rememberTodoTask(todoTaskScope("u1", "m1"), "t1");
     const html = render();
     expect(html).toMatch(/data-twl-out="desk"[\s\S]*?class="tws-wh" data-band="wait"/);
+    /* RE-POINTED (To-do start v2): with a task asked for, the list itself: its tabs, with no count */
+    expect(html).toMatch(/data-tws55-tab="todo"[^>]*>\s*To do<\/button>/);
+    expect(html).not.toContain('data-tws="todo-count"');
     expect(html).not.toContain('data-twl-out="run"');
   });
 });

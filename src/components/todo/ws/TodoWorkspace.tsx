@@ -70,14 +70,27 @@ import { byEventOrder, getActivityTime } from "../../../lib/queryDerivation";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
+import { WsRail } from "./WsRail";
 import { WsNudgeDesk } from "./WsNudgeDesk";
 import "./todoArrival.css";
 import "./todoNudgeDesk.css";
+import "./todoStart.css";
 
 const MENTOR = "/images/todo/mentor.webp";
 /** To-do nudge desk v1: the way back's overview mark (four squares) */
 const OVERVIEW = <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.5" /><rect x="10" y="2.5" width="5.5" height="5.5" rx="1.5" /><rect x="2.5" y="10" width="5.5" height="5.5" rx="1.5" /><rect x="10" y="10" width="5.5" height="5.5" rx="1.5" /></svg>;
 const HOUR = "/images/todo/hour.webp";
+/** the row is brought into the tray's own view; never scrollIntoView, which would scroll the page too */
+function revealRow(key: string): void {
+  const r = document.querySelector<HTMLElement>(`.tws [data-tws-row="${CSS.escape(key)}"]`);
+  const list = r?.closest<HTMLElement>(".tws-tl");
+  if (!r || !list) return;
+  const top = r.offsetTop - list.offsetTop, bot = top + r.offsetHeight;
+  if (top < list.scrollTop + 40) list.scrollTop = Math.max(0, top - 40);
+  else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight + 8;
+}
+/** To-do start v2 · Phase 1: the rail's unfold (the workspace's own grid-column transition, set to this in todoStart.css) */
+const UNFOLD_MS = 340;
 /* v55 (D6): the collapse and the grouping are saved to the writer's prefs (todoPrefs.trayCollapsed / trayGrouping, one
    leaf each, beside v54's batchView); v52's per-device `sa.todoTraySlim` is no longer read */
 const DAY = 86400000;
@@ -182,6 +195,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const slim = slimPick ?? prefs?.trayCollapsed === true;
   const setMenu = (open: boolean) => { setMenuState(open); };
   const setSlim = (v: boolean) => {
+    railEase.current = false;
     setSlimPick(v); setMenuState(false);
     void updateUserPaths({ "todoPrefs.trayCollapsed": v }).catch(() => flash("Couldn’t save that choice."));
   };
@@ -234,15 +248,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setFadeKey(key && !selRef.current ? key : null);
     setNudgeOther(false);
     setSelKey(key); setA({}); setQi(0); setMile(null); setAdding(false); setPop(null); setLinkPicking(false); batch.resetSkip(); setBatchView(null); setBatchFocus(null);
-    /* the row is brought into the tray's own view; never scrollIntoView, which would scroll the page too */
-    if (key) requestAnimationFrame(() => {
-      const r = document.querySelector<HTMLElement>(`.tws [data-tws-row="${CSS.escape(key)}"]`);
-      const list = r?.closest<HTMLElement>(".tws-tl");
-      if (!r || !list) return;
-      const top = r.offsetTop - list.offsetTop, bot = top + r.offsetHeight;
-      if (top < list.scrollTop + 40) list.scrollTop = Math.max(0, top - 40);
-      else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight + 8;
-    });
+    if (key) requestAnimationFrame(() => revealRow(key));
   }, []);
   const move = (dir: 1 | -1) => {
     if (!order.length) return;
@@ -500,6 +506,25 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding;
   /* To-do nudge desk v1 · Phase 1: back to "Where to start" — nothing open, the visit's memory follows (its effect) */
   const goBack = () => { setRunLightState(null); go(null); };
+  /* To-do start v2 · Phase 1 — THE LIST'S ONE FOLD, three states: open, the « strip (the writer's choice, saved), and the
+     rail (while "Where to start" shows; also while the tasks load with no task asked for, so arrival never animates the
+     list shut; a failed load opens the list, where Retry is). One grid column and one transition on `.tws-ws`. */
+  const fold: "open" | "strip" | "rail" = (loaded ? running : load.phase !== "failed" && !taskAsked()) ? "rail" : slim ? "strip" : "open";
+  /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
+  const railFrom = useRef(fold === "rail");
+  const railEase = useRef(false);
+  if ((fold === "rail") !== railFrom.current) { railEase.current = true; railFrom.current = fold === "rail"; }
+  /* a door on "Where to start" (a pile, a disc, a rail group, Start, »): the task opens as arrival v1 opens it, and its
+     row is brought into view again once the list has unfolded (it was measured at the narrow width) */
+  const openFromStart = (key: string) => {
+    setRunLightState(null); go(key);
+    /* its group opens too (Housekeeping starts folded), so the open row is drawn and brought into view */
+    const g = all.find((t) => t.key === key)?.group;
+    if (g && shut.has(g)) setShut((x) => { const n = new Set(x); n.delete(g); return n; });
+    /* a door unfolds the list, even where the writer keeps it as the « strip (for this visit; the saved choice is kept) */
+    if (slim) setSlimPick(false);
+    if (fold === "rail") window.setTimeout(() => revealRow(key), UNFOLD_MS + 40);
+  };
   const [runLight, setRunLightState] = useState<RunLight>(null);
   const setRunLight = (l: RunLight) => setRunLightState(running ? l : null);
   const litNow: RunLight = running ? runLight : null;
@@ -708,7 +733,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     }
     /* To-do arrival v1: nothing open and something needs the writer — "Where to start", on the page (no desk card) */
     if (mode === "run") return <WsRunThrough key="run" now={new Date(now)} userFirst={userFirst} all={all} sections={catSections} first={order[0] ?? null}
-      glyph={avatar} onOpen={(k) => { setRunLightState(null); go(k); }} lit={litNow} onLight={setRunLight} />;
+      glyph={avatar} onOpen={openFromStart} lit={litNow} onLight={setRunLight} />;
     if (!sel) {
       return (
         <div className="tws-wsx"><div className="tws-calm">
@@ -1000,8 +1025,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}
           <span className="twl-live" role="status" aria-live="polite" data-twl="live">{loaded || load.phase === "failed" ? "" : LOAD_WORDS.live}</span>
-          <div className="tws-ws" data-tws="workspace" data-slim={slim ? "" : undefined} aria-busy={loaded ? undefined : true} data-twl-phase={load.phase} data-twl-enter={load.entering ? "" : undefined}>
-            {slim ? (
+          <div className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined}
+            data-twr-ease={railEase.current ? "" : undefined} aria-busy={loaded ? undefined : true} data-twl-phase={load.phase} data-twl-enter={load.entering ? "" : undefined}>
+            {fold === "rail" ? (
+              <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND} startIcon={OVERVIEW}
+                onUnfold={() => { if (order[0]) openFromStart(order[0].key); }} firstKey={order[0]?.key ?? null} onOpen={openFromStart}
+                lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : null} />
+            ) : fold === "strip" ? (
               /* v55 (D5): the tray as a 64px strip — » and one round count per category group (the name is its
                  tooltip); a click anywhere on the strip opens the tray again */
               <aside className="tws-tray tws55-strip" data-tws="tray" data-slim="" aria-label="Your tasks" onClick={() => setSlim(false)}>

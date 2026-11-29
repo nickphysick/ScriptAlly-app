@@ -1311,7 +1311,18 @@
     "design-refs/todo-nudge-desk-v2/todo-nudge-desk-v2.html": "74307e4a04b6dcfe143442c09c160db1fb3a5fd1ad23cb5099f90be88976f47b",
     "design-refs/desktop-birds-eye-world-v3.html": "b7070813a3ebc7a59d828541debb9333b393e090a6a40d9617f4ef3edf760c4d",
     "design-refs/sidebar-layout-v1/sidebar-layout-v1.html": "70b901aeb25427c8246057719b3fce174dcb9b877c05e3188feb39d31d01e98a",
-    "design-refs/dashboard-coming-up-v6.html": "e4edfcf811a65e3784cd52a79b16aa33ed8362647c719be184911483b5d19aac"
+    "design-refs/dashboard-coming-up-v6.html": "e4edfcf811a65e3784cd52a79b16aa33ed8362647c719be184911483b5d19aac",
+    "design-refs/todo-start-v2/SHA256SUMS": "e291ecb79a4479935b2132a044d8baaaff7721c2676e4a7534bea6dd1df0ba67",
+    "design-refs/todo-start-v2/disc-full.png": "1eaf0b07c95c13a545843233a875b228db3b243db4f92190982f4467989df596",
+    "design-refs/todo-start-v2/disc-nudge.png": "d454517576fca732f919605469ee1daaa948c4235c3cea4de27538914bcb4c9d",
+    "design-refs/todo-start-v2/disc-partial.png": "1b59165deceda9f2641f7ff2019a97210b5ab2924276c09eb15a9b1fa9c69547",
+    "design-refs/todo-start-v2/mentor.png": "584c557c57cd2211cc96f449f6838f7b71f0f9c912096ba773685d13250bb755",
+    "design-refs/todo-start-v2/page.jpg": "f735fb8354bdd07fa49106fff0d3e62fa3452b409c767d024a292c73b189caaf",
+    "design-refs/todo-start-v2/todo-start-v2.html": "f4336e520a809c5858d2458418f564cca7e9fcc21aa38bfcf4a53bd134ade1dc",
+    "design-refs/todo-start-v2/screens/01-where-to-start-rail.png": "aabac0f21b942b7f06ee92d5175a585c071bf00333d40358cf17bd53bac75c02",
+    "design-refs/todo-start-v2/screens/02-nudge-open-list-unfolded.png": "a14be111cb25bcd65aab1645e8ce7aea0f7d169e00e9c9e3e9c60124d9427f55",
+    "design-refs/todo-start-v2/screens/03-nudge-ready-to-log.png": "654c6b2c0d5571cea0e21585b50b98a2cdf5db4268685b46e5f4638562cfdbfb",
+    "design-refs/todo-start-v2/screens/04-corner-card.png": "5286c8a21870a4dba9dee3f0ef54e16bd2d51d2a31d6e1482d0dfc59e8c5a60f"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
