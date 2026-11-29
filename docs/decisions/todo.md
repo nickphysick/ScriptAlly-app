@@ -2,6 +2,17 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do journeys v1, 29 Nov 2026 — branch `todo-journeys-v1`, on dev, NOT merged; report reports/todo-journeys-v1/REPORT.md)
+
+- **The list:** each group is a tray (`.tjl-tray`) whose band is its Where to start pile colour, read from the shared tokens `--tsv-*` (todoStart.css); the figure is a 26px chip, its whole wording the chip's `title`/`aria-label`. The open row joins the desk (runs to the list's edge, 4px navy left edge); the desk sits flush; the questions column is the white sheet; the card column's ground and a 4px line under the navy bar carry the query's stage (`lib/todoDeskParts` `stageThread`); the preview card is unmarked.
+- **Every desk is built from `WsDeskParts.tsx`** (headline with the emphasis word in typewriter rust, the timeline with StatusDot glyphs and Today as typing dots, the steps, Today/Yesterday/Another day with the nudge desk's calendar, choice rows). The nudge desk's timeline is drawn by it too.
+- **A send and an offer are asked on the desk** (WsJourneyDesks.tsx), with Card journeys v1's own state (`SEND_SPEC`, `OFFER_SPEC`) and **the journey's own save** (`cardJourneySave.ts` `saveJourney`, which CardJourneyHost now calls too). The phone keeps its inline flow. Arrival v1's "steps ahead" door is deleted.
+- **Every desk ends with the corner card** (`WsCorner` takes title/line/next), except "I accepted": the full-screen Signed moment (`WsSigned.tsx`).
+- **Close or keep waiting** (`WsCloseDesk.tsx`) drives the Gone quiet flow's own answers; "Give it longer" is its existing hold (the snooze), in weeks — there is no save that sets a query reminder without a nudge (flagged for a ruling).
+- **Your own task** is a paper slip (`WsOwnTask` `slip` prop, desktop only), one column, Mark as done → corner card.
+- **Housekeeping (Phase 8) was held back:** only "say what you sent" is a batch; the other gaps are per-agent tasks.
+- Locks: `tests/e2e/todoJourneys.measure.ts` J1–J9 (`TJ_ONLY=J1,J4…`); J4–J7 write and Undo restores in the same run.
+
 ## Current state (To-do start v2, 29 Nov 2026 — branch `todo-start-v2`, on dev, NOT merged; report reports/todo-start-v2/REPORT.md)
 
 - **The list's one fold has three states** (`fold` in TodoWorkspace): open, the « strip (the saved choice), and the **rail** (96px, `WsRail.tsx`). The rail shows while Where to start shows and **no task is chosen (`selKey`, never `sel`)** — keyed on `sel`, a save's local snapshot folded the list for one render and remounted it at its top. It also shows while loading with no task asked for, so nothing moves when the tasks land; a failed load opens the list.

@@ -85,13 +85,17 @@
   }
   .tws .twa-cv svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .tws .twa-pile:hover .twa-cv, .tws .twa-pile:focus-visible .twa-cv { background: var(--tw-navy); color: #fff; transform: translateX(2px); }
-  .tws .twa-pile[data-twa-pile="wait"] { --twa-pf: #f6e5dc; --twa-pe: #dab29f; }
-  .tws .twa-pile[data-twa-pile="nudge"] { --twa-pf: #f1ebdf; --twa-pe: #d8ccb6; }
-  .tws .twa-pile[data-twa-pile="yours"] { --twa-pf: #ffffff; --twa-pe: #d9d2c6; }
-  .tws .twa-pile[data-twa-pile="house"] { --twa-pf: #e9edf2; --twa-pe: #cdd4dd; }
+  /* To-do journeys v1 · Phase 1 — THE PILE COLOURS ARE TOKENS, read by the piles here and by the list's trays
+     (todoJourneys.css): one value each, never a copy */
+  .tws { --tsv-wait-f: #f6e5dc; --tsv-wait-e: #dab29f; --tsv-nudge-f: #f1ebdf; --tsv-nudge-e: #d8ccb6; --tsv-yours-f: #ffffff; --tsv-yours-e: #d9d2c6;
+    --tsv-house-f: #e9edf2; --tsv-house-e: #cdd4dd; --tsv-quiet-f: #eeebe6; --tsv-quiet-e: #d3cdc4; --tsv-rest-f: #ffffff; --tsv-rest-e: #d9d2c6; }
+  .tws .twa-pile[data-twa-pile="wait"] { --twa-pf: var(--tsv-wait-f); --twa-pe: var(--tsv-wait-e); }
+  .tws .twa-pile[data-twa-pile="nudge"] { --twa-pf: var(--tsv-nudge-f); --twa-pe: var(--tsv-nudge-e); }
+  .tws .twa-pile[data-twa-pile="yours"] { --twa-pf: var(--tsv-yours-f); --twa-pe: var(--tsv-yours-e); }
+  .tws .twa-pile[data-twa-pile="house"] { --twa-pf: var(--tsv-house-f); --twa-pe: var(--tsv-house-e); }
   /* not in the ref (it draws four groups): Gone quiet a stone between nudges and housekeeping; "Everything else" white */
-  .tws .twa-pile[data-twa-pile="quiet"] { --twa-pf: #eeebe6; --twa-pe: #d3cdc4; }
-  .tws .twa-pile[data-twa-pile="rest"] { --twa-pf: #ffffff; --twa-pe: #d9d2c6; }
+  .tws .twa-pile[data-twa-pile="quiet"] { --twa-pf: var(--tsv-quiet-f); --twa-pe: var(--tsv-quiet-e); }
+  .tws .twa-pile[data-twa-pile="rest"] { --twa-pf: var(--tsv-rest-f); --twa-pe: var(--tsv-rest-e); }
   /* a narrow pile (1280, four piles): the title under the number, the sub-line the card's whole width */
   @container twapile (max-width: 240px) {
     .tws .twa-ph { flex-wrap: wrap; row-gap: 4px; }

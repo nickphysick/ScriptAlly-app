@@ -162,7 +162,9 @@ for (const vp of SIZES) {
     const rows = await trayRows(page);
     note(`tray-${vp.width}`, rows);
     for (const r of rows) if (r.duLeft != null) expect(r.duLeft, `${r.title}: figure clear of the title column`).toBeGreaterThanOrEqual(r.txRight - 0.5);
-    for (const r of rows) if (r.fig && r.fig.includes(" ")) expect(r.figDir, `${r.title} tucked`).toBe("column");
+    /* RE-POINTED (To-do journeys v1 · Phase 1): the figure is a one-line chip now, its second line gone (its words are the
+       chip's name, locked in todoJourneys.measure.ts J1), so nothing is tucked */
+    for (const r of rows) if (r.fig && r.fig.includes(" ")) expect(r.figDir, `${r.title}: a one-line chip`).toBe("row");
     if (vp.width === 1920) {
       /* the control: the old one-line figure (v58.1 · 4 above 360px), restored in-page, at 1920 */
       const tag = await page.addStyleTag({ content: ".tws .tws-ti .tws-du { flex-direction: row !important; align-items: baseline !important; gap: 5px !important; } .tws .tws-ti .tws-du small { font: 13.5px var(--tw-serif) !important; }" });

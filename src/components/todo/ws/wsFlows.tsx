@@ -441,9 +441,12 @@ function quietFlow(ctx: FlowCtx, openPartial: () => void, openReply: (() => void
   if (act === "wait") {
     const k = A.until as string | undefined;
     const w = WAITS.find((x) => x[0] === k);
-    const until = w ? w[2](today) : null;
+    /* To-do journeys v1 · Phase 6: the desktop desk's "Give it longer" says how many weeks (its slider, 1 to 12); the
+       hold is the same snooze write as the tiles' (`snoozeFor`), only its day is read from the weeks */
+    const weeks = typeof A.weeks === "number" ? (A.weeks as number) : null;
+    const until = weeks ? addDays(today, weeks * 7) : w ? w[2](today) : null;
     questions.push({
-      key: "until", title: "How much longer?", answered: !!w, summary: w && until ? `Until ${fmt(until)}` : "",
+      key: "until", title: "How much longer?", answered: !!w || !!weeks, summary: (w || weeks) && until ? `Until ${fmt(until)}` : "",
       body: <Tiles name="How much longer" value={k ?? null} onPick={(x) => set({ until: x })} opts={WAITS.map(([key, label, fn]) => {
           const days = dayDiff(fn(today), today);
           return { k: key, label, disabled: days > ctx.waitCeiling, sub: days > ctx.waitCeiling ? "Longer than this task can wait" : `Back on your list ${fmt(fn(today))}` };

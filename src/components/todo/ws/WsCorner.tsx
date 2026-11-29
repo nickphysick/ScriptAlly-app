@@ -16,17 +16,23 @@ import { DASH_ART, artUrl } from "../../../lib/dashArt";
 /** how long the card stays before the desk moves on by itself */
 export const CORNER_MS = 7000;
 
+/**
+ * To-do journeys v1 · Phase 3 — EVERY DESK ENDS WITH THIS CARD (except where a phase says otherwise): its title, its one
+ * line, and "Next: …" (or "Where to start" after the last). The nudge desk's words are `nudgeCorner`'s, unchanged.
+ */
 export interface CornerProps {
-  first: string;
-  /** "28 Dec" */
-  next: string;
-  /** the next nudge's agent's first name, or null on the last nudge (the link reads "Where to start") */
-  nextFirst: string | null;
+  title: string;
+  line: string;
+  /** "Next: {First}", or "Where to start" when nothing follows */
+  nextLabel: string;
   onNext: () => void;
   onUndo: () => void;
 }
+/** the nudge desk's words (start v2): "Nudge logged", "{First}'s next reminder is {day month}.", the next nudge or Where to start */
+export const nudgeCorner = (first: string, next: string, nextFirst: string | null): Pick<CornerProps, "title" | "line" | "nextLabel"> =>
+  ({ title: "Nudge logged", line: `${first}’s next reminder is ${next}.`, nextLabel: nextFirst ? `Next: ${nextFirst}` : "Where to start" });
 
-export const WsCorner: React.FC<CornerProps> = ({ first, next, nextFirst, onNext, onUndo }) => {
+export const WsCorner: React.FC<CornerProps> = ({ title, line, nextLabel, onNext, onUndo }) => {
   const ref = useRef<HTMLDivElement>(null);
   const goRef = useRef(onNext);
   goRef.current = onNext;
@@ -55,10 +61,10 @@ export const WsCorner: React.FC<CornerProps> = ({ first, next, nextFirst, onNext
       onFocus={() => { focus.current = true; sync(); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) { focus.current = false; sync(); } }}>
       <span className="twc-ill" aria-hidden="true"><img src={artUrl(art)} alt="" width={art.width} height={art.height} /></span>
       <div className="twc-tx">
-        <h3 className="twc-h">Nudge logged</h3>
-        <p data-twc="next-date">{first}’s next reminder is {next}.</p>
+        <h3 className="twc-h">{title}</h3>
+        <p data-twc="next-date">{line}</p>
         <div className="twc-acts">
-          <button type="button" className="twc-lk" data-twc="next" onClick={onNext}>{nextFirst ? `Next: ${nextFirst}` : "Where to start"}</button>
+          <button type="button" className="twc-lk" data-twc="next" onClick={onNext}>{nextLabel}</button>
           <button type="button" className="twc-lk twc-undo" data-twc="undo" onClick={onUndo}>Undo</button>
         </div>
       </div>

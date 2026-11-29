@@ -129,7 +129,7 @@ describe("v58.1 fix 2 — a clicked row looks like an open row", () => {
     const html = open("send");
     const rows = html.match(/<div[^>]*class="tws-ti"[\s\S]*?<span class="tws-qact">[\s\S]*?aria-label="Dismiss"/g) ?? [];
     expect(rows.length).toBeGreaterThan(0);
-    for (const r of rows) { expect(r).toContain('class="tws-du"'); expect(r).toContain('aria-label="Snooze"'); }
+    for (const r of rows) { expect(r).toMatch(/class="tws-du[ "]/); /* To-do journeys v1: the chip is "tws-du tjl-chip" */ expect(r).toContain('aria-label="Snooze"'); }
   });
   it("pointer focus (the row focused, not focus-visible, no hover) hides the quick actions and shows the figure", () => {
     const hide = RULES.find((r) => r.sel.includes(`${POINTER} .tws-qact`));

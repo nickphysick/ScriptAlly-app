@@ -13,23 +13,19 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
-import { ComponentType, type Agent, type Query } from "../../../types";
+import type { Query } from "../../../types";
 import { buildQcRows } from "../../../lib/qcSummary";
 import { quietWeeksOf, stampRows } from "../../../lib/queryState";
-import { commitMany, readFeed, readLog, refusedMarks } from "../../../lib/qc152Write";
+import { readFeed, readLog } from "../../../lib/qc152Write";
+import { buildJourneyCtx, saveJourney } from "./cardJourneySave";
 import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
-import { bookOf } from "../../../lib/queryActions/sample";
-import { bookVersionsOf, latestVersion, readVersions } from "../../../lib/bookVersions";
-import { isLive } from "../../queryActions/journeys/common";
 import { cardJourneySaved, type CardJourneyKind } from "../../../lib/queryPanelStore";
 import { useToast } from "../../toast/ToastProvider";
-import { feedRowsOf, othersFor, queryAfter } from "../../../lib/queryActions/respondStages";
+import { feedRowsOf, queryAfter } from "../../../lib/queryActions/respondStages";
 import { QcCardJourney, type CJCtx, type CJSaved, type CJSpec } from "./QcCardJourney";
 import type { RawActivityDoc } from "../../../lib/recomputeFields";
 import { CJ_SPECS } from "./cardJourneySpecs";
 
-const isLiveVersion = (v: { status?: string; retiredAt?: unknown }) => (v.status ?? "Active") !== "Retired" && !v.retiredAt;
-const firstOf = (a: Agent | null | undefined, fallback: string) => ((a?.name ?? "").trim().split(/\s+/)[0] || (a?.agency ?? "").trim() || fallback);
 
 export const CardJourneyHost: React.FC<{
   queryId: string;
@@ -52,26 +48,10 @@ export const CardJourneyHost: React.FC<{
   const quietWeeks = quietWeeksOf(currentUser);
   const spec = CJ_SPECS[kind] as CJSpec<unknown> | undefined;
 
-  /* the context is read once, as the journey opens: the journey answers about the query as it was then */
-  const ctx = useMemo((): CJCtx | null => {
-    const q = queries.find((x) => x.id === queryId) as Query | undefined;
-    if (!q) return null;
-    const ms = manuscripts.find((m) => m.id === q.manuscriptId) ?? null;
-    const a = agents.find((x) => x.id === q.agentId) ?? null;
-    const synopses = (versions ?? []).filter((v) => v.manuscriptId === q.manuscriptId && v.componentType === ComponentType.SYNOPSIS && isLiveVersion(v as never))
-      .sort((x, y) => String(y.createdDate ?? "").localeCompare(String(x.createdDate ?? ""))).map((v) => ({ id: v.id, name: v.versionName || "Synopsis" }));
-    const bvs = bookVersionsOf(ms);
-    const cur = latestVersion(bvs)?.id ?? null;
-    const nums = new Map(readVersions(ms).map((v) => [v.id, v.original ? "Original" : `V${v.num}`]));
-    const vs = [...bvs].sort((x, y) => y.createdDate.localeCompare(x.createdDate)).map((b) => ({ id: b.id, name: b.name, current: b.id === cur, short: nums.get(b.id) }));
-    const log = activities.filter((x) => x.queryId === q.id).sort((x, y) => String(x.date).localeCompare(String(y.date)));
-    return {
-      q, first: firstOf(a, "the agent"), nowMs, book: bookOf(ms?.wordCount), synopses, versions: vs,
-      weeks: a?.responseTimeWeeks && a.responseTimeWeeks > 0 ? a.responseTimeWeeks : null,
-      othersN: othersFor(q, queries as Query[], isLive).length, otherIds: othersFor(q, queries as Query[], isLive).map((o) => o.id), log,
-      book_queries: (queries as Query[]).filter((x) => x.manuscriptId === q.manuscriptId),
-    };
-  }, [queryId]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* the context is read once, as the journey opens: the journey answers about the query as it was then
+     (To-do journeys v1: built by cardJourneySave `buildJourneyCtx`, moved there unchanged, which the To-do desk shares) */
+  const ctx = useMemo((): CJCtx | null => buildJourneyCtx(queryId, { queries, agents, manuscripts, activities, versions: versions as never }, nowMs),
+    [queryId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* the query's own log and feed, read once as the journey opens: the review previews from the same records the save will
      read (the page's feed rows can lack what the log has, e.g. an older close's resultingStatus) */
@@ -116,22 +96,10 @@ export const CardJourneyHost: React.FC<{
     let snap;
     let refused: string[] = [];
     try {
-      const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
-      const pcNow = { uid, q, agent: agentOf(q), ms: msOf(q), existing, feed, nowMs: Date.now(), quietWeeks };
-      const plans = spec.write.plans(pcNow, s, ctx);
-      const extra = spec.write.extraIds?.(s, ctx) ?? [];
-      try {
-        snap = await commitMany(uid, plans, extra);
-      } catch (e) {
-        /* Record a response's own ruling (v152.1): a sibling at the rules' field ceiling refuses its mark and with it the
-           batch. Probe each mark on its own (`refusedMarks`), save the step and every accepted sibling in one batch, and
-           name the refused ones, never dropping them silently. */
-        if (!extra.length || (e as { code?: string })?.code !== "permission-denied") throw e;
-        refused = await refusedMarks(uid, plans[plans.length - 1]);
-        if (!refused.length) throw e;
-        const kept = { ...ctx, otherIds: (ctx.otherIds ?? []).filter((x) => !refused.includes(x)) };
-        snap = await commitMany(uid, spec.write.plans(pcNow, s, kept), spec.write.extraIds?.(s, kept) ?? []);
-      }
+      /* the journey's own save (cardJourneySave `saveJourney`, moved there unchanged): its plans in one batch under one
+         snapshot; Record a response's own ruling (v152.1) for a sibling at the rules' field ceiling — each mark probed
+         on its own, the step and every accepted sibling saved, the refused ones named below, never dropped silently */
+      ({ snap, refused } = await saveJourney({ uid, spec, s, ctx, agent: agentOf(q), ms: msOf(q), quietWeeks }));
     } catch (e) {
       console.error(`[card journey · ${kind}] save failed`, e);
       showToast({ message: "Couldn't save that. Nothing was changed." });

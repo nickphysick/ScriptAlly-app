@@ -34,7 +34,7 @@ import { TODO_OPEN_TASK_KEY } from "../../../lib/corkboard";
 import { TODO_OPEN_COMPOSER } from "../../../lib/todoRoutes";
 import { MON, addDays, dayDiff, fmt } from "../../../lib/queryActions/dates";
 import { QueryStatus, type UserTask } from "../../../types";
-import { type Answers, type Flow, type FlowDone } from "./wsFlows";
+import { type Answers, type Draft, type Flow, type FlowDone } from "./wsFlows";
 import { useWsCore, useWsBatch } from "./useWsCore";
 import { DatePick, DeskTiles, DIS, FORM, QUIET_MARK, TICK, ZZ, dayFromYmd } from "./WsControls";
 import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
@@ -43,7 +43,7 @@ import { stampedCardRows } from "../../queries/centre/qcCardView";
 import { quietWeeksOf } from "../../../lib/queryState";
 import { packagesUnlocked } from "../../../lib/entitlements";
 import { DismissPop, SnoozePop, SwitchedOffPop, type DismissChoice } from "./WsPops";
-import { OwnEmptySide, WsOwnTask } from "./WsOwnTask";
+import { WsOwnTask } from "./WsOwnTask";
 import { StatusDot } from "../../StatusDot";
 import { AnchoredPanel } from "../AnchoredPanel";
 import TagsPane from "../TagsSheet";
@@ -63,19 +63,30 @@ import "./todoWs58.css";
 import { WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
 import { filterLine, stripCounts } from "../../../lib/todoTrayHead55";
 import { escGoesBack, shortDate, wayBackShown } from "../../../lib/todoNudgeDesk";
-import { aheadSteps, asksLine, deskMode, tuckFigure, rememberTodoTask, rememberedTodoTask, selectedTask, storedAsks, todoTaskScope } from "../../../lib/todoArrival";
-import { CJ_SPECS } from "../../queries/centre/cardJourneySpecs";
+import { deskMode, tuckFigure, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
-import { byEventOrder, getActivityTime } from "../../../lib/queryDerivation";
+import { buildJourneyCtx, saveJourney } from "../../queries/centre/cardJourneySave";
+import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
+import { OFFER_SPEC, type OfferState } from "../../queries/centre/cjOffer";
+import type { CJSpec } from "../../queries/centre/QcCardJourney";
+import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
+import { WsOfferDesk, WsSendDesk, offerDraft, offerLeft, offerReady, offerWords, sendCorner, sendDraft, sendLeft, sendReady, type OfferUi, type SendUi } from "./WsJourneyDesks";
+import { WsSigned } from "./WsSigned";
+import { DeskHead } from "./WsDeskParts";
+import { monthLong } from "../../../lib/queryActions/logStages";
+import { WsCloseDesk, closeCorner, closeLeft, closeReady, closeVerb, type CloseAnswers } from "./WsCloseDesk";
+import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
 import { WsRail } from "./WsRail";
-import { WsCorner } from "./WsCorner";
+import { WsCorner, nudgeCorner } from "./WsCorner";
 import { WsNudgeDesk } from "./WsNudgeDesk";
 import "./todoArrival.css";
 import "./todoNudgeDesk.css";
 import "./todoStart.css";
+import "./todoJourneys.css";
+import { stageThread, stepsToGo, threadVars } from "../../../lib/todoDeskParts";
 
 const MENTOR = "/images/todo/mentor.webp";
 /** To-do nudge desk v1: the way back's overview mark (four squares) */
@@ -86,7 +97,9 @@ function revealRow(key: string): void {
   const r = document.querySelector<HTMLElement>(`.tws [data-tws-row="${CSS.escape(key)}"]`);
   const list = r?.closest<HTMLElement>(".tws-tl");
   if (!r || !list) return;
-  const top = r.offsetTop - list.offsetTop, bot = top + r.offsetHeight;
+  /* read from the boxes, never offsetTop: a row's offset parent is its tray (To-do journeys v1, `.tjl-tray` is
+     positioned), so offsetTop counted from the tray and rows below the first group were scrolled to the wrong place */
+  const top = r.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop, bot = top + r.offsetHeight;
   if (top < list.scrollTop + 40) list.scrollTop = Math.max(0, top - 40);
   else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight + 8;
 }
@@ -128,7 +141,10 @@ interface Toast { msg: string; sub?: string; undo?: () => Promise<void>; id: num
 /** v53 (D10): the task just logged, held on the desk and in the tray while it is stamped and slides out */
 interface Held { task: WsTask; phase: "stamp" | "leave" }
 /** To-do start v2 · Phase 3: the corner card's facts, taken when the nudge is logged */
-interface Corner { key: string; first: string; next: string; nextKey: string | null; nextFirst: string | null; undo: (() => Promise<void>) | null }
+const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+interface Corner { key: string; title: string; line: string; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null }
+/** To-do journeys v1 · Phase 5: the full-screen moment after "I accepted" */
+interface Signed { key: string; first: string; on: Date; others: string; nextKey: string | null; undo: () => Promise<void> }
 /** v53 (D10): the celebration, for a milestone only — a group emptied, or the whole list */
 interface Mile { head: string; msg: string; btn: string }
 
@@ -346,10 +362,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     flash(core.snoozeWords(t, until), async () => { await undo(); go(t.key); });
   };
 
-  const openLinked = (u: UserTask) => {
-    if (u.queryId) openQueryPanel(u.queryId, "other");
-    else if (u.agentId) openAgentCard(u.agentId);
-  };
+
 
   const doDismiss = async (t: WsTask, c: DismissChoice) => {
     setPop(null);
@@ -389,10 +402,34 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
 
   /* ── the flow on the desk ── */
   const qLog = useQueryLog(currentUser?.id ?? null, (sel?.kind === "batch" ? batchFocus : null) ?? deskT?.query?.id ?? null);
-  const linkLog = useQueryLog(currentUser?.id ?? null, deskT?.kind === "own" ? deskT.userTask?.queryId ?? null : null);
   const userFirst = (currentUser?.name ?? "").trim().split(/\s+/)[0] || "";
   const flow: Flow | null = useMemo(() => core.makeFlow(sel, deskT, A, setA, (m) => flash(m)),
     [sel, deskT, A, today, currentUser?.id, userFirst, queries, agents, manuscripts, activities, taskFlags]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* To-do journeys v1 · Phases 4–5 — A SEND (partial, full, revision) AND AN OFFER TO ANSWER ARE ASKED ON THE DESK. On the
+     desktop these were doors to Card journeys v1 (the flow above stays a door, for the phone and every other caller);
+     the desk asks the journey's own questions in place and saves through the journey's own save (cardJourneySave
+     `saveJourney`). The journey's context is read once as the task opens, as the journey's host reads it. */
+  const jKind: "send" | "offer" | null = !sel || !deskT?.query ? null
+    : (sel.kind === "send" || sel.kind === "rr") && cardJourneyHosted("send") ? "send"
+    : sel.kind === "offer" && deskT.query.status === QueryStatus.OFFER && cardJourneyHosted("offer") ? "offer" : null;
+  const jCtx = useMemo(() => (jKind && deskT?.query ? buildJourneyCtx(deskT.query.id, { queries, agents, manuscripts, activities, versions: db.versions as never }, Date.now()) : null),
+    [jKind, sel?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), ...(A.cj as Partial<SendState> | undefined) } : null;
+  const jOffer: OfferState | null = jKind === "offer" && jCtx ? { ...OFFER_SPEC.init(jCtx), ...(A.cj as Partial<OfferState> | undefined) } : null;
+  const setJ = (p: Record<string, unknown>) => setA((a) => ({ ...a, cj: { ...((a.cj as object | undefined) ?? {}), ...p } }));
+  const jUi = (A.ui as Record<string, unknown> | undefined) ?? {};
+  const setJUi = (p: Record<string, unknown>) => setA((a) => ({ ...a, ui: { ...((a.ui as object | undefined) ?? {}), ...p } }));
+  const jReady = jSend ? sendReady(jSend) : jOffer && jCtx ? offerReady(jOffer, jCtx) : false;
+  const jLeft = jSend ? sendLeft(jSend) : jOffer && jCtx ? offerLeft(jOffer, jCtx) : 0;
+  /* To-do journeys v1 · Phase 6 — CLOSE OR KEEP WAITING on the desk: the Gone quiet flow's own answers (`act`, `why`,
+     `weeks`), so its own saves run; "Give it longer" is the flow's hold (Keep waiting), in weeks */
+  const cAns: CloseAnswers | null = sel?.kind === "quiet" && deskT?.query && flow ? {
+    act: A.act === "close" || A.act === "wait" || A.act === "replied" ? A.act : null, weeks: typeof A.weeks === "number" ? A.weeks as number : 4, wkOk: A.wkOk === true,
+  } : null;
+  const setC = (p: Partial<CloseAnswers>) => setA((a) => ({ ...a, ...p, ...(p.act ? { why: p.act === "close" ? "noreply" : undefined, weeks: typeof a.weeks === "number" ? a.weeks : 4 } : {}) }));
+  /* the full-screen moment after "I accepted" (Phase 5), the one exception to the corner card */
+  const [signed, setSigned] = useState<Signed | null>(null);
 
   const qs = flow?.questions ?? [];
   /* To-do nudge desk v1: the desktop nudge desk (the phone, which builds the same flow, reads `questions`) */
@@ -456,7 +493,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         const nextNudge = order.slice(i + 1).find((x) => x.kind === "nudge" && x.key !== t.key) ?? null;
         cornerHold.current = true;
         setHeld({ task: t, phase: "stamp" });
-        setCorner({ key: t.key, first: t.first, next: shortDate(logNudge.then), nextKey: nextNudge?.key ?? null, nextFirst: nextNudge?.first ?? null, undo: d.undo ?? null });
+        setCorner({ key: t.key, ...nudgeCorner(t.first, shortDate(logNudge.then), nextNudge?.first ?? null), nextKey: nextNudge?.key ?? null, undo: d.undo ?? null });
         return;
       }
       finish(t, next, d, groupGone, listGone);
@@ -476,16 +513,78 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     go(c.key);
   };
   useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);
+  /* To-do journeys v1 — "Next: …" on the corner card: the task after this one in the list's order, or Where to start */
+  const nextAfter = (t: WsTask): WsTask | null => { const i = order.findIndex((x) => x.key === t.key); return order.slice(i + 1).find((x) => x.key !== t.key) ?? null; };
+  const nextLabelOf = (n: WsTask | null) => (!n ? "Where to start" : n.kind === "own" ? `Next: ${n.title.length > 28 ? `${n.title.slice(0, 27)}…` : n.title}` : `Next: ${n.first}`);
+  /** the desk is logged: it holds the stamped task and raises the corner card (its own Undo, then on) */
+  const raiseCorner = (t: WsTask, w: { title: string; line: string }, undo: (() => Promise<void>) | null) => {
+    const n = nextAfter(t);
+    cornerHold.current = true;
+    setHeld({ task: t, phase: "stamp" });
+    setCorner({ key: t.key, title: w.title, line: w.line, nextLabel: nextLabelOf(n), nextKey: n?.key ?? null, undo });
+  };
+  /**
+   * Phases 4–5 — LOG IT on a send or an offer: the journey's own save. A refusal (the rules' size limit on a fuller
+   * query, or any failure) shows the app's existing error and keeps every answer on the desk.
+   */
+  const logJourney = async () => {
+    if (!sel || !jCtx || !currentUser?.id || busy || held || !jReady) return;
+    const t = sel;
+    const q = jCtx.q;
+    setBusy(true);
+    try {
+      const spec = (jSend ? SEND_SPEC : OFFER_SPEC) as CJSpec<unknown>;
+      const { snap, refused } = await saveJourney({ uid: currentUser.id, spec, s: (jSend ?? jOffer) as unknown, ctx: jCtx,
+        agent: agents.find((a) => a.id === q.agentId) ?? null, ms: manuscripts.find((m) => m.id === q.manuscriptId) ?? null, quietWeeks });
+      const undo = async () => { await restoreSnapshot(snap); };
+      if (refused.length) flash("Logged. Couldn’t mark every other agent to tell.");
+      if (jSend) { raiseCorner(t, sendCorner(jSend, jCtx.first), undo); return; }
+      if (jOffer?.ans === "yes") {
+        const words = offerWords(jOffer, jCtx, jCtx.othersN);
+        cornerHold.current = true;
+        setHeld({ task: t, phase: "stamp" });
+        setSigned({ key: t.key, first: jCtx.first, on: new Date(jOffer.whenMs ?? Date.now()), others: words.others, nextKey: nextAfter(t)?.key ?? null, undo });
+        return;
+      }
+      if (jOffer) raiseCorner(t, offerWords(jOffer, jCtx, jCtx.othersN).declined, undo);
+    } catch (e) {
+      console.error("[to-do] the journey's save failed", e);
+      flash("Couldn’t save that. Nothing was changed.");
+    } finally { setBusy(false); }
+  };
+  /** Phase 6 — the close desk's button: Close the query, or Set the reminder (the flow's own saves), then the corner card */
+  const logClose = async () => {
+    if (!sel || !flow?.commit || !cAns || busy || held || !closeReady(cAns) || cAns.act === "replied") return;
+    const t = sel;
+    setBusy(true);
+    try {
+      const d = await flow.commit();
+      const out = queries.filter((q) => isLive(q) && q.id !== t.query?.id).length;
+      raiseCorner(t, closeCorner(cAns, t.first, out, today), d.undo ?? null);
+    } catch (e) {
+      console.error("[to-do] the close desk's save failed", e);
+      flash("Couldn’t save that. Nothing was changed.");
+    } finally { setBusy(false); }
+  };
+  const signedBack = () => { const g = signed; setSigned(null); cornerHold.current = false; setHeld(null); go(g?.nextKey ?? null); };
+  const signedUndo = async () => {
+    const g = signed;
+    if (!g) return;
+    setSigned(null);
+    try { await g.undo(); } catch { flash("Couldn’t undo that."); }
+    cornerHold.current = false; setHeld(null);
+    go(g.key);
+  };
   const ownDone = async (t: WsTask) => {
     const u = t.userTask;
     if (!u || busy || held) return;
     setBusy(true);
-    const next = nextKeyAfter(t);
-    const ms = milestoneFor(all, t);
-    const groupGone = ms === "group", listGone = ms === "list";
     try {
       const undo = await core.ownDoneWrite(u);
-      finish(t, next, { head: "Done.", msg: "", undo, snack: { msg: `Done: “${(u.text ?? "").trim() || "your task"}”`, sub: "it’s on your Done list" } }, groupGone, listGone);
+      /* To-do journeys v1 · Phase 7 — today's own-task finish and its Undo; then the words strike through, "Done" lands on
+         the slip, and the corner card (in place of the snackbar and the stamp-then-on) */
+      const left = all.filter((x) => x.kind === "own" && x.key !== t.key).length;
+      raiseCorner(t, { title: "Ticked off", line: `${left === 0 ? "None" : left <= 10 ? NUM_WORD[left] : String(left)} of your own tasks left.` }, undo ?? null);
     } catch { flash("Couldn’t save that. Nothing was changed."); } finally { setBusy(false); }
   };
 
@@ -632,10 +731,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         {avatar(t)}
         <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
         {house ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
-          /* To-do arrival v1 · Phase 5 — tucked at every width: "{n} days" on the first line, the rest of the words under it */
-          : <span className="tws-du" data-tws="figure" data-late={fig?.late ? "" : undefined}>{fig ? (() => { const f = tuckFigure(fig); return (
-              <><span className="tws-du1"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>{f.rest ? <small>{f.rest}</small> : null}</>
-            ); })() : null}</span>}
+          /* To-do journeys v1 · Phase 1 — THE FIGURE IS A CHIP: "{n} days" in a pill; the second line ("waiting", "since your
+             reminder") is not drawn, and the whole wording is the chip's title and accessible name */
+          : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (
+              <span className="tws-du tjl-chip" data-tws="figure" data-late={fig.late ? "" : undefined} title={full} aria-label={full} role="img">
+                <span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>
+              </span>
+            ); })() : <span className="tws-du" data-tws="figure" />}
         <span className="tws-qact">
           <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}
             onClick={(e) => { e.stopPropagation(); go(t.key); setPop({ kind: "snooze", opener: e.currentTarget as HTMLElement }); }}>{ZZ}</span>
@@ -654,8 +756,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       const isShut = shut.has(s.id);
       const house = s.id === "house" && !hkMore && s.tasks.length > 4;
       const rows = house ? s.tasks.slice(0, 4) : s.tasks;
+      /* To-do journeys v1 · Phase 1 — EACH GROUP IS ONE TRAY: its band (the count, the name, the chevron) and its rows,
+         in the Where to start pile's colours (todoJourneys.css); a folded group is its band alone */
       return (
-        <React.Fragment key={s.id}>
+        <section key={s.id} className="tjl-tray" data-tjl={s.id} data-band={s.band} data-shut={isShut ? "" : undefined}>
           <div className="tws-gbw" data-tws-group={s.id}>
             <button type="button" className="tws-gb" data-band={s.band} aria-expanded={!isShut} onClick={() => setShut((x) => toggleSet(x, s.id))}>
               <b>{s.name}</b><em>{s.tasks.length}</em><span className="tws58-rule" data-tws58="rule" aria-hidden="true" /><span className="tws-cv" aria-hidden="true">⌄</span>
@@ -673,7 +777,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               {s.id === "yours" ? <button type="button" className="tws-addt" onClick={() => { setMile(null); setAdding(true); }}>+ Add a task</button> : null}
             </>
           )}
-        </React.Fragment>
+        </section>
       );
     });
   })();
@@ -782,63 +886,43 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const chip = deskChip(t, now);
     /* v58 (phase 7): the hawk's bubble wears the task's query stage; a task with no query keeps the blush bubble */
     const deskStage = wsStage(t);
+    const thread = stageThread(t);
     const seqPos = seq.findIndex((x) => x.key === t.key);
     const band = t.group === "wait" ? "wait" : t.group;
     const meta = t.kind === "own" ? "Your task" : [t.agentName, t.agency && t.agency !== t.agentName ? t.agency : ""].filter(Boolean).join(" · ");
     const own = t.kind === "own" && t.userTask;
-    const linked = own && (t.userTask!.queryId || t.userTask!.agentId);
-    const linkQ = own && t.userTask!.queryId ? queries.find((q) => q.id === t.userTask!.queryId) ?? null : null;
-    const linkA = own ? agents.find((a) => a.id === (t.userTask!.agentId ?? linkQ?.agentId)) ?? null : null;
-    const steps = t.userTask?.steps ?? [];
-    /* To-do arrival v1 · Phase 4: a door-only journey flow (desktop, the journey hosted) shows its steps ahead */
-    const cjKind = t.query && (t.kind === "send" || t.kind === "rr") ? "send" as const : t.query && t.kind === "offer" ? "offer" as const : null;
-    const ahead = !own && flow?.door && !flow.questions.length && !flow.commit && cjKind && cardJourneyHosted(cjKind)
-      ? aheadSteps(CJ_SPECS[cjKind]?.stages({} as never, { othersN: 0 } as never) ?? [],
-        { name: t.agentName || t.first, first: t.first },
-        cjKind === "send" ? asksLine(t.first, storedAsks(t.query, [...qLog].map((r, i) => ({ r, k: { time: getActivityTime(r.date), id: String(r.id ?? ""), i } })).sort((a, b) => byEventOrder(a.k, b.k)).map((x) => x.r))) : null)
-      : null;
 
     /* the questions column */
     let main: React.ReactNode;
     if (own) {
+      /* To-do journeys v1 · Phase 7 — YOUR OWN TASK: one column, the headline, and the task as a paper slip (WsOwnTask's
+         desktop variant: every edit its own field, as before). The tick is the footer's Mark as done. A query put on
+         hold in Log a query keeps its "I've sent it" (Log a query v2.1), on the slip. */
       const heldDoor = heldSendDoor(t.userTask);
+      const added = t.userTask!.createdAt ? new Date(t.userTask!.createdAt) : null;
       main = (
-        <>
-          {heldDoor
-            /* Log a query v2.1 · Phase 4 — a query put on hold in Log a query: "I've sent it" opens Log a query at Sent with
-               the agent chosen; logging it completes this task */
-            ? <div className="tws-mnote" data-tws="held"><img src={MENTOR} alt="" /><p>Not sent yet. When it has gone, press “I’ve sent it” and log it.</p>
-                <button type="button" className="tws-btn" data-k="k" data-tws="held-sent" onClick={() => openQueryDrawer(heldDoor)}>I’ve sent it</button></div>
-            : <div className="tws-mnote"><img src={MENTOR} alt="" /><p>{steps.length ? "This one’s yours. Tick the steps off as you go, then mark it done." : "This one’s yours. Mark it done when it’s finished, or break it into steps if it’s a big one."}</p></div>}
+        <div className="tjd" data-tj="desk" data-tj-kind="own">
+          <DeskHead head={<>One of <em>your own</em> tasks.</>}
+            sub={heldDoor ? "Not sent yet. When it has gone, press “I’ve sent it” and log it." : `You added it on ${added ? `${added.getDate()} ${monthLong(added.getFullYear(), added.getMonth())}` : "today"}. Tick it off when it’s done.`} />
           <WsOwnTask task={t.userTask!} today={today} agents={agents} queries={queries} picking={linkPicking} setPicking={setLinkPicking}
             titleOf={(id) => manuscripts.find((m) => m.id === id)?.title?.trim() || null}
+            slip={{ done: held?.task.key === t.key, onHeldSent: heldDoor ? () => openQueryDrawer(heldDoor) : null }}
             w={{ update: (f) => updateUserTask(t.userTask!.id, f), done: () => void ownDone(t), said: (m) => flash(m) }} />
-        </>
+        </div>
       );
     } else if (flow && nd) {
       /* To-do nudge desk v1 · Phase 2 — a nudge is one step: the sentence and its three clean answers (no rail, no
          numbers, no check step); Log it in the footer runs the flow's own commit */
       main = <WsNudgeDesk t={t} nd={nd} today={today} stage={deskStage} otherOpen={nudgeOther} setOtherOpen={setNudgeOther} />;
-    } else if (flow && ahead) {
-      /* To-do arrival v1 · Phase 4 — STEPS AHEAD. A journey task on the desktop (Card journeys v1: a send, an R&R, an
-         offer to answer) has nothing to answer on the desk; the desk lists the steps its journey will take, in the
-         To-do's own rail, none answered here, with the journey's one button under them. The journey opens exactly as
-         before (the same label, the same handler). */
-      main = (
-        <>
-          <div className="tws-mnote" data-tws="hawk" data-tws58-stage={deskStage ?? undefined} style={stageVars(deskStage, t.query?.status) as React.CSSProperties | undefined}><img src={MENTOR} alt="" /><p>{mentorLine(t)}</p></div>
-          <p className="twa-lead" data-twa="lead">{flow.door!.label} takes you through this, one step at a time:</p>
-          <ol className="tws-rail twa-ahead" data-twa="ahead">
-            {ahead.map((st, i) => (
-              <li key={st.key} className="tws-st" data-st={st.done ? "done" : "todo"} data-twa-step={st.key}>
-                <span className="tws-sn" aria-hidden="true">{st.done ? TICK : i + 1}</span>
-                <div className="tws-sx"><span className="tws-sq">{st.strong ? <b>{st.strong}</b> : null}{st.text}</span>{st.sub ? <small className="twa-ssub" data-twa="asks">{st.sub}</small> : null}</div>
-              </li>
-            ))}
-          </ol>
-          <div className="twa-act"><button type="button" className="tws-go" data-tws="primary" data-twa="door" onClick={flow.door!.open}>{flow.door!.label}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button></div>
-        </>
-      );
+    } else if (jSend && jCtx) {
+      /* To-do journeys v1 · Phase 4 — the send asked on the desk (Card journeys v1's Mark sent, in place) */
+      main = <WsSendDesk c={jCtx} agency={t.agency} s={jSend} ui={{ when: null, other: null, ...(jUi as Partial<SendUi>) }} set={setJ} setUi={setJUi} today={today} />;
+    } else if (cAns && t.query && flow) {
+      /* To-do journeys v1 · Phase 6 — close or keep waiting, one decision on the desk */
+      main = <WsCloseDesk t={t} q={t.query} facts={quietFacts(t)} a={cAns} set={setC} today={today} maxWeeks={Math.floor(limitFor(t).ceiling / 7)} />;
+    } else if (jOffer && jCtx) {
+      /* To-do journeys v1 · Phase 5 — the offer answered on the desk (Card journeys v1's Answer an offer, in place) */
+      main = <WsOfferDesk c={jCtx} s={jOffer} ui={{ when: null, ...(jUi as Partial<OfferUi>) }} set={setJ} setUi={setJUi} today={today} />;
     } else if (flow) {
       /* the nudge and Gone quiet lines read the agent's stated reply time, where one is set */
       const facts = t.kind === "quiet" || t.kind === "nudge" ? quietFacts(t) : undefined;
@@ -908,26 +992,16 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const ms = t.query ? manuscripts.find((m) => m.id === t.query!.manuscriptId) ?? null : manuscripts[0] ?? null;
     /* the pending change shows once something has been answered */
     /* once logged, the draft only names the new step (for the card's stamp); the card itself is the live one */
-    const previewDraft = held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
+    const jDraft: Draft | null = jSend ? (jReady || held ? sendDraft(jSend) : {}) : jOffer ? (jReady || held ? offerDraft(jOffer) : {}) : null;
+    const previewDraft = jDraft ? jDraft : held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
     /* v53 (D8): typing dots while questions are open, the future card on the check step, the stamped card once logged */
     const cardMode: "typing" | "future" | "logged" | "plain" = held?.task.key === t.key ? "logged"
+      /* To-do journeys v1: a send or an offer on the desk is typing until every step is answered, then the future step */
+      : jDraft ? (jReady ? "future" : "typing")
       /* To-do nudge desk v1: typing until a day is picked, then the future "You nudged" event, dated to that day */
       : nd ? (nd.picked ? "future" : "typing")
       : onCheck && flow?.draft.ghost ? "future" : flow?.commit && cur < qs.length ? "typing" : "plain";
     const previewFor = () => {
-      if (own) {
-        if (linkQ) return (
-          <ScaledCard kind="query" focusKey={linkQ.id} label={`Open the full query card ↗`} onOpen={() => openLinked(t.userTask!)}>
-            <PreviewQueryCard q={linkQ} row={cardRows.get(linkQ.id) ?? null} agent={linkA} queries={queries} manuscripts={manuscripts} manuscript={manuscripts.find((m) => m.id === linkQ.manuscriptId) ?? null} packages={packages} log={linkLog} draft={null} nowMs={now} quietWeeks={quietWeeks} free={cardFree} mode="plain" />
-          </ScaledCard>
-        );
-        if (linkA) return (
-          <ScaledCard kind="agent" focusKey={linkA.id} label="Open the full agent card ↗" onOpen={() => openLinked(t.userTask!)}>
-            <PreviewAgentCard agent={linkA} queries={queries} activities={activities} agents={agents} manuscript={manuscripts[0] ?? null} manuscripts={manuscripts} personalGenres={currentUser?.personalGenres ?? []} draft={null} nowMs={now} />
-          </ScaledCard>
-        );
-        return null;
-      }
       if (t.kind === "fix" && t.agent) return (
         <ScaledCard kind="agent" focusKey={`${t.key}|${JSON.stringify(previewDraft?.agentPatch ?? {})}`} label="Open the full agent card ↗" onOpen={() => openCard(t)}>
           <PreviewAgentCard agent={t.agent} queries={queries} activities={activities} agents={agents} manuscript={ms} manuscripts={manuscripts} personalGenres={currentUser?.personalGenres ?? []} draft={previewDraft} nowMs={now} />
@@ -941,11 +1015,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       );
       return null;
     };
-    const side = own && !linked ? <div className="tws-wp"><div className="tws-wpl"><span>Linked card</span></div><OwnEmptySide onLink={() => setLinkPicking(true)} /></div>
+    /* Phase 7: an own task has no preview card and no card column: the desk is one column */
+    const side = own ? null
       : (() => { const p = previewFor(); const fut = cardMode === "future" && !!t.query; return p ? (
         <div className="tws-wp" data-tws="side" data-future={fut ? "" : undefined} onMouseMove={clipHover} onMouseLeave={() => setClipPop(null)}>
-          {own ? <div className="tws-wpl"><span>{`Linked: ${(linkA?.name || linkA?.agency || "").trim().split(/\s+/)[0]}’s ${linkQ ? "query" : "agent"} card`}</span></div> : null}
-          {fut ? <p className="tws-flabel" data-tws="future-label">How {t.first}’s card will look once you log it</p> : null}
           {p}
         </div>
       ) : null; })();
@@ -955,11 +1028,25 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     let primary: React.ReactNode = null;
     let progress: string | null = null;
     let back: React.ReactNode = null;
-    if (own) {
-      progress = steps.length ? `${steps.filter((x) => x.done).length} of ${steps.length} steps` : null;
-      primary = <button type="button" className="tws-go" data-tws="primary" disabled={busy} onClick={() => void ownDone(t)}>{TICK}Mark done</button>;
+    /* To-do journeys v1 · Phase 3: while the filled button is disabled, how many steps are left, said beside it */
+    let left = 0;
+    if (cAns && flow) {
+      /* Phase 6: the button names the act; "Record the reply" opens Record a response as built */
+      left = logged ? 0 : closeLeft(cAns);
+      primary = cAns.act === "replied" && flow.door
+        ? <button type="button" className="tws-go" data-tws="primary" onClick={flow.door.open}>Record the reply <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+        : <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={!closeReady(cAns) || busy || logged} onClick={() => void logClose()}>
+          {logged ? <>{TICK}Logged</> : closeVerb(cAns)}</button>;
+    } else if (jSend || jOffer) {
+      /* Phases 4–5: one filled button, disabled until every step is answered; how many are left said beside it */
+      left = logged ? 0 : jLeft;
+      primary = <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={!jReady || busy || logged} onClick={() => void logJourney()}>
+        {logged ? <>{TICK}Logged</> : jOffer ? "Log your answer" : "Log it"}</button>;
+    } else if (own) {
+      primary = <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={busy || logged} onClick={() => void ownDone(t)}>{logged ? <>{TICK}Done</> : "Mark as done"}</button>;
     } else if (flow && nd) {
       /* To-do nudge desk v1: Snooze and Dismiss as now; Log it, disabled until a day is picked; no progress, no Back */
+      left = logged ? 0 : (nd.sent ? 0 : 1) + (nd.picked ? 0 : 1);
       primary = <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={!nd.picked || busy || logged} onClick={() => void logIt()}>{logged ? <>{TICK}Logged</> : flow.verb ?? "Log it"}</button>;
     } else if (flow) {
       const q = cur < qs.length ? qs[cur] : null;
@@ -971,8 +1058,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         primary = <button type="button" className="tws-go" data-tws="primary" data-next="" disabled={!q.answered} onClick={() => setQi(cur + 1)}>Next →</button>;
       } else if (onCheck) {
         primary = <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={busy || logged} onClick={() => void logIt()}>{logged ? <>{TICK}Logged</> : flow.verb ?? "Log it"}</button>;
-      } else if (!qs.length && flow.door && !ahead) {
-        /* (a journey task's button sits under its steps on the desk instead — one button for the one action) */
+      } else if (!qs.length && flow.door) {
         primary = <button type="button" className="tws-go" data-tws="primary" onClick={flow.door.open}>{flow.door.label}</button>;
       }
       progress = !total ? null : `${cur + 1} of ${t.kind === "quiet" && !A.act ? "a few" : total}`;
@@ -986,22 +1072,28 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const batchViewNow: BatchView = batchView ?? openingView(bQueue.length, savedBatchView);
     const footBtns = (
       <>
-          <button ref={snzRef} type="button" className="tws-sb" aria-label={own ? "Move it" : "Snooze"} title={own ? "Move it (S)" : "Snooze (S)"} aria-expanded={pop?.kind === "snooze"} onClick={(e) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: e.currentTarget })}>{ZZ}<span>{own ? "Move it" : "Snooze"}</span><kbd>S</kbd></button>
+          <button ref={snzRef} type="button" className="tws-sb" aria-label="Snooze" title="Snooze (S)" aria-expanded={pop?.kind === "snooze"} onClick={(e) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: e.currentTarget })}>{ZZ}<span>Snooze</span><kbd>S</kbd></button>
           <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>
       </>
     );
     const foot = (
-      <div className="tws-wf" data-tws="footer" data-over={over ? "" : undefined} data-twn-foot={nd ? "" : undefined}>
+      <div className="tws-wf" data-tws="footer" data-over={over ? "" : undefined} data-twn-foot={nd || jSend || jOffer || cAns ? "" : undefined}>
         {footBtns}
         <span className="tws-sp" />
         {progress ? <em className="tws-prog" data-tws="progress">{progress}</em> : null}
         {back}
+        {stepsToGo(left) ? <em className="tj-left" data-tj="left">{stepsToGo(left)}</em> : null}
         {primary}
       </div>
     );
 
     return (
-      <div key={t.key} className="tws-wsx tws-in" data-tws="desk" data-twa-fade={fadeKey === sel.key ? "" : undefined} data-phase={held?.task.key === t.key ? held.phase : undefined} style={{ containerType: "inline-size" } as React.CSSProperties}>
+      /* To-do journeys v1 · Phase 2 — THE STAGE THREAD (lib/todoDeskParts): the query's stage colour under the navy bar
+         and at the top of the card column's ground; none for an own task or housekeeping. A task opened from the list
+         eases in from the list's side (`data-tj-in`); one opened from "Where to start" keeps arrival v1's fade. */
+      <div key={t.key} className="tws-wsx tws-in" data-tws="desk" data-twa-fade={fadeKey === sel.key ? "" : undefined} data-tj-in={fadeKey === sel.key ? undefined : ""}
+        data-tj-thread={thread ? "" : undefined} data-phase={held?.task.key === t.key ? held.phase : undefined}
+        style={{ containerType: "inline-size", ...(threadVars(thread) ?? {}) } as React.CSSProperties}>
         {isBatch ? (
           <WsBatch54 key={`${sel.key}|${bQueue.length}`} queue={bQueue} queries={queries} agents={agents} wordCount={ms?.wordCount ?? null}
             view={batchViewNow} onView={pickBatchView} updateQuery={(id, patch) => db.updateQuery(id, patch)} flash={flash}
@@ -1038,7 +1130,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           <DismissPop t={t} ruleWord={(() => { const r = (t.item.card as BoardCard & { sweepRule?: string }).sweepRule; return r && r in RULE_PLAIN ? RULE_PLAIN[r] : null; })()}
             opener={pop.opener} onClose={() => setPop(null)} onSnoozeInstead={() => setPop({ kind: "snooze", opener: snzRef.current })} onChoose={(c) => void doDismiss(t, c)} />
         ) : null}
-        {corner && corner.key === t.key ? <WsCorner key={corner.key} first={corner.first} next={corner.next} nextFirst={corner.nextFirst} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
+        {corner && corner.key === t.key ? <WsCorner key={corner.key} title={corner.title} line={corner.line} nextLabel={corner.nextLabel} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
       </div>
     );
   })();
@@ -1050,6 +1142,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           {/* v56: the slim bar, first in the page so it is sticky for the whole page; it takes no space and shows once
               the navy panel has gone under it */}
           <WsSlim56 todo={all.length} bd={bd} book={statBook} onAdd={openAdd} />
+          {/* To-do journeys v1 · Phase 5: the full-screen moment, inside the page so it reads the page's tokens */}
+          {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
           {/* v56: the page header is the Query Centre's navy panel — the hawk at the desk, "{n} things to do", "for {book}"
               between rules (one book only), "+ Add a task" and "Quick fill", the ring and "What needs doing". A segment
               settles the page on the pinned workspace, then scrolls the tray to its group. */}
