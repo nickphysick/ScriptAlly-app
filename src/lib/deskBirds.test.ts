@@ -13,7 +13,10 @@ import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
 import { DAY, bwGroups, bwRow, bwRowsFromQc, dayState, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
-import { ANCHOR, DB_LEVELS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbTwoLine, dbUnder, scrollFor } from "./deskBirds";
+import {
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbSizes,
+  dbTwoLine, dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
+} from "./deskBirds";
 
 const NOW = new Date(2026, 10, 25, 12).getTime();
 const T0 = new Date(2026, 10, 25).getTime();
@@ -63,35 +66,60 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
   });
 });
 
-describe("Desktop Birds-eye world v1 — the levels and the scale", () => {
-  it("v1.2: no name column at any level — All 24/16, Months 34/22, Weeks 48/32, every one 0 wide", () => {
-    expect(DB_LEVELS.map((l) => [l.t, l.rh, l.bh, l.nw])).toEqual([["All", 24, 16, 0], ["Months", 34, 22, 0], ["Weeks", 48, 32, 0]]);
+describe("Desktop Birds-eye world v1.2 — one smooth zoom", () => {
+  it("zoom 1 fits the whole campaign to the card, edge to edge (no name column)", () => {
+    const s = dbScale(rows(), 1, 1100);
+    expect(s.TW).toBe(1098);
+    expect(s.X(s.ext.D1)).toBeCloseTo(1098, 6);
+    expect([s.rh, s.bh, s.mk]).toEqual([24, 16, 16]);
   });
-  it("All fits the whole campaign to the width; Months shows about 120 days, Weeks about 42, edge to edge", () => {
-    const all = dbScale(rows(), 0, 1100), m = dbScale(rows(), 1, 1100), w = dbScale(rows(), 2, 1100);
-    expect(all.TW).toBe(1098);
-    expect(all.X(all.ext.D1)).toBeCloseTo(1098, 6);
-    expect(1100 / m.PPD).toBeCloseTo(120, 6);
-    expect(1100 / w.PPD).toBeCloseTo(42, 6);
+  it("the most zoom is about one month across the card, and it clamps there", () => {
+    const s = dbScale(rows(), 1e6, 1100);
+    expect(s.z).toBeCloseTo(s.zmax, 9);
+    expect(1100 / s.PPD).toBeCloseTo(DB_ZOOM_DAYS, 6);
+    expect(dbScale(rows(), 0.2, 1100).z).toBe(1);
   });
-  it("a level switch keeps its anchor day at 72% across", () => {
-    const s = dbScale(rows(), 2, 1200), vis = 1200 - s.NW;
-    const left = scrollFor(s, -30, vis);
-    expect(anchorDay(s, left, vis)).toBeCloseTo(-30, 6);
-    expect(s.X(-30) - left).toBeCloseTo(vis * ANCHOR, 6);
+  it("rows grow 24 → 60 and bars 16 → 44 by the zoom's log position, full by ×5", () => {
+    expect(dbSizes(1, 20)).toEqual({ rh: 24, bh: 16, mk: 16 });
+    expect(dbSizes(Math.sqrt(5), 20)).toEqual({ rh: 42, bh: 30, mk: 19 });
+    expect(dbSizes(5, 20)).toEqual({ rh: 60, bh: 44, mk: 22 });
+    expect(dbSizes(12, 20)).toEqual({ rh: 60, bh: 44, mk: 22 });
+    /* a campaign whose most zoom is under ×5 reaches full size at its most */
+    expect(dbSizes(3, 3)).toEqual({ rh: 60, bh: 44, mk: 22 });
   });
-  it("the ruler: months (with the year on January), Monday ticks at Months and Weeks, Monday dates at Weeks only", () => {
-    const pick = (lv: 0 | 1 | 2) => dbRuler(dbScale(rows(), lv, 1200), lv, NOW);
-    const m0 = pick(0);
-    expect(m0.every((m) => m.k === "month")).toBe(true);
-    expect(m0.map((m) => m.t)).toContain("Jan 2027");
-    expect(m0.map((m) => m.t)).toContain("Sep");
-    expect(pick(1).some((m) => m.k === "tick")).toBe(true);
-    expect(pick(1).some((m) => m.k === "day")).toBe(false);
-    const d2 = pick(2).filter((m) => m.k === "day");
+  it("the slider is logarithmic: 0 fits all, 100 is the most, and it round-trips", () => {
+    expect(zoomToSlider(1, 16)).toBe(0);
+    expect(zoomToSlider(16, 16)).toBe(100);
+    expect(zoomToSlider(4, 16)).toBe(50);
+    expect(sliderToZoom(50, 16)).toBeCloseTo(4, 9);
+  });
+  it("a zoom keeps the day under its point; arrival and + / − use 72% across", () => {
+    const a = dbScale(rows(), 2, 1200), b = dbScale(rows(), 3.7, 1200);
+    const day = anchorDay(a, 140, 1200, 300 / 1200);
+    expect((keepDayAt(b, day, 300) + 300) / b.PPD + b.ext.D0).toBeCloseTo(day, 6);
+    const left = scrollFor(b, -30, 1200);
+    expect(anchorDay(b, left, 1200)).toBeCloseTo(-30, 6);
+    expect(b.X(-30) - left).toBeCloseTo(1200 * ANCHOR, 6);
+  });
+  it("the ruler adapts: months always (the year on January), Monday ticks from 5px a day, their dates from 14px", () => {
+    const at = (z: number) => { const s = dbScale(rows(), z, 900); return { s, m: dbRuler(s, NOW) }; };
+    const fit = at(1);
+    expect(fit.s.PPD).toBeLessThan(DB_TICKS_PPD);
+    expect(fit.m.every((m) => m.k === "month")).toBe(true);
+    const wide = dbRuler(dbScale(rows(), 1, 1200), NOW).map((m) => m.t);
+    expect(wide).toContain("Jan 2027");
+    expect(wide).toContain("Sep");
+    const mid = at(DB_TICKS_PPD / fit.s.PPD + 0.01);
+    expect(mid.m.some((m) => m.k === "tick")).toBe(true);
+    expect(mid.m.some((m) => m.k === "day")).toBe(false);
+    const close = at(DB_DATES_PPD / fit.s.PPD + 0.01);
+    expect(close.m.some((m) => m.k === "month")).toBe(true);
+    const d2 = close.m.filter((m) => m.k === "day");
     expect(d2.length).toBeGreaterThan(4);
-    /* the day numbers run forwards */
     for (let i = 1; i < d2.length; i++) expect(d2[i].d).toBeGreaterThan(d2[i - 1].d);
+    /* labels step aside from the Today pill */
+    const x0 = close.s.X(0);
+    expect(close.m.filter((m) => m.k !== "tick").every((m) => Math.abs(m.x - x0) >= 40)).toBe(true);
   });
   it("the cursor's words: \"Today\", a weekday and date, the year only in another year", () => {
     expect(cursorDay(0, NOW)).toBe("Today");
@@ -120,6 +148,22 @@ describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
     expect(dbUnder(244, 8, 112, 120)).toBe(false);
     expect(dbUnder(101, 8, 112, 120)).toBe(true);
     expect(dbUnder(99, 8, 112, 120)).toBe(false);
+  });
+});
+
+describe("Desktop Birds-eye world v1.2 — the zoom control replaces the levels", () => {
+  const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  it("the band carries − [slider] +, and no All / Months / Weeks", () => {
+    expect(src).toMatch(/data-dbw="zoom-out"/);
+    expect(src).toMatch(/type="range"[^>]*data-dbw="zoom-range"/);
+    expect(src).toMatch(/data-dbw="zoom-in"/);
+    expect(src).not.toMatch(/data-dbw="level"|"Months"|"Weeks"/);
+  });
+  it("\"See it all\" shows only zoomed in, and fits all", () => {
+    expect(src).toMatch(/data-dbw="fit" hidden=\{!zoomed\} onClick=\{fitAll\}>See it all</);
+  });
+  it("+ / − / 0 are the registry's keys, bound here", () => {
+    for (const k of ["qcZoomIn", "qcZoomOut", "qcZoomFit"]) expect(src).toContain(`matchesShortcut(SHORTCUTS.${k}, e)`);
   });
 });
 

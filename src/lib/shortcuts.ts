@@ -88,6 +88,10 @@ export const SHORTCUTS = {
   qcOpen:           { chords: [k("Enter")], label: "Open the query", scope: "Query Centre", bound: "src/components/queries/centre/useQcListKeys.ts", inFields: "stands down" },
   qcAct:            { chords: [k("l")], label: "Start the query's next action", scope: "Query Centre", bound: "src/components/queries/centre/useQcListKeys.ts", inFields: "stands down" },
   qcLetGo:          { chords: [k("Escape")], label: "Clear the search, then let go of the query", scope: "Query Centre", bound: "src/components/queries/centre/useQcListKeys.ts", inFields: "works" },
+  /* desktop Birds-eye world v1.2: the smooth zoom's keys, while Birds-eye shows (not in a field) */
+  qcZoomIn:         { chords: [k("+"), k("=")], label: "Zoom Birds-eye in", scope: "Query Centre", bound: "src/components/queries/centre/DeskBirds.tsx", inFields: "stands down" },
+  qcZoomOut:        { chords: [k("-")], label: "Zoom Birds-eye out", scope: "Query Centre", bound: "src/components/queries/centre/DeskBirds.tsx", inFields: "stands down" },
+  qcZoomFit:        { chords: [k("0")], label: "See all of Birds-eye", scope: "Query Centre", bound: "src/components/queries/centre/DeskBirds.tsx", inFields: "stands down" },
   /* Responses v2 — the list of nos */
   respFind:         { chords: [k("/")], label: "Find in your Rejection collection", scope: "Responses", bound: "src/components/responses/RspCollection.tsx", inFields: "stands down" },
   respDown:         { chords: [k("j"), k("ArrowDown")], label: "Next answer, with one open", scope: "Responses", bound: "src/components/responses/RspPanel.tsx", inFields: "stands down" },
