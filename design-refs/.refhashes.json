@@ -1308,7 +1308,8 @@
     "design-refs/todo-nudge-desk-v2/disc-partial.png": "6b31fced529309292edca599e1b275c6fe234381b9d9a3ed4ce415bc6d40f48d",
     "design-refs/todo-nudge-desk-v2/mentor.png": "50d5b647c28820c31ee0ce2fe92124f00b13ede6a77bdf7657a79043f1cb2aef",
     "design-refs/todo-nudge-desk-v2/page.jpg": "a53c0f56afc0b5bdf98b300ba86078f7311dcaedfaae13d3b72e69cff740ef9b",
-    "design-refs/todo-nudge-desk-v2/todo-nudge-desk-v2.html": "74307e4a04b6dcfe143442c09c160db1fb3a5fd1ad23cb5099f90be88976f47b"
+    "design-refs/todo-nudge-desk-v2/todo-nudge-desk-v2.html": "74307e4a04b6dcfe143442c09c160db1fb3a5fd1ad23cb5099f90be88976f47b",
+    "design-refs/sidebar-layout-v1/sidebar-layout-v1.html": "70b901aeb25427c8246057719b3fce174dcb9b877c05e3188feb39d31d01e98a"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
