@@ -34,7 +34,8 @@ describe("Coming up v1 — the card", () => {
     expect(h).toContain('data-d2-card="coming-up"');
     expect(h).toContain(`style="background:${STAGE_COLOURS.queried.band}"`);
     expect(h).toMatch(new RegExp(`<h2 class="os-cardttl d2-cardttl">${CU_TITLE}</h2>`));
-    expect(h).toContain(`data-cu="birds" data-n="${ITEMS.length}">See all ${ITEMS.length} →</button>`);
+    /* Dashboard hover v1 — the "→" in a span of its own (it steps on hover); the text is unchanged */
+    expect(h).toContain(`data-cu="birds" data-n="${ITEMS.length}">See all ${ITEMS.length} <span class="d2-ar">→</span></button>`);
   });
   it("each row is focusable and opens its query; the glyph is the StatusDot, 15px, with no disc behind it", () => {
     const h = render(ITEMS);
@@ -68,7 +69,7 @@ describe("Expected back (With you + Expected back v1) — the head and the footn
     <ComingUp loading={false} items={ITEMS} total={ITEMS.length + n} nowMs={NOW} quietDays={42} active={false} onOpen={() => {}} onBirds={() => {}} onLog={() => {}} />);
   it("the head (v1.1): the title alone on the left, then \"See all N →\" (N every match) opening Birds-eye; no count, no info icon", () => {
     const h = more(2), band = h.slice(0, h.indexOf('data-cu="body"'));
-    expect(band).toMatch(/<h2 class="os-cardttl d2-cardttl">Expected back<\/h2><span class="d2-meta"><button[^>]*data-cu="birds" data-n="4">See all 4 →</);
+    expect(band).toMatch(/<h2 class="os-cardttl d2-cardttl">Expected back<\/h2><span class="d2-meta"><button[^>]*data-cu="birds" data-n="4">See all 4 <span class="d2-ar">→<\/span></);
     expect(band).not.toContain("d2-cnt");
     expect(band).not.toContain("eb-ib");
     expect(render([])).not.toContain('data-cu="birds"');

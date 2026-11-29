@@ -28,7 +28,7 @@ import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
-import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllN, type WyWhen } from "../../../lib/withYou";
+import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllParts, type WyWhen } from "../../../lib/withYou";
 import "./nextUp.css";
 
 /** how many tasks the card shows: the top one and the next two */
@@ -137,7 +137,7 @@ export const Dash2Next: React.FC<{
     <Frame tone="paper" title={WY_TITLE} label={WY_TITLE} probe="next" loading={loading}
       bandStyle={head ? { background: head } : undefined} data={{ stage: stage ?? "none" }}
       /* v1.1 — title left, "See all N →" right; no separate count. None to see, no link (the empty panel says so) */
-      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={n} onClick={onSeeAll}>{seeAllN(n)}</button> : null}>
+      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={n} onClick={onSeeAll}>{seeAllParts(n)[0]}<span className="d2-ar">{seeAllParts(n)[1]}</span></button> : null}>
       <div className="d2-body d2-next" data-d2="next" data-n={n}
         /* the measurement's probe: every query With you holds (tests/e2e/dashWithYou.measure.ts, WY-1) */
         data-qids={items.map(queryIdOf).filter(Boolean).join(" ")}>

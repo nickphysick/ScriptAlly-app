@@ -32,7 +32,7 @@ import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
   EB_FOOT, cuDayAt, cuEmptyScale, cuRuler, cuScale, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
-import { seeAllN } from "../../../lib/withYou";
+import { seeAllParts } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
 import "./comingUp.css";
 
@@ -144,7 +144,7 @@ export const ComingUp: React.FC<{
   return (
     <Frame tone="sand" bandStyle={{ background: STAGE_COLOURS.queried.band }} title={CU_TITLE} label={CU_TITLE} probe="coming-up" loading={loading} className="cu1"
       /* v1.1 — title left, "See all N →" right (it opens Birds-eye, as "Birds-eye view →" did); no separate count */
-      meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllN(total)}</button> : null}>
+      meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllParts(total)[0]}<span className="d2-ar">{seeAllParts(total)[1]}</span></button> : null}>
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
           {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty ? (
