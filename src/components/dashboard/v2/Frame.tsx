@@ -25,9 +25,13 @@ export const Frame: React.FC<{
   bandStyle?: React.CSSProperties;
   /** extra `data-*` attributes for the section (the founding card's figures, read by its lock) */
   data?: Record<string, string | number | undefined>;
+  /** Dashboard hover v1: the pointer arriving on and leaving the card (With you's journey plays once per arrival) */
+  onPointerEnter?: React.PointerEventHandler<HTMLElement>;
+  onPointerLeave?: React.PointerEventHandler<HTMLElement>;
   children: React.ReactNode;
-}> = ({ tone, title, meta, after, label, probe, loading, className, bandStyle, data, children }) => (
+}> = ({ tone, title, meta, after, label, probe, loading, className, bandStyle, data, onPointerEnter, onPointerLeave, children }) => (
   <section className={`os-card d2-card${className ? ` ${className}` : ""}`} role="group" aria-label={label} data-d2-card={probe} data-loading={loading ? "1" : "0"}
+    onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}
     {...Object.fromEntries(Object.entries(data ?? {}).filter(([, v]) => v !== undefined).map(([k, v]) => [`data-${k}`, v]))}>
     <div className="os-frame">
       <div className={`os-band d2-tone--${tone}`} style={bandStyle}>
