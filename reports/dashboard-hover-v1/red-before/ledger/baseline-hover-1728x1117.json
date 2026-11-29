@@ -1,0 +1,140 @@
+[
+ {
+  "id": "H-4",
+  "where": "1728x1117 at rest",
+  "ok": false,
+  "note": "nothing plays on load: {\"play\":false,\"fill\":[\"nu-draw\"],\"stops\":[[],[],[],[]]}"
+ },
+ {
+  "id": "H-1",
+  "where": "1728x1117 next lift",
+  "ok": false,
+  "note": "top 269.78 → 269.78 (Δ0.00) · z-index 1"
+ },
+ {
+  "id": "H-2",
+  "where": "1728x1117 next arrow",
+  "ok": false,
+  "note": "\"→\" moved undefinedpx right within its card (arrow span absent)"
+ },
+ {
+  "id": "H-3",
+  "where": "1728x1117 next hovered",
+  "ok": true,
+  "note": "other boxes moved [] · layout unchanged"
+ },
+ {
+  "id": "H-8",
+  "where": "1728x1117 next hovered",
+  "ok": true,
+  "note": "nothing cut"
+ },
+ {
+  "id": "H-1",
+  "where": "1728x1117 next restored",
+  "ok": true,
+  "note": "top 269.78 (rest 269.78)"
+ },
+ {
+  "id": "H-1",
+  "where": "1728x1117 back lift",
+  "ok": false,
+  "note": "top 635.78 → 635.78 (Δ0.00) · z-index 1"
+ },
+ {
+  "id": "H-2",
+  "where": "1728x1117 back arrow",
+  "ok": false,
+  "note": "\"→\" moved undefinedpx right within its card (arrow span absent)"
+ },
+ {
+  "id": "H-3",
+  "where": "1728x1117 back hovered",
+  "ok": true,
+  "note": "other boxes moved [] · layout unchanged"
+ },
+ {
+  "id": "H-8",
+  "where": "1728x1117 back hovered",
+  "ok": true,
+  "note": "nothing cut"
+ },
+ {
+  "id": "H-1",
+  "where": "1728x1117 back restored",
+  "ok": true,
+  "note": "top 635.78 (rest 635.78)"
+ },
+ {
+  "id": "H-9",
+  "where": "1728x1117 (recorded)",
+  "ok": true,
+  "note": "hawk shadow images on the page: []"
+ },
+ {
+  "id": "H-4",
+  "where": "1728x1117 enter",
+  "ok": false,
+  "note": "{\"play\":false,\"plays\":0,\"fill\":[\"nu-draw\"],\"stops\":[{\"reached\":\"1\",\"cur\":false,\"anim\":[]},{\"reached\":\"1\",\"cur\":false,\"anim\":[]},{\"reached\":\"1\",\"cur\":true,\"anim\":[]},{\"reached\":\"0\",\"cur\":false,\"anim\":[]}],\"button\":[]}"
+ },
+ {
+  "id": "H-4",
+  "where": "1728x1117 moves inside",
+  "ok": false,
+  "note": "plays 0 → 0 on entry → 0 after 12 moves inside · fill start [5349.971999879926] → [5349.971999879926]"
+ },
+ {
+  "id": "H-4",
+  "where": "1728x1117 plays once",
+  "ok": true,
+  "note": "after 1.2s: [\"nu-draw\"] (finished, never looping)"
+ },
+ {
+  "id": "H-4",
+  "where": "1728x1117 leave + enter replays",
+  "ok": false,
+  "note": "after leave play false · after re-entry play false, plays 0, fill [\"nu-draw\"]"
+ },
+ {
+  "id": "H-5",
+  "where": "1728x1117 row",
+  "ok": false,
+  "note": "text x 168.00 → 168.00"
+ },
+ {
+  "id": "H-3",
+  "where": "1728x1117 With you row hovered",
+  "ok": true,
+  "note": "other boxes moved []"
+ },
+ {
+  "id": "H-8",
+  "where": "1728x1117 With you row hovered",
+  "ok": true,
+  "note": "nothing cut"
+ },
+ {
+  "id": "H-5",
+  "where": "1728x1117 row leave",
+  "ok": true,
+  "note": "back to 168.00"
+ },
+ {
+  "id": "H-6",
+  "where": "1728x1117 where",
+  "ok": false,
+  "note": "rows [[\"wy1-q-gap\",-7,false],[\"wy1-q-r02\",2,false],[\"wy1-q-r06\",6,false],[\"wy1-q-r10\",10,false],[\"wy1-q-r15\",15,false]]"
+ },
+ {
+  "id": "H-6",
+  "where": "1728x1117 width",
+  "ok": true,
+  "note": "from the today line [] (left Δ from the today line, right Δ from the bar's end, under caption/marks)"
+ },
+ {
+  "id": "ERR",
+  "where": "1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]
