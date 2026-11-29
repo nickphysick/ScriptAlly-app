@@ -83,24 +83,30 @@ const fit = (page: Page) => page.evaluate(() => {
     room: Math.round(foot.getBoundingClientRect().top - bottom), qScrolls: q.scrollHeight > q.clientHeight + 1, qOver: q.scrollHeight - q.clientHeight,
     pageScrolls: sc ? sc.scrollHeight - sc.clientHeight - sc.scrollTop > 1 : false, rt: rt ? Math.round(rt.getBoundingClientRect().height) : null,
     qw: Math.round(q.getBoundingClientRect().width),
+    wpW: (() => { const wp = root.querySelector<HTMLElement>('[data-tws="desk"] .tws-wp'); return wp ? Math.round(wp.getBoundingClientRect().width) : null; })(),
+    rail: !!root.querySelector('[data-twr="rail"]'),
   };
 });
 
-type Row = { id: string; desk: string; step: string; room: number; qScrolls: boolean; qOver: number; pageScrolls: boolean; rt: number | null; qw: number };
+type Row = { id: string; desk: string; step: string; room: number; qScrolls: boolean; qOver: number; pageScrolls: boolean; rt: number | null; qw: number; wpW?: number | null; rail?: boolean };
 const DESKS = ["send-partial", "send-full", "send-revision", "nudge", "offer", "close", "own"] as const;
 
 for (const vp of SIZES) if (!ONLY || ONLY.has(String(vp.w))) test(`fit at ${vp.w}×${vp.h}: every desk, every step`, async ({ page }) => {
   await openRoute(page, "/todo", { width: vp.w, height: vp.h });
   await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
   await page.locator(`${PG} [data-twr="unfold"]`).click();
-  await expect(page.locator(`${PG} [data-tws-row][aria-current="true"]`)).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(`${PG} [data-tws="desk-title"]`)).toBeVisible({ timeout: 20_000 });
   await settle(page, 800); await pin(page);
+  /* below the breakpoint the list is the rail while a task is open: read its rows through the list opened over the desk */
+  const over = await page.locator(`${PG} [data-twr="rail"][data-twr-mode="desk"]`).count() > 0;
+  if (over) { await page.locator(`${PG} [data-twr="unfold"]`).click(); await page.waitForTimeout(500); }
   /* every group open, so every row is in the list (Housekeeping starts folded) */
   for (const g of ["wait", "nudge", "quiet", "yours"]) {
     const shut = page.locator(`${PG} .tjl-tray[data-tjl="${g}"][data-shut] .tws-gb`);
     if (await shut.count()) await shut.click();
   }
   const all = await rows(page);
+  if (over) { await page.keyboard.press("Escape"); await page.waitForTimeout(400); }
   const pick: Record<(typeof DESKS)[number], string | undefined> = {
     "send-partial": all.find((r) => r.kind === "send" && /your partial$/.test(r.title))?.key,
     "send-full": all.find((r) => r.kind === "send" && /your full$/.test(r.title))?.key,
@@ -114,7 +120,7 @@ for (const vp of SIZES) if (!ONLY || ONLY.has(String(vp.w))) test(`fit at ${vp.w
   const take = async (desk: string, step: string) => {
     await settle(page, 450);
     const f = await fit(page);
-    if (!f) { out.push({ id: `${desk}/${step}`, desk, step, room: NaN, qScrolls: true, qOver: NaN, pageScrolls: true, rt: null, qw: 0 }); return; }
+    if (!f) { out.push({ id: `${desk}/${step}`, desk, step, room: NaN, qScrolls: true, qOver: NaN, pageScrolls: true, rt: null, qw: 0, wpW: null, rail: false }); return; }
     out.push({ id: `${desk}/${step}`, desk, step, ...f });
     await page.screenshot({ path: `${DIR}/shots/fit-${vp.w}-${desk}-${step}.png` });
   };

@@ -149,6 +149,10 @@ const SENT_STATUS = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_
 const shortTask = (n: WsTask): string => n.kind === "send" ? `${n.first}’s ${n.title.endsWith("full") ? "full" : "partial"}` : n.kind === "rr" ? `${n.first}’s revision`
   : n.kind === "offer" ? `${n.first}’s offer` : n.kind === "nudge" ? `Nudge ${n.first}` : n.kind === "quiet" ? n.first
   : n.title.length > 28 ? `${n.title.slice(0, 27)}…` : n.title;
+/** To-do journeys v1.2 · Phase 4 — the breakpoint: below it (and from 768px), an open task shows the list as its rail.
+ *  Started at 1440 and raised by measurement (tests/e2e/todoFitBreakpoint.measure.ts): with the list open the reply-time
+ *  card wraps to 217px up to 1458 and is 177px, as at 1512, from 1459. */
+export const TASK_RAIL_QUERY = "(min-width: 768px) and (max-width: 1458.98px)";
 const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 /** To-do journeys v1.1 · Phase 3: the success screen's facts, taken when the desk is logged (the answers, for Undo) */
 interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers }
@@ -190,6 +194,15 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   };
   /* the clock, re-read each minute */
   const [now, setNow] = useState(() => Date.now());
+  /* v1.2 · Phase 4: is the window below the breakpoint (the media query, read live; never stored)? */
+  const [narrow, setNarrow] = useState(() => { try { return window.matchMedia(TASK_RAIL_QUERY).matches; } catch { return false; } });
+  useEffect(() => {
+    let m: MediaQueryList;
+    try { m = window.matchMedia(TASK_RAIL_QUERY); } catch { return undefined; }
+    const f = () => setNarrow(m.matches);
+    f(); m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 60000); return () => window.clearInterval(id); }, []);
   /* To-do on the phone v1, Phase A: the workspace's brain is useWsCore, shared with the phone (moved, unchanged) */
   const core = useWsCore(now);
@@ -276,8 +289,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      desk, the logged task is held there. Any move off it ends the hold. */
   const [corner, setCorner] = useState<Corner | null>(null);
   const cornerHold = useRef(false);
+  /* To-do journeys v1.2 · Phase 4 — below the breakpoint the list opened OVER the desk (the rail's », or a group), and the
+     button that opened it (focus goes back to it when it folds). Any task chosen folds it. */
+  const [listOver, setListOver] = useState<{ opener: HTMLElement | null } | null>(null);
   const go = useCallback((key: string | null) => {
     if (cornerHold.current) { cornerHold.current = false; setHeld(null); }
+    setListOver(null);
     setCorner(null);
     setFadeKey(key && !selRef.current ? key : null);
     setNudgeOther(false);
@@ -519,6 +536,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setA(c.answers);
   };
   useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);
+  /* v1.2 · Phase 4: Esc folds the list opened over the desk (one layer above the page's own Esc) */
+  useEscapeLayer(!!listOver, () => closeOver(), ESC_LEVEL.page);
   /* "Next: …": the task after this one in the list's order, in short ("Jonathan’s full"), or Where to start */
   const nextAfter = (t: WsTask): WsTask | null => { const i = order.findIndex((x) => x.key === t.key); return order.slice(i + 1).find((x) => x.key !== t.key) ?? null; };
   const nextLabelOf = (n: WsTask | null) => (!n ? "Where to start" : `Next: ${shortTask(n)}`);
@@ -650,13 +669,30 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding;
   /* To-do nudge desk v1 · Phase 1: back to "Where to start" — nothing open, the visit's memory follows (its effect) */
   const goBack = () => { setRunLightState(null); go(null); };
+  /** v1.2 · Phase 4: the list over the desk — opened from the rail, folded back by Esc, a click outside or « */
+  const openOver = (opener: HTMLElement | null, group?: string) => {
+    setListOver({ opener });
+    if (group) window.setTimeout(() => jump(group), 60);
+    window.setTimeout(() => {
+      const t = [...document.querySelectorAll<HTMLElement>('[data-tj="list-over"]')].find((e) => e.getBoundingClientRect().width > 0);
+      (t?.querySelector<HTMLElement>('[data-tws-row][aria-current="true"]') ?? t?.querySelector<HTMLElement>("[data-tws-row], button"))?.focus({ preventScroll: true });
+    }, 80);
+  };
+  const closeOver = () => setListOver((o) => { if (o?.opener) window.setTimeout(() => o.opener?.focus(), 0); return null; });
   /* To-do start v2 · Phase 1 — THE LIST'S ONE FOLD, three states: open, the « strip (the writer's choice, saved), and the
      rail (while "Where to start" shows; also while the tasks load with no task asked for, so arrival never animates the
      list shut; a failed load opens the list, where Retry is). One grid column and one transition on `.tws-ws`. */
   /* ⚠️ THE RAIL NEEDS NO TASK CHOSEN (`selKey`), NOT MERELY NONE FOUND (`sel`). A save's local snapshot drops the task a
      moment before the desk holds it (Log it, Mark done) or moves on (Snooze, Dismiss); keyed on `sel`, the list folded
      to the rail for that render and came back remounted at its top. */
-  const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : slim ? "strip" : "open";
+  /* To-do journeys v1.2 · Phase 4 — BELOW THE BREAKPOINT, A TASK OPEN SHOWS THE LIST AS ITS RAIL. A property of the window's
+     width (`TASK_RAIL_QUERY`), never stored: widening past it brings the three columns back, narrowing folds the list;
+     the writer's answers are the page's own state and survive both. At and above it, the fold is exactly as before. */
+  const deskRail = narrow && loaded && !!selKey && !adding;
+  /* widening past the breakpoint (or the task closing) folds any list opened over the desk — ⚠️ declared below deskRail,
+     which its dependency list reads during render */
+  useEffect(() => { if (!deskRail && listOver) setListOver(null); }, [deskRail]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
   const railEase = useRef(false);
@@ -1153,6 +1189,29 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     );
   })();
 
+  /* the list as the tray draws it: in its column, or (v1.2 · Phase 4, `over`) opened over the desk below the breakpoint */
+  const fullTray = (over: boolean) => (
+            <aside className="tws-tray" data-tws="tray" aria-label="Your tasks" data-tj={over ? "list-over" : undefined}
+              role={over ? "dialog" : undefined} aria-modal={over ? false : undefined}>
+              <div className="tws55-th">
+                <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length : null}
+                  searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
+                  menu={menu} onMenu={setMenu}
+                  filters={filters} onType={(k) => { setTab("todo"); setFilters((f) => ({ ...f, types: toggleSet(f.types, k) })); }}
+                  onWhen={(k) => { setTab("todo"); setFilters((f) => ({ ...f, whens: toggleSet(f.whens, k) })); }}
+                  onClear={clearFilters}
+                  grouping={grouping} onGroup={(g) => { setTab("todo"); setGrouping(g); }} groupings={WS_GROUPINGS}
+                  onCollapse={() => (over ? closeOver() : setSlim(true))} menuRef={filtRef}
+                  extra={<button type="button" className="tws-mlink" data-tws="tags-open" onClick={() => { setMenuState(false); setTagsOpen(true); }}>Manage your tags</button>} />
+                {!loaded && load.still ? <TrayStill /> : null}
+                {tab === "todo" && fLine ? (
+                  <p className="tws55-fline" data-tws55="fline">{fLine} · <button type="button" data-tws55="fline-clear" onClick={clearFilters}>Clear</button></p>
+                ) : null}
+              </div>
+              <div className="tws-tl" data-tws="list" data-twa-lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : undefined}>{trayBody}</div>
+            </aside>
+  );
+
   return (
     <div ref={rootRef} className="tws-root" data-tws="root">
       <WorkspacePageGrid className="tws-wpg" scrollLabel="To-do list" masthead={null}>
@@ -1173,12 +1232,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}
           <span className="twl-live" role="status" aria-live="polite" data-twl="live">{loaded || load.phase === "failed" ? "" : LOAD_WORDS.live}</span>
-          <div className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined}
+          <div className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined} data-tj-deskrail={deskRail ? "" : undefined}
             data-twr-ease={railEase.current ? "" : undefined} aria-busy={loaded ? undefined : true} data-twl-phase={load.phase} data-twl-enter={load.entering ? "" : undefined}>
             {fold === "rail" ? (
               <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND} startIcon={OVERVIEW}
                 onUnfold={() => { if (order[0]) openFromStart(order[0].key); }} firstKey={order[0]?.key ?? null} onOpen={openFromStart}
-                lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : null} />
+                lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : null}
+                desk={deskRail ? { current: sel?.group ?? null, expanded: !!listOver, onStart: goBack,
+                  onUnfold: (el) => (listOver ? closeOver() : openOver(el)), onGroup: (id, el) => openOver(el, id) } : undefined} />
             ) : fold === "strip" ? (
               /* v55 (D5): the tray as a 64px strip — » and one round count per category group (the name is its
                  tooltip); a click anywhere on the strip opens the tray again */
@@ -1189,25 +1250,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
                 ))}
               </aside>
             ) : (
-            <aside className="tws-tray" data-tws="tray" aria-label="Your tasks">
-              <div className="tws55-th">
-                <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length : null}
-                  searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
-                  menu={menu} onMenu={setMenu}
-                  filters={filters} onType={(k) => { setTab("todo"); setFilters((f) => ({ ...f, types: toggleSet(f.types, k) })); }}
-                  onWhen={(k) => { setTab("todo"); setFilters((f) => ({ ...f, whens: toggleSet(f.whens, k) })); }}
-                  onClear={clearFilters}
-                  grouping={grouping} onGroup={(g) => { setTab("todo"); setGrouping(g); }} groupings={WS_GROUPINGS}
-                  onCollapse={() => setSlim(true)} menuRef={filtRef}
-                  extra={<button type="button" className="tws-mlink" data-tws="tags-open" onClick={() => { setMenuState(false); setTagsOpen(true); }}>Manage your tags</button>} />
-                {!loaded && load.still ? <TrayStill /> : null}
-                {tab === "todo" && fLine ? (
-                  <p className="tws55-fline" data-tws55="fline">{fLine} · <button type="button" data-tws55="fline-clear" onClick={clearFilters}>Clear</button></p>
-                ) : null}
-              </div>
-              <div className="tws-tl" data-tws="list" data-twa-lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : undefined}>{trayBody}</div>
-            </aside>
+            fullTray(false)
             )}
+            {/* v1.2 · Phase 4: below the breakpoint, the full list over the desk, anchored to the workspace's left edge at its
+                normal width; the desk dimmed behind it; a click outside folds it back */}
+            {deskRail && listOver ? <><div className="tj-scrim" data-tj="scrim" aria-hidden="true" onClick={closeOver} />{fullTray(true)}</> : null}
             <section className="tws-desk" data-tws="desk-col">{desk}
               {mile ? (
                 <div className="tws-mile" data-tws="milestone" role="status">

@@ -44,18 +44,27 @@ export interface RailProps {
   startIcon: React.ReactNode;
   /** the group a pile or a disc on "Where to start" is lighting (arrival v1's lighting, now that no rows show) */
   lit?: string | null;
+  /**
+   * To-do journeys v1.2 · Phase 4 — THE SAME RAIL WHILE A TASK IS OPEN (below the breakpoint): » and a group open the
+   * list over the desk (the opener is passed, for focus to come back to it); Start goes back to Where to start; the open
+   * task's group is highlighted. Absent: the rail as Where to start draws it, unchanged.
+   */
+  desk?: { current: WsGroupId | null; expanded: boolean; onUnfold: (opener: HTMLElement) => void; onGroup: (id: WsGroupId, opener: HTMLElement) => void; onStart: () => void };
 }
 
-export const WsRail: React.FC<RailProps> = ({ sections, glyph, onUnfold, firstKey, onOpen, expandIcon, startIcon, lit }) => (
-  <aside className="tws-tray twr-rail" data-tws="tray" data-twr="rail" aria-label="Your tasks">
-    <button type="button" className="twr-b twr-ex" data-twr="unfold" data-twr-open={firstKey ?? undefined} aria-label="Open the list" title="Open the list" onClick={onUnfold}>{expandIcon}</button>
-    <button type="button" className="twr-b" data-twr="start" data-on="" aria-current="page" aria-label="Where to start">
+export const WsRail: React.FC<RailProps> = ({ sections, glyph, onUnfold, firstKey, onOpen, expandIcon, startIcon, lit, desk }) => (
+  <aside className="tws-tray twr-rail" data-tws="tray" data-twr="rail" data-twr-mode={desk ? "desk" : "start"} aria-label="Your tasks">
+    <button type="button" className="twr-b twr-ex" data-twr="unfold" data-twr-open={desk ? undefined : firstKey ?? undefined} aria-label="Open the list" title="Open the list"
+      aria-expanded={desk ? desk.expanded : undefined} onClick={(e) => (desk ? desk.onUnfold(e.currentTarget) : onUnfold())}>{expandIcon}</button>
+    <button type="button" className="twr-b" data-twr="start" data-on={desk ? undefined : ""} aria-current={desk ? undefined : "page"} aria-label="Where to start"
+      onClick={desk ? desk.onStart : undefined}>
       <span className="twr-ic" aria-hidden="true">{startIcon}</span>Start
     </button>
     <hr className="twr-hr" aria-hidden="true" />
     {railGroups(sections).map((g) => (
-      <button key={g.id} type="button" className="twr-b" data-twr-group={g.id} data-twr-open={g.tasks[0].key} data-quiet={g.id === "house" ? "" : undefined} data-lit={lit === g.id ? "" : undefined}
-        aria-label={`${g.name}, ${tasksWord(g.tasks.length)}`} onClick={() => onOpen(g.tasks[0].key)}>
+      <button key={g.id} type="button" className="twr-b" data-twr-group={g.id} data-twr-open={desk ? undefined : g.tasks[0].key} data-quiet={g.id === "house" ? "" : undefined}
+        data-lit={lit === g.id ? "" : undefined} data-on={desk && desk.current === g.id ? "" : undefined} aria-current={desk && desk.current === g.id ? "true" : undefined}
+        aria-label={`${g.name}, ${tasksWord(g.tasks.length)}`} onClick={(e) => (desk ? desk.onGroup(g.id, e.currentTarget) : onOpen(g.tasks[0].key))}>
         <span className="twr-disc" aria-hidden="true">{glyph(g.tasks[0], "twr-av")}<em data-twr="count">{g.tasks.length}</em></span>
         <span data-twr="word">{g.word}</span>
       </button>
