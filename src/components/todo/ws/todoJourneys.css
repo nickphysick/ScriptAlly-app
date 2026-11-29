@@ -414,3 +414,16 @@
   .tws .tws-ws[data-tj-deskrail] [data-tws="desk"] .tws-wp {
     width: clamp(390px, calc(0.42 * (100cqw + 96px - clamp(340px, calc(0.29 * (100cqw + 96px)), 396px))), 568px); }
 }
+
+/* ── v1.2 · Phase 5 · the levers, in the brief's order (on the To-do desk only; no type, content, slider or card column
+   changes). After Phases 3 and 4 a target was still missed (fit-phase4.json), so all three are used:
+   1. the gaps between the headline, the timeline card and the step card: 18px → 12px (−12px);
+   2. the timeline card's padding above and below its line: the line's margins 54/56 → 52/48 (labels need 50/52; −10px);
+   3. the reply-time card: padding 12 → 8 top and bottom, the slider's top gap 12 → 8, the footer's 4 → 0 (−16px). ── */
+@media (min-width: 768px) {
+  .tws .tjd, .tws .twn2 { gap: 12px; }
+  .tws .tjt-line { margin-top: 52px; margin-bottom: 48px; }
+  .tws .tjr { padding-top: 8px; padding-bottom: 8px; }
+  .tws .tjr-s { margin-top: 8px; }
+  .tws .tjr-f { margin-top: 0; }
+}
