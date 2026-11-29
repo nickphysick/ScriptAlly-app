@@ -13,7 +13,7 @@ import type { QcRow } from "./qcSummary";
 import type { V3Query } from "./phoneV3";
 import { DAY, bwGroups, bwRow, bwRowsFromQc, dayState, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
-import { ANCHOR, DB_LEVELS, anchorDay, cursorDay, dbFigure, dbRecap, dbRuler, dbScale, scrollFor } from "./deskBirds";
+import { ANCHOR, DB_LEVELS, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbTwoLine, dbUnder, scrollFor } from "./deskBirds";
 
 const NOW = new Date(2026, 10, 25, 12).getTime();
 const T0 = new Date(2026, 10, 25).getTime();
@@ -64,15 +64,15 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
 });
 
 describe("Desktop Birds-eye world v1 — the levels and the scale", () => {
-  it("the three levels: All 24/16 with no name column, Months 34/22 (250), Weeks 48/32 (270)", () => {
-    expect(DB_LEVELS.map((l) => [l.t, l.rh, l.bh, l.nw])).toEqual([["All", 24, 16, 0], ["Months", 34, 22, 250], ["Weeks", 48, 32, 270]]);
+  it("v1.2: no name column at any level — All 24/16, Months 34/22, Weeks 48/32, every one 0 wide", () => {
+    expect(DB_LEVELS.map((l) => [l.t, l.rh, l.bh, l.nw])).toEqual([["All", 24, 16, 0], ["Months", 34, 22, 0], ["Weeks", 48, 32, 0]]);
   });
-  it("All fits the whole campaign to the width; Months shows about 120 days, Weeks about 42", () => {
+  it("All fits the whole campaign to the width; Months shows about 120 days, Weeks about 42, edge to edge", () => {
     const all = dbScale(rows(), 0, 1100), m = dbScale(rows(), 1, 1100), w = dbScale(rows(), 2, 1100);
     expect(all.TW).toBe(1098);
     expect(all.X(all.ext.D1)).toBeCloseTo(1098, 6);
-    expect((1100 - 250) / m.PPD).toBeCloseTo(120, 6);
-    expect((1100 - 270) / w.PPD).toBeCloseTo(42, 6);
+    expect(1100 / m.PPD).toBeCloseTo(120, 6);
+    expect(1100 / w.PPD).toBeCloseTo(42, 6);
   });
   it("a level switch keeps its anchor day at 72% across", () => {
     const s = dbScale(rows(), 2, 1200), vis = 1200 - s.NW;
@@ -97,6 +97,29 @@ describe("Desktop Birds-eye world v1 — the levels and the scale", () => {
     expect(cursorDay(0, NOW)).toBe("Today");
     expect(cursorDay(-1, NOW)).toBe("Tue 24 Nov");
     expect(cursorDay(40, NOW)).toBe("Mon 4 Jan 2027");
+  });
+});
+
+describe("Desktop Birds-eye world v1.2 — names in the bars", () => {
+  it("a bar from 21px carries its name, from 40px two lines", () => {
+    expect([dbNamed(16), dbNamed(20), dbNamed(21), dbNamed(44)]).toEqual([false, false, true, true]);
+    expect([dbTwoLine(39), dbTwoLine(40)]).toEqual([false, true]);
+  });
+  it("a name sits 12px in from its bar's start, slides along the visible left edge, and never leaves its bar while it fits", () => {
+    expect(dbNameAt(100, 600, 120, 0)).toEqual({ x: 112, out: "in" });
+    expect(dbNameAt(100, 600, 120, 300)).toEqual({ x: 312, out: "in" });
+  });
+  it("a bar too short for its name: just before the bar on the white, else just after it", () => {
+    expect(dbNameAt(400, 450, 120, 0)).toEqual({ x: 266, out: "before" });
+    expect(dbNameAt(100, 150, 120, 0)).toEqual({ x: 162, out: "after" });
+    /* panned past the bar's start: no room before it on screen, so after it */
+    expect(dbNameAt(400, 450, 120, 300)).toEqual({ x: 462, out: "after" });
+  });
+  it("a mark under a name's box (4px clear each side) fades; one clear of it does not", () => {
+    expect(dbUnder(150, 8, 112, 120)).toBe(true);
+    expect(dbUnder(244, 8, 112, 120)).toBe(false);
+    expect(dbUnder(101, 8, 112, 120)).toBe(true);
+    expect(dbUnder(99, 8, 112, 120)).toBe(false);
   });
 });
 

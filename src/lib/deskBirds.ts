@@ -26,11 +26,30 @@ export interface DbLevelSpec { t: "All" | "Months" | "Weeks"; rh: number; bh: nu
 /** the three levels (ref `LV`): row height, bar height, mark size, days across (null: the whole campaign), name column */
 export const DB_LEVELS: readonly DbLevelSpec[] = [
   { t: "All", rh: 24, bh: 16, mk: 16, days: null, nw: 0 },
-  { t: "Months", rh: 34, bh: 22, mk: 20, days: 120, nw: 250 },
-  { t: "Weeks", rh: 48, bh: 32, mk: 24, days: 42, nw: 270 },
+  { t: "Months", rh: 34, bh: 22, mk: 20, days: 120, nw: 0 },
+  { t: "Weeks", rh: 48, bh: 32, mk: 24, days: 42, nw: 0 },
 ];
 /** the band, the ruler and a heading's height (px): the first row sits at BAND + RULER + HEAD from the sheet's top */
 export const DB_BAND = 56, DB_RULER = 32, DB_HEAD = 44, DB_FOLDED_GAP = 8, DB_FOOT = 24;
+/* ── v1.2 (design-refs/desktop-birds-eye-world-v6.html): NO NAME COLUMN at any zoom — the name rides in the bar, by
+   the bar's height on screen, as on the phone ── */
+/** a bar this tall (px) carries its name, one line: the glyph track and the name */
+export const DB_NAMED = 21;
+/** a bar this tall carries two lines: the track, the name and the agency on top; each stage's short name and date under */
+export const DB_TWO = 40;
+export const dbNamed = (bh: number): boolean => bh >= DB_NAMED;
+export const dbTwoLine = (bh: number): boolean => bh >= DB_TWO;
+/** where a name sits (ref `place`), in track px: 12px in from the bar's start or from the visible area's left edge,
+ *  whichever is further right (so it slides along the edge as the world pans); a bar too short for it puts the name
+ *  just before the bar on the white, and with no room there, just after the bar. `l` is the visible area's left edge. */
+export function dbNameAt(a: number, b: number, w: number, l: number): { x: number; out: "in" | "before" | "after" } {
+  const x = Math.max(a, l) + 12;
+  if (x + w <= b - 10) return { x, out: "in" };
+  if (a - w - 14 >= l) return { x: a - w - 14, out: "before" };
+  return { x: Math.max(b, l) + 12, out: "after" };
+}
+/** a mark (centre `mx`, radius `r`) under a name's box [x, x + w] (4px clear each side) fades so the name reads */
+export const dbUnder = (mx: number, r: number, x: number, w: number): boolean => mx + r > x - 4 && mx - r < x + w + 4;
 /** where an anchor day sits across the visible track on a level switch and on arrival */
 export const ANCHOR = 0.72;
 
