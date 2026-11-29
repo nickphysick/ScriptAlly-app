@@ -8,7 +8,8 @@
  *   - THE SHEET'S HEIGHT is set by the component: the room in the page's scrollport (`.wpg-scroll`) under the toolbar
  *     once it is stuck (its foot measured after the arrival's scroll), less 24px — never a constant offset from the
  *     viewport. 640px is only the first paint's.
- *   - Z ORDER inside the world: shade 0 · bars · today line 5 · name column 6 · headings and the cursor line 7 · ruler 8.
+ *   - Z ORDER inside the world: shade 0 · bars · marks 2–3 · names 4 · today line 5 · headings and the cursor line 7 ·
+ *     ruler 8 (v1.2: no name column).
  */
 .dbw {
   --dbw-navy: #2a3a52; --dbw-ink: #1c130f; --dbw-body: #4a4f5a; --dbw-muted: #6b6f78; --dbw-onnavy: #c9d2df;
@@ -37,9 +38,17 @@
 .dbw-since > span { overflow: hidden; text-overflow: ellipsis; }
 .dbw-since i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f2c4c0; }
 .dbw-since b { flex: none; height: 28px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--dbw-navy); font: 600 14px/28px var(--dbw-serif); }
-.dbw-lvl { flex: none; display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
-.dbw-lvl button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--dbw-onnavy) !important; font: 600 14px var(--dbw-serif) !important; }
-.dbw-lvl button[aria-pressed="true"] { background: #fff; color: var(--dbw-navy) !important; }
+/* v1.2: the zoom — − [slider] + in the levels' old place */
+.dbw-zoom { flex: none; display: flex; align-items: center; gap: 2px; height: 38px; padding: 0 4px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.dbw-zoom button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: #fff !important; display: grid; place-items: center; padding: 0; }
+.dbw-zoom button:hover { background: rgba(255, 255, 255, .14); }
+.dbw-zoom svg { width: 16px; height: 16px; }
+.dbw-zoom input { -webkit-appearance: none; appearance: none; width: 110px; height: 24px; margin: 0 4px; background: none; cursor: pointer; accent-color: #fff; }
+.dbw-zoom input::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.dbw-zoom input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.dbw-zoom input::-moz-range-track { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.dbw-zoom input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.dbw-zoom input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .dbw-ib { flex: none; position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #fff !important; display: grid; place-items: center; }
 .dbw-ib:hover, .dbw-ib.on { background: rgba(255, 255, 255, .14); }
 .dbw-ib svg { width: 22px; height: 22px; }
@@ -47,9 +56,9 @@
 /* ── the world ── */
 .dbw-sc { flex: 1; min-height: 0; overflow: auto; position: relative; cursor: grab; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .dbw-sc.drag { cursor: grabbing; user-select: none; }
+.dbw-sc.drag * { cursor: grabbing !important; }
 .dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
 .dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: #fff; border-bottom: 1px solid var(--dbw-rule); }
-.dbw-corner { position: sticky; left: 0; z-index: 2; flex: none; background: #fff; border-right: 1px solid var(--dbw-rule); }
 .dbw-rt { position: relative; flex: none; height: 100%; }
 .dbw-rm { position: absolute; top: 7px; font: 600 13px var(--dbw-serif); color: var(--dbw-ink); white-space: nowrap; padding-left: 6px; }
 .dbw-rm.wk { font-weight: 400; color: var(--dbw-muted); transform: translateX(-50%); padding-left: 0; }
@@ -63,6 +72,10 @@
 .dbw-tline { position: absolute; top: 32px; bottom: 0; width: 2px; margin-left: -1px; background: var(--dbw-navy); z-index: 5; pointer-events: none; transform-origin: top; }
 .dbw-hl { position: absolute; top: 32px; bottom: 0; width: 1px; margin-left: -.5px; background: rgba(42, 58, 82, .45); z-index: 7; pointer-events: none; }
 .dbw-tedge { position: absolute; z-index: 9; top: 62px; height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 12px/22px var(--dbw-serif) !important; box-shadow: 0 2px 8px rgba(31, 38, 51, .25); }
+/* v1.2: zoomed in, "See it all" floats at the card's bottom centre; the drag / pinch hint sits bottom right, then goes */
+.dbw-fit { position: absolute; z-index: 9; left: 50%; bottom: 18px; transform: translateX(-50%); height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--dbw-navy); color: #fff !important; font: 600 14px var(--dbw-serif) !important; box-shadow: var(--dbw-shr); }
+.dbw-zl { position: absolute; z-index: 9; right: 14px; bottom: 18px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px rgba(31, 38, 51, .06), 0 2px 8px rgba(31, 38, 51, .12); font: 400 13px var(--dbw-serif); color: var(--dbw-body); pointer-events: none; transition: opacity .3s; }
+.dbw-zl.gone { opacity: 0; }
 .dbw-none { margin: 0; padding: 40px 24px; color: var(--dbw-muted); font-style: italic; }
 
 /* group headings: Strava-style — a bold navy title, a muted count, a quiet hairline; each carries its piece of the line */
@@ -80,18 +93,19 @@
 /* rows */
 .dbw-row { display: flex; position: relative; }
 .dbw-row:focus-visible { outline-offset: -2px; }
-.dbw-row:hover .dbw-nc, .dbw-row:hover .dbw-tr { background-color: #faf8f5; }
-.dbw-row.sel .dbw-nc, .dbw-row.sel .dbw-tr { background-color: #f1f3f6; }
-.dbw-row.glow .dbw-tr, .dbw-row.glow .dbw-nc { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
-.dbw-row.fly .dbw-nc, .dbw-row.fly .dbw-tr:first-child { box-shadow: inset 3px 0 0 var(--dbw-navy); }
-.dbw-nc { position: sticky; left: 0; z-index: 6; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; background: #fff; border-right: 1px solid var(--dbw-rule); cursor: pointer; }
-.dbw-nc .qc151-trk { flex: none; }
-.dbw-nm { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
-.dbw-nm b { font: 600 15px var(--dbw-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dbw-nm small { font: italic 400 13px var(--dbw-serif); color: var(--dbw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dbw-tr { position: relative; flex: none; cursor: pointer; }
-.dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; }
+.dbw-row.sel .dbw-tr { background-color: #f1f3f6; }
+.dbw-row.glow .dbw-tr { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
+.dbw-row.fly .dbw-tr:first-child { box-shadow: inset 3px 0 0 var(--dbw-navy); }
+.dbw-tr { position: relative; flex: none; }
+/* v1.2: only a bar's parts are live — a pointer over them, and the bar tints slightly darker; the background grabs */
+.dbw-bar, .dbw-ndt, .dbw-mk, .dbw-ovd, .dbw-inm { cursor: pointer; }
+.dbw-row.hov .dbw-bar { filter: brightness(.97) saturate(1.15); }
+.dbw-bar { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 22px; overflow: hidden; white-space: nowrap; font: 600 12px var(--dbw-serif); font-style: normal; color: var(--dbw-ink); box-sizing: border-box; transition: filter .12s; }
 .dbw-bar small { font: 400 12px var(--dbw-serif); color: var(--dbw-body); }
+/* v1.2: two lines — the stage words sit along the bottom; a label a pan has made too tight is hidden, never cut */
+.dbw-bar.two { align-items: flex-end; padding-bottom: 5px; padding-left: 24px; }
+.dbw-bar.two.tight { color: transparent; }
+.dbw-bar.two.tight small { visibility: hidden; }
 .dbw-bar.ah { justify-content: flex-end; padding-left: 10px; }
 .dbw-row.closedg .dbw-bar, .dbw-row.closedg .dbw-mk { opacity: .55; }
 .dbw-ovd { position: absolute; z-index: 2; transform: translate(-50%, -50%); border-radius: 50%; background: var(--dbw-navy); color: #fff; font-weight: 700; font-family: var(--dbw-serif); font-style: normal; text-align: center; box-shadow: 0 0 0 2px #fff; }
@@ -99,6 +113,16 @@
 .dbw-mk { position: absolute; z-index: 3; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--dbw-navy); box-shadow: 0 0 0 1px rgba(31, 38, 51, .2), 0 1px 2px rgba(31, 38, 51, .15); transform: translate(-50%, -50%); }
 .dbw-mk svg, .dbw-km svg { width: 62%; height: 62%; }
 .dbw-mk.pass, .dbw-km.pass { color: var(--dbw-muted); }
+/* v1.2 — the name in the bar: the glyph track and the name (and on two lines the agency), one line, on a white halo */
+.dbw-inm { position: absolute; z-index: 4; display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 600 14px/18px var(--dbw-serif); color: var(--dbw-ink); text-shadow: 0 0 3px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .95); }
+.dbw-inm small { font: italic 400 13px var(--dbw-serif); color: var(--dbw-body); }
+.dbw-inm[data-out="before"], .dbw-inm[data-out="after"] { color: var(--dbw-body); }
+.dbw-inm .qc151-trk { flex: none; }
+.dbw-inm:not(.two) .qc151-st > span, .dbw-inm:not(.two) .qc151-st > span > svg { width: 12px !important; height: 12px !important; }
+.dbw-inm:not(.two) .qc151-cn { width: 4px; }
+/* a mark under a name's text fades to a whisper so the name reads; it comes back as the name slides past */
+.dbw-mk, .dbw-ovd { transition: opacity .2s ease-out; }
+.dbw-row .dbw-mk.under, .dbw-row .dbw-ovd.under { opacity: .14; }
 .dbw-fig { position: absolute; transform: translateY(-50%); font: 400 13px var(--dbw-serif); color: var(--dbw-body); white-space: nowrap; pointer-events: none; }
 .dbw-fig b { font: 400 16px var(--dbw-type); color: var(--dbw-ink); margin-right: 3px; }
 
@@ -107,6 +131,7 @@
 .dbw-tip b { font-weight: 600; }
 .dbw-tip i { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; font-style: normal; color: #4a4f5a; }
 .dbw-tip i b { color: #1c130f; }
+.dbw-tip small { display: block; margin-top: 4px; font-size: 12px; color: #6b6f78; }
 .dbw-menu { position: absolute; z-index: 30; top: 52px; width: 250px; border-radius: 14px; background: #fff; box-shadow: var(--dbw-shr); overflow: hidden; animation: dbw-pop .15s ease-out; }
 .dbw-menu button { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 16px; border: 0; border-top: 1px solid #f0ebe3; background: none; font: 400 16px var(--dbw-serif) !important; text-align: left; }
 .dbw-menu button:first-child { border-top: 0; }
@@ -161,11 +186,9 @@
 /* ── arrival: the line drops in, the names fade in, the pill last (the bars' reveal is the component's, per row) ── */
 @media (prefers-reduced-motion: no-preference) {
   .dbw.arrive .dbw-tline.in { animation: dbw-drop .35s ease-out both; }
-  .dbw.arrive .dbw-nc.grow { animation: dbw-fin .4s ease-out both; }
   .dbw.arrive .dbw-since.in { animation: dbw-sin .3s ease-out 1300ms both; }
 }
 @keyframes dbw-drop { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes dbw-fin { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 @keyframes dbw-sin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes dbw-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes dbw-glw { from { background-color: #fff; } to { background-color: #eef1f6; } }
@@ -180,7 +203,7 @@
 @container dbw (max-width: 760px) {
   .dbw-band { gap: 8px; }
   .dbw-trk { display: none; }
-  .dbw-lvl button { padding: 0 10px; }
+  .dbw-zoom input { width: 70px; }
 }
 @container dbw (max-width: 600px) {
   .dbw-ttl { font-size: 18px; }
@@ -189,7 +212,8 @@
   .dbw-hk img { width: 30px; height: 30px; }
   .dbw-ib { width: 36px; height: 36px; }
   .dbw-ib[data-dbw="to-today"] { display: none; }
-  .dbw-lvl button { padding: 0 8px; }
+  .dbw-zoom input { width: 52px; }
+  .dbw-zl { display: none; }
 }
 
 /* v1.1: Birds-eye sits in the list's own slot; the page around it (header, toolbar, filter panel) is the List's,

@@ -262,7 +262,8 @@ for (const mut of runs) {
       await fitted(page);
       if (mut === "groups") await page.evaluate(() => { const g = document.querySelectorAll<HTMLElement>('[data-bw="group"] .ghu')[1]; const t = g && [...g.childNodes].find((n) => n.nodeType === 3); if (t) t.textContent = "Nearly there"; });
       const heads = await headText();
-      const want = ["Needs action", "Within their window", "No reply date yet", "Closed"];
+      /* desktop Birds-eye v1.2 final wording: the no-date heading reads "No reply date set" */
+      const want = ["Needs action", "Within their window", "No reply date set", "Closed"];
       L.check("BW-32", `under All the headings read ${heads.join(" · ")}`, heads.length >= 3 && heads.join("|") === want.filter((t) => heads.includes(t)).join("|") && heads.every((h) => want.includes(h)), JSON.stringify(heads));
       L.check("BW-32", "no heading reads Nearly there or Plenty of time", !heads.some((h) => /Nearly there|Plenty of time/.test(h)), JSON.stringify(heads));
     }
@@ -879,10 +880,10 @@ for (const mut of runs) {
     /* ── BW-26 · no reply date yet: in its group under All and Waiting only; saving a date moves the query out ── */
     if (on("BW-26")) { stamp("BW-26");
       await openWorld(page); await mutate(page, mut);
-      const inGroup = async () => page.evaluate(() => [...document.querySelectorAll('[data-bw="group"]')].map((g) => (g as HTMLElement).dataset.t).includes("No reply date yet"));
+      const inGroup = async () => page.evaluate(() => [...document.querySelectorAll('[data-bw="group"]')].map((g) => (g as HTMLElement).dataset.t).includes("No reply date set"));
       const seen: Record<string, boolean> = { all: await inGroup() };
       for (const k of ["you", "chase", "wait"]) { await pill(page, k); seen[k] = await inGroup(); await pill(page, k); }
-      L.check("BW-26", "No reply date yet: under All and Waiting only", seen.all && seen.wait && !seen.you && !seen.chase, JSON.stringify(seen));
+      L.check("BW-26", "No reply date set: under All and Waiting only", seen.all && seen.wait && !seen.you && !seen.chase, JSON.stringify(seen));
       const nd = await page.evaluate(() => document.querySelector<HTMLElement>('[data-bw="row"][data-nodate="1"]')?.dataset.id ?? "");
       L.check("BW-26", `a no-date query to date (population: ${nd || "none"})`, !!nd, "");
       if (nd) {

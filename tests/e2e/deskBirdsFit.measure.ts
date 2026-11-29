@@ -99,9 +99,16 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       return { box: [Math.round(e.left), Math.round(e.top), Math.round(e.right), Math.round(e.bottom)], card: [Math.round(c.left), Math.round(c.top), Math.round(c.right), Math.round(c.bottom)], inCard: e.left >= c.left - 0.5 && e.right <= c.right + 0.5 && e.top >= c.top - 0.5 && e.bottom <= c.bottom + 0.5, inView: e.left >= 0 && e.top >= 0 && e.right <= innerWidth && e.bottom <= innerHeight };
     }, sel);
     const sc = (await page.locator('[data-dbw="scroll"]').boundingBox())!;
-    const row = page.locator('[data-dbw="row"]').nth(3);
-    const rb = (await row.boundingBox())!;
-    await page.mouse.click(sc.x + sc.width - 40, rb.y + rb.height / 2);
+    /* v1.2: only a bar part opens the peek — the right end of the furthest-right bar part on screen, in an open row */
+    const pt = await page.evaluate((v) => {
+      for (const r of [...document.querySelectorAll<HTMLElement>('[data-dbw="row"][data-closed="0"]')].slice(2)) {
+        const parts = [...r.querySelectorAll<HTMLElement>('[data-dbw="bar"]')].map((b) => b.getBoundingClientRect()).filter((b) => b.width > 8 && b.right < v.x + v.width - 4 && b.top > v.y + 80 && b.bottom < v.y + v.height - 10);
+        const b = parts.sort((p, q) => q.right - p.right)[0];
+        if (b) return { x: b.right - 4, y: b.top + b.height - 3 };
+      }
+      return null;
+    }, sc);
+    await page.mouse.click(pt!.x, pt!.y);
     await expect(page.locator('[data-dbw="peek"]')).toBeVisible();
     L.peek = await inside('[data-dbw="peek"]');
     await shot("peek");

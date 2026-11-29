@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Desktop Birds-eye world v1 — THE LOCKS, measured on the rendered page (design-refs/desktop-birds-eye-world-v3.html),
+ * Desktop Birds-eye world v1 (→ v1.2's zoom) — THE LOCKS, measured on the rendered page (design-refs/desktop-birds-eye-world-v3.html),
  * at 1440 × 900 and 1280 × 800, on the emulator's harness campaign.
  *
  *   DBW-0  the population: at least 25 queries, every group, a past-date, a gone-quiet, a no-date, an offer and a pass
@@ -12,11 +12,11 @@
  *          covers it from the ruler to the last row — through a stuck heading
  *   DBW-4  no sideways scroll at All
  *   DBW-5  the cursor date: the chip names the day under the cursor, at three x positions
- *   DBW-6  "Today →" at the edge when today is scrolled out at Weeks; it brings today back
- *   DBW-7  Months 34 / 22 with the name column; Weeks 48 / 32 with the agency
+ *   DBW-6  "Today →" at the edge when today is scrolled out, zoomed in; it brings today back
+ *   DBW-7  v1.2: zoomed in, rows and bars grow (no name column at any zoom — V12-2 in deskBirdsV12)
  *   DBW-8  200% zoom (1920 × 1080 at 2×: a 960 × 540 page): the band's controls all inside the band, nothing clipped
  *   DBW-9  the peek: a click opens it, with its one button; Escape closes it
- *   DBW-13 a level switch keeps its anchor day at 72% across
+ *   DBW-13 v1.2: + / − keep the day at 72% across (they replace v1.1's level switch)
  *   DBW-10 v1.1: once a wheel over the sheet has scrolled the page until the toolbar sticks, the whole sheet is on screen,
  *          its band clear of the toolbar (the page scrolled until the toolbar strip sticks; the
  *          sheet sized to the room under it), at least 420px
@@ -48,9 +48,11 @@ async function open(page: Page, vp: { width: number; height: number }) {
   await page.waitForTimeout(600);
   return sheet;
 }
-async function level(page: Page, t: "All" | "Months" | "Weeks") {
-  await page.locator(`[data-dbw="level"][data-t="${t}"]`).click();
-  await expect(page.locator('[data-dbw="sheet"]')).toHaveAttribute("data-level", t);
+/** v1.2: one step of the smooth zoom (the "=" key, ×1.6), from outside any field */
+async function zoomIn(page: Page) {
+  const before = await page.locator('[data-dbw="sheet"]').getAttribute("data-z");
+  await page.keyboard.press("Equal");
+  await expect(page.locator('[data-dbw="sheet"]')).not.toHaveAttribute("data-z", before ?? "", { timeout: 3000 });
   await page.waitForTimeout(250);
 }
 const shot = async (page: Page, name: string) => {
@@ -204,11 +206,11 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     const now = Date.now();
     const reads: { x: number; want: string; got: string | null }[] = [];
     for (const k of [0.2, 0.55, 0.9]) {
-      const x = Math.round(box.x + Number(meta.nw) + (box.width - Number(meta.nw)) * k), y = Math.round(box.y + 120);
+      const x = Math.round(box.x + box.width * k), y = Math.round(box.y + 120);
       await page.mouse.move(x, y);
       await page.waitForTimeout(80);
       const sl = await page.locator('[data-dbw="scroll"]').evaluate((s) => s.scrollLeft);
-      const day = Math.round((x - box.x - Number(meta.nw) + sl) / Number(meta.ppd) + Number(meta.d0));
+      const day = Math.round((x - box.x + sl) / Number(meta.ppd) + Number(meta.d0));
       reads.push({ x, want: cursorDay(day, now), got: await page.locator('[data-dbw="cursor-chip"]').textContent() });
       if (k === 0.55) await shot(page, `cursor-${vp.width}`);
     }
@@ -216,39 +218,25 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     for (const r of reads) expect(r.got, "DBW-5").toBe(r.want);
     await page.mouse.move(box.x - 40, box.y - 40);
 
-    /* DBW-7 — Months, then Weeks */
-    await level(page, "Months");
-    const months = await page.evaluate(() => {
-      const rows = [...document.querySelectorAll<HTMLElement>('[data-dbw="row"]')].slice(0, 6);
-      return { rh: rows.map((r) => r.getBoundingClientRect().height), bh: [...new Set([...document.querySelectorAll<HTMLElement>('[data-dbw="bar"]')].slice(0, 20).map((b) => b.getBoundingClientRect().height))], nc: document.querySelectorAll('[data-dbw="name-col"]').length, agency: document.querySelectorAll('[data-dbw="name-col"] small').length };
-    });
-    L.months = months;
-    expect([...new Set(months.rh)], "DBW-7 Months rows").toEqual([34]);
-    expect(months.bh, "DBW-7 Months bars").toEqual([22]);
-    expect(months.nc, "DBW-7 Months names").toBeGreaterThan(0);
-    expect(months.agency, "DBW-7 Months no agency").toBe(0);
-    await shot(page, `months-${vp.width}`);
-    /* DBW-13 — v1.1: a level switch from the band puts today at about 72% across the visible track (Months, then Weeks) */
-    const todayAt = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
+    /* DBW-13 — v1.2: "=" keeps the day at 72% across; DBW-7 — rows and bars grow with the zoom */
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    const at72 = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
       const d = (el as HTMLElement).dataset, s = el.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      return (Number(d.tx) - s.scrollLeft) / (s.clientWidth - Number(d.nw));
+      return { day: (s.scrollLeft + s.clientWidth * 0.72) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
     });
-    const k1 = await todayAt();
-    await level(page, "Weeks");
-    const k2 = await todayAt();
-    L.anchor = { months: +k1.toFixed(3), weeks: +k2.toFixed(3) };
-    for (const k of [k1, k2]) expect(Math.abs(k - 0.72), "DBW-13 today at 72%").toBeLessThanOrEqual(0.02);
-    const weeks = await page.evaluate(() => {
-      const rows = [...document.querySelectorAll<HTMLElement>('[data-dbw="row"]')].slice(0, 6);
-      return { rh: rows.map((r) => r.getBoundingClientRect().height), bh: [...new Set([...document.querySelectorAll<HTMLElement>('[data-dbw="bar"]')].slice(0, 20).map((b) => b.getBoundingClientRect().height))], agency: document.querySelectorAll('[data-dbw="name-col"] small').length, todayoff: (document.querySelector('[data-dbw="sheet"]') as HTMLElement).dataset.todayoff };
-    });
-    L.weeks = weeks;
-    expect([...new Set(weeks.rh)], "DBW-7 Weeks rows").toEqual([48]);
-    expect(weeks.bh, "DBW-7 Weeks bars").toEqual([32]);
-    expect(weeks.agency, "DBW-7 Weeks agency").toBeGreaterThan(0);
-    await shot(page, `weeks-${vp.width}`);
+    const a0 = await at72();
+    await zoomIn(page);
+    const a1 = await at72();
+    await zoomIn(page);
+    const a2 = await at72();
+    L.anchor = { a0, a1, a2 };
+    expect(Math.abs(a1.day - a0.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
+    expect(Math.abs(a2.day - a1.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
+    expect(a1.rh > a0.rh && a2.rh > a1.rh && a2.bh > a0.bh, "DBW-7 rows and bars grow").toBe(true);
+    expect(await page.locator('[data-dbw="name-col"]').count(), "DBW-7 no name column").toBe(0);
+    await shot(page, `zoomed-${vp.width}`);
 
-    /* DBW-6 — today scrolled out at Weeks: the chip at the edge, and it brings today back */
+    /* DBW-6 — today scrolled out, zoomed in: the chip at the edge, and it brings today back */
     await page.locator('[data-dbw="scroll"]').evaluate((s) => { s.scrollLeft = 0; s.dispatchEvent(new Event("scroll")); });
     await page.waitForTimeout(150);
     const edge = page.locator('[data-dbw="today-edge"]');
@@ -261,10 +249,16 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await expect(edge).toBeHidden();
 
     /* DBW-9 — the peek */
-    const row = page.locator('[data-dbw="row"]').nth(2);
-    const rb = (await row.boundingBox())!;
+    /* v1.2: only a bar part opens it — the first stage segment wide enough to click on screen */
+    const seg = page.locator('[data-dbw="row"][data-closed="0"] [data-dbw="bar"][data-k="stage"]');
     const sb = (await page.locator('[data-dbw="scroll"]').boundingBox())!;
-    await page.mouse.click(sb.x + Number(meta.nw ?? 0) + 340, rb.y + rb.height / 2);
+    let hit: { x: number; y: number } | null = null;
+    for (let i = 0; i < Math.min(40, await seg.count()) && !hit; i++) {
+      const b = await seg.nth(i).boundingBox();
+      if (b && b.width > 30 && b.x > sb.x + 4 && b.x + b.width < sb.x + sb.width - 4 && b.y > sb.y + 90 && b.y + b.height < sb.y + sb.height - 20) hit = { x: b.x + b.width - 8, y: b.y + b.height - 3 };
+    }
+    expect(hit, "DBW-9 a stage segment on screen").not.toBeNull();
+    await page.mouse.click(hit!.x, hit!.y);
     const peek = page.locator('[data-dbw="peek"]');
     await expect(peek, "DBW-9").toBeVisible();
     const pk = await peek.evaluate((p) => ({ steps: p.querySelectorAll("li").length, buttons: [...p.querySelectorAll("button")].map((b) => b.textContent?.trim() || b.getAttribute("aria-label")), last: p.querySelector("li:last-child")?.textContent }));

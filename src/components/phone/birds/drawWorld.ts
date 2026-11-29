@@ -22,7 +22,7 @@
  * ⚠️ USER TEXT IS ESCAPED (`esc`): this string goes into innerHTML.
  */
 import {
-  GAP, RULE, WX, aheadTx, bandOf, barBox, clipR, dm, edgeOf, fadedBand, fadedEdge, hatchOf, isNoDate, monthOf, outOn,
+  GAP, RULE, WX, aheadLead, aheadTx, bandOf, barBox, clipR, dm, edgeOf, fadedBand, fadedEdge, hatchOf, isNoDate, monthOf, outOn,
   rowSegs, rulerMarks, scrubLabel, shortName, spaced, stageTx, type BwRow, type BwSeg, type BwView, type World, type MarkKind, markOf, markSize,
 } from "../../../lib/birdsWorld";
 import { MATERIAL_ICON_INNER } from "../../shared/MaterialIcon";
@@ -62,7 +62,7 @@ export interface Frame { html: string; lx: number; off: -1 | 0 | 1; zoomed: bool
 const vis = (a: number, b: number, vpW: number) => { const l = Math.max(a, 0), r = Math.min(b, vpW - 8); return { w: r - l, pad: l - a }; };
 function inBar(s: BwSeg, v: { w: number; pad: number }, r: BwRow, nowMs: number): string {
   const date = dm(s.d, nowMs);
-  if (s.k === "ahead") { const t = aheadTx(r.sendBy ? "Send by" : "Reply by", date, v.w); return t ? `<small>${t}</small>` : ""; }
+  if (s.k === "ahead") { const t = aheadTx(aheadLead(r), date, v.w); return t ? `<small>${t}</small>` : ""; }
   const name = shortName(s.st), w = stageTx(name, date, v.w);
   const pl = v.pad ? `<span style="flex:none;width:${px(v.pad)}"></span>` : "";
   const body = w === "both" ? `<b>${name}</b><small>${date}</small>` : w === "name" ? `<b>${name}</b>` : w === "date" ? `<small>${date}</small>` : "";

@@ -75,7 +75,8 @@ describe("Phone Birds-eye world v2 — the engine", () => {
     /* mixed, not split: a with-you query 40 days into a 20-day send-by window sits between quiet and chase */
     const youLate = R(eye("youLate", [[Q.QUERIED, -60], [Q.FULL_REQUESTED, -40]], -20));
     expect(bwGroups([...rows(), youLate])[0].rows.map((r) => r.id)).toEqual(["quiet", "youLate", "chase", "you", "offer"]);
-    expect(g.every((x) => x.label === x.t)).toBe(true);
+    /* desktop Birds-eye v1.2 final wording: the headings are the ids, but the no-date group reads "No reply date set" */
+    expect(g.map((x) => x.label)).toEqual(["Needs action", "Within their window", "No reply date set", "Closed"]);
     expect(bwGroups(rows(), "wait").map((x) => x.t)).toEqual(["Within their window", "No reply date yet"]);
     for (const f of ["chase", "you"] as const) expect(bwGroups(rows(), f).some((x) => x.t === "No reply date yet")).toBe(false);
     expect(noDateRows(rows()).map((r) => r.id)).toEqual(["nodate"]);
@@ -128,7 +129,7 @@ describe("Phone Birds-eye world v2 — the engine", () => {
   });
   it("figures only past its date, for an offer, or a closed outcome — never time still to run", () => {
     const f = (id: string) => { const r = rows().find((x) => x.id === id)!; return hasFig(r) ? num(r).join(" ").trim() : null; };
-    expect([f("chase"), f("quiet"), f("offer"), f("passed"), f("plenty"), f("near"), f("nodate")]).toEqual(["4 days past", "8 wks past", "Offer", "Passed", null, null, null]);
+    expect([f("chase"), f("quiet"), f("offer"), f("passed"), f("plenty"), f("near"), f("nodate")]).toEqual(["4 days over", "8 wks over", "Offer", "Passed", null, null, null]);
     expect(hasFig(rows().find((x) => x.id === "chase")!, true)).toBe(false);
     for (const r of rows()) expect(num(r).join(" ")).not.toMatch(/overdue|\blate\b/i);
   });

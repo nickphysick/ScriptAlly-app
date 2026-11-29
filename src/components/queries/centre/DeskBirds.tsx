@@ -24,13 +24,13 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
+  REPLAY_MS, aheadLead, aheadTx, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand,
   fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel, sheetOf,
   shortName, stageTx, tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  DB_LEVELS, DB_RULER, anchorDay, cursorDay, dbFigure, dbRecap, dbRuler, dbScale, nextWord, scrollFor, stageWord,
-  type DbLevel, type DbScale,
+  ANCHOR, DB_RULER, DB_ZOOM_STEP, anchorDay, cursorDay, dbFigure, dbNameAt, dbNamed, dbRecap, dbRuler, dbScale, dbTwoLine,
+  dbUnder, keepDayAt, nextWord, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
@@ -61,6 +61,8 @@ const IC = {
   play: '<path d="M8 5l11 7-11 7z"/>',
   key: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>',
   exp: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
   tgt: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 };
 
@@ -84,6 +86,10 @@ export interface DeskBirdsProps {
 }
 
 type Menu = null | "more" | "key";
+/** v1.2 — the parts of a bar that open its query (and show its tooltip): the stage segments, the hatched or fading part,
+ *  the no-date tail, the marks, the "!" and the in-bar name. Everything else in the world is background, for dragging. */
+export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"evmark\"], [data-dbw=\"due-mark\"], [data-dbw=\"name\"]";
+const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
 export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, lead, titleOf, find, findEl, onOpen, onExport }) => {
@@ -92,7 +98,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const far = useMemo(() => furthestStage(rows), [rows]);
   const total = useMemo(() => rows.filter((r) => r.ev.length).length, [rows]);
 
-  const [lv, setLvState] = useState<DbLevel>(0);
+  /* v1.2: one smooth zoom (1 fits the campaign; every visit opens zoomed right out) */
+  const [zoom, setZoom] = useState(1);
   /* v1.1: Birds-eye is filtered by the page's filter panel (its rows arrive filtered); the band's own filter is gone */
   const f: BwFilter = "all";
   const [folded, setFolded] = useState<Set<string>>(readFolded);
@@ -106,11 +113,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const [sheetW, setSheetW] = useState(0);
   const [arrive, setArrive] = useState(true);
   const [replaying, setReplaying] = useState(false);
+  /* the "drag anywhere · pinch to zoom" hint, gone after 4.5s */
+  const [hint, setHint] = useState(true);
+  useEffect(() => { const t = window.setTimeout(() => setHint(false), 4500); return () => window.clearTimeout(t); }, []);
 
   const groups = useMemo(() => bwGroups(rows, f, quietDays), [rows, f, quietDays]);
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
-  const L = DB_LEVELS[lv];
-  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, lv, sheetW) : null), [rows, lv, sheetW]);
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom, sheetW) : null), [rows, zoom, sheetW]);
+  const L = { rh: scale?.rh ?? 24, bh: scale?.bh ?? 16, mk: scale?.mk ?? 16 };
+  const zoomed = (scale?.z ?? 1) > 1.03;
 
   /* ── the news: since this device last opened Birds-eye (the phone's key: same writer, same device) ── */
   const [seenMs] = useState<number | null>(() => { const v0 = Number(store.get(BW_SEEN_KEY)); return Number.isFinite(v0) && v0 > 0 ? v0 : null; });
@@ -136,14 +147,16 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const tedge = useRef<HTMLButtonElement>(null);
   const tipEl = useRef<HTMLDivElement>(null);
   const recapRef = useRef<HTMLDivElement>(null);
-  const pendingDay = useRef<number | null>(null);
+  /** a zoom's anchor, applied once the new scale has laid out: the day under a point across stays under it, and the
+   *  row under a point down stays under it (its share of the row, or its px above the row in a heading's gap) */
+  const pendingZoom = useRef<{ day: number; x: number; id: string | null; frac: number; above: number; y: number } | null>(null);
   const pendingFly = useRef<string | null>(null);
   const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean } | null>(null);
   const moved = useRef(false);
   const hday = useRef<number | null>(null);
-  const wheelLock = useRef(0);
   const scaleRef = useRef(scale); scaleRef.current = scale;
-  const lvRef = useRef(lv); lvRef.current = lv;
+  /* the zoom asked for, ahead of its render (wheel events arrive faster than renders) */
+  const zRef = useRef(1);
 
   /* ── the sheet's height (v1.1). Birds-eye takes the list's place and moves nothing else, so the page is never scrolled
      for it. The world is a fixed-height sheet that scrolls inside itself, sized to the room under the toolbar once the
@@ -217,42 +230,89 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   const edges = useCallback(() => {
     const el = sc.current, s = scaleRef.current, b = tedge.current;
     if (!el || !s) return;
-    const l = el.scrollLeft, vis = el.clientWidth - s.NW, tx = s.X(0);
+    const l = el.scrollLeft, vis = el.clientWidth, tx = s.X(0);
     const off = tx < l + 4 ? -1 : tx > l + vis - 4 ? 1 : 0;
     if (b) {
       b.hidden = !off;
       b.dataset.off = String(off);
-      if (off) { b.textContent = off < 0 ? "← Today" : "Today →"; b.style.left = off < 0 ? px(s.NW + 8) : "auto"; b.style.right = off > 0 ? "12px" : "auto"; }
+      if (off) { b.textContent = off < 0 ? "← Today" : "Today →"; b.style.left = off < 0 ? "8px" : "auto"; b.style.right = off > 0 ? "12px" : "auto"; }
     }
-    el.querySelectorAll<HTMLElement>("[data-dbw=\"head-line\"]").forEach((g) => { g.style.visibility = s.NW > 0 && tx < l ? "hidden" : "visible"; });
     if (root.current) root.current.dataset.todayoff = String(off);
   }, []);
+  /* v1.2 — the names ride along the visible area's left edge as the world pans (ref `place`); a mark under a name's
+     text fades so the name reads, and comes back as the name slides past; a two-line stage label scrolled partly out of
+     view keeps its words at the left edge, and one that no longer fits whole is hidden. Refs only: reads, then writes. */
+  const place = useCallback(() => {
+    const el = sc.current;
+    if (!el) return;
+    const l = el.scrollLeft, rr = l + el.clientWidth;
+    const names = [...el.querySelectorAll<HTMLElement>("[data-dbw=\"name\"]")], ws = names.map((n) => n.offsetWidth);
+    names.forEach((n, i) => {
+      const w = ws[i], p = dbNameAt(Number(n.dataset.a), Number(n.dataset.b), w, l, rr), row = n.parentElement;
+      n.style.left = px(p.x); n.dataset.out = p.out;
+      if (!row) return;
+      row.querySelectorAll<HTMLElement>("[data-dbw=\"evmark\"], [data-dbw=\"due-mark\"]").forEach((m) => {
+        const u = dbUnder(Number(m.dataset.x), Number(m.dataset.r), p.x, w);
+        m.classList.toggle("under", u); m.dataset.under = u ? "1" : "0";
+      });
+      const f = row.querySelector<HTMLElement>("[data-dbw=\"figure\"]");
+      if (f) f.style.left = px(Math.max(Number(f.dataset.b) + 12, p.out === "after" ? p.x + w + 12 : 0));
+    });
+    const bars = [...el.querySelectorAll<HTMLElement>(".dbw-bar.two")];
+    /* the words stay inside the visible area at both edges: padded in from the left edge, and from the right edge when
+       the bar runs past it — then hidden if they no longer fit whole */
+    bars.forEach((b) => {
+      const a = parseFloat(b.style.left), z = a + parseFloat(b.style.width);
+      if (!b.classList.contains("ah")) b.style.paddingLeft = px(a < l ? l - a + 24 : 24);
+      b.style.paddingRight = px(z > rr ? z - rr + 10 : 10);
+    });
+    const tight = bars.map((b) => b.scrollWidth > b.clientWidth + 1);
+    bars.forEach((b, i) => { b.classList.toggle("tight", tight[i]); });
+  }, []);
+  useLayoutEffect(() => { place(); });
   const toToday = useCallback((smooth: boolean) => {
     const el = sc.current, s = scaleRef.current;
     if (!el || !s) return;
-    el.scrollTo({ left: scrollFor(s, 0, el.clientWidth - s.NW), behavior: smooth && !calm() ? "smooth" : "auto" });
+    el.scrollTo({ left: scrollFor(s, 0, el.clientWidth), behavior: smooth && !calm() ? "smooth" : "auto" });
   }, []);
 
-  /* a level switch keeps its anchor day at 72% (arrival: today) — applied once the new scale has laid out */
+  /* arrival puts today at 72%; a zoom keeps its anchor (the day and the row under the point) — once the new scale has
+     laid out */
   const first = useRef(true);
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el || !scale) return;
-    if (first.current) { first.current = false; el.scrollLeft = scrollFor(scale, 0, el.clientWidth - scale.NW); }
-    else if (pendingDay.current != null) { el.scrollLeft = scrollFor(scale, pendingDay.current, el.clientWidth - scale.NW); }
-    pendingDay.current = null;
-    edges();
-    if (root.current) Object.assign(root.current.dataset, { level: L.t, nw: String(scale.NW), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2) });
-  }, [scale, edges, L.t]);
+    const pz = pendingZoom.current;
+    if (first.current) { first.current = false; el.scrollLeft = scrollFor(scale, 0, el.clientWidth); }
+    else if (pz) {
+      el.scrollLeft = keepDayAt(scale, pz.day, pz.x);
+      const row = pz.id ? el.querySelector<HTMLElement>(`[data-dbw="row"][data-id="${CSS.escape(pz.id)}"]`) : null;
+      if (row) el.scrollTop = Math.max(0, row.offsetTop + (pz.above ? -pz.above : pz.frac * row.offsetHeight) - pz.y);
+    }
+    pendingZoom.current = null;
+    edges(); place();
+    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2) });
+  }, [scale, edges, place]);
 
-  const setLv = useCallback((i: number, day?: number) => {
+  /** zoom to `z` about a point in the world (client px; none: the day at 72% across and the top row) — ref `zoomTo` */
+  const zoomTo = useCallback((z: number, cx?: number, cy?: number) => {
     const el = sc.current, s = scaleRef.current;
-    const n = Math.max(0, Math.min(2, i)) as DbLevel;
-    if (n === lvRef.current || !el || !s) return;
-    pendingDay.current = day ?? anchorDay(s, el.scrollLeft, el.clientWidth - s.NW);
+    if (!el || !s) return;
+    const nz = Math.max(1, Math.min(s.zmax, z));
+    if (Math.abs(nz - zRef.current) < 1e-4) return;
+    const r = el.getBoundingClientRect();
+    const x = cx == null ? el.clientWidth * ANCHOR : cx - r.left, y = cy == null ? DB_RULER + 1 : Math.max(DB_RULER + 1, cy - r.top);
+    const day = pendingZoom.current?.day != null && cx == null ? pendingZoom.current.day : anchorDay(s, el.scrollLeft, el.clientWidth, x / el.clientWidth);
+    /* the row under the point (or the first below it, from a heading's gap) */
+    const at = el.scrollTop + y;
+    const row = [...el.querySelectorAll<HTMLElement>("[data-dbw=\"row\"]")].find((n) => n.offsetTop + n.offsetHeight > at) ?? null;
+    const off = row ? at - row.offsetTop : 0;
+    pendingZoom.current = { day, x, id: row?.dataset.id ?? null, frac: row && off >= 0 ? off / row.offsetHeight : 0, above: row && off < 0 ? -off : 0, y };
+    zRef.current = nz;
     setPeek(null);
-    setLvState(n);
+    setZoom(nz);
   }, []);
+  const fitAll = useCallback(() => zoomTo(1), [zoomTo]);
 
   /* ── arrival (every mount): the line drops in, the bars grow out from today, the names fade in, the pill last ── */
   const arrived = useRef(false);
@@ -335,6 +395,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     t.appendChild(document.createElement("br"));
     t.appendChild(document.createTextNode(`Now: ${now}`));
     if (d != null && st) { const i = document.createElement("i"); const ib = document.createElement("b"); ib.textContent = `${cursorDay(d, nowMs)}:`; i.appendChild(ib); i.appendChild(document.createTextNode(` ${st}`)); t.appendChild(i); }
+    const sm = document.createElement("small"); sm.textContent = "Click to open"; t.appendChild(sm);
     t.hidden = false;
     t.dataset.id = r.id; t.dataset.day = d == null ? "" : String(d);
     t.style.left = px(Math.min(window.innerWidth - 300, e.clientX + 14)); t.style.top = px(e.clientY + 16);
@@ -343,8 +404,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     const el = sc.current, s = scaleRef.current, line = hl.current, chip = hc.current;
     if (!el || !s || !line || !chip) return;
     const r = el.getBoundingClientRect();
-    const x = e ? e.clientX - r.left + el.scrollLeft - s.NW : -1;
-    const inside = !!e && e.clientX >= r.left + s.NW && e.clientX <= r.left + el.clientWidth && e.clientY >= r.top + DB_RULER && e.clientY <= r.bottom && x >= 0 && x <= s.TW;
+    const x = e ? e.clientX - r.left + el.scrollLeft : -1;
+    const inside = !!e && e.clientX >= r.left && e.clientX <= r.left + el.clientWidth && e.clientY >= r.top + DB_RULER && e.clientY <= r.bottom && x >= 0 && x <= s.TW;
     const marks = el.querySelectorAll<HTMLElement>("[data-dbw=\"rm\"]");
     if (!inside || drag.current?.moved || replaying) {
       line.hidden = chip.hidden = true; if (tp.current) tp.current.style.opacity = "1";
@@ -354,7 +415,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     const d = s.dayAt(x), cx = s.X(d);
     hday.current = d;
     line.hidden = chip.hidden = false;
-    line.style.left = px(s.NW + cx);
+    line.style.left = px(cx);
     chip.textContent = cursorDay(d, nowMs);
     /* the chip stays inside the track at its ends (the line itself is not moved) */
     const half = chip.offsetWidth / 2, cw = half + 6;
@@ -363,13 +424,22 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (tp.current) tp.current.style.opacity = Math.abs(cx - s.X(0)) < 70 && d !== 0 ? "0.25" : "1";
     if (root.current) root.current.dataset.cursor = String(d);
   };
+  /* v1.2: pointing at a bar part shows its tooltip and tints that bar slightly darker; the background shows neither */
+  const hovRow = useRef<HTMLElement | null>(null);
+  const tint = (row: HTMLElement | null) => {
+    if (hovRow.current === row) return;
+    hovRow.current?.classList.remove("hov");
+    row?.classList.add("hov");
+    hovRow.current = row;
+  };
   const onMove = (e: React.PointerEvent) => {
     hover(e);
     if (drag.current) return;
-    const tr = (e.target as Element).closest<HTMLElement>("[data-dbw=\"row\"]");
-    showTip(tr && !peek && !menu ? byId.get(tr.dataset.id ?? "") ?? null : null, e);
+    const row = partOf(e.target)?.closest<HTMLElement>("[data-dbw=\"row\"]") ?? null;
+    tint(row);
+    showTip(row && !peek && !menu ? byId.get(row.dataset.id ?? "") ?? null : null, e);
   };
-  const onLeave = () => { showTip(null); hover(null); };
+  const onLeave = () => { showTip(null); hover(null); tint(null); };
   const onDown = (e: React.PointerEvent) => {
     const el = sc.current;
     if (!el || e.button !== 0 || (e.target as Element).closest("button")) return;
@@ -381,36 +451,51 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       const d = drag.current, el = sc.current;
       if (!d || !el) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.moved && Math.hypot(dx, dy) > 5) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); }
+      /* a move of 4px or more pans, in both directions, wherever it started (a bar included: it then opens nothing) */
+      if (!d.moved && Math.hypot(dx, dy) >= 4) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); tint(null); }
       if (d.moved) { el.scrollLeft = d.l - dx; el.scrollTop = d.t - dy; }
     };
     const up = () => { if (drag.current) sc.current?.classList.remove("drag"); drag.current = null; window.setTimeout(() => { moved.current = false; }, 0); };
     window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
     return () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
   }); // eslint-disable-line react-hooks/exhaustive-deps
-  /* Ctrl/⌘ + scroll steps the level at the cursor (a non-passive listener: the page must not zoom) */
+  /* a trackpad pinch (Ctrl + wheel in Chrome, Edge and Firefox; gesture events in Safari) or Ctrl/⌘ + scroll zooms
+     smoothly about the cursor (non-passive: the page itself must not zoom) */
   useEffect(() => {
     const el = sc.current;
     if (!el) return undefined;
     const w = (e: WheelEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return;
       e.preventDefault();
-      const now = Date.now();
-      if (now - wheelLock.current < 350) return;
-      wheelLock.current = now;
-      const s = scaleRef.current; if (!s) return;
-      const r = el.getBoundingClientRect(), day = (e.clientX - r.left - s.NW + el.scrollLeft) / s.PPD + s.ext.D0;
-      setLv(lvRef.current + (e.deltaY < 0 ? 1 : -1), day);
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      zoomTo(zRef.current * Math.exp(-dy * 0.01), e.clientX, e.clientY);
     };
+    type Gesture = Event & { scale: number; clientX: number; clientY: number };
+    let z0 = 1;
+    const gs = (e: Event) => { e.preventDefault(); z0 = zRef.current; };
+    const gc = (e: Event) => { e.preventDefault(); const g = e as Gesture; zoomTo(z0 * g.scale, g.clientX, g.clientY); };
     el.addEventListener("wheel", w, { passive: false });
-    return () => el.removeEventListener("wheel", w);
-  }, [setLv]);
+    el.addEventListener("gesturestart", gs as EventListener);
+    el.addEventListener("gesturechange", gc as EventListener);
+    return () => { el.removeEventListener("wheel", w); el.removeEventListener("gesturestart", gs as EventListener); el.removeEventListener("gesturechange", gc as EventListener); };
+  }, [zoomTo]);
+  /* + / − zoom ×1.6 (the day at 72% and the top row kept), 0 goes back to fit all — while Birds-eye shows, not in a field */
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (!root.current?.offsetParent || isEditableTarget(e.target) || modalOpen() || escapeDepth() > 0) return;
+      if (matchesShortcut(SHORTCUTS.qcZoomIn, e)) { e.preventDefault(); zoomTo(zRef.current * DB_ZOOM_STEP); }
+      else if (matchesShortcut(SHORTCUTS.qcZoomOut, e)) { e.preventDefault(); zoomTo(zRef.current / DB_ZOOM_STEP); }
+      else if (matchesShortcut(SHORTCUTS.qcZoomFit, e)) { e.preventDefault(); fitAll(); }
+    };
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [zoomTo, fitAll]);
   const onDbl = (e: React.MouseEvent) => {
     const el = sc.current, s = scaleRef.current;
-    if (!el || !s || !(e.target as Element).closest("[data-dbw=\"track\"]")) return;
-    setPeek(null);
-    const r = el.getBoundingClientRect();
-    setLv(lvRef.current < 2 ? lvRef.current + 1 : 0, (e.clientX - r.left - s.NW + el.scrollLeft) / s.PPD + s.ext.D0);
+    /* the background only: a double-click on a bar does nothing more than its clicks */
+    if (!el || !s || partOf(e.target) || (e.target as Element).closest("button")) return;
+    /* the background's double-click zooms ×2 there */
+    zoomTo(zRef.current * 2, e.clientX, e.clientY);
   };
 
   /* ── a click on a row (never a drag) opens the peek near the cursor ── */
@@ -420,8 +505,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     showTip(null); setMenu(null); setBub(-1);
     setPeek({ id, x: Math.min(rt.width - 356, Math.max(12, cx - rt.left + 16)), y: Math.max(64, cy - rt.top - 40) });
   };
-  const onRowClick = (e: React.MouseEvent, id: string) => {
-    if (moved.current) return;
+  /* v1.2: only a bar part opens its query; a plain click anywhere else in the world closes an open peek or menu (a drag
+     is never a click) */
+  const onWorldClick = (e: React.MouseEvent) => {
+    if (moved.current || (e.target as Element).closest("button")) return;
+    const row = partOf(e.target)?.closest<HTMLElement>("[data-dbw=\"row\"]");
+    const id = row?.dataset.id;
+    if (!id) { setPeek(null); setMenu(null); setBub(-1); return; }
     if (peek?.id === id) { setPeek(null); return; }
     openPeek(id, e.clientX, e.clientY);
   };
@@ -455,10 +545,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (calm()) { setRecap(true); return; }
     setReplaying(true);
     sc.current?.scrollTo({ top: 0, left: 0 });
-    if (lvRef.current !== 0) setLvState(0);
+    if (zRef.current !== 1) { zRef.current = 1; setZoom(1); }
   }, []);
   useLayoutEffect(() => {
-    if (!replaying || lv !== 0 || !scale || !inner.current || rpl.current.line) return;
+    if (!replaying || zoom !== 1 || !scale || !inner.current || rpl.current.line) return;
     const box = inner.current, s = scale;
     const trs = [...box.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]")];
     trs.forEach((t) => { t.getAnimations?.().forEach((a) => a.finish()); t.style.clipPath = "inset(-4px 100% -4px 0)"; });
@@ -471,12 +561,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     const step = (n: number) => {
       const k = Math.min(1, (n - st) / REPLAY_MS), day = replayAt(t0, k), x = s.X(day);
       trs.forEach((t) => { t.style.clipPath = `inset(-4px ${px(s.TW - x)} -4px 0)`; });
-      ln.style.left = px(s.NW + x); (ln.firstChild as HTMLElement).textContent = dm(Math.round(day), nowMs);
+      ln.style.left = px(x); (ln.firstChild as HTMLElement).textContent = dm(Math.round(day), nowMs);
       if (root.current) root.current.dataset.rt = day.toFixed(2);
       if (k < 1) rpl.current.raf = requestAnimationFrame(step); else stopReplay(true);
     };
     rpl.current.raf = requestAnimationFrame(step);
-  }, [replaying, lv, scale, rows, nowMs, stopReplay]);
+  }, [replaying, zoom, scale, rows, nowMs, stopReplay]);
   useEffect(() => () => cancelAnimationFrame(rpl.current.raf), []);
 
   /* ── Escape closes the top layer: the peek, then a menu, the key or the hawk's words, then the recap or replay ── */
@@ -492,7 +582,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
     if (!menu && !peek) return undefined;
     const c = (e: MouseEvent) => {
       const t = e.target as Element;
-      if (t.closest?.("[data-dbw-layer], [data-dbw-opener], [data-dbw=\"row\"]")) return;
+      /* the world's own clicks are its handler's (a bar opens, the background closes) */
+      if (t.closest?.("[data-dbw-layer], [data-dbw-opener], [data-dbw=\"scroll\"]")) return;
       setMenu(null); setPeek(null);
     };
     document.addEventListener("click", c);
@@ -516,23 +607,25 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
 
   /* ── drawing ── */
   const s = scale;
-  const NW = s?.NW ?? L.nw, TW = s?.TW ?? 0, X = s?.X ?? (() => 0), tx = X(0);
+  const TW = s?.TW ?? 0, X = s?.X ?? (() => 0), tx = X(0);
   const showNews = news.length > 0 && !newsDone;
-  const ruler = s ? dbRuler(s, lv, nowMs) : [];
+  const ruler = s ? dbRuler(s, nowMs) : [];
   const months = ruler.filter((m) => m.k === "month");
-  let rowIx = 0;
 
+  /* v1.2 — the bar carries the row: from 21px tall its name (with the glyph track) rides inside it on a white halo,
+     from 40px a second line with each stage's short name and date and the words of the part still to come. The name's
+     x is set by `place` (refs, on every scroll), never by a render. */
+  const named = dbNamed(L.bh), two = dbTwoLine(L.bh);
   const bar = (r: BwRow): React.ReactNode[] => {
     if (!s) return [];
-    const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, cy = L.rh / 2;
-    const weeks = lv === 2;
-    let end = r.closed ? 0 : tx;
+    const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, cy = L.rh / 2, my = two ? y + 10 : cy;
+    let end = r.closed ? 0 : tx, a0: number | null = null, b0 = 0;
     if (isNoDate(r)) {
       /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
       const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
       out.push(<i key="nd" className="dbw-bar" data-dbw="bar" data-k="nodate" style={{ left: px(a), width: px(Math.max(3, b - a)), top: px(y), height: px(th), background: bandOf(Q), boxShadow: `inset 0 0 0 1px ${edgeOf(Q)}`, borderRadius: `${px(rad)} 0 0 ${px(rad)}` }} />);
       out.push(<i key="ndt" className="dbw-ndt" data-dbw="ndt" style={{ left: px(b), width: px(Math.max(0, X(28) - b)), top: px(y), height: px(th), borderColor: edgeOf(Q) }} />);
-      end = b;
+      end = b; a0 = a; b0 = b + (X(28) - b) * 0.5;
     } else {
       let segs: BwSeg[] = rowSegs(r, quietDays);
       /* closed: the bar ends at the closing (the phone's short grey cap is dropped; the pass's own mark sits there) */
@@ -540,37 +633,46 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
       segs.forEach((g, i) => {
         const a = X(g.a), b = X(g.b);
         if (b - a < 1) return;
-        end = Math.max(end, b);
+        end = Math.max(end, b); b0 = Math.max(b0, b); if (a0 == null) a0 = a;
         const k = `${i}`, e = edgeOf(g.st);
         if (g.k === "stage") {
           const gap = g.last ? 0 : 2, w = Math.max(3, b - a - gap), rr = g.last && !g.cont;
           let words: React.ReactNode = null;
-          if (weeks) { const nm = shortName(g.st), dt = dm(g.a, nowMs), t = stageTx(nm, dt, w); words = t === "both" ? <><b>{nm}</b><small>{dt}</small></> : t === "name" ? <b>{nm}</b> : t === "date" ? <small>{dt}</small> : null; }
-          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0}
+          /* two lines: the stage's short name and date along the bottom, where they fit whole (`place` hides one that
+             a pan has made too tight) */
+          if (two) { const nm = shortName(g.st), dt = dm(g.a, nowMs), t = stageTx(nm, dt, w - 30); words = t === "both" ? <><b>{nm}</b><small>{dt}</small></> : t === "name" ? <b>{nm}</b> : null; }
+          out.push(<i key={k} className={`dbw-bar${two ? " two" : ""}`} data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0}
             style={{ left: px(a), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }}>{words}</i>);
         } else if (g.k === "ahead") {
-          const w = Math.max(2, b - a), t = weeks ? aheadTx(r.sendBy ? "Send by" : "Reply by", dm(g.d, nowMs), w) : "";
-          out.push(<i key={k} className="dbw-bar ah" data-dbw="bar" data-k="ahead" data-st={g.st}
+          const w = Math.max(2, b - a), lead = aheadLead(r), full = `${lead} ${dm(g.d, nowMs)}`;
+          const t = two && aheadTx(lead, dm(g.d, nowMs), w) === full ? full : "";
+          out.push(<i key={k} className={`dbw-bar ah${two ? " two" : ""}`} data-dbw="bar" data-k="ahead" data-st={g.st}
             style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }}>{t ? <small>{t}</small> : null}</i>);
         } else {
           const w = Math.max(2, b - a), quiet = g.k === "quiet";
           out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st}
             style={{ left: px(a), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
-          if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" title="Past its reply date" style={{ left: px(a), top: px(cy), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
+          if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" data-x={a.toFixed(1)} data-r={sz / 2} title="Past its reply date" style={{ left: px(a), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
         }
       });
     }
     /* Dashboard "Coming up" v1 (Nick, 28 Nov): no vertical mark at the bar's end at any level — the bar's rounded end is the date */
-    /* the marks, at every level: materials asked for, and a pass */
+    /* the marks, at every zoom: materials asked for, and a pass */
     r.ev.forEach((e, i) => {
       const k = markOf(e.status);
       if (!k) return;
-      out.push(<i key={`m${i}`} className={`dbw-mk${k === "pass" ? " pass" : ""}`} data-dbw="evmark" data-k={k} data-day={e.d} style={{ left: px(X(e.d)), top: px(cy), width: px(L.mk), height: px(L.mk) }} dangerouslySetInnerHTML={{ __html: MARK_SVG[k] }} />);
+      out.push(<i key={`m${i}`} className={`dbw-mk${k === "pass" ? " pass" : ""}`} data-dbw="evmark" data-k={k} data-day={e.d} data-x={X(e.d).toFixed(1)} data-r={L.mk / 2} style={{ left: px(X(e.d)), top: px(my), width: px(L.mk), height: px(L.mk) }} dangerouslySetInnerHTML={{ __html: MARK_SVG[k] }} />);
     });
-    /* the figure, just after the bar (Months and Weeks): only past its date, an offer, or closed */
-    if (lv > 0 && hasFig(r)) {
+    /* the name (from 21px): `place` sets its x from its bar's start and end, kept here */
+    if (named && a0 != null) {
+      out.push(<span key="nm" className={`dbw-inm${two ? " two" : ""}`} data-dbw="name" data-a={a0.toFixed(1)} data-b={b0.toFixed(1)} style={{ left: px(a0 + 12), top: px(two ? y + 3 : y + (th - 18) / 2) }}>
+        {lead(r.id)}<span className="dbw-in1">{r.name}</span>{two && r.agency ? <small>{r.agency}</small> : null}
+      </span>);
+    }
+    /* the figure, just after the bar once zoomed in: only past its date, an offer, or closed */
+    if ((s?.z ?? 1) > 1.15 && hasFig(r)) {
       const [n, t] = dbFigure(r, quietDays);
-      if (t) out.push(<span key="fig" className="dbw-fig" data-dbw="figure" style={{ left: px(end + 12), top: px(cy) }}>{n ? <b>{n}</b> : null}{t}</span>);
+      if (t) out.push(<span key="fig" className="dbw-fig" data-dbw="figure" data-b={end.toFixed(1)} style={{ left: px(end + 12), top: px(cy) }}>{n ? <b>{n}</b> : null}{t}</span>);
     }
     return out;
   };
@@ -592,7 +694,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
             : st.k === "nosendby"
               ? <li key={i} className="nx" data-k="next"><i />No send-by date yet<span /></li>
               : <li key={i} className="nx" data-k="next"><i />{nextWord(peekRow)}<span>{dm(st.d, nowMs)}</span></li>)}
-          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date given<span /></li> : null}
+          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date set<span /></li> : null}
         </ul>
         <button type="button" className="dbw-cta" data-dbw="peek-open" onClick={() => { const id = peekRow.id; setPeek(null); onOpen(id, order); }}>Open query card</button>
       </div>
@@ -600,7 +702,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
   })() : null;
 
   return (
-    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" data-level={L.t} data-filter={f} data-arrival="pending" data-replay="idle"
+    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" data-zoomed={zoomed ? 1 : 0} data-filter={f} data-arrival="pending" data-replay="idle"
       data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
       {/* ── the band: one 56px navy line ── */}
       <div className="dbw-band" data-dbw="band">
@@ -615,18 +717,21 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
             <i aria-hidden="true" /><span>{news.length} {news.length === 1 ? "thing" : "things"} changed since {seenLabel(seenDay, nowMs)}</span><b>{glow ? "Done" : "Show me"}</b>
           </button>
         ) : null}
-        <div className="dbw-lvl" role="group" aria-label="Zoom level" data-dbw="levels">
-          {DB_LEVELS.map((l, i) => <button key={l.t} type="button" data-dbw="level" data-t={l.t} aria-pressed={lv === i} onClick={() => setLv(i, 0)}>{l.t}</button>)}
+        {/* v1.2: the zoom control takes the levels' place — − [slider] +, the slider logarithmic from fit-all to a month */}
+        <div className="dbw-zoom" role="group" aria-label="Zoom" data-dbw="zoom">
+          <button type="button" data-dbw="zoom-out" aria-label="Zoom out" onClick={() => zoomTo(zRef.current / DB_ZOOM_STEP)}>{SV(IC.minus, 2.2)}</button>
+          <input type="range" min={0} max={100} step={1} data-dbw="zoom-range" aria-label="Zoom" value={s ? zoomToSlider(s.z, s.zmax) : 0}
+            onChange={(e) => { if (s) zoomTo(sliderToZoom(Number(e.currentTarget.value), s.zmax)); }} />
+          <button type="button" data-dbw="zoom-in" aria-label="Zoom in" onClick={() => zoomTo(zRef.current * DB_ZOOM_STEP)}>{SV(IC.plus, 2.2)}</button>
         </div>
         <button type="button" className="dbw-ib" data-dbw="to-today" aria-label="Back to today" title="Back to today" onClick={() => toToday(true)}>{SV(IC.tgt, 1.8)}</button>
         <button type="button" className={`dbw-ib${menu === "more" ? " on" : ""}`} data-dbw="more" data-dbw-opener="" aria-label="More" aria-haspopup="menu" aria-expanded={menu === "more"} onClick={() => { setBub(-1); setMenu((m) => (m === "more" ? null : "more")); }}>{SV(IC.more, 2.4)}</button>
       </div>
 
       {/* ── the world ── */}
-      <div ref={sc} className="dbw-sc" data-dbw="scroll" onScroll={edges} onPointerMove={onMove} onPointerLeave={onLeave} onPointerDown={onDown} onDoubleClick={onDbl}>
-        <div ref={inner} className="dbw-inner" style={{ width: px(NW + TW) }}>
-          <div className="dbw-ruler" data-dbw="ruler" style={{ width: px(NW + TW) }}>
-            {NW ? <div className="dbw-corner" style={{ width: px(NW) }} /> : null}
+      <div ref={sc} className="dbw-sc" data-dbw="scroll" onScroll={() => { edges(); place(); }} onPointerMove={onMove} onPointerLeave={onLeave} onPointerDown={onDown} onDoubleClick={onDbl} onClick={onWorldClick}>
+        <div ref={inner} className="dbw-inner" style={{ width: px(TW) }}>
+          <div className="dbw-ruler" data-dbw="ruler" style={{ width: px(TW) }}>
             <div className="dbw-rt" style={{ width: px(TW) }}>
               <span className="dbw-fz" style={{ left: px(tx), right: 0 }} />
               {ruler.map((m) => m.k === "month"
@@ -637,33 +742,25 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
               <span ref={hc} className="dbw-hchip" data-dbw="cursor-chip" hidden />
             </div>
           </div>
-          {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(NW + m.x) }} />)}
-          <span className="dbw-fz dbw-fzw" style={{ left: px(NW + tx), width: px(Math.max(0, TW - tx)) }} />
+          {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(m.x) }} />)}
+          <span className="dbw-fz dbw-fzw" style={{ left: px(tx), width: px(Math.max(0, TW - tx)) }} />
           {groups.length === 0 ? <p className="dbw-none" data-dbw="none">No queries match these filters.</p> : null}
           {groups.map((g) => {
             const shut = folded.has(g.t);
             return (
               <React.Fragment key={g.t}>
-                <div className={`dbw-gh${shut ? " shut" : ""}`} data-dbw="group" data-g={g.t} data-n={g.rows.length} data-folded={shut ? 1 : 0} style={{ width: px(NW + TW) }}>
-                  <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(NW + tx) }} />
+                <div className={`dbw-gh${shut ? " shut" : ""}`} data-dbw="group" data-g={g.t} data-n={g.rows.length} data-folded={shut ? 1 : 0} style={{ width: px(TW) }}>
+                  <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
                   <div className="dbw-ghl">
                     <button type="button" data-dbw="fold" aria-expanded={!shut} onClick={() => fold(g.t)}>{SV(IC.chev, 2.4)}{g.label} <em data-dbw="group-count">{g.rows.length}</em></button>
                   </div>
                 </div>
                 {shut ? null : g.rows.map((r) => {
-                  const i = rowIx++;
                   return (
                     <div key={r.id} className={`dbw-row${g.t === "Closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
                       data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
-                      onClick={(e) => onRowClick(e, r.id)}
-                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + NW + 24, b.top + b.height / 2); } }}>
-                      {NW ? (
-                        <div className={`dbw-nc${arrive ? " grow" : ""}`} data-dbw="name-col" style={{ width: px(NW), animationDelay: `${Math.min(i, 40) * 24}ms` }}>
-                          {lead(r.id)}
-                          <span className="dbw-nm"><b>{r.name}</b>{lv === 2 && r.agency ? <small>{r.agency}</small> : null}</span>
-                        </div>
-                      ) : null}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
                     </div>
                   );
@@ -673,10 +770,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           })}
           <div style={{ height: 24 }} />
           <i ref={hl} className="dbw-hl" data-dbw="cursor-line" hidden />
-          <span className={`dbw-tline${arrive ? " in" : ""}`} data-dbw="today-line" style={{ left: px(NW + tx) }} />
+          <span className={`dbw-tline${arrive ? " in" : ""}`} data-dbw="today-line" style={{ left: px(tx) }} />
         </div>
       </div>
       <button ref={tedge} type="button" className="dbw-tedge" data-dbw="today-edge" hidden onClick={() => toToday(true)} />
+      {/* v1.2: zoomed in, a navy "See it all" floats at the card's bottom centre and returns to fit all */}
+      <button type="button" className="dbw-fit" data-dbw="fit" hidden={!zoomed} onClick={fitAll}>See it all</button>
+      <div className={`dbw-zl${hint ? "" : " gone"}`} data-dbw="zoom-hint" aria-hidden="true">Drag anywhere to move · pinch or Ctrl + scroll to zoom</div>
 
       {/* ── the layers ── */}
       {menu === "more" ? (
@@ -694,7 +794,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           <div className="dbw-kr"><i style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 0 0 1px ${edgeOf(QueryStatus.QUERIED)}` }} />Past its reply date</div>
           <div className="dbw-kr"><i data-dbw="key-quiet" style={{ background: hatchOf(QueryStatus.QUERIED), boxShadow: `inset 0 1px 0 ${edgeOf(QueryStatus.QUERIED)},inset 0 -1px 0 ${edgeOf(QueryStatus.QUERIED)}`, WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE }} />Gone quiet</div>
           <div className="dbw-kr"><span className="dbw-km" dangerouslySetInnerHTML={{ __html: MARK_SVG.partial }} />Materials asked for</div>
-          <div className="dbw-kr"><span className="dbw-km pass" dangerouslySetInnerHTML={{ __html: MARK_SVG.pass }} />A pass came in</div>
+          <div className="dbw-kr"><span className="dbw-km pass" dangerouslySetInnerHTML={{ __html: MARK_SVG.pass }} />Agent passed</div>
         </div>
       ) : null}
       {bub >= 0 && lines.length ? (
