@@ -1,0 +1,56 @@
+[
+ {
+  "id": "WY-1",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "both: [] · with you [wy1-q-n60] · expected back []"
+ },
+ {
+  "id": "WY-2",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "rows [] · want []"
+ },
+ {
+  "id": "WY-3",
+  "where": "both0 1728x1117",
+  "ok": false,
+  "note": "\"Next up\" null (want 0) meta \"1 of 1 · See all\" · \"Coming up\" null (want 0)"
+ },
+ {
+  "id": "WY-4",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "\"null\" · want \"null\""
+ },
+ {
+  "id": "WY-5",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "heights "
+ },
+ {
+  "id": "WY-8",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-10",
+  "where": "both0 1728x1117",
+  "ok": false,
+  "note": "\"\" · \"null\" (want \"null\") · null"
+ },
+ {
+  "id": "WY-10",
+  "where": "both0 1728x1117",
+  "ok": false,
+  "note": "[\"Nothing with a date in the next six weeks.\",\"Dates show here once a query has a reply time, or an agent asks for more.\",\"Log a query\"] · pill \"\" · foot false"
+ },
+ {
+  "id": "ERR",
+  "where": "both0 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

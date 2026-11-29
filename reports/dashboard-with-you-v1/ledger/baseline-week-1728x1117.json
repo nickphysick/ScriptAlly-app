@@ -1,0 +1,56 @@
+[
+ {
+  "id": "WY-1",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "both: [wy1-q-preq] · with you [wy1-q-freq wy1-q-past1 wy1-q-preq] · expected back [wy1-q-gap wy1-q-r02 wy1-q-preq wy1-q-r06 wy1-q-r10]"
+ },
+ {
+  "id": "WY-2",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "rows [[\"wy1-q-gap\",-7],[\"wy1-q-r02\",2],[\"wy1-q-preq\",3],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10]] · want [[\"wy1-q-r02\",2],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10],[\"wy1-q-r15\",15],[\"wy1-q-r22\",22]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "\"Next up\" null (want 5) meta \"3 of 5 · See all\" · \"Coming up\" null (want 7)"
+ },
+ {
+  "id": "WY-4",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "\"null\" · want \"2 more, from Tue 29 Dec →\""
+ },
+ {
+  "id": "WY-5",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "heights 48.0 48.0 50.0 50.0 50.0 50.0 50.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "null"
+ },
+ {
+  "id": "WY-8",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-x",
+  "where": "week 1728x1117",
+  "ok": false,
+  "note": "in neither card: wy1-q-gap (past its reply date, no task yet)"
+ },
+ {
+  "id": "ERR",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

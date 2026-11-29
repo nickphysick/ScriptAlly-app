@@ -1,0 +1,50 @@
+[
+ {
+  "id": "WY-1",
+  "where": "back0 1280x800",
+  "ok": false,
+  "note": "both: [wy1-q-b03] · with you [wy1-q-b03] · expected back [wy1-q-b03]"
+ },
+ {
+  "id": "WY-2",
+  "where": "back0 1280x800",
+  "ok": false,
+  "note": "rows [[\"wy1-q-b03\",3]] · want []"
+ },
+ {
+  "id": "WY-3",
+  "where": "back0 1280x800",
+  "ok": false,
+  "note": "\"Next up\" null (want 1) meta \"1 of 1 · See all\" · \"Coming up\" null (want 0)"
+ },
+ {
+  "id": "WY-4",
+  "where": "back0 1280x800",
+  "ok": true,
+  "note": "\"null\" · want \"null\""
+ },
+ {
+  "id": "WY-5",
+  "where": "back0 1280x800",
+  "ok": false,
+  "note": "heights 50.0"
+ },
+ {
+  "id": "WY-8",
+  "where": "back0 1280x800",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-10",
+  "where": "back0 1280x800",
+  "ok": false,
+  "note": "[\"\",\"\",\"\"] · pill \"\" · foot false"
+ },
+ {
+  "id": "ERR",
+  "where": "back0 1280x800",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

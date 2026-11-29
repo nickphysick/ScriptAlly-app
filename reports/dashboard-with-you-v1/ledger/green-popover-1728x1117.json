@@ -1,0 +1,50 @@
+[
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117",
+  "ok": true,
+  "note": "the i is on the page"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 hover",
+  "ok": true,
+  "note": "{\"open\":true,\"pinned\":false,\"shown\":true,\"expanded\":\"true\",\"text\":\"Replies you're waiting on, soonest first. When a reply date passes, the query moves to With you so you can nudge or close it.\",\"box\":{\"left\":640.296875,\"top\":822.375,\"right\":930.296875,\"bottom\":948.34375},\"win\":{\"w\":1728,\"h\":1117},\"covered\":0,\"fixed\":true,\"parentIsBody\":true}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 hover off",
+  "ok": true,
+  "note": "{\"open\":false,\"shown\":false}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 focus",
+  "ok": true,
+  "note": "{\"open\":true,\"shown\":true,\"box\":{\"left\":640.296875,\"top\":822.375,\"right\":930.296875,\"bottom\":948.34375}}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 click pins",
+  "ok": true,
+  "note": "{\"open\":true,\"pinned\":true,\"box\":{\"left\":640.296875,\"top\":822.375,\"right\":930.296875,\"bottom\":948.34375},\"covered\":0}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 Escape",
+  "ok": true,
+  "note": "{\"open\":false,\"shown\":false}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 click away",
+  "ok": true,
+  "note": "{\"open\":false,\"shown\":false}"
+ },
+ {
+  "id": "WY-6",
+  "where": "week 1728x1117 words",
+  "ok": true,
+  "note": "Replies you're waiting on, soonest first. When a reply date passes, the query moves to With you so you can nudge or close it."
+ }
+]

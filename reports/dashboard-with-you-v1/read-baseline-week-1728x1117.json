@@ -1,0 +1,122 @@
+{
+ "you": {
+  "present": true,
+  "title": "Next up",
+  "count": null,
+  "meta": "3 of 5 · See all",
+  "qids": null,
+  "keys": [
+   "task-full-wy1-q-freq",
+   "task-partial-wy1-q-preq",
+   "task-nudge-wy1-q-past1"
+  ],
+  "rows": [
+   {
+    "key": "task-partial-wy1-q-preq",
+    "h": 48,
+    "text": "DOSend your partial to Daniel O'Rourke11 days"
+   },
+   {
+    "key": "task-nudge-wy1-q-past1",
+    "h": 48,
+    "text": "IHSend Imogen Hartley a nudge21 days"
+   }
+  ],
+  "nothing": "",
+  "nextBack": null,
+  "panelBg": null,
+  "lead": true,
+  "clipped": []
+ },
+ "back": {
+  "present": true,
+  "title": "Coming up",
+  "count": null,
+  "rows": [
+   {
+    "id": "wy1-q-gap",
+    "d": -7,
+    "h": 50
+   },
+   {
+    "id": "wy1-q-r02",
+    "d": 2,
+    "h": 50
+   },
+   {
+    "id": "wy1-q-preq",
+    "d": 3,
+    "h": 50
+   },
+   {
+    "id": "wy1-q-r06",
+    "d": 6,
+    "h": 50
+   },
+   {
+    "id": "wy1-q-r10",
+    "d": 10,
+    "h": 50
+   }
+  ],
+  "foot": null,
+  "more": null,
+  "empty": [
+   "",
+   "",
+   ""
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1688,
+   "bottom": 359.78125,
+   "w": 1576,
+   "h": 62
+  },
+  "chart": {
+   "left": 629.296875,
+   "top": 375.78125,
+   "right": 1280.984375,
+   "bottom": 725.78125,
+   "w": 651.6875,
+   "h": 350
+  },
+  "feed": {
+   "left": 1296.984375,
+   "top": 375.78125,
+   "right": 1687.984375,
+   "bottom": 1365.15625,
+   "w": 391,
+   "h": 989.375
+  },
+  "right": {
+   "left": 1296.984375,
+   "top": 375.78125,
+   "right": 1687.984375,
+   "bottom": 1365.15625,
+   "w": 391,
+   "h": 989.375
+  },
+  "agents": {
+   "left": 112,
+   "top": 1151.15625,
+   "right": 613.296875,
+   "bottom": 1365.15625,
+   "w": 501.296875,
+   "h": 214
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 613.296875,
+   "bottom": 830.28125,
+   "w": 501.296875,
+   "h": 454.5
+  }
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "you": {
+  "present": true,
+  "title": "With you",
+  "count": "5",
+  "meta": "See all →",
+  "qids": "wy1-q-freq wy1-q-preq wy1-q-past1 wy1-q-past2 wy1-q-close",
+  "keys": [
+   "task-full-wy1-q-freq",
+   "task-partial-wy1-q-preq",
+   "task-nudge-wy1-q-past1"
+  ],
+  "rows": [
+   {
+    "key": "task-partial-wy1-q-preq",
+    "h": 52,
+    "text": "Send partialDaniel O'Rourke · Hale & Finchin 3 days"
+   },
+   {
+    "key": "task-nudge-wy1-q-past1",
+    "h": 52,
+    "text": "NudgeImogen Hartley · Hartley Literary3 weeks ago"
+   }
+  ],
+  "nothing": "",
+  "nextBack": null,
+  "panelBg": null,
+  "lead": true,
+  "clipped": [
+   {
+    "t": "Send partial",
+    "why": "cut 87>30"
+   },
+   {
+    "t": "Nudge",
+    "why": "cut 46>30"
+   }
+  ]
+ },
+ "back": {
+  "present": true,
+  "title": "Expected back",
+  "count": "7",
+  "rows": [
+   {
+    "id": "wy1-q-r02",
+    "d": 2,
+    "h": 52
+   },
+   {
+    "id": "wy1-q-r06",
+    "d": 6,
+    "h": 52
+   },
+   {
+    "id": "wy1-q-r10",
+    "d": 10,
+    "h": 52
+   },
+   {
+    "id": "wy1-q-r15",
+    "d": 15,
+    "h": 52
+   },
+   {
+    "id": "wy1-q-r22",
+    "d": 22,
+    "h": 52
+   }
+  ],
+  "foot": {
+   "text": "Past its reply date? It moves to With you.",
+   "iFirst": true,
+   "i": {
+    "left": 508.84375,
+    "top": 1118.375,
+    "right": 523.84375,
+    "bottom": 1133.375,
+    "w": 15,
+    "h": 15
+   }
+  },
+  "more": "2 more, from Tue 29 Dec →",
+  "empty": [
+   "",
+   "",
+   ""
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1240,
+   "bottom": 359.78125,
+   "w": 1128,
+   "h": 62
+  },
+  "chart": {
+   "left": 483.84375,
+   "top": 375.78125,
+   "right": 946.4375,
+   "bottom": 725.78125,
+   "w": 462.59375,
+   "h": 350
+  },
+  "feed": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1401.84375,
+   "w": 277.5625,
+   "h": 1026.0625
+  },
+  "right": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1401.84375,
+   "w": 277.5625,
+   "h": 1026.0625
+  },
+  "agents": {
+   "left": 112,
+   "top": 1203.84375,
+   "right": 467.84375,
+   "bottom": 1401.84375,
+   "w": 355.84375,
+   "h": 198
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 467.84375,
+   "bottom": 835.28125,
+   "w": 355.84375,
+   "h": 459.5
+  }
+ }
+}

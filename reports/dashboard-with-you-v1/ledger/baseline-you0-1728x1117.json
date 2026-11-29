@@ -1,0 +1,56 @@
+[
+ {
+  "id": "WY-1",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "both: [wy1-q-y06, wy1-q-y20] · with you [wy1-q-y06 wy1-q-y20] · expected back [wy1-q-y06 wy1-q-y20]"
+ },
+ {
+  "id": "WY-2",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "rows [[\"wy1-q-y06\",6],[\"wy1-q-y20\",20]] · want [[\"wy1-q-y06\",6],[\"wy1-q-y20\",20]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "\"Next up\" null (want 0) meta \"2 of 2 · See all\" · \"Coming up\" null (want 2)"
+ },
+ {
+  "id": "WY-4",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "\"null\" · want \"null\""
+ },
+ {
+  "id": "WY-5",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "heights 48.0 50.0 50.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "null"
+ },
+ {
+  "id": "WY-8",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-10",
+  "where": "you0 1728x1117",
+  "ok": false,
+  "note": "\"\" · \"null\" (want \"Next reply expected: Priya Kapoor, in 6 days.\") · null"
+ },
+ {
+  "id": "ERR",
+  "where": "you0 1728x1117",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "WY-1",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "both: [] · with you [wy1-q-freq wy1-q-preq wy1-q-past1 wy1-q-past2 wy1-q-close] · expected back [wy1-q-r02 wy1-q-r06 wy1-q-r10 wy1-q-r15 wy1-q-r22]"
+ },
+ {
+  "id": "WY-2",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "rows [[\"wy1-q-r02\",2],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10],[\"wy1-q-r15\",15],[\"wy1-q-r22\",22]] · want [[\"wy1-q-r02\",2],[\"wy1-q-r06\",6],[\"wy1-q-r10\",10],[\"wy1-q-r15\",15],[\"wy1-q-r22\",22]]"
+ },
+ {
+  "id": "WY-3",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "\"With you\" 5 (want 5) meta \"See all →\" · \"Expected back\" 7 (want 7)"
+ },
+ {
+  "id": "WY-4",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "\"2 more, from Tue 29 Dec →\" · want \"2 more, from Tue 29 Dec →\""
+ },
+ {
+  "id": "WY-5",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "heights 52.0 52.0 52.0 52.0 52.0 52.0 52.0"
+ },
+ {
+  "id": "WY-7",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "{\"text\":\"Past its reply date? It moves to With you.\",\"iFirst\":true,\"i\":{\"left\":508.84375,\"top\":1138.375,\"right\":523.84375,\"bottom\":1153.375,\"w\":15,\"h\":15}}"
+ },
+ {
+  "id": "WY-8",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "nothing cut without an ellipsis"
+ },
+ {
+  "id": "WY-9",
+  "where": "week 1280x800",
+  "ok": false,
+  "note": "moved [chart] · agents gap 368.6 (baseline 368.6) · agents h 198.0 (baseline 198.0) · left first card h 459.5 (baseline 454.5)"
+ },
+ {
+  "id": "WY-x",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "in neither card: wy1-q-gap (past its reply date, no task yet)"
+ },
+ {
+  "id": "ERR",
+  "where": "week 1280x800",
+  "ok": true,
+  "note": "no page errors"
+ }
+]

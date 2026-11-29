@@ -139,7 +139,9 @@ export const Dash2Next: React.FC<{
       bandStyle={head ? { background: head } : undefined} data={{ stage: stage ?? "none" }}
       after={loading ? null : <span className="d2-cnt" data-d2="count">{n}</span>}
       meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" onClick={onSeeAll}>{SEE_ALL}</button> : null}>
-      <div className="d2-body d2-next" data-d2="next" data-n={n}>
+      <div className="d2-body d2-next" data-d2="next" data-n={n}
+        /* the measurement's probe: every query With you holds (tests/e2e/dashWithYou.measure.ts, WY-1) */
+        data-qids={items.map(queryIdOf).filter(Boolean).join(" ")}>
         {loading ? (
           <div className="d2-nup d2-sk" aria-hidden="true"><span className="d2-skl" /></div>
         ) : !top || !lead ? (

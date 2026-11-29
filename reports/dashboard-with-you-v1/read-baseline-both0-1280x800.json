@@ -1,0 +1,83 @@
+{
+ "you": {
+  "present": true,
+  "title": "Next up",
+  "count": null,
+  "meta": "1 of 1 · See all",
+  "qids": null,
+  "keys": [
+   "coming:wy1-q-n60"
+  ],
+  "rows": [],
+  "nothing": "",
+  "nextBack": null,
+  "panelBg": null,
+  "lead": true,
+  "clipped": []
+ },
+ "back": {
+  "present": true,
+  "title": "Coming up",
+  "count": null,
+  "rows": [],
+  "foot": null,
+  "more": null,
+  "empty": [
+   "Nothing with a date in the next six weeks.",
+   "Dates show here once a query has a reply time, or an agent asks for more.",
+   "Log a query"
+  ],
+  "emptyPill": "",
+  "clipped": []
+ },
+ "others": {
+  "founding": {
+   "left": 112,
+   "top": 297.78125,
+   "right": 1240,
+   "bottom": 359.78125,
+   "w": 1128,
+   "h": 62
+  },
+  "chart": {
+   "left": 483.84375,
+   "top": 375.78125,
+   "right": 946.4375,
+   "bottom": 725.78125,
+   "w": 462.59375,
+   "h": 350
+  },
+  "feed": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1291.84375,
+   "w": 277.5625,
+   "h": 916.0625
+  },
+  "right": {
+   "left": 962.4375,
+   "top": 375.78125,
+   "right": 1240,
+   "bottom": 1291.84375,
+   "w": 277.5625,
+   "h": 916.0625
+  },
+  "agents": {
+   "left": 112,
+   "top": 1093.84375,
+   "right": 467.84375,
+   "bottom": 1291.84375,
+   "w": 355.84375,
+   "h": 198
+  },
+  "first": {
+   "left": 112,
+   "top": 375.78125,
+   "right": 467.84375,
+   "bottom": 725.28125,
+   "w": 355.84375,
+   "h": 349.5
+  }
+ }
+}
