@@ -70,17 +70,18 @@ import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
 import { OFFER_SPEC, type OfferState } from "../../queries/centre/cjOffer";
 import type { CJSpec } from "../../queries/centre/QcCardJourney";
 import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
-import { WsOfferDesk, WsSendDesk, offerDraft, offerLeft, offerReady, offerWords, sendCorner, sendDraft, sendLeft, sendReady, type OfferUi, type SendUi } from "./WsJourneyDesks";
+import { WsOfferDesk, WsSendDesk, offerDraft, offerLeft, offerReady, offerWords, sendSuccess, sendDraft, sendLeft, sendReady, type OfferUi, type SendUi } from "./WsJourneyDesks";
 import { WsSigned } from "./WsSigned";
 import { DeskHead } from "./WsDeskParts";
 import { monthLong } from "../../../lib/queryActions/logStages";
-import { WsCloseDesk, closeCorner, closeLeft, closeReady, closeVerb, type CloseAnswers } from "./WsCloseDesk";
+import { WsCloseDesk, closeSuccess, closeLeft, closeReady, closeVerb, type CloseAnswers } from "./WsCloseDesk";
 import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
 import { WsRail } from "./WsRail";
-import { WsCorner, nudgeCorner } from "./WsCorner";
+import { WsSuccess, type SuccessWords } from "./WsSuccess";
+import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
 import { WsNudgeDesk } from "./WsNudgeDesk";
 import "./todoArrival.css";
 import "./todoNudgeDesk.css";
@@ -141,8 +142,16 @@ interface Toast { msg: string; sub?: string; undo?: () => Promise<void>; id: num
 /** v53 (D10): the task just logged, held on the desk and in the tray while it is stamped and slides out */
 interface Held { task: WsTask; phase: "stamp" | "leave" }
 /** To-do start v2 · Phase 3: the corner card's facts, taken when the nudge is logged */
+/** the neutral paper tint (giving it longer, an own task): the card column's own ground */
+const PAPER = "#f6f2ec";
+const SENT_STATUS = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_SENT, rr: QueryStatus.RESUBMITTED } as const;
+/** a task in short, for "Next: …": "Jonathan’s full", "Priya’s offer", "Nudge William", an own task's words */
+const shortTask = (n: WsTask): string => n.kind === "send" ? `${n.first}’s ${n.title.endsWith("full") ? "full" : "partial"}` : n.kind === "rr" ? `${n.first}’s revision`
+  : n.kind === "offer" ? `${n.first}’s offer` : n.kind === "nudge" ? `Nudge ${n.first}` : n.kind === "quiet" ? n.first
+  : n.title.length > 28 ? `${n.title.slice(0, 27)}…` : n.title;
 const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-interface Corner { key: string; title: string; line: string; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null }
+/** To-do journeys v1.1 · Phase 3: the success screen's facts, taken when the desk is logged (the answers, for Undo) */
+interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers }
 /** To-do journeys v1 · Phase 5: the full-screen moment after "I accepted" */
 interface Signed { key: string; first: string; on: Date; others: string; nextKey: string | null; undo: () => Promise<void> }
 /** v53 (D10): the celebration, for a milestone only — a group emptied, or the whole list */
@@ -485,15 +494,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         flash(d.snack?.msg ?? d.msg, d.undo ? async () => { await d.undo!(); batch.unmarkSaved(qid); } : undefined, d.snack?.sub);
         return;
       }
-      /* To-do start v2 · Phase 3 — THE CORNER CARD, on the nudge desk only: the nudge is saved as now, the button reads
-         "Logged" and the new bubble lands in the card (the held stamp, unchanged), and the card rises in the corner. It
-         replaces the snackbar and the milestone: its own Undo, then the next nudge (or Where to start after the last). */
+      /* To-do journeys v1.1 · Phase 3 — the nudge desk ends with the success screen, on the query-sent stage's colour */
       if (logNudge) {
-        const i = order.findIndex((x) => x.key === t.key);
-        const nextNudge = order.slice(i + 1).find((x) => x.kind === "nudge" && x.key !== t.key) ?? null;
-        cornerHold.current = true;
-        setHeld({ task: t, phase: "stamp" });
-        setCorner({ key: t.key, ...nudgeCorner(t.first, shortDate(logNudge.then), nextNudge?.first ?? null), nextKey: nextNudge?.key ?? null, undo: d.undo ?? null });
+        raiseSuccess(t, { stamp: "Nudged", on: logNudge.picked, line: `Your nudge is with ${t.first}.`, sub: `${t.first}’s next reminder is ${shortDate(logNudge.then)}.` },
+          STAGE_COLOURS.queried.band, d.undo ?? null);
         return;
       }
       finish(t, next, d, groupGone, listGone);
@@ -502,7 +506,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       flash("Couldn’t save that. Nothing was changed.");
     } finally { setBusy(false); }
   };
-  /* the corner card's ways out: on (Next, or 7 seconds), Undo (the save's own, and the task back where it was), Esc */
+  /* the success screen's ways out: on (Next, or 4.5 seconds), Undo (the save's own, the task back where it was, its
+     answers intact), Esc (dismissed; the finished task stays in its place) */
   const cornerOn = () => { const c = corner; go(c?.nextKey ?? null); };
   const cornerUndo = async () => {
     const c = corner;
@@ -511,17 +516,25 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     try { if (c.undo) await c.undo(); } catch { flash("Couldn’t undo that."); }
     cornerHold.current = false; setHeld(null);
     go(c.key);
+    setA(c.answers);
   };
   useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);
-  /* To-do journeys v1 — "Next: …" on the corner card: the task after this one in the list's order, or Where to start */
+  /* "Next: …": the task after this one in the list's order, in short ("Jonathan’s full"), or Where to start */
   const nextAfter = (t: WsTask): WsTask | null => { const i = order.findIndex((x) => x.key === t.key); return order.slice(i + 1).find((x) => x.key !== t.key) ?? null; };
-  const nextLabelOf = (n: WsTask | null) => (!n ? "Where to start" : n.kind === "own" ? `Next: ${n.title.length > 28 ? `${n.title.slice(0, 27)}…` : n.title}` : `Next: ${n.first}`);
-  /** the desk is logged: it holds the stamped task and raises the corner card (its own Undo, then on) */
-  const raiseCorner = (t: WsTask, w: { title: string; line: string }, undo: (() => Promise<void>) | null) => {
+  const nextLabelOf = (n: WsTask | null) => (!n ? "Where to start" : `Next: ${shortTask(n)}`);
+  /**
+   * v1.1 · Phase 3 — the desk is logged: it holds the stamped task and raises the success screen over the desk below the
+   * navy bar, on `ground`, washing out from the Log it button (its centre, read now, relative to the desk's body).
+   */
+  const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null) => {
     const n = nextAfter(t);
+    const body = [...document.querySelectorAll<HTMLElement>('[data-tws="desk"] .tws-wbody')].find((e) => e.getBoundingClientRect().height > 0);
+    const btn = body?.querySelector<HTMLElement>('[data-tws="primary"]');
+    const br = body?.getBoundingClientRect(), r = btn?.getBoundingClientRect();
+    const origin = br && r && br.width > 0 ? { x: ((r.left + r.width / 2 - br.left) / br.width) * 100, y: ((r.top + r.height / 2 - br.top) / br.height) * 100 } : { x: 80, y: 95 };
     cornerHold.current = true;
     setHeld({ task: t, phase: "stamp" });
-    setCorner({ key: t.key, title: w.title, line: w.line, nextLabel: nextLabelOf(n), nextKey: n?.key ?? null, undo });
+    setCorner({ key: t.key, words, ground, origin, nextLabel: nextLabelOf(n), nextKey: n?.key ?? null, undo, answers: A });
   };
   /**
    * Phases 4–5 — LOG IT on a send or an offer: the journey's own save. A refusal (the rules' size limit on a fuller
@@ -538,7 +551,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         agent: agents.find((a) => a.id === q.agentId) ?? null, ms: manuscripts.find((m) => m.id === q.manuscriptId) ?? null, quietWeeks });
       const undo = async () => { await restoreSnapshot(snap); };
       if (refused.length) flash("Logged. Couldn’t mark every other agent to tell.");
-      if (jSend) { raiseCorner(t, sendCorner(jSend, jCtx.first), undo); return; }
+      if (jSend) { raiseSuccess(t, sendSuccess(jSend, jCtx.first), statusBand(SENT_STATUS[jSend.k]), undo); return; }
       if (jOffer?.ans === "yes") {
         const words = offerWords(jOffer, jCtx, jCtx.othersN);
         cornerHold.current = true;
@@ -546,7 +559,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         setSigned({ key: t.key, first: jCtx.first, on: new Date(jOffer.whenMs ?? Date.now()), others: words.others, nextKey: nextAfter(t)?.key ?? null, undo });
         return;
       }
-      if (jOffer) raiseCorner(t, offerWords(jOffer, jCtx, jCtx.othersN).declined, undo);
+      if (jOffer) raiseSuccess(t, offerWords(jOffer, jCtx, jCtx.othersN).declined, STAGE_COLOURS.closed.band, undo);
     } catch (e) {
       console.error("[to-do] the journey's save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
@@ -560,7 +573,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     try {
       const d = await flow.commit();
       const out = queries.filter((q) => isLive(q) && q.id !== t.query?.id).length;
-      raiseCorner(t, closeCorner(cAns, t.first, out, today), d.undo ?? null);
+      raiseSuccess(t, closeSuccess(cAns, t.first, out, today), cAns.act === "wait" ? PAPER : STAGE_COLOURS.closed.band, d.undo ?? null);
     } catch (e) {
       console.error("[to-do] the close desk's save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
@@ -584,7 +597,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       /* To-do journeys v1 · Phase 7 — today's own-task finish and its Undo; then the words strike through, "Done" lands on
          the slip, and the corner card (in place of the snackbar and the stamp-then-on) */
       const left = all.filter((x) => x.kind === "own" && x.key !== t.key).length;
-      raiseCorner(t, { title: "Ticked off", line: `${left === 0 ? "None" : left <= 10 ? NUM_WORD[left] : String(left)} of your own tasks left.` }, undo ?? null);
+      raiseSuccess(t, { stamp: "Done", on: today, line: "Ticked off.", sub: `${left === 0 ? "None" : left <= 10 ? NUM_WORD[left] : String(left)} of your own tasks left.` }, PAPER, undo ?? null);
     } catch { flash("Couldn’t save that. Nothing was changed."); } finally { setBusy(false); }
   };
 
@@ -993,11 +1006,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* the pending change shows once something has been answered */
     /* once logged, the draft only names the new step (for the card's stamp); the card itself is the live one */
     const jDraft: Draft | null = jSend ? (jReady || held ? sendDraft(jSend) : {}) : jOffer ? (jReady || held ? offerDraft(jOffer) : {}) : null;
-    const previewDraft = jDraft ? jDraft : held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
+    const previewDraft = jDraft ? jDraft : cAns && cAns.act !== "close" && !held ? null : held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
     /* v53 (D8): typing dots while questions are open, the future card on the check step, the stamped card once logged */
     const cardMode: "typing" | "future" | "logged" | "plain" = held?.task.key === t.key ? "logged"
       /* To-do journeys v1: a send or an offer on the desk is typing until every step is answered, then the future step */
       : jDraft ? (jReady ? "future" : "typing")
+      /* v1.1 · Phase 4: close or keep waiting — typing until a choice; Close it shows the close to come; Give it longer and
+         "{First} replied" add nothing to the query, so the thread ends as it stands */
+      : cAns ? (cAns.act === "close" ? "future" : cAns.act ? "plain" : "typing")
       /* To-do nudge desk v1: typing until a day is picked, then the future "You nudged" event, dated to that day */
       : nd ? (nd.picked ? "future" : "typing")
       : onCheck && flow?.draft.ghost ? "future" : flow?.commit && cur < qs.length ? "typing" : "plain";
@@ -1122,6 +1138,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               {foot}
             </div>
             {side}
+            {/* v1.1 · Phase 3: the success screen takes the desk below the navy bar (both columns), never the list */}
+            {corner && corner.key === t.key ? <WsSuccess key={corner.key} {...corner.words} ground={corner.ground} origin={corner.origin} nextLabel={corner.nextLabel}
+              onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
           </div>
           </>
         )}
@@ -1130,7 +1149,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           <DismissPop t={t} ruleWord={(() => { const r = (t.item.card as BoardCard & { sweepRule?: string }).sweepRule; return r && r in RULE_PLAIN ? RULE_PLAIN[r] : null; })()}
             opener={pop.opener} onClose={() => setPop(null)} onSnoozeInstead={() => setPop({ kind: "snooze", opener: snzRef.current })} onChoose={(c) => void doDismiss(t, c)} />
         ) : null}
-        {corner && corner.key === t.key ? <WsCorner key={corner.key} title={corner.title} line={corner.line} nextLabel={corner.nextLabel} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
       </div>
     );
   })();

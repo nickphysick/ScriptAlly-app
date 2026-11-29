@@ -240,9 +240,12 @@ if (want("J3")) test("J3 · the shared parts on the nudge desk: the emphasis wor
 });
 
 /* ── J4 · sending a partial, a full or a revision (writes, then Undo restores) ───────────────────────────── */
+/* RE-POINTED (To-do journeys v1.1 · Phase 3): the corner card is retired; the desks end with the success screen, read
+   here as { title: its stamp, line: its typewriter line, sub: its serif line, next } */
 const cornerRead = (page: Page) => page.evaluate(() => {
-  const c = document.querySelector('[data-twc="corner"]');
-  return c ? { title: c.querySelector(".twc-h")?.textContent ?? "", line: c.querySelector('[data-twc="next-date"]')?.textContent ?? "", next: c.querySelector('[data-twc="next"]')?.textContent ?? "" } : null;
+  const c = document.querySelector('[data-tj="success"]');
+  return c ? { title: c.querySelector('[data-tj="success-stamp"]')?.firstChild?.textContent ?? "", line: c.querySelector('[data-tj="success-line"]')?.textContent ?? "",
+    sub: c.querySelector('[data-tj="success-sub"]')?.textContent ?? "", next: c.querySelector('[data-tj="success-next"]')?.textContent ?? "" } : null;
 });
 const toastText = (page: Page) => page.evaluate(() => document.querySelector('[data-tws="toast"]')?.textContent ?? null);
 
@@ -308,9 +311,10 @@ for (const kind of ["send", "rr"]) if (want("J4")) test(`J4 · the send desk (${
     expect.soft(await page.locator(`${P} [data-tj="sent"][aria-pressed="true"]`).count(), "the answers stay").toBe(1);
     return;
   }
-  expect.soft(c.title).toMatch(/^(Partial|Full|Revision) sent$/);
-  expect.soft(c.line).toMatch(/reply is expected by \d+ \w{3}\.|There’s no reply date yet\./);
-  await page.locator('[data-twc="undo"]').click();
+  expect.soft(c.title).toBe("Sent");
+  expect.soft(c.line).toMatch(/^Your (partial|full|revision) is with .+\.$/);
+  expect.soft(c.sub).toMatch(/reply is expected by \d+ \w{3}\.|There’s no reply date yet\./);
+  await page.locator('[data-tj="success-undo"]').click();
   await page.waitForTimeout(2500);
   expect.soft(await page.locator(`${PG} [data-tws-row="${key}"]`).count(), "Undo: the task is back on the list").toBe(1);
   expect.soft(await page.locator(`${PG} [data-tj-kind="send"]`).count(), "…and open on the desk").toBe(1);
@@ -396,7 +400,8 @@ if (want("J6")) test("J6 · the close desk: one decision, three choices; Close i
   const l = await deskRead(page);
   note("J6.longer", l);
   await page.screenshot({ path: `${DIR}/shots/J6-close-longer-ready.png` });
-  expect.soft(l.glyphs.find((g) => g.pt === "next")?.op, "the next reminder at 55%").toBe("0.55");
+  /* RE-POINTED (v1.1 · Phase 4): "Back on your list" is a plain ring (nothing is added to the query) */
+  expect.soft(l.rings, "Back on your list is a ring").toBeGreaterThanOrEqual(1);
   expect.soft(l.primary).toEqual({ text: "Set the reminder", disabled: false });
   /* Give it longer: the flow's own hold (a snooze), then the corner card; Undo restores it */
   const key = await page.locator(`${PG} [data-tws-row][aria-current="true"]`).getAttribute("data-tws-row");
@@ -405,10 +410,11 @@ if (want("J6")) test("J6 · the close desk: one decision, three choices; Close i
   const cc = await cornerRead(page);
   note("J6.corner", { corner: cc, toast: await toastText(page) });
   await page.screenshot({ path: `${DIR}/shots/J6-close-corner.png` });
-  expect.soft(cc?.title).toBe("Reminder set");
-  expect.soft(cc?.line ?? "").toMatch(/^I’ll remind you about .+ on \d+ \w{3}\.$/);
+  expect.soft(cc?.title).toBe("Set");
+  expect.soft(cc?.line ?? "").toMatch(/^You’re giving .+ longer\.$/);
+  expect.soft(cc?.sub ?? "").toMatch(/^This comes back to your list on \d+ \w{3}\.$/);
   if (cc) {
-    await page.locator('[data-twc="undo"]').click();
+    await page.locator('[data-tj="success-undo"]').click();
     await page.waitForTimeout(2500);
     expect.soft(await page.locator(`${PG} [data-tws-row="${key}"]`).count(), "Undo: the task is back").toBe(1);
   }
@@ -447,12 +453,14 @@ if (want("J7")) test("J7 · your own task: one column, the slip at an angle that
   const cc = await cornerRead(page);
   note("J7.done", { ...b, corner: cc });
   await page.screenshot({ path: `${DIR}/shots/J7-own-done.png` });
-  expect.soft(b.stamp, "the Done stamp lands on the slip").toBe(true);
+  /* RE-POINTED (v1.1): the Done stamp is the success screen's, no longer on the slip as well */
+  expect.soft(b.stamp, "no stamp on the slip").toBe(false);
   expect.soft(b.strike, "the words strike through").toBe("line-through");
-  expect.soft(cc?.title).toBe("Ticked off");
-  expect.soft(cc?.line ?? "").toMatch(/^(None|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|\d+) of your own tasks left\.$/);
+  expect.soft(cc?.title).toBe("Done");
+  expect.soft(cc?.line).toBe("Ticked off.");
+  expect.soft(cc?.sub ?? "").toMatch(/^(None|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|\d+) of your own tasks left\.$/);
   if (cc) {
-    await page.locator('[data-twc="undo"]').click();
+    await page.locator('[data-tj="success-undo"]').click();
     await page.waitForTimeout(2500);
     expect.soft(await page.locator(`${PG} [data-tws-row="${key}"]`).count(), "Undo: the task is back").toBe(1);
   }

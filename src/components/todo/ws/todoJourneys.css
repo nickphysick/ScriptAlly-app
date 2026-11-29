@@ -160,6 +160,10 @@
   /* the footer: Snooze and Dismiss plain text (no outline, quiet colour); "n steps to go" beside a disabled filled button */
   .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back) { box-shadow: none; background: none; padding: 0 12px; font-weight: 400; color: var(--sp-quiet); }
   .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back) :is(svg, kbd) { display: none; }
+  /* v1.1: in a narrow column the older footer rule (todoWs.css, v57.1) turned Snooze and Dismiss into icon-only 44px
+     buttons and hid their words; with the icons gone too (above) nothing was left (measured at 1280). They stay words. */
+  .tws [data-tws="desk"] .tws-wf .tws-sb.tws-sb:not(.tws-back) { width: auto; padding: 0 12px; }
+  .tws [data-tws="desk"] .tws-wf .tws-sb.tws-sb:not(.tws-back) span { display: inline; }
   .tws [data-tws="desk"] .tws-wf .tws-sb:not(.tws-back):hover { background: #f4f1ec; color: var(--tw-ink); }
   .tws .tws-wf .tj-left { margin: 0 6px 0 auto; font: italic 15px var(--tw-serif); color: var(--sp-quiet); white-space: nowrap; }
   .tws .tws-wf .tj-left + .tws-go[data-tws="primary"] { margin-left: 0; }
@@ -202,16 +206,6 @@
   .tws .tjm-sug { all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #d4cabd; font: 14.5px var(--tw-serif); color: var(--tw-ink); white-space: nowrap; }
   .tws .tjm-sug:hover { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
   .tws .tjm-sug:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
-  /* the reply-time slider, its reading, the reminder tick and "That's right" */
-  .tws .tjm-sld { padding: 14px 16px; border-radius: 12px; background: #faf7f2; box-shadow: inset 0 0 0 1px #ece4d7; }
-  /* wraps in a narrow column (measured at 1512: one line ran 74px past the card, and focusing "That's right" scrolled
-     the questions column sideways) */
-  .tws .tjm-sldf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; min-width: 0; }
-  .tws .tjm-sldf > button { margin-left: auto; }
-  .tws .tjm-sldf > b { font: 600 15.5px var(--tw-serif); color: var(--tw-ink); white-space: nowrap; }
-  .tws .tjm-sldf > span { flex: 1; }
-  .tws .tjm-rm { display: inline-flex; align-items: center; gap: 8px; font: 15px var(--tw-serif); color: var(--tw-ink); cursor: pointer; white-space: nowrap; }
-  .tws .tjm-rm input { width: 18px; height: 18px; accent-color: var(--tw-navy); }
   .tws .tjm-ok { height: 36px; }
   .tws .tjm-ok svg, .tws .twn2-sent svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .tws .tjs-stp .twn2-sent:disabled { opacity: 0.4; cursor: default; }
@@ -299,5 +293,89 @@
     .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover { padding-right: calc(7px + var(--tj-lpr, 11px)); }
     .tws .tws-ti .tws-du.tjl-chip { padding: 0 8px; }
     .tws .tjl-tray .tws-ti:not([aria-current="true"]) + .tws-ti:not([aria-current="true"])::before { left: 49px; right: 7px; }
+  }
+}
+
+/* ── v1.1 · Phase 2 · reply time, redrawn (WsReplyTime `.tjr`): one paper card, the date first, no capitals anywhere.
+   The slider is the app's WeekSlider; inside this card only, its label row and end words are hidden and its track and
+   handle drawn as the reference draws them ── */
+@media (min-width: 768px) {
+  .tws .tjr { box-sizing: border-box; max-width: 100%; padding: 12px 18px; border-radius: 14px; background: #faf7f2; box-shadow: inset 0 0 0 1px var(--tw-hair); text-transform: none; font-variant: normal; }
+  .tws .tjr * { text-transform: none !important; font-variant: normal !important; letter-spacing: normal; }
+  .tws .tjr-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
+  .tws .tjr-d { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex-wrap: wrap; }
+  .tws .tjr-d span { font: 15px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjr-d b { font: 400 24px/1.15 var(--tw-type); color: var(--tw-ink); white-space: nowrap; }
+  .tws .tjr-w { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 12px 2px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--tw-hair); }
+  .tws .tjr-w b { font: 400 20px var(--tw-type); color: var(--tw-ink); }
+  .tws .tjr-w span { font: 15px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjr-s { position: relative; margin-top: 12px; height: 44px; }
+  .tws .tjr-s .sa-fld { margin: 0; }
+  .tws .tjr-s :is(.sa-wk-head, .sa-wk-ends) { display: none; }
+  /* the 6px track (navy to the handle, stone beyond: WeekSlider's own fill) centred in the top 22px, where the handle sits */
+  .tws .tjr-s input.sa-wk-slider { display: block; width: 100%; height: 6px; margin: 8px 0; padding: 0; border-radius: 3px; cursor: pointer; }
+  .tws .tjr-s input.sa-wk-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2.5px solid var(--tw-navy);
+    box-shadow: 0 2px 6px rgba(42, 58, 82, 0.25); box-sizing: border-box; margin-top: 0; }
+  .tws .tjr-s input.sa-wk-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2.5px solid var(--tw-navy); box-shadow: 0 2px 6px rgba(42, 58, 82, 0.25); }
+  .tws .tjr-s input.sa-wk-slider:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 4px; box-shadow: none; }
+  .tws .tjr[data-unknown] .tjr-s { opacity: 0.35; }
+  .tws .tjr[data-unknown] .tjr-s input { cursor: default; }
+  .tws .tjr-n { position: absolute; top: 3px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: var(--sp-rust); }
+  .tws .tjr-m span { position: absolute; top: 26px; transform: translateX(-50%); font: 400 13px var(--tw-type); color: var(--sp-quiet); pointer-events: none; }
+  .tws .tjr-m span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 5px; background: #cfc5b6; }
+  .tws .tjr-f { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 4px; min-width: 0; }
+  .tws .tjr-f > span { flex: 1; }
+  .tws .tjr-f > .tjm-ok { margin-left: auto; }
+  .tws .tjr-unk { margin: 0; font-size: 15px; }
+  /* the switch: "Remind me then" */
+  .tws .tjr-sw { position: relative; display: inline-flex; align-items: center; gap: 9px; font: 15.5px var(--tw-serif); color: var(--tw-ink); cursor: pointer; white-space: nowrap; }
+  .tws .tjr-sw input { position: absolute; opacity: 0; width: 34px; height: 20px; margin: 0; cursor: pointer; }
+  .tws .tjr-sw i { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #d9d2c6; transition: background 0.2s; }
+  .tws .tjr-sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+  .tws .tjr-sw input:checked + i { background: var(--tw-navy); }
+  .tws .tjr-sw input:checked + i::after { transform: translateX(14px); }
+  .tws .tjr-sw input:focus-visible + i { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .tws .tjr-sw i, .tws .tjr-sw i::after { transition: none; } }
+}
+
+/* ── v1.1 · Phase 3 · the success screen (WsSuccess `.tjw`): the desk below the navy bar, both columns, never the list ── */
+@media (min-width: 768px) {
+  .tws [data-tws="desk"] .tws-wbody { position: relative; }
+  .tws .tjw { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 0 48px 30px; overflow: hidden; color: var(--tw-ink);
+    animation: tjw-wash 0.45s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  @keyframes tjw-wash { from { clip-path: circle(0 at var(--tjw-ox, 80%) var(--tjw-oy, 95%)); } to { clip-path: circle(150% at var(--tjw-ox, 80%) var(--tjw-oy, 95%)); } }
+  .tws .tjw-in { display: grid; grid-template-columns: auto minmax(0, 560px); align-items: center; column-gap: 48px; }
+  .tws .tjw-ill { display: grid; place-items: center; width: 230px; animation: tjf-rise 0.4s 0.3s both; }
+  .tws .tjw-ill img { width: 230px; height: auto; display: block; }
+  .tws .tjw-tx > * { animation: tjf-rise 0.4s both; }
+  .tws .tjw-tx > :nth-child(2) { animation-delay: 0.38s; } .tws .tjw-tx > :nth-child(3) { animation-delay: 0.46s; } .tws .tjw-tx > :nth-child(4) { animation-delay: 0.54s; }
+  .tws .tjw-stamp { display: inline-block; padding: 8px 18px 5px; border: 2.5px solid var(--sp-rust); border-radius: 10px; background: rgba(255, 255, 255, 0.5); color: var(--sp-rust);
+    font: 400 24px/1.1 var(--tw-type); transform: rotate(-5deg); text-align: center; animation: tjf-thump 0.42s 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .tws .tjw-stamp small { display: block; font: 400 12.5px var(--tw-type); margin-top: 2px; }
+  .tws .tjw h2.tjw-h.tjw-h2 { margin: 20px 0 8px; font: 400 38px/1.15 var(--tw-type) !important; color: var(--tw-ink) !important; }
+  .tws .tjw p { margin: 0; font: 18px/1.5 var(--tw-serif); color: #4f453d; }
+  .tws .tjw-acts { display: flex; align-items: center; gap: 18px; margin-top: 26px; }
+  .tws .tjw-acts .tws-go { height: 44px; }
+  .tws .tjw-acts .tws-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjw-lk { all: unset; cursor: pointer; font: 600 15px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .tws .tjw-lk:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjw-drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--sp-rust); transform-origin: left; animation: tjw-drain linear both; }
+  .tws .tjw[data-paused] .tjw-drain { animation-play-state: paused; }
+  @keyframes tjw-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @media (max-width: 1399px) { .tws .tjw-in { column-gap: 32px; } .tws .tjw-ill, .tws .tjw-ill img { width: 170px; } .tws .tjw h2.tjw-h.tjw-h2 { font-size: 32px !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tws .tjw { animation: twn-fadein 0.2s both; }
+    .tws .tjw-tx > *, .tws .tjw-ill, .tws .tjw-stamp { animation: none; }
+    .tws .tjw-drain { animation: none; }
+  }
+}
+
+/* ── v1.1 · the narrow footer (a questions column under 540px, 1280 wide): Snooze and Dismiss stay words and the whole
+   footer fits (measured: 12.7px over before) ── */
+@media (min-width: 768px) {
+  @container twscol (max-width: 539.98px) {
+    .tws [data-tws="desk"] .tws-wf { gap: 6px; padding-left: 12px; padding-right: 14px; }
+    .tws [data-tws="desk"] .tws-wf .tws-sb.tws-sb:not(.tws-back) { padding: 0 6px; }
+    .tws .tws-wf .tj-left { margin-right: 2px; font-size: 14px; }
   }
 }

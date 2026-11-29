@@ -16,7 +16,7 @@
  */
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
-  hawkHead, lineAxis, lineLabels, linePoints, longDay, runPiles, startLabel, agentFirst, type Pile,
+  hawkHead, lineAxis, lineLabels, linePoints, longDay, runPiles, startLabel, agentFirst, spreadDiscs, DISC_SPREAD_PX, type Pile,
 } from "../../../lib/todoArrival";
 import type { WsTask } from "../../../lib/todoWs";
 
@@ -87,7 +87,8 @@ export const WsRunThrough: React.FC<RunThroughProps> = ({ now, userFirst, all, s
   /* the axis runs 14px in from each side; a disc's centre is placed by its days along it */
   const PAD = 14;
   const xOf = (d: number) => PAD + (w > 2 * PAD ? (d / axis.max) * (w - 2 * PAD) : 0);
-  const placed = points.map((p) => ({ ...p, x: xOf(p.days) }));
+  /* To-do journeys v1.1 · Phase 5: discs that would overlap are spread 22px apart, in order (lib/todoArrival `spreadDiscs`) */
+  const placed = spreadDiscs(points.map((p) => ({ ...p, x: xOf(p.days) })), DISC_SPREAD_PX, PAD, Math.max(PAD, w - PAD));
   const { labelled, bracket } = lineLabels(placed, (p) => labelWidth(agentFirst(p.task), p.days));
   /* a tick every 30 days; its words only where they have room (every k-th tick, k the smallest that leaves 60px) */
   const tickPx = axis.ticks.length > 1 ? xOf(30) - xOf(0) : Infinity;

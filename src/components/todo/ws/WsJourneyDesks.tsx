@@ -18,11 +18,11 @@ import { OTHER_MAX } from "../../../lib/matOps";
 import { materialIconKind } from "../../../lib/materialIcon";
 import { SAMPLE_MATERIAL } from "../../../lib/sentSample";
 import { MaterialIcon } from "../../shared/MaterialIcon";
-import { WeekSlider } from "../../forms/WeekSlider";
 import { SampleControl } from "../../queryActions/controls";
 import { DASH_ART, artUrl } from "../../../lib/dashArt";
 import type { CJCtx } from "../../queries/centre/QcCardJourney";
-import { wentWords, type SendState } from "../../queries/centre/cjSend";
+import { SEND_SPEC, wentWords, type SendState } from "../../queries/centre/cjSend";
+import { WsReplyTime } from "./WsReplyTime";
 import { offerMs, type OfferState } from "../../queries/centre/cjOffer";
 import type { Stage } from "../../../lib/stageColours";
 import { stageOf } from "../../../lib/stageColours";
@@ -40,7 +40,6 @@ const anyMs = (v: unknown): number | null => {
 
 const NOUN = { partial: "partial", full: "full", rr: "revision" } as const;
 const TARGET = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_SENT, rr: QueryStatus.RESUBMITTED } as const;
-export const SENT_TITLE = { partial: "Partial sent", full: "Full sent", rr: "Revision sent" } as const;
 
 /** the desk's own answers beside the journey's state: which day button, and the free "something else" line */
 export interface SendUi { when: DayWhen | null; other: string | null }
@@ -56,6 +55,9 @@ export function askSentence(s: SendState, first: string): string {
   const words = s.asked.map((m) => { const l = matLabel(m); return m.kind === "synopsis" ? "a synopsis" : m.kind === "sample" ? l.replace(/^First /, "the first ") : l.toLowerCase(); });
   return `${first} asked for ${andList(words) || "a partial"}.`;
 }
+
+/** "Waited {n} days" (from the ask to the day it went); "Sent the day {First} asked" when it went that day */
+export const waitedWords = (n: number, first: string): string => (n <= 0 ? `Sent the day ${first} asked` : `Waited ${n} ${n === 1 ? "day" : "days"}`);
 
 /** the timeline: Queried → {First} asked → Today; "You sent it" on the day; a dashed run to "Reply expected" */
 function sendShape(s: SendState, c: CJCtx, today: Date) {
@@ -80,7 +82,9 @@ function sendShape(s: SendState, c: CJCtx, today: Date) {
   }
   return {
     title: `${c.first}’s ${sent ? "updated timeline" : "timeline"}`, points, segs,
-    today: sent ? null : { x: 60 }, note: { x: 43, text: <>Waiting on you for {waited} {waited === 1 ? "day" : "days"}</> },
+    /* To-do journeys v1.1 · Phase 1 — THE WAITING LABEL FOLLOWS THE SENT DATE: to today until the writer says when it went,
+       then from the ask to that day (a picked day, a changed one, and Change all re-read it) */
+    today: sent ? null : { x: 60 }, note: { x: 43, text: sent ? waitedWords(dayDiff(sent, askDay), c.first) : <>Waiting on you for {waited} {waited === 1 ? "day" : "days"}</> },
   };
 }
 
@@ -145,6 +149,8 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const from = c.weeks ? `It starts at ${agency || f}’s usual ${c.weeks} ${c.weeks === 1 ? "week" : "weeks"}. Change it if ${f} said otherwise.`
     : `${f} has no reply time saved, so this starts at ${s.wk} ${s.wk === 1 ? "week" : "weeks"}.`;
   const sentDay = s.sentMs != null ? dayOf(s.sentMs) : null;
+  /* the starting value the notch marks: the journey's own (the agent's weeks, else the stage's window), unchanged */
+  const startWk = SEND_SPEC.init(c).wk;
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="send">
       <DeskHead art={COURIER} head={<>{f} is waiting for your <em>{NOUN[s.k]}</em>.</>} sub="Send it yourself, then log it below." />
@@ -161,18 +167,11 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
             onPick={(k, d) => { setUi({ when: k }); set({ sentMs: d.getTime() }); }} /> },
         { key: "reply", title: `When might ${f} reply?`, state: s.sentMs == null || !s.wentOk ? "off" : s.replyOk ? "done" : "on",
           small: s.replyOk ? (e == null ? <>No reply date yet, so no reminder.</> : <>Reply expected by <b>{fmt(new Date(e))}</b>.{s.nudge ? " I’ll remind you to nudge then." : " No reminder."}</>) : from,
-          body: (
-            <div className="tjm-sld" data-tj="reply-slider">
-              <WeekSlider label="Reply time" value={s.wkNone ? null : s.wk} min={1} max={26} readout={(n) => `${n} ${n === 1 ? "week" : "weeks"}`} unknownLabel="I don’t know"
-                onChange={(n) => set({ wk: n, wkNone: false, replyOk: false })} onUnknown={() => set({ wkNone: !s.wkNone, replyOk: false })} />
-              <div className="tjm-sldf">
-                <b data-tj="reply-read">{e == null ? "No date yet" : `Reply expected by ${fmt(new Date(e))}`}</b>
-                {e != null ? <label className="tjm-rm"><input type="checkbox" checked={s.nudge} data-tj="remind" onChange={() => set({ nudge: !s.nudge })} />Remind me then</label> : null}
-                <span />
-                <button type="button" className={s.replyOk ? "sp-btn sp-btn--fill tjm-ok" : "sp-btn sp-btn--line tjm-ok"} data-tj="reply-ok" aria-pressed={s.replyOk} onClick={() => set({ replyOk: true })}>{s.replyOk ? <>{TICK}Set</> : "That’s right"}</button>
-              </div>
-            </div>
-          ) },
+          /* To-do journeys v1.1 · Phase 2 — the reply time, redrawn (WsReplyTime), the journey's own state unchanged */
+          body: <WsReplyTime data="reply" label="Reply time" hero="Reply expected by" weeks={s.wk} unknown={s.wkNone} min={1} max={26}
+            start={{ weeks: startWk, title: c.weeks ? "Their usual" : `Usual for a ${NOUN[s.k]}` }} date={e != null ? new Date(e) : null}
+            onWeeks={(n) => set({ wk: n, wkNone: false, replyOk: false })} onUnknown={() => set({ wkNone: !s.wkNone, replyOk: false })}
+            remind={{ on: s.nudge, toggle: () => set({ nudge: !s.nudge }) }} ok={s.replyOk} onOk={() => set({ replyOk: true })} /> },
       ]} />
     </div>
   );
@@ -191,10 +190,11 @@ export function sendDraft(s: SendState) {
     sent: wentWords(s, null),
   };
 }
-/** the corner card's words once logged */
-export function sendCorner(s: SendState, first: string): { title: string; line: string } {
+/** v1.1 · Phase 3 — the success screen's words once logged: "Sent" on the day it went */
+export function sendSuccess(s: SendState, first: string): { stamp: string; on: Date | null; line: string; sub: string } {
   const e = expectOf(s);
-  return { title: SENT_TITLE[s.k], line: e != null ? `${first}’s reply is expected by ${dm(new Date(e))}.` : "There’s no reply date yet." };
+  return { stamp: "Sent", on: s.sentMs != null ? dayOf(s.sentMs) : null, line: `Your ${NOUN[s.k]} is with ${first}.`,
+    sub: e != null ? `${first}’s reply is expected by ${dm(new Date(e))}.` : "There’s no reply date yet." };
 }
 
 /* ══ answering an offer ════════════════════════════════════════════════════════════════════════════ */
@@ -280,11 +280,12 @@ export function offerDraft(s: OfferState) {
 }
 
 /** the full-screen moment's last line, and the declined corner card's */
-export function offerWords(s: OfferState, c: CJCtx, liveAfter: number): { others: string; declined: { title: string; line: string } } {
+export function offerWords(s: OfferState, c: CJCtx, liveAfter: number): { others: string; declined: { stamp: string; on: Date | null; line: string; sub: string } } {
   const n = c.othersN;
   return {
     others: asksOthers(s, c) && s.others === "task" ? `Telling the other ${n === 1 ? "agent" : `${n} agents`} is on your to-do list for today.`
       : n > 0 ? `Your other ${n} ${n === 1 ? "query is" : "queries are"} still open.` : "",
-    declined: { title: "Answer logged", line: `${c.first}’s query is closed. ${liveAfter} ${liveAfter === 1 ? "query is" : "queries are"} still with agents.` },
+    declined: { stamp: "Logged", on: s.whenMs != null ? dayOf(s.whenMs) : null, line: `You turned ${c.first}’s offer down.`,
+      sub: `${c.first}’s query is closed. ${liveAfter} ${liveAfter === 1 ? "query is" : "queries are"} still with agents.` },
   };
 }

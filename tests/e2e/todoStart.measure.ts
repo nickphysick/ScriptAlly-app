@@ -300,119 +300,9 @@ async function logTheNudge(page: Page) {
   await page.locator(`${PG} [data-twn-when="today"]`).click();
   await page.locator(`${PG} [data-tws="footer"] [data-log]`).click();
 }
-const cornerRead = (page: Page) => page.evaluate(() => {
-  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
-  const c = root.querySelector<HTMLElement>('[data-twc="corner"]');
-  const R = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height } : null; };
-  return {
-    shown: !!c, text: c ? (c.innerText ?? "").replace(/\s+/g, " ").trim() : null, role: c?.getAttribute("role") ?? null, live: c?.getAttribute("aria-live") ?? null,
-    next: c?.querySelector('[data-twc="next"]')?.textContent ?? null, img: c?.querySelector("img")?.getAttribute("src") ?? null,
-    card: R(c), desk: R(root.querySelector('[data-tws="desk"]')), footer: R(root.querySelector('[data-tws="footer"]')),
-    logged: root.querySelector('[data-tws="footer"] [data-log]')?.textContent ?? null,
-    radius: c ? getComputedStyle(c).borderRadius : null,
-  };
-});
-
-test("S7 · Log it on a nudge: the corner card; a hover holds it past 7 seconds; Undo puts the history back (1512)", async ({ page }) => {
-  test.skip(!want("S7"));
-  await openStart(page, SIZES[1]);
-  await page.locator(`${PG} [data-twr-group="nudge"]`).click();
-  await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
-  const key = (await openKey(page))!;
-  const qid = key.replace(/^task-nudge-/, "");
-  expect(key.startsWith("task-nudge-"), key).toBe(true);
-  const before = history(qid);
-  remember(qid, before);
-  await logTheNudge(page);
-  const card = page.locator(`${PG} [data-twc="corner"]`);
-  await expect.soft(card, "the corner card rises after Log it").toBeVisible({ timeout: 10_000 });
-  const c = await cornerRead(page);
-  /* the list stayed open where it was: the save never folded it to the rail (which remounted it at its top) */
-  const st = await listState(page);
-  note("S7-card", { ...c, list: st });
-  expect.soft(st.rail, "the list never folds to the rail on Log it").toBe(false);
-  expect.soft(st.openInView, "the logged nudge's row still in the list's view").toBe(true);
-  await page.screenshot({ path: `${DIR}/shots/corner-1512.png` });
-  expect.soft(c.text ?? "").toMatch(/^Nudge logged .+’s next reminder is \d{1,2} [A-Z][a-z]{2}\. (Next: \S+|Where to start) Undo$/);
-  expect.soft(c.role).toBe("status");
-  expect.soft(c.live).toBe("polite");
-  expect.soft(c.img ?? "").toContain("/images/dash/courier.png");
-  expect.soft(c.logged ?? "").toContain("Logged");
-  if (c.card && c.desk && c.footer) {
-    expect.soft(Math.round(c.card.w)).toBe(370);
-    expect.soft(c.radius).toBe("18px");
-    expect.soft(c.card.r, "inside the desk").toBeLessThanOrEqual(c.desk.r + 0.5);
-    expect.soft(c.card.b, "above the footer").toBeLessThanOrEqual(c.footer.t + 0.5);
-  }
-  /* the pause: hovered, it is still there well past 7 seconds */
-  if (c.shown) {
-    await card.hover();
-    await page.waitForTimeout(8500);
-    expect.soft(await card.isVisible(), "a hover holds the card past 7 seconds").toBe(true);
-    expect.soft(await openKey(page), "and the desk stays on the logged nudge").toBe(key);
-    if (await card.isVisible()) await page.locator(`${PG} [data-twc="undo"]`).click();
-  }
-  await page.waitForTimeout(2500);
-  const after = history(qid);
-  note("S7-undo", { equal: after === before, key, open: await openKey(page) });
-  expect.soft(await card.count(), "Undo removes the card").toBe(0);
-  expect(after, "Undo leaves the query's history as it was").toBe(before);
-  pending.delete(qid);
-  expect.soft(await openKey(page), "the nudge is back, open").toBe(key);
-});
-
-/* RE-POINTED (To-do journeys v1 · Phase 7): an own task now ends with the corner card too ("Ticked off"), its Undo the
-   finish path's own; what S8 kept — no corner card on another task type — no longer holds for any desk the brief built */
-test("S8 · an own task: Mark as done raises the corner card, and its Undo brings the task back (1512)", async ({ page }) => {
-  test.skip(!want("S8"));
-  await openStart(page, SIZES[1]);
-  await page.locator(`${PG} [data-twr-group="yours"]`).click();
-  await page.waitForTimeout(700);
-  const key = (await openKey(page))!;
-  expect(key, "an own task is open").toBeTruthy();
-  await page.locator(`${PG} [data-tws="footer"] [data-tws="primary"]`).click();
-  const corner = page.locator(`${PG} [data-twc="corner"]`);
-  await expect(corner, "the corner card").toBeVisible({ timeout: 10_000 });
-  const title = await corner.locator(".twc-h").textContent();
-  await corner.locator('[data-twc="undo"]').click();
-  await page.waitForTimeout(2000);
-  const back = await page.evaluate((k) => !![...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!.querySelector(`[data-tws-row="${k}"]`), key);
-  note("S8", { key, title, back });
-  expect(title).toBe("Ticked off");
-  expect(back, "the own task is back after its Undo").toBe(true);
-});
-
-test("S9 · the last nudge: the link reads Where to start, and after 7 seconds the desk is Where to start (1512, reduced motion)", async ({ page }) => {
-  test.skip(!want("S9"));
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await openStart(page, SIZES[1]);
-  await page.locator(`${PG} [data-twr-group="nudge"]`).click();
-  await page.waitForTimeout(700);
-  const last = page.locator(`${PG} [data-tws-row][data-kind="nudge"]`).last();
-  await last.click();
-  await expect(page.locator(`${PG} [data-twn="desk"]`)).toBeVisible({ timeout: 10_000 });
-  const key = (await openKey(page))!;
-  const qid = key.replace(/^task-nudge-/, "");
-  const before = history(qid);
-  remember(qid, before);
-  await logTheNudge(page);
-  await expect(page.locator(`${PG} [data-twc="corner"]`)).toBeVisible({ timeout: 10_000 });
-  await page.mouse.move(2, 2);
-  const c = await cornerRead(page);
-  await page.waitForTimeout(5000);
-  const at5 = await page.locator(`${PG} [data-twc="corner"]`).count();
-  await page.waitForTimeout(3000);
-  const s = await listState(page);
-  note("S9", { key, next: c.next, at5, after8: s });
-  await page.screenshot({ path: `${DIR}/shots/corner-last-1512.png` });
-  const after = restore(qid);
-  expect(after, "the history put back").toBe(before);
-  pending.delete(qid);
-  expect.soft(c.next, "the last nudge's link").toBe("Where to start");
-  expect.soft(at5, "still there at 5 seconds").toBe(1);
-  expect.soft(s.run, "after 7 seconds, Where to start").toBe(true);
-  expect.soft(s.rail, "the list folded to the rail").toBe(true);
-});
+/* RETIRED (To-do journeys v1.1 · Phase 3): S7–S9 locked the corner card, which the success screen replaces on every
+   To-do desk. What they held — a hover holds it past its time, Undo puts the history back exactly, it moves on by itself
+   — is locked on the success screen in tests/e2e/todoJourneys11.measure.ts (K3, K4). */
 
 /* ── Phase 4 · the preview card at a slight angle ────────────────────────────────────────────────────────────────── */
 const tilt = (page: Page) => page.evaluate(() => {
@@ -524,7 +414,9 @@ test("S12 · side-by-sides against the four screens (1512)", async ({ page }) =>
   const REF = "design-refs/todo-start-v2/screens";
   const pairs: [string, string][] = [
     ["01-where-to-start-rail.png", "start-1512.png"], ["02-nudge-open-list-unfolded.png", "nudge-open-1512.png"],
-    ["03-nudge-ready-to-log.png", "nudge-ready-1512.png"], ["04-corner-card.png", "corner-1512.png"],
+    ["03-nudge-ready-to-log.png", "nudge-ready-1512.png"],
+    /* RETIRED (To-do journeys v1.1): 04, the corner card, has no built pair now — the success screen replaces it
+       (its side-by-sides are reports/todo-journeys-v1-1/side-by-side.html) */
   ];
   mkdirSync(`${DIR}/side-by-side`, { recursive: true });
   await page.setViewportSize({ width: 2400, height: 760 });
@@ -538,5 +430,5 @@ test("S12 · side-by-sides against the four screens (1512)", async ({ page }) =>
     await page.screenshot({ path: `${DIR}/side-by-side/${ref.replace(/\.png$/, "")}.png`, fullPage: true });
     made++;
   }
-  expect(made, "side-by-sides made").toBe(4);
+  expect(made, "side-by-sides made").toBe(3);
 });
