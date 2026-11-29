@@ -2,7 +2,9 @@
 
 Branch `desktop-birds-eye-world-v1-1`, cut from `desktop-birds-eye-world-v1` (a045e2388). Pushed, **not merged**. Desktop only; the phone is untouched.
 
-DEPLOY
+**Dev:** https://scriptally-dev.web.app serves `index-ChNzKViT.js`, built from `dev/bew33-clr13-qc1722-pqs1-qc1723-bfl1-nav1-qc1724-ta1-pol1-tnd1-qc1725-pol11-tnd2-dbw1-sbl1-dcu1-dbw11` (317af9fe2). That is this branch merged onto the line dev served: `…-dbw1-sbl1-dcu1`, `index--RWz_Uec.js`, which a clean build of 3f58023d0 reproduced exactly.
+- The merge auto-combined DeskBirds with Dashboard "Coming up" v1, which removed the reply-date tick at Nick's ruling.
+- On the merge: tsc 0; 140 touched test files (1422 tests) green; FIT and DBW e2e 8/8 green.
 
 ## False premises
 
