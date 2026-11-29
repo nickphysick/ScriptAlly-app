@@ -29,6 +29,7 @@ import { anyToMs } from "./qcStages";
 import { stageOf, type Stage } from "./stageColours";
 import { dayMonth } from "./dates";
 import { agentInitials, agentPrimary } from "./agentDisplay";
+import { nrmnFor, policyCloses } from "./taskPrecedence";
 
 const DAY = 86_400_000;
 /** The longest a lead card's sentence may be, in characters (v1.1): it fits Dashboard v3's column without the ellipsis. */
@@ -338,7 +339,16 @@ export const OFFER_STEP = { others: 1, decision: 3 } as const;
  * step of the task's own journey and nothing else: the request is the task's own door (`drawerDoorForTask`, carried as
  * `item.action`), with at most the step to open at named. Nothing is saved from the Dashboard.
  */
-export function nextButtons(item: ListItem, kind: NextKind): NextButton[] {
+/** Expected back v2.1 — does this task's query close by its reply policy (lib/taskPrecedence, the one rule)? */
+export function taskPolicyCloses(item: ListItem, ctx: Pick<TaskCtx, "queries" | "agents"> | null | undefined): boolean {
+  const qid = item.action.kind === "drawer" ? item.action.request.queryId ?? null : null;
+  const q = qid && ctx ? ctx.queries.find((x) => x.id === qid) : undefined;
+  return !!q && policyCloses(q.status, nrmnFor(q, ctx!.agents.find((a) => a.id === q.agentId)));
+}
+
+/* v2.1 — `policyClose`: the query closes by its reply policy, so Close it stands alone (no "Log a nudge" beside it:
+   nudging goes against the agent's own policy). Every other button is as it was. */
+export function nextButtons(item: ListItem, kind: NextKind, policyClose = false): NextButton[] {
   const a = item.action;
   const door = a.kind === "drawer" ? a.request : null;
   const qid = door?.queryId ?? null;
@@ -350,7 +360,8 @@ export function nextButtons(item: ListItem, kind: NextKind): NextButton[] {
     case "revision": return [{ label: "Log it as sent", action: a, filled: true }];
     case "nudge": return [{ label: "Log the nudge", action: a, filled: true }];
     case "quiet": return qid
-      ? [{ label: "Close it", action: at("close", { closeWhy: "noreply" }), filled: true }, { label: "Log a nudge", action: at("nudge", { nudgeTab: "sent" }), filled: false }]
+      ? [{ label: "Close it", action: at("close", { closeWhy: "noreply" }), filled: true },
+        ...(policyClose ? [] : [{ label: "Log a nudge", action: at("nudge", { nudgeTab: "sent" }), filled: false }])]
       : [{ label: "Open", action: a, filled: true }];
     case "offer": return [{ label: "Record your answer", action: qid ? at("offer", { step: OFFER_STEP.decision }) : a, filled: true }];
     /* the task's own door: the offering query's journey at "The others" — who is still reading, to tick off as told */

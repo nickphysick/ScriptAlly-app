@@ -30,6 +30,7 @@ import { commitCardSave } from "../../../lib/agentCardSave";
 import { addDays, dayDiff, fmt, toDay, todayDay } from "../../../lib/queryActions/dates";
 import { ActivityType, QueryStatus, type TaskFlag, type UserTask } from "../../../types";
 import { nrmnOf, lastSendDay } from "../../queryActions/journeys/common";
+import { policyCloses } from "../../../lib/taskPrecedence";
 import { buildFlow, type Answers, type Flow } from "./wsFlows";
 import { dayFromYmd } from "./WsControls";
 import { queriesMissingMaterials } from "../../../lib/queryMaterialsGap";
@@ -236,6 +237,7 @@ export function useWsCore(now: number) {
       t: deskT, A, set: (p) => setA((a) => ({ ...a, ...p })), today, uid: currentUser?.id ?? null, userFirst, queries, agents, manuscripts,
       db: db as never, snoozeFor: (d) => snoozeTask(sel, d), waitCeiling: limitFor(sel).ceiling,
       said: (m) => flash(m), nudgedOn: facts.nudgedOn, suggestion: sel.kind === "quiet" ? quietSuggestion(facts) : null,
+      policyClose: sel.kind === "quiet" && !!sel.query && policyCloses(sel.query.status, facts.nrmn),
     }, {
       /* phone: the drawer's own response journey, on the partial, as before */
       openPartial: () => { if (sel.query) openQueryDrawer({ mode: "resp", queryId: sel.query.id, preset: { respType: "partial" } } as never); },

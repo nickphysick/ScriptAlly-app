@@ -62,6 +62,8 @@ export interface FootCtx {
   quietWeeks: number;
   /** Close it leads on a gone-quiet query (lib/queryState closeLeads) */
   closeLeads: boolean;
+  /** Expected back v2.1 — it closes by its reply policy (lib/taskPrecedence `policyCloses`): no "Nudge" link beside Close it */
+  policyClose?: boolean;
   /** agents still to tell about the offer (Deciding), or after accepting */
   toTell: number;
   /** "Something else": what was asked for */
@@ -137,13 +139,14 @@ export function footer1522(c: FootCtx): Foot1522 {
       if (c.nudgeMs != null) {
         const since = c.nudgeMs + c.quietWeeks * 7 * DAY;
         return { ...none, icon: { k: "clock" }, lead, sub: `Nudged ${day(c.nudgeMs, c.nowMs)} · quiet since ${day(since, c.nowMs)}`,
-          button: { label: "Close it", tone: "navy", act: "close" }, link: { label: "Nudge again", act: "nudge" }, replied: { label: `${f} replied`, act: "resp" } };
+          button: { label: "Close it", tone: "navy", act: "close" }, link: c.policyClose ? null : { label: "Nudge again", act: "nudge" }, replied: { label: `${f} replied`, act: "resp" } };
       }
       const was = c.replyMs != null ? `Reply was due ${day(c.replyMs, c.nowMs)}` : "No reply date";
       if (c.closeLeads) {
         const wk = c.replyMs != null ? Math.floor(calDays(c.nowMs, c.replyMs) / 7) : null;
         return { ...none, icon: { k: "clock" }, lead, sub: wk != null ? `${was} · quiet for ${pl(wk, "week")}` : `${was} · not nudged yet`,
-          button: { label: "Close it", tone: "navy", act: "close" }, link: { label: "Nudge", act: "nudge" }, replied: { label: `${f} replied`, act: "resp" } };
+          /* v2.1 — no nudge beside Close it where no reply means no: it goes against the agent's own policy */
+          button: { label: "Close it", tone: "navy", act: "close" }, link: c.policyClose ? null : { label: "Nudge", act: "nudge" }, replied: { label: `${f} replied`, act: "resp" } };
       }
       return { ...none, icon: { k: "clock" }, lead, sub: `${was} · not nudged yet`,
         button: { label: "Nudge", tone: "navy", act: "nudge" }, link: { label: "Close it", act: "close" }, replied: { label: `${f} replied`, act: "resp" } };

@@ -27,7 +27,7 @@ import { StatusDot } from "../../StatusDot";
 import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
-import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
+import { nextButtons, nextKind, nextLead, nextRow, taskPolicyCloses, type NextLead, type Track } from "../../../lib/nextUp";
 import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllParts, type WyWhen } from "../../../lib/withYou";
 import "./nextUp.css";
 
@@ -174,7 +174,7 @@ export const Dash2Next: React.FC<{
             <div className="d2-nup nu-lead" data-d2="next-top" data-key={top.key} data-kind={lead.kind}
               style={stage ? { background: STAGE_COLOURS[stage].tint } : undefined}>
               <Lead lead={lead}>
-                {nextButtons(top, lead.kind).map((b) => (
+                {nextButtons(top, lead.kind, taskPolicyCloses(top, ctx)).map((b) => (
                   <button key={b.label} type="button" className={b.filled ? "d2-open" : "sp-btn sp-btn--line nu-out"}
                     data-d2={b.filled ? "open-task" : "open-task-alt"} onClick={() => onStep(b.action)}>{b.label}</button>
                 ))}

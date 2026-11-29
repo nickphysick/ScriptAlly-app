@@ -31,7 +31,7 @@ import { storedLabels, TOLD_TYPE, type StepMaterial } from "../../../lib/qc152Wr
 import { materialIconKind, stepMaterialIcon } from "../../../lib/materialIcon";
 import { bookVersionsOf } from "../../../lib/bookVersions";
 import { hrefFor } from "../../../lib/quickAdd";
-import { nrmnFor } from "../../../lib/taskPrecedence";
+import { nrmnFor, policyCloses } from "../../../lib/taskPrecedence";
 import { fieldDay, type CardStep } from "./QcQueryCard149";
 import type { QcCard152Data } from "./QcCard152";
 import { mut168 } from "./QcEdit168";
@@ -230,6 +230,7 @@ export function buildCardView(i: CardViewIn) {
           nudgeMs: nudgeMsOf({ ...row, nrmn: !!nrmnRaw }, now),
           quietWeeks,
           closeLeads: !!(row as { closeLeads?: boolean }).closeLeads,
+          policyClose: policyCloses(q.status, nrmnRaw),
           toTell: phase === "signed" && offerEv?.tellLater !== true ? 0 : toTell,
           askedFor: q.status === QueryStatus.PARTIAL_REQUESTED ? reqStep?.askedFor ?? null : null,
           closedMs: state === "closed" ? (Number.isFinite(lsc) ? lsc : lastMs) : null,

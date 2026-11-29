@@ -61,6 +61,8 @@ export interface FlowCtx {
   /** a nudge already logged since the last send, if any */
   nudgedOn: Date | null;
   suggestion: QuietAct | null;
+  /** Expected back v2.1 — the query closes by its reply policy (lib/taskPrecedence `policyCloses`): no nudge is offered */
+  policyClose?: boolean;
 }
 
 export interface FlowQ { key: string; title: string; hint?: string; body: React.ReactNode; answered: boolean; summary: string }
@@ -405,12 +407,15 @@ function quietFlow(ctx: FlowCtx, openPartial: () => void, openReply: (() => void
   const sug = ctx.suggestion;
   const stage = q.status === QueryStatus.FULL_SENT ? 2 : q.status === QueryStatus.PARTIAL_SENT ? 1 : 0;
   const nudgedWord = ctx.nudgedOn ? dm(ctx.nudgedOn) : null;
-  const ACTS: TileOpt<QuietAct>[] = [
+  /* v2.1 — where no reply means no, nudging goes against the agent's own policy: the nudge is not offered at all; Keep
+     waiting, They did reply and Close it stay */
+  const ACTS0: TileOpt<QuietAct>[] = [
     { k: "nudge", label: "Nudge them once more", sub: nudgedWord ? `You nudged ${t.first} on ${nudgedWord}. A second nudge rarely helps.` : "Logs the nudge and starts a fresh reply window", disabled: !!nudgedWord, suggested: sug === "nudge" },
     { k: "wait", label: "Keep waiting", sub: "Leave it open and check back later", suggested: sug === "wait" },
     { k: "replied", label: "They did reply", sub: "A reply you haven’t logged yet", suggested: sug === "replied" },
     { k: "close", label: "Close it", sub: "Take it off your active list", suggested: sug === "close" },
   ];
+  const ACTS = ctx.policyClose ? ACTS0.filter((o) => o.k !== "nudge") : ACTS0;
   const ACT_WORD: Record<QuietAct, string> = { nudge: "Nudge them once more", wait: "Keep waiting", replied: "They did reply", close: "Close it" };
   const questions: FlowQ[] = [{
     key: "act", title: "What would you like to do?", answered: !!act, summary: act ? ACT_WORD[act] : "",
