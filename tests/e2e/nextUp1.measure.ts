@@ -147,7 +147,7 @@ const read = (page: Page) => page.evaluate((CARD) => {
   const seal = r(q('[data-nu="seal"]'));
   const fig = r(q('[data-nu="fig"]'));
   /* every one-line text: its height against its own line-height (a wrap doubles it), and its box inside the card */
-  const lines = [...card.querySelectorAll<HTMLElement>('.nu-name, .nu-agency, .nu-n, .nu-cap, .nu-ask, .nu-lab, .nu-sub, .nu-rtx, .nu-wait, .d2-open, .nu-out, .d2-meta')]
+  const lines = [...card.querySelectorAll<HTMLElement>('.nu-name, .nu-agency, .nu-n, .nu-cap, .nu-ask, .nu-lab, .nu-sub, .nu-task, .nu-who2, .nu-when, .d2-open, .nu-out, .d2-meta')]
     .filter((e) => e.getBoundingClientRect().height > 0)
     /* a wrap is a second line of TEXT: the distinct line tops of the text's own rects (a button's box is taller than its line) */
     .map((e) => { const rg = document.createRange(); rg.selectNodeContents(e); const tops = new Set([...rg.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
@@ -167,7 +167,7 @@ const read = (page: Page) => page.evaluate((CARD) => {
     askOver: (() => { const a = q('[data-nu="ask"]'); return a ? a.scrollWidth - a.clientWidth : null; })(),
     sentence: q('[data-nu="ask"]')?.textContent ?? "", label: q('[data-nu="label"]')?.textContent ?? "", cap: q('[data-nu="cap"]')?.textContent ?? "", n: q('[data-nu="n"]')?.textContent ?? "",
     buttons: [...(lead?.querySelectorAll<HTMLElement>('[data-nu="acts"] button') ?? [])].map((b) => ({ t: b.textContent ?? "", filled: b.classList.contains("d2-open"), bg: getComputedStyle(b).backgroundColor })),
-    rows: [...card.querySelectorAll<HTMLElement>('[data-d2="next-row"]')].map((b) => ({ text: b.querySelector(".nu-rtx")?.textContent ?? "", wait: b.querySelector(".nu-wait")?.textContent ?? null })),
+    rows: [...card.querySelectorAll<HTMLElement>('[data-d2="next-row"]')].map((b) => ({ text: b.querySelector(".nu-task")?.textContent ?? "", wait: b.querySelector(".nu-when")?.textContent ?? null })),
     hScroll: (() => { const p = card.closest(".ws-wbody") as HTMLElement | null; return p ? p.scrollWidth - p.clientWidth : -1; })(),
   };
 }, CARD);
@@ -250,8 +250,10 @@ test.describe.serial("NU1 · Next up v1 on the page", () => {
       check("W1", where, bad.length === 0, bad.length ? JSON.stringify(bad) : `${m.lines.length} lines, one line each, inside the card`);
       check("W2", where, m.hScroll <= 0, `horizontal overflow ${m.hScroll}px`);
       check("W3", where, !/\b(overdue|late|he|she)\b/i.test(`${m.sentence} ${m.label} ${m.cap}`), `${m.sentence} | ${m.n} ${m.cap} | ${m.label}`);
-      check("W4", where, m.rows.every((r) => !/\bago\b/.test(`${r.text} ${r.wait ?? ""}`)), JSON.stringify(m.rows));
-      check("W5", where, /^\d+ of \d+ · See all$/.test(m.meta.trim()), m.meta);
+      /* RE-POINTED (Dashboard "With you" + "Expected back" v1, ref v4): a row's timing is "in N", "N ago" or "no date", and
+         the head's meta is "See all →" (the count is the typewriter figure after the title) */
+      check("W4", where, m.rows.every((r) => /^(in .+|today|tomorrow|.+ ago|no date)$/.test((r.wait ?? "").trim())), JSON.stringify(m.rows));
+      check("W5", where, m.meta.trim() === "See all →", m.meta);
       /* NU11-F (v1.1) · every kind's sentence fits the lead card with no ellipsis — the brief asks it at 1280x720; it runs
          at both sizes. The task's own title ("other", "ready", "coming") is the task's words, not one of the ruled eight:
          it is read and recorded, and red only for the eight. */

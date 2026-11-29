@@ -13,8 +13,14 @@
  *    A TASK: a row calls `onView` (what the task opens today); a lead button calls `onStep`, which opens the slide-out
  *    at that step of the task's own journey, filled in and waiting. The writer confirms there; nothing saves here.
  * ⚠️ STATUS IS DRAWN BY THE REAL StatusDot, the seal is the real AgentDisc; nothing here redraws a mark.
+ *
+ * DASHBOARD "WITH YOU" + "EXPECTED BACK" v1 (29 Nov; ref design-refs/dashboard-with-you-expected-back-v4.html): the card
+ * is With you — the writer's move (lib/withYou). The head: "With you", the count of every task in the typewriter face,
+ * "See all →". The journey card is unchanged. The rows under it are 52px, no hairlines, the soft hover: the stage's
+ * StatusDot (15px, no disc), the task in bold over "Name · Agency", the timing on the right.
  */
 import React, { useMemo } from "react";
+import type { QueryStatus } from "../../../types";
 import type { ListAction, ListItem, ListPlan } from "../../../lib/dashList";
 import type { TaskCtx } from "../../../lib/dashTaskCard";
 import { CAUGHT_UP } from "../v71/Dash71Task";
@@ -23,10 +29,10 @@ import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, type NextLead, type Track } from "../../../lib/nextUp";
-import { withYouItems } from "../../../lib/withYou";
+import { WY_SEE_ALL, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, type WyWhen } from "../../../lib/withYou";
 import "./nextUp.css";
 
-export const SEE_ALL = "See all";
+export const SEE_ALL = WY_SEE_ALL;
 /** how many tasks the card shows: the top one and the next two */
 export const NEXT_SHOWN = 3;
 /** the seal's diameter on the lead card; the track's first stop is centred under it */
@@ -80,6 +86,17 @@ const Lead: React.FC<{ lead: NextLead; children: React.ReactNode }> = ({ lead, c
   </>
 );
 
+const DAY = 86_400_000;
+const dayStart = (ms: number) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+/** a row under the journey card: its stage, its task in the app's short words, who, and the task's date */
+export function wyRow(it: ListItem, ctx: TaskCtx): { status: QueryStatus | null; task: string; name: string; agency: string; when: WyWhen } {
+  const l = nextLead(it, ctx), k = l.kind;
+  const task = k === "other" ? nextRow(it, ctx).text : WY_VERB[k];
+  const id = queryIdOf(it), qc = id ? ctx.qcRows.find((x) => x.id === id) : undefined;
+  const d = qc?.expectedMs != null ? Math.round((dayStart(qc.expectedMs) - dayStart(ctx.nowMs)) / DAY) : null;
+  return { status: qc?.status ?? it.status ?? null, task, name: l.agent?.name ?? (k === "other" ? "" : it.who), agency: l.agent?.agency ?? "", when: wyWhen(d) };
+}
+
 /** dev only: see the review aid in Dash2Next. A kind with no task leaves the plan as it is. */
 function leadFirst(items: readonly ListItem[]): readonly ListItem[] {
   const want = typeof window !== "undefined" ? (window as unknown as { __SA_NEXT_LEAD?: string }).__SA_NEXT_LEAD : undefined;
@@ -108,7 +125,6 @@ export const Dash2Next: React.FC<{
   const top = items[0] ?? null;
   const lead = useMemo(() => (top ? nextLead(top, ctx) : null), [top, ctx]);
   const rest = items.slice(1, NEXT_SHOWN);
-  const shown = Math.min(NEXT_SHOWN, n);
   /* Dashboard v3, Phase 3: the head takes the stage of the lead task's query; a task not about a query has a paper head.
      Gone quiet fades the head, as the Queries cards do. */
   const stage = !loading && lead?.stage ? lead.stage : null;
@@ -118,9 +134,10 @@ export const Dash2Next: React.FC<{
   const quietHead = lead?.kind === "quiet" && stage !== "offer";
   const head = stage ? (quietHead ? quietBackground(st) : statusBand(st)) : null;
   return (
-    <Frame tone="paper" title="Next up" label="Next up" probe="next" loading={loading}
+    <Frame tone="paper" title={WY_TITLE} label={WY_TITLE} probe="next" loading={loading}
       bandStyle={head ? { background: head } : undefined} data={{ stage: stage ?? "none" }}
-      meta={n > 0 && !loading ? <>{shown} of {n} · <button type="button" className="d2-link" data-d2="see-all" onClick={onSeeAll}>{SEE_ALL}</button></> : null}>
+      after={loading ? null : <span className="d2-cnt" data-d2="count">{n}</span>}
+      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" onClick={onSeeAll}>{SEE_ALL}</button> : null}>
       <div className="d2-body d2-next" data-d2="next" data-n={n}>
         {loading ? (
           <div className="d2-nup d2-sk" aria-hidden="true"><span className="d2-skl" /></div>
@@ -140,17 +157,17 @@ export const Dash2Next: React.FC<{
             {rest.length > 0 && (
               <ul className="d2-later nu-rows" data-d2="next-rest">
                 {rest.map((it) => {
-                  const r = nextRow(it, ctx);
+                  const r = wyRow(it, ctx);
                   return (
                     <li key={it.key}>
-                      {/* the whole row is the click target; hover or focus swaps the wait for the arrow chip */}
+                      {/* the whole row is the click target */}
                       <button type="button" className="nu-row" data-d2="next-row" data-key={it.key} onClick={() => onView(it.action)}>
-                        <AgentDisc initials={r.initials} standing="querying" size={30} className="nu-rseal" />
-                        <span className="nu-rtx" data-nu="row-text">{r.text}</span>
-                        {r.wait && <span className="nu-wait" data-nu="row-wait">{r.wait}</span>}
-                        <span className="nu-go" aria-hidden="true">
-                          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        <span className="nu-sg" data-nu="row-glyph">{r.status ? <StatusDot status={r.status} overrideSize={15} decorative /> : null}</span>
+                        <span className="nu-two">
+                          <b className="nu-task" data-nu="row-task">{r.task}</b>
+                          {r.name ? <span className="nu-who2" data-nu="row-who">{r.name}{r.agency ? <> · <i>{r.agency}</i></> : null}</span> : null}
                         </span>
+                        <span className="nu-when" data-nu="row-when">{r.when[0] ? <span>{r.when[0]}</span> : null}{r.when[1] ? <b>{r.when[1]}</b> : null}{r.when[2] ? <span>{r.when[2]}</span> : null}</span>
                       </button>
                     </li>
                   );

@@ -27,8 +27,9 @@ import type { QcRow } from "./qcSummary";
 export const CU_BACK = 14, CU_AHEAD = 42;
 export const CU_MAX = 5;
 /* the slice's geometry (the ref's caption layout) */
-export const CU_RULER = 22, CU_ROW = 50, CU_BAR = 16, CU_BAR_TOP = 28, CU_CAP_GAP = 8, CU_CAP_H = 16;
-/** the caption's top in the row: 21px above the bar's (ref `y - 21`) */
+export const CU_RULER = 22, CU_ROW = 52, CU_BAR = 16, CU_BAR_TOP = 30, CU_CAP_GAP = 8, CU_CAP_H = 16;
+/** the row is 52px (v1: 50), matched to With you's rows (ref v4 "Row rhythm: Matched"); the bar 22px above its foot.
+    The caption's top in the row: 21px above the bar's (ref `y - 21`) */
 export const CU_CAP_TOP = CU_BAR_TOP - 21;
 export const CU_NAME_MIN = 168, CU_NAME_SHARE = 0.31;
 /** the ruler: no label within this of the Today pill (the prompt's 52; the ref's 50 between labels) */
@@ -114,11 +115,19 @@ export function cuRuler(s: CuScale, nowMs: number): { ticks: CuTick[]; labels: C
 /** the day under a pointer at x px along the track */
 export const cuDayAt = (s: CuScale, x: number): number => Math.round(x / (s.PPD || 1) - CU_BACK);
 
-/* ── the empty state's words (the prompt's, from the ref's v1) ── */
-export const CU_TITLE = "Coming up";
+/* ── the card's words ── */
+export const CU_TITLE = "Expected back";
 export const CU_BIRDS = "Birds-eye view →";
 export const CU_EMPTY_HEAD = "Nothing with a date in the next six weeks.";
 export const CU_EMPTY_LINE = "Dates show here once a query has a reply time, or an agent asks for more.";
 export const CU_EMPTY_LINK = "Log a query";
+/** the footnote (ref v4, Info icon "Footnote") and its "more" line: "2 more, from Tue 5 Jan →" */
+export const EB_FOOT = "Past its reply date? It moves to With you.";
+export const ebMore = (n: number, d: number, nowMs: number): string => `${n} more, from ${weekdayDay(d, nowMs)} →`;
+/** the info popover. ⚠️ The ref's last sentence ("Log a nudge and it comes back here.") is not said: logging a nudge
+    sets no new reply-by date (saveNudgeSent; expectedFor), so the query would not come back. */
+export const EB_INFO_LABEL = "How Expected back works";
+export const EB_INFO_HEAD = "Replies you're waiting on, soonest first.";
+export const EB_INFO_TEXT = "When a reply date passes, the query moves to With you so you can nudge or close it.";
 /** the Queries page, opened on Birds-eye (`readBirdsEyeOpen`: `?view=calendar`) */
 export const CU_BIRDS_SEARCH = "?view=calendar";

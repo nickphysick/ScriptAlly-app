@@ -11,7 +11,13 @@
  * ⚠️ THE BAR IS BIRDS-EYE'S (`rowSegs`, `segBg`, `hatchAt`, `markOf`, `MARK_SVG`): earlier stages faded, the current
  * one in its colour to its date, hatched past it with the "!" where the date was, the page mark where a partial or
  * full was asked for. No vertical mark at the bar's end: the bar's rounded end is the date.
- * ⚠️ No button inside the card's body (a row is the control; "Log a query" is a link in the empty state).
+ * ⚠️ No button inside the card's body but the footnote's (a row is the control; "Log a query" is a link in the empty
+ * state; the footnote holds the "i" and the "N more" link).
+ *
+ * DASHBOARD "WITH YOU" + "EXPECTED BACK" v1 (29 Nov; ref design-refs/dashboard-with-you-expected-back-v4.html): the card
+ * is Expected back — the agent's move only (lib/comingUp `expectedBack`). The head counts every match; rows are 52px,
+ * matched to With you's; under the rows, a hairline and the footnote: the "i" (EbInfo), the rule in one line, and past
+ * five rows "N more, from Ddd d Mon →", which opens Birds-eye.
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -23,8 +29,9 @@ import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_BIRDS, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  cuDayAt, cuRuler, cuScale, type CuItem, type CuScale,
+  EB_FOOT, cuDayAt, cuRuler, cuScale, ebMore, type CuItem, type CuScale, type ExpectedBack,
 } from "../../../lib/comingUp";
+import { EbInfo } from "./EbInfo";
 import "./comingUp.css";
 
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
@@ -68,6 +75,10 @@ interface Tip { id: string; x: number; y: number; more: string | null }
 export const ComingUp: React.FC<{
   loading: boolean;
   items: readonly CuItem[];
+  /** every query matching Expected back's rule (the head's count) */
+  total: number;
+  /** past five rows: how many more, and the sixth's reply-by date */
+  more: ExpectedBack["more"];
   nowMs: number;
   quietDays: number;
   /** the Dashboard is the page on screen and loaded: each time this turns true the bars grow out of the today line */
@@ -75,7 +86,7 @@ export const ComingUp: React.FC<{
   onOpen: (queryId: string) => void;
   onBirds: () => void;
   onLog: () => void;
-}> = ({ loading, items, nowMs, quietDays, active, onOpen, onBirds, onLog }) => {
+}> = ({ loading, items, total, more, nowMs, quietDays, active, onOpen, onBirds, onLog }) => {
   /* the slice is laid out from the body's measured width (a callback ref: the body can mount after the first render) */
   const [W, setW] = useState(0);
   const ro = useRef<ResizeObserver | null>(null);
@@ -132,6 +143,7 @@ export const ComingUp: React.FC<{
 
   return (
     <Frame tone="sand" bandStyle={{ background: STAGE_COLOURS.queried.band }} title={CU_TITLE} label={CU_TITLE} probe="coming-up" loading={loading} className="cu1"
+      after={loading ? null : <span className="d2-cnt" data-d2="count">{total}</span>}
       meta={<button type="button" className="d2-link cu-be" data-cu="birds" onClick={onBirds}>{CU_BIRDS}</button>}>
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
@@ -175,6 +187,13 @@ export const ComingUp: React.FC<{
               {s ? <span className="cu-tline" data-cu="today-line" style={{ left: px(s.NW + s.tx), top: px(CU_RULER) }} /> : null}
             </div>
           )}
+          {!loading && !empty ? (
+            <p className="cu-foot" data-cu="foot">
+              <EbInfo />
+              <span className="cu-ft" data-cu="foot-text">{EB_FOOT}</span>
+              {more ? <button type="button" className="d2-link cu-more" data-cu="more" onClick={onBirds}>{ebMore(more.n, more.d, nowMs)}</button> : null}
+            </p>
+          ) : null}
         </div>
       </div>
       {tip && tipItem && typeof document !== "undefined" ? createPortal(

@@ -672,7 +672,7 @@ export const Dash58: React.FC<Dash58Props> = ({
           {exampleOpen ? <ExampleDashboard onBack={closeExample} /> : (<>
           {notice && <ImportNoticeRow notice={notice} onDismiss={dismissNotice} onListHeight={setNoticeListH} />}
           {/* ⚠️ DASHBOARD v2 (3 Nov) as v2.2 lays it out (6 Nov; ref design-refs/dashboard-v2-2): the navy title band, the
-              founding writer band, then three columns of framed cards — left: Next up, then Agents on file · middle: the
+              founding writer band, then three columns of framed cards — left: With you (Next up until 29 Nov), then Agents on file · middle: the
               queries chart, then Closed queries · right: the feed, as tall as the grid row (so its scroll area ends level
               with the taller of the other two columns). Before the first query the middle holds the set-up card and the
               right the empty feed. */}
@@ -691,8 +691,8 @@ export const Dash58: React.FC<Dash58Props> = ({
             onAllNotes={example ? undefined : () => navigate("/your-notes")} />
           {loadFail ? <LoadFailed words={loadFail.words} onRetry={loadFail.retry} busy={loadFail.busy} probe="dashboard" /> : (
           <div className="d2-grid" data-d2="grid">
-            {/* ⚠️ DASHBOARD v3 (ref design-refs/dashboard-v3.html), Phase 2: left — Next up, Agents on file, Getting started;
-                middle — the chart, then Coming up (Expected back until 28 Nov); right — the feed */}
+            {/* ⚠️ DASHBOARD v3 (ref design-refs/dashboard-v3.html), Phase 2: left — With you (Next up until 29 Nov), Agents on file,
+                Getting started; middle — the chart, then Expected back (the Coming up card, renamed 29 Nov); right — the feed */}
             <div className="d2-col d2-left" data-d2="left" data-gs={gsPlace}>
               {/* Dashboard v3, Phase 5: Getting started by stage — before the first query the full card leads and Next up is
                   not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
@@ -728,7 +728,7 @@ export const Dash58: React.FC<Dash58Props> = ({
               {/* Dashboard "Coming up" v1 (ref design-refs/dashboard-coming-up-v6.html), in Expected back's slot: a row opens
                   its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
                   empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
-              <ComingUp loading={loading} items={pre ? [] : back.items} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
+              <ComingUp loading={loading} items={pre ? [] : back.items} total={pre ? 0 : back.total} more={pre ? null : back.more} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
                 onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
             </div>
             <div className="d2-right" data-d2="right">

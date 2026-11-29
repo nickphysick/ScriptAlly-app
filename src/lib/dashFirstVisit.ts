@@ -236,7 +236,7 @@ export const FINISH = {
     : "Manuscript, agents, queries, materials and comparable titles: all in. From here on, the dashboard shows what needs doing next."),
   close: "Close this list",
   /* Dashboard v2: the goal sheet that used to take this slot is retired, so the note names what does follow */
-  note: "Next up shows what to do from here.",
+  note: "With you shows what to do from here.",
 } as const;
 
 /**

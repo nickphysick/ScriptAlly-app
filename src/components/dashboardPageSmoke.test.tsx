@@ -102,7 +102,7 @@ describe("/dashboard renders", () => {
     /* ⚠️ RETARGETED (Dashboard v71): "What's on the list today?" is retired with the list's title row.
        The right column's landmark is the task card's region, labelled "Your tasks". */
     expect(html).not.toContain("What&#x27;s on the list today?");
-    expect(html).toContain('aria-label="Next up"'); // RE-POINTED (Dashboard v2): the left column's task card
+    expect(html).toContain('aria-label="With you"'); // RE-POINTED (Dashboard v2): the left column's task card
     /* ⚠️ "Querying goals" IS NOT A LANDMARK ON THIS PAGE ANY MORE (ref v22) — the card leaves the
        dashboard with the two-column layout. `Activity` is the right column's own name and is the
        landmark that replaces it, so this census still spans all three regions of the page. */

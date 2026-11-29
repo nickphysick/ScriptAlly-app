@@ -51,6 +51,15 @@
 .d58.d2 .cu1 .cu-cap { position: absolute; z-index: 3; box-sizing: border-box; font-weight: 400; font-size: 13px; line-height: 16px; color: var(--cu-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .d58.d2 .cu1 .cu-cap b { font-weight: 600; color: var(--cu-ink); }
 
+/* the footnote (ref v4 `.foot`, Info icon "Footnote"): a hairline under the list, the "i", the rule, then the more link */
+.d58.d2 .cu1 .cu-foot { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #ece7df; font-size: 13px; line-height: 1.4; color: var(--cu-muted); }
+.d58.d2 .cu1 .cu-ft { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d58.d2 .cu1 .cu-more { flex: none; margin-left: auto; font-size: 13px; color: var(--cu-ink); white-space: nowrap; }
+/* the "i": 15px, a 1px muted ring, an italic serif "i" (ref `.ib.sm`) */
+.d58.d2 .cu1 .eb-ib { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 15px; height: 15px; padding: 0; border: 1px solid #b5aea3; border-radius: 50%; background: none; color: #8b8478; font-style: italic; font-weight: 700; font-size: 10px; line-height: 1; cursor: pointer; }
+.d58.d2 .cu1 .eb-ib:hover, .d58.d2 .cu1 .eb-ib[aria-expanded="true"] { border-color: var(--cu-ink); color: var(--cu-ink); }
+.d58.d2 .cu1 .eb-ib:focus-visible { outline: 2px solid var(--cu-navy); outline-offset: 2px; }
+
 /* the empty state */
 .d58.d2 .cu1 .cu-sl.is-empty { height: 32px; margin-bottom: 14px; }
 .d58.d2 .cu1 .cu-eh { margin: 0 0 6px; font-family: var(--d58-type) !important; font-size: 20px; line-height: 1.3; color: var(--cu-ink); }
@@ -63,6 +72,14 @@
 @keyframes cu-grow { from { clip-path: inset(-6px calc(100% - var(--tx)) -6px var(--tx)); } to { clip-path: inset(-6px 0 -6px 0); } }
 @keyframes cu-drop { from { transform: scaleY(0); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .d58.d2 .cu1 .cu-sl.arr .cu-tr, .d58.d2 .cu1 .cu-sl.arr .cu-tline { animation: none; } }
+
+/* the info popover (portalled to <body>, fixed; EbInfo places it inside the window) */
+.eb-pop { position: fixed; left: 0; top: 0; z-index: 1000; box-sizing: border-box; width: 290px; max-width: calc(100vw - 16px); padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, 0.06), 0 12px 32px rgba(31, 38, 51, 0.18); font: 400 14px/1.4 var(--sp-serif); color: #4a4f5a; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s; pointer-events: none; }
+.eb-pop::before { content: ""; position: absolute; left: calc(var(--eb-ax, 24px) - 6px); top: -6px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(31, 38, 51, 0.06); }
+.eb-pop[data-side="above"]::before { top: auto; bottom: -6px; box-shadow: 1px 1px 0 rgba(31, 38, 51, 0.06); }
+.eb-pop b { display: block; margin-bottom: 4px; font: inherit; font-weight: 600; color: #1c130f; }
+.eb-pop.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.15s, transform 0.15s; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .eb-pop, .eb-pop.on { transition: none; } }
 
 /* the tooltip (portalled to <body>) */
 .cu-tip { position: fixed; z-index: 1000; max-width: 280px; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, 0.06), 0 12px 32px rgba(31, 38, 51, 0.18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; }

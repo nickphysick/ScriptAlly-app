@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryStatus } from "../../../types";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
 import { DAY, type BwRow } from "../../../lib/birdsWorld";
-import { CU_BIRDS, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_TITLE, CU_VERB, cuWhen, type CuItem } from "../../../lib/comingUp";
+import { CU_BIRDS, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_TITLE, CU_VERB, EB_FOOT, EB_INFO_HEAD, EB_INFO_TEXT, cuWhen, type CuItem } from "../../../lib/comingUp";
 import { ComingUp } from "./ComingUp";
 
 const NOW = new Date(2026, 10, 28, 12).getTime();
@@ -26,7 +26,7 @@ const ITEMS = [
   item(row("b", QueryStatus.PARTIAL_SENT, [[-40, QueryStatus.QUERIED], [-11, QueryStatus.PARTIAL_REQUESTED], [-6, QueryStatus.PARTIAL_SENT]], 30)),
 ];
 const render = (items: readonly CuItem[], loading = false) => renderToStaticMarkup(
-  <ComingUp loading={loading} items={items} nowMs={NOW} quietDays={42} active={false} onOpen={() => {}} onBirds={() => {}} onLog={() => {}} />);
+  <ComingUp loading={loading} items={items} total={items.length} more={null} nowMs={NOW} quietDays={42} active={false} onOpen={() => {}} onBirds={() => {}} onLog={() => {}} />);
 
 describe("Coming up v1 — the card", () => {
   it("Expected back's slot and frame: the sand (Queried) band, the typewriter title, the Birds-eye link", () => {
@@ -46,8 +46,8 @@ describe("Coming up v1 — the card", () => {
     /* name over agency, in that order */
     expect(h.indexOf(">Agent a<")).toBeLessThan(h.indexOf(">Agency a<"));
   });
-  it("no button inside the card's body when it has rows (the rows are the controls)", () => {
-    const h = render(ITEMS), body = h.slice(h.indexOf('data-cu="body"'));
+  it("no button inside the card's body but the footnote's (the rows are the controls)", () => {
+    const h = render(ITEMS), body = h.slice(h.indexOf('data-cu="body"'), h.indexOf('data-cu="foot"'));
     expect(body).not.toContain("<button");
   });
   it("the empty state: its words and the Log a query link", () => {
@@ -59,5 +59,36 @@ describe("Coming up v1 — the card", () => {
   it("⚠️ no vertical mark at the bar's end: the card draws no tick", () => {
     const src = readFileSync(new URL("./ComingUp.tsx", import.meta.url), "utf8") + readFileSync(new URL("./comingUp.css", import.meta.url), "utf8");
     expect(src).not.toMatch(/tick"|-tick\b|dtick/);
+  });
+});
+
+describe("Expected back (With you + Expected back v1) — the head and the footnote", () => {
+  const more = (n: number | null) => renderToStaticMarkup(
+    <ComingUp loading={false} items={ITEMS} total={ITEMS.length + (n ?? 0)} more={n ? { n, d: 9 } : null} nowMs={NOW} quietDays={42} active={false} onOpen={() => {}} onBirds={() => {}} onLog={() => {}} />);
+  it("the head: Expected back, the count of every match in the typewriter face, then the Birds-eye link; no info icon", () => {
+    const h = more(2), band = h.slice(0, h.indexOf('data-cu="body"'));
+    expect(band).toMatch(/<h2 class="os-cardttl d2-cardttl">Expected back<\/h2><span class="d2-cnt" data-d2="count">4<\/span><span class="d2-meta"><button[^>]*data-cu="birds">Birds-eye view →</);
+    expect(band).not.toContain("eb-ib");
+  });
+  it("the footnote, always under rows: the i, the rule; past five, how many more from the sixth's date, opening Birds-eye", () => {
+    const h = more(2);
+    expect(h).toContain(`data-cu="foot-text">${EB_FOOT}<`);
+    expect(h.indexOf('data-eb="info"')).toBeLessThan(h.indexOf('data-cu="foot-text"'));
+    expect(h).toContain('data-cu="more">2 more, from Mon 7 Dec →<');
+    expect(more(null)).toContain('data-cu="foot"');
+    expect(more(null)).not.toContain('data-cu="more"');
+    expect(render([])).not.toContain('data-cu="foot"');
+  });
+  it("the popover says only what the code does: no promise that a nudge brings the query back", () => {
+    expect(EB_INFO_HEAD).toBe("Replies you're waiting on, soonest first.");
+    expect(EB_INFO_TEXT).toBe("When a reply date passes, the query moves to With you so you can nudge or close it.");
+    expect(EB_INFO_TEXT).not.toMatch(/comes back/);
+  });
+  it("⚠️ the popover is on the page, never in the card: portalled, fixed, on the Escape stack", () => {
+    const src = readFileSync(new URL("./EbInfo.tsx", import.meta.url), "utf8"), css = readFileSync(new URL("./comingUp.css", import.meta.url), "utf8");
+    expect(src).toMatch(/createPortal\([\s\S]*document\.body\)/);
+    expect(src).toContain("useEscapeLayer(open, close, ESC_LEVEL.page)");
+    expect(css).toMatch(/^\.eb-pop \{ position: fixed;/m);
+    for (const k of ["onPointerEnter", "onFocus", "onClick", "pointerdown"]) expect(src, k).toContain(k);
   });
 });

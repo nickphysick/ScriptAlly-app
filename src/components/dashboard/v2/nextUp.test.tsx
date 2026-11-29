@@ -68,17 +68,19 @@ describe("NU1-card · the lead's five rows", () => {
   });
 });
 
-describe("NU1-card · the rows beneath", () => {
-  it("two rows: small navy seal, the task, its wait, the arrow chip; the head counts shown of total", () => {
+describe("NU1-card · the rows beneath (With you + Expected back v1: matched 52px rows)", () => {
+  it("two rows: the 15px StatusDot, the task in the short verbs over Name · Agency, the timing; the head counts every task", () => {
     const h = html();
     expect(h.match(/data-d2="next-row"/g)?.length).toBe(2);
-    expect(h).toContain(">Send your partial to Daniel O&#x27;Rourke<");
-    expect(h).toContain(">23 days<");
-    expect(h).toContain(">Send Tom Okafor a nudge<");
-    expect(h).toContain(">39 days<");
-    expect(h.match(/class="nu-go"/g)?.length).toBe(2);
-    expect(h).toMatch(/3 of 4 · <button[^>]*>See all</);
     const rest = h.slice(h.indexOf("data-d2=\"next-rest\""));
-    expect(rest).not.toMatch(/\bago\b/);
+    expect(rest).toContain('data-nu="row-task">Send partial<');
+    expect(rest).toContain('data-nu="row-who">Daniel O&#x27;Rourke · <i>Brightwater</i><');
+    expect(rest).toContain('data-nu="row-when"><b>5 days</b><span> ago</span><');
+    expect(rest).toContain('data-nu="row-task">Nudge<');
+    expect(rest).toContain('data-nu="row-when"><b>6 weeks</b><span> ago</span><');
+    expect(rest.match(/data-nu="row-glyph"><span aria-hidden="true" style="width:15px/g)?.length).toBe(2);
+    expect(rest).not.toContain("nu-go");
+    expect(rest).not.toContain("sa-disc");
+    expect(h).toMatch(/<h2 class="os-cardttl d2-cardttl">With you<\/h2><span class="d2-cnt" data-d2="count">4<\/span><span class="d2-meta"><button[^>]*>See all →</);
   });
 });
