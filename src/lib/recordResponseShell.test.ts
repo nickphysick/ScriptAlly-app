@@ -226,7 +226,7 @@ describe("it wears the shared motion, not a second copy", () => {
      cleared. Every arming site branches instead. */
   it("and reduced motion cuts to the final frame at every arming site", () => {
     expect(queries).toContain("setRespEntering(!prefersReducedMotion());");
-    const save = sliceBetween(queries, "const saveResponse = async", "/** The picker's inline quick-add");
+    const save = sliceBetween(queries, "const saveResponse = async", "/* ⚠️ THE DISCARD IS NOT DEFERRED INTO A REF"  /* the block that followed the deleted quick-add (v2.1) */);
     expect(save).not.toBe("");
     /* ⚠️ AMENDED (§5): the branch now also shows the seal at its final frame before completing
        directly. The reason it must not WAIT is unchanged — `animation: none` fires no
@@ -238,7 +238,7 @@ describe("it wears the shared motion, not a second copy", () => {
 
   /* Animate on success, never on click: a failed write must not have already shown an exit. */
   it("a failed write leaves the takeover open with its error", () => {
-    const save = sliceBetween(queries, "const saveResponse = async", "/** The picker's inline quick-add");
+    const save = sliceBetween(queries, "const saveResponse = async", "/* ⚠️ THE DISCARD IS NOT DEFERRED INTO A REF"  /* the block that followed the deleted quick-add (v2.1) */);
     const fail = save.slice(save.indexOf("} catch {"));
     expect(fail).toContain("setRespError(");
     expect(fail, "a failed save must not animate").not.toContain("setRespExiting");
@@ -305,7 +305,7 @@ describe("the write goes through the one path", () => {
   /* ⚠️ `recomputeQuery` REMAINS THE SINGLE WRITER of status, response count, revision round and the
      pipeline dates. This journey appends an activity and derives nothing itself. */
   it("recordQueryResponse, and nothing sets a status here", () => {
-    const save = sliceBetween(queries, "const saveResponse = async", "/** The picker's inline quick-add");
+    const save = sliceBetween(queries, "const saveResponse = async", "/* ⚠️ THE DISCARD IS NOT DEFERRED INTO A REF"  /* the block that followed the deleted quick-add (v2.1) */);
     expect(save).toContain("await recordQueryResponse(");
     expect(save, "status is derived, never written").not.toContain("status:");
     expect(save, "and the toolbar's old direct writer is not reachable from here")

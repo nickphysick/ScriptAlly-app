@@ -8,6 +8,7 @@
  * a found value is saved UNEDITED (withProvenance), the agent's dq flag resolved when this was its
  * last gap (feeds "cleared today"), and previous values captured for a single Undo-all.
  */
+import { deleteField } from "firebase/firestore";
 import { Agent } from "../types";
 import { agentSweepActivity } from "./feedHouse";
 import type { ActivityInput } from "./activityWrite";
@@ -57,7 +58,9 @@ export async function saveHkRows(
     const agent = deps.agents.find((a) => a.id === m.agentId);
     try {
       let patch: Partial<Agent> =
-        group.rule === "dq_responseTime" ? { responseTimeWeeks: Number(v), noResponseMeansNo: !!noMeansNo[id] }
+        /* ⚠️ Expected back v2.1 — "No reply = no" is written only when TICKED. An unticked box is not the writer saying
+           "they reply to everyone": it wrote `false` over an unstated policy (and over a stated `true`). */
+        group.rule === "dq_responseTime" ? { responseTimeWeeks: Number(v), ...(noMeansNo[id] ? { noResponseMeansNo: true } : {}) }
         : group.rule === "dq_materials" ? { materialsWanted: v.split(",").map((s) => s.trim()).filter(Boolean) }
         : { mswlNotes: v };
       // Provenance persists ONLY when the found value is saved unedited — an edited value is the writer's own.
@@ -65,7 +68,11 @@ export async function saveHkRows(
       if (f && v === f.value) patch = withProvenance(patch, HK_RULES[group.rule].field!, f, agent?.fieldSources, nowIso);
       if (agent) {
         const prev: Partial<Agent> = {};
-        if (group.rule === "dq_responseTime") { prev.responseTimeWeeks = agent.responseTimeWeeks ?? 0; prev.noResponseMeansNo = agent.noResponseMeansNo ?? false; }
+        if (group.rule === "dq_responseTime") {
+          prev.responseTimeWeeks = agent.responseTimeWeeks ?? 0;
+          /* the undo puts the policy back exactly: its old value, or no field at all (never an invented `false`) */
+          if ("noResponseMeansNo" in patch) prev.noResponseMeansNo = typeof agent.noResponseMeansNo === "boolean" ? agent.noResponseMeansNo : (deleteField() as unknown as boolean);
+        }
         else if (group.rule === "dq_materials") prev.materialsWanted = (agent.materialsWanted ?? []) as Agent["materialsWanted"];
         else prev.mswlNotes = agent.mswlNotes ?? "";
         if (patch.fieldSources) prev.fieldSources = agent.fieldSources ?? {};

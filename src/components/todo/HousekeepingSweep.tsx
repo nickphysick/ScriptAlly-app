@@ -328,7 +328,8 @@ export const HousekeepingSweep: React.FC<HousekeepingSweepProps> = ({ items, onC
         <button type="button" className="tdb-ffpri" disabled={!filled} onClick={async () => {
           if (!ag) { advance(); return; }
           const fields: Partial<Agent> = {};
-          if ((rows.responseTime ?? "").trim()) { fields.responseTimeWeeks = Number(rows.responseTime); fields.noResponseMeansNo = !!noMeansNo.one; }
+          /* v2.1 — "No reply = no" only when ticked; unticked leaves the agent's policy as it is (never an invented false) */
+          if ((rows.responseTime ?? "").trim()) { fields.responseTimeWeeks = Number(rows.responseTime); if (noMeansNo.one) fields.noResponseMeansNo = true; }
           if ((rows.materials ?? "").trim()) fields.materialsWanted = rows.materials.split(",").map((s) => s.trim()).filter(Boolean);
           if ((rows.mswl ?? "").trim()) fields.mswlNotes = rows.mswl;
           try {
