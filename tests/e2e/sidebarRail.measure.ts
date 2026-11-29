@@ -202,14 +202,16 @@ test.describe("sidebar rail v1 — Phase 2, the rail", () => {
     await expect(ct).toHaveText("99+");
   });
 
+  /* sidebar layout v1 (28 Nov): the separate expand control is retired — the hawk is the open control, so on a touch
+     screen it is simply there; the lock now asserts the hawk is visible, takes the tap, and opens the sidebar */
   test("SR2.6 on a touch screen the expand control is there without hover", async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true, storageState: "tests/e2e/.auth/state.json" });
     const page = await ctx.newPage();
     await onRail(page);
-    await breakCss(page, "touch", ".wsr-tog { opacity: 0 !important; pointer-events: none !important }");
+    await breakCss(page, "touch", ".wsr-home { opacity: 0 !important; pointer-events: none !important }");
     await openRoute(page, "/queries");
     const hoverNone = await page.evaluate(() => matchMedia("(hover: none)").matches);
-    const tog = await page.locator(".wsr-tog").evaluate((e) => {
+    const tog = await page.locator(".wsr-home").evaluate((e) => {
       const s = getComputedStyle(e); const r = e.getBoundingClientRect();
       return { opacity: s.opacity, pointer: s.pointerEvents, w: r.width, h: r.height, top: r.top };
     });
@@ -251,10 +253,10 @@ async function stopFrames(page: Page): Promise<Frame[]> {
   });
 }
 const mode = (page: Page) => page.locator("#ws-sidebar").getAttribute("data-sidebar");
-/** The expand control appears on the hawk's hover. */
+/** The hawk is the open control (sidebar layout v1; the separate expand control under it is retired). */
 async function expandFromRail(page: Page) {
   await page.locator(".wsr-lgo").hover();
-  await page.locator(".wsr-tog").click();
+  await page.locator(".wsr-home").click();
 }
 /** "A click on the page": the top bar's empty middle, a point no control owns. */
 async function clickPage(page: Page) {
@@ -435,7 +437,7 @@ test.describe("sidebar rail v1 — Phase 3, RAIL · FLOAT · PINNED", () => {
     await expect.poll(() => page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Query Centre");
     await page.keyboard.press("Escape");
     await expect.poll(() => mode(page)).toBe("rail");
-    await expect.poll(() => page.evaluate(() => document.activeElement?.className)).toBe("wsr-tog");
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className)).toBe("wsr-home");
     await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
     const input = page.locator('.sp-pal [role="combobox"]');
     await expect(input).toBeFocused();
@@ -540,6 +542,8 @@ test.describe("sidebar materials v1 — the regrouped rail", () => {
 
 /* ── the pinned sidebar fits at 1512×982 (Nick's ruling, 25 Oct): every row AND the full feedback card ── */
 test.describe("sidebar rail v1 — the full sidebar's height", () => {
+  /* sidebar layout v1 (28 Nov): the full card is retired — the foot carries the Give feedback button at every height;
+     the ruling (every row and the whole Feedback control at 1512×982, no nav scroll) is what is still asserted */
   test("SR5 at 1512×982 the pinned sidebar shows every row and the full Give feedback card, no nav scroll", async ({ page }) => {
     await startPinned(page);
     await breakCss(page, "tall", ".ws-panel .ws-pin .ws-ni { height: 40px !important }");
@@ -547,7 +551,7 @@ test.describe("sidebar rail v1 — the full sidebar's height", () => {
     expect(await mode(page)).toBe("pinned");
     const r = await page.evaluate(() => {
       const nav = document.querySelector<HTMLElement>(".ws-pin .ws-nav")!;
-      const card = document.querySelector<HTMLElement>(".ws-pin .ws-fbc");
+      const card = document.querySelector<HTMLElement>(".ws-pin .ws-fbb");
       const rows = [...nav.querySelectorAll<HTMLElement>(".ws-ni")];
       const nb = nav.getBoundingClientRect();
       const cut = rows.filter((x) => { const b = x.getBoundingClientRect(); return b.top < nb.top - 0.5 || b.bottom > nb.bottom + 0.5; }).map((x) => x.getAttribute("aria-label"));

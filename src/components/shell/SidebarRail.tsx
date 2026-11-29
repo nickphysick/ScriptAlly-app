@@ -41,7 +41,7 @@ export interface SidebarRailProps {
   /** Pro entitlements the user does NOT have: decides where a row's click lands (`railTargetFor`). */
   locked: ReadonlySet<string>;
   onGo: (path: string) => void;
-  /** The expand control (the panel glyph under the hawk). */
+  /** The hawk's click: opens the floating sidebar (sidebar layout v1). */
   onExpand: () => void;
   expandRef?: React.Ref<HTMLButtonElement>;
   expanded: boolean;
@@ -137,22 +137,24 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
 
   return (
     <div className={`wsr${settingsMode ? " wsr-settings" : ""}`} data-shell="rail">
+      {/* ══ SIDEBAR LAYOUT v1, PART E: THE HAWK OPENS THE SIDEBAR. On hover or keyboard focus it crossfades (120ms) to
+          the panel icon on the hover ground, in the same 40×40 box; its tip reads "Open sidebar ⌘\" (Ctrl+\ off a
+          Mac); a click opens the floating sidebar. The rail has no other expand control (the separate panel button
+          under the hawk is retired), and Dashboard is the Dashboard row's job. */}
       <div className="wsr-lgo">
-        <button type="button" className="wsr-home" onClick={() => onGo("/dashboard")} aria-label="QueryHawk, go to Dashboard" {...tip("QueryHawk · go to Dashboard")}>
-          <img src={markSrc} alt="" aria-hidden="true" width={34} height={34} />
-        </button>
         <button
           ref={expandRef}
           type="button"
-          className="wsr-tog"
+          className="wsr-home"
           onClick={onExpand}
-          aria-label="Expand sidebar"
+          aria-label="Open sidebar"
           aria-expanded={expanded}
           aria-controls="ws-sidebar"
-          aria-keyshortcuts="BracketLeft Meta+Backslash Control+Backslash"
-          {...tip("Expand sidebar", undefined, `[  ${toggleKbd}`)}
+          aria-keyshortcuts="Meta+Backslash Control+Backslash BracketLeft"
+          {...tip("Open sidebar", undefined, toggleKbd)}
         >
-          {PANEL_ICON}
+          <img src={markSrc} alt="" aria-hidden="true" width={36} height={36} />
+          <span className="wsr-open" data-sbl="open-icon" aria-hidden="true">{PANEL_ICON}</span>
         </button>
       </div>
       {/* sidebar layout v1: the list scrolls in its own region and fades (24px) where it is cut, above the foot */}

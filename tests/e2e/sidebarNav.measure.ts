@@ -171,8 +171,9 @@ for (const size of [{ width: 1512, height: 1000 }, { width: 1512, height: 982 },
     const fullCard = fb?.form === "ws-fbc";
     L.check(fullCard ? "the full card shows only where every row fits" : "the folded button where the full card would cut a row",
       fullCard ? st.over <= 1 : true, JSON.stringify({ form: fb?.form, ...st }));
-    /* …and the card is not folded where it fits: 982 and 1000 tall are above the derived 967 */
-    L.check("where the column holds it (≥967 tall), the full card shows", size.height < 967 || fullCard, JSON.stringify({ h: size.height, form: fb?.form }));
+    /* sidebar layout v1 (28 Nov) retired the full card: the Give feedback button shows at every height (was: the full
+       card wherever the column held it, ≥967 tall) */
+    L.check("the Give feedback button shows (the full card is retired)", fb?.form === "ws-fbb", JSON.stringify({ h: size.height, form: fb?.form }));
     L.check("an overflowing nav shows its bottom edge fade", st.over <= 3 || st.bottomFade === "1", JSON.stringify(st));
     /* the last Tasks row, scrolled into view inside the nav, is wholly visible */
     const last = await page.evaluate(() => {

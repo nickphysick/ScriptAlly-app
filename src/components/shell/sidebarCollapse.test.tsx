@@ -72,9 +72,13 @@ describe("keyboard", () => {
   const key = (over: Partial<Parameters<typeof sidebarShortcut>[0]>) =>
     sidebarShortcut({ key: "[", metaKey: false, ctrlKey: false, altKey: false, target: el("BUTTON"), ...over });
 
-  it("the chord toggles ALWAYS — even from inside a field", () => {
-    expect(key({ key: "\\", metaKey: true, target: el("INPUT") })).toBe("toggle");
-    expect(key({ key: "\\", ctrlKey: true, target: el("TEXTAREA") })).toBe("toggle");
+  /* ⚠️ REVERSED BY SIDEBAR LAYOUT v1 (28 Nov): the chord used to toggle from inside a field; it now stands down there,
+     as `[` always did (SBL1-E1 measures it in Search) */
+  it("the chord toggles outside a field, and stands down inside one", () => {
+    expect(key({ key: "\\", metaKey: true })).toBe("toggle");
+    expect(key({ key: "\\", ctrlKey: true })).toBe("toggle");
+    expect(key({ key: "\\", metaKey: true, target: el("INPUT") })).toBe(null);
+    expect(key({ key: "\\", ctrlKey: true, target: el("TEXTAREA") })).toBe(null);
   });
 
   it("⚠️ bare [ never fires while typing", () => {
@@ -143,7 +147,8 @@ describe("the rendered states", () => {
       expect(html).not.toContain("sr-wide");
       expect(html).toMatch(/class="ws-pin" inert=""/);
       expect(html).not.toMatch(/class="wsr-host" inert=""/);
-      expect(html).toMatch(/class="wsr-tog"[^>]*aria-expanded="false"/);
+      /* sidebar layout v1: the hawk is the rail's open control (the separate panel button under it is retired) */
+      expect(html).toMatch(/class="wsr-home"[^>]*aria-expanded="false"/);
     } finally {
       localStorage.removeItem(SIDEBAR_COLLAPSED_KEY);
     }

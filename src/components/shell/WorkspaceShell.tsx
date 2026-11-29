@@ -969,6 +969,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
                 aria-controls="ws-sidebar"
                 aria-keyshortcuts="BracketLeft Meta+Backslash Control+Backslash"
                 aria-label="Close sidebar"
+                /* sidebar layout v1: "Close sidebar ⌘\" (Ctrl+\ off a Mac), as the rail hawk's tip shows the key */
+                {...railTipFor("Close sidebar", undefined, toggleKbd, 250, wide)}
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" />
