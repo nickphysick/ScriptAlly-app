@@ -17,7 +17,7 @@
  */
 import React, { useEffect, useRef } from "react";
 import { MaterialIcon } from "../components/shared/MaterialIcon";
-import { TRACK_AGENT, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, trackHtml, wordHtml } from "./trackCard";
+import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, trackHtml, wordHtml } from "./trackCard";
 import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
@@ -108,6 +108,7 @@ export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; var
 
   return (
     <div className={"mk-qc-pile mk-qc-pile--" + variant} ref={root} aria-hidden="true">
+      {TRACK_BACKS.map((b) => <QueryCard key={b.key} slot={b.key} stage={b.stage} day={b.day} agent={b} foot={b.foot} />)}
       <QueryCard slot="front" stage={TRACK_END.stage} day={TRACK_END.day} agent={TRACK_AGENT} foot={TRACK_FOOT[TRACK_END.stage]}>
         {TRACK_STORY.map((b) => b.msg && (
           <React.Fragment key={b.day + b.stage}>

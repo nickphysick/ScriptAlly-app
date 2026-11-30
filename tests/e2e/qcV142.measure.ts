@@ -7,7 +7,8 @@
  *   QC142_BASE=1          a run against the base build (the red-first reading)
  *   QC142_MUTATE=L<n>     apply that lock's named break in the page (L4's is in src: see the report)
  *
- * L1 title row · L2 toolbar · L3 no pin · L4 parity · L5 card format · L6 not covered · L7 strip · L8 landing untouched
+ * L1 title row · L2 toolbar · L3 no pin · L4 parity · L6 not covered · L7 strip
+ * (L5 and L8 read the landing's October card and went with it: landing track card v1, 30 Nov)
  */
 import { expect, test, type Page } from "@playwright/test";
 import { execSync } from "node:child_process";
@@ -41,10 +42,8 @@ const MUTATIONS: Record<string, { css?: string; js?: string }> = {
   L1: { css: `[data-qc142="title-row"] { padding-left: 40px !important; }` },
   L2: { css: `.qcv-group[data-v138]:not([data-full]) .qc138-sheet .qc140-tb { height: 72px !important; }` },
   L3: { js: `(() => { const put = () => { const tb = [...document.querySelectorAll('[data-qc140="toolbar"]')].find((e) => e.getBoundingClientRect().height > 0); if (!tb || tb.querySelector('[data-mut="pin"]')) return; const b = document.createElement("button"); b.type = "button"; b.setAttribute("data-mut", "pin"); b.setAttribute("aria-label", "Pin list"); b.textContent = "Pin list"; tb.appendChild(b); }; put(); new MutationObserver(put).observe(document.body, { childList: true, subtree: true }); })()` },
-  L5: { css: `.qc142-lc .mk-lc-in { border-width: 2px !important; }` },
   L6: { css: `.qc142-cards .qc142-rh { top: 125px !important; }` },
   L7: { js: `(() => { const put = () => { const h = document.querySelector('[data-qc142="filter-strip"] header'); if (!h || h.querySelector('[data-mut="clear"]')) return; const b = document.createElement("button"); b.type = "button"; b.setAttribute("data-mut", "clear"); b.textContent = "Clear all"; h.insertBefore(b, h.lastElementChild); }; new MutationObserver(put).observe(document.body, { childList: true, subtree: true }); })()` },
-  L8: { css: `.mk-lc { padding: 9px !important; }` },
 };
 const mutate = async (page: Page, lock: string) => {
   const m = MUT === lock ? MUTATIONS[lock] : null;
@@ -215,63 +214,6 @@ test.skip("QC142-L4 parity", async ({ page }) => {
   L.done(28);
 });
 
-/* ── L5 · the card is the landing page's front card ────────────────────────────────────────────────────────────── */
-const fam = (f: string) => f.split(",")[0].replace(/["']/g, "").trim();
-test("QC142-L5 card format", async ({ page }) => {
-  test.setTimeout(360_000);
-  const L = new Ledger("L5");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1512, height: 900 });
-  await page.goto("/");
-  await page.locator("[data-hc='front']").first().waitFor({ timeout: 30_000 });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(1200);
-  const pick = () => page.evaluate(() => {
-    const st = (e: Element | null) => { if (!e) return null; const c = getComputedStyle(e); return { pad: c.padding, bw: c.borderTopWidth, bc: c.borderTopColor, br: c.borderTopLeftRadius, fs: c.fontSize, fw: c.fontWeight, ls: c.letterSpacing, tt: c.textTransform, lh: c.lineHeight, ff: c.fontFamily, bg: c.backgroundColor }; };
-    const m = document.querySelector("[data-hc='front'], [data-qc142='mat']");
-    return { mat: st(m), inner: st(m?.querySelector(".mk-lc-in") ?? null), band: st(m?.querySelector(".mk-lc-band") ?? null), name: st(m?.querySelector(".mk-lc-nm") ?? null) };
-  });
-  const land = await pick();
-  for (const vp of SIZES) {
-    const at = `${vp.width}`;
-    /* v149 (QC149 L13) — RE-POINTED: the Cards view is gone and the query card is the panel's (Part C), drawn from the
-       same .mk-lc* classes. The mat is the panel's surface; the inner border, band and name are the card's. The band's
-       word is read on five queries in turn (the panel shows one at a time); the per-set counts are QC149-L4's. */
-    await openQc(page, vp);
-    await mutate(page, "L5");
-    const first = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".qc138-sheet [data-qcv='row']")].find((r) => r.getBoundingClientRect().height > 0 && !r.closest("[data-qc139='practice']"))?.dataset.id ?? null);
-    if (first) { await page.locator(`.qc138-sheet [data-qcv='row'][data-id="${first}"] [data-qcv='row-first']`).first().click(); await page.waitForTimeout(1400); }
-    const qc = await page.evaluate(() => {
-      const st = (e: Element | null) => { if (!e) return null; const c = getComputedStyle(e); return { pad: c.padding, bw: c.borderTopWidth, bc: c.borderTopColor, br: c.borderTopLeftRadius, fs: c.fontSize, fw: c.fontWeight, ls: c.letterSpacing, tt: c.textTransform, lh: c.lineHeight, ff: c.fontFamily, bg: c.backgroundColor }; };
-      const card = document.querySelector("[data-qp='panel'] [data-qc149c='card']");
-      const m = card?.closest(".spanel") ?? null;
-      return { mat: st(m), inner: st(card?.querySelector(".mk-lc-in") ?? null), band: st(card?.querySelector(".mk-lc-band") ?? null), name: st(card?.querySelector(".mk-lc-nm") ?? null) };
-    });
-    L.check(`${at} · population`, land.mat && land.inner && land.band && land.name && qc.mat && qc.inner && qc.band && qc.name, `landing ${!!land.mat} · QC ${!!qc.mat}`);
-    if (!land.mat || !qc.mat || !land.inner || !qc.inner || !land.band || !qc.band || !land.name || !qc.name) continue;
-    L.check(`${at} · the mat's padding`, qc.mat.pad === land.mat.pad, `QC ${qc.mat.pad} · landing ${land.mat.pad}`);
-    L.check(`${at} · the inner border`, qc.inner.bw === land.inner.bw && qc.inner.bc === land.inner.bc && qc.inner.br === land.inner.br, `QC ${qc.inner.bw} ${qc.inner.bc} r${qc.inner.br} · landing ${land.inner.bw} ${land.inner.bc} r${land.inner.br}`);
-    L.check(`${at} · the band's font`, qc.band.fs === land.band.fs && qc.band.fw === land.band.fw && qc.band.ls === land.band.ls && qc.band.tt === land.band.tt && qc.band.lh === land.band.lh && fam(qc.band.ff) === fam(land.band.ff),
-      `QC ${qc.band.fw} ${qc.band.fs}/${qc.band.lh} ${fam(qc.band.ff)} ${qc.band.ls} ${qc.band.tt} · landing ${land.band.fw} ${land.band.fs}/${land.band.lh} ${fam(land.band.ff)} ${land.band.ls} ${land.band.tt}`);
-    /* the name is the landing card's face at the v149 ref's own size, `.cbr .lc-nm { font-size: 25px !important }`; its
-       tracking is the same -.005em, so it is compared in em */
-    L.check(`${at} · the agent's name font`, qc.name.fs === "25px" && qc.name.fw === land.name.fw && Math.abs(parseFloat(qc.name.ls) / parseFloat(qc.name.fs) - parseFloat(land.name.ls) / parseFloat(land.name.fs)) < 1e-4 && fam(qc.name.ff) === fam(land.name.ff),
-      `QC ${qc.name.fw} ${qc.name.fs} ${fam(qc.name.ff)} ls ${qc.name.ls} · landing ${land.name.fw} ${land.name.fs} ${fam(land.name.ff)} ls ${land.name.ls}`);
-    const LABEL: Record<string, string> = { you: "With you", agent: "With the agent", quiet: "Gone quiet", closed: "Closed" };
-    let agree = 0, disagree = 0;
-    for (let i = 0; i < 5; i += 1) {
-      const w = await page.evaluate(() => { const c = document.querySelector<HTMLElement>("[data-qp='panel'] [data-qc149c='card']"); return { id: c?.dataset.id, where: c?.dataset.where ?? "", word: c?.querySelector("[data-qc149c='band-word']")?.textContent?.trim() ?? "" }; });
-      if (LABEL[w.where] && LABEL[w.where] === w.word) agree += 1; else disagree += 1;
-      const was = w.id;
-      await page.evaluate(() => document.querySelector<HTMLButtonElement>("[data-qp='panel'] [data-qc149c='next']")?.click());
-      await page.waitForFunction((x) => document.querySelector<HTMLElement>("[data-qp='panel'] [data-qc149c='card']")?.dataset.id !== x, was, { timeout: 6000 }).catch(() => {});
-    }
-    L.check(`${at} · each band says its set (five queries in turn)`, agree === 5 && disagree === 0, `${agree} agree · ${disagree} disagree`);
-    await page.keyboard.press("Escape");
-  }
-  L.done(12);
-});
-
 /* ── L6 · a stuck heading never covers a card ──────────────────────────────────────────────────────────────────── */
 /* RETIRED (v149, QC149 L13): it measured the Cards view's group headings over its cards; the list's headings are full-
    width bands (QC149-L7). */
@@ -350,22 +292,4 @@ test("QC142-L7 strip", async ({ page }) => {
     }
   }
   L.done(28);
-});
-
-/* ── L8 · the landing page's hero card renders exactly as before ─────────────────────────────────────────────────── */
-test("QC142-L8 landing untouched", async ({ page }) => {
-  test.setTimeout(240_000);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1512, height: 900 });
-  await page.goto("/");
-  const front = page.locator("[data-hc='front']").first();
-  await front.waitFor({ timeout: 30_000 });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(2500);
-  await mutate(page, "L8");
-  expect(await front.boundingBox(), "population: the landing's front card").not.toBeNull();
-  const shot = await page.screenshot({ clip: (await front.boundingBox())! });
-  mkdirSync(`${DIR}/ledger`, { recursive: true });
-  writeFileSync(`${DIR}/ledger/${BASE ? "base-" : ""}${MUT === "L8" ? "mut-" : ""}L8-front.png`, shot);
-  expect(shot).toMatchSnapshot("qc142-l8-landing-front.png", { maxDiffPixelRatio: 0.001 });
 });

@@ -103,7 +103,7 @@ export const TRACK_BOOK = { title: "The Taloned Mr Ripley", facts: ["Adult", "Li
 export const TRACK_TABS = ["Tracking", "Agent", "Materials", "Notes"] as const;
 export const TRACK_AGENT = { ini: "EW", name: "Eleanor Whitfield", agency: "Greenfield Literary" } as const;
 /** The two behind: the same card, still. */
-export const TRACK_BACKS: readonly { key: string; ini: string; name: string; agency: string; stage: TrackStage; day: number; foot: TrackFoot }[] = [
+export const TRACK_BACKS: readonly { key: "back1" | "back2"; ini: string; name: string; agency: string; stage: TrackStage; day: number; foot: TrackFoot }[] = [
   { key: "back1", ini: "AK", name: "Amira Khan", agency: "Northlight Agency", stage: "queried", day: 12,
     foot: { icon: CLOCK, title: "Waiting on Amira", line: "Reply expected by 9 Jan", button: "Record a response", primary: false } },
   { key: "back2", ini: "TR", name: "Tessa Rowe", agency: "Marlowe & Finch", stage: "passed", day: 64,
