@@ -10,6 +10,8 @@
  *       stripes); the label is the status's words
  *   R3  the button says what the list row says (`nextCell172`) and opens its card journey; the card elsewhere opens the panel, the
  *       desk dimmed; Enter on the card opens it; the button is its own tab stop; a waiting card has words and no button
+ *       (v16.1) each of the three openers — a carousel card, In their words' Open the card, a collection row — opens the
+ *       standard query card with its tabs, the desk dimmed; the opener is shown selected; Esc closes it; focus returns
  *   R4  "4 need you · 7 in all", its figures Special Elite 17 in ink; no one waiting: "{m} in all"
  *   R5  Nothing back yet: QcCard173, nothing focusable, wholly inside its box, three boxes of one height
  *   R6  the collection: the heading row #eceae6, the heads in order, a count chip on each month, a seal and four steps
@@ -18,6 +20,12 @@
  *   R8  the Queries list is the base's: each row's DOM, and the list's pixels at 1512 (reports/responses-v16/r8-base,
  *       captured on the base each merge left, before the lift; the pixels and the dates are compared on the day they were captured, since the fixture's
  *       dates move with the day: `RS16_BASE=1` re-captures)
+ *
+ *   R9  RspPanel is gone: nothing with its root's attribute on the route (each opener pressed), and no import in src/
+ *   R10 the card's button opens the standard card journey (as cardJourneysDoors reads the Dashboard's), and nothing is
+ *       written: leaving it closes it and focus comes back
+ *   R11 ?answer={id} opens the standard card once, the URL loses it by replacement; an id that is no query opens nothing
+ *   R12 the card's Next button computes the list row's styles for the same query, at rest and hovered
  *
  * ⚠️ EMULATOR ONLY (`npm run e2e:emu -- tests/e2e/rs16.measure.ts --project=measure`). `RS16_MUTATE=<lock>` (or ALL)
  *    applies that lock's named break in the page. Proofs: reports/responses-v16/mutation-proofs.txt.
@@ -59,6 +67,16 @@ const MUTATIONS: Record<string, { css?: string; js?: string }> = {
   R2: { css: `[data-qc173="band"] { background: #d3deea !important; }` },
   /* the button's press never arrives */
   R3: { js: `document.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('[data-qc173="act"]')) e.stopPropagation(); }, true);` },
+  /* once a card has opened, nothing on the page can be given focus by code */
+  R3B: { js: `const f = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { if (document.querySelector('[data-side-panel][data-qp="panel"]')) window.__rs16seen = 1; if (window.__rs16seen && this.closest('[data-rsp="page"]')) return; return f.call(this, o); };` },
+  /* the old panel's element back on the page */
+  R9: { js: obs(`if (document.querySelector('[data-rsp="page"]') && !document.querySelector('[data-rsn]')) { const d = document.createElement('div'); d.setAttribute('data-rsn', 'panel'); document.body.append(d); }`) },
+  /* the button's press never arrives */
+  R10: { js: `document.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('[data-qc173="act"]')) e.stopPropagation(); }, true);` },
+  /* replaceState refused: the parameter stays */
+  R11: { js: `const rs = history.replaceState.bind(history); history.replaceState = (a, b, u) => rs(a, b, /answer=/.test(location.href) && u && !/answer=/.test(String(u)) ? location.href : u);` },
+  /* the card's outline in another navy */
+  R12: { css: `.qc173 .qld-nx { box-shadow: inset 0 0 0 1.5px #334763 !important; }` },
   /* one fewer waiting on the writer */
   R4: { js: obs(`const b = document.querySelector('[data-rsp15="read-on-line"] b'); if (b && !b.dataset.mut) { b.dataset.mut = '1'; b.textContent = '3'; }`) },
   /* the example at full size: it overruns its box */
@@ -96,6 +114,22 @@ const ev = <T,>(page: Page, js: string): Promise<T> => page.evaluate(js) as Prom
 const count = (page: Page, sel: string) => ev<number>(page, `document.querySelectorAll('${sel}').length`);
 const text = (page: Page, sel: string) => ev<string | null>(page, `(() => { const e = document.querySelector('${sel}'); return e ? e.textContent.replace(/[ \\n]+/g, ' ').trim() : null; })()`);
 const CARD = '[data-rsp15="track"] > [data-qc173="card"]';
+/** the standard query card as the page shows it: its root (QueryPanelHost), its tabs, the dim, and where it came from */
+const cardOpen = (page: Page) => ev<{ ids: string[]; from: string | null; tabs: string[]; dim: number; old: number; w: number; agent: string | null }>(page, `(() => { const p = [...document.querySelectorAll('[data-side-panel][data-qp="panel"]')]; const t = p[0]; const s = document.querySelector('[data-side-scrim][data-on]'); return { ids: p.map((x) => x.dataset.qpId), from: t ? t.dataset.qpFrom : null, w: t ? t.getBoundingClientRect().width : 0, tabs: t ? [...t.querySelectorAll('[role="tab"]')].filter((x) => x.getClientRects().length).map((x) => x.dataset.tab || x.textContent) : [], dim: s ? parseFloat(getComputedStyle(s).opacity) : 0, old: document.querySelectorAll('[data-rsn], .rsp5-layer').length, agent: t ? (t.querySelector('.qcv-open-nm') || {}).textContent || null : null }; })()`);
+const DOORS: [string, string, string][] = [
+  ["carousel card", CARD, '[data-qc173="band"]'],
+  ["Open the card", '[data-rsp15="open-card"]', ""],
+  ["collection row", '[data-rsp15="row"]', ""],
+];
+/** press an opener (the third row, the second card: not the first of anything), and say whose query it was */
+async function pressDoor(page: Page, door: string, sel: string, inner: string): Promise<string | null> {
+  const el = page.locator(sel).nth(door === "Open the card" ? 0 : 1);
+  await el.scrollIntoViewIfNeeded();
+  const id = door === "Open the card" ? await page.locator('[data-rsp15="words-note"]').getAttribute("data-id") : await el.getAttribute("data-id");
+  if (inner) await el.locator(inner).click({ position: { x: 120, y: 30 } }); else await el.click();
+  await page.waitForTimeout(1200);
+  return id;
+}
 /** how the browser writes a CSS background: both sides are read through one element */
 const bgOf = (page: Page, css: string) => ev<{ color: string; image: string }>(page, `(() => { const d = document.createElement('div'); d.style.background = ${JSON.stringify(css)}; document.body.append(d); const c = getComputedStyle(d); const o = { color: c.backgroundColor, image: c.backgroundImage }; d.remove(); return o; })()`);
 
@@ -148,7 +182,7 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   test.setTimeout(300_000);
   const L = new Ledger("R3");
   await open(page, MS.full, SZ, "R3");
-  const c = await ev<{ name: string; act: string | null; wait: string | null; line: string | null; stops: number; y: boolean }[]>(page, `[...document.querySelectorAll('${CARD}')].map((x) => ({ name: x.querySelector('[data-qc173="name"]').textContent, act: x.querySelector('[data-qc173="act"]')?.firstChild.textContent ?? null, wait: x.querySelector('[data-qc173="wait"]')?.textContent ?? null, line: x.querySelector('[data-qc173="next"] > em')?.textContent ?? null, stops: x.querySelector('[data-qc173="act"]')?.tabIndex ?? -1, y: x.tabIndex === 0 }))`);
+  const c = await ev<{ name: string; act: string | null; wait: string | null; line: string | null; stops: number; y: boolean }[]>(page, `[...document.querySelectorAll('${CARD}')].map((x) => ({ name: x.querySelector('[data-qc173="name"]').textContent, act: x.querySelector('[data-qc173="act"]')?.firstChild.textContent ?? null, wait: x.querySelector('.qr170-wait')?.textContent ?? null, line: x.querySelector('[data-qc173="next"] em')?.textContent ?? null, stops: x.querySelector('[data-qc173="act"]')?.tabIndex ?? -1, y: x.tabIndex === 0 }))`);
   L.check("population: 7 cards", c.length === 7, c);
   for (const [name, w] of Object.entries(WANT)) {
     const x = c.find((k) => k.name === name);
@@ -162,7 +196,7 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && /^They reply by [0-9]+ [A-Z][a-z]{2}/.test(k.wait ?? "")), waiting);
   L.check("every sent card reads its own next move", waiting.every((k) => (k.act === null) !== (k.wait === null)), waiting);
   /* ⚠️ the card may never contradict the Queries list: the same seven, read off the list's own Next cell */
-  const mine = await ev<Record<string, string>>(page, `Object.fromEntries([...document.querySelectorAll('${CARD}')].map((x) => [x.dataset.id, (x.querySelector('[data-qc173="act"]')?.firstChild ?? x.querySelector('[data-qc173="wait"]')).textContent + ' | ' + (x.querySelector('[data-qc173="next"] > em')?.textContent ?? '')]))`);
+  const mine = await ev<Record<string, string>>(page, `Object.fromEntries([...document.querySelectorAll('${CARD}')].map((x) => [x.dataset.id, (x.querySelector('[data-qc173="act"]')?.firstChild ?? x.querySelector('.qr170-wait')).textContent + ' | ' + (x.querySelector('[data-qc173="next"] em')?.textContent ?? '')]))`);
   await openQc(page, { width: 1512, height: 982 }, { group: "attention" });
   const V = await visiblePage(page);
   const theirs = await page.evaluate(([v, ids]) => Object.fromEntries((ids as string[]).map((id) => { const n = document.querySelector(`${v}[data-qc172='row'][data-id='${id}'] .qr170-n`); return [id, n ? `${n.querySelector("b")?.textContent} | ${n.querySelector("em")?.textContent ?? ""}` : null]; })), [V, Object.keys(mine)] as const);
@@ -175,20 +209,155 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
     const got = await ev<string | null>(page, `(() => { const j = [...document.querySelectorAll('[data-cj="root"]')].find((e) => e.getBoundingClientRect().width > 1); return j ? j.dataset.kind + '|' + (j.textContent.includes(${JSON.stringify(name.split(" ")[0])}) ? 'named' : '') : null; })()`);
     L.check(`${name}: the button opens its card journey (${kind})`, !!got && got === `${kind}|named`, got);
   }
-  /* the card elsewhere: the panel, the desk dimmed */
-  for (const how of ["click", "Enter", "Space"] as const) {
+  /* the card by the keyboard */
+  for (const how of ["Enter", "Space"] as const) {
     await open(page, MS.full, SZ, "R3-open");
     const el = page.locator(CARD).first();
     await el.scrollIntoViewIfNeeded();
     const id = await el.getAttribute("data-id");
-    if (how === "click") await el.locator('[data-qc173="band"]').click({ position: { x: 120, y: 30 } });
-    else { await el.focus(); await page.keyboard.press(how); }
+    await el.focus(); await page.keyboard.press(how);
     await page.waitForTimeout(900);
-    L.check(`${how}: the existing panel, on this query`, (await count(page, ".rsp5-layer .rsp5-drw")) === 1 && page.url().includes(`answer=${id}`), page.url());
-    const dim = await ev<number>(page, `(() => { const s = document.querySelector('[data-side-scrim]'); return s ? parseFloat(getComputedStyle(s).opacity) : 0; })()`);
-    L.check(`${how}: the desk dimmed`, dim > 0.2, dim);
+    const c = await cardOpen(page);
+    L.check(`${how}: the standard card, on this query`, c.ids.length === 1 && c.ids[0] === id, c);
   }
-  L.done(31);
+  L.done(27);
+});
+
+if (run("R3B")) test("R3B · each of the three openers opens the standard query card; selected; Esc closes it; focus returns", async ({ page }) => {
+  test.setTimeout(300_000);
+  const L = new Ledger("R3B");
+  for (const [door, sel, inner] of DOORS) {
+    await open(page, MS.full, SZ, "R3B");
+    const id = await pressDoor(page, door, sel, inner);
+    const c = await cardOpen(page);
+    L.check(`${door}: the standard card, on this query`, !!id && c.ids.length === 1 && c.ids[0] === id && c.w > 300, c);
+    L.check(`${door}: its tabs`, c.tabs.length >= 3, c.tabs);
+    L.check(`${door}: the desk dimmed`, c.dim > 0.2, c.dim);
+    L.check(`${door}: nothing writes ?answer=`, !/answer=/.test(page.url()), page.url());
+    const sold = await ev<number>(page, `[...document.querySelectorAll('[data-rsp="page"] .is-sel[data-id="${id}"], [data-rsp="page"] .is-sel [data-id="${id}"]')].length`);
+    if (door !== "Open the card") L.check(`${door}: shown selected while the card is open`, sold >= 1, sold);
+    if (process.env.RS16_SHOTS === "1") { mkdirSync(`${DIR}/shots-v161`, { recursive: true }); await page.screenshot({ path: `${DIR}/shots-v161/${door.replace(/ /g, "-").toLowerCase()}-1512.png` }); }
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(1200);
+    const shut = await cardOpen(page);
+    L.check(`${door}: Esc closes it`, shut.ids.length === 0, shut);
+    L.check(`${door}: nothing is selected`, (await count(page, '[data-rsp="page"] .is-sel')) === 0);
+    const at = await ev<string>(page, `(() => { const a = document.activeElement; const r = a && a.closest('[data-rsp15="row"], [data-qc173="card"], [data-rsp15="open-card"]'); return r ? (r.dataset.rsp15 || r.dataset.qc173) + '|' + (r.dataset.id || r.closest('[data-id]')?.dataset.id) : String(a && a.tagName); })()`);
+    const want = door === "carousel card" ? `card|${id}` : door === "collection row" ? `row|${id}` : `open-card|${id}`;
+    L.check(`${door}: focus returns to it`, at === want, [at, want]);
+  }
+  /* ⚠️ a note whose query also has a carousel card: focus comes back to the note, never to that card */
+  await open(page, MS.full, SZ, "R3B");
+  await page.locator('[data-rsp15="words-agent"]').nth(2).click();
+  await page.waitForTimeout(300);
+  const id = await page.locator('[data-rsp15="words-note"]').getAttribute("data-id");
+  L.check("population: that note's query has a carousel card", (await page.locator(`${CARD}[data-id="${id}"]`).count()) === 1, String(id));
+  await page.locator('[data-rsp15="open-card"]').click();
+  await page.waitForTimeout(1200);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(1200);
+  L.check("a note that also has a card: focus returns to the note", (await ev<string>(page, `document.activeElement?.dataset.rsp15 ?? document.activeElement?.id ?? ''`)) === "open-card", await ev<string>(page, `document.activeElement?.outerHTML.slice(0, 80) ?? ''`));
+  L.done(25);
+});
+
+if (run("R9")) test("R9 · RspPanel is gone", async ({ page }) => {
+  const L = new Ledger("R9");
+  for (const [door, sel, inner] of DOORS) {
+    await open(page, MS.full, SZ, "R9");
+    await pressDoor(page, door, sel, inner);
+    const c = await cardOpen(page);
+    L.check(`${door}: population: a card opened`, c.ids.length === 1, c);
+    L.check(`${door}: nothing of the old panel`, c.old === 0, String(c.old));
+  }
+  let hits = "";
+  try { hits = execFileSync("git", ["grep", "-lE", "RspPanel[\"']|<RspPanel|data-rsn=|rsp5-layer", "--", "src"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch (e) { if ((e as { status?: number }).status !== 1) throw e; }
+  L.check("population: the sources were read", existsSync("src/components/responses/ResponsesPage.tsx") && !existsSync("src/components/responses/RspPanel.tsx"));
+  L.check("no import of it in src/", hits === "", hits);
+  /* (git grep exits 1 when nothing matches) */
+  L.done(8);
+});
+
+if (run("R10")) test("R10 · the card's button opens the standard card journey", async ({ page }) => {
+  test.setTimeout(240_000);
+  const L = new Ledger("R10");
+  for (const [name, kind] of [["Clara Beaumont", "send"], ["Tom Ellery", "offer"], ["Jonathan Marsh", "send"], ["Daniel O’Rourke", "send"]] as const) {
+    await open(page, MS.full, SZ, "R10");
+    const card = page.locator(CARD).filter({ hasText: name });
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('[data-qc173="act"]').click();
+    await page.waitForTimeout(1500);
+    const j = await ev<{ kind: string | null; host: string | null; named: boolean; drawer: number; old: number }>(page, `(() => { const r = [...document.querySelectorAll('[data-cj="root"]')].filter((e) => e.getBoundingClientRect().width > 1); return { kind: r.length === 1 ? r[0].dataset.kind : null, host: r[0]?.closest('[data-side-panel]')?.dataset.rar ?? null, named: !!r[0] && r[0].textContent.includes(${JSON.stringify(name.split(" ")[0])}), drawer: document.querySelectorAll('[data-qad-drawer]').length, old: document.querySelectorAll('[data-rsn]').length }; })()`);
+    L.check(`${name}: the standard journey (${kind}), in the standard host, about this agent`, j.kind === kind && j.host === "panel" && j.named, j);
+    L.check(`${name}: no drawer, no old panel`, j.drawer === 0 && j.old === 0, j);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(1200);
+    L.check(`${name}: Esc leaves it, with nothing said`, (await count(page, '[data-cj="root"]')) === 0);
+    const at = await ev<string>(page, `document.activeElement?.closest('[data-qc173="card"]')?.dataset.id ?? String(document.activeElement?.tagName)`);
+    L.check(`${name}: focus comes back to the card`, at === (await card.getAttribute("data-id")), at);
+  }
+  L.done(16);
+});
+
+if (run("R11")) test("R11 · an old ?answer= link opens the standard card once, and the URL loses it", async ({ page }) => {
+  const L = new Ledger("R11");
+  const at = async (id: string) => {
+    await page.addInitScript((m) => { try { localStorage.setItem("scriptally_active_manuscript_id", m); } catch { /* */ } }, MS.full);
+    await mutate(page, "R11", "init");
+    await openRoute(page, `/queries/responses?answer=${id}`, SZ);
+    await page.locator('[data-rsp="page"][data-rsp15-state="full"]').first().waitFor({ timeout: 20_000 });
+    await page.waitForTimeout(2500);
+  };
+  const id = "rs15-q-full-mei-tanaka";
+  await at(id);
+  const len0 = await ev<number>(page, `history.length`);
+  const c = await cardOpen(page);
+  L.check("the standard card, on that query", c.ids.length === 1 && c.ids[0] === id && c.tabs.length >= 3, c);
+  L.check("the URL no longer carries it", /queries\/responses/.test(page.url()) && !/answer/.test(page.url()), page.url());
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(1500);
+  L.check("closed, it stays closed (once)", (await cardOpen(page)).ids.length === 0);
+  L.check("replaced, not pushed", (await ev<number>(page, `history.length`)) === len0);
+  await page.reload();
+  await page.locator('[data-rsp="page"][data-rsp15-state="full"]').first().waitFor({ timeout: 20_000 });
+  await page.waitForTimeout(2000);
+  L.check("a reload opens nothing", (await cardOpen(page)).ids.length === 0);
+  await at("no-such-query");
+  L.check("an id that is no query: nothing opens, and the URL is clean", (await cardOpen(page)).ids.length === 0 && !/answer/.test(page.url()), page.url());
+  L.done(6);
+});
+
+if (run("R12")) test("R12 · the card's Next button is the list row's", async ({ page }) => {
+  const L = new Ledger("R12");
+  const PROPS = ["backgroundColor", "boxShadow", "borderRadius", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "display", "flexDirection", "alignItems", "rowGap", "textAlign", "cursor", "fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight", "color", "maxWidth", "textWrap", "whiteSpace", "transitionDuration", "outlineStyle", "outlineWidth", "outlineColor"];
+  const read = (sel: string) => ev<Record<string, string[]> | null>(page, `(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; const P = ${JSON.stringify(PROPS)}; const g = (e) => { const c = getComputedStyle(e); return P.map((k) => k + ': ' + c[k]); }; const em = b.querySelector('em'); return { cls: [b.className, b.tagName], button: g(b), value: g(b.querySelector('b')), line: em ? g(em) : [] }; })()`);
+  for (const size of [SZ, { width: 1280, height: 800 }]) {
+    await open(page, MS.full, size, "R12");
+    const ids = await ev<string[]>(page, `[...document.querySelectorAll('${CARD}')].filter((x) => x.querySelector('[data-qc173="act"]')).map((x) => x.dataset.id)`);
+    L.check(`${size.width} population: four cards with a button`, ids.length === 4, ids);
+    const mine: Record<string, unknown> = {};
+    for (const id of ids) {
+      const sel = `${CARD}[data-id="${id}"] [data-qc173="act"]`;
+      await page.mouse.move(5, 5); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); await page.waitForTimeout(200);
+      const rest = await read(sel);
+      await page.locator(sel).hover(); await page.waitForTimeout(250);
+      const hover = await read(sel);
+      await page.mouse.move(5, 5); await page.locator(sel).focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab"); await page.waitForTimeout(150);
+      mine[id] = { rest, hover, focus: await read(sel) };
+    }
+    await openQc(page, size, { group: "attention" });
+    const V = await visiblePage(page);
+    for (const id of ids) {
+      const sel = `${V}[data-qc172='row'][data-id='${id}'] button.qld-nx`;
+      await page.mouse.move(5, 5); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); await page.waitForTimeout(200);
+      const rest = await read(sel);
+      await page.locator(sel).hover(); await page.waitForTimeout(250);
+      const hover = await read(sel);
+      await page.mouse.move(5, 5); await page.locator(sel).focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab"); await page.waitForTimeout(150);
+      const theirs: Record<string, unknown> = { rest, hover, focus: await read(sel) };
+      for (const st of ["rest", "hover", "focus"]) L.check(`${size.width} ${id}: the same styles (${st})`, !!rest && JSON.stringify((mine[id] as Record<string, unknown>)[st]) === JSON.stringify(theirs[st]), [(mine[id] as Record<string, unknown>)[st], theirs[st]]);
+    }
+  }
+  L.done(26);
 });
 
 if (run("R4")) test("R4 · 4 need you · 7 in all", async ({ page }) => {
@@ -211,7 +380,7 @@ if (run("R5")) test("R5 · Nothing back yet: the example card", async ({ page })
       const b = box.getBoundingClientRect(), k = c.getBoundingClientRect(), l = c.querySelector('[data-qc173="label"]').getBoundingClientRect(); const ex = box.querySelector('em').getBoundingClientRect();
       const all = [...document.querySelectorAll('.rsp15-ex')];
       return { n: box.querySelectorAll('[data-qc173="card"]').length, old: document.querySelectorAll('.rsp15-ex [data-qc154="card"]').length,
-        foc: box.querySelectorAll('a[href], button, input, select, textarea, [tabindex], [role="button"], [contenteditable]').length, scale: k.width / c.offsetWidth, act: c.querySelector('.qr170-act').textContent,
+        foc: box.querySelectorAll('a[href], button, input, select, textarea, [tabindex], [role="button"], [contenteditable]').length, scale: k.width / c.offsetWidth, act: c.querySelector('.qld-nx b').textContent,
         over: [b.left - k.left, b.top - l.top, k.right - b.right, k.bottom - b.bottom], h: all.map((x) => x.getBoundingClientRect().height), fth: [...document.querySelectorAll('.rsp15-fth')].map((x) => x.getBoundingClientRect().top), ex: [ex.bottom - l.top, l.right - ex.left] }; })()`);
     L.check(`${size.width} population: the example is QcCard173, once`, r && r.n === 1 && r.old === 0, r ?? "none");
     if (!r) continue;
@@ -219,7 +388,7 @@ if (run("R5")) test("R5 · Nothing back yet: the example card", async ({ page })
     L.check(`${size.width} at 0.8`, Math.abs(r.scale - 0.8) < 0.005, String(r.scale));
     L.check(`${size.width} wholly inside its box, label and all`, r.over.every((x) => x <= 0.5), r.over);
     L.check(`${size.width} three boxes of 304`, r.h.length === 3 && r.h.every((x) => Math.abs(x - 304) < 1.1), r.h);
-    L.check(`${size.width} its next move, drawn`, r.act === "Send your partial→", r.act);
+    L.check(`${size.width} its next move, drawn`, r.act === "Send your partial", r.act);
     if (size.width >= 1200) L.check(`${size.width} the three headings line up`, Math.max(...r.fth) - Math.min(...r.fth) < 0.6, r.fth);
   }
   L.done(24);
