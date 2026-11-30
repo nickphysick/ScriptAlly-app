@@ -73,6 +73,9 @@ export const WsStart: React.FC<StartProps> = ({ now, all, sections, first, head,
   const right = m.past ? m.past + PILL_CLEAR + 24 : PAD;
   const xOf = (d: number) => PAD + (d / LINE_CAP) * Math.max(0, m.w - PAD - right);
   const placed = m.w > 0 ? spreadDiscs(on.map((p) => ({ ...p, x: xOf(p.days) })), DISC_SPREAD_PX, PAD, Math.max(PAD, m.w - right)) : [];
+  /* a line too full for its discs (dozens of tasks on a narrow screen): they draw smaller, so the middle of each is its own */
+  const gap = placed.slice(1).reduce((n, p, i) => Math.min(n, p.x - placed[i].x), DISC_SPREAD_PX);
+  const disc = gap >= 13.5 ? 26 : Math.max(8, Math.floor(gap * 2) - 1);
   const isLit = (key: string) => !!lit && lit.src === "task" && lit.key === key;
   const lightTask = (t: WsTask) => onLight({ src: "task", key: t.key, group: t.group, keys: new Set([t.key]) });
   const off = () => onLight(null);
@@ -102,7 +105,7 @@ export const WsStart: React.FC<StartProps> = ({ now, all, sections, first, head,
       {on.length || pills.length ? (
         <div className="twn-tl tsv-line" data-twa="line">
           <h5 className="twn-band" data-tsv="line-head">How long each has been on your list</h5>
-          <div className="tsv-track" ref={lineRef} data-tsv="track">
+          <div className="tsv-track" ref={lineRef} data-tsv="track" style={{ "--tsv-d": `${disc}px` } as React.CSSProperties}>
             <span className="tsv-axis" aria-hidden="true" style={{ left: PAD, right }} />
             {m.w > 0 ? LINE_TICKS.map((d) => <span key={d} className="tsv-tick" data-tsv="tick" style={{ left: xOf(d) }} aria-hidden="true">{d === 0 ? "Today" : `${d} days`}</span>) : null}
             {placed.map((p) => (

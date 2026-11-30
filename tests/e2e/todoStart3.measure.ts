@@ -169,6 +169,12 @@ if (want("V3")) test("V3 · the groups' row and Then", async ({ page }) => {
   expect(r.rail.length, "groups to compare").toBeGreaterThanOrEqual(3);
   expect.soft(r.cells.map((c) => [c.id, c.n, c.open, c.disc])).toEqual(r.rail.map((c) => [c.id, c.n, c.open, c.disc]));
   expect.soft(r.rows, "one row").toBe(1);
+  /* and at 1280, where five groups leave 118px a cell: every name whole, every count and disc at one height */
+  await page.setViewportSize(S1280); await page.waitForTimeout(700);
+  const n = await page.evaluate(() => { const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; const c = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")]; return { over: c.map((e) => { const b = e.querySelector<HTMLElement>(".tsv-gt > b")!; return Math.round(Math.max(b.scrollWidth - b.clientWidth, b.getBoundingClientRect().right - e.getBoundingClientRect().right)); }), tops: [...new Set(c.map((e) => Math.round(e.querySelector(".tws-av")!.getBoundingClientRect().top)))] }; });
+  (readings.V3 as Record<string, unknown>).narrow = n;
+  expect.soft(n.over.filter((o) => o > 0), "no name past its cell").toEqual([]); expect.soft(n.tops.length, "the discs at one height").toBe(1);
+  await page.setViewportSize(S1512); await page.waitForTimeout(700);
   for (const c of r.cells) { expect.soft(c.line, c.id!).toMatch(c.id === "house" ? /^None of it is urgent$/ : /^Oldest: \S.*$/); expect.soft(c.bg, "no tint").toBe("rgba(0, 0, 0, 0)"); expect.soft(c.cut, `${c.id}: its name is not cut`).toBe(false); }
   for (const c of r.cells.filter((x) => x.id === "wait" || x.id === "nudge")) expect.soft(c.line).toMatch(/^Oldest: .+, (today|1 day|\d+ days)$/);
   await listOpen(page);
