@@ -51,7 +51,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
     <div className="twn2" data-twn="desk" ref={deskRef}>
       {/* 1 · it's overdue: the hawk beside one headline, no speech bubble */}
       <div className="twn2-ctx" data-twn="context">
-        <img src={MENTOR} alt="" />
+        <img src={MENTOR} alt="" style={{ aspectRatio: "260 / 438" }} />
         <div><h2>{first}’s reply is <em>overdue</em>.</h2><p>Send a nudge, then log it below.</p></div>
       </div>
 
@@ -173,6 +173,9 @@ export const NudgeCalendar: React.FC<{ today: Date; min: Date; value: Date | nul
  * natural height is read with the flag off; if the column's room (its height less its padding) is under it, the flag is
  * set. The flag is read and set in the same task, before paint, so the desk never shows a frame in the wrong mode. It is
  * re-read whenever the column or the desk changes size (a pick adds a line; a resize changes the room).
+ * v1.2.2 — the desk's OWN size is watched too: the hawk used to arrive after the reading (480px without it, 508 with,
+ * in 499px of room) and nothing asked again. The picture's place is now held by its shape (260 × 438), so the reading is
+ * the laid-out desk's from the first one, and it does not change mode when the picture comes.
  */
 export function useCompact(ref: React.RefObject<HTMLDivElement | null>): void {
   useLayoutEffect(() => {
@@ -193,8 +196,13 @@ export function useCompact(ref: React.RefObject<HTMLDivElement | null>): void {
     fit();
     const ro = new ResizeObserver(() => fit());
     ro.observe(col);
+    /* a frame later, so a change of mode never lands inside the observer's own delivery; it settles: the reading is the
+       same whichever mode the desk is in, so the second reading changes nothing */
+    let raf = 0;
+    const own = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+    own.observe(el);
     const mo = new MutationObserver(() => fit());
     mo.observe(el, { childList: true, subtree: true, characterData: true });
-    return () => { ro.disconnect(); mo.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); own.disconnect(); mo.disconnect(); };
   }, [ref]);
 }
