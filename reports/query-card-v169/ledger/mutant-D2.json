@@ -1,0 +1,52 @@
+[
+ {
+  "name": "offer: the words",
+  "ok": false,
+  "got": "{\"lead\":\"Good news! \",\"line\":\"Greg offered to represent you\",\"hawk\":null,\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"26 Nov\"}"
+ },
+ {
+  "name": "offer: the hawk",
+  "ok": false,
+  "got": "none"
+ },
+ {
+  "name": "offer: the type and the date",
+  "ok": true,
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"26 Nov\"]"
+ },
+ {
+  "name": "told: the words",
+  "ok": false,
+  "got": "{\"lead\":\"Good news! \",\"line\":\"Tom offered to represent you\",\"hawk\":null,\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"20 Nov\"}"
+ },
+ {
+  "name": "told: the hawk",
+  "ok": false,
+  "got": "none"
+ },
+ {
+  "name": "told: the type and the date",
+  "ok": true,
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"20 Nov\"]"
+ },
+ {
+  "name": "signed: the words",
+  "ok": false,
+  "got": "{\"lead\":\"Good news! \",\"line\":\"Sam offered to represent you\",\"hawk\":null,\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"18 Nov\"}"
+ },
+ {
+  "name": "signed: the hawk",
+  "ok": false,
+  "got": "none"
+ },
+ {
+  "name": "signed: the type and the date",
+  "ok": true,
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"18 Nov\"]"
+ },
+ {
+  "name": "the pass is plain grey",
+  "ok": true,
+  "got": "{\"bg\":\"rgb(236, 234, 230)\",\"sh\":\"rgb(217, 213, 205) 0px 0px 0px 1px inset\",\"rot\":\"none\",\"img\":\"none\",\"f\":\"18px\",\"w\":\"400\",\"pm\":false,\"words\":false}"
+ }
+]

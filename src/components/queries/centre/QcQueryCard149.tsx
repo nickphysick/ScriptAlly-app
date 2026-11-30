@@ -35,6 +35,8 @@ import { FlowHead, FLOW_WORDS, RECORD_LINE } from "../../shared/FlowHead";
 import { STAGE_STEPS, stageIndex } from "../../../lib/queriesPhone";
 import { QcCard152, type QcCard152Data, type QcCard152Props } from "./QcCard152";
 import type { ReplyAct } from "../../../lib/qcThread152";
+import { useIsMobile } from "../../shell/mobileChrome";
+import { statusAt } from "../../../lib/qcard169";
 import { NotesTab158, quotesOf, type QuoteIn } from "./QcNotes158";
 
 
@@ -222,7 +224,7 @@ export interface QcQueryCard149Props {
   edit152?: React.ReactNode;
   onBack152?: () => void;
   /** v152.2 §2–§3 — the composer, its draft, the bubble edited in place, the toast and the footer's controls */
-  card1522?: Pick<QcCard152Props, "composer" | "draft" | "editingId" | "editNode" | "toast" | "burst" | "onFoot" | "desk" | "stepCard" | "backTo" | "motion" | "profile" | "onSaveProfile" | "asksBody" | "matEdit" | "moveTo" | "onDeleteQuery">;
+  card1522?: Pick<QcCard152Props, "composer" | "draft" | "editingId" | "editNode" | "toast" | "burst" | "onFoot" | "desk" | "stepCard" | "backTo" | "motion" | "profile" | "onSaveProfile" | "asksBody" | "matEdit" | "moveTo" | "onDeleteQuery" | "practice">;
 }
 
 const blankEdits = (): CardEdits => ({ dates: {}, removed: [], added: null, packageKey: null, pieces: {}, agent: {} });
@@ -232,6 +234,8 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
   const where = whereItStands(r, nowMs);
   const tone = CARD_TONE[where];
   const first = p.agent.first || "they";
+  /* Query card v169 — the desktop card only */
+  const isMobile = useIsMobile();
   const [tabOwn, setTabOwn] = useState<CardTab>("tracking");
   const tab = p.tab ?? tabOwn;
   const setTab = (t: CardTab) => { setTabOwn(t); p.onTab?.(t); };
@@ -355,7 +359,8 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
       <QcCard152 row={r} nowMs={nowMs} d={v152} first={p.agent.first} msTitle={p.msTitle} bookChips={p.bookChips} packageName={p.packageName}
         wishlist={p.wishlist.text} email={p.contact.email} website={p.contact.website} websiteHref={p.contact.websiteHref}
         tab={tab} onTab={setTab}
-        notes={<NotesTab158 first={p.agent.first || "the agent"} nowMs={nowMs} resetKey={r.id} onAdd={p.onAddNote}
+        noteCount={p.notes.length}
+        notes={<NotesTab158 k169={isMobile ? null : (ms) => statusAt(v152.steps, ms)} first={p.agent.first || "the agent"} nowMs={nowMs} resetKey={r.id} onAdd={p.onAddNote}
           notes={p.notes.map((n) => ({ id: n.id, text: n.text, ms: n.ms ?? null, pinned: !!n.pinned }))} quotes={quotesOf(v152.steps)}
           onPin={p.onPinNote ?? null} onTask={p.onNoteTask ?? null} onCork={p.onNoteCork ?? null} ghost
           onEdit={p.onEditNote ?? null} onDelete={p.onDeleteNote ?? null} onQuoteEdit={p.onQuoteEdit ?? null} />}

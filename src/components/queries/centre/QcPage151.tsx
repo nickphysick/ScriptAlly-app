@@ -38,7 +38,7 @@ import { QcBar153 } from "./QcBar153";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
 import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
-import { statusBand, STAGE_COLOURS } from "../../../lib/stageColours";
+import { bandInk, statusBand, STAGE_COLOURS } from "../../../lib/stageColours";
 import { FirstPanel155 } from "./QcState155";
 import { RailSk172, Skeleton172 } from "./QcSk172";
 import { arrival172 } from "../../../lib/arrival172";
@@ -479,7 +479,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                     ) : null}
                     {open ? <div className="qc154-grid" data-qc154="grid">{s.rows.map(card)}</div> : (
                       <div className="qld-fold" data-qld="fold">
-                        <span className="qld-st" aria-hidden="true">{s.rows.slice(0, FOLD_DISCS).map((r) => <i key={r.id} style={{ background: statusBand(foldStatus(r)) }}>{r.initials}</i>)}</span>
+                        <span className="qld-st" aria-hidden="true">{s.rows.slice(0, FOLD_DISCS).map((r) => <i key={r.id} style={{ background: statusBand(foldStatus(r)), color: bandInk(foldStatus(r)) }}>{r.initials}</i>)}</span>
                         <span>{foldLine(fk!, s.rows.length, p.quietWeeks)}</span>
                         <button type="button" className="qld-show" data-qld="show" aria-expanded={false} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, true, e.currentTarget)}>Show</button>
                       </div>

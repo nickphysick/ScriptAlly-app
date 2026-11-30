@@ -8,12 +8,13 @@
  * ⚠️ THE MARKS ARE StatusDot'S DRAWINGS AS THE CARD DRAWS THEM, copied from the ref (the public pages load their own
  * bundle and do not pull in the app's status component). Strings, not JSX: the story redraws the track as it plays.
  */
-import { STAGE_COLOURS, quietBackground, statusBand } from "../lib/stageColours";
+import { STAGE_COLOURS, STAGE_TRACKING, quietBackground, statusBand } from "../lib/stageColours";
 import { QueryStatus } from "../types";
 import type { MaterialIconKind } from "../lib/materialIcon";
 
 /* ── the marks (the ref's `M`, `AIN`, `AOUT`, `CLOCK`, `ARROW`) ── */
 const STAR = "M12.00 3.20A2.55 2.55 0 0 1 16.40 4.38A2.55 2.55 0 0 1 19.62 7.60A2.55 2.55 0 0 1 20.80 12.00A2.55 2.55 0 0 1 19.62 16.40A2.55 2.55 0 0 1 16.40 19.62A2.55 2.55 0 0 1 12.00 20.80A2.55 2.55 0 0 1 7.60 19.62A2.55 2.55 0 0 1 4.38 16.40A2.55 2.55 0 0 1 3.20 12.00A2.55 2.55 0 0 1 4.38 7.60A2.55 2.55 0 0 1 7.60 4.38A2.55 2.55 0 0 1 12.00 3.20Z";
+const NIB_OUT = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2Z";
 const sd = (s: number, inner: string) => `<svg class="mk-qc-sd" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${inner}</svg>`;
 const DASH = ' stroke-dasharray="5.5 3.8"';
 const ring = (dash?: boolean) => `<circle cx="12" cy="12" r="9"${dash ? DASH : ""}></circle>`;
@@ -24,6 +25,8 @@ export const MARK = {
   half: (s: number, dash?: boolean) => sd(s, ring(dash) + HALF),
   full: (s: number, dash?: boolean) => sd(s, ring(dash) + DOT),
   star: (s: number) => sd(s, `<path d="${STAR}" stroke-linejoin="round"></path>`),
+  /** Query card v169 — the Offer step on the desktop's card: the pen nib's outline (the step is never reached here) */
+  nib: (s: number) => sd(s, ring() + `<path d="${NIB_OUT}" stroke-width="1.4" stroke-linejoin="round"></path>`),
   nudge: (s: number) => sd(s, ring() + '<path d="M12 7.2v6" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.1" fill="currentColor" stroke="none"></circle>'),
   closed: (s: number) => sd(s, ring() + '<path d="M7.5 12h9" stroke-linecap="round"></path>'),
 };
@@ -46,18 +49,22 @@ export const TRACK_STAGES: Record<TrackStage, TrackStageDef> = {
   fullRequested: { word: "Full requested", band: statusBand(QueryStatus.FULL_REQUESTED), dir: "in", at: 2, mark: MARK.full(22, true) },
   passed: { word: "Passed", band: STAGE_COLOURS.closed.band, dir: null, at: 1, mark: MARK.closed(22) },
 };
-/** The track: the current mark large with its badge, what lies ahead faded. A closed query's track stops at its bar. */
-export const trackHtml = (stage: TrackStage): string => {
-  const s = TRACK_STAGES[stage];
-  const marks = stage === "passed" ? [MARK.ring(13), ""] : [MARK.ring(13), MARK.half(13), MARK.full(13), MARK.star(13)];
-  const badge = s.dir ? `<span class="mk-qc-dir" data-dir="${s.dir}">${DIR[s.dir]}</span>` : "";
-  return marks.map((m, i) =>
-    (i ? `<i class="mk-qc-l${i > s.at ? " mk-fut" : ""}"></i>` : "") +
-    `<span class="mk-qc-n${i === s.at ? " mk-cur" : i > s.at ? " mk-fut" : ""}">${i === s.at ? s.mark + badge : m}</span>`).join("");
-};
 /** The status word; gone quiet, three typewriter z's rise off it. */
 export const wordHtml = (stage: TrackStage): string =>
   TRACK_STAGES[stage].word + (stage === "quiet" ? '<span class="mk-qc-zz"><b>z</b><b>z</b><b>z</b></span>' : "");
+/** The track: the current mark large with its badge, what lies ahead faded. `cap` (Query card v169, the desktop's card) makes the current
+ *  mark a white capsule holding the stage's word. A closed query's track stops at its bar. */
+export const trackHtml = (stage: TrackStage, cap = false): string => {
+  const s = TRACK_STAGES[stage];
+  const marks = stage === "passed" ? [MARK.ring(13), ""] : [MARK.ring(13), MARK.half(13), MARK.full(13), cap ? MARK.nib(13) : MARK.star(13)];
+  const badge = s.dir ? `<span class="mk-qc-dir" data-dir="${s.dir}">${DIR[s.dir]}</span>` : "";
+  return marks.map((m, i) =>
+    (i ? `<i class="mk-qc-l${i > s.at ? " mk-fut" : ""}"></i>` : "") +
+    `<span class="mk-qc-n${i === s.at ? " mk-cur" : i > s.at ? " mk-fut" : ""}">${i === s.at ? s.mark + (cap ? `<b class="mk-qc-cw">${wordHtml(stage)}</b>` : "") + badge : m}</span>`).join("");
+};
+/** Query card v169 — a message's marker, and the writer's mark on its own stage's colour (the table's) */
+export const msgMarker = (m: TrackMessage): string => `<span class="mk-qc-dir" data-dir="${m.side === "me" ? "out" : "in"}">${DIR[m.side === "me" ? "out" : "in"]}</span>`;
+export const msgDisc = (b: TrackBeat): string => (b.stage === "nudged" || b.stage === "quiet" ? TRACK_STAGES.queried.band : TRACK_STAGES[b.stage].band);
 
 /* ── the footer ── */
 export interface TrackFoot { icon: string; title: string; line: string; button: string; primary: boolean }
@@ -79,11 +86,11 @@ export interface TrackMessage {
   /** `kind` is the app's icon for the material; the full manuscript has none (`materialIconKind`). */
   chips: readonly { kind: MaterialIconKind | null; text: string }[];
   /** The agent's bubble: the status's requested shade, and the stage's edge. The writer's stay paper. */
-  tint?: { fill: string; edge: string };
+  tint?: { fill: string; edge: string; soft: string; mark: string };
 }
 /** One beat: the day it lands on, the stage it moves to, and (unless the query only went quiet) its message. */
 export interface TrackBeat { day: number; stage: Exclude<TrackStage, "passed">; later?: string; press?: boolean; msg?: TrackMessage }
-const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge });
+const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge, soft: STAGE_COLOURS[s].tint, mark: STAGE_TRACKING[s].postmark });
 export const TRACK_STORY: readonly TrackBeat[] = [
   { day: 1, stage: "queried", msg: { side: "me", glyph: MARK.ring(22), title: "You sent Eleanor your query", date: "2 Apr",
     chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }] } },

@@ -34,6 +34,8 @@ import { CrossTick, DiscardAsk, EditPen, mut168, useEdit168, useHold168 } from "
  *  other source that does. */
 export const sameWords = (a: string, b: string): boolean => a.trim().replace(/\s+/g, " ").toLowerCase() === b.trim().replace(/\s+/g, " ").toLowerCase();
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
+import { Disc169 } from "./QcDisc169";
+import { slipVars } from "../../../lib/qcard169";
 
 /** v168 — a group's own editor: what its step went with, and its one save (true when it landed) */
 export interface MatEdit168 {
@@ -53,7 +55,22 @@ export interface MaterialsTab158Props {
   onAddTo?: ((g: MatGroup) => void) | null;
   /** v168 — each group edits its own items here; absent (a preview), nothing is edited */
   edit?: MatEdit168 | null;
+  /** Query card v169 (desktop) — the rail: soft discs with sent and received markers, the date alone at the right, a
+   *  request not yet sent as an airmail slip with the line beneath. `first` names the agent in that line. */
+  k169?: { first: string } | null;
 }
+
+/** v169 — a group's heading: "With your query", "For the partial" until it is sent, "With the partial" after */
+export const heading169 = (g: MatGroup): string =>
+  g.kind === "query" ? "With your query" : g.pending ? g.heading.replace(/^With /, "For ") : g.heading;
+/** v169 — the line under a request not yet sent */
+export const pendLine169 = (g: MatGroup, first: string): string => {
+  const what = g.kind === "resub" ? "revision" : g.kind;
+  const day = g.when.replace(/^asked ?/, "");
+  const many = g.items.length > 1;
+  const F = first.charAt(0).toUpperCase() + first.slice(1);
+  return `${F} asked for ${g.items.length ? (many ? "these" : "this") : `the ${what}`}${day ? ` on ${day}` : ""}. ${many ? "They’ll" : "It’ll"} move up once you mark the ${what} sent.`;
+};
 
 const same = (a: StepMaterial[], b: StepMaterial[]) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -86,12 +103,14 @@ export const MaterialsTab158: React.FC<MaterialsTab158Props> = (p) => {
   <div className="nx" data-qc152="materials-pane" data-qc158="materials">
     <div className="nx-rail">
       {p.groups.map((g) => {
-        const disc = (
+        const disc = p.k169 ? (
+          <Disc169 className="nx-disc" status={g.status} size={21} dir={g.pending ? "in" : "out"} hook={{ "data-qc158": "disc" }} />
+        ) : (
           <span className="nx-disc" data-qc158="disc" style={{ ["--d" as string]: statusBand(g.status) } as React.CSSProperties}>
             <StatusDot status={g.status} overrideSize={18} tone="ink" decorative />
           </span>
         );
-        const name = <>{g.heading}{g.pkg && p.packageName ? <em data-qc158="package">{p.packageName}</em> : null}</>;
+        const name = <>{p.k169 ? heading169(g) : g.heading}{g.pkg && p.packageName ? <em data-qc158="package">{p.packageName}</em> : null}</>;
         const base = p.edit && !g.pending ? p.edit.of(g) : null;
         const go = () => ed.guard(() => setOpen(g.key));
         if (base && p.edit && open === g.key) {
@@ -103,11 +122,11 @@ export const MaterialsTab158: React.FC<MaterialsTab158Props> = (p) => {
         <div key={g.key} className={`nx-grp${g.pending ? " pend" : ""}`} data-qc158="group" data-kind={g.kind} data-stage={stageOf(g.status)}
           data-pending={g.pending ? "" : undefined}>
           {disc}
-          <h4 data-qc158="heading">{name}<span className="r" data-qc158="when">{g.when}</span></h4>
-          <ul className="nx-items" data-qc168-host={base && g.items.length ? "" : undefined}>
+          <h4 data-qc158="heading">{name}<span className="r" data-qc158="when">{p.k169 && !g.pending ? g.when.split(",")[0] : g.when}</span></h4>
+          <ul className="nx-items" data-qc168-host={base && g.items.length ? "" : undefined} style={p.k169 && g.pending ? (slipVars(g.status) as React.CSSProperties) : undefined}>
             {g.items.length ? g.items.map((c, i) => (
               <li key={`${c.label}-${i}`} data-qc158="item">
-                {chipIcon(c.icon, 20)}{sentenceCase(c.label)}
+                {chipIcon(c.icon, p.k169 ? 14 : 20)}{sentenceCase(c.label)}
                 {g.pending ? <span className="r">not sent yet</span> : c.detail && (mut168("16") || !sameWords(c.detail, c.label)) ? <span className="r" data-qc168="detail">{c.detail}</span> : null}
               </li>
             )) : (
@@ -119,6 +138,7 @@ export const MaterialsTab158: React.FC<MaterialsTab158Props> = (p) => {
             )}
             {base && g.items.length ? <EditPen label={`what went: ${g.heading}`} onOpen={go} data={{ "data-qc168-k": `grp:${g.key}` }} /> : null}
           </ul>
+          {p.k169 && g.pending ? <p className="k169-gx" data-k169="pend-line">{pendLine169(g, p.k169.first)}</p> : null}
         </div>
         );
       })}

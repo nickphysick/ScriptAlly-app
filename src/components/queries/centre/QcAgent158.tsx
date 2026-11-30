@@ -20,6 +20,13 @@ import type { AskChip } from "../../../lib/qcThread152";
 import { dayLabel } from "../../../lib/qcThread152";
 import { ARROW, Bar, Ghost, Seal, editable } from "./QcGhost167";
 import { EditPen } from "./QcEdit168";
+/* Query card v169 */
+import { QueryStatus } from "../../../types";
+import { viaKind } from "../../../lib/qcThread152";
+import { VIA_ICON } from "./QcBubble152";
+import { ReplyMark } from "./ReplyMark";
+import { CLOCK } from "./QcFoot1581";
+import { Disc169 } from "./QcDisc169";
 
 /** v167 — the three things the Agent tab edits, each in its own profile drawer */
 export type ProfileKey = "weeks" | "method" | "asks";
@@ -45,6 +52,9 @@ export interface AgentTab158Props {
   heardWhy?: Record<string, unknown>;
   /** "{first}'s full card": the agent's card, by the route the card has always used */
   onFullCard: () => void;
+  /** Query card v169 (desktop) — icon discs, sent arrows, and the latest reply itself behind "Last heard" (null: none yet;
+   *  a status of null is a reply that moved nothing) */
+  k169?: { heard: { status: QueryStatus | null } | null; heardWords: string | null } | null;
   /** the detail whose drawer is open (its box keeps the navy edge) */
   editing?: ProfileKey | null;
   /** the detail just saved: its value fades in (350ms), its box does not change size */
@@ -72,11 +82,12 @@ export const NxBox: React.FC<{ k: string; label: string; value: React.ReactNode;
 
 /** v167 — a fact box on the query card: a fixed 86px, the value on one line, a ghost bar where nothing is recorded */
 const Tile: React.FC<{ k: string; label: string; value: React.ReactNode | null; sub?: React.ReactNode; ghost: { w: number; words: string } | null;
-  open: (() => void) | null; valueClass?: string; cls?: string; fin?: string; finKey?: string; extra?: Record<string, unknown> }> = ({ k, label, value, sub, ghost, open, valueClass, cls, fin, finKey, extra }) => (
+  open: (() => void) | null; valueClass?: string; cls?: string; fin?: string; finKey?: string; extra?: Record<string, unknown>; disc?: React.ReactNode }> = ({ k, label, value, sub, ghost, open, valueClass, cls, fin, finKey, extra, disc }) => (
   /* v168 — a tile with a value takes the pencil (the keyboard's way in; a click anywhere on the tile still opens it);
      a ghost tile stays one "+ Add …" button, as v167 drew it */
   <div className={`nx-box qc167-tile${cls ?? ""}`} data-qc158="box" data-qc167="tile" data-k={k} data-ghost={value == null ? "" : undefined}
     {...(open && value != null ? { onClick: open, "data-qc168-host": "", "data-qc167-ed": "" } : editable(value == null && ghost ? `${label}: + ${ghost.words}` : `${label}: edit`, open))} {...extra}>
+    {disc ?? null}
     <small>{label}</small>
     {value == null
       ? <b data-qc158="value" className="qc167-gv">{ghost ? <Ghost w={ghost.w} words={open ? ghost.words : null} /> : null}</b>
@@ -94,19 +105,25 @@ export const AgentTab158: React.FC<AgentTab158Props> = (p) => {
   const fin = (k: ProfileKey) => (p.just && p.just.k === k ? "qc167-fin" : undefined);
   const finKey = (k: ProfileKey) => (p.just && p.just.k === k ? `fin-${p.just.n}` : "rest");
   const ed = (k: ProfileKey) => (p.editing === k ? " is-ed" : "");
+  /* v169 — the two facts that are the agent's own sit on the queried sand; Last heard wears its reply's soft shade */
+  const k = p.k169 ?? null;
+  const icon = (n: React.ReactNode) => (k ? <Disc169 className="k169-tbi" status={QueryStatus.QUERIED} size={15} mark={n} /> : null);
+  const heardDisc = !k ? null : !k.heard ? <Disc169 className="k169-tbi" status={QueryStatus.QUERIED} size={15} />
+    : k.heard.status ? <Disc169 className="k169-tbi" status={k.heard.status} size={15} dir="in" />
+    : <Disc169 className="k169-tbi" status={QueryStatus.QUERIED} size={15} dir="in" mark={<ReplyMark size={15} />} />;
   return (
     <div className="nx" data-qc152="agent-pane" data-qc158="agent" data-qc167="agent">
       <div className="nx-boxes" data-qc158="boxes">
-        <Tile k="reply" label="Replies in" open={open("weeks")} cls={ed("weeks")} fin={fin("weeks")} finKey={finKey("weeks")}
+        <Tile disc={icon(CLOCK)} k="reply" label="Replies in" open={open("weeks")} cls={ed("weeks")} fin={fin("weeks")} finKey={finKey("weeks")}
           value={p.weeks != null ? <>About {pl(p.weeks, "week")}</> : null} ghost={{ w: 70, words: "Add reply time" }}
           sub={p.nrmn === true ? "no reply means no" : p.nrmn === false ? "always replies" : null} />
-        <Tile k="method" label="Takes queries" open={open("method")} cls={ed("method")} fin={fin("method")} finKey={finKey("method")}
+        <Tile disc={icon(VIA_ICON[viaKind(how) ?? "email"])} k="method" label="Takes queries" open={open("method")} cls={ed("method")} fin={fin("method")} finKey={finKey("method")}
           value={how ?? null} ghost={{ w: 62, words: "Add how" }}
           sub={p.queriedVia ? <>you queried {p.queriedVia}</> : null} />
         {/* Last heard is the thread's, never the profile's: not editable, and "Not yet" (smaller, italic, grey) until a reply */}
-        <Tile k="heard" label="Last heard" open={null} ghost={null} extra={p.heardWhy}
+        <Tile disc={heardDisc} k="heard" label="Last heard" open={null} ghost={null} extra={p.heardWhy}
           value={p.lastHeardMs != null ? dayLabel(p.lastHeardMs, p.nowMs) : "Not yet"} valueClass={p.lastHeardMs != null ? undefined : "qc167-notyet"}
-          sub={p.lastHeardMs != null && p.lastHeardWhat ? p.lastHeardWhat : heardSub} />
+          sub={p.lastHeardMs != null && (k?.heardWords ?? p.lastHeardWhat) ? k?.heardWords ?? p.lastHeardWhat : k && p.lastHeardMs == null ? null : heardSub} />
       </div>
 
       <section data-qc158="asks" data-qc167="asks">
@@ -118,8 +135,10 @@ export const AgentTab158: React.FC<AgentTab158Props> = (p) => {
           <ul key={finKey("asks")} className={`nx-list qc167-asks${fin("asks") ? ` ${fin("asks")}` : ""}`}>
             {p.asks.chips.map((c) => (
               <li key={c.label} data-qc158="ask" data-sent={c.sent ? "" : undefined}>
+                {k ? (c.sent ? <i className="k169-ab out k169-lo" data-k169="marker" data-dir="out" aria-hidden="true" /> : <span className="nx-tick no" aria-hidden="true">{TICK}</span>) : <>
                 <span className={`nx-tick${c.sent ? "" : " no"}`} aria-hidden="true">{TICK}</span>
-                <MaterialItemIcon kind={c.icon} size={20} />{sentenceCase(c.label)}
+                <MaterialItemIcon kind={c.icon} size={20} />
+                </>}{sentenceCase(c.label)}
                 <span className="r">{c.sent ? "sent with your query" : "not sent"}</span>
               </li>
             ))}

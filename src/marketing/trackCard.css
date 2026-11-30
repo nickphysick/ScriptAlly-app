@@ -141,3 +141,52 @@
 /* the phone's smaller fan: the same two, tucked in so neither reaches the screen's edge */
 .mk-qc-pile--phone .mk-qc-back1 { left: 14px; top: 38px; transform: scale(.64) rotate(-7deg); }
 .mk-qc-pile--phone .mk-qc-back2 { left: 190px; top: 10px; transform: scale(.64) rotate(5deg); }
+
+/* ── Query card v169 (design-refs/query-card-v169) — the desktop's card takes the app's new look: the white capsule on the
+   track, the 56px seal, the markers, the agent's seal in the bubble, the latest reply as the airmail slip and the earlier
+   ones quiet. Copy and timing are the story's own. Desktop only: the phone's pile (`mk-qc-pile--phone`) is untouched, and
+   every rule is inside `min-width: 768px`. ── */
+@media (min-width: 768px) {
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m { --mk-qc-soft: #fff; --mk-qc-dc: #f3efe8; --mk-qc-pmc: #8a8076; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-stt > .mk-qc-w { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-band { min-height: 58px; padding: 10px 12px 10px 18px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-l { width: 16px; height: 1.5px; margin: 0 4px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-n.mk-cur { display: inline-flex; align-items: center; gap: 7px; width: auto; height: 36px; margin: 0 2px; padding: 0 15px 0 6px; border-radius: 18px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-cw { font: 600 14.5px/1 var(--mk-f-serif); white-space: nowrap; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-cw .mk-qc-zz { height: 14px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-dir { top: -5px; right: -6px; width: 16px; height: 16px; background: var(--mk-navy); color: #fff; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-dir[data-dir="out"] { background: #fff; color: var(--mk-navy); box-shadow: inset 0 0 0 1.5px var(--mk-navy), 0 0 0 1.5px #fff; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-dir svg { width: 9px; height: 9px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-agent { padding: 16px 18px 12px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-disc { width: 56px; height: 56px; font: 400 15px/1 var(--mk-f-display); box-shadow: 0 0 0 3.5px #fff, 0 0 0 4.5px rgba(42,58,82,.3); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-th { justify-content: flex-end; padding-bottom: 20px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-g { position: relative; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-me .mk-qc-g { background: var(--mk-qc-dc); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-me .mk-qc-bw { gap: 15px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-av { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-g { width: 50px; height: 50px; margin: 2px 4px 2px 3px; background: var(--mk-navy); box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(42,58,82,.35); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-sl { font: 400 14px/1 var(--mk-f-display); color: #f4eee5; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-g > .mk-qc-sd { position: absolute; right: -9px; bottom: -7px; width: 24px; height: 24px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--mk-qc-be); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air { max-width: 100%; width: calc(100% - 14px); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-bx {
+  flex: 1 1 0%; border: 6px solid transparent; padding: 8px 84px 8px 9px; rotate: -1.5deg;
+  background: linear-gradient(var(--mk-qc-soft), var(--mk-qc-soft)) padding-box, repeating-linear-gradient(-45deg, var(--mk-navy) 0, var(--mk-navy) 9px, var(--mk-qc-soft) 9px, var(--mk-qc-soft) 18px, var(--mk-qc-be) 18px, var(--mk-qc-be) 27px, var(--mk-qc-soft) 27px, var(--mk-qc-soft) 36px) border-box;
+  box-shadow: inset 0 0 0 1px var(--mk-qc-be), 0 14px 22px -14px rgba(28,19,15,.45), 0 2px 4px rgba(28,19,15,.06);
+}
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-bw { gap: 14px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-r1 b { font: 600 18.5px/1.25 var(--mk-f-serif); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air :is(.mk-qc-ts, .mk-qc-tsp) { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-pm { position: absolute; right: 8px; top: 50%; margin-top: -31px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; rotate: 9deg; opacity: .85; text-align: center; color: var(--mk-qc-pmc); font: 400 12.5px/1.05 var(--mk-f-display); box-shadow: inset 0 0 0 1.5px currentColor, inset 0 0 0 4px var(--mk-qc-soft), inset 0 0 0 5px currentColor; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm i { display: block; font-style: normal; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm i:first-child { font-size: 17px; line-height: 1; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was { max-width: 84%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-bx { padding: 8px 14px 8px 10px; border-radius: 12px 12px 12px 4px; background: var(--mk-qc-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-be) 45%, transparent); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-g { width: 30px; height: 30px; margin: 0 2px 0 0; box-shadow: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-sl { font-size: 12px; letter-spacing: -.04em; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-g > .mk-qc-sd { right: -6px; bottom: -5px; width: 16px; height: 16px; padding: 1.5px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-dir { top: -4px; right: -5px; width: 13px; height: 13px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-dir svg { width: 7px; height: 7px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-r1 b { font: 400 15px/1.25 var(--mk-f-serif); color: #3d332c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ts { font: 400 12px/1 var(--mk-f-display); color: var(--mk-qc-pmc); }
+}

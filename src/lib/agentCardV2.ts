@@ -36,7 +36,7 @@ export function acTone(x: Pick<AgentFacts, "stand" | "q">): AcTone {
   return stageOf(x.q.status);
 }
 /** the four colours a tone paints with (not queried: the partial tint's pale, as the reference's dotted pill) */
-export const acColours = (t: AcTone) => (t === "nq" ? { band: "#f3f6f9", tint: "#ffffff", edge: "#2a3a52", mark: "#2a3a52" } : STAGE_COLOURS[t]);
+export const acColours = (t: AcTone) => (t === "nq" ? { band: "#f3f6f9", tint: "#ffffff", edge: "#2a3a52", mark: "#2a3a52" } : t === "offer" ? { ...STAGE_COLOURS.offer, band: STAGE_COLOURS.offer.tint } : STAGE_COLOURS[t]);
 
 /** the pill beside the name: the query's stage word, or "Not queried" */
 export function acPill(x: Pick<AgentFacts, "stand" | "q">): { status: QueryStatus | null; word: string } {

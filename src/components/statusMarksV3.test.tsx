@@ -59,18 +59,24 @@ describe("SM3 — the reference parsed", () => {
   });
 });
 
-describe("SM3-1 seal", () => {
-  it("Offer and Signed draw one filled, evenodd path equal to SEAL_SOLID at every size, and no page", () => {
+/* Query card v169 retires the star seal: an Offer's mark is the pen nib, the mock's own path */
+const ref169 = readFileSync(new URL("../../design-refs/query-card-v169/query-card-v169.html", import.meta.url), "utf8");
+const NIB = /nib:RING\+'<path fill-rule="evenodd" d="([^"]+)"/.exec(ref169)![1];
+
+describe("SM3-1 nib (Query card v169)", () => {
+  it("Offer and Signed draw the ring and one filled, evenodd path equal to the reference's nib at every size", () => {
+    expect(NIB).toMatch(/^M12 5\.2C/);
     for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) {
       for (const px of [12, 13, 16, 24, 30]) {
         const h = draw(s, { overrideSize: px });
         const p = paths(h);
         expect(p, `${s} @${px}: one path`).toHaveLength(1);
-        expect(attr(p[0], "d"), `${s} @${px}: the reference's seal`).toBe(SEAL_SOLID);
+        expect(attr(p[0], "d"), `${s} @${px}: the reference's nib`).toBe(NIB);
         expect(attr(p[0], "fill"), `${s} @${px}`).toBe("currentColor");
         expect(attr(p[0], "fill-rule"), `${s} @${px}`).toBe("evenodd");
         expect(attr(p[0], "stroke"), `${s} @${px}`).toBe("none");
-        expect(circles(h), `${s} @${px}: no ring`).toBe(0);
+        expect(circles(h), `${s} @${px}: the ring`).toBe(1);
+        expect(h, `${s} @${px}: the star is gone`).not.toContain(SEAL_SOLID);
         for (const old of OLD_PAGE) expect(h, `${s} @${px}: the page is gone`).not.toContain(old);
       }
     }
@@ -121,19 +127,16 @@ describe("SM3-3 unchanged", () => {
 });
 
 describe("SM3-4 outline", () => {
-  it("reached={false} on Offer draws SEAL_OUTLINE unfilled plus the small filled star", () => {
+  it("reached={false} on Offer draws the ring and the nib's outline (the reference's first sub-path), unfilled", () => {
     for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) {
       const h = draw(s, { reached: false, overrideSize: 20 });
       const p = paths(h);
-      expect(p, s).toHaveLength(2);
-      expect(attr(p[0], "d"), s).toBe(SEAL_OUTLINE);
+      expect(p, s).toHaveLength(1);
+      expect(attr(p[0], "d"), s).toBe(NIB.slice(0, NIB.indexOf("Z") + 1));
       expect(attr(p[0], "fill"), `${s}: the outline is not filled`).toBeNull();
-      expect(attr(p[0], "stroke-linejoin"), s).toBe("round");
       expect(svgOf(h), `${s}: the svg's own fill is none`).toMatch(/^<svg[^>]*\sfill="none"/);
-      expect(attr(p[1], "d"), s).toBe(SEAL_OUTLINE_STAR);
-      expect(attr(p[1], "fill"), s).toBe("currentColor");
-      expect(attr(p[1], "stroke"), s).toBe("none");
-      expect(h, s).not.toContain(SEAL_SOLID);
+      expect(circles(h), s).toBe(1);
+      expect(h, s).not.toContain(SEAL_OUTLINE);
     }
   });
   it("on every other status the prop changes nothing", () => {

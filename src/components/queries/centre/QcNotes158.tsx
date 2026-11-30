@@ -30,6 +30,8 @@ import { QueryStatus } from "../../../types";
 import { agentTint, dayLabel, sideOf, tintOf, type ThreadStepIn } from "../../../lib/qcThread152";
 import { replyPhrase } from "../../../lib/agentReply";
 import { Bar } from "./QcGhost167";
+import { Disc169 } from "./QcDisc169";
+import { slipVars } from "../../../lib/qcard169";
 
 export interface NoteIn { id: string; text: string; ms: number | null; pinned: boolean; /** Agent card v2 — an undated note drawn first among the notes (the agent's old notes string) */ top?: boolean }
 export interface QuoteIn { key: string; status: QueryStatus | null; kind: "reply" | null; text: string; ms: number | null; fill: string; edge: string; /** v168 — the response's activity, whose words these are */ activityId?: string | null; /** Agent card v2.2 — the query they were said on */ queryId?: string | null; /** Controls: entry v1 — a reply entry's phrase ("when chasing the full") */ phrase?: string | null }
@@ -100,6 +102,9 @@ export interface NotesTab158Props {
   /** Query card v167 §A — with no notes, two ghost note shapes in place of the empty words (the query card passes it;
    *  the agent card's empty state is its own and unchanged) */
   ghost?: boolean;
+  /** Query card v169 (desktop) — tilted slips: the status the query was at when a note was written, on its soft disc, and
+   *  the date in typewriter at the right */
+  k169?: ((ms: number | null) => QueryStatus) | null;
 }
 
 /**
@@ -211,13 +216,18 @@ const NoteRow: React.FC<{ e: Row; p: NotesTab158Props; open: boolean; setOpen: (
   const text = e.t === "note" ? e.n.text : e.q.text;
   const canEdit = e.t === "note" ? !!p.onEdit : !!p.onQuoteEdit;
   const items = menuItems168(e, p);
-  const header = e.t === "note"
+  const k = p.k169 ?? null;
+  const header = k ? (e.t === "note"
+    ? <><Disc169 className="k169-nst" status={k(e.n.ms)} size={13} /><b>You</b>{e.n.pinned ? <span className="pin" data-qc158="pinned">Pinned</span> : null}{e.n.ms != null ? <span className="k169-nd">{dayLabel(e.n.ms, p.nowMs)}</span> : null}</>
+    : <><Disc169 className="k169-nst" status={e.q.status ?? k(e.q.ms)} size={13} mark={e.q.kind === "reply" ? <ReplyMark size={13} /> : undefined} /><b>{p.first}</b>
+      <span>{e.q.phrase ?? quotePhrase(e.q.status, e.q.kind)}</span>{e.q.ms != null ? <span className="k169-nd">{dayLabel(e.q.ms, p.nowMs)}</span> : null}</>)
+    : e.t === "note"
     ? <><b>You</b>{e.n.ms != null ? <span>· {dayLabel(e.n.ms, p.nowMs)}</span> : null}{e.n.pinned ? <span className="pin" data-qc158="pinned">Pinned</span> : null}</>
     : <>{e.q.kind === "reply" ? <ReplyMark size={14} className="nx-rmk" /> : e.q.status ? <StatusDot status={e.q.status} overrideSize={14} tone="ink" decorative /> : null}<b>{p.first}</b>
       <span>{e.q.phrase ?? quotePhrase(e.q.status, e.q.kind)}{e.q.ms != null ? ` · ${dayLabel(e.q.ms, p.nowMs)}` : ""}</span></>;
   const outer = e.t === "note"
     ? { className: `nx-n${open ? " qc168-open" : ""}`, "data-qc158": "note", "data-id": e.n.id, "data-pinned": e.n.pinned ? "" : undefined, "data-new": isNew ? "" : undefined }
-    : { className: `nx-n them${open ? " qc168-open" : ""}`, "data-qc158": "quote", "data-status": e.q.status ?? undefined, style: { ["--bt" as string]: e.q.fill, ["--be" as string]: e.q.edge } as React.CSSProperties };
+    : { className: `nx-n them${open ? " qc168-open" : ""}`, "data-qc158": "quote", "data-status": e.q.status ?? undefined, style: { ["--bt" as string]: k && e.q.status ? slipVars(e.q.status)["--sb"] : e.q.fill, ["--be" as string]: e.q.edge } as React.CSSProperties };
   if (open) return <OpenNote e={e} p={p} outer={outer} header={header} onClose={() => setOpen(false)} onReopen={() => setOpen(true)} />;
   return (
     <article {...outer} tabIndex={0} data-qc168-host={canEdit || items.length ? "" : undefined}>

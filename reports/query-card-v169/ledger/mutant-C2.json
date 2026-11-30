@@ -1,0 +1,162 @@
+[
+ {
+  "name": "queried: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "queried: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "queried: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "queried: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "partial: groups",
+  "ok": false,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "partial: markers",
+  "ok": false,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "partial: the line beneath, only where it is pending",
+  "ok": false,
+  "got": "[]"
+ },
+ {
+  "name": "partial: the tab's count",
+  "ok": false,
+  "got": "3"
+ },
+ {
+  "name": "full: groups",
+  "ok": false,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "full: markers",
+  "ok": false,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "full: the line beneath, only where it is pending",
+  "ok": false,
+  "got": "[]"
+ },
+ {
+  "name": "full: the tab's count",
+  "ok": false,
+  "got": "3"
+ },
+ {
+  "name": "offer: groups",
+  "ok": false,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "offer: markers",
+  "ok": false,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "offer: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "offer: the tab's count",
+  "ok": false,
+  "got": "3"
+ },
+ {
+  "name": "closed: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "closed: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "closed: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "closed: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "withdrew: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "withdrew: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "withdrew: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "withdrew: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "rr: groups",
+  "ok": false,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "rr: markers",
+  "ok": false,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "rr: the line beneath, only where it is pending",
+  "ok": false,
+  "got": "[]"
+ },
+ {
+  "name": "rr: the tab's count",
+  "ok": false,
+  "got": "3"
+ },
+ {
+  "name": "resub: groups",
+  "ok": false,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "resub: markers",
+  "ok": false,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "resub: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "resub: the tab's count",
+  "ok": false,
+  "got": "3"
+ }
+]

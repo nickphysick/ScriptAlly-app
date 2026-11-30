@@ -17,7 +17,7 @@
  */
 import React, { useEffect, useRef } from "react";
 import { MaterialIcon } from "../components/shared/MaterialIcon";
-import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, trackHtml, wordHtml } from "./trackCard";
+import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackBeat, TrackFoot, TrackMessage, TrackStage, footHtml, msgDisc, msgMarker, trackHtml, wordHtml } from "./trackCard";
 import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
@@ -29,14 +29,18 @@ const BookIcon = () => (
     <path d="M3.5 5.5c2.8-1.3 5.8-1.3 8.5.6 2.7-1.9 5.7-1.9 8.5-.6v13c-2.8-1.3-5.8-1.3-8.5.6-2.7-1.9-5.7-1.9-8.5-.6z" /><path d="M12 6.1v13" />
   </svg>
 );
+const LAST_THEM = TRACK_STORY.map((b) => b.msg?.side).lastIndexOf("them");
 const html = (__html: string) => ({ dangerouslySetInnerHTML: { __html } });
 
-const Message: React.FC<{ m: TrackMessage }> = ({ m }) => (
-  <div className={"mk-qc-m mk-" + m.side} data-hc="msg" style={m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge } as React.CSSProperties : undefined}>
+/** `desk` (Query card v169): the seal in the bubble, the markers, the latest reply's airmail slip and postmark; the phone's
+ *  pile draws what it drew. `last`: the newest of the agent's, so the markup is the story's end with no script. */
+const Message: React.FC<{ m: TrackMessage; b: TrackBeat; desk: boolean; last: boolean }> = ({ m, b, desk, last }) => (
+  <div className={"mk-qc-m mk-" + m.side + (desk && m.side === "them" ? (last ? " mk-air" : " mk-was") : "")} data-hc="msg"
+    style={{ ...(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft, "--mk-qc-pmc": m.tint.mark } : {}) } : {}), ...(desk && m.side === "me" ? { "--mk-qc-dc": msgDisc(b) } : {}) } as React.CSSProperties}>
     {m.side === "them" && <span className="mk-qc-av">{TRACK_AGENT.ini}</span>}
     <div className="mk-qc-bx">
       <div className="mk-qc-bw">
-        <span className="mk-qc-g" {...html(m.glyph)} />
+        <span className="mk-qc-g" {...html((desk && m.side === "them" ? `<span class="mk-qc-sl">${TRACK_AGENT.ini}</span>` : "") + m.glyph + (desk ? msgMarker(m) : ""))} />
         <div className="mk-qc-qx">
           <div className="mk-qc-r1"><b data-hc="title">{m.title}</b></div>
           {m.quote && <div className="mk-qc-qw" data-hc="quote">{m.quote}</div>}
@@ -49,19 +53,20 @@ const Message: React.FC<{ m: TrackMessage }> = ({ m }) => (
         </div>
       </div>
       <span className="mk-qc-ts">{m.date}</span>
+      {desk && m.side === "them" ? <span className="mk-qc-pm"><span>{m.date.split(" ").map((x) => <i key={x}>{x}</i>)}</span></span> : null}
     </div>
   </div>
 );
 
 /** One card, at one stage. The front card and the two behind are this same markup. */
-const QueryCard: React.FC<{ slot: "front" | "back1" | "back2"; stage: TrackStage; day: number; agent: { ini: string; name: string; agency: string }; foot: TrackFoot; children?: React.ReactNode }> =
-  ({ slot, stage, day, agent, foot, children }) => (
+const QueryCard: React.FC<{ slot: "front" | "back1" | "back2"; stage: TrackStage; day: number; agent: { ini: string; name: string; agency: string }; foot: TrackFoot; desk: boolean; children?: React.ReactNode }> =
+  ({ slot, stage, day, agent, foot, desk, children }) => (
   <div className={"mk-qc-card mk-qc-" + slot} data-hc={slot}>
     <div className="mk-qc-own">
       <div className="mk-qc-band" data-hc="band">
         <span className="mk-qc-bl" style={{ background: TRACK_STAGES[stage].band }} />
         <span className="mk-qc-stt">
-          <span className="mk-qc-trk" data-hc="track" {...html(trackHtml(stage))} />
+          <span className="mk-qc-trk" data-hc="track" {...html(trackHtml(stage, desk))} />
           <span className="mk-qc-w" data-hc="word" {...html(wordHtml(stage))} />
         </span>
         <span className="mk-qc-x mk-more">⋯</span><span className="mk-qc-x">✕</span>
@@ -103,12 +108,12 @@ export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; var
 
   return (
     <div className={"mk-qc-pile mk-qc-pile--" + variant} ref={root} aria-hidden="true">
-      {TRACK_BACKS.map((b) => <QueryCard key={b.key} slot={b.key} stage={b.stage} day={b.day} agent={b} foot={b.foot} />)}
-      <QueryCard slot="front" stage={TRACK_END.stage} day={TRACK_END.day} agent={TRACK_AGENT} foot={TRACK_FOOT[TRACK_END.stage]}>
+      {TRACK_BACKS.map((b) => <QueryCard key={b.key} slot={b.key} stage={b.stage} day={b.day} agent={b} foot={b.foot} desk={variant === "desk"} />)}
+      <QueryCard slot="front" stage={TRACK_END.stage} day={TRACK_END.day} agent={TRACK_AGENT} foot={TRACK_FOOT[TRACK_END.stage]} desk={variant === "desk"}>
         {TRACK_STORY.map((b) => b.msg && (
           <React.Fragment key={b.day + b.stage}>
             {b.later && <div className="mk-qc-later" data-hc="later">{b.later}</div>}
-            <Message m={b.msg} />
+            <Message m={b.msg} b={b} desk={variant === "desk"} last={b === TRACK_STORY[LAST_THEM]} />
           </React.Fragment>
         ))}
       </QueryCard>

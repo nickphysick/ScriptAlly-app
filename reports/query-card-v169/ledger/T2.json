@@ -1,0 +1,77 @@
+[
+ {
+  "name": "partial: latest",
+  "ok": true,
+  "got": "{\"status\":\"Partial Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(226, 176, 156) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "full: latest",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "full: earlier Partial Requested",
+  "ok": true,
+  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "fsent: latest",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "fsent: earlier Partial Requested",
+  "ok": true,
+  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "rr: latest",
+  "ok": true,
+  "got": "{\"status\":\"Revise & Resubmit\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "rr: earlier Full Requested",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "resub: latest",
+  "ok": true,
+  "got": "{\"status\":\"Revise & Resubmit\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "resub: earlier Full Requested",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "offer: the offer is the white card",
+  "ok": true,
+  "got": "{\"status\":\"Offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(255, 255, 255)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.5) 0px 18px 26px -16px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "offer: earlier Partial Requested",
+  "ok": true,
+  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "offer: earlier Full Requested",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+ },
+ {
+  "name": "told: the offer is the white card",
+  "ok": true,
+  "got": "{\"status\":\"Offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(255, 255, 255)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.5) 0px 18px 26px -16px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "long: latest",
+  "ok": true,
+  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+ },
+ {
+  "name": "long: earlier Partial Requested",
+  "ok": true,
+  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+ }
+]

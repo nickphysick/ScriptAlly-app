@@ -1,0 +1,17 @@
+[
+ {
+  "name": "the review's preview card takes the new header",
+  "ok": true,
+  "got": "{\"word\":\"Full sent\",\"fits\":true,\"label\":0}"
+ },
+ {
+  "name": "after Mark full sent: the card moved on",
+  "ok": false,
+  "got": "{\"k169\":false,\"word\":\"Full sent\",\"cap\":false,\"band\":\"rgb(185, 201, 218)\",\"roles\":[\"Queried:-\",\"Partial Requested:-\",\"Partial Sent:-\",\"Full Requested:-\",\"Full Sent:-\"]}"
+ },
+ {
+  "name": "after Record a response: the old reply goes quiet, the new one is the slip",
+  "ok": false,
+  "got": "{\"k169\":false,\"word\":\"Full requested\",\"cap\":false,\"band\":\"rgb(211, 222, 234)\",\"roles\":[\"Queried:-\",\"Partial Requested:-\",\"Partial Sent:-\",\"Full Requested:-\"]}"
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "name": "queried: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "queried: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "queried: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "queried: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "partial: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\",\"For the partial:pending\"]"
+ },
+ {
+  "name": "partial: markers",
+  "ok": true,
+  "got": "[\"out\",\"in\"]"
+ },
+ {
+  "name": "partial: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[\"Greg asked for these on 28 Jun. They’ll move up once you mark the partial sent.\"]"
+ },
+ {
+  "name": "partial: the tab's count",
+  "ok": true,
+  "got": "5"
+ },
+ {
+  "name": "full: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\",\"With the partial:sent\",\"For the full:pending\"]"
+ },
+ {
+  "name": "full: markers",
+  "ok": true,
+  "got": "[\"out\",\"out\",\"in\"]"
+ },
+ {
+  "name": "full: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[\"Greg asked for this on 21 Nov. It’ll move up once you mark the full sent.\"]"
+ },
+ {
+  "name": "full: the tab's count",
+  "ok": true,
+  "got": "6"
+ },
+ {
+  "name": "offer: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\",\"With the partial:sent\",\"With the full:sent\"]"
+ },
+ {
+  "name": "offer: markers",
+  "ok": true,
+  "got": "[\"out\",\"out\",\"out\"]"
+ },
+ {
+  "name": "offer: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "offer: the tab's count",
+  "ok": true,
+  "got": "6"
+ },
+ {
+  "name": "closed: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "closed: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "closed: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "closed: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "withdrew: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\"]"
+ },
+ {
+  "name": "withdrew: markers",
+  "ok": true,
+  "got": "[\"out\"]"
+ },
+ {
+  "name": "withdrew: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "withdrew: the tab's count",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "rr: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\",\"With the full:sent\",\"For the resubmission:pending\"]"
+ },
+ {
+  "name": "rr: markers",
+  "ok": true,
+  "got": "[\"out\",\"out\",\"in\"]"
+ },
+ {
+  "name": "rr: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[\"Rhea asked for the revision on 10 Nov. It’ll move up once you mark the revision sent.\"]"
+ },
+ {
+  "name": "rr: the tab's count",
+  "ok": true,
+  "got": "4"
+ },
+ {
+  "name": "resub: groups",
+  "ok": true,
+  "got": "[\"With your query:sent\",\"With the full:sent\",\"With the resubmission:sent\"]"
+ },
+ {
+  "name": "resub: markers",
+  "ok": true,
+  "got": "[\"out\",\"out\",\"out\"]"
+ },
+ {
+  "name": "resub: the line beneath, only where it is pending",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "resub: the tab's count",
+  "ok": true,
+  "got": "5"
+ }
+]

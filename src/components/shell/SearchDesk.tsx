@@ -300,7 +300,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
         <>
           {head(p.sub)}
           {p.status && st ? (
-            <div className="sv1-pk-band" style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
+            <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
               <StatusDot status={p.status as QueryStatus} overrideSize={22} tone="inherit" decorative />
               <div><b>{p.status}</b><span>{p.queriedLine}</span></div>
             </div>
@@ -312,7 +312,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
       const st = stageOf(p.status);
       body = (
         <>
-          <div className="sv1-pk-band" style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
+          <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
             <StatusDot status={p.status as QueryStatus} overrideSize={22} tone="inherit" decorative />
             <div><b>{p.status}</b><span>{p.who}</span></div>
           </div>

@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
 - **The List's opening state (Query list default v1, 30 Nov 2026; branch `query-list-default-v1`, NOT merged):** Group What's next (the panel's seven piles, Needs action over the first five), Sort Next date ↑; one classifier (`stand172`) for panel, List, Next cell, calm line and slide-out card; view stored at `qh.qc.view.v2`. The words are "Needs action" everywhere. Section below; it supersedes v172.5's rule 2, and v155's quiet panel.
 
 - **Birds-eye on the desktop (Desktop Birds-eye world v1 → v1.3, 28–29 Nov 2026; branches `desktop-birds-eye-world-v1`, `-v1-1`, `-v1-2`, `-v1-3`, NOT merged):** at 768px and up the List | Birds-eye switch opens `DeskBirds` (the phone's world sized for a desktop) in the list's own slot, filtered by the filter panel; not the v150 timeline (`QcBirds150`, still mounted only on the page's non-desk path). v1.2: no name column (names ride in the bars), only bars open a query, one smooth zoom. v1.3: nothing of a past-date query right of today, a 24px chart margin with fit all reaching every start, 28px edge fades, the bar lifts on hover, a pink dates bar. Sections "Desktop Birds-eye world v1.3", "v1.2" and "v1" below.
@@ -12,6 +13,22 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query card v169 — the eye-catching card (30 Nov 2026)
+
+Ref: design-refs/query-card-v169/query-card-v169.html (the right-hand card, `#pf`; sha256 5b2fe635…f1a8) and its screens. Report: reports/query-card-v169/REPORT.md. Branch `query-card-v169` (cut from 325520779), NOT merged.
+
+The rules (Nick's baked decisions; do not reopen):
+1. **Desktop only, two guards.** Every rule is inside `min-width: 768px` and keyed to `.k169`, which QcCard152 sets only when `useIsMobile()` is false (the phone's To-do sheet draws the same component). The shared tabs (Agent, Materials, Notes) take the look through an opt-in `k169` prop: the agent card and the phone sheet pass none. P1 (qc169Phone.measure.ts) compares every element's styles at 390 with the base build.
+2. **Tracking.** `roles169` (lib/qcard169) names each bubble: `slip` / `offer` / `pass` the agent's latest reply, `old` an earlier one, `big` the query before any reply. The newest sits above the footer (a growing `::before`, never `justify-content: flex-end`, which cannot scroll). The mark behind and the dotted path are measured off the thread (QcThread169), absolute, and take no room.
+3. **Colours come from lib/stageColours**: `STAGE_TRACKING` (postmark, the mark behind, its day count); the stripe is the stage's `edge`, the inside its `tint`. A tab's disc is `softOf(stage)`: the requested shade, the pale navy for an Offer.
+4. **Offer is navy `#2a3a52`** (`bandInk` / `stageInk` give cream on it; `lightBand` is the pale navy wherever a light shade is needed), and its mark is the nib. `offer169.css` holds the cream for surfaces whose own sheets state ink. Below 768 the Offer is lib/phoneOffer's, read at the moment of use; nothing else may read it.
+5. **"Congratulations!"** is the one place the app voices a view on news. The hawk is one asset, `OFFER_HAWK` (QcBubble152): replace the file, bump `?v=`.
+6. **A pass keeps its status badge and has no marker** (the mock; the brief's "no badge" is the marker).
+7. **Every door is the one card.** Pip is too (desktop): `card1522.practice`, nothing editable, nothing written. Closed queries show what went, never a request that will not be answered.
+8. **The copies**: the landing's desktop pile (trackCard.css, `mk-qc-pile--desk`), and QcCard154's `preview` (the white capsule in place of the label). Copy and timing unchanged.
+
+Locks: tests/e2e/qc169.measure.ts (T1–T3, H1, C1, C2, D1, D2, E1, M1; `QC169_MUTATE=<lock>`), qc169Phone.measure.ts (P1), stageColours.test.ts (D1's static half), statusMarksV3.test.tsx (the nib against the mock).
 
 ## Query list default v1 — grouped by what's next, next date first (30 Nov 2026)
 

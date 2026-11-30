@@ -4,11 +4,11 @@
  *
  * To-do journeys v1 (design-refs/todo-journeys-v1/) — the pure half of the desks' shared parts.
  *
- * ⚠️ THE STAGE THREAD IS THE PLUMAGE'S (lib/stageColours): the line under the navy desk bar is the query's status band —
+ * ⚠️ THE STAGE THREAD IS THE PLUMAGE'S (lib/stageColours): the line under the navy desk bar is the query's status band (the pale navy for an Offer: the desk's bar is itself navy) —
  *    the colour of the strip across the preview card's head — and the card column's ground starts at the stage's tint.
  *    An own task and a housekeeping row have no single stage: no line, the neutral ground (null here).
  */
-import { STAGE_COLOURS, statusBand } from "./stageColours";
+import { STAGE_COLOURS, lightBand } from "./stageColours";
 import { wsStage, type WsTask } from "./todoWs";
 
 export interface ThreadColours { band: string; tint: string; edge: string }
@@ -16,7 +16,7 @@ export interface ThreadColours { band: string; tint: string; edge: string }
 export function stageThread(t: WsTask): ThreadColours | null {
   const s = wsStage(t);
   if (!s || !t.query) return null;
-  return { band: statusBand(t.query.status), tint: STAGE_COLOURS[s].tint, edge: STAGE_COLOURS[s].edge };
+  return { band: lightBand(t.query.status), tint: STAGE_COLOURS[s].tint, edge: STAGE_COLOURS[s].edge };
 }
 
 /** the custom properties todoJourneys.css reads for the thread; undefined where the task has none */

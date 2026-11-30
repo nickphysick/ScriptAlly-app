@@ -1,0 +1,117 @@
+[
+ {
+  "name": "partial: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "partial: Partial Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"GP\"}"
+ },
+ {
+  "name": "full: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "full: Partial Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"GP\"}"
+ },
+ {
+  "name": "full: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Partial Sent\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "full: Full Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"GP\"}"
+ },
+ {
+  "name": "offer: Full Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"GP\"}"
+ },
+ {
+  "name": "offer: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "offer: Offer",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"GP\"}"
+ },
+ {
+  "name": "rr: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "rr: Full Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"RV\"}"
+ },
+ {
+  "name": "rr: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "rr: Revise & Resubmit",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Revise & Resubmit\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"RV\"}"
+ },
+ {
+  "name": "signed: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "signed: Full Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"SO\"}"
+ },
+ {
+  "name": "signed: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "signed: Offer",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"SO\"}"
+ },
+ {
+  "name": "signed: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Signed\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "withdrew: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "withdrew: Partial Requested",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"dir\":\"in\",\"shown\":true,\"badge\":true,\"seal\":\"WP\"}"
+ },
+ {
+  "name": "withdrew: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Withdrawn\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "closed: yours",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"dir\":\"out\",\"shown\":true,\"badge\":true,\"seal\":null}"
+ },
+ {
+  "name": "closed: a pass has its badge and no marker",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Rejected\",\"dir\":null,\"shown\":false,\"badge\":true,\"seal\":\"GP\"}"
+ }
+]

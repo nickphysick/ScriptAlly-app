@@ -6954,6 +6954,26 @@ export const Queries: React.FC<{
     const evs = practice.log.map((d) => ({ id: d.id, ...d.data }));
     const ledgerRows = buildTimelineRows(evs, practice.query, practice.agent);
     const now0 = Date.now();
+    /* Query card v169, Part E — on a desktop Pip is the one shared card, over the same derivation as a real query's
+       (buildCardView on his in-memory objects). Nothing on it can be edited and nothing it does is written. */
+    if (qcDesk) {
+      const row = stampRows([pipRow], [practice.agent], { quietWeeks: qcQuietWeeks, nowMs: now0, reminders: false })[0] ?? pipRow;
+      const pms = trackedManuscript ?? manuscripts[0] ?? null;
+      const pv = buildCardView({
+        row, q: practice.query, ag: practice.agent, ms: pms as Manuscript | null, events: evs as Record<string, unknown>[], packages, queries: [practice.query], manuscripts,
+        nowMs: now0, quietWeeks: qcQuietWeeks, desk: true, free: !packagesUnlocked(entitlement),
+      });
+      const none = () => {};
+      const no = async () => false;
+      const leave = () => endWalk(walkRef.current === "done" ? "clear" : "early");
+      return (
+        <QcQueryCard149 {...pv.display} v152={pv.v152} card1522={{ practice: { agentLine: PIP_AGENT_LINE }, onFoot: (a) => { if (a === "resp") openPipResp(); } }}
+          mode="view" onMode={none} onClose={leave} onStep={none} onPrimary={none} onCloseQuery={none} onContactList={none} onCopyEmail={none}
+          onAgentField={none} onOpenPiece={none} onAddNote={none} onRespond={no} onSaveEdits={no}
+          index={0} total={1} notes={[]} packageChoices={[]} packageKey={null} pieces={[]} stepChoices={[]} removable={() => []}
+          onReply152={none} onEditStep152={none} />
+      );
+    }
     const stand = (
       <StandCard key={PIP_ID} view={standCard({
         status: pipRow.status, first: "Pip", agency: PIP_AGENCY, court: pipRow.court, stageStartMs: pipRow.stageStartMs,

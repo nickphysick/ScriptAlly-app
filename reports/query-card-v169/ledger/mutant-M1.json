@@ -1,0 +1,62 @@
+[
+ {
+  "name": "queried: on open",
+  "ok": false,
+  "got": "[\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\"]"
+ },
+ {
+  "name": "queried: no arrival class",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "partial: on open",
+  "ok": false,
+  "got": "[\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\"]"
+ },
+ {
+  "name": "partial: no arrival class",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "full: on open",
+  "ok": false,
+  "got": "[\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\"]"
+ },
+ {
+  "name": "full: no arrival class",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "offer: on open",
+  "ok": false,
+  "got": "[\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\"]"
+ },
+ {
+  "name": "offer: no arrival class",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "closed: on open",
+  "ok": false,
+  "got": "[\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\",\"k169In\"]"
+ },
+ {
+  "name": "closed: no arrival class",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "the save landed",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "on save",
+  "ok": true,
+  "got": "none"
+ }
+]

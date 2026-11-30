@@ -2,8 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Status marks v3 — SM3-9: the landing's sixth status glyph (the offer) is the star seal, read against the
- * reference's own SEAL_SOLID, in `currentColor` with no hex. The other five entries are unchanged.
+ * Status marks v3 — SM3-9: the landing's sixth status glyph (the offer) is the pen nib (Query card v169), read against
+ * the reference's own path, in `currentColor` with no hex. The other five entries are unchanged.
  */
 import { describe, expect, it } from "vitest";
 import React from "react";
@@ -11,18 +11,17 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StatusGlyph, STATUS_GLYPH_COUNT } from "./marketingMarks";
 
-const refHtml = readFileSync(new URL("../../design-refs/status-marks-v3.html", import.meta.url), "utf8");
-const block = JSON.parse(/<pre id="paths">([\s\S]*?)<\/pre>/.exec(refHtml)?.[1] ?? "{}") as Record<string, unknown>;
-const SEAL_SOLID = block[Object.keys(block).find((k) => k.startsWith("SEAL_SOLID "))!] as string;
+const refHtml = readFileSync(new URL("../../design-refs/query-card-v169/query-card-v169.html", import.meta.url), "utf8");
+const NIB = /nib:RING\+'<path fill-rule="evenodd" d="([^"]+)"/.exec(refHtml)![1];
 const HEX = /#[0-9a-f]{3,8}\b/i;
 
 describe("SM3-9 landing", () => {
-  it("the sixth STATUS_GLYPHS entry renders SEAL_SOLID, filled, evenodd, with no hex", () => {
+  it("the sixth STATUS_GLYPHS entry renders the nib, filled, evenodd, with no hex", () => {
     expect(STATUS_GLYPH_COUNT).toBe(6);
     const h = renderToStaticMarkup(<StatusGlyph index={5} />);
     const paths = [...h.matchAll(/<path\b([^>]*)>/g)].map((m) => m[1]);
     expect(paths).toHaveLength(1);
-    expect(/\sd="([^"]*)"/.exec(paths[0])?.[1]).toBe(SEAL_SOLID);
+    expect(/\sd="([^"]*)"/.exec(paths[0])?.[1]).toBe(NIB);
     expect(paths[0]).toContain('fill="currentColor"');
     expect(paths[0]).toContain('fill-rule="evenodd"');
     expect(paths[0]).toContain('stroke="none"');
