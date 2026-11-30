@@ -37,7 +37,7 @@ export interface QcBar153Props {
   loading: boolean;
   showing: number;
   total: number;
-  /** v172.5 — the Action needed count, read "41 need you · 88 in all" while nothing narrows the list (none on Birds-eye) */
+  /** v172.5 — the Needs action count, read "41 need you · 88 in all" while nothing narrows the list (none on Birds-eye) */
   need?: number | null;
   find: string;
   onFind: (v: string) => void;

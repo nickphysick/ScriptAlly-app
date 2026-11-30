@@ -53,7 +53,7 @@ describe("v172.5 · 2 the ring replaces the three counts and the Include closed 
     expect(html).toMatch(/<section class="qs172-s qs172-ring"[^>]*>.*What’s next/);
     expect(html).not.toMatch(/qs172-seg|Include closed/);
   });
-  it("the key: Action needed (its parts indented), No action needed, Closed — the parts' counts sum to the total", async () => {
+  it("the key: Needs action (its parts indented), No action needed, Closed — the parts' counts sum to the total", async () => {
     const k = keyRows(await render());
     expect(k).toEqual([["act", 7], ["req", 3], ["nudge", 1], ["nodate", 2], ["close", 1], ["wait", 4], ["closed", 2]]);
     const parts = k.filter(([key]) => key !== "act");
@@ -71,7 +71,7 @@ describe("v172.5 · 2 the ring replaces the three counts and the Include closed 
     expect(seg).toMatch(/role="button"/);
     expect(seg).toMatch(/aria-pressed="false"/);
   });
-  it("at rest the centre reads the Action needed count over “need you”", async () => {
+  it("at rest the centre reads the Needs action count over “need you”", async () => {
     expect(centre(await render())).toBe("7 / need you");
   });
   it("picking “Materials requested” from rest leaves only its rows, the centre reads “3 / of 13”; picking it again shows everything", async () => {

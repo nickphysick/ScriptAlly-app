@@ -4,7 +4,7 @@
  *
  * Query Centre v172.5 — Phase 1, the model: what's next. Every query lands in exactly one of seven parts (Offer to
  * answer · Materials requested · Nudge due · Reply date needed · Consider closing · In their window · Closed); the
- * panel shows or hides parts (`hide`, beside `closed`); the list's Action needed group takes in the undated.
+ * panel shows or hides parts (`hide`, beside `closed`); the list's Needs action group takes in the undated.
  */
 import { describe, expect, it } from "vitest";
 import { QueryStatus } from "../types";
@@ -56,9 +56,9 @@ describe("v172.5 · 1b picking parts filters the list", () => {
 
 describe("v172.5 · 1c the part's chip", () => {
   const act = { ...L.EMPTY172, hide: ["window"] as L.Stand172[], closed: false };
-  it("exactly the five action parts: “Action needed”", () => {
-    expect(L.standText172(act)).toBe("Action needed");
-    expect(L.chips172(act, () => {}).map((c) => c.label)).toEqual(["Action needed"]);
+  it("exactly the five action parts: “Needs action”", () => {
+    expect(L.standText172(act)).toBe("Needs action");
+    expect(L.chips172(act, () => {}).map((c) => c.label)).toEqual(["Needs action"]);
   });
   it("exactly In their window: “No action needed”; otherwise the shown names joined", () => {
     expect(L.standText172({ ...L.EMPTY172, hide: ["offer", "req", "nudge", "nodate", "close"], closed: false })).toBe("No action needed");

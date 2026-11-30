@@ -267,7 +267,7 @@ export const QcSmart172: React.FC<QcSmart172Props> = ({ rows, ctx, showing, tota
    Parts in order: the five that need you (darkest first), No action needed as one pale part, Closed. Picking a part (its
    segment, its key row, or a group heading) is lib/smart172 pickPart172. */
 const SW172: Record<string, string> = { offer: "#1c130f", req: "#2a3a52", nudge: "#5c6d88", nodate: "#7d8aa0", close: "#a3adbf", wait: "#dce1e8", closed: "#efeae3" };
-const RING_LABEL: Record<string, string> = { ...Object.fromEntries(STAND172.map((x) => [x.k, x.label])), act: "Action needed", wait: "No action needed", closed: "Closed" };
+const RING_LABEL: Record<string, string> = { ...Object.fromEntries(STAND172.map((x) => [x.k, x.label])), act: "Needs action", wait: "No action needed", closed: "Closed" };
 const SHORT172: Record<string, string> = { act: "need you", offer: "offers", req: "requested", nudge: "to nudge", nodate: "need a date", close: "to close", wait: "no action", closed: "closed" };
 const reducedMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 /** the ring's keys: ← ↑ the segment before, → ↓ the one after (wrapping), Enter or Space picks */

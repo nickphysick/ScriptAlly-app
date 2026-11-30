@@ -135,7 +135,7 @@ export interface QcPage151Props {
   sort: Sort151;
   onSort: (s: Sort151) => void;
   sections: Section<QcRow>[];
-  /** v172.5 — the Action needed group's count, for the list toolbar's "41 need you · 88 in all" */
+  /** v172.5 — the Needs action group's count, for the list toolbar's "41 need you · 88 in all" */
   need?: number | null;
   phraseOf: (r: QcRow) => string;
   nowMs: number;

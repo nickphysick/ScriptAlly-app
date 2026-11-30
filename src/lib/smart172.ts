@@ -20,7 +20,7 @@ export const STAND172: readonly { k: Stand172; label: string }[] = [
   { k: "offer", label: "Offer to answer" }, { k: "req", label: "Materials requested" }, { k: "nudge", label: "Nudge due" },
   { k: "nodate", label: "Reply date needed" }, { k: "close", label: "Consider closing" }, { k: "window", label: "In their window" },
 ];
-/** the parts Action needed is made of, and No action needed */
+/** the parts Needs action is made of, and No action needed */
 export const ACT172: readonly Stand172[] = ["offer", "req", "nudge", "nodate", "close"];
 export const WAIT172: readonly Stand172[] = ["window"];
 /** a due-date range in days from today (the ends are open: "or earlier" / "or later"), and whether undated ones count */
@@ -181,12 +181,12 @@ export function chips172(s: Smart172, set: (p: Partial<Smart172>) => void): { ke
   return out;
 }
 
-/** v172.5 — what the ring is showing, in words: "Action needed" (exactly the five action parts), "No action needed"
+/** v172.5 — what the ring is showing, in words: "Needs action" (exactly the five action parts), "No action needed"
  *  (exactly In their window), else the shown names joined, Closed last; "Closed hidden" when only Closed is off */
 export function standText172(s: Smart172): string {
   const shown = STAND172.filter((x) => !s.hide.includes(x.k)).map((x) => x.k);
   const only = (ks: readonly Stand172[]) => !s.closed && shown.length === ks.length && ks.every((k) => shown.includes(k));
-  if (only(ACT172)) return "Action needed";
+  if (only(ACT172)) return "Needs action";
   if (only(WAIT172)) return "No action needed";
   if (!s.hide.length) return s.closed ? "" : "Closed hidden";
   const names = [...STAND172.filter((x) => shown.includes(x.k)).map((x) => x.label), ...(s.closed ? ["Closed"] : [])];

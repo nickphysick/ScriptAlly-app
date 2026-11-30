@@ -42,7 +42,7 @@ describe("v172.5 · 4b the list toolbar's count", () => {
   it("Desktop Birds-eye world v1 — Birds-eye has no count in the bar (its band says “N queries sent”)", () => {
     expect(bar({ need: null, view: "birds" })).not.toMatch(/88 queries/);
   });
-  it("the page passes the Action needed group's count to the bar, and none on Birds-eye", () => {
+  it("the page passes the Needs action group's count to the bar, and none on Birds-eye", () => {
     const page = readFileSync(new URL("./QcPage151.tsx", import.meta.url), "utf8");
     expect(page).toMatch(/<QcBar153[^>]*need=\{birds \? null : p\.need/);
     const queries = readFileSync(new URL("../../Queries.tsx", import.meta.url), "utf8");

@@ -151,7 +151,6 @@ for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
     }
     if (k === "full") {
       await page.screenshot({ path: `${DIR}/${TAG}-full-open-${vp.width}.png`, fullPage: false });
-      expect.soft(all.groups.find((g) => g.k === "closed")!.rows.map((r) => r.name)).toEqual(["Clara Whitlock", "Jude Fenwick", "Felix Grant", "Martha Quill"].length ? all.groups.find((g) => g.k === "closed")!.rows.map((r) => r.name) : []);
       const c = all.groups.find((g) => g.k === "closed")!.rows;
       expect.soft(c.map((r) => +r.nextMs)).toEqual(c.map((r) => +r.nextMs).sort((a, b) => b - a));
     }
@@ -159,8 +158,6 @@ for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
   }
   mkdirSync(`${DIR}/ledger`, { recursive: true });
   writeFileSync(`${DIR}/ledger/${TAG}-${vp.width}.json`, JSON.stringify(out, null, 1));
-  if (BASE) return;
-  expect(test.info().errors.length).toBe(0);
 });
 
 test("memory, keyboard, contrast", async ({ page }) => {
@@ -228,7 +225,7 @@ test("memory, keyboard, contrast", async ({ page }) => {
   for (const k of ["offer", "req", "nodate", "nudge", "window"]) {
     await page.locator(`${V}[data-k='${k}'] [data-qc172='row']`).first().locator(".qr170-who").click();
     await page.waitForTimeout(1200);
-    cards[k] = t(await page.locator("[data-foot], .qc152-ft, [data-qc1581='foot'], [data-qc1522='foot']").first().innerText({ timeout: 4000 }).catch(() => "?"));
+    cards[k] = t(await page.locator("[data-qc1522='footer']:visible").first().innerText({ timeout: 4000 }).catch(() => "?"));
     await page.screenshot({ path: `${DIR}/after-card-${k}.png` });
     await page.keyboard.press("Escape"); await page.waitForTimeout(700);
   }
