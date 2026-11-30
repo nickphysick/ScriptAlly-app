@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Landing track card v1 (30 Nov; ref design-refs/landing-track-card-v1; report reports/landing-track-card-v1/REPORT.md) is what "Every query tracked" draws on both layouts.** The card is today's slide-out query card (v168): `HeroCard.tsx` (markup), `trackCard.ts` (words, days, stages, marks), `trackCardStory.ts` (the story), `trackCard.css` (`mk-qc-*`). It supersedes every note below about the card's October look, `playShort`, the popover, the flips, the fly-past, the cast shadow, "Play again" and the four back cards.
+- **Landing track card v1 (30 Nov; ref design-refs/landing-track-card-v1; report reports/landing-track-card-v1/REPORT.md) is what "Every query tracked" draws on both layouts.** The card is today's slide-out query card (v168): `HeroCard.tsx` (markup), `trackCard.ts` (words, days, stages, marks), `trackCardStory.ts` (the story), `trackCard.css` (`mk-qc-*`). It supersedes every note below about the card's October look, `playShort`, the popover, the flips, the fly-past, the cast shadow, "Play again" and the four back cards. **v1.1 (30 Nov):** the phone hawk is 75px wide in the gap right of the card and never covers the footer button or the quote (LT-6, pixel by pixel); the quiet footer button wears the app's outline; HERO_SHADOW, HERO_FLY and hawk-fly.webp are gone.
   - The band follows the STATUS through `lib/stageColours`; no stage hex may be written in src/marketing (landingTrackCard.test.ts). Nothing on the landing draws a grid card.
   - The story loops for ever; there is no replay button. "At rest" for a measurement is `data-story="hold"`, six seconds.
   - Every trackCard.css rule is two classes: the phone page's `.mk-wl :where(span …)` reset comes later and wins at one.

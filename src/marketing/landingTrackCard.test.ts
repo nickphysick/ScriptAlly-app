@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NO_QUERY_RIM, STAGE_COLOURS, quietBackground } from "../lib/stageColours";
 import { QueryStatus } from "../types";
-import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS } from "./trackCard";
+import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
 import { TRACK_MS } from "./trackCardStory";
 import { HeroCard } from "./HeroCard";
 
@@ -71,6 +71,13 @@ describe("the story is the baked one", () => {
 });
 
 describe("the card", () => {
+  it("draws the quiet footer button with v168's own outline, read from the app's rule", () => {
+    const rule = (css: string, sel: string) => css.slice(css.indexOf(sel + " {") + sel.length + 2).split("}")[0].trim();
+    const app = readFileSync(join(process.cwd(), "src/components/queries/centre/qcv152card.css"), "utf8"), navy = /--mk-navy:\s*([^;]*);/.exec(read("marketing.css"))![1];
+    expect(app).toContain(".qc152 .qc152-rbtn.gh {");
+    expect(rule(read("trackCard.css"), ".mk-qc-pile .mk-qc-rbtn.mk-gh").replaceAll("var(--mk-navy)", navy)).toBe(rule(app, ".qc152 .qc152-rbtn.gh"));
+    for (const f of Object.values(TRACK_FOOT)) expect(footHtml(f), f.button).toContain(f.primary ? 'class="mk-qc-rbtn mk-nv"' : 'class="mk-qc-rbtn mk-gh"');
+  });
   it("draws nothing of the October card", () => {
     expect(text(markup()), "the render is the card").toContain("Full requested");
     for (const f of CARD) for (const gone of ["With you", "With the agent", "mk-lc"]) expect(bare(read(f)), `${f}: ${gone}`).not.toContain(gone);
