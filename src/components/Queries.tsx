@@ -2675,7 +2675,7 @@ export const Queries: React.FC<{
         import.meta.env.MODE === "production" ? (queries as Query[]) : padLiveQueries(queries as Query[], agents, Date.now()),
         agents, activities, Date.now());
       if (qmPhone) return rows;
-      const stamped = stampRows(rows, agents, { quietWeeks: qcQuietWeeks, nowMs: Date.now() });
+      const stamped = stampRows(rows, agents, { quietWeeks: qcQuietWeeks, nowMs: Date.now(), reminders: false });
       /* v155 — a dev-only review aid (lib/qcReviewAid155): the quiet state or day one, by taking rows away. The mode
          check is here so a production build drops the module. */
       const aid155 = import.meta.env.MODE !== "production" ? qcStateAid() : null;

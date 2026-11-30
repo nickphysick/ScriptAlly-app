@@ -21,7 +21,7 @@ import {
 import { nextLine } from "../../../lib/qcRowLines";
 import { nextDoor } from "../../../lib/queryActions/entry";
 import { buildTimelineRows } from "../../reading-pane/QueryTimeline";
-import { nudgeMsOf, stampRows, stateOf, queryState as qsOf } from "../../../lib/queryState";
+import { nudgeMsOf, remindedMs, stampRows, stateOf, queryState as qsOf } from "../../../lib/queryState";
 /** v161 — the key of a nudge drawn from `lastNudgeSentDate` (no activity behind it, so it has no ✎ Edit) */
 export const FIELD_NUDGE_KEY = "field-nudge";
 import { dayLabel as dayLabel152, heardWhat, sideOf as side152, type ThreadStepIn } from "../../../lib/qcThread152";
@@ -229,6 +229,7 @@ export function buildCardView(i: CardViewIn) {
           replyMs: row.expectedMs,
           nudgeMs: nudgeMsOf({ ...row, nrmn: !!nrmnRaw }, now),
           quietWeeks,
+          remindMs: remindedMs({ ...row, nrmn: !!nrmnRaw }, now),
           closeLeads: !!(row as { closeLeads?: boolean }).closeLeads,
           policyClose: policyCloses(q.status, nrmnRaw),
           toTell: phase === "signed" && offerEv?.tellLater !== true ? 0 : toTell,

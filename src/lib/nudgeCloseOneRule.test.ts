@@ -7,7 +7,7 @@
  * at EVERY stage that waits on the agent (Queried, Partial sent, Full sent, Resubmitted); otherwise it is NUDGED.
  * Every surface reads the one rule (`nrmnFor` + `policyCloses`, lib/taskPrecedence), so they all agree:
  *   · the task engine (`replyTaskFor` → the To-do task, With you's task; db.tsx calls the same `nrmnFor`)
- *   · the Query Centre's stamped row (`stampRows` → `closeLeads`): its Next box (`next169`), its row button (`rowAct`)
+ *   · the Query Centre's stamped row (`stampRows` → `closeLeads`): its Next box (`nextCell172`), its row button (`rowAct`)
  *   · the query card's footer and the phone's query sheet (`footer1522`, from the same stamped row)
  * Red on the build before v2.1: Partial / Full sent said Nudge in the Query Centre (the policy counted at Queried only),
  * and the task adapter ignored the query's own override.
@@ -18,7 +18,7 @@ import { QueryStatus, type Agent, type Query } from "../types";
 import { buildQcRows, type QcRow } from "./qcSummary";
 import { stampRows, type Stamped } from "./queryState";
 import { replyTaskFor } from "./taskPrecedence";
-import { next169 } from "./next169";
+import { nextCell172 } from "./nextCell172";
 import { rowAct } from "./qc1512";
 import { footer1522 } from "./qcFoot1522";
 
@@ -63,7 +63,7 @@ function surfaces(c: Case) {
     nudgeMs: null, quietWeeks: 4, closeLeads: !!r.closeLeads, toTell: 0, askedFor: null, closedMs: null, closedHow: null });
   return {
     "task (With you, To-do)": askOf(task),
-    "Query Centre Next box": askOf(next169(r, NOW).value),
+    "Query Centre Next box": askOf(nextCell172(r, NOW).mode),
     "Query Centre row button": askOf(rowAct(r, NOW)?.label),
     "card footer and phone sheet": askOf(foot.button?.act),
   };

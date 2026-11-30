@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 import { QueryStatus } from "../types";
 import { closeLeads, queryState, stampRows, type StateInput } from "./queryState";
 import { replyTask, NUDGE_GRACE_DAYS } from "./taskPrecedence";
-import { next169 } from "./next169";
+import { nextCell172 } from "./nextCell172";
 import type { QcRow } from "./qcSummary";
 
 const DAY = 86_400_000;
@@ -50,8 +50,9 @@ describe("v2 — no reply means no: Close it, not a nudge, 14 days past the date
     const [no] = stampRows([base], [{ id: "a1", noResponseMeansNo: true }], c4);
     const [all] = stampRows([base], [{ id: "a1", noResponseMeansNo: false }], c4);
     expect([no.qs, no.closeLeads, all.qs, all.closeLeads]).toEqual(["quiet", true, "nudge", false]);
-    expect(next169(no as unknown as QcRow, NOW).value).toBe("Consider closing");
-    expect(next169(all as unknown as QcRow, NOW).value).toBe("Nudge");
+    expect(nextCell172(no as unknown as QcRow, NOW).value).toBe("Gone quiet");
+    expect(nextCell172(no as unknown as QcRow, NOW).line).toMatch(/close it$/);
+    expect(nextCell172(all as unknown as QcRow, NOW).value).toBe("Nudge");
   });
   it("With you and To-do (the task): close for no reply means no, nudge for the rest", () => {
     const inp = (nrmn: boolean) => ({ status: QueryStatus.QUERIED, expectedMs: NOW - 14 * DAY, responseDeadline: new Date(NOW - 14 * DAY).toISOString(),
