@@ -269,5 +269,5 @@
   /* Plumage colours v1 — the Offers chip is the offer's flat navy: no glass over it (no gradient on an offer surface) */
   .qc151.qc153 .qc153-sec[data-offer] small { background: var(--sw); }
   .qc151.qc153 .qc1533-rule { display: block; flex: 1 1 0; min-width: 12px; height: 1px; margin: 0 4px; background: rgba(28, 19, 15, 0.14); }
-  .qc151.qc153 .qc153-sec em, .qc151.qc153 .qc153-sec .qc153-lnk--r { margin-left: 0; text-align: right; }
+  .qc151.qc153 .qc153-sec em { margin-left: 0; text-align: right; }
 }

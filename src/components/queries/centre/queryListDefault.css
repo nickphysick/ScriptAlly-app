@@ -11,3 +11,15 @@
   .qc151.qc153 .qc169 .qld-sec.qc153-sec small { display: inline; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
   .qc151.qc153 .qc169 .qld-sec.qc153-sec em { flex: 1; margin-left: 6px; text-align: left; font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
 }
+
+/* ── the folds: Consider closing past five, and Closed ── */
+@media (min-width: 768px) {
+  .qc169 .qld-fold { display: flex; align-items: center; gap: 12px; margin: 6px 18px 12px; padding: 10px 14px; border-radius: 12px; background: #f7f4ef; color: #4a4f5a; }
+  .qc151 .qc169 .qld-fold > span { font: 400 15px/1.4 var(--sp-serif) !important; }
+  .qc169 .qld-st { display: flex; padding-left: 4px; }
+  .qc151 .qc169 .qld-st i { display: grid; place-items: center; width: 30px; height: 30px; margin-left: -4px; border-radius: 50%; box-shadow: 0 0 0 2px #f7f4ef; color: #1c130f; font: normal 600 11px/1 var(--sp-serif) !important; }
+  .qc151 .qc169 .qld-show { all: unset; box-sizing: border-box; margin-left: auto; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, 0.07), 0 1px 2px rgba(31, 38, 51, 0.05); color: #2a3a52; font: 600 14px/34px var(--sp-serif) !important; cursor: pointer; }
+  .qc151 .qc169 .qld-hide { all: unset; flex: none; color: #2a3a52; font: 600 14px/1.2 var(--sp-serif) !important; cursor: pointer; }
+  .qc151 .qc169 .qld-hide:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .qc151 .qc169 .qld-show:focus-visible, .qc151 .qc169 .qld-hide:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; border-radius: 6px; }
+}

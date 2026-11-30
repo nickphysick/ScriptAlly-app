@@ -15,6 +15,8 @@
  *    group passes, and the next group's header (later in the table) paints over it when it arrives.
  */
 import "./queryListDefault.css";
+import { FOLD_DISCS, FOLD_PAST, foldLine, foldStatus, type FoldKey } from "../../../lib/queryListFolds";
+import type { QcFolds } from "../../../lib/qcViewMemory";
 import { ACT172, listWhy172 } from "../../../lib/smart172";
 import React, { useEffect, useRef, useState } from "react";
 import { useStableFn } from "../../../lib/useStableFn";
@@ -33,9 +35,9 @@ import { head1522 } from "../../../lib/qc1522";
 import { QcHeader1531 } from "./QcHeader1531";
 import { QcBar153 } from "./QcBar153";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
-import { FOLD_LINE, foldInitials, isFoldKey } from "../../../lib/qc153";
+import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
-import { STAGE_COLOURS } from "../../../lib/stageColours";
+import { statusBand, STAGE_COLOURS } from "../../../lib/stageColours";
 import { FirstPanel155, QuietPanel155 } from "./QcState155";
 import { RailSk172, Skeleton172 } from "./QcSk172";
 import { arrival172 } from "../../../lib/arrival172";
@@ -121,6 +123,9 @@ export interface QcPage151Props {
   onClearApplied: () => void;
   /** Query list default v1 — the writer's quiet setting, for Consider closing's words */
   quietWeeks: number;
+  /** …and its folds, remembered on the device with the grouping and the sort */
+  folds: QcFolds;
+  onFold: (k: FoldKey, open: boolean) => void;
   /* the table */
   group: GroupBy;
   onGroup: (g: GroupBy) => void;
@@ -185,8 +190,6 @@ const DateCell: React.FC<{ ms: number | null; nowMs: number; probe: string }> = 
   return <td className="qc1511-d" data-qc151={probe}>{y.dm}{y.yr ? <span className="qc1511-yr"> {y.yr}</span> : null}</td>;
 };
 
-const OPENED_KEY = "qh.qc.folds153";
-const readOpened = (): Set<string> => { try { return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY) ?? "[]") as string[]); } catch { return new Set(); } };
 const COLLAPSE_KEY = "qh.qc.collapsed1511";
 const readCollapsed = (): Set<string> => { try { return new Set(JSON.parse(sessionStorage.getItem(COLLAPSE_KEY) ?? "[]") as string[]); } catch { return new Set(); } };
 
@@ -371,13 +374,12 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
   };
 
   const empty = p.sections.length === 0;
-  /* v153 — a fold opens in place, for the session */
-  const [opened, setOpened] = useState<Set<string>>(readOpened);
-  const openFold = (k: string, on: boolean) => setOpened((c) => {
-    const n = new Set(c); if (on) n.add(k); else n.delete(k);
-    try { sessionStorage.setItem(OPENED_KEY, JSON.stringify([...n])); } catch { /* a private window */ }
-    return n;
-  });
+  /* Query list default v1 — a fold opens in place and is remembered on the device; the focus goes to its other button */
+  const setFold = (k: FoldKey, on: boolean, from: HTMLElement) => {
+    const grp = from.closest("[data-qc1511='group']");
+    p.onFold(k, on);
+    requestAnimationFrame(() => grp?.querySelector<HTMLElement>(on ? "[data-qld='hide']" : "[data-qld='show']")?.focus({ preventScroll: true }));
+  };
   /* v154 — each group's queries are a 3-across grid of small cards (the slip's successor: same row, facts and act) */
   /* v161 — stable callbacks, so a row whose query did not change is not re-rendered for a new closure */
   const onOpen154 = useStableFn(p.onOpen), onAct154 = useStableFn(p.onAct);
@@ -457,36 +459,30 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
               ) : wrap169(p.sections.map((s) => {
                 /* Query list default v1 — one Needs action heading over its five piles */
                 const top = whatsNext && s.key === actFirst ? <div className="qld-top" data-qld="top"><b>Needs action</b><small>{actN}</small></div> : null;
-                const folds = isFoldKey(p.group, s.key) && !only;
-                const fk = s.key === "quiet" ? "quiet" : "closed";
-                if (folds && !opened.has(s.key)) {
-                  const st = foldInitials(s.rows);
-                  return (
-                    <div key={s.key} className={`qc153-fold qc153-fold--${fk}`} data-qc153="fold" data-k={s.key} data-qc154="head" data-label={s.label} data-count={s.rows.length}>
-                      <div className="qc153-ftx"><b>{s.label}</b><small>{s.rows.length}</small><p>{FOLD_LINE[fk]}</p></div>
-                      <span className="qc153-stack" aria-hidden="true">
-                        {st.shown.map((x) => <span key={x.id} className="qc153-sm">{x.initials}</span>)}
-                        {st.more ? <span className="qc153-sm qc153-sm--more">+{st.more}</span> : null}
-                      </span>
-                      <button type="button" className="qc153-lnk" data-qc153="show-all" aria-expanded={false} onClick={() => openFold(s.key, true)}>Show all →</button>
-                    </div>
-                  );
-                }
+                const fk: FoldKey | null = s.key === "closed" && (whatsNext || p.group === "status") ? "closed" : whatsNext && s.key === "close" && s.rows.length > FOLD_PAST ? "close" : null;
+                /* a pile picked in the panel is the only group: it shows its rows */
+                const folds = fk != null && !(only && p.showing !== p.total);
+                const open = !folds || p.folds[fk!] === true;
                 const why = whatsNext ? listWhy172(s.key, p.quietWeeks) : undefined;
                 const isAct = whatsNext && (ACT172 as readonly string[]).includes(s.key);
                 return (
                   <React.Fragment key={s.key}>{top}
-                  <section className={`qc153-grp${isAct ? " is-act" : ""}`} data-qc1511="group" data-k={s.key} aria-label={s.label || "Queries"}>
+                  <section className={`qc153-grp${isAct ? " is-act" : ""}`} data-qc1511="group" data-k={s.key} id={folds ? `qc-fold-${fk}` : undefined} aria-label={s.label || "Queries"}>
                     {s.label ? (
                       <div className={`qc153-sec${whatsNext ? " qld-sec" : ""}`} data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
                         style={{ "--sw": sectionSwatch(p.group, s.key) } as React.CSSProperties}>
                         <b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small>{whatsNext ? null : <i className="qc1533-rule" aria-hidden="true" />}
-                        {folds
-                          ? <button type="button" className="qc153-lnk qc153-lnk--r" data-qc153="fold-away" aria-expanded={true} onClick={() => openFold(s.key, false)}>Fold away</button>
-                          : why ? <em>{why}</em> : null}
+                        {why ? <em>{why}</em> : whatsNext ? <em aria-hidden="true" /> : null}
+                        {folds && open ? <button type="button" className="qld-hide" data-qld="hide" aria-expanded={true} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, false, e.currentTarget)}>Hide</button> : null}
                       </div>
                     ) : null}
-                    <div className="qc154-grid" data-qc154="grid">{s.rows.map(card)}</div>
+                    {open ? <div className="qc154-grid" data-qc154="grid">{s.rows.map(card)}</div> : (
+                      <div className="qld-fold" data-qld="fold">
+                        <span className="qld-st" aria-hidden="true">{s.rows.slice(0, FOLD_DISCS).map((r) => <i key={r.id} style={{ background: statusBand(foldStatus(r)) }}>{r.initials}</i>)}</span>
+                        <span>{foldLine(fk!, s.rows.length, p.quietWeeks)}</span>
+                        <button type="button" className="qld-show" data-qld="show" aria-expanded={false} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, true, e.currentTarget)}>Show</button>
+                      </div>
+                    )}
                   </section></React.Fragment>
                 );
               }))}

@@ -98,7 +98,7 @@ import type { LivingHeader } from "./shell/PageHeader";
 import { QcSentence } from "./queries/centre/QcSentence";
 import { QcWorkspaceHead, type QcDensity } from "./queries/centre/QcWorkspace";
 import { useQcListKeys } from "./queries/centre/useQcListKeys";
-import { readQcView, readQcVisit, writeQcView, writeQcVisit } from "../lib/qcViewMemory";
+import { type QcFolds, readQcView, readQcVisit, writeQcView, writeQcVisit } from "../lib/qcViewMemory";
 import { facesFor } from "../lib/qcFaces";
 import { QcCourts, QcCourtsSkeleton } from "./queries/centre/QcCourts";
 import { QcStrip } from "./queries/centre/QcStrip";
@@ -2520,6 +2520,9 @@ export const Queries: React.FC<{
   /* v152.2 §1.1 — the desktop's Group menu: Status, Action (\`attention\`), Package. The ungrouped list (the pill's ×) is
      for the visit only; the device remembers Action in its place. */
   const setQcGroup1522 = useCallback((g: GroupBy) => { setQcGroupState(g); writeQcView({ group: savedGroupOf(g) }); }, []);
+  /* Query list default v1 — the List's folds, remembered on the device with the grouping and the sort */
+  const [qcFolds, setQcFolds] = useState<QcFolds>(() => qcRemView.folds);
+  const onQcFold = (k: "close" | "closed", open: boolean) => { const f = { ...qcFolds, [k]: open }; setQcFolds(f); writeQcView({ folds: f }); };
   /** §2 — the Find field in the list head; remembered for the visit (v140 §F). */
   const [qcFind, setQcFind] = useState(() => qcRemVisit?.search ?? "");
 
@@ -8341,7 +8344,7 @@ export const Queries: React.FC<{
                     return best;
                   })() : null}
                   onClearApplied={() => { clear151(); setQcFind(""); setQcSmart(EMPTY172); }}
-                  quietWeeks={qcQuietWeeks} group={group1522} onGroup={setQcGroup1522} packageOk={pkgOk1522}
+                  quietWeeks={qcQuietWeeks} folds={qcFolds} onFold={onQcFold} group={group1522} onGroup={setQcGroup1522} packageOk={pkgOk1522}
                   sort={qcSort151} onSort={setQcSort151}
                   sections={showGridSkeleton ? [] : sections151}
                   /* v172.5 — the toolbar's "41 need you · 88 in all": the list's Needs action queries, whatever the grouping */

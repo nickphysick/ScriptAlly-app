@@ -39,13 +39,11 @@
 
   /* a group: its heading (v153's, smaller, on white) then its rows */
   .qc169 .qc153-grp { margin: 0; }
-  .qc169 .qc153-grp + .qc153-grp, .qc169 .qc153-fold + .qc153-grp, .qc169 .qc153-grp + .qc153-fold { border-top: 1px solid #efe8de; }
+  .qc169 .qc153-grp + .qc153-grp { border-top: 1px solid #efe8de; }
   .qc169 .qc153-sec.qc153-sec { margin: 0; padding: 14px 14px 8px 18px; gap: 10px; }
   .qc151 .qc169 .qc153-sec b { font: 400 19px/1.3 var(--sp-type) !important; }
   .qc169 .qc154-grid.qc154-grid { display: block; margin: 0; }
 
-  /* folded groups (gone quiet, closed): v153's fold, as a row of the card */
-  .qc169 .qc153-fold.qc153-fold { margin: 0; border-radius: 0; box-shadow: none; padding: 14px 18px; background: #fbf9f6; }
 }
 
 /* the materials pill (v169.3): one icon for each item, side by side; the row's own sizes follow in §3 */
