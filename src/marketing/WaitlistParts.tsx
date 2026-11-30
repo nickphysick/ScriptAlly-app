@@ -12,13 +12,13 @@
  */
 import React, { useEffect, useRef, useState } from "react";
 import {
-  BE_DATES, BE_STAGE_RGB, BE_DESK_ROWS, BE_FOCUS, REPLAY_LABEL, BeStage, TickItem, FeatureRow,
+  BE_DATES, BE_STAGE_RGB, BE_DESK_ROWS, BE_FOCUS, BeStage, TickItem, FeatureRow,
   DETAILS_HEADING, DETAILS_SUB, DETAILS_PILLS, featureAnchor, BE_HEADING, BE_LINE, BE_TICKS,
   HERO_CTA,
 } from "./landingCopy";
 import { HeroPlaces } from "./HeroPlaces";
 import { useFounding, ensureCount } from "./foundingStore";
-import { HeroCard, HeroCardControl, HeroCardFeature, FEATURE_VISIBLE } from "./HeroCard";
+import { HeroCard, FEATURE_VISIBLE } from "./HeroCard";
 import { StatusGlyph } from "./marketingMarks";
 
 export const reduceMotion = () =>
@@ -306,81 +306,58 @@ export const DetailsBanner: React.FC<{ layout: "desk" | "phone" }> = ({ layout }
   </section>
 );
 
-/* ═════════════ "Every query tracked": the real card, played once ═════════════ */
+/* ═════════════ "Every query tracked": today's query card, playing one query's journey ═════════════ */
 /**
- * Phones: the real `HeroCard`'s single front card on a blush panel, tilted −1.5°, the pointing hawk poking
- * up from the panel's bottom-right edge with his feet cut off by it. Desktop: the hero's own pile, top
- * card animated, in the row illustrations' frame, the hawk standing bottom-right with his feet level with
- * the front card's base. Both: no cast shadow, no fly-past, the story once, then "Play again".
- * ⚠️ THE CARD'S PROPS ARE STABLE REFS, SO THE "PLAY AGAIN" STATE HERE NEVER RE-RENDERS THE CARD.
+ * The pile in the row illustrations' frame (desktop) or the phone's slot, with the pointing hawk bottom-right
+ * (landing track card v1). The story loops for ever, so there is no "Play again".
+ * ⚠️ EVERY BOX IS READ FROM OFFSETS AND STATIC TRANSFORMS, never a live rect, which would be the story's animation.
  */
 export const TrackFeature: React.FC<{ layout: "phone" | "desk" }> = ({ layout }) => {
   const host = useRef<HTMLDivElement>(null);
-  const control = useRef<HeroCardControl | null>(null);
-  const [again, setAgain] = useState(false);
-  const feature = useRef<HeroCardFeature>({ backs: layout === "desk", control, onDone: () => setAgain(true) }).current;
 
-  /* Fit the card (phone) or the pile (desk) to the frame, from offsets and static transforms — never a live
-     rect, which would be the story's animation. */
   useEffect(() => {
     const el = host.current; if (!el) return;
     const fit = () => {
-      const pile = el.querySelector<HTMLElement>(".mk-hc-pile"), front = el.querySelector<HTMLElement>('[data-hc="front"]');
+      const pile = el.querySelector<HTMLElement>(".mk-qc-pile"), front = el.querySelector<HTMLElement>('[data-hc="front"]');
       const hawk = el.querySelector<HTMLElement>(".mk-trk-hawk");
       if (!pile || !front || !hawk) return;
-      const W = el.clientWidth, H = el.clientHeight;
+      /* Each card turns about its top-left corner, so its corners are its offset plus its matrix. */
+      const corners = (c: HTMLElement) => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(c).transform), w = c.offsetWidth, h = c.offsetHeight;
+        return [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => [c.offsetLeft + m.a * x + m.c * y, c.offsetTop + m.b * x + m.d * y]);
+      };
+      const pts = [...pile.querySelectorAll<HTMLElement>(".mk-qc-card")].flatMap(corners);
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+      const W = el.clientWidth;
       if (layout === "phone") {
-        /* The ref's frame is 342 × 458 at 390 wide; the card sits at (12, 18), 278 wide. The hawk stands at
-           (226, 272), 140 wide (v2, ref landing-mobile-v17 `.oA .trk .hawk`): with no blush panel left to cut
-           him off at the frame's edge, v1's (230, 318, 156) put him ~20px past the screen's right edge.
-           Everything scales with the frame's width. */
-        const k = W / 342, s = 278 * k / front.offsetWidth;
-        pile.style.transform = `translate(${12 * k - front.offsetLeft * s}px,${18 * k - front.offsetTop * s}px) scale(${s})`;
+        /* The slot's frame is 342 × 458 at 390 wide, and the front card 278 wide in it, as it always was. */
+        const k = W / 342, s = 278 * k / (front.offsetWidth * PILE_SCALE);
+        pile.style.transform = `translate(${4 * k - left * s}px,${14 * k - top * s}px) scale(${s})`;
         el.style.height = 458 * k + "px";
         Object.assign(hawk.style, { left: 226 * k + "px", top: 272 * k + "px", width: 140 * k + "px" });
         return;
       }
-      /* ⚠️ THE ROOT IS BOXED TIGHT AROUND THE CARDS (landing perf fix v1). The pile is the hero's whole 1280 stack;
-         its root used to be the frame's own box translated ~530px off the page's left edge. Now the cards are
-         shifted by their own extent's top-left (a margin, `--mk-pile-sx/sy`) and the root's box is that extent,
-         translated back by the same amount, so every card lands exactly where it did and the root sits inside
-         the frame. Read in the cards' natural coordinates (offsets plus the shift already applied). */
-      const sx0 = Number(pile.dataset.sx || 0), sy0 = Number(pile.dataset.sy || 0);
-      let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
-      pile.querySelectorAll<HTMLElement>(".mk-lc").forEach((c) => {
-        const cs = getComputedStyle(c).transform, m = new DOMMatrixReadOnly(cs === "none" ? undefined : cs);
-        const hx = Math.abs(m.a) * c.offsetWidth / 2 + Math.abs(m.c) * c.offsetHeight / 2, hy = Math.abs(m.b) * c.offsetWidth / 2 + Math.abs(m.d) * c.offsetHeight / 2;
-        const cx = c.offsetLeft + sx0 + c.offsetWidth / 2, cy = c.offsetTop + sy0 + c.offsetHeight / 2;
-        top = Math.min(top, cy - hy); bottom = Math.max(bottom, cy + hy); left = Math.min(left, cx - hx); right = Math.max(right, cx + hx);
-      });
-      const fl = front.offsetLeft + sx0, ft = front.offsetTop + sy0, fw = front.offsetWidth, fh = front.offsetHeight;
-      /* The pile fills the frame's height (with a little air) and sits left of centre, leaving the hawk his room. */
-      const s = Math.min((H * .96) / (bottom - top), (W * .78) / (right - left));
-      const dx = W * .42 - (left + right) / 2 * s, dy = H / 2 - (top + bottom) / 2 * s;
-      pile.dataset.sx = String(left); pile.dataset.sy = String(top);
-      pile.style.setProperty("--mk-pile-sx", left + "px"); pile.style.setProperty("--mk-pile-sy", top + "px");
-      pile.style.width = (right - left) + "px"; pile.style.height = (bottom - top) + "px";
-      pile.style.transform = `translate(${dx + left * s}px,${dy + top * s}px) scale(${s})`;
-      const base = dy + (ft + fh) * s, fr = dx + (fl + fw) * s;
-      const hw = Math.min(W * .3, H * .42);
-      Object.assign(hawk.style, { width: hw + "px", left: fr - hw * .32 + "px", top: base - hw * (POINTING_HAWK.height / POINTING_HAWK.width) + "px" });
+      const H = el.clientHeight, hr = PILE_HAWK.left + PILE_HAWK.width;
+      const x1 = Math.max(right, hr);
+      const s = Math.min((H * .96) / (bottom - top), (W * .9) / (x1 - left));
+      const dx = W * .46 - (left + x1) / 2 * s, dy = H / 2 - (top + bottom) / 2 * s;
+      pile.style.transform = `translate(${dx}px,${dy}px) scale(${s})`;
+      Object.assign(hawk.style, { left: dx + PILE_HAWK.left * s + "px", top: dy + PILE_HAWK.top * s + "px", width: PILE_HAWK.width * s + "px" });
     };
     fit();
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
     ro?.observe(el);
-    const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-    fonts?.ready.then(fit, () => {});
     return () => ro?.disconnect();
   }, [layout]);
 
   return (
     <div className={layout === "phone" ? "mk-trk" : "mk-trkd mk-rowillo"} ref={host} data-trk={layout}>
-      <div className="mk-trk-card"><HeroCard host={host} variant={layout} feature={feature} /></div>
+      <div className="mk-trk-card"><HeroCard host={host} variant={layout} /></div>
       <img className="mk-trk-hawk" src={v(POINTING_HAWK)} alt="" width={POINTING_HAWK.width} height={POINTING_HAWK.height} />
-      <button type="button" className={"mk-trk-again" + (again ? " mk-on" : "")} tabIndex={again ? 0 : -1} aria-hidden={again ? undefined : true}
-              onClick={() => { setAgain(false); control.current?.replay(); }}>
-        {REPLAY_LABEL}
-      </button>
     </div>
   );
 };
+/** The front card's scale in the pile, and where the ref stands the hawk in it (`.pile .front`, `.pile .hawk`). */
+const PILE_SCALE = .76;
+const PILE_HAWK = { left: 450, top: 420, width: 175 } as const;

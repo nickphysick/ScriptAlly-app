@@ -1,0 +1,111 @@
+/* The "Every query tracked" card (landing track card v1, ref design-refs/landing-track-card-v1): today's slide-out
+   query card (v168), copied for the public bundle.
+   ⚠️ EVERY VALUE HERE IS THE REF'S, as its cascade resolves it, under the public `mk-qc-` prefix: the app's `.qc152`
+   rules never reach this card and these never reach the app's.
+   ⚠️ NO FAMILY IS NAMED (marketing.css owns the faces) and NO STAGE COLOUR IS WRITTEN: the bands and the agent's
+   bubbles are set inline from lib/stageColours. */
+
+/* The reset comes first, at one class: brand.tsx names bare span/div/p as the app's sans on every route. */
+.mk-qc-pile :where(span, div, b, i, small) { font-family: inherit; box-sizing: border-box; }
+/* The pile is never the page's scroll anchor: its cards move, and a moving anchor suppresses scroll anchoring. */
+.mk-qc-pile { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; overflow-anchor: none; }
+
+/* ── the frame ── */
+.mk-qc-card {
+  position: absolute; box-sizing: border-box; width: 540px; height: 700px; padding: 7px; border-radius: 20px; background: #fff;
+  display: flex; flex-direction: column; transform-origin: 0 0; color: #1c130f; text-align: left; font: 400 16px/1.55 var(--mk-f-serif);
+  box-shadow: 0 1px 2px rgba(28,19,15,.08), 0 26px 48px -20px rgba(28,19,15,.38), 0 70px 90px -50px rgba(28,19,15,.3);
+}
+.mk-qc-own { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border: 1px solid #d9c8ba; border-radius: 14px; overflow: hidden; background: #fff; }
+.mk-qc-own > * { flex: none; }
+.mk-qc-sd { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* ── the band: a layer per colour, so one stage fades into the next ── */
+.mk-qc-band { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 12px 10px 18px; }
+.mk-qc-bl { position: absolute; inset: 0; z-index: -1; }
+.mk-qc-stt { display: inline-flex; align-items: center; gap: 12px; }
+.mk-qc-trk { display: inline-flex; align-items: center; }
+.mk-qc-n { display: grid; place-items: center; }
+.mk-qc-n svg { display: block; }
+.mk-qc-n:not(.mk-cur) svg { width: 16px; height: 16px; }
+.mk-qc-n.mk-fut { opacity: .6; }
+.mk-qc-n.mk-cur { position: relative; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.72); box-shadow: 0 0 0 1px rgba(28,19,15,.1); }
+.mk-qc-l { width: 17px; height: 2px; margin: 0 3px; background: #1c130f; }
+.mk-qc-l.mk-fut { opacity: .5; }
+.mk-qc-dir { position: absolute; right: -10px; top: -10px; width: 21px; height: 21px; border-radius: 50%; background: var(--mk-navy); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+.mk-qc-dir svg { width: 12px; height: 12px; }
+.mk-qc-w { font: 400 19px/1 var(--mk-f-display); letter-spacing: 0; white-space: nowrap; }
+.mk-qc-zz { position: relative; display: inline-block; width: 34px; height: 22px; margin-left: 4px; vertical-align: -2px; }
+.mk-qc-zz b { position: absolute; font: 400 13px/1 var(--mk-f-display); color: #3b322c; opacity: 0; animation: mkQcZz 2.4s ease-in-out infinite; }
+.mk-qc-zz b:nth-child(1) { left: 0; bottom: 0; font-size: 12px; }
+.mk-qc-zz b:nth-child(2) { left: 10px; bottom: 6px; font-size: 15px; animation-delay: .5s; }
+.mk-qc-zz b:nth-child(3) { left: 21px; bottom: 12px; font-size: 18px; animation-delay: 1s; }
+@keyframes mkQcZz { 0% { opacity: 0; transform: translate(-2px, 4px); } 30% { opacity: .9; } 80% { opacity: .5; } 100% { opacity: 0; transform: translate(3px, -6px); } }
+/* the card's own ⋯ and ✕, drawn and inert */
+.mk-qc-x { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(28,19,15,.07); font: 400 14px/1 var(--mk-f-serif); }
+.mk-qc-x.mk-more { margin-left: auto; }
+
+/* ── the agent, the book, the tabs ── */
+.mk-qc-agent { display: flex; align-items: center; gap: 14px; padding: 14px 18px 11px; }
+.mk-qc-disc {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--mk-navy); color: #f4eee5; display: grid; place-items: center;
+  font: 400 11.5px/1.55 var(--mk-f-display); box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(42,58,82,.35);
+}
+.mk-qc-who { min-width: 0; }
+.mk-qc-nm { font: 600 22px/1.2 var(--mk-f-serif); white-space: nowrap; }
+.mk-qc-ag { margin-top: 2px; font: italic 400 14px/1.3 var(--mk-f-serif); color: #6f655c; }
+.mk-qc-day { margin-left: auto; align-self: center; display: inline-flex; gap: .25em; font: 400 14px/1.43 var(--mk-f-serif); font-variant-numeric: tabular-nums; color: #6f655c; white-space: nowrap; }
+.mk-qc-ms { display: flex; gap: 12px; margin: 12px 16px 0; padding: 11px 14px 12px; border-radius: 10px; background: #f5f1ea; }
+.mk-qc-bk { flex: none; width: 34px; height: 34px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #e6dfd5; display: grid; place-items: center; color: #5f5a53; }
+.mk-qc-ms b { display: block; margin: 4px 0 7px; font: 400 20px/1.2 var(--mk-f-display); }
+.mk-qc-facts { display: block; margin-top: 3px; font: 400 14px/1.3 var(--mk-f-serif); color: #6f655c; }
+.mk-qc-facts span + span::before { content: " · "; }
+.mk-qc-tabs { display: flex; gap: 24px; height: 32px; margin: 12px 18px 0; border-bottom: 1px solid #ece6de; overflow: hidden; }
+.mk-qc-tabs span { height: 31px; font: 400 16px/22px var(--mk-f-serif); color: #9a948b; }
+.mk-qc-tabs span:first-child { color: #1c130f; box-shadow: inset 0 -2px 0 #1c130f; }
+
+/* ── the thread. ⚠️ HELD BY ITS FOOT: shorter than the body it starts at the top, longer it shows its newest
+   message — so the end state is right with no script and no scrolling. ── */
+.mk-qc-own > .mk-qc-body { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.mk-qc-th { position: absolute; left: 0; right: 0; bottom: 0; min-height: 100%; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 14px; }
+.mk-qc-later { align-self: flex-start; margin: 18px 6px 7px; font: italic 400 13px/1.2 var(--mk-f-serif); color: #8a8076; }
+.mk-qc-m { --mk-qc-bt: #f1efec; --mk-qc-be: #e3dfd9; position: relative; display: flex; align-items: flex-start; gap: 8px; max-width: 90%; }
+.mk-qc-m.mk-me { align-self: flex-end; }
+.mk-qc-m.mk-them { align-self: flex-start; }
+.mk-qc-av { flex: none; width: 24px; height: 24px; margin-top: 6px; border-radius: 50%; display: grid; place-items: center; background: var(--mk-navy); color: #f4eee5; font: 500 8.5px/1.55 var(--mk-f-display); }
+.mk-qc-bx { position: relative; padding: 11px 15px 11px 12px; border-radius: 16px; }
+.mk-qc-m.mk-them .mk-qc-bx { background: var(--mk-qc-bt); box-shadow: inset 0 0 0 1px var(--mk-qc-be); border-bottom-left-radius: 5px; }
+.mk-qc-m.mk-me .mk-qc-bx { background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0, 0 1px 2px rgba(28,19,15,.05); border-bottom-right-radius: 5px; }
+.mk-qc-bw { display: flex; align-items: center; gap: 11px; }
+.mk-qc-g { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(28,19,15,.07); }
+.mk-qc-m.mk-me .mk-qc-g { background: #f3efe8; box-shadow: none; }
+.mk-qc-g svg { width: 19px; height: 19px; }
+.mk-qc-qx { flex: 1 1 0%; min-width: 0; }
+.mk-qc-r1 { min-height: 24.8px; }
+.mk-qc-r1 b { font: 600 15.5px/1.3 var(--mk-f-serif); }
+.mk-qc-qw { margin: 6px 0 2px; padding-left: 10px; border-left: 2px solid rgba(28,19,15,.22); font: italic 400 14px/1.45 var(--mk-f-serif); color: #3b322c; }
+.mk-qc-r2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 3px; }
+.mk-qc-chs { display: inline; font: 400 13.5px/1.4 var(--mk-f-serif); color: #6f655c; }
+/* the materials as the card sets them: one paperclip, then the words. The chip's own icon is in the markup and not shown (the ref's rule). */
+.mk-qc-chs:not(.mk-none)::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f655c' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M11.5 7.5 7 12a2.5 2.5 0 0 1-3.5-3.5l5-5a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8a.8.8 0 0 1-1.2-1.2L9 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mk-qc-ch svg { display: none; }
+.mk-qc-ch + .mk-qc-ch::before { content: " · "; }
+.mk-qc-tsp { display: inline-block; visibility: hidden; padding-left: 10px; font: 400 12px/1 var(--mk-f-serif); white-space: nowrap; }
+.mk-qc-ts { position: absolute; right: 10px; bottom: 6px; font: 400 12px/1 var(--mk-f-serif); color: #8a8076; white-space: nowrap; }
+.mk-qc-m.mk-them .mk-qc-ts { color: #5d6b7c; }
+
+/* ── the footer ── */
+.mk-qc-rb { display: flex; align-items: center; gap: 12px; padding: 12px 14px 14px; border-top: 1px solid #ece6de; background: #fff; }
+.mk-qc-rf { flex: 1 1 0%; min-width: 0; display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 8px 16px 8px 10px; border-radius: 12px; background: #f5f1ea; }
+.mk-qc-fc { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+.mk-qc-rft { min-width: 0; display: flex; flex-direction: column; }
+.mk-qc-rft b { font: 600 15px/1.3 var(--mk-f-serif); }
+.mk-qc-rft span { display: block; font: italic 400 13px/1.35 var(--mk-f-serif); color: #7d7268; }
+.mk-qc-rbtn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font: 600 15px/1 var(--mk-f-serif); white-space: nowrap; }
+.mk-qc-rbtn.mk-nv { background: var(--mk-navy); color: #fff; }
+
+/* ── the pile: the ref's 600 × 630 frame, which `TrackFeature` fits to its own ── */
+.mk-qc-front { left: 40px; top: 70px; transform: scale(.76) rotate(-3deg); z-index: 3; }

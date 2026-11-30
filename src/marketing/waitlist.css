@@ -166,15 +166,8 @@
    outside. Paint containment clips at the frame's edge, so `overflow-clip-margin` gives the card's shadow and
    the hawk (which stands past the phone frame's right edge) the room they always had. */
 .mk-trk, .mk-trkd { contain: layout paint; isolation: isolate; overflow-clip-margin: 120px; }
-.mk-trk .mk-trk-card { position: absolute; inset: 0; transform: rotate(-2.3deg); transform-origin: 44% 42%; }
+.mk-trk .mk-trk-card { position: absolute; inset: 0; }
 .mk-trk-hawk { position: absolute; z-index: 3; height: auto; max-width: none; pointer-events: none; }
-.mk-trk-again {
-  position: absolute; z-index: 4; left: 0; bottom: -4px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px;
-  background: #2a3a52; color: #fff; font: 600 13px/1 var(--mk-f-sans); cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity .3s;
-}
-.mk-trk-again.mk-on { opacity: 1; pointer-events: auto; }
-.mk-trk-again:focus-visible { outline: 2px solid var(--mk-rust); outline-offset: 2px; }
 
 /* ── The mission, on navy: three cream cards you swipe (ref `.why2`, `.vc`, `.vcard`, v16 + the last two) ──
    ⚠️ THE CAROUSEL IS THE ONLY ELEMENT ON THE PAGE WITH SCROLL-SNAP (LW-2). One card fills the content width,
@@ -524,15 +517,6 @@
    fitted to it by `TrackFeature`; the hawk stands bottom-right, his feet level with the front card's base. */
 .mk-trkd { position: relative; aspect-ratio: 1600 / 1250; height: auto; }
 .mk-trkd .mk-trk-card { position: absolute; inset: 0; }
-.mk-trkd .mk-hc-pile--feature { --mk-pile-sx: 0px; --mk-pile-sy: 0px; position: absolute; inset: auto; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
-/* The cards shifted by the extent's top-left, so the root can be boxed tight around them (`TrackFeature`'s fit). */
-.mk-trkd .mk-hc-pile--feature > .mk-lc { margin-left: calc(-1 * var(--mk-pile-sx)); margin-top: calc(-1 * var(--mk-pile-sy)); }
-/* No blur on the back cards in feature mode (the phone never had it): a 1.3px blur at this size is a large
-   filtered layer per card for a softness nobody reads at a glance. */
-.mk-trkd .mk-lc.mk-lc--back { filter: none; }
-.mk-trkd .mk-lc[data-hc="front"] { pointer-events: none; }
-.mk-trkd .mk-trk-again { left: 6%; bottom: 2%; height: 36px; padding: 0 16px; font-size: 14px; }
-
 
 /* ── The waiting-list footer, desktop: brand, tagline, glyphs; © · Made in the UK · Privacy ── */
 .mk-foot--wl .mk-footgrid { grid-template-columns: 1fr; }
@@ -545,6 +529,6 @@
 /* ⚠️ AFTER THE RULES IT OVERRIDES: a media query confers no specificity. Under reduced motion nothing on
    this page moves: the bars rest, the dots do not pulse, the chips and the join bar appear in place. */
 @media (prefers-reduced-motion: reduce) {
-  .mk-trk-again, .mk-jbar, .mk-vdots i { transition: none; }
+  .mk-jbar, .mk-vdots i { transition: none; }
   .mk-bef-bar, .mk-bef-peek { transition: none; }
 }

@@ -335,7 +335,7 @@ describe("no marketing rule reads a token that does not exist", () => {
      declares none, so leaving it out would call `--mk-f-mono` unread and miss a bad read in it. */
   /* ⚠️ AND THE WAITING-LIST PAGE'S SHEET (waitlist v1, 31 Oct) for the same reason: it reads the
      tier's faces (it is the one reader of `--mk-f-hand`, the hero's handwritten line) and declares none. */
-  const both = marketing + "\n" + decls(css("heroCard.css")) + "\n" + decls(css("waitlist.css"));
+  const both = marketing + "\n" + decls(css("heroCard.css")) + "\n" + decls(css("trackCard.css")) + "\n" + decls(css("waitlist.css"));
   const declared = new Set(
     [...both.matchAll(/(--mk-[a-z0-9-]+)\s*:/g)].map((m) => m[1]),
   );
