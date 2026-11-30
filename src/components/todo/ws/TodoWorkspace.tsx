@@ -80,7 +80,11 @@ import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
 import { placePage, useStepInView } from "./wsGlide";
-import { fillDone } from "../../../lib/todoHouse";
+import { SaveNext, SendThem, WsAsksDesk } from "./WsHouseDesks";
+import { asksDone, blankHouse, fillDone, houseAny, houseToAgent, type HouseAnswer } from "../../../lib/todoHouse";
+import { commitCardSave } from "../../../lib/agentCardSave";
+import { hrefFor } from "../../../lib/quickAdd";
+import { bookOf } from "../../../lib/queryActions/sample";
 import "./todoHouse.css";
 import { WsRail } from "./WsRail";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
@@ -620,6 +624,34 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       flash("Couldn’t save that. Nothing was changed.");
     } finally { setBusy(false); }
   };
+  /* ── To-do housekeeping v1 · Phase 4 — "What materials does {first} ask for?", answered on the desk. Saved exactly where the
+     agent's card saves them (`commitCardSave`, the agent's own encoder), then the next of its kind in the list. */
+  const askT = sel?.kind === "fix" && sel.need === "materials" && sel.agent ? sel : null;
+  const askA: HouseAnswer = (A.house as HouseAnswer | undefined) ?? blankHouse();
+  const [askRun, setAskRun] = useState<{ n: number; key: string; first: string; a: HouseAnswer } | null>(null);
+  /* the run is this sitting at these desks: leaving them ends it (a logged one is still on the desk until it moves on) */
+  useEffect(() => { if (!askT && !held) setAskRun(null); }, [!!askT, !!held]); // eslint-disable-line react-hooks/exhaustive-deps
+  const askNext = (t: WsTask): WsTask | null => { const i = seq.findIndex((x) => x.key === t.key); return seq.slice(i + 1).find((x) => x.kind === "fix" && x.need === "materials") ?? null; };
+  const saveAsks = async (a: HouseAnswer) => {
+    const t = askT;
+    if (!t?.agent || !currentUser?.id || busy || held || !houseAny(a)) return;
+    setBusy(true);
+    const next = askNext(t), after = nextAfterSeq(t), was = askRun;
+    try {
+      const out = await commitCardSave({ uid: currentUser.id, agent: t.agent, queries, patch: { materialsWanted: houseToAgent(a) } as never, resolveTaskFlag: db.resolveTaskFlag });
+      if ("error" in out.res) throw new Error(String((out.res as { error: unknown }).error));
+      const undo = out.undo ? async () => { await out.undo!(); setAskRun(was); } : null;
+      const n = (was?.n ?? 0) + 1;
+      setAskRun({ n, key: t.key, first: t.first, a });
+      if (next) {
+        go(next.key);
+        flash(`Saved on ${poss(t.first)} card.`, undo ? async () => { await undo(); go(t.key); setA({ house: a }); } : undefined);
+      } else raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “Send them”." }, HOUSE, undo, { next: after, stay: false });
+    } catch (e) {
+      console.error("[to-do] the asks' save failed", e);
+      flash("Couldn’t save that. Nothing was changed.");
+    } finally { setBusy(false); }
+  };
   const signedBack = () => { const g = signed; setSigned(null); cornerHold.current = false; setHeld(null); go(g?.nextKey ?? null); };
   const signedUndo = async () => {
     const g = signed;
@@ -1013,6 +1045,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             w={{ update: (f) => updateUserTask(t.userTask!.id, f), done: () => void ownDone(t), said: (m) => flash(m) }} />
         </div>
       );
+    } else if (askT) {
+      /* To-do housekeeping v1 · Phase 4 — what an agent asks for, answered on the desk */
+      const site = (askT.agent!.website ?? "").trim();
+      main = <WsAsksDesk k={t.key} first={t.first} agency={t.agency || t.agentName || t.first} site={site ? hrefFor(site) : null} a={askA} set={(x) => setA((y) => ({ ...y, house: x }))}
+        book={bookOf(manuscripts[0]?.wordCount ?? null)} busy={busy || logged} last={askRun && askRun.key !== t.key ? askRun : null} onSame={() => { if (askRun) void saveAsks(askRun.a); }} />;
     } else if (flow && nd) {
       /* To-do nudge desk v1 · Phase 2 — a nudge is one step: the sentence and its three clean answers (no rail, no
          numbers, no check step); Log it in the footer runs the flow's own commit */
@@ -1126,6 +1163,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       : (() => { const p = previewFor(); const fut = cardMode === "future" && !!t.query; return p ? (
         <div className="tws-wp" data-tws="side" data-future={fut ? "" : undefined} onMouseMove={clipHover} onMouseLeave={() => setClipPop(null)}>
           {p}
+          {askT ? <SendThem a={askA} k={t.key} /> : null}
         </div>
       ) : null; })();
 
@@ -1154,6 +1192,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       /* To-do nudge desk v1: Snooze and Dismiss as now; Log it, disabled until a day is picked; no progress, no Back */
       left = logged ? 0 : (nd.sent ? 0 : 1) + (nd.picked ? 0 : 1);
       primary = <button type="button" className="tws-go" data-tws="primary" data-log="" data-logged={logged ? "" : undefined} disabled={!nd.picked || busy || logged} onClick={() => void logIt()}>{logged ? <>{TICK}Logged</> : flow.verb ?? "Log it"}</button>;
+    } else if (askT) {
+      primary = <SaveNext off={busy || logged || !houseAny(askA)} onClick={() => void saveAsks(askA)} />;
     } else if (flow) {
       const q = cur < qs.length ? qs[cur] : null;
       const last = cur === qs.length - 1;
@@ -1186,7 +1226,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       </>
     );
     const foot = (
-      <div className="tws-wf" data-tws="footer" data-over={over ? "" : undefined} data-twn-foot={nd || jSend || jOffer || cAns ? "" : undefined}>
+      <div className="tws-wf" data-tws="footer" data-over={over ? "" : undefined} data-twn-foot={nd || jSend || jOffer || cAns || askT ? "" : undefined}>
         {footBtns}
         <span className="tws-sp" />
         {progress ? <em className="tws-prog" data-tws="progress">{progress}</em> : null}

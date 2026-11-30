@@ -93,7 +93,7 @@ const isNote = (t?: UserTask): boolean => !!t && !t.dueDate;
 const NEED_TITLE: Record<AgentDataNeed, (f: string) => string> = {
   responseTime: (f) => `How long does ${f} take to reply?`,
   mswl: (f) => `Add ${poss(f)} wishlist`,
-  materials: (f) => `What does ${f} want sent?`,
+  materials: (f) => `What materials does ${f} ask for?`,
 };
 
 /* ⚠️ EVERY TASK TYPE THE BOARD DOESN'T NAME HAS ITS OWN WORDS HERE (To-do list v51.1). The row's title names the agent
@@ -296,7 +296,7 @@ export function doingPhrase(t: WsTask): string {
     case "quiet": return `Deciding what to do about ${who}`;
     case "fix":
       return t.need === "responseTime" ? `Adding how long ${who} takes to reply`
-        : t.need === "mswl" ? `Adding ${poss(who)} wishlist` : `Adding what ${who} wants sent`;
+        : t.need === "mswl" ? `Adding ${poss(who)} wishlist` : `Adding what materials ${who} asks for`;
     case "own": return t.title;
     case "batch": return `Filling in what you sent for ${t.batch?.length ?? 0} queries`;
     case "other": {
