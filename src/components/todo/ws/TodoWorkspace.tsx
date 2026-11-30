@@ -79,7 +79,7 @@ import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
-import { useStepInView } from "./wsGlide";
+import { placePage, useStepInView } from "./wsGlide";
 import { WsRail } from "./WsRail";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
@@ -296,6 +296,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      button that opened it (focus goes back to it when it folds). Any task chosen folds it. */
   const [listOver, setListOver] = useState<{ opener: HTMLElement | null } | null>(null);
   const go = useCallback((key: string | null) => {
+    /* v1.2.2 — at the breakpoint and up, opening a task brings the workspace into view and going back brings the header
+       back; below it the fold (v1.2.1) already does this */
+    if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current, key ? "in" : "up");
     if (cornerHold.current) { cornerHold.current = false; setHeld(null); }
     setListOver(null);
     setCorner(null);
