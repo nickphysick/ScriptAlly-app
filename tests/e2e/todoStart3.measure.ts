@@ -359,11 +359,17 @@ if (want("V8")) test("V8 · the slim bar, with the CPU slowed (1280)", async ({ 
     const r = await slim(); out.push({ rate, ...r });
     expect.soft({ shown: r.shown, header: r.header }, `×${rate}: the header back, no bar over it`).toEqual({ shown: false, header: true });
   }
-  /* the read waits for the header's own move: a slower one is still waited for */
-  await page.addStyleTag({ content: ".tws > .qc151.tws56-hdw { transition-duration: 0.6s, 0s !important; } .tws .tws-ws { transition-duration: 0.6s !important; }" });
-  await press(page, '[data-twa="start"]'); await page.waitForTimeout(2500);
-  await page.keyboard.press("Escape"); await expect.poll(async () => (await slim()).off, { timeout: 15_000 }).toBe(false); await page.waitForTimeout(900);
-  const slow = await slim(); out.push({ slow }); readings["V8.slim"] = out;
+  /* the read waits for the header's own move: one that starts late, as a busy machine starts it, is still waited for (read 240ms in, the header is still
+     off the page, the bar is shown over it, and nothing asks again) */
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+  await page.addStyleTag({ content: "@media all { .tws.tws56 > .qc151.tws56-hdw.tws56-hdw.tws56-hdw { transition: transform 1s linear 0.7s, visibility 0s !important; } }" });
+  await press(page, '[data-twa="start"]'); await page.waitForTimeout(3000);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(400);
+  const mid = await page.evaluate(() => { const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; return root.querySelector("[data-tws='header'] > header")!.getBoundingClientRect().bottom - root.closest(".wpg-scroll")!.getBoundingClientRect().top; });
+  expect(mid, "the slower move is on its way, the header still off the page").toBeLessThan(0);
+  await page.waitForTimeout(2600);
+  const slow = await slim(); out.push({ mid, slow }); readings["V8.slim"] = out;
+  expect.soft(slow.off, "and the bar is let go once it has ended").toBe(false);
   expect.soft({ shown: slow.shown, header: slow.header }, "a slower move: no bar over the header").toEqual({ shown: false, header: true });
 });
 if (want("V8")) test("V8 · the send desk's amount and free line (1512)", async ({ page }) => {

@@ -804,7 +804,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const end = (e: TransitionEvent) => { if (e.target === head && e.propertyName === "transform") back(); };
     head?.addEventListener("transitionend", end);
     const still = !head || getComputedStyle(head).transitionDuration.split(",").every((d) => parseFloat(d) === 0);
-    const t = window.setTimeout(back, still ? 0 : FOLD_MS * 5);
+    /* the fallback looks before it reads: a header still moving is still waited for */
+    let t = 0;
+    const late = () => { if (head?.getAnimations?.().some((a) => a.playState === "running")) t = window.setTimeout(late, FOLD_MS); else back(); };
+    t = window.setTimeout(still ? back : late, still ? 0 : FOLD_MS * 2);
     return () => { head?.removeEventListener("transitionend", end); window.clearTimeout(t); cancelAnimationFrame(raf); };
   }, [deskRail]);
   const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
