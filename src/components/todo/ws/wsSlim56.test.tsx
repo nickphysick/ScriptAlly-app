@@ -28,7 +28,7 @@ describe("the To-do list's slim bar (WsSlim56)", () => {
   });
   it("the page mounts it first in the page, and its button is the header's add", () => {
     const w = read("TodoWorkspace.tsx");
-    expect(w).toMatch(/<div className="tws tws56" data-tws="page">\s*\{[^}]*\}\s*<WsSlim56 todo=\{all\.length\} bd=\{bd\} book=\{statBook\} onAdd=\{openAdd\} \/>/);
+    expect(w).toMatch(/<div className="tws tws56" data-tws="page"[^>]*>\s*\{[^}]*\}\s*<WsSlim56 todo=\{all\.length\} bd=\{bd\} book=\{statBook\} onAdd=\{openAdd\} \/>/);
     /* RE-POINTED (overnight fixes v1, Part 2): the header's count is blank while a read is down;
        (To-do load v1, B1) and while the tasks are not yet in */
     expect(w).toContain('<WsHeader56 todo={loaded ? all.length : null} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"} bd={loaded ? bd : NO_BREAKDOWN} book={statBook}\n            onAdd={openAdd}');

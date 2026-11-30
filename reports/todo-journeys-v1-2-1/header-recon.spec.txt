@@ -1,0 +1,39 @@
+import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { openRoute } from "./measure";
+const DIR = process.env.SA_E2E_DIR!; mkdirSync(DIR, { recursive: true });
+const PG = '[data-tws="page"]:visible';
+const read = (page: Page) => page.evaluate(() => {
+  const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+  const sc = root.closest<HTMLElement>(".wpg-scroll")!;
+  const b = (e: Element | null | undefined) => { if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height) }; };
+  const ws = root.querySelector(".tws-ws");
+  const slim = root.querySelector<HTMLElement>(".qc156-slim");
+  const q = root.querySelector<HTMLElement>('[data-tws="questions"]');
+  const chain: unknown[] = []; let p: HTMLElement | null = q;
+  while (p && p !== sc.parentElement) { const c = getComputedStyle(p); chain.push({ c: p.className.toString().slice(0, 60), ...b(p), pt: c.paddingTop, pb: c.paddingBottom }); p = p.parentElement; }
+  const sb = sc.getBoundingClientRect(); const above: unknown[] = [];
+  for (let y = 4; y < sb.top; y += 10) { const e = document.elementFromPoint(innerWidth / 2, y); above.push([y, e?.tagName, e?.className?.toString().slice(0, 40)]); }
+  return { scroll: sc.scrollTop, range: sc.scrollHeight - sc.clientHeight, scroller: b(sc), port: getComputedStyle(root).getPropertyValue("--tws-port"),
+    header: b(root.querySelector("[data-tws='header'] > header")), slim: b(slim), slimHidden: slim ? slim.getAttribute("aria-hidden") : null,
+    ws: b(ws), wsTop: ws && getComputedStyle(ws).top, wsH: ws && getComputedStyle(ws).height, foot: b(root.querySelector('[data-tws="footer"]')),
+    q: b(q), qOver: q ? q.scrollHeight - q.clientHeight : null, chain, above, atTop: above.length };
+});
+for (const [w, h] of [[1280, 800], [1512, 982], [1920, 1080]] as const) test(`header ${w}`, async ({ page }) => {
+  test.setTimeout(180_000);
+  await openRoute(page, "/todo", { width: w, height: h });
+  await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(1500);
+  const out: Record<string, unknown> = {};
+  const shot = async (n: string) => { await page.waitForTimeout(900); out[n] = await read(page); await page.screenshot({ path: `${DIR}/${w}-${n}.png` }); };
+  await shot("1-start");
+  await page.locator(`${PG} [data-twr="unfold"]`).click();
+  await expect(page.locator(`${PG} [data-tws="desk-title"]`)).toBeVisible({ timeout: 20_000 });
+  await shot("2-task-open-untouched");
+  const box = (await page.locator(`${PG} [data-tws="desk"]`).boundingBox())!;
+  await page.mouse.move(box.x + box.width - 40, box.y + 30); await page.mouse.wheel(0, 2000);
+  await shot("3-task-wheeled");
+  await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; const s = r.closest<HTMLElement>(".wpg-scroll")!; s.scrollTop = s.scrollHeight; });
+  await shot("4-task-pinned");
+  writeFileSync(`${DIR}/header-${w}.json`, JSON.stringify(out, null, 1));
+});
