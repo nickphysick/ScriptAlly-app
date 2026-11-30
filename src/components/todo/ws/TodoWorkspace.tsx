@@ -79,6 +79,7 @@ import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsStart, type RunLight } from "./WsStart";
+import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { startSub } from "../../../lib/todoStart3";
 import { clearedToday } from "../../../lib/todoCleared";
 import { placePage, useStepInView } from "./wsGlide";
@@ -317,7 +318,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* To-do journeys v1.2 · Phase 4 — below the breakpoint the list opened OVER the desk (the rail's », or a group), and the
      button that opened it (focus goes back to it when it folds). Any task chosen folds it. */
   const [listOver, setListOver] = useState<{ opener: HTMLElement | null } | null>(null);
+  /* To-do Where to start v3 · Phase 5 — the first task opens, and is left again, in the same desk (wsStartOpen.ts) */
+  const firstRef = useRef<string | null>(null);
+  firstRef.current = order[0]?.key ?? seq[0]?.key ?? null;
+  const leaving = useRef<LeftColumn | null>(null);
   const go = useCallback((key: string | null) => {
+    const f = firstRef.current;
+    if (f && ((key === f && !selRef.current) || (!key && selRef.current === f))) leaving.current = leaveColumn(rootRef.current);
     /* v1.2.2 — at the breakpoint and up, opening a task brings the workspace into view and going back brings the header
        back; below it the fold (v1.2.1) already does this */
     if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current, key ? "in" : "up");
@@ -710,6 +717,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         return;
       }
       if (escGoesBack({ key: e.key, selected: !!sel, held: !!held, adding, startShown: wayBackShown(all), modal: modalOpen() })) { e.preventDefault(); goBack(); return; }
+      /* v3: Enter is Start, while Where to start shows and nothing else has the key */
+      if (e.key === "Enter" && startT && running && !modalOpen() && !(e.target as Element | null)?.closest?.("button, a, [role='button'], [role='tab'], summary")) { e.preventDefault(); openFromStart(startT.key); return; }
       if (matchesShortcut(SHORTCUTS.todoDown, e) && tab === "todo") { e.preventDefault(); move(1); }
       else if (matchesShortcut(SHORTCUTS.todoUp, e) && tab === "todo") { e.preventDefault(); move(-1); }
       else if (matchesShortcut(SHORTCUTS.todoSearch, e)) { e.preventDefault(); openSearch(); }
@@ -805,6 +814,20 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   if ((fold === "rail") !== railFrom.current) { railEase.current = true; railFrom.current = fold === "rail"; }
   /* a door on "Where to start" (a pile, a disc, a rail group, Start, »): the task opens as arrival v1 opens it, and its
      row is brought into view again once the list has unfolded (it was measured at the narrow width) */
+  useLayoutEffect(() => { const x = leaving.current; leaving.current = null; if (x) arriveColumn(x); }, [selKey]);
+  /* the card column's width with the list open (todoWs57.css), whatever the list is doing now: the card stays put */
+  useLayoutEffect(() => {
+    const ws = rootRef.current?.querySelector<HTMLElement>('[data-tws="workspace"]');
+    if (!ws) return undefined;
+    const put = () => {
+      const w = ws.clientWidth;
+      if (w > 0) ws.style.setProperty("--tsv-pvw", `${Math.min(568, Math.max(window.innerWidth < 1400 ? 380 : 390, 0.42 * (w - Math.min(396, Math.max(340, 0.29 * w)))))}px`);
+    };
+    put();
+    const ro = new ResizeObserver(put);
+    ro.observe(ws);
+    return () => ro.disconnect();
+  }, []);
   /* v3: the first task's desk is already drawn; its element is kept as it opens, and as the writer comes back to it */
   const frameKey = useRef<string | null>(null);
   if (startT) frameKey.current = startT.key; else if (sel && frameKey.current !== sel.key) frameKey.current = null;
