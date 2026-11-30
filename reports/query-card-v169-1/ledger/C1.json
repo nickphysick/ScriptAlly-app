@@ -1,0 +1,62 @@
+[
+ {
+  "name": "offer: no ring, the mock's transform",
+  "ok": true,
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
+ },
+ {
+  "name": "offer: 24, 25, 20",
+  "ok": true,
+  "got": "{\"cap\":24,\"seal\":25,\"foot\":20}"
+ },
+ {
+  "name": "told: no ring, the mock's transform",
+  "ok": true,
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":18,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
+ },
+ {
+  "name": "told: 24, 25, 20",
+  "ok": true,
+  "got": "{\"cap\":24,\"seal\":25,\"foot\":20}"
+ },
+ {
+  "name": "signed: no ring, the mock's transform",
+  "ok": true,
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":18,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
+ },
+ {
+  "name": "signed: 24, 25, 20",
+  "ok": true,
+  "got": "{\"cap\":24,\"seal\":25,\"foot\":20}"
+ },
+ {
+  "name": "a step not reached: the outline",
+  "ok": true,
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":null,\"w\":16,\"vis\":true}]"
+ },
+ {
+  "name": "the list: no ring",
+  "ok": true,
+  "got": "113 nibs, smallest 15"
+ },
+ {
+  "name": "Responses: no ring",
+  "ok": true,
+  "got": "11 nibs, smallest 14"
+ },
+ {
+  "name": "the Dashboard: no ring",
+  "ok": true,
+  "got": "2 nibs, smallest 20"
+ },
+ {
+  "name": "the Contact list: no ring",
+  "ok": true,
+  "got": "1 nibs, smallest 12"
+ },
+ {
+  "name": "To-do: no ring",
+  "ok": true,
+  "got": "5 nibs, smallest 17"
+ }
+]

@@ -64,7 +64,7 @@ const ref169 = readFileSync(new URL("../../design-refs/query-card-v169/query-car
 const NIB = /nib:RING\+'<path fill-rule="evenodd" d="([^"]+)"/.exec(ref169)![1];
 
 describe("SM3-1 nib (Query card v169)", () => {
-  it("Offer and Signed draw the ring and one filled, evenodd path equal to the reference's nib at every size", () => {
+  it("Offer and Signed draw one filled, evenodd path and no ring, with the mock's transform equal to the reference's nib at every size", () => {
     expect(NIB).toMatch(/^M12 5\.2C/);
     for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) {
       for (const px of [12, 13, 16, 24, 30]) {
@@ -75,7 +75,8 @@ describe("SM3-1 nib (Query card v169)", () => {
         expect(attr(p[0], "fill"), `${s} @${px}`).toBe("currentColor");
         expect(attr(p[0], "fill-rule"), `${s} @${px}`).toBe("evenodd");
         expect(attr(p[0], "stroke"), `${s} @${px}`).toBe("none");
-        expect(circles(h), `${s} @${px}: the ring`).toBe(1);
+        expect(circles(h), `${s} @${px}: no ring`).toBe(0);
+        expect(attr(p[0], "transform"), `${s} @${px}`).toBe("translate(12 11.3) scale(1.55) translate(-12 -11.3)");
         expect(h, `${s} @${px}: the star is gone`).not.toContain(SEAL_SOLID);
         for (const old of OLD_PAGE) expect(h, `${s} @${px}: the page is gone`).not.toContain(old);
       }
@@ -127,7 +128,7 @@ describe("SM3-3 unchanged", () => {
 });
 
 describe("SM3-4 outline", () => {
-  it("reached={false} on Offer draws the ring and the nib's outline (the reference's first sub-path), unfilled", () => {
+  it("reached={false} on Offer draws the nib's outline, no ring (the reference's first sub-path), unfilled", () => {
     for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) {
       const h = draw(s, { reached: false, overrideSize: 20 });
       const p = paths(h);
@@ -135,7 +136,7 @@ describe("SM3-4 outline", () => {
       expect(attr(p[0], "d"), s).toBe(NIB.slice(0, NIB.indexOf("Z") + 1));
       expect(attr(p[0], "fill"), `${s}: the outline is not filled`).toBeNull();
       expect(svgOf(h), `${s}: the svg's own fill is none`).toMatch(/^<svg[^>]*\sfill="none"/);
-      expect(circles(h), s).toBe(1);
+      expect(circles(h), s).toBe(0);
       expect(h, s).not.toContain(SEAL_OUTLINE);
     }
   });

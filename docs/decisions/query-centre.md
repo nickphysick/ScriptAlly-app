@@ -14,6 +14,20 @@
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
 
+## Query card v169.1 — countdown, lifted nudge, bare nib, gone quiet (30 Nov 2026)
+
+Ref: design-refs/query-card-v169-1/ (html sha256 69639963…7511). Report: reports/query-card-v169-1/REPORT.md. Branch `query-card-v169-1`, NOT merged. It amends v169 below.
+
+1. **No mark behind the thread, on any card.** `STAGE_TRACKING` keeps only the postmark; `dayWord` is gone.
+2. **The countdown** is drawn only for a Queried query whose thread is one event, waiting, with a reply date: min(176, free − 40), not under 96. Never once gone quiet.
+3. **Lifted:** the query while it is the only event (`big`); the newest nudge while it is the newest event (`nudge`, which also wears `k169-big`), quoting the query. No nudge on this card draws "Following up"; other readers of the thread keep it.
+4. **The bare nib** (`NIB_FILL` + `NIB`, StatusDot). A step not reached is its outline. The phone keeps lib/phoneOffer.
+5. **Gone quiet, desktop:** flat band, `data-k169-quiet`, the z's in Track169, one footer row (`Foot` `inline`). "Nudge" until there has been one, then "Nudge again"; the date is the last nudge's or the last thing sent. Both buttons show even where no reply means no (this card only; the list and the desks keep v2.1's rule). "{First} replied" moves to the strip's ⋯.
+6. **Notes** open at the newest.
+7. **Rulings on v169:** the phone's Offer stays frozen; a pass keeps its badge; notes oldest first; the gone-quiet strip is flat.
+
+Locks: tests/e2e/qc1691.measure.ts (A1, A2, B1, B2, C1, D1, E1; `QC1691_MUTATE`), qc169Phone.measure.ts (P1), statusMarksV3.test.tsx.
+
 ## Query card v169 — the eye-catching card (30 Nov 2026)
 
 Ref: design-refs/query-card-v169/query-card-v169.html (the right-hand card, `#pf`; sha256 5b2fe635…f1a8) and its screens. Report: reports/query-card-v169/REPORT.md. Branch `query-card-v169` (cut from 325520779), NOT merged.

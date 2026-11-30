@@ -32,7 +32,7 @@ import React from "react";
  *
  * ⚠️ THE SAME DRAWINGS AS `StatusDot`, COPIED RATHER THAN IMPORTED. The public pages load their own
  * bundle (PublicRoot) and do not pull in the app's status component; the paths are the app's own,
- * on its 24 viewBox. The sixth, the offer, is the pen nib in the ring (Query card v169,
+ * on its 24 viewBox. The sixth, the offer, is the bare pen nib (Query card v169.1,
  * design-refs/query-card-v169, one path, fill-rule evenodd). statusGlyphSeal.test.tsx holds it to the reference.
  */
 /* ⚠️ EXPORTED SO A LOCK CAN RECONCILE `STATUS_GLYPH_COUNT` AGAINST IT (18 Sep). The footer's row
@@ -43,10 +43,7 @@ import React from "react";
 /* Query card v169 — the offer is the pen nib (the mock's own path), and on a phone what it was (lib/phoneOffer) */
 const OfferGlyph: React.FC = () => phoneView()
   ? <path d={PHONE_SEAL.solid} fill="currentColor" fillRule="evenodd" stroke="none" />
-  : <>
-    <circle cx={12} cy={12} r={10} />
-    <path fillRule="evenodd" d="M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2 11.3a1.2 1.2 0 1 0-2.4 0a1.2 1.2 0 1 0 2.4 0ZM11.62 12.5h.76v4.9h-.76Z" fill="currentColor" stroke="none" />
-  </>;
+  : <path transform="translate(12 11.3) scale(1.55) translate(-12 -11.3)" fillRule="evenodd" d="M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2 11.3a1.2 1.2 0 1 0-2.4 0a1.2 1.2 0 1 0 2.4 0ZM11.62 12.5h.76v4.9h-.76Z" fill="currentColor" stroke="none" />;
 export const STATUS_GLYPHS: React.ReactNode[] = [
   <circle cx={12} cy={12} r={10} key="g" />,
   <>

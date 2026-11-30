@@ -43,14 +43,13 @@ for (const k of Object.keys(PHONE_OFFER) as (keyof StageColour)[]) {
   Object.defineProperty(STAGE_COLOURS.offer, k, { enumerable: true, configurable: true, get: () => (phoneView() ? PHONE_OFFER[k] : navy) });
 }
 
-/** Query card v169 — the slide-in card's Tracking tab only, per stage: a reply's postmark, the big mark behind the thread,
- *  and that mark's day count. One entry beside the table; the table itself is unchanged. */
-export const STAGE_TRACKING: Record<Stage, { postmark: string; behind: string; behindInk: string }> = {
-  queried: { postmark: "#8a7a5c", behind: "#f1e9dc", behindInk: "#b3a180" },
-  partial: { postmark: "#8a6a5c", behind: "#f4e6de", behindInk: "#b98f7c" },
-  full: { postmark: "#5d7391", behind: "#e6ecf3", behindInk: "#7f96b3" },
-  offer: { postmark: "#5a6779", behind: "#e7eaef", behindInk: "#8b97a8" },
-  closed: { postmark: "#8a8580", behind: "#efede9", behindInk: "#a39d93" },
+/** Query card v169 — the slide-in card's Tracking tab only, per stage: a reply's postmark. One entry beside the table; the table itself is unchanged. */
+export const STAGE_TRACKING: Record<Stage, { postmark: string }> = {
+  queried: { postmark: "#8a7a5c" },
+  partial: { postmark: "#8a6a5c" },
+  full: { postmark: "#5d7391" },
+  offer: { postmark: "#5a6779" },
+  closed: { postmark: "#8a8580" },
 };
 
 /** Agent card v2.1 — the agent card's border with no query to follow: slate (the card's band), and its light's bright end.

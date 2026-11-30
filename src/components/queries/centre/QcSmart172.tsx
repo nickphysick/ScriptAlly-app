@@ -7,7 +7,7 @@
  * Queries.tsx page state (`s`, changed through `onChange`), remembered for the visit beside the page's filters; the
  * model is lib/smart172.
  */
-import { NIB } from "../../StatusDot";
+import { NIB, NIB_FILL } from "../../StatusDot";
 import React, { useEffect, useMemo, useState } from "react";
 import type { QcRow } from "../../../lib/qcSummary";
 import { MONTHS_SHORT, dayMonth } from "../../../lib/dates";
@@ -26,7 +26,7 @@ const STAGES = [
   { k: 0, label: "Queried", svg: <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /> },
   { k: 1, label: "Partial", svg: <><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" /></> },
   { k: 2, label: "Full", svg: <><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="10" cy="10" r="3.6" fill="currentColor" /></> },
-  { k: 3, label: "Offer", svg: <><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path transform="translate(2.2 2.2) scale(0.65)" fillRule="evenodd" d={NIB} fill="currentColor" /></> },
+  { k: 3, label: "Offer", svg: <path transform={`translate(1 1) scale(0.75) ${NIB_FILL}`} fillRule="evenodd" d={NIB} fill="currentColor" /> },
 ];
 
 export interface QcSmart172Props {

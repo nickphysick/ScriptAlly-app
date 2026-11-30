@@ -1,0 +1,107 @@
+[
+ {
+  "name": "queried",
+  "ok": false,
+  "got": "{\"mark\":1,\"day\":false}"
+ },
+ {
+  "name": "nudge1",
+  "ok": false,
+  "got": "{\"mark\":2,\"day\":false}"
+ },
+ {
+  "name": "nudges",
+  "ok": false,
+  "got": "{\"mark\":3,\"day\":false}"
+ },
+ {
+  "name": "quiet",
+  "ok": false,
+  "got": "{\"mark\":4,\"day\":false}"
+ },
+ {
+  "name": "quiet1",
+  "ok": false,
+  "got": "{\"mark\":5,\"day\":false}"
+ },
+ {
+  "name": "quiet2",
+  "ok": false,
+  "got": "{\"mark\":6,\"day\":false}"
+ },
+ {
+  "name": "quietp",
+  "ok": false,
+  "got": "{\"mark\":7,\"day\":false}"
+ },
+ {
+  "name": "partial",
+  "ok": false,
+  "got": "{\"mark\":8,\"day\":false}"
+ },
+ {
+  "name": "psent",
+  "ok": false,
+  "got": "{\"mark\":9,\"day\":false}"
+ },
+ {
+  "name": "full",
+  "ok": false,
+  "got": "{\"mark\":10,\"day\":false}"
+ },
+ {
+  "name": "fsent",
+  "ok": false,
+  "got": "{\"mark\":11,\"day\":false}"
+ },
+ {
+  "name": "offer",
+  "ok": false,
+  "got": "{\"mark\":12,\"day\":true}"
+ },
+ {
+  "name": "told",
+  "ok": false,
+  "got": "{\"mark\":13,\"day\":true}"
+ },
+ {
+  "name": "signed",
+  "ok": false,
+  "got": "{\"mark\":14,\"day\":true}"
+ },
+ {
+  "name": "closed",
+  "ok": false,
+  "got": "{\"mark\":15,\"day\":true}"
+ },
+ {
+  "name": "withdrew",
+  "ok": false,
+  "got": "{\"mark\":16,\"day\":true}"
+ },
+ {
+  "name": "rr",
+  "ok": false,
+  "got": "{\"mark\":17,\"day\":true}"
+ },
+ {
+  "name": "resub",
+  "ok": false,
+  "got": "{\"mark\":18,\"day\":true}"
+ },
+ {
+  "name": "undated",
+  "ok": false,
+  "got": "{\"mark\":19,\"day\":true}"
+ },
+ {
+  "name": "long",
+  "ok": false,
+  "got": "{\"mark\":20,\"day\":true}"
+ },
+ {
+  "name": "nomats",
+  "ok": false,
+  "got": "{\"mark\":21,\"day\":true}"
+ }
+]

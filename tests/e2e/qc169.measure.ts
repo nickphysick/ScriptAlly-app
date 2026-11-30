@@ -351,7 +351,9 @@ test("E1c · a journey over the card: the new event, the earlier reply, the new 
   L.check("after Mark full sent: the card moved on", !!s && s.k169 && s.cap && s.word === "Full sent" && s.roles[s.roles.length - 1] === "Full Sent:-" && s.roles[s.roles.length - 2] === "Full Requested:slip", s ?? "no card");
   /* Record a response: the full asked for, on a query whose partial went */
   await card(page, "psent");
-  await page.locator(`${CARD} [data-qc1522='foot-replied']`).click(); await page.waitForTimeout(1400);
+  /* RE-POINTED (v169.1): on a gone-quiet card this door is in the strip's ⋯ */
+  await page.locator(`${CARD} [data-qc168='band-more']`).click(); await page.waitForTimeout(400);
+  await page.locator("[data-act='replied']").click(); await page.waitForTimeout(1400);
   const R = (k: string) => page.locator(`[data-rar='${k}']`).or(page.locator(`[data-rr='${k}']`)).first();
   await page.locator("[data-rar='kind'][data-k='fr'], [data-rr2='kind'][data-k='fr']").first().click({ timeout: 8000 }).catch(async () => { await page.getByRole("button", { name: /full manuscript/i }).first().click({ timeout: 6000 }); });
   await page.waitForTimeout(600);

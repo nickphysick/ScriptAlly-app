@@ -21,7 +21,7 @@
  *   Queried            ring                    Full requested     dashed ring + full centre
  *   Partial requested  dashed ring + half      Full sent          ring + full centre
  *   Partial sent       ring + half             Revise & Resubmit  recycle arrows (in a ring at 16px+)
- *   Offer, Signed      ring + the pen nib      Closed             ring + a horizontal bar
+ *   Offer, Signed      the bare pen nib        Closed             ring + a horizontal bar
  *
  * The paths are the references' own, never redrawn: the arrows from status-marks-v3.html's "Path data" block, the nib
  * from query-card-v169.html (Query card v169 retired the star seal). `statusMarksV3.test.tsx` holds them to it.
@@ -81,7 +81,7 @@ type CentreKind = "none" | "half" | "full" | "bar";
 interface DotSpec {
   ring: RingKind;
   centre: CentreKind;
-  /** Offer and Signed — the pen nib inside the ring (the outline nib while the step is not reached). */
+  /** Offer and Signed — the bare pen nib (the outline nib while the step is not reached). */
   nib?: true;
   /** Revise & Resubmit — the recycle arrows (inside the ring at 16px and over). */
   arrows?: true;
@@ -157,10 +157,11 @@ const RING_R = 10;
 const CENTRE_R = 6.5;
 
 /* ── the v3 marks: the reference's "Path data", verbatim (design-refs/status-marks-v3.html) ── */
-/** Query card v169 — Offer and Signed: the pen nib inside the ring (design-refs/query-card-v169, the mock's own path, never
- *  redrawn). Even-odd, so the breather hole and the slit are see-through. The first sub-path alone is its outline, for an
+/** Query card v169.1 — Offer and Signed: the bare pen nib, no ring, scaled about its centre to fill the box (the mock's own
+ *  path and transform, design-refs/query-card-v169-1, never redrawn). Even-odd, so the breather hole and the slit are see-through. The first sub-path alone is its outline, for an
  *  Offer step not yet reached. */
 const NIB_BODY = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2Z";
+export const NIB_FILL = "translate(12 11.3) scale(1.55) translate(-12 -11.3)";
 export const NIB = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2 11.3a1.2 1.2 0 1 0-2.4 0a1.2 1.2 0 1 0 2.4 0ZM11.62 12.5h.76v4.9h-.76Z";
 /** Revise & Resubmit at 16px and over: four strokes at 1.8 inside the ring. */
 const RR_INNER = ["M7.63 10.6A4.76 4.76 0 0 1 16.2 9.76", "M16.37 7.3V9.87H13.79", "M16.37 13.4A4.76 4.76 0 0 1 7.8 14.24", "M7.63 16.7V14.13H10.21"] as const;
@@ -183,14 +184,9 @@ const renderRing = (spec: DotSpec, size: number, reached: boolean): React.ReactN
       }
       return <path d={PHONE_SEAL.solid} fill="currentColor" fillRule="evenodd" stroke="none" />;
     }
-    return (
-      <>
-        <circle cx={12} cy={12} r={RING_R} />
-        {reached
-          ? <path d={NIB} fill="currentColor" fillRule="evenodd" stroke="none" />
-          : <path d={NIB_BODY} strokeWidth={1.4} strokeLinejoin="round" />}
-      </>
-    );
+    return reached
+      ? <path transform={NIB_FILL} d={NIB} fill="currentColor" fillRule="evenodd" stroke="none" />
+      : <path transform={NIB_FILL} d={NIB_BODY} strokeWidth={1.2} strokeLinejoin="round" />;
   }
   if (spec.arrows) {
     if (size < RR_RING_FROM) {
