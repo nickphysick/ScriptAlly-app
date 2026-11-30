@@ -107,5 +107,27 @@
 .mk-qc-rbtn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font: 600 15px/1 var(--mk-f-serif); white-space: nowrap; }
 .mk-qc-rbtn.mk-nv { background: var(--mk-navy); color: #fff; }
 
+/* ── what only the story draws ── */
+.mk-qc-odo { display: inline-flex; height: 1.25em; line-height: 1.25em; align-self: center; }
+.mk-qc-wh { display: inline-block; width: 1ch; height: 1.25em; overflow: hidden; transition: width .3s ease; }
+.mk-qc-wh.mk-off { width: 0; }
+.mk-qc-wh span { display: block; }
+.mk-qc-wh i { display: block; height: 1.25em; font-style: normal; text-align: center; }
+.mk-qc-typing { display: flex; margin: 6px 0 4px; }
+.mk-qc-typing.mk-me { justify-content: flex-end; }
+.mk-qc-typing > span { display: inline-flex; gap: 4px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid #e4dccf; }
+.mk-qc-typing.mk-them > span { background: var(--mk-qc-bt); border-color: var(--mk-qc-be); }
+.mk-qc-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8a7f76; animation: mkQcDot 1s infinite ease-in-out; }
+.mk-qc-typing i:nth-child(2) { animation-delay: .15s; }
+.mk-qc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes mkQcDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+/* scrolled away, the endless pulses stop with the story */
+[data-pulse="off"] :is(.mk-qc-typing i, .mk-qc-zz b) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .mk-qc-typing i, .mk-qc-zz b { animation: none; }
+  .mk-qc-zz b { opacity: .8; }
+  .mk-qc-wh { transition: none; }
+}
+
 /* ── the pile: the ref's 600 × 630 frame, which `TrackFeature` fits to its own ── */
 .mk-qc-front { left: 40px; top: 70px; transform: scale(.76) rotate(-3deg); z-index: 3; }

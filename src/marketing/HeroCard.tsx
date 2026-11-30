@@ -15,9 +15,10 @@
  * redraws the track; a React re-render over that would fight it. So the component takes no props that change, holds no
  * state, and is memoised.
  */
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { MaterialIcon } from "../components/shared/MaterialIcon";
 import { TRACK_AGENT, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, trackHtml, wordHtml } from "./trackCard";
+import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
 /* The shadow's own facts. Nothing draws it since waitlist v1 (31 Oct); kept, and reported, rather than deleted. */
@@ -87,8 +88,24 @@ const QueryCard: React.FC<{ slot: "front" | "back1" | "back2"; stage: TrackStage
 );
 
 /** `host` is the frame `TrackFeature` draws; it places and scales the pile, reading the cards' static boxes. */
-export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; variant: "desk" | "phone" }> = React.memo(({ variant }) => {
+export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; variant: "desk" | "phone" }> = React.memo(({ host, variant }) => {
   const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current; if (!el) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const story = makeTrackStory(el);
+    /* Laid out at once and held on its first frame; it plays while the frame is at least 60% on screen. */
+    story.pause(); story.start();
+    /* ⚠️ "SEEN" IS THE FRAME'S SHARE ON SCREEN, NOT THE PILE'S: the host is the frame `TrackFeature` draws, and by
+       now (after the commit) its ref is set. */
+    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((es) => {
+      es.forEach((e) => (e.intersectionRatio >= FEATURE_VISIBLE ? story.resume : story.pause)());
+    }, { threshold: [0, FEATURE_VISIBLE] }) : null;
+    if (io) io.observe(host.current ?? el); else story.resume();
+    return () => { io?.disconnect(); story.dispose(); };
+  }, [host]);
+
   return (
     <div className={"mk-qc-pile mk-qc-pile--" + variant} ref={root} aria-hidden="true">
       <QueryCard slot="front" stage={TRACK_END.stage} day={TRACK_END.day} agent={TRACK_AGENT} foot={TRACK_FOOT[TRACK_END.stage]}>
