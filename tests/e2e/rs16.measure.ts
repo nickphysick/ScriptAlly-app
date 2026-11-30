@@ -16,7 +16,7 @@
  *       a row, the furthest the current one
  *   R7  at 1280 How long is hidden and Got as far as shown; no sideways overflow at any width
  *   R8  the Queries list is the base's: each row's DOM, and the list's pixels at 1512 (reports/responses-v16/r8-base,
- *       captured on c50e05071; the pixels and the dates are compared on the day they were captured, since the fixture's
+ *       captured on the base each merge left, before the lift; the pixels and the dates are compared on the day they were captured, since the fixture's
  *       dates move with the day: `RS16_BASE=1` re-captures)
  *
  * ⚠️ EMULATOR ONLY (`npm run e2e:emu -- tests/e2e/rs16.measure.ts --project=measure`). `RS16_MUTATE=<lock>` (or ALL)
@@ -161,7 +161,13 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   /* the sent ones: the date they reply by, or (past it) the row's own Nudge — never a send */
   L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && /^They reply by [0-9]+ [A-Z][a-z]{2}/.test(k.wait ?? "")), waiting);
   L.check("every sent card reads its own next move", waiting.every((k) => (k.act === null) !== (k.wait === null)), waiting);
-  /* the button: the card journey of rowAct's mode */
+  /* ⚠️ the card may never contradict the Queries list: the same seven, read off the list's own Next cell */
+  const mine = await ev<Record<string, string>>(page, `Object.fromEntries([...document.querySelectorAll('${CARD}')].map((x) => [x.dataset.id, (x.querySelector('[data-qc173="act"]')?.firstChild ?? x.querySelector('[data-qc173="wait"]')).textContent + ' | ' + (x.querySelector('[data-qc173="next"] > em')?.textContent ?? '')]))`);
+  await openQc(page, { width: 1512, height: 982 }, { group: "attention" });
+  const V = await visiblePage(page);
+  const theirs = await page.evaluate(([v, ids]) => Object.fromEntries((ids as string[]).map((id) => { const n = document.querySelector(`${v}[data-qc172='row'][data-id='${id}'] .qr170-n`); return [id, n ? `${n.querySelector("b")?.textContent} | ${n.querySelector("em")?.textContent ?? ""}` : null]; })), [V, Object.keys(mine)] as const);
+  for (const [id, words] of Object.entries(mine)) L.check(`${id}: the list row's words`, theirs[id] === words, [words, theirs[id]]);
+  /* the button: the card journey of the row's mode */
   for (const [name, kind] of [["Clara Beaumont", "send"], ["Tom Ellery", "offer"]] as const) {
     await open(page, MS.full, SZ, "R3");
     await page.locator(CARD).filter({ hasText: name }).locator('[data-qc173="act"]').click();
@@ -182,7 +188,7 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
     const dim = await ev<number>(page, `(() => { const s = document.querySelector('[data-side-scrim]'); return s ? parseFloat(getComputedStyle(s).opacity) : 0; })()`);
     L.check(`${how}: the desk dimmed`, dim > 0.2, dim);
   }
-  L.done(20);
+  L.done(31);
 });
 
 if (run("R4")) test("R4 · 4 need you · 7 in all", async ({ page }) => {
