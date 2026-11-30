@@ -14,15 +14,19 @@ const dayWords = (n: number): string => `${n} ${n === 1 ? "day" : "days"}`;
 
 /**
  * "{Greeting}, {name}. {First} asked {n} days ago, so this is the one to start with." for a request for pages; for every
- * other task, the line Where to start already had (`hawkHead`, read for the first task's own group).
+ * other task, the line Where to start already had (`hawkHead`). ⚠️ That line speaks of the list's first group and its first task
+ * ("…so start with Marcus", "Nothing from agents needs you today"), so it is said only where that task IS the first: a
+ * list narrowed or grouped another way can open on any other, and then the greeting stands alone.
  */
 export function startSub(first: WsTask, sections: readonly { id: string; tasks: WsTask[] }[], userFirst: string, now: Date): string {
+  const hi = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
   const who = agentFirst(first);
   const n = daysWaiting(first, now.getTime());
   if (who && n != null && (first.kind === "send" || first.kind === "rr")) {
-    return `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}. ${who} asked ${n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`}, so this is the one to start with.`;
+    return `${hi} ${who} asked ${n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`}, so this is the one to start with.`;
   }
-  return hawkHead(runPiles(sections.filter((s) => s.id === first.group)), userFirst, now).sub;
+  const piles = runPiles(sections);
+  return piles[0]?.tasks[0]?.key === first.key ? hawkHead(piles, userFirst, now).sub : hi;
 }
 
 /* ── the groups' row ─────────────────────────────────────────────────────────────────────────────── */

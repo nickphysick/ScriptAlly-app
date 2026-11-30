@@ -9,6 +9,7 @@
  * beside it is never touched.
  */
 export const START_MS = 200;
+/** `h` is its size: the type size of words (their box grows where they wrap), the height of the picture */
 type Box = { l: number; t: number; h: number };
 export interface LeftColumn { ghost: HTMLElement; col: HTMLElement; h2: Box | null; img: Box | null }
 
@@ -16,9 +17,10 @@ const boxIn = (col: HTMLElement, s: string): Box | null => {
   const e = col.querySelector<HTMLElement>(s);
   if (!e) return null;
   const r = e.getBoundingClientRect(), c = col.getBoundingClientRect();
-  return { l: r.left - c.left, t: r.top - c.top, h: r.height };
+  return { l: r.left - c.left, t: r.top - c.top, h: e.tagName === "IMG" ? r.height : parseFloat(getComputedStyle(e).fontSize) };
 };
-const H2 = ".tws-wq .twn2-ctx h2", IMG = ".tws-wq .twn2-ctx img";
+/* ⚠️ the column's OWN questions: React puts the new content after the still, so a plain descendant search finds the still's */
+const H2 = ":scope > .tws-wq .twn2-ctx h2", IMG = ":scope > .tws-wq .twn2-ctx img";
 /** the hooks the page and the locks read: a still carries none of them, except the ones its own styles need */
 const HOOKS = /^data-(tws|twa|twn|tj|tjh|tsv)(-|$)/;
 const STYLED = new Set(["data-tj-kind", "data-tsv-drop", "data-tws58-stage"]);
@@ -31,7 +33,8 @@ export function leaveColumn(root: HTMLElement | null): LeftColumn | null {
   ghost.classList.add("tsv-ghost");
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
-  ghost.style.width = `${col.offsetWidth}px`;
+  /* its content keeps its width, cut at the column's edge as the list unfolds: it never crosses the card */
+  for (const e of [...ghost.children] as HTMLElement[]) e.style.width = `${col.offsetWidth}px`;
   for (const e of [ghost, ...ghost.querySelectorAll<HTMLElement>("*")]) {
     e.removeAttribute("id");
     for (const a of [...e.attributes]) if (HOOKS.test(a.name) && !STYLED.has(a.name)) e.removeAttribute(a.name);
@@ -59,6 +62,8 @@ export function arriveColumn({ ghost, col, h2, img }: LeftColumn): void {
     for (const [s, was] of [["h2", h2], ["img", img]] as const) {
       const el = e.querySelector<HTMLElement>(s), now = boxIn(col, s === "h2" ? H2 : IMG);
       if (!el || !was || !now || !now.h) continue;
+      /* the list is still at its old width beside it: the headline does not wrap and unwrap while that moves */
+      if (s === "h2") { el.style.whiteSpace = "nowrap"; window.setTimeout(() => { el.style.whiteSpace = ""; }, START_MS * 2); }
       const from = `translate(${was.l - now.l}px, ${was.t - now.t}px) scale(${was.h / now.h})`;
       el.animate([{ transformOrigin: "0 0", transform: from }, { transformOrigin: "0 0", transform: "none" }], t);
     }

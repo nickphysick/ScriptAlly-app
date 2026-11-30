@@ -16,7 +16,7 @@ import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../
 import {
   forgetTodoTask, greetingFor, hawkHead, headNumber, pileSub, runPiles, startLabel, type LinePoint, type Pile,
 } from "../../../lib/todoArrival";
-import { LINE_TICKS, cappedLine, groupOldest } from "../../../lib/todoStart3";
+import { LINE_TICKS, cappedLine, groupOldest, startSub } from "../../../lib/todoStart3";
 import type { WsTask } from "../../../lib/todoWs";
 
 const DAY = 86400000;
@@ -90,6 +90,13 @@ describe("Where to start renders, populated (smoke)", () => {
     expect(lib).not.toMatch(/\bwatch|keep an eye|keep track|I'll check|I’ll check/i);
   });
   /* To-do start v2 · Phase 2: the headline's other lead cases, on the rendered workspace (the e2e harness has one) */
+  it("done today: the app's own count, from today; none, nothing", () => {
+    expect(desk(populated())).not.toContain("done today");
+    const mk = (id: string, at: string) => ({ id, userId: "u1", text: id, done: true, completedAt: at, createdAt: iso(-9), updatedAt: at });
+    seed.userTasks = [mk("a", new Date().toISOString()), mk("b", new Date().toISOString()), mk("c", iso(-3))];
+    expect(text(desk(populated()))).toMatch(/ 2 done today /);
+    seed.userTasks = [];
+  });
   it("your own tasks first: its headline and sub-line", () => {
     seed.agents = AGENTS; seed.queries = []; seed.tasks = [];
     seed.userTasks = [{ id: "u9", userId: "u1", text: "Print the pages", done: false, dueDate: new Date().toISOString().slice(0, 10), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
@@ -160,6 +167,12 @@ describe("Where to start v3 (pure)", () => {
     expect(cappedLine([...on, P("c", 121)])).toEqual({ on, pills: [P("c", 121)], more: 0 });
     expect(cappedLine([...on, P("c", 121), P("d", 799)])).toEqual({ on, pills: [P("d", 799), P("c", 121)], more: 0 });
     expect(cappedLine([...on, P("c", 121), P("d", 799), P("e", 300)])).toEqual({ on, pills: [P("d", 799)], more: 2 });
+  });
+  it("the second line is said of the first task only where it is the list's own first; else the greeting stands alone", () => {
+    const now = new Date(2026, 10, 28, 9), own = T("y", "yours"), n = T("n", "nudge", "nudge", { agentName: "Ann Lee", first: "Ann", dueDays: -4 } as Partial<WsTask>);
+    expect(startSub(own, [{ id: "yours", tasks: [own] }], "Nick", now)).toBe("Morning, Nick. Nothing from agents needs you today.");
+    expect(startSub(own, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "Nick", now)).toBe("Morning, Nick.");
+    expect(startSub(n, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "", now)).toBe("Morning. Ann’s is the oldest, so start with Ann.");
   });
   it("a group's oldest: the agent and the row's own count; an own task its words; Housekeeping none", () => {
     const now = Date.now();
