@@ -19,6 +19,8 @@ export function makeTrackStory(root: HTMLElement) {
   const front = root.querySelector<HTMLElement>('[data-hc="front"]')!;
   const $ = (k: string) => front.querySelector<HTMLElement>(`[data-hc="${k}"]`)!;
   const $$ = (k: string) => [...front.querySelectorAll<HTMLElement>(`[data-hc="${k}"]`)];
+  /* Query card v169 — the desktop's card: the capsule, the latest reply as the slip (the phone's pile is as it was) */
+  const cap = root.classList.contains("mk-qc-pile--desk");
   const band = $("band"), track = $("track"), word = $("word"), day = $("day"), th = $("thread"), rb = $("foot");
   const laters = $$("later"), msgs = $$("msg").map((el) => ({
     el, title: el.querySelector<HTMLElement>('[data-hc="title"]')!, quote: el.querySelector<HTMLElement>('[data-hc="quote"]'),
@@ -96,7 +98,7 @@ export function makeTrackStory(root: HTMLElement) {
   }
   function setStage(stage: TrackStage, live: boolean) {
     root.dataset.stage = stage;
-    setBand(stage, live); track.innerHTML = trackHtml(stage); word.innerHTML = wordHtml(stage);
+    setBand(stage, live); track.innerHTML = trackHtml(stage, cap); word.innerHTML = wordHtml(stage);
     const badge = track.querySelector(".mk-qc-dir"); if (live && badge) stamp(badge);
   }
   function setFoot(stage: keyof typeof TRACK_FOOT) { grow(() => { rb.innerHTML = footHtml(TRACK_FOOT[stage]); }); fadeIn(rb, 350); }
@@ -122,7 +124,7 @@ export function makeTrackStory(root: HTMLElement) {
       if (btn) { A(btn, [{ transform: "scale(1)" }, { transform: "scale(.94)", offset: .55 }, { transform: "scale(1)" }], { duration: TRACK_MS.press }); await wait(TRACK_MS.press); }
     }
     const later = b.later ? laters[withLater.indexOf(b as TrackBeat & { msg: TrackMessage })] : null;
-    grow(() => { wt?.remove(); if (later) later.style.display = ""; p.el.style.display = ""; });
+    grow(() => { wt?.remove(); if (later) later.style.display = ""; p.el.style.display = ""; slips(); });
     if (later) fadeIn(later, 300);
     A(p.el, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: OUT });
     setStage(b.stage, true); pulseDay();
@@ -132,6 +134,12 @@ export function makeTrackStory(root: HTMLElement) {
     await wait(TRACK_MS.foot); setFoot(b.stage); await wait(TRACK_MS.rest);
   }
 
+  /** v169 — the agent's newest message showing is the airmail slip; the ones before it go quiet */
+  function slips() {
+    if (!cap) return;
+    const on = msgs.filter((p) => p.el.style.display !== "none" && p.el.classList.contains("mk-them"));
+    on.forEach((p, i) => { p.el.classList.toggle("mk-air", i === on.length - 1); p.el.classList.toggle("mk-was", i < on.length - 1); });
+  }
   /** Day 1 before anything is sent: an empty thread and no footer yet. */
   function blank() {
     buildClock(); show(1); setStage("queried", false); rb.innerHTML = "";

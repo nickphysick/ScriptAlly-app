@@ -27,6 +27,9 @@ import { scheduledNudgeMs } from "../../../lib/qc153";
 import { shortDate } from "../../../lib/qc151";
 import { ESC_LEVEL } from "../../../lib/escapeStack";
 import { Track153 } from "./QcSlip153";
+import { Track169 } from "./QcTrack169";
+import { useIsMobile } from "../../shell/mobileChrome";
+import "./qcard169.css";
 import { MatTile } from "./QcMatTile";
 import "./qcv153.css";
 import "./qcv1531.css";
@@ -79,6 +82,9 @@ const QcCard154Inner: React.FC<QcCard154Props> = ({ row: r, nowMs, selected, pac
   /* Plumage colours v1 — the band is the status's shade (requested lighter than sent). Plumage colours v2: no outline;
      Plumage colours v3: Revise & Resubmit's band is the stripes (lib/stageColours bandBackground; the offer is flat),
      inline on the band, so it eases at once */
+  /* Query card v169, Part F — the preview card (Log a query, Record a response, the card's journeys) takes the query
+     card's header: the white capsule on the track in place of the label on the edge. Desktop only. */
+  const k169 = !useIsMobile() && !!preview;
   const band = statusBand(r.status);
   const bandBg = quiet ? null : bandBackground(r.status);
   const striped = bandBg !== null && bandBg !== band;
@@ -105,8 +111,8 @@ const QcCard154Inner: React.FC<QcCard154Props> = ({ row: r, nowMs, selected, pac
     onKeyDown: (e: React.KeyboardEvent) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); open(); } },
   };
   return (
-    <div ref={cardRef} className={`qc154-card${selected ? " is-sel" : ""}${popOpen ? " has-pop" : ""}`} id={`query-row-${r.id}`} data-qc154="card" data-id={r.id}
-      data-tone={slipTone(r.status)} data-status={r.status} data-quiet={quiet ? "" : undefined} data-preview={preview ? "" : undefined}
+    <div ref={cardRef} className={`qc154-card${k169 ? " k169" : ""}${selected ? " is-sel" : ""}${popOpen ? " has-pop" : ""}`} id={`query-row-${r.id}`} data-qc154="card" data-id={r.id}
+      data-tone={slipTone(r.status)} data-status={r.status} data-quiet={quiet ? "" : undefined} data-preview={preview ? "" : undefined} data-k169={k169 ? "preview" : undefined}
       style={{ "--tone": band } as React.CSSProperties}
       aria-label={`${r.agentName}, ${r.agency}, ${word}`} {...ctl}>
       <div className="qc154-in">
@@ -117,7 +123,7 @@ const QcCard154Inner: React.FC<QcCard154Props> = ({ row: r, nowMs, selected, pac
             <span className="qc154-ag" data-qc154="agency">{r.agency}</span>
           </span>
           <span className="qc154-trkw" data-qc154="track" role="img" tabIndex={0} aria-label={`Where it stands: ${word}`} title={word}>
-            <Track153 t={t} status={r.status} quiet={quiet} />
+            {k169 ? <Track169 t={t} status={r.status} name={word} /> : <Track153 t={t} status={r.status} quiet={quiet} />}
           </span>
           <span className="qc154-sr" data-qc154="word">{word}</span>
         </div>
@@ -166,7 +172,7 @@ const QcCard154Inner: React.FC<QcCard154Props> = ({ row: r, nowMs, selected, pac
       {quiet ? <span className="qc157-zz" data-qc157="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span> : null}
       {/* Plumage colours v3 — the status's name on a label over the card's top edge at the right (pc3card.css), outside the
           frame so the frame's clipping does not cut it, the way the paperclip was */}
-      <span className="pc3-lbl" data-pc3="label" aria-hidden="true" style={{ ["--pc3-edge" as string]: STAGE_COLOURS[stageOf(r.status)].edge } as React.CSSProperties}>{word}</span>
+      {k169 ? null : <span className="pc3-lbl" data-pc3="label" aria-hidden="true" style={{ ["--pc3-edge" as string]: STAGE_COLOURS[stageOf(r.status)].edge } as React.CSSProperties}>{word}</span>}
     </div>
   );
 };
