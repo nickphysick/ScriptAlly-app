@@ -142,7 +142,7 @@ import { QcLine156 } from "./queries/centre/QcLine156";
 import { weekGoal154, type WeekGoal154 } from "../lib/qc154goal";
 import { stageOf, statusBand } from "../lib/stageColours";
 import { nudgeMsOf, quickOfRow, quietWeeksOf, stampRows, stateOf, queryState as qsOf } from "../lib/queryState";
-import { NEEDS_YOU_155, quietBody155, quietNow155 } from "../lib/qc155";
+import { NEEDS_YOU_155, } from "../lib/qc155";
 import { qcStateAid } from "../lib/qcReviewAid155";
 import { goalAidSends, qcGoalAid } from "../lib/qcReviewAid156";
 import { packagesUnlocked, versionsUnlocked } from "../lib/entitlements";
@@ -5459,13 +5459,11 @@ export const Queries: React.FC<{
   const showGridSkeleton = qcLoad.loading;
   /* v155 — the desktop list's state, from the data (lib/qc155). Nothing narrowing it means no chip, no "Where it stands"
      and no search, the page's or the shell's. Declared up here, below everything it reads. */
-  const filtersOn155 = qc140Chips.length > 0 || qcF138.where != null || qcTerm !== "";
   /* overnight fixes v1, Part 2 — a failed read comes first: an error is never drawn as day one (nor as a skeleton forever) */
   const state155: State155 | null = qcLoadFail ? { kind: "error", words: qcLoadFail.words, busy: qcLoadFail.busy, retry: qcLoadFail.retry }
     : showGridSkeleton ? { kind: "loading", show: qcDesk && qcLoad.phase === "skeleton" }
     /* §2 day one: the manuscript's own rows (never the searched view: a search that matches nothing is not day one) */
     : qcLivingRows.length === 0 ? { kind: "first" }
-    : quietNow155({ rows: qcScoped, view: qcView150, filtersOn: filtersOn155 }) ? { kind: "quiet", body: quietBody155(qcScoped, qcNow138) }
     : null;
   /* v138 §A–B — the desktop header: the title block, the glyph row, the filter row and the pinned row */
   /* v149 Part A — the header card and the "waiting on you" banner (the Versions page's own components); the hero

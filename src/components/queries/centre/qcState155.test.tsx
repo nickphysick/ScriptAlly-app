@@ -6,7 +6,7 @@ import React from "react";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FirstPanel155, QuietPanel155 } from "./QcState155";
+import { FirstPanel155 } from "./QcState155";
 import { QC155_LOAD, qcLoadPhase } from "./useQcLoad";
 import { QcHeader1531 } from "./QcHeader1531";
 
@@ -22,13 +22,6 @@ const rule = (sel: string): string => {
 };
 
 describe("v155 · the shared panel", () => {
-  it("draws a heading and one paragraph, and no image or button", () => {
-    const html = renderToStaticMarkup(<QuietPanel155 body="2 queries are with agents." />);
-    expect(html).toContain('data-qc155="panel"');
-    expect(html).toContain(">Nothing needs you today.</h2>");
-    expect(html).toContain(">2 queries are with agents.</p>");
-    expect(html).not.toMatch(/<(img|svg|button)\b/);
-  });
   it("is styled as the ref's panel", () => {
     const p = rule(".qc151.qc153 .qc155-panel.qc155-panel");
     expect(p).toMatch(/padding:\s*34px 30px/);
@@ -47,19 +40,14 @@ describe("v155 · the shared panel", () => {
 });
 
 describe("v155 §1 · the quiet state on the page", () => {
-  it("sits at the top of the list, before the groups", () => {
-    const list = page.slice(page.indexOf('data-qc151="table"'));
-    expect(list.indexOf("<QuietPanel155")).toBeGreaterThan(-1);
-    expect(list.indexOf("<QuietPanel155")).toBeLessThan(list.indexOf("p.sections.map("));
+  it("query list default v1 — the calm line opens the list, in place of v155's panel", () => {
+    expect(page).not.toMatch(/QuietPanel155/);
+    expect(page.indexOf('data-qld="calm"')).toBeLessThan(page.indexOf("p.sections.map((s)"));
   });
   it("is decided from the data (lib/qc155) and never while loading", () => {
     /* RE-POINTED (overnight fixes v1, Part 2): a failed read is decided first, then loading, as before */
     expect(queries).toContain('const state155: State155 | null = qcLoadFail ? { kind: "error", words: qcLoadFail.words, busy: qcLoadFail.busy, retry: qcLoadFail.retry }\n    : showGridSkeleton ? { kind: "loading", show: qcDesk && qcLoad.phase === "skeleton" }');
-    expect(queries).toContain("quietNow155({ rows: qcScoped, view: qcView150, filtersOn: filtersOn155 })");
     expect(queries).toContain("state155={state155}");
-  });
-  it("counts the shell's search and \"Where it stands\" as narrowing the list", () => {
-    expect(queries).toContain('const filtersOn155 = qc140Chips.length > 0 || qcF138.where != null || qcTerm !== "";');
   });
   it("its review aid is gated on the build mode at the call site", () => {
     expect(queries).toContain('import.meta.env.MODE !== "production" ? qcStateAid() : null');

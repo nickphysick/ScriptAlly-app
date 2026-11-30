@@ -15,6 +15,7 @@
  *    group passes, and the next group's header (later in the table) paints over it when it arrives.
  */
 import "./queryListDefault.css";
+import { CALM_HEAD, calmLine } from "../../../lib/queryListCalm";
 import { FOLD_DISCS, FOLD_PAST, foldLine, foldStatus, type FoldKey } from "../../../lib/queryListFolds";
 import type { QcFolds } from "../../../lib/qcViewMemory";
 import { ACT172, listWhy172 } from "../../../lib/smart172";
@@ -38,7 +39,7 @@ import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
 import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
 import { statusBand, STAGE_COLOURS } from "../../../lib/stageColours";
-import { FirstPanel155, QuietPanel155 } from "./QcState155";
+import { FirstPanel155 } from "./QcState155";
 import { RailSk172, Skeleton172 } from "./QcSk172";
 import { arrival172 } from "../../../lib/arrival172";
 import { LoadFailed } from "../../notes/LoadFailed";
@@ -159,7 +160,7 @@ export interface QcPage151Props {
 /** v155 — the states the list draws besides the everyday one */
 /* overnight fixes v1, Part 2 — `error`: a read failed, so the list is not known to be empty. It takes day one's place,
    with the rail inert as on day one, and offers no import. */
-export type State155 = { kind: "quiet"; body: string } | { kind: "first" } | { kind: "loading"; show: boolean }
+export type State155 = { kind: "first" } | { kind: "loading"; show: boolean }
   | { kind: "error"; words: string; busy: boolean; retry: () => void };
 
 /* ── the status track (v151 §7) ── */
@@ -390,6 +391,8 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
   const only = p.sections.length === 1;
   const whatsNext = p.group === "attention";
   const actSecs = whatsNext ? p.sections.filter((s) => (ACT172 as readonly string[]).includes(s.key)) : [];
+  /* Query list default v1 — nothing needs you: one line in Needs action's place, on the whole list only */
+  const calm = whatsNext && !actSecs.length && p.total > 0 && p.showing === p.total ? { line: calmLine(p.sections.filter((s) => s.key !== "practice").flatMap((s) => s.rows), p.nowMs) } : null;
   const actFirst = actSecs[0]?.key, actN = actSecs.reduce((n, s) => n + s.rows.length, 0);
   useEffect(() => {
     const tb = tbRef.current, root = rootRef.current; if (!tb || !root) return undefined;
@@ -443,8 +446,6 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
             </div></div>
           ) : (
             <div className="qc153-list qc169" data-en172={en172 ? "stagger" : undefined} data-qc151="table" data-qcv="list" aria-busy={loading155 || undefined}>
-              {/* v155 §1 — nothing needs you: the panel above the first group, the list carrying on beneath it */}
-              {p.state155?.kind === "quiet" && !empty ? <QuietPanel155 body={p.state155.body} /> : null}
               {error155 ? <LoadFailed words={error155.words} onRetry={error155.retry} busy={error155.busy} probe="queries" />
                 : loading155 ? (sk172 ? wrap169(<Skeleton172 />) : null) : first155 ? <FirstPanel155 onImport={p.onImport} /> : empty ? (
                 <div className="qc151-emp" data-qc151="no-matches">
@@ -456,7 +457,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                   ) : null}
                   <button type="button" className="qc151-btn qc151-btn--g" data-qc151="empty-reset" onClick={p.onClearApplied}>Clear all</button>
                 </div>
-              ) : wrap169(p.sections.map((s) => {
+              ) : wrap169(<>{calm ? <p className="qld-calm" data-qld="calm"><i aria-hidden="true">✓</i><span><b>{CALM_HEAD}</b>{calm.line}</span></p> : null}{p.sections.map((s) => {
                 /* Query list default v1 — one Needs action heading over its five piles */
                 const top = whatsNext && s.key === actFirst ? <div className="qld-top" data-qld="top"><b>Needs action</b><small>{actN}</small></div> : null;
                 const fk: FoldKey | null = s.key === "closed" && (whatsNext || p.group === "status") ? "closed" : whatsNext && s.key === "close" && s.rows.length > FOLD_PAST ? "close" : null;
@@ -485,7 +486,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                     )}
                   </section></React.Fragment>
                 );
-              }))}
+              })}</>)}
             </div>
           )}
 
