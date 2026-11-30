@@ -49,7 +49,7 @@ The base's `src`, `tests` and `functions` are byte-identical to `fd0887fe4` (`gi
 | Gate | Baseline | After |
 |---|---|---|
 | tsc / build | 0 / green | 0 / green |
-| Vitest | 14129 pass, 4 skipped | 14128 pass, 4 skipped (one case was RspPanel's own door) |
+| Vitest | 14129 pass, 4 skipped | 14129 pass, 4 skipped (one fewer for RspPanel's own door, one more from the merge) |
 | rs15 | A1G, G1, N1 red | the same three |
 | rs16 | R1–R8 green | R1–R12 and R3B green |
 | Queries list, 1512 | | DOM byte-identical, 0 of 19.3M pixels differ |
