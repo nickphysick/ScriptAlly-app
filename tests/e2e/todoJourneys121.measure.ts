@@ -101,18 +101,21 @@ test("M2 · 1280: back on Where to start the header is back", async ({ page }) =
   expect.soft((await read(page)).slim.seen, "the slim bar still comes after a fold").toBe(true);
 });
 
-for (const [w, h, port] of [[1512, 982, 868], [1920, 1080, 966]] as const) test(`M3 · ${w}: the header is as it was with a task open`, async ({ page }) => {
+/* v1.2.2 RE-POINTED (Nick's ruling): at 1459 and up opening a task now brings the workspace into view, so what M3 read
+   after scrolling by hand is what it reads on opening; scrolled back by hand, the header is still v1.2's */
+for (const [w, h, port] of [[1512, 982, 868], [1920, 1080, 966]] as const) test(`M3 · ${w}: the header and the workspace are v1.2's, a task open`, async ({ page }) => {
   await start(page, w, h); await open(page);
-  const r = await read(page); readings[`M3.${w}`] = r;
-  expect.soft(r.port).toBe(port);
-  expect.soft(r.header).toEqual({ top: 38, bottom: 265, seen: true });
-  expect.soft(r.ws).toMatchObject({ top: 295, bottom: 295 + port - 84 });
-  expect.soft(r.range).toBe(223);
-  await page.evaluate(() => { const q = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; const s = q.closest<HTMLElement>(".wpg-scroll")!; s.scrollTop = s.scrollHeight; });
-  await page.waitForTimeout(600);
-  const p = await read(page);
+  const p = await read(page); readings[`M3.${w}`] = p;
+  expect.soft(p.port).toBe(port);
+  expect.soft(p.range).toBe(223);
+  expect.soft(p.scroll, "opening a task brings the workspace into view").toBe(223);
   expect.soft(p.slim.seen, "the slim bar").toBe(true);
   expect.soft(p.ws).toMatchObject({ top: 72, bottom: port - 12 });
+  await page.evaluate(() => { const q = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; q.closest<HTMLElement>(".wpg-scroll")!.scrollTop = 0; });
+  await page.waitForTimeout(600);
+  const r = await read(page);
+  expect.soft(r.header).toEqual({ top: 38, bottom: 265, seen: true });
+  expect.soft(r.ws).toMatchObject({ top: 295, bottom: 295 + port - 84 });
 });
 
 test("M4 · across 1459 mid-task: folds and unfolds, answers kept", async ({ page }) => {
