@@ -83,19 +83,20 @@ async function openQc(page: Page) {
   await page.addInitScript(prefs, own());
   await openRoute(page, "/queries", VP);
   await liftMotionSuppression(page);
-  await page.locator(`${PAGE} [data-qc154='card']`).first().waitFor({ timeout: 60_000 });
+  /* RE-POINTED (Query card v169): the list draws rows, so the card is opened by its row's own id */
+  await page.locator(`${PAGE} [data-qcv='row']`).first().waitFor({ timeout: 60_000 });
   const more = page.locator(`${PAGE} [data-qc153='show-all']`);
   for (let i = 0; i < 6 && (await more.count()) > 0; i++) await more.first().click({ timeout: 5_000 }).catch(() => {});
   await page.waitForTimeout(800);
   await page.mouse.move(2, 2);
 }
 async function openCard(page: Page, id = QID): Promise<boolean> {
-  const c = page.locator(`${PAGE} [data-qc154='card'][data-id='${id}']`).first();
+  const c = page.locator(`#query-row-${id}`).first();
   if (!(await c.count())) return false;
   const x = page.locator(C("[data-qc149c='close']"));
   if (await x.count()) { await press(x).catch(() => {}); await page.locator(CARD).waitFor({ state: "detached", timeout: 5000 }).catch(() => {}); await page.waitForTimeout(400); }
   await c.scrollIntoViewIfNeeded();
-  await press(c.locator("[data-qc154='name']"));
+  await c.evaluate((e) => (e as HTMLElement).click());
   const ok = await page.locator(`${CARD}[data-id='${id}']`).waitFor({ timeout: 15_000 }).then(() => true, () => false);
   await page.waitForTimeout(900);
   await mutate(page);

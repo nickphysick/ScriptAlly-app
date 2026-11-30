@@ -1,0 +1,92 @@
+[
+ {
+  "name": "offer agent: nothing darker than #c9d0da",
+  "ok": false,
+  "got": "[{\"e\":\"k169-tbi\",\"bg\":\"rgb(42, 58, 82)\"}]"
+ },
+ {
+  "name": "offer agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "offer materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "6 parts"
+ },
+ {
+  "name": "offer materials: every word at 4.5:1",
+  "ok": true,
+  "got": "6 words"
+ },
+ {
+  "name": "offer notes: nothing darker than #c9d0da",
+  "ok": false,
+  "got": "[{\"e\":\"nx-n\",\"bg\":\"rgb(42, 58, 82)\"},{\"e\":\"nx-n\",\"bg\":\"rgb(42, 58, 82)\"},{\"e\":\"nx-n\",\"bg\":\"rgb(42, 58, 82)\"},{\"e\":\"k169-nst\",\"bg\":\"rgb(42, 58, 82)\"}]"
+ },
+ {
+  "name": "offer notes: every word at 4.5:1",
+  "ok": false,
+  "got": "[{\"t\":\"You\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"29 Jun\",\"c\":2.02,\"col\":\"rgb(111, 101, 92)\"},{\"t\":\"Greg wants ten pages, no\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"You\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"21 Nov\",\"c\":2.02,\"col\":\"rgb(111, 101, 92)\"},{\"t\":\"Met Greg at the Bath fes\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"You\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"28 Nov\",\"c\":2.02,\"col\":\"rgb(111, 101, 92)\"},{\"t\":\"Ask Greg about the secon\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"}]"
+ },
+ {
+  "name": "told agent: nothing darker than #c9d0da",
+  "ok": false,
+  "got": "[{\"e\":\"k169-tbi\",\"bg\":\"rgb(42, 58, 82)\"}]"
+ },
+ {
+  "name": "told agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "told materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "2 parts"
+ },
+ {
+  "name": "told materials: every word at 4.5:1",
+  "ok": true,
+  "got": "3 words"
+ },
+ {
+  "name": "told notes: nothing darker than #c9d0da",
+  "ok": false,
+  "got": "[{\"e\":\"nx-n them\",\"bg\":\"rgb(42, 58, 82)\"},{\"e\":\"k169-nst\",\"bg\":\"rgb(42, 58, 82)\"}]"
+ },
+ {
+  "name": "told notes: every word at 4.5:1",
+  "ok": false,
+  "got": "[{\"t\":\"Tom\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"},{\"t\":\"with the offer\",\"c\":1.44,\"col\":\"rgb(85, 80, 74)\"},{\"t\":\"20 Nov\",\"c\":2.02,\"col\":\"rgb(111, 101, 92)\"},{\"t\":\"“I’d love to represent t\",\"c\":1.59,\"col\":\"rgb(28, 19, 15)\"}]"
+ },
+ {
+  "name": "signed agent: nothing darker than #c9d0da",
+  "ok": false,
+  "got": "[{\"e\":\"k169-tbi\",\"bg\":\"rgb(42, 58, 82)\"}]"
+ },
+ {
+  "name": "signed agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "signed materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "4 parts"
+ },
+ {
+  "name": "signed materials: every word at 4.5:1",
+  "ok": true,
+  "got": "4 words"
+ },
+ {
+  "name": "signed notes: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "1 parts"
+ },
+ {
+  "name": "signed notes: every word at 4.5:1",
+  "ok": true,
+  "got": "0 words"
+ }
+]

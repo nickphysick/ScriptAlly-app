@@ -10,7 +10,7 @@ const DIR = process.env.QC169_SHOTS ?? "reports/query-card-v169/captures";
 const STAGES = ["queried", "partial", "full", "offer", "closed"];
 const EDGES = ["psent", "fsent", "rr", "resub", "signed", "nudges", "withdrew", "told", "undated", "long", "nomats", "quiet"];
 test.setTimeout(900_000);
-test.use({ deviceScaleFactor: 2 });
+test.use({ deviceScaleFactor: Number(process.env.QC169_DPR ?? 1) });
 test.beforeAll(() => { mkdirSync(DIR, { recursive: true }); seed169(); });
 test.afterAll(() => { seed169("--clean"); });
 test("shots", async ({ page }) => {

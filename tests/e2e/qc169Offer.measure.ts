@@ -4,7 +4,7 @@
  */
 import { test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
-import { openQc169, seed169 } from "./qc169Lib";
+import { CARD, openCard169, openQc169, seed169 } from "./qc169Lib";
 import { openRoute, liftMotionSuppression } from "./measure";
 
 const DIR = process.env.QC169_SHOTS ?? "reports/query-card-v169/offer";
@@ -27,4 +27,26 @@ test("offer surfaces", async ({ page }) => {
   await soft("search", async () => { await openRoute(page, "/dashboard", VP); await page.keyboard.press("Meta+k"); await page.waitForTimeout(600); await page.keyboard.type("Ellery"); await page.waitForTimeout(1500); });
   await soft("agent-card", async () => { await openRoute(page, "/agents", VP); await page.evaluate(() => { const e = [...document.querySelectorAll<HTMLElement>("[data-agent-id], [data-cl262='row'], tr, [role='button']")].find((x) => /Ellery & Finch/.test(x.textContent ?? "") && (x.textContent ?? "").length < 300); e?.click(); }); await page.waitForTimeout(2500); });
   await soft("agent-card-history", async () => { await page.locator("[data-acv2='card'] [role='tab']", { hasText: /History/ }).first().click({ timeout: 5000 }); await page.waitForTimeout(800); });
+});
+test("copies of the card", async ({ page }) => {
+  await openQc169(page, VP);
+  await openCard169(page, "q169-full");
+  await page.waitForTimeout(800);
+  await page.locator(`${CARD} [data-qc152='reply-btn']`).click();
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${DIR}/journey-1.png` });
+  for (let i = 0; i < 10 && !(await page.locator("[data-cj='preview']:visible").count()); i++) {
+    const today = page.locator("button:has-text('Today'):visible").first();
+    if (await today.count()) await today.click({ timeout: 2000 }).catch(() => {});
+    const on = page.locator("button:has-text('Carry on'):visible, button:has-text('I sent exactly that'):visible, button:has-text('Skip'):visible").last();
+    await on.click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(900);
+  }
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${DIR}/journey-preview.png` });
+  await page.goto("/");
+  await page.waitForTimeout(1500);
+  const pile = page.locator(".mk-qc-pile--desk").first();
+  if (await pile.count()) { await pile.scrollIntoViewIfNeeded(); await page.waitForTimeout(Number(process.env.QC169_LAND ?? 26000)); const b = await pile.boundingBox(); if (b) await page.screenshot({ path: `${DIR}/landing-card.png`, clip: { x: Math.max(0, b.x - 40), y: Math.max(0, b.y - 20), width: Math.min(700, b.width + 80), height: Math.min(860, b.height + 40) } }); }
+  await page.screenshot({ path: `${DIR}/landing-page.png` });
 });

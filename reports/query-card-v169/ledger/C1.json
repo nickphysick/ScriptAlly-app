@@ -1,0 +1,92 @@
+[
+ {
+  "name": "offer agent: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "7 parts"
+ },
+ {
+  "name": "offer agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "offer materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "6 parts"
+ },
+ {
+  "name": "offer materials: every word at 4.5:1",
+  "ok": true,
+  "got": "6 words"
+ },
+ {
+  "name": "offer notes: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "7 parts"
+ },
+ {
+  "name": "offer notes: every word at 4.5:1",
+  "ok": true,
+  "got": "9 words"
+ },
+ {
+  "name": "told agent: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "7 parts"
+ },
+ {
+  "name": "told agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "told materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "2 parts"
+ },
+ {
+  "name": "told materials: every word at 4.5:1",
+  "ok": true,
+  "got": "3 words"
+ },
+ {
+  "name": "told notes: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "3 parts"
+ },
+ {
+  "name": "told notes: every word at 4.5:1",
+  "ok": true,
+  "got": "4 words"
+ },
+ {
+  "name": "signed agent: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "7 parts"
+ },
+ {
+  "name": "signed agent: every word at 4.5:1",
+  "ok": true,
+  "got": "15 words"
+ },
+ {
+  "name": "signed materials: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "4 parts"
+ },
+ {
+  "name": "signed materials: every word at 4.5:1",
+  "ok": true,
+  "got": "4 words"
+ },
+ {
+  "name": "signed notes: nothing darker than #c9d0da",
+  "ok": true,
+  "got": "1 parts"
+ },
+ {
+  "name": "signed notes: every word at 4.5:1",
+  "ok": true,
+  "got": "0 words"
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "queried",
+  "ok": false,
+  "got": "{\"gap\":226,\"end\":0}"
+ },
+ {
+  "name": "partial",
+  "ok": false,
+  "got": "{\"gap\":113,\"end\":0}"
+ },
+ {
+  "name": "full",
+  "ok": true,
+  "got": "{\"gap\":20,\"end\":0}"
+ },
+ {
+  "name": "offer",
+  "ok": true,
+  "got": "{\"gap\":20,\"end\":0}"
+ },
+ {
+  "name": "closed",
+  "ok": false,
+  "got": "{\"gap\":115,\"end\":0}"
+ },
+ {
+  "name": "psent",
+  "ok": true,
+  "got": "{\"gap\":20,\"end\":0}"
+ },
+ {
+  "name": "fsent",
+  "ok": true,
+  "got": "{\"gap\":20,\"end\":0}"
+ },
+ {
+  "name": "nudges",
+  "ok": true,
+  "got": "{\"gap\":21,\"end\":0}"
+ },
+ {
+  "name": "quiet",
+  "ok": false,
+  "got": "{\"gap\":182,\"end\":0}"
+ }
+]
