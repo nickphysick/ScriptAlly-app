@@ -55,7 +55,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { dayWord, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { dayWord, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -634,7 +634,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
      The agent is always named, never a pronoun. */
   const agentPane = (
     <AgentTab158 first={first} initials={r.initials} nowMs={nowMs} weeks={d.agentWeeks} nrmn={d.nrmn} how={d.how} queriedVia={d.queriedVia}
-      sentMs={r.sentMs ?? null} lastHeardMs={d.lastHeardMs} lastHeardWhat={d.lastHeardWhat ?? null} asks={ask} hasAsks={d.asks.length > 0}
+      sentMs={r.sentMs ?? null} lastHeardMs={d.lastHeardMs} lastHeardWhat={d.lastHeardWhat ?? null} k169={k169 ? { heard: heard169(d.steps), heardWords: heardWords169(d.steps) } : null} asks={ask} hasAsks={d.asks.length > 0}
       onOpen={(k) => g168(() => (profileIn && p.onSaveProfile ? openProf(k) : p.onAgentField(k === "weeks" ? "reply" : k === "method" ? "method" : "materials")))}
       onFullCard={() => g168(() => p.onAgentField(null))} editing={prof?.k ?? null} just={just}
       heardWhy={why(d.lastHeardMs != null ? `From ${first}’s latest reply on Tracking` : `Fills in when you record ${first}’s reply`)} />
@@ -643,7 +643,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* v158 §4 — the Materials tab, by what each thing went with (lib/qcThread152 materialGroups). v168: each group edits
      its own items here, saved through its step's own save with the date unchanged (the page's `matEdit`); a pending
      group's ghost row keeps v167's door, the send journey. The tab never changes. */
-  const groups = materialGroups(d.steps, { nowMs });
+  /* v169 — a closed query shows what went, never a request that will not be answered now */
+  const groups = materialGroups(d.steps, { nowMs }).filter((g) => !(k169 && g.pending && d.state === "closed"));
   const matEdit0 = live168 && p.matEdit ? {
     ...p.matEdit,
     chips: (id: string, mats: StepMaterial[], onChange: (m: StepMaterial[]) => void, stepMs: number) => (
@@ -657,7 +658,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     return n ? <span className="k169-tc" data-k169="count">{n}</span> : null;
   };
   const matPane = (
-    <MaterialsTab158 groups={groups} packageName={!d.free ? p.packageName ?? null : null} edit={matEdit}
+    <MaterialsTab158 k169={k169 ? { first } : null} groups={groups} packageName={!d.free ? p.packageName ?? null : null} edit={matEdit}
       onAddTo={(g) => { if (g.pending) p.onFoot?.("sent"); }} />
   );
 

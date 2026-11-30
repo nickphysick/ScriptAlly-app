@@ -35,6 +35,8 @@ import { FlowHead, FLOW_WORDS, RECORD_LINE } from "../../shared/FlowHead";
 import { STAGE_STEPS, stageIndex } from "../../../lib/queriesPhone";
 import { QcCard152, type QcCard152Data, type QcCard152Props } from "./QcCard152";
 import type { ReplyAct } from "../../../lib/qcThread152";
+import { useIsMobile } from "../../shell/mobileChrome";
+import { statusAt } from "../../../lib/qcard169";
 import { NotesTab158, quotesOf, type QuoteIn } from "./QcNotes158";
 
 
@@ -232,6 +234,8 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
   const where = whereItStands(r, nowMs);
   const tone = CARD_TONE[where];
   const first = p.agent.first || "they";
+  /* Query card v169 — the desktop card only */
+  const isMobile = useIsMobile();
   const [tabOwn, setTabOwn] = useState<CardTab>("tracking");
   const tab = p.tab ?? tabOwn;
   const setTab = (t: CardTab) => { setTabOwn(t); p.onTab?.(t); };
@@ -356,7 +360,7 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
         wishlist={p.wishlist.text} email={p.contact.email} website={p.contact.website} websiteHref={p.contact.websiteHref}
         tab={tab} onTab={setTab}
         noteCount={p.notes.length}
-        notes={<NotesTab158 first={p.agent.first || "the agent"} nowMs={nowMs} resetKey={r.id} onAdd={p.onAddNote}
+        notes={<NotesTab158 k169={isMobile ? null : (ms) => statusAt(v152.steps, ms)} first={p.agent.first || "the agent"} nowMs={nowMs} resetKey={r.id} onAdd={p.onAddNote}
           notes={p.notes.map((n) => ({ id: n.id, text: n.text, ms: n.ms ?? null, pinned: !!n.pinned }))} quotes={quotesOf(v152.steps)}
           onPin={p.onPinNote ?? null} onTask={p.onNoteTask ?? null} onCork={p.onNoteCork ?? null} ghost
           onEdit={p.onEditNote ?? null} onDelete={p.onDeleteNote ?? null} onQuoteEdit={p.onQuoteEdit ?? null} />}

@@ -104,7 +104,7 @@ for (const [k, [name, status, steps, extra]] of Object.entries(CASES)) {
     materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"],
   });
   b.set(doc(db, "users", uid, "queries", Q), { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: first != null ? iso(first) : "", status, sendMethod: "Email",
-    personalisationNotes: "QC169 fixture", packageId: "", materialsWanted: [], lastStatusChange: iso(last), ...extra });
+    personalisationNotes: "QC169 fixture", packageId: "", materialsWanted: k === "nomats" ? [] : ["Query letter", "Synopsis", "First 3 chapters"], lastStatusChange: iso(last), ...extra });
   for (const [sk, type, ago, x] of steps) {
     const act = `${Q}-${sk}`, res = type === NUDGE || type === TOLD ? null : type;
     if (ago != null) b.set(doc(db, "users", uid, "activities", act), { id: act, userId: uid, queryId: Q, manuscriptId: "seed-ms-1", activityType: type === "Queried" ? "Query Sent" : type === NUDGE ? "Nudge Sent" : "Status Changed",

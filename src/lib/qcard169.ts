@@ -9,7 +9,7 @@
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, STAGE_TRACKING, stageOf, statusBand, type Stage } from "./stageColours";
 import { slipDir, type SlipDir } from "./qc153";
-import { dayLabel, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
+import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
 
 /** `slip` the agent's latest reply (airmail), `offer` / `pass` the same place for those two, `old` an earlier reply,
  *  `big` the writer's own query before any reply */
@@ -91,3 +91,19 @@ export const postmark = (stamp: string): string[] => stamp.split(" ");
 
 /** the sent or received marker on a mark: in, out, or none (it ended) */
 export const markerOf = (status: QueryStatus | string): "in" | "out" | null => { const d = slipDir(status); return d === "end" ? null : d; };
+
+/** the agent's latest dated reply of any kind (the one "Last heard" is dated by), with what it was */
+const lastReply = (steps: readonly ThreadStepIn[]): ThreadStepIn | null =>
+  steps.filter((s) => s.ms != null && sideOf(s) === "them").reduce<ThreadStepIn | null>((a, s) => (a && a.ms! > s.ms! ? a : s), null);
+export const heard169 = (steps: readonly ThreadStepIn[]): { status: QueryStatus | null } | null => {
+  const s = lastReply(steps);
+  return s ? { status: s.kind === "reply" ? null : s.status } : null;
+};
+/** what it was, in the card's own words where they are fuller than the shared ones */
+export const heardWords169 = (steps: readonly ThreadStepIn[]): string | null => {
+  const s = lastReply(steps);
+  if (!s) return null;
+  if (!s.kind && s.status === QueryStatus.FULL_REQUESTED) return "asked for your full manuscript";
+  if (!s.kind && s.status === QueryStatus.OFFER) return "offered to represent you";
+  return heardWhat(s);
+};

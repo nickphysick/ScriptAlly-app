@@ -46,7 +46,7 @@ export const chipIcon = (icon: ThreadChip["icon"], size = 14): React.ReactNode =
 
 /* v53 (D9): how a writer's step went, after the stamp — the envelope for email, the agent card's form for an online form
    or QueryManager (AgentCardParts255 IC255.form), and a small parcel for post (the app had no post mark) */
-const VIA_ICON: Record<"email" | "form" | "post", React.ReactNode> = {
+export const VIA_ICON: Record<"email" | "form" | "post", React.ReactNode> = {
   email: <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>,
   form: <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>,
   post: <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 5.5 8 2.5l5.5 3v6L8 14.5l-5.5-3z" /><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v6" /></svg>,
