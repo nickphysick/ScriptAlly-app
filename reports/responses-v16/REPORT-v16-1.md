@@ -73,3 +73,8 @@ rs15 was run before the last merge, which touched only `src/marketing`.
 
 - A nudge or close button on the carousel: the seed has none (all four your-move cards are a send or an offer).
 - The card's ‹ › from a collection row step the Query Centre's order. Changing the set is the card's, which was not to be touched.
+
+## 8. Deployed
+
+https://scriptally-dev.web.app serves `index-DQd1M0Yn.js`, `release:"a93279c85"`, branch `…-tj121-rs16-ltc11-rs161` (it contains `2a77954ef`, what dev
+served before). Hosting only. The next dev deploy builds on it.
