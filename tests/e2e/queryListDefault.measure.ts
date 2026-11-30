@@ -133,7 +133,7 @@ for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
     expect.soft(rest.panel.act).toBe(act);
     expect.soft(rest.panelLabels[0]).toBe("Needs action");
     if (act) { expect.soft(rest.calm).toBe(""); expect.soft(rest.top).toContain("Needs action"); }
-    else { expect.soft(rest.top).toBe(""); expect.soft(rest.calm).toMatch(/^✓ ?Nothing needs you right now\. The first reply due is \w+'s, by \d+ [A-Z][a-z]{2,3}( \d{4})?\.$/); }
+    else { expect.soft(rest.top).toBe(""); expect.soft(rest.calm).toMatch(/^✓ ?Nothing needs you right now\. The first reply due is \w+'s, by \d+ [A-Z][a-z]{2,3}\.$/); }
     const fold = (x: string) => rest.groups.find((g) => g.k === x)?.fold ?? "";
     expect.soft(!!fold("closed")).toBe(!!WANT[k].closed);
     expect.soft(!!fold("close")).toBe((WANT[k].close ?? 0) > 5);
@@ -215,7 +215,7 @@ test("memory, keyboard, contrast", async ({ page }) => {
     const ratio = (s: string) => { const [r, g, b, a = 1] = rgba(s); const m = [r, g, b].map((v) => v * a + 255 * (1 - a)); return 1.05 / (lum(m) + 0.05); };
     const out: Record<string, number> = {};
     for (const e of document.querySelectorAll<HTMLElement>(`${V}.qr170-n b, ${V}.qr170-n em`)) out[`${e.tagName} ${getComputedStyle(e).color}`] = ratio(getComputedStyle(e).color);
-    const bx = getComputedStyle(document.querySelector(`${V}.qld-nx`)!).boxShadow; out[`outline ${bx}`] = ratio(bx);
+    const bx = getComputedStyle(document.querySelector(`${V}.qld-nx`)!).boxShadow; out[`outline ${bx}`] = ratio(bx.slice(0, bx.indexOf(")") + 1));
     return out;
   }, V);
   console.log("contrast", JSON.stringify(con));

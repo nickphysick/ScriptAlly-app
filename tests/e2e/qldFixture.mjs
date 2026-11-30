@@ -21,7 +21,7 @@ export const QLD = {
     [[[56, "Queried"], [20, "Full Requested"]], { by: -6 }], [[[40, "Queried"], [11, "Partial Requested"]], { by: 3 }],
     [[[63, "Queried"], [35, "Partial Requested"]], { by: -21 }], [[[70, "Queried"], [30, "Full Requested"]], { by: 1 }], [[[50, "Queried"], [5, "Partial Requested"]], { by: null }],
     q(12, null), q(15, null), q(40, null),
-    q(70, -14), q(75, -20), q(80, -27), [[[90, "Queried"], [60, "Partial Requested"], [55, "Partial Sent"]], { by: -16 }],
+    q(70, -15), q(75, -20), q(80, -27), [[[90, "Queried"], [60, "Partial Requested"], [55, "Partial Sent"]], { by: -16 }],
     q(110, -29), q(120, -40), q(130, -64), q(140, -80), q(150, -100), q(100, null), q(90, -50, { nudged: 40 }), q(70, -15, { nrmn: true }),
     q(18, 38), q(6, 50), q(50, -1), q(60, -13), q(80, -30, { nudged: 10 }), q(20, 22, { remind: 2 }),
     [[[120, "Queried"], [70, "Rejected"]], {}], [[[160, "Queried"], [110, "Partial Requested"], [104, "Partial Sent"], [60, "Rejected"]], {}], [[[140, "Queried"], [5, "Rejected"]], {}], [[[200, "Queried"], [30, "No Response"]], {}],

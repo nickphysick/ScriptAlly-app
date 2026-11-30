@@ -16,6 +16,7 @@
 import { QueryStatus } from "../types";
 import type { QcRow } from "./qcSummary";
 import { shortDate } from "./qc151";
+import { nextDay } from "./qc153";
 import { ACT172, closedMs172, nextMs172, offerMs172, stand172 } from "./smart172";
 import { nudgeMsOf, remindedMs, type Stamped } from "./queryState";
 import { rowAct } from "./qc1512";
@@ -40,10 +41,10 @@ export function nextCell172(r: QcRow, nowMs: number): NextCell172 {
     case "offer": {
       const t = offerMs172(r);
       return t != null ? cell("Answer the offer", `received ${shortDate(t, nowMs)}`, "offer")
-        : cell(r.expectedMs != null ? `Answer by ${shortDate(r.expectedMs, nowMs)}` : "Answer the offer", null, "offer");
+        : cell(r.expectedMs != null ? `Answer by ${nextDay(r.expectedMs, nowMs)}` : "Answer the offer", null, "offer");
     }
     case "req": {
-      if (at != null && over != null) return cell(`Send by ${shortDate(at, nowMs)}`, over > 0 ? `${span172(over)} over` : over === 0 ? "today" : `in ${span172(-over)}`, "sent");
+      if (at != null && over != null) return cell(`Send by ${nextDay(at, nowMs)}`, over > 0 ? `${span172(over)} over` : over === 0 ? "today" : `in ${span172(-over)}`, "sent");
       const from = r.stageStartMs ?? (r.history?.spans ?? []).map((x) => x.startMs).filter(Number.isFinite).sort((a, b) => b - a)[0] ?? null;
       const n = from == null ? null : Math.max(0, days(from, nowMs));
       const what = r.status === QueryStatus.FULL_REQUESTED ? "Send your full" : r.status === QueryStatus.REVISE_RESUBMIT ? "Send your revision" : "Send your partial";
@@ -62,7 +63,7 @@ export function nextCell172(r: QcRow, nowMs: number): NextCell172 {
       const rem = r.query ? remindedMs({ ...r, nrmn: false }, nowMs) : null;
       const nudged = r.query ? nudgeMsOf({ ...r, nrmn: false }, nowMs) : null;
       const line = rem != null ? `your reminder, ${shortDate(rem, nowMs)}` : over != null && over > 0 ? `${span172(over)} over` : nudged != null ? `nudged ${shortDate(nudged, nowMs)}` : null;
-      return cell(`They reply by ${shortDate(at as number, nowMs)}`, line);
+      return cell(`They reply by ${nextDay(at as number, nowMs)}`, line);
     }
     default: { const unhandled: never = s; return unhandled; }
   }
