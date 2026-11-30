@@ -55,7 +55,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { offerLine169, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { offerLine169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -584,6 +584,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* v169 — the agent's latest reply is the big slip, earlier ones are quiet; before any reply the query itself is */
   const roles = k169 ? roles169(thread) : null;
   if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "old") roles.set(k, "slip");
+  if (roles && mut168("169B1")) { for (const x of thread) if (x.t === "msg" && x.status === QueryStatus.QUERIED) roles.set(x.key, "big"); }
+  if (roles && mut168("169B2")) { for (const x of thread) if (x.t === "msg" && x.kind === "nudge") roles.set(x.key, "nudge"); }
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
   /* v169.1 — the countdown: only a query with nothing after it, waiting (never once it has gone quiet), with a date to count to */
   const alone = thread.filter((x) => x.t === "msg").length === 1;
@@ -613,7 +615,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <React.Fragment key={rk(it.key)}>
             <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={clip ? `You sent ${first} your materials` : roles?.get(it.key) === "offer" ? offerLine169(first) : it.title} date={it.date} dated={it.dated}
               stamp={it.stamp} viaIcon={it.side === "me" ? viaKind(it.via) : null}
-              q169={roles ? { role: roles.get(it.key) ?? null, vars: it.side === "me" ? { "--dc": softBand(it.status ?? QueryStatus.QUERIED) } : it.status ? slipVars(it.status) : {} } : null}
+              q169={roles ? { role: roles.get(it.key) ?? null, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: it.side === "me" ? { "--dc": softBand(it.status ?? QueryStatus.QUERIED) } : it.status ? slipVars(it.status) : {} } : null}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub}
               className={[(p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
               mark={checking ? <span className="qc153-chkw" data-qc153="checking">Checking</span> : stamped ? <span className="qc153-stamp" data-qc153="logged">Logged</span> : null}

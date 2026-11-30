@@ -51,6 +51,14 @@
 .k169[data-qc164] .qc152-m.k169-big .qc152-r2 { margin-top: 6px; }
 .k169[data-qc164] .qc152-m.k169-big .qc152-ts { right: 14px; bottom: 11px; }
 
+/* v169.1 — the newest nudge is lifted the same way, and quotes the query across its top */
+.k169 .k169-nq { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 10px 7px 8px; border-radius: 8px; background: #f8f4ed; box-shadow: inset 3px 0 0 #e0d2bb; font: 400 13.5px/1.25 var(--sp-serif) !important; color: #6f655c; }
+.k169 .k169-nqi { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #efe6d6; color: #1c130f; }
+.k169 .k169-nqt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: inherit !important; color: inherit; }
+.k169 .k169-nqt b { font: 600 13.5px/1.25 var(--sp-serif) !important; color: #3d332c; }
+.k169 .k169-nqd { flex: none; font: 400 12px/1 var(--sp-type) !important; color: #6f655c; }
+.k169[data-qc164] .qc152-m.k169-nudge .qc152-bx { min-width: 0; }
+
 /* the agent's replies: the seal in the bubble (the seal beside it goes), the reply's mark as its badge */
 .k169 .qc152-m.k169-r > .qc152-av { display: none; }
 .k169[data-qc164] .qc152-m.k169-r { max-width: 100%; width: calc(100% - 14px); }

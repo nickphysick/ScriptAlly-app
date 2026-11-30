@@ -12,8 +12,9 @@ import { slipDir, type SlipDir } from "./qc153";
 import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
 
 /** `slip` the agent's latest reply (airmail), `offer` / `pass` the same place for those two, `old` an earlier reply,
- *  `big` the writer's own query before any reply */
-export type Role169 = "slip" | "offer" | "pass" | "old" | "big" | null;
+ *  `big` the writer's own query while it is the only event, `nudge` the writer's newest
+ *  nudge while it is the newest event (both lifted) */
+export type Role169 = "slip" | "offer" | "pass" | "old" | "big" | "nudge" | null;
 
 /** Each message's treatment. A holding reply (kind "reply") moves nothing and keeps its own note. */
 export function roles169(items: readonly ThreadItem[]): Map<string, Role169> {
@@ -21,10 +22,10 @@ export function roles169(items: readonly ThreadItem[]): Map<string, Role169> {
   const replies = items.filter((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.side === "them" && !x.kind && !!x.status);
   const last = replies[replies.length - 1] ?? null;
   for (const m of replies) out.set(m.key, m !== last ? "old" : m.status === QueryStatus.OFFER ? "offer" : m.status === QueryStatus.REJECTED ? "pass" : "slip");
-  if (!last) {
-    const q = items.find((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.side === "me" && x.status === QueryStatus.QUERIED && !x.kind);
-    if (q) out.set(q.key, "big");
-  }
+  const msgs = items.filter((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg");
+  const newest = msgs[msgs.length - 1];
+  if (msgs.length === 1 && newest.side === "me" && newest.status === QueryStatus.QUERIED && !newest.kind) out.set(newest.key, "big");
+  if (newest?.kind === "nudge") out.set(newest.key, "nudge");
   return out;
 }
 
@@ -101,3 +102,12 @@ export const heardWords169 = (steps: readonly ThreadStepIn[]): string | null => 
 
 /** "Greg offered to represent you" — under "Congratulations!", the one place the app voices a view on news */
 export const offerLine169 = (first: string): string => `${first.charAt(0).toUpperCase()}${first.slice(1)} offered to represent you`;
+
+/** v169.1 — what the lifted nudge quotes: "Query letter, synopsis, first 3 chapters" (what was sent with the query; null when
+ *  nothing is recorded) and the query's own date (null when it has none) */
+export function quoteOfQuery(items: readonly ThreadItem[]): { went: string | null; date: string | null } {
+  const q = items.find((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.status === QueryStatus.QUERIED && !x.kind);
+  const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+  const labels = (q?.chips ?? []).map((c) => c.label.trim()).filter(Boolean);
+  return { went: labels.length ? labels.map((l, i) => (i ? low(l) : l)).join(", ") : null, date: q?.stamp ?? null };
+}
