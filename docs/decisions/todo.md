@@ -2,6 +2,13 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do journeys v1.2.2, 30 Nov 2026 — branch `todo-journeys-v1-2-2`, on dev, NOT merged; report reports/todo-journeys-v1-2-2/REPORT.md)
+
+- **Opening a task at 1459px and up brings the workspace into view; going back brings the header back** (`placePage`, wsGlide.ts, called only from `go`). Below 1459 v1.2.1's fold does it.
+- **The open step is kept in view** (`useStepInView`): on a step opening only, never while typing, never over the writer's own scroll.
+- The nudge desk's picture has its place held (`aspect-ratio`) and `useCompact` watches the desk's own size: a late picture was the 9px. A picture that sets a measured height needs its shape stated.
+- Locks: `tests/e2e/todoJourneys122.measure.ts` P1–P5 (they click through the DOM: Playwright's own click scrolls its target into view).
+
 ## Current state (To-do journeys v1.1, 29 Nov 2026 — branch `todo-journeys-v1-1`, on dev, NOT merged; report reports/todo-journeys-v1-1/REPORT.md)
 
 - **The success screen** (`WsSuccess.tsx`, `.tjw`) replaces the corner card on every To-do desk (WsCorner is deleted): it covers the desk's body below the navy bar (both columns, never the list), on the new stage's band (lib/stageColours; the neutral #f6f2ec for "Give it longer" and an own task), 4.5 seconds (`SUCCESS_MS`), paused by any pointer over it (it appears under the pointer, so no pointerenter comes) or focus within it. Undo returns to the desk with its answers. "I accepted" keeps the full-screen Signed moment.
