@@ -2,7 +2,23 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
-## Current state (Responses v15, 17 Nov 2026; ref `design-refs/responses-v15/responses-v15.html`)
+## Current state (Responses v16, 30 Nov 2026; ref `design-refs/responses-v16/responses-v16.html`)
+
+v16 changes three things; everything else stays as v15 (below).
+
+- **The carousel and Nothing back yet's example draw `QcCard173`** (queries/centre, `qcv173.css`): the Queries list's row
+  stood up as a card, 372 wide. `QcCard154` stays everywhere else. Its band is `bandBackground`; its label is the status.
+- **The card's next move is the list row's, word for word and journey for journey (`lib/nextCell172`).** The ref and the
+  prompt name `next169`, which Query list default v1 retired on the dev line the same morning. Waiting reads "They reply
+  by 12 Dec", not "Wait for a reply". The card keeps the ref's navy button (the list's is an outline). R3 reads the list's
+  own cells, so the two pages cannot disagree.
+- **`QcSteps170` is the one four-steps column:** `row` (the list, byte-identical: `qcRow170Dom.test.tsx`), `card`,
+  `compact` (+ `closed` = Got as far as). Sizes other than `row` carry `data-size`; qcv173.css draws nothing without it.
+- **The Rejection collection is built as the Queries list:** framed card A, heading row in the closed grey (never blush),
+  the list seal, `QcSteps170 closed compact`. At 1380 and under, How long drops; the steps never do.
+- **Locks:** `tests/e2e/rs16.measure.ts` (`RS16_MUTATE=<lock>`, over seedRs15); rs15's D1, F1, H1, H2, P1, L1 re-pointed.
+
+## Responses v15 (current where v16 does not name it, 17 Nov 2026; ref `design-refs/responses-v15/responses-v15.html`)
 
 - **The page, top to bottom:** the shared navy workspace header (Workspace headers v1, unchanged in place) · A word on
   rejections (the grey band; only with a Rejection collection entry) · the line of facts (early days: the white note) ·

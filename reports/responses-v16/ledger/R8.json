@@ -2,12 +2,12 @@
  {
   "where": "population: the base's capture",
   "ok": true,
-  "detail": "137"
+  "detail": "187"
  },
  {
   "where": "the same rows",
   "ok": true,
-  "detail": "137 vs 137"
+  "detail": "187 vs 187"
  },
  {
   "where": "each row's DOM, byte for byte",
@@ -17,11 +17,11 @@
  {
   "where": "population: pixels read",
   "ok": true,
-  "detail": "{\"diff\":0,\"where\":[],\"n\":14049056,\"size\":[1064,13204]}"
+  "detail": "{\"diff\":0,\"where\":[],\"n\":19307344,\"size\":[1064,18146]}"
  },
  {
   "where": "no pixel of the list differs",
   "ok": true,
-  "detail": "{\"diff\":0,\"where\":[],\"n\":14049056,\"size\":[1064,13204]}"
+  "detail": "{\"diff\":0,\"where\":[],\"n\":19307344,\"size\":[1064,18146]}"
  }
 ]
