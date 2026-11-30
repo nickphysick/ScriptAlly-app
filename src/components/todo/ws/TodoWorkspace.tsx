@@ -646,7 +646,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       if (next) {
         go(next.key);
         flash(`Saved on ${poss(t.first)} card.`, undo ? async () => { await undo(); go(t.key); setA({ house: a }); } : undefined);
-      } else raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “Send them”." }, HOUSE, undo, { next: after, stay: false });
+      } else { setToast(null); raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “Send them”." }, HOUSE, undo, { next: after, stay: false }); }
     } catch (e) {
       console.error("[to-do] the asks' save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
@@ -1249,7 +1249,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             onFocus={setBatchFocus} footLeft={footBtns} colRef={setWqEl} over={over}
             onDrained={() => setFillHold(null)}
             onHold={() => setFillHold((h) => h ?? { task: sel, next: nextAfterSeq(sel) })}
-            onAllSaved={(n, undo) => { const w = fillDone(n); raiseSuccess(sel, { stamp: "Done", on: today, line: w.line, sub: w.sub }, HOUSE, undo, { next: (fillHold ?? { next: nextAfterSeq(sel) }).next, stay: true }); }}
+            onAllSaved={(n, undo) => { const w = fillDone(n); setToast(null); raiseSuccess(sel, { stamp: "Done", on: today, line: w.line, sub: w.sub }, HOUSE, undo, { next: (fillHold ?? { next: nextAfterSeq(sel) }).next, stay: true }); }}
             success={corner && corner.key === sel.key ? <WsSuccess key={corner.key} {...corner.words} ground={corner.ground} origin={corner.origin} nextLabel={corner.nextLabel} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
             card={(() => { const fq = queries.find((q) => q.id === batchFocus) ?? t.query ?? null; const fa = fq ? agents.find((x) => x.id === fq.agentId) ?? null : null; return fq ? (
               <ScaledCard kind="query" focusKey={`${fq.id}|batch`} label="Open the full query card ↗" onOpen={() => openQueryPanel(fq.id, "other")}>

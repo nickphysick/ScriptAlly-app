@@ -98,6 +98,9 @@ const stored = async (page: Page, id: string, kind: "query" | "agent", is: (v: u
   for (let i = 0; i < 12; i++) { v = kind === "query" ? seed("query", [id])[id] : seed("agents", [id])[id]; if (is(v)) break; await page.waitForTimeout(700); }
   return v;
 };
+/** wait for the desk to be on a query (the save waits for the store's answer, so it is waited for, never timed) */
+const onQuery = async (page: Page, q: string, what: string) => { await expect.poll(async () => (await desk(page)).q, { timeout: 15_000, message: what }).toBe(q); await page.waitForTimeout(500); };
+const onBar = async (page: Page, bar: string, what: string) => { await expect.poll(async () => (await desk(page)).bar, { timeout: 15_000, message: what }).toBe(bar); await page.waitForTimeout(500); };
 const W = { width: 1512, height: 982 };
 /** the batch's first three queries, with asks of their own: two different, one with none */
 const THREE = { a: ["Query letter", "Synopsis", "First 10 pages"], b: ["Query letter", "First 3 chapters"] };
@@ -177,21 +180,19 @@ if (want("H3")) test("H3 · save advances in place; Same as; Undo; the success s
   const three = await seedThree(page);
   const before = seed("query", three.map((x) => x.q)); note("H3.before", before);
   const key = (await desk(page)).key;
-  await press(page, '[data-tjh="save"]'); await page.waitForTimeout(900);
+  await press(page, '[data-tjh="save"]'); await onQuery(page, three[1].q, "the next query, in place");
   const b = await desk(page);
-  expect.soft(b.q, "the next query, in place").toBe(three[1].q); expect.soft(b.success, "no success screen").toBeNull(); expect.soft(b.toast).toMatch(/^Saved for \S+\.Undo$/);
+  expect.soft(b.success, "no success screen").toBeNull(); expect.soft(b.toast).toMatch(/^Saved for \S+\.Undo$/);
   expect.soft(b.segs).toBe("donecur-"); expect.soft(b.now).toMatch(/2 of 3$/); expect.soft(b.left).toBe("1 more after this"); expect.soft(b.key, "the same row").toBe(key);
   expect.soft(b.same).toMatch(/^Same as \S+’s?Query letter, synopsis, 10 pages\. Saves and moves on\.$/);
   await page.screenshot({ path: `${DIR}/shots/05-batch-second-same-as.png` });
   /* Undo: back on the first, and the store as it was */
-  await page.locator('[data-tws="undo"]').click(); await page.waitForTimeout(700);
-  expect.soft((await desk(page)).q, "Undo goes back to it").toBe(three[0].q);
+  await page.locator('[data-tws="undo"]').click(); await onQuery(page, three[0].q, "Undo goes back to it");
   expect.soft(await stored(page, three[0].q, "query", (x) => JSON.stringify(x) === JSON.stringify(before[three[0].q])), "Undo puts it back").toEqual(before[three[0].q]);
-  await press(page, '[data-tjh="save"]'); await page.waitForTimeout(900);
+  await press(page, '[data-tjh="save"]'); await onQuery(page, three[1].q, "saved again");
   const first = await stored(page, three[0].q, "query", (x) => Array.isArray(x) && x.length > 0);
-  expect(await press(page, '[data-tjh="same-go"]'), "Same as").toBe(true); await page.waitForTimeout(900);
+  expect(await press(page, '[data-tjh="same-go"]'), "Same as").toBe(true); await onQuery(page, three[2].q, "Same as moves on");
   const c = await desk(page);
-  expect.soft(c.q, "Same as moves on").toBe(three[2].q);
   expect.soft(await stored(page, three[1].q, "query", (x) => JSON.stringify(x) === JSON.stringify(first)), "Same as saved the previous combination, not its own asks").toEqual(first);
   expect.soft(c.left).toBe("The last one"); expect.soft(c.skip, "nothing to skip to").toBeNull();
   await press(page, '[data-tj-tile="ql"] .tjm-t'); await page.waitForTimeout(200);
@@ -199,12 +200,11 @@ if (want("H3")) test("H3 · save advances in place; Same as; Undo; the success s
   await page.mouse.move(900, 500); await page.mouse.move(905, 500); await page.waitForTimeout(700);
   const d = await desk(page); await page.screenshot({ path: `${DIR}/shots/06-batch-done-success.png` });
   note("H3", { b, c, d });
-  expect.soft(d.stamp).toMatch(/^Done/); expect.soft(d.success).toBe("All 3 queries now say what you sent."); expect.soft(d.successSub).toBe("One fewer thing under Housekeeping."); expect.soft(d.next).toMatch(/^(Next: |Where to start)/); expect.soft(d.now).toBe("All 3 filled in");
+  expect.soft(d.stamp).toMatch(/^Done/); expect.soft(d.success).toBe("All 3 queries now say what you sent."); expect.soft(d.successSub).toBe("One fewer thing under Housekeeping."); expect.soft(d.next).toMatch(/^(Next: |Where to start)/); expect.soft(d.now).toBe("All 3 filled in"); expect.soft(d.toast, "the last query's toast (and its Undo) is gone").toBeNull();
   const box = await page.evaluate(() => { const R = (s: string) => { const e = [...document.querySelectorAll<HTMLElement>(s)].find((x) => x.offsetParent)!.getBoundingClientRect(); return [e.left, e.top, e.right, e.bottom].map(Math.round).join(); }; return [R('[data-tj="success"]'), R('[data-tws="desk"] .tws-wbody')]; });
   expect.soft(box[0], "over the desk and the card").toBe(box[1]);
-  await page.locator(`${PG} [data-tj="success-undo"]`).click(); await page.waitForTimeout(900);
-  const e = await desk(page);
-  expect.soft(e.q, "its Undo goes back to the last").toBe(three[2].q); expect.soft(e.success).toBeNull();
+  await page.locator(`${PG} [data-tj="success-undo"]`).click(); await onQuery(page, three[2].q, "its Undo goes back to the last");
+  const e = await desk(page); expect.soft(e.success).toBeNull();
   expect.soft(await stored(page, three[2].q, "query", (x) => JSON.stringify(x) === JSON.stringify(before[three[2].q]))).toEqual(before[three[2].q]);
   /* put the other two back */
   seed("setq", Object.fromEntries(three.slice(0, 2).map((x) => [x.q, before[x.q]])));
@@ -257,16 +257,15 @@ if (want("H5")) test("H5 · what materials does an agent ask for", async ({ page
   await press(page, '[data-tjh="save"]');
   const v = await stored(page, id(all[0].key), "agent", (x) => Array.isArray(x) && x.length > 0);
   expect.soft(v, "the agent's own field, in the agent's encoder").toEqual(["Query letter", "First 3 chapters", "A pitch"]);
-  await page.waitForTimeout(500);
+  await onBar(page, all[1].title, "the next asks task");
   const c = await desk(page); await page.screenshot({ path: `${DIR}/shots/10-agent-asks-next-same-as.png` });
   expect.soft(c.bar, "the next asks task").toBe(all[1].title); expect.soft(c.kind).toBe("asks"); expect.soft(c.success).toBeNull(); expect.soft(c.tiles.filter((t) => t.includes(":on"))).toEqual([]);
   expect.soft(c.site, "no site saved: no line").toBeNull();
   expect.soft(c.toast).toMatch(/^Saved on \S+ card\.Undo$/); expect.soft(c.same).toMatch(/^Same as \S+?Query letter, 3 chapters, A pitch\. Saves and moves on\.$/);
   expect(await press(page, '[data-tjh="same-go"]')).toBe(true);
   expect.soft(await stored(page, id(all[1].key), "agent", (x) => Array.isArray(x) && x.length > 0), "Same as saves it").toEqual(v);
-  await page.waitForTimeout(500);
-  expect.soft((await desk(page)).bar, "and moves on").toBe(all[2].title);
-  await page.locator('[data-tws="undo"]').click(); await page.waitForTimeout(900);
+  await onBar(page, all[2].title, "and moves on");
+  await page.locator('[data-tws="undo"]').click(); await onBar(page, all[1].title, "Undo goes back to it");
   expect.soft(await stored(page, id(all[1].key), "agent", (x) => !Array.isArray(x) || !x.length) ?? [], "Undo").toEqual([]);
   expect.soft((await desk(page)).bar, "back on it").toBe(all[1].title);
   /* the last one in the list: the success screen */
