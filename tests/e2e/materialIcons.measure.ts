@@ -128,22 +128,3 @@ test("Phase 4 · a package, Sent with it", async ({ page }) => {
   await page.waitForTimeout(600);
   judge({ name: "package-sent-with", rows: await readRows(page, "[data-pk62='page']", ".k62-encl li") });
 });
-
-test("Phase 5 · the landing card's attachments", async ({ page }) => {
-  await page.setViewportSize(VP);
-  await page.goto("/");
-  await page.locator(".mk-lc-att span").first().waitFor({ state: "attached", timeout: 30_000 });
-  await page.evaluate(() => document.fonts.ready);
-  /* the card animates in; read its final layout */
-  await page.waitForTimeout(1500);
-  const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".mk-lc-att span")].map((r, i) => {
-    const svg = r.querySelector<SVGSVGElement>("svg.mat-ico");
-    /* an answered chip (.mk-ok) keeps its tick in place of the icon, as the app's "ok" tone does: not a material row here */
-    const text = `${r.classList.contains("mk-ok") ? "answered: " : ""}${(r.textContent ?? "").trim()}`;
-    let before = false;
-    if (svg) { const n = svg.nextSibling; before = !!n && n.nodeType === 3 && !!(n.textContent ?? "").trim(); }
-    /* the card may be mid-animation or scaled: size from the layout box, not the rect */
-    return { key: `${i}:${text}`, text, h: r.offsetHeight, icon: svg ? { w: svg.width.baseVal.value, h: svg.height.baseVal.value, before, kind: svg.dataset.matIcon ?? "" } : null };
-  }));
-  judge({ name: "landing-att", rows });
-});

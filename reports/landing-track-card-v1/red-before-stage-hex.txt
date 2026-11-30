@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/marketing/landingTrackCard.test.ts > a stage colour is read from the table, never written > no file in src/marketing writes one, as a hex
+AssertionError: expected [ 'trackCard.css: #f1d9cf' ] to deeply equal []
+      Tests  1 failed | 12 passed (13)

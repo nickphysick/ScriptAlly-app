@@ -17,7 +17,7 @@ import {
   HERO_H1, HERO_CTA, FOUNDING_PERKS, WAIT_HERO_Q, WAIT_HERO_STRAP, WAIT_HERO_SUB, BE_HEADING, BE_LINE,
   BE_TICKS, FAQ, MISSION_HEADING, SEE_WHAT, DETAILS_HEADING, DETAILS_SUB, DETAILS_PILLS, PLACE_LABEL,
   FOUNDING_GET_LEADS, PHONE_FEATURE_ORDER, featureAnchor, passNumber, passOf, TickItem,
-  HERO_PHONE_Q, HERO_PHONE_JOIN, HERO_PHONE_MS, HERO_PHONE_MS_FRONT, HERO_PHONE_TAGS, PHONE_STORY,
+  HERO_PHONE_Q, HERO_PHONE_JOIN,
   DOCUMENT_TITLE, FEATURE_ROWS,
   VISION_HEADING, VISION_POINTS,
   FOUNDING_EYEBROW, FOUNDING_HEADING, FOUNDING_GET_LEAD, FOUNDING_GETS, FOUNDING_IN_RETURN, FOUNDING_CTA,
@@ -62,21 +62,6 @@ describe("landing copy — verbatim locks", () => {
    * ⚠️ THE PHRASE HAS EXACTLY ONE HOME, AND IT IS THE HERO NOW. Counted across every string the page
    * renders rather than checked on the hero alone, so a second owner anywhere fails.
    */
-  /* REWRITTEN (v3, the short loop): the manuscript is "Lord of the Wings" on every phone card, and
-     nothing of v2's story — its dashboard, agent pick, band, form, sample control, response form or
-     bottom pills — survives in the copy module. */
-  /* v3.1: the FRONT card reads "The Taloned Mr Ripley"; the chips and the popover's words are data here. */
-  it("the phone cards' manuscripts, the v3.1 strings, and v2's story copy gone", async () => {
-    expect(HERO_PHONE_MS).toBe("Lord of the Wings");
-    expect(HERO_PHONE_MS_FRONT).toBe("The Taloned Mr Ripley");
-    expect(Object.values(PHONE_STORY.chips).map((c) => c[0])).toEqual(["Task created", "Task complete", "Reminder set"]);
-    expect(PHONE_STORY.asked.label, "the agent named, never she (25 Oct)").toBe("Eleanor asked for");
-    const src = (await import("node:fs")).readFileSync(new URL("./landingCopy.ts", import.meta.url), "utf8");
-    for (const gone of ["Who are you querying?", "Logging query…", "PHONE_DASH", "PHONE_PICK", "PHONE_FORM", "PHONE_RESPONSE", "PHONE_PILLS", "Your manuscript", "Your novel", "Lead future queries with the opening voice"]) {
-      expect(src.includes(gone), `retired: ${gone}`).toBe(false);
-    }
-  });
-
   it("says `No more winging it.` exactly once on the page", () => {
     const PHRASE = "No more winging it.";
     const said = [
@@ -84,7 +69,7 @@ describe("landing copy — verbatim locks", () => {
       DETAILS_HEADING.join(""), DETAILS_SUB, ...DETAILS_PILLS.map((p) => p.label), PLACE_LABEL, ...FAQ.flat(),
       HERO_H1, HERO_CTA,
       /* The phone hero's own strings (23 Oct): its strapline IS `HERO_H1`, so none of these may say it. */
-      ...HERO_PHONE_Q, HERO_PHONE_JOIN, HERO_PHONE_MS, HERO_PHONE_MS_FRONT, ...HERO_PHONE_TAGS, PHONE_STORY.asked.label, ...Object.values(PHONE_STORY.chips).map((c) => c[0]),
+      ...HERO_PHONE_Q, HERO_PHONE_JOIN,
       VISION_HEADING,
       ...VISION_POINTS.flatMap((p) => [p.heading, p.body]),
       ...FEATURE_ROWS.flatMap((r) => [r.heading, r.body, r.alt, ...r.points]),

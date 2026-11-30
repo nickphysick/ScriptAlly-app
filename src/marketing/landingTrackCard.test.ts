@@ -1,0 +1,98 @@
+/**
+ * Landing track card v1 (30 Nov): the source locks on the "Every query tracked" card. Where it lands, and each beat as
+ * drawn, is measured in tests/e2e/landingTrackCard.public.ts.
+ */
+import { describe, it, expect } from "vitest";
+import React from "react";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NO_QUERY_RIM, STAGE_COLOURS, quietBackground } from "../lib/stageColours";
+import { QueryStatus } from "../types";
+import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS } from "./trackCard";
+import { TRACK_MS } from "./trackCardStory";
+import { HeroCard } from "./HeroCard";
+
+const DIR = join(process.cwd(), "src/marketing");
+const SELF = "landingTrackCard.test.ts";
+const read = (f: string) => readFileSync(join(DIR, f), "utf8");
+const bare = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
+const CARD = ["HeroCard.tsx", "trackCard.ts", "trackCardStory.ts", "trackCard.css"];
+const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const markup = () => renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "desk" }));
+
+describe("a stage colour is read from the table, never written", () => {
+  const hexes = [...new Set([...Object.values(STAGE_COLOURS), NO_QUERY_RIM].flatMap((c) => Object.values(c) as string[]))];
+  const rgbOf = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const files = readdirSync(DIR).filter((f) => /\.(tsx?|css|json)$/.test(f) && f !== SELF);
+  it("the sweep is not vacuous", () => { expect(hexes.length).toBeGreaterThan(20); expect(files).toEqual(expect.arrayContaining(CARD)); });
+  it("no file in src/marketing writes one, as a hex", () => {
+    const hits = files.flatMap((f) => { const s = read(f).toLowerCase(); return hexes.filter((h) => s.includes(h.toLowerCase())).map((h) => `${f}: ${h}`); });
+    expect(hits).toEqual([]);
+  });
+  it("and none of the card's own files writes one as rgb", () => {
+    const hits = CARD.flatMap((f) => hexes.filter((h) => { const [r, g, b] = rgbOf(h); return new RegExp(`rgba?\\(\\s*${r}\\s*,\\s*${g}\\s*,\\s*${b}\\b`).test(read(f)); }).map((h) => `${f}: ${h}`));
+    expect(hits).toEqual([]);
+  });
+  it("each stage wears the table's colour", () => {
+    expect(Object.fromEntries(Object.entries(TRACK_STAGES).map(([k, s]) => [k, s.band]))).toEqual({
+      queried: STAGE_COLOURS.queried.band, partialRequested: STAGE_COLOURS.partial.bandRequested, partialSent: STAGE_COLOURS.partial.band,
+      quiet: quietBackground(QueryStatus.PARTIAL_SENT), nudged: STAGE_COLOURS.partial.band, fullRequested: STAGE_COLOURS.full.bandRequested, passed: STAGE_COLOURS.closed.band,
+    });
+  });
+});
+
+describe("the story is the baked one", () => {
+  it("beat by beat: day, word, badge, divider, message, chips, date and footer", () => {
+    const beats = TRACK_STORY.map((b) => {
+      const f = TRACK_FOOT[b.stage];
+      return [b.day, TRACK_STAGES[b.stage].word, TRACK_STAGES[b.stage].dir, b.later ?? null, !!b.press, b.msg?.side ?? null, b.msg?.title ?? null, b.msg?.quote ?? null, b.msg?.chips.map((c) => c.text) ?? null, b.msg?.date ?? null, f.title, f.line, f.button, f.primary];
+    });
+    expect(beats).toEqual([
+      [1, "Queried", "out", null, false, "me", "You sent Eleanor your query", null, ["Query letter", "Synopsis", "First 10 pages"], "2 Apr", "Waiting on Eleanor", "Reply expected by 25 Jun", "Record a response", false],
+      [37, "Partial requested", "in", "36 days later", false, "them", "Eleanor asked for a partial", null, ["First 3 chapters"], "8 May", "Eleanor asked for a partial", "Send it, then log it here", "Mark partial sent", true],
+      [39, "Partial sent", "out", "2 days later", true, "me", "You sent Eleanor the partial", null, ["First 3 chapters"], "10 May", "Waiting on Eleanor", "Reply expected by 30 Jun", "Record a response", false],
+      [97, "Gone quiet", null, null, false, null, null, null, null, null, "Eleanor should’ve replied last week", "A nudge is worth sending", "Nudge Eleanor", true],
+      [97, "Partial sent", "out", "58 days later", true, "me", "You nudged Eleanor", null, [], "7 Jul", "Waiting on Eleanor", "Nudged today. We’ll remind you in 2 weeks", "Record a response", false],
+      [110, "Full requested", "in", "13 days later", false, "them", "Eleanor asked for your full manuscript", "“Loved the first three chapters. Please send the rest when you can.”", ["Full manuscript"], "20 Jul", "Eleanor asked for your full", "Send it, then log it here", "Mark full sent", true],
+    ]);
+  });
+  it("the agent, the book, the tabs and the two behind", () => {
+    expect(TRACK_AGENT).toEqual({ ini: "EW", name: "Eleanor Whitfield", agency: "Greenfield Literary" });
+    expect([TRACK_BOOK.title, ...TRACK_BOOK.facts]).toEqual(["The Taloned Mr Ripley", "Adult", "Literary fiction", "94,000 words"]);
+    expect(TRACK_TABS).toEqual(["Tracking", "Agent", "Materials", "Notes"]);
+    expect(TRACK_BACKS.map((b) => [b.name, b.agency, TRACK_STAGES[b.stage].word, TRACK_STAGES[b.stage].dir, b.day, b.foot.title, b.foot.line])).toEqual([
+      ["Amira Khan", "Northlight Agency", "Queried", "out", 12, "Waiting on Amira", "Reply expected by 9 Jan"],
+      ["Tessa Rowe", "Marlowe & Finch", "Passed", null, 64, "Tessa passed", "Closed on 12 Nov"],
+    ]);
+    expect(TRACK_BACKS[1].foot.button).toBe("Reopen");
+  });
+  it("the ref's timings", () => { expect(TRACK_MS).toMatchObject({ letter: 26, chip: 260, rest: 1500, hold: 6000, fade: 700 }); });
+});
+
+describe("the card", () => {
+  it("draws nothing of the October card", () => {
+    expect(text(markup()), "the render is the card").toContain("Full requested");
+    for (const f of CARD) for (const gone of ["With you", "With the agent", "mk-lc"]) expect(bare(read(f)), `${f}: ${gone}`).not.toContain(gone);
+    for (const gone of ["#f5e6df", "#7c3a2a", "#e2e6e0", "#e6ece3", "#3f5a39"]) expect(CARD.map(read).join("\n"), gone).not.toContain(gone);
+  });
+  it("never calls an agent he or she", () => {
+    const said = text(markup()) + JSON.stringify([TRACK_STORY, TRACK_FOOT, TRACK_BACKS]);
+    expect(said).not.toMatch(/\b(he|she|him|her|hers|his)\b/i);
+  });
+  it("sets the status word in Special Elite 400 at 19px, at two classes", () => {
+    expect(/\.mk-qc-pile \.mk-qc-w \{([^}]*)\}/.exec(read("trackCard.css"))?.[1]).toMatch(/font:\s*400 19px\/1 var\(--mk-f-display\)/);
+    expect(/--mk-f-display:\s*([^;]*);/.exec(read("marketing.css"))?.[1]).toMatch(/^"Special Elite"/);
+  });
+  it("has no capital-letter or mono type", () => { expect(bare(read("trackCard.css"))).not.toMatch(/uppercase|--mk-f-mono/); });
+  it("is decoration with nothing to press, and renders the end with no script", () => {
+    const h = markup();
+    expect(h).toMatch(/^<div class="mk-qc-pile[^>]*aria-hidden="true"/);
+    expect(h).not.toMatch(/<(button|a|input)\b|tabindex/);
+    for (const s of ["Day 110", "You nudged Eleanor", "Mark full sent"]) expect(h).toContain(s);
+    expect(h.match(/data-hc="msg"/g)).toHaveLength(5);
+  });
+  it("does not import the app's card or its styles", () => {
+    expect(CARD.slice(0, 3).map(read).join("\n")).not.toMatch(/from "\.\.\/components\/(?!shared\/MaterialIcon")|heroCard\.css|qcv1/);
+  });
+});

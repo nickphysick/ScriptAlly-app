@@ -31,7 +31,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const READINGS = process.env.PP1_READINGS ?? "";
 
 const PAGES = ["/", "/pricing", "/about", "/contact", "/founders", "/terms", "/privacy", "/#/signup", "/#/login"];
-const EXEMPT = ".mk-hc-pile, .mk-hp-fly, .mk-aplatetag";
+const EXEMPT = ".mk-qc-pile, .mk-hp-fly, .mk-aplatetag";
 
 /** Each lock's named break, injected as a style after load. P4, P7, P8 and P1 break by script below. */
 const BREAK: Record<string, string> = {

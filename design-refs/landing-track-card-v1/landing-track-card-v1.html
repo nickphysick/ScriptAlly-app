@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every query tracked showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== The query card's own styles, lifted from the frozen ref design-refs/query-card-v168 ===== */
+:root { --sp-type: "Special Elite","Courier New",Courier,monospace; --sp-mono: "JetBrains Mono",monospace; --sp-serif: "Source Serif 4",Georgia,serif; --font-serif: "Source Serif 4",Georgia,serif; }
+* { box-sizing: border-box; }
+.frame { position: relative; width: 540px; height: 700px; padding: 7px; border-radius: 20px; background: rgb(255, 255, 255); display: flex; flex-direction: column; flex: 0 0 auto; box-shadow: rgba(28, 19, 15, 0.08) 0px 1px 2px, rgba(28, 19, 15, 0.38) 0px 26px 48px -20px, rgba(28, 19, 15, 0.3) 0px 70px 90px -50px; rotate: 1.2deg; transition: rotate 0.3s, background-color 0.35s; }
+body:not([data-j="read"]) .frame { rotate: 0deg; }
+.frame > .own { flex: 1 1 auto; min-height: 0px; display: flex; flex-direction: column; border: 1px solid rgb(217, 200, 186); border-radius: 14px; overflow: hidden; background: rgb(255, 255, 255); position: relative; }
+.qc149c { --mk-f-display: var(--sp-type); --mk-f-serif: var(--sp-serif); --mk-f-mono: var(--sp-mono); --mk-f-sans: var(--font-sans); flex: 1 1 auto; min-height: 0px; display: flex; flex-direction: column; color: rgb(28, 19, 15); text-align: left; font-family: var(--sp-serif); }
+@keyframes qc149cStepIn { 
+  0% { background: rgb(255, 243, 201); }
+  100% { background: transparent; }
+}
+@keyframes qc149cMdIn { 
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes qc152In { 
+  0% { translate: calc(100% + 120px); }
+  100% { translate: 0px; }
+}
+.qc152 { flex: 1 1 auto; min-height: 0px; display: flex; flex-direction: column; color: rgb(28, 19, 15); text-align: left; font-family: var(--sp-serif); }
+.qc152 .qc152-in { flex: 1 1 auto; min-height: 0px; display: flex; flex-direction: column; }
+.qc152 .qc152-in > * { flex: 0 0 auto; }
+.qc152 .qc152-band { display: flex; align-items: center; gap: 10px; padding: 12px 12px 10px 18px; font: 400 12px/1 var(--sp-mono); letter-spacing: 0.17em; }
+.qc152 .qc152-band > span { font: inherit; letter-spacing: inherit; }
+.qc152 .qc152-day { margin-left: auto; font: 500 15px/1 var(--sp-mono) !important; letter-spacing: 0.06em !important; }
+.qc152 .qc152-x { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; box-sizing: border-box; cursor: pointer; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; font: 400 12px/1 var(--sp-serif); color: inherit; background: rgba(255, 255, 255, 0.55); }
+.qc152 .qc152-x:hover { background: rgb(255, 255, 255); }
+.qc152 .qc152-x:focus-visible { outline: rgb(42, 58, 82) solid 2px; outline-offset: 1px; }
+.qc152 .qc152-agent { display: flex; align-items: center; gap: 14px; padding: 14px 18px 11px; }
+.qc152 .qc152-disc { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: rgb(246, 242, 236); box-shadow: rgb(227, 219, 208) 0px 0px 0px 1px inset; display: grid; place-items: center; font: 400 11.5px var(--sp-mono); color: rgb(108, 103, 95); }
+.qc152 .qc152-who { min-width: 0px; }
+.qc152 .qc152-nm { font: 700 22px/1.3 var(--sp-serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qc152 .qc152-ag { margin-top: 2px; font: 400 10.5px/1.3 var(--sp-mono); letter-spacing: 0.17em; color: rgb(138, 133, 126); }
+.qc152 .qc152-ms { display: flex; gap: 12px; margin: 0px 16px; padding: 11px 14px 12px; border-radius: 10px; background: rgb(245, 241, 234); }
+.qc152 .qc152-bk { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 8px; background: rgb(255, 255, 255); box-shadow: rgb(230, 223, 213) 0px 0px 0px 1px inset; display: grid; place-items: center; }
+.qc152 .qc152-ms small { display: block; font: 400 10px var(--sp-mono); letter-spacing: 0.17em; color: rgb(143, 138, 130); }
+.qc152 .qc152-ms b { display: block; margin: 4px 0px 7px; font: 400 22px/1.3 var(--sp-type); }
+.qc152 .qc152-bkc { display: flex; flex-wrap: wrap; gap: 6px; }
+.qc152 .qc152-bkc span { padding: 4px 7px 3px; border-radius: 3px; background: rgb(255, 255, 255); box-shadow: rgb(230, 223, 213) 0px 0px 0px 1px inset; font: 400 9.5px var(--sp-mono); letter-spacing: 0.12em; color: rgb(85, 82, 77); text-transform: uppercase; }
+.qc152 .qc152-tabs { display: flex; gap: 24px; margin: 12px 18px 0px; border-bottom: 1px solid rgb(236, 230, 222); }
+.qc152 .qc152-tabs button { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; display: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding-inline: unset; padding-left: unset; padding-right: unset; padding-top: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; cursor: pointer; padding-bottom: 9px; font: 400 16px var(--sp-serif); color: rgb(154, 148, 139); }
+.qc152 .qc152-tabs button[aria-selected="true"] { color: rgb(28, 19, 15); box-shadow: rgb(28, 19, 15) 0px -2px 0px inset; }
+.qc152 .qc152-tabs button:hover { color: rgb(28, 19, 15); }
+.qc152 .qc152-tabs button:focus-visible { outline: rgb(42, 58, 82) solid 2px; outline-offset: 3px; }
+.qc152 .qc152-in > .qc152-body { flex: 1 1 auto; min-height: 0px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.qc152 .qc152-th { display: flex; flex-direction: column; padding: 16px 18px 14px; }
+@keyframes qc152Bin { 
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: none; }
+}
+.qc152 .qc152-m { position: relative; display: flex; align-items: flex-start; gap: 8px; max-width: 90%; }
+.qc152 .qc152-m.me { align-self: flex-end; }
+.qc152 .qc152-m.them { align-self: flex-start; }
+.qc152 .qc152-av { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 6px; border-radius: 50%; display: grid; place-items: center; background: rgb(227, 219, 207); color: rgb(63, 53, 46); font: 500 8.5px var(--sp-mono) !important; }
+.qc152 .qc152-bx { position: relative; display: block; padding: 9px 13px 10px 10px; border-radius: 14px; min-width: 230px; transition: box-shadow 0.15s; }
+.qc152 .qc152-m.them .qc152-bx { background: var(--bt, #f1efec); box-shadow: inset 0 0 0 1px var(--be, #e3dfd9); border-bottom-left-radius: 5px; }
+.qc152 .qc152-m.me .qc152-bx { background: rgb(246, 243, 238); box-shadow: none; border-bottom-right-radius: 5px; }
+.qc152 .qc152-m[data-qc152="msg"]:hover .qc152-bx { box-shadow: inset 0 0 0 1px var(--be, #e3dfd9), 0 4px 12px -8px rgba(28, 19, 15, 0.35); }
+.qc152 .qc152-m.me[data-qc152="msg"]:hover .qc152-bx { box-shadow: rgba(28, 19, 15, 0.35) 0px 4px 12px -8px; }
+.qc152 .qc152-bw { display: flex; align-items: center; gap: 11px; }
+.qc152 .qc152-g0 { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; background: transparent; }
+.qc152 .qc152-g0 svg { width: 18px; height: 18px; }
+.qc152 .qc152-qx { flex: 1 1 0%; min-width: 0px; display: block; }
+.qc152 .qc152-r1 { display: flex; align-items: baseline; gap: 8px; }
+.qc152 .qc152-r1 b { font: 400 15.5px/1.3 var(--sp-serif); white-space: nowrap; }
+.qc152 .qc152-r2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.qc152 .qc152-chs { display: flex; flex-wrap: wrap; gap: 4px; }
+.qc152 .qc152-ch { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; height: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; justify-items: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; width: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 5px; background: rgba(255, 255, 255, 0.75); font: 400 8.5px/1.4 var(--sp-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(95, 90, 83); }
+.qc152 .qc152-ch svg { flex: 0 0 auto; opacity: 0.7; }
+.qc152 .qc152-ch:hover, .qc152 .qc152-ch:focus-visible { box-shadow: rgb(185, 173, 158) 0px 0px 0px 1px inset; background: rgb(246, 243, 238); }
+.qc152 .qc152-m[data-qc152="msg"] .qc152-bx::before { content: ""; position: absolute; top: -6px; bottom: -6px; width: 96px; }
+.qc152 .qc152-m.them .qc152-bx::before { left: 100%; }
+.qc152 .qc152-m.me .qc152-bx::before { right: 100%; }
+.qc152 .qc152-rb { display: flex; align-items: center; gap: 12px; padding: 12px 14px 14px; border-top: 1px solid rgb(236, 230, 222); background: rgb(255, 255, 255); }
+.qc152 .qc152-rf { flex: 1 1 0%; min-width: 0px; display: flex; align-items: center; gap: 11px; min-height: 52px; box-sizing: border-box; padding: 8px 16px 8px 10px; border-radius: 26px; background: rgb(245, 241, 234); }
+.qc152 .qc152-rft { min-width: 0px; display: flex; flex-direction: column; }
+.qc152 .qc152-rf b { font: 600 14.5px/1.3 var(--sp-serif); white-space: normal; overflow: visible; }
+.qc152 .qc152-rft span { font: italic 400 12.5px/1.35 var(--sp-serif); color: rgb(125, 114, 104); white-space: normal; overflow: visible; display: block; }
+.qc152 .qc152-fc, .qc152 .qc152-fg { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255, 255, 255); color: rgb(138, 128, 118); }
+.qc152 .qc152-rbtn { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; color: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; justify-items: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap-style: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; widows: unset; width: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; box-sizing: border-box; cursor: pointer; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0px 16px 0px 18px; border-radius: 26px; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; }
+.qc152 .qc152-rbtn.nv { background: rgb(42, 58, 82); color: rgb(255, 255, 255); }
+.qc152 .qc152-rbtn:hover { filter: brightness(1.12); }
+.qc152 .qc152-rbtn:focus-visible { outline: rgb(42, 58, 82) solid 2px; outline-offset: 2px; }
+@media (max-width: 1400px){.qc152 .qc152-bx { min-width: 0px; }
+.qc152 .qc152-th { padding: 16px 14px 12px; }
+.qc152 .qc152-rbtn { padding: 0px 13px 0px 15px; font-size: 13.5px; }}
+@keyframes qc152Fr { 
+  0% { opacity: 0; translate: 60px; }
+  100% { opacity: 1; translate: 0px; }
+}
+@keyframes qc152Fl { 
+  0% { opacity: 0; translate: -60px; }
+  100% { opacity: 1; translate: 0px; }
+}
+@media (prefers-reduced-motion: reduce){.qc152 .qc152-th, .qc152 .qc152-th * { animation: auto ease 0s 1 normal none running none !important; }}
+.qc152 .qc152-band:not(.dk) .qc152-x { background: rgba(28, 19, 15, 0.07); color: rgb(28, 19, 15); }
+.qc152 .qc152-band:not(.dk) .qc152-x:hover { background: rgba(28, 19, 15, 0.13); }
+.qc152 .qc152-th { display: flex; flex-direction: column; }
+.qc152 .qc152-th > .qc152-m.me { align-self: flex-end; }
+.qc152 .qc152-th > .qc152-m.them { align-self: flex-start; }
+@keyframes qc1522Pop { 
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+}
+.qc152 .qc152-ms, .qc152 .qc152-tabs { transition: max-height 0.35s, margin 0.35s, padding 0.35s, opacity 0.25s; max-height: 160px; overflow: hidden; }
+@keyframes qc1522Up { 
+  0% { transform: translateY(24px); opacity: 0; }
+}
+@keyframes qc1522Toast { 
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+}
+@keyframes qc1522Fall { 
+  100% { transform: translateY(720px) rotate(540deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){.qc152 .qc152-ms, .qc152 .qc152-tabs { transition: none; }}
+.qc152 .qc152-in { position: relative; }
+.qc152 .qc152-x:disabled { opacity: 0.35; cursor: default; }
+.qc152 .qc152-band { position: relative; }
+.qc152 .qc152-th { gap: 6px; }
+.qc152 .qc152-bx { padding: 7px 10px 7px 12px; border-radius: 14px; min-width: 0px; }
+.qc152 .qc152-m.them .qc152-bx { border-bottom-left-radius: 4px; }
+.qc152 .qc152-m.me .qc152-bx { border-bottom-right-radius: 4px; }
+.qc152 .qc152-r1 b { font: 400 15px/1.35 var(--sp-serif); white-space: normal; }
+.qc152 .qc152-r1 { display: block; }
+.qc152 .qc152-tsp { display: inline-block; visibility: hidden; padding-left: 10px; font: 400 12px/1 var(--sp-serif); white-space: nowrap; }
+.qc152 .qc152-ts { position: absolute; right: 10px; bottom: 6px; font: 400 12px/1 var(--sp-serif); color: rgb(138, 128, 118); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
+.qc152 .qc152-m.them .qc152-ts { color: rgb(93, 107, 124); }
+@keyframes qc153Bob { 
+  0%, 60%, 100% { transform: translateY(0px); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes qc153Review { 
+  0%, 100% { box-shadow: rgba(42, 58, 82, 0.35) 0px 0px 0px 2px; }
+  50% { box-shadow: rgba(42, 58, 82, 0.08) 0px 0px 0px 6px; }
+}
+@keyframes qc153Stamp { 
+  0% { transform: rotate(-8deg) scale(1.8); opacity: 0; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+.qc152 .qc152-x { background: rgba(255, 255, 255, 0.7); }
+.qc152 .qc152-disc { background: rgb(42, 58, 82) !important; color: rgb(244, 238, 229) !important; font-family: var(--sp-type) !important; box-shadow: rgb(255, 255, 255) 0px 0px 0px 2.5px, rgba(42, 58, 82, 0.35) 0px 0px 0px 3.5px !important; }
+.qc152 .qc152-av { background: rgb(42, 58, 82) !important; color: rgb(244, 238, 229) !important; font-family: var(--sp-type) !important; box-shadow: none !important; }
+.qc152 .qc152-fc { color: rgb(28, 19, 15); background: var(--band) !important; }
+.qc152 { position: relative; }
+.qc152 .qc152-in > .qc152-body { flex: 1 1 auto; }
+.qc152 .qc152-th { padding-top: 16px; }
+.qc152 .qc152-band { color: rgb(28, 19, 15); background: var(--bandbg) !important; }
+.nx-later { font: italic 400 13px/1.2 var(--sp-serif); color: rgb(138, 128, 118); margin: 14px 6px 5px; }
+.nx-later.them { align-self: flex-start; margin-left: 40px; }
+svg.sd { fill: none; stroke: currentcolor; stroke-width: 2; }
+.qc152 .qc152-band .stt { display: inline-flex; align-items: center; gap: 8px; }
+.trk { display: inline-flex; align-items: center; gap: 0px; }
+.trk .n { display: grid; place-items: center; color: rgb(28, 19, 15); }
+.trk .n.fut { opacity: 0.32; }
+.trk .n.cur { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.72); box-shadow: rgba(28, 19, 15, 0.1) 0px 0px 0px 1px; }
+.trk .l { width: 15px; height: 1.5px; background: rgb(28, 19, 15); margin: 0px 3px; }
+.trk .l.fut { opacity: 0.25; }
+.qc152 .qc152-band .stt { gap: 12px; }
+.qc152 .qc152-band { min-height: 46px; }
+body[data-t="rules"] .qc152 .stt .w { text-transform: none; font: 600 16px/1 var(--sp-serif) !important; letter-spacing: 0px !important; }
+body[data-t="rules"] .qc152 .qc152-day { color: rgb(59, 50, 44); font: 400 14px/1 var(--sp-serif) !important; letter-spacing: 0px !important; }
+body[data-t="rules"] .qc152 .qc152-nm { font: 600 22px/1.2 var(--sp-serif) !important; }
+body[data-t="rules"] .qc152 .qc152-ag { color: rgb(111, 101, 92); font: italic 400 14px/1.3 var(--sp-serif) !important; letter-spacing: 0px !important; }
+body[data-t="rules"] .qc152 .qc152-ms small { display: none; }
+body[data-t="rules"] .qc152 .qc152-ms b { font: 400 20px/1.2 var(--sp-type) !important; }
+body[data-t="rules"] .qc152 .qc152-bkc { display: block; margin-top: 3px; font: 400 14px/1.3 var(--sp-serif); color: rgb(111, 101, 92); }
+body[data-t="rules"] .qc152 .qc152-bkc span { all: unset; }
+body[data-t="rules"] .qc152 .qc152-bkc span + span::before { content: " · "; }
+body[data-t="rules"] .qc152 .qc152-ch { height: 22px; padding: 0px 8px; color: rgb(59, 50, 44); font: 400 13px/1 var(--sp-serif) !important; letter-spacing: 0px !important; text-transform: none !important; }
+body[data-t="rules"] .qc152 .qc152-r1 b { font-size: 15.5px; }
+body[data-t="rules"] .qc152 .qc152-x, body[data-t="rules"] .qc152 .qc1522-x { width: 36px !important; height: 36px !important; font-size: 14px !important; letter-spacing: 0px !important; }
+body[data-t="rules"] .qc152 .qc152-band { min-height: 54px; }
+body[data-t="rules"] .qc152 .qc1522-btn, body[data-t="rules"] .qc152 .qc152-rbtn { height: 40px !important; min-height: 40px !important; border-radius: 10px !important; font: 600 15px/1 var(--sp-serif) !important; padding: 0px 18px !important; }
+body[data-t="rules"] .qc152 .qc152-rft b { font-size: 15px; }
+body[data-t="rules"] .qc152 .qc152-rft span { font-size: 13px; }
+@keyframes fin { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.qc152 .qc152-tabs button { cursor: pointer; }
+body[data-b1="on"] .qc152 .qc152-bx { border-radius: 16px; padding: 11px 15px 11px 12px !important; }
+body[data-b1="on"] .qc152 .qc152-m.me .qc152-bx { border-bottom-right-radius: 5px; }
+body[data-b1="on"] .qc152 .qc152-m.them .qc152-bx { border-bottom-left-radius: 5px; }
+body[data-b1="on"] .qc152 .qc152-r1 b { font: 600 15.5px/1.3 var(--sp-serif) !important; }
+body[data-b1="on"] .qc152 .qc152-bw { gap: 11px; }
+body[data-b1="on"] .qc152 .qc152-th { gap: 4px; }
+body[data-b1="on"] .nx-later { margin: 18px 6px 7px; }
+body[data-b2="on"] .qc152 .qc152-g0 { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); box-shadow: rgba(28, 19, 15, 0.07) 0px 0px 0px 1px; }
+body[data-b2="on"][data-b4="on"] .qc152 .qc152-m.me .qc152-g0 { background: rgb(243, 239, 232); box-shadow: none; }
+body[data-b2="on"] .qc152 .qc152-g0 svg { width: 19px; height: 19px; }
+body[data-b3="on"] .qc152 .qc152-chs { display: inline; font: 400 13.5px/1.4 var(--sp-serif); color: rgb(111, 101, 92); }
+body[data-b3="on"] .qc152 .qc152-chs:not(:empty)::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f655c' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M11.5 7.5 7 12a2.5 2.5 0 0 1-3.5-3.5l5-5a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8a.8.8 0 0 1-1.2-1.2L9 5.5'/%3E%3C/svg%3E") center center / contain no-repeat; }
+body[data-b3="on"] .qc152 .qc152-ch { color-scheme: unset !important; forced-color-adjust: unset !important; math-depth: unset !important; position: unset !important; position-anchor: unset !important; text-size-adjust: unset !important; appearance: unset !important; font-palette: unset !important; font-synthesis: unset !important; position-area: unset !important; text-orientation: unset !important; text-rendering: unset !important; text-spacing-trim: unset !important; -webkit-font-smoothing: unset !important; -webkit-locale: unset !important; -webkit-text-orientation: unset !important; -webkit-writing-mode: unset !important; writing-mode: unset !important; zoom: unset !important; accent-color: unset !important; place-content: unset !important; place-items: unset !important; place-self: unset !important; alignment-baseline: unset !important; anchor-name: unset !important; anchor-scope: unset !important; animation-composition: unset !important; animation: unset !important; animation-trigger: unset !important; app-region: unset !important; aspect-ratio: unset !important; backdrop-filter: unset !important; backface-visibility: unset !important; background: unset !important; background-blend-mode: unset !important; baseline-shift: unset !important; baseline-source: unset !important; block-size: unset !important; border-block: unset !important; border: unset !important; border-radius: unset !important; border-collapse: unset !important; border-end-end-radius: unset !important; border-end-start-radius: unset !important; border-inline: unset !important; border-shape: unset !important; border-start-end-radius: unset !important; border-start-start-radius: unset !important; inset: unset !important; box-decoration-break: unset !important; box-shadow: unset !important; box-sizing: unset !important; break-after: unset !important; break-before: unset !important; break-inside: unset !important; buffered-rendering: unset !important; caption-side: unset !important; caret-animation: unset !important; caret-color: unset !important; caret-shape: unset !important; clear: unset !important; clip: unset !important; clip-path: unset !important; clip-rule: unset !important; color-interpolation: unset !important; color-interpolation-filters: unset !important; color-rendering: unset !important; columns: unset !important; column-fill: unset !important; gap: unset !important; rule-break: unset !important; rule: unset !important; rule-inset: unset !important; rule-visibility-items: unset !important; column-span: unset !important; contain: unset !important; contain-intrinsic-block-size: unset !important; contain-intrinsic-size: unset !important; contain-intrinsic-inline-size: unset !important; container: unset !important; content: unset !important; content-visibility: unset !important; corner-shape: unset !important; corner-block-end-shape: unset !important; corner-block-start-shape: unset !important; counter-increment: unset !important; counter-reset: unset !important; counter-set: unset !important; cursor: unset !important; cx: unset !important; cy: unset !important; d: unset !important; display: unset !important; dominant-baseline: unset !important; dynamic-range-limit: unset !important; empty-cells: unset !important; field-sizing: unset !important; fill: unset !important; fill-opacity: unset !important; fill-rule: unset !important; filter: unset !important; flex: unset !important; flex-flow: unset !important; flex-line-count: unset !important; float: unset !important; flood-color: unset !important; flood-opacity: unset !important; frame-sizing: unset !important; grid: unset !important; grid-area: unset !important; height: unset !important; hyphenate-character: unset !important; hyphenate-limit-chars: unset !important; hyphens: unset !important; image-orientation: unset !important; image-rendering: unset !important; initial-letter: unset !important; inline-size: unset !important; inset-block: unset !important; inset-inline: unset !important; interactivity: unset !important; interest-delay: unset !important; interpolate-size: unset !important; isolation: unset !important; letter-spacing: unset !important; lighting-color: unset !important; line-break: unset !important; list-style: unset !important; margin-block: unset !important; margin: unset !important; margin-inline: unset !important; margin-trim: unset !important; marker: unset !important; mask: unset !important; mask-type: unset !important; math-shift: unset !important; math-style: unset !important; max-block-size: unset !important; max-height: unset !important; max-inline-size: unset !important; max-width: unset !important; min-block-size: unset !important; min-height: unset !important; min-inline-size: unset !important; min-width: unset !important; mix-blend-mode: unset !important; object-fit: unset !important; object-position: unset !important; object-view-box: unset !important; offset: unset !important; opacity: unset !important; order: unset !important; orphans: unset !important; outline: unset !important; outline-offset: unset !important; overflow-anchor: unset !important; overflow-block: unset !important; overflow-clip-margin: unset !important; overflow-inline: unset !important; overflow-wrap: unset !important; overflow: unset !important; overlay: unset !important; overscroll-behavior-block: unset !important; overscroll-behavior-inline: unset !important; overscroll-behavior: unset !important; padding-block: unset !important; padding: unset !important; padding-inline: unset !important; page: unset !important; page-margin-safety: unset !important; page-orientation: unset !important; paint-order: unset !important; perspective: unset !important; perspective-origin: unset !important; pointer-events: unset !important; position-try: unset !important; position-visibility: unset !important; print-color-adjust: unset !important; quotes: unset !important; r: unset !important; reading-flow: unset !important; reading-order: unset !important; resize: unset !important; rotate: unset !important; ruby-align: unset !important; ruby-overhang: unset !important; ruby-position: unset !important; rule-overlap: unset !important; rx: unset !important; ry: unset !important; scale: unset !important; scroll-axis-lock: unset !important; scroll-behavior: unset !important; scroll-initial-target: unset !important; scroll-margin-block: unset !important; scroll-margin: unset !important; scroll-margin-inline: unset !important; scroll-marker-group: unset !important; scroll-padding-block: unset !important; scroll-padding: unset !important; scroll-padding-inline: unset !important; scroll-snap-align: unset !important; scroll-snap-stop: unset !important; scroll-snap-type: unset !important; scroll-target-group: unset !important; scroll-timeline: unset !important; scrollbar-color: unset !important; scrollbar-gutter: unset !important; scrollbar-width: unset !important; shape-image-threshold: unset !important; shape-margin: unset !important; shape-outside: unset !important; shape-rendering: unset !important; size: unset !important; speak: unset !important; stop-color: unset !important; stop-opacity: unset !important; stroke: unset !important; stroke-dasharray: unset !important; stroke-dashoffset: unset !important; stroke-linecap: unset !important; stroke-linejoin: unset !important; stroke-miterlimit: unset !important; stroke-opacity: unset !important; stroke-width: unset !important; tab-size: unset !important; table-layout: unset !important; text-align: unset !important; text-align-last: unset !important; text-anchor: unset !important; text-autospace: unset !important; text-box: unset !important; text-combine-upright: unset !important; text-decoration: unset !important; text-decoration-inset: unset !important; text-decoration-skip-ink: unset !important; text-emphasis: unset !important; text-emphasis-position: unset !important; text-fit: unset !important; text-indent: unset !important; text-justify: unset !important; text-overflow: unset !important; text-shadow: unset !important; text-transform: unset !important; text-underline-offset: unset !important; text-underline-position: unset !important; text-wrap: unset !important; timeline-scope: unset !important; timeline-trigger: unset !important; touch-action: unset !important; transform: unset !important; transform-box: unset !important; transform-origin: unset !important; transform-style: unset !important; transition: unset !important; translate: unset !important; trigger-scope: unset !important; user-select: unset !important; vector-effect: unset !important; vertical-align: unset !important; view-timeline: unset !important; view-transition-class: unset !important; view-transition-group: unset !important; view-transition-name: unset !important; view-transition-scope: unset !important; visibility: unset !important; border-spacing: unset !important; -webkit-box-align: unset !important; -webkit-box-decoration-break: unset !important; -webkit-box-direction: unset !important; -webkit-box-flex: unset !important; -webkit-box-ordinal-group: unset !important; -webkit-box-orient: unset !important; -webkit-box-pack: unset !important; -webkit-box-reflect: unset !important; -webkit-line-break: unset !important; -webkit-line-clamp: unset !important; -webkit-mask-box-image: unset !important; -webkit-rtl-ordering: unset !important; -webkit-ruby-position: unset !important; -webkit-tap-highlight-color: unset !important; -webkit-text-combine: unset !important; -webkit-text-decorations-in-effect: unset !important; -webkit-text-fill-color: unset !important; -webkit-text-security: unset !important; -webkit-text-stroke: unset !important; -webkit-user-drag: unset !important; white-space-collapse: unset !important; widows: unset !important; width: unset !important; will-change: unset !important; window-drag: unset !important; word-break: unset !important; word-spacing: unset !important; x: unset !important; y: unset !important; z-index: unset !important; font: inherit !important; color: inherit !important; }
+body[data-b3="on"] .qc152 .qc152-ch svg { display: none; }
+body[data-b3="on"] .qc152 .qc152-ch + .qc152-ch::before { content: " · "; }
+body[data-b3="on"] .qc152 .qc152-r2 { margin-top: 3px; align-items: baseline; }
+body[data-b4="on"] .qc152 .qc152-m.me:not(.drf) .qc152-bx { box-shadow: rgb(230, 221, 208) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.05) 0px 1px 2px; background: rgb(255, 255, 255) !important; }
+.qw { display: none; }
+body[data-b5="on"] .qw { display: block; margin: 6px 0px 2px; padding-left: 10px; border-left: 2px solid rgba(28, 19, 15, 0.22); font: italic 400 14px/1.45 var(--sp-serif); color: rgb(59, 50, 44); }
+body[data-i2="on"] .qc152 .qc152-in > .qc152-rb { order: 2; }
+body[data-i3="on"] .qc152 .qc152-rf { border-radius: 12px; }
+body[data-i6="on"] .trk .n.fut { opacity: 0.6; }
+body[data-i6="on"] .trk .l.fut { opacity: 0.5; }
+body[data-i6="on"] .trk .n:not(.cur) svg { width: 16px; height: 16px; }
+body[data-i6="on"] .trk .l { width: 17px; height: 2px; }
+.dayr { display: none; margin-left: auto; font: 400 14px var(--sp-serif); color: rgb(111, 101, 92); white-space: nowrap; align-self: center; }
+body[data-i7="on"] .dayr { display: block; }
+body[data-i7="on"] .qc152 .qc152-day { visibility: hidden; width: 0px; margin: 0px; padding: 0px; flex: 1 1 0%; }
+body:not([data-h="built"]) .qc152 .qc152-ms { margin-top: 12px; }
+.qc152 .nx-items, .qc152 .nx-list, .qc152 .nx-n, .qc152 .qc152-ms, .qc152 .qc152-agent { position: relative; }
+.qc152 .ed1, .qc152 .nx-box .pn { color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font: unset; font-palette: unset; font-synthesis: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; bottom: unset; box-decoration-break: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cx: unset; cy: unset; d: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; left: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; min-width: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overflow: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-inset: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-overflow: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; white-space-collapse: unset; widows: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; box-sizing: border-box; position: absolute; top: -10px; right: 8px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgb(255, 255, 255); color: rgb(42, 58, 82); box-shadow: rgb(217, 207, 194) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 3px 8px -4px; cursor: pointer; opacity: 0; transition: opacity 0.18s, background 0.15s, color 0.15s; z-index: 3; }
+.qc152 .qc152-m:hover .qc152-bx > .ed1, .qc152 .nx-items:hover > .ed1, .qc152 .nx-n:hover > .ed1, .qc152 .ed1:focus-visible, .qc152 .ed1[aria-expanded="true"] { opacity: 1; }
+.qc152 .ed1:hover { background: rgb(42, 58, 82); color: rgb(255, 255, 255); box-shadow: none; }
+.qc152 .ed1:focus-visible { outline: rgb(42, 58, 82) solid 2px; outline-offset: 2px; }
+.qc152 .qc152-band .qc152-x[data-xmenu] { font: 700 18px/1 var(--sp-serif); letter-spacing: 1px; }
+.qc152 [data-fx] { cursor: default; }
+.qc152 [data-fx]::after { content: attr(data-fx); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 15; width: max-content; max-width: 240px; padding: 7px 10px; border-radius: 8px; background: rgb(28, 37, 54); color: rgb(244, 238, 229); font: 400 13px/1.35 var(--sp-serif); letter-spacing: 0px; text-transform: none; white-space: normal; text-align: left; opacity: 0; visibility: hidden; transition: opacity 0.15s 0.25s, visibility 0.4s; pointer-events: none; }
+.qc152 [data-fx]:hover::after { opacity: 1; visibility: visible; transition: opacity 0.15s 0.25s, visibility; }
+.qc152 .dayr[data-fx] { position: relative; }
+.qc152 .dayr[data-fx]::after { left: auto; right: 0px; transform: none; }
+.qc152 .qc152-ms[data-fx]::after { top: calc(100% - 6px); }
+@keyframes in1 { 
+  0% { opacity: 0; transform: translateY(3px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes sv1 { 
+  0% { outline: rgba(42, 58, 82, 0.9) solid 2px; outline-offset: 2px; }
+  100% { outline: rgba(42, 58, 82, 0) solid 2px; outline-offset: 5px; }
+}
+@media (prefers-reduced-motion: reduce){.qc152 .ed1, .qc152 [data-fx]::after { transition: none; }}
+.qc152 [data-fx] { position: relative; }
+.qc152 .qc152-body { overflow-x: hidden; }
+</style>
+<style>
+/* Layout idea: the landing page's "Every query tracked" row at desktop width, with the real query card playing the journey, and a control strip above it. */
+:root {
+  --oat: #f2eee8;
+  --row: #f3ece3;
+  --ink: #1c130f;
+  --muted: #5b4f47;
+  --navy: #2a3a52;
+  --edge: #e9e3d9;
+}
+html { background: var(--oat); }
+body { margin: 0; background: var(--oat); color: var(--ink); font: 400 16px/1.55 "Source Serif 4", Georgia, serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 22px; }
+.top h1 { font: 400 32px/1.2 "Special Elite", "Courier New", monospace; margin: 0 0 8px; text-wrap: balance; }
+.top p { margin: 0; max-width: 72ch; color: var(--muted); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ctrl > span { font-weight: 600; font-size: 15px; }
+.sw2 { display: inline-flex; gap: 4px; padding: 4px; background: #f8f4ed; border: 1px solid var(--edge); border-radius: 12px; }
+.sw2 button { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: 600 14.5px/1 "Source Serif 4", Georgia, serif; cursor: pointer; }
+.sw2 button:hover { background: rgba(42,58,82,.06); }
+.sw2 button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.replay { height: 40px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--navy); color: #fff; font: 600 15px/1 "Source Serif 4", Georgia, serif; cursor: pointer; }
+.replay:hover { background: #24304a; }
+button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.note { font-size: 14.5px; color: var(--muted); }
+
+/* the landing row */
+.lrow { background: var(--row); border-radius: 16px; display: grid; grid-template-columns: 600px 1fr; gap: 40px; align-items: center; padding: 40px 56px 40px 24px; overflow: hidden; }
+.pile { position: relative; height: 630px; }
+.copy { display: flex; flex-direction: column; gap: 16px; max-width: 470px; }
+.copy h2 { margin: 0; font: 400 34px/1.2 "Special Elite", "Courier New", monospace; color: #1c130f; text-wrap: balance; }
+.copy .rule { width: 34px; height: 3px; background: var(--navy); }
+.copy p { margin: 0; color: rgba(28,19,15,.74); font-size: 17px; }
+.ticks { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid #e2d9cc; display: flex; flex-direction: column; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: center; font-size: 17px; }
+.ticks li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #f5e2da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.3l2.6 2.5 5.2-5.3' fill='none' stroke='%23a2452a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat; }
+
+/* the card, placed */
+.pile .scene { position: absolute; transform-origin: top left; }
+.pile .front { left: 40px; top: 70px; transform: scale(.76) rotate(-3deg); z-index: 3; }
+.pile .back1 { left: -6px; top: 26px; transform: scale(.7) rotate(-9deg); z-index: 1; }
+.pile .back2 { left: 196px; top: -6px; transform: scale(.7) rotate(7deg); z-index: 2; }
+.pile .back .frame { box-shadow: 0 1px 2px rgba(28,19,15,.08), 0 18px 34px -20px rgba(28,19,15,.35); }
+.pile .hawk { position: absolute; width: 175px; left: 450px; top: 420px; z-index: 4; pointer-events: none; }
+
+/* the direction badge on the current mark (as on the List): in = the agent has asked, out = you sent it */
+.trk .n.cur { position: relative; overflow: visible; }
+.trk .dir { position: absolute; right: -10px; top: -10px; width: 21px; height: 21px; border-radius: 50%; background: #2a3a52; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+.trk .dir svg { width: 12px; height: 12px; display: block; }
+.trk .dir.pop { animation: stamp .32s cubic-bezier(.34,1.56,.64,1) both; }
+/* gone quiet: the zzz rising off the mark */
+.stt .w .zz { position: relative; display: inline-block; width: 34px; height: 22px; margin-left: 4px; vertical-align: -2px; pointer-events: none; }
+.stt .w .zz b { position: absolute; font: 400 13px/1 "Special Elite", "Courier New", monospace; color: #3b322c; opacity: 0; animation: zz 2.4s ease-in-out infinite; }
+.stt .w .zz b:nth-child(1) { left: 0; bottom: 0; font-size: 12px; }
+.stt .w .zz b:nth-child(2) { left: 10px; bottom: 6px; font-size: 15px; animation-delay: .5s; }
+.stt .w .zz b:nth-child(3) { left: 21px; bottom: 12px; font-size: 18px; animation-delay: 1s; }
+@keyframes zz { 0% { opacity: 0; transform: translate(-2px, 4px); } 30% { opacity: .9; } 80% { opacity: .5; } 100% { opacity: 0; transform: translate(3px, -6px); } }
+@media (prefers-reduced-motion: reduce) { .stt .w .zz b { opacity: .8 !important; } }
+
+/* band layers so the colour can fade from one stage to the next */
+.qc152-band { --bandbg: transparent; isolation: isolate; }
+.qc152-band > .bl { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .7s ease; }
+.qc152-band > .bl.on { opacity: 1; }
+.qc152-body { scroll-behavior: smooth; }
+.frame { rotate: 0deg !important; }
+
+/* the status word in the band: the three fonts on offer */
+body[data-hf="type"][data-t] .qc152 .stt .w { font: 400 19px/1 "Special Elite", "Courier New", monospace !important; letter-spacing: 0 !important; }
+body[data-hf="serif"][data-t] .qc152 .stt .w { font: 600 19px/1 "Source Serif 4", Georgia, serif !important; letter-spacing: 0 !important; }
+.stt .w { transition: opacity .25s; }
+
+/* motion */
+.qc152-m.enter { animation: msgin .38s cubic-bezier(.22,1,.36,1) both; }
+@keyframes msgin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.nx-later.enter { animation: fadein .3s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.qc152-ch.stamp { animation: stamp .32s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
+.typing { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; }
+.typing.me { justify-content: flex-end; }
+.typing .dots { display: inline-flex; gap: 4px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid #e4dccf; }
+.typing.them .dots { background: var(--tb, #f3ede4); border-color: var(--te, #e4dccf); }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #8a7f76; animation: dot 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.qc152-rb.swap { animation: fadein .35s ease both; }
+.qc152-rbtn.press { transform: scale(.94); transition: transform .12s; }
+.day-pulse { animation: pulse .5s ease; }
+@keyframes pulse { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.qc152-day, .dayr { display: inline-block; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) { .lrow { grid-template-columns: 1fr; padding: 24px; } .pile { width: 600px; max-width: 100%; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-h="trackword" data-s="full" data-j="read" data-t="rules" data-i1="on" data-i2="on" data-i3="on" data-i4="on" data-i5="on" data-i6="on" data-i7="on" data-i8="on" data-b1="on" data-b2="on" data-b3="on" data-b4="on" data-b5="on" data-l="all" data-y="bars" data-lh="small" data-inj="0" data-tc="top" data-cx="undo" data-pv="hover" data-dim="on" data-hf="built">
+<div class="wrap">
+  <header class="top">
+    <h1>Every query tracked: the journey on the real card</h1>
+    <p>The card is today's query card (v168) in the current colours. The story is the landing page's: Eleanor asks for a partial, it's sent, she goes quiet, you nudge, she asks for the full. The band changes colour at every stage, and the day count runs the whole way through.</p>
+  </header>
+
+  <div class="ctrls">
+    <div class="ctrl"><span>Status in the band</span>
+      <div class="sw2" role="group" aria-label="Status font" data-attr="hf">
+        <button type="button" data-v="type">Typewriter</button>
+        <button type="button" data-v="serif">Larger serif</button>
+        <button type="button" data-v="built">As built</button>
+      </div></div>
+    <button type="button" class="replay" id="replay">Play it again</button>
+  </div>
+
+  <section class="lrow" aria-label="Landing page: Every query tracked">
+    <div class="pile" id="pile">
+      <img class="hawk" src="pointing-hawk.webp" alt="">
+    </div>
+    <div class="copy">
+      <h2>Every query tracked, from first send to journey’s end.</h2>
+      <span class="rule"></span>
+      <p>Every query keeps a rich history of what happened. Whatever the outcome, we learn from it and use it to shape the rest of your campaign.</p>
+      <ul class="ticks"><li>Queries, partials and fulls on one card</li><li>Reply-by dates worked out from each agent’s policy</li><li>A nudge when an agent goes quiet</li></ul>
+    </div>
+  </section>
+  <p class="note">The text column, ticks and hawk are the landing page's as live today. Nothing else on the landing page changes in this step.</p>
+</div>
+
+<script>
+(function () {
+  /* ---------- the colour table (src/lib/stageColours.ts, Plumage colours v3) ---------- */
+  var C = {
+    queried: "#efe6d6",
+    preq: "#f1d9cf", psent: "#e8c0af", pedge: "#e2b09c",
+    freq: "#d3deea", fsent: "#b9c9da", fedge: "#9fb3c8",
+    offer: "#c5e0d8", closed: "#eceae6"
+  };
+  var QUIET = "linear-gradient(90deg," + C.psent + " 0," + C.psent + " 26%,#fff 82%)";
+
+  /* ---------- the status marks, as the card draws them ---------- */
+  var STAR = 'M12.00 3.20A2.55 2.55 0 0 1 16.40 4.38A2.55 2.55 0 0 1 19.62 7.60A2.55 2.55 0 0 1 20.80 12.00A2.55 2.55 0 0 1 19.62 16.40A2.55 2.55 0 0 1 16.40 19.62A2.55 2.55 0 0 1 12.00 20.80A2.55 2.55 0 0 1 7.60 19.62A2.55 2.55 0 0 1 4.38 16.40A2.55 2.55 0 0 1 3.20 12.00A2.55 2.55 0 0 1 4.38 7.60A2.55 2.55 0 0 1 7.60 4.38A2.55 2.55 0 0 1 12.00 3.20Z';
+  function sd(s, inner) { return '<svg class="sd" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + inner + '</svg>'; }
+  var DASH = ' stroke-dasharray="5.5 3.8"';
+  var M = {
+    ring: function (s) { return sd(s, '<circle cx="12" cy="12" r="9"></circle>'); },
+    half: function (s, d) { return sd(s, '<circle cx="12" cy="12" r="9"' + (d ? DASH : '') + '></circle><path d="M12 12V5.8a6.2 6.2 0 0 1 0 12.4Z" fill="currentColor" stroke="none"></path>'); },
+    full: function (s, d) { return sd(s, '<circle cx="12" cy="12" r="9"' + (d ? DASH : '') + '></circle><circle cx="12" cy="12" r="5.6" fill="currentColor" stroke="none"></circle>'); },
+    star: function (s) { return sd(s, '<path d="' + STAR + '" stroke-linejoin="round"></path>'); },
+    nudge: function (s) { return sd(s, '<circle cx="12" cy="12" r="9"></circle><path d="M12 7.2v6" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.1" fill="currentColor" stroke="none"></circle>'); }
+  };
+
+  /* the track: current node large, later nodes and links faded */
+  function track(stage) {
+    if (stage === "passed") return trackPassed();
+    var cur = { q: 0, preq: 1, psent: 1, quiet: 1, nudged: 1, freq: 2 }[stage];
+    var DIR = { q: "out", preq: "in", psent: "out", quiet: "zz", nudged: "out", freq: "in" }[stage];
+    var curMark = {
+      q: M.ring(22), preq: M.half(22, true), psent: M.half(22, false), quiet: M.half(22, false), nudged: M.half(22, false), freq: M.full(22, true)
+    }[stage];
+    var base = [M.ring(13), M.half(13, false), M.full(13, false), M.star(13)];
+    var h = '';
+    for (var i = 0; i < 4; i++) {
+      if (i > 0) h += '<i class="l' + (i > cur ? ' fut' : '') + '"></i>';
+      h += '<span class="n' + (i === cur ? ' cur' : i > cur ? ' fut' : '') + '">' + (i === cur ? curMark + badge(DIR) : base[i]) + '</span>';
+    }
+    return '<span class="trk" aria-hidden="true">' + h + '</span>';
+  }
+  var AIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 4 12M4 6V12h6"></path></svg>';
+  var AOUT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"></path></svg>';
+  function badge(d) {
+    if (d === "zz") return '';
+    if (!d) return '';
+    return '<span class="dir pop" aria-hidden="true">' + (d === "in" ? AIN : AOUT) + '</span>';
+  }
+  function trackPassed() {
+    var bar = sd(22, '<circle cx="12" cy="12" r="9"></circle><path d="M7.5 12h9" stroke-linecap="round"></path>');
+    return '<span class="trk" aria-hidden="true"><span class="n">' + M.ring(13) + '</span><i class="l"></i><span class="n cur">' + bar + '</span></span>';
+  }
+  var WORD = { q: "Queried", preq: "Partial requested", psent: "Partial sent", quiet: "Gone quiet", nudged: "Partial sent", freq: "Full requested", passed: "Passed" };
+  var BAND = { q: C.queried, preq: C.preq, psent: C.psent, quiet: QUIET, nudged: C.psent, freq: C.freq, passed: C.closed };
+
+  /* materials chips, with the app's icons */
+  var ICON = {
+    letter: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="m2.5 4.5 5.5 4 5.5-4"></path></svg>',
+    synopsis: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h5.5L12 5v8.5H4z"></path><path d="M6 8h4M6 10.5h4"></path></svg>',
+    pages: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 2.5H12v9H5.5z"></path><path d="M4 4.5v9h6"></path></svg>',
+    full: '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h5.5L12 5v8.5H4z"></path><path d="M6 8h4M6 10.5h4"></path></svg>'
+  };
+  function chip(k, t) { return '<span class="qc152-ch">' + ICON[k] + t + '</span>'; }
+
+  function shell(o) {
+    return '<div class="frame"><div class="own"><div class="qc149c qcv-legacy qc152"><div class="qc152-in">' +
+      '<div class="qc152-band"><span class="stt">' + track(o.stage) + '<span class="w">' + WORD[o.stage] + '</span></span>' +
+      '<span class="qc152-day">Day ' + o.day + '</span>' +
+      '<button type="button" class="qc152-x" tabindex="-1" aria-hidden="true">⋯</button><button type="button" class="qc152-x" tabindex="-1" aria-hidden="true">✕</button></div>' +
+      '<div class="qc152-agent"><span class="qc152-disc" aria-hidden="true">' + o.ini + '</span><div class="qc152-who"><div class="qc152-nm qcv-open-nm">' + o.name + '</div><div class="qc152-ag">' + o.agency + '</div></div><span class="dayr">Day ' + o.day + '</span></div>' +
+      '<div class="qc152-ms"><span class="qc152-bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#5f5a53" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 5.5c2.8-1.3 5.8-1.3 8.5.6 2.7-1.9 5.7-1.9 8.5-.6v13c-2.8-1.3-5.8-1.3-8.5.6-2.7-1.9-5.7-1.9-8.5-.6z"></path><path d="M12 6.1v13"></path></svg></span><div><small>QUERYING</small><b>The Taloned Mr Ripley</b><div class="qc152-bkc"><span>Adult</span><span>Literary fiction</span><span>94,000 words</span></div></div></div>' +
+      '<div class="qc152-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Tracking</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Agent</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Materials</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Notes</button></div>' +
+      '<div class="qc152-body" role="tabpanel"><div class="qc152-th"></div></div>' +
+      '<div class="qc152-rb"></div>' +
+      '</div></div></div></div>';
+  }
+
+  /* ---------- the footer at each stage ---------- */
+  var CLOCK = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.6V8l2.3 1.4"></path></svg>';
+  var ARROW = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"></path></svg>';
+  function foot(icon, b, s, btn, nv) {
+    return '<div class="qc152-rf"><span class="qc152-fc" aria-hidden="true">' + icon + '</span><div class="qc152-rft"><b>' + b + '</b><span>' + s + '</span></div></div>' +
+      '<button type="button" tabindex="-1" class="qc152-rbtn ' + (nv ? 'nv' : 'gh') + '">' + btn + (nv ? ARROW : '') + '</button>';
+  }
+  var FOOT = {
+    q: foot(CLOCK, "Waiting on Eleanor", "Reply expected by 25 Jun", "Record a response", false),
+    preq: foot(M.half(16, true), "Eleanor asked for a partial", "Send it, then log it here", "Mark partial sent", true),
+    psent: foot(CLOCK, "Waiting on Eleanor", "Reply expected by 30 Jun", "Record a response", false),
+    quiet: foot(M.nudge(16), "Eleanor should’ve replied last week", "A nudge is worth sending", "Nudge Eleanor", true),
+    nudged: foot(CLOCK, "Waiting on Eleanor", "Nudged today. We’ll remind you in 2 weeks", "Record a response", false),
+    freq: foot(M.full(16, true), "Eleanor asked for your full", "Send it, then log it here", "Mark full sent", true)
+  };
+
+  /* ---------- messages ---------- */
+  function msg(side, glyph, chips, date, tint) {
+    var style = tint ? ' style="--bt:' + tint[0] + ';--be:' + tint[1] + '"' : '';
+    var av = side === "them" ? '<span class="qc152-av" aria-hidden="true">EW</span>' : '';
+    return '<div class="qc152-m ' + side + ' enter"' + style + '>' + av + '<div class="qc152-bx' + (tint ? ' tinted' : '') + '"' + style + '>' +
+      '<div class="qc152-bw"><span class="qc152-g0">' + glyph + '</span><div class="qc152-qx"><div class="qc152-r1"><b data-type></b></div>' +
+      '<div class="qw" data-quote hidden></div>' +
+      '<div class="qc152-r2"><span class="qc152-chs" data-chips>' + chips + '</span><span class="qc152-tsp" aria-hidden="true">' + date + '</span></div></div></div>' +
+      '<span class="qc152-ts">' + date + '</span></div></div>';
+  }
+
+  /* ---------- the story ---------- */
+  var STORY = [
+    { day: 1, stage: "q", wait: 0, side: "me", glyph: M.ring(22), title: "You sent Eleanor your query", chips: [["letter", "Query letter"], ["synopsis", "Synopsis"], ["pages", "First 10 pages"]], date: "2 Apr" },
+    { day: 37, stage: "preq", later: "36 days later", side: "them", glyph: M.half(22, true), title: "Eleanor asked for a partial", chips: [["pages", "First 3 chapters"]], date: "8 May", tint: [C.preq, C.pedge] },
+    { day: 39, stage: "psent", later: "2 days later", side: "me", press: true, glyph: M.half(22, false), title: "You sent Eleanor the partial", chips: [["pages", "First 3 chapters"]], date: "10 May" },
+    { day: 97, stage: "quiet", only: true },
+    { day: 97, stage: "nudged", later: "58 days later", side: "me", press: true, glyph: M.nudge(22), title: "You nudged Eleanor", chips: [], date: "7 Jul" },
+    { day: 110, stage: "freq", later: "13 days later", side: "them", glyph: M.full(22, true), title: "Eleanor asked for your full manuscript", quote: "“Loved the first three chapters. Please send the rest when you can.”", chips: [["full", "Full manuscript"]], date: "20 Jul", tint: [C.freq, C.fedge] }
+  ];
+
+  var pile = document.getElementById("pile");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* the cards behind: the same card at other stages, other agents */
+  function backCard(cls, o, band) {
+    var d = document.createElement("div"); d.className = "scene back " + cls; d.innerHTML = shell(o);
+    setBand(d.querySelector(".qc152-band"), band, true);
+    pile.insertBefore(d, pile.firstChild);
+  }
+  function setBand(band, bg, instant) {
+    var old = band.querySelectorAll(".bl");
+    var l = document.createElement("span"); l.className = "bl"; l.style.background = bg;
+    band.insertBefore(l, band.firstChild);
+    if (instant) { l.classList.add("on"); old.forEach(function (o) { o.remove(); }); return; }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { l.classList.add("on"); }); });
+    setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 800);
+  }
+
+  backCard("back1", { stage: "q", day: 12, ini: "AK", name: "Amira Khan", agency: "Northlight Agency" }, C.queried);
+  backCard("back2", { stage: "passed", day: 64, ini: "TR", name: "Tessa Rowe", agency: "Marlowe & Finch" }, C.closed);
+  /* the cards behind carry a footer and a first message, as a real card would */
+  (function () {
+    var a = pile.querySelector(".back1"), p = pile.querySelector(".back2");
+    a.querySelector(".qc152-rb").innerHTML = foot(CLOCK, "Waiting on Amira", "Reply expected by 9 Jan", "Record a response", false);
+    p.querySelector(".qc152-rb").innerHTML = foot(sd(16, '<circle cx="12" cy="12" r="9"></circle><path d="M7.5 12h9" stroke-linecap="round"></path>'), "Tessa passed", "Closed on 12 Nov", "Reopen", false);
+  })();
+
+  /* the front card */
+  var front = document.createElement("div"); front.className = "scene front";
+  pile.appendChild(front);
+
+  var timers = [], run = 0;
+  function later(ms) { var id = run; return new Promise(function (res) { timers.push(setTimeout(function () { if (id === run) res(); }, ms)); }); }
+  function clear() { run++; timers.forEach(clearTimeout); timers = []; }
+
+  var el = {};
+  function build() {
+    front.innerHTML = shell({ stage: "q", day: 1, ini: "EW", name: "Eleanor Whitfield", agency: "Greenfield Literary" });
+    el.band = front.querySelector(".qc152-band");
+    el.stt = front.querySelector(".stt");
+    el.days = front.querySelectorAll(".qc152-day, .dayr");
+    el.body = front.querySelector(".qc152-body");
+    el.th = front.querySelector(".qc152-th");
+    el.rb = front.querySelector(".qc152-rb");
+    setBand(el.band, BAND.q, true);
+    el.rb.innerHTML = "";
+    el.day = 1; showDay(1);
+  }
+  function showDay(n) { el.day = n; el.days.forEach(function (d) { d.textContent = "Day " + n; }); }
+  function pulseDay() { el.days.forEach(function (d) { d.classList.remove("day-pulse"); void d.offsetWidth; d.classList.add("day-pulse"); }); }
+  function countTo(n, ms) {
+    var id = run, from = el.day, t0 = performance.now();
+    return new Promise(function (res) {
+      function step(t) {
+        if (id !== run) return;
+        var k = Math.min(1, (t - t0) / ms);
+        showDay(Math.round(from + (n - from) * k));
+        if (k < 1) requestAnimationFrame(step); else res();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function setStage(stage) {
+    setBand(el.band, BAND[stage]);
+    el.stt.querySelector(".trk").outerHTML = track(stage);
+    el.stt.querySelector(".w").innerHTML = WORD[stage] + (stage === "quiet" ? '<span class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span>' : '');
+  }
+  function setFoot(stage) {
+    el.rb.classList.remove("swap"); void el.rb.offsetWidth;
+    el.rb.innerHTML = FOOT[stage]; el.rb.classList.add("swap");
+  }
+  function scrollDown() { el.body.scrollTop = el.body.scrollHeight; }
+  function typeInto(node, text) {
+    var id = run, i = 0;
+    return new Promise(function (res) {
+      function tick() {
+        if (id !== run) return;
+        i++; node.textContent = text.slice(0, i);
+        if (i < text.length) timers.push(setTimeout(tick, 26)); else res();
+      }
+      tick();
+    });
+  }
+  function typingDots(side, tint) {
+    var d = document.createElement("div"); d.className = "typing " + side;
+    if (tint) { d.style.setProperty("--tb", tint[0]); d.style.setProperty("--te", tint[1]); }
+    d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    el.th.appendChild(d); scrollDown(); return d;
+  }
+
+  async function step(s, quick) {
+    if (s.only) {
+      await countTo(s.day, quick ? 0 : 1600);
+      setStage(s.stage); setFoot(s.stage); pulseDay();
+      if (!quick) await later(1700);
+      return;
+    }
+    if (s.later) {
+      var dots = quick ? null : typingDots(s.side, s.tint);
+      if (!quick) {
+        var btn = s.press && el.rb.querySelector(".qc152-rbtn");
+        await countTo(s.day, 1500);
+        if (btn) { btn.classList.add("press"); await later(220); btn.classList.remove("press"); }
+      }
+      if (dots) dots.remove();
+      showDay(s.day);
+      var lt = document.createElement("div"); lt.className = "nx-later " + s.side + " enter"; lt.textContent = s.later; el.th.appendChild(lt);
+    }
+    el.th.insertAdjacentHTML("beforeend", msg(s.side, s.glyph, "", s.date, s.tint));
+    var m = el.th.lastElementChild;
+    setStage(s.stage); pulseDay(); scrollDown();
+    var title = m.querySelector("[data-type]");
+    if (quick) title.textContent = s.title; else await typeInto(title, s.title);
+    if (s.quote) {
+      var q = m.querySelector("[data-quote]"); q.hidden = false;
+      if (quick) q.textContent = s.quote; else { await later(150); await typeInto(q, s.quote); }
+    }
+    var chs = m.querySelector("[data-chips]");
+    for (var i = 0; i < s.chips.length; i++) {
+      if (!quick) await later(260);
+      chs.insertAdjacentHTML("beforeend", chip(s.chips[i][0], s.chips[i][1]));
+      if (!quick) chs.lastElementChild.classList.add("stamp");
+      scrollDown();
+    }
+    if (!quick) await later(380);
+    setFoot(s.stage); scrollDown();
+    if (!quick) await later(1500);
+  }
+
+  async function play() {
+    clear(); build();
+    var id = run;
+    if (reduce) { for (var i = 0; i < STORY.length; i++) await step(STORY[i], true); return; }
+    await later(500);
+    for (var j = 0; j < STORY.length; j++) { if (id !== run) return; await step(STORY[j], false); }
+    await later(6000);
+    if (id === run) play();
+  }
+
+  /* controls */
+  document.querySelectorAll(".sw2").forEach(function (g) {
+    var attr = g.getAttribute("data-attr");
+    function set(v) {
+      document.body.setAttribute("data-" + attr, v);
+      g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+    }
+    g.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-v")); }); });
+    set(g.querySelector("button").getAttribute("data-v"));
+  });
+  document.getElementById("replay").addEventListener("click", play);
+  play();
+})();
+</script>
+</body>
+</html>

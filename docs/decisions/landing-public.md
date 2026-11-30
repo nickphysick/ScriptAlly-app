@@ -2,6 +2,11 @@
 
 ## Current state
 
+- **Landing track card v1 (30 Nov; ref design-refs/landing-track-card-v1; report reports/landing-track-card-v1/REPORT.md) is what "Every query tracked" draws on both layouts.** The card is today's slide-out query card (v168): `HeroCard.tsx` (markup), `trackCard.ts` (words, days, stages, marks), `trackCardStory.ts` (the story), `trackCard.css` (`mk-qc-*`). It supersedes every note below about the card's October look, `playShort`, the popover, the flips, the fly-past, the cast shadow, "Play again" and the four back cards.
+  - The band follows the STATUS through `lib/stageColours`; no stage hex may be written in src/marketing (landingTrackCard.test.ts). Nothing on the landing draws a grid card.
+  - The story loops for ever; there is no replay button. "At rest" for a measurement is `data-story="hold"`, six seconds.
+  - Every trackCard.css rule is two classes: the phone page's `.mk-wl :where(span …)` reset comes later and wins at one.
+  - `src/marketing/heroCard.css` is the APP's now (QcQueryCard149, AgentCard24 and three more import it by path); the landing does not read it.
 - Newest recorded builds: Landing hero on desktop v4/v4.1 (25 Oct) and on phones v3/v3.1 (23–24 Oct); Landing colours v2 (10 Oct) sets the public site's colours.
 - “Route tiers + public landing” (July onwards) is the long marketing law set: tokens, measures, the founding sign-up, the nav, `/pricing`, `/founders`.
 - The waitlist/founding deployment rules moved here from CLAUDE.md's Deployment section.
