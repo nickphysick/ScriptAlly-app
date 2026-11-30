@@ -147,10 +147,9 @@ import { scheduledReminder } from "./nudgeState";
 import { elapsedPhrase, daysBetween } from "./elapsed";
 import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, MUTED_UNTIL, subjectChange } from "./taskFlags";
 import { homeCountrySeed } from "./territory";
-import { agentDataQualityNeeds } from "./agentDataQuality";
 import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID } from "./queryMaterialsGap";
 import { agentPrimary } from "./agentDisplay";
-import { taskSurvivesMute } from "./todoHousekeeping";
+import { agentTaskNeeds, taskSurvivesMute } from "./todoHousekeeping";
 import { buildOfferDecisionWrites, hasOfferDecision, OfferDecision } from "./offerDecision";
 import { applyUserPaths, type UserPaths } from "./userPaths";
 import { noteFirstWin } from "./firstWin";
@@ -1435,7 +1434,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       }
 
       // Shared predicate — the SAME per-field list drives the drawer's needs-highlight + clearing.
-      if (agentDataQualityNeeds(a).length > 0) {
+      if (agentTaskNeeds(a, queries).length > 0) {
         calculatedTasks.push({
           id: `task-dq-${a.id}`,
           priority: "suggested",
@@ -1471,7 +1470,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       // Rule-scope mute ("Stop asking → All of them"): silence the reminder everywhere from this one
       // point. data_quality_poor dies only when ALL its remaining gaps are muted (todoHousekeeping).
       const ag = t.taskType === "data_quality_poor" ? agents.find(a => a.id === t.relatedRecordId) : undefined;
-      return taskSurvivesMute(t.taskType, ag, mutedRules);
+      return taskSurvivesMute(t.taskType, ag, mutedRules, queries);
     });
 
     setTasks(activeTasks);

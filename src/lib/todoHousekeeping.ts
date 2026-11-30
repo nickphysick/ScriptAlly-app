@@ -23,6 +23,7 @@
 import { Agent, Query, TaskFlag } from "../types";
 import { AgentDataNeed, agentDataQualityNeeds, AgentDataQualityInput } from "./agentDataQuality";
 import { isFlagSuppressing } from "./taskFlags";
+import { asksMoot } from "./asksMoot";
 import { BoardCard } from "./todoBoard";
 
 /** A fixable housekeeping gap. The three `dq_*` map 1:1 to an AgentDataNeed; the fourth is a query decision. */
@@ -108,6 +109,15 @@ export function isRuleMuted(rule: string, muted?: string[] | null): boolean {
   return !!muted && muted.includes(rule);
 }
 
+/**
+ * To-do housekeeping v1 · Phase 5 — the needs that are TASKS: what an agent asks for is not one once every query to them is
+ * closed (no reply, rejected, withdrawn). Never queried, or any query still open: it is. The gap itself is untouched
+ * (`agentDataQualityNeeds`), so the agent's card and the Contact list read as before.
+ */
+export function agentTaskNeeds(agent: AgentDataQualityInput & { id: string }, queries?: readonly Pick<Query, "agentId" | "status">[] | null): AgentDataNeed[] {
+  return agentDataQualityNeeds(agent).filter((n) => n !== "materials" || !asksMoot(agent.id, queries));
+}
+
 /** An agent's data-quality needs, minus any rule the writer has muted app-wide. */
 export function visibleAgentNeeds(agent: AgentDataQualityInput, muted?: string[] | null): AgentDataNeed[] {
   return agentDataQualityNeeds(agent).filter((n) => !isRuleMuted(ruleForNeed(n), muted));
@@ -130,12 +140,12 @@ export function laterHideKey(taskType: string | undefined): string | null {
   return null;
 }
 
-export function taskSurvivesMute(taskType: string, agent: Agent | undefined, muted?: string[] | null): boolean {
+export function taskSurvivesMute(taskType: string, agent: Agent | undefined, muted?: string[] | null, queries?: readonly Pick<Query, "agentId" | "status">[] | null): boolean {
   if (taskType === "no_response_close") return !isRuleMuted("no_response_close", muted);
   if (taskType === "nudge_overdue") return !isRuleMuted("nudge_overdue", muted); // Task Settings: "Nudge reminders" off
   // Task Settings: "Your turn to send" off → the send family (fulls/partials/R&R resubmissions)
   if (taskType === "partial_requested" || taskType === "full_requested" || taskType === "revise_resubmit") return !isRuleMuted("send", muted);
-  if (taskType === "data_quality_poor") return !agent || visibleAgentNeeds(agent, muted).length > 0;
+  if (taskType === "data_quality_poor") return !agent || agentTaskNeeds(agent, queries).some((n) => !isRuleMuted(ruleForNeed(n), muted));
   return true;
 }
 
@@ -177,6 +187,7 @@ export function groupHousekeeping(hkCards: BoardCard[], agents: Agent[], muted?:
     const agent = agents.find((a) => a.id === card.relatedRecordId);
     if (!agent) continue;
     for (const need of visibleAgentNeeds(agent, muted)) {
+      if (need === "materials" && asksMoot(agent.id, queries)) continue;
       push(ruleForNeed(need), {
         card,
         agentName: card.who || agent.name || "an agent",
