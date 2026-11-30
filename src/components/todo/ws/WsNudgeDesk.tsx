@@ -177,14 +177,16 @@ export const NudgeCalendar: React.FC<{ today: Date; min: Date; value: Date | nul
  * in 499px of room) and nothing asked again. The picture's place is now held by its shape (260 × 438), so the reading is
  * the laid-out desk's from the first one, and it does not change mode when the picture comes.
  */
+/** the opening has settled: longer than the fold (200ms) and the list's unfold (340ms) */
+const OPEN_SETTLE_MS = 600;
 export function useCompact(ref: React.RefObject<HTMLDivElement | null>): void {
   useLayoutEffect(() => {
     const el = ref.current;
     const col = el?.closest<HTMLElement>(".tws-wq");
     if (!el || !col) return undefined;
-    let busy = false;
+    let busy = false, stay = false;
     const fit = () => {
-      if (busy) return;
+      if (busy || stay) return;
       busy = true;
       const cs = getComputedStyle(col);
       const room = col.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -201,8 +203,13 @@ export function useCompact(ref: React.RefObject<HTMLDivElement | null>): void {
     let raf = 0;
     const own = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
     own.observe(el);
-    const mo = new MutationObserver(() => fit());
+    /* To-do housekeeping v1 · Phase 1 (Nick) — ONCE THE DESK HAS OPENED COMPACT IT STAYS COMPACT for this task (the desk is
+       a new one for each task). Held from the first answer, or once the opening has settled (the fold below 1459 is still
+       growing the column until then), so a room it only passed through never decides it. */
+    const hold = () => { if (el.hasAttribute("data-compact")) stay = true; };
+    const settled = window.setTimeout(hold, OPEN_SETTLE_MS);
+    const mo = new MutationObserver(() => { hold(); fit(); });
     mo.observe(el, { childList: true, subtree: true, characterData: true });
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); own.disconnect(); mo.disconnect(); };
+    return () => { window.clearTimeout(settled); cancelAnimationFrame(raf); ro.disconnect(); own.disconnect(); mo.disconnect(); };
   }, [ref]);
 }
