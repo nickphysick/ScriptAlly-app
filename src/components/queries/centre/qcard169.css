@@ -93,6 +93,33 @@
 /* a holding reply keeps its own note (Controls: entry v1); its mark carries the marker, small */
 .k169 .qc152-m.oc-note .k169-ab { top: -4px; right: -5px; width: 13px; height: 13px; background-size: 7px auto; }
 
+/* ═══ B · the header: dev's layout, the strip flat in the stage colour ═══ */
+.k169[data-qc164] .qc152-band:not(.is-ed) { min-height: 58px; padding: 10px 12px 10px 18px; position: relative; }
+.k169[data-qc164] .qc152-band[data-stage] .qc152-x { background: rgba(28, 19, 15, 0.07); color: inherit; }
+.k169[data-qc164] .qc152-band[data-stage] .qc152-x:hover { background: rgba(28, 19, 15, 0.13); }
+.k169 .k169-trk { display: inline-flex; align-items: center; color: inherit; }
+.k169 .k169-n { display: grid; place-items: center; color: inherit; }
+.k169 .k169-n > span:first-child, .k169 .k169-n:not(.cur) svg { width: 16px !important; height: 16px !important; }
+.k169 .k169-n.fut { opacity: 0.6; }
+.k169 .k169-l { display: block; flex: none; width: 16px; height: 1.5px; margin: 0 4px; background: currentColor; }
+.k169 .k169-l.fut { opacity: 0.5; }
+.k169 .k169-l.skip { background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px); }
+.k169 .k169-n.cur { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; margin: 0 2px; padding: 0 15px 0 6px; border-radius: 18px; background: rgba(255, 255, 255, 0.72); box-shadow: 0 0 0 1px rgba(28, 19, 15, 0.1); color: #1c130f; }
+.k169 .k169-n.cur > span:first-child, .k169 .k169-n.cur > span:first-child svg { width: 20px !important; height: 20px !important; }
+.k169 .k169-tg { font: 600 14.5px/1 var(--sp-serif) !important; letter-spacing: 0; white-space: nowrap; color: #1c130f; }
+.k169 .k169-n.cur .k169-ab { top: -5px; right: -5px; }
+.k169[data-qc164] .qc152-agent { align-items: center; padding: 16px 18px 12px; }
+.k169[data-qc164] .qc152-agent .qc152-disc { width: 56px; height: 56px; font-size: 15px !important; box-shadow: 0 0 0 3.5px #fff, 0 0 0 4.5px rgba(42, 58, 82, 0.3); }
+.k169[data-qc164] .qc152-who { flex: 0 1 auto; }
+.k169[data-qc164]:not([data-j]) .qc152-ms { margin: 12px 16px 0; }
+.k169[data-qc164] .qc152-ms b { margin: 4px 0 7px; }
+.k169 .k169-since { margin-left: auto; flex: none; text-align: right; white-space: nowrap; font: italic 400 14px/1 var(--sp-serif) !important; color: #6f655c; }
+.k169 .k169-tc { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 19px; height: 19px; margin-left: 6px; padding: 0 5px; border-radius: 10px; background: var(--tint); font: 400 12px/1 var(--sp-serif) !important; color: #3b322c; vertical-align: 1px; }
+@media (max-width: 1400px) {
+  .k169 .k169-l { width: 10px; margin: 0 3px; }
+  .k169[data-qc164] .qc152-band:not(.is-ed) { gap: 6px; }
+}
+
 /* ═══ the footer's wait ═══ */
 .k169 .k169-wb { display: block; width: 150px; height: 4px; margin-top: 6px; border-radius: 2px; background: #e7ddd0; overflow: hidden; }
 .k169 .k169-wb > i { display: block; height: 100%; border-radius: 2px; background: #2a3a52; }
@@ -107,6 +134,8 @@
   .k169.k169-play .qc152-th > :is(.k169-slip, .k169-big, .k169-offer, .k169-pass) { animation: k169Pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; transform-origin: left bottom; }
   .k169.k169-play .qc152-th > .k169-wm { animation: k169Wm 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) both; transform-origin: center; }
   .k169.k169-play .qc152-th > .k169-fp { animation: k169Fp 0.8s ease 1s both; }
+  .k169.k169-play .k169-trk { animation: k169Trk 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .k169.k169-play .k169-n.cur { animation: k169Cur 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
   .k169.k169-play .k169-wb > i { animation: k169Wb 1s cubic-bezier(0.2, 0.8, 0.3, 1) 0.5s both; }
 }
 }
@@ -116,3 +145,5 @@
 @keyframes k169Wm { from { opacity: 0; scale: 0.8; rotate: -40deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
 @keyframes k169Fp { from { opacity: 0; } to { opacity: 1; } }
 @keyframes k169Wb { from { width: 0; } }
+@keyframes k169Trk { from { clip-path: inset(-24px 100% -24px 0); } to { clip-path: inset(-24px -12px -24px 0); } }
+@keyframes k169Cur { 0%, 55% { scale: 0.5; opacity: 0; } 80% { scale: 1.15; opacity: 1; } 100% { scale: 1; } }

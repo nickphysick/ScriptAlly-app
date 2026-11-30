@@ -55,8 +55,9 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { dayWord, roles169, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { dayWord, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
+import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
 import "./qcard169.css";
 
@@ -104,6 +105,8 @@ export interface QcCard152Props {
   tab: CardTab152;
   onTab: (t: CardTab152) => void;
   notes: React.ReactNode;
+  /** v169 — how many notes the writer has on this query (the Notes tab's count) */
+  noteCount?: number;
   onClose: () => void;
   onEditStep: (activityId: string | null) => void;
   onReply: (act: ReplyAct) => void;
@@ -648,6 +651,11 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
       <MatChips id={id} mats={mats} onChange={onChange} env={p.matEdit!.env} stepMs={stepMs} request={false} addLabel="+ Add" look={mut168("15") ? "chips" : "rows"} />),
   } : null;
   const matEdit = matEdit0 && mut168("6") ? { ...matEdit0, save: async (g: { activityId: string | null }) => { openStep(g.activityId ?? queryStepId); return false; } } : matEdit0;
+  /* v169 — Materials counts every item sent or asked for so far, Notes the writer's notes; nothing at none */
+  const tabCount = (t: CardTab152): React.ReactNode => {
+    const n = !k169 ? 0 : t === "materials" ? materialCount(groups) : t === "notes" ? p.noteCount ?? 0 : 0;
+    return n ? <span className="k169-tc" data-k169="count">{n}</span> : null;
+  };
   const matPane = (
     <MaterialsTab158 groups={groups} packageName={!d.free ? p.packageName ?? null : null} edit={matEdit}
       onAddTo={(g) => { if (g.pending) p.onFoot?.("sent"); }} />
@@ -665,8 +673,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           {p.backTo ? <button type="button" className="qc152-bkto" data-qc152="back-to" onClick={() => g168(p.backTo!.onBack)}>← {p.backTo.label}</button> : null}
           {/* v164 — the four-step track and the status name; the footer says whose move it is */}
           <span className="qc164-st" data-qc164="status" role="img" aria-label={ss.label}>
+            {k169 ? (
+              /* v169 — the current mark is a white capsule on the track, holding the mark and the status name */
+              <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track169 t={ss.track} status={r.status} name={ss.name} /></span>
+            ) : <>
             <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track153 t={ss.track} status={r.status} /></span>
             <span className="qc164-w" data-qc152="band-word" aria-hidden="true">{ss.name}</span>
+            </>}
           </span>
           <span className="qc164-sp" aria-hidden="true" />
           {p.stepCard && p.stepCard.of > 1 ? <>
@@ -684,7 +697,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <span className="qc152-disc" aria-hidden="true">{r.initials}</span>
           <div className="qc152-who"><div ref={nameRef} className="qc152-nm qcv-open-nm" data-qc149c="name">{r.agentName}</div><div className="qc152-ag" data-qc164="agency">{r.agency || ""}</div></div>
           {/* v164 — no status label (the strip names it); the day sits at the row's end, by the strip's old rule */}
-          {d.state !== "closed" && r.dayN != null ? <span className="qc164-day" data-qc164="day" {...why("Counted from the day you queried. Change that date on its step in Tracking")}>Day {r.dayN}</span> : null}
+          {k169 ? <span className="k169-since" data-k169="since" {...why("Counted from the step’s date. Change it on its step in Tracking")}>{sinceLine(r.status, d.steps, d.closedMs, nowMs)}</span>
+            : d.state !== "closed" && r.dayN != null ? <span className="qc164-day" data-qc164="day" {...why("Counted from the day you queried. Change that date on its step in Tracking")}>Day {r.dayN}</span> : null}
         </div>
         {view !== "read" ? p.editBody : <>
         {desk.bookRow ? (
@@ -701,7 +715,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
         <div className="qc152-tabs" role="tablist" aria-label="The query">
           {(["tracking", "agent", "materials", "notes"] as const).map((t) => (
             <button key={t} type="button" role="tab" data-qc152="tab" data-tab={t} aria-selected={p.tab === t} onClick={() => (mut168("5") ? p.onTab(t) : g168(() => p.onTab(t)))}>
-              {t === "tracking" ? "Tracking" : t === "agent" ? "Agent" : t === "materials" ? "Materials" : "Notes"}
+              {t === "tracking" ? "Tracking" : t === "agent" ? "Agent" : t === "materials" ? "Materials" : "Notes"}{tabCount(t)}
             </button>
           ))}
         </div>
