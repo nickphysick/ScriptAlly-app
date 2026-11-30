@@ -18,14 +18,14 @@ import React from "react";
 import { QueryStatus } from "../../types";
 import { MONTHS_LONG, nextExpected, respDate, waitingRows } from "../../lib/responses";
 import type { QcRow } from "../../lib/qcSummary";
-import { QcCard154 } from "../queries/centre/QcCard154";
+import { QcCard173 } from "../queries/centre/QcCard173";
 import { StatusDot } from "../StatusDot";
 
 const DAY = 86_400_000;
 const sod = (ms: number) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const days = (a: number, b: number) => Math.round((sod(b) - sod(a)) / DAY);
 
-/** a fake row for the example card: the fields the Query Centre's card reads, dated from today */
+/** a fake row for the example card: the fields the query card reads, dated from today */
 export function exampleRequestRow(nowMs: number): QcRow {
   const sent = nowMs - 42 * DAY, asked = nowMs - 5 * DAY;
   const spans = [
@@ -34,9 +34,9 @@ export function exampleRequestRow(nowMs: number): QcRow {
   ];
   return {
     id: "example-cb", status: QueryStatus.PARTIAL_REQUESTED, agentName: "Clara Beaumont", agency: "Harbour Lane", initials: "CB",
-    query: { id: "example-cb", status: QueryStatus.PARTIAL_REQUESTED, dateSent: new Date(sent).toISOString(), partialRequestedDate: new Date(asked).toISOString(), materialsWanted: [] },
+    query: { id: "example-cb", status: QueryStatus.PARTIAL_REQUESTED, dateSent: new Date(sent).toISOString(), partialRequestedDate: new Date(asked).toISOString(), materialsWanted: ["Query letter", "Synopsis"] },
     sentMs: sent, history: { spans, currentStartMs: asked, dated: true }, dayN: 42, furthest: "partial",
-    expectedMs: null, expectedKind: null, stageStartMs: asked,
+    expectedMs: null, expectedKind: null, stageStartMs: asked, court: "you", withYou: true,
   } as unknown as QcRow;
 }
 export const EXAMPLE_NOTE = "I enjoyed Murphy’s voice a great deal, but I didn’t connect with the opening chapters as strongly as I’d hoped.";
@@ -106,7 +106,7 @@ export const RspEmpty: React.FC<{
       <div className="rsp15-three" data-rsp15="features">
         <div className="rsp15-ft" data-rsp15="feature" data-k="requests">
           <div className="rsp15-ex" aria-hidden="true" inert><em>Example</em>
-            <div className="qc151 qc153 rsp15-exc"><QcCard154 row={exampleRequestRow(nowMs)} nowMs={nowMs} selected={false} packageName={null} act={null} onOpen={() => {}} onAct={() => {}} /></div>
+            <QcCard173 row={exampleRequestRow(nowMs)} nowMs={nowMs} preview />
           </div>
           <h3 className="rsp15-fth">Track your requests</h3>
           <p>When an agent asks for pages, their card sits at the top until you{"’"}ve sent them.</p>

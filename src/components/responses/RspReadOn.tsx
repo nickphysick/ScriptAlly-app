@@ -4,25 +4,23 @@
  *
  * Responses v15 Phase D (ref `summary`, `carousel`, `carWire`) — THE LINE OF FACTS and AGENTS WHO WANT TO READ ON.
  *
- * ⚠️ THE CARD IS THE QUERY CENTRE'S GRID CARD (`QcCard154`), IMPORTED UNCHANGED (decision 6): the same row, the same
- *    facts, the same track, paperclip, arrow chip and id. Its click opens the answer in the existing panel (`?answer=`);
- *    its arrow chip runs the row's own journey (`rowAct`), as on the Query Centre. It is wrapped in `.qc151.qc153`
- *    because its stylesheet is scoped there.
+ * ⚠️ THE CARD IS QcCard173 (v16): the Queries list's row stood up as a card. Its click opens the answer in the existing
+ *    panel (`?answer=`); its button runs the row's own journey (`rowAct`), as on the Queries list. Agents who already
+ *    have the writer's pages stay in the carousel, showing the wait and no button.
  * ⚠️ ARROWS AND DOTS ONLY ABOVE THREE CARDS (the ref's rule). The fading edge shows only where more cards lie.
  * ⚠️ EVERY FIGURE IS lib/responses (`factsLine`, `carouselOrder`): your move first, then the newest answer.
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { factsLine, plural, type FactsLine, type RespItem } from "../../lib/responses";
 import type { QcRow } from "../../lib/qcSummary";
-import { rowAct } from "../../lib/qc1512";
 import type { DrawerMode } from "../../lib/queryActions/drawerStore";
-import { QcCard154 } from "../queries/centre/QcCard154";
+import { QcCard173 } from "../queries/centre/QcCard173";
 import { useStableFn } from "../../lib/useStableFn";
 
 type Item = RespItem<QcRow>;
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-/** the ref's card width and gap (`.car .qc{flex:0 0 330px}`, `gap:14px`) */
-export const CARD_W = 330;
+/** the ref's card width and gap (`.qn{flex:0 0 372px}`, `gap:14px`) */
+export const CARD_W = 372;
 export const CARD_GAP = 14;
 export const SHOW_NAV_ABOVE = 3;
 const GO = (flip?: boolean) => (
@@ -82,10 +80,9 @@ export const RspReadOn: React.FC<{
     window.addEventListener("resize", on);
     return () => { t.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [sync, items.length]);
-  /* Query card v161 — stable callbacks: QcCard154 is memoised and skips a re-render for a new closure alone. Above the
-     early return (hooks keep their order); they find the item when called, from the latest render */
-  const open154 = useStableFn((id: string) => { const x = items.find((i) => i.id === id); if (x) onOpen(x); });
-  const act154 = useStableFn((id: string, mode?: DrawerMode) => { const x = items.find((i) => i.id === id); if (x) onAct(x, mode ?? "resp"); });
+  /* stable callbacks, which find the item when called, from the latest render (above the early return: hook order) */
+  const open = useStableFn((id: string) => { const x = items.find((i) => i.id === id); if (x) onOpen(x); });
+  const act = useStableFn((id: string, mode?: DrawerMode) => { const x = items.find((i) => i.id === id); if (x) onAct(x, mode ?? "resp"); });
   if (!items.length) return null;
   const go = (left: number) => track.current?.scrollTo({ left, behavior: reduced() ? "auto" : "smooth" });
   const atStart = view.x <= 4, atEnd = view.x >= view.max - 4;
@@ -93,12 +90,11 @@ export const RspReadOn: React.FC<{
   const k = atEnd ? items.length - 1 : Math.round(view.x / step);
   const vis = Math.max(1, Math.floor((view.w || step) / step));
   const lit = (j: number) => (j >= k && j < k + vis) || (atEnd && j >= items.length - vis);
-  const by = (id: string) => items.find((i) => i.id === id);
   return (
     <section className="rsp15-sec" data-rsp15="read-on" data-rsp5-sec="more" aria-labelledby="rsp15-more-h">
       <div className="rsp15-h2">
         <h2 id="rsp15-more-h" className="rsp15-h2t">Agents who want to read on</h2>
-        <p data-rsp15="read-on-line">{items.length} asked to read more{ym ? `. ${ym} ${ym > 1 ? "are" : "is"} waiting on you.` : "."}</p>
+        <p data-rsp15="read-on-line">{ym ? <><b>{ym}</b> need you · </> : null}<b>{items.length}</b> in all</p>
         <span className="rsp15-sp" />
         {nav ? (
           <div className="rsp15-nav" data-rsp15="arrows">
@@ -108,12 +104,10 @@ export const RspReadOn: React.FC<{
         ) : null}
       </div>
       <div className="rsp15-band" data-rsp15="band">
-        <div className="qc151 qc153 rsp15-car" ref={track} data-rsp15="track"
+        <div className="rsp15-car" ref={track} data-rsp15="track"
           style={{ ["--fl" as string]: !atStart ? "90px" : "0px", ["--fr" as string]: !atEnd ? "110px" : "0px" }}>
           {items.map((i) => (
-            <QcCard154 key={i.id} row={i.row} nowMs={nowMs} selected={selectedId === i.id} packageName={packageNameOf(i.row)}
-              act={rowAct(i.row, nowMs)}
-              onOpen={open154} onAct={act154} />
+            <QcCard173 key={i.id} row={i.row} nowMs={nowMs} selected={selectedId === i.id} packageName={packageNameOf(i.row)} onOpen={open} onAct={act} />
           ))}
         </div>
         {nav ? (

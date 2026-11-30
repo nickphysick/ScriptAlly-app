@@ -143,6 +143,7 @@
 .rsp15 .rsp15-h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; }
 /* Consistency roll-out v1, Phase 7: the section heading */ .rsp15 .rsp15-h2 .rsp15-h2t { margin: 0; font: var(--sp-h-section) !important; color: var(--r15-ink); }
 .rsp15 .rsp15-h2 p { margin: 0; font: italic 400 var(--sp-body-size)/1.4 var(--r15-serif) !important; color: var(--sp-muted); }
+.rsp15 .rsp15-h2 p b { font: normal 400 17px/1.4 var(--r15-type) !important; color: var(--r15-ink); }
 .rsp15 .rsp15-sp { flex: 1; }
 .rsp15 .rsp15-nav { display: flex; gap: 8px; align-self: center; }
 .rsp15 .rsp15-nav button, .rsp15 .rsp15-pg button {
@@ -175,14 +176,13 @@
 
 /* ═════ Agents who want to read on (ref `.band`, `.car`, `.dots`); the card is the Query Centre's own ═════ */
 .rsp15 .rsp15-band { border-radius: 20px; background: var(--r15-paper); box-shadow: 0 0 0 1px var(--r15-line); overflow: hidden; }
-.rsp15 .rsp15-car.qc151 {
-  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 26px; padding: 34px 26px 26px; scrollbar-width: none;
+.rsp15 .rsp15-car {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 26px; padding: 30px 26px 26px; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 110px)), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 110px)), transparent 100%);
-  container-type: normal;
 }
 .rsp15 .rsp15-car::-webkit-scrollbar { display: none; }
-.rsp15 .rsp15-car > .qc154-card { flex: 0 0 330px; scroll-snap-align: start; }
+.rsp15 .rsp15-car > .qc173 { scroll-snap-align: start; }
 .rsp15 .rsp15-dots { display: flex; justify-content: center; gap: 4px; padding: 0 0 14px; }
 .rsp15 .rsp15-dots button { all: unset; box-sizing: border-box; cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; }
 .rsp15 .rsp15-dots button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d6cbbd; transition: background 0.15s, transform 0.15s; }
@@ -351,9 +351,11 @@
 .rsp15 .rsp15-ch { height: 32px; padding: 0 12px; border-radius: 9px; background: #f3efe8; display: inline-flex; align-items: center; font: 400 14px/1 var(--r15-serif) !important; color: var(--r15-ink); }
 .rsp15 .rsp15-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .rsp15 .rsp15-ft { border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--r15-line); overflow: hidden; display: flex; flex-direction: column; }
-.rsp15 .rsp15-ex { height: 240px; padding: 20px; display: grid; place-items: center; background: var(--r15-paper); border-bottom: 1px solid var(--r15-soft); position: relative; overflow: hidden; }
+.rsp15 .rsp15-ex { height: 304px; box-sizing: border-box; padding: 20px; display: grid; place-items: center; background: var(--r15-paper); border-bottom: 1px solid var(--r15-soft); position: relative; overflow: hidden; }
 .rsp15 .rsp15-ex > em { position: absolute; right: 14px; top: 10px; font: italic 400 13px/1 var(--r15-serif) !important; color: #756b61; }
-.rsp15 .rsp15-exc.qc151 { padding-top: 0; width: 336px; max-width: 100%; pointer-events: none; }
+/* the example card: drawn at 0.8 from its centre, its layout box brought down to match (ref `.ex .qn`) */
+.rsp15 .rsp15-ex:has(.qc173) { padding: 30px 20px 18px; place-content: center; }
+.rsp15 .rsp15-ex .qc173.qc173, .rsp15 .rsp15-ex .qc173.qc173:hover { flex: none; margin: -34px -38px; transform: scale(0.8); transform-origin: center; pointer-events: none; }
 .rsp15 .rsp15-bub {
   position: relative; display: block; max-width: 280px; padding: 14px 16px; border-radius: 16px 16px 16px 4px; background: var(--sb); color: var(--r15-ink);
   font: 400 var(--sp-body-size)/1.45 var(--r15-serif) !important;

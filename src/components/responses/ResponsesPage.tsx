@@ -9,7 +9,7 @@
  *   1 · the navy header (Workspace headers v1), its right-hand slot the reply count, the rate line and the tally
  *   2 · A word on rejections (the grey band; only when the Rejection collection has an entry)
  *   3 · the line of facts (early days: the white note in its place)
- *   4 · Agents who want to read on (the Query Centre's own grid card, in a row carousel)
+ *   4 · Agents who want to read on (v16: the Queries list's row as a card, QcCard173, in a row carousel)
  *   5 · In their words (one note at a time; no notes → no section)
  *   6 · the Rejection collection (one sortable list; Share your story opens the existing share builder under it)
  *   Nothing back yet: the header, then While you wait and the three features.
