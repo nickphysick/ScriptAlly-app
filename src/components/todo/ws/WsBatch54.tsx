@@ -6,8 +6,8 @@
  *
  * The band (D4): housekeeping's pale blue, "Fill in what you sent", "{n} queries with nothing recorded", the view switch,
  * one segment per query and the "Now:" line. Then one of two views:
- *   - ONE AT A TIME (D5): "What went to {first}?", pre-filled from the agent's saved guidelines, then "Did the same go to
- *     anyone else?", where one press logs every ticked query.
+ *   - ONE AT A TIME (To-do housekeeping v1): one screen per query, pre-filled from the agent's asks; "Save and next" saves
+ *     it and loads the next in place (WsHouseDesks `FillBody`).
  *   - ALL AT ONCE (D6): a row per query and a column per material, the sample cell opening the full picker under its row.
  *
  * ⚠️ EVERY WRITE IS THE ONE THE BATCH HAS ALWAYS MADE: `updateQuery(id, { materialsWanted })`, one per query, the value
@@ -17,15 +17,14 @@
  * ⚠️ THE VIEW IS THE WRITER'S CHOICE ONCE THEY MAKE ONE (D9): `todoPrefs.batchView`, one leaf on the user doc (the map is
  *    unconstrained, so no rules change). With none, under 8 queries is one at a time and 8 or more is the table.
  */
-import { MaterialIcon } from "../../shared/MaterialIcon";
-import { materialIconKind } from "../../../lib/materialIcon";
-import { SAMPLE_MATERIAL } from "../../../lib/sentSample";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { deleteField } from "firebase/firestore";
 import type { Agent, Query } from "../../../types";
+import { houseAnswer, houseAny, houseAsks, houseToQuery, type HouseAnswer, type HouseAsks } from "../../../lib/todoHouse";
+import { CardClip, FillBody, SaveNext } from "./WsHouseDesks";
 import {
-  BATCH_MATS, SAME_WHY_WORDS, andNames, answerFromAsks, answerToMaterials, answerWords, asksOf, copyToGaps,
-  fillFromAsksAgain, hasAnswer, sameWhy, sampleMismatch, sentMsOf, type Asks, type BatchAnswer, type BatchMat, type BatchView,
+  BATCH_MATS, andNames, answerFromAsks, answerToMaterials, answerWords, asksOf, copyToGaps,
+  fillFromAsksAgain, hasAnswer, sampleMismatch, sentMsOf, type Asks, type BatchAnswer, type BatchMat, type BatchView,
 } from "../../../lib/todoBatch54";
 import { bookOf, sampleName } from "../../../lib/queryActions/sample";
 import { openAgentCard } from "../../../lib/agentCardStore";
@@ -38,7 +37,7 @@ const firstOf = (a: Agent | undefined): string => (a?.name ?? "").trim().split(/
 /** "3 Mar 2024" */
 const dayOf = (ms: number | null): string => { if (ms == null) return "no date"; const d = new Date(ms); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
 
-export interface BatchRow { id: string; q: Query | undefined; agent: Agent | undefined; first: string; name: string; agency: string; sentMs: number | null; asks: Asks | null }
+export interface BatchRow { id: string; q: Query | undefined; agent: Agent | undefined; first: string; name: string; agency: string; sentMs: number | null; asks: Asks | null; house: HouseAsks | null }
 
 export interface WsBatch54Props {
   /** the batch's queries, oldest first (the board's own order) */
@@ -58,9 +57,19 @@ export interface WsBatch54Props {
   card: React.ReactNode;
   /** Snooze and Dismiss, the page's own controls */
   footLeft: React.ReactNode;
+  /** To-do housekeeping v1 — the questions column (its scroll is the page's), and whether more is hidden under its foot */
+  colRef?: (el: HTMLDivElement | null) => void;
+  over?: boolean;
+  /** one at a time: a first save is about to leave (the page holds this desk while its rows go); the last was saved */
+  onHold?: () => void;
+  /** the table logged everything that was left: the desk is the page's again */
+  onDrained?: () => void;
+  onAllSaved?: (n: number, undo: () => Promise<void>) => void;
+  /** the success screen, over the desk's body */
+  success?: React.ReactNode;
 }
 
-export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wordCount, view, onView, updateQuery, flash, onFocus, card, footLeft }) => {
+export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wordCount, view, onView, updateQuery, flash, onFocus, card, footLeft, colRef, over, onHold, onDrained, onAllSaved, success }) => {
   /* the batch as opened: logged rows leave the board a moment after the write, so they are held here until then */
   const [logged, setLogged] = useState<ReadonlySet<string>>(() => new Set());
   const [opened] = useState<string[]>(() => queue.map((m) => m.queryId));
@@ -71,7 +80,7 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
       const q = queries.find((x) => x.id === id);
       const agentId = queue.find((m) => m.queryId === id)?.agentId ?? q?.agentId;
       const agent = agents.find((a) => a.id === agentId);
-      return { id, q, agent, first: firstOf(agent), name: (agent?.name ?? "").trim() || (agent?.agency ?? "").trim() || "The agent", agency: (agent?.agency ?? "").trim(), sentMs: sentMsOf(q), asks: asksOf(agent) };
+      return { id, q, agent, first: firstOf(agent), name: (agent?.name ?? "").trim() || (agent?.agency ?? "").trim() || "The agent", agency: (agent?.agency ?? "").trim(), sentMs: sentMsOf(q), asks: asksOf(agent), house: houseAsks(agent) };
     });
   }, [queue, queries, agents, opened, logged]);
   const asksById = useMemo(() => Object.fromEntries(rows.map((r) => [r.id, r.asks])), [rows]);
@@ -79,7 +88,7 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
      ⚠️ ONLY WHAT THE WRITER HAS CHANGED IS HELD; AN UNTOUCHED ROW IS DERIVED FROM THE GUIDELINES AS THEY ARE NOW. The
         page's first render can come from Firestore's local cache, and an answer seeded once at mount kept the agent's
         OLD guidelines for the life of the batch (TD54 L7 caught it). */
-  const [touched, setAns] = useState<Record<string, BatchAnswer>>({});
+  const [touched, setAns] = useState<Record<string, HouseAnswer>>({});
   const get = (id: string): BatchAnswer => touched[id] ?? answerFromAsks(asksById[id] ?? null);
   const put = (id: string, a: BatchAnswer) => setAns((x) => ({ ...x, [id]: a }));
   /** every pending row's answer, held or derived (for the table's two tools) */
@@ -89,9 +98,9 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
 
   /* ── one at a time ── */
   const [skip, setSkip] = useState<ReadonlySet<string>>(() => new Set());
-  const [step, setStep] = useState<0 | 1>(0);
-  const [same, setSame] = useState<ReadonlySet<string>>(() => new Set());
-  const [lastLogged, setLastLogged] = useState<string | null>(null);
+  /* To-do housekeeping v1 — one screen per query: its answer (the asks' free line included), and the last one saved */
+  const one = (r: BatchRow): HouseAnswer => touched[r.id] ?? houseAnswer(r.house);
+  const [last, setLast] = useState<{ id: string; first: string; a: HouseAnswer } | null>(null);
   const cur = pending.find((r) => !skip.has(r.id)) ?? pending[0] ?? null;
   const others = cur ? pending.filter((r) => r.id !== cur.id) : [];
 
@@ -123,8 +132,8 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
       }
       if (copyFrom) setAns((x) => { const n = { ...x }; for (const id of ids) n[id] = { ...copyFrom, s: { ...copyFrom.s } }; return n; });
       setLogged((x) => new Set([...x, ...done]));
-      setLastLogged(ids[0]);
-      setStep(0); setSame(new Set()); setOpenRow(null); setTmsg("");
+      setOpenRow(null); setTmsg("");
+      if (pending.every((r) => done.includes(r.id))) onDrained?.();
       const n = done.length;
       flash(`Logged for ${n} ${n === 1 ? "query" : "queries"}`, async () => {
         await Promise.all(done.map((id) => { const b = before.get(id); return updateQuery(id, { materialsWanted: b ?? deleteField() } as unknown as Partial<Query>); }));
@@ -134,6 +143,32 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
       console.error("[to-do] the batch save failed", e);
       flash(done.length ? `Logged ${done.length}, then a save failed. The rest weren’t changed.` : "Couldn’t save that. Nothing was changed.");
       if (done.length) setLogged((x) => new Set([...x, ...done]));
+    } finally { setBusy(false); }
+  };
+
+  /** one query saved, and the next in place: no success screen until the last */
+  const saveOne = async (r: BatchRow, a: HouseAnswer) => {
+    if (busy) return;
+    setBusy(true);
+    onHold?.();
+    const before = r.q?.materialsWanted;
+    const was = last;
+    try {
+      await updateQuery(r.id, { materialsWanted: houseToQuery(a) } as Partial<Query>);
+      setAns((x) => ({ ...x, [r.id]: { ...a, s: { ...a.s } } }));
+      setLogged((x) => new Set([...x, r.id]));
+      setLast({ id: r.id, first: r.first, a });
+      const undo = async () => {
+        await updateQuery(r.id, { materialsWanted: before ?? deleteField() } as unknown as Partial<Query>);
+        setLogged((x) => { const n = new Set(x); n.delete(r.id); return n; });
+        setSkip((x) => { const n = new Set(x); n.delete(r.id); return n; });
+        setLast(was);
+      };
+      if (pending.every((x) => x.id === r.id) && onAllSaved) onAllSaved(rows.length, undo);
+      else flash(`Saved for ${r.first}.`, undo);
+    } catch (e) {
+      console.error("[to-do] the save failed", e);
+      flash("Couldn’t save that. Nothing was changed.");
     } finally { setBusy(false); }
   };
 
@@ -150,37 +185,16 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
         <span className="tws-sp" />
         <div className="tws54-vsw" role="radiogroup" aria-label="How to fill them in" data-tws54="view-switch">
           <button type="button" role="radio" aria-checked={view === "one"} data-v="one" onClick={() => { if (view !== "one") { setOpenRow(null); onView("one"); } }}>One at a time</button>
-          <button type="button" role="radio" aria-checked={view === "table"} data-v="table" onClick={() => { if (view !== "table") { setStep(0); onView("table"); } }}>All at once</button>
+          <button type="button" role="radio" aria-checked={view === "table"} data-v="table" onClick={() => { if (view !== "table") onView("table"); }}>All at once</button>
         </div>
       </div>
       <div className="tws54-prog" data-tws54="progress" aria-hidden="true">{segs}</div>
       <p className="tws54-now" data-tws54="now">
         {view === "table" ? <><b>{filled}</b> of {pending.length} filled in, ready to log</>
-          : cur ? <>Now: <b>{cur.name}</b> · {cur.agency || "No agency"} · queried {dayOf(cur.sentMs)}</> : <>Nothing left to fill in.</>}
+          : cur ? <>Now: <b>{cur.name}</b> · {cur.agency || "No agency"} · queried {dayOf(cur.sentMs)}<span className="tjh-n" data-tjh="nth">{rows.indexOf(cur) + 1} of {total}</span></> : <>All {total} filled in</>}
       </p>
     </div>
   );
-
-  /* ── the tiles (D5) ── */
-  const tiles = (r: BatchRow) => {
-    const a = get(r.id);
-    const on = (k: BatchMat) => (k === "ql" ? a.ql : k === "syn" ? a.syn : a.samp);
-    return (
-      <>
-        <div className="tws-tiles" role="group" aria-label={`What went to ${r.first}`} data-desk="">
-          {BATCH_MATS.map((m) => (
-            <button key={m.k} type="button" className="tws-tile" data-tws-opt={m.k} aria-pressed={on(m.k)}
-              onClick={() => put(r.id, { ...a, [m.k]: !on(m.k) } as BatchAnswer)}>
-              <span className="tws-ti2" aria-hidden="true">{on(m.k) ? TICK : <MaterialIcon kind={m.k === "ql" ? "letter" : m.k === "syn" ? "synopsis" : (a.s && a.s.unit !== "none" ? materialIconKind({ material: SAMPLE_MATERIAL, type: a.s.unit }) : null) ?? "pages"} />}</span>
-              <span className="tws-tn">{m.label}{m.k === "samp" && a.samp ? <small data-tws54="tile-note">{sampleName(a.s)}</small> : null}</span>
-            </button>
-          ))}
-        </div>
-        {a.samp ? <SentSamplePicker sample={a.s} book={book} idPrefix={`one-${r.id}`} onChange={(s) => put(r.id, { ...a, s })}
-          mismatch={sampleMismatch(r.first, r.asks, a)} /> : null}
-      </>
-    );
-  };
 
   /* ── one at a time: the body ── */
   let body: React.ReactNode = null;
@@ -188,83 +202,21 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
   if (view === "one") {
     if (!cur) {
       body = <div className="tws-mnote" data-tws="hawk"><img src={MENTOR} alt="" /><p>Every query in this batch has a record of what went.</p></div>;
-    } else if (step === 0) {
-      const last = lastLogged ? rows.find((r) => r.id === lastLogged) : null;
-      body = (
-        <div data-tws54="step" data-step="what" data-tws54-cur={cur.id} data-tws54-agent={cur.agent?.id} data-tws54-sent={cur.sentMs ?? undefined}>
-          {cur.asks ? (
-            <>
-              <div className="tws-mnote" data-tws="hawk"><img src={MENTOR} alt="" /><p>I’ve filled this in from what {cur.first} asks for. If that’s what went, carry on. If not, change it first.</p></div>
-              <div className="tws54-asks" data-tws54="asks">From <b>{cur.agency || cur.name}’s</b> guidelines{cur.asks.asksSample && !cur.asks.sample ? ", which don’t say how much of a sample" : ""}</div>
-            </>
-          ) : (
-            <>
-              <div className="tws-mnote" data-tws="hawk"><img src={MENTOR} alt="" /><p>{cur.agency || cur.name}’s guidelines aren’t saved, so I can’t fill this in for you.</p></div>
-              <div className="tws54-asks" data-noask="" data-tws54="no-asks">
-                <span>No guidelines saved for <b>{cur.agency || cur.name}</b>.</span>
-                {last ? <button type="button" data-tws54="start-from" onClick={() => { const src = get(last.id); put(cur.id, { ...src, s: { ...src.s } }); }}>Start from what went to {last.first}</button> : null}
-                {cur.agent ? <button type="button" className="tws54-lnk" data-tws54="add-asks" onClick={() => openAgentCard(cur.agent!.id, { tab: "work", focus: "materials", from: "task" })}>Add their guidelines</button> : null}
-              </div>
-            </>
-          )}
-          <h3 className="tws-qh tws54-h3">What went to {cur.first}?</h3>
-          <span className="tws54-hint">{cur.asks ? "Check it against what you actually sent." : "Tick everything that went with this query."}</span>
-          <div className="tws54-q" data-tws54="tiles">{tiles(cur)}</div>
-        </div>
-      );
+    } else {
+      const a = one(cur);
+      const who = cur.agency || cur.name;
+      const prev = last && last.id !== cur.id ? last : null;
+      body = <FillBody id={cur.id} first={cur.first} agency={who} asks={cur.house} a={a} set={(x) => put(cur.id, x)} book={book} busy={busy}
+        last={prev} onSame={() => { if (prev) void saveOne(cur, prev.a); }}
+        onChangeAsks={() => { if (cur.agent) openAgentCard(cur.agent.id, { tab: "work", focus: "materials", from: "task" }); }}
+        data={{ "data-tws54": "step", "data-step": "what", "data-tws54-cur": cur.id, "data-tws54-agent": cur.agent?.id, "data-tws54-sent": cur.sentMs ?? undefined }} />;
       foot = (
         <>
           {footLeft}
-          {pending.length > 1 ? <button type="button" className="tws-lnk" data-tws="skip" onClick={() => setSkip((x) => { const rest = pending.filter((r) => r.id !== cur.id && !x.has(r.id)); return rest.length ? new Set([...x, cur.id]) : new Set(); })}>Skip this one</button> : null}
+          {pending.length > 1 ? <button type="button" className="tjh-skip" data-tws="skip" onClick={() => setSkip((x) => { const rest = pending.filter((r) => r.id !== cur.id && !x.has(r.id)); return rest.length ? new Set([...x, cur.id]) : new Set(); })}>Skip this one</button> : null}
           <span className="tws-sp" />
-          <em className="tws-prog" data-tws="progress">1 of 2</em>
-          <button type="button" className="tws-go" data-tws="primary" data-next="" disabled={!hasAnswer(get(cur.id))}
-            onClick={() => {
-              const me = { sentMs: cur.sentMs, asks: cur.asks };
-              setSame(new Set(others.filter((r) => sameWhy(me, { sentMs: r.sentMs, asks: r.asks })).map((r) => r.id)));
-              setStep(1);
-            }}>Next →</button>
-        </>
-      );
-    } else {
-      const a = get(cur.id);
-      const me = { sentMs: cur.sentMs, asks: cur.asks };
-      body = (
-        <div data-tws54="step" data-step="same" data-tws54-cur={cur.id} data-tws54-agent={cur.agent?.id} data-tws54-sent={cur.sentMs ?? undefined}>
-          <h3 className="tws-qh tws54-h3">Did the same go to anyone else?</h3>
-          <span className="tws54-hint">{cur.first} got your {answerWords(a)}. Tick anyone who got exactly the same.</span>
-          {others.length ? (
-            <div className="tws54-same" data-tws54="same">
-              <div className="tws54-sameh"><b>{others.length} more with nothing recorded</b><p>Ticked where it’s likely. Untick anyone it doesn’t fit.</p></div>
-              {others.map((r) => {
-                const why = sameWhy(me, { sentMs: r.sentMs, asks: r.asks });
-                const on = same.has(r.id);
-                const clash = sampleMismatch(r.first, r.asks, a);
-                return (
-                  <button key={r.id} type="button" className="tws54-sr" aria-pressed={on} data-tws54-same={r.id} data-tws54-agent={r.agent?.id} data-tws54-sent={r.sentMs ?? undefined} data-why={why ?? undefined}
-                    onClick={() => setSame((x) => { const n = new Set(x); if (n.has(r.id)) n.delete(r.id); else n.add(r.id); return n; })}>
-                    <span className="tws54-bx" aria-hidden="true">{on ? TICK : null}</span>
-                    <span className="tws54-srt">{r.name} <i>· {r.agency || "No agency"} · {dayOf(r.sentMs)}</i>{clash ? <span className="tws54-mmi" data-tws54="mismatch">{clash}</span> : null}</span>
-                    <em data-why={why ?? undefined}>{why ? SAME_WHY_WORDS[why] : ""}</em>
-                  </button>
-                );
-              })}
-              <div className="tws54-sel2">
-                <button type="button" className="tws54-lnk" data-tws54="tick-all" onClick={() => setSame(new Set(others.map((r) => r.id)))}>Tick all</button>
-                <button type="button" className="tws54-lnk" data-tws54="untick-all" onClick={() => setSame(new Set())}>Untick all</button>
-              </div>
-            </div>
-          ) : <p className="tws54-none">Nobody else is left in this batch.</p>}
-        </div>
-      );
-      const n = same.size + 1;
-      foot = (
-        <>
-          <button type="button" className="tws-sb tws-back" data-tws="back" onClick={() => setStep(0)}>← Back</button>
-          <span className="tws-sp" />
-          <em className="tws-prog" data-tws="progress">2 of 2</em>
-          <button type="button" className="tws-go" data-tws="primary" data-log="" disabled={busy}
-            onClick={() => void logMany([cur.id, ...others.filter((r) => same.has(r.id)).map((r) => r.id)], a)}>Log it for {n} {n === 1 ? "query" : "queries"}</button>
+          <em className="tj-left" data-tj="left">{others.length ? `${others.length} more after this` : "The last one"}</em>
+          <SaveNext off={busy || !houseAny(a)} onClick={() => void saveOne(cur, a)} />
         </>
       );
     }
@@ -350,19 +302,21 @@ export const WsBatch54: React.FC<WsBatch54Props> = ({ queue, queries, agents, wo
     );
   }
 
-  const fa = focus ? get(focus) : null;
+  const fa = view === "table" && focus ? get(focus) : null;
   return (
     <>
       {band}
       <div className="tws-wbody">
         <div className="tws-wcol" data-tws="qcol">
-          <div className="tws-wq" data-tws="questions" data-tws54-view={view}>{body}</div>
-          <div className="tws-wf" data-tws="footer">{foot}</div>
+          <div className="tws-wq" ref={colRef} data-tws="questions" data-tws54-view={view}>{body}</div>
+          <div className="tws-wf" data-tws="footer" data-over={over ? "" : undefined} data-twn-foot={view === "one" ? "" : undefined}>{foot}</div>
         </div>
         <div className="tws-wp" data-tws="side">
           {card}
           {fa && hasAnswer(fa) ? <p className="tws54-clipline" data-tws54="clip-line">📎 {answerWords(fa)}</p> : null}
+          {view === "one" && cur ? <CardClip a={one(cur)} k={cur.id} /> : null}
         </div>
+        {success}
       </div>
     </>
   );

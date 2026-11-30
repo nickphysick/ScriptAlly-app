@@ -80,6 +80,8 @@ import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
 import { placePage, useStepInView } from "./wsGlide";
+import { fillDone } from "../../../lib/todoHouse";
+import "./todoHouse.css";
 import { WsRail } from "./WsRail";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
@@ -145,10 +147,14 @@ interface Held { task: WsTask; phase: "stamp" | "leave" }
 /** To-do start v2 · Phase 3: the corner card's facts, taken when the nudge is logged */
 /** the neutral paper tint (giving it longer, an own task): the card column's own ground */
 const PAPER = "#f6f2ec";
+/** Housekeeping's own ground (the Where to start pile's) */
+const HOUSE = "var(--tsv-house-f)";
+const poss = (n: string): string => (/s$/i.test(n) ? `${n}’` : `${n}’s`);
 const SENT_STATUS = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_SENT, rr: QueryStatus.RESUBMITTED } as const;
 /** a task in short, for "Next: …": "Jonathan’s full", "Priya’s offer", "Nudge William", an own task's words */
 const shortTask = (n: WsTask): string => n.kind === "send" ? `${n.first}’s ${n.title.endsWith("full") ? "full" : "partial"}` : n.kind === "rr" ? `${n.first}’s revision`
   : n.kind === "offer" ? `${n.first}’s offer` : n.kind === "nudge" ? `Nudge ${n.first}` : n.kind === "quiet" ? n.first
+  : n.kind === "fix" && n.need === "materials" ? `${n.first}’s asks`
   : n.title.length > 28 ? `${n.title.slice(0, 27)}…` : n.title;
 /** To-do journeys v1.2 · Phase 4 — the breakpoint: below it (and from 768px), an open task shows the list as its rail.
  *  Started at 1440 and raised by measurement (tests/e2e/todoFitBreakpoint.measure.ts): with the list open the reply-time
@@ -158,7 +164,7 @@ export const TASK_RAIL_QUERY = "(min-width: 768px) and (max-width: 1458.98px)";
 const FOLD_MS = 200;
 const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 /** To-do journeys v1.1 · Phase 3: the success screen's facts, taken when the desk is logged (the answers, for Undo) */
-interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers }
+interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers; stay?: boolean }
 /** To-do journeys v1 · Phase 5: the full-screen moment after "I accepted" */
 interface Signed { key: string; first: string; on: Date; others: string; nextKey: string | null; undo: () => Promise<void> }
 /** v53 (D10): the celebration, for a milestone only — a group emptied, or the whole list */
@@ -266,7 +272,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const [selKey, setSelKey] = useState<string | null>(() => rememberedTodoTask(arrScope));
   const selRef = useRef<string | null>(null);
   selRef.current = selKey;
-  const sel = selectedTask(order, all, selKey);
+  /* To-do housekeeping v1 — "Fill in what you sent" one at a time: from its first save the desk holds the task as it was
+     opened, because every save takes a query off the board (and the row itself changes name at one, and goes at none) */
+  const [fillHold, setFillHold] = useState<{ task: WsTask; next: WsTask | null } | null>(null);
+  const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : selectedTask(order, all, selKey);
   useEffect(() => { rememberTodoTask(arrScope, selKey); }, [arrScope, selKey]);
   const [A, setA] = useState<Answers>({});
   const [qi, setQi] = useState(0);
@@ -281,7 +290,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const [batchFocus, setBatchFocus] = useState<string | null>(null);
   /* the batch row's place (v51.1): queries skipped this time round, and queries saved but not yet gone from the board */
   /* ⚠️ DECLARED ABOVE `go`, which resets its skips (moved to useWsBatch, unchanged) */
-  const batch = useWsBatch(sel, selKey, setSelKey, all);
+  const batch = useWsBatch(sel, selKey, setSelKey, all, !!fillHold);
   const { bRemaining, bCur, deskT } = batch;
   /* To-do arrival v1: the desk opened from "Where to start" appears with load v1's 220ms fade, and no slide. Held by
      key (never cleared on a timer), so the attribute never changes on a mounted desk and its animation never restarts */
@@ -300,6 +309,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
        back; below it the fold (v1.2.1) already does this */
     if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current, key ? "in" : "up");
     if (cornerHold.current) { cornerHold.current = false; setHeld(null); }
+    setFillHold(null);
     setListOver(null);
     setCorner(null);
     setFadeKey(key && !selRef.current ? key : null);
@@ -540,6 +550,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setCorner(null);
     try { if (c.undo) await c.undo(); } catch { flash("Couldn’t undo that."); }
     cornerHold.current = false; setHeld(null);
+    /* the fill desk is still open on its own rows: the undone query is its current one again */
+    if (c.stay) return;
     go(c.key);
     setA(c.answers);
   };
@@ -548,20 +560,22 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEscapeLayer(!!listOver, () => closeOver(), ESC_LEVEL.page);
   /* "Next: …": the task after this one in the list's order, in short ("Jonathan’s full"), or Where to start */
   const nextAfter = (t: WsTask): WsTask | null => { const i = order.findIndex((x) => x.key === t.key); return order.slice(i + 1).find((x) => x.key !== t.key) ?? null; };
+  /** …and in the whole list, a folded group's tasks included (Housekeeping starts folded) */
+  const nextAfterSeq = (t: WsTask): WsTask | null => { const i = seq.findIndex((x) => x.key === t.key); return i < 0 ? null : seq.slice(i + 1).find((x) => x.key !== t.key) ?? null; };
   const nextLabelOf = (n: WsTask | null) => (!n ? "Where to start" : `Next: ${shortTask(n)}`);
   /**
    * v1.1 · Phase 3 — the desk is logged: it holds the stamped task and raises the success screen over the desk below the
    * navy bar, on `ground`, washing out from the Log it button (its centre, read now, relative to the desk's body).
    */
-  const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null) => {
-    const n = nextAfter(t);
+  const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null, then?: { next: WsTask | null; stay: boolean }) => {
+    const n = then ? then.next : nextAfter(t);
     const body = [...document.querySelectorAll<HTMLElement>('[data-tws="desk"] .tws-wbody')].find((e) => e.getBoundingClientRect().height > 0);
     const btn = body?.querySelector<HTMLElement>('[data-tws="primary"]');
     const br = body?.getBoundingClientRect(), r = btn?.getBoundingClientRect();
     const origin = br && r && br.width > 0 ? { x: ((r.left + r.width / 2 - br.left) / br.width) * 100, y: ((r.top + r.height / 2 - br.top) / br.height) * 100 } : { x: 80, y: 95 };
     cornerHold.current = true;
     setHeld({ task: t, phase: "stamp" });
-    setCorner({ key: t.key, words, ground, origin, nextLabel: nextLabelOf(n), nextKey: n?.key ?? null, undo, answers: A });
+    setCorner({ key: t.key, words, ground, origin, nextLabel: nextLabelOf(n), nextKey: n?.key ?? null, undo, answers: A, stay: then?.stay });
   };
   /**
    * Phases 4–5 — LOG IT on a send or an offer: the journey's own save. A refusal (the rules' size limit on a fuller
@@ -1157,10 +1171,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       back = cur > 0 && !logged ? <button type="button" className="tws-sb tws-back" data-tws="back" onClick={() => setQi(cur - 1)}>← Back</button> : null;
     }
     /* v54 (D4–D9): a "Fill in what you sent" batch is its own desk — the band, the view switch and two views */
-    const isBatch = sel.kind === "batch" && (sel.batch?.length ?? 0) > 1;
+    /* To-do housekeeping v1 — a batch of one (its row names its agent) is the same desk */
+    const oneGap = sel.kind === "other" && !!sel.query && (sel.item.card.taskType === "materials_unrecorded" || sel.item.card.taskType === "materials_unrecorded_bulk");
+    const isBatch = (sel.kind === "batch" && (sel.batch?.length ?? 0) > 0) || oneGap;
     /* ⚠️ a dev-only review aid trims the batch (lib/todoBatchReviewAid); gated HERE so production never reaches it */
     const cap = import.meta.env.MODE !== "production" ? devBatchCap() : null;
-    const bQueue = isBatch ? (cap ? sel.batch!.slice(0, cap) : sel.batch!) : [];
+    const bFull = oneGap ? [{ queryId: sel.query!.id, agentId: sel.agent?.id ?? sel.query!.agentId }] : sel.batch ?? [];
+    const bQueue = isBatch ? (cap ? bFull.slice(0, cap) : bFull) : [];
     const batchViewNow: BatchView = batchView ?? openingView(bQueue.length, savedBatchView);
     const footBtns = (
       <>
@@ -1187,9 +1204,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         data-tj-thread={thread ? "" : undefined} data-phase={held?.task.key === t.key ? held.phase : undefined}
         style={{ containerType: "inline-size", ...(threadVars(thread) ?? {}) } as React.CSSProperties}>
         {isBatch ? (
-          <WsBatch54 key={`${sel.key}|${bQueue.length}`} queue={bQueue} queries={queries} agents={agents} wordCount={ms?.wordCount ?? null}
+          <WsBatch54 key={sel.key} queue={bQueue} queries={queries} agents={agents} wordCount={ms?.wordCount ?? null}
             view={batchViewNow} onView={pickBatchView} updateQuery={(id, patch) => db.updateQuery(id, patch)} flash={flash}
-            onFocus={setBatchFocus} footLeft={footBtns}
+            onFocus={setBatchFocus} footLeft={footBtns} colRef={setWqEl} over={over}
+            onDrained={() => setFillHold(null)}
+            onHold={() => setFillHold((h) => h ?? { task: sel, next: nextAfterSeq(sel) })}
+            onAllSaved={(n, undo) => { const w = fillDone(n); raiseSuccess(sel, { stamp: "Done", on: today, line: w.line, sub: w.sub }, HOUSE, undo, { next: (fillHold ?? { next: nextAfterSeq(sel) }).next, stay: true }); }}
+            success={corner && corner.key === sel.key ? <WsSuccess key={corner.key} {...corner.words} ground={corner.ground} origin={corner.origin} nextLabel={corner.nextLabel} onNext={cornerOn} onUndo={() => void cornerUndo()} /> : null}
             card={(() => { const fq = queries.find((q) => q.id === batchFocus) ?? t.query ?? null; const fa = fq ? agents.find((x) => x.id === fq.agentId) ?? null : null; return fq ? (
               <ScaledCard kind="query" focusKey={`${fq.id}|batch`} label="Open the full query card ↗" onOpen={() => openQueryPanel(fq.id, "other")}>
                 <PreviewQueryCard q={fq} row={cardRows.get(fq.id) ?? null} agent={fa} queries={queries} manuscripts={manuscripts} manuscript={manuscripts.find((m) => m.id === fq.manuscriptId) ?? null} packages={packages} log={qLog} draft={null} nowMs={now} quietWeeks={quietWeeks} free={cardFree} mode="plain" agents={agents} activities={activities} />

@@ -1,0 +1,77 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do housekeeping v1 — the two housekeeping desks (WsHouseDesks, WsBatch54's one-at-a-time). Desktop only. The headline,
+ * the step card, the tiles and the footer are journeys v1's (todoJourneys.css); only what is housekeeping's own is here.
+ */
+@media (min-width: 768px) {
+  .tws .tws-wq:has(> .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"])) { display: flex; flex-direction: column; }
+  .tws .tws-wq > .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) { flex: 1 0 auto; }
+  .tws .tws54-now .tjh-n { float: right; font: 400 15px/1.35 var(--tw-type) !important; color: rgba(255, 255, 255, 0.8); }
+
+  /* the send desk's editor and free line, whose tokens live on the drawer: the chosen amount was white on white here */
+  .tws .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) { --qad-btn: var(--tw-navy); --qad-machine: var(--tw-type); }
+  .tws .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) .tjm-else { flex-wrap: wrap; }
+
+  .tws .tjh-asks { padding: 13px 16px 12px; border-radius: 14px; background: #f3f5f8; box-shadow: inset 0 0 0 1px #dfe5ec; font: 15px/1.4 var(--tw-serif); color: var(--tw-ink); }
+  .tws .tjh-ah { display: flex; align-items: baseline; gap: 12px; }
+  .tws .tjh-asks b { font-weight: 600; }
+  .tws .tjh-ah > b { font: 600 16px var(--tw-serif); }
+  .tws .tjh-lk { all: unset; cursor: pointer; margin-left: auto; font: 600 14px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .tws :is(.tjh-lk, .tjh-whyb):focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+  .tws .tjh-ai { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 9px 0 6px; }
+  .tws .tjh-ask { display: inline-flex; align-items: center; gap: 7px; }
+  .tws .tjh-ask b { font: 600 15.5px var(--tw-serif); }
+  .tws .tjh-ask:not([data-on]) b { font-weight: 400; color: var(--sp-quiet); text-decoration: line-through; text-decoration-color: #c9c1b5; opacity: 0.75; }
+  .tws .tjh-ask svg { width: 15px; height: 15px; fill: none; stroke: var(--tw-navy); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjh-ask:not([data-on]) svg { stroke: #b9b1a5; }
+  .tws .tjh-ask em { font: normal 400 15px var(--tw-serif); color: var(--sp-quiet); margin-left: 2px; }
+  .tws .tjh-asks small { font: italic 400 13.5px var(--tw-serif); color: var(--sp-quiet); }
+
+  .tws .tjh-dif { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font: 15px/1.35 var(--tw-serif); color: #8f3f20; }
+  .tws .tjh-dif span { color: inherit; font: inherit; }
+  .tws .tjh-dif svg { width: 16px; height: 16px; margin-top: 2px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .tws .tjh-same { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e3dbcf; }
+  .tws .tjh-same > span { font: italic 400 14.5px/1.3 var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjh-sm { height: 36px; white-space: nowrap; flex: none; }
+  .tws .tjh-lead { margin: 0 0 6px; font: 15px var(--tw-serif); color: var(--sp-quiet); }
+
+  .tws .tjh-site { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; border-radius: 12px; background: #f3f5f8; font: 15.5px/1.35 var(--tw-serif); color: var(--tw-ink2); }
+  .tws .tjh-site > svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--tw-navy); stroke-width: 1.5; }
+  .tws .tjh-site b { font-weight: 600; color: var(--tw-ink); }
+  .tws .tjh-site .tjh-lk { font-size: 15.5px; }
+
+  .tws .tjh-why { position: relative; margin-top: auto; align-self: flex-end; }
+  .tws .tjh-whyb { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 14.5px var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjh-whyb:is(:hover, [aria-expanded="true"]) { color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .tws .tjh-whyb svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjh-tip { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 5; box-sizing: border-box; width: 420px; max-width: calc(100cqw - 60px); padding: 14px 16px; border-radius: 14px; background: #fff;
+    box-shadow: 0 0 0 1px #e6dfd3, 0 14px 30px rgba(42, 58, 82, 0.16); animation: twn-fadein 0.2s both; }
+  .tws .tjh-tip b { font: 600 16px var(--tw-serif); color: var(--tw-ink); }
+  .tws .tjh-tip p { margin: 4px 0 0; font: 15px/1.45 var(--tw-serif); color: #4f453d; }
+  .tws .tjh-tip p.q { font-style: italic; color: var(--sp-quiet); }
+
+  /* the footer holds one thing more than the other desks' ("Skip this one"): at 1512 its column is 560 wide */
+  .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) { gap: 6px; padding-left: 14px; }
+  .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) .tws-sb.tws-sb:not(.tws-back) { padding: 0 8px; }
+  .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) .tws-go { padding-inline: 16px; }
+  .tws .tjh-skip { all: unset; cursor: pointer; margin-left: 4px; font: 600 15px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .tws .tjh-skip:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
+
+  /* the cards beside the desk */
+  .tws .tjh-clip { align-self: flex-end; max-width: 86%; margin: 4px 0 6px; }
+  .tws .tjh-clip > span { display: flex; align-items: center; gap: 6px; font: italic 400 14px/1.3 var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tjh-clip svg { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--sp-quiet); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tjh-clip b { font: inherit; color: var(--tw-ink); box-shadow: inset 0 -2px 0 rgba(42, 58, 82, 0.25); animation: twn-fadein 0.25s both; }
+  .tws .tjh-clip em { font: inherit; color: var(--sp-quiet); }
+  .tws .tjh-bar { display: inline-block; width: 120px; height: 9px; border-radius: 5px; background: #ece6dc; }
+  .tws .tjh-st { margin: 12px 0; padding: 10px 14px 12px; border-radius: 12px; background: #f8fafc; box-shadow: inset 0 0 0 1.5px #dfe5ec; transition: box-shadow 0.2s; }
+  .tws .tjh-st[data-has] { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
+  .tws .tjh-st h4 { margin: 0 0 4px; font: 600 16px var(--tw-serif) !important; color: var(--tw-ink) !important; letter-spacing: 0; text-transform: none; }
+  .tws .tjh-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; min-height: 34px; border-top: 1px solid #eae5dc; font: 15px var(--tw-serif); color: var(--tw-ink2); }
+  .tws .tjh-row:first-of-type { border-top: 0; }
+  .tws .tjh-row > b { font: 600 15px var(--tw-serif); color: var(--tw-ink); animation: twn-fadein 0.25s both; }
+  .tws .tjh-row > .tjh-bar { width: 150px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) { .tws :is(.tjh-tip, .tjh-clip b, .tjh-row > b) { animation: none; } .tws .tjh-st { transition: none; } }

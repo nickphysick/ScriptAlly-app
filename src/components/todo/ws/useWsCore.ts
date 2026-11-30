@@ -270,7 +270,9 @@ export function useWsCore(now: number) {
  * The batch row's place on the desk (v51.1): one query at a time, the ones skipped this time round, and the ones saved
  * but not yet gone from the board. Saved down to one, the batch becomes that query's own row and the desk follows it.
  */
-export function useWsBatch(sel: WsTask | null, selKey: string | null, setSelKey: (k: string | null) => void, all: readonly WsTask[]) {
+export function useWsBatch(sel: WsTask | null, selKey: string | null, setSelKey: (k: string | null) => void, all: readonly WsTask[],
+  /** To-do housekeeping v1: the fill desk is holding its own rows, so a batch saved down to one does not move the desk */
+  holding = false) {
   const { agents, queries } = useScriptAllyDb();
   const [bSkip, setBSkip] = useState<ReadonlySet<string>>(() => new Set());
   const [bSaved, setBSaved] = useState<ReadonlySet<string>>(() => new Set());
@@ -284,7 +286,7 @@ export function useWsBatch(sel: WsTask | null, selKey: string | null, setSelKey:
   }, [sel, bCur, bRemaining, agents, queries]);
   /* saved down to one: the batch becomes that query's own row, and the desk follows it */
   useEffect(() => {
-    if (selKey !== "materials-batch" || all.some((x) => x.key === selKey)) return;
+    if (holding || selKey !== "materials-batch" || all.some((x) => x.key === selKey)) return;
     const one = all.find((x) => x.item.card.taskType === "materials_unrecorded" || x.item.card.taskType === "materials_unrecorded_bulk");
     if (one) { setSelKey(one.key); setBSaved(new Set()); setBSkip(new Set()); }
   }, [all, selKey]); // eslint-disable-line react-hooks/exhaustive-deps

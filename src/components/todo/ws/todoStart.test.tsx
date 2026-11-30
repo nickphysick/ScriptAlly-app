@@ -52,7 +52,7 @@ describe("Phase 3 — the corner card, retired for the success screen", () => {
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
     expect(src).toContain("const logNudge = flow.nudgeDesk ?? null;");
     expect(src.match(/setCorner\(\{/g)?.length, "one place sets it: raiseSuccess").toBe(1);
-    expect(src).toContain("const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null) => {");
+    expect(src).toContain("const raiseSuccess = (t: WsTask, words: SuccessWords, ground: string, undo: (() => Promise<void>) | null, then?: { next: WsTask | null; stay: boolean }) => {");
     expect(src).toContain("useEscapeLayer(!!corner, () => setCorner(null), ESC_LEVEL.page);");
     expect(src).not.toContain("WsCorner");
   });
