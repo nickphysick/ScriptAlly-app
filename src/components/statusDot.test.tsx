@@ -33,7 +33,7 @@ const parts = (html: string) => ({
   bar: html.includes('d="M7.5 12h9"'),
   /* status marks v3 — the pen nib (Offer, Signed; Query card v169) and the recycle arrows (R&R); the paths are held
      to the reference in statusMarksV3.test.tsx, so here only their presence is read */
-  seal: /<path d="M12 5\.2C[^"]*"[^>]*fill-rule="evenodd"/.test(html),
+  seal: /<path transform="[^"]*" d="M12 5\.2C[^"]*"[^>]*fill-rule="evenodd"/.test(html),
   arrows: html.includes('d="M7.63 10.6A4.76 4.76 0 0 1 16.2 9.76"'),
 });
 
@@ -46,8 +46,8 @@ describe("the ring set is a grammar, and each status is a sentence in it", () =>
       [QueryStatus.FULL_REQUESTED, { ring: true, dashed: true, half: false, full: true, bar: false, seal: false, arrows: false }],
       [QueryStatus.FULL_SENT, { ring: true, dashed: false, half: false, full: true, bar: false, seal: false, arrows: false }],
       [QueryStatus.REVISE_RESUBMIT, { ring: true, dashed: false, half: false, full: false, bar: false, seal: false, arrows: true }],
-      [QueryStatus.OFFER, { ring: true, dashed: false, half: false, full: false, bar: false, seal: true, arrows: false }],
-      [QueryStatus.SIGNED, { ring: true, dashed: false, half: false, full: false, bar: false, seal: true, arrows: false }],
+      [QueryStatus.OFFER, { ring: false, dashed: false, half: false, full: false, bar: false, seal: true, arrows: false }],
+      [QueryStatus.SIGNED, { ring: false, dashed: false, half: false, full: false, bar: false, seal: true, arrows: false }],
     ];
     for (const [status, want] of table) expect(parts(draw(status)), status).toEqual(want);
   });

@@ -202,6 +202,12 @@
 .k169[data-qc164] .qc152-m.k169-pass .qc152-r1 b { font: 400 18px/1.25 var(--sp-serif) !important; color: #3f3a35; }
 .k169[data-qc164] .qc152-m.k169-pass .qc152-ts { right: 16px; bottom: 11px; color: #6f6a65; }
 
+/* v169.1 — the bare nib: 24 in the capsule, 25 on the offer card's seal, 20 in the footer's disc */
+.k169[data-stage="offer"] .k169-n.cur > span:first-child, .k169[data-stage="offer"] .k169-n.cur > span:first-child svg { width: 24px !important; height: 24px !important; }
+.k169[data-qc164] .qc152-m.k169-r.k169-offer .qc152-g0 > span:not(.k169-sl) { right: -9px; bottom: -8px; width: 25px !important; height: 25px !important; }
+.k169[data-qc164] .qc152-m.k169-r.k169-offer .qc152-g0 > span:not(.k169-sl) svg { width: 25px; height: 25px; }
+.k169[data-stage="offer"] .qc152-rb .qc152-fg > span, .k169[data-stage="offer"] .qc152-rb .qc152-fg svg { width: 20px !important; height: 20px !important; }
+
 /* ═══ the footer's wait ═══ */
 .k169 .k169-wb { display: block; width: 150px; height: 4px; margin-top: 6px; border-radius: 2px; background: #e7ddd0; overflow: hidden; }
 .k169 .k169-wb > i { display: block; height: 100%; border-radius: 2px; background: #2a3a52; }

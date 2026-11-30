@@ -26,7 +26,7 @@ export const MARK = {
   full: (s: number, dash?: boolean) => sd(s, ring(dash) + DOT),
   star: (s: number) => sd(s, `<path d="${STAR}" stroke-linejoin="round"></path>`),
   /** Query card v169 — the Offer step on the desktop's card: the pen nib's outline (the step is never reached here) */
-  nib: (s: number) => sd(s, ring() + `<path d="${NIB_OUT}" stroke-width="1.4" stroke-linejoin="round"></path>`),
+  nib: (s: number) => sd(s, `<path transform="translate(12 11.3) scale(1.55) translate(-12 -11.3)" d="${NIB_OUT}" stroke-width="1.2" stroke-linejoin="round"></path>`),
   nudge: (s: number) => sd(s, ring() + '<path d="M12 7.2v6" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.1" fill="currentColor" stroke="none"></circle>'),
   closed: (s: number) => sd(s, ring() + '<path d="M7.5 12h9" stroke-linecap="round"></path>'),
 };

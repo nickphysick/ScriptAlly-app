@@ -40,7 +40,7 @@ export const FILTER_ICONS: Record<FilterIcon, React.ReactNode> = {
   clock: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="M9 5.4V9l2.5 1.6" /></svg>,
   plane: <svg {...S}><path d="M15.5 2.5 2.5 8l5 1.8L9.3 15z" /><path d="M15.5 2.5 7.5 9.8" /></svg>,
   /** the Offer status mark (StatusDot's pen nib, its outline scaled to this grid), as a line */
-  seal: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="M9 4.6C10.6 6.4 11.5 8 11.5 9.2L10 12.5H8L6.5 9.2C6.5 8 7.4 6.4 9 4.6Z" /></svg>,
+  seal: <svg {...S}><path d="M9 2.2C11.7 5.1 13.2 7.8 13.2 9.8L10.7 15.3H7.3L4.8 9.8C4.8 7.8 6.3 5.1 9 2.2Z" /></svg>,
   reply: <svg {...S}><path d="M3 4.5h12v8H8l-3.2 2.6V12.5H3z" /></svg>,
   doc: <svg {...S}><path d="M4.5 2.5h6l3 3v10h-9z" /><path d="M7 9h4.5M7 12h4.5" /></svg>,
 };
