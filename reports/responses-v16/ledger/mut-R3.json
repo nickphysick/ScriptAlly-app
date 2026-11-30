@@ -1,0 +1,122 @@
+[
+ {
+  "where": "population: 7 cards",
+  "ok": true,
+  "detail": "[{\"name\":\"Clara Beaumont\",\"act\":\"Send your partial\",\"wait\":null,\"line\":\"asked 5 days ago\",\"stops\":0,\"y\":true},{\"name\":\"Tom Ellery\",\"act\":\"Answer the offer\",\"wait\":null,\"line\":\"offered 8 days ago\",\"stops\":0,\"y\":true},{\"name\":\"Jonathan Marsh\",\"act\":\"Send your full\",\"wait\":null,\"line\":\"asked 10 days ago\",\"stops\":0,\"y\":true},{\"name\":\"Daniel O’Rourke\",\"act\":\"Send your revision\",\"wait\":null,\"line\":\"asked 3 wks ago\",\"stops\":0,\"y\":true},{\"name\":\"Marcus Webb\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 27 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Sophie Dunn\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 10 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Mei Tanaka\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 16 Dec\",\"stops\":-1,\"y\":true}]"
+ },
+ {
+  "where": "Clara Beaumont: \"Send your partial\"",
+  "ok": true,
+  "detail": "{\"name\":\"Clara Beaumont\",\"act\":\"Send your partial\",\"wait\":null,\"line\":\"asked 5 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Clara Beaumont: its reason",
+  "ok": true,
+  "detail": "asked 5 days ago"
+ },
+ {
+  "where": "Clara Beaumont: the card and its button are tab stops",
+  "ok": true,
+  "detail": "{\"name\":\"Clara Beaumont\",\"act\":\"Send your partial\",\"wait\":null,\"line\":\"asked 5 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Tom Ellery: \"Answer the offer\"",
+  "ok": true,
+  "detail": "{\"name\":\"Tom Ellery\",\"act\":\"Answer the offer\",\"wait\":null,\"line\":\"offered 8 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Tom Ellery: its reason",
+  "ok": true,
+  "detail": "offered 8 days ago"
+ },
+ {
+  "where": "Tom Ellery: the card and its button are tab stops",
+  "ok": true,
+  "detail": "{\"name\":\"Tom Ellery\",\"act\":\"Answer the offer\",\"wait\":null,\"line\":\"offered 8 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Jonathan Marsh: \"Send your full\"",
+  "ok": true,
+  "detail": "{\"name\":\"Jonathan Marsh\",\"act\":\"Send your full\",\"wait\":null,\"line\":\"asked 10 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Jonathan Marsh: its reason",
+  "ok": true,
+  "detail": "asked 10 days ago"
+ },
+ {
+  "where": "Jonathan Marsh: the card and its button are tab stops",
+  "ok": true,
+  "detail": "{\"name\":\"Jonathan Marsh\",\"act\":\"Send your full\",\"wait\":null,\"line\":\"asked 10 days ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Daniel O’Rourke: \"Send your revision\"",
+  "ok": true,
+  "detail": "{\"name\":\"Daniel O’Rourke\",\"act\":\"Send your revision\",\"wait\":null,\"line\":\"asked 3 wks ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "Daniel O’Rourke: its reason",
+  "ok": true,
+  "detail": "asked 3 wks ago"
+ },
+ {
+  "where": "Daniel O’Rourke: the card and its button are tab stops",
+  "ok": true,
+  "detail": "{\"name\":\"Daniel O’Rourke\",\"act\":\"Send your revision\",\"wait\":null,\"line\":\"asked 3 wks ago\",\"stops\":0,\"y\":true}"
+ },
+ {
+  "where": "population: three already have the writer's pages",
+  "ok": true,
+  "detail": "[{\"name\":\"Marcus Webb\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 27 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Sophie Dunn\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 10 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Mei Tanaka\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 16 Dec\",\"stops\":-1,\"y\":true}]"
+ },
+ {
+  "where": "a waiting card: plain words and no button",
+  "ok": true,
+  "detail": "[{\"name\":\"Marcus Webb\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 27 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Sophie Dunn\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 10 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Mei Tanaka\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 16 Dec\",\"stops\":-1,\"y\":true}]"
+ },
+ {
+  "where": "every sent card reads its own next move",
+  "ok": true,
+  "detail": "[{\"name\":\"Marcus Webb\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 27 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Sophie Dunn\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 10 Jan 2027\",\"stops\":-1,\"y\":true},{\"name\":\"Mei Tanaka\",\"act\":null,\"wait\":\"Wait for a reply\",\"line\":\"reply due 16 Dec\",\"stops\":-1,\"y\":true}]"
+ },
+ {
+  "where": "Clara Beaumont: the button opens its card journey (send)",
+  "ok": false,
+  "detail": "null"
+ },
+ {
+  "where": "Tom Ellery: the button opens its card journey (offer)",
+  "ok": false,
+  "detail": "null"
+ },
+ {
+  "where": "click: the existing panel, on this query",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
+ },
+ {
+  "where": "click: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "Enter: the existing panel, on this query",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
+ },
+ {
+  "where": "Enter: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "Space: the existing panel, on this query",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
+ },
+ {
+  "where": "Space: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ }
+]

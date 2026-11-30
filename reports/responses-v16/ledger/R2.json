@@ -1,0 +1,77 @@
+[
+ {
+  "where": "population: 7 cards",
+  "ok": true,
+  "detail": "7"
+ },
+ {
+  "where": "Clara Beaumont: Partial Requested",
+  "ok": true,
+  "detail": "{\"name\":\"Clara Beaumont\",\"status\":\"Partial Requested\",\"label\":\"Partial requested\",\"color\":\"rgb(241, 217, 207)\",\"image\":\"none\",\"labTop\":904.046875,\"labH\":22,\"frameTop\":915.046875,\"labFont\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace 13px\"}"
+ },
+ {
+  "where": "Clara Beaumont: the band is bandBackground(Partial Requested)",
+  "ok": true,
+  "detail": "{\"got\":[\"rgb(241, 217, 207)\",\"none\"],\"want\":{\"color\":\"rgb(241, 217, 207)\",\"image\":\"none\"}}"
+ },
+ {
+  "where": "Clara Beaumont: the label",
+  "ok": true,
+  "detail": "Partial requested"
+ },
+ {
+  "where": "Tom Ellery: Offer",
+  "ok": true,
+  "detail": "{\"name\":\"Tom Ellery\",\"status\":\"Offer\",\"label\":\"Offer\",\"color\":\"rgb(197, 224, 216)\",\"image\":\"none\",\"labTop\":904.046875,\"labH\":22,\"frameTop\":915.046875,\"labFont\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace 13px\"}"
+ },
+ {
+  "where": "Tom Ellery: the band is bandBackground(Offer)",
+  "ok": true,
+  "detail": "{\"got\":[\"rgb(197, 224, 216)\",\"none\"],\"want\":{\"color\":\"rgb(197, 224, 216)\",\"image\":\"none\"}}"
+ },
+ {
+  "where": "Tom Ellery: the label",
+  "ok": true,
+  "detail": "Offer"
+ },
+ {
+  "where": "Jonathan Marsh: Full Requested",
+  "ok": true,
+  "detail": "{\"name\":\"Jonathan Marsh\",\"status\":\"Full Requested\",\"label\":\"Full requested\",\"color\":\"rgb(211, 222, 234)\",\"image\":\"none\",\"labTop\":904.046875,\"labH\":22,\"frameTop\":915.046875,\"labFont\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace 13px\"}"
+ },
+ {
+  "where": "Jonathan Marsh: the band is bandBackground(Full Requested)",
+  "ok": true,
+  "detail": "{\"got\":[\"rgb(211, 222, 234)\",\"none\"],\"want\":{\"color\":\"rgb(211, 222, 234)\",\"image\":\"none\"}}"
+ },
+ {
+  "where": "Jonathan Marsh: the label",
+  "ok": true,
+  "detail": "Full requested"
+ },
+ {
+  "where": "Daniel O’Rourke: Revise & Resubmit",
+  "ok": true,
+  "detail": "{\"name\":\"Daniel O’Rourke\",\"status\":\"Revise & Resubmit\",\"label\":\"Revise & resubmit\",\"color\":\"rgba(0, 0, 0, 0)\",\"image\":\"repeating-linear-gradient(118deg, rgb(211, 222, 234) 0px, rgb(211, 222, 234) 22px, rgb(185, 201, 218) 22px, rgb(185, 201, 218) 44px)\",\"labTop\":904.046875,\"labH\":22,\"frameTop\":915.046875,\"labFont\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace 13px\"}"
+ },
+ {
+  "where": "Daniel O’Rourke: the band is bandBackground(Revise & Resubmit)",
+  "ok": true,
+  "detail": "{\"got\":[\"rgba(0, 0, 0, 0)\",\"repeating-linear-gradient(118deg, rgb(211, 222, 234) 0px, rgb(211, 222, 234) 22px, rgb(185, 201, 218) 22px, rgb(185, 201, 218) 44px)\"],\"want\":{\"color\":\"rgba(0, 0, 0, 0)\",\"image\":\"repeating-linear-gradient(118deg, rgb(211, 222, 234) 0px, rgb(211, 222, 234) 22px, rgb(185, 201, 218) 22px, rgb(185, 201, 218) 44px)\"}}"
+ },
+ {
+  "where": "Daniel O’Rourke: the label",
+  "ok": true,
+  "detail": "Revise & resubmit"
+ },
+ {
+  "where": "R&R's band is striped, and only R&R's",
+  "ok": true,
+  "detail": "[[\"Partial Requested\",\"none\"],[\"Offer\",\"none\"],[\"Full Requested\",\"none\"],[\"Revise & Resubmit\",\"repeating-linear-gra\"],[\"Full Sent\",\"none\"],[\"Partial Sent\",\"none\"],[\"Full Sent\",\"none\"]]"
+ },
+ {
+  "where": "the label sits on the frame's top edge, 22 high, Special Elite 13",
+  "ok": true,
+  "detail": "{\"name\":\"Clara Beaumont\",\"status\":\"Partial Requested\",\"label\":\"Partial requested\",\"color\":\"rgb(241, 217, 207)\",\"image\":\"none\",\"labTop\":904.046875,\"labH\":22,\"frameTop\":915.046875,\"labFont\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace 13px\"}"
+ }
+]

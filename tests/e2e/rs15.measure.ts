@@ -10,7 +10,7 @@
  *   B1  the grey band: present with rejections, absent without; the exact words; the three steps go where they say
  *   B2  Hide persists across a reload (restored with Read in the same run)
  *   C1  the line of facts: 36 days, 6, 9 (the ref's own figures = lib/responses, src/lib/responses15.test.ts); early days
- *   D1  the carousel: your move first; the Query Centre's own card; arrows and dots only above three; no card clipped
+ *   D1  the carousel: your move first; the query card (v16: QcCard173); arrows and dots only above three; no card clipped
  *   E1  In their words: one note; picking an agent shows that note and stops the advance; "{k} of {n}"
  *   E2  the advance moves on its interval and waits while hovered (interval shortened to 4000ms, `__RS15_ADVANCE_MS`)
  *   E3  one note → a single card; none → no section
@@ -68,7 +68,7 @@ const MUTATIONS: Record<string, { css?: string; js?: string }> = {
   /* the note count one more than there is */
   C1: { js: obs(`const b = document.querySelector('[data-rsp15="fact"][data-k="notes"] b'); if (b && !b.dataset.mut && b.textContent) { b.dataset.mut = '1'; b.textContent = String(+b.textContent + 1); }`) },
   /* the carousel's band squeezed: cards clipped */
-  D1: { css: `.rsp15 .rsp15-car.qc151 { padding-top: 0 !important; padding-bottom: 0 !important; height: 120px !important; }` },
+  D1: { css: `.rsp15 .rsp15-car.rsp15-car { padding-top: 0 !important; padding-bottom: 0 !important; height: 120px !important; }` },
   /* the count off by one */
   E1: { js: obs(`const c = document.querySelector('[data-rsp15="words-count"]'); if (c && !c.dataset.mut && /^1 of/.test(c.textContent)) { c.dataset.mut = '1'; c.textContent = c.textContent.replace(/^1 of/, '2 of'); }`) },
   /* the advance never comes */
@@ -256,24 +256,24 @@ if (run("C1")) test("C1 · the line of facts: the three figures; early days swap
 });
 
 /* ═════ D · the carousel ═════ */
-if (run("D1")) test("D1 · the carousel: your move first, the Query Centre's card, arrows and dots above three, nothing clipped", async ({ page }) => {
+if (run("D1")) test("D1 · the carousel: your move first, the query card (QcCard173), arrows and dots above three, nothing clipped", async ({ page }) => {
   const L = new Ledger("D1");
   for (const size of [SZ, { width: 1280, height: 800 }]) {
     await open(page, MS.full, size, "D1");
     await toTop(page, '[data-rsp15="read-on"]');
     await page.waitForTimeout(500);
-    const cards = await ev<{ name: string; status: string; qcv: string | null; id: string }[]>(page, `[...document.querySelectorAll('[data-rsp15="track"] > [data-qc154="card"]')].map((c) => ({ name: c.querySelector('[data-qc154="name"]').textContent, status: c.dataset.status, qcv: c.getAttribute('data-qcv'), id: c.id }))`);
+    const cards = await ev<{ name: string; status: string; qcv: string | null; id: string }[]>(page, `[...document.querySelectorAll('[data-rsp15="track"] > [data-qc173="card"]')].map((c) => ({ name: c.querySelector('[data-qc173="name"]').textContent, status: c.dataset.status, qcv: c.getAttribute('data-qcv'), id: c.id }))`);
     L.check(`${size.width} population: 7 cards`, cards.length === 7, String(cards.length));
     L.check(`${size.width} your move first, then the newest answer`, JSON.stringify(cards.map((c) => c.name)) === JSON.stringify(["Clara Beaumont", "Tom Ellery", "Jonathan Marsh", "Daniel O’Rourke", "Marcus Webb", "Sophie Dunn", "Mei Tanaka"]), JSON.stringify(cards.map((c) => c.name)));
-    L.check(`${size.width} the Query Centre's own card (data-qcv="row", id query-row-…)`, cards.every((c) => c.qcv === "row" && c.id.startsWith("query-row-")), "");
-    L.check(`${size.width} the line`, (await text(page, '[data-rsp15="read-on-line"]')) === "7 asked to read more. 4 are waiting on you.", String(await text(page, '[data-rsp15="read-on-line"]')));
+    L.check(`${size.width} the Queries list's card (QcCard173; data-qcv="row", id query-row-…)`, cards.every((c) => c.qcv === "row" && c.id.startsWith("query-row-")), "");
+    L.check(`${size.width} the line`, (await text(page, '[data-rsp15="read-on-line"]')) === "4 need you · 7 in all", String(await text(page, '[data-rsp15="read-on-line"]')));
     L.check(`${size.width} arrows above three`, (await count(page, '[data-rsp15="arrows"] button')) === 2, "");
     L.check(`${size.width} dots above three`, (await count(page, '[data-rsp15="dot"]')) === 7, "");
-    const clip = await ev<{ name: string; top: number; bot: number; tt: number; tb: number }[]>(page, `(() => { const t = document.querySelector('[data-rsp15="track"]').getBoundingClientRect(); return [...document.querySelectorAll('[data-rsp15="track"] > [data-qc154="card"]')].map((c) => { const r = c.getBoundingClientRect(); const clipEl = c.querySelector('[data-pc3="label"]'); const top = Math.min(r.top, clipEl ? clipEl.getBoundingClientRect().top : r.top); return { name: c.querySelector('[data-qc154="name"]').textContent, top, bot: r.bottom, tt: t.top, tb: t.bottom }; }); })()`);
+    const clip = await ev<{ name: string; top: number; bot: number; tt: number; tb: number }[]>(page, `(() => { const t = document.querySelector('[data-rsp15="track"]').getBoundingClientRect(); return [...document.querySelectorAll('[data-rsp15="track"] > [data-qc173="card"]')].map((c) => { const r = c.getBoundingClientRect(); const clipEl = c.querySelector('[data-qc173="label"]'); const top = Math.min(r.top, clipEl ? clipEl.getBoundingClientRect().top : r.top); return { name: c.querySelector('[data-qc173="name"]').textContent, top, bot: r.bottom, tt: t.top, tb: t.bottom }; }); })()`);
     L.check(`${size.width} no card clipped vertically (card and its label inside the track; Plumage colours v3)`, clip.every((c) => c.top >= c.tt - 0.5 && c.bot <= c.tb + 0.5), JSON.stringify(clip.filter((c) => !(c.top >= c.tt - 0.5 && c.bot <= c.tb + 0.5))));
   }
   await open(page, MS.asks, SZ, "D1");
-  L.check("two cards: population", (await count(page, '[data-rsp15="track"] > [data-qc154="card"]')) === 2, "");
+  L.check("two cards: population", (await count(page, '[data-rsp15="track"] > [data-qc173="card"]')) === 2, "");
   L.check("two cards: no arrows, no dots", (await count(page, '[data-rsp15="arrows"]')) === 0 && (await count(page, '[data-rsp15="dot"]')) === 0, "");
   L.done(16);
 });
@@ -353,7 +353,7 @@ if (run("F1")) test("F1 · the columns, the default order, month headers with co
   await open(page, MS.full, SZ, "F1");
   const heads = await ev<string[]>(page, `[...document.querySelectorAll('[data-rsp15="head"]')].map((b) => b.childNodes[0].textContent)`);
   L.check("population: six headings", heads.length === 6, JSON.stringify(heads));
-  L.check("Date · Agent · Answer · How long it took · Got as far as · What they said", JSON.stringify(heads) === JSON.stringify(["Date", "Agent", "Answer", "How long it took", "Got as far as", "What they said"]), JSON.stringify(heads));
+  L.check("Date · Agent · Answer · How long · Got as far as · What they said", JSON.stringify(heads) === JSON.stringify(["Date", "Agent", "Answer", "How long", "Got as far as", "What they said"]), JSON.stringify(heads));
   L.check("the count: 15", (await text(page, '[data-rsp15="collection-count"] > b')) === "15", "");
   L.check("11 passed · 4 no reply", (await text(page, '[data-rsp15="collection-count"] small')) === "11 passed · 4 no reply", "");
   const names = await rowNames(page);
@@ -370,7 +370,7 @@ if (run("F1")) test("F1 · the columns, the default order, month headers with co
   L.check("a note, No note, Closed after the wait", said[0].startsWith("“I enjoyed") && said[2] === "Closed after the wait" && said[3] === "No note", JSON.stringify(said.slice(0, 4)));
   const took = await ev<string[]>(page, `[...document.querySelectorAll('[data-rsp15="took"] b')].map((s) => s.textContent)`);
   L.check("took: days for a pass, weeks for a no reply", took[0] === "23 days" && took[2] === "13 weeks", JSON.stringify(took.slice(0, 3)));
-  L.check("the track in every row", (await count(page, '[data-rsp15="row"] [data-qc153="track"]')) === 10, "");
+  L.check("the four steps in every row (v16)", (await count(page, '[data-rsp15="row"] .qr170-steps')) === 10 && (await count(page, '[data-rsp15="row"] .qr170-sp')) === 40, "");
   L.check("Show all 15", (await text(page, '[data-rsp15="show-all"]')) === "Show all 15", "");
   L.check("find shows above six", (await count(page, '[data-rsp15="find"]')) === 1, "");
   L.check("All / Passed / No reply", (await count(page, '[data-rsp15="collection-seg"] button')) === 3, "");
@@ -488,6 +488,7 @@ if (run("H1")) test("H1 · Nothing back yet: the ref's parts, none of the popula
   L.check("ten dots on the line, two chips (no reply time given)", (await count(page, '[data-rsp15="wait-dot"]')) === 10 && (await count(page, '[data-rsp15="wait-chip"]')) === 2, `${await count(page, '[data-rsp15="wait-dot"]')} ${await count(page, '[data-rsp15="wait-chip"]')}`);
   const fts = await ev<string[]>(page, `[...document.querySelectorAll('[data-rsp15="feature"] .rsp15-fth')].map((h) => h.textContent)`);
   L.check("the three features", JSON.stringify(fts) === JSON.stringify(["Track your requests", "Keep your notes", "Rejection collection"]), JSON.stringify(fts));
+  L.check("the example request card (v16: QcCard173)", (await count(page, '[data-rsp15="feature"][data-k="requests"] [data-qc173="card"][data-preview]')) === 1, "");
   L.check("title: No responses yet", (await text(page, '[data-rsp="page"] [data-wsnh="title"]')) === "No responses yet", "");
   L.check("12 queries out", (await text(page, '[data-rsp15="replied"]')) === "12 queries out", "");
   L.check("the next reply due line", /^The next reply is due around \d+ \w{3}, going by the reply times your agents give\.$/.test((await text(page, '[data-rsp15="rate"]')) ?? ""), String(await text(page, '[data-rsp15="rate"]')));
@@ -511,7 +512,7 @@ if (run("H2")) test("H2 · Early days: the ref's parts, none of the populated pa
   L.check("2 of 9 have replied", (await text(page, '[data-rsp15="replied"]')) === "2 of 9 have replied", "");
   L.check("the early note", (await count(page, '[data-rsp15="early"]')) === 1, "");
   L.check("no line of facts", (await count(page, '[data-rsp15="facts"]')) === 0, "");
-  L.check("one request card, no arrows", (await count(page, '[data-rsp15="track"] > [data-qc154="card"]')) === 1 && (await count(page, '[data-rsp15="arrows"]')) === 0, "");
+  L.check("one request card, no arrows", (await count(page, '[data-rsp15="track"] > [data-qc173="card"]')) === 1 && (await count(page, '[data-rsp15="arrows"]')) === 0, "");
   L.check("no In their words (no notes)", (await count(page, '[data-rsp15="words"]')) === 0, "");
   L.check("not the Nothing back yet page", (await count(page, '[data-rsp15="wait"]')) === 0, "");
   L.done(8);
@@ -567,13 +568,13 @@ if (run("S1")) test("S1 · Share your story opens the existing builder: names of
 /* ═════ P · the panel ═════ */
 if (run("P1")) test("P1 · a row, a card and Open the card each open the existing panel, desk dimmed; Esc closes; focus returns", async ({ page }) => {
   const L = new Ledger("P1");
-  const doors: [string, string][] = [["row", '[data-rsp15="row"]'], ["card", '[data-rsp15="track"] > [data-qc154="card"]'], ["Open the card", '[data-rsp15="open-card"]']];
+  const doors: [string, string][] = [["row", '[data-rsp15="row"]'], ["card", '[data-rsp15="track"] > [data-qc173="card"]'], ["Open the card", '[data-rsp15="open-card"]']];
   for (const [door, sel] of doors) {
     await open(page, MS.full, SZ, "P1");
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     const id = door === "card" ? await el.getAttribute("data-id") : door === "row" ? await el.getAttribute("data-id") : await page.locator('[data-rsp15="words-note"]').getAttribute("data-id");
-    if (door === "card") await el.locator('[data-qc154="band"]').click(); else await el.click();
+    if (door === "card") await el.locator('[data-qc173="band"]').click(); else await el.click();
     await page.waitForTimeout(900);
     L.check(`${door}: ?answer= its query`, new URL(page.url().replace("#/", "")).search.includes(`answer=${id}`) || page.url().includes(`answer=${id}`), page.url());
     L.check(`${door}: the existing panel`, (await count(page, ".rsp5-layer .rsp5-drw")) === 1, "");

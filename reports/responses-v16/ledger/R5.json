@@ -1,0 +1,137 @@
+[
+ {
+  "where": "1280 population: the example is QcCard173, once",
+  "ok": true,
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":0.7999999343707997,\"act\":\"Send your partial→\",\"over\":[-34.52812194824219,-42.4625244140625,-34.52815246582031,-35.4625244140625],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[-19.4625244140625,14.15936279296875]}"
+ },
+ {
+  "where": "1280 nothing in it takes focus",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1280 at 0.8",
+  "ok": true,
+  "detail": "0.7999999343707997"
+ },
+ {
+  "where": "1280 wholly inside its box, label and all",
+  "ok": true,
+  "detail": "[-34.52812194824219,-42.4625244140625,-34.52815246582031,-35.4625244140625]"
+ },
+ {
+  "where": "1280 three boxes of 304",
+  "ok": true,
+  "detail": "[304,304,304]"
+ },
+ {
+  "where": "1280 its next move, drawn",
+  "ok": true,
+  "detail": "Send your partial→"
+ },
+ {
+  "where": "1280 the three headings line up",
+  "ok": true,
+  "detail": "[1092.984375,1092.984375,1092.984375]"
+ },
+ {
+  "where": "1512 population: the example is QcCard173, once",
+  "ok": true,
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":0.7999999343707997,\"act\":\"Send your partial→\",\"over\":[-73.19999694824219,-42.4625244140625,-73.20002746582031,-35.4625244140625],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[-19.4625244140625,-24.51251220703125]}"
+ },
+ {
+  "where": "1512 nothing in it takes focus",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1512 at 0.8",
+  "ok": true,
+  "detail": "0.7999999343707997"
+ },
+ {
+  "where": "1512 wholly inside its box, label and all",
+  "ok": true,
+  "detail": "[-73.19999694824219,-42.4625244140625,-73.20002746582031,-35.4625244140625]"
+ },
+ {
+  "where": "1512 three boxes of 304",
+  "ok": true,
+  "detail": "[304,304,304]"
+ },
+ {
+  "where": "1512 its next move, drawn",
+  "ok": true,
+  "detail": "Send your partial→"
+ },
+ {
+  "where": "1512 the three headings line up",
+  "ok": true,
+  "detail": "[1092.984375,1092.984375,1092.984375]"
+ },
+ {
+  "where": "1717 population: the example is QcCard173, once",
+  "ok": true,
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":0.7999999343707997,\"act\":\"Send your partial→\",\"over\":[-107.35624694824219,-42.4625244140625,-107.37190246582031,-35.4625244140625],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[-19.4625244140625,-58.68438720703125]}"
+ },
+ {
+  "where": "1717 nothing in it takes focus",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1717 at 0.8",
+  "ok": true,
+  "detail": "0.7999999343707997"
+ },
+ {
+  "where": "1717 wholly inside its box, label and all",
+  "ok": true,
+  "detail": "[-107.35624694824219,-42.4625244140625,-107.37190246582031,-35.4625244140625]"
+ },
+ {
+  "where": "1717 three boxes of 304",
+  "ok": true,
+  "detail": "[304,304,304]"
+ },
+ {
+  "where": "1717 its next move, drawn",
+  "ok": true,
+  "detail": "Send your partial→"
+ },
+ {
+  "where": "1717 the three headings line up",
+  "ok": true,
+  "detail": "[1092.984375,1092.984375,1092.984375]"
+ },
+ {
+  "where": "1120 population: the example is QcCard173, once",
+  "ok": true,
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":0.7999999343707997,\"act\":\"Send your partial→\",\"over\":[-7.8718719482421875,-42.4625244140625,-7.8562774658203125,-35.4625244140625],\"h\":[304,304,304],\"fth\":[1150.75,1150.75,1150.75],\"ex\":[-19.4625244140625,40.83123779296875]}"
+ },
+ {
+  "where": "1120 nothing in it takes focus",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1120 at 0.8",
+  "ok": true,
+  "detail": "0.7999999343707997"
+ },
+ {
+  "where": "1120 wholly inside its box, label and all",
+  "ok": true,
+  "detail": "[-7.8718719482421875,-42.4625244140625,-7.8562774658203125,-35.4625244140625]"
+ },
+ {
+  "where": "1120 three boxes of 304",
+  "ok": true,
+  "detail": "[304,304,304]"
+ },
+ {
+  "where": "1120 its next move, drawn",
+  "ok": true,
+  "detail": "Send your partial→"
+ }
+]

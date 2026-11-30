@@ -1,0 +1,127 @@
+[
+ {
+  "where": "1100 population: 15 rows",
+  "ok": true,
+  "detail": "15"
+ },
+ {
+  "where": "1100 How long hidden",
+  "ok": false,
+  "detail": "[true,false]"
+ },
+ {
+  "where": "1100 Got as far as shown",
+  "ok": false,
+  "detail": "[false,true]"
+ },
+ {
+  "where": "1100 no sideways overflow",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1100 no cell outside the card",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1100 Nothing back yet: no sideways overflow",
+  "ok": true,
+  "detail": "[0,0]"
+ },
+ {
+  "where": "1280 population: 15 rows",
+  "ok": true,
+  "detail": "15"
+ },
+ {
+  "where": "1280 How long hidden",
+  "ok": false,
+  "detail": "[true,false]"
+ },
+ {
+  "where": "1280 Got as far as shown",
+  "ok": false,
+  "detail": "[false,true]"
+ },
+ {
+  "where": "1280 no sideways overflow",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1280 no cell outside the card",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1280 Nothing back yet: no sideways overflow",
+  "ok": true,
+  "detail": "[0,0]"
+ },
+ {
+  "where": "1512 population: 15 rows",
+  "ok": true,
+  "detail": "15"
+ },
+ {
+  "where": "1512 How long shown",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1512 Got as far as shown",
+  "ok": false,
+  "detail": "[false,true]"
+ },
+ {
+  "where": "1512 no sideways overflow",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1512 no cell outside the card",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1512 Nothing back yet: no sideways overflow",
+  "ok": true,
+  "detail": "[0,0]"
+ },
+ {
+  "where": "1717 population: 15 rows",
+  "ok": true,
+  "detail": "15"
+ },
+ {
+  "where": "1717 How long shown",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1717 Got as far as shown",
+  "ok": false,
+  "detail": "[false,true]"
+ },
+ {
+  "where": "1717 no sideways overflow",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1717 no cell outside the card",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1717 Nothing back yet: no sideways overflow",
+  "ok": true,
+  "detail": "[0,0]"
+ },
+ {
+  "where": "200% zoom at 1512 (756): no sideways overflow",
+  "ok": true,
+  "detail": "{\"doc\":756,\"vw\":756}"
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "where": "the heading row: #eceae6",
+  "ok": true,
+  "detail": "rgb(236, 234, 230)"
+ },
+ {
+  "where": "its line #dedbd5, at least 54 high",
+  "ok": true,
+  "detail": "[\"rgb(222, 219, 213)\",54]"
+ },
+ {
+  "where": "the heads, in order",
+  "ok": true,
+  "detail": "[\"Date\",\"Agent\",\"Answer\",\"How long\",\"Got as far as\",\"What they said\"]"
+ },
+ {
+  "where": "Special Elite 16, ink",
+  "ok": true,
+  "detail": "[\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 16px rgb(28, 19, 15)\"]"
+ },
+ {
+  "where": "the arrow on the current one only",
+  "ok": true,
+  "detail": "[\"1\",\"0\",\"0\",\"0\",\"0\",\"0\"]"
+ },
+ {
+  "where": "population: months",
+  "ok": true,
+  "detail": "[{\"n\":\"5\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"},{\"n\":\"4\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"},{\"n\":\"3\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"}]"
+ },
+ {
+  "where": "each month: its count chip (22 high, #f1efec), its name at 19",
+  "ok": true,
+  "detail": "[{\"n\":\"5\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"},{\"n\":\"4\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"},{\"n\":\"3\",\"h\":22,\"bg\":\"rgb(241, 239, 236)\",\"font\":\"19px\"}]"
+ },
+ {
+  "where": "population: ten rows",
+  "ok": true,
+  "detail": "10"
+ },
+ {
+  "where": "each: a 36px seal in place of the old mark",
+  "ok": true,
+  "detail": "[36,36,36,36,36,36,36,36,36,36]"
+ },
+ {
+  "where": "each: four steps, one current",
+  "ok": true,
+  "detail": "[[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-reached\",\"is-skip\",\"is-cur\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-reached\",\"is-cur\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"]]"
+ },
+ {
+  "where": "each: the current step in the closed grey, badged as the end, 28px",
+  "ok": true,
+  "detail": "[[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28],[\"rgb(236, 234, 230)\",\"qr170-arw d-end\",28]]"
+ },
+ {
+  "where": "each: named as its step, and dated",
+  "ok": true,
+  "detail": "[[\"Queried\",[\"4 Nov\",\"\",\"\",\"\"]],[\"Full\",[\"15 Jun\",\"–\",\"23 Jul\",\"\"]],[\"Queried\",[\"17 Aug\",\"\",\"\",\"\"]],[\"Queried\",[\"30 Sep\",\"\",\"\",\"\"]],[\"Queried\",[\"18 Oct\",\"\",\"\",\"\"]],[\"Queried\",[\"29 Jun\",\"\",\"\",\"\"]],[\"Queried\",[\"10 Oct\",\"\",\"\",\"\"]],[\"Partial\",[\"19 Jul\",\"14 Aug\",\"\",\"\"]],[\"Queried\",[\"1 Sep\",\"\",\"\",\"\"]],[\"Queried\",[\"10 Aug\",\"\",\"\",\"\"]]]"
+ },
+ {
+  "where": "Ben Okafor: as far as the full; the partial skipped, a dash",
+  "ok": true,
+  "detail": "{\"name\":\"Ben Okafor\",\"seal\":36,\"mono\":0,\"steps\":[\"is-reached\",\"is-skip\",\"is-cur\",\"is-fut\"],\"cur\":2,\"word\":\"Full\",\"badge\":\"qr170-arw d-end\",\"fill\":\"rgb(236, 234, 230)\",\"node\":28,\"dates\":[\"15 Jun\",\"–\",\"23 Jul\",\"\"],\"h\":86.59375}"
+ },
+ {
+  "where": "Rafael Costa: as far as the partial",
+  "ok": true,
+  "detail": "{\"name\":\"Rafael Costa\",\"seal\":36,\"mono\":0,\"steps\":[\"is-reached\",\"is-cur\",\"is-fut\",\"is-fut\"],\"cur\":1,\"word\":\"Partial\",\"badge\":\"qr170-arw d-end\",\"fill\":\"rgb(236, 234, 230)\",\"node\":28,\"dates\":[\"19 Jul\",\"14 Aug\",\"\",\"\"],\"h\":86.59375}"
+ },
+ {
+  "where": "Eleanor Whitlock: the query",
+  "ok": true,
+  "detail": "{\"name\":\"Eleanor Whitlock\",\"seal\":36,\"mono\":0,\"steps\":[\"is-cur\",\"is-fut\",\"is-fut\",\"is-fut\"],\"cur\":0,\"word\":\"Queried\",\"badge\":\"qr170-arw d-end\",\"fill\":\"rgb(236, 234, 230)\",\"node\":28,\"dates\":[\"4 Nov\",\"\",\"\",\"\"],\"h\":86.59375}"
+ },
+ {
+  "where": "rows at least 84 high",
+  "ok": true,
+  "detail": "[86.59375,86.59375,86.59375,86.59375,86.59375,86.59375,86.59375,86.59375,86.59375,86.59375]"
+ },
+ {
+  "where": "framed card A: 6 / 20 / #e3d5c9 1px / 13",
+  "ok": true,
+  "detail": "[\"6px\",\"20px\",\"rgb(227, 213, 201)\",\"1px\",\"13px\"]"
+ },
+ {
+  "where": "hover: #fbf9f6 and the navy edge drawn",
+  "ok": true,
+  "detail": "[\"rgb(251, 249, 246)\",\"3px\",\"rgb(42, 58, 82)\",\"none\"]"
+ }
+]

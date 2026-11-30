@@ -1,0 +1,17 @@
+[
+ {
+  "where": "the line",
+  "ok": false,
+  "detail": "3 need you · 7 in all"
+ },
+ {
+  "where": "its figures: Special Elite 17, upright, ink",
+  "ok": true,
+  "detail": "[\"\\\"Special Elite\\\" 17px normal rgb(28, 19, 15)\",\"\\\"Special Elite\\\" 17px normal rgb(28, 19, 15)\"]"
+ },
+ {
+  "where": "two asked, both waiting",
+  "ok": false,
+  "detail": "3 need you · 2 in all"
+ }
+]

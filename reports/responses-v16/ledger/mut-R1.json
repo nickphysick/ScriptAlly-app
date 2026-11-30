@@ -1,0 +1,57 @@
+[
+ {
+  "where": "1512 population: 7 cards",
+  "ok": true,
+  "detail": "[{\"name\":\"Mei Tanaka\",\"court\":\"agent\",\"w\":372,\"act\":false},{\"name\":\"Clara Beaumont\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Tom Ellery\",\"court\":\"offer\",\"w\":372,\"act\":true},{\"name\":\"Jonathan Marsh\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Daniel O’Rourke\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Marcus Webb\",\"court\":\"agent\",\"w\":372,\"act\":false},{\"name\":\"Sophie Dunn\",\"court\":\"agent\",\"w\":372,\"act\":false}]"
+ },
+ {
+  "where": "1512 no QcCard154 in the carousel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1512 the first card is a your-move one",
+  "ok": false,
+  "detail": "{\"name\":\"Mei Tanaka\",\"court\":\"agent\",\"w\":372,\"act\":false}"
+ },
+ {
+  "where": "1512 every card 372 wide",
+  "ok": true,
+  "detail": "[372,372,372,372,372,372,372]"
+ },
+ {
+  "where": "1512 14 between cards",
+  "ok": true,
+  "detail": "386"
+ },
+ {
+  "where": "1280 population: 7 cards",
+  "ok": true,
+  "detail": "[{\"name\":\"Mei Tanaka\",\"court\":\"agent\",\"w\":372,\"act\":false},{\"name\":\"Clara Beaumont\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Tom Ellery\",\"court\":\"offer\",\"w\":372,\"act\":true},{\"name\":\"Jonathan Marsh\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Daniel O’Rourke\",\"court\":\"you\",\"w\":372,\"act\":true},{\"name\":\"Marcus Webb\",\"court\":\"agent\",\"w\":372,\"act\":false},{\"name\":\"Sophie Dunn\",\"court\":\"agent\",\"w\":372,\"act\":false}]"
+ },
+ {
+  "where": "1280 no QcCard154 in the carousel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1280 the first card is a your-move one",
+  "ok": false,
+  "detail": "{\"name\":\"Mei Tanaka\",\"court\":\"agent\",\"w\":372,\"act\":false}"
+ },
+ {
+  "where": "1280 every card 372 wide",
+  "ok": true,
+  "detail": "[372,372,372,372,372,372,372]"
+ },
+ {
+  "where": "1280 14 between cards",
+  "ok": true,
+  "detail": "386"
+ },
+ {
+  "where": "the arrow moves one card (386)",
+  "ok": false,
+  "detail": "772"
+ }
+]
