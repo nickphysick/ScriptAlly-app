@@ -63,14 +63,6 @@ export function sinceLine(status: QueryStatus | string, steps: readonly ThreadSt
   return d ? `${who} since ${d}` : who;
 }
 
-/** "Day 28": the row's own day while it is open; a closed query's is how long it lasted */
-export function dayWord(dayN: number | null, sentMs: number | null, closedMs: number | null, closed: boolean): string | null {
-  if (!closed) return dayN != null ? `Day ${dayN}` : null;
-  if (sentMs == null || closedMs == null) return null;
-  const mid = (x: number) => new Date(x).setHours(0, 0, 0, 0);
-  return `Day ${Math.max(0, Math.round((mid(closedMs) - mid(sentMs)) / 86_400_000))}`;
-}
-
 /** every item sent or asked for so far */
 export const materialCount = (groups: readonly MatGroup[]): number => groups.reduce((n, g) => n + g.items.length, 0);
 

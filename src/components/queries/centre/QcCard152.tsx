@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import { type QcRow } from "../../../lib/qcSummary";
 import { type QueryState } from "../../../lib/queryState";
-import { STAGE_COLOURS, STAGE_TRACKING, bandBackground, bandInk, lightBand, quietBackground, stageOf, statusBand } from "../../../lib/stageColours";
+import { STAGE_COLOURS, bandBackground, bandInk, lightBand, quietBackground, stageOf, statusBand } from "../../../lib/stageColours";
 import { isQuietCard } from "../../../lib/qc154";
 import {
   askChips, buildThread, dayLabel, materialGroups, replyBox, viaKind,
@@ -55,7 +55,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { offerLine169, dayWord, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { offerLine169, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -251,8 +251,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* Plumage colours v1 — the card's band is its status's (requested lighter than sent). Plumage colours v2: no outline */
   const band = statusBand(r.status);
   const stageVars = { ["--band" as string]: band, ["--tint" as string]: sc.tint, ["--edge" as string]: sc.edge, ["--mark" as string]: sc.mark,
-    ["--fdisc" as string]: quiet ? `linear-gradient(90deg, ${band}, #fff)` : lightBand(r.status),
-    ...(k169 ? { ["--wm" as string]: STAGE_TRACKING[stage].behind, ["--wd" as string]: STAGE_TRACKING[stage].behindInk } : {}) } as React.CSSProperties;
+    ["--fdisc" as string]: quiet ? `linear-gradient(90deg, ${band}, #fff)` : lightBand(r.status) } as React.CSSProperties;
   /* v168 — a step open in place is not a journey: the book, the tabs and the footer stay (only the composer folds them) */
   const jOpen = !!p.composer;
   const tip = useTip();
@@ -586,9 +585,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const roles = k169 ? roles169(thread) : null;
   if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "old") roles.set(k, "slip");
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
+  /* v169.1 — the countdown: only a query with nothing after it, waiting (never once it has gone quiet), with a date to count to */
+  const alone = thread.filter((x) => x.t === "msg").length === 1;
+  const cdShare = k169 && r.status === QueryStatus.QUERIED && (alone || mut168("169A2")) && (d.state === "agent" || d.state === "nudge") ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
+  const countdown = cdShare != null && d.replyMs != null ? { share: cdShare, date: dayLabel(d.replyMs, nowMs) } : null;
   const trackingPane = (
     <div className={`qc152-th${buildId === r.id && !k169 ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
-      {k169 ? <Behind169 status={r.status} day={dayWord(r.dayN ?? null, r.sentMs ?? null, d.closedMs, d.state === "closed")} arc={share}
+      {k169 ? <Behind169 countdown={countdown}
         sig={`${r.id}|${shown.map((x) => x.key).join()}|${unfold}|${showDraft}|${p.editingId ?? ""}`} /> : null}
       {folded ? (
         <button type="button" className="qc152-coll" data-qc152="fold" onClick={() => setUnfold(true)}>{folded} earlier {folded === 1 ? "step" : "steps"} · show</button>
