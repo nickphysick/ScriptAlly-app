@@ -142,7 +142,7 @@ test("E1 · gone quiet", async ({ page }) => {
     const stamps = (await bubbles(page)).map((b) => b.stamp);
     L.check(`${k}: the capsule keeps its name and marker; z's hidden at rest`, r.word === (k === "quietp" ? "Partial sent" : "Queried") && r.marker === "out" && r.zz === "0" && r.sizes.join() === "11px,13px,15px", r);
     L.check(`${k}: the joins are navy dots`, r.joins.length === 3 && r.joins.every((j) => /repeating-linear-gradient/.test(j) && /rgb\(42, 58, 82\)/.test(j)), r.joins);
-    L.check(`${k}: the footer`, r.lead === "Gone quiet" && r.sub === `No reply since ${stamps[stamps.length - 1]}` && JSON.stringify(r.btns) === JSON.stringify([`${k === "quiet" || k === "quietp" ? "Nudge" : "Nudge again"}:outline:nudge`, "Close the query:navy:close"]) && r.fits && !r.cd, r);
+    L.check(`${k}: the footer`, r.lead === "Gone quiet" && r.sub === `No reply since ${stamps[stamps.length - 1]}` && JSON.stringify(r.btns) === JSON.stringify(["Heard back? Record it:outline:resp", `${k === "quiet" || k === "quietp" ? "Nudge" : "Nudge again"}:outline:nudge`, "Close the query:navy:close"]) && r.fits && !r.cd, r);
     if (mut("E1")) await css(page, ".k169 .k169-zz { opacity: 1 !important; }");
     await page.mouse.move(1100, 500); await page.waitForTimeout(600);
     L.check(`${k}: the z's show on hover`, await page.evaluate((c) => getComputedStyle(document.querySelector(`${c} [data-k169='zz']`)!).opacity === "1", CARD), "");

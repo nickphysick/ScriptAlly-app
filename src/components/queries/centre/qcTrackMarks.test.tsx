@@ -30,7 +30,7 @@ describe("SM3-7 the track draws with StatusDot", () => {
       expect(n, s).toHaveLength(4);
       for (const x of n) {
         /* the wrapper is 12px, except an R&R query's current step (17px, so StatusDot draws the ringed arrows: SM3-10) */
-        const px = s === QueryStatus.REVISE_RESUBMIT && x.state === "cur" ? 17 : 12;
+        const px = x.state === "cur" && (s === QueryStatus.REVISE_RESUBMIT || s === QueryStatus.OFFER || s === QueryStatus.SIGNED) ? 17 : 12; /* v169.1.1: an Offer states its drawn size too */
         expect(x.inner, `${s}: a StatusDot`).toMatch(new RegExp(`^<span aria-hidden="true" style="width:${px}px;height:${px}px;flex-shrink:0;display:inline-flex[^"]*"><svg width="${px}" height="${px}" viewBox="0 0 24 24"`));
         expect(x.inner, `${s}: the track's CSS colours it`).not.toMatch(/color:#/);
       }

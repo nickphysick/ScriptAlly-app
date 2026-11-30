@@ -161,6 +161,12 @@ const CENTRE_R = 6.5;
  *  path and transform, design-refs/query-card-v169-1, never redrawn). Even-odd, so the breather hole and the slit are see-through. The first sub-path alone is its outline, for an
  *  Offer step not yet reached. */
 const NIB_BODY = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2Z";
+/** ⚠️ Query card v169.1.1 — under this RENDERED size the nib is a solid silhouette, no slit and no hole (they close up), as
+ *  Revise & Resubmit drops its ring. StatusDot is told the size, so a caller whose CSS draws the svg bigger than the size
+ *  it passes states the size that is drawn (QcSlip153's track). */
+const NIB_CUT_FROM = 16;
+/** qc16911.measure.ts's break for N3 (never in production) */
+const solidOff = (): boolean => import.meta.env.MODE !== "production" && ((globalThis as { __qc168mut?: string[] }).__qc168mut?.includes?.("169N3") ?? false);
 export const NIB_FILL = "translate(12 11.3) scale(1.55) translate(-12 -11.3)";
 export const NIB = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2 11.3a1.2 1.2 0 1 0-2.4 0a1.2 1.2 0 1 0 2.4 0ZM11.62 12.5h.76v4.9h-.76Z";
 /** Revise & Resubmit at 16px and over: four strokes at 1.8 inside the ring. */
@@ -185,7 +191,9 @@ const renderRing = (spec: DotSpec, size: number, reached: boolean): React.ReactN
       return <path d={PHONE_SEAL.solid} fill="currentColor" fillRule="evenodd" stroke="none" />;
     }
     return reached
-      ? <path transform={NIB_FILL} d={NIB} fill="currentColor" fillRule="evenodd" stroke="none" />
+      ? size < NIB_CUT_FROM && !solidOff()
+        ? <path transform={NIB_FILL} d={NIB_BODY} fill="currentColor" stroke="none" />
+        : <path transform={NIB_FILL} d={NIB} fill="currentColor" fillRule="evenodd" stroke="none" />
       : <path transform={NIB_FILL} d={NIB_BODY} strokeWidth={1.2} strokeLinejoin="round" />;
   }
   if (spec.arrows) {

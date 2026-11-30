@@ -24,12 +24,14 @@ export const Foot: React.FC<{ late: boolean; icon: FootIconIn; lead: string; sub
   /** Query card v169 — how far the wait has run (0–1): a bar under the words; null or absent, none */
   bar?: number | null;
   /** Query card v169.1 — one row: the pill, the other action outlined, then the primary (gone quiet, on a desktop) */
-  inline?: boolean }> = ({ late, icon, lead, sub, outer, primary, others, bar, inline }) => {
+  inline?: boolean;
+  /** v169.1.1 — a small underlined link under the words ("Heard back? Record it") */
+  under?: FootAction | null }> = ({ late, icon, lead, sub, outer, primary, others, bar, inline, under }) => {
   const disc = icon.k === "clock" ? <span className="qc152-fc" data-qc152="foot-icon" aria-hidden="true">{CLOCK}</span>
     : icon.k === "node" ? <span className="qc152-fc" data-qc152="foot-icon" aria-hidden="true">{icon.node}</span>
     : icon.k === "ring" ? <span className="qc152-fr" data-qc152="foot-icon" style={{ ["--p" as string]: String(icon.p) }} aria-hidden="true" />
     : <span className={`qc152-fg${icon.k === "grey" ? " grey" : ""}`} data-qc152="foot-icon" aria-hidden="true">{StepGlyph({ status: icon.status, kind: null })}</span>;
-  const words = <div className="qc152-rft"><b data-qc152="reply-lead">{lead}</b><span data-qc152="reply-sub">{sub}</span>{bar != null ? <i className="k169-wb" data-k169="wait" aria-hidden="true"><i style={{ width: `${Math.round(bar * 100)}%` }} /></i> : null}</div>;
+  const words = <div className="qc152-rft"><b data-qc152="reply-lead">{lead}</b><span data-qc152="reply-sub">{sub}</span>{bar != null ? <i className="k169-wb" data-k169="wait" aria-hidden="true"><i style={{ width: `${Math.round(bar * 100)}%` }} /></i> : null}{under ? <button type="button" className="k169-heard" {...under.hook} data-act={under.act} onClick={under.run}>{under.label}</button> : null}</div>;
   const prim = primary ? <button type="button" className={`qc152-rbtn ${primary.tone === "navy" ? "nv" : "gh"}`} {...primary.hook} data-tone={primary.tone} data-act={primary.act}
     onClick={primary.run}>{primary.label}{primary.arrow ?? primary.tone === "navy" ? ARW : null}</button> : null;
   const rest = others.filter((x): x is FootAction => !!x);

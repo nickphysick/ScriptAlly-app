@@ -747,9 +747,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
              replied" moves to the strip's ⋯, so a late reply keeps its door. */
           if (k169 && d.state === "quiet") {
             const q = quietFoot169(d.steps, d.foot.nudgeMs, nowMs);
-            return <Foot late={false} icon={{ k: "clock" }} lead="Gone quiet" sub={q.sub} inline
+            const nrmn = !!d.foot.policyClose && !mut168("169N1");
+            return <Foot late={false} icon={{ k: "clock" }} lead="Gone quiet" sub={nrmn ? `No reply means no from ${first}` : q.sub} inline
               primary={{ label: "Close the query", tone: "navy", act: "close", run: () => g168(() => p.onFoot?.("close")), hook: { "data-qc152": "reply-btn" } }}
-              others={[{ label: q.nudged ? "Nudge again" : "Nudge", act: "nudge", run: () => g168(() => p.onFoot?.("nudge")), hook: { "data-qc1522": "foot-link" } }]}
+              /* v169.1.1 — no reply means no: no nudge, against the agent's own policy (Expected back v2.1's one rule) */
+              others={[nrmn ? { label: "Record it", act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-link" } }
+                : { label: q.nudged ? "Nudge again" : "Nudge", act: "nudge", run: () => g168(() => p.onFoot?.("nudge")), hook: { "data-qc1522": "foot-link" } }]}
+              under={nrmn || mut168("169N2") ? null : { label: "Heard back? Record it", act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-k169": "heard" } }}
               outer={{ "data-qc1522": "footer", "data-act": "close" }} />;
           }
           const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn", ...(p.practice ? { "data-door": ft.button.act } : {}) } as Record<string, string> } : null;

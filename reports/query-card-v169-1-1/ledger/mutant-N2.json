@@ -1,0 +1,32 @@
+[
+ {
+  "name": "1440 quiet",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ },
+ {
+  "name": "1440 quiet1",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ },
+ {
+  "name": "1440 quiet2",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet1",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet2",
+  "ok": false,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[],\"fits\":true}"
+ }
+]

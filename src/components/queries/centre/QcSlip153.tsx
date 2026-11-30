@@ -82,7 +82,7 @@ export const Track153: React.FC<{ t: SlipTrack; status?: string; quiet?: boolean
         <React.Fragment key={i}>
           {i ? <i className={`qc153-ln qc153-ln--${t.links[i - 1]}`} data-qc153="link" data-state={t.links[i - 1]} aria-hidden="true" /> : null}
           <span className={`qc153-nd qc153-nd--${n}`} data-qc153="node" data-state={n} title={NODE_TITLE[i]}>
-            <StatusDot status={st} overrideSize={rr ? RR_CUR_WRAP : STEP_WRAP} tone="inherit" reached={reached} decorative />
+            <StatusDot status={st} overrideSize={rr || (i === 3 && n === "cur" && !t.end) ? RR_CUR_WRAP : STEP_WRAP} tone="inherit" reached={reached} decorative />
             {n === "cur" ? <b className={`qc153-arw qc153-arw--${t.dir}${quiet ? " qc153-arw--quiet" : ""}`} data-qc153="arrow" data-dir={t.dir} data-quiet={quiet ? "" : undefined} aria-hidden="true">{quiet ? ZZZ153 : t.dir === "in" ? A_IN : t.dir === "out" ? A_OUT : A_END}</b> : null}
           </span>
         </React.Fragment>

@@ -21,8 +21,8 @@ Ref: design-refs/query-card-v169-1/ (html sha256 69639963…7511). Report: repor
 1. **No mark behind the thread, on any card.** `STAGE_TRACKING` keeps only the postmark; `dayWord` is gone.
 2. **The countdown** is drawn only for a Queried query whose thread is one event, waiting, with a reply date: min(176, free − 40), not under 96. Never once gone quiet.
 3. **Lifted:** the query while it is the only event (`big`); the newest nudge while it is the newest event (`nudge`, which also wears `k169-big`), quoting the query. No nudge on this card draws "Following up"; other readers of the thread keep it.
-4. **The bare nib** (`NIB_FILL` + `NIB`, StatusDot). A step not reached is its outline. The phone keeps lib/phoneOffer.
-5. **Gone quiet, desktop:** flat band, `data-k169-quiet`, the z's in Track169, one footer row (`Foot` `inline`). "Nudge" until there has been one, then "Nudge again"; the date is the last nudge's or the last thing sent. Both buttons show even where no reply means no (this card only; the list and the desks keep v2.1's rule). "{First} replied" moves to the strip's ⋯.
+4. **The bare nib** (`NIB_FILL` + `NIB`, StatusDot). A step not reached is its outline. **(v169.1.1)** Under 16px drawn it is the solid silhouette (`NIB_CUT_FROM`); a caller whose CSS draws it bigger states the drawn size. The phone keeps lib/phoneOffer.
+5. **Gone quiet, desktop:** flat band, `data-k169-quiet`, the z's in Track169, one footer row (`Foot` `inline`). "Nudge" until there has been one, then "Nudge again"; the date is the last nudge's or the last thing sent. **(v169.1.1)** Where no reply means no (`foot.policyClose`, v2.1's one rule) there is no nudge: "No reply means no from {first}", and "Record it" takes its place, outlined. Elsewhere "Heard back? Record it" is a link under the line. "{First} replied" stays in the strip's ⋯ on both.
 6. **Notes** open at the newest.
 7. **Rulings on v169:** the phone's Offer stays frozen; a pass keeps its badge; notes oldest first; the gone-quiet strip is flat.
 

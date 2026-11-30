@@ -29,10 +29,9 @@ const db = getFirestore(app);
 const { user } = await signInWithEmailAndPassword(getAuth(app), EMAIL, PASSWORD);
 const uid = user.uid;
 const PREFIX = "q169-";
-const DAY = 86_400_000;
 const NOW = Date.now();
 /* at local noon, so a day is never split by the clock */
-const at = (ago) => { const d = new Date(NOW - ago * DAY); d.setHours(12, 0, 0, 0); return ago < 0 ? d.getTime() : Math.min(d.getTime(), NOW); };
+const at = (ago) => { const d = new Date(NOW); d.setDate(d.getDate() - ago); /* calendar days: hours cross the clock change after 23:00 */ d.setHours(12, 0, 0, 0); return ago < 0 ? d.getTime() : Math.min(d.getTime(), NOW); };
 const iso = (ago) => new Date(at(ago)).toISOString();
 
 async function wipe() {
@@ -84,6 +83,7 @@ const CASES = {
   nudgebare: ["Greg Panetta", "Queried", [["q", "Queried", 89, {}], ["n1", NUDGE, 22, {}]], { lastNudgeSentDate: iso(22), nudgeDate: iso(22) }],
   quiet1: ["Greg Panetta", "Queried", [q(120), ["n1", NUDGE, 60, {}]], { lastNudgeSentDate: iso(60), nudgeDate: iso(60) }],
   quiet2: ["Greg Panetta", "Queried", [q(200), ["n1", NUDGE, 110, {}], ["n2", NUDGE, 60, {}]], { lastNudgeSentDate: iso(60), nudgeDate: iso(60) }],
+  quietnr: ["Greg Panetta", "Queried", [q(120)], {}],
   quietp: ["Greg Panetta", "Partial Sent", [q(300), preq(280), psent(278)], {}],
   quiet: ["Quentin Ash", "Queried", [q(200)], {}],
 };
@@ -107,7 +107,7 @@ for (const [k, [name, status, steps, extra]] of Object.entries(CASES)) {
   b.set(doc(db, "users", uid, "agents", A), {
     id: A, userId: uid, name, agency: k === "rr" ? "Vane & Vane Literary" : "", email: `${A}@example.test`, website: "", genres: [], notes: "", agentNotes: "", mswlNotes: "",
     twitter: "", bluesky: "", instagram: "", socials: [], city: "London", country: "GB", submissionStatus: "Open", submissionMethod: "Email", responseTimeWeeks: 8,
-    noResponseMeansNo: true, starRating: 3, setAside: false, importedNeedsReview: false, dateAdded: iso(300), lastCheckedDate: iso(5),
+    noResponseMeansNo: k === "quietnr" || !/^quiet|^nudge/.test(k), starRating: 3, setAside: false, importedNeedsReview: false, dateAdded: iso(300), lastCheckedDate: iso(5),
     materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"],
   });
   b.set(doc(db, "users", uid, "queries", Q), { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: first != null ? iso(first) : "", status, sendMethod: "Email",

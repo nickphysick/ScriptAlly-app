@@ -30,12 +30,12 @@ export const NUDGE_MARK = (
 const HOLD = <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="#1c130f" strokeWidth="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M7 10h6" strokeLinecap="round" /></svg>;
 
 /** the glyph for a step: a StatusDot for a status, the "!" for a nudge, the offer's for telling others about one */
-export function StepGlyph({ status, kind }: { status: QueryStatus | null; kind: "nudge" | "reply" | "told" | null }) {
+export function StepGlyph({ status, kind, size = 18 }: { status: QueryStatus | null; kind: "nudge" | "reply" | "told" | null; size?: number }) {
   if (kind === "nudge") return NUDGE_MARK;
   /* follow-up 4 — the ref's speech bubble, its own mark (never a StatusDot: the entry has no status) */
   if (kind === "reply") return <ReplyMark />;
   if (kind === "told") return <StatusDot status={QueryStatus.OFFER} overrideSize={18} decorative />;
-  return status ? <StatusDot status={status} overrideSize={18} decorative /> : HOLD;
+  return status ? <StatusDot status={status} overrideSize={size} decorative /> : HOLD;
 }
 
 /* §2.2 the full manuscript's own small mark (stacked pages) — it keeps it (Material icons v1) */
@@ -133,7 +133,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           <div className="qc152-fq" data-qc152="follows"><i /><b>Following up</b><span>{b.follows}</span></div>
         ) : null}
         <div className="qc152-bw">
-          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
+          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind, size: q?.role === "old" ? 13 : 18 })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
           <div className="qc152-qx">
             <div className="qc152-r1">
               {q?.role === "offer" ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}

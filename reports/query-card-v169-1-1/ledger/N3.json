@@ -1,0 +1,122 @@
+[
+ {
+  "name": "the Queries list (6 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card offer Tracking (9 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card offer agent (9 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card offer materials (8 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card offer notes (9 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card told Tracking (10 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card told agent (9 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card told materials (8 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card told notes (9 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card signed Tracking (10 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card signed agent (9 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card signed materials (8 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "card signed notes (8 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Birds-eye (2 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Responses (2 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "the Dashboard (2 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "the Contact list (1 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "To-do (5 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Analytics (3 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Manuscripts (0 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Packages (0 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "the agent card (3 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "Search (4 nibs, 1 under 16)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "the landing page (0 nibs, 0 under 16)",
+  "ok": true,
+  "got": "[]"
+ }
+]
