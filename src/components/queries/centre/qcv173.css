@@ -39,8 +39,10 @@
 /* compact: the collection's rows (ref `.rcs.v16 .rcr .stp`) */
 .qr170-steps[data-size="compact"] .qr170-sp { gap: 5px; }
 .qr170-steps[data-size="compact"] .qr170-sn { width: 28px; height: 28px; }
-.qr170-steps[data-size="compact"] .qr170-sn > :not(.qr170-arw) svg,
-.qr170-steps[data-size="compact"] .qr170-sn > svg { width: 14px; height: 14px; }
+.qr170-steps[data-size="compact"] .qr170-sn > :not(.qr170-arw) svg { width: 14px; height: 14px; }
+/* ⚠️ 12, not the ref's 14: StatusDot's ring fills more of its box than the ref's glyph does (the ref's draws 9px), and at
+   14 the badge covers the ring's top right. At 12 it draws 10px, clear of the badge. */
+.qr170-steps[data-size="compact"] .is-cur .qr170-sn > :not(.qr170-arw) svg { width: 12px; height: 12px; }
 .qr170-steps[data-size="compact"] .qr170-sp + .qr170-sp::before { top: 14px; right: calc(50% + 15px); left: calc(-50% + 15px); }
 
 /* ══ the card (ref `.qn`): framed card A ══ */
