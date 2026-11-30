@@ -603,12 +603,12 @@ test("L17 · the opening state: defaults on a fresh session; the smart panel kep
     chips: document.querySelectorAll(`${V}.lf-apc`).length,
     closed: (() => { const li = document.querySelector(`${V}.qs172-rb[data-k='closed']`)?.closest("li"); return li ? !li.classList.contains("off") : null; })(),
     lastKey: [...document.querySelectorAll<HTMLElement>(`${V}.qc169 [data-qc1511='group'], ${V}.qc169 [data-qc153='fold']`)].map((e) => e.dataset.k).pop(),
-    closedFolded: !!document.querySelector(`${V}.qc169 [data-qc153='fold'][data-k='closed']`),
+    closedFolded: !!document.querySelector(`${V}.qc169 [data-k='closed'] [data-qld='fold']`),
     bar: (document.querySelector(`${V}[data-qc151='toolbar']`)?.textContent ?? "").slice(0, 160),
   }), V);
   const d = await read();
-  L.check("Group: Action", d.group === "Action", `${d.group} · bar "${d.bar}"`);
-  L.check("Sort: Next due ↑", /^Next due\s*↑$/.test(d.sort), d.sort);
+  L.check("Group: What’s next", d.bar.includes("Group:What’s next"), `${d.group} · bar "${d.bar}"`);
+  L.check("Sort: Next date ↑", /^Next date\s*↑$/.test(d.sort), d.sort);
   L.check("no filters applied", d.chips === 0, `${d.chips} chips`);
   L.check("Closed shown (its key row lit)", d.closed === true, String(d.closed));
   L.check("Closed last, folded to its line", d.lastKey === "closed" && d.closedFolded, `${d.lastKey} · folded ${d.closedFolded}`);
