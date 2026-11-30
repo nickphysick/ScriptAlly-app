@@ -359,7 +359,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     lastScroll.current = { k, n: thread.length };
     if (was && was.k === k && thread.length < was.n) return;
     if (el && p.tab === "tracking") el.scrollTop = el.scrollHeight;
-    else if (el) el.scrollTop = 0;
+    /* v169.1 — Notes run oldest first and open at the newest, above the writing box */
+    else if (el) el.scrollTop = k169 && p.tab === "notes" && !mut168("169D1") ? el.scrollHeight : 0;
   }, [r.id, p.tab, thread.length, !!p.composer, p.draft?.status, p.draft?.kind]);
   /* v164 — the toast takes its own row above the footer, so the thread's box shortens when it arrives: the thread stays
      at its end (only on arriving — on leaving, the box grows and nothing needs to move) */
