@@ -72,7 +72,7 @@ const arrival = (page: Page) => page.evaluate(() => {
   const R = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? { top: Math.round(r.top * 10) / 10, bottom: Math.round(r.bottom * 10) / 10, left: Math.round(r.left * 10) / 10, right: Math.round(r.right * 10) / 10, h: Math.round(r.height * 10) / 10 } : null; };
   const run = q('[data-twa="run"]')!;
   const deskCol = q('[data-tws="desk-col"]')!;
-  const line = q(".twa-line");
+  const line = q('[data-twa="line"]');
   const sc = root.closest<HTMLElement>(".wpg-scroll");
   return {
     openRows: root.querySelectorAll('[data-tws-row][aria-current="true"]').length,
@@ -80,7 +80,7 @@ const arrival = (page: Page) => page.evaluate(() => {
     navyBars: deskCol.querySelectorAll(".tws-wh").length,
     run: R(run), runScrollH: run.scrollHeight, runClientH: run.clientHeight,
     deskCol: R(deskCol), deskPadTop: parseFloat(getComputedStyle(deskCol).paddingTop),
-    head: R(q(".twa-head h2")), headRow: R(q(".twa-head")),
+    head: R(q('[data-twa="title"]')), headRow: R(q(".tws-wh")),
     piles: [...root.querySelectorAll('[data-twa-pile]')].map((p) => ({ id: p.getAttribute("data-twa-pile"), ...R(p), count: p.querySelector('[data-twa="count"]')?.textContent, discs: p.querySelectorAll(".twa-av").length, more: p.querySelector(".twa-more")?.textContent ?? null })),
     line: line ? { ...R(line), visible: getComputedStyle(line).display !== "none", dots: line.querySelectorAll("[data-twa-dot]").length, labels: [...line.querySelectorAll(".twa-lab")].map((l) => l.textContent), bracket: !!line.querySelector('[data-twa="bracket"]') } : null,
     hawk: q('[data-twa="say"]')?.textContent ?? null,
@@ -116,8 +116,9 @@ for (const vp of SIZES) {
     note(`arrival-${vp.width}`, a);
     await page.screenshot({ path: `${DIR}/shots/arrival-${vp.width}.png` });
     expect(a.openRows, "no row open").toBe(0);
-    expect(a.deskCards, "no desk card").toBe(0);
-    expect(a.navyBars, "no navy bar").toBe(0);
+    /* RE-POINTED (Where to start v3): it stands in the desk's own frame, so one desk and one navy bar */
+    expect(a.deskCards, "the desk's frame").toBe(1);
+    expect(a.navyBars, "the desk's bar").toBe(1);
     expect(a.runScrollH, "the run-through fits its height").toBeLessThanOrEqual(a.runClientH + 1);
     /* top-aligned with where the desk's bar starts: the desk column's own padding */
     expect(Math.abs(a.headRow!.top - (a.deskCol!.top + a.deskPadTop)), "heading row starts where the desk bar does").toBeLessThanOrEqual(1);
@@ -238,12 +239,11 @@ test("the load outline takes the run-through's shape: nothing moves when the tas
   await page.waitForTimeout(1500);
   const geom = () => page.evaluate(() => {
     const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
-    const t = (e: Element | null) => (e ? Math.round(e.getBoundingClientRect().top * 100) / 100 : null);
+    const box = (e: Element | null) => { const r = e?.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map((n) => Math.round(n * 10) / 10) : null; };
     return {
       phase: root.querySelector('[data-tws="workspace"]')?.getAttribute("data-twl-phase") ?? null,
       outline: root.querySelector('[data-tws="desk-col"] [data-twl-out]')?.getAttribute("data-twl-out") ?? null,
-      head: t(root.querySelector('[data-tws="desk-col"] .twa-head h2')), headRow: t(root.querySelector('[data-tws="desk-col"] .twa-head')),
-      piles: [...root.querySelectorAll('[data-tws="desk-col"] .twa-pile')].map(t),
+      rail: box(root.querySelector('[data-twr="rail"]')), desk: box(root.querySelector('[data-tws="desk-col"]')),
     };
   });
   const loading = await geom();
@@ -258,8 +258,10 @@ test("the load outline takes the run-through's shape: nothing moves when the tas
   expect(loading.phase).toBe("outline");
   expect(loading.outline).toBe("run");
   expect(loaded.phase).toBe("loaded");
-  expect(loaded.headRow).toBe(loading.headRow);
-  expect(loaded.head).toBe(loading.head);
-  expect(loaded.piles[0]).toBe(loading.piles[0]);
+  /* RE-POINTED (Where to start v3): v3 leaves the page-load states as they were (the outline is still v2's card), so the
+     heading and the piles no longer keep their tops across the swap; the list's rail and the page still do not move */
+  expect(loading.rail, "the rail is there while loading").toBeTruthy();
+  expect(loaded.rail).toEqual(loading.rail);
+  expect(loaded.desk).toEqual(loading.desk);
   expect(atSwap.reduce((s, e) => s + e.v, 0)).toBe(0);
 });

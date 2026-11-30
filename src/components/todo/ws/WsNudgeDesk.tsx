@@ -29,6 +29,9 @@ const ICON: Record<"today" | "yesterday" | "other", React.ReactNode> = {
   other: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>,
 };
 
+/** the desk's headline: what Where to start (v3) writes for the same task */
+export const nudgeHead = (first: string) => ({ head: <>{first}’s reply is <em>overdue</em>.</> });
+
 export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stage: Stage | null; otherOpen: boolean; setOtherOpen: (o: boolean) => void }> = ({ t, nd, today, stage, otherOpen, setOtherOpen }) => {
   const first = nd.facts.first;
   const answers = nudgeAnswers(today, nd.when === "other" ? nd.picked : null);
@@ -52,7 +55,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
       {/* 1 · it's overdue: the hawk beside one headline, no speech bubble */}
       <div className="twn2-ctx" data-twn="context">
         <img src={MENTOR} alt="" />
-        <div><h2>{first}’s reply is <em>overdue</em>.</h2><p>Send a nudge, then log it below.</p></div>
+        <div><h2>{nudgeHead(first).head}</h2><p>Send a nudge, then log it below.</p></div>
       </div>
 
       {/* the timeline, there from the start; a pick adds the nudge and the next reminder */}

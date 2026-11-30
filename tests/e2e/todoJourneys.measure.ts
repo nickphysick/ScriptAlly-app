@@ -177,7 +177,8 @@ if (want("J2")) for (const vp of SIZES) test(`J2 · list, desk and card as one f
   expect.soft(f.marks, "the preview card is unmarked").toEqual([]);
   if (f.thread) {
     expect.soft(f.barShadow ?? "", "a 4px stage line under the navy bar").toContain("0px -4px 0px 0px inset");
-    expect.soft(f.wpBg ?? "", "the card column's ground starts at the stage tint").toMatch(/linear-gradient/);
+    /* RE-POINTED (Where to start v3 · Phase 3): plain paper, no gradient */
+    expect.soft(f.wpBg ?? "", "plain paper behind the card").not.toMatch(/gradient/);
   }
   /* no edge of the turned card's shadow is cut: the column and the workspace both hold it */
   if (f.pvz && f.wp && f.ws) {

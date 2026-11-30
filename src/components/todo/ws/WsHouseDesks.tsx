@@ -126,12 +126,14 @@ export const WhyTip: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 };
 
 /* ── "Fill in what you sent", one query: the step card and everything round it (WsBatch54 saves) ───────────────────── */
+export const fillHead = (first: string) => ({ head: <>What <em>materials</em> did you send to {first}?</> });
+export const asksHead = (first: string) => ({ head: <>What <em>materials</em> does {first} ask for?</> });
 export const FillBody: React.FC<{
   id: string; first: string; agency: string; asks: HouseAsks | null; a: HouseAnswer; set: (a: HouseAnswer) => void; book: Book; busy: boolean;
   last: { first: string; a: HouseAnswer } | null; onSame: () => void; onChangeAsks: () => void; data: Record<string, unknown>;
 }> = ({ id, first, agency, asks, a, set, book, busy, last, onSame, onChangeAsks, data }) => (
   <div className="tjd" data-tj="desk" data-tj-kind="fill" {...data}>
-    <DeskHead head={<>What <em>materials</em> did you send to {first}?</>} sub={asks ? `Filled in from what ${first} asks for. Check it against what you actually sent.` : "Tick what you sent."} />
+    <DeskHead {...fillHead(first)} sub={asks ? `Filled in from what ${first} asks for. Check it against what you actually sent.` : "Tick what you sent."} />
     <AsksCard agency={agency} first={first} asks={asks} onChange={onChangeAsks} />
     <DeskSteps label="What you sent" solo steps={[{ key: `fill:${id}`, title: "What you sent", state: "on", body: <>
       <MatTiles key={id} a={a} set={set} book={book} words={{ group: `What went to ${first}`, add: "+ Something else went too", ph: "What else went?" }} />
@@ -147,7 +149,7 @@ const GLOBE = <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10
 export const WsAsksDesk: React.FC<{ k: string; first: string; agency: string; site: string | null; a: HouseAnswer; set: (a: HouseAnswer) => void; book: Book; busy: boolean;
   last: { first: string; a: HouseAnswer } | null; onSame: () => void }> = ({ k, first, agency, site, a, set, book, busy, last, onSame }) => (
   <div className="tjd" data-tj="desk" data-tj-kind="asks">
-    <DeskHead head={<>What <em>materials</em> does {first} ask for?</>} sub={`Check ${poss(agency)} guidelines, then tick what they ask for.`} />
+    <DeskHead {...asksHead(first)} sub={`Check ${poss(agency)} guidelines, then tick what they ask for.`} />
     {site ? <p className="tjh-site" data-tjh="site">{GLOBE}<span>Not sure? <b>{agency}</b> lists it on their site.</span><a className="tjh-lk" data-tjh="site-go" href={site} target="_blank" rel="noopener noreferrer">Open their site ↗</a></p> : null}
     <DeskSteps label="What they ask for" solo steps={[{ key: `asks:${k}`, title: "What they ask for", small: "Tick everything on their list.", state: "on", body: <>
       <MatTiles key={k} a={a} set={set} book={book} openingOnly words={{ group: `What ${first} asks for`, add: "+ Something else", ph: "What else do they ask for?", lead: "They ask for the first …" }} />

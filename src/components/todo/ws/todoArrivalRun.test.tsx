@@ -14,8 +14,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { QueryStatus, UserPlan, type Agent, type Query, type Task } from "../../../types";
 import {
-  forgetTodoTask, greetingFor, hawkHead, headNumber, lineAxis, lineLabels, longDay, pileSub, runPiles, startLabel, type LinePoint, type Pile,
+  forgetTodoTask, greetingFor, hawkHead, headNumber, pileSub, runPiles, startLabel, type LinePoint, type Pile,
 } from "../../../lib/todoArrival";
+import { LINE_TICKS, cappedLine, groupOldest } from "../../../lib/todoStart3";
 import type { WsTask } from "../../../lib/todoWs";
 
 const DAY = 86400000;
@@ -61,35 +62,28 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#3
 const desk = (html: string) => html.slice(html.indexOf('data-tws="desk-col"'));
 
 describe("Where to start renders, populated (smoke)", () => {
-  it("the heading, today's date, the hawk, Start, and a pile per group in the tray's order", () => {
-    const html = populated();
-    const d = desk(html);
-    expect(d).toContain(">Where to start</h2>");
-    expect(d).toContain(`>${longDay(new Date())}</em>`);
-    /* RE-POINTED (To-do start v2 · Phase 2): the line is a headline and one sub-line, the same facts */
-    expect(text(d)).toContain("Two agents are waiting for pages.");
-    expect(text(d)).toMatch(new RegExp(`${greetingFor(new Date())}, Nick\\. (Greg|Jonathan) asked \\d+ days ago, so start with \\1\\.`));
-    expect(text(d)).toMatch(/Start with (Greg|Jonathan)/);
-    expect(text(d)).toContain("or choose a group on the left");
-    const piles = [...d.matchAll(/data-twa-pile="([^"]+)"/g)].map((m) => m[1]);
-    expect(piles).toEqual(["wait", "nudge"]);
-    expect(text(d)).toContain("They asked for pages. Send them, then log it.");
-    expect(text(d)).toContain("Replies that are overdue. A short follow-up each.");
+/* RE-POINTED (Where to start v3): the overview is the first task's desk, one step earlier */
+  it("the bar, the first task's own headline and its sub-line, Start, Then, a cell per group", () => {
+    const d = desk(populated());
+    expect(d).toContain('data-twa="title">Where to start</h2>');
+    expect(d, "no date in the bar").not.toMatch(/<div class="tws-wh"[^>]*>(?:(?!<\/div>).)*<em/);
+    const who = /Start with (Greg|Jonathan)/.exec(text(d))![1];
+    expect(text(d)).toMatch(who === "Greg" ? /Greg asked for your partial/ : /Jonathan asked for your full/) /* no card host in a unit render, so the desk is the door's, and so is its line */;
+    expect(text(d)).toMatch(new RegExp(`${greetingFor(new Date())}, Nick\\. ${who} asked \\d+ days ago, so this is the one to start with\\.`));
+    expect(text(d)).not.toContain("or choose a group on the left");
+    expect([...d.matchAll(/data-twa-pile="([^"]+)"/g)].map((m) => m[1])).toEqual(["wait", "nudge"]);
+    expect([...d.matchAll(/data-tsv-then="/g)]).toHaveLength(2);
+    expect(text(d)).toContain("Oldest: Jonathan");
     expect(text(d)).toContain("How long each has been on your list");
-    expect(d, "no sample-figures line").not.toMatch(/sample figures/i);
+    expect(d, "nothing in italics after the line's heading").toMatch(/data-tsv="line-head">How long each has been on your list<\/h5>/);
   });
-  it("no desk card and no navy bar while Where to start shows", () => {
+  it("it stands in the desk's own frame: the desk, its bar and its two columns; no task's title and no footer", () => {
     const d = desk(populated());
-    expect(d).not.toContain('class="tws-wsx');
-    expect(d).not.toContain('class="tws-wh');
-  });
-  /* RE-POINTED (To-do start v2 · Phase 2): the bubble (and its stage colour) is gone; the hawk stands beside the headline,
-     on the banded card */
-  it("the hawk beside the headline, on the banded card; no bubble", () => {
-    const d = desk(populated());
-    expect(d).toMatch(/class="twn-tl twa-card" data-twa="card"[\s\S]*?class="twn-band twa-head"/);
-    expect(d).toMatch(/class="twa-headline" data-twa="hawk"><img[^>]*><div data-twa="say"><h3 class="twa-hl" data-twa="hl">/);
-    expect(d).not.toContain("twa-mnote");
+    expect(d).toMatch(/class="tws-wsx tws-in" data-tws="desk"[^>]*data-tsv-open="0"/);
+    expect(d).toContain('class="tws-wh"');
+    expect(d).not.toContain('data-tws="desk-title"');
+    expect(d).not.toContain('data-tws="footer"');
+    expect(d).not.toContain("twa-piles");
   });
   it("the hawk never says it will watch or keep an eye out", () => {
     const lib = readFileSync(join(__dirname, "..", "..", "..", "lib", "todoArrival.ts"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
@@ -100,13 +94,14 @@ describe("Where to start renders, populated (smoke)", () => {
     seed.agents = AGENTS; seed.queries = []; seed.tasks = [];
     seed.userTasks = [{ id: "u9", userId: "u1", text: "Print the pages", done: false, dueDate: new Date().toISOString().slice(0, 10), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
     const t = text(desk(render()));
-    expect(t).toContain("One of your own tasks to do.");
+    /* RE-POINTED (v3): the headline is the own-task desk's */
+    expect(t).toMatch(/One of your own tasks\./);
     expect(t).toMatch(/(Morning|Afternoon|Evening), Nick\. Nothing from agents needs you today\./);
     seed.userTasks = [];
   });
   it("a nudge first: its own line", () => {
     seed.agents = AGENTS; seed.queries = QUERIES; seed.tasks = [task("t3", "nudge_overdue", "q3")];
-    expect(text(desk(render()))).toMatch(/One reply is overdue\. .*William’s is the oldest, so start with William\./);
+    expect(text(desk(render()))).toMatch(/William’s reply is overdue ?\. .*William’s is the oldest, so start with William\./);
   });
 });
 
@@ -117,7 +112,6 @@ describe("the run-through's parts (pure)", () => {
     expect(greetingFor(at(12))).toBe("Afternoon");
     expect(greetingFor(at(17, 59))).toBe("Afternoon");
     expect(greetingFor(at(18))).toBe("Evening");
-    expect(longDay(at(9))).toBe("Saturday 28 November");
     expect(headNumber(3)).toBe("Three");
     expect(headNumber(10)).toBe("Ten");
     expect(headNumber(11)).toBe("11");
@@ -152,20 +146,30 @@ describe("the run-through's parts (pure)", () => {
     const twelve = Array.from({ length: 12 }, (_, i) => T(`q${i}`, "quiet", "quiet"));
     expect(hawkHead(pile("quiet", twelve), "Nick", now).head).toBe("12 queries have gone quiet.");
   });
-  it("the axis: Today to the oldest rounded up to the next 30 (at least 30), a tick every 30", () => {
-    expect(lineAxis([])).toEqual({ max: 30, ticks: [0, 30] });
-    expect(lineAxis([{ days: 6 }, { days: 122 }])).toEqual({ max: 150, ticks: [0, 30, 60, 90, 120, 150] });
-    expect(lineAxis([{ days: 60 }]).max).toBe(60);
+});
+
+/* Where to start v3 — the pure half (lib/todoStart3); the rendered locks are tests/e2e/todoStart3.measure.ts. RETIRED with
+   v2's line and tiles: the axis to the oldest (`lineAxis`), the labels and the bracket (`lineLabels`), the date. */
+describe("Where to start v3 (pure)", () => {
+  const T = (key: string, group: WsTask["group"], kind: WsTask["kind"] = "own", extra: Partial<WsTask> = {}) => ({ key, group, kind, title: key, first: "", agentName: "", agency: "", item: { card: {} }, ...extra } as unknown as WsTask);
+  const P = (key: string, days: number): LinePoint => ({ task: T(key, "nudge", "nudge"), days, group: "nudge" });
+  it("the line is capped at 120 days; the older are past its end, the oldest first: two at most, else the oldest and a count", () => {
+    expect(LINE_TICKS).toEqual([0, 30, 60, 90, 120]);
+    const on = [P("a", 0), P("b", 120)];
+    expect(cappedLine(on)).toEqual({ on, pills: [], more: 0 });
+    expect(cappedLine([...on, P("c", 121)])).toEqual({ on, pills: [P("c", 121)], more: 0 });
+    expect(cappedLine([...on, P("c", 121), P("d", 799)])).toEqual({ on, pills: [P("d", 799), P("c", 121)], more: 0 });
+    expect(cappedLine([...on, P("c", 121), P("d", 799), P("e", 300)])).toEqual({ on, pills: [P("d", 799)], more: 2 });
   });
-  it("labels need 64px clear; the agents waiting for pages share one bracket within 20 days and carry no labels", () => {
-    const P = (key: string, days: number, x: number, group: WsTask["group"], kind: WsTask["kind"]): LinePoint & { x: number } => ({ task: T(key, group, kind), days, group, x });
-    const pts = [P("w1", 6, 60, "wait", "send"), P("w2", 14, 90, "wait", "send"), P("n1", 51, 300, "nudge", "nudge"), P("n2", 69, 340, "nudge", "nudge"), P("n3", 122, 600, "nudge", "nudge")];
-    const r = lineLabels(pts);
-    expect(r.bracket).toEqual({ from: 60, to: 90 });
-    expect([...r.labelled].sort(), "read from the oldest: 69d and 122d keep theirs; 51d is 40px short of 69d").toEqual(["n2", "n3"]);
-    const far = lineLabels([P("w1", 2, 20, "wait", "send"), P("w2", 40, 300, "wait", "send")]);
-    expect(far.bracket, "more than 20 days apart: no bracket").toBeNull();
-    expect([...far.labelled].sort()).toEqual(["w1", "w2"]);
+  it("a group's oldest: the agent and the row's own count; an own task its words; Housekeeping none", () => {
+    const now = Date.now();
+    const n = (key: string, days: number) => T(key, "nudge", "nudge", { agentName: key, first: key, dueDays: -days } as Partial<WsTask>);
+    expect(groupOldest("nudge", [n("Greg", 4), n("William", 799), n("Ann", 1)], now)).toEqual({ who: "William", days: "799 days" });
+    expect(groupOldest("nudge", [n("Ann", 1)], now)).toEqual({ who: "Ann", days: "1 day" });
+    expect(groupOldest("nudge", [n("Ann", 0)], now)).toEqual({ who: "Ann", days: "today" });
+    expect(groupOldest("yours", [T("Trim the synopsis", "yours", "own", { userTask: { createdAt: "2026-01-01" } } as Partial<WsTask>), T("Later", "yours", "own", { userTask: { createdAt: "2026-02-01" } } as Partial<WsTask>)], now)).toEqual({ who: "Trim the synopsis", days: null });
+    expect(groupOldest("house", [T("h", "house", "fix")], now)).toBeNull();
+    expect(groupOldest("nudge", [], now)).toBeNull();
   });
 });
 

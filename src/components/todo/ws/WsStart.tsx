@@ -1,0 +1,133 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do Where to start v3 (design-refs/todo-start-v3/) — "WHERE TO START", THE LEFT COLUMN. The desk while no task is open
+ * and something needs the writer is the first task's own desk one step earlier: the workspace draws the frame (the navy
+ * bar, this white column, the paper column with the task's own card) and this draws what the column holds:
+ *   · the first task's desk headline (`DeskHead`, the same words the desk writes), larger, its one sub-line, and Start;
+ *   · "Then": the next two tasks, the list's own rows;
+ *   · one ruled row of the rail's groups;
+ *   · how long each has been on the list, on the desks' banded timeline card, capped at 120 days.
+ * It never scrolls: where the column is too short, "Then" steps aside first, then the line. Every word and shape is
+ * computed in lib/todoStart3 and lib/todoArrival. Hovering a group or a disc lights its group in the rail (`onLight`).
+ */
+import React, { useLayoutEffect, useRef, useState } from "react";
+import { agentFirst, linePoints, startLabel, spreadDiscs, DISC_SPREAD_PX, type LinePoint } from "../../../lib/todoArrival";
+import { LINE_CAP, LINE_TICKS, cappedLine, groupOldest } from "../../../lib/todoStart3";
+import type { WsTask } from "../../../lib/todoWs";
+import { DeskHead } from "./WsDeskParts";
+import { railGroups } from "./WsRail";
+
+const ARROW = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
+/** the line's own inset, and the room kept clear between its end and the pills past it (the ref's) */
+const PAD = 30;
+const PILL_CLEAR = 18;
+
+/** what is lit: a group, or one task (its disc) */
+export type RunLight = { src: "pile"; id: string; keys: ReadonlySet<string> } | { src: "task"; key: string; group: string; keys: ReadonlySet<string> } | null;
+
+export interface StartProps {
+  now: Date;
+  all: readonly WsTask[];
+  /** the category sections the rail draws (wsSections(all, "category")) */
+  sections: readonly { id: string; tasks: WsTask[] }[];
+  /** the first task in the list's order (Start opens it), and the desk's own headline for it */
+  first: WsTask;
+  head: { art?: string; head: React.ReactNode };
+  sub: string;
+  /** the next two, drawn by the list's own row */
+  then: React.ReactNode[];
+  /** the row's own glyph, as the list draws it, with `cls` added to its `.tws-av` */
+  glyph: (t: WsTask, cls: string) => React.ReactNode;
+  onOpen: (key: string) => void;
+  lit: RunLight;
+  onLight: (l: RunLight) => void;
+}
+
+const dayTitle = (p: LinePoint) => `${p.task.title}, ${p.days} ${p.days === 1 ? "day" : "days"}`;
+
+export const WsStart: React.FC<StartProps> = ({ now, all, sections, first, head, sub, then, glyph, onOpen, lit, onLight }) => {
+  const nowMs = now.getTime();
+  const { on, pills, more } = cappedLine(linePoints(all, nowMs));
+  /* the line's own width and the pills', measured (never the viewport's) */
+  const rootRef = useRef<HTMLDivElement>(null), lineRef = useRef<HTMLDivElement>(null), pastRef = useRef<HTMLDivElement>(null);
+  const [m, setM] = useState({ w: 0, past: 0 });
+  useLayoutEffect(() => {
+    const root = rootRef.current, line = lineRef.current;
+    if (!root) return undefined;
+    /* what fits: everything; without "Then"; without the line too. Read and set before paint. */
+    const fit = () => {
+      root.removeAttribute("data-tsv-drop");
+      for (const d of ["then", "line"]) if (root.scrollHeight > root.clientHeight + 0.5) root.setAttribute("data-tsv-drop", d);
+      const w = line?.clientWidth ?? 0, past = pastRef.current?.offsetWidth ?? 0;
+      setM((x) => (x.w === w && x.past === past ? x : { w, past }));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root);
+    if (line) ro.observe(line);
+    void document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [first.key, then.length, on.length, pills.length, more, sub]);
+  const right = m.past ? m.past + PILL_CLEAR + 24 : PAD;
+  const xOf = (d: number) => PAD + (d / LINE_CAP) * Math.max(0, m.w - PAD - right);
+  const placed = m.w > 0 ? spreadDiscs(on.map((p) => ({ ...p, x: xOf(p.days) })), DISC_SPREAD_PX, PAD, Math.max(PAD, m.w - right)) : [];
+  const isLit = (key: string) => !!lit && lit.src === "task" && lit.key === key;
+  const lightTask = (t: WsTask) => onLight({ src: "task", key: t.key, group: t.group, keys: new Set([t.key]) });
+  const off = () => onLight(null);
+
+  return (
+    <div className="tjd tsv" data-twa="run" data-tsv="start" ref={rootRef}>
+      <DeskHead art={head.art} head={head.head} sub={<span data-twa="sub">{sub}</span>} />
+      <div className="tsv-act"><button type="button" className="tws-go" data-twa="start" data-twa-open={first.key} onClick={() => onOpen(first.key)}>{startLabel(first)} {ARROW}</button></div>
+
+      {then.length ? <div className="tsv-then" data-tsv="then"><h6>Then</h6>{then}</div> : null}
+
+      <div className="tsv-grp" data-tsv="groups">
+        {railGroups(sections).map((g) => {
+          const o = groupOldest(g.id, g.tasks, nowMs);
+          const light = () => onLight({ src: "pile", id: g.id, keys: new Set(g.tasks.map((t) => t.key)) });
+          return (
+            <button key={g.id} type="button" className="tsv-gc" data-twa-pile={g.id} data-twa-open={g.tasks[0].key} data-quiet={g.id === "house" ? "" : undefined}
+              data-lit={lit?.src === "pile" && lit.id === g.id ? "" : undefined}
+              onClick={() => onOpen(g.tasks[0].key)} onMouseEnter={light} onMouseLeave={off} onFocus={light} onBlur={off}>
+              <span className="tsv-gt">{glyph(g.tasks[0], "twa-av")}<span className="tsv-gn" data-twa="count">{g.tasks.length}</span><b>{g.name}</b></span>
+              <small data-tsv="oldest">{o ? <>Oldest: <b>{o.who}</b>{o.days ? `, ${o.days}` : ""}</> : "None of it is urgent"}</small>
+            </button>
+          );
+        })}
+      </div>
+
+      {on.length || pills.length ? (
+        <div className="twn-tl tsv-line" data-twa="line">
+          <h5 className="twn-band" data-tsv="line-head">How long each has been on your list</h5>
+          <div className="tsv-track" ref={lineRef} data-tsv="track">
+            <span className="tsv-axis" aria-hidden="true" style={{ left: PAD, right }} />
+            {m.w > 0 ? LINE_TICKS.map((d) => <span key={d} className="tsv-tick" data-tsv="tick" style={{ left: xOf(d) }} aria-hidden="true">{d === 0 ? "Today" : `${d} days`}</span>) : null}
+            {placed.map((p) => (
+              <React.Fragment key={p.task.key}>
+                {p.task.key === first.key ? <span className="tsv-lab" data-tsv="label" style={{ left: p.x - 14 }} aria-hidden="true">{agentFirst(p.task) ? <b>{agentFirst(p.task)}</b> : null} <i>{p.days}d</i></span> : null}
+                <button type="button" className="twa-dot" data-twa-dot={p.task.key} data-lit={isLit(p.task.key) ? "" : undefined} style={{ left: p.x }} title={dayTitle(p)} aria-label={dayTitle(p)}
+                  onClick={() => onOpen(p.task.key)} onMouseEnter={() => lightTask(p.task)} onMouseLeave={off} onFocus={() => lightTask(p.task)} onBlur={off}>
+                  {glyph(p.task, "twa-av")}
+                </button>
+              </React.Fragment>
+            ))}
+            {pills.length ? (
+              <div className="tsv-past" ref={pastRef} data-tsv="past">
+                {pills.map((p) => (
+                  <button key={p.task.key} type="button" className="tsv-pill" data-tsv-pill={p.task.key} data-twa-open={p.task.key} title={dayTitle(p)} aria-label={dayTitle(p)}
+                    onClick={() => onOpen(p.task.key)} onMouseEnter={() => lightTask(p.task)} onMouseLeave={off} onFocus={() => lightTask(p.task)} onBlur={off}>
+                    {glyph(p.task, "twa-av")}<span><b>{agentFirst(p.task) ?? p.task.title}</b> <i>{p.days} days</i></span>
+                  </button>
+                ))}
+                {more > 0 ? <span className="tsv-more" data-tsv="more">and {more} more</span> : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+};

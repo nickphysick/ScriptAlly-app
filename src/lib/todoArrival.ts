@@ -49,10 +49,6 @@ export function forgetTodoTask(): void { remembered = null; }
 
 /* ── words ───────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** "Saturday 28 November" */
-export const longDay = (d: Date): string => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 /** by local time: Morning before 12:00, Afternoon to 18:00, Evening after */
 export const greetingFor = (d: Date): "Morning" | "Afternoon" | "Evening" => (d.getHours() < 12 ? "Morning" : d.getHours() < 18 ? "Afternoon" : "Evening");
 const s = (n: number, one: string, many: string) => (n === 1 ? one : many);
@@ -194,14 +190,6 @@ export function linePoints(all: readonly WsTask[], nowMs: number): LinePoint[] {
   }
   return out.sort((a, b) => a.days - b.days);
 }
-/** the axis: Today to the oldest rounded up to the next 30 days (at least 30), a tick every 30 */
-export function lineAxis(points: readonly { days: number }[]): { max: number; ticks: number[] } {
-  const oldest = points.reduce((m, p) => Math.max(m, p.days), 0);
-  const max = Math.max(30, Math.ceil(oldest / 30) * 30);
-  const ticks: number[] = [];
-  for (let d = 0; d <= max; d += 30) ticks.push(d);
-  return { max, ticks };
-}
 /**
  * To-do journeys v1.1 · Phase 5 — DISCS NEVER SIT ON EACH OTHER. Where two discs would be less than `gap` apart (centre to
  * centre), they are spread along the line so each is at least `want` from its neighbour, keeping their order and staying
@@ -222,33 +210,6 @@ export function spreadDiscs<T extends { x: number }>(points: readonly T[], want:
   return out;
 }
 export const DISC_SPREAD_PX = 22;
-
-export const LABEL_CLEAR_PX = 64;
-export const BRACKET_SPAN_DAYS = 20;
-/**
- * Which discs carry a label, given each disc's x (px): the agents-waiting discs for pages share one bracket when they sit
- * within 20 days of each other (and carry no label of their own); every other disc is labelled when it has at least 64px
- * clear of the next labelled disc — and, given the labels' widths, room for both sets of words. Read right to left, so
- * the oldest keeps its label.
- */
-export function lineLabels(points: readonly (LinePoint & { x: number })[], width?: (p: LinePoint) => number): { labelled: Set<string>; bracket: { from: number; to: number } | null } {
-  const pages = points.filter((p) => p.group === "wait" && forPages(p.task));
-  const span = pages.length ? Math.max(...pages.map((p) => p.days)) - Math.min(...pages.map((p) => p.days)) : Infinity;
-  const bracket = pages.length > 1 && span <= BRACKET_SPAN_DAYS ? { from: Math.min(...pages.map((p) => p.x)), to: Math.max(...pages.map((p) => p.x)) } : null;
-  const inBracket = new Set(bracket ? pages.map((p) => p.task.key) : []);
-  const labelled = new Set<string>();
-  /* 64px between discs at least; and, where the labels' own widths are known, room for both words beside each other */
-  let last: { x: number; w: number } | null = null;
-  for (const p of [...points].sort((a, b) => b.x - a.x)) {
-    if (inBracket.has(p.task.key)) continue;
-    const w = width ? width(p) : 0;
-    const need = last ? Math.max(LABEL_CLEAR_PX, (last.w + w) / 2 + 8) : 0;
-    if (!last || last.x - p.x >= need) { labelled.add(p.task.key); last = { x: p.x, w }; }
-  }
-  /* a label never sits under the bracket's own line (it spans its discs, 16px beyond each end) */
-  if (bracket) for (const p of points) if (labelled.has(p.task.key) && p.x > bracket.from - 16 - LABEL_CLEAR_PX / 2 && p.x < bracket.to + 16 + LABEL_CLEAR_PX / 2) labelled.delete(p.task.key);
-  return { labelled, bracket };
-}
 
 /* ── the list's figure, tucked (Phase 5) ─────────────────────────────────────────────────────────────────────────── */
 

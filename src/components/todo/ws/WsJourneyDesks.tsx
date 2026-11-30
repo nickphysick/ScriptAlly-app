@@ -88,6 +88,10 @@ function sendShape(s: SendState, c: CJCtx, today: Date) {
   };
 }
 
+/** the desk's headline: what Where to start (v3) writes for the same task */
+export const sendHead = (f: string, k: SendState["k"]) => ({ art: COURIER, head: <>{f} is waiting for your <em>{NOUN[k]}</em>.</> });
+export const offerHead = (f: string) => ({ head: <>{f} has <em>offered</em> to represent you.</> });
+
 export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: SendUi; set: (p: Partial<SendState>) => void; setUi: (p: Partial<SendUi>) => void; today: Date }> = ({ c, agency, s, ui, set, setUi, today }) => {
   const f = c.first;
   const [calOpen, setCalOpen] = useState(false);
@@ -153,7 +157,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const startWk = SEND_SPEC.init(c).wk;
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="send">
-      <DeskHead art={COURIER} head={<>{f} is waiting for your <em>{NOUN[s.k]}</em>.</>} sub="Send it yourself, then log it below." />
+      <DeskHead {...sendHead(f, s.k)} sub="Send it yourself, then log it below." />
       <DeskTimeline shape={sendShape(s, c, today)} updKey={`${sentDay ? sentDay.getTime() : ""}${s.replyOk ? `r${s.wkNone ? "u" : s.wk}` : ""}`} />
       <DeskSteps label="The steps" steps={[
         { key: "went", title: "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
@@ -263,7 +267,7 @@ export const WsOfferDesk: React.FC<{ c: CJCtx; s: OfferState; ui: OfferUi; set: 
     ]} /> });
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="offer">
-      <DeskHead head={<>{f} has <em>offered</em> to represent you.</>} sub={`Tell ${f} your answer yourself, then log it below.`} />
+      <DeskHead {...offerHead(f)} sub={`Tell ${f} your answer yourself, then log it below.`} />
       <DeskTimeline shape={offerShape(s, c, today)} updKey={`${s.ans ?? ""}${when ? when.getTime() : ""}`} />
       <DeskSteps label="The steps" steps={steps} />
     </div>

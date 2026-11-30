@@ -137,7 +137,7 @@ describe("the steps' gating (logic)", () => {
     expect(src).toContain('disabled={!nd.picked || busy || logged} onClick={() => void logIt()}');
   });
   it("keys 1, 2, 3 pick only while step 2 is unlocked", () => {
-    expect(src).toContain('if (nd && nd.sent && tab === "todo" && !held && !adding && !pop && ["1", "2", "3"].includes(e.key)) {');
+    expect(src).toContain('if (sel && nd && nd.sent && tab === "todo" && !held && !adding && !pop && ["1", "2", "3"].includes(e.key)) {');
   });
   it("the save itself is untouched: saveNudgeSent with nudgePlan, in the drawer's snapshot; 28 days", () => {
     const fl = readFileSync(join(__dirname, "wsFlows.tsx"), "utf8");

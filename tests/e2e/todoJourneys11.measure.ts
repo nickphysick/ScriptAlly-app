@@ -325,9 +325,12 @@ if (want("K6")) for (const vp of SIZES) test(`K6 · the waiting line's discs are
   await settle(page); await pin(page);
   const { d, lineW } = await page.evaluate(() => {
     const els = [...document.querySelectorAll<HTMLElement>('[data-tws="page"] [data-twa-dot]')].filter((e) => e.getBoundingClientRect().width > 0);
-    return { lineW: els[0]?.offsetParent?.clientWidth ?? 0,
+    return { lineW: (els[0]?.offsetParent?.querySelector<HTMLElement>(".tsv-axis")?.clientWidth ?? 0) + 28,
       d: els.map((e) => { const r = e.getBoundingClientRect(); return { key: e.getAttribute("data-twa-dot"), cx: r.left + r.width / 2, title: e.getAttribute("title") }; }).sort((a, b) => a.cx - b.cx) };
   });
+  /* RE-POINTED (Where to start v3): the line is capped, so it is read along its own axis; on a short screen it steps aside
+     (todoStart3.measure.ts V7), and then there is nothing to read */
+  if (vp.width < 1459 && await page.locator(`${PG} [data-tsv-drop="line"]`).count()) { note(`K6.${vp.width}`, "the line has stepped aside"); return; }
   const gaps = d.slice(1).map((p, i) => Math.round((p.cx - d[i].cx) * 10) / 10);
   /* 22px; or, where the line cannot hold every disc 22px apart, the widest even gap that fits (lib/todoArrival) */
   const floor = Math.min(22, (lineW - 28) / Math.max(1, d.length - 1));

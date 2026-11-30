@@ -56,6 +56,9 @@ function closeShape(t: WsTask, q: Query, f: QuietFacts, a: CloseAnswers, today: 
   };
 }
 
+/** the desk's headline: what Where to start (v3) writes for the same task */
+export const closeHead = (f: string, facts: Pick<QuietFacts, "nudgedOn">) => ({ head: facts.nudgedOn ? <>{f} <em>hasn’t replied</em> to your nudge.</> : <>{f} <em>hasn’t replied</em>.</> });
+
 export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: CloseAnswers; set: (p: Partial<CloseAnswers>) => void; today: Date; maxWeeks: number }> = ({ t, q, facts, a, set, today, maxWeeks }) => {
   const f = t.first;
   const next = addDays(today, a.weeks * 7);
@@ -78,7 +81,7 @@ export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: 
   });
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="close">
-      <DeskHead head={facts.nudgedOn ? <>{f} <em>hasn’t replied</em> to your nudge.</> : <>{f} <em>hasn’t replied</em>.</>} sub="Close the query, or give it longer." />
+      <DeskHead {...closeHead(f, facts)} sub="Close the query, or give it longer." />
       <DeskTimeline shape={closeShape(t, q, facts, a, today)} updKey={`${a.act ?? ""}${a.wkOk ? `w${a.weeks}` : ""}`} />
       <DeskSteps label="The decision" solo={steps.length === 1} steps={steps} />
     </div>
