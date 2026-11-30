@@ -1,0 +1,42 @@
+[
+ {
+  "name": "partial: ascending",
+  "ok": false,
+  "got": "{\"dates\":[\"29 Jun\",\"22 Nov\"],\"asc\":false,\"over\":false,\"end\":0,\"gap\":107.583984375,\"oy\":327,\"n\":2}"
+ },
+ {
+  "name": "partial: the newest is above the box",
+  "ok": true,
+  "got": "{\"dates\":[\"29 Jun\",\"22 Nov\"],\"asc\":false,\"over\":false,\"end\":0,\"gap\":107.583984375,\"oy\":327,\"n\":2}"
+ },
+ {
+  "name": "full: ascending",
+  "ok": false,
+  "got": "{\"dates\":[\"29 Jun\",\"22 Nov\"],\"asc\":false,\"over\":false,\"end\":0,\"gap\":107.583984375,\"oy\":327,\"n\":2}"
+ },
+ {
+  "name": "full: the newest is above the box",
+  "ok": true,
+  "got": "{\"dates\":[\"29 Jun\",\"22 Nov\"],\"asc\":false,\"over\":false,\"end\":0,\"gap\":107.583984375,\"oy\":327,\"n\":2}"
+ },
+ {
+  "name": "offer: ascending",
+  "ok": false,
+  "got": "{\"dates\":[\"29 Jun\",\"21 Nov\",\"28 Nov\"],\"asc\":false,\"over\":true,\"end\":66,\"gap\":134.59698486328125,\"oy\":287,\"n\":3}"
+ },
+ {
+  "name": "offer: the newest is above the box, scrolled to",
+  "ok": false,
+  "got": "{\"dates\":[\"29 Jun\",\"21 Nov\",\"28 Nov\"],\"asc\":false,\"over\":true,\"end\":66,\"gap\":134.59698486328125,\"oy\":287,\"n\":3}"
+ },
+ {
+  "name": "rr: ascending",
+  "ok": false,
+  "got": "{\"dates\":[\"1 Oct\",\"6 Oct\",\"11 Oct\",\"16 Oct\",\"21 Oct\",\"26 Oct\",\"31 Oct\",\"5 Nov\",\"10 Nov\"],\"asc\":false,\"over\":true,\"end\":875,\"gap\":124.29946899414062,\"oy\":287,\"n\":10}"
+ },
+ {
+  "name": "rr: the newest is above the box, scrolled to",
+  "ok": false,
+  "got": "{\"dates\":[\"1 Oct\",\"6 Oct\",\"11 Oct\",\"16 Oct\",\"21 Oct\",\"26 Oct\",\"31 Oct\",\"5 Nov\",\"10 Nov\"],\"asc\":false,\"over\":true,\"end\":875,\"gap\":124.29946899414062,\"oy\":287,\"n\":10}"
+ }
+]

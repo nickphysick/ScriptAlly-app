@@ -1,0 +1,132 @@
+[
+ {
+  "name": "a Queried track is not dotted, and has no z's",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "quiet: the strip is flat",
+  "ok": false,
+  "got": "[\"rgba(0, 0, 0, 0)\",\"linear-gradient(90deg, rgb(239, 230, 214) 0px, rgb(239, 230, 214) 26%, rgb(255, 255, 255) 82%)\"]"
+ },
+ {
+  "name": "quiet: the capsule keeps its name and marker; z's hidden at rest",
+  "ok": true,
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
+ },
+ {
+  "name": "quiet: the joins are navy dots",
+  "ok": true,
+  "got": "[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"]"
+ },
+ {
+  "name": "quiet: the footer",
+  "ok": true,
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
+ },
+ {
+  "name": "quiet: the z's show on hover",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "quiet1: the strip is flat",
+  "ok": false,
+  "got": "[\"rgba(0, 0, 0, 0)\",\"linear-gradient(90deg, rgb(239, 230, 214) 0px, rgb(239, 230, 214) 26%, rgb(255, 255, 255) 82%)\"]"
+ },
+ {
+  "name": "quiet1: the capsule keeps its name and marker; z's hidden at rest",
+  "ok": false,
+  "got": "{\"word\":\"Queried\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
+ },
+ {
+  "name": "quiet1: the joins are navy dots",
+  "ok": true,
+  "got": "[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"]"
+ },
+ {
+  "name": "quiet1: the footer",
+  "ok": true,
+  "got": "{\"word\":\"Queried\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
+ },
+ {
+  "name": "quiet1: the z's show on hover",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "quiet2: the strip is flat",
+  "ok": false,
+  "got": "[\"rgba(0, 0, 0, 0)\",\"linear-gradient(90deg, rgb(239, 230, 214) 0px, rgb(239, 230, 214) 26%, rgb(255, 255, 255) 82%)\"]"
+ },
+ {
+  "name": "quiet2: the capsule keeps its name and marker; z's hidden at rest",
+  "ok": false,
+  "got": "{\"word\":\"Queried\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+ },
+ {
+  "name": "quiet2: the joins are navy dots",
+  "ok": true,
+  "got": "[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"]"
+ },
+ {
+  "name": "quiet2: the footer",
+  "ok": true,
+  "got": "{\"word\":\"Queried\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+ },
+ {
+  "name": "quiet2: the z's show on hover",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "quietp: the strip is flat",
+  "ok": false,
+  "got": "[\"rgba(0, 0, 0, 0)\",\"linear-gradient(90deg, rgb(232, 192, 175) 0px, rgb(232, 192, 175) 26%, rgb(255, 255, 255) 82%)\"]"
+ },
+ {
+  "name": "quietp: the capsule keeps its name and marker; z's hidden at rest",
+  "ok": false,
+  "got": "{\"word\":\"Partial sent\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 25 Feb\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+ },
+ {
+  "name": "quietp: the joins are navy dots",
+  "ok": true,
+  "got": "[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"]"
+ },
+ {
+  "name": "quietp: the footer",
+  "ok": true,
+  "got": "{\"word\":\"Partial sent\",\"zz\":\"1\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 25 Feb\",\"btns\":[\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+ },
+ {
+  "name": "quietp: the z's show on hover",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "1366: the footer fits",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "Close the query opens its journey",
+  "ok": true,
+  "got": "close"
+ },
+ {
+  "name": "Nudge again opens its journey",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "a late reply keeps its door (the ⋯)",
+  "ok": true,
+  "got": ""
+ },
+ {
+  "name": "reduced motion: the z's do not drift",
+  "ok": true,
+  "got": ""
+ }
+]

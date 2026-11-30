@@ -1,0 +1,57 @@
+[
+ {
+  "name": "alone, the query is lifted",
+  "ok": true,
+  "got": "[{\"k\":\"Queried\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"2 Nov\"}]"
+ },
+ {
+  "name": "nudge1: the query is a normal bubble",
+  "ok": true,
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"2 Sep\"}"
+ },
+ {
+  "name": "nudge1: the nudge is lifted",
+  "ok": true,
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"2 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"8 Nov\"}"
+ },
+ {
+  "name": "nudge1: it quotes the query",
+  "ok": true,
+  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"2 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+ },
+ {
+  "name": "nudgebare: the query is a normal bubble",
+  "ok": true,
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":null,\"stamp\":\"2 Sep\"}"
+ },
+ {
+  "name": "nudgebare: the nudge is lifted",
+  "ok": true,
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":{\"t\":\"Your query\",\"d\":\"2 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"8 Nov\"}"
+ },
+ {
+  "name": "nudgebare: it quotes the query",
+  "ok": true,
+  "got": "{\"t\":\"Your query\",\"d\":\"2 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+ },
+ {
+  "name": "quiet1: the query is a normal bubble",
+  "ok": true,
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"2 Aug\"}"
+ },
+ {
+  "name": "quiet1: the nudge is lifted",
+  "ok": true,
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"2 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"1 Oct\"}"
+ },
+ {
+  "name": "quiet1: it quotes the query",
+  "ok": true,
+  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"2 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+ },
+ {
+  "name": "a reply settles the nudge; the reply is the slip",
+  "ok": true,
+  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"2 Sep\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":null,\"stamp\":\"31 Oct\"},{\"k\":\"Partial Requested\",\"big\":false,\"lift\":true,\"rot\":\"-1.5deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"in\",\"chips\":true,\"quote\":null,\"stamp\":\"26 Nov\"}]"
+ }
+]

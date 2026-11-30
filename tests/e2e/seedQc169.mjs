@@ -79,12 +79,19 @@ const CASES = {
   undated: ["Uma Reed", "Full Requested", [["q", "Queried", null, { materials: L }], ["preq", "Partial Requested", null, {}], ["freq", "Full Requested", null, {}]], {}],
   long: ["Seth Marlowe-Featherstonehaugh", "Full Sent", [q(300), ["n1", NUDGE, 270, {}], preq(250), psent(248), ["n2", NUDGE, 210, {}], ["n3", NUDGE, 190, {}], freq(150), fsent(149), ["n4", NUDGE, 60, {}]], {}],
   nomats: ["Noor Bell", "Partial Requested", [["q", "Queried", 40, {}], ["preq", "Partial Requested", 5, {}]], {}],
+  nudge1: ["Greg Panetta", "Queried", [q(89), ["n1", NUDGE, 22, {}]], { lastNudgeSentDate: iso(22), nudgeDate: iso(22) }],
+  nudgerep: ["Greg Panetta", "Partial Requested", [q(89), ["n1", NUDGE, 30, {}], preq(4)], {}],
+  nudgebare: ["Greg Panetta", "Queried", [["q", "Queried", 89, {}], ["n1", NUDGE, 22, {}]], { lastNudgeSentDate: iso(22), nudgeDate: iso(22) }],
+  quiet1: ["Greg Panetta", "Queried", [q(120), ["n1", NUDGE, 60, {}]], { lastNudgeSentDate: iso(60), nudgeDate: iso(60) }],
+  quiet2: ["Greg Panetta", "Queried", [q(200), ["n1", NUDGE, 110, {}], ["n2", NUDGE, 60, {}]], { lastNudgeSentDate: iso(60), nudgeDate: iso(60) }],
+  quietp: ["Greg Panetta", "Partial Sent", [q(300), preq(280), psent(278)], {}],
   quiet: ["Quentin Ash", "Queried", [q(200)], {}],
 };
 const NOTES = [
   ["queried", "n1", 21, "Met Greg at the Bath festival. Greg remembered the pitch."],
   ["partial", "n1", 154, "Greg wants ten pages, not the usual fifty. Check the synopsis is the one-page version before it goes."],
   ["partial", "n2", 8, "Met Greg at the Bath festival. Greg remembered the pitch."],
+  ...Array.from({ length: 9 }, (_, i) => ["rr", `n${i}`, 60 - i * 5, `Note ${i + 1}: the middle third, again. Keep the chapter the agent liked and cut the two before it.`]),
   ["full", "n1", 154, "Greg wants ten pages, not the usual fifty. Check the synopsis is the one-page version before it goes."],
   ["full", "n2", 8, "Met Greg at the Bath festival. Greg remembered the pitch."],
   ["offer", "n1", 154, "Greg wants ten pages, not the usual fifty. Check the synopsis is the one-page version before it goes."],
@@ -104,7 +111,7 @@ for (const [k, [name, status, steps, extra]] of Object.entries(CASES)) {
     materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"],
   });
   b.set(doc(db, "users", uid, "queries", Q), { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: first != null ? iso(first) : "", status, sendMethod: "Email",
-    personalisationNotes: "QC169 fixture", packageId: "", materialsWanted: k === "nomats" ? [] : ["Query letter", "Synopsis", "First 3 chapters"], lastStatusChange: iso(last), ...extra });
+    personalisationNotes: "QC169 fixture", packageId: "", materialsWanted: k === "nomats" || k === "nudgebare" ? [] : ["Query letter", "Synopsis", "First 3 chapters"], lastStatusChange: iso(last), ...extra });
   for (const [sk, type, ago, x] of steps) {
     const act = `${Q}-${sk}`, res = type === NUDGE || type === TOLD ? null : type;
     if (ago != null) b.set(doc(db, "users", uid, "activities", act), { id: act, userId: uid, queryId: Q, manuscriptId: "seed-ms-1", activityType: type === "Queried" ? "Query Sent" : type === NUDGE ? "Nudge Sent" : "Status Changed",

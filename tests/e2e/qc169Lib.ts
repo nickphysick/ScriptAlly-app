@@ -25,8 +25,11 @@ export async function openQc169(page: Page, vp = { width: 1440, height: 900 }) {
 }
 /** open a query's card through its own address (`?q=`), from whichever view is showing */
 export async function openCard169(page: Page, id: string): Promise<boolean> {
-  await page.evaluate((i) => { const el = document.getElementById(`query-row-${i}`); el?.scrollIntoView({ block: "center" }); el?.click(); }, id);
-  const ok = await page.locator(`${CARD}[data-id='${id}']`).waitFor({ timeout: 8_000 }).then(() => true, () => false);
+  let ok = false;
+  for (let n = 0; n < 2 && !ok; n++) {
+    await page.evaluate((i) => { const el = document.getElementById(`query-row-${i}`); el?.scrollIntoView({ block: "center" }); el?.click(); }, id);
+    ok = await page.locator(`${CARD}[data-id='${id}']`).waitFor({ timeout: 8_000 }).then(() => true, () => false);
+  }
   await page.mouse.move(2, 2);
   return ok;
 }

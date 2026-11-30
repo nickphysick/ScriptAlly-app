@@ -38,7 +38,7 @@ test("P1 · the phone, element by element", async ({ page }) => {
     });
   };
   /* the phone's query card: its own sheet, each tab, at each stage (the Offer and Signed ones are what D must not touch) */
-  for (const k of ["queried", "partial", "full", "offer", "closed", "rr", "signed"]) {
+  for (const k of ["queried", "partial", "full", "offer", "closed", "rr", "signed", "nudge1", "quiet2"]) {
     await go("/queries/all");
     const row = page.locator(`[data-id='q169-${k}']:visible`).first();
     await row.scrollIntoViewIfNeeded();

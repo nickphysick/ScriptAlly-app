@@ -12,6 +12,7 @@
  * ⚠️ THE COUNTDOWN IS NEVER CUT OFF: it is the smaller of 176 and the free space less 40, and under 96 it is not drawn.
  */
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { mut168 } from "./QcEdit168";
 
 export const CDN_MAX = 176, CDN_MIN = 96, CDN_AIR = 40;
 interface Behind { free: number; tw: number; d: string; w: number; h: number }
@@ -53,7 +54,7 @@ export const Behind169: React.FC<{ countdown: Countdown169 | null; sig: string }
   return (
     <>
       <svg ref={ref} className="k169-fp" data-k169="path" aria-hidden="true" width={b.w} height={b.h}>{b.d ? <path d={b.d} /> : null}</svg>
-      {countdown && size >= CDN_MIN ? (
+      {countdown && (size >= CDN_MIN || (size > 0 && mut168("169A2"))) ? (
         <span className={`k169-cdn${size < 130 ? " sm" : ""}`} data-k169="countdown" style={{ width: size, height: size, left: Math.round((b.tw - size) / 2), top: Math.round((b.free - size) / 2) }}>
           <svg viewBox="0 0 100 100" aria-hidden="true">
             <circle className="tr" cx="50" cy="50" r="46" />
