@@ -22,7 +22,9 @@ export type FootIconIn = { k: "stage"; status: QueryStatus } | { k: "ring"; p: n
 export const Foot: React.FC<{ late: boolean; icon: FootIconIn; lead: string; sub: string; outer: Record<string, string>;
   primary: (FootAction & { tone: "navy" | "outline"; arrow?: boolean }) | null; others: (FootAction | null)[];
   /** Query card v169 — how far the wait has run (0–1): a bar under the words; null or absent, none */
-  bar?: number | null }> = ({ late, icon, lead, sub, outer, primary, others, bar }) => {
+  bar?: number | null;
+  /** Query card v169.1 — one row: the pill, the other action outlined, then the primary (gone quiet, on a desktop) */
+  inline?: boolean }> = ({ late, icon, lead, sub, outer, primary, others, bar, inline }) => {
   const disc = icon.k === "clock" ? <span className="qc152-fc" data-qc152="foot-icon" aria-hidden="true">{CLOCK}</span>
     : icon.k === "node" ? <span className="qc152-fc" data-qc152="foot-icon" aria-hidden="true">{icon.node}</span>
     : icon.k === "ring" ? <span className="qc152-fr" data-qc152="foot-icon" style={{ ["--p" as string]: String(icon.p) }} aria-hidden="true" />
@@ -33,6 +35,15 @@ export const Foot: React.FC<{ late: boolean; icon: FootIconIn; lead: string; sub
   const rest = others.filter((x): x is FootAction => !!x);
   const n = (primary ? 1 : 0) + rest.length;
   const cls = `qc152-rb${late ? " late" : ""}`;
+  if (inline) {
+    return (
+      <div className={`${cls} k169-inl`} data-qc152="reply" data-rows="1" data-icon={icon.k} {...outer}>
+        <div className="qc152-rf" data-qc152="reply-field">{disc}{words}</div>
+        {rest.map((a) => <button key={a.act} type="button" className="qc152-rbtn gh" {...a.hook} data-act={a.act} onClick={a.run}>{a.label}</button>)}
+        {prim}
+      </div>
+    );
+  }
   if (n <= 1) {
     /* one row, as built: the pill and the button (a lone link sits after it, as before) */
     return (

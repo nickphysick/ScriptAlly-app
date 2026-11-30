@@ -55,7 +55,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { offerLine169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -245,7 +245,9 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* v164 — the strip's status: the track and the status's own name (lib/qc164) */
   const ss = stripStatus164(r);
   const stage = stageOf(r.status);
-  const quiet = stage !== "offer" && isQuietCard(r, nowMs);
+  const quietRow = stage !== "offer" && isQuietCard(r, nowMs);
+  /* v169.1 — on a desktop a gone-quiet strip is flat: the track's joins, the z's and the footer say it, never a fade */
+  const quiet = quietRow && (!k169 || mut168("169E1b"));
   const bandBg = quiet ? quietBackground(r.status) : bandBackground(r.status);
   const sc = STAGE_COLOURS[stage];
   /* Plumage colours v1 — the card's band is its status's (requested lighter than sent). Plumage colours v2: no outline */
@@ -677,7 +679,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     <Edit168Ctx.Provider value={ed168}>
     <div ref={rootRef} className={`qc149c qcv-legacy qc152${k169 ? ` k169${playing ? " k169-play" : ""}` : ""}`} data-k169-practice={k169 && p.practice ? "" : undefined} data-k169-desk={k169 && p.desk ? "" : undefined} data-qc149c="card" data-qc152="card" data-mode={view === "read" ? "view" : view} data-view={view} data-qc163-stage={stage}
       data-lean={view === "read" && !jOpen && !p.editingId && !ed168.open && !prof ? undefined : "flat"} data-qc167-prof={prof ? prof.k : undefined} data-qc167-jc={p.composer ? "" : undefined} data-id={r.id} data-state={d.state} data-j={jOpen ? "" : undefined} data-phase={d.foot?.phase ?? undefined}
-      data-stage={stage} data-quiet={quiet ? "" : undefined} data-qc164="" data-qc168-open={ed168.open ?? undefined} style={stageVars}>
+      data-stage={stage} data-k169-quiet={k169 && quietRow ? "" : undefined} data-quiet={quiet ? "" : undefined} data-qc164="" data-qc168-open={ed168.open ?? undefined} style={stageVars}>
       <div ref={inRef} className="qc152-in">
         <div className="qc152-band" data-qc152="band" data-stage={stage} data-quiet={quiet ? "" : undefined}
           style={{ background: bandBg, color: bandInk(r.status) }}>
@@ -686,7 +688,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <span className="qc164-st" data-qc164="status" role="img" aria-label={ss.label}>
             {k169 && !mut168("169H1") ? (
               /* v169 — the current mark is a white capsule on the track, holding the mark and the status name */
-              <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track169 t={ss.track} status={r.status} name={ss.name} /></span>
+              <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track169 t={ss.track} status={r.status} name={ss.name} quiet={quietRow} /></span>
             ) : <>
             <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track153 t={ss.track} status={r.status} /></span>
             <span className="qc164-w" data-qc152="band-word" aria-hidden="true">{ss.name}</span>
@@ -741,6 +743,15 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           /* v152.2 §3.2 — the footer: two lines, the button, and the quieter link. v158.1: with more than one action it is
              two rows (Foot, below) */
           const ft = footer1522({ ...d.foot, state: d.state, status: r.status, first, nowMs });
+          /* v169.1 — gone quiet, on a desktop: one row, Close the query and the nudge beside it (the same journeys). "They
+             replied" moves to the strip's ⋯, so a late reply keeps its door. */
+          if (k169 && d.state === "quiet") {
+            const q = quietFoot169(d.steps, d.foot.nudgeMs, nowMs);
+            return <Foot late={false} icon={{ k: "clock" }} lead="Gone quiet" sub={q.sub} inline
+              primary={{ label: "Close the query", tone: "navy", act: "close", run: () => g168(() => p.onFoot?.("close")), hook: { "data-qc152": "reply-btn" } }}
+              others={[{ label: q.nudged ? "Nudge again" : "Nudge", act: "nudge", run: () => g168(() => p.onFoot?.("nudge")), hook: { "data-qc1522": "foot-link" } }]}
+              outer={{ "data-qc1522": "footer", "data-act": "close" }} />;
+          }
           const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn", ...(p.practice ? { "data-door": ft.button.act } : {}) } as Record<string, string> } : null;
           const linkA = ft.link ? { label: ft.link.label, act: ft.link.act as string, run: () => g168(() => p.onFoot?.(ft.link!.act)), hook: { "data-qc1522": "foot-link" } } : null;
           const repliedA = ft.replied ? { label: ft.replied.label, act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-replied" } } : null;
@@ -755,6 +766,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
         </>}
         {bandMenu === "menu" ? (
           <CardMenu root={inRef.current} anchor={moreRef.current} onClose={() => setBandMenu(null)} label="This query" hook="band-menu">
+            {k169 && d.state === "quiet" ? <CardMenuItem label={`${first} replied`} data={{ "data-act": "replied" }} onPick={() => { setBandMenu(null); p.onFoot?.("resp"); }} /> : null}
             {p.moveTo ? <CardMenuItem label="Move to another agent" data={{ "data-act": "move" }} onPick={() => setBandMenu("move")} /> : null}
             {p.onDeleteQuery ? <CardMenuItem label="Delete this query" rust data={{ "data-act": "delete" }} onPick={() => { setBandMenu(null); if (!mut168("12")) p.onDeleteQuery!(); }} /> : null}
           </CardMenu>

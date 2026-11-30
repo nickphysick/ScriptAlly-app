@@ -208,6 +208,29 @@
 .k169[data-qc164] .qc152-m.k169-r.k169-offer .qc152-g0 > span:not(.k169-sl) svg { width: 25px; height: 25px; }
 .k169[data-stage="offer"] .qc152-rb .qc152-fg > span, .k169[data-stage="offer"] .qc152-rb .qc152-fg svg { width: 20px !important; height: 20px !important; }
 
+/* ═══ v169.1 · gone quiet: dotted joins, three z's on hover, one row in the footer; the strip is flat ═══ */
+.k169[data-k169-quiet] .k169-l { height: 2px; background: repeating-linear-gradient(90deg, #2a3a52 0 2px, transparent 2px 5px); }
+.k169 .k169-zz { display: inline-flex; align-items: flex-end; gap: 1px; margin-left: 4px; translate: 0 -4px; font: 400 11px/1 var(--sp-type) !important; color: #2a3a52; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.k169 .k169-zz i { display: block; font-family: inherit; font-style: normal; }
+.k169 .k169-zz i:nth-child(1) { font-size: 11px; }
+.k169 .k169-zz i:nth-child(2) { font-size: 13px; translate: 0 -4px; }
+.k169 .k169-zz i:nth-child(3) { font-size: 15px; translate: 0 -9px; }
+.k169:hover .k169-zz { opacity: 1; }
+.k169[data-qc164] .k169-inl .qc152-rbtn.gh { padding: 0 14px !important; }
+.k169[data-qc164] .k169-inl .qc152-rbtn.nv { padding: 0 16px !important; }
+.k169 .k169-inl .qc152-rft { white-space: nowrap; }
+@media (max-width: 1400px) {
+  .k169 .k169-inl { gap: 8px; }
+  .k169 .k169-inl .qc152-rf { padding-right: 10px; }
+  .k169 .k169-inl .qc152-rft { white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k169:hover .k169-zz i { animation: k169Zz 3.6s ease-in-out infinite; }
+  .k169:hover .k169-zz i:nth-child(2) { animation-delay: 0.4s; }
+  .k169:hover .k169-zz i:nth-child(3) { animation-delay: 0.8s; }
+}
+@media (prefers-reduced-motion: reduce) { .k169 .k169-zz { transition: none; } }
+
 /* ═══ the footer's wait ═══ */
 .k169 .k169-wb { display: block; width: 150px; height: 4px; margin-top: 6px; border-radius: 2px; background: #e7ddd0; overflow: hidden; }
 .k169 .k169-wb > i { display: block; height: 100%; border-radius: 2px; background: #2a3a52; }
@@ -239,3 +262,4 @@
 @keyframes k169Wb { from { width: 0; } }
 @keyframes k169Trk { from { clip-path: inset(-24px 100% -24px 0); } to { clip-path: inset(-24px -12px -24px 0); } }
 @keyframes k169Cur { 0%, 55% { scale: 0.5; opacity: 0; } 80% { scale: 1.15; opacity: 1; } 100% { scale: 1; } }
+@keyframes k169Zz { 0%, 100% { opacity: 0.35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }

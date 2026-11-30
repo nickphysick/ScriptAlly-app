@@ -111,3 +111,13 @@ export function quoteOfQuery(items: readonly ThreadItem[]): { went: string | nul
   const labels = (q?.chips ?? []).map((c) => c.label.trim()).filter(Boolean);
   return { went: labels.length ? labels.map((l, i) => (i ? low(l) : l)).join(", ") : null, date: q?.stamp ?? null };
 }
+
+/** v169.1 — gone quiet's footer: "No reply since {date}", the last nudge's, or the day of the last thing sent (the query,
+ *  when nothing else has gone); and whether there has been a nudge since */
+export function quietFoot169(steps: readonly ThreadStepIn[], nudgeMs: number | null, nowMs: number): { sub: string; nudged: boolean } {
+  const sent = steps.filter((s) => s.ms != null && !s.kind && s.status && sideOf(s) === "me").map((s) => s.ms!);
+  const last = sent.length ? Math.max(...sent) : null;
+  const nudged = nudgeMs != null && (last == null || nudgeMs >= last);
+  const at = nudged ? nudgeMs : last;
+  return { sub: at != null ? `No reply since ${dayLabel(at, nowMs)}` : "No reply yet", nudged };
+}
