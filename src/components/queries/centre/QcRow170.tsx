@@ -13,6 +13,7 @@ import { closedMs172, nextMs172, stand172 } from "../../../lib/smart172";
 import { materialGroups } from "../../../lib/qc1533";
 import { stageOf } from "../../../lib/stageColours";
 import { MatTile } from "./QcMatTile";
+import { QcNext172 } from "./QcNext172";
 import { QcSteps170, replayStep170 } from "./QcSteps170";
 import { sendMethodLabel } from "../../../lib/agentDisplay";
 /* how it was sent: the app's own words, with a line drawing each */
@@ -44,9 +45,7 @@ export const QcRow170: React.FC<{ row: QcRow; nowMs: number; selected: boolean; 
       <span className="qr170-sm" title={sendMethodLabel(r.query.sendMethod) || undefined}>{(() => { const m = String(r.query.sendMethod ?? "").toLowerCase().trim(); const l = sendMethodLabel(r.query.sendMethod); return l ? <>{METHOD_ICON[m] ?? METHOD_ICON["online form"]}<span>{l}</span></> : <span className="is-none">–</span>; })()}</span>
       <span className="qr170-m">{mats ? <MatTile pill id={r.id} g={mats} onOpen={setPop} cardRef={ref} /> : null}</span>
       <span className="qr170-n">
-        {a.mode && a.you ? (
-          <button type="button" className="qld-nx" onClick={(e) => { e.stopPropagation(); onAct(r.id, a.mode!); }}><b>{a.value}</b>{a.line ? <em>{a.line}</em> : null}</button>
-        ) : <span className={a.you ? "qld-nx" : undefined}><b className={a.you ? undefined : "qr170-wait"}>{a.value}</b>{a.line ? <em>{a.line}</em> : null}</span>}
+        <QcNext172 a={a} onAct={(mode) => onAct(r.id, mode)} />
       </span>
     </div>
   );
