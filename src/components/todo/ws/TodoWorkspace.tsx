@@ -79,6 +79,7 @@ import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsRunThrough, type RunLight } from "./WsRunThrough";
+import { useStepInView } from "./wsGlide";
 import { WsRail } from "./WsRail";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
@@ -378,6 +379,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const mo = new MutationObserver(f); mo.observe(el, { subtree: true, childList: true, characterData: true });
     return () => { el.removeEventListener("scroll", f); ro.disconnect(); mo.disconnect(); };
   }, [wqEl]);
+  /* v1.2.2 — the open step kept in view as a step opens or the desk advances */
+  useStepInView(wqEl);
 
   const nextKeyAfter = (t: WsTask): string | null => { const i = order.findIndex((x) => x.key === t.key); return (order[i + 1] ?? order[i - 1])?.key ?? null; };
 
