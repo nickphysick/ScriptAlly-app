@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do housekeeping v1, 30 Nov 2026 — branch `todo-housekeeping-v1`, on dev, NOT merged; report reports/todo-housekeeping-v1/REPORT.md)
+
+- **"Fill in what you sent" is one screen per query** (WsBatch54's one-at-a-time, parts in WsHouseDesks): the asks card, the tiles pre-filled from that query's agent, "Save and next", Same as, success after the last. From its first save the desk holds the task it opened (`fillHold`), because the board row changes under it.
+- **"What materials does {first} ask for?" is answered on the desk** and saved by `commitCardSave`. The phone keeps its door.
+- **Asks tasks stop once every query to the agent is closed** (`asksMoot`): `agentTaskNeeds` / `groupHousekeeping`. `agentDataQualityNeeds` is untouched, so the agent card and the Contact list read as before.
+- The query card's paperclip line and the agent card's "Send them" are the desk's, portalled into the previews (`useCardHost`); the cards are unchanged.
+- The nudge desk stays compact once opened compact. "Why does this matter?" is closed on every query.
+- Locks: `tests/e2e/todoHouse.measure.ts` H1–H7 with `seedHouse.mjs` (the harness has asks tasks switched off; the spec switches them on).
+
 ## Current state (To-do journeys v1.2.2, 30 Nov 2026 — branch `todo-journeys-v1-2-2`, on dev, NOT merged; report reports/todo-journeys-v1-2-2/REPORT.md)
 
 - **Opening a task at 1459px and up brings the workspace into view; going back brings the header back** (`placePage`, wsGlide.ts, called only from `go`). Below 1459 v1.2.1's fold does it.
