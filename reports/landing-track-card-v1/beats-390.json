@@ -13,7 +13,14 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Waiting on Eleanor Reply expected by 25 Jun Record a response",
-  "day": "1"
+  "day": "1",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.5,
+   "quote": null,
+   "newest": 90.8
+  }
  },
  {
   "beat": 1,
@@ -29,7 +36,14 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Eleanor asked for a partial Send it, then log it here Mark partial sent",
-  "day": "37"
+  "day": "37",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.5,
+   "quote": null,
+   "newest": 101.5
+  }
  },
  {
   "beat": 2,
@@ -45,7 +59,14 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Waiting on Eleanor Reply expected by 30 Jun Record a response",
-  "day": "39"
+  "day": "39",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.5,
+   "quote": null,
+   "newest": 0.8
+  }
  },
  {
   "beat": 3,
@@ -61,7 +82,14 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Eleanor should’ve replied last week A nudge is worth sending Nudge Eleanor",
-  "day": "97"
+  "day": "97",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.6,
+   "quote": null,
+   "newest": 0.8
+  }
  },
  {
   "beat": 4,
@@ -77,7 +105,14 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Waiting on Eleanor Nudged today. We’ll remind you in 2 weeks Record a response",
-  "day": "97"
+  "day": "97",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.5,
+   "quote": null,
+   "newest": 4.2
+  }
  },
  {
   "beat": 5,
@@ -93,6 +128,13 @@
   "opacity": "1",
   "layers": 1,
   "foot": "Eleanor asked for your full Send it, then log it here Mark full sent",
-  "day": "110"
+  "day": "110",
+  "clear": {
+   "points": 19942,
+   "turn": -0.05235987315915814,
+   "button": 10.4,
+   "quote": 24.1,
+   "newest": 24.1
+  }
  }
 ]

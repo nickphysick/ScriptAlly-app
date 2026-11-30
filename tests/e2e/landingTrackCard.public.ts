@@ -8,6 +8,7 @@
  * LT-2 each back card's band shows above the front card, its word included.
  * LT-3 at every beat the front card shows the baked word, badge, band colour (the table's) and footer; it then loops.
  * LT-4 reduced motion: the end state, and nothing moving.
+ * LT-6 at every beat, and at rest, the hawk's drawn pixels clear the footer button and the quote.
  * LT-5 scrolled away, it holds where it was; seen again, it carries on.
  */
 import { test, expect, Page } from "@playwright/test";
@@ -37,6 +38,29 @@ const read = (page: Page, frame: string) => page.evaluate((f) => {
     dir: q(".mk-qc-dir")?.dataset.dir ?? null, badge: q(".mk-qc-dir") ? getComputedStyle(q(".mk-qc-dir")!).backgroundColor : null,
     colour: cs.backgroundColor, image: cs.backgroundImage, opacity: cs.opacity, layers: layers.length, foot: q('[data-hc="foot"]')!.innerText.replace(/\s+/g, " ").trim(), day: q('[data-hc="day"]')!.dataset.n };
 }, frame);
+/** How far the hawk's drawn pixels stand from the footer button and from the quote's bubble, in CSS px (0 = covering). The
+    cards are turned, so each box is tested in its own frame; the hawk is read pixel by pixel, not as his square. */
+const clearance = (page: Page, frame: string) => page.evaluate(async (f) => {
+  const img = document.querySelector<HTMLImageElement>(`${f} .mk-trk-hawk`)!; await img.decode();
+  const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext("2d")!; g.drawImage(img, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data, hr = img.getBoundingClientRect();
+  const pts: number[][] = []; for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (px[(y * c.width + x) * 4 + 3] > 40) pts.push([hr.left + hr.width * (x + .5) / c.width, hr.top + hr.height * (y + .5) / c.height]);
+  const front = document.querySelector<HTMLElement>(`${f} [data-hc="front"]`)!, pile = document.querySelector<HTMLElement>(`${f} .mk-qc-pile`)!;
+  const o = pile.parentElement!.getBoundingClientRect();
+  const M = new DOMMatrix([1, 0, 0, 1, o.left, o.top]).multiply(new DOMMatrix(getComputedStyle(pile).transform)).translate(front.offsetLeft, front.offsetTop).multiply(new DOMMatrix(getComputedStyle(front).transform));
+  const scale = Math.hypot(M.a, M.b), inv = M.inverse(), local = pts.map(([x, y]) => new DOMPoint(x, y).matrixTransform(inv));
+  const turn = Math.atan2(M.b, M.a);
+  const gap = (e: Element | null) => {
+    if (!e) return null;
+    /* its box in the card's own frame: the centre maps straight back, the size is its layout size */
+    const r = e.getBoundingClientRect(), m = new DOMPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2).matrixTransform(inv);
+    const w = (e as HTMLElement).offsetWidth / 2, h = (e as HTMLElement).offsetHeight / 2;
+    return Math.round(Math.min(...local.map((p) => Math.hypot(Math.max(0, Math.abs(p.x - m.x) - w), Math.max(0, Math.abs(p.y - m.y) - h)))) * scale * 10) / 10;
+  };
+  const q = front.querySelector('[data-hc="quote"]'), msgs = [...front.querySelectorAll<HTMLElement>('[data-hc="msg"]')].filter((m) => m.offsetParent);
+  return { points: pts.length, turn, button: gap(front.querySelector('[data-hc="btn"]')), quote: gap(q instanceof HTMLElement && q.offsetParent ? q.closest(".mk-qc-bw") : null), newest: gap(msgs.length ? msgs[msgs.length - 1].querySelector(".mk-qc-bw") : null) };
+}, frame);
+const CLEAR = 4;
 const shot = async (page: Page, frame: string, name: string) => {
   const r = await page.evaluate((f) => { const b = document.querySelector(f)!.closest(".mk-frow, .mk-wl-feat")!.getBoundingClientRect(); return { x: 0, y: Math.max(0, b.top), width: innerWidth, height: Math.min(innerHeight, b.bottom) - Math.max(0, b.top) }; }, frame);
   await page.screenshot({ path: `${OUT}/${name}.png`, clip: r });
@@ -71,8 +95,12 @@ for (const s of SIZES) {
       const body = fr.querySelector(".mk-qc-front .mk-qc-body")!.getBoundingClientRect(), last = [...fr.querySelectorAll('.mk-qc-front [data-hc="msg"]')].pop()!.getBoundingClientRect();
       return { row, frame: { l: pb.left, t: pb.top, r: pb.right, b: pb.bottom }, cards, hawk, seen, vw: innerWidth, hscroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, anims: document.getAnimations().filter((a) => { const t = (a.effect as KeyframeEffect).target; return !!t && fr.contains(t); }).length, lastInBody: last.bottom <= body.bottom + 12 };
     }, s.frame);
-    const end = await read(page, s.frame);
-    writeFileSync(`${OUT}/geometry-${s.name}.json`, JSON.stringify({ ...g, end }, null, 1));
+    const end = await read(page, s.frame), clear = await clearance(page, s.frame);
+    console.log(`LT-6 ${s.name} end`, JSON.stringify(clear));
+    expect(clear.points, "the hawk was read").toBeGreaterThan(1000);
+    expect(clear.button, "the hawk clears the footer button").toBeGreaterThanOrEqual(CLEAR);
+    expect(clear.quote, "the hawk clears the quote").toBeGreaterThanOrEqual(CLEAR);
+    writeFileSync(`${OUT}/geometry-${s.name}.json`, JSON.stringify({ ...g, end, clear }, null, 1));
     await shot(page, s.frame, `after-${s.name}-end`);
     console.log(`LT-1 ${s.name}`, JSON.stringify({ frame: g.frame, cards: g.cards, hawk: g.hawk, seen: g.seen, hscroll: g.hscroll }));
     for (const b of [...g.cards, g.hawk]) {
@@ -98,12 +126,17 @@ for (const s of SIZES) {
       await expect.poll(async () => { const r = await read(page, s.frame); return r.stage === b.stage && r.foot.startsWith(f.title); }, { timeout: 25_000, intervals: [60], message: `${b.stage} lands` }).toBe(true);
       await page.waitForTimeout(950);
       const r = await read(page, s.frame), want = TRACK_STAGES[b.stage], bg = await computed(page, want.band);
-      seen.push({ beat: i, ...r }); await shot(page, s.frame, `after-${s.name}-${i + 1}-${b.stage}`);
+      const clear = await clearance(page, s.frame); console.log(`LT-6 ${s.name} ${i + 1}`, JSON.stringify(clear));
+      expect(clear.button, "the hawk clears the footer button").toBeGreaterThanOrEqual(CLEAR);
+      if (b.msg?.quote) expect(clear.quote, "the hawk clears the quote").toBeGreaterThanOrEqual(CLEAR);
+      seen.push({ beat: i, ...r, clear }); await shot(page, s.frame, `after-${s.name}-${i + 1}-${b.stage}`);
       expect(r.word).toBe(want.word); expect(r.dir, "badge").toBe(want.dir); expect(r.zs, "z's").toBe(b.stage === "quiet" ? 3 : 0);
       if (want.dir) expect(r.badge, "navy badge").toBe("rgb(42, 58, 82)");
       expect(r.colour, "band colour").toBe(bg.colour); expect(r.image, "band fade").toBe(bg.image);
       expect([r.opacity, r.layers], "the crossfade has settled").toEqual(["1", 1]);
       expect(r.font).toMatch(/^"Special Elite".* 400 19px$/);
+      const line = await page.evaluate((fr) => getComputedStyle(document.querySelector(`${fr} .mk-qc-front [data-hc="btn"]`)!).boxShadow, s.frame);
+      expect(line, "the quiet button's outline").toBe(f.primary ? "none" : "rgb(42, 58, 82) 0px 0px 0px 1.5px inset");
       expect(r.foot).toBe(`${f.title} ${f.line} ${f.button}`);
       if (i === 1) {
         /* LT-5: away, it holds; back, it carries on. */

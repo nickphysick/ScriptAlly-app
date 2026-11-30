@@ -21,11 +21,6 @@ import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAG
 import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
-/* The shadow's own facts. Nothing draws it since waitlist v1 (31 Oct); kept, and reported, rather than deleted. */
-export const HERO_SHADOW = { src: "/images/hawk-shadow.png", version: "24b7a5ea", width: 1400, height: 1197 };
-/* The flying shadow, pre-rotated in the file. Likewise kept, with no reader. */
-export const HERO_FLY = { src: "/images/hawk-fly.webp", version: "ebcb32c2", width: 700, height: 317 };
-
 /** The share of the card that must be on screen before the story starts (waitlist rule 4). */
 export const FEATURE_VISIBLE = 0.6;
 

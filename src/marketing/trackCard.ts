@@ -63,7 +63,7 @@ export const wordHtml = (stage: TrackStage): string =>
 export interface TrackFoot { icon: string; title: string; line: string; button: string; primary: boolean }
 export const footHtml = (f: TrackFoot): string =>
   `<span class="mk-qc-rf"><span class="mk-qc-fc">${f.icon}</span><span class="mk-qc-rft"><b>${f.title}</b><span>${f.line}</span></span></span>` +
-  `<span class="mk-qc-rbtn${f.primary ? " mk-nv" : ""}" data-hc="btn">${f.button}${f.primary ? ARROW : ""}</span>`;
+  `<span class="mk-qc-rbtn${f.primary ? " mk-nv" : " mk-gh"}" data-hc="btn">${f.button}${f.primary ? ARROW : ""}</span>`;
 export const TRACK_FOOT: Record<Exclude<TrackStage, "passed">, TrackFoot> = {
   queried: { icon: CLOCK, title: "Waiting on Eleanor", line: "Reply expected by 25 Jun", button: "Record a response", primary: false },
   partialRequested: { icon: MARK.half(16, true), title: "Eleanor asked for a partial", line: "Send it, then log it here", button: "Mark partial sent", primary: true },
