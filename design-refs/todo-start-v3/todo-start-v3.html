@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk To-do: Where to start, v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root { --type: 'Special Elite', 'Courier New', monospace; --serif: 'Source Serif 4', Georgia, serif;
+    --navy: #2a3a52; --navy2: #2d3a50; --rust: #a4502f; --ink: #1c130f; --quiet: #6b6058; --mut: #8a8076; --hair: #e6e0d6; --blush: #eddad0; --blush-edge: #dab29f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e5df; font-family: var(--serif); color: var(--ink); }
+  .ctl { position: sticky; top: 0; z-index: 20; background: #fbfaf8; border-bottom: 1px solid #e2dcd2; padding: 14px 24px 12px; }
+  .ctl h1 { margin: 0; font: 400 21px var(--type); }
+  .ctl p { margin: 4px 0 8px; font: 15px var(--serif); color: var(--quiet); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .seg { display: inline-flex; align-items: center; gap: 8px; } .seg b { font: 600 14px var(--serif); }
+  .seg div { display: inline-flex; padding: 3px; border-radius: 10px; background: #efebe5; }
+  .seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 8px; font: 14px var(--serif); color: var(--quiet); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .cb { all: unset; cursor: pointer; padding: 6px 13px; border-radius: 9px; font: 600 14px var(--serif); color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .stage { padding: 20px 24px 40px; }
+  .page { position: relative; width: 1698px; height: 851px; transform-origin: 0 0; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .page > img { position: absolute; inset: 0; width: 1698px; height: 851px; }
+  #cover { position: absolute; left: 200px; top: 127px; width: 1460px; height: 709px; background: #f5f1ee; }
+  #card { position: absolute; left: 226px; top: 140px; width: 1406px; height: 682px; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2; overflow: hidden; display: grid; grid-template-rows: 58px 1fr; }
+  .note { margin: 14px 0 0; max-width: 1150px; font: 15px/1.5 var(--serif); color: var(--quiet); } .note b { color: var(--ink); } .note ul { margin: 6px 0 0; padding-left: 20px; } .note li { margin: 3px 0; }
+
+  svg.a { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* the bar: cream band on Where to start, navy desk bar on a task. Same height, same place. */
+  #bar { display: flex; align-items: center; gap: 14px; padding: 0 20px 0 22px; background: #f1ede4; transition: background .3s, color .3s; }
+  #bar h3 { margin: 0; font: 400 20px var(--type); white-space: nowrap; }
+  #bar em { font: italic 16px var(--serif); color: var(--quiet); transition: color .3s; }
+  #bar .sp { flex: 1; }
+  .dt { display: inline-flex; align-items: center; gap: 6px; font: 15px var(--serif); color: var(--quiet); } .dt b { color: var(--ink); }
+  .dt svg { width: 15px; height: 15px; fill: none; stroke: #4f7a4a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  body[data-open="1"] #bar { background: var(--navy2); color: #fff; box-shadow: inset 0 -4px 0 var(--blush); } body[data-open="1"] #bar em { color: #c9ced6; }
+  .dchip { height: 32px; padding: 0 13px; border-radius: 16px; background: #4b5669; display: inline-flex; align-items: center; font: 15px var(--serif); } .dchip i { font: normal 16px var(--type); margin-right: 5px; }
+  .dar { width: 36px; height: 36px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); display: grid; place-items: center; }
+
+  #body { display: grid; grid-template-columns: minmax(0, 1fr) 490px; min-height: 0; }
+  #left { position: relative; z-index: 2; background: #fff; box-shadow: 14px 0 26px -16px rgba(42,58,82,.26), 1px 0 0 #e4dccf; display: flex; flex-direction: column; min-height: 0; }
+  #right { position: relative; padding: 44px 48px 0 40px; background: linear-gradient(180deg, #f6e5dc 0, #f6f2ec 78%); }
+  .in { flex: 1; padding: 26px 30px 20px; display: flex; flex-direction: column; min-height: 0; animation: rise .3s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .ctx { display: flex; align-items: center; gap: 16px; } .ctx img { width: 48px; flex: none; }
+  .ctx h2 { margin: 0 0 3px; font: 600 24px/1.25 var(--serif); } .ctx h2 em { font: normal 400 1.04em/1 var(--type); color: var(--rust); letter-spacing: -.01em; }
+  .ctx p { margin: 0; font: 16px var(--serif); color: var(--quiet); }
+  body[data-open="0"] .ctx h2 { font-size: 30px; } body[data-open="0"] .ctx p { font-size: 17px; margin-top: 4px; } body[data-open="0"] .ctx img { width: 56px; }
+  .act { display: flex; align-items: center; gap: 16px; margin: 20px 0 0 72px; }
+  .go { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 10px; background: var(--navy); color: #fff; font: 600 16px var(--serif); white-space: nowrap; }
+  .go:hover { background: #1f2c40; } .go[disabled] { opacity: .4; }
+  .act span { font: italic 15px var(--serif); color: var(--quiet); }
+
+  h6 { margin: 0 0 4px; font: 600 15.5px var(--serif); color: var(--quiet); }
+  .then { margin-top: 26px; }
+  .tr { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--hair); font: 16px var(--serif); cursor: pointer; }
+  .tr:hover, .gc:hover { background: #faf8f4; }
+  .tr img { width: 30px; height: 30px; } .tr b { font-weight: 600; } .tr em { color: var(--quiet); font-size: 15px; }
+  .chip { margin-left: auto; height: 26px; padding: 0 10px; border-radius: 13px; background: #f4f0e8; box-shadow: inset 0 0 0 1px #e2dacd; display: inline-flex; align-items: center; gap: 4px; font: 14px var(--serif); white-space: nowrap; } .chip i { font: normal 15px var(--type); }
+
+  .grp { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; }
+  .gc { padding: 12px 14px 12px; border-left: 1px solid var(--hair); cursor: pointer; } .gc:first-child { border-left: 0; }
+  .gc .t { display: flex; align-items: center; gap: 9px; } .gc .t img, .gc .t .dd { width: 26px; height: 26px; flex: none; }
+  .dd { border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.2px #cfc6b8; display: grid; place-items: center; } .dd svg { width: 12px; height: 12px; fill: none; stroke: #6b6058; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .gc .n { font: 400 22px/1 var(--type); } .gc b { font: 600 15.5px var(--serif); white-space: nowrap; }
+  .gc small { display: block; margin-top: 5px; font: 14px var(--serif); color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gc small b { font-size: 14px; color: var(--ink); }
+  .gc.tidy .n, .gc.tidy > .t > b { color: var(--quiet); }
+  body[data-grp="rail"] .grp { display: none; }
+
+  .tl { border-radius: 14px; box-shadow: inset 0 0 0 1px #e6dfd3; overflow: hidden; background: #fff; }
+  .tl h5 { margin: 0; height: 40px; padding: 0 18px; display: flex; align-items: center; gap: 10px; background: #f1ede4; font: 600 15.5px var(--serif); }
+  .tl h5 em { font: italic 14px var(--serif); font-weight: 400; color: var(--quiet); }
+  .wl { margin-top: auto; } body[data-line="0"] .wl { display: none; }
+  .track { position: relative; height: 92px; }
+  .rail { position: absolute; left: 30px; right: 176px; top: 44px; height: 6px; border-radius: 3px; background: #e4e0da; }
+  .tick { position: absolute; top: 64px; transform: translateX(-50%); font: 14px var(--serif); color: var(--quiet); white-space: nowrap; }
+  .pin { position: absolute; top: 34px; width: 26px; height: 26px; margin-left: -13px; } .pin .dd { width: 26px; height: 26px; } .pin img { width: 26px; height: 26px; display: block; }
+  .lab { position: absolute; top: 9px; font: 600 14.5px var(--serif); white-space: nowrap; } .lab i { font-weight: 400; color: var(--quiet); margin-left: 4px; }
+  .out { position: absolute; right: 18px; top: 29px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 20px; background: #fbf1ec; box-shadow: inset 0 0 0 1px #ecc9b8; font: 14.5px var(--serif); }
+  .out img { width: 24px; } .out b { font-weight: 600; } .out i { color: var(--rust); }
+  .tl.g h5 { background: var(--blush); }
+  .gt { position: relative; height: 110px; margin: 0 26px; }
+  .gt .sg { position: absolute; top: 44px; height: 6px; border-radius: 3px; background: #ddd2c0; } .gt .sg.h { background: repeating-linear-gradient(115deg, #dfae98 0 8px, #f3d9cc 8px 14px); }
+  .gt .pt { position: absolute; top: 33px; width: 28px; height: 28px; margin-left: -14px; } .gt .pt img { width: 28px; }
+  .gt .pt.q { border-radius: 50%; background: #efe9dd; box-shadow: inset 0 0 0 1.5px #d8ccb6; display: grid; place-items: center; } .gt .pt.q::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .gt .pt.now { width: 46px; margin-left: -23px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #d6cdc0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .gt .pt.now i, .typing i { width: 6px; height: 6px; border-radius: 50%; background: #b5aa9b; animation: blink 1.2s infinite; } .gt .pt.now i:nth-child(2), .typing i:nth-child(2) { animation-delay: .2s; } .gt .pt.now i:nth-child(3), .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+  .gt .lb { position: absolute; top: 66px; transform: translateX(-50%); text-align: center; font: 14px/1.25 var(--serif); color: var(--quiet); white-space: nowrap; } .gt .lb b { display: block; color: var(--ink); }
+  .gt .up { position: absolute; top: 14px; transform: translateX(-50%); font: italic 600 14px var(--serif); color: var(--rust); white-space: nowrap; }
+
+  .steps { margin-top: 18px; border-radius: 14px; box-shadow: inset 0 0 0 1px #e6dfd3; }
+  .stp { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 18px; border-top: 1px solid #eee9e1; } .stp:first-child { border-top: 0; }
+  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 15px var(--serif); box-shadow: inset 0 0 0 1.5px #d6cdc0; color: var(--quiet); } .stp.on .num { background: var(--navy); color: #fff; box-shadow: none; }
+  .stp b { font: 600 17px var(--serif); } .stp:not(.on) b { color: var(--mut); } .stp small { display: block; font: 15px var(--serif); color: var(--quiet); }
+  .sbtn { height: 40px; padding: 0 18px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--navy); font: 600 15px var(--serif); color: var(--navy); display: inline-flex; align-items: center; }
+  .mts { grid-column: 2 / -1; display: flex; gap: 8px; margin-top: 6px; }
+  .mt { height: 44px; padding: 0 14px 0 10px; border-radius: 12px; background: #f6f8fb; box-shadow: inset 0 0 0 1.5px var(--navy); display: inline-flex; align-items: center; gap: 9px; font: 600 15.5px var(--serif); } .mt small { font: 14px var(--serif); color: var(--quiet); }
+  .mt .bx { width: 22px; height: 22px; border-radius: 7px; background: var(--navy); display: grid; place-items: center; } .mt .bx svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mt.add { background: #fff; box-shadow: inset 0 0 0 1.5px #d4cabd; color: var(--navy); padding-left: 14px; }
+  .dfoot { flex: none; display: flex; align-items: center; gap: 22px; height: 64px; padding: 0 22px 0 30px; border-top: 1px solid #eee9e1; font: 15px var(--serif); color: var(--quiet); }
+  .dfoot .sp { flex: 1; } .dfoot em { font-style: italic; } .dfoot .go { height: 40px; font-size: 15px; }
+
+  /* Greg's query card, as the desk draws it */
+  .qc { position: relative; border-radius: 16px; background: #fff; overflow: hidden; height: 470px; transform: rotate(1.6deg); transform-origin: 50% 40%; box-shadow: inset 0 0 0 1px #e1d5ca, 0 12px 26px rgba(42,58,82,.13), 0 2px 6px rgba(42,58,82,.06); }
+  .qch { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--blush); font: 600 15px var(--serif); }
+  .lad { display: inline-flex; align-items: center; } .lad i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); } .lad i.on { background: var(--ink); } .lad s { width: 8px; height: 1.5px; background: var(--ink); }
+  .qcb { padding: 14px 16px 0; }
+  .who { display: flex; align-items: center; gap: 12px; } .av { width: 40px; height: 40px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; font: 600 14px var(--serif); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d9d2c6; }
+  .who b { display: block; font: 600 19px var(--serif); } .who small { font: italic 14px var(--serif); color: var(--quiet); }
+  .qrow { margin: 12px 0 10px; padding: 7px 10px; border-radius: 8px; background: #f2efe9; font: 14px var(--serif); color: var(--quiet); } .qrow b { font: 400 15px var(--type); color: var(--ink); margin-left: 6px; }
+  .tabs2 { display: flex; gap: 20px; border-bottom: 1px solid var(--hair); font: 15px var(--serif); color: var(--quiet); } .tabs2 span { padding-bottom: 7px; } .tabs2 span:first-child { color: var(--ink); box-shadow: inset 0 -2px 0 var(--navy); }
+  .thr { padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+  .bub { align-self: flex-end; max-width: 78%; padding: 8px 12px 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; font: 600 14.5px var(--serif); } .bub small { display: block; text-align: right; font: 400 12.5px var(--serif); color: var(--quiet); }
+  .bub.inn { align-self: flex-start; background: var(--blush); box-shadow: inset 0 0 0 1px var(--blush-edge); }
+  .gap { font: italic 13px var(--serif); color: var(--mut); } .gap.c { align-self: center; }
+  .typing { align-self: flex-end; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; display: none; gap: 4px; } body[data-open="1"] .typing { display: flex; animation: rise .3s both; }
+
+  body[data-open="0"][data-band="navy"] #bar { background: var(--navy2); color: #fff; } body[data-open="0"][data-band="navy"] .dt, body[data-open="0"][data-band="navy"] .dt b { color: #dfe3e9; } body[data-open="0"][data-band="navy"] .dt svg { stroke: #9fc79a; }
+  body[data-open="0"][data-band="white"] #bar { background: #fff; box-shadow: inset 0 -1px 0 var(--hair); }
+  body[data-open="0"][data-band="stage"] #bar { background: var(--blush); }
+
+  body[data-rbg="paper"] #right { background: #f4f0e9; }
+  body[data-rbg="mat"] #right { background: #f4f0e9; } body[data-rbg="mat"] #right::before { content: ''; position: absolute; inset: 22px 22px 22px 22px; border-radius: 18px; background: #ece6dc; box-shadow: inset 0 1px 3px rgba(42,58,82,.10), inset 0 0 0 1px #e1d9cc; }
+  body[data-rbg="white"] #right { background: #fff; } body[data-rbg="white"] #left { box-shadow: 1px 0 0 #e4dccf; }
+  #right .qc { position: relative; }
+</style>
+</head>
+<body data-open="0" data-grp="row" data-line="1" data-band="navy" data-rbg="paper">
+<div class="ctl">
+  <h1>To-do: Where to start v3 (frozen reference)</h1>
+  <p>As agreed 30 Nov: the next task front and centre, built from the desk’s own parts; navy band; plain paper behind the card. Press <b>Start with Greg</b> to see the desk it becomes.</p>
+  <div class="row">
+    <span class="seg" style="display:none" data-k="grp"><b>The four groups</b><div><button type="button" data-v="row" aria-pressed="true">A quiet row under the task</button><button type="button" data-v="rail" aria-pressed="false">On the rail only</button></div></span>
+    <span class="seg" style="display:none" data-k="line"><b>How long each has waited</b><div><button type="button" data-v="1" aria-pressed="true">Shown</button><button type="button" data-v="0" aria-pressed="false">Not shown</button></div></span>
+    <span class="seg" style="display:none" data-k="band"><b>The band at the top</b><div><button type="button" data-v="beige" aria-pressed="false">Beige (as now)</button><button type="button" data-v="navy" aria-pressed="true">Navy, as the desk bar</button><button type="button" data-v="white" aria-pressed="false">White, with a rule</button><button type="button" data-v="stage" aria-pressed="false">The next task’s colour</button></div></span>
+    <span class="seg" style="display:none" data-k="rbg"><b>Behind the card</b><div><button type="button" data-v="fade" aria-pressed="false">Fading pink (as now)</button><button type="button" data-v="paper" aria-pressed="true">Plain paper</button><button type="button" data-v="mat" aria-pressed="false">A desk mat</button><button type="button" data-v="white" aria-pressed="false">White</button></div></span>
+    <button type="button" class="cb" id="toggle">Start with Greg</button>
+  </div>
+</div>
+<div class="stage">
+  <div class="page" id="page">
+    <img src="dev.jpg" alt="The To-do page on dev, 30 November">
+    <div id="cover"></div>
+    <div id="card"><div id="bar"></div><div id="body"><div id="left"></div><div id="right"></div></div></div>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), B = document.body.dataset;
+  const ARR = '<svg class="a" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const TICK = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 2.8L12.5 5"/></svg>';
+  const DOC = '<svg viewBox="0 0 16 16"><rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M6 6h4M6 8.5h4"/></svg>';
+  const D = { partial: '<img src="disc-partial.png" alt="">', full: '<img src="disc-full.png" alt="">', nudge: '<img src="disc-nudge.png" alt="">', tick: '<span class="dd">' + TICK + '</span>', doc: '<span class="dd">' + DOC + '</span>' };
+  const W = [[6, 'full'], [7, 'nudge'], [9, 'partial'], [12, 'partial'], [46, 'nudge'], [52, 'nudge'], [53, 'nudge'], [54, 'nudge'], [60, 'nudge'], [62, 'nudge'], [89, 'tick'], [89, 'tick'], [115, 'tick']];
+  const HEAD = '<div class="ctx"><img src="mentor.png" alt=""><div><h2>Greg is waiting for your <em>partial</em>.</h2><p>';
+
+  function waitLine() {
+    const w = 916 - 60 - 30 - 176, x = (d) => 30 + d / 120 * w; let last = -99, h = '<div class="rail"></div>';
+    [0, 30, 60, 90, 120].forEach((t) => { h += '<span class="tick" style="left:' + x(t) + 'px">' + (t ? t + ' days' : 'Today') + '</span>'; });
+    W.forEach((i) => { let p = x(i[0]); if (p - last < 20) p = last + 20; last = p; h += '<span class="pin" style="left:' + p + 'px">' + D[i[1]] + '</span>'; });
+    h += '<span class="lab" style="left:' + (x(12) - 6) + 'px">Greg<i>12d</i></span><span class="out">' + D.nudge + '<span><b>William</b> <i>799 days</i></span></span>';
+    return '<div class="tl wl"><h5>How long each has been on your list</h5><div class="track">' + h + '</div></div>';
+  }
+  function start() {
+    const G = [['wait', D.partial, 3, 'Agents are waiting', 'Oldest: <b>Greg</b>, 12 days'], ['nud', D.nudge, 8, 'Nudges', 'Oldest: <b>William</b>, 799 days'], ['own', D.tick, 3, 'Your tasks', 'Oldest: <b>Trim the synopsis</b>'], ['tidy', D.doc, 30, 'Housekeeping', 'None of it is urgent']];
+    return '<div class="in">' + HEAD + 'Afternoon, Bethany. Greg asked 12 days ago, so this is the one to start with.</p></div></div>' +
+      '<div class="act"><button type="button" class="go" data-open="1">Start with Greg ' + ARR + '</button></div>' +
+      '<div class="then"><h6>Then</h6><div class="tr">' + D.partial + '<b>Send Daniel your revision</b><em>Inkwell &amp; Stone</em><span class="chip"><i>9</i> days</span></div><div class="tr">' + D.full + '<b>Send Jonathan your full</b><em>The Marsh Agency</em><span class="chip"><i>6</i> days</span></div></div>' +
+      '<div class="grp">' + G.map((g) => '<div class="gc ' + g[0] + '"><div class="t">' + g[1] + '<span class="n">' + g[2] + '</span><b>' + g[3] + '</b></div><small>' + g[4] + '</small></div>').join('') + '</div>' + waitLine() + '</div>';
+  }
+  function desk() {
+    return '<div class="in">' + HEAD + 'Send it yourself, then log it below.</p></div></div>' +
+      '<div class="tl g" style="margin-top:18px"><h5>Greg’s timeline</h5><div class="gt"><span class="sg" style="left:4%;width:26%"></span><span class="sg h" style="left:30%;width:32%"></span><span class="pt q" style="left:4%"></span><span class="lb" style="left:4%">Queried<b>15 Nov</b></span><span class="pt" style="left:30%">' + D.partial + '</span><span class="lb" style="left:30%">Greg asked<b>18 Nov</b></span><span class="up" style="left:46%">Waiting on you for 12 days</span><span class="pt now" style="left:62%"><i></i><i></i><i></i></span><span class="lb" style="left:62%"><b>Today</b></span></div></div>' +
+      '<div class="steps"><div class="stp on"><span class="num">1</span><div><b>Tick what went</b><small>Greg asked for 10 pages and a synopsis. Send it from your own email, then tick what went.</small></div><span class="sbtn">I’ve sent it</span><div class="mts"><span class="mt"><span class="bx">' + TICK + '</span>Sample<small>First 10 pages</small></span><span class="mt"><span class="bx">' + TICK + '</span>Synopsis<small>One page</small></span><span class="mt add">+ Something else went too</span></div></div><div class="stp"><span class="num">2</span><b>When did you send it?</b></div><div class="stp"><span class="num">3</span><b>When might Greg reply?</b></div></div></div>' +
+      '<div class="dfoot"><span>Snooze</span><span>Dismiss</span><span class="sp"></span><em>Three steps to go</em><button type="button" class="go" disabled>Log it</button></div>';
+  }
+  function bar() {
+    $('bar').innerHTML = B.open === '1' ? '<h3>Send Greg your partial</h3><em>Greg Panetta</em><span class="sp"></span><span class="dchip"><i>12</i>days waiting</span><span class="dar"><svg class="a" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></span><span class="dar"><svg class="a" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></span>'
+      : '<h3>Where to start</h3><span class="sp"></span><span class="dt">' + TICK + '<b>2</b> done today</span>';
+  }
+  const NOTE = {
+    0: '<b>What makes it fit:</b><ul><li><b>It’s the task desk, one step earlier.</b> Same white column on the left, same tinted column on the right, same stepped shadow between them.</li><li><b>The headline is the desk’s headline:</b> the hawk, “Greg is waiting for your <i>partial</i>.”, with the typewriter word in rust. Only larger, because here it’s the only thing asking for attention.</li><li><b>Greg’s card is his real query card,</b> at the desk’s slight angle, where the desk will show it.</li><li><b>“Then” uses the list’s own rows;</b> the four groups use the rail’s own discs, so the eye ties them to the rail beside them.</li><li><b>The waiting line sits on the timeline card</b> the desks use, capped at 120 days, with William pinned at the end.</li><li><b>One colour does the pointing:</b> the stage colour of the next task. Nothing else on the page is tinted.</li><li>The band is the desk bar’s height, so nothing shifts when a task opens.</li></ul>Sample content: the waiting line’s positions and “2 done today”.',
+    1: '<b>After Start with Greg:</b> the band turns into the navy desk bar in the same place, the headline shrinks to its desk size, and the timeline and steps come in under it. Greg’s card hasn’t moved; the typing dots appear on it. In the app the list also opens on the left, which this mock doesn’t draw.' };
+  function render() { bar(); $('left').innerHTML = B.open === '1' ? desk() : start(); $('toggle').textContent = B.open === '1' ? 'Back to Where to start' : 'Start with Greg'; $('note').innerHTML = NOTE[B.open]; }
+  $('right').innerHTML = '<div class="qc"><div class="qch"><span class="lad"><i></i><s></s><i class="on"></i><s></s><i></i><s></s><i></i></span>Partial requested</div><div class="qcb"><div class="who"><span class="av">GP</span><span><b>Greg Panetta</b><small>No agency</small></span></div><div class="qrow">Querying<b>Murphy’s Day Out</b></div><div class="tabs2"><span>Tracking</span><span>Agent</span><span>Materials</span><span>Notes</span></div><div class="thr"><div class="bub">You sent Greg your query<small>15 Nov</small></div><span class="gap">3 days later</span><div class="bub inn">Greg asked for a partial<small>10 pages · Synopsis · 18 Nov</small></div><span class="gap c">12 days ago</span><div class="typing"><i></i><i></i><i></i></div></div></div></div>';
+  const flip = () => { B.open = B.open === '1' ? '0' : '1'; render(); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-open]') && e.target.closest('#left')) flip(); });
+  $('toggle').addEventListener('click', flip);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && B.open === '1') flip(); });
+  document.querySelectorAll('.seg').forEach((s) => s.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { B[s.dataset.k] = b.dataset.v; s.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false')); })));
+  const page = $('page'), fit = () => { const z = Math.min(1, (document.documentElement.clientWidth - 48) / 1698); page.style.transform = 'scale(' + z + ')'; page.parentElement.style.height = (851 * z + 60) + 'px'; };
+  fit(); window.addEventListener('resize', fit); render();
+}
+</script>
+</body>
+</html>

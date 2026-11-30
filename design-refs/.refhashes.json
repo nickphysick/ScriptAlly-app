@@ -1413,7 +1413,17 @@
     "design-refs/todo-housekeeping-v1/screens/09-agent-asks-ticked.jpg": "9460036d2dab56290b91628a1fd25beb6e112c006efa88c1070518ebb18cf90b",
     "design-refs/todo-housekeeping-v1/screens/10-agent-asks-next-same-as.jpg": "4c346499adefc51d83403d4fae18b02d01a6764a2f2fd83e10777e4e3e78c64d",
     "design-refs/todo-housekeeping-v1/screens/11-agent-asks-done-success.jpg": "b3896ad21c4bb4ae822dd1aa0f4fe0951e42fe296a4e6b39a6e819f99db2354d",
-    "design-refs/responses-v16/responses-v16.html": "38fc42c95e718e8ca6f83196e85542ff4d886253354a7e9ff7264f6d5a18ec89"
+    "design-refs/responses-v16/responses-v16.html": "38fc42c95e718e8ca6f83196e85542ff4d886253354a7e9ff7264f6d5a18ec89",
+    "design-refs/todo-start-v3/dev.jpg": "333ae8c017aad31a206d71f6257410d0bbaa1acadbd67aac2abd3a23bd68e555",
+    "design-refs/todo-start-v3/disc-full.png": "1eaf0b07c95c13a545843233a875b228db3b243db4f92190982f4467989df596",
+    "design-refs/todo-start-v3/disc-nudge.png": "d454517576fca732f919605469ee1daaa948c4235c3cea4de27538914bcb4c9d",
+    "design-refs/todo-start-v3/disc-partial.png": "1b59165deceda9f2641f7ff2019a97210b5ab2924276c09eb15a9b1fa9c69547",
+    "design-refs/todo-start-v3/mentor.png": "584c557c57cd2211cc96f449f6838f7b71f0f9c912096ba773685d13250bb755",
+    "design-refs/todo-start-v3/screens/01-where-to-start.jpg": "a180e29df434006b880e3282f48b6eca487462ca44bde0a36f54c28d843fab73",
+    "design-refs/todo-start-v3/screens/02-waiting-line.jpg": "38dc93d5c6d91f0009157ae1ebb9fbd99e744d7eb6604f585db7269cfd03d91d",
+    "design-refs/todo-start-v3/screens/03-groups-row.jpg": "01d3c689a7a196b73324f7fa235dd6f2c71d51f998a968a37b55505cd7d87fc0",
+    "design-refs/todo-start-v3/screens/04-after-start-the-desk.jpg": "f2a6480e52e3705366941bbe29de6451b1a2246baa19710e54d30984afa874a5",
+    "design-refs/todo-start-v3/todo-start-v3.html": "abf7f2676adfc494a916dcf32f901fe1dcf1edc264b74066e07d87cc152d510d"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
