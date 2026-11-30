@@ -6,12 +6,14 @@
  *
  *   heading   "Rejection collection", the count with its tally and "{p} passed · {n} no reply", Share your story
  *   second    the line on rejections, Find (above six entries), All / Passed / No reply (when both kinds exist)
- *   columns   Date (a postmark) · Agent · Answer · How long it took · Got as far as · What they said
+ *   columns   Date (a postmark) · Agent · Answer · How long · Got as far as · What they said
  *
  * ⚠️ EVERY HEADING SORTS; pressing the current one reverses it (`listCollection`, `collFirstDir`). Default: Date, newest
  *    first, under month headers (counted over the whole collection); any other sort has no month headers.
  * ⚠️ THE BAR IS SCALED TO THE LONGEST WAIT IN THE WHOLE COLLECTION, never the filtered view (`longestWait(coll)`).
- * ⚠️ THE TRACK IS THE QUERY CENTRE'S (`Track153` over `slipTrack`), from `furthest`. The glyph is `StatusDot`.
+ * v16: built as the Queries list is (framed card A, its heading row in the closed grey, its group headings, its seal).
+ * ⚠️ GOT AS FAR AS IS THE QUERIES LIST'S FOUR STEPS (`QcSteps170 closed`), from `furthest`. The glyph is `StatusDot`.
+ * ⚠️ BELOW 1380 IT IS HOW LONG THAT DROPS, NEVER THE STEPS.
  * ⚠️ THE WHOLE ROW OPENS THE ANSWER in the existing panel (`?answer=`). First ten rows, then Show all; a find shows all.
  * ⚠️ A PASS KEPT OFF (`offWallIds`) IS NOT HERE: the page hands in `collectionOf(items, off)`.
  * ⚠️ SHARE YOUR STORY OPENS THE EXISTING BUILDER (`RspShare`) under the list, unchanged but for its name (decision 3).
@@ -24,15 +26,15 @@ import {
   type CollKind, type CollSort, type RespItem,
 } from "../../lib/responses";
 import type { QcRow } from "../../lib/qcSummary";
-import { slipTrack } from "../../lib/qc153";
 import { StatusDot } from "../StatusDot";
-import { Track153 } from "../queries/centre/QcSlip153";
+import { QcSteps170 } from "../queries/centre/QcSteps170";
+import "../queries/centre/qcv173.css";
 import { RspTally } from "./Rsp5Head";
 import { RspShare } from "./RspShare";
 
 type Item = RespItem<QcRow>;
 export const COLL_LINE = "Rejections are part of querying. A manuscript won’t suit every agent’s taste, and it may land on a desk at the wrong time.";
-const HEADS: [CollSort, string][] = [["date", "Date"], ["agent", "Agent"], ["answer", "Answer"], ["took", "How long it took"], ["far", "Got as far as"], ["note", "What they said"]];
+const HEADS: [CollSort, string][] = [["date", "Date"], ["agent", "Agent"], ["answer", "Answer"], ["took", "How long"], ["far", "Got as far as"], ["note", "What they said"]];
 /** the postmark's tilt, the ref's five */
 const TILT = [-8, 6, -4, 9, -6];
 const GO = <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
@@ -111,7 +113,7 @@ export const RspCollection: React.FC<{
           </div>
         ) : null}
       </div>
-      <div className="rsp15-rcs" data-rsp15="list">
+      <div className="rsp15-rcs"><div className="rsp15-rcf1" data-rsp15="list">
         <div className="rsp15-rch" data-rsp15="heads">
           {HEADS.map(([k, l]) => (
             <button key={k} type="button" className={sort === k ? "on" : undefined} data-rsp15="head" data-k={k} aria-label={`Sort by ${l}`}
@@ -139,14 +141,14 @@ export const RspCollection: React.FC<{
                 <span className="rsp15-stamp" style={{ transform: `rotate(${TILT[(n + 1) % 5]}deg)` }} aria-hidden="true">
                   {d ? <>{d.getDate()}<br />{MONTHS_SHORT[d.getMonth()]}</> : "–"}
                 </span>
-                <span className="rsp15-ag"><span className="rsp15-mono" aria-hidden="true">{i.row.initials}</span>
+                <span className="rsp15-ag"><span className="qr170-seal" aria-hidden="true">{i.row.initials}</span>
                   <span className="rsp15-who"><b>{i.row.agentName}</b><em>{i.row.agency}</em></span></span>
                 <span className="rsp15-an"><StatusDot status={i.row.status} overrideSize={17} decorative />{nr ? "No reply" : "Passed"}</span>
                 <span className={`rsp15-tk${nr ? " is-nr" : ""}`} data-rsp15="took">
                   {took ? <b>{took}</b> : null}
                   {bar != null ? <u aria-hidden="true"><i data-rsp15="bar" data-w={bar} style={{ width: `${bar}%` }} /></u> : null}
                 </span>
-                <span className="rsp15-far" data-rsp15="far"><Track153 t={slipTrack(i.row)} /></span>
+                <span className="rsp15-far" data-rsp15="far"><QcSteps170 row={i.row} nowMs={nowMs} closed size="compact" /></span>
                 <span className={`rsp15-nq${i.note ? "" : " is-no"}`} data-rsp15="said">{i.note ? `“${i.note}”` : nr ? "Closed after the wait" : "No note"}</span>
                 <span className="rsp15-act" aria-hidden="true">{GO}</span>
               </button>
@@ -154,7 +156,7 @@ export const RspCollection: React.FC<{
           );
         })}
         {cut ? <div className="rsp15-rcf"><button type="button" data-rsp15="show-all" onClick={() => setAll(true)}>Show all {list.length}</button></div> : null}
-      </div>
+      </div></div>
       {sharing ? <div className="rsp15-share" data-rsp15="share-builder" data-rsp5-sec="share"><RspShare nos={coll} title={msTitle} /></div> : null}
     </section>
   );
