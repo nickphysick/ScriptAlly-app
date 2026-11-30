@@ -35,6 +35,16 @@ export const STAGE_COLOURS: Record<Stage, StageColour> = {
   closed: { band: "#eceae6", bandRequested: "#eceae6", tint: "#f6f5f3", edge: "#dedbd5", mark: "#a8a199", rim: "#857e74", rimHi: "#e6e3de" },
 };
 
+/** Query card v169 — the slide-in card's Tracking tab only, per stage: a reply's postmark, the big mark behind the thread,
+ *  and that mark's day count. One entry beside the table; the table itself is unchanged. */
+export const STAGE_TRACKING: Record<Stage, { postmark: string; behind: string; behindInk: string }> = {
+  queried: { postmark: "#8a7a5c", behind: "#f1e9dc", behindInk: "#b3a180" },
+  partial: { postmark: "#8a6a5c", behind: "#f4e6de", behindInk: "#b98f7c" },
+  full: { postmark: "#5d7391", behind: "#e6ecf3", behindInk: "#7f96b3" },
+  offer: { postmark: "#5a6779", behind: "#e7eaef", behindInk: "#8b97a8" },
+  closed: { postmark: "#8a8580", behind: "#efede9", behindInk: "#a39d93" },
+};
+
 /** Agent card v2.1 — the agent card's border with no query to follow: slate (the card's band), and its light's bright end.
  *  One entry beside the table; the table itself is unchanged. */
 export const NO_QUERY_RIM: Pick<StageColour, "rim" | "rimHi"> = { rim: "#5e7189", rimHi: "#c3cedb" };

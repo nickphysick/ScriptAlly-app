@@ -19,6 +19,7 @@ import { QueryStatus } from "../../../types";
 /* Controls: entry v1 — the note between steps (every `reply` step, on every card that draws a thread) */
 import "./qcv168oc.css";
 import { ReplyMark } from "./ReplyMark";
+import { postmark, type Role169 } from "../../../lib/qcard169";
 
 /** §2.4 the nudge's glyph: a ring with "!" (nudge-icons.html, option A) */
 export const NUDGE_MARK = (
@@ -87,6 +88,9 @@ export interface BubbleProps {
   /** Controls: entry v1 — the small note between steps: its date line ("Send by Fri 4 Dec"), right under the title and
    *  before their words (design-refs/controls-entry-v1 `.oc-sub`) */
   noteSub?: string | null;
+  /** Query card v169 (the slide-in card on a desktop only) — the agent's seal in the bubble, the sent or received marker on
+   *  the mark, the latest reply's postmark. Absent: the bubble's DOM is exactly what it was. */
+  q169?: { role: Role169; vars: Record<string, string>; hawk?: React.ReactNode } | null;
 }
 
 export const Bubble: React.FC<BubbleProps> = (b0) => {
@@ -95,7 +99,10 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
      title as `.oc-sub`, before their words. Every renderer of a thread step gets it here. */
   const note = b0.kind === "reply";
   const b: BubbleProps = note ? { ...b0, noteSub: b0.noteSub ?? b0.sub ?? null, sub: null, className: ["oc oc-note", b0.className].filter(Boolean).join(" ") } : b0;
-  const style = b.tint ? ({ ["--bt" as string]: b.tint.fill, ["--be" as string]: b.tint.edge } as React.CSSProperties) : undefined;
+  const q = b.q169 ?? null;
+  const reply = !!q?.role && q.role !== "big";
+  const pm = q?.role === "slip" && b.stamp ? postmark(b.stamp) : null;
+  const style = b.tint || q ? ({ ...(b.tint ? { ["--bt" as string]: b.tint.fill, ["--be" as string]: b.tint.edge } : {}), ...(q?.vars ?? {}) } as React.CSSProperties) : undefined;
   const icon = b.side === "me" && b.viaIcon ? <i className="qc152-via" data-qc152="via-icon" data-via={b.viaIcon}>{VIA_ICON[b.viaIcon]}</i> : null;
   /* the stamp sits in the bubble's bottom-right corner; a hidden copy at the end of the last line keeps its room, so the
      two share the line when there is space and the stamp drops below it when there is not */
@@ -108,14 +115,14 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const tail = b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
   const quote = b.quote ? <div className="qc152-qt" data-qc152="quote">“{b.quote}”{tail === "quote" ? room : null}</div> : null;
   return (
-    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}`}>
+    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${q?.role ? ` ${reply ? "k169-r " : ""}k169-${q.role}${q.role === "slip" && !pm ? " k169-nopm" : ""}` : ""}`} data-k169-role={q?.role ?? undefined}>
       {b.side === "them" ? <span className="qc152-av" aria-hidden="true">{b.initials}</span> : null}
       <div className={`qc152-bx${b.tint ? " tinted" : ""}`} data-qc152="bubble" style={style}>
         {b.follows ? (
           <div className="qc152-fq" data-qc152="follows"><i /><b>Following up</b><span>{b.follows}</span></div>
         ) : null}
         <div className="qc152-bw">
-          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{StepGlyph({ status: b.status, kind: b.kind })}</span>
+          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
           <div className="qc152-qx">
             <div className="qc152-r1">
               <b data-qc152="msg-title">{b.title}</b>
@@ -131,6 +138,8 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           </div>
         </div>
         {ts ? <span className="qc152-ts" data-qc152="msg-date">{ts}</span> : null}
+        {pm ? <span className={`k169-pm${pm.length > 2 ? " y" : ""}`} data-k169="postmark"><span>{pm.map((x) => <i key={x}>{x}</i>)}</span></span> : null}
+        {q?.hawk ?? null}
         {b.mark}
         {b.after}
       </div>

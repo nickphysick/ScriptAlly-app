@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import { type QcRow } from "../../../lib/qcSummary";
 import { type QueryState } from "../../../lib/queryState";
-import { STAGE_COLOURS, bandBackground, bandInk, quietBackground, stageOf, statusBand } from "../../../lib/stageColours";
+import { STAGE_COLOURS, STAGE_TRACKING, bandBackground, bandInk, quietBackground, stageOf, statusBand } from "../../../lib/stageColours";
 import { isQuietCard } from "../../../lib/qc154";
 import {
   askChips, buildThread, dayLabel, materialGroups, replyBox, viaKind,
@@ -54,6 +54,11 @@ import "./qcv167.css";
 /* Query card v168 — one way to edit: the pencil on the thing, the cross and the tick, one thing open at a time */
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
+/* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
+import { dayWord, roles169, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { Behind169 } from "./QcThread169";
+import { useIsMobile } from "../../shell/mobileChrome";
+import "./qcard169.css";
 
 export interface QcCard152Data {
   state: QueryState;
@@ -220,8 +225,13 @@ function readSnap160(root: HTMLElement): Snap160 {
 export const FOLD_OVER = 5;
 export const FOLD_KEEP = 3;
 
+/** v169 — how long the arrival runs, from the mock */
+const PLAY_MS = 2600;
+
 export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const { row: r, nowMs, d } = p;
+  /* v169 — desktop only: below 768 the card is exactly what it was (the phone's To-do sheet draws this component) */
+  const k169 = !useIsMobile();
   const first = p.first || "the agent";
   /* Stage colours v1 — the strip is the card's stage Band in ink (the sheen on an offer); gone quiet (the grid card's
      own test, lib/qc154 `isQuietCard`) fades that band to white. Its words are v152.2's. The card publishes its stage's
@@ -235,7 +245,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* Plumage colours v1 — the card's band is its status's (requested lighter than sent). Plumage colours v2: no outline */
   const band = statusBand(r.status);
   const stageVars = { ["--band" as string]: band, ["--tint" as string]: sc.tint, ["--edge" as string]: sc.edge, ["--mark" as string]: sc.mark,
-    ["--fdisc" as string]: quiet ? `linear-gradient(90deg, ${band}, #fff)` : band } as React.CSSProperties;
+    ["--fdisc" as string]: quiet ? `linear-gradient(90deg, ${band}, #fff)` : band,
+    ...(k169 ? { ["--wm" as string]: STAGE_TRACKING[stage].behind, ["--wd" as string]: STAGE_TRACKING[stage].behindInk } : {}) } as React.CSSProperties;
   /* v168 — a step open in place is not a journey: the book, the tabs and the footer stay (only the composer folds them) */
   const jOpen = !!p.composer;
   const tip = useTip();
@@ -322,6 +333,15 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const [unfold, setUnfold] = useState(false);
   useEffect(() => { setUnfold(false); }, [r.id]);
   useLayoutEffect(() => { if (!built.has(r.id)) { built.add(r.id); setBuildId(r.id); } else setBuildId(null); }, [r.id]);
+  /* v169 — the arrival plays once, as the card opens (and for each query stepped to); never under reduced motion */
+  const [play, setPlay] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    if (!k169 || reduced()) return undefined;
+    setPlay(r.id);
+    const t = window.setTimeout(() => setPlay(null), PLAY_MS);
+    return () => window.clearTimeout(t);
+  }, [r.id, k169]);
+  const playing = k169 && play === r.id;
 
   /* the thread opens scrolled to the end, on every query and every return to Tracking.
      v164 — ⚠️ not when the only change is the thread LOSING a step (an undo): v160's fold is still drawing the step that
@@ -556,8 +576,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     const at = (() => { for (let j = l.before.length - 1; j >= 0; j--) { const ix = acc.findIndex((x) => x.key === l.before[j]); if (ix >= 0) return ix + 1; } return 0; })();
     return [...acc.slice(0, at), l.item, ...acc.slice(at)];
   }, shown0);
+  /* v169 — the agent's latest reply is the big slip, earlier ones are quiet; before any reply the query itself is */
+  const roles = k169 ? roles169(thread) : null;
+  const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
   const trackingPane = (
-    <div className={`qc152-th${buildId === r.id ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
+    <div className={`qc152-th${buildId === r.id && !k169 ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
+      {k169 ? <Behind169 status={r.status} day={dayWord(r.dayN ?? null, r.sentMs ?? null, d.closedMs, d.state === "closed")} arc={share}
+        sig={`${r.id}|${shown.map((x) => x.key).join()}|${unfold}|${showDraft}|${p.editingId ?? ""}`} /> : null}
       {folded ? (
         <button type="button" className="qc152-coll" data-qc152="fold" onClick={() => setUnfold(true)}>{folded} earlier {folded === 1 ? "step" : "steps"} · show</button>
       ) : null}
@@ -567,7 +592,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           if (folded && i === 0) return null;
           const out = outKeys.has(it.key);
           return <div key={rk(it.key)} className={`qc1522-lt ${it.side}${out ? " qc160-out" : ""}`} data-qc152="wait" data-qc1522="wait" data-side={it.side} data-label={it.label} data-rk={rk(it.key)} title={it.tip ?? undefined}
-            data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined}>{it.label}</div>;
+            data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined} style={playing ? { animationDelay: `${150 + i * 200}ms` } : undefined}>{it.label}</div>;
         }
         if (p.editingId && it.activityId === p.editingId && p.editNode) return <React.Fragment key={it.key}>{p.editNode}</React.Fragment>;
         const out = outKeys.has(it.key);
@@ -578,12 +603,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <React.Fragment key={rk(it.key)}>
             <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={clip ? `You sent ${first} your materials` : it.title} date={it.date} dated={it.dated}
               stamp={it.stamp} viaIcon={it.side === "me" ? viaKind(it.via) : null}
+              q169={roles ? { role: roles.get(it.key) ?? null, vars: it.side === "me" ? { "--dc": softBand(it.status ?? QueryStatus.QUERIED) } : it.status ? slipVars(it.status) : {} } : null}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub}
               className={[(p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
               mark={checking ? <span className="qc153-chkw" data-qc153="checking">Checking</span> : stamped ? <span className="qc153-stamp" data-qc153="logged">Logged</span> : null}
               outer={{ "data-qc152": "msg", "data-rk": rk(it.key), "data-side": it.side, "data-status": it.status ?? undefined, "data-kind": it.kind ?? undefined, "data-activity": it.activityId, "data-field": it.key === "field-nudge" ? "" : undefined,
                 "data-qc168-host": live168 && it.key !== "field-nudge" && !out ? "" : undefined,
-                ...(out ? { "data-leaving": "", "aria-hidden": true, inert: true } : {}), style: { animationDelay: `${i * 45}ms` } }}
+                ...(out ? { "data-leaving": "", "aria-hidden": true, inert: true } : {}), style: { animationDelay: playing ? `${150 + i * 200}ms` : `${i * 45}ms` } }}
               /* v161 — a nudge drawn from the query's field has no activity to edit. v168 — the pencil on the bubble's
                  corner (the "✎ Edit" pill is gone); it opens that step where its bubble is */
               after={it.key === "field-nudge" || !live168 || out ? null : <EditPen label={it.title} data={{ "data-qc168-k": `step:${it.activityId ?? it.key}` }}
@@ -630,7 +656,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   return (
     <PopCtx.Provider value={pop}>
     <Edit168Ctx.Provider value={ed168}>
-    <div ref={rootRef} className="qc149c qcv-legacy qc152" data-qc149c="card" data-qc152="card" data-mode={view === "read" ? "view" : view} data-view={view} data-qc163-stage={stage}
+    <div ref={rootRef} className={`qc149c qcv-legacy qc152${k169 ? ` k169${playing ? " k169-play" : ""}` : ""}`} data-k169-desk={k169 && p.desk ? "" : undefined} data-qc149c="card" data-qc152="card" data-mode={view === "read" ? "view" : view} data-view={view} data-qc163-stage={stage}
       data-lean={view === "read" && !jOpen && !p.editingId && !ed168.open && !prof ? undefined : "flat"} data-qc167-prof={prof ? prof.k : undefined} data-qc167-jc={p.composer ? "" : undefined} data-id={r.id} data-state={d.state} data-j={jOpen ? "" : undefined} data-phase={d.foot?.phase ?? undefined}
       data-stage={stage} data-quiet={quiet ? "" : undefined} data-qc164="" data-qc168-open={ed168.open ?? undefined} style={stageVars}>
       <div ref={inRef} className="qc152-in">
@@ -693,7 +719,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn" } } : null;
           const linkA = ft.link ? { label: ft.link.label, act: ft.link.act as string, run: () => g168(() => p.onFoot?.(ft.link!.act)), hook: { "data-qc1522": "foot-link" } } : null;
           const repliedA = ft.replied ? { label: ft.replied.label, act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-replied" } } : null;
-          return <Foot late={ft.late} icon={ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]}
+          return <Foot late={ft.late} icon={ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
             outer={{ "data-qc1522": "footer", "data-act": ft.button?.act ?? "none" }} />;
         })() : (
           <Foot late={box.late} icon={box.icon} lead={box.lead} sub={box.sub}
