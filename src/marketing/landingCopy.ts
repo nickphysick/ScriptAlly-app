@@ -21,8 +21,8 @@ import { FOUNDING_CAP, FOUNDING_CAP_WORD } from "./foundingCap";
 
 /* ⚠️ THE HERO IS ONE HEADLINE, ONE SUB, TWO ACTIONS — LANDING HERO v3 (20 Oct, ref
    design-refs/landing-hero-v3.html). "The hunt begins." and the "expert querying companion" sub are
-   retired with the shadow-column hero that carried them; the right of the hero is the living query
-   card now (`HeroCard.tsx`). The text never animates: all four are on the page at first paint.
+   retired with the shadow-column hero that carried them; the living query card that stood right of it is
+   feature row 2's now (`HeroCard.tsx`). The text never animates: all four are on the page at first paint.
    ⚠️ "No more winging it." MOVED UP FROM THE BAND'S EYEBROW, AND IT IS STILL SAID EXACTLY ONCE.
    `BAND_EYEBROW` is retired in the same edit; a lock asserts one owner across every string the page
    renders, so restoring the eyebrow beside this headline fails. */
@@ -45,65 +45,6 @@ export const WAITLIST_CTA = "Join the waitlist";
 /** The drawer's question, in two blocks: the second carries the rust highlighter. */
 export const HERO_PHONE_Q = ["Hunting for a", "literary agent?"] as const;
 export const HERO_PHONE_JOIN = "Join";
-/** The phone cards' manuscript (v3): the same invented title on every phone card, front and back. */
-export const HERO_PHONE_MS = "Lord of the Wings";
-/** v3.1 (C3): the FRONT card's manuscript; the back cards keep `HERO_PHONE_MS`. */
-export const HERO_PHONE_MS_FRONT = "The Taloned Mr Ripley";
-export const HERO_PHONE_TAGS = ["Adult", "Literary fiction", "94,000 words"] as const;
-
-/* ── The phone card's story, v3 (ref design-refs/landing-hero-mobile-v3.html): one short loop ──
-   The footer's two halves at each turn of the story, and the two tags that float up beside a line.
-   Every string the phone story writes comes from here; the card's own markup (the five lines, the
-   reminder, the final panel) is shared with the desktop card and stays in it. */
-/**
- * ⚠️ AN AGENT IS NAMED, NEVER "SHE" OR "HE" (25 Oct, both layouts). The app does not know an agent's
- * pronouns and never asks, so a note that refers to the agent uses their FIRST name, or "the agent"
- * ("The agent" at the start of a sentence) when none is saved. Never she, her, he or him.
- */
-export const agentRef = (first: string | null | undefined, opts: { start?: boolean } = {}): string => {
-  const f = (first ?? "").trim();
-  return f || (opts.start ? "The agent" : "the agent");
-};
-/** The demo card's agent (Eleanor Whitfield), by first name: what the hero's notes call the agent by. */
-export const HERO_AGENT_FIRST = "Eleanor";
-/** The popover's label — what the agent asked for. */
-export const askedLabel = (first: string | null | undefined) => `${agentRef(first, { start: true })} asked for`;
-/** The two congratulations faces' titles (phones, v3.2). */
-export const flipTitles = (first: string | null | undefined) => ({
-  partial: `${agentRef(first, { start: true })} wants to read more!`,
-  full: `${agentRef(first, { start: true })} wants the full!`,
-});
-
-export const PHONE_STORY = {
-  foot: {
-    sent: ["Reply expected by 9 May", "Record a response"],
-    partial: ["Send the partial by 25 April", "Mark partial sent"],
-    partialSent: ["Response expected by 3 June", "Record a response"],
-    nudged: ["Reminder on 28 June", "Record a response"],
-    full: ["Send the full by 5 July", "Mark full sent"],
-  },
-  /** v3.1 (C1) — [title, icon, kind]: a chip that stamps into its own line's chip row, holds and fades. */
-  chips: {
-    partial: ["Task created", "todo", ""],
-    partialSent: ["Task complete", "todo", "done"],
-    nudge: ["Reminder set", "bell", ""],
-  },
-  /** v3.1 (C2) — what Eleanor asked for: the popover under the status pill, flicked Words then Chapters. */
-  asked: {
-    label: askedLabel(HERO_AGENT_FIRST),
-    first: "First",
-    units: [["pages", "Pages"], ["chapters", "Chapters"], ["words", "Words"]],
-    pages: "50", words: "5,000", chapters: "3",
-    /** The desk's sequence (v4 S2): Pages 10 → Chapters 1, then + pressed twice: 2, 3. */
-    desk: { start: "10", chapters: "1", steps: ["2", "3"], minus: "−", plus: "+" },
-  },
-  /** v3.2 (F3) — the face the card flips to when a request lands (phones): the band, the title, and one
-      line as [before, in bold, after]. */
-  flip: {
-    partial: { tag: "Partial requested", day: "Day 36", title: flipTitles(HERO_AGENT_FIRST).partial, line: ["A partial request: ", "the first 3 chapters", "."] },
-    full: { tag: "Full requested", day: "Day 99", title: flipTitles(HERO_AGENT_FIRST).full, line: ["A full request: ", "the whole manuscript", "."] },
-  },
-} as const;
 
 /**
  * ⚠️ THE HERO ENDS ON ONE CTA. `See pricing` and the `Free to start` microline are both gone —
@@ -688,9 +629,6 @@ export const BE_FOCUS = {
   line: ["Full requested on 21 October. ", "Send it by 6 November", ", in 6 days."],
   action: "Mark full sent",
 } as const;
-
-/** The card's "play again" pill, both layouts. */
-export const REPLAY_LABEL = "↻ Play again";
 
 /* ── The mission (phones, navy): the heading over the three vision cards ── */
 export const MISSION_HEADING = "Our mission? Simple.";

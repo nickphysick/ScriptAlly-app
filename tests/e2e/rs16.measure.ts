@@ -8,7 +8,7 @@
  *   R1  the carousel is QcCard173, never QcCard154; a your-move card first; 372 wide
  *   R2  the band's background is `bandBackground(status)` for an offer, a partial asked, a full asked and an R&R (the
  *       stripes); the label is the status's words
- *   R3  the button says what `next169` says and opens `rowAct`'s card journey; the card elsewhere opens the panel, the
+ *   R3  the button says what the list row says (`nextCell172`) and opens its card journey; the card elsewhere opens the panel, the
  *       desk dimmed; Enter on the card opens it; the button is its own tab stop; a waiting card has words and no button
  *   R4  "4 need you · 7 in all", its figures Special Elite 17 in ink; no one waiting: "{m} in all"
  *   R5  Nothing back yet: QcCard173, nothing focusable, wholly inside its box, three boxes of one height
@@ -99,10 +99,10 @@ const CARD = '[data-rsp15="track"] > [data-qc173="card"]';
 /** how the browser writes a CSS background: both sides are read through one element */
 const bgOf = (page: Page, css: string) => ev<{ color: string; image: string }>(page, `(() => { const d = document.createElement('div'); d.style.background = ${JSON.stringify(css)}; document.body.append(d); const c = getComputedStyle(d); const o = { color: c.backgroundColor, image: c.backgroundImage }; d.remove(); return o; })()`);
 
-/* the words, as the app already words them (lib/next169, lib/qc153): the seed's seven, by agent */
+/* the words, as the app already words them (lib/nextCell172, lib/qc153): the seed's seven, by agent */
 const WANT: Record<string, { status: string; label: string; next: string; line: RegExp; button: boolean }> = {
   "Clara Beaumont": { status: "Partial Requested", label: "Partial requested", next: "Send your partial", line: /^asked 5 days ago$/, button: true },
-  "Tom Ellery": { status: "Offer", label: "Offer", next: "Answer the offer", line: /^offered 8 days ago$/, button: true },
+  "Tom Ellery": { status: "Offer", label: "Offer", next: "Answer the offer", line: /^received [0-9]+ [A-Z][a-z]{2}$/, button: true },
   "Jonathan Marsh": { status: "Full Requested", label: "Full requested", next: "Send your full", line: /^asked 10 days ago$/, button: true },
   "Daniel O’Rourke": { status: "Revise & Resubmit", label: "Revise & resubmit", next: "Send your revision", line: /^asked /, button: true },
 };
@@ -158,8 +158,8 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   }
   const waiting = c.filter((k) => !WANT[k.name]);
   L.check("population: three already have the writer's pages", waiting.length === 3, waiting);
-  /* the sent ones: Wait for a reply, or (past its date) the row's own Nudge — never a send */
-  L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && k.wait === "Wait for a reply" && /reply due/.test(k.line ?? "")), waiting);
+  /* the sent ones: the date they reply by, or (past it) the row's own Nudge — never a send */
+  L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && /^They reply by [0-9]+ [A-Z][a-z]{2}/.test(k.wait ?? "")), waiting);
   L.check("every sent card reads its own next move", waiting.every((k) => (k.act === null) !== (k.wait === null)), waiting);
   /* the button: the card journey of rowAct's mode */
   for (const [name, kind] of [["Clara Beaumont", "send"], ["Tom Ellery", "offer"]] as const) {

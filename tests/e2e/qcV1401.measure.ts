@@ -50,7 +50,7 @@ const MUTATIONS: Record<string, { js?: string }> = {
 async function open(page: Page, vp: { width: number; height: number }, lock: string, guide: unknown = ALL) {
   flags(`--restore '${JSON.stringify(guide)}'`);
   await page.addInitScript(() => {
-    try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ }
+    try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ }
   });
   await openRoute(page, "/queries", vp);
   await page.locator(".qc138-sheet [data-qcv='row']").first().waitFor({ timeout: 30_000 });

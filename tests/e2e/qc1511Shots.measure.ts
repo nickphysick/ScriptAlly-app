@@ -19,7 +19,7 @@ async function open(page: Page, vp: { width: number; height: number }, view: "li
     sessionStorage.removeItem("qh.qc.filters");
     sessionStorage.removeItem("qh.qc.collapsed1511");
     sessionStorage.setItem("qh.qc.view150", v);
-    localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: "attention", sort: { key: "due", reversed: false }, density: "comfortable" }));
+    localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: "attention", sort: { key: "due", reversed: false }, density: "comfortable" }));
     localStorage.setItem("sa.guide.queries", "1");
   }, view);
   await openRoute(page, "/queries", vp);

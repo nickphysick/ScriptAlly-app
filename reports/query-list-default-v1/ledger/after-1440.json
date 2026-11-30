@@ -1,0 +1,1007 @@
+{
+ "one": {
+  "rest": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "0 need you · 1 in all",
+   "calm": "✓ Nothing needs you right now. The first reply due is Harriet's, by 25 Jan.",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "No action needed 1 with agents, inside the time they gave",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 25 Jan",
+       "nextMs": "1800878400000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 1
+   },
+   "panelLabels": [
+    "Needs action",
+    "No action needed"
+   ]
+  },
+  "all": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "0 need you · 1 in all",
+   "calm": "✓ Nothing needs you right now. The first reply due is Harriet's, by 25 Jan.",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "No action needed 1 with agents, inside the time they gave",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 25 Jan",
+       "nextMs": "1800878400000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 1
+   },
+   "panelLabels": [
+    "Needs action",
+    "No action needed"
+   ]
+  }
+ },
+ "week": {
+  "rest": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "0 need you · 3 in all",
+   "calm": "✓ Nothing needs you right now. The first reply due is Callum's, by 8 Jan.",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "No action needed 3 with agents, inside the time they gave",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "They reply by 8 Jan",
+       "nextMs": "1799409600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 19 Jan",
+       "nextMs": "1800360000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "They reply by 22 Feb",
+       "nextMs": "1803297600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 3
+   },
+   "panelLabels": [
+    "Needs action",
+    "No action needed"
+   ]
+  },
+  "all": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "0 need you · 3 in all",
+   "calm": "✓ Nothing needs you right now. The first reply due is Callum's, by 8 Jan.",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "No action needed 3 with agents, inside the time they gave",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "They reply by 8 Jan",
+       "nextMs": "1799409600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 19 Jan",
+       "nextMs": "1800360000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "They reply by 22 Feb",
+       "nextMs": "1803297600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 3
+   },
+   "panelLabels": [
+    "Needs action",
+    "No action needed"
+   ]
+  }
+ },
+ "fort": {
+  "rest": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "1 need you · 7 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "Needs action 1",
+   "groups": [
+    {
+     "k": "req",
+     "head": "Materials requested 1 yours to send",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Samuel Osei",
+       "next": "Send by 13 Dec in 13 days",
+       "nextMs": "1797163200000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "No action needed 5 with agents, inside the time they gave",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "They reply by 1 Jan",
+       "nextMs": "1798804800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "They reply by 6 Jan",
+       "nextMs": "1799236800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "They reply by 9 Jan",
+       "nextMs": "1799496000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 13 Jan",
+       "nextMs": "1799841600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "They reply by 13 Feb",
+       "nextMs": "1802520000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "closed",
+     "head": "Closed 1",
+     "n": 1,
+     "fold": "IH 1 closed Show",
+     "discs": 1,
+     "hide": false,
+     "rows": []
+    }
+   ],
+   "panel": {
+    "act": 1,
+    "req": 1,
+    "wait": 5,
+    "closed": 1
+   },
+   "panelLabels": [
+    "Needs action",
+    "Materials requested",
+    "No action needed",
+    "Closed"
+   ]
+  },
+  "all": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "1 need you · 7 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "Needs action 1",
+   "groups": [
+    {
+     "k": "req",
+     "head": "Materials requested 1 yours to send",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Samuel Osei",
+       "next": "Send by 13 Dec in 13 days",
+       "nextMs": "1797163200000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "No action needed 5 with agents, inside the time they gave",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "They reply by 1 Jan",
+       "nextMs": "1798804800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "They reply by 6 Jan",
+       "nextMs": "1799236800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "They reply by 9 Jan",
+       "nextMs": "1799496000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "They reply by 13 Jan",
+       "nextMs": "1799841600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "They reply by 13 Feb",
+       "nextMs": "1802520000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "closed",
+     "head": "Closed 1 Hide",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": true,
+     "rows": [
+      {
+       "name": "Imogen Hartley",
+       "next": "Closed 27 Nov",
+       "nextMs": "1795780800000",
+       "pile": "closed",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 1,
+    "req": 1,
+    "wait": 5,
+    "closed": 1
+   },
+   "panelLabels": [
+    "Needs action",
+    "Materials requested",
+    "No action needed",
+    "Closed"
+   ]
+  }
+ },
+ "full": {
+  "rest": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "22 need you · 32 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "Needs action 22",
+   "groups": [
+    {
+     "k": "offer",
+     "head": "Offer to answer 2 answer it, or tell the others",
+     "n": 2,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Answer the offer received 21 Nov",
+       "nextMs": "1795262400000",
+       "pile": "offer",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Answer the offer received 27 Nov",
+       "nextMs": "1795780800000",
+       "pile": "offer",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "req",
+     "head": "Materials requested 5 yours to send",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Eleanor Voss",
+       "next": "Send by 9 Nov 3 wks over",
+       "nextMs": "1794225600000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Send by 24 Nov 6 days over",
+       "nextMs": "1795521600000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Send by 1 Dec in 1 day",
+       "nextMs": "1796126400000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Samuel Osei",
+       "next": "Send by 3 Dec in 3 days",
+       "nextMs": "1796299200000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Imogen Hartley",
+       "next": "Send your partial asked 5 days ago",
+       "nextMs": "",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "nodate",
+     "head": "Reply date needed 3 so we know when to nudge",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Theo Abara",
+       "next": "Add a reply date sent 21 Oct",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Priya Kapoor",
+       "next": "Add a reply date sent 15 Nov",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Sam Okonjo",
+       "next": "Add a reply date sent 18 Nov",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "nudge",
+     "head": "Nudge due 4 past the date they gave",
+     "n": 4,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Jonathan Marsh",
+       "next": "Nudge 4 wks over",
+       "nextMs": "1793707200000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Noah Bright",
+       "next": "Nudge 3 wks over",
+       "nextMs": "1794312000000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Ana Kovic",
+       "next": "Nudge 2 wks over",
+       "nextMs": "1794657600000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Ottoline Frayn",
+       "next": "Nudge 2 wks over",
+       "nextMs": "1794744000000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "close",
+     "head": "Consider closing 8 gone quiet for 4 weeks or more",
+     "n": 8,
+     "fold": "LP MS EG TE DR 8 have gone quiet for 4 weeks or more Show",
+     "discs": 5,
+     "hide": false,
+     "rows": []
+    },
+    {
+     "k": "window",
+     "head": "No action needed 6 with agents, inside the time they gave",
+     "n": 6,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Oskar Nyman",
+       "next": "They reply by 17 Nov 13 days over",
+       "nextMs": "1794916800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Bea Achterberg",
+       "next": "They reply by 29 Nov 1 day over",
+       "nextMs": "1795953600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Clara Whitlock",
+       "next": "They reply by 18 Dec nudged 20 Nov",
+       "nextMs": "1797595200000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jude Fenwick",
+       "next": "They reply by 22 Dec your reminder, 28 Nov",
+       "nextMs": "1797940800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Martha Quill",
+       "next": "They reply by 7 Jan",
+       "nextMs": "1799323200000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rafe Lindqvist",
+       "next": "They reply by 19 Jan",
+       "nextMs": "1800360000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "closed",
+     "head": "Closed 4",
+     "n": 4,
+     "fold": "WS IC RM NC 4 closed Show",
+     "discs": 4,
+     "hide": false,
+     "rows": []
+    }
+   ],
+   "panel": {
+    "act": 22,
+    "offer": 2,
+    "req": 5,
+    "nudge": 4,
+    "nodate": 3,
+    "close": 8,
+    "wait": 6,
+    "closed": 4
+   },
+   "panelLabels": [
+    "Needs action",
+    "Offer to answer",
+    "Materials requested",
+    "Nudge due",
+    "Reply date needed",
+    "Consider closing",
+    "No action needed",
+    "Closed"
+   ]
+  },
+  "all": {
+   "group": "What’s next",
+   "sort": "Next date ↑",
+   "count": "22 need you · 32 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "Needs action 22",
+   "groups": [
+    {
+     "k": "offer",
+     "head": "Offer to answer 2 answer it, or tell the others",
+     "n": 2,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Answer the offer received 21 Nov",
+       "nextMs": "1795262400000",
+       "pile": "offer",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Answer the offer received 27 Nov",
+       "nextMs": "1795780800000",
+       "pile": "offer",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "req",
+     "head": "Materials requested 5 yours to send",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Eleanor Voss",
+       "next": "Send by 9 Nov 3 wks over",
+       "nextMs": "1794225600000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Send by 24 Nov 6 days over",
+       "nextMs": "1795521600000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Send by 1 Dec in 1 day",
+       "nextMs": "1796126400000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Samuel Osei",
+       "next": "Send by 3 Dec in 3 days",
+       "nextMs": "1796299200000",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Imogen Hartley",
+       "next": "Send your partial asked 5 days ago",
+       "nextMs": "",
+       "pile": "req",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "nodate",
+     "head": "Reply date needed 3 so we know when to nudge",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Theo Abara",
+       "next": "Add a reply date sent 21 Oct",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Priya Kapoor",
+       "next": "Add a reply date sent 15 Nov",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Sam Okonjo",
+       "next": "Add a reply date sent 18 Nov",
+       "nextMs": "",
+       "pile": "nodate",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "nudge",
+     "head": "Nudge due 4 past the date they gave",
+     "n": 4,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Jonathan Marsh",
+       "next": "Nudge 4 wks over",
+       "nextMs": "1793707200000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Noah Bright",
+       "next": "Nudge 3 wks over",
+       "nextMs": "1794312000000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Ana Kovic",
+       "next": "Nudge 2 wks over",
+       "nextMs": "1794657600000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Ottoline Frayn",
+       "next": "Nudge 2 wks over",
+       "nextMs": "1794744000000",
+       "pile": "nudge",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "close",
+     "head": "Consider closing 8 gone quiet for 4 weeks or more Hide",
+     "n": 8,
+     "fold": "",
+     "discs": 0,
+     "hide": true,
+     "rows": [
+      {
+       "name": "Lucy Penrose",
+       "next": "Gone quiet 14 wks over · nudge or close",
+       "nextMs": "1787396400000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Mira Stone",
+       "next": "Gone quiet 11 wks over · nudge or close",
+       "nextMs": "1789124400000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Edda Grey",
+       "next": "Gone quiet 9 wks over · nudge or close",
+       "nextMs": "1790506800000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Tom Ellery",
+       "next": "Gone quiet 6 wks over · nudge or close",
+       "nextMs": "1792580400000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "David Reyes",
+       "next": "Gone quiet 4 wks over · nudge or close",
+       "nextMs": "1793534400000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Felix Grant",
+       "next": "Gone quiet 2 wks over · close it",
+       "nextMs": "1794744000000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Ines Duarte",
+       "next": "Gone quiet 12 days over · nudge or close",
+       "nextMs": "1794999600000",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      },
+      {
+       "name": "Kit Marlowe",
+       "next": "Gone quiet no reply in 14 wks · nudge or close",
+       "nextMs": "",
+       "pile": "close",
+       "outline": true,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "No action needed 6 with agents, inside the time they gave",
+     "n": 6,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Oskar Nyman",
+       "next": "They reply by 17 Nov 13 days over",
+       "nextMs": "1794916800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Bea Achterberg",
+       "next": "They reply by 29 Nov 1 day over",
+       "nextMs": "1795953600000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Clara Whitlock",
+       "next": "They reply by 18 Dec nudged 20 Nov",
+       "nextMs": "1797595200000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jude Fenwick",
+       "next": "They reply by 22 Dec your reminder, 28 Nov",
+       "nextMs": "1797940800000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Martha Quill",
+       "next": "They reply by 7 Jan",
+       "nextMs": "1799323200000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rafe Lindqvist",
+       "next": "They reply by 19 Jan",
+       "nextMs": "1800360000000",
+       "pile": "window",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "closed",
+     "head": "Closed 4 Hide",
+     "n": 4,
+     "fold": "",
+     "discs": 0,
+     "hide": true,
+     "rows": [
+      {
+       "name": "Wren Salter",
+       "next": "Closed 25 Nov",
+       "nextMs": "1795608000000",
+       "pile": "closed",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ida Crane",
+       "next": "Closed 31 Oct",
+       "nextMs": "1793448000000",
+       "pile": "closed",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ravi Menon",
+       "next": "Closed 1 Oct",
+       "nextMs": "1790852400000",
+       "pile": "closed",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Nell Carver",
+       "next": "Closed 21 Sep",
+       "nextMs": "1789988400000",
+       "pile": "closed",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 22,
+    "offer": 2,
+    "req": 5,
+    "nudge": 4,
+    "nodate": 3,
+    "close": 8,
+    "wait": 6,
+    "closed": 4
+   },
+   "panelLabels": [
+    "Needs action",
+    "Offer to answer",
+    "Materials requested",
+    "Nudge due",
+    "Reply date needed",
+    "Consider closing",
+    "No action needed",
+    "Closed"
+   ]
+  }
+ }
+}

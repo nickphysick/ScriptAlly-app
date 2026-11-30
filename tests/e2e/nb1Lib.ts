@@ -40,7 +40,7 @@ export async function openQc(page: Page, vp: VP, o: QOpt = {}) {
     try {
       sessionStorage.removeItem("qh.qc.filters");
       sessionStorage.setItem("sa.qc138.folded", "[]");
-      localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: x.group ?? "status", sort: x.sort ?? { key: "due", reversed: false }, density: "comfortable", view: x.view ?? "list" }));
+      localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: x.group ?? "status", sort: x.sort ?? { key: "due", reversed: false }, density: "comfortable", view: x.view ?? "list", folds: { close: true, closed: true } }));
       localStorage.setItem("sa.guide.queries", "1");
       localStorage.removeItem("sa.pinList.queries");
     } catch { /* private mode */ }

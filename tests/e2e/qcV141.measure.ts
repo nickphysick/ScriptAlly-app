@@ -49,8 +49,8 @@ async function open(page: Page, vp: { width: number; height: number }, o: Opt = 
   await page.addInitScript((x: Opt) => {
     try {
       sessionStorage.removeItem("qh.qc.filters");
-      if (!x.keepView) localStorage.removeItem("qh.qc.view");
-      if (x.view) localStorage.setItem("qh.qc.view", x.view);
+      if (!x.keepView) localStorage.removeItem("qh.qc.view.v2");
+      if (x.view) localStorage.setItem("qh.qc.view.v2", x.view);
       localStorage.setItem("sa.guide.queries", "1");
       localStorage.removeItem("sa.pinList.queries");
     } catch { /* */ }
@@ -235,7 +235,7 @@ test.describe("Query Centre v141", () => {
       L.check("L5", `${vp.width} population`, r.name !== null && r.bands > 0, JSON.stringify(r));
       L.check("L5", `${vp.width} grouped by Status`, r.name === "Status", `${r.name}`);
       L.check("L5", `${vp.width} no ✕ and no on state`, !r.x && r.on === false, JSON.stringify(r));
-      const view = await page.evaluate(() => localStorage.getItem("qh.qc.view"));
+      const view = await page.evaluate(() => localStorage.getItem("qh.qc.view.v2"));
       const saved = JSON.stringify({ ...(view ? JSON.parse(view) : { v: 1, sort: { key: "due", reversed: false }, density: "comfortable" }), group: "action" });
       const p2 = await page.context().newPage();
       await open(p2, vp, { keepView: true, view: saved });

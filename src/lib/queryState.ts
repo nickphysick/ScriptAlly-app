@@ -78,7 +78,10 @@ export interface StateInput {
   /** …and the entry itself (QcRow `reply`): a reminder SET after it stays put (follow-up 2, lib/reminderStamp) */
   reply?: { ms: number } | null;
 }
-export interface Ctx { quietWeeks: number; nowMs: number }
+/** `reminders: false` — Query list default v1: the Query Centre's desktop page reads a due reminder as a timing line, never
+ *  as a state of its own, so its six states ARE the filter panel's piles (lib/smart172 `stand172`). Left out (true), every
+ *  other page keeps v161's "a reminder that has come is nudge due". */
+export interface Ctx { quietWeeks: number; nowMs: number; reminders?: boolean }
 
 /** a date that counts this stage: not on a day still to come, not before the latest send (the header's two guards).
  *  ⚠️ BY DAY, NOT BY INSTANT (v161): a step is stored at noon of its day (lib/qc152Write stepTime), so a nudge logged
@@ -137,7 +140,7 @@ function clockState(r: StateInput, c: Ctx): QueryState {
   const nudge = nudgeMsOf(r, c.nowMs);
   if (nudge != null) return c.nowMs - nudge > win ? "quiet" : "agent";
   /* v161 — the writer's reminder has come and nothing is logged: nudge due while the reply date is still ahead */
-  const reminded = remindedMs(r, c.nowMs) != null;
+  const reminded = c.reminders !== false && remindedMs(r, c.nowMs) != null;
   if (r.expectedMs == null) {
     const inStage = r.stageStartMs != null ? (c.nowMs - r.stageStartMs) / DAY : 0;
     return inStage > CLOSE_UNDATED_DAYS ? "quiet" : reminded ? "nudge" : "agent";
@@ -204,7 +207,7 @@ export const QUIET_BAND = "linear-gradient(90deg, #e3dbcf 0%, #ece6dd 18%, #fff 
 /* ── the page's rows (v152 §1.6): the state rides on the row, computed once where the rows are built ─────────────── */
 
 /** a row the v152 page has stamped; other readers' rows carry none of this and keep the old rule */
-export type Stamped = { qs?: QueryState; quietDays?: number | null; replyMs?: number | null; closeLeads?: boolean; nudged?: boolean };
+export type Stamped = { qs?: QueryState; quietDays?: number | null; replyMs?: number | null; closeLeads?: boolean; nudged?: boolean; policyClose?: boolean };
 export type StampableRow = { status: QueryStatus | string; expectedMs: number | null; stageStartMs?: number | null; sentMs?: number | null; query: StateInput["query"] & { agentId?: string; nrmnOverride?: boolean } };
 
 export function stampRows<T extends StampableRow>(
@@ -215,7 +218,8 @@ export function stampRows<T extends StampableRow>(
     const inp: StateInput = { ...r, nrmn: nrmnFor(r.query, byId.get(r.query.agentId ?? "")) };
     const qs = queryState(inp, c);
     return { ...r, qs, quietDays: qs === "quiet" ? daysQuiet(inp, c) : null, replyMs: replyExpectedMs(inp, c),
-      closeLeads: qs === "quiet" && closeLeads(inp, c), nudged: nudgeMsOf(inp, c.nowMs) != null };
+      closeLeads: qs === "quiet" && closeLeads(inp, c), nudged: nudgeMsOf(inp, c.nowMs) != null,
+      policyClose: policyCloses(inp.status, inp.nrmn) };
   });
 }
 

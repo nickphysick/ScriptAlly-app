@@ -1,0 +1,914 @@
+{
+ "one": {
+  "rest": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "0 need you · 1 in all",
+   "calm": "",
+   "oldPanel": true,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "Within their window 1",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 25 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 1
+   },
+   "panelLabels": [
+    "Action needed",
+    "No action needed"
+   ]
+  },
+  "all": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "0 need you · 1 in all",
+   "calm": "",
+   "oldPanel": true,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "Within their window 1",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 25 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 1
+   },
+   "panelLabels": [
+    "Action needed",
+    "No action needed"
+   ]
+  }
+ },
+ "week": {
+  "rest": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "0 need you · 3 in all",
+   "calm": "",
+   "oldPanel": true,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "Within their window 3",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Wait for a reply reply due 8 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 19 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Wait for a reply reply due 22 Feb 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 3
+   },
+   "panelLabels": [
+    "Action needed",
+    "No action needed"
+   ]
+  },
+  "all": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "0 need you · 3 in all",
+   "calm": "",
+   "oldPanel": true,
+   "top": "",
+   "groups": [
+    {
+     "k": "window",
+     "head": "Within their window 3",
+     "n": 3,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Wait for a reply reply due 8 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 19 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Wait for a reply reply due 22 Feb 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 0,
+    "wait": 3
+   },
+   "panelLabels": [
+    "Action needed",
+    "No action needed"
+   ]
+  }
+ },
+ "fort": {
+  "rest": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "1 need you · 7 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "action",
+     "head": "Action needed 1",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Samuel Osei",
+       "next": "Send your partial → send by 13 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "Within their window 5",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Wait for a reply reply due 1 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "Wait for a reply reply due 6 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Wait for a reply reply due 9 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 13 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Wait for a reply reply due 13 Feb 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 1,
+    "req": 1,
+    "wait": 5,
+    "closed": 1
+   },
+   "panelLabels": [
+    "Action needed",
+    "Materials requested",
+    "No action needed",
+    "Closed"
+   ]
+  },
+  "all": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "1 need you · 7 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "action",
+     "head": "Action needed 1",
+     "n": 1,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Samuel Osei",
+       "next": "Send your partial → send by 13 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "Within their window 5",
+     "n": 5,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Wait for a reply reply due 1 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "Wait for a reply reply due 6 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Wait for a reply reply due 9 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Wait for a reply reply due 13 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Wait for a reply reply due 13 Feb 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 1,
+    "req": 1,
+    "wait": 5,
+    "closed": 1
+   },
+   "panelLabels": [
+    "Action needed",
+    "Materials requested",
+    "No action needed",
+    "Closed"
+   ]
+  }
+ },
+ "full": {
+  "rest": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "22 need you · 32 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "action",
+     "head": "Action needed 22",
+     "n": 22,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Answer the offer → offered 9 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Answer the offer → offered 3 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "Send your partial → 3 wks past your send-by date",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Send your full → 6 days past your send-by date",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Send your full → send by 1 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Samuel Osei",
+       "next": "Send your partial → send by 3 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Imogen Hartley",
+       "next": "Send your partial → asked 5 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jonathan Marsh",
+       "next": "Nudge → reply was due 3 Nov, 4 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Noah Bright",
+       "next": "Nudge → reply was due 10 Nov, 3 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ana Kovic",
+       "next": "Nudge → reply was due 14 Nov, 2 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Felix Grant",
+       "next": "Consider closing → no reply in 2 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Priya Kapoor",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Sam Okonjo",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Theo Abara",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Lucy Penrose",
+       "next": "Consider closing → no reply in 14 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Mira Stone",
+       "next": "Consider closing → no reply in 11 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Edda Grey",
+       "next": "Consider closing → no reply in 9 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ines Duarte",
+       "next": "Consider closing → nudged 21 Oct, still nothing",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Tom Ellery",
+       "next": "Nudge → quiet for 6 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Clara Whitlock",
+       "next": "Wait for a reply nudged 20 Nov, reply due 18 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "David Reyes",
+       "next": "Nudge → quiet for 4 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Kit Marlowe",
+       "next": "Consider closing → no reply in 2 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "Within their window 6",
+     "n": 6,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Ottoline Frayn",
+       "next": "Nudge reply was due 16 Nov, 2 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Oskar Nyman",
+       "next": "Nudge reply was due 17 Nov, 13 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Bea Achterberg",
+       "next": "Nudge reply was due 29 Nov, 1 day ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jude Fenwick",
+       "next": "Nudge → your reminder, 28 Nov",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Martha Quill",
+       "next": "Wait for a reply reply due 7 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rafe Lindqvist",
+       "next": "Wait for a reply reply due 19 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 22,
+    "offer": 2,
+    "req": 5,
+    "nudge": 4,
+    "nodate": 3,
+    "close": 8,
+    "wait": 6,
+    "closed": 4
+   },
+   "panelLabels": [
+    "Action needed",
+    "Offer to answer",
+    "Materials requested",
+    "Nudge due",
+    "Reply date needed",
+    "Consider closing",
+    "No action needed",
+    "Closed"
+   ]
+  },
+  "all": {
+   "group": "Action",
+   "sort": "Next due ↑",
+   "count": "22 need you · 32 in all",
+   "calm": "",
+   "oldPanel": false,
+   "top": "",
+   "groups": [
+    {
+     "k": "action",
+     "head": "Action needed 22",
+     "n": 22,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Callum Reid",
+       "next": "Answer the offer → offered 9 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Harriet Vance",
+       "next": "Answer the offer → offered 3 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Eleanor Voss",
+       "next": "Send your partial → 3 wks past your send-by date",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rosalind Ashby",
+       "next": "Send your full → 6 days past your send-by date",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Daniel Orourke",
+       "next": "Send your full → send by 1 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Samuel Osei",
+       "next": "Send your partial → send by 3 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Imogen Hartley",
+       "next": "Send your partial → asked 5 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jonathan Marsh",
+       "next": "Nudge → reply was due 3 Nov, 4 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Noah Bright",
+       "next": "Nudge → reply was due 10 Nov, 3 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ana Kovic",
+       "next": "Nudge → reply was due 14 Nov, 2 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Felix Grant",
+       "next": "Consider closing → no reply in 2 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Priya Kapoor",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Sam Okonjo",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Theo Abara",
+       "next": "Add a reply date so we know when to nudge",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Lucy Penrose",
+       "next": "Consider closing → no reply in 14 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Mira Stone",
+       "next": "Consider closing → no reply in 11 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Edda Grey",
+       "next": "Consider closing → no reply in 9 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Ines Duarte",
+       "next": "Consider closing → nudged 21 Oct, still nothing",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Tom Ellery",
+       "next": "Nudge → quiet for 6 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Clara Whitlock",
+       "next": "Wait for a reply nudged 20 Nov, reply due 18 Dec",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "David Reyes",
+       "next": "Nudge → quiet for 4 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Kit Marlowe",
+       "next": "Consider closing → no reply in 2 wks",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    },
+    {
+     "k": "window",
+     "head": "Within their window 6",
+     "n": 6,
+     "fold": "",
+     "discs": 0,
+     "hide": false,
+     "rows": [
+      {
+       "name": "Ottoline Frayn",
+       "next": "Nudge reply was due 16 Nov, 2 wks ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Oskar Nyman",
+       "next": "Nudge reply was due 17 Nov, 13 days ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Bea Achterberg",
+       "next": "Nudge reply was due 29 Nov, 1 day ago",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Jude Fenwick",
+       "next": "Nudge → your reminder, 28 Nov",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Martha Quill",
+       "next": "Wait for a reply reply due 7 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      },
+      {
+       "name": "Rafe Lindqvist",
+       "next": "Wait for a reply reply due 19 Jan 2027",
+       "nextMs": "",
+       "pile": "",
+       "outline": false,
+       "over": 0
+      }
+     ]
+    }
+   ],
+   "panel": {
+    "act": 22,
+    "offer": 2,
+    "req": 5,
+    "nudge": 4,
+    "nodate": 3,
+    "close": 8,
+    "wait": 6,
+    "closed": 4
+   },
+   "panelLabels": [
+    "Action needed",
+    "Offer to answer",
+    "Materials requested",
+    "Nudge due",
+    "Reply date needed",
+    "Consider closing",
+    "No action needed",
+    "Closed"
+   ]
+  }
+ }
+}

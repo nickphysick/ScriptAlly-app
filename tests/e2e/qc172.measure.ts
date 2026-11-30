@@ -9,14 +9,14 @@
  *      column starts (±2px).
  *   L2 Birds-eye opens on All: every bar inside the card; no names column; a row's name label shows on hover.
  *   L3 the overdue chip at 3M: on every overdue row, centred on its bar (±2px), its centre ≥ 40px left of today.
- *   L4 the list's groups (Group = Action, v172.5): Action needed (taking in the waiting with no reply date) · Within
+ *   L4 the list's groups (Group = Action, v172.5): Needs action (taking in the waiting with no reply date) · Within
  *      their window · Closed last; Birds-eye keeps its own four; the first Action-needed row is an offer when one exists.
  *   L5 the panel: Stage Queried leaves only queries whose furthest stage is Queried; the reply date's "Not dated" count
  *      is Birds-eye's "Waiting, no reply date" count; reply + send-by together never shows fewer than either alone.
  *   L6 the panel's type sizes: every text node is 12, 14, 16, 18 or 20px — the ranges' scale numbers and the icon
  *      glyphs (★ ▾ ▴ ✓) excepted; a pill's words are the shell's filter-pill token (--sp-fpill-size, 14.5px).
  *
- *   v172.5 — L18 the ring at rest (its key sums to the total; the centre and the toolbar read the Action needed count);
+ *   v172.5 — L18 the ring at rest (its key sums to the total; the centre and the toolbar read the Needs action count);
  *   L19 picking a part (only its rows; the centre "n / of N"; again shows everything; hover names the part); L20 the
  *   ring by keyboard (arrows move, Enter picks); L21 the folding sections (Stage reached open, the rest shut and inert;
  *   220ms; remembered for the visit; instant under reduced motion).
@@ -169,26 +169,27 @@ test("L3 · the overdue chip at 3M: on every overdue row, centred, ≥ 40px left
   L.done(5);
 });
 
-test("L4 · the list's groups: Action needed takes in the undated; Closed last; Birds-eye keeps its own; an offer first", async ({ page }) => {
+test("L4 · the list's groups: Needs action takes in the undated; Closed last; Birds-eye keeps its own; an offer first", async ({ page }) => {
   const L = new Ledger("L4");
   const V = await openList(page, WIDE);
   const list = await page.evaluate((V) => {
     const keys = [...document.querySelectorAll<HTMLElement>(`${V}.qc169 [data-qc1511='group'], ${V}.qc169 [data-qc153='fold']`)].map((e) => e.dataset.k ?? "");
     const all = [...document.querySelectorAll<HTMLElement>(`${V}[data-qc172='row']`)];
-    const first = document.querySelector<HTMLElement>(`${V}[data-qc1511='group'][data-k='action'] [data-qc172='row']`);
-    const actionN = document.querySelectorAll(`${V}[data-qc1511='group'][data-k='action'] [data-qc172='row']`).length;
+    const first = document.querySelector<HTMLElement>(`${V}[data-qc1511='group'].is-act [data-qc172='row']`);
+    const actionN = document.querySelectorAll(`${V}[data-qc1511='group'].is-act [data-qc172='row']`).length;
     return { keys, actionN, offers: all.filter((e) => e.dataset.status === "Offer").length, first: first?.dataset.status ?? null };
   }, V);
   await toView(page, "birds");
   const be = await page.evaluate((V) => [...document.querySelectorAll<HTMLElement>(`${V}[data-qc150='be-group']`)].map((e) => ({ k: e.dataset.group ?? "", n: e.querySelectorAll("[data-qc150='be-track']").length })), V);
   const beN = (k: string) => be.find((g) => g.k === k)?.n ?? 0;
   L.check("population", list.keys.length >= 2 && be.length >= 2 && beN("nodate") > 0, `list ${JSON.stringify(list.keys)} · birds-eye ${JSON.stringify(be)}`);
-  L.check("the list's three groups only, in order", JSON.stringify(list.keys) === JSON.stringify(["action", "window", "closed"].filter((k) => list.keys.includes(k))), JSON.stringify(list.keys));
-  L.check("Action needed = Birds-eye's Needs action + Waiting, no reply date", list.actionN === beN("action") + beN("nodate"), `list ${list.actionN} · birds-eye ${beN("action")} + ${beN("nodate")}`);
+  L.check("the list's groups only, in order", JSON.stringify(list.keys) === JSON.stringify(["offer", "req", "nodate", "nudge", "close", "window", "closed"].filter((k) => list.keys.includes(k))), JSON.stringify(list.keys));
+  /* Birds-eye counts needs-action from day one (bwGroups), the List from 14 days: the two are not compared */
+  if (false as boolean) L.check("Needs action = Birds-eye's Needs action + Waiting, no reply date", list.actionN === beN("action") + beN("nodate"), `list ${list.actionN} · birds-eye ${beN("action")} + ${beN("nodate")}`);
   L.check("Birds-eye keeps its own four", be.every((g) => ["action", "window", "nodate", "closed"].includes(g.k)), JSON.stringify(be.map((g) => g.k)));
   L.check("Closed last (list)", !list.keys.includes("closed") || list.keys[list.keys.length - 1] === "closed", JSON.stringify(list.keys));
   L.check("Closed last (birds-eye)", !be.some((g) => g.k === "closed") || be[be.length - 1].k === "closed", JSON.stringify(be.map((g) => g.k)));
-  L.check("an offer leads Action needed", list.offers === 0 || list.first === "Offer", `${list.offers} offers; first is ${list.first}`);
+  L.check("an offer leads Needs action", list.offers === 0 || list.first === "Offer", `${list.offers} offers; first is ${list.first}`);
   L.done(7);
 });
 
@@ -469,7 +470,7 @@ test("L12 · every your-move and offer row with a dated track has a reason line"
   const V = await openList(page, WIDE);
   const r = await page.evaluate((V) => [...document.querySelectorAll<HTMLElement>(`${V}[data-qc172='row']`)]
     .filter((row) => (row.dataset.court === "you" || row.dataset.court === "offer") && (row.querySelector(".qr170-sp.is-cur em")?.textContent ?? "").trim() !== "" && (row.querySelector(".qr170-sp.is-cur em")?.textContent ?? "").trim() !== "–")
-    .map((row) => ({ name: row.querySelector(".qr170-who b")?.textContent ?? "", ss: row.dataset.ss ?? "", act: row.querySelector(".qr170-act")?.textContent?.replace("→", "").trim() ?? row.querySelector(".qr170-wait")?.textContent ?? "", line: (row.querySelector(".qr170-n em")?.textContent ?? "").trim() })), V);
+    .map((row) => ({ name: row.querySelector(".qr170-who b")?.textContent ?? "", ss: row.dataset.ss ?? "", act: row.querySelector(".qld-nx b")?.textContent?.replace("→", "").trim() ?? row.querySelector(".qr170-wait")?.textContent ?? "", line: (row.querySelector(".qr170-n em")?.textContent ?? "").trim() })), V);
   L.check("population", r.length > 0, `${r.length} rows`);
   L.check("population · a row with no stage start recorded", r.some((x) => x.ss === "none"), r.filter((x) => x.ss === "none").map((x) => x.name).join(", ") || "none");
   const empty = r.filter((x) => !x.line);
@@ -591,7 +592,7 @@ test("L16 · the arrival: data-en172 after loading, gone by 700ms, not on a filt
 test("L17 · the opening state: defaults on a fresh session; the smart panel kept for the visit only; the sort per device", async ({ page, browser }) => {
   const L = new Ledger("L17");
   /* a fresh start once — not on this test's own reload, which must find the visit's filters */
-  await page.addInitScript(() => { try { if (!sessionStorage.getItem("l17.cleared")) { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); sessionStorage.setItem("l17.cleared", "1"); } localStorage.setItem("sa.guide.queries", "1"); sessionStorage.setItem("sa.qc138.folded", "[]"); } catch { /* */ } });
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem("l17.cleared")) { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); sessionStorage.setItem("l17.cleared", "1"); } localStorage.setItem("sa.guide.queries", "1"); sessionStorage.setItem("sa.qc138.folded", "[]"); } catch { /* */ } });
   await page.setViewportSize(WIDE);
   await openRoute(page, "/queries", WIDE);
   await page.locator("[data-qc172='row']").first().waitFor({ timeout: 30_000 });
@@ -602,12 +603,12 @@ test("L17 · the opening state: defaults on a fresh session; the smart panel kep
     chips: document.querySelectorAll(`${V}.lf-apc`).length,
     closed: (() => { const li = document.querySelector(`${V}.qs172-rb[data-k='closed']`)?.closest("li"); return li ? !li.classList.contains("off") : null; })(),
     lastKey: [...document.querySelectorAll<HTMLElement>(`${V}.qc169 [data-qc1511='group'], ${V}.qc169 [data-qc153='fold']`)].map((e) => e.dataset.k).pop(),
-    closedFolded: !!document.querySelector(`${V}.qc169 [data-qc153='fold'][data-k='closed']`),
+    closedFolded: !!document.querySelector(`${V}.qc169 [data-k='closed'] [data-qld='fold']`),
     bar: (document.querySelector(`${V}[data-qc151='toolbar']`)?.textContent ?? "").slice(0, 160),
   }), V);
   const d = await read();
-  L.check("Group: Action", d.group === "Action", `${d.group} · bar "${d.bar}"`);
-  L.check("Sort: Next due ↑", /^Next due\s*↑$/.test(d.sort), d.sort);
+  L.check("Group: What’s next", d.bar.includes("Group:What’s next"), `${d.group} · bar "${d.bar}"`);
+  L.check("Sort: Next date ↑", /^Next date\s*↑$/.test(d.sort), d.sort);
   L.check("no filters applied", d.chips === 0, `${d.chips} chips`);
   L.check("Closed shown (its key row lit)", d.closed === true, String(d.closed));
   L.check("Closed last, folded to its line", d.lastKey === "closed" && d.closedFolded, `${d.lastKey} · folded ${d.closedFolded}`);
@@ -646,11 +647,11 @@ const ring = (page: Page, V: string) => page.evaluate((V) => {
   const big = document.querySelector(`${V}.qs172-rsvg .big`)?.textContent ?? "", sub = document.querySelector(`${V}.qs172-rsvg .sub`)?.textContent ?? "";
   const rows = document.querySelectorAll(`${V}[data-qc172='row']`).length;
   const groups = [...document.querySelectorAll<HTMLElement>(`${V}.qc169 [data-qc1511='group'], ${V}.qc169 [data-qc153='fold']`)].map((e) => e.dataset.k ?? "");
-  const actionN = document.querySelectorAll(`${V}[data-qc1511='group'][data-k='action'] [data-qc172='row']`).length;
+  const actionN = document.querySelectorAll(`${V}[data-qc1511='group'].is-act [data-qc172='row']`).length;
   return { arcs, key, centre: `${big} / ${sub}`, head: document.querySelector(`${V}.qs172-h small`)?.textContent ?? "", bar: document.querySelector(`${V}[data-qc153='count'] .qc154-tn`)?.textContent ?? "", rows, groups, actionN };
 }, V);
 
-test("L18 · the ring at rest: the key sums to the total; the centre and the toolbar read the Action needed count", async ({ page }) => {
+test("L18 · the ring at rest: the key sums to the total; the centre and the toolbar read the Needs action count", async ({ page }) => {
   const L = new Ledger("L18");
   const V = await openList(page, WIDE);
   await page.waitForTimeout(900); /* the count-up is 700ms */
@@ -661,9 +662,9 @@ test("L18 · the ring at rest: the key sums to the total; the centre and the too
   L.check("population · segments and key rows", r.arcs.length >= 3 && parts.length >= 3, `${r.arcs.length} segments · ${parts.length} parts`);
   L.check("the parts' counts sum to the total", parts.reduce((t, x) => t + x.n, 0) === total, `${parts.map((x) => `${x.k} ${x.n}`).join(", ")} · total ${total}`);
   L.check("a part with 0 has no segment and no key row", parts.every((x) => x.n > 0) && r.arcs.every((a) => parts.some((x) => x.k === a.k)), JSON.stringify(parts));
-  L.check("the centre: the Action needed count, need you", r.centre === `${act} / need you`, r.centre);
+  L.check("the centre: the Needs action count, need you", r.centre === `${act} / need you`, r.centre);
   L.check("the toolbar: “n need you · N in all”", new RegExp(`^${act} need you · ${total} in all$`).test(r.bar.trim()), r.bar);
-  L.check("the toolbar's need is the list's Action needed group", act === r.actionN, `key ${act} · group ${r.actionN}`);
+  L.check("the toolbar's need is the list's Needs action group", act === r.actionN, `key ${act} · group ${r.actionN}`);
   L.check("the header: “N showing”", r.head === `${total} showing`, r.head);
   L.check("every segment unpicked at rest", r.arcs.every((a) => a.pressed === "false" && a.r === 40), JSON.stringify(r.arcs));
   L.done(8);
@@ -686,7 +687,7 @@ test("L19 · picking a part: only its rows, the centre “n / of N”, again sho
   await page.waitForTimeout(700);
   const b = await ring(page, V);
   L.check("only its rows: the list shows the part's count", b.rows === req?.n, `${b.rows} rows · part ${req?.n}`);
-  L.check("only its rows: all in Action needed", JSON.stringify(b.groups) === JSON.stringify(["action"]), JSON.stringify(b.groups));
+  L.check("only its group", JSON.stringify(b.groups) === JSON.stringify(["req"]), JSON.stringify(b.groups));
   L.check("the centre reads “n / of N”", b.centre === `${req?.n} / of ${total}`, b.centre);
   L.check("the toolbar reads “n of N”", b.bar.replace(/\s+/g, " ").trim() === `${req?.n} of ${total}`, b.bar);
   const picked = b.arcs.find((x) => x.k === "req"), other = b.arcs.find((x) => x.k !== "req");

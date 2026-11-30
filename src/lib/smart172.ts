@@ -4,11 +4,13 @@
  *
  * Query Centre v172 — the smart filter panel's model: its choices (`Smart172`, held as Queries.tsx page state and
  * remembered for the visit beside `qcF138`), the test a row must pass (`pass172`), the applied row's chips, the
- * date fields' wording, and the list's grouping (`group172`, `tier172`). v172.5 — what's next: every query in one of
+ * date fields' wording, and the list's grouping (`group172`, `sortNext172`). v172.5 — what's next: every query in one of
  * seven parts (`stand172`), shown or hidden by the panel's ring (`hide` beside `closed`, picked by `pickPart172`).
  */
 import { QueryStatus } from "../types";
-import { whereItStands, type QcRow } from "./qcSummary";
+import type { QcRow } from "./qcSummary";
+import { DEFAULT_QUIET_WEEKS, queryState, replyExpectedMs, stateOf, type Stamped } from "./queryState";
+import { anyToMs } from "./qcStages";
 import { dayMonth } from "./dates";
 
 export type Who172 = "you" | "chase" | "wait";
@@ -18,7 +20,7 @@ export const STAND172: readonly { k: Stand172; label: string }[] = [
   { k: "offer", label: "Offer to answer" }, { k: "req", label: "Materials requested" }, { k: "nudge", label: "Nudge due" },
   { k: "nodate", label: "Reply date needed" }, { k: "close", label: "Consider closing" }, { k: "window", label: "In their window" },
 ];
-/** the parts Action needed is made of, and No action needed */
+/** the parts Needs action is made of, and No action needed */
 export const ACT172: readonly Stand172[] = ["offer", "req", "nudge", "nodate", "close"];
 export const WAIT172: readonly Stand172[] = ["window"];
 /** a due-date range in days from today (the ends are open: "or earlier" / "or later"), and whether undated ones count */
@@ -46,21 +48,56 @@ export const smartOn172 = (s: Smart172): number =>
 
 export interface Ctx172 { nowMs: number; pkg: (r: QcRow) => string; stars: (r: QcRow) => number; country: (r: QcRow) => string }
 const DAY = 86400000;
-export const whoOf172 = (r: QcRow, now: number): Who172 | "closed" => {
-  const w = whereItStands(r, now);
-  if (w === "closed") return "closed";
-  if (w === "quiet" || (w === "you" && r.court === "agent")) return "chase";
-  return w === "you" ? "you" : "wait";
-};
-/** v172.5 — the part a query is in: closed · gone quiet → consider closing · with you and the agent's court → a nudge
- *  due · with you on an offer → offer to answer · with you otherwise → materials requested · waiting with no reply
- *  date → reply date needed · waiting with one → in their window */
+/** Query list default v1 — THE ONE CLASSIFIER ON THE DESKTOP QUERY CENTRE: the panel's ring and counts, the List's groups, the
+ *  row's Next cell (lib/nextCell172), the calm line and the slide-out card all read this. It is the row's stamped state
+ *  (lib/queryState, stamped with the writer's quiet setting and `reminders: false`), so a logged nudge restarts the clock, a
+ *  reply entry ends the quiet, and "no reply means no" closes from 14 days past; a reminder is only ever a timing line.
+ *  A row nobody stamped reads the same rule on the default 4 weeks.
+ *  closed · gone quiet → consider closing · past the 14 days' grace → nudge due · an offer → offer to answer · yours →
+ *  materials requested · with the agent and no date to wait for → reply date needed · with one → in their window */
+const DEFAULTS172 = (now: number) => ({ quietWeeks: DEFAULT_QUIET_WEEKS, nowMs: now, reminders: false });
 export const stand172 = (r: QcRow, now: number): Stand172 | "closed" => {
-  const w = whereItStands(r, now);
-  if (w === "closed") return "closed";
-  if (w === "quiet") return "close";
-  if (w === "you") return r.court === "agent" ? "nudge" : r.status === QueryStatus.OFFER ? "offer" : "req";
-  return r.expectedMs == null ? "nodate" : "window";
+  const s = stateOf(r) ?? queryState({ ...r, nrmn: false }, DEFAULTS172(now));
+  switch (s) {
+    case "closed": return "closed";
+    case "quiet": return "close";
+    case "nudge": return "nudge";
+    case "offer": return "offer";
+    case "materials": return "req";
+    case "agent": return replyBy172(r, now) == null ? "nodate" : "window";
+    default: { const unhandled: never = s; return unhandled; }
+  }
+};
+/** waiting on the agent: the date a reply is expected by (after a logged nudge, the nudge plus the quiet window) */
+const replyBy172 = (r: QcRow, now: number): number | null => {
+  const x = (r as Stamped).replyMs;
+  return x !== undefined ? x : replyExpectedMs({ ...r, nrmn: false }, DEFAULTS172(now));
+};
+/** the day the offer came in, from the query's history; null when nothing dates it */
+export const offerMs172 = (r: QcRow): number | null => {
+  const xs = (r.history?.spans ?? []).filter((x) => x.status === QueryStatus.OFFER && Number.isFinite(x.startMs));
+  return xs.length && r.history.dated ? xs[xs.length - 1].startMs : null;
+};
+/** the one date a query waits on: the offer's own (its answer-by date when the history has none), else its send-by or
+ *  reply-by date; closed and no-date queries have none */
+export const nextMs172 = (r: QcRow, now: number): number | null => {
+  const s = stand172(r, now);
+  if (s === "closed" || s === "nodate") return null;
+  if (s === "offer") return offerMs172(r) ?? r.expectedMs;
+  return s === "req" ? r.expectedMs : replyBy172(r, now);
+};
+/** the day a closed query closed */
+export const closedMs172 = (r: QcRow): number | null => r.stageStartMs ?? anyToMs(r.query?.lastStatusChange) ?? null;
+/** the calm line's query: the earliest next date among the open ones */
+export const firstDue172 = (rows: readonly QcRow[], now: number): QcRow | null => {
+  let best: QcRow | null = null, at = Infinity;
+  for (const r of rows) { const t = nextMs172(r, now); if (t != null && t < at) { best = r; at = t; } }
+  return best;
+};
+export const needs172 = (r: QcRow, now: number): boolean => (ACT172 as readonly string[]).includes(stand172(r, now));
+export const whoOf172 = (r: QcRow, now: number): Who172 | "closed" => {
+  const s = stand172(r, now);
+  return s === "closed" ? "closed" : s === "nudge" || s === "close" ? "chase" : s === "offer" || s === "req" ? "you" : "wait";
 };
 const IDX: Partial<Record<QueryStatus, number>> = {
   [QueryStatus.PARTIAL_REQUESTED]: 1, [QueryStatus.PARTIAL_SENT]: 1, [QueryStatus.FULL_REQUESTED]: 2, [QueryStatus.FULL_SENT]: 2,
@@ -103,7 +140,7 @@ export function dueIn172(r: QcRow, now: number, side: "agent" | "you", d: Due172
 /** an undated query the field's "Not dated" counts: on your side every one; on the agent's side only those simply
  *  waiting — exactly Birds-eye's "Waiting, no reply date" (an undated query that needs chasing is not "waiting") */
 export const undated172 = (r: QcRow, now: number, side: "agent" | "you"): boolean =>
-  dueDays172(r, now) == null && (side === "you" || whoOf172(r, now) === "wait");
+  dueDays172(r, now) == null && (side === "you" || stand172(r, now) === "nodate");
 
 /* the applied row's chips for the smart panel: one per set section, each removable on its own */
 const COUNTRY172: Record<string, string> = { GB: "UK", US: "US", IE: "Ireland", AU: "Australia", CA: "Canada", DE: "Germany", NZ: "New Zealand" };
@@ -144,12 +181,12 @@ export function chips172(s: Smart172, set: (p: Partial<Smart172>) => void): { ke
   return out;
 }
 
-/** v172.5 — what the ring is showing, in words: "Action needed" (exactly the five action parts), "No action needed"
+/** v172.5 — what the ring is showing, in words: "Needs action" (exactly the five action parts), "No action needed"
  *  (exactly In their window), else the shown names joined, Closed last; "Closed hidden" when only Closed is off */
 export function standText172(s: Smart172): string {
   const shown = STAND172.filter((x) => !s.hide.includes(x.k)).map((x) => x.k);
   const only = (ks: readonly Stand172[]) => !s.closed && shown.length === ks.length && ks.every((k) => shown.includes(k));
-  if (only(ACT172)) return "Action needed";
+  if (only(ACT172)) return "Needs action";
   if (only(WAIT172)) return "No action needed";
   if (!s.hide.length) return s.closed ? "" : "Closed hidden";
   const names = [...STAND172.filter((x) => shown.includes(x.k)).map((x) => x.label), ...(s.closed ? ["Closed"] : [])];
@@ -177,25 +214,29 @@ export function stageText172(st: number[]): string {
   return [...st].sort().map((k) => L[k]).join(", ");
 }
 
-/** 1 · the list grouped: Action needed (v172.5 — taking in the waiting with no reply date) · Within their window · Closed */
+/** Query list default v1 — the List's groups under What's next: the panel's own piles, in this order, empty ones left out.
+ *  The first five are Needs action (one heading over the five); rows keep the order they came in (the chosen sort). */
+export const LIST172: readonly (Stand172 | "closed")[] = ["offer", "req", "nodate", "nudge", "close", "window", "closed"];
+export const LIST_LABEL172: Record<Stand172 | "closed", string> = {
+  offer: "Offer to answer", req: "Materials requested", nodate: "Reply date needed", nudge: "Nudge due", close: "Consider closing", window: "No action needed", closed: "Closed",
+};
+/** a group's reason line; Consider closing says the writer's own quiet setting */
+export const listWhy172 = (k: string, quietWeeks: number): string =>
+  k === "offer" ? "answer it, or tell the others" : k === "req" ? "yours to send" : k === "nodate" ? "so we know when to nudge"
+  : k === "nudge" ? "past the date they gave" : k === "close" ? `gone quiet for ${quietWeeks} weeks or more`
+  : k === "window" ? "with agents, inside the time they gave" : "";
 export function group172(rows: readonly QcRow[], now: number): { key: string; label: string; rows: QcRow[] }[] {
-  const w = (r: QcRow) => whoOf172(r, now);
-  return [
-    { key: "action", label: "Action needed", rows: rows.filter((r) => w(r) === "you" || w(r) === "chase" || (w(r) === "wait" && r.expectedMs == null)).map((r, i) => [r, i] as const).sort((a, b) => tier172(a[0], now) - tier172(b[0], now) || a[1] - b[1]).map(([r]) => r) },
-    { key: "window", label: "Within their window", rows: rows.filter((r) => w(r) === "wait" && r.expectedMs != null) },
-    { key: "closed", label: "Closed", rows: rows.filter((r) => w(r) === "closed") },
-  ].filter((g) => g.rows.length > 0);
+  return LIST172.map((k) => ({ key: k as string, label: LIST_LABEL172[k], rows: rows.filter((r) => stand172(r, now) === k) })).filter((g) => g.rows.length > 0);
 }
-
-/** the most urgent first inside Action needed: an offer, then a request you're late with, a request to answer, a nudge
- *  due, a reply date needed (3.5), and last a query gone quiet (worth closing) */
-export function tier172(r: QcRow, now: number): number {
-  if (r.status === QueryStatus.OFFER) return 0;
-  const w = whereItStands(r, now);
-  if (w === "you" && r.court !== "agent") return r.expectedMs != null && r.expectedMs < now ? 1 : 2;
-  if (w === "you") return 3;
-  if (w !== "quiet" && r.expectedMs == null) return 3.5;
-  return 4;
+/** Sort: Next date. Dated queries by their next date (earliest, or most passed, first), then the undated by the day they
+ *  were sent (oldest first), then the closed by the day they closed (newest first). `desc` turns the dated and the closed. */
+export function sortNext172(rows: readonly QcRow[], now: number, desc = false): QcRow[] {
+  const d = desc ? -1 : 1;
+  const key = rows.map((r) => { const s = stand172(r, now), t = s === "closed" ? closedMs172(r) : nextMs172(r, now); return { r, tier: s === "closed" ? 2 : t == null ? 1 : 0, t }; });
+  const by = (a: number | null, b: number | null) => (a == null && b == null ? 0 : a == null ? 1 : b == null ? -1 : a - b);
+  return key.sort((a, b) => a.tier - b.tier
+    || (a.tier === 1 ? by(a.r.sentMs, b.r.sentMs) : a.tier === 2 ? (a.t == null || b.t == null ? by(a.t, b.t) : (b.t - a.t) * d) : ((a.t as number) - (b.t as number)) * d)
+    || a.r.agentName.localeCompare(b.r.agentName)).map((x) => x.r);
 }
 
 /** a remembered panel made safe, field by field (the visit's memory, lib/qcViewMemory): anything unreadable falls back

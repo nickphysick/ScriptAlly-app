@@ -203,10 +203,6 @@ export function nextLine(r: QcRow, nowMs: number): string | null {
 
 /* ── group headings and folds (List view) ────────────────────────────────────────────────────────────────────── */
 
-/** Action's four open groups, each with its swatch and one line (the ref's); Gone quiet and Closed fold */
-export const ACTION_WHY_153: Partial<Record<string, string>> = {
-  offer: "Waiting on your answer", materials: "Agents want pages", nudge: "Past their reply date", agent: "With agents, not yet due",
-};
 /** Plumage colours v1 — the table's bands: Offers the offer's navy, Materials requested the Partial requested band;
  *  Gone quiet keeps its own pale stone (#f4efe6), which is no stage's */
 const ACTION_SWATCH: Partial<Record<string, string>> = {
@@ -219,16 +215,6 @@ export function sectionSwatch(group: string, key: string): string {
   if (group === "attention") return ACTION_SWATCH[key] ?? SLIP_TONE_FILL.queried;
   if (group === "status") return key === "closed" ? SLIP_TONE_FILL.closed : statusBand(key);
   return SLIP_TONE_FILL.queried;
-}
-/** the groups that fold into one row: Gone quiet and Closed */
-export const isFoldKey = (group: string, key: string): boolean => (group === "attention" && (key === "quiet" || key === "closed")) || (group === "status" && key === "closed");
-export const FOLD_LINE: Record<"quiet" | "closed", string> = {
-  quiet: "No reply after their window. Worth a nudge, or closing?",
-  closed: "Passes and no-replies you’ve closed.",
-};
-/** the fold's stack: up to `max` initials, then "+N" for the rest */
-export function foldInitials(rows: readonly Pick<QcRow, "id" | "initials">[], max = 4): { shown: { id: string; initials: string }[]; more: number } {
-  return { shown: rows.slice(0, max).map((r) => ({ id: r.id, initials: r.initials })), more: Math.max(0, rows.length - max) };
 }
 
 /* ── the slim bar ────────────────────────────────────────────────────────────────────────────────────────────── */

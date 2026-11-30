@@ -4,7 +4,7 @@
  *
  * Query Centre v172.5 — Phase 1, the model: what's next. Every query lands in exactly one of seven parts (Offer to
  * answer · Materials requested · Nudge due · Reply date needed · Consider closing · In their window · Closed); the
- * panel shows or hides parts (`hide`, beside `closed`); the list's Action needed group takes in the undated.
+ * panel shows or hides parts (`hide`, beside `closed`); the list's Needs action group takes in the undated.
  */
 import { describe, expect, it } from "vitest";
 import { QueryStatus } from "../types";
@@ -56,9 +56,9 @@ describe("v172.5 · 1b picking parts filters the list", () => {
 
 describe("v172.5 · 1c the part's chip", () => {
   const act = { ...L.EMPTY172, hide: ["window"] as L.Stand172[], closed: false };
-  it("exactly the five action parts: “Action needed”", () => {
-    expect(L.standText172(act)).toBe("Action needed");
-    expect(L.chips172(act, () => {}).map((c) => c.label)).toEqual(["Action needed"]);
+  it("exactly the five action parts: “Needs action”", () => {
+    expect(L.standText172(act)).toBe("Needs action");
+    expect(L.chips172(act, () => {}).map((c) => c.label)).toEqual(["Needs action"]);
   });
   it("exactly In their window: “No action needed”; otherwise the shown names joined", () => {
     expect(L.standText172({ ...L.EMPTY172, hide: ["offer", "req", "nudge", "nodate", "close"], closed: false })).toBe("No action needed");
@@ -70,19 +70,5 @@ describe("v172.5 · 1c the part's chip", () => {
     L.chips172(act, (p) => { got = p; })[0].onRemove();
     expect(got).toEqual({ hide: [], closed: true });
     expect(L.chips172({ ...L.EMPTY172, closed: false }, () => {}).map((c) => c.label)).toEqual(["Closed hidden"]);
-  });
-});
-
-describe("v172.5 · 1d Action needed takes in the undated", () => {
-  it("the list's groups: Action needed · Within their window · Closed (no separate no-date group)", () => {
-    const g = L.group172(rows, NOW);
-    expect(g.map((x) => x.key)).toEqual(["action", "window", "closed"]);
-    expect(g.map((x) => x.label)).toEqual(["Action needed", "Within their window", "Closed"]);
-  });
-  it("a waiting query with no reply date is in Action needed with tier 3.5, between a nudge and consider closing", () => {
-    const nodate = rows[4];
-    expect(L.group172([nodate], NOW)[0].key).toBe("action");
-    expect(L.tier172(nodate, NOW)).toBe(3.5);
-    expect(L.group172(rows, NOW)[0].rows.map((r) => r.id)).toEqual(["offer-1", "req-2", "req-1", "nudge-1", "nodate-1", "close-1"]);
   });
 });

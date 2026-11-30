@@ -19,7 +19,7 @@ import { STATUS_FILL, statusKind } from "./qc1512";
 export type Group1522 = "status" | "attention" | "package";
 export const GROUP_1522: readonly { key: Group1522; label: string; line: string; pro?: boolean }[] = [
   { key: "status", label: "Status", line: "Queried, partial requested, partial sent and so on" },
-  { key: "attention", label: "Action", line: "What it needs from you: send, nudge, wait or close" },
+  { key: "attention", label: "What’s next", line: "What it needs from you: send, nudge, wait or close" },
   { key: "package", label: "Package", line: "Which submission package you sent", pro: true },
 ];
 export const PACKAGE_LOCKED_LINE = "Group by package with Pro";

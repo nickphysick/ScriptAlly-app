@@ -27,7 +27,7 @@ async function open(page: Page, vp: { width: number; height: number }, o: { pinn
   flags(`--restore '${JSON.stringify(o.guide ?? ALL)}'`);
   await page.addInitScript((pinned: boolean) => {
     try {
-      sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); localStorage.setItem("sa.guide.queries", "1");
+      sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); localStorage.setItem("sa.guide.queries", "1");
       if (pinned) localStorage.setItem("sa.pinList.queries", "1"); else localStorage.removeItem("sa.pinList.queries");
     } catch { /* */ }
   }, !!o.pinned);

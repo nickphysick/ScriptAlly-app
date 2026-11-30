@@ -33,17 +33,17 @@ afterEach(() => { delete g.window; });
 
 describe("the view — per device (qh.qc.view)", () => {
   it("the keys", () => {
-    expect(QC_VIEW_KEY).toBe("qh.qc.view");
+    expect(QC_VIEW_KEY).toBe("qh.qc.view.v2");
     expect(QC_VISIT_KEY).toBe("qh.qc.filters");
   });
   /* v141 §C — the default grouping moved from "Who it's with" (attention) to Status */
   /* v151 §5 — the first visit groups by "Who it's with" again (the Group button is navy only when it is not) */
   it("a first visit: Who it's with, due first, comfortable, List (v151 §5; was Status from v142 §A)", () => {
-    expect(readQcView()).toEqual({ group: "attention", sort: { key: "due", reversed: false }, density: "comfortable", sort151: { key: "due", desc: false } });
+    expect(readQcView()).toEqual({ group: "attention", sort: { key: "due", reversed: false }, density: "comfortable", sort151: { key: "due", desc: false }, folds: {} });
   });
   it("v149 B5 — list only: a record still carrying v142's view keeps its other fields and is never written back", () => {
     g.window!.localStorage.setItem(QC_VIEW_KEY, JSON.stringify({ v: 1, group: "action", sort: { key: "due", reversed: false }, density: "compact", view: "cards" }));
-    expect(readQcView()).toEqual({ group: "action", sort: { key: "due", reversed: false }, density: "compact", sort151: { key: "due", desc: false } });
+    expect(readQcView()).toEqual({ group: "action", sort: { key: "due", reversed: false }, density: "compact", sort151: { key: "due", desc: false }, folds: {} });
     writeQcView({ density: "comfortable" });
     expect(JSON.parse(g.window!.localStorage.getItem(QC_VIEW_KEY)!)).not.toHaveProperty("view");
   });
@@ -52,16 +52,29 @@ describe("the view — per device (qh.qc.view)", () => {
     writeQcView({ group: "action" });
     writeQcView({ sort: { key: "agent", reversed: true } });
     writeQcView({ density: "compact" });
-    expect(readQcView()).toEqual({ group: "action", sort: { key: "agent", reversed: true }, density: "compact", sort151: { key: "due", desc: false } });
+    expect(readQcView()).toEqual({ group: "action", sort: { key: "agent", reversed: true }, density: "compact", sort151: { key: "due", desc: false }, folds: {} });
   });
-  it("migrates sa.qcList.v1 once: its grouping and density move in, the old key goes", () => {
+  it("migrates sa.qcList.v1 once: its density moves in, the old key goes", () => {
     g.window!.localStorage.setItem(QC_LIST_MEMORY_KEY, serialiseQcListMemory({ density: "compact", group: "package" }));
-    expect(readQcView()).toEqual({ ...DEFAULT_QC_VIEW(), group: "package", density: "compact" });
+    expect(readQcView()).toEqual({ ...DEFAULT_QC_VIEW(), density: "compact" });
     expect(g.window!.localStorage.getItem(QC_LIST_MEMORY_KEY)).toBeNull();
     expect(g.window!.localStorage.getItem(QC_VIEW_KEY)).not.toBeNull();
     /* qh.qc.view wins thereafter, even if the old key reappears */
     g.window!.localStorage.setItem(QC_LIST_MEMORY_KEY, serialiseQcListMemory({ density: "comfortable", group: "none" }));
-    expect(readQcView().group).toBe("package");
+    expect(readQcView().density).toBe("compact");
+  });
+  it("query list default v1 — a v1 record's grouping and sort are reset once; its density stays; a later choice is kept", () => {
+    g.window!.localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: "none", sort: { key: "due", reversed: false }, density: "compact", sort151: { key: "stage", desc: true } }));
+    expect(readQcView()).toEqual({ ...DEFAULT_QC_VIEW(), density: "compact" });
+    expect(g.window!.localStorage.getItem("qh.qc.view")).toBeNull();
+    writeQcView({ group: "none", sort151: { key: "stage", desc: true } });
+    expect([readQcView().group, readQcView().sort151]).toEqual(["none", { key: "stage", desc: true }]);
+  });
+  it("the folds are remembered beside them; junk is dropped", () => {
+    writeQcView({ folds: { close: true, closed: false } });
+    writeQcView({ group: "status" });
+    expect(readQcView().folds).toEqual({ close: true, closed: false });
+    expect(sanitiseQcView({ v: 1, folds: { close: "yes", closed: true, x: true } })!.folds).toEqual({ closed: true });
   });
   it("another version, junk, or unknown values read as the defaults", () => {
     expect(sanitiseQcView({ v: 2, group: "status" })).toBeNull();

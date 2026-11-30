@@ -1,0 +1,14 @@
+{
+ "con": {
+  "B rgb(28, 19, 15)": 18.270050121981185,
+  "EM rgb(91, 79, 71)": 7.91196279919541,
+  "outline rgb(42, 58, 82) 0px 0px 0px 1.5px inset": 11.503635987225437
+ },
+ "cards": {
+  "offer": "Callum made an offer 5 days left · Callum wants an answer by 5 Dec Answer the offer",
+  "req": "Send your partial 21 days past expected · was due 9 Nov Mark partial sent",
+  "nodate": "Waiting on Theo No reply date Record a response",
+  "nudge": "No reply from Jonathan yet Reply was due 3 Nov · 27 days ago Jonathan replied Close it Nudge",
+  "window": "Waiting on Oskar Reply expected by 17 Nov Record a response"
+ }
+}

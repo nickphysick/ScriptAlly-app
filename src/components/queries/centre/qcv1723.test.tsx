@@ -10,7 +10,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { QueryStatus } from "../../../types";
-import { next169 } from "../../../lib/next169";
+import { nextCell172 } from "../../../lib/nextCell172";
 import { QcRow170 } from "./QcRow170";
 import { row154 } from "./qc154.fixture";
 
@@ -31,10 +31,10 @@ describe("v172.3 · a reached step with no date shows a dash; a future step show
 describe("v172.3 · the reason line falls back to the track's date", () => {
   it("Send your full, no stage start recorded: asked … from the history's latest dated span", () => {
     const r = row154(QueryStatus.FULL_REQUESTED, "you", { stageStartMs: null, expectedMs: null });
-    expect(next169(r, NOW).line).toBe(`asked ${Math.round(20 / 7)} wks ago`);
+    expect(nextCell172(r, NOW).line).toBe(`asked ${Math.round(20 / 7)} wks ago`);
   });
   it("with a stage start recorded, it is used as before", () => {
     const r = row154(QueryStatus.FULL_REQUESTED, "you", { stageStartMs: NOW - 3 * DAY, expectedMs: null });
-    expect(next169(r, NOW).line).toBe("asked 3 days ago");
+    expect(nextCell172(r, NOW).line).toBe("asked 3 days ago");
   });
 });

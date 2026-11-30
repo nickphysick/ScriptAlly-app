@@ -335,7 +335,7 @@ describe("no marketing rule reads a token that does not exist", () => {
      declares none, so leaving it out would call `--mk-f-mono` unread and miss a bad read in it. */
   /* ⚠️ AND THE WAITING-LIST PAGE'S SHEET (waitlist v1, 31 Oct) for the same reason: it reads the
      tier's faces (it is the one reader of `--mk-f-hand`, the hero's handwritten line) and declares none. */
-  const both = marketing + "\n" + decls(css("heroCard.css")) + "\n" + decls(css("waitlist.css"));
+  const both = marketing + "\n" + decls(css("heroCard.css")) + "\n" + decls(css("trackCard.css")) + "\n" + decls(css("waitlist.css"));
   const declared = new Set(
     [...both.matchAll(/(--mk-[a-z0-9-]+)\s*:/g)].map((m) => m[1]),
   );
@@ -586,9 +586,6 @@ describe("the lower surface's one repaint is the vision band (was: the banner, t
  * injects a rule at runtime that gives every bare h1, h2 and h3 the brand heading font with
  * !important. Two classes outrank its `h1:not(.wsh-title)`; a normal declaration would not.
  */
-/* ⚠️ THE CARD PILE'S OWN SHEET (landing hero v3). Read beside `marketing.css` wherever a claim is
-   about the tier's tokens or its faces, because the pile reads both. */
-const heroCard = decls(css("heroCard.css"));
 
 /**
  * ⚠️ LANDING HERO v3 (20 Oct, ref design-refs/landing-hero-v3.html) REPLACED THE TWO-COLUMN HERO AND
@@ -602,8 +599,8 @@ const heroCard = decls(css("heroCard.css"));
  */
 /* "the hero is a 1280px frame scaled to the window, with the pile cast over it" is RETIRED with that hero
    (waitlist v1, 31 Oct): the frame, its `size()`, the copy's placement, the headline pair, the CTA pair,
-   the cast shadow and the stacked layout. The pile and the shadow file live on — the pile as feature row 2,
-   the shadow in `heroCard.css`, where `.mk-lc-cast` is still declared for the card's own stack. */
+   the cast shadow and the stacked layout. The pile lives on as feature row 2; the cast
+   shadow went with landing track card v1 (30 Nov). */
 describe("the waiting-list hero is a white card over the navy (ref design-refs/landing-desktop-v5.html)", () => {
   const rule = (sel: string) => {
     const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

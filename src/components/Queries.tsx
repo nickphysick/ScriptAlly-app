@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { EMPTY172, chips172, group172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
+import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
 import { QcSmart172 } from "./queries/centre/QcSmart172";
 import { SendExtras } from "./queryActions/SendExtras";
 import { requeryLine } from "../lib/requery";
@@ -98,7 +98,7 @@ import type { LivingHeader } from "./shell/PageHeader";
 import { QcSentence } from "./queries/centre/QcSentence";
 import { QcWorkspaceHead, type QcDensity } from "./queries/centre/QcWorkspace";
 import { useQcListKeys } from "./queries/centre/useQcListKeys";
-import { readQcView, readQcVisit, writeQcView, writeQcVisit } from "../lib/qcViewMemory";
+import { type QcFolds, readQcView, readQcVisit, writeQcView, writeQcVisit } from "../lib/qcViewMemory";
 import { facesFor } from "../lib/qcFaces";
 import { QcCourts, QcCourtsSkeleton } from "./queries/centre/QcCourts";
 import { QcStrip } from "./queries/centre/QcStrip";
@@ -142,7 +142,7 @@ import { QcLine156 } from "./queries/centre/QcLine156";
 import { weekGoal154, type WeekGoal154 } from "../lib/qc154goal";
 import { stageOf, statusBand } from "../lib/stageColours";
 import { nudgeMsOf, quickOfRow, quietWeeksOf, stampRows, stateOf, queryState as qsOf } from "../lib/queryState";
-import { NEEDS_YOU_155, quietBody155, quietNow155 } from "../lib/qc155";
+import { NEEDS_YOU_155, } from "../lib/qc155";
 import { qcStateAid } from "../lib/qcReviewAid155";
 import { goalAidSends, qcGoalAid } from "../lib/qcReviewAid156";
 import { packagesUnlocked, versionsUnlocked } from "../lib/entitlements";
@@ -2520,6 +2520,9 @@ export const Queries: React.FC<{
   /* v152.2 §1.1 — the desktop's Group menu: Status, Action (\`attention\`), Package. The ungrouped list (the pill's ×) is
      for the visit only; the device remembers Action in its place. */
   const setQcGroup1522 = useCallback((g: GroupBy) => { setQcGroupState(g); writeQcView({ group: savedGroupOf(g) }); }, []);
+  /* Query list default v1 — the List's folds, remembered on the device with the grouping and the sort */
+  const [qcFolds, setQcFolds] = useState<QcFolds>(() => qcRemView.folds);
+  const onQcFold = (k: "close" | "closed", open: boolean) => { const f = { ...qcFolds, [k]: open }; setQcFolds(f); writeQcView({ folds: f }); };
   /** §2 — the Find field in the list head; remembered for the visit (v140 §F). */
   const [qcFind, setQcFind] = useState(() => qcRemVisit?.search ?? "");
 
@@ -2675,7 +2678,7 @@ export const Queries: React.FC<{
         import.meta.env.MODE === "production" ? (queries as Query[]) : padLiveQueries(queries as Query[], agents, Date.now()),
         agents, activities, Date.now());
       if (qmPhone) return rows;
-      const stamped = stampRows(rows, agents, { quietWeeks: qcQuietWeeks, nowMs: Date.now() });
+      const stamped = stampRows(rows, agents, { quietWeeks: qcQuietWeeks, nowMs: Date.now(), reminders: false });
       /* v155 — a dev-only review aid (lib/qcReviewAid155): the quiet state or day one, by taking rows away. The mode
          check is here so a production build drops the module. */
       const aid155 = import.meta.env.MODE !== "production" ? qcStateAid() : null;
@@ -5456,13 +5459,11 @@ export const Queries: React.FC<{
   const showGridSkeleton = qcLoad.loading;
   /* v155 — the desktop list's state, from the data (lib/qc155). Nothing narrowing it means no chip, no "Where it stands"
      and no search, the page's or the shell's. Declared up here, below everything it reads. */
-  const filtersOn155 = qc140Chips.length > 0 || qcF138.where != null || qcTerm !== "";
   /* overnight fixes v1, Part 2 — a failed read comes first: an error is never drawn as day one (nor as a skeleton forever) */
   const state155: State155 | null = qcLoadFail ? { kind: "error", words: qcLoadFail.words, busy: qcLoadFail.busy, retry: qcLoadFail.retry }
     : showGridSkeleton ? { kind: "loading", show: qcDesk && qcLoad.phase === "skeleton" }
     /* §2 day one: the manuscript's own rows (never the searched view: a search that matches nothing is not day one) */
     : qcLivingRows.length === 0 ? { kind: "first" }
-    : quietNow155({ rows: qcScoped, view: qcView150, filtersOn: filtersOn155 }) ? { kind: "quiet", body: quietBody155(qcScoped, qcNow138) }
     : null;
   /* v138 §A–B — the desktop header: the title block, the glyph row, the filter row and the pinned row */
   /* v149 Part A — the header card and the "waiting on you" banner (the Versions page's own components); the hero
@@ -8270,7 +8271,7 @@ export const Queries: React.FC<{
             header138={qcDesk ? (() => {
               const now151 = qcNow138;
               const phrase151 = (r: QcRow) => nextLine(r, qcComing.get(r.id) ?? null, now151).phrase;
-              const sorted151 = sort151(qcVisible, qcSort151, (r) => nextCell(r, phrase151(r), now151).label);
+              const sorted151 = qcSort151.key === "due" ? sortNext172(qcVisible, now151, qcSort151.desc) : sort151(qcVisible, qcSort151, (r) => nextCell(r, phrase151(r), now151).label);
               /* v152 §1.5 — Who it's with is the six states, and under a quick filter its headers still show (this
                  supersedes v151.1 §6's single label row) */
               /* v152.2 §1.1 — three groupings: Status, Action (the six states, "With the agent" reading "Watch and wait"),
@@ -8282,8 +8283,7 @@ export const Queries: React.FC<{
                 const shut = sorted151.filter((r) => CLOSED_SET.includes(r.status));
                 return shut.length ? [...live, { key: "closed", label: "Closed", rows: shut }] : live;
               };
-              /* v172 — Group = Action (group172): Action needed (the most urgent first, tier172; v172.5 — taking in the
-                 waiting with no reply date), Within their window, Closed last */
+              /* Query list default v1 — Group = What's next (group172): the panel's own piles, Needs action's five first */
               const sections151: Section<QcRow>[] = group1522 === "attention" ? group172(sorted151, now151)
                 : group1522 === "none" ? (sorted151.length ? [{ key: "all", label: "", rows: sorted151 }] : [])
                 : group1522 === "status" ? statusGroups()
@@ -8342,11 +8342,11 @@ export const Queries: React.FC<{
                     return best;
                   })() : null}
                   onClearApplied={() => { clear151(); setQcFind(""); setQcSmart(EMPTY172); }}
-                  group={group1522} onGroup={setQcGroup1522} packageOk={pkgOk1522}
+                  quietWeeks={qcQuietWeeks} folds={qcFolds} onFold={onQcFold} group={group1522} onGroup={setQcGroup1522} packageOk={pkgOk1522}
                   sort={qcSort151} onSort={setQcSort151}
                   sections={showGridSkeleton ? [] : sections151}
-                  /* v172.5 — the toolbar's "41 need you · 88 in all": the list's Action needed group, whatever the grouping */
-                  need={showGridSkeleton ? null : group172(sorted151, now151).find((g) => g.key === "action")?.rows.length ?? 0}
+                  /* v172.5 — the toolbar's "41 need you · 88 in all": the list's Needs action queries, whatever the grouping */
+                  need={showGridSkeleton ? null : qcVisible.filter((r) => needs172(r, now151)).length}
                   phraseOf={phrase151}
                   nowMs={now151}
                   selectedId={pipOpen ? PIP_ID : selectedQueryId}

@@ -1,278 +1,37 @@
-/* The landing hero's card pile (landing hero v3, ref design-refs/landing-hero-v3.html).
-   ⚠️ EVERY VALUE HERE IS THE REF'S, READ FROM ITS STYLESHEET — the `.lc-*`, `.lf-*` and odometer rules
-   — with each class given the tier's `mk-` prefix, because the app ships ONE stylesheet and a bare
-   `.lc` or `.odo` would meet whatever else in the app is called that. Change a value in the ref first.
-   ⚠️ NO FAMILY IS NAMED IN THIS FILE. The faces are READ from `--mk-f-display` / `--mk-f-serif` /
-   `--mk-f-mono`, which `.mk-scope` declares in `marketing.css` — the one sheet allowed to name
-   Special Elite and Source Serif 4 (`marketingTokens.test.ts` sweeps the tree for a second). */
+/* The slide-in card's base look: what the Query Centre's card (QcQueryCard149) and the Contact list's (AgentCard24) draw.
+   ⚠️ THE APP READS THESE, NOT THE LANDING PAGE. They were the landing's October query card; since landing track card v1
+   (30 Nov) the landing's card is trackCard.css and only the rules the app still draws remain. The file keeps its place
+   because five app components import it by this path.
+   ⚠️ NO FAMILY IS NAMED HERE: the faces are read from `--mk-f-*`, which the app declares on its own card roots. */
 
-/* ⚠️ THE RESET COMES FIRST AND IS 0-1-0 ON PURPOSE. `src/lib/brand.tsx` injects
-   `p, span, div, button … { font-family: <body font> }` at runtime on every route. An element rule
-   beats inheritance, so without this every unclassed span in the card — each typed letter, the
-   chips, the tabs, the odometer's digits — would draw in the app's sans while its parent named the
-   right face. `:where()` holds the reset to one class of specificity, so every single-class rule
-   below still wins on source order. */
-.mk-hc-pile :where(span, div, p, b, i, em, small, li, ol) { font-family: inherit; }
-
-.mk-hc-pile { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none; }
-/* ⚠️ THE DESK PILE IS NEVER THE PAGE'S SCROLL ANCHOR (v4). Its cards drift with the pointer — which
-   since v4 really runs (v3's never did: it read a null host) — and a `translate` changing on the anchor
-   node suppresses scroll anchoring, so the nav's 16px condense went uncompensated and the hero's "See
-   how it works" jump landed 16px off (landingColoursV2 N3). Excluding the pile restores the baseline
-   exactly. Desk only: the phone pile has no drift and keeps every value it had. */
-.mk-hc-pile:not(.mk-hc-pile--phone) { overflow-anchor: none; }
-
-.mk-lc {
-  position: absolute; left: 688px; top: 14px; width: 486px; box-sizing: border-box; padding: 7px;
-  background: #fff; border-radius: 20px; transform: rotate(2.5deg);
-  box-shadow: 0 1px 2px rgba(28,19,15,.08), 0 26px 48px -20px rgba(28,19,15,.38), 0 70px 90px -50px rgba(28,19,15,.3);
-  font-family: var(--mk-f-sans); color: #1c130f; text-align: left;
-}
-/* The front card is the one thing in the pile a reader can use: its finished feed scrolls. */
-.mk-lc[data-hc="front"] { pointer-events: auto; }
 .mk-lc-in { border: 1px solid #d9c8ba; border-radius: 14px; overflow: hidden; background: #fff; }
-.mk-lc-band {
-  display: flex; justify-content: space-between; align-items: flex-end; padding: 13px 18px 11px;
-  background: #e2e6e0; font: 400 11px/1 var(--mk-f-mono); letter-spacing: .17em; text-transform: uppercase;
-  color: #4d524a; overflow: visible; transition: background-color .5s, color .5s;
-}
+.mk-lc-band { display: flex; justify-content: space-between; align-items: flex-end; padding: 13px 18px 11px; background: #e2e6e0; font: 400 11px/1 var(--mk-f-mono); letter-spacing: .17em; text-transform: uppercase; color: #4d524a; overflow: visible; transition: background-color .5s, color .5s; }
 .mk-lc-band > span:last-child { letter-spacing: .06em; text-transform: none; }
 .mk-lc-agent { display: flex; align-items: center; gap: 14px; padding: 14px 18px 11px; }
-.mk-lc-disc {
-  flex: none; width: 40px; height: 40px; border-radius: 50%; background: #f6f2ec; box-shadow: inset 0 0 0 1px #e3dbd0;
-  display: grid; place-items: center; font: 400 11.5px/1 var(--mk-f-mono); color: #6c675f;
-}
+.mk-lc-disc { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #f6f2ec; box-shadow: inset 0 0 0 1px #e3dbd0; display: grid; place-items: center; font: 400 11.5px/1 var(--mk-f-mono); color: #6c675f; }
 .mk-lc-nm { font: 700 22px/1.15 var(--mk-f-serif); letter-spacing: -.005em; }
-.mk-lc-ag { margin-top: 3px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .17em; text-transform: uppercase; color: #79746e; } /* WCAG AA (launch polish, 2 Nov): same hue, darker, ≥4.6:1 */
-.mk-lc-pill {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 10px; border-radius: 999px;
-  background: #e6e9e4; font: 400 15px/1 var(--mk-f-serif); white-space: nowrap;
-}
+.mk-lc-ag { margin-top: 3px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .17em; text-transform: uppercase; color: #79746e; }
+.mk-lc-pill { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 10px; border-radius: 999px; background: #e6e9e4; font: 400 15px/1 var(--mk-f-serif); white-space: nowrap; }
 .mk-lc-ms { margin: 0 16px; padding: 13px 16px 15px; border-radius: 10px; background: #f5f1ea; }
-.mk-lc-ms small { display: block; font: 400 10px/1 var(--mk-f-mono); letter-spacing: .17em; color: #79746c; } /* WCAG AA (launch polish, 2 Nov) */
+.mk-lc-ms small { display: block; font: 400 10px/1 var(--mk-f-mono); letter-spacing: .17em; color: #79746c; }
 .mk-lc-ms b { display: block; margin: 7px 0 10px; font: 400 31px/1 var(--mk-f-display); color: #1c130f; }
 .mk-lc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mk-lc-chips span {
-  padding: 6px 8px 5px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px #e6dfd5;
-  font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .12em; color: #55524d;
-}
-.mk-lc-tabs { display: flex; gap: 26px; margin: 13px 18px 0; border-bottom: 1px solid #ece6de; font: 400 16.5px/1 var(--mk-f-serif); color: #7b746b; } /* WCAG AA (launch polish, 2 Nov): same hue, darker, ≥4.6:1 */
+.mk-lc-chips span { padding: 6px 8px 5px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px #e6dfd5; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .12em; color: #55524d; }
+.mk-lc-tabs { display: flex; gap: 26px; margin: 13px 18px 0; border-bottom: 1px solid #ece6de; font: 400 16.5px/1 var(--mk-f-serif); color: #7b746b; }
 .mk-lc-tabs span { padding-bottom: 10px; }
 .mk-lc-tabs span:first-child { color: #1c130f; box-shadow: inset 0 -2px 0 #1c130f; }
 .mk-lc-steps { position: relative; list-style: none; margin: 0; padding: 13px 18px 2px; display: flex; flex-direction: column; gap: 11px; }
 .mk-lc-rail { position: absolute; left: 26px; top: 26px; bottom: 62px; width: 1px; background: #e4ddd3; transform-origin: top; }
 .mk-lc-step { position: relative; display: grid; grid-template-columns: 20px 1fr auto; column-gap: 12px; align-items: start; }
-.mk-lc-step svg.mk-lc-g { position: relative; z-index: 1; margin-top: 1px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
 .mk-lc-t { font: 400 16.5px/1.25 var(--mk-f-serif); }
 .mk-lc-t i { font-style: italic; color: rgba(28,19,15,.62); }
-.mk-lc-d { padding-top: 4px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .1em; color: #79746c; white-space: nowrap; } /* WCAG AA (launch polish, 2 Nov) */
-.mk-lc-d.mk-late { color: var(--mk-rust); }
+.mk-lc-d { padding-top: 4px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .1em; color: #79746c; white-space: nowrap; }
 .mk-lc-att { grid-column: 2/4; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.mk-lc-att span {
-  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 6px; background: #f5f1ea;
-  font: 400 9.5px/1 var(--mk-f-mono); letter-spacing: .1em; text-transform: uppercase; color: #5f5a53;
-}
-.mk-lc-att span.mk-ok { background: #e6ece3; color: #3f5a39; }
+.mk-lc-att span { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 6px; background: #f5f1ea; font: 400 9.5px/1 var(--mk-f-mono); letter-spacing: .1em; text-transform: uppercase; color: #5f5a53; }
 .mk-lc-att em { display: inline-flex; align-items: center; height: 24px; font: italic 400 13px/1 var(--mk-f-serif); color: #3f5a39; text-transform: none; letter-spacing: 0; }
-.mk-lc-ch { display: inline; }
-.mk-lc-wait { position: absolute; left: 32px; top: 6px; display: flex; gap: 5px; opacity: 0; pointer-events: none; z-index: 2; }
-.mk-lc-wait i { width: 6px; height: 6px; border-radius: 50%; background: #a99f94; animation: mkLcDot 1.05s ease-in-out infinite; }
-.mk-lc-wait i:nth-child(2) { animation-delay: .15s; }
-.mk-lc-wait i:nth-child(3) { animation-delay: .3s; }
-/* Feature mode (landing perf fix v1): the pulse exists only while the story plays on screen — none before it
-   has run or once it rests, paused while scrolled away (`HeroCard`'s `data-pulse`). */
-[data-pulse="idle"] .mk-lc-wait i, [data-pulse="rest"] .mk-lc-wait i { animation: none; }
-[data-pulse="off"] .mk-lc-wait i { animation-play-state: paused; }
-@keyframes mkLcDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-
-/* The timeline's viewport: a fixed height the lines glide up through, and — once the story is told —
-   the writer's own to scroll back through. */
-.mk-lc-tlv {
-  position: relative; height: 218px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent 0, #000 14px, #000 100%); mask-image: linear-gradient(transparent 0, #000 14px, #000 100%);
-}
-.mk-lc-tlv.mk-lc-tlv--scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(28,19,15,.22) transparent; }
-.mk-lc-tlv.mk-lc-tlv--scroll .mk-lc-steps { padding-bottom: 8px; }
-.mk-lc-tlv.mk-lc-tlv--scroll::-webkit-scrollbar { width: 6px; }
-.mk-lc-tlv.mk-lc-tlv--scroll::-webkit-scrollbar-thumb { background: rgba(28,19,15,.2); border-radius: 3px; }
-
-.mk-lc-slot { position: relative; height: 56px; margin: 6px 18px 0; }
-.mk-lc-slot .mk-lc-wait { left: 4px; top: 24px; }
-.mk-lc-panel { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 14px; border-radius: 12px; background: #f8e8e1; opacity: 0; }
-.mk-lc-panel.mk-lc-panel--final { opacity: 1; }
-.mk-lc-panel p { display: flex; align-items: center; gap: 9px; margin: 0; flex: 1; min-width: 0; font: 400 15.5px/1.3 var(--mk-f-serif); color: #7c3a2a; }
-.mk-lc-panel .mk-lc-nt { font-weight: 600; }
-.mk-lc-panel > b {
-  flex: none; display: inline-flex; align-items: center; height: 34px; padding: 2px 16px 0; border-radius: 17px;
-  background: #2a3a52; color: #fff; font: 400 15px/1 var(--mk-f-display);
-}
-.mk-lc-ft { display: flex; align-items: flex-end; justify-content: space-between; margin: 12px 18px 0; padding: 12px 0 14px; border-top: 1px solid #ece6de; }
-.mk-lc-ft > span:first-child { display: inline-flex; align-items: center; gap: 7px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .14em; text-transform: uppercase; color: #79746c; } /* WCAG AA (launch polish, 2 Nov): same hue, darker, ≥4.6:1 */
-.mk-lc-ft > span:first-child.mk-late { color: var(--mk-rust); }
-.mk-lc-ft > span:first-child em { font-style: normal; }
-.mk-lc-ft > span:last-child { font: 400 16px/1 var(--mk-f-serif); padding-bottom: 3px; box-shadow: inset 0 -1px 0 #1c130f; }
-
-/* The four behind: blurred, a quieter shadow, grey placeholder lines for a timeline. */
-.mk-lc.mk-lc--back { height: 600px; filter: blur(1.3px); box-shadow: 0 1px 2px rgba(28,19,15,.06), 0 20px 40px -22px rgba(28,19,15,.3); }
-.mk-lc--back .mk-lc-in { height: 100%; box-sizing: border-box; }
-.mk-lc-line { height: 9px; margin: 12px 18px 0 50px; border-radius: 5px; background: #ece6de; }
-.mk-lc-line.mk-lc-line--s { width: 40%; }
-
-/* The day counter: an odometer of two wheels that turn continuously. */
-.mk-lc-day {
-  display: inline-flex; align-items: center; gap: 7px; margin: -6px 0; font: 500 15px/1 var(--mk-f-mono); letter-spacing: .06em;
-  font-variant-numeric: tabular-nums; text-transform: none; transform-origin: 100% 50%;
-}
-.mk-lc-day .mk-odo-dk { opacity: .87; line-height: 1.25em; } /* WCAG AA (launch polish, 2 Nov): same hue, darker, ≥4.6:1 */
-.mk-odo { display: inline-flex; height: 1.25em; line-height: 1.25em; align-items: flex-start; }
-.mk-odo-w { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; width: 1ch; transition: width .3s ease; }
-.mk-odo-w.mk-odo-off { width: 0; }
-.mk-odo-s { display: block; will-change: transform; }
-.mk-odo-s i { display: block; height: 1.25em; font-style: normal; text-align: center; }
-
-/* The desk's fly-past (v4 H1/H2; the ref's `.flyclip` and `.fly`): a layer on <body> laid over the
-   hero in the 1280 frame (HeroCard sets its box and scale), above everything (z-index 200), clipping
-   nothing and taking no clicks. The bird is hidden except while its animation runs. */
-.mk-hfly { position: absolute; z-index: 200; overflow: visible; pointer-events: none; transform-origin: 0 0; }
-.mk-hfly-bird {
-  position: absolute; left: 0; top: 0; width: 1150px; pointer-events: none; opacity: 0; will-change: offset-distance;
-  offset-path: path("M 420 900 C 640 640, 860 330, 1560 -330"); offset-rotate: auto 90deg;
-}
-.mk-hfly-bird img { display: block; width: 100%; height: auto; max-width: none; opacity: .17; filter: blur(8px); mix-blend-mode: multiply; }
-
-/* The hawk's shadow at rest, cast over the pile and the copy. It moves and scales with the pile; on
-   the desk it fades in once the fly-past is over (v4 H3), and is still. */
-.mk-lc-cast {
-  position: absolute; left: 250px; top: 6px; width: 860px; height: auto; max-width: none;
-  pointer-events: none; z-index: 5; mix-blend-mode: multiply; opacity: .2; filter: blur(7px); transform: rotate(-4deg);
-}
+.mk-lc-day { display: inline-flex; align-items: center; gap: 7px; margin: -6px 0; font: 500 15px/1 var(--mk-f-mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; text-transform: none; transform-origin: 100% 50%; }
+.mk-lc-day .mk-odo-dk { opacity: .87; line-height: 1.25em; }
 
 @media (prefers-reduced-motion: reduce) {
   .mk-lc-band { transition: none; }
-  .mk-odo-w { transition: none; }
-  .mk-lc-wait i { animation: none; }
-}
-
-/* ═════════════ The hero on phones (≤760px; ref design-refs/landing-hero-mobile-v1.html) ═════════════
-   ⚠️ EVERY VALUE IS THE MOBILE REF'S, read from its last declaration of each rule (the ref is
-   cumulative and restates `.sheet`, `.bird`, `.m-row` and `.q2` more than once). Since waitlist v1
-   (31 Oct) only the phone FEATURE card renders these — `HeroPhone`'s stage, sheet, drawer and fly-past
-   are retired, rules and all — so none of them can reach the desktop hero — EXCEPT the rules written as
-   `.mk-hc-pile …` (the manuscript block, the discs and the line's wash), which both piles share
-   since desktop v4 because the desktop ref's values are the same. */
-
-.mk-hp-scope { position: absolute; inset: 0; }
-
-/* The pile: the 1280 frame at its natural size, placed and scaled by its host. No blur. */
-.mk-hc-pile.mk-hc-pile--phone { inset: auto; left: 0; top: 0; width: 1280px; height: 760px; }
-.mk-hc-pile--phone .mk-lc.mk-lc--back { filter: none; }
-/* ⚠️ THE FRONT CARD TAKES NO POINTER ON A PHONE (a deliberate departure from the desk): its finished
-   feed fits whole in the taller viewport, and a scrollable card under the thumb would swallow the
-   very swipe that raises the drawer. */
-.mk-hc-pile--phone .mk-lc[data-hc="front"] { transform: rotate(.8deg); pointer-events: none; }
-.mk-hc-pile--phone .mk-lc-tlv { height: 336px; }
-/* The manuscript block: a book tile, the title, then the tags — on every card since desktop v4, so
-   these rules name the pile, not the phone (the same specificity; no phone value moves). */
-.mk-hc-pile .mk-lc-ms { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 10px 16px 13px; }
-.mk-hc-pile .mk-lc-ms small {
-  grid-row: 1 / 3; width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px #e6dfd5;
-  display: grid; place-items: center; color: #8a6a52;
-}
-.mk-hc-pile .mk-lc-ms b { grid-column: 2; margin: 5px 0 9px; font-size: 27px; }
-.mk-hc-pile .mk-lc-ms .mk-lc-chips { grid-column: 2; gap: 6px; }
-.mk-hc-pile .mk-lc-ms .mk-lc-chips span { padding: 4px 7px 3px; font-size: 9.5px; text-transform: uppercase; }
-
-/* ═════════════ The phone card's story, v3 (ref design-refs/landing-hero-mobile-v3.html) ═════════════
-   ⚠️ ONLY WHAT `playShort()` REACHES. v2's dashboard, agent list, query form, sample control,
-   response form and bottom status pill are deleted with their markup; so is the hidden `.beat`
-   caption the ref still carries. Values are the ref's last declaration of each property. */
-
-/* Profile heads in every disc (both piles since desktop v4: the desktop ref's `.lc-disc` is the same). */
-.mk-hc-pile .mk-lc-disc { color: #b9b0a5; overflow: hidden; align-items: end; }
-.mk-hc-pile .mk-lc-disc svg { width: 26px; height: 26px; margin-bottom: -3px; }
-/* The manuscript block, with the refs' more generous room (identical in both refs' last declarations). */
-.mk-hc-pile .mk-lc-ms { padding: 16px 16px 17px; column-gap: 14px; }
-.mk-hc-pile .mk-lc-ms small { width: 40px; height: 40px; border-radius: 10px; }
-.mk-hc-pile .mk-lc-ms small svg { width: 21px; height: 21px; }
-.mk-hc-pile .mk-lc-ms b { margin: 2px 0 11px; font-size: 30px; }
-
-/* B8 — each new line's pop: a highlighter behind its words (the ref's `.lc-t` wash), tone per line. */
-.mk-hc-pile .mk-lc-t {
-  --mk-wash: rgba(162,69,42,.18);
-  display: inline-block; transform-origin: 0 60%;
-  background-image: linear-gradient(var(--mk-wash), var(--mk-wash)); background-repeat: no-repeat;
-  background-position: 0 88%; background-size: 0% 42%;
-}
-
-/* v3.1 (C1) — the task chip that stamps into its own line's chip row (the ref's `.lc-att .taskchip`):
-   rust for a task created or a reminder set, sage (`--done`) for a task complete. The floating pill
-   (v3's `.up.tagf`) is retired with its rules. */
-.mk-lc-att .mk-taskchip {
-  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 6px;
-  background: #f5e6df; color: #7c3a2a; box-shadow: inset 0 0 0 1px rgba(162,69,42,.35);
-  font: 400 9.5px/1 var(--mk-f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: 0;
-}
-.mk-lc-att .mk-taskchip--done { background: #e6ece3; color: #3f5a39; box-shadow: inset 0 0 0 1px rgba(79,107,87,.4); }
-
-/* v3.1 (C2) — what Eleanor asked for: a white popover under the status pill, with its pointer (the
-   ref's `.pillpop`), holding the compact sample switcher (the ref's `.smp.sm2` and `.seg`). */
-.mk-pillpop {
-  position: absolute; right: 16px; z-index: 30; padding: 10px 12px 12px; border-radius: 14px; background: #fff;
-  box-shadow: 0 16px 30px -12px rgba(28,19,15,.45), 0 0 0 1px rgba(28,19,15,.08);
-  transform-origin: 85% 0; opacity: 0; pointer-events: none;
-}
-.mk-pillpop small { display: block; margin: 0 0 8px 2px; font: 400 10.5px/1 var(--mk-f-mono); letter-spacing: .16em; text-transform: uppercase; color: #79746e; } /* WCAG AA (launch polish, 2 Nov) */
-.mk-pillpop::before {
-  content: ""; position: absolute; right: 46px; top: -6px; width: 12px; height: 12px; background: #fff;
-  transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(28,19,15,.08);
-}
-.mk-smp { display: flex; align-items: center; gap: 8px; margin-top: 0; }
-.mk-smp-f { font: 400 14px/1 var(--mk-f-serif); color: rgba(28,19,15,.7); }
-.mk-smp-n {
-  min-width: 40px; height: 32px; padding: 0 10px; display: grid; place-items: center; border-radius: 8px;
-  box-shadow: inset 0 0 0 1px rgba(28,19,15,.2); font: 600 15px/1 var(--mk-f-serif); color: #1c130f; font-variant-numeric: tabular-nums;
-}
-.mk-seg { position: relative; display: flex; padding: 3px; border-radius: 22px; background: #f2ede6; box-shadow: inset 0 0 0 1px rgba(28,19,15,.08); }
-.mk-seg i {
-  position: absolute; top: 3px; bottom: 3px; left: 4px; width: 0; border-radius: 18px; background: #2a3a52;
-  transition: left .28s cubic-bezier(.3,.7,.2,1), width .28s cubic-bezier(.3,.7,.2,1);
-}
-.mk-seg span { position: relative; z-index: 1; padding: 7px 10px 6px; font: 400 13px/1 var(--mk-f-display); color: rgba(28,19,15,.62); transition: color .2s; }
-.mk-seg span.mk-on { color: #fff; }
-/* v3.2 (F3) — the congratulations face the phone card flips to (the ref's `.cgx`): inside the card with
-   the card's radius, white with its hairline; a blush band; the body centred in the part of the card
-   visible above the drawer (`--mk-cgx-h`, set by the story); a blush disc with a soft halo and the rust
-   party popper; the title in the typewriter face; one serif line; and the confetti (`.mk-fx`). The
-   title and line are not h3/p: the brand stylesheet forces heading faces with !important. */
-.mk-cgx { --mk-cgx-h: 560px; /* the ref's default; the story writes the visible height inline */ position: absolute; inset: 0; z-index: 40; border-radius: 14px; overflow: hidden; opacity: 0; pointer-events: none; background: #fff; box-shadow: inset 0 0 0 1px #d9c8ba; }
-.mk-cgx-band {
-  height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #f5e6df; color: #7c3a2a;
-  font: 500 12px/1 var(--mk-f-mono); letter-spacing: .16em; text-transform: uppercase;
-}
-.mk-cgx-body { position: absolute; left: 0; right: 0; top: 44px; height: var(--mk-cgx-h); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 40px; }
-.mk-cgx-disc { position: relative; width: 96px; height: 96px; border-radius: 50%; background: #f5e6df; display: grid; place-items: center; color: var(--mk-rust); box-shadow: 0 0 0 10px rgba(245,230,223,.45); }
-.mk-cgx-disc svg { width: 46px; height: 46px; }
-.mk-cgx-t { margin: 34px 0 0; font: 400 44px/1.08 var(--mk-f-display); letter-spacing: -.01em; color: #1c130f; }
-.mk-cgx-l { margin: 18px 0 0; font: 400 22px/1.45 var(--mk-f-serif); color: rgba(28,19,15,.72); }
-.mk-cgx-l b { font-weight: 600; color: #1c130f; }
-.mk-cgx .mk-fx { position: absolute; left: 50%; top: 50%; width: 10px; height: 16px; border-radius: 2px; opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .mk-cgx { display: none; } }
-
-/* The desk's popover (v4 S2): the desktop ref's last declarations — larger number and segments, and
-   the round +/− steppers (`.pillpop .pm`). The phone's popover takes none of these. */
-.mk-pillpop--desk .mk-smp { gap: 6px; }
-.mk-pillpop--desk .mk-smp-f { font-size: 16px; }
-.mk-pillpop--desk .mk-smp-n { min-width: 52px; height: 36px; font-size: 17px; }
-.mk-pillpop--desk .mk-seg span { font-size: 14px; padding: 8px 11px 7px; }
-.mk-pillpop--desk .mk-pm {
-  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f2ede6;
-  box-shadow: inset 0 0 0 1px rgba(28,19,15,.12); font: 600 16px/1 var(--mk-f-sans); color: #2a3a52;
-}
-@media (prefers-reduced-motion: reduce) { .mk-pillpop, .mk-lc-att .mk-taskchip { display: none; } }
-
-/* Public pages on phones v1 (29 Oct): the drawer's privacy note under its sign-up was 10.5px, the one
-   line on the landing under 12px once the drawer has grown (publicPhonePolish P2). 12px, and nothing
-   else about the drawer or the card above it changes. */
-@media (max-width: 760px) {
-  .mk-hp-su .mk-betanote { font-size: 12px; }
 }

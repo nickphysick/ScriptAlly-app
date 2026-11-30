@@ -9,11 +9,11 @@
  * ⚠️ NO RED OR RUST anywhere on this page: in and late are navy.
  */
 @media (min-width: 768px) {
-  .qc153-slip, .qc153-rail, .qc153-bar, .qc153-sec, .qc153-fold {
+  .qc153-slip, .qc153-rail, .qc153-bar, .qc153-sec {
     --ink: #1c130f; --mut: var(--sp-muted); --faint: #8a8076; --navy: #2a3a52; --paper: #fbf9f5;
     box-sizing: border-box; color: var(--ink);
   }
-  .qc153-slip *, .qc153-rail *, .qc153-bar *, .qc153-fold * { box-sizing: border-box; }
+  .qc153-slip *, .qc153-rail *, .qc153-bar * { box-sizing: border-box; }
 
   /* ── the slip ──────────────────────────────────────────────────────────────────────────────────────────────── */
   .qc153-slip { position: relative; margin-bottom: 14px; cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; outline: none; }
@@ -112,29 +112,6 @@
   .qc151 .qc153-sec b { font: 400 22px/1.3 var(--sp-type) !important; color: var(--ink); }
   .qc151 .qc153-sec small { font: 400 15px/1 var(--sp-serif) !important; color: var(--sp-quiet); }
   .qc151 .qc153-sec em { margin-left: auto; font: italic 400 14px/1.3 var(--sp-serif) !important; color: var(--sp-quiet); }
-
-  .qc153-fold {
-    display: flex; align-items: center; gap: 16px; margin: 14px 0 10px; padding: 14px 20px 14px 22px;
-    border-radius: 16px; box-shadow: 0 0 0 1.5px #e2d9cc;
-  }
-  .qc153-fold--quiet { background: linear-gradient(90deg, #f4efe6, #fff 70%); }
-  .qc153-fold--closed { background: #f8f7f5; }
-  .qc153-ftx { min-width: 0; }
-  .qc151 .qc153-ftx b { font: 400 20px/1.3 var(--sp-type) !important; color: var(--ink); }
-  .qc151 .qc153-ftx small { margin-left: 6px; font: 400 15px/1 var(--sp-serif) !important; color: var(--sp-quiet); }
-  .qc151 .qc153-ftx p { margin: 0; font: 400 var(--sp-sec-size)/1.4 var(--sp-serif) !important; color: var(--sp-muted); }
-  .qc153-stack { display: flex; margin-left: auto; padding-left: 8px; }
-  .qc151 .qc153-sm {
-    display: grid; place-items: center; width: 30px; height: 30px; margin-left: -8px; border-radius: 50%;
-    background: #efe8dd; color: var(--ink); font: 400 12px/1 var(--sp-type) !important; box-shadow: 0 0 0 2.5px #fff;
-  }
-  .qc151 .qc153-sm--more { background: var(--ink); color: #fff; font-size: 12px !important; }
-  .qc153-lnk {
-    all: unset; cursor: pointer; flex: none; margin-left: 14px; color: var(--navy, #2a3a52); font: 600 15px/1.3 var(--sp-serif) !important;
-    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap;
-  }
-  .qc153-lnk--r { margin-left: auto; }
-  .qc153-lnk:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
 }
 
 /* ── the filter rail ────────────────────────────────────────────────────────────────────────────────────────── */

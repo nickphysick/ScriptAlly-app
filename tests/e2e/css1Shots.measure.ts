@@ -14,7 +14,7 @@ async function qc(page: Page, vp: { width: number; height: number }, view: "card
   await page.addInitScript((v) => {
     try {
       sessionStorage.removeItem("qh.qc.filters"); sessionStorage.setItem("sa.qc138.folded", "[]");
-      localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: "status", sort: { key: "due", reversed: false }, density: "comfortable", view: v }));
+      localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: "status", sort: { key: "due", reversed: false }, density: "comfortable", view: v }));
       localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries");
     } catch { /* */ }
   }, view);

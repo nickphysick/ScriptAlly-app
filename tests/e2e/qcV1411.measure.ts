@@ -57,7 +57,7 @@ test.afterAll(() => {
 async function open(page: Page, vp: { width: number; height: number }, group?: string) {
   await page.clock.setFixedTime(T);
   await page.addInitScript(() => {
-    try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ }
+    try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ }
   });
   await openRoute(page, "/queries", vp);
   await page.locator(".qcv-group[data-v138]").first().waitFor({ timeout: 30_000 });

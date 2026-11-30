@@ -70,6 +70,8 @@ export interface FootCtx {
   askedFor: string | null;
   /** when it closed, and how */
   closedMs: number | null;
+  /** Query list default v1 — the writer's reminder that has come, said as a timing line while it waits on the agent */
+  remindMs?: number | null;
   closedHow: "passed" | "noresp" | "withdrawn" | "declined" | null;
 }
 
@@ -132,6 +134,7 @@ export function footer1522(c: FootCtx): Foot1522 {
         const nd = calDays(c.nowMs, c.nudgeMs) === 0 ? "Nudged today" : `Nudged ${day(c.nudgeMs, c.nowMs)}`;
         sub = `${nd} · goes quiet on ${day(quiet, c.nowMs)}`;
       } else sub = c.replyMs != null ? `Reply expected by ${day(c.replyMs, c.nowMs)}` : "No reply date";
+      if (c.nudgeMs == null && c.remindMs != null) sub = `${sub} · your reminder, ${day(c.remindMs, c.nowMs)}`;
       return { ...none, icon: { k: "clock" }, lead: `Waiting on ${f}`, sub, button: { label: "Record a response", tone: "outline", act: "resp" } };
     }
     case "quiet": {

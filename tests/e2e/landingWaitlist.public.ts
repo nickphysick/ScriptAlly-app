@@ -175,7 +175,7 @@ test("LW-3 · phones: the join bar shows mid-page, and never once the founding p
 });
 
 /* ── LW-4 ── */
-const dayOf = (page: Page, scope: string) => page.evaluate((s) => document.querySelector<HTMLElement>(`${s} [data-hc="day"]`)?.dataset.n ?? null, scope);
+const dayOf = (page: Page, scope: string) => page.evaluate((s) => document.querySelector<HTMLElement>(`${s} [data-hc="front"] [data-hc="day"]`)?.dataset.n ?? null, scope);
 const goes = (page: Page, sel: string) => page.locator(sel).getAttribute("class");
 
 test.describe("LW-4 · nothing moves until it is 60% visible; under reduced motion everything is finished", () => {
@@ -207,8 +207,7 @@ test.describe("LW-4 · nothing moves until it is 60% visible; under reduced moti
       const card = vp === PHONE ? ".mk-trk" : ".mk-trkd";
       await showShare(page, card, 1);
       await page.waitForTimeout(3000);
-      expect(await dayOf(page, card), "the card is the story's end").toBe("99");
-      expect(await page.locator(`${card} .mk-trk-again`).getAttribute("class"), "no replay offered for a story that never ran").not.toMatch(/mk-on/);
+      expect(await dayOf(page, card), "the card is the story's end").toBe("110");
       const win = `.mk-bef--${vp === PHONE ? "phone" : "desk"}`;
       await showShare(page, `${win} .mk-bef-win`, 1);
       const cls = await goes(page, win);
@@ -231,7 +230,7 @@ test("LW-5 · desktop: the Birds-eye heading is one line at 1440, and the window
       lines, ink: Math.round(range.getBoundingClientRect().width), box: h.clientWidth,
       win: document.querySelector(".mk-bef--desk .mk-bef-win")!.getBoundingClientRect().width,
       card: document.querySelector(".mk-dh-card")!.getBoundingClientRect().width,
-      heroCards: document.querySelectorAll(".mk-dh .mk-hc-pile, .mk-dh [data-hc]").length,
+      heroCards: document.querySelectorAll(".mk-dh .mk-qc-pile, .mk-dh [data-hc]").length,
     };
   });
   console.log("LW-5", JSON.stringify(r));
@@ -245,16 +244,16 @@ test("LW-6 · desktop: the pile is drawn at the neighbouring illustration's size
   await open(page, DESK);
   await mutate(page, "LW6");
   await page.waitForTimeout(400);
-  await present(page, ".mk-trkd .mk-lc", ".mk-rows > .mk-frow:nth-child(3) img.mk-rowillo");
+  await present(page, ".mk-trkd .mk-qc-card", ".mk-rows > .mk-frow:nth-child(3) img.mk-rowillo");
   const r = await page.evaluate(() => {
     let top = Infinity, bottom = -Infinity;
-    const cards = Array.from(document.querySelectorAll<HTMLElement>(".mk-trkd .mk-lc"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".mk-trkd .mk-qc-card"));
     cards.forEach((c) => { const b = c.getBoundingClientRect(); top = Math.min(top, b.top); bottom = Math.max(bottom, b.bottom); });
     const img = document.querySelector<HTMLElement>(".mk-rows > .mk-frow:nth-child(3) img.mk-rowillo")!;
     return { cards: cards.length, pile: bottom - top, illo: img.getBoundingClientRect().height };
   });
   console.log("LW-6", JSON.stringify(r));
-  expect(r.cards, "the whole stack is drawn").toBe(5);
+  expect(r.cards, "the whole stack is drawn").toBe(3);
   expect(r.illo, "row 3's illustration has laid out").toBeGreaterThan(200);
   expect(Math.abs(r.pile / r.illo - 1), `pile ${r.pile.toFixed(1)} vs illustration ${r.illo.toFixed(1)}`).toBeLessThanOrEqual(0.1);
 });

@@ -86,7 +86,7 @@ async function open(page: Page, vp: VP, o: Open = {}) {
       sessionStorage.removeItem("qh.qc.filters");
       sessionStorage.removeItem("qh.qc.collapsed1511");
       sessionStorage.setItem("qh.qc.view150", x.view ?? "list");
-      localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: x.group ?? "attention", sort: { key: "due", reversed: false }, density: "comfortable" }));
+      localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: x.group ?? "attention", sort: { key: "due", reversed: false }, density: "comfortable" }));
       localStorage.setItem("sa.guide.queries", "1");
       localStorage.setItem("sa.guide.queries-explainer", "1");
       localStorage.removeItem("sa.pinList.queries");

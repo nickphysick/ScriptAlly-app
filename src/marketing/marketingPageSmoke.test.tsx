@@ -481,7 +481,7 @@ describe("the hero", () => {
     expect(h, "no field in the hero").not.toContain('id="mk-hero-email"');
     expect(h).toContain(HERO_CTA);
     expect(h, "the old in-page jump is retired").not.toContain('href="#pulse"');
-    expect(h, "no card pile in the hero").not.toMatch(/["\s`]mk-hc-pile["\s`]/);
+    expect(h, "no card pile in the hero").not.toMatch(/["\s`]mk-qc-pile["\s`]/);
     expect(h, "no cast shadow").not.toContain("hawk-shadow.png");
     expect(h.match(/<a\b[^>]*>/g) ?? [], "one link, and it stays on the page").toEqual(['<a href="#mk-band-email" class="mk-dh-fjoin">']);
   });
@@ -494,16 +494,16 @@ describe("the hero", () => {
   });
 
   /**
-   * ⚠️ WHAT RENDERS WITHOUT SCRIPT IS STILL THE STORY'S END STATE — now in feature row 2, where the pile
-   * lives: Day 99, "With you", "Full requested", all five lines, the final panel and its footer.
+   * ⚠️ WHAT RENDERS WITHOUT SCRIPT IS THE STORY'S END STATE (landing track card v1): Day 110, Full requested, every
+   * message, and the footer that asks for the full.
    */
   it("renders the card's end state before any script runs (feature row 2)", () => {
     const h = unesc(html());
-    for (const s of ["With you", "Day 99", "Full requested", "Eleanor wants the full! Send it by 5 July.", "Send the full by 5 July", "Mark full sent",
-                     "Query sent", "Partial requested", "Partial sent", "You nudged Eleanor", "Full manuscript"]) {
+    for (const s of ["Day 110", "Full requested", "You sent Eleanor your query", "Eleanor asked for a partial", "You sent Eleanor the partial",
+                     "You nudged Eleanor", "Eleanor asked for your full manuscript", "Full manuscript", "Mark full sent"]) {
       expect(h, s).toContain(s);
     }
-    expect(h.match(/class="mk-lc mk-lc--back/g) ?? [], "four cards behind").toHaveLength(4);
+    expect(h, "the October card is gone").not.toMatch(/["\s`]mk-lc["\s`]/);
   });
 
   /** ⚠️ Asserting the ABSENCE is what stops the heroes this one replaced returning from a diff. */
@@ -1076,7 +1076,7 @@ describe("the feature rows: the card pile, then five illustrations, each with it
     });
   });
 
-  /* The copy columns carry nothing but words; the only control in the band is the pile's "Play again". */
+  /* The copy columns carry nothing but words; the card loops for ever, so the band has no control at all. */
   it("the copy carries no action, no link and no badge", () => {
     const copies = [...band().matchAll(/<div class="mk-fcopy">([\s\S]*?)<\/ul><\/div>/g)].map((m) => m[1]);
     expect(copies, "six copy columns").toHaveLength(FEATURE_ROWS.length);
@@ -1084,7 +1084,7 @@ describe("the feature rows: the card pile, then five illustrations, each with it
       expect(markup, "a copy column renders " + forbidden).not.toContain(forbidden);
     }
     const buttons = [...band().matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => m[1]);
-    expect(buttons, "the band's one control is the card's replay").toEqual(["↻ Play again"]);
+    expect(buttons, "the band holds no control: the card has no replay").toEqual([]);
     expect(band(), "and nothing links").not.toContain("<a ");
   });
 

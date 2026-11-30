@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk query list: default grouping and order v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a design review board, calm. IDEA: the queries list opening on "what do I do now?", piled the same way as the filter panel beside it.
+   PICTURE: the Queries page, List view, with the filter panel's What's next counts and the list grouped to match. COLOUR and TYPE: the app's own —
+   oat, navy panel head, soft pink list header, Plumage v3 stage bands, Special Elite headings, Source Serif 4 body.
+   LAYOUT: note, switches, the page, then the rules. Light only. */
+:root{--oat:#f2eee8;--navy:#2a3a52;--ink:#1c130f;--body:#4a4f5a;--muted:#6b6f78;--rule:#ece7df;--edge:#e2ddd3;--pink:#f3dcd3;
+ --type:"Special Elite","Courier New",monospace;--serif:"Source Serif 4",Georgia,serif;color-scheme:light;--sh:0 0 0 1px rgba(31,38,51,.07),0 1px 2px rgba(31,38,51,.05)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}[hidden]{display:none!important}
+body{background:#e4dfd7;color:var(--ink);font:400 16px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:32px 24px 80px}
+h1{font:400 34px/1.15 var(--type);margin:0 0 8px}h2{font:400 24px/1.2 var(--type);margin:36px 0 12px}p{margin:0 0 12px;max-width:76ch}.lede{font-size:18px}
+.rev{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 20px}.rev .k{font:600 15px var(--serif);color:var(--body)}
+.sw{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:999px;background:#fff;box-shadow:var(--sh)}.sw button{height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:600 14px var(--serif);color:var(--body)}.sw button[aria-pressed=true]{background:var(--navy);color:#fff}
+.app{display:flex;gap:24px;align-items:flex-start;padding:24px;border-radius:14px;background:var(--oat);box-shadow:0 20px 50px rgba(31,38,51,.18)}
+/* filter panel (stand-in, What's next section only) */
+.fp{flex:none;width:280px;align-self:flex-start;position:sticky;top:12px;border-radius:16px;background:#fff;box-shadow:var(--sh);overflow:hidden}
+.fp>b{display:flex;align-items:baseline;gap:10px;padding:14px 18px;background:var(--navy);color:#fff;font:400 22px var(--type)}.fp>b small{font:italic 400 14px var(--serif);color:#c9d2df}
+.fp h4{margin:16px 18px 8px;font:600 17px var(--serif)}
+.wn{list-style:none;margin:0 0 16px;padding:0 18px}.wn li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:16px}.wn li span{flex:1}.wn li em{font-style:normal;color:var(--muted)}
+.wn li.sub{padding-left:22px}.wn li i{width:10px;height:10px;border-radius:50%;flex:none}.wn li.hd{font-weight:600}
+.fp small.n{display:block;padding:0 18px 16px;font:italic 400 13px var(--serif);color:var(--muted)}
+/* the list */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;padding:4px;border-radius:12px;background:#e9e4dc}.seg button{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:9px;background:none;font:400 17px var(--serif);color:var(--body)}.seg button svg{width:18px;height:18px}.seg .on{background:var(--navy);color:#fff}
+.cnt{font:400 18px var(--serif);color:var(--ink);white-space:nowrap}
+.srch{flex:1;min-width:120px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;background:#fff;box-shadow:var(--sh);color:var(--muted)}.srch svg{width:19px;height:19px}.srch span{flex:1}.srch kbd{font:400 13px var(--serif);padding:1px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px #d8d2c8}
+.tbb{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:0;border-radius:12px;background:#fff;box-shadow:var(--sh);font:400 16px var(--serif);color:var(--body);white-space:nowrap}.tbb b{font-weight:600;color:var(--ink)}.tbb svg{width:17px;height:17px}
+.th,.tr{display:grid;grid-template-columns:minmax(220px,2.1fr) minmax(300px,2.3fr) 1fr 1fr 1.3fr;align-items:center}
+.th{padding:0 18px;height:64px;background:#e7c6bb;font:400 20px var(--type);color:var(--ink)}.th span{padding-left:58px}.th .c{text-align:center;padding:0}
+.tr{min-height:110px;padding:0 18px;border-top:1px solid var(--rule);transition:background .15s}.tr:hover{background:#faf8f5}
+.ag{display:flex;align-items:center;gap:16px}.ag i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:400 15px var(--serif);font-style:normal;box-shadow:0 0 0 3px #fff,0 0 0 4px #d9d3c9}
+.ag i.nq{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.ag b{display:block;font:600 19px/1.25 var(--serif)}.ag small{font:italic 400 16px var(--serif);color:var(--body)}
+.ws{display:flex;align-items:flex-start;justify-content:center;gap:0}
+.nd{position:relative;width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;font:400 14px var(--type);color:#b5aea4;text-align:center}
+.nd .g{width:18px;height:18px;display:grid;place-items:center;opacity:.35}.nd .g svg{width:100%;height:100%}
+.nd.now .g{width:40px;height:40px;border-radius:50%;opacity:1;box-shadow:0 0 0 1px rgba(28,19,15,.08)}.nd.now .g svg{width:24px;height:24px}
+.nd.done .g{opacity:.75}.nd.now{color:var(--ink);font-family:var(--serif);font-size:15px}.nd.now em{display:block;font:italic 400 14px var(--serif);color:var(--muted)}
+.nd .bdg{position:absolute;top:-6px;left:56px;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/20px var(--serif);text-align:center}
+.ln{flex:none;width:14px;height:1.5px;margin-top:20px;background:#ddd6cb}.ln.on{background:#a69d90}
+.sb{display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px}.sb svg{width:20px;height:20px;color:var(--ink)}
+.mt{display:flex;justify-content:center;gap:6px}.mt i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #cfc8bb;color:var(--ink)}.mt svg{width:15px;height:15px}
+.nx{text-align:center;font:400 16px/1.3 var(--type);color:var(--ink)}.nx small{display:block;font:italic 400 14px var(--serif);color:var(--muted)}
+.nx.you{display:inline-block;justify-self:center;padding:8px 12px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--navy)}
+.tr.quiet .ag,.tr.quiet .ws{opacity:.7}.tr.closed{opacity:.6}
+.grh{display:flex;align-items:baseline;gap:8px;padding:22px 18px 8px;border-top:1px solid var(--rule)}.grh b{font:700 17px var(--serif);color:var(--navy)}.grh em{font-style:normal;color:var(--muted)}.grh small{flex:1;font:italic 400 14px var(--serif);color:var(--muted);margin-left:6px}
+.grh .show{border:0;background:none;font:600 14px var(--serif);color:var(--navy)}
+.grh.top{padding-top:16px;border:0}.grh.top b{font:400 22px var(--type);color:var(--ink)}
+.calm{display:flex;align-items:center;gap:12px;margin:16px 18px 4px;padding:12px 16px;border-radius:12px;background:#f7f4ef;font-size:16px;color:var(--body)}.calm b{color:var(--ink);font-weight:600;margin-right:4px}.calm .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 14px var(--serif)}
+.lb .fold{margin:6px 18px 12px}
+.lc{flex:1;min-width:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(31,38,51,.06),0 2px 10px rgba(31,38,51,.05);overflow:hidden}
+.lh{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--pink)}
+.lh b{font:400 20px var(--type)}.lh span{flex:1;font:italic 400 15px var(--serif);color:var(--body)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.65);font:400 14px var(--serif);color:var(--body)}.chip b{font:600 14px var(--serif);color:var(--ink)}
+.lb{padding:0 0 12px}
+.gh{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--edge)}
+.gh b{font:700 16px var(--serif);color:var(--navy)}.gh em{font-style:normal;color:var(--muted)}.gh small{flex:1;font:italic 400 14px var(--serif);color:var(--muted);margin-left:6px}
+.gh .show{border:0;background:none;font:600 14px var(--serif);color:var(--navy);padding:4px 6px}
+.fold{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:10px 14px;border-radius:12px;background:#f7f4ef;font-size:15px;color:var(--body)}
+.fold .st{display:flex}.fold .st i{width:30px;height:30px;margin-left:-4px;border-radius:50%;box-shadow:0 0 0 2px #f7f4ef;display:grid;place-items:center;font:600 11px var(--serif);color:var(--ink)}
+.fold button{margin-left:auto;height:34px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:var(--sh);font:600 14px var(--serif);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1200px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.app{flex-direction:column}.fp{position:static;width:auto}}
+/* the card (a stand-in for the built grid card: stage band, track, Sent and Next boxes) */
+.cd{position:relative;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(31,38,51,.08),0 1px 3px rgba(31,38,51,.06);overflow:hidden;transition:translate .16s,box-shadow .16s}
+.cd:hover{translate:0 -2px;box-shadow:0 0 0 1px rgba(31,38,51,.08),0 8px 18px -4px rgba(31,38,51,.22)}
+.cd .bd{display:flex;align-items:center;gap:10px;padding:10px 12px 9px 14px}
+.cd .nm{flex:1;min-width:0;line-height:1.2}.cd .nm b{display:block;font:600 16px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd .nm small{font:italic 400 13px var(--serif);color:var(--body)}
+.cd .lab{position:absolute;right:10px;top:-1px;padding:1px 8px;border-radius:0 0 8px 8px;background:rgba(255,255,255,.75);font:600 11px var(--serif);color:var(--body)}
+.cd .bx{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px}
+.cd .bx div{padding:8px 6px;border-radius:10px;background:#f7f4ef;text-align:center;font-size:14px;line-height:1.3}
+.cd .bx small{display:block;font:400 12px var(--serif);color:var(--muted)}
+.cd .bx .you{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
+.cd.quiet .bd{-webkit-mask:linear-gradient(90deg,#000 55%,rgba(0,0,0,.35));mask:linear-gradient(90deg,#000 55%,rgba(0,0,0,.35))}
+.cd.closed{opacity:.7}
+.gt{display:inline-flex;align-items:center;flex:none}.gt i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;opacity:.3}.gt i svg{width:100%;height:100%}.gt i.done{opacity:.7}.gt i.now{opacity:1}
+.gt u{width:4px;height:1.5px;background:#a79f93;flex:none}.gt u.on{background:var(--ink);opacity:.6}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:18px 20px}.card h3{margin:0 0 8px;font:400 20px var(--type)}.card ul{margin:0;padding-left:18px}.card li{margin-bottom:6px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<h1>The query list: what opens first</h1>
+<p class="lede">The List view as built, opening grouped by what's next instead of Group: None, sorted by Where it stands. The list opens grouped by what's next, the same piles as the filter panel beside it. Within every group, the query with the nearest (or most passed) date comes first. Consider closing folds away once it's large, so offers, materials and nudges are what you see first.</p>
+<div class="rev">
+ <span class="k">Campaign</span><span class="sw" id="swC"><button data-v="one" aria-pressed="false">First query today</button><button data-v="week" aria-pressed="true">First week · 3</button><button data-v="fort" aria-pressed="false">First fortnight · 7</button><button data-v="full" aria-pressed="false">Full · 30</button></span>
+ <span class="k">Group</span><span class="sw" id="swG"><button data-v="next" aria-pressed="true">What's next (proposed)</button><button data-v="dev" aria-pressed="false">As on dev: None, by Where it stands</button><button data-v="status" aria-pressed="false">Status</button><button data-v="none" aria-pressed="false">No grouping</button></span>
+ <span class="k">Order</span><span class="sw" id="swS"><button data-v="date" aria-pressed="true">Next date first (proposed)</button><button data-v="recent" aria-pressed="false">Latest activity</button><button data-v="az" aria-pressed="false">Agent A–Z</button></span>
+ <span class="k">Consider closing</span><span class="sw" id="swF"><button data-v="fold" aria-pressed="true">Folded past 5 (proposed)</button><button data-v="open" aria-pressed="false">Always open</button></span>
+</div>
+<div class="app"><aside class="fp" aria-label="Filter panel (stand-in)"><b>Filter <small id="fpn"></small></b><h4>What's next</h4><ul class="wn" id="wn"></ul><small class="n">The panel's real design is as built; only the names and counts matter here.</small></aside>
+<div class="main"><div class="tbar"><div class="seg"><button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h9M7 11h12M4 16h7M9 20h11"/></svg>Birds-eye</button></div>
+ <span class="cnt" id="cnt"></span><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Find an agent or agency</span><kbd>/</kbd></label>
+ <button class="tbb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Sort: <b id="cs"></b> ▾</button><button class="tbb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 9h16M4 13h16"/></svg>Group: <b id="cg"></b> ▾</button><button class="tbb">↓ Export</button></div>
+<section class="lc" aria-label="Your queries"><div class="th"><span>Agent</span><span class="c" id="thw">Where it stands</span><span class="c">Sent by</span><span class="c">Materials</span><span class="c" id="thn">Next</span></div><div class="lb" id="lb"></div></section></div></div>
+<p style="margin-top:10px;font-size:14px;color:var(--muted)">Sample campaign of 30 queries; today is 29 November 2026. Table, toolbar and panel drawn from the List view on dev; the panel shows only its What's next section.</p>
+
+<h2>The rules</h2>
+<div class="cols">
+ <div class="card"><h3>Groups, in this order</h3><ul><li><b>Needs action</b>, split into Offer to answer, Materials requested, Nudge due and Consider closing.</li><li><b>No action needed</b>, with no-date queries at its end.</li><li><b>Closed</b>, folded.</li><li>These are the filter panel's own piles, so the panel and the list read as one. Picking a pile in the panel just shows that group.</li><li>"Needs action" replaces "Action needed" in the panel, so it matches Birds-eye.</li></ul></div>
+ <div class="card"><h3>One order inside every group</h3><ul><li>Each query has one next date: when to send by, when the reply was due, or when they reply by. Earliest first.</li><li>That puts the longest-waiting action at the top of each action group, and the next reply due at the top of No action needed.</li><li>No-date queries come last. Closed sorts by the date it closed, newest first.</li></ul></div>
+ <div class="card"><h3>Consider closing folds</h3><ul><li>Once it holds more than five, it folds to one line with a small stack of the agents and a Show button. Under five it stays open.</li><li>It's the least urgent kind of action, and folding it stops it pushing offers, materials and nudges off the first screen.</li><li>The choice is remembered, so if you open it, it stays open.</li></ul></div>
+</div>
+</div>
+<script>
+{
+const NOW=new Date(2026,10,29),QUIET=42;
+const BAND={q:"#efe6d6",preq:"#f1d9cf",psent:"#e8c0af",freq:"#d3deea",fsent:"#b9c9da",offer:"#c5e0d8",pass:"#eceae6"};
+const LABEL={q:"Queried",preq:"Partial requested",psent:"Partial sent",freq:"Full requested",fsent:"Full sent",offer:"Offer",pass:"Passed"};
+const STAGE={q:0,preq:1,psent:1,freq:2,fsent:2,offer:3,pass:0};
+const INK="#1c130f",SEAL="M12 3.2A2.55 2.55 0 0 1 16.4 4.38A2.55 2.55 0 0 1 19.62 7.6A2.55 2.55 0 0 1 20.8 12A2.55 2.55 0 0 1 19.62 16.4A2.55 2.55 0 0 1 16.4 19.62A2.55 2.55 0 0 1 12 20.8A2.55 2.55 0 0 1 7.6 19.62A2.55 2.55 0 0 1 4.38 16.4A2.55 2.55 0 0 1 3.2 12A2.55 2.55 0 0 1 4.38 7.6A2.55 2.55 0 0 1 7.6 4.38A2.55 2.55 0 0 1 12 3.2Z",STAR="M12 7.8L13.12 10.66L16.18 10.84L13.81 12.79L14.59 15.76L12 14.1L9.41 15.76L10.19 12.79L7.82 10.84L10.88 10.66Z";
+const TGL=[`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/></svg>`,`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M12 5.5A6.5 6.5 0 0 0 12 18.5Z" fill="${INK}"/></svg>`,`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.4"/><circle cx="12" cy="12" r="6" fill="${INK}"/></svg>`,`<svg viewBox="0 0 24 24"><path d="${SEAL}${STAR}" fill="${INK}" fill-rule="evenodd"/></svg>`];
+const RAW=[["Harriet Vance","Vance & Wren",[[150,"q"],[96,"preq"],[90,"psent"],[44,"freq"],[40,"fsent"]],10],["Callum Reid","Northlight",[[60,"q"]],8],["Rosalind Ashby","Ashby & Lowe",[[51,"q"]],6],
+["Samuel Osei","Blackfriars",[[70,"q"],[30,"preq"],[24,"psent"]],8],["Eleanor Voss","Voss & Hart",[[90,"q"],[60,"freq"],[52,"fsent"]],10],["Daniel O'Rourke","Hale & Finch",[[40,"q"],[11,"preq"]],2],
+["Imogen Hartley","Hartley Literary",[[130,"q"]],8],["Sam Okonjo","Pembroke Street",[[100,"q"]],6],["Priya Kapoor","Kapoor Agency",[[140,"q"]],8],["Theo Abara","Abara Lit",[[80,"q"],[50,"preq"],[48,"psent"]],6],
+["Ottoline Frayn","Frayn & Co",[[130,"q"]],12],["Noah Bright","Ellery Bright",[[95,"q"],[60,"freq"],[55,"fsent"],[3,"offer"]],0],["Jonathan Marsh","Marsh Literary",[[56,"q"],[20,"freq"]],2],
+["Ana Kovic","Kovic Agency",[[70,"q"],[30,"freq"]],2],["David Reyes","Reyes Literary",[[63,"q"],[35,"preq"]],2],["Tom Ellery","Ellery Bright",[[18,"q"]],8],["Edda Voss","Voss & Grey",[[77,"q"],[40,"preq"],[36,"psent"]],8],
+["Mira Stone","Stone House",[[6,"q"]],8],["Lucy Penrose","Penrose Lit",[[120,"q"],[70,"pass"]],0],["Kit Marlowe","Marlowe Mills",[[45,"q"]],6],["Ines Duarte","Duarte Agency",[[12,"q"]],null],
+["Felix Grant","Grant & Co",[[160,"q"],[110,"preq"],[104,"psent"],[60,"pass"]],0],["Martha Quill","Quill & Page",[[120,"q"]],8],["Rafe Lindqvist","Lindqvist Lit",[[120,"q"]],8],["Bea Achterberg","Copperfield",[[66,"q"],[21,"preq"]],2],
+["Oskar Nyman","Nyman & Fell",[[9,"q"]],6],["Clara Whitlock","Whitlock Agency",[[140,"q"],[5,"pass"]],0],["Jude Fenwick","Fenwick Lit",[[150,"q"],[124,"preq"],[120,"psent"]],6],["Nell Carver","Carver & Co",[[15,"q"]],null],["Ravi Menon","Menon Associates",[[58,"q"],[28,"freq"],[25,"fsent"]],8]];
+const CAMPS={full:RAW,one:[["Harriet Vance","Vance & Wren",[[0,"q"]],8]],
+ week:[["Harriet Vance","Vance & Wren",[[6,"q"]],8],["Callum Reid","Northlight",[[3,"q"]],6],["Priya Kapoor","Kapoor Agency",[[0,"q"]],12]],
+ fort:[["Harriet Vance","Vance & Wren",[[14,"q"]],8],["Callum Reid","Northlight",[[12,"q"]],6],["Priya Kapoor","Kapoor Agency",[[9,"q"]],12],["Theo Abara","Abara Lit",[[8,"q"],[1,"preq"]],2],["Mira Stone","Stone House",[[5,"q"]],null],["Oskar Nyman","Nyman & Fell",[[2,"q"]],6],["Kit Marlowe","Marlowe Mills",[[10,"q"],[3,"pass"]],0]]};
+let Q=[];const load=raw=>{Q=raw.map(([name,agency,ev,wk],i)=>{ev=ev.map(([d,s])=>({d:-d,s}));const st=ev[ev.length-1].s,last=ev[ev.length-1].d,closed=st==="pass",offer=st==="offer",nodate=wk==null,due=closed||offer||nodate?null:last+wk*7;return{id:i,name,agency,ev,st,last,closed,offer,nodate,due,sent:ev[0].d}})};load(CAMPS.week);
+const you=q=>q.st==="preq"||q.st==="freq";
+/* the filter panel's What's next piles */
+const pile=q=>q.closed?"closed":q.offer?"offer":you(q)?"mat":q.nodate?"none":q.due<0?(-q.due>QUIET?"close":"nudge"):"none";
+const PILES=[["offer","Offer to answer","answer it, or tell the others"],["mat","Materials requested","yours to send"],["nudge","Nudge due","past the date they gave"],["close","Consider closing","gone quiet for six weeks or more"],["none","No action needed","with agents, inside the time they gave"],["closed","Closed",""]];
+const DOT={offer:"#1c130f",mat:"#2a3a52",nudge:"#5a6b86",close:"#9aa6ba",none:"#d9dde4",closed:"#ece7df"};
+const D=n=>{const d=new Date(NOW);d.setDate(d.getDate()+n);return d},dm=n=>D(n).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const over=n=>{const a=Math.abs(n),w=Math.round(a/7);return a>=14?`${w} wks`:`${a} ${a===1?"day":"days"}`};
+const nextDate=q=>q.closed?null:q.offer?q.last:q.due;  /* the one date each query is waiting on */
+const lastAct=q=>q.last;
+const S={g:"next",s:"date",f:"fold",open:new Set(["closed-open-never"])};
+function sortQs(a){const k=S.s;return a.slice().sort((x,y)=>{
+ if(k==="az")return x.name.split(" ").pop().localeCompare(y.name.split(" ").pop());
+ if(k==="recent")return lastAct(y)-lastAct(x);
+ if(x.closed&&y.closed)return y.last-x.last;
+ const dx=nextDate(x),dy=nextDate(y);if(dx==null&&dy==null)return x.sent-y.sent;if(dx==null)return 1;if(dy==null)return -1;return dx-dy})}
+function track(st){const cur=STAGE[st];return`<span class="gt">${TGL.map((s,i)=>`${i?`<u class="${i<=cur?"on":""}"></u>`:""}<i class="${i<cur?"done":i===cur?"now":""}" style="${i===cur?`background:${BAND[st]};box-shadow:0 0 0 2px ${BAND[st]}`:""}">${s}</i>`).join("")}</span>`}
+function nextBox(q){const p=pile(q);
+ if(p==="offer")return[`<small>Offer received</small>${dm(q.last)}`,true];
+ if(p==="mat")return[`<small>Send by</small>${dm(q.due)}${q.due<0?` · ${over(q.due)} over`:""}`,true];
+ if(p==="nudge")return[`<small>Nudge due</small>${over(q.due)} over`,true];
+ if(p==="close")return[`<small>Gone quiet</small>${over(q.due)} over · nudge or close`,true];
+ if(p==="closed")return[`<small>Closed</small>Passed ${dm(q.last)}`,false];
+ if(q.nodate)return[`<small>Next</small>No reply date set`,false];
+ return[`<small>They reply by</small>${dm(q.due)}`,false]}
+const SENT=["Email","Email","Query form","Email","QueryManager"];const MIC=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h6M8 11h8M8 14h8M8 17h8"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8 5 8-5"/><rect x="4" y="5" width="16" height="14" rx="1.5"/></svg>'];
+const ENV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>';
+function nextCell(q){const p=pile(q);
+ if(p==="offer")return[`Answer the offer<small>received ${dm(q.last)}</small>`,1];
+ if(p==="mat")return[`Send by ${dm(q.due)}<small>${q.due<0?over(q.due)+" over":"in "+over(q.due)}</small>`,1];
+ if(p==="nudge")return[`Nudge<small>${over(q.due)} over</small>`,1];
+ if(p==="close")return[`Gone quiet<small>${over(q.due)} over · nudge or close</small>`,1];
+ if(p==="closed")return[`Closed<small>${dm(q.last)}</small>`,0];
+ if(q.nodate)return[`No reply date set`,0];
+ return[`They reply by ${dm(q.due)}`,0]}
+function row(q){const cur=q.closed?q.ev[q.ev.length-2].s:q.st,ci=STAGE[cur],st=q.closed?"No response":LABEL[q.st],evd=q.ev[q.ev.length-1].d,[nx,yo]=nextCell(q);
+ const names=["Queried","Partial","Full","Offer"];
+ const ws=names.map((n,i)=>`${i?`<span class="ln${i<=ci?" on":""}"></span>`:""}<span class="nd${i<ci?" done":i===ci?" now":""}"><span class="g" ${i===ci?`style="background:${BAND[cur]}"`:""}>${TGL[i]}</span>${i===ci?`${q.closed?"Passed":st}<em>${dm(evd)}</em>`:n}${i===ci&&q.closed?`<span class="bdg">–</span>`:""}</span>`).join("");
+ const mats=q.ev.filter(e=>e.s==="psent"||e.s==="fsent").length+1;
+ return`<div class="tr${pile(q)==="close"?" quiet":""}${q.closed?" closed":""}"><div class="ag"><i>${q.name.split(" ").map(w=>w[0]).join("")}</i><span><b>${q.name}</b><small>${q.agency}</small></span></div><div class="ws">${ws}</div><div class="sb">${ENV}${SENT[q.id%5]}</div><div class="mt">${MIC.slice(0,Math.min(3,mats)).map(m=>`<i>${m}</i>`).join("")}</div><div class="nx${yo?" you":""}">${nx}</div></div>`}
+function card(q){const [nb,yo]=nextBox(q),bst=q.closed?q.ev[q.ev.length-2].s:q.st;
+ return`<article class="cd${pile(q)==="close"?" quiet":""}${q.closed?" closed":""}"><div class="bd" style="background:${BAND[bst]}"><span class="nm"><b>${q.name}</b><small>${q.agency}</small></span>${track(bst)}</div><span class="lab">${q.closed?"Passed":LABEL[q.st]}</span><div class="bx"><div><small>Sent</small>${dm(q.sent)}</div><div class="${yo?"you":""}">${nb}</div></div></article>`}
+function render(){
+ const counts={};PILES.forEach(([k])=>counts[k]=Q.filter(q=>pile(q)===k).length);const act=counts.offer+counts.mat+counts.nudge+counts.close;
+ document.getElementById("fpn").textContent=`${Q.length} showing`;
+ document.getElementById("wn").innerHTML=`<li class="hd"><span>Needs action</span><em>${act}</em></li>`+PILES.slice(0,4).map(([k,t])=>`<li class="sub"><i style="background:${DOT[k]}"></i><span>${t}</span><em>${counts[k]}</em></li>`).join("")+PILES.slice(4).map(([k,t])=>`<li><i style="background:${DOT[k]};box-shadow:inset 0 0 0 1px #d8d2c8"></i><span>${t}</span><em>${counts[k]}</em></li>`).join("");
+ const GN={next:"What's next",status:"Status",none:"None"},SN={date:"Next date",recent:"Latest activity",az:"Agent A–Z"};
+ document.getElementById("cnt").textContent=`${act} need you · ${Q.length} in all`;document.getElementById("cg").textContent=S.g==="dev"?"None":GN[S.g];document.getElementById("cs").textContent=S.g==="dev"?"Where it stands ↓":SN[S.s]+" ↑";
+ document.getElementById("thw").textContent=S.g==="dev"?"Where it stands ↓":"Where it stands";document.getElementById("thn").textContent=S.g==="dev"?"Next":"Next ↑";
+ if(0)document.getElementById("lhs").textContent=S.g==="none"?`${SN[S.s].toLowerCase()} first`:`grouped by ${GN[S.g].toLowerCase()}, ${S.s==="date"?"next date first":S.s==="recent"?"latest activity first":"agent A to Z"}`;
+ let groups;
+ if(S.g==="next")groups=PILES.map(([k,t,why])=>[k,t,why,Q.filter(q=>pile(q)===k)]);
+ else if(S.g==="status")groups=["offer","fsent","freq","psent","preq","q","pass"].map(s=>[s,s==="pass"?"Closed":LABEL[s],"",Q.filter(q=>(q.closed?"pass":q.st)===s)]);
+ else if(S.g==="dev"){const rk=q=>q.closed?5:STAGE[q.st]+(q.st==="fsent"||q.st==="psent"?.5:0);groups=[["all","","",Q.slice().sort((a,b)=>rk(b)-rk(a)||a.sent-b.sent)]]}
+ else groups=[["all","","",Q]];
+ let h="",needHead=S.g==="next";
+ if(needHead&&groups.some(g=>["offer","mat","nudge","close"].includes(g[0])&&g[3].length))h+=`<div class="grh top"><b>Needs action</b><em>${act}</em></div>`;
+ else if(needHead&&Q.length){const nx=Q.filter(q=>!q.closed&&q.due!=null).sort((a,b)=>a.due-b.due)[0];h+=`<div class="calm"><span class="tick">✓</span><span><b>Nothing needs you right now.</b>${nx?` The first reply due is ${nx.name.split(" ")[0]}'s, by ${dm(nx.due)}.`:""}</span></div>`}
+ groups.forEach(([k,t,why,qs])=>{if(!qs.length)return;const list=S.g==="dev"?qs:sortQs(qs);
+  const folded=(k==="close"&&S.f==="fold"&&qs.length>5&&!S.open.has("close"))||(k==="closed"&&!S.open.has("closed")&&S.g!=="none")||(k==="pass"&&!S.open.has("pass"));
+  if(t)h+=`<div class="grh"><b>${t}</b><em>${qs.length}</em><small>${why}</small>${folded?"":(k==="close"||k==="closed"||k==="pass")&&(k!=="close"||qs.length>5)?`<button class="show" data-tog="${k}">Hide</button>`:""}</div>`;
+  if(folded)h+=`<div class="fold"><span class="st">${list.slice(0,5).map(q=>`<i style="background:${BAND[q.closed?q.ev[q.ev.length-2].s:q.st]}">${q.name.split(" ").map(w=>w[0]).join("")}</i>`).join("")}</span><span>${k==="close"?`${qs.length} have gone quiet for six weeks or more`:`${qs.length} closed`}</span><button data-tog="${k}">Show</button></div>`;
+  else h+=list.map(row).join("")});
+ document.getElementById("lb").innerHTML=h}
+document.getElementById("lb").addEventListener("click",e=>{const b=e.target.closest("[data-tog]");if(!b)return;const k=b.dataset.tog;S.open.has(k)?S.open.delete(k):S.open.add(k);render()});
+document.getElementById("swC").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#swC button").forEach(x=>x.setAttribute("aria-pressed",x===b));load(CAMPS[b.dataset.v]);render()};
+[["swG","g"],["swS","s"],["swF","f"]].forEach(([id,key])=>{const el=document.getElementById(id);el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}});
+render();
+}
+</script></body></html>

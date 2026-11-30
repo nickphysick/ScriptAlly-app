@@ -4,12 +4,25 @@
 
 ## Current state
 
+- **The List's opening state (Query list default v1, 30 Nov 2026; branch `query-list-default-v1`, NOT merged):** Group What's next (the panel's seven piles, Needs action over the first five), Sort Next date ↑; one classifier (`stand172`) for panel, List, Next cell, calm line and slide-out card; view stored at `qh.qc.view.v2`. The words are "Needs action" everywhere. Section below; it supersedes v172.5's rule 2, and v155's quiet panel.
+
 - **Birds-eye on the desktop (Desktop Birds-eye world v1 → v1.3, 28–29 Nov 2026; branches `desktop-birds-eye-world-v1`, `-v1-1`, `-v1-2`, `-v1-3`, NOT merged):** at 768px and up the List | Birds-eye switch opens `DeskBirds` (the phone's world sized for a desktop) in the list's own slot, filtered by the filter panel; not the v150 timeline (`QcBirds150`, still mounted only on the page's non-desk path). v1.2: no name column (names ride in the bars), only bars open a query, one smooth zoom. v1.3: nothing of a past-date query right of today, a 24px chart margin with fit all reaching every start, 28px edge fades, the bar lifts on hover, a pink dates bar. Sections "Desktop Birds-eye world v1.3", "v1.2" and "v1" below.
 - **Colours (Plumage colours v3, 23 Nov 2026; branch `plumage-colours-v3`, NOT merged):** one table, `src/lib/stageColours.ts` (packs design-refs/plumage-colours-v1/, -v2/ and -v3/). The band is the STATUS's shade; nothing outlines a band; Full is slate blue (requested `#d3deea`), the offer flat duck egg on every surface; the only stripes are Revise & Resubmit's, on the grid card's band and the slide-in strip; every grid card names its status on a label on its top edge at the right, outside the frame, which clips again; the paperclip is a materials tile in the Sent box. Section "Plumage colours v3" below has the rules; it supersedes v2's stripes, label place and frame.
 - Newest build on this line: Query Centre v157 (18 Nov 2026; ref design-refs/query-centre-v157.html; report reports/query-centre-v157/REPORT.md; branch `query-centre-v157`, NOT merged). The grid card is `QcCard154.tsx`, styled by qcv154 → qcv1541 → qcv156 → qcv1561 → qcv157.
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query list default v1 — grouped by what's next, next date first (30 Nov 2026)
+
+Ref: design-refs/query-list-default-v3.html (sha256 1dcff829…2adb6), with Nick's amendment v1.1 (it wins). Report: reports/query-list-default-v1/REPORT.md.
+
+1. **One classifier, `stand172`.** It maps the row's stamped state (lib/queryState), which the desktop page stamps with the writer's quiet setting and `reminders: false`: 14 days' grace, then Nudge due, then Consider closing past the setting (default 4 weeks), or past 84 days with no date. A logged nudge restarts the clock; "no reply means no" closes from 14 days; a reminder is a timing line, never a pile. Other pages still stamp with reminders on (v161).
+2. **Order:** Offer to answer · Materials requested · Reply date needed · Nudge due · Consider closing (all under Needs action) · No action needed · Closed. `sortNext172`: next date, then undated by sent date, then closed newest first. The panel's ring keeps its own order.
+3. **The Next cell is worded from the pile** (lib/nextCell172), navy outline in Needs action only.
+4. **Folds:** Consider closing past five, Closed always; a pile picked alone in the panel is never folded. `folds` in `qh.qc.view.v2`.
+5. **The calm line** (lib/queryListCalm) replaced v155's panel: What's next only, the whole list only.
+6. **Known and left:** Birds-eye counts Needs action from day one past the date; the List from 14 days.
 
 ## Desktop Birds-eye world v1.3 — nothing past today, the left edge, lift on hover, the pink dates bar (29 Nov 2026)
 

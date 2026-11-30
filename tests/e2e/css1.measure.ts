@@ -65,7 +65,7 @@ async function openQc(page: Page, vp: VP, o: QOpt = {}) {
       if (x.hold) (window as unknown as { __SA_QC_HOLD_MS?: number }).__SA_QC_HOLD_MS = x.hold;
       sessionStorage.removeItem("qh.qc.filters");
       sessionStorage.setItem("sa.qc138.folded", "[]");
-      localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: x.group ?? "status", sort: x.sort ?? { key: "due", reversed: false }, density: "comfortable", view: x.view ?? "list" }));
+      localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: x.group ?? "status", sort: x.sort ?? { key: "due", reversed: false }, density: "comfortable", view: x.view ?? "list" }));
       localStorage.setItem("sa.guide.queries", "1");
       localStorage.removeItem("sa.pinList.queries");
     } catch { /* private mode */ }
