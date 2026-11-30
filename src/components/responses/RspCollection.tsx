@@ -14,7 +14,7 @@
  * v16: built as the Queries list is (framed card A, its heading row in the closed grey, its group headings, its seal).
  * ⚠️ GOT AS FAR AS IS THE QUERIES LIST'S FOUR STEPS (`QcSteps170 closed`), from `furthest`. The glyph is `StatusDot`.
  * ⚠️ BELOW 1380 IT IS HOW LONG THAT DROPS, NEVER THE STEPS.
- * ⚠️ THE WHOLE ROW OPENS THE ANSWER in the existing panel (`?answer=`). First ten rows, then Show all; a find shows all.
+ * ⚠️ THE WHOLE ROW OPENS THE STANDARD QUERY CARD. First ten rows, then Show all; a find shows all.
  * ⚠️ A PASS KEPT OFF (`offWallIds`) IS NOT HERE: the page hands in `collectionOf(items, off)`.
  * ⚠️ SHARE YOUR STORY OPENS THE EXISTING BUILDER (`RspShare`) under the list, unchanged but for its name (decision 3).
  */
@@ -47,11 +47,9 @@ export const RspCollection: React.FC<{
   sharing: boolean;
   onShare: () => void;
   onOpen: (i: Item) => void;
-  /** the rows as shown, in order (the panel's ↑ ↓ walk them) */
-  onVisible?: (ids: string[]) => void;
   /** the route is on screen: `/` focuses the find field (the registry's `respFind`, carried over from v5's list) */
   active?: boolean;
-}> = ({ coll, nowMs, msTitle, selectedId, sharing, onShare, onOpen, onVisible, active = false }) => {
+}> = ({ coll, nowMs, msTitle, selectedId, sharing, onShare, onOpen, active = false }) => {
   const findRef = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
     if (!active) return undefined;
@@ -73,8 +71,6 @@ export const RspCollection: React.FC<{
   const longest = longestWait(coll);
   const list = listCollection(coll, { kind, find, sort, dir });
   const { rows, cut } = collShown(list, all, find);
-  const ids = rows.map((i) => i.id).join(",");
-  React.useEffect(() => { onVisible?.(ids ? ids.split(",") : []); }, [ids, onVisible]);
   const press = (k: CollSort) => { if (k === sort) setDir((d) => (d === 1 ? -1 : 1)); else { setSort(k); setDir(collFirstDir(k)); } };
 
   if (!coll.length) {

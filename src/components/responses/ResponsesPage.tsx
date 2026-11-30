@@ -16,15 +16,16 @@
  *
  * ⚠️ EVERY FIGURE COMES FROM `lib/responses`, over the Query Centre's own rows (`buildQcRows`), so this page and the
  *    Query Centre cannot disagree about a status, a date or how far a query got (decision 7).
- * ⚠️ OPENING AN ANSWER is the existing panel (`RspPanel`) and the dimmed desk, by `?answer={id}` so Back works; a
- *    request card's own action runs its journey as today (decision 5).
+ * ⚠️ OPENING A QUERY IS THE STANDARD QUERY CARD (v16.1), through lib/queryPanelStore's one door, as the Dashboard opens
+ *    it; a request card's own button is its journey through the same door. Nothing writes `?answer=`: an old link that
+ *    carries it opens the card once and the parameter is dropped. Esc, the dim and ‹ › are the card's own.
  * ⚠️ `offWallIds`: a pass kept off is counted in the header and the facts and left out of the collection (decision 2).
  * ⚠️ THE BOOK IN SCOPE is the shell's (`scriptally_active_manuscript_id`, through `resolveScopedManuscript`), read on
  *    every render; a switch re-opens the route, so the memo keys on `location.key`.
  * ⚠️ ONE EVEN GAP (72px) BETWEEN SECTIONS, 30px from the header to the band (responses15.css, `--r15-sg`). Nothing
  *    inside a section moves.
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../lib/db";
 import { resolveScopedManuscript } from "../../lib/shellSidebar";
@@ -36,8 +37,8 @@ import {
   respItems, type RespItem,
 } from "../../lib/responses";
 import { responsesPrefsOf, wordFoldWrite } from "../../lib/responsesPrefs";
-import { openQueryDrawer, type DrawerMode } from "../../lib/queryActions/drawerStore";
-import { openResponse, responseHosted } from "../../lib/queryPanelStore";
+import type { DrawerMode } from "../../lib/queryActions/drawerStore";
+import { currentQueryPanel, openQueryPanel, openResponse, responseHosted, subscribeQueryPanel } from "../../lib/queryPanelStore";
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
 import { AppFooter } from "../shell/AppFooter";
 import { useOptionalToast } from "../toast/ToastProvider";
@@ -46,7 +47,6 @@ import { RspWord, type WordStep } from "./RspWord";
 import { RspFacts, RspReadOn } from "./RspReadOn";
 import { RspWords } from "./RspWords";
 import { RspCollection } from "./RspCollection";
-import { RspPanel } from "./RspPanel";
 import { RspEmpty } from "./RspEmpty";
 import "./responses.css";
 import "./responses5.css";
@@ -64,7 +64,7 @@ export function openRecordPicker(): void {
 export type RspSection = "more" | "words" | "wall" | "share";
 
 export const ResponsesPage: React.FC<{ onNavigate?: (tab: string, sub?: string) => void; routeActive?: boolean }> = ({ routeActive, onNavigate }) => {
-  const { queries, activities, agents, manuscripts, packages, collectionsReady, activitiesReady, readQueryActivity, currentUser, updateUserPaths } = useScriptAllyDb();
+  const { queries, activities, agents, manuscripts, packages, collectionsReady, activitiesReady, currentUser, updateUserPaths } = useScriptAllyDb();
   const toast = useOptionalToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -92,65 +92,62 @@ export const ResponsesPage: React.FC<{ onNavigate?: (tab: string, sub?: string) 
   const msTitle = ms?.title?.trim() || null;
   const early = isEarlyDays(counts.answered);
 
-  /* ── the answer open in the side panel: `?answer={queryId}`, so browser Back works ── */
-  const answerParam = new URLSearchParams(location.search).get("answer");
-  const openItem = ready && answerParam ? model.items.find((i) => i.id === answerParam) ?? null : null;
-  const openId = openItem?.id ?? null;
-  const go = useCallback((id: string | null, replace = false) => {
-    navigate({ pathname: "/queries/responses", search: id ? `?answer=${encodeURIComponent(id)}` : "" }, { replace });
-  }, [navigate]);
-  /* the page's root, and the control an answer was opened from, for focus on close (P1) */
+  /* ── the query open in the standard card (the store's), while it is one of this page's ── */
+  const openPanelId = useSyncExternalStore(subscribeQueryPanel, () => currentQueryPanel()?.id ?? null, () => null);
+  const openId = routeActive && openPanelId && model.items.some((i) => i.id === openPanelId) ? openPanelId : null;
+  /* the page's root, and the control a query was opened from, for focus on close (P1) */
   const pageRef = useRef<HTMLDivElement | null>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const openAnswer = useCallback((i: RespItem<QcRow>) => {
+  const openCard = useCallback((i: RespItem<QcRow>) => {
     const a = document.activeElement as HTMLElement | null;
-    if (a && pageRef.current?.contains(a)) opener.current = a;
-    go(i.id, !!answerParam);
-  }, [go, answerParam]);
-  const closeAnswer = useCallback(() => go(null), [go]);
-  /* the collection's rows as shown (↑ ↓ walk them); a card or a note has no neighbours */
-  const [visible, setVisible] = useState<string[]>([]);
-  const at = openId ? visible.indexOf(openId) : -1;
-  const walk = {
-    prev: at > 0 ? () => go(visible[at - 1], true) : null,
-    next: at >= 0 && at < visible.length - 1 ? () => go(visible[at + 1], true) : null,
-  };
-  /* ⚠️ FOCUS COMES BACK ONCE THE PAGE IS LIVE AGAIN. The panel's leaving ghost keeps `#root` inert for a few frames
-     after it closes, and a focus() into an inert page does nothing: the panel's own restore and the shared hook's both
-     ran inside that window and focus fell to <body> (P1's trace). So the page waits for the seal to lift, then gives
-     focus back to the control the answer came from, unless something else has taken it. */
+    opener.current = a && pageRef.current?.contains(a) ? a : null;
+    openQueryPanel(i.id, "other");
+  }, []);
+  /* ⚠️ FOCUS COMES BACK ONCE THE PAGE IS LIVE AGAIN. The card's leaving ghost keeps `#root` inert for a few frames after
+     it closes, and a focus() into an inert page does nothing. So the page waits for the seal to lift, then gives focus
+     back to the control the query came from. The card's own host returns it to `query-row-{id}`, which is the carousel's
+     card even when a note or a collection row was the opener: the opener wins over that, and over nothing else. */
   const wasOpen = useRef<string | null>(null);
   useEffect(() => {
     const was = wasOpen.current;
     wasOpen.current = openId;
-    if (!was || openId) return undefined;
+    if (!was || openId || !routeActive) return undefined;
     let raf = 0, n = 0;
     const tick = () => {
       const root = document.getElementById("root");
-      /* this page's panel only (`.rsp5-layer`): another page's closed panel can stay in the DOM */
-      if ((root?.inert || document.querySelector(".spanel.rsp5-layer")) && n++ < 90) { raf = requestAnimationFrame(tick); return; }
+      if ((root?.inert || document.querySelector('.spanel[data-qp="panel"]')) && n++ < 90) { raf = requestAnimationFrame(tick); return; }
       const a = document.activeElement;
-      if (a && a !== document.body) return;
+      if (a && a !== document.body && a.id !== `query-row-${was}`) return;
       const back = opener.current?.isConnected ? opener.current : pageRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(was)}"]`) ?? null;
       back?.focus({ preventScroll: true });
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [openId]);
+  }, [openId, routeActive]);
 
-  /* a card's own action runs its journey IN the panel: the panel opens on that answer first, then the journey steps in */
-  const [pending, setPending] = useState<{ id: string; mode: DrawerMode } | null>(null);
-  const act = useCallback((i: RespItem<QcRow>, mode: DrawerMode) => {
-    /* Record a response v1 — a response is that query's card and its composer (the card takes the answer panel's place) */
-    if (mode === "resp" && responseHosted()) { openResponse({ queryId: i.id, from: "other" }); return; }
-    setPending({ id: i.id, mode }); openAnswer(i);
-  }, [openAnswer]);
+  /* an old link, `?answer={id}`: the card once, and the parameter is gone (replaced, not pushed) */
+  const answerParam = new URLSearchParams(location.search).get("answer");
+  const answerKnown = !!answerParam && queries.some((q) => q.id === answerParam);
   useEffect(() => {
-    if (!pending || openId !== pending.id || !openItem) return;
-    setPending(null);
-    const r = openItem.row, first = firstNameOf(r.agentName);
-    openQueryDrawer({ mode: pending.mode, queryId: openItem.id, panel: { name: r.agentName, agency: r.agency, first, backLabel: `Back to ${first}` } });
-  }, [pending, openId, openItem]);
+    if (!answerParam || !ready || !routeActive) return;
+    const rest = new URLSearchParams(location.search);
+    rest.delete("answer");
+    navigate({ pathname: location.pathname, search: rest.toString() ? `?${rest}` : "" }, { replace: true });
+    opener.current = null;
+    if (answerKnown) openQueryPanel(answerParam, "other");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answerParam, ready, routeActive]);
+
+  /* a card's own button: its journey through the same door, as the Dashboard's Next up opens one (a journey with a desktop
+     form opens over the page; a nudge steps into the card) */
+  const act = useCallback((i: RespItem<QcRow>, mode: DrawerMode) => {
+    /* Record a response v1 — a response is that query's own journey */
+    if (mode === "resp" && responseHosted()) { openResponse({ queryId: i.id, from: "other" }); return; }
+    const a = document.activeElement as HTMLElement | null;
+    opener.current = a && pageRef.current?.contains(a) ? a : null;
+    const r = i.row;
+    openQueryPanel(i.id, "other", { mode, queryId: i.id, panel: { name: r.agentName, agency: r.agency, first: firstNameOf(r.agentName) } });
+  }, []);
 
   /* the package a card names (the Query Centre's own lookup: `pkgKeyOf`, then the stored package's name) */
   const packageNameOf = useCallback((r: QcRow) => { const k = pkgKeyOf(r as never); return k ? packages.find((p) => p.id === k)?.packageName ?? null : null; }, [packages]);
@@ -207,20 +204,15 @@ export const ResponsesPage: React.FC<{ onNavigate?: (tab: string, sub?: string) 
             ) : null}
             <RspFacts items={model.items} early={early ? { out: model.page.waiting, queried: model.tally.queried, replies: model.tally.replies } : null}
               onAnalytics={() => navigate("/queries/analytics")} />
-            <RspReadOn items={model.more} nowMs={nowMs} selectedId={openId} packageNameOf={packageNameOf} onOpen={openAnswer} onAct={act} />
-            <RspWords items={model.items} nowMs={nowMs} msTitle={msTitle} selectedId={openId} panelOpen={!!openItem} onOpen={openAnswer} />
+            <RspReadOn items={model.more} nowMs={nowMs} selectedId={openId} packageNameOf={packageNameOf} onOpen={openCard} onAct={act} />
+            <RspWords items={model.items} nowMs={nowMs} msTitle={msTitle} selectedId={openId} panelOpen={!!openPanelId} onOpen={openCard} />
             <RspCollection coll={model.coll} nowMs={nowMs} msTitle={msTitle} selectedId={openId} sharing={sharing}
-              onShare={toggleShare} onOpen={openAnswer} onVisible={setVisible} active={!!routeActive} />
+              onShare={toggleShare} onOpen={openCard} active={!!routeActive} />
           </div>
         )}
         {ready ? <div className="rsp-foot"><AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /></div> : null}
       </div>
       </div>
-      {openItem && routeActive ? (
-        <RspPanel item={openItem} agent={agents.find((a) => a.id === openItem.row.query.agentId) ?? null} nowMs={nowMs}
-          onClose={closeAnswer} walk={walk} readLog={readQueryActivity}
-          onOpenInQc={() => navigate({ pathname: "/queries", search: `?q=${encodeURIComponent(openItem.id)}` })} />
-      ) : null}
     </WorkspacePageGrid>
   );
 };
