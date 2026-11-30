@@ -70,5 +70,12 @@
   "layers": 1,
   "foot": "Eleanor asked for your full Send it, then log it here Mark full sent",
   "day": "110"
+ },
+ "clear": {
+  "points": 19942,
+  "turn": -0.05235987315915814,
+  "button": 26,
+  "quote": 41.6,
+  "newest": 41.6
  }
 }

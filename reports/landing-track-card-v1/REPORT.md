@@ -45,3 +45,10 @@ before-1440.png and before-390.png are the October card at rest (the retired PER
 
 ## Worktree
 ../ScriptAlly-ltc1 removed at the end of the session.
+
+## v1.1: Nick's rulings (30 Nov)
+
+- Phone hawk: 75px wide (was 140), standing in the gap right of the front card. LT-6 reads his drawn pixels at every beat: at 390 he is 10.4px or more from the footer button, 24.1px from the quote, and never on a message (0.8px at his nearest). At 82px he touched the button and LT-6 failed, so it can fail. Desktop is unchanged: 29.5px at 1512, 26px at 1280.
+- "Record a response" (and "Reopen") have v168's outline; the source lock compares the rule with the app's `.qc152-rbtn.gh`. Point 7 and the phone-hawk difference above are superseded.
+- HERO_SHADOW and HERO_FLY are deleted. `hawk-fly.webp` is deleted (no other reference). `hawk-shadow.png` is kept: Contact list, dashboard, Query Centre and phone headers draw it. Point 5 is superseded.
+- Chip icons: left as built.

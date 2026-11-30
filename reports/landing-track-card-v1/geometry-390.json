@@ -35,10 +35,10 @@
   }
  ],
  "hawk": {
-  "l": 250,
-  "t": 464.9375,
+  "l": 315,
+  "t": 510.9375,
   "r": 390,
-  "b": 614.875
+  "b": 591.265625
  },
  "seen": [
   {
@@ -70,5 +70,12 @@
   "layers": 1,
   "foot": "Eleanor asked for your full Send it, then log it here Mark full sent",
   "day": "110"
+ },
+ "clear": {
+  "points": 19942,
+  "turn": -0.05235987315915814,
+  "button": 10.4,
+  "quote": 24.1,
+  "newest": 24.1
  }
 }
