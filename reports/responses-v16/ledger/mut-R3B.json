@@ -1,0 +1,127 @@
+[
+ {
+  "where": "carousel card: the standard card, on this query",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-tom-ellery\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Tom Ellery\"}"
+ },
+ {
+  "where": "carousel card: its tabs",
+  "ok": true,
+  "detail": "[\"tracking\",\"agent\",\"materials\",\"notes\"]"
+ },
+ {
+  "where": "carousel card: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "carousel card: nothing writes ?answer=",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses"
+ },
+ {
+  "where": "carousel card: shown selected while the card is open",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "carousel card: Esc closes it",
+  "ok": true,
+  "detail": "{\"ids\":[],\"from\":null,\"w\":0,\"tabs\":[],\"dim\":0,\"old\":0,\"agent\":null}"
+ },
+ {
+  "where": "carousel card: nothing is selected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "carousel card: focus returns to it",
+  "ok": false,
+  "detail": "[\"BODY\",\"card|rs15-q-full-tom-ellery\"]"
+ },
+ {
+  "where": "Open the card: the standard card, on this query",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-eleanor-whitlock\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Eleanor Whitlock\"}"
+ },
+ {
+  "where": "Open the card: its tabs",
+  "ok": true,
+  "detail": "[\"tracking\",\"agent\",\"materials\",\"notes\"]"
+ },
+ {
+  "where": "Open the card: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "Open the card: nothing writes ?answer=",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses"
+ },
+ {
+  "where": "Open the card: Esc closes it",
+  "ok": true,
+  "detail": "{\"ids\":[],\"from\":null,\"w\":0,\"tabs\":[],\"dim\":0,\"old\":0,\"agent\":null}"
+ },
+ {
+  "where": "Open the card: nothing is selected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Open the card: focus returns to it",
+  "ok": false,
+  "detail": "[\"BODY\",\"open-card|rs15-q-full-eleanor-whitlock\"]"
+ },
+ {
+  "where": "collection row: the standard card, on this query",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-ben-okafor\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Ben Okafor\"}"
+ },
+ {
+  "where": "collection row: its tabs",
+  "ok": true,
+  "detail": "[\"tracking\",\"agent\",\"materials\",\"notes\"]"
+ },
+ {
+  "where": "collection row: the desk dimmed",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "collection row: nothing writes ?answer=",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses"
+ },
+ {
+  "where": "collection row: shown selected while the card is open",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "collection row: Esc closes it",
+  "ok": true,
+  "detail": "{\"ids\":[],\"from\":null,\"w\":0,\"tabs\":[],\"dim\":0,\"old\":0,\"agent\":null}"
+ },
+ {
+  "where": "collection row: nothing is selected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "collection row: focus returns to it",
+  "ok": false,
+  "detail": "[\"BODY\",\"row|rs15-q-full-ben-okafor\"]"
+ },
+ {
+  "where": "population: that note's query has a carousel card",
+  "ok": true,
+  "detail": "rs15-q-full-daniel-o-rourke"
+ },
+ {
+  "where": "a note that also has a card: focus returns to the note",
+  "ok": false,
+  "detail": "<body class=\"\">\n    <div id=\"root\"><div style=\"\" class=\"text-[#3a1c14] selection"
+ }
+]

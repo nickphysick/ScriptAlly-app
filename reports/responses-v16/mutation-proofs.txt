@@ -142,3 +142,105 @@ R8 pixels {"diff":0,"where":[],"n":14049056,"size":[1064,13204]}
 [R7] 25/25 green
 R8 pixels {"diff":0,"where":[],"n":19307344,"size":[1064,18146]}
 [R8] 5/5 green
+
+══════ v16.1 (30 Nov): broken (RS16_MUTATE=ALL; R3B by its own name on the merged tree) ══
+  ✗ R1 · 1512 the first card is a your-move one — {"name":"Mei Tanaka","court":"agent","w":372,"act":false}
+  ✗ R1 · 1280 the first card is a your-move one — {"name":"Mei Tanaka","court":"agent","w":372,"act":false}
+  ✗ R1 · the arrow moves one card (386) — 772
+[R1] 8/11 green
+  ✗ R2 · Clara Beaumont: the band is bandBackground(Partial Requested) — {"got":["rgb(211, 222, 234)","none"],"want":{"color":"rgb(241, 217, 207)","image":"none"}}
+  ✗ R2 · Tom Ellery: the band is bandBackground(Offer) — {"got":["rgb(211, 222, 234)","none"],"want":{"color":"rgb(197, 224, 216)","image":"none"}}
+  ✗ R2 · Daniel O’Rourke: the band is bandBackground(Revise & Resubmit) — {"got":["rgb(211, 222, 234)","none"],"want":{"color":"rgba(0, 0, 0, 0)","image":"repeatin
+  ✗ R2 · R&R's band is striped, and only R&R's — [["Partial Requested","none"],["Offer","none"],["Full Requested","none"],["Revise & Resubmit","none"],["Full Sent","
+[R2] 11/15 green
+  ✗ R3 · Clara Beaumont: the button opens its card journey (send) — null
+  ✗ R3 · Tom Ellery: the button opens its card journey (offer) — null
+[R3] 25/27 green
+  ✗ R9 · carousel card: nothing of the old panel — 1
+  ✗ R9 · Open the card: nothing of the old panel — 1
+  ✗ R9 · collection row: nothing of the old panel — 1
+[R9] 5/8 green
+  ✗ R10 · Clara Beaumont: the standard journey (send), in the standard host, about this agent — {"kind":null,"host":null,"named":false,"drawer":0,"old":0}
+  ✗ R10 · Tom Ellery: the standard journey (offer), in the standard host, about this agent — {"kind":null,"host":null,"named":false,"drawer":0,"old":0}
+  ✗ R10 · Jonathan Marsh: the standard journey (send), in the standard host, about this agent — {"kind":null,"host":null,"named":false,"drawer":0,"old":0}
+  ✗ R10 · Daniel O’Rourke: the standard journey (send), in the standard host, about this agent — {"kind":null,"host":null,"named":false,"drawer":0,"old":0}
+[R10] 12/16 green
+  ✗ R11 · the URL no longer carries it — http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-mei-tanaka
+  ✗ R11 · a reload opens nothing — 
+  ✗ R11 · an id that is no query: nothing opens, and the URL is clean — http://127.0.0.1:4321/queries/responses?answer=no-such-query
+[R11] 3/6 green
+  ✗ R12 · 1512 rs15-q-full-clara-beaumont: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 7
+  ✗ R12 · 1512 rs15-q-full-clara-beaumont: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 
+  ✗ R12 · 1512 rs15-q-full-clara-beaumont: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1512 rs15-q-full-tom-ellery: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 71, 9
+  ✗ R12 · 1512 rs15-q-full-tom-ellery: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 71, 
+  ✗ R12 · 1512 rs15-q-full-tom-ellery: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 71, 
+  ✗ R12 · 1512 rs15-q-full-jonathan-marsh: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 7
+  ✗ R12 · 1512 rs15-q-full-jonathan-marsh: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 
+  ✗ R12 · 1512 rs15-q-full-jonathan-marsh: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1512 rs15-q-full-daniel-o-rourke: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1512 rs15-q-full-daniel-o-rourke: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51,
+  ✗ R12 · 1512 rs15-q-full-daniel-o-rourke: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51,
+  ✗ R12 · 1280 rs15-q-full-clara-beaumont: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 7
+  ✗ R12 · 1280 rs15-q-full-clara-beaumont: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 
+  ✗ R12 · 1280 rs15-q-full-clara-beaumont: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1280 rs15-q-full-tom-ellery: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 71, 9
+  ✗ R12 · 1280 rs15-q-full-tom-ellery: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 71, 
+  ✗ R12 · 1280 rs15-q-full-tom-ellery: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 71, 
+  ✗ R12 · 1280 rs15-q-full-jonathan-marsh: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 7
+  ✗ R12 · 1280 rs15-q-full-jonathan-marsh: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51, 
+  ✗ R12 · 1280 rs15-q-full-jonathan-marsh: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1280 rs15-q-full-daniel-o-rourke: the same styles (rest) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51, 
+  ✗ R12 · 1280 rs15-q-full-daniel-o-rourke: the same styles (hover) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(242, 244, 248)","boxShadow: rgb(51,
+  ✗ R12 · 1280 rs15-q-full-daniel-o-rourke: the same styles (focus) — [{"cls":["qld-nx","BUTTON"],"button":["backgroundColor: rgb(255, 255, 255)","boxShadow: rgb(51,
+[R12] 2/26 green
+  ✗ R4 · the line — 3 need you · 7 in all
+  ✗ R4 · two asked, both waiting — 3 need you · 2 in all
+[R4] 1/3 green
+  ✗ R5 · 1280 at 0.8 — 1
+  ✗ R5 · 1280 wholly inside its box, label and all — [2.671875,-13.703125,2.671875,-7.703125]
+  ✗ R5 · 1512 at 0.8 — 1
+  ✗ R5 · 1717 at 0.8 — 1
+  ✗ R5 · 1120 at 0.8 — 1
+  ✗ R5 · 1120 wholly inside its box, label and all — [29.328125,-13.703125,29.34375,-7.703125]
+[R5] 21/27 green
+  ✗ R6 · the heading row: #eceae6 — rgb(232, 189, 180)
+[R6] 17/18 green
+  ✗ R7 · 1100 How long hidden — [true,false]
+  ✗ R7 · 1100 Got as far as shown — [false,true]
+  ✗ R7 · 1280 How long hidden — [true,false]
+  ✗ R7 · 1280 Got as far as shown — [false,true]
+  ✗ R7 · 1512 Got as far as shown — [false,true]
+  ✗ R7 · 1717 Got as far as shown — [false,true]
+[R7] 19/25 green
+  ✗ R8 · no pixel of the list differs — {"diff":15453,"where":[["520,320",154],["560,320",8],["280,320",73],["360,320",73],["440,320",59],["480,320",39],["400,320",2
+[R8] 4/5 green
+  ✗ R3B · carousel card: focus returns to it — ["BODY","card|rs15-q-full-tom-ellery"]
+  ✗ R3B · Open the card: focus returns to it — ["BODY","open-card|rs15-q-full-eleanor-whitlock"]
+  ✗ R3B · collection row: focus returns to it — ["BODY","row|rs15-q-full-ben-okafor"]
+  ✗ R3B · a note that also has a card: focus returns to the note — <body class="">
+[R3B] 21/25 green
+rs15 P1:
+  ✗ P1 · row: the desk dimmed — {"shown":false,"op":1}
+  ✗ P1 · card: the desk dimmed — {"shown":false,"op":1}
+  ✗ P1 · Open the card: the desk dimmed — {"shown":false,"op":1}
+[P1] 12/15 green
+
+R3B's first break (blurring on Escape) did NOT turn it red: replaced, then proved.
+
+══ restored (3a49e026b) ══
+[R1] 11/11 green
+[R2] 15/15 green
+[R3] 27/27 green
+[R3B] 25/25 green
+[R9] 8/8 green
+[R10] 16/16 green
+[R11] 6/6 green
+[R12] 26/26 green
+[R4] 3/3 green
+[R5] 27/27 green
+[R6] 18/18 green
+[R7] 25/25 green
+R8 pixels {"diff":0,"where":[],"n":19307344,"size":[1064,18146]}
+[R8] 5/5 green
+[P1] 15/15 green

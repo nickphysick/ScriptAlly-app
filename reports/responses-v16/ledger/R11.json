@@ -1,0 +1,32 @@
+[
+ {
+  "where": "the standard card, on that query",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-mei-tanaka\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Mei Tanaka\"}"
+ },
+ {
+  "where": "the URL no longer carries it",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses"
+ },
+ {
+  "where": "closed, it stays closed (once)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "replaced, not pushed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a reload opens nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "an id that is no query: nothing opens, and the URL is clean",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/queries/responses"
+ }
+]

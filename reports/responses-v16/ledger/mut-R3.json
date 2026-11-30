@@ -125,33 +125,13 @@
   "detail": "null"
  },
  {
-  "where": "click: the existing panel, on this query",
+  "where": "Enter: the standard card, on this query",
   "ok": true,
-  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
+  "detail": "{\"ids\":[\"rs15-q-full-clara-beaumont\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Clara Beaumont\"}"
  },
  {
-  "where": "click: the desk dimmed",
+  "where": "Space: the standard card, on this query",
   "ok": true,
-  "detail": "1"
- },
- {
-  "where": "Enter: the existing panel, on this query",
-  "ok": true,
-  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
- },
- {
-  "where": "Enter: the desk dimmed",
-  "ok": true,
-  "detail": "1"
- },
- {
-  "where": "Space: the existing panel, on this query",
-  "ok": true,
-  "detail": "http://127.0.0.1:4321/queries/responses?answer=rs15-q-full-clara-beaumont"
- },
- {
-  "where": "Space: the desk dimmed",
-  "ok": true,
-  "detail": "1"
+  "detail": "{\"ids\":[\"rs15-q-full-clara-beaumont\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":0,\"agent\":\"Clara Beaumont\"}"
  }
 ]
