@@ -5,7 +5,7 @@
  * To-do housekeeping v1 (design-refs/todo-housekeeping-v1/) — THE TWO HOUSEKEEPING DESKS' OWN PARTS, beside journeys v1's
  * shared ones (DeskHead, DeskSteps, used unchanged): the material tiles with their sample editor and free line, "{agency}
  * asks for", the line that says what differs, "Same as …", "Why does this matter?", the query card's paperclip line and
- * the agent card's "Send them". "Fill in what you sent" itself is WsBatch54; "What materials does {first} ask for?" is here.
+ * the agent card's "What {first} asks for". "Fill in what you sent" itself is WsBatch54; "What materials does {first} ask for?" is here.
  * Nothing here writes.
  */
 import React, { useEffect, useRef, useState } from "react";
@@ -87,7 +87,7 @@ export const AsksCard: React.FC<{ agency: string; first: string; asks: HouseAsks
         {item("samp", asks.asksSample, "Sample", asks.sample ? sampleName(asks.sample) : undefined)}
         {asks.other.map((x) => item(`x:${x}`, true, x))}
       </div>
-      <small>From their guidelines, saved when you added {first}.</small>
+      <small>From their guidelines.</small>
     </div>
   );
 };
@@ -204,8 +204,8 @@ export const CardClip: React.FC<{ a: HouseAnswer; k: string }> = ({ a, k }) => {
   return <><span ref={anchor} hidden />{host ? createPortal(<span data-tjh="clip" key={words}>{CLIP}{words ? <b>{words}</b> : <><i className="tjh-bar" /><em>nothing recorded</em></>}</span>, host) : null}</>;
 };
 
-/** the agent card's "Send them", filling in as the tiles change */
-export const SendThem: React.FC<{ a: HouseAnswer; k: string }> = ({ a, k }) => {
+/** the agent card's "What {first} asks for", filling in as the tiles change */
+export const SendThem: React.FC<{ a: HouseAnswer; k: string; first: string }> = ({ a, k, first }) => {
   const { host, anchor } = useCardHost((side) => {
     const foot = side.querySelector<HTMLElement>('[data-acv2="profile-foot"]');
     if (!foot?.parentElement) return null;
@@ -216,7 +216,7 @@ export const SendThem: React.FC<{ a: HouseAnswer; k: string }> = ({ a, k }) => {
   }, "tjh-send", k);
   const row = (key: string, label: string, v: string) => <div className="tjh-row" key={key} data-tjh-row={key}><span>{label}</span>{v ? <b key={v}>{v}</b> : <i className="tjh-bar" />}</div>;
   return <><span ref={anchor} hidden />{host ? createPortal(
-    <div className="tjh-st" data-tjh="send-them" data-has={houseAny(a) ? "" : undefined}><h4>Send them</h4>
+    <div className="tjh-st" data-tjh="send-them" data-has={houseAny(a) ? "" : undefined}><h4>What {first} asks for</h4>
       {row("ql", "Query letter", a.ql ? "Yes" : "")}{row("syn", "Synopsis", a.syn ? "Yes" : "")}{row("samp", "Sample", a.samp ? capFirst(sampleName(a.s)) : "")}{row("also", "Also", (a.x ?? "").trim())}
     </div>, host) : null}</>;
 };

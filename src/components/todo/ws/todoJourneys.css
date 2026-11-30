@@ -102,6 +102,8 @@
   /* every desk's questions column: the nudge desk's padding and rhythm */
   .tws .tws-wq:has(> .tjd) { padding: 24px 30px 16px; overflow-x: hidden; }
   .tws .tjd { display: flex; flex-direction: column; gap: 18px; }
+  /* the sample editor's tokens live on the drawer (.qad); without them the chosen amount was white on white here */
+  .tws .tjd { --qad-btn: var(--tw-navy); --qad-machine: var(--tw-type); }
 
   /* the headline: the emphasis word is the thing in question, in the typewriter face, in rust */
   .tws :is(.twn2-ctx, .tjd-ctx) h2 em { font: normal 400 1.04em/1 var(--tw-type); letter-spacing: -0.01em; color: var(--sp-rust); }
@@ -197,7 +199,7 @@
   .tws .tjm-add:hover { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
   .tws .tjm-add:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
   .tws .tjm-pop { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #faf7f2; box-shadow: inset 0 0 0 1px #ece4d7; animation: twn-fadein 0.2s both; }
-  .tws .tjm-else { display: flex; align-items: center; gap: 10px; }
+  .tws .tjm-else { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .tws .tjm-field { position: relative; flex: 1; min-width: 220px; }
   .tws .tjm-field input { box-sizing: border-box; width: 100%; height: 38px; padding: 0 56px 0 12px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #d4cabd; font: 16px var(--tw-serif); color: var(--tw-ink); outline: 0; }
   .tws .tjm-field input:focus { box-shadow: inset 0 0 0 2px var(--tw-navy); }

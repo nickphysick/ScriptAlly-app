@@ -10,7 +10,7 @@
  *   H3  Save and next advances in place, with a toast and no success screen; Same as saves the previous combination; Undo;
  *       after the last, the success screen, its words, its Undo
  *   H4  "Why does this matter?" is closed on every load and every query; opens over the column; click, Esc, outside close it
- *   H5  the asks desk: nothing ticked, Save off; "Send them" fills in live; the save is the agent's `materialsWanted`, in the
+ *   H5  the asks desk: nothing ticked, Save off; "What {first} asks for" fills in live; the save is the agent's `materialsWanted`, in the
  *       agent's encoder, and the next asks task opens; Same as; Undo; after the last one, the success screen
  *   H6  no asks task for an agent whose every query is closed; one open query brings it back
  *   H7  the fit, every state, three sizes
@@ -129,7 +129,7 @@ if (want("H1")) test("H1 · pre-filled from each query's own agent's asks", asyn
   note("H1", { a, b, c });
   expect.soft(a.tiles).toEqual(["ql:on", "syn:on", "samp:on First 10 pages"]);
   expect.soft(a.asked).toEqual(["ql:on", "syn:on", "samp:on"]);
-  expect.soft(a.asks).toMatch(/ asks for ?Not right\? Change it.*first 10 pages.*From their guidelines, saved when you added \S+\.$/);
+  expect.soft(a.asks).toMatch(/ asks for ?Not right\? Change it.*first 10 pages.*From their guidelines\.$/);
   expect.soft(a.head).toMatch(/^What materials did you send to \S+\?$/); expect.soft(a.em).toBe("materials");
   expect.soft(a.sub).toMatch(/^Filled in from what \S+ asks for\. Check it against what you actually sent\.$/);
   expect.soft(a.clip).toBe("query letter, synopsis and 10 pages"); expect.soft(a.clipUnder, "under the query's own bubble").toBe("Queried");
@@ -276,7 +276,7 @@ if (want("H5")) test("H5 · what materials does an agent ask for", async ({ page
   await page.mouse.move(900, 500); await page.mouse.move(905, 500); await page.waitForTimeout(700);
   const e = await desk(page); await page.screenshot({ path: `${DIR}/shots/11-agent-asks-done-success.png` });
   note("H5", { a, b, c, e });
-  expect.soft(e.stamp).toMatch(/^Saved/); expect.soft(e.success).toMatch(/^(Those (two|three) agents now say|That agent now says) what materials they ask for\.$/); expect.soft(e.successSub).toBe("Each is on the agent’s card under “Send them”.");
+  expect.soft(e.stamp).toMatch(/^Saved/); expect.soft(e.success).toMatch(/^(Those (two|three) agents now say|That agent now says) what materials they ask for\.$/); expect.soft(e.successSub).toBe("Each is on the agent’s card under “What they ask for”.");
   await page.locator(`${PG} [data-tj="success-undo"]`).click(); await page.waitForTimeout(900);
   expect.soft(await stored(page, id(last.key), "agent", (x) => !Array.isArray(x) || !x.length) ?? [], "its Undo").toEqual([]);
   setAsks({ [id(all[0].key)]: [] });

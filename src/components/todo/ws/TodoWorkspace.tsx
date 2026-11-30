@@ -646,7 +646,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       if (next) {
         go(next.key);
         flash(`Saved on ${poss(t.first)} card.`, undo ? async () => { await undo(); go(t.key); setA({ house: a }); } : undefined);
-      } else { setToast(null); raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “Send them”." }, HOUSE, undo, { next: after, stay: false }); }
+      } else { setToast(null); raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “What they ask for”." }, HOUSE, undo, { next: after, stay: false }); }
     } catch (e) {
       console.error("[to-do] the asks' save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
@@ -772,11 +772,22 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (!page) return undefined;
     if (deskRail) { page.setAttribute("data-tj-slimoff", ""); return undefined; }
     if (!page.hasAttribute("data-tj-slimoff")) return undefined;
-    const t = window.setTimeout(() => {
+    /* To-do start v3 · Phase 1 — asked once the header's OWN move has ended (its transitionend), not after a fixed time: a
+       busy machine was still moving it 240ms on, so the bar was read against a header that was not back yet, and stayed
+       over it. The fallback is for a move that never reports (cancelled by a resize); none to wait for, no wait. */
+    const head = page.querySelector<HTMLElement>(":scope > [data-tws='header']");
+    let done = false, raf = 0;
+    const back = () => {
+      if (done) return;
+      done = true;
       page.closest<HTMLElement>(".wpg-scroll")?.dispatchEvent(new Event("scroll"));
-      requestAnimationFrame(() => requestAnimationFrame(() => page.removeAttribute("data-tj-slimoff")));
-    }, FOLD_MS + 40);
-    return () => window.clearTimeout(t);
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => page.removeAttribute("data-tj-slimoff")); });
+    };
+    const end = (e: TransitionEvent) => { if (e.target === head && e.propertyName === "transform") back(); };
+    head?.addEventListener("transitionend", end);
+    const still = !head || getComputedStyle(head).transitionDuration.split(",").every((d) => parseFloat(d) === 0);
+    const t = window.setTimeout(back, still ? 0 : FOLD_MS * 5);
+    return () => { head?.removeEventListener("transitionend", end); window.clearTimeout(t); cancelAnimationFrame(raf); };
   }, [deskRail]);
   const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
@@ -1163,7 +1174,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       : (() => { const p = previewFor(); const fut = cardMode === "future" && !!t.query; return p ? (
         <div className="tws-wp" data-tws="side" data-future={fut ? "" : undefined} onMouseMove={clipHover} onMouseLeave={() => setClipPop(null)}>
           {p}
-          {askT ? <SendThem a={askA} k={t.key} /> : null}
+          {askT ? <SendThem a={askA} k={t.key} first={askT.first} /> : null}
         </div>
       ) : null; })();
 

@@ -10,10 +10,6 @@
   .tws .tws-wq > .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) { flex: 1 0 auto; }
   .tws .tws54-now .tjh-n { float: right; font: 400 15px/1.35 var(--tw-type) !important; color: rgba(255, 255, 255, 0.8); }
 
-  /* the send desk's editor and free line, whose tokens live on the drawer: the chosen amount was white on white here */
-  .tws .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) { --qad-btn: var(--tw-navy); --qad-machine: var(--tw-type); }
-  .tws .tjd:is([data-tj-kind="fill"], [data-tj-kind="asks"]) .tjm-else { flex-wrap: wrap; }
-
   .tws .tjh-asks { padding: 13px 16px 12px; border-radius: 14px; background: #f3f5f8; box-shadow: inset 0 0 0 1px #dfe5ec; font: 15px/1.4 var(--tw-serif); color: var(--tw-ink); }
   .tws .tjh-ah { display: flex; align-items: baseline; gap: 12px; }
   .tws .tjh-asks b { font-weight: 600; }
