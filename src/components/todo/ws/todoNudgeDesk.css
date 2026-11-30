@@ -26,7 +26,7 @@
   .tws .twn2 { display: flex; flex-direction: column; gap: 18px; }
   /* the context line: the hawk at 50px beside the headline; no bubble */
   .tws .twn2-ctx { display: flex; align-items: center; gap: 16px; }
-  .tws .twn2-ctx img { width: 50px; flex: none; mix-blend-mode: multiply; }
+  .tws .twn2-ctx img { width: 50px; aspect-ratio: 260 / 438; flex: none; mix-blend-mode: multiply; }
   .tws .twn2-ctx h2 { margin: 0 0 3px; font: 600 24px/1.25 var(--tw-serif) !important; color: var(--tw-ink); }
   .tws .twn2-ctx h2 em { font-style: normal; color: var(--sp-rust); }
   .tws .twn2-ctx p { margin: 0; font: 16px var(--tw-serif); color: var(--sp-quiet); }

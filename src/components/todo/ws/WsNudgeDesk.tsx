@@ -51,7 +51,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
     <div className="twn2" data-twn="desk" ref={deskRef}>
       {/* 1 · it's overdue: the hawk beside one headline, no speech bubble */}
       <div className="twn2-ctx" data-twn="context">
-        <img src={MENTOR} alt="" style={{ aspectRatio: "260 / 438" }} />
+        <img src={MENTOR} alt="" />
         <div><h2>{first}’s reply is <em>overdue</em>.</h2><p>Send a nudge, then log it below.</p></div>
       </div>
 
