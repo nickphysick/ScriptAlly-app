@@ -228,7 +228,11 @@ Each lock was shown red with its fix removed (scratchpad `mutate12.py` and `muta
 
 ## 7 · Dev
 
-See the deploy note at the top once deployed. Nothing went to main or prod.
+- **At Step 0** dev served `…-tj11` @ `e7e117c38` (index-BABEDjMe.js). By deploy time it had moved to `…-tj11-eb21` @ `28f6d3a5a` (index-kKWmQYD1.js: Dashboard Expected back v2.1 over v1.1).
+- **The merge:** that line was merged with this branch (clean). On the result: tsc 0 errors, build clean, the To-do, Dashboard and lib unit specs passing. L2–L7 green, and the fit identical to the branch's run to the pixel (1280 still short as above).
+- **Deployed:** `dev/bew33-…-tj11-eb21-tj12` @ `c50e05071`. Dev serves **index-Dt6PeV4H.js**, matching the build.
+- **Branch:** `todo-journeys-v1-2`. Commits `c986900c4`, `29ca86e7d`, `53facbc3f`, `baf338169`, `e59fc606f`, `1b2479d7a`, and this note.
+- **Nothing went to main or prod.**
 
 ## 8 · Questions for Nick
 

@@ -153,6 +153,8 @@ const shortTask = (n: WsTask): string => n.kind === "send" ? `${n.first}’s ${n
  *  Started at 1440 and raised by measurement (tests/e2e/todoFitBreakpoint.measure.ts): with the list open the reply-time
  *  card wraps to 217px up to 1458 and is 177px, as at 1512, from 1459. */
 export const TASK_RAIL_QUERY = "(min-width: 768px) and (max-width: 1458.98px)";
+/** v1.2.1: the header's fold and return, matching todoJourneys.css */
+const FOLD_MS = 200;
 const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 /** To-do journeys v1.1 · Phase 3: the success screen's facts, taken when the desk is logged (the answers, for Undo) */
 interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers }
@@ -692,6 +694,38 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* widening past the breakpoint (or the task closing) folds any list opened over the desk — ⚠️ declared below deskRail,
      which its dependency list reads during render */
   useEffect(() => { if (!deskRail && listOver) setListOver(null); }, [deskRail]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* To-do journeys v1.2.1 — BELOW THE BREAKPOINT THE HEADER AND THE SLIM BAR FOLD AWAY WHILE A TASK IS OPEN, and the workspace
+     takes their height (todoJourneys.css reads `data-tj-fold` and `--tj-head`). `--tj-head` is the workspace's measured
+     place in the page with the header in the flow: the page's height less the workspace's, its foot and whatever the
+     fold has already taken, so it reads the same folded, unfolded or on the way. The slim bar's reader only reads on a
+     scroll or a resize, and the header returns on neither: it is asked again once the header is back, and the bar
+     stays away (`data-tj-slimoff`) until then. */
+  useLayoutEffect(() => {
+    const page = rootRef.current?.querySelector<HTMLElement>(":scope [data-tws='page']");
+    const head = page?.querySelector<HTMLElement>(":scope > [data-tws='header']");
+    const ws = page?.querySelector<HTMLElement>(":scope > [data-tws='workspace']");
+    if (!page || !head || !ws) return undefined;
+    const put = () => {
+      if (!head.offsetHeight) return;
+      const h = page.getBoundingClientRect().height - ws.getBoundingClientRect().height - parseFloat(getComputedStyle(page).paddingBottom) - parseFloat(getComputedStyle(ws).marginTop);
+      page.style.setProperty("--tj-head", `${Math.round(h * 100) / 100}px`);
+    };
+    put();
+    const ro = new ResizeObserver(put);
+    ro.observe(head);
+    return () => ro.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    const page = rootRef.current?.querySelector<HTMLElement>(":scope [data-tws='page']");
+    if (!page) return undefined;
+    if (deskRail) { page.setAttribute("data-tj-slimoff", ""); return undefined; }
+    if (!page.hasAttribute("data-tj-slimoff")) return undefined;
+    const t = window.setTimeout(() => {
+      page.closest<HTMLElement>(".wpg-scroll")?.dispatchEvent(new Event("scroll"));
+      requestAnimationFrame(() => requestAnimationFrame(() => page.removeAttribute("data-tj-slimoff")));
+    }, FOLD_MS + 40);
+    return () => window.clearTimeout(t);
+  }, [deskRail]);
   const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
@@ -1215,7 +1249,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   return (
     <div ref={rootRef} className="tws-root" data-tws="root">
       <WorkspacePageGrid className="tws-wpg" scrollLabel="To-do list" masthead={null}>
-        <div className="tws tws56" data-tws="page">
+        <div className="tws tws56" data-tws="page" data-tj-fold={deskRail ? "" : undefined}>
           {/* v56: the slim bar, first in the page so it is sticky for the whole page; it takes no space and shows once
               the navy panel has gone under it */}
           <WsSlim56 todo={all.length} bd={bd} book={statBook} onAdd={openAdd} />
