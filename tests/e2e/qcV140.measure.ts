@@ -58,7 +58,7 @@ async function open(page: Page, vp: { width: number; height: number }, lock: str
       /* F1 sets this before its reload, so the reload keeps what the case set */
       if (!x.keepStorage && sessionStorage.getItem("qc140-keep") !== "1") {
         sessionStorage.removeItem("qh.qc.filters");
-        localStorage.removeItem("qh.qc.view");
+        localStorage.removeItem("qh.qc.view.v2");
         localStorage.setItem("sa.guide.queries", "1");
         if (x.pinned) localStorage.setItem("sa.pinList.queries", "1"); else localStorage.removeItem("sa.pinList.queries");
       }
@@ -394,7 +394,7 @@ test.describe("Query Centre v140", () => {
       L.check("F1", `${vp.width} the search restored at the first frame`, first.find === "a" && first.chips.includes("find"), `${first.find} ${JSON.stringify(first.chips)}`);
       const tops = f.map((x) => x.top);
       L.check("F1", `${vp.width} no layout shift > 2px after the first frame`, Math.max(...tops) - Math.min(...tops) <= 2, tops.slice(0, 12).join(","));
-      await page.evaluate(() => { sessionStorage.removeItem("qh.qc.filters"); sessionStorage.removeItem("qc140-keep"); localStorage.removeItem("qh.qc.view"); });
+      await page.evaluate(() => { sessionStorage.removeItem("qh.qc.filters"); sessionStorage.removeItem("qc140-keep"); localStorage.removeItem("qh.qc.view.v2"); });
     }
     L.done(12);
   });

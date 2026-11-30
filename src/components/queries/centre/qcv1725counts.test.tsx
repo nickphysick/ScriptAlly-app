@@ -46,6 +46,6 @@ describe("v172.5 · 4b the list toolbar's count", () => {
     const page = readFileSync(new URL("./QcPage151.tsx", import.meta.url), "utf8");
     expect(page).toMatch(/<QcBar153[^>]*need=\{birds \? null : p\.need/);
     const queries = readFileSync(new URL("../../Queries.tsx", import.meta.url), "utf8");
-    expect(queries).toMatch(/need=\{[^}]*group172\(/);
+    expect(queries).toMatch(/need=\{[^}]*needs172\(/);
   });
 });

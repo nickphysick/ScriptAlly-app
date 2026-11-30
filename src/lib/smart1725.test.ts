@@ -72,17 +72,3 @@ describe("v172.5 · 1c the part's chip", () => {
     expect(L.chips172({ ...L.EMPTY172, closed: false }, () => {}).map((c) => c.label)).toEqual(["Closed hidden"]);
   });
 });
-
-describe("v172.5 · 1d Action needed takes in the undated", () => {
-  it("the list's groups: Action needed · Within their window · Closed (no separate no-date group)", () => {
-    const g = L.group172(rows, NOW);
-    expect(g.map((x) => x.key)).toEqual(["action", "window", "closed"]);
-    expect(g.map((x) => x.label)).toEqual(["Action needed", "Within their window", "Closed"]);
-  });
-  it("a waiting query with no reply date is in Action needed with tier 3.5, between a nudge and consider closing", () => {
-    const nodate = rows[4];
-    expect(L.group172([nodate], NOW)[0].key).toBe("action");
-    expect(L.tier172(nodate, NOW)).toBe(3.5);
-    expect(L.group172(rows, NOW)[0].rows.map((r) => r.id)).toEqual(["offer-1", "req-2", "req-1", "nudge-1", "nodate-1", "close-1"]);
-  });
-});

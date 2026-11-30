@@ -591,7 +591,7 @@ test("L16 · the arrival: data-en172 after loading, gone by 700ms, not on a filt
 test("L17 · the opening state: defaults on a fresh session; the smart panel kept for the visit only; the sort per device", async ({ page, browser }) => {
   const L = new Ledger("L17");
   /* a fresh start once — not on this test's own reload, which must find the visit's filters */
-  await page.addInitScript(() => { try { if (!sessionStorage.getItem("l17.cleared")) { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); sessionStorage.setItem("l17.cleared", "1"); } localStorage.setItem("sa.guide.queries", "1"); sessionStorage.setItem("sa.qc138.folded", "[]"); } catch { /* */ } });
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem("l17.cleared")) { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); sessionStorage.setItem("l17.cleared", "1"); } localStorage.setItem("sa.guide.queries", "1"); sessionStorage.setItem("sa.qc138.folded", "[]"); } catch { /* */ } });
   await page.setViewportSize(WIDE);
   await openRoute(page, "/queries", WIDE);
   await page.locator("[data-qc172='row']").first().waitFor({ timeout: 30_000 });

@@ -1,0 +1,13 @@
+/* Query list default v1 (design-refs/query-list-default-v3.html) — the List grouped by What's next: the Needs action heading
+   over its five piles, each pile's heading with its count and reason. Desktop only. */
+@media (min-width: 768px) {
+  .qc169 .qld-top { display: flex; align-items: baseline; gap: 10px; padding: 16px 18px 0; }
+  .qc151 .qc169 .qld-top b { font: 400 22px/1.2 var(--sp-type) !important; color: #1c130f; }
+  .qc151 .qc169 .qld-top small { font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  .qc169 .qld-top + .qc153-grp { border-top: 0; }
+  /* a pile's heading: its name in navy, its count plain, its reason beside it */
+  .qc151.qc153 .qc169 .qld-sec.qc153-sec { align-items: baseline; gap: 8px; padding-top: 20px; }
+  .qc151.qc153 .qc169 .qld-sec.qc153-sec b { font: 700 17px/1.2 var(--sp-serif) !important; color: #2a3a52; }
+  .qc151.qc153 .qc169 .qld-sec.qc153-sec small { display: inline; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  .qc151.qc153 .qc169 .qld-sec.qc153-sec em { flex: 1; margin-left: 6px; text-align: left; font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+}

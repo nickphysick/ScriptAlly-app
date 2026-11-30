@@ -18,7 +18,7 @@ test.afterAll(() => { flags(`--restore '${original}'`); });
 
 const press = (page: Page, sel: string) => page.evaluate((s) => { const e = [...document.querySelectorAll<HTMLElement>(s)].find((x) => x.getBoundingClientRect().height > 0); e?.click(); return !!e; }, sel);
 async function open(page: Page, w: number, h: number) {
-  await page.addInitScript(() => { try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ } });
+  await page.addInitScript(() => { try { sessionStorage.removeItem("qh.qc.filters"); localStorage.removeItem("qh.qc.view.v2"); localStorage.setItem("sa.guide.queries", "1"); localStorage.removeItem("sa.pinList.queries"); } catch { /* */ } });
   await openRoute(page, "/queries", { width: w, height: h });
   await page.locator(".qc138-sheet [data-qcv='row']").first().waitFor({ timeout: 30_000 });
   await page.evaluate(() => document.fonts.ready);

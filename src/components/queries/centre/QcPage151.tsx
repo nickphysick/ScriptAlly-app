@@ -14,6 +14,8 @@
  * ⚠️ THE GROUP HEADER ROWS ARE STICKY CELLS IN ONE TABLE, as the ref's are: each sticks at the sheet's lip while its
  *    group passes, and the next group's header (later in the table) paints over it when it arrives.
  */
+import "./queryListDefault.css";
+import { ACT172, listWhy172 } from "../../../lib/smart172";
 import React, { useEffect, useRef, useState } from "react";
 import { useStableFn } from "../../../lib/useStableFn";
 import { QueryStatus, type Agent } from "../../../types";
@@ -31,7 +33,7 @@ import { head1522 } from "../../../lib/qc1522";
 import { QcHeader1531 } from "./QcHeader1531";
 import { QcBar153 } from "./QcBar153";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
-import { ACTION_WHY_153, FOLD_LINE, foldInitials, isFoldKey } from "../../../lib/qc153";
+import { FOLD_LINE, foldInitials, isFoldKey } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
 import { FirstPanel155, QuietPanel155 } from "./QcState155";
@@ -117,6 +119,8 @@ export interface QcPage151Props {
   /** v172 — when nothing matches: the panel filter whose removal brings the most back, and how many */
   hint172?: { label: string; n: number; onRemove: () => void } | null;
   onClearApplied: () => void;
+  /** Query list default v1 — the writer's quiet setting, for Consider closing's words */
+  quietWeeks: number;
   /* the table */
   group: GroupBy;
   onGroup: (g: GroupBy) => void;
@@ -382,6 +386,9 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
     <QcRow170 key={r.id} row={r} nowMs={p.nowMs} selected={p.selectedId === r.id} packageName={p.packageNameOf(r)} onOpen={onOpen154} onAct={onAct154} />
   );
   const only = p.sections.length === 1;
+  const whatsNext = p.group === "attention";
+  const actSecs = whatsNext ? p.sections.filter((s) => (ACT172 as readonly string[]).includes(s.key)) : [];
+  const actFirst = actSecs[0]?.key, actN = actSecs.reduce((n, s) => n + s.rows.length, 0);
   useEffect(() => {
     const tb = tbRef.current, root = rootRef.current; if (!tb || !root) return undefined;
     const set = () => root.style.setProperty("--qc169-strip", `${tb.offsetHeight}px`);
@@ -448,6 +455,8 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                   <button type="button" className="qc151-btn qc151-btn--g" data-qc151="empty-reset" onClick={p.onClearApplied}>Clear all</button>
                 </div>
               ) : wrap169(p.sections.map((s) => {
+                /* Query list default v1 — one Needs action heading over its five piles */
+                const top = whatsNext && s.key === actFirst ? <div className="qld-top" data-qld="top"><b>Needs action</b><small>{actN}</small></div> : null;
                 const folds = isFoldKey(p.group, s.key) && !only;
                 const fk = s.key === "quiet" ? "quiet" : "closed";
                 if (folds && !opened.has(s.key)) {
@@ -463,20 +472,22 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                     </div>
                   );
                 }
-                const why = p.group === "attention" ? ACTION_WHY_153[s.key] : undefined;
+                const why = whatsNext ? listWhy172(s.key, p.quietWeeks) : undefined;
+                const isAct = whatsNext && (ACT172 as readonly string[]).includes(s.key);
                 return (
-                  <section key={s.key} className="qc153-grp" data-qc1511="group" data-k={s.key} aria-label={s.label || "Queries"}>
+                  <React.Fragment key={s.key}>{top}
+                  <section className={`qc153-grp${isAct ? " is-act" : ""}`} data-qc1511="group" data-k={s.key} aria-label={s.label || "Queries"}>
                     {s.label ? (
-                      <div className="qc153-sec" data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
+                      <div className={`qc153-sec${whatsNext ? " qld-sec" : ""}`} data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
                         style={{ "--sw": sectionSwatch(p.group, s.key) } as React.CSSProperties}>
-                        <b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small><i className="qc1533-rule" aria-hidden="true" />
+                        <b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small>{whatsNext ? null : <i className="qc1533-rule" aria-hidden="true" />}
                         {folds
                           ? <button type="button" className="qc153-lnk qc153-lnk--r" data-qc153="fold-away" aria-expanded={true} onClick={() => openFold(s.key, false)}>Fold away</button>
                           : why ? <em>{why}</em> : null}
                       </div>
                     ) : null}
                     <div className="qc154-grid" data-qc154="grid">{s.rows.map(card)}</div>
-                  </section>
+                  </section></React.Fragment>
                 );
               }))}
             </div>

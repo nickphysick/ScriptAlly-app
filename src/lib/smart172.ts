@@ -4,7 +4,7 @@
  *
  * Query Centre v172 — the smart filter panel's model: its choices (`Smart172`, held as Queries.tsx page state and
  * remembered for the visit beside `qcF138`), the test a row must pass (`pass172`), the applied row's chips, the
- * date fields' wording, and the list's grouping (`group172`, `tier172`). v172.5 — what's next: every query in one of
+ * date fields' wording, and the list's grouping (`group172`, `sortNext172`). v172.5 — what's next: every query in one of
  * seven parts (`stand172`), shown or hidden by the panel's ring (`hide` beside `closed`, picked by `pickPart172`).
  */
 import { QueryStatus } from "../types";
@@ -214,21 +214,29 @@ export function stageText172(st: number[]): string {
   return [...st].sort().map((k) => L[k]).join(", ");
 }
 
-/** 1 · the list grouped: Action needed (v172.5 — taking in the waiting with no reply date) · Within their window · Closed */
+/** Query list default v1 — the List's groups under What's next: the panel's own piles, in this order, empty ones left out.
+ *  The first five are Needs action (one heading over the five); rows keep the order they came in (the chosen sort). */
+export const LIST172: readonly (Stand172 | "closed")[] = ["offer", "req", "nodate", "nudge", "close", "window", "closed"];
+export const LIST_LABEL172: Record<Stand172 | "closed", string> = {
+  offer: "Offer to answer", req: "Materials requested", nodate: "Reply date needed", nudge: "Nudge due", close: "Consider closing", window: "No action needed", closed: "Closed",
+};
+/** a group's reason line; Consider closing says the writer's own quiet setting */
+export const listWhy172 = (k: string, quietWeeks: number): string =>
+  k === "offer" ? "answer it, or tell the others" : k === "req" ? "yours to send" : k === "nodate" ? "so we know when to nudge"
+  : k === "nudge" ? "past the date they gave" : k === "close" ? `gone quiet for ${quietWeeks} weeks or more`
+  : k === "window" ? "with agents, inside the time they gave" : "";
 export function group172(rows: readonly QcRow[], now: number): { key: string; label: string; rows: QcRow[] }[] {
-  const w = (r: QcRow) => whoOf172(r, now);
-  return [
-    { key: "action", label: "Action needed", rows: rows.filter((r) => w(r) === "you" || w(r) === "chase" || (stand172(r, now) === "nodate")).map((r, i) => [r, i] as const).sort((a, b) => tier172(a[0], now) - tier172(b[0], now) || a[1] - b[1]).map(([r]) => r) },
-    { key: "window", label: "Within their window", rows: rows.filter((r) => stand172(r, now) === "window") },
-    { key: "closed", label: "Closed", rows: rows.filter((r) => w(r) === "closed") },
-  ].filter((g) => g.rows.length > 0);
+  return LIST172.map((k) => ({ key: k as string, label: LIST_LABEL172[k], rows: rows.filter((r) => stand172(r, now) === k) })).filter((g) => g.rows.length > 0);
 }
-
-/** the most urgent first inside Action needed: an offer, then a request you're late with, a request to answer, a nudge
- *  due, a reply date needed (3.5), and last a query gone quiet (worth closing) */
-export function tier172(r: QcRow, now: number): number {
-  const s = stand172(r, now);
-  return s === "offer" ? 0 : s === "req" ? (r.expectedMs != null && r.expectedMs < now ? 1 : 2) : s === "nudge" ? 3 : s === "nodate" ? 3.5 : 4;
+/** Sort: Next date. Dated queries by their next date (earliest, or most passed, first), then the undated by the day they
+ *  were sent (oldest first), then the closed by the day they closed (newest first). `desc` turns the dated and the closed. */
+export function sortNext172(rows: readonly QcRow[], now: number, desc = false): QcRow[] {
+  const d = desc ? -1 : 1;
+  const key = rows.map((r) => { const s = stand172(r, now), t = s === "closed" ? closedMs172(r) : nextMs172(r, now); return { r, tier: s === "closed" ? 2 : t == null ? 1 : 0, t }; });
+  const by = (a: number | null, b: number | null) => (a == null && b == null ? 0 : a == null ? 1 : b == null ? -1 : a - b);
+  return key.sort((a, b) => a.tier - b.tier
+    || (a.tier === 1 ? by(a.r.sentMs, b.r.sentMs) : a.tier === 2 ? (a.t == null || b.t == null ? by(a.t, b.t) : (b.t - a.t) * d) : ((a.t as number) - (b.t as number)) * d)
+    || a.r.agentName.localeCompare(b.r.agentName)).map((x) => x.r);
 }
 
 /** a remembered panel made safe, field by field (the visit's memory, lib/qcViewMemory): anything unreadable falls back

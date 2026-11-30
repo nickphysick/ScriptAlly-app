@@ -20,19 +20,19 @@ describe("the slim bar", () => {
     expect(text({ showing: 5 })).toContain("5 of 26");
   });
   it("shows Sort's and Group's current values", () => {
-    expect(text({})).toContain("Next due");
-    expect(text({})).toContain("Action");
+    expect(text({})).toContain("Next date");
+    expect(text({})).toContain("What’s next");
   });
   it("List filters v1 — Sort is the labelled SortChip on Sort151: \"Sort:\", the field, its arrow and title, a caret", () => {
     const h = html({});
-    expect(h).toMatch(/data-qc153="sort"[^>]*aria-label="Sorted by Next due, soonest first\. Change the order"/);
-    expect(h).toMatch(/<em class="sc-sby sc-lab lf-lab">Sort:<\/em><b class="sc-f" data-sc="field">Next due<\/b><i class="sc-dir" data-sc="dir" data-reversed="false" title="Soonest first">↑<\/i><svg class="sc-cv"/);
+    expect(h).toMatch(/data-qc153="sort"[^>]*aria-label="Sorted by Next date, soonest first\. Change the order"/);
+    expect(h).toMatch(/<em class="sc-sby sc-lab lf-lab">Sort:<\/em><b class="sc-f" data-sc="field">Next date<\/b><i class="sc-dir" data-sc="dir" data-reversed="false" title="Soonest first">↑<\/i><svg class="sc-cv"/);
     expect(html({ sort: { key: "queried", desc: true } })).toMatch(/>Queried<\/b><i[^>]*title="Newest first">↓</);
     /* a sort the menu does not offer, set elsewhere, is still named */
     expect(html({ sort: { key: "agency", desc: false } })).toMatch(/data-sc="field">Agency</);
   });
   it("List filters v1 — Group is labelled; ungrouped reads None", () => {
-    expect(html({})).toMatch(/data-qc153="group"[^>]*><span class="lf-ic" aria-hidden="true">▤<\/span><em class="lf-lab">Group:<\/em><b>Action<\/b><svg class="lf-cv"/);
+    expect(html({})).toMatch(/data-qc153="group"[^>]*><span class="lf-ic" aria-hidden="true">▤<\/span><em class="lf-lab">Group:<\/em><b>What’s next<\/b><svg class="lf-cv"/);
     expect(html({ group: "none" })).toMatch(/<em class="lf-lab">Group:<\/em><b>None<\/b>/);
   });
   it("Desktop Birds-eye world v1 — in Birds-eye the bar keeps only the switch and the search: no count, Sort, Group or Export", () => {

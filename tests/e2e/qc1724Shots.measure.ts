@@ -32,7 +32,7 @@ for (const vp of SIZES) {
         /* every load holds (openRoute loads twice: to sign in, then the page); the context is thrown away after */
         localStorage.setItem("sa.qc155.holdMs", "6000");
         localStorage.setItem("sa.guide.queries", "1");
-        localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: "attention", sort: { key: "due", reversed: false }, density: "comfortable", sort151: { key: "due", desc: false } }));
+        localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: "attention", sort: { key: "due", reversed: false }, density: "comfortable", sort151: { key: "due", desc: false } }));
         sessionStorage.removeItem("qh.qc.filters");
         sessionStorage.setItem("sa.qc138.folded", "[]");
       } catch { /* */ }

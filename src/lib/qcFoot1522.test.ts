@@ -83,7 +83,7 @@ describe("v152.2 §3.2 the footer", () => {
 
 describe("v152.2 §1 the list", () => {
   it("the Group menu is Status, Action, Package; the retired two read as Action", () => {
-    expect(GROUP_1522.map((g) => g.label)).toEqual(["Status", "Action", "Package"]);
+    expect(GROUP_1522.map((g) => g.label)).toEqual(["Status", "What’s next", "Package"]);
     expect(listGroupOf("action", true)).toBe("attention");
     expect(listGroupOf("package", false)).toBe("attention");
     expect(listGroupOf("none", true)).toBe("none");

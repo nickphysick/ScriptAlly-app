@@ -62,7 +62,7 @@ async function eachTodoCard(page: Page, fn: (id: string) => Promise<boolean>) {
 }
 /** the Query Centre's card for `id`, grouped by nothing so every card is on the grid */
 async function qcTitles(page: Page, id: string): Promise<string[] | null> {
-  await page.addInitScript(() => { try { sessionStorage.setItem("qh.qc.view150", "list"); localStorage.setItem("qh.qc.view", JSON.stringify({ v: 1, group: "none", sort: { key: "due", reversed: false }, density: "comfortable" })); localStorage.setItem("sa.guide.queries", "1"); localStorage.setItem("sa.guide.queries-explainer", "1"); } catch { /* private */ } });
+  await page.addInitScript(() => { try { sessionStorage.setItem("qh.qc.view150", "list"); localStorage.setItem("qh.qc.view.v2", JSON.stringify({ v: 1, group: "none", sort: { key: "due", reversed: false }, density: "comfortable" })); localStorage.setItem("sa.guide.queries", "1"); localStorage.setItem("sa.guide.queries-explainer", "1"); } catch { /* private */ } });
   await openRoute(page, "/queries", VP);
   const more = page.locator(".qc151.qc153 [data-qc153='show-all']");
   for (let i = 0; i < 6 && (await more.count()) > 0; i++) await more.first().click();

@@ -32,7 +32,7 @@ export const QC_SORT_FIELDS: readonly SortField<Qc138SortKey>[] = [
  *    desktop page does not mount.
  */
 export const QC_LIST_SORT_FIELDS: readonly SortField<SortKey151>[] = [
-  { key: "due", label: "Next due", natural: false, order: [{ label: "Soonest first", reversed: false }, { label: "Latest first", reversed: true }] },
+  { key: "due", label: "Next date", natural: false, order: [{ label: "Soonest first", reversed: false }, { label: "Latest first", reversed: true }] },
   { key: "queried", label: "Queried", natural: true, order: [{ label: "Newest first", reversed: true }, { label: "Oldest first", reversed: false }] },
   { key: "heard", label: "Last heard", natural: true, order: [{ label: "Most recent first", reversed: true }, { label: "Oldest first", reversed: false }] },
   { key: "agent", label: "Agent", natural: false, order: AZ as SortField<SortKey151>["order"] },

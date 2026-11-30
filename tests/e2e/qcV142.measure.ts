@@ -67,7 +67,7 @@ async function openQc(page: Page, vp: VP, o: Opt = {}) {
       sessionStorage.removeItem("qh.qc.filters");
       sessionStorage.setItem("sa.qc138.folded", "[]");
       const v = { v: 1, group: x.group ?? "status", sort: { key: "due", reversed: false }, density: "comfortable", view: x.view ?? "list" };
-      localStorage.setItem("qh.qc.view", JSON.stringify(v));
+      localStorage.setItem("qh.qc.view.v2", JSON.stringify(v));
       localStorage.setItem("sa.guide.queries", "1");
       localStorage.removeItem("sa.pinList.queries");
     } catch { /* private mode */ }

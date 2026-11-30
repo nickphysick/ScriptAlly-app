@@ -203,10 +203,6 @@ export function nextLine(r: QcRow, nowMs: number): string | null {
 
 /* ── group headings and folds (List view) ────────────────────────────────────────────────────────────────────── */
 
-/** Action's four open groups, each with its swatch and one line (the ref's); Gone quiet and Closed fold */
-export const ACTION_WHY_153: Partial<Record<string, string>> = {
-  offer: "Waiting on your answer", materials: "Agents want pages", nudge: "Past their reply date", agent: "With agents, not yet due",
-};
 /** Plumage colours v1 — the table's bands: Offers the offer's navy, Materials requested the Partial requested band;
  *  Gone quiet keeps its own pale stone (#f4efe6), which is no stage's */
 const ACTION_SWATCH: Partial<Record<string, string>> = {
