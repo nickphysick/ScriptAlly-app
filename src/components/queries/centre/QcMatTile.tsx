@@ -85,6 +85,14 @@ export const placeHover = (tile: DOMRect, h: number, bd: { l: number; t: number;
   return { left: right - HOVER_W, top: up ? tile.top - HOVER_GAP - h : tile.bottom + HOVER_GAP, up, pointer: POINTER_RIGHT + (right - (tile.right + HOVER_OVER_RIGHT)) };
 };
 
+/** the pill's icons: every item, side by side, in the agreed material icons; one asked for and not yet sent is drawn
+ *  dashed and faint. Also drawn on its own, outside a button, by an example card (QcCard173 `preview`) */
+export const PillIcons: React.FC<{ g: MatGroups }> = ({ g }) => (
+  <>{g.groups.flatMap((x) => x.chips).map((c, n) => <span key={n} className={`pc3-pi${c.asked ? " is-ask" : ""}`} title={`${c.name}${c.asked ? " · asked" : ""}`}>{c.mark === "full"
+    ? <StatusDot status={c.asked ? QueryStatus.FULL_REQUESTED : QueryStatus.FULL_SENT} overrideSize={15} tone="inherit" decorative />
+    : c.mark ? <MaterialIcon kind={c.mark as never} size={16} /> : CLIP}</span>)}</>
+);
+
 export const MatTile: React.FC<{
   id: string; g: MatGroups; onOpen: (open: boolean) => void;
   /** Log a query v2's preview: the hover is drawn inside the card, and Escape sits above the drawer's */
@@ -161,13 +169,7 @@ export const MatTile: React.FC<{
         onFocus={() => go("focus")} onBlur={() => go("blur")}
         onClick={(e) => { e.stopPropagation(); go("click"); }}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go("press"); } }}>
-        {pill ? (() => {
-          /* every item, side by side, in the agreed material icons; one asked for and not yet sent is drawn dashed and faint */
-          const items = g.groups.flatMap((x) => x.chips);
-          return <>{items.map((c, n) => <span key={n} className={`pc3-pi${c.asked ? " is-ask" : ""}`} title={`${c.name}${c.asked ? " · asked" : ""}`}>{c.mark === "full"
-            ? <StatusDot status={c.asked ? QueryStatus.FULL_REQUESTED : QueryStatus.FULL_SENT} overrideSize={15} tone="inherit" decorative />
-            : c.mark ? <MaterialIcon kind={c.mark as never} size={16} /> : CLIP}</span>)}</>;
-        })() : <>{CLIP}<i>{g.count}</i></>}
+        {pill ? <PillIcons g={g} /> : <>{CLIP}<i>{g.count}</i></>}
       </button>
       {hover ? createPortal(hover, inCard && cardRef.current ? cardRef.current : document.body) : null}
     </span>

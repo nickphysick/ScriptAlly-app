@@ -1,0 +1,107 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Responses v16 (design-refs/responses-v16/responses-v16.html, the `══ v16` block) — QcCard173's card, and QcSteps170's
+ * "card" and "compact" sizes. The list's own size ("row") is qcv169.css and is not touched from here: every steps rule
+ * below is scoped by `[data-size]`, which only the two other sizes carry.
+ *
+ * ⚠️ No page class is needed around it. brand.tsx names bare spans and <b>s as its own faces, so each face is stated
+ *    with !important.
+ * ⚠️ A status's colours arrive inline (`--c`, `--e`) from lib/stageColours. None is written here.
+ */
+
+/* ══ the four steps (ref `.stp`), both sizes ══ */
+.qr170-steps[data-size] { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; }
+.qr170-steps[data-size] .qr170-sp { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; color: #1c130f; }
+.qr170-steps[data-size] .qr170-sp + .qr170-sp::before { content: ""; position: absolute; top: 16px; right: calc(50% + 17px); left: calc(-50% + 17px); height: 1.5px; background: #1c130f; opacity: 0.75; }
+.qr170-steps[data-size] .qr170-sp.is-fut::before { opacity: 0.2 !important; }
+.qr170-steps[data-size] .qr170-sp.is-skip::before,
+.qr170-steps[data-size] .qr170-sp.is-skip + .qr170-sp::before { background: repeating-linear-gradient(90deg, #1c130f 0 2px, transparent 2px 5px); opacity: 0.5; }
+.qr170-steps[data-size] .qr170-sn { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; }
+.qr170-steps[data-size] .is-cur .qr170-sn { background: var(--c); box-shadow: inset 0 0 0 1.5px var(--e), 0 0 0 3px #fff, 0 0 0 4px var(--e); }
+.qr170-steps[data-size] :is(.is-fut, .is-skip) .qr170-sn { opacity: 0.35; box-shadow: none; background: none; }
+.qr170-steps[data-size] .qr170-sp > b { font: 400 12px/1.15 var(--sp-type) !important; color: rgba(28, 19, 15, 0.7); white-space: nowrap; }
+.qr170-steps[data-size] .qr170-sp.is-cur > b { color: #1c130f; font-size: 12.5px !important; }
+.qr170-steps[data-size] .qr170-sp > em { font: italic 400 11.5px/1.15 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.6); min-height: 13px; }
+.qr170-steps[data-size] .qr170-sp:is(.is-fut, .is-skip) > b { opacity: 0.4; }
+.qr170-steps[data-size] .qr170-arw { position: absolute; right: -6px; top: -6px; display: grid; width: 19px; height: 19px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: #2a3a52; color: #fff; box-shadow: 0 1px 3px rgba(28, 19, 15, 0.25); }
+.qr170-steps[data-size] .qr170-arw > svg { width: 100%; height: 100%; }
+/* closed: the furthest step's badge (ref `.bdg.end`) */
+.qr170-steps[data-size] .qr170-arw.d-end.d-end { background: #fff; color: #a19a92; }
+/* gone quiet: the list's sleeping z z z */
+.qr170-steps[data-size] .qr170-arw.d-quiet { padding: 0; background: #fff; color: #2a3a52; }
+.qr170-steps[data-size] .qr170-zz { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; padding-bottom: 3px; box-sizing: border-box; color: #2a3a52; }
+.qr170-steps[data-size] .qr170-zz i { font: normal 700 7px/1 var(--sp-serif) !important; }
+.qr170-steps[data-size] .qr170-zz i:nth-child(2) { font-size: 8.5px !important; transform: translateY(-2px); }
+.qr170-steps[data-size] .qr170-zz i:nth-child(3) { font-size: 10px !important; transform: translateY(-4px); }
+
+/* compact: the collection's rows (ref `.rcs.v16 .rcr .stp`) */
+.qr170-steps[data-size="compact"] .qr170-sp { gap: 5px; }
+.qr170-steps[data-size="compact"] .qr170-sn { width: 28px; height: 28px; }
+.qr170-steps[data-size="compact"] .qr170-sn > :not(.qr170-arw) svg,
+.qr170-steps[data-size="compact"] .qr170-sn > svg { width: 14px; height: 14px; }
+.qr170-steps[data-size="compact"] .qr170-sp + .qr170-sp::before { top: 14px; right: calc(50% + 15px); left: calc(-50% + 15px); }
+
+/* ══ the card (ref `.qn`): framed card A ══ */
+.qc173 {
+  position: relative; box-sizing: border-box; flex: 0 0 372px; width: 372px; padding: 6px; border-radius: 20px; background: #fff; color: #1c130f; cursor: pointer; text-align: left;
+  box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); transition: transform 0.2s, box-shadow 0.2s;
+}
+.qc173 *, .qc173 *::before, .qc173 *::after { box-sizing: border-box; }
+.qc173:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 24px 38px -22px rgba(28, 19, 15, 0.42); }
+.qc173.is-sel { box-shadow: 0 0 0 2px #2a3a52, 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
+.qc173:focus-visible { outline: 2.5px solid #6a89a7; outline-offset: 2px; }
+.qc173-in { display: flex; flex-direction: column; height: 100%; border: 1px solid #e3d5c9; border-radius: 13px; overflow: hidden; }
+.qc173-hd { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 12px 12px 14px; background: var(--c); border-bottom: 1px solid var(--e); }
+.qc173 .qr170-seal { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #2a3a52; color: #f4eee5; font: 400 13px/1 var(--sp-type) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(42, 58, 82, 0.3); }
+.qc173-who { flex: 1; min-width: 0; }
+.qc173-who > b { display: block; font: 600 16.5px/1.2 var(--sp-serif) !important; color: #1c130f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qc173-who > em { display: block; font: italic 400 13.5px/1.2 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the status label (plumage-colours-v3.json `statusLabel`): outside the frame, so the frame's clipping does not cut it */
+.qc173-lab {
+  position: absolute; top: -5px; right: 20px; z-index: 3; height: 22px; padding: 0 10px; border-radius: 11px; background: #fff;
+  box-shadow: inset 0 0 0 1px var(--e), 0 1px 2px rgba(28, 19, 15, 0.08); font: 400 13px/22px var(--sp-type) !important; color: #1c130f; white-space: nowrap; pointer-events: none;
+}
+/* the materials: the list's icon pill (ref `.mpill`) */
+.qc173 .pc3-tw { position: relative; display: block; flex: none; }
+.qc173 .pc3-tile.pc3-tile { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 1px; padding: 3px; border-radius: 10px; cursor: pointer; color: #1c130f; }
+.qc173 button.pc3-tile.pc3-tile:hover, .qc173 button.pc3-tile.pc3-tile.is-open { background: rgba(28, 19, 15, 0.05); }
+.qc173 .pc3-tile.pc3-tile:focus-visible { outline: 2px solid #2a3a52; }
+.qc173 .pc3-pill > .pc3-pi { display: grid; place-items: center; width: 22px; height: 26px; color: #3d332c; }
+.qc173 .pc3-pill > .pc3-pi > svg { width: 17px; height: 17px; }
+.qc173 .pc3-pill > .pc3-pi.is-ask { color: rgba(28, 19, 15, 0.3); }
+.qc173 .qr170-steps[data-size="card"] { padding: 18px 10px 14px; }
+/* the foot (ref `.qft`): the next move and its reason */
+.qc173-ft { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: auto; min-height: 86px; padding: 12px; background: #fbf9f6; border-top: 1px solid #efe8de; }
+.qc173 .qr170-act.qr170-act { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 16px; cursor: pointer; white-space: nowrap; font: 400 14px/1 var(--sp-type) !important; transition: background 0.12s, box-shadow 0.12s; }
+.qc173 .qr170-act.qr170-act.t-navy { background: #2a3a52; color: #fbf7f0; }
+.qc173 button.qr170-act.qr170-act.t-navy:hover { background: #334763; }
+.qc173 .qr170-act.qr170-act.t-nudge { background: #fff; color: #2a3a52; box-shadow: inset 0 0 0 1.5px #c3cbd6; }
+.qc173 button.qr170-act.qr170-act.t-nudge:hover { box-shadow: inset 0 0 0 1.5px #2a3a52; }
+.qc173 .qr170-act.qr170-act:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+.qc173 .qr170-act > span { display: inline-block; font: 600 15px/1 var(--sp-serif) !important; transition: transform 0.25s; }
+.qc173:hover .qr170-act > span { transform: translateX(4px); }
+.qc173-ft > .qr170-wait { font: 400 14px/1.2 var(--sp-type) !important; color: #5b4f47; }
+.qc173-ft > em { max-width: 100%; font: italic 400 12.5px/1.2 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* on hover the steps replay as the list's do (qcv169.css v172.1): each reached step pops in turn, the line into it
+   draws, and the current step rings once; at most 0.6s (`--qr-d`, set by the card, with each step's turn `--k`) */
+.qc173:not([data-preview]):hover .qr170-sp:is(.is-reached, .is-cur) .qr170-sn { animation: qc173-pop calc(var(--qr-d, 0.2s) * 1.1) ease-out both; animation-delay: calc(0.15s + var(--k, 0) * var(--qr-d, 0.2s)); }
+.qc173:not([data-preview]):hover .qr170-sp + .qr170-sp:is(.is-reached, .is-cur)::before { transform-origin: left; animation: qc173-draw calc(var(--qr-d, 0.2s) * 0.9) ease-out both; animation-delay: calc(0.15s + var(--k, 0) * var(--qr-d, 0.2s)); }
+.qc173 .qr170-sp.is-cur .qr170-sn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 3px var(--e); }
+.qc173:not([data-preview]):hover .qr170-sp.is-cur .qr170-sn::after { animation: qc173-ring 0.8s ease-out 1 both; animation-delay: calc(0.3s + (var(--k, 0) + 1) * var(--qr-d, 0.2s)); }
+@keyframes qc173-pop { 0% { transform: scale(0.5); opacity: 0.2; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes qc173-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes qc173-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
+
+/* an example (Nothing back yet): a drawing of the card, with nothing to press and no hover of its own */
+.qc173[data-preview], .qc173[data-preview]:hover { cursor: default; transition: none; transform: none; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
+.qc173[data-preview] .qr170-act.qr170-act, .qc173[data-preview] .pc3-tile.pc3-tile { cursor: default; }
+.qc173[data-preview]:hover .qr170-act > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qc173, .qc173 .qr170-act > span { transition: none; }
+  .qc173:hover, .qc173:hover .qr170-act > span { transform: none; }
+  .qc173.qc173:hover .qr170-sp .qr170-sn, .qc173.qc173:hover .qr170-sp::before, .qc173.qc173:hover .qr170-sp .qr170-sn::after { animation: none !important; }
+}

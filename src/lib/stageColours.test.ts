@@ -136,11 +136,11 @@ describe("Plumage colours v3 · Revise & Resubmit's stripes, on two card bands o
   const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|css)$/.test(f) && !/\.test\.tsx?$/.test(f)) files.push(p); } };
   walk("src");
   const code = (f: string) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-  it("only the grid card and the slide-in card call bandBackground or name RR_STRIPES; nothing names the offer's", () => {
+  it("only the grid card, the query card (Responses v16) and the slide-in card call bandBackground or name RR_STRIPES; nothing names the offer's", () => {
     expect(files.length).toBeGreaterThan(500);
     const users = files.filter((f) => f !== "src/lib/stageColours.ts" && /\bbandBackground\(|\bRR_STRIPES\b/.test(code(f))).sort();
     expect(files.filter((f) => /\bOFFER_STRIPES\b|\bSTRIPE_PAPER\b/.test(code(f)))).toEqual([]);
-    expect(users).toEqual(["src/components/queries/centre/QcCard152.tsx", "src/components/queries/centre/QcCard154.tsx"]);
+    expect(users).toEqual(["src/components/queries/centre/QcCard152.tsx", "src/components/queries/centre/QcCard154.tsx", "src/components/queries/centre/QcCard173.tsx"]);
   });
   it("the grid card puts it on its band only, when not quiet; the slide-in card on its strip", () => {
     const g = code("src/components/queries/centre/QcCard154.tsx");
@@ -229,6 +229,8 @@ describe("Plumage colours v1 · Dashboard and Responses restate the table", () =
   it("Responses: each tone restates the table; R&R is full; the strip is the stage, never whose move", async () => {
     const r15 = readFileSync("src/components/responses/responses15.css", "utf8");
     const r5 = readFileSync("src/components/responses/responses5.css", "utf8");
+    /* v16: the collection's heading row is the closed stage's band and edge */
+    expect(r15).toContain(`.rsp15 .rsp15-rch { min-height: 54px; background: ${STAGE_COLOURS.closed.band}; border-bottom: 1px solid ${STAGE_COLOURS.closed.edge}; }`);
     for (const [stage, c] of Object.entries(STAGE_COLOURS)) {
       expect([stage, r15.match(new RegExp(`\\[data-tone="${stage}"\\] \\{ --st: (#[0-9a-f]{6}); --sb: (#[0-9a-f]{6}); --dp: (#[0-9a-f]{6}); \\}`))?.slice(1)]).toEqual([stage, [c.tint, c.band, c.edge]]);
       const strip = r5.match(new RegExp(`\\.rsp5-dst\\[data-tone="${stage}"\\] \\{([^}]*)\\}`))?.[1] ?? "";
