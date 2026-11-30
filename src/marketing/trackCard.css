@@ -108,6 +108,8 @@
 .mk-qc-pile .mk-qc-rft span { display: block; font: italic 400 13px/1.35 var(--mk-f-serif); color: #7d7268; }
 .mk-qc-pile .mk-qc-rbtn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; font: 600 15px/1 var(--mk-f-serif); white-space: nowrap; }
 .mk-qc-pile .mk-qc-rbtn.mk-nv { background: var(--mk-navy); color: #fff; }
+/* v168's own outline (qcv152card.css `.qc152-rbtn.gh`), which the ref's lift dropped; Nick's ruling, 30 Nov. */
+.mk-qc-pile .mk-qc-rbtn.mk-gh { background: #fff; color: var(--mk-navy); box-shadow: inset 0 0 0 1.5px var(--mk-navy); }
 
 /* ── what only the story draws ── */
 .mk-qc-pile .mk-qc-odo { display: inline-flex; height: 1.25em; line-height: 1.25em; align-self: center; }

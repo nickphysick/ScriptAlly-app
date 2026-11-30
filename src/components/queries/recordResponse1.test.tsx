@@ -39,7 +39,6 @@ const DOORS: { door: string; file: string; calls: string }[] = [
   { door: "Analytics header and collapsed bar", file: "src/components/QueryAnalytics.tsx", calls: "openResponse();" },
   { door: "Responses header", file: "src/components/responses/ResponsesPage.tsx", calls: "openResponse();" },
   { door: "Responses card act", file: "src/components/responses/ResponsesPage.tsx", calls: "openResponse({ queryId: i.id" },
-  { door: "Responses answer panel", file: "src/components/responses/RspPanel.tsx", calls: "openResponse({ queryId: item.id" },
   { door: "dashboard list run()", file: "src/components/dashboard/v58/Dash58.tsx", calls: "openResponse({ queryId: a.request.queryId" },
   { door: "agent quick view", file: "src/components/agents/card/AgentCardHost.tsx", calls: "openResponse({ queryId: q.id, back: agentBack(agent) })" },
   { door: "agent panel card", file: "src/components/agents/card/HostAgentCard.tsx", calls: "openResponse({ queryId, back: agentBack(agent) })" },
@@ -132,7 +131,7 @@ describe("R6 · one writer", () => {
     expect(body).toContain("responseSaved(q.id);");
   });
   it("no re-pointed door imports the old writers; the To-do desk's own tiles are the phone's", () => {
-    for (const f of ["src/App.tsx", "src/components/dashboard/v58/Dash58.tsx", "src/components/responses/ResponsesPage.tsx", "src/components/responses/RspPanel.tsx",
+    for (const f of ["src/App.tsx", "src/components/dashboard/v58/Dash58.tsx", "src/components/responses/ResponsesPage.tsx",
       "src/components/agents/card/AgentCardHost.tsx", "src/components/agents/card/HostAgentCard.tsx", "src/components/agents/AgentList.tsx", "src/components/todo/ws/useWsCore.ts"]) {
       const s = read(f);
       expect(s, f).not.toMatch(/\b(saveResponse|recordQueryResponse)\b/);

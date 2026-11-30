@@ -566,7 +566,7 @@ if (run("S1")) test("S1 · Share your story opens the existing builder: names of
 });
 
 /* ═════ P · the panel ═════ */
-if (run("P1")) test("P1 · a row, a card and Open the card each open the existing panel, desk dimmed; Esc closes; focus returns", async ({ page }) => {
+if (run("P1")) test("P1 · a row, a card and Open the card each open the standard query card (v16.1), desk dimmed; Esc closes; focus returns", async ({ page }) => {
   const L = new Ledger("P1");
   const doors: [string, string][] = [["row", '[data-rsp15="row"]'], ["card", '[data-rsp15="track"] > [data-qc173="card"]'], ["Open the card", '[data-rsp15="open-card"]']];
   for (const [door, sel] of doors) {
@@ -576,13 +576,13 @@ if (run("P1")) test("P1 · a row, a card and Open the card each open the existin
     const id = door === "card" ? await el.getAttribute("data-id") : door === "row" ? await el.getAttribute("data-id") : await page.locator('[data-rsp15="words-note"]').getAttribute("data-id");
     if (door === "card") await el.locator('[data-qc173="band"]').click(); else await el.click();
     await page.waitForTimeout(900);
-    L.check(`${door}: ?answer= its query`, new URL(page.url().replace("#/", "")).search.includes(`answer=${id}`) || page.url().includes(`answer=${id}`), page.url());
-    L.check(`${door}: the existing panel`, (await count(page, ".rsp5-layer .rsp5-drw")) === 1, "");
+    L.check(`${door}: no ?answer=`, !page.url().includes("answer="), page.url());
+    L.check(`${door}: the standard card on its query, with its tabs`, (await count(page, `[data-side-panel][data-qp="panel"][data-qp-id="${id}"]`)) === 1 && (await count(page, '[data-side-panel][data-qp="panel"] [role="tab"]')) >= 3, "");
     const scrim = await ev<{ shown: boolean; op: number } | null>(page, `(() => { const s = document.querySelector('[data-side-scrim]'); if (!s) return null; const c = getComputedStyle(s); const r = s.getBoundingClientRect(); return { shown: c.display !== 'none' && r.width > 100, op: parseFloat(c.opacity) }; })()`);
     L.check(`${door}: the desk dimmed`, !!scrim && scrim.shown && scrim.op > 0.2, JSON.stringify(scrim));
     await page.keyboard.press("Escape");
     await page.waitForTimeout(800);
-    L.check(`${door}: Esc closes`, (await count(page, ".rsp5-layer .rsp5-drw")) === 0 && !page.url().includes("answer="), page.url());
+    L.check(`${door}: Esc closes`, (await count(page, '[data-side-panel][data-qp="panel"]')) === 0 && !page.url().includes("answer="), page.url());
     const back = await ev<boolean>(page, `(() => { const a = document.activeElement; const want = ${JSON.stringify(sel)}; const el = document.querySelector(want); return !!a && !!el && (a === el || el.contains(a) || a.closest(want) === el); })()`);
     L.check(`${door}: focus returns`, back, await ev<string>(page, `document.activeElement ? document.activeElement.outerHTML.slice(0, 80) : 'none'`));
   }

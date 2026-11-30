@@ -335,7 +335,8 @@ export const TrackFeature: React.FC<{ layout: "phone" | "desk" }> = ({ layout })
         const k = W / 342, s = 278 * k / (front.offsetWidth * PILE_SCALE);
         pile.style.transform = `translate(${4 * k - left * s}px,${14 * k - top * s}px) scale(${s})`;
         el.style.height = 458 * k + "px";
-        Object.assign(hawk.style, { left: 226 * k + "px", top: 272 * k + "px", width: 140 * k + "px" });
+        /* He stands in the gap right of the front card: the button and the quote are never under him (LT-6). */
+        Object.assign(hawk.style, { left: PHONE_HAWK.left * k + "px", top: PHONE_HAWK.top * k + "px", width: PHONE_HAWK.width * k + "px" });
         return;
       }
       const H = el.clientHeight, hr = PILE_HAWK.left + PILE_HAWK.width;
@@ -360,4 +361,6 @@ export const TrackFeature: React.FC<{ layout: "phone" | "desk" }> = ({ layout })
 };
 /** The front card's scale in the pile, and where the ref stands the hawk in it (`.pile .front`, `.pile .hawk`). */
 const PILE_SCALE = .76;
+/** The phone's hawk, in the 342-wide frame: his right edge meets the screen's at 390. */
+const PHONE_HAWK = { left: 291, top: 318, width: 75 } as const;
 const PILE_HAWK = { left: 450, top: 420, width: 175 } as const;

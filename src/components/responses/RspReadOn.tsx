@@ -4,8 +4,8 @@
  *
  * Responses v15 Phase D (ref `summary`, `carousel`, `carWire`) — THE LINE OF FACTS and AGENTS WHO WANT TO READ ON.
  *
- * ⚠️ THE CARD IS QcCard173 (v16): the Queries list's row stood up as a card. Its click opens the answer in the existing
- *    panel (`?answer=`); its button runs the row's own journey (`rowAct`), as on the Queries list. Agents who already
+ * ⚠️ THE CARD IS QcCard173 (v16): the Queries list's row stood up as a card. Its click opens the standard
+ *    query card; its button runs the row's own journey, as on the Queries list. Agents who already
  *    have the writer's pages stay in the carousel, showing the wait and no button.
  * ⚠️ ARROWS AND DOTS ONLY ABOVE THREE CARDS (the ref's rule). The fading edge shows only where more cards lie.
  * ⚠️ EVERY FIGURE IS lib/responses (`factsLine`, `carouselOrder`): your move first, then the newest answer.

@@ -1,0 +1,42 @@
+[
+ {
+  "where": "carousel card: population: a card opened",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-tom-ellery\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":1,\"agent\":\"Tom Ellery\"}"
+ },
+ {
+  "where": "carousel card: nothing of the old panel",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "Open the card: population: a card opened",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-eleanor-whitlock\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":1,\"agent\":\"Eleanor Whitlock\"}"
+ },
+ {
+  "where": "Open the card: nothing of the old panel",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "collection row: population: a card opened",
+  "ok": true,
+  "detail": "{\"ids\":[\"rs15-q-full-ben-okafor\"],\"from\":\"other\",\"w\":559.3345947265625,\"tabs\":[\"tracking\",\"agent\",\"materials\",\"notes\"],\"dim\":1,\"old\":1,\"agent\":\"Ben Okafor\"}"
+ },
+ {
+  "where": "collection row: nothing of the old panel",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "population: the sources were read",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no import of it in src/",
+  "ok": true,
+  "detail": ""
+ }
+]

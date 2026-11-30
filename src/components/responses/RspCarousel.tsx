@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Responses — the request words other surfaces share: the steps' words (`STEP_WORD`) and a request's own action
- * (`cardAct`), read by the answer panel (RspPanel), In their words and the phone's Responses screen.
+ * (`cardAct`), read by In their words and the phone's Responses screen.
  *
  * ⚠️ Responses v15 retired this file's carousel and its card (`ReqCard`): "Agents who want to read on" is RspReadOn.tsx,
  *    on the Query Centre's own grid card. The file keeps its name so the phone's import is untouched.

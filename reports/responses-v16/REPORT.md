@@ -87,3 +87,8 @@ Proofs: `mutation-proofs.txt`. All eight rs16 locks went red under their named b
    Keep them different, or bring the card into line? The words already match.
 2. `QcMatTile`'s pill icons are now their own part (`PillIcons`), so the example can draw them with nothing to press. No change to its DOM.
 3. The three rs15 reds on the base (A1G at 1280, G1's 30, N1's picker) are for whoever owns those changes.
+
+## 9. Deployed
+
+https://scriptally-dev.web.app serves `index-DDA5GUop.js`, `release:"3b32ba140"`, branch `…-tj12-qld1-ltc1-tj121-rs16` (it contains `25285e86c`, what dev
+served before). Hosting only; no rules, no functions. The next dev deploy builds on it.

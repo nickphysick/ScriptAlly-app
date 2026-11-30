@@ -8,10 +8,12 @@ v16 changes three things; everything else stays as v15 (below).
 
 - **The carousel and Nothing back yet's example draw `QcCard173`** (queries/centre, `qcv173.css`): the Queries list's row
   stood up as a card, 372 wide. `QcCard154` stays everywhere else. Its band is `bandBackground`; its label is the status.
-- **The card's next move is the list row's, word for word and journey for journey (`lib/nextCell172`).** The ref and the
-  prompt name `next169`, which Query list default v1 retired on the dev line the same morning. Waiting reads "They reply
-  by 12 Dec", not "Wait for a reply". The card keeps the ref's navy button (the list's is an outline). R3 reads the list's
-  own cells, so the two pages cannot disagree.
+- **The card's Next cell IS the list row's** (v16.1, `QcNext172` over queryListDefault.css `.qld-nx`): words
+  (`lib/nextCell172`), journey, class and states. The ref's navy button and `next169` are superseded. R12 compares them.
+- **Every door on Responses opens the standard query card** (v16.1, `openQueryPanel(id, "other")`); `RspPanel` and `?answer=`
+  are gone. An old `?answer=` link opens the card once and loses the parameter. The card's button passes its request to the
+  same door, so Send, Offer and Close open over the page as on the Dashboard. Focus goes back to the opener: the card's host
+  would give it to `query-row-{id}`, the carousel's card, whichever control was pressed (R3B).
 - **`QcSteps170` is the one four-steps column:** `row` (the list, byte-identical: `qcRow170Dom.test.tsx`), `card`,
   `compact` (+ `closed` = Got as far as). Sizes other than `row` carry `data-size`; qcv173.css draws nothing without it.
 - **The Rejection collection is built as the Queries list:** framed card A, heading row in the closed grey (never blush),

@@ -1,0 +1,82 @@
+[
+ {
+  "where": "Clara Beaumont: the standard journey (send), in the standard host, about this agent",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Clara Beaumont: no drawer, no old panel",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Clara Beaumont: Esc leaves it, with nothing said",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Clara Beaumont: focus comes back to the card",
+  "ok": true,
+  "detail": "rs15-q-full-clara-beaumont"
+ },
+ {
+  "where": "Tom Ellery: the standard journey (offer), in the standard host, about this agent",
+  "ok": true,
+  "detail": "{\"kind\":\"offer\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Tom Ellery: no drawer, no old panel",
+  "ok": true,
+  "detail": "{\"kind\":\"offer\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Tom Ellery: Esc leaves it, with nothing said",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Tom Ellery: focus comes back to the card",
+  "ok": true,
+  "detail": "rs15-q-full-tom-ellery"
+ },
+ {
+  "where": "Jonathan Marsh: the standard journey (send), in the standard host, about this agent",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Jonathan Marsh: no drawer, no old panel",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Jonathan Marsh: Esc leaves it, with nothing said",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Jonathan Marsh: focus comes back to the card",
+  "ok": true,
+  "detail": "rs15-q-full-jonathan-marsh"
+ },
+ {
+  "where": "Daniel O’Rourke: the standard journey (send), in the standard host, about this agent",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Daniel O’Rourke: no drawer, no old panel",
+  "ok": true,
+  "detail": "{\"kind\":\"send\",\"host\":\"panel\",\"named\":true,\"drawer\":0,\"old\":0}"
+ },
+ {
+  "where": "Daniel O’Rourke: Esc leaves it, with nothing said",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Daniel O’Rourke: focus comes back to the card",
+  "ok": true,
+  "detail": "rs15-q-full-daniel-o-rourke"
+ }
+]

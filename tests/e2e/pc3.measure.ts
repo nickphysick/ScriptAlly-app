@@ -500,22 +500,8 @@ test.describe("Plumage colours v3 — the rendered locks", () => {
       if (OFFER_STATUS.has(s)) L1.check(`Birds-eye ${s} ${b.id}: flat duck egg`, b.bg === rgb(DUCK) && b.img === "none", `${b.bg} / ${b.img}`);
     }
 
-    /* Responses: the strip per answer; an offer's flat duck egg; the grid cards there carry the label and the tile */
-    await openRoute(page, "/queries/responses", DESK);
-    await page.waitForTimeout(1500);
-    const rc = page.locator("[data-qc154='card'] >> visible=true");
-    L3.check("Responses: grid cards on show", (await rc.count()) > 0, `${await rc.count()}`);
-    const rcl = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc154='card']")].filter((c) => c.getBoundingClientRect().width > 0)
-      .map((c) => ({ id: c.dataset.id, labels: c.querySelectorAll("[data-pc3='label']").length, clip: c.querySelectorAll(".qc1533-clip").length })));
-    for (const c of rcl) L3.check(`Responses card ${c.id}: one label, no paperclip`, c.labels === 1 && c.clip === 0, JSON.stringify(c));
-    if (await rc.count()) { await press(rc.first().locator("[data-qc154='name']").first()); await page.waitForTimeout(1200); }
-    const rsp = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-rsn='status']")].filter((e) => e.getClientRects().length).map((e) => {
-      const cs = getComputedStyle(e); return { status: e.dataset.tone ?? "", bg: cs.backgroundColor, img: cs.backgroundImage };
-    }));
-    if (rsp.length) for (const r of rsp) {
-      L2.check(`Responses strip (${r.status}): no stripes`, !/repeating-linear-gradient/.test(r.img), r.img.slice(0, 50));
-      if (r.status === "offer") L1.check("Responses strip (offer): flat duck egg", r.bg === rgb(DUCK) && r.img === "none", `${r.bg} / ${r.img}`);
-    } else L3.note("Responses strip", "no response open to read");
+    /* Responses: its query cards are QcCard173 (rs16 R2 reads their bands and labels) and the answer panel's strip is
+       retired (Responses v16.1), so there is nothing of the grid card's to read there */
     L1.done(4); L2.done(4); L3.done(30);
   });
 

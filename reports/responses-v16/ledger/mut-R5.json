@@ -2,7 +2,7 @@
  {
   "where": "1280 population: the example is QcCard173, once",
   "ok": true,
-  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial→\",\"over\":[2.671875,-13.703125,2.671875,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,47.359375]}"
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial\",\"over\":[2.671875,-13.703125,2.671875,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,47.359375]}"
  },
  {
   "where": "1280 nothing in it takes focus",
@@ -27,7 +27,7 @@
  {
   "where": "1280 its next move, drawn",
   "ok": true,
-  "detail": "Send your partial→"
+  "detail": "Send your partial"
  },
  {
   "where": "1280 the three headings line up",
@@ -37,7 +37,7 @@
  {
   "where": "1512 population: the example is QcCard173, once",
   "ok": true,
-  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial→\",\"over\":[-36,-13.703125,-36,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,8.6875]}"
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial\",\"over\":[-36,-13.703125,-36,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,8.6875]}"
  },
  {
   "where": "1512 nothing in it takes focus",
@@ -62,7 +62,7 @@
  {
   "where": "1512 its next move, drawn",
   "ok": true,
-  "detail": "Send your partial→"
+  "detail": "Send your partial"
  },
  {
   "where": "1512 the three headings line up",
@@ -72,7 +72,7 @@
  {
   "where": "1717 population: the example is QcCard173, once",
   "ok": true,
-  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial→\",\"over\":[-70.15625,-13.703125,-70.171875,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,-25.484375]}"
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial\",\"over\":[-70.15625,-13.703125,-70.171875,-7.703125],\"h\":[304,304,304],\"fth\":[1092.984375,1092.984375,1092.984375],\"ex\":[9.296875,-25.484375]}"
  },
  {
   "where": "1717 nothing in it takes focus",
@@ -97,7 +97,7 @@
  {
   "where": "1717 its next move, drawn",
   "ok": true,
-  "detail": "Send your partial→"
+  "detail": "Send your partial"
  },
  {
   "where": "1717 the three headings line up",
@@ -107,7 +107,7 @@
  {
   "where": "1120 population: the example is QcCard173, once",
   "ok": true,
-  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial→\",\"over\":[29.328125,-13.703125,29.34375,-7.703125],\"h\":[304,304,304],\"fth\":[1150.75,1150.75,1150.75],\"ex\":[9.296875,74.03125]}"
+  "detail": "{\"n\":1,\"old\":0,\"foc\":0,\"scale\":1,\"act\":\"Send your partial\",\"over\":[29.328125,-13.703125,29.34375,-7.703125],\"h\":[304,304,304],\"fth\":[1150.75,1150.75,1150.75],\"ex\":[9.296875,74.03125]}"
  },
  {
   "where": "1120 nothing in it takes focus",
@@ -132,6 +132,6 @@
  {
   "where": "1120 its next move, drawn",
   "ok": true,
-  "detail": "Send your partial→"
+  "detail": "Send your partial"
  }
 ]
