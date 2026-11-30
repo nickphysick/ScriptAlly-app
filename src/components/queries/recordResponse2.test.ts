@@ -47,7 +47,6 @@ describe("D2 · every desktop door calls openResponse", () => {
     ["src/components/todo/ws/useWsCore.ts", /openResponse\(\{ queryId: sel\.query\.id, onSaved:/],
     ["src/components/dashboard/v58/Dash58.tsx", /responseHosted\(\)\) \{ openResponse\(\{ queryId: a\.request\.queryId, from: "dashboard" \}\)/],
     ["src/components/responses/ResponsesPage.tsx", /openResponse\(\{ queryId: i\.id, from: "other" \}\)/],
-    ["src/components/responses/RspPanel.tsx", /openResponse\(\{ queryId: item\.id, from: "other" \}\)/],
     ["src/components/QueryAnalytics.tsx", /openResponse\(\);/],
   ];
   for (const [f, re] of DOORS) it(f, () => { expect(read(f)).toMatch(re); });

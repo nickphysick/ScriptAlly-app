@@ -226,19 +226,13 @@ describe("Plumage colours v1 · Dashboard and Responses restate the table", () =
       expect([f, c.match(/\[data-kind="offer"\] \{ --t: (#[0-9a-f]{6}); \}/)?.[1]]).toEqual([f, STAGE_COLOURS.offer.tint]);
     }
   });
-  it("Responses: each tone restates the table; R&R is full; the strip is the stage, never whose move", async () => {
+  it("Responses: each tone restates the table (the answer panel and its strip are retired, v16.1)", () => {
     const r15 = readFileSync("src/components/responses/responses15.css", "utf8");
-    const r5 = readFileSync("src/components/responses/responses5.css", "utf8");
     /* v16: the collection's heading row is the closed stage's band and edge */
     expect(r15).toContain(`.rsp15 .rsp15-rch { min-height: 54px; background: ${STAGE_COLOURS.closed.band}; border-bottom: 1px solid ${STAGE_COLOURS.closed.edge}; }`);
     for (const [stage, c] of Object.entries(STAGE_COLOURS)) {
       expect([stage, r15.match(new RegExp(`\\[data-tone="${stage}"\\] \\{ --st: (#[0-9a-f]{6}); --sb: (#[0-9a-f]{6}); --dp: (#[0-9a-f]{6}); \\}`))?.slice(1)]).toEqual([stage, [c.tint, c.band, c.edge]]);
-      const strip = r5.match(new RegExp(`\\.rsp5-dst\\[data-tone="${stage}"\\] \\{([^}]*)\\}`))?.[1] ?? "";
-      expect([stage, strip.match(/#[0-9a-f]{6}/)?.[0]]).toEqual([stage, c.band]);
     }
-    const { stripTone } = await import("../components/responses/RspPanel");
-    expect(stripTone({ group: "more", row: { status: QueryStatus.REVISE_RESUBMIT } } as never)).toBe("full");
-    expect(stripTone({ group: "passed", row: { status: QueryStatus.REJECTED } } as never)).toBe("closed");
   });
 });
 
