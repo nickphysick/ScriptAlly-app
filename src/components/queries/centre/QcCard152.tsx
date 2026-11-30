@@ -153,6 +153,9 @@ export interface QcCard152Props {
    *  from these agents; and delete it (the existing delete behind its existing confirm) */
   moveTo?: { agents: { id: string; name: string; agency: string | null }[]; onMove: (agentId: string) => Promise<boolean> } | null;
   onDeleteQuery?: (() => void) | null;
+  /** Query card v169 — the page guide's practice query (Pip): the PRACTICE tag, stripes on the strip, nothing editable and
+   *  nothing written; its Agent tab is this one line */
+  practice?: { agentLine: string } | null;
   /** Query card v168 — the Materials tab's own editing: each group's step materials and their save (QcMaterials158) */
   matEdit?: (Omit<MatEdit168, "chips"> & { env: MatEnv }) | null;
 }
@@ -234,7 +237,7 @@ const PLAY_MS = 2600;
 export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const { row: r, nowMs, d } = p;
   /* v169 — desktop only: below 768 the card is exactly what it was (the phone's To-do sheet draws this component) */
-  const k169 = !useIsMobile();
+  const k169 = !useIsMobile() && !mut168("169E1");
   const first = p.first || "the agent";
   /* Stage colours v1 — the strip is the card's stage Band in ink (the sheen on an offer); gone quiet (the grid card's
      own test, lib/qc154 `isQuietCard`) fades that band to white. Its words are v152.2's. The card publishes its stage's
@@ -275,7 +278,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   }, [local168?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const ed168 = useEditRule168(r.id, (msg, undo) => setLocal168({ msg, onUndo: undo, n: Date.now() }), () => rootRef.current);
   const toast = local168 ? { msg: local168.msg, onUndo: local168.onUndo ? () => { const u = local168.onUndo; setLocal168(null); u?.(); } : null } : p.toast ?? null;
-  const live168 = !p.desk && !!p.onFoot;
+  const live168 = !p.desk && !!p.onFoot && !p.practice;
   /* every other door on the card goes through the rule: unchanged, what is open closes and the click goes on */
   const g168 = (go: () => void) => ed168.guard(go);
   /* v168 §5 — the band's ⋯ (in the pencil's place): its menu, and the move list by the agent's name */
@@ -581,6 +584,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   }, shown0);
   /* v169 — the agent's latest reply is the big slip, earlier ones are quiet; before any reply the query itself is */
   const roles = k169 ? roles169(thread) : null;
+  if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "old") roles.set(k, "slip");
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
   const trackingPane = (
     <div className={`qc152-th${buildId === r.id && !k169 ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
@@ -632,7 +636,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* v158 §3 / v167 §B — the Agent tab: three tiles, what the agent asks for, and the row to the agent's full card. Every
      value is the agent's own record (lib/qcCardView). A tile or the asks list opens the agent's card at that detail.
      The agent is always named, never a pronoun. */
-  const agentPane = (
+  const agentPane = p.practice ? <p className="qc139-pagent" data-qc139="pip-agent">{p.practice.agentLine}</p> : (
     <AgentTab158 first={first} initials={r.initials} nowMs={nowMs} weeks={d.agentWeeks} nrmn={d.nrmn} how={d.how} queriedVia={d.queriedVia}
       sentMs={r.sentMs ?? null} lastHeardMs={d.lastHeardMs} lastHeardWhat={d.lastHeardWhat ?? null} k169={k169 ? { heard: heard169(d.steps), heardWords: heardWords169(d.steps) } : null} asks={ask} hasAsks={d.asks.length > 0}
       onOpen={(k) => g168(() => (profileIn && p.onSaveProfile ? openProf(k) : p.onAgentField(k === "weeks" ? "reply" : k === "method" ? "method" : "materials")))}
@@ -644,7 +648,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
      its own items here, saved through its step's own save with the date unchanged (the page's `matEdit`); a pending
      group's ghost row keeps v167's door, the send journey. The tab never changes. */
   /* v169 — a closed query shows what went, never a request that will not be answered now */
-  const groups = materialGroups(d.steps, { nowMs }).filter((g) => !(k169 && g.pending && d.state === "closed"));
+  const groups = materialGroups(d.steps, { nowMs }).filter((g, i) => !(k169 && g.pending && d.state === "closed") && !(mut168("169C2") && i > 0));
   const matEdit0 = live168 && p.matEdit ? {
     ...p.matEdit,
     chips: (id: string, mats: StepMaterial[], onChange: (m: StepMaterial[]) => void, stepMs: number) => (
@@ -665,7 +669,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   return (
     <PopCtx.Provider value={pop}>
     <Edit168Ctx.Provider value={ed168}>
-    <div ref={rootRef} className={`qc149c qcv-legacy qc152${k169 ? ` k169${playing ? " k169-play" : ""}` : ""}`} data-k169-desk={k169 && p.desk ? "" : undefined} data-qc149c="card" data-qc152="card" data-mode={view === "read" ? "view" : view} data-view={view} data-qc163-stage={stage}
+    <div ref={rootRef} className={`qc149c qcv-legacy qc152${k169 ? ` k169${playing ? " k169-play" : ""}` : ""}`} data-k169-practice={k169 && p.practice ? "" : undefined} data-k169-desk={k169 && p.desk ? "" : undefined} data-qc149c="card" data-qc152="card" data-mode={view === "read" ? "view" : view} data-view={view} data-qc163-stage={stage}
       data-lean={view === "read" && !jOpen && !p.editingId && !ed168.open && !prof ? undefined : "flat"} data-qc167-prof={prof ? prof.k : undefined} data-qc167-jc={p.composer ? "" : undefined} data-id={r.id} data-state={d.state} data-j={jOpen ? "" : undefined} data-phase={d.foot?.phase ?? undefined}
       data-stage={stage} data-quiet={quiet ? "" : undefined} data-qc164="" data-qc168-open={ed168.open ?? undefined} style={stageVars}>
       <div ref={inRef} className="qc152-in">
@@ -674,7 +678,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           {p.backTo ? <button type="button" className="qc152-bkto" data-qc152="back-to" onClick={() => g168(p.backTo!.onBack)}>← {p.backTo.label}</button> : null}
           {/* v164 — the four-step track and the status name; the footer says whose move it is */}
           <span className="qc164-st" data-qc164="status" role="img" aria-label={ss.label}>
-            {k169 ? (
+            {k169 && !mut168("169H1") ? (
               /* v169 — the current mark is a white capsule on the track, holding the mark and the status name */
               <span className="qc164-trk" data-qc164="track" aria-hidden="true"><Track169 t={ss.track} status={r.status} name={ss.name} /></span>
             ) : <>
@@ -696,7 +700,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
         </div>
         <div className="qc152-agent">
           <span className="qc152-disc" aria-hidden="true">{r.initials}</span>
-          <div className="qc152-who"><div ref={nameRef} className="qc152-nm qcv-open-nm" data-qc149c="name">{r.agentName}</div><div className="qc152-ag" data-qc164="agency">{r.agency || ""}</div></div>
+          <div className="qc152-who">{p.practice ? <span className="k169-ptag" data-qc139="ptag">PRACTICE</span> : null}<div ref={nameRef} className="qc152-nm qcv-open-nm" data-qc149c="name">{r.agentName}</div><div className="qc152-ag" data-qc164="agency">{r.agency || ""}</div></div>
           {/* v164 — no status label (the strip names it); the day sits at the row's end, by the strip's old rule */}
           {k169 ? <span className="k169-since" data-k169="since" {...why("Counted from the step’s date. Change it on its step in Tracking")}>{sinceLine(r.status, d.steps, d.closedMs, nowMs)}</span>
             : d.state !== "closed" && r.dayN != null ? <span className="qc164-day" data-qc164="day" {...why("Counted from the day you queried. Change that date on its step in Tracking")}>Day {r.dayN}</span> : null}
@@ -731,7 +735,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           /* v152.2 §3.2 — the footer: two lines, the button, and the quieter link. v158.1: with more than one action it is
              two rows (Foot, below) */
           const ft = footer1522({ ...d.foot, state: d.state, status: r.status, first, nowMs });
-          const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn" } } : null;
+          const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn", ...(p.practice ? { "data-door": ft.button.act } : {}) } as Record<string, string> } : null;
           const linkA = ft.link ? { label: ft.link.label, act: ft.link.act as string, run: () => g168(() => p.onFoot?.(ft.link!.act)), hook: { "data-qc1522": "foot-link" } } : null;
           const repliedA = ft.replied ? { label: ft.replied.label, act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-replied" } } : null;
           return <Foot late={ft.late} icon={ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
