@@ -32,7 +32,7 @@ const PREFIX = "q169-";
 const DAY = 86_400_000;
 const NOW = Date.now();
 /* at local noon, so a day is never split by the clock */
-const at = (ago) => { const d = new Date(NOW - ago * DAY); d.setHours(12, 0, 0, 0); return Math.min(d.getTime(), NOW); };
+const at = (ago) => { const d = new Date(NOW - ago * DAY); d.setHours(12, 0, 0, 0); return ago < 0 ? d.getTime() : Math.min(d.getTime(), NOW); };
 const iso = (ago) => new Date(at(ago)).toISOString();
 
 async function wipe() {

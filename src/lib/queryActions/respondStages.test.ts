@@ -144,7 +144,7 @@ describe("M10 · the colour", () => {
     expect(toneStatus(QueryStatus.FULL_SENT, null, null)).toBe(QueryStatus.FULL_SENT);
     expect(toneStatus(QueryStatus.FULL_SENT, "of", null)).toBe(QueryStatus.OFFER);
     expect(toneStatus(QueryStatus.QUERIED, "no", null)).toBe(QueryStatus.REJECTED);
-    expect(toneOf(QueryStatus.OFFER)).toEqual({ disc: STAGE_COLOURS.offer.band, wash: STAGE_COLOURS.offer.tint, mark: STAGE_COLOURS.offer.rim });
+    expect(toneOf(QueryStatus.OFFER)).toEqual({ disc: STAGE_COLOURS.offer.tint, wash: STAGE_COLOURS.offer.tint, mark: STAGE_COLOURS.offer.rim });
     expect(toneOf(QueryStatus.PARTIAL_SENT)?.disc).toBe(STAGE_COLOURS.partial.bandRequested);
     /* the mark is the stage's rim (its strongest), not its paler mark: they differ on Queried and Closed */
     expect(toneOf(QueryStatus.QUERIED)?.mark).toBe(STAGE_COLOURS.queried.rim);

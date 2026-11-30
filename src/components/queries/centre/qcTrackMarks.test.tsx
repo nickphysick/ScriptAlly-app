@@ -12,8 +12,8 @@ import { readFileSync } from "node:fs";
 import { QueryStatus } from "../../../types";
 import { card154, row154 } from "./qc154.fixture";
 
-const SEAL_SOLID_HEAD = 'd="M12.00 2.40A2.78';
-const SEAL_OUTLINE_HEAD = 'd="M12.00 3.20A2.55';
+const SEAL_SOLID_HEAD = 'fill-rule="evenodd"'; /* Query card v169: the filled nib */
+const SEAL_OUTLINE_HEAD = '13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2Z"';
 
 /** each node's inner markup, in order */
 const nodes = (h: string) => {
@@ -85,6 +85,7 @@ describe("SM3-10 the R&R card's current step", () => {
   it("every other status's current step is byte-identical to today's (Resubmitted keeps Full Sent's mark)", () => {
     for (const s of Object.values(QueryStatus)) {
       if (s === QueryStatus.REVISE_RESUBMIT) continue;
+      if (s === QueryStatus.OFFER || s === QueryStatus.SIGNED) { expect(curOf(s), s).toContain("M12 5.2C14.5 7.9"); continue; } /* Query card v169: the nib */
       expect(curOf(s), s).toBe(today.currentStep[s]);
     }
     expect(curOf(QueryStatus.RESUBMITTED)).toBe(today.currentStep[QueryStatus.FULL_SENT]);

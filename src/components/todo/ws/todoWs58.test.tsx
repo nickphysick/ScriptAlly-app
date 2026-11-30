@@ -101,13 +101,13 @@ describe("v58 phase 2 — the glyph's disc is the query's stage", () => {
       expect(v["--tws58-edge"], r.title).toBe(STAGE_COLOURS[st].edge);
     }
   });
-  it("an offer row's band is the offer's flat duck egg, its ink ink (Plumage colours v2)", () => {
+  it("an offer row's band is the offer's flat navy, its ink cream (Query card v169)", () => {
     seed.tasks = [task("t9", "offer_received", "q9")]; seed.agents = [agent("a9", "Marcus Hale")];
     seed.queries = [query("q9", "a9", QueryStatus.OFFER)];
     const rows = rowsOf(withListOpen(render, todoTaskScope("u1", "m1")));  /* RE-POINTED (To-do start v2): the list opened first */
     expect(rows.length).toBeGreaterThan(0);
     expect(styleOf(rows[0].tag)["--tws58-band"]).toBe(STAGE_COLOURS.offer.band);
-    expect(styleOf(rows[0].tag)["--tws58-ink"]).toBe("#1c130f");
+    expect(styleOf(rows[0].tag)["--tws58-ink"]).toBe("#f4eee5");
   });
 });
 

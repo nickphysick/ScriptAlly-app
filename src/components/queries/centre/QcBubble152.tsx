@@ -52,6 +52,9 @@ export const VIA_ICON: Record<"email" | "form" | "post", React.ReactNode> = {
   post: <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 5.5 8 2.5l5.5 3v6L8 14.5l-5.5-3z" /><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v6" /></svg>,
 };
 
+/** Query card v169 — the offer card's picture: ONE swappable asset (the illustrator's art replaces the file; bump the ?v=) */
+export const OFFER_HAWK = "/images/offer-hawk.png?v=1";
+
 export interface BubbleProps {
   side: "me" | "them";
   status: QueryStatus | null;
@@ -90,7 +93,7 @@ export interface BubbleProps {
   noteSub?: string | null;
   /** Query card v169 (the slide-in card on a desktop only) — the agent's seal in the bubble, the sent or received marker on
    *  the mark, the latest reply's postmark. Absent: the bubble's DOM is exactly what it was. */
-  q169?: { role: Role169; vars: Record<string, string>; hawk?: React.ReactNode } | null;
+  q169?: { role: Role169; vars: Record<string, string> } | null;
 }
 
 export const Bubble: React.FC<BubbleProps> = (b0) => {
@@ -125,7 +128,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
           <div className="qc152-qx">
             <div className="qc152-r1">
-              <b data-qc152="msg-title">{b.title}</b>
+              {q?.role === "offer" ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}
               {b.nth ? <span className="qc152-nth" data-qc152="nth">{b.nth}</span> : null}
               {b.draft ? <span className="qc152-drt" data-qc152="draft-mark">· draft</span> : null}
               {tail === "r1" ? room : null}
@@ -134,12 +137,13 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
             {b.wordsFirst ? quote : null}
             {b.chips || viaText ? <div className="qc152-r2">{b.chips}{viaText ? <em data-qc152="via">{viaText}</em> : null}{tail === "r2" ? room : null}</div> : null}
             {b.wordsFirst ? null : quote}
+            {q?.role === "offer" && b.stamp ? <div className="k169-odt" data-k169="offer-date">{b.stamp}</div> : null}
             {b.sub ? <div className="qc1522-sb" data-qc1522="sub">{b.sub}{tail === "sub" ? room : null}</div> : null}
           </div>
         </div>
         {ts ? <span className="qc152-ts" data-qc152="msg-date">{ts}</span> : null}
         {pm ? <span className={`k169-pm${pm.length > 2 ? " y" : ""}`} data-k169="postmark"><span>{pm.map((x) => <i key={x}>{x}</i>)}</span></span> : null}
-        {q?.hawk ?? null}
+        {q?.role === "offer" ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
         {b.mark}
         {b.after}
       </div>

@@ -21,10 +21,10 @@
  *   Queried            ring                    Full requested     dashed ring + full centre
  *   Partial requested  dashed ring + half      Full sent          ring + full centre
  *   Partial sent       ring + half             Revise & Resubmit  recycle arrows (in a ring at 16px+)
- *   Offer, Signed      the star seal           Closed             ring + a horizontal bar
+ *   Offer, Signed      ring + the pen nib      Closed             ring + a horizontal bar
  *
- * The paths of the three v3 marks (the seal, its outline, the arrows) are the reference's own, copied
- * from its "Path data" block — never redrawn. `statusMarksV3.test.tsx` holds them to it.
+ * The paths are the references' own, never redrawn: the arrows from status-marks-v3.html's "Path data" block, the nib
+ * from query-card-v169.html (Query card v169 retired the star seal). `statusMarksV3.test.tsx` holds them to it.
  *
  * ⚠️ THE SHAPE CARRIES EVERYTHING; COLOUR CARRIES NOTHING. One ink (or the ghost's grey, or the
  * parent's colour under `tone="inherit"`), no per-status hue. `currentColor` takes the one colour to
@@ -36,7 +36,7 @@
  * ⚠️ WHERE THE DRAWING COLLAPSES, THE NAME DOES NOT. The accessible name and the tooltip always say
  * which status it is:
  *   · Rejected, Withdrawn and No Response draw the one closed mark.
- *   · Signed draws Offer's seal.
+ *   · Signed draws Offer's nib.
  *   · Resubmitted draws Full Sent's mark (a dashed ring round a full centre would be Full Requested's,
  *     a mark that says the agent is asking when you have answered).
  *
@@ -47,10 +47,14 @@
  * `tone` picks the colour: "ink" (the default), "ghost" (the old `ghost` prop, still honoured: the same
  * mark in neutral grey, opacity left to external CSS) or "inherit" (no colour set, so the mark takes
  * the parent's — the track's own CSS colours its steps). `reached={false}` draws Offer and Signed as
- * the outline seal, for a step not yet reached; every other status ignores it.
+ * the nib's outline, for a step not yet reached; every other status ignores it.
  */
 import React from "react";
 import { QueryStatus } from "../types";
+import { PHONE_SEAL, phoneView } from "../lib/phoneOffer";
+/* Query card v169 — what sits on the Offer's navy, and the phone's own (each inside its own side of 768px) */
+import "../lib/phoneOffer.css";
+import "./queries/centre/offer169.css";
 import { normalizeStatus, getStatusLabel } from "./StatusPill";
 
 /** Legend source: map over this and render the actual <StatusDot> — never redraw copies. */
@@ -77,8 +81,8 @@ type CentreKind = "none" | "half" | "full" | "bar";
 interface DotSpec {
   ring: RingKind;
   centre: CentreKind;
-  /** Offer and Signed are not a ring at all — they are the star seal. */
-  seal?: true;
+  /** Offer and Signed — the pen nib inside the ring (the outline nib while the step is not reached). */
+  nib?: true;
   /** Revise & Resubmit — the recycle arrows (inside the ring at 16px and over). */
   arrows?: true;
 }
@@ -92,7 +96,7 @@ const STATUS_DOT_MAP: Record<QueryStatus, DotSpec> = {
   [QueryStatus.FULL_SENT]: { ring: "solid", centre: "full" },
   /* v3 — the recycle arrows: the manuscript goes round again */
   [QueryStatus.REVISE_RESUBMIT]: { ring: "solid", centre: "none", arrows: true },
-  [QueryStatus.OFFER]: { ring: "solid", centre: "none", seal: true },
+  [QueryStatus.OFFER]: { ring: "solid", centre: "none", nib: true },
   /* ⚠️ ALL THREE CLOSED STATUSES DRAW THE SAME MARK — the drawing collapses, the name does not. */
   [QueryStatus.REJECTED]: { ring: "solid", centre: "bar" },
   [QueryStatus.WITHDRAWN]: { ring: "solid", centre: "bar" },
@@ -104,8 +108,8 @@ const STATUS_DOT_MAP: Record<QueryStatus, DotSpec> = {
      have answered. So the drawing collapses onto Full Sent, exactly as the closed set does, and the
      accessible name and tooltip say which. (reports/query-actions-v1 "Decisions I made".) */
   [QueryStatus.RESUBMITTED]: { ring: "solid", centre: "full" },
-  /* v3 — SIGNED draws Offer's seal; the name and the tooltip say "Signed" */
-  [QueryStatus.SIGNED]: { ring: "solid", centre: "none", seal: true },
+  /* v3 — SIGNED draws Offer's nib; the name and the tooltip say "Signed" */
+  [QueryStatus.SIGNED]: { ring: "solid", centre: "none", nib: true },
 };
 
 /**
@@ -153,14 +157,11 @@ const RING_R = 10;
 const CENTRE_R = 6.5;
 
 /* ── the v3 marks: the reference's "Path data", verbatim (design-refs/status-marks-v3.html) ── */
-/** Offer and Signed: one filled path, the star cut out of it (fill-rule evenodd). */
-const SEAL_SOLID =
-  "M12.00 2.40A2.78 2.78 0 0 1 16.80 3.69A2.78 2.78 0 0 1 20.31 7.20A2.78 2.78 0 0 1 21.60 12.00A2.78 2.78 0 0 1 20.31 16.80A2.78 2.78 0 0 1 16.80 20.31A2.78 2.78 0 0 1 12.00 21.60A2.78 2.78 0 0 1 7.20 20.31A2.78 2.78 0 0 1 3.69 16.80A2.78 2.78 0 0 1 2.40 12.00A2.78 2.78 0 0 1 3.69 7.20A2.78 2.78 0 0 1 7.20 3.69A2.78 2.78 0 0 1 12.00 2.40ZM12.00 6.70L13.41 10.36L17.33 10.57L14.28 13.04L15.29 16.83L12.00 14.70L8.71 16.83L9.72 13.04L6.67 10.57L10.59 10.36Z";
-/** An Offer step not yet reached: the seal's outline (stroke 2, no fill)… */
-const SEAL_OUTLINE =
-  "M12.00 3.20A2.55 2.55 0 0 1 16.40 4.38A2.55 2.55 0 0 1 19.62 7.60A2.55 2.55 0 0 1 20.80 12.00A2.55 2.55 0 0 1 19.62 16.40A2.55 2.55 0 0 1 16.40 19.62A2.55 2.55 0 0 1 12.00 20.80A2.55 2.55 0 0 1 7.60 19.62A2.55 2.55 0 0 1 4.38 16.40A2.55 2.55 0 0 1 3.20 12.00A2.55 2.55 0 0 1 4.38 7.60A2.55 2.55 0 0 1 7.60 4.38A2.55 2.55 0 0 1 12.00 3.20Z";
-/** …with a small filled star inside it. */
-const SEAL_OUTLINE_STAR = "M12.00 7.80L13.12 10.66L16.18 10.84L13.81 12.79L14.59 15.76L12.00 14.10L9.41 15.76L10.19 12.79L7.82 10.84L10.88 10.66Z";
+/** Query card v169 — Offer and Signed: the pen nib inside the ring (design-refs/query-card-v169, the mock's own path, never
+ *  redrawn). Even-odd, so the breather hole and the slit are see-through. The first sub-path alone is its outline, for an
+ *  Offer step not yet reached. */
+const NIB_BODY = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2Z";
+export const NIB = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2 11.3a1.2 1.2 0 1 0-2.4 0a1.2 1.2 0 1 0 2.4 0ZM11.62 12.5h.76v4.9h-.76Z";
 /** Revise & Resubmit at 16px and over: four strokes at 1.8 inside the ring. */
 const RR_INNER = ["M7.63 10.6A4.76 4.76 0 0 1 16.2 9.76", "M16.37 7.3V9.87H13.79", "M16.37 13.4A4.76 4.76 0 0 1 7.8 14.24", "M7.63 16.7V14.13H10.21"] as const;
 /** Revise & Resubmit under 16px: the two arrows alone, larger, at the set's stroke 2, no ring. */
@@ -169,16 +170,27 @@ const RR_SMALL = ["M4.2 9.5A8.5 8.5 0 0 1 19.5 8", "M19.8 3.6V8.2H15.2", "M19.8 
 const RR_RING_FROM = 16;
 
 const renderRing = (spec: DotSpec, size: number, reached: boolean): React.ReactNode => {
-  if (spec.seal) {
-    if (!reached) {
-      return (
-        <>
-          <path d={SEAL_OUTLINE} strokeLinejoin="round" />
-          <path d={SEAL_OUTLINE_STAR} fill="currentColor" stroke="none" />
-        </>
-      );
+  if (spec.nib) {
+    /* below 768px nothing changed (lib/phoneOffer) */
+    if (phoneView()) {
+      if (!reached) {
+        return (
+          <>
+            <path d={PHONE_SEAL.outline} strokeLinejoin="round" />
+            <path d={PHONE_SEAL.star} fill="currentColor" stroke="none" />
+          </>
+        );
+      }
+      return <path d={PHONE_SEAL.solid} fill="currentColor" fillRule="evenodd" stroke="none" />;
     }
-    return <path d={SEAL_SOLID} fill="currentColor" fillRule="evenodd" stroke="none" />;
+    return (
+      <>
+        <circle cx={12} cy={12} r={RING_R} />
+        {reached
+          ? <path d={NIB} fill="currentColor" fillRule="evenodd" stroke="none" />
+          : <path d={NIB_BODY} strokeWidth={1.4} strokeLinejoin="round" />}
+      </>
+    );
   }
   if (spec.arrows) {
     if (size < RR_RING_FROM) {
@@ -220,7 +232,7 @@ export interface StatusDotProps {
   /** The mark's colour: "ink" (default), "ghost" (neutral grey), or "inherit" — no colour set on the
    *  svg, so the mark takes `currentColor` from its parent. An explicit tone wins over `ghost`. */
   tone?: "ink" | "ghost" | "inherit";
-  /** Offer and Signed only: `false` draws the outline seal (a step not yet reached). Default true;
+  /** Offer and Signed only: `false` draws the nib's outline (a step not yet reached). Default true;
    *  every other status ignores it. */
   reached?: boolean;
   /** Decorative: a text status label sits directly beside the dot, so hide it from the

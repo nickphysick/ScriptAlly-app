@@ -23,7 +23,7 @@ import { writerExpectedUnknownWrite } from "../expectedDate";
 import { MONTHS_SHORT } from "../dates";
 import { WEEKDAY } from "./logStages";
 import { capFirst, sampleName, type Sample } from "./sample";
-import { STAGE_COLOURS, stageOf, statusBand } from "../stageColours";
+import { STAGE_COLOURS, lightBand, stageOf } from "../stageColours";
 import { liveCount } from "../dashBreakdown";
 import { isRequest, isResponse } from "../packageMetrics";
 
@@ -294,7 +294,7 @@ export function headline(o: { kind: RKind | null; first: string; recorded: boole
 export function toneOf(status: QueryStatus | string | null): { disc: string; wash: string; mark: string } | null {
   if (!status) return null;
   const st = STAGE_COLOURS[stageOf(status)];
-  const requestedShade = stageOf(status) === "partial" || stageOf(status) === "full" ? st.bandRequested : statusBand(status);
+  const requestedShade = stageOf(status) === "partial" || stageOf(status) === "full" ? st.bandRequested : lightBand(status);
   return { disc: requestedShade, wash: st.tint, mark: st.rim };
 }
 /** the status the form takes its colour from: the query's, until a reply is picked; a revision reads as full */

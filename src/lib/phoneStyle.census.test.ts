@@ -23,6 +23,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { STAGE_COLOURS, STAGE_INK } from "./stageColours";
+import { PHONE_OFFER } from "./phoneOffer";
 
 const BASELINE = "src/lib/phoneStyle.baseline.json";
 const KINDS = ["font", "hex", "legacy", "radius", "shadow"] as const;
@@ -33,6 +34,8 @@ type Counts = Record<Kind, number>;
 const PALETTE = new Set([
   "#f2eee8", "#ffffff", "#2a3a52", "#1f2633", "#4a4f5a", "#6b6f78", "#c9d2df", "#e8c8bc", "#7a3f31", "#efebe4", "#ece7de", "#222f44",
   ...Object.values(STAGE_COLOURS).flatMap((c) => Object.values(c)), STAGE_INK,
+  /* Query card v169: the phone keeps the Offer it had (lib/phoneOffer) */
+  ...Object.values(PHONE_OFFER),
 ].map((h) => h.toLowerCase()));
 const SIZES = new Set([56, 28, 20, 16, 14, 12]);
 

@@ -22,7 +22,9 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const markup = () => renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "desk" }));
 
 describe("a stage colour is read from the table, never written", () => {
-  const hexes = [...new Set([...Object.values(STAGE_COLOURS), NO_QUERY_RIM].flatMap((c) => Object.values(c) as string[]))];
+  const hexes = [...new Set([...Object.values(STAGE_COLOURS), NO_QUERY_RIM].flatMap((c) => Object.values(c) as string[]))]
+    /* Query card v169: the Offer is the brand's own navy, which is not a stage's alone */
+    .filter((h) => h !== STAGE_COLOURS.offer.band);
   const rgbOf = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const files = readdirSync(DIR).filter((f) => /\.(tsx?|css|json)$/.test(f) && f !== SELF);
   it("the sweep is not vacuous", () => { expect(hexes.length).toBeGreaterThan(20); expect(files).toEqual(expect.arrayContaining(CARD)); });

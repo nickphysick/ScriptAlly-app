@@ -20,6 +20,7 @@
  *     the names fade in, and the news pill comes last. Reduced motion: it all just appears.
  * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
  */
+import { bandInk } from "../../../lib/stageColours";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
@@ -711,7 +712,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, l
           <div><b>{peekRow.name}</b>{peekRow.agency ? <small>{peekRow.agency}</small> : null}</div>
           <button type="button" className="dbw-x" data-dbw="peek-close" aria-label="Close" onClick={() => setPeek(null)}>{SV(IC.x)}</button>
         </div>
-        <span className="dbw-stl" data-dbw="peek-stage" style={{ background: bandOf(peekRow.status), boxShadow: `inset 0 0 0 1px ${edgeOf(peekRow.status)}` }}>{stageWord(peekRow.status)}{u ? ` · ${n ? `${n} ` : ""}${u}` : ""}</span>
+        <span className="dbw-stl" data-dbw="peek-stage" style={{ background: bandOf(peekRow.status), color: bandInk(peekRow.status), boxShadow: `inset 0 0 0 1px ${edgeOf(peekRow.status)}` }}>{stageWord(peekRow.status)}{u ? ` · ${n ? `${n} ` : ""}${u}` : ""}</span>
         <ul className="dbw-vt" data-dbw="peek-steps">
           {sh.steps.map((st, i) => st.k === "done"
             ? <li key={i} data-k="done"><i style={{ background: bandOf(st.status!), boxShadow: `inset 0 0 0 1px ${edgeOf(st.status!)}` }} />{stageWord(st.status!)}<span>{dm(st.d, nowMs)}</span></li>

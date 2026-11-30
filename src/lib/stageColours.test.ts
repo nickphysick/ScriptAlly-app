@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { QueryStatus } from "../types";
-import {
+import { lightBand,
   ACCENT_INK, RR_STRIPES, STAGE_COLOURS, STAGE_INK, STAGE_STATUSES,
   bandBackground, bandInk, quietBackground, stageInk, stageOf, statusBand,
 } from "./stageColours";
@@ -37,16 +37,15 @@ const STATUS_OF: Record<string, QueryStatus> = {
 };
 
 describe("Plumage colours v3 · the table", () => {
-  it("Queried, Partial and Closed are v1's pack hex for hex (band = the sent shade); the Offer is v2's; Full is v3's", () => {
+  it("Queried, Partial and Closed are v1's pack hex for hex (band = the sent shade); Full is v3's; the Offer is navy (Query card v169)", () => {
     for (const k of ["queried", "partial", "closed"] as const) {
       const p = PACK.stages[k];
       const band = p.band ?? p.bandSent;
       expect([k, STAGE_COLOURS[k]]).toEqual([k, { band, bandRequested: p.bandRequested ?? band, tint: p.tint, edge: p.edge, mark: p.mark, rim: p.rim, rimHi: p.rimHi }]);
     }
-    expect(STAGE_COLOURS.offer).toEqual(V2.stages.offer);
     expect(STAGE_COLOURS.full).toEqual(V3.stages.full);
     expect(STAGE_COLOURS.full).toEqual({ band: "#b9c9da", bandRequested: "#d3deea", tint: "#eff3f7", edge: "#9fb3c8", mark: "#6f8fb0", rim: "#6f8fb0", rimHi: "#d3deea" });
-    expect(STAGE_COLOURS.offer).toEqual({ band: "#c5e0d8", bandRequested: "#c5e0d8", tint: "#eef6f3", edge: "#a9cdc2", mark: "#7fb3a5", rim: "#7fb3a5", rimHi: "#e2f0ec" });
+    expect(STAGE_COLOURS.offer).toEqual({ band: "#2a3a52", bandRequested: "#2a3a52", tint: "#e4e8ee", edge: "#c9d0da", mark: "#2a3a52", rim: "#2a3a52", rimHi: "#e4e8ee" });
   });
   it("Queried and Closed are unchanged", () => {
     expect(STAGE_COLOURS.queried).toMatchObject({ band: "#efe6d6", tint: "#f8f4ed", edge: "#e0d2bb", mark: "#dccdb3", rim: "#bfa87e", rimHi: "#f3ead9" });
@@ -62,15 +61,15 @@ describe("Plumage colours v3 · the table", () => {
 });
 
 describe("Plumage colours v3 · the status band", () => {
-  it("is v1's statusBand with the Offer from v2 and Full from v3, and covers every status", () => {
+  it("is v1's statusBand with the Offer navy (Query card v169) and Full from v3, and covers every status", () => {
     expect(Object.keys(V2_BAND).map((k) => STATUS_OF[k]).sort()).toEqual([...Object.values(QueryStatus)].sort());
-    for (const [name, hex] of Object.entries(V2_BAND)) expect([name, statusBand(STATUS_OF[name])]).toEqual([name, hex]);
+    for (const [name, hex] of Object.entries(V2_BAND)) expect([name, statusBand(STATUS_OF[name])]).toEqual([name, name === "Offer" || name === "Signed" ? "#2a3a52" : hex]);
   });
   it("partial and full have two shades; every other stage one", () => {
     expect([statusBand(QueryStatus.PARTIAL_REQUESTED), statusBand(QueryStatus.PARTIAL_SENT)]).toEqual(["#f1d9cf", "#e8c0af"]);
     expect([statusBand(QueryStatus.FULL_REQUESTED), statusBand(QueryStatus.FULL_SENT)]).toEqual(["#d3deea", "#b9c9da"]);
     expect([statusBand(QueryStatus.REVISE_RESUBMIT), statusBand(QueryStatus.RESUBMITTED)]).toEqual(["#d3deea", "#b9c9da"]);
-    expect([statusBand(QueryStatus.OFFER), statusBand(QueryStatus.SIGNED)]).toEqual(["#c5e0d8", "#c5e0d8"]);
+    expect([statusBand(QueryStatus.OFFER), statusBand(QueryStatus.SIGNED)]).toEqual(["#2a3a52", "#2a3a52"]);
     for (const s of ["queried", "offer", "closed"] as const) expect(STAGE_COLOURS[s].bandRequested).toBe(STAGE_COLOURS[s].band);
     expect(statusBand(null)).toBe("#efe6d6");
     expect(statusBand("not a status")).toBe("#efe6d6");
@@ -79,13 +78,24 @@ describe("Plumage colours v3 · the status band", () => {
     expect(quietBackground(QueryStatus.QUERIED)).toBe("linear-gradient(90deg, #efe6d6 0, #efe6d6 26%, #fff 82%)");
     expect(quietBackground(QueryStatus.PARTIAL_SENT)).toBe("linear-gradient(90deg, #e8c0af 0, #e8c0af 26%, #fff 82%)");
   });
-  it("text and marks: ink on every band, the offer's included", () => {
+  it("text and marks: ink on every band, cream on the offer's navy (Query card v169)", () => {
     expect([STAGE_INK, V2.ink, V2.offerInk, V3.ink]).toEqual(["#1c130f", "#1c130f", "#1c130f", "#1c130f"]);
-    for (const s of Object.values(QueryStatus)) expect([s, bandInk(s)]).toEqual([s, STAGE_INK]);
-    for (const s of Object.keys(STAGE_COLOURS) as (keyof typeof STAGE_COLOURS)[]) expect([s, stageInk(s)]).toEqual([s, STAGE_INK]);
+    for (const s of Object.values(QueryStatus)) expect([s, bandInk(s)]).toEqual([s, stageOf(s) === "offer" ? "#f4eee5" : STAGE_INK]);
+    for (const s of Object.keys(STAGE_COLOURS) as (keyof typeof STAGE_COLOURS)[]) expect([s, stageInk(s)]).toEqual([s, s === "offer" ? "#f4eee5" : STAGE_INK]);
   });
-  it("the accent inks are v2's", () => {
-    expect(ACCENT_INK).toEqual(V2.accentInk);
+  it("an Offer's light shade is the pale navy, every other status's its band", () => {
+    for (const s of Object.values(QueryStatus)) expect([s, lightBand(s)]).toEqual([s, stageOf(s) === "offer" ? "#e4e8ee" : statusBand(s)]);
+  });
+  it("D1 (Query card v169): no duck egg in the table or any component, CSS included; the phone's own is lib/phoneOffer", () => {
+    const all: string[] = [];
+    const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|css)$/.test(f) && !/\.test\.tsx?$/.test(f)) all.push(p); } };
+    walk("src");
+    const egg = /#(c5e0d8|eef6f3|a9cdc2|7fb3a5|e2f0ec|2f5a4e|54786e)\b/i, star = /M12\.00 2\.40A2\.78/;
+    const hits = all.filter((f) => egg.test(readFileSync(f, "utf8")) || star.test(readFileSync(f, "utf8")));
+    expect(hits.sort()).toEqual(["src/lib/phoneOffer.css", "src/lib/phoneOffer.ts"]);
+  });
+  it("the accent inks are v2's, the offer's navy", () => {
+    expect(ACCENT_INK).toEqual({ ...V2.accentInk, offer: "#2a3a52" });
   });
 });
 
@@ -128,7 +138,7 @@ describe("Plumage colours v3 · Revise & Resubmit's stripes, on two card bands o
   });
   it("bandBackground is the stripes for Revise & Resubmit only, the flat status band for every other status", () => {
     for (const s of Object.values(QueryStatus)) expect([s, bandBackground(s)]).toEqual([s, s === QueryStatus.REVISE_RESUBMIT ? RR_STRIPES : statusBand(s)]);
-    for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) expect([s, bandBackground(s)]).toEqual([s, "#c5e0d8"]);
+    for (const s of [QueryStatus.OFFER, QueryStatus.SIGNED]) expect([s, bandBackground(s)]).toEqual([s, "#2a3a52"]);
     expect(bandBackground(QueryStatus.RESUBMITTED)).toBe("#b9c9da");
     expect(bandBackground(null)).toBe("#efe6d6");
   });
@@ -231,7 +241,7 @@ describe("Plumage colours v1 · Dashboard and Responses restate the table", () =
     /* v16: the collection's heading row is the closed stage's band and edge */
     expect(r15).toContain(`.rsp15 .rsp15-rch { min-height: 54px; background: ${STAGE_COLOURS.closed.band}; border-bottom: 1px solid ${STAGE_COLOURS.closed.edge}; }`);
     for (const [stage, c] of Object.entries(STAGE_COLOURS)) {
-      expect([stage, r15.match(new RegExp(`\\[data-tone="${stage}"\\] \\{ --st: (#[0-9a-f]{6}); --sb: (#[0-9a-f]{6}); --dp: (#[0-9a-f]{6}); \\}`))?.slice(1)]).toEqual([stage, [c.tint, c.band, c.edge]]);
+      expect([stage, r15.match(new RegExp(`\\[data-tone="${stage}"\\] \\{ --st: (#[0-9a-f]{6}); --sb: (#[0-9a-f]{6}); --dp: (#[0-9a-f]{6}); \\}`))?.slice(1)]).toEqual([stage, [c.tint, stage === "offer" ? c.tint : c.band, c.edge]]); /* v169: the offer's words sit on the pale navy */
     }
   });
 });
@@ -275,7 +285,7 @@ describe("Plumage colours v1 · the Query Centre's stylesheets restate the table
     expect(SLIP_TONE_FILL[slipTone(QueryStatus.REJECTED)]).toBe("#eceae6");
   });
   it("group swatches: Offers, Materials, Nudge due, Watch and wait, Gone quiet (unchanged), Closed; a Status group its stage", () => {
-    expect(sectionSwatch("attention", "offer")).toBe("#c5e0d8");
+    expect(sectionSwatch("attention", "offer")).toBe("#2a3a52");
     expect(sectionSwatch("attention", "materials")).toBe("#f1d9cf"); /* Phase 2: the Partial requested band */
     expect(sectionSwatch("attention", "nudge")).toBe("#efe6d6");
     expect(sectionSwatch("attention", "agent")).toBe("#efe6d6");
@@ -300,8 +310,8 @@ describe("Plumage colours v1 · the Query Centre's stylesheets restate the table
     expect(LEGACY_TONE_FILL_153).toEqual({ sand: "#efe7da", rose: "#ecd6d2", blue: "#d9e1ea", heather: "#e7d6dc" });
   });
   it("STATUS_FILL and STATUS_PALE are the five stages' band and tint (Who replied's cap reads them)", () => {
-    expect(STATUS_FILL).toEqual({ sand: "#efe6d6", pink: "#e8c0af", navy: "#b9c9da", sage: "#c5e0d8", grey: "#eceae6" });
-    expect(STATUS_PALE).toEqual({ sand: "#f8f4ed", pink: "#f9f0ec", navy: "#eff3f7", sage: "#eef6f3", grey: "#f6f5f3" });
+    expect(STATUS_FILL).toEqual({ sand: "#efe6d6", pink: "#e8c0af", navy: "#b9c9da", sage: "#2a3a52", grey: "#eceae6" });
+    expect(STATUS_PALE).toEqual({ sand: "#f8f4ed", pink: "#f9f0ec", navy: "#eff3f7", sage: "#e4e8ee", grey: "#f6f5f3" });
     expect(readFileSync("src/lib/qc1512.ts", "utf8").match(/export const STATUS_(FILL|PALE)[^;]*;/gs)!.join("")).not.toMatch(/#[0-9a-f]{6}/i);
   });
   it("Phase 2: the log-a-query slip keeps its stage tone; each Birds-eye current bar takes its status's band inline", () => {

@@ -1,0 +1,6 @@
+/* The phone's Offer, frozen (lib/phoneOffer): the three sheets that restate the Offer's colours, as they were, below 768px. */
+@media (max-width: 767.98px) {
+.rsp15.rsp15 [data-tone="offer"] { --st: #eef6f3; --sb: #c5e0d8; --dp: #a9cdc2; }
+.d58.d58.d2 .d2-feed .df1-crow[data-kind="offer"] { --t: #eef6f3; }
+.df1-entry.df1-entry[data-kind="offer"] { --t: #eef6f3; }
+}

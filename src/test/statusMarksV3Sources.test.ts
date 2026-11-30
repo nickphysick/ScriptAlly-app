@@ -34,6 +34,7 @@ const walk = (d: string) => {
 walk(SRC);
 const read = (f: string) => readFileSync(join(SRC, f), "utf8");
 
+const NIB_HEAD = "M12 5.2C14.5 7.9 15.9 10.4 15.9 12.3L13.6 17.4H10.4L8.1 12.3C8.1 10.4 9.5 7.9 12 5.2ZM13.2"; /* Query card v169 */
 const SEAL_SOLID_HEAD = "M12.00 2.40A2.78 2.78 0 0 1 16.80 3.69";
 const OLD_PAGES = ["M7 3.5h7l4 4V20.5H7z", "M10 5h14l7 7v23H10z", "M5.5 2.5h9l4.5 4.5v14.5h-13.5z"];
 
@@ -44,9 +45,10 @@ describe("SM3-8 one drawing", () => {
     expect(files).toContain("marketing/marketingMarks.tsx");
   });
 
-  it("the seal is drawn only by StatusDot and the landing's glyph row; no old page survives", () => {
+  it("the nib is drawn only by StatusDot and the landing's glyph row; the star is the phone's alone; no old page survives", () => {
     const seal = files.filter((f) => !SKIP.has(f) && read(f).includes(SEAL_SOLID_HEAD));
-    expect(seal.sort()).toEqual(["components/StatusDot.tsx", "marketing/marketingMarks.tsx"]);
+    expect(seal).toEqual(["lib/phoneOffer.ts"]);
+    expect(files.filter((f) => !SKIP.has(f) && read(f).includes(NIB_HEAD)).sort()).toEqual(["components/StatusDot.tsx", "marketing/marketingMarks.tsx"]);
     const pages = files.filter((f) => !SKIP.has(f) && OLD_PAGES.some((p) => read(f).includes(p)));
     expect(pages, "an old offer page is still drawn").toEqual([]);
   });

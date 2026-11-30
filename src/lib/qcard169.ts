@@ -7,7 +7,7 @@
  * tab draws a status in. The card (QcCard152 and its tabs) draws it; nothing here writes.
  */
 import { QueryStatus } from "../types";
-import { STAGE_COLOURS, STAGE_TRACKING, stageOf, statusBand, type Stage } from "./stageColours";
+import { STAGE_COLOURS, STAGE_TRACKING, lightBand, stageOf, type Stage } from "./stageColours";
 import { slipDir, type SlipDir } from "./qc153";
 import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
 
@@ -30,8 +30,7 @@ export function roles169(items: readonly ThreadItem[]): Map<string, Role169> {
 
 /** The shade the tabs, the discs and the small marks draw a status in: its band, but never an Offer's navy — that is the
  *  pale navy (the Offer's tint). Requested and sent keep their own shades. */
-export const softBand = (status: QueryStatus | string): string =>
-  stageOf(status) === "offer" ? STAGE_COLOURS.offer.tint : statusBand(status);
+export const softBand = lightBand;
 /** the mark's ink on that shade: navy on the Offer's, ink on every other */
 export const softInk = (status: QueryStatus | string): string => (stageOf(status) === "offer" ? "#2a3a52" : "#1c130f");
 export const softOf = (stage: Stage): string => (stage === "offer" ? STAGE_COLOURS.offer.tint : STAGE_COLOURS[stage].bandRequested);
@@ -107,3 +106,6 @@ export const heardWords169 = (steps: readonly ThreadStepIn[]): string | null => 
   if (!s.kind && s.status === QueryStatus.OFFER) return "offered to represent you";
   return heardWhat(s);
 };
+
+/** "Greg offered to represent you" — under "Congratulations!", the one place the app voices a view on news */
+export const offerLine169 = (first: string): string => `${first.charAt(0).toUpperCase()}${first.slice(1)} offered to represent you`;

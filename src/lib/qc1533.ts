@@ -15,6 +15,7 @@
  *    given a date: an undated send is "Sent later", an undated ask is "Asked".
  * ⚠️ Empty groups are left out. With no pieces and no package there is no tab at all, never an empty one.
  */
+import { PHONE_OFFER_ACCENT, phoneView } from "./phoneOffer";
 import { QueryStatus, type Query } from "../types";
 import { formatQueryMaterial } from "./materials";
 import { partialAsked } from "./qcCardStory";
@@ -86,11 +87,12 @@ export interface TabAccent { accent: string; ink: string; rest: string }
    slip preview takes the grid card's stage accent too (the v153 tone accents are gone). */
 /** Plumage colours v1 — the accent is the stage's edge, the ink the JSON's `accentInk` (Plumage colours v2). Closed keeps Queried's sand accent (the pack
  *  names four; a closed card's was sand before, and stays so). */
+const OFFER_ACCENT: TabAccent = { accent: "#c9d0da", ink: "#2a3a52", rest: "#505d71" };
 export const TAB_ACCENT_157: Record<Stage, TabAccent> = {
   queried: { accent: "#e0d2bb", ink: "#5e4c36", rest: "#7b6c5a" },
   partial: { accent: "#e2b09c", ink: "#7a4532", rest: "#926657" },
   full: { accent: "#9fb3c8", ink: "#3d5673", rest: "#60748c" },
-  offer: { accent: "#a9cdc2", ink: "#2f5a4e", rest: "#54786e" },
+  get offer() { return phoneView() ? PHONE_OFFER_ACCENT : OFFER_ACCENT; },
   closed: { accent: "#e0d2bb", ink: "#5e4c36", rest: "#7b6c5a" },
 };
 export const tabAccent157 = (status: QueryStatus | string): TabAccent => TAB_ACCENT_157[stageOf(status)];

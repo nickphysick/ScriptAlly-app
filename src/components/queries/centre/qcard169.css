@@ -168,6 +168,29 @@
 .k169 .k169-nst > span, .k169 .k169-nst svg { width: 13px !important; height: 13px !important; }
 .k169 .nx-nc { background: var(--tint); }
 
+/* ═══ D · the offer: navy, the nib, and a white lifted card; a pass is plain grey ═══ */
+.k169[data-stage="offer"] .qc152-band[data-stage] { color: #f4eee5; }
+.k169[data-qc164][data-stage="offer"] .qc152-band[data-stage] :is(.qc152-x, .qc152-bkto) { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.k169[data-qc164][data-stage="offer"] .qc152-band[data-stage] :is(.qc152-x, .qc152-bkto):hover { background: rgba(255, 255, 255, 0.26); }
+.k169[data-stage="offer"] .k169-n.cur { background: #fff; box-shadow: none; color: #2a3a52; }
+.k169[data-stage="offer"] .qc152-rb :is(.qc152-fg, .qc152-fc) { color: #2a3a52; }
+.k169[data-stage="offer"] .qc152-rb .qc152-fg svg { color: #2a3a52 !important; }
+.k169[data-qc164] .qc152-m.k169-offer .qc152-bx { display: flex; align-items: center; min-height: 128px; padding: 20px 132px 20px 18px; rotate: -1.5deg; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf, 0 18px 26px -16px rgba(28, 19, 15, 0.5), 0 2px 4px rgba(28, 19, 15, 0.06) !important; }
+.k169[data-qc164] .qc152-m.k169-offer .qc152-bw { gap: 16px; position: relative; z-index: 1; }
+.k169[data-qc164] .qc152-m.k169-offer .qc152-r1 b { display: block; font: 600 23px/1.15 var(--sp-serif) !important; color: #1c130f; }
+.k169 .qc152-m.k169-offer .k169-ot2 { display: block; margin-top: 5px; font: 400 16px/1.3 var(--sp-serif) !important; color: #3d332c; }
+.k169 .k169-odt { margin-top: 7px; font: 400 13.5px/1 var(--sp-type) !important; color: #6f655c; }
+.k169[data-qc164] .qc152-m.k169-offer :is(.qc152-r2, .qc1522-sb, .qc152-ts, .qc152-tsp) { display: none; }
+.k169[data-qc164] .qc152-m.k169-r:is(.k169-offer, [data-status="Offer"]) .qc152-g0 > span:not(.k169-sl) svg { color: #2a3a52 !important; box-shadow: 0 0 0 1px #c9d0da; }
+.k169[data-qc164] .qc152-m.me:is([data-status="Signed"], [data-kind="told"]) .qc152-g0 svg { color: #2a3a52 !important; }
+.k169[data-qc164] .qc152-m.me[data-kind="told"] .qc152-g0 { background: #e4e8ee; }
+.k169 .k169-hawk { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 100px; height: 100px; border-radius: 50%; object-fit: contain; box-shadow: 0 0 0 1px #e3dbcf; }
+.k169[data-qc164] .qc152-m.k169-pass .qc152-bx { padding: 13px 16px 13px 14px; border-radius: 14px 14px 14px 5px; background: #eceae6; box-shadow: inset 0 0 0 1px #d9d5cd !important; }
+.k169[data-qc164] .qc152-m.k169-pass .qc152-g0 { background: #8a8580; box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(28, 19, 15, 0.18); }
+.k169[data-qc164] .qc152-m.k169-pass .qc152-g0.grey svg { color: #1c130f !important; stroke: currentColor; }
+.k169[data-qc164] .qc152-m.k169-pass .qc152-r1 b { font: 400 18px/1.25 var(--sp-serif) !important; color: #3f3a35; }
+.k169[data-qc164] .qc152-m.k169-pass .qc152-ts { right: 16px; bottom: 11px; color: #6f6a65; }
+
 /* ═══ the footer's wait ═══ */
 .k169 .k169-wb { display: block; width: 150px; height: 4px; margin-top: 6px; border-radius: 2px; background: #e7ddd0; overflow: hidden; }
 .k169 .k169-wb > i { display: block; height: 100%; border-radius: 2px; background: #2a3a52; }

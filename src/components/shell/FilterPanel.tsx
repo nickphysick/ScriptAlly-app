@@ -39,8 +39,8 @@ export const FILTER_ICONS: Record<FilterIcon, React.ReactNode> = {
   you: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="M9 5.6v4.1M9 12.2v.1" /></svg>,
   clock: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="M9 5.4V9l2.5 1.6" /></svg>,
   plane: <svg {...S}><path d="M15.5 2.5 2.5 8l5 1.8L9.3 15z" /><path d="M15.5 2.5 7.5 9.8" /></svg>,
-  /** the Offer status mark (StatusDot's star seal), as a line */
-  seal: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="m9 5.6 1 2.2 2.4.3-1.8 1.6.5 2.4L9 10.9l-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" /></svg>,
+  /** the Offer status mark (StatusDot's pen nib, its outline scaled to this grid), as a line */
+  seal: <svg {...S}><circle cx="9" cy="9" r="6.5" /><path d="M9 4.6C10.6 6.4 11.5 8 11.5 9.2L10 12.5H8L6.5 9.2C6.5 8 7.4 6.4 9 4.6Z" /></svg>,
   reply: <svg {...S}><path d="M3 4.5h12v8H8l-3.2 2.6V12.5H3z" /></svg>,
   doc: <svg {...S}><path d="M4.5 2.5h6l3 3v10h-9z" /><path d="M7 9h4.5M7 12h4.5" /></svg>,
 };
