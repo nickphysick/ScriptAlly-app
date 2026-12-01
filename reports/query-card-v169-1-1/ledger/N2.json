@@ -1,0 +1,42 @@
+[
+ {
+  "name": "1440 quiet",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "1440 quiet1",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "1440 quiet2",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 14 May\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet1",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "1366 quiet2",
+  "ok": true,
+  "got": "{\"lead\":\"Gone quiet\",\"sub\":\"No reply since 1 Oct\",\"btns\":[\"Heard back? Record it:link:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"ul\":[\"underline\"],\"fits\":true}"
+ },
+ {
+  "name": "the link opens Record a response",
+  "ok": true,
+  "got": "\"\""
+ },
+ {
+  "name": "…as the menu item does",
+  "ok": true,
+  "got": "\"\""
+ }
+]

@@ -71,9 +71,9 @@ describe("SM3-1 nib (Query card v169)", () => {
         const h = draw(s, { overrideSize: px });
         const p = paths(h);
         expect(p, `${s} @${px}: one path`).toHaveLength(1);
-        expect(attr(p[0], "d"), `${s} @${px}: the reference's nib`).toBe(NIB);
+        expect(attr(p[0], "d"), `${s} @${px}: the reference's nib`).toBe(px < 16 ? NIB.slice(0, NIB.indexOf("Z") + 1) : NIB); /* v169.1.1: solid under 16 */
         expect(attr(p[0], "fill"), `${s} @${px}`).toBe("currentColor");
-        expect(attr(p[0], "fill-rule"), `${s} @${px}`).toBe("evenodd");
+        expect(attr(p[0], "fill-rule"), `${s} @${px}`).toBe(px < 16 ? null : "evenodd");
         expect(attr(p[0], "stroke"), `${s} @${px}`).toBe("none");
         expect(circles(h), `${s} @${px}: no ring`).toBe(0);
         expect(attr(p[0], "transform"), `${s} @${px}`).toBe("translate(12 11.3) scale(1.55) translate(-12 -11.3)");
