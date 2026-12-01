@@ -28,7 +28,7 @@ const CASES: [string, QcRow, string, string | null][] = [
   ["materials, no date", row(Q.PARTIAL_REQUESTED, -5, null), "Partial requested on 24 November. *No send-by date set*.", "Mark partial sent → sent"],
   ["offer", row(Q.OFFER, -3, 11), "Offer received on 26 November. *Answer the offer*, and tell the others.", "Answer the offer → offer"],
   ["within window", row(Q.FULL_SENT, -40, 30), "Full sent on 20 October. *They reply by 29 December*, in 4 wks.", "Record a response → resp"],
-  ["inside the grace", row(Q.QUERIED, -60, -13), "Queried on 30 September. *They reply by 16 November*, 13 days over.", "Record a response → resp"],
+  ["inside the grace", row(Q.QUERIED, -60, -13), "Queried on 30 September. *Reply was due 16 November*, 13 days over.", "Record a response → resp"],
   ["nudge due", row(Q.QUERIED, -70, -15), "Queried on 20 September. Their reply was due 14 November, *2 wks over*.", "Log a nudge → nudge"],
   ["gone quiet", row(Q.QUERIED, -140, -80), "Queried on 12 July. Their reply was due 10 September, 11 wks over. *Gone quiet*: nudge or close it.", "Nudge or close → nudge"],
   ["gone quiet, no date", row(Q.QUERIED, -100, null), "Queried on 21 August. No reply in 14 wks. *Gone quiet*: nudge or close it.", "Nudge or close → nudge"],

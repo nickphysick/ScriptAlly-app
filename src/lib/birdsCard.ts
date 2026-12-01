@@ -13,7 +13,7 @@
 import { QueryStatus } from "../types";
 import { STAGE_NAME, type QcRow } from "./qcSummary";
 import { closedMs172, nextMs172, offerMs172, stand172 } from "./smart172";
-import { nextCell172, span172 } from "./nextCell172";
+import { nextCell172, replyLead172, span172 } from "./nextCell172";
 import type { Stamped } from "./queryState";
 import type { DrawerMode } from "./queryActions/drawerStore";
 
@@ -67,7 +67,7 @@ export function birdsCard(r: QcRow, nowMs: number): BirdsCard {
       const n = left ?? 0;
       const line = n < 0 ? null : nextCell172(r, nowMs).line;
       return { k, act: { label: "Record a response", mode: "resp" },
-        lead: [t(`${was}. `), b(`They reply by ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.${line ? ` ${line[0].toUpperCase()}${line.slice(1)}.` : ""}`)] };
+        lead: [t(`${was}. `), b(`${replyLead172(-n)} ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.${line ? ` ${line[0].toUpperCase()}${line.slice(1)}.` : ""}`)] };
     }
     case "nudge": return { k, act: { label: "Log a nudge", mode: "nudge" },
       lead: at != null && left != null ? [t(`${was}. Their reply was due ${longDay(at, nowMs)}, `), b(`${span172(-left)} over`), t(".")] : [t(`${was}. `), b("Nudge due"), t(".")] };

@@ -77,7 +77,7 @@ describe("the Next cell never contradicts its pile", () => {
     ["nudge", waiting(20), "Nudge / 3 wks over *"],
     ["close", waiting(64), "Gone quiet / 9 wks over · nudge or close *"],
     ["window", waiting(-20), "They reply by 19 Dec / -"],
-    ["grace", waiting(3), "They reply by 26 Nov / 3 days over"],
+    ["grace", waiting(3), "Reply was due 26 Nov / 3 days over"],
     ["closed", mk(QueryStatus.REJECTED, "closed", { stageStartMs: NOW - 5 * DAY }), "Closed / 24 Nov"],
   ] as const)("%s", (_n, r, want) => expect(cell(r)).toBe(want));
   it("durations are Birds-eye's", () => expect([0, 1, 13, 14, 20, 64].map(span172)).toEqual(["0 days", "1 day", "13 days", "2 wks", "3 wks", "9 wks"]));
