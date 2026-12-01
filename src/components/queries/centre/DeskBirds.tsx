@@ -24,6 +24,7 @@
  * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
+import { birdsWords } from "../../../lib/birdsCard";
 import type { QcRow } from "../../../lib/qcSummary";
 import { StatusDot } from "../../StatusDot";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -688,6 +689,11 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
       if (!k) return;
       out.push(<i key={`m${i}`} className={`dbw-mk${k === "pass" ? " pass" : ""}`} data-dbw="evmark" data-k={k} data-day={e.d} data-x={X(e.d).toFixed(1)} data-r={L.mk / 2} style={{ left: px(X(e.d)), top: px(my), width: px(L.mk), height: px(L.mk) }} dangerouslySetInnerHTML={{ __html: MARK_SVG[k] }} />);
     });
+    /* v1.4: the List's Next words, at every zoom: `place` sets their x from the bar's start and end, kept here */
+    const q = rowOf(r.id);
+    if (a0 != null && q) {
+      out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-a={a0.toFixed(1)} data-b={Math.min(b0, wb).toFixed(1)} data-end={b0.toFixed(1)} style={{ left: px(a0 + 14), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
+    }
     return out;
   };
 
