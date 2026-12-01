@@ -4,7 +4,8 @@
  *
  * Desktop Birds-eye world v1.4 — what Birds-eye says about a query, beyond its bar. Both read the List's own functions
  * and fork neither:
- *   - THE WORDS ON THE BAR (`birdsWords`) are the List's Next cell (lib/nextCell172), its two lines joined with " · ".
+ *   - THE WORDS ON THE BAR (`birdsWords`) are the first line of the List's Next cell (lib/nextCell172); both its lines, joined
+ *     with " · ", are the tooltip's (`birdsFull`, v1.4.1).
  *   - THE CARD (`birdsCard`) is one sentence and one action, chosen by the one classifier (lib/smart172 `stand172`) with
  *     its one next date (`nextMs172`), and the Next cell's own journey where it has one.
  * ⚠️ COPY: never "overdue" or "late"; no he/she for an agent.
@@ -16,8 +17,10 @@ import { nextCell172, span172 } from "./nextCell172";
 import type { Stamped } from "./queryState";
 import type { DrawerMode } from "./queryActions/drawerStore";
 
-/** the List's Next cell, on one line: "Nudge · 2 wks over", "They reply by 29 Dec" */
-export function birdsWords(r: QcRow, nowMs: number): string {
+/** v1.4.1 — the bar's words: the Next cell's first line ("Nudge", "They reply by 29 Dec") */
+export const birdsWords = (r: QcRow, nowMs: number): string => nextCell172(r, nowMs).value;
+/** the whole Next cell, on one line: "Nudge · 2 wks over" */
+export function birdsFull(r: QcRow, nowMs: number): string {
   const c = nextCell172(r, nowMs);
   return c.line ? `${c.value} · ${c.line}` : c.value;
 }
@@ -62,15 +65,18 @@ export function birdsCard(r: QcRow, nowMs: number): BirdsCard {
     case "window": {
       /* past its date but inside the 14 days' grace: still theirs to reply, and the sentence says how far over, as the List does */
       const n = left ?? 0;
+      const line = n < 0 ? null : nextCell172(r, nowMs).line;
       return { k, act: { label: "Record a response", mode: "resp" },
-        lead: [t(`${was}. `), b(`They reply by ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.`)] };
+        lead: [t(`${was}. `), b(`They reply by ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.${line ? ` ${line[0].toUpperCase()}${line.slice(1)}.` : ""}`)] };
     }
     case "nudge": return { k, act: { label: "Log a nudge", mode: "nudge" },
       lead: at != null && left != null ? [t(`${was}. Their reply was due ${longDay(at, nowMs)}, `), b(`${span172(-left)} over`), t(".")] : [t(`${was}. `), b("Nudge due"), t(".")] };
     case "close": {
       const only = !!(r as QcRow & Stamped).policyClose;
+      /* the cell's second line less its "· nudge or close", which the sentence says */
+      const line = nextCell172(r, nowMs).line ?? "", how = line.includes(" · ") ? line.split(" · ")[0] : null;
       return { k, act: { label: only ? "Close it" : "Nudge or close", mode: nextCell172(r, nowMs).mode ?? "close" },
-        lead: [t(`${was}. ${at != null ? `Their reply was due ${longDay(at, nowMs)}. ` : ""}`), b("Gone quiet"), t(only ? ": close it." : ": nudge or close it.")] };
+        lead: [t(`${was}. ${at == null ? (how ? `${how[0].toUpperCase()}${how.slice(1)}. ` : "") : `Their reply was due ${longDay(at, nowMs)}${how ? `, ${how}` : ""}. `}`), b("Gone quiet"), t(only ? ": close it." : ": nudge or close it.")] };
     }
     case "nodate": return { k, act: { label: "Add a reply date", mode: "date" },
       lead: [t(`${was}. `), b("No reply date set"), t(", so we can’t tell you when to nudge.")] };

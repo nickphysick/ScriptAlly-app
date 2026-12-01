@@ -24,7 +24,7 @@
  * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
-import { birdsCard, birdsWords } from "../../../lib/birdsCard";
+import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
@@ -33,11 +33,11 @@ import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
   REPLAY_MS, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
-  fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
+  fadedEdge, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
   tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbFigure, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
   dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
@@ -407,14 +407,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
     const t = tipEl.current;
     if (!t) return;
     if (!r || !e) { t.hidden = true; return; }
-    const [n, u] = dbFigure(r, quietDays), d = hday.current;
-    const now = `${stageWord(r.status)}${hasFig(r) && u ? ` · ${n ? `${n} ` : ""}${u}` : ""}`;
+    const d = hday.current, q = rowOf(r.id);
     const st = d != null ? dayState(r, d, quietDays, nowMs) : null;
     t.innerHTML = "";
     const b = document.createElement("b"); b.textContent = r.name; t.appendChild(b);
     t.appendChild(document.createTextNode(`${r.agency ? `, ${r.agency}` : ""}`));
     t.appendChild(document.createElement("br"));
-    t.appendChild(document.createTextNode(`Now: ${now}`));
+    t.appendChild(document.createTextNode(`Now: ${stageWord(r.status)}`));
+    /* v1.4.1: the whole Next cell, both its lines — the bar carries only the first */
+    if (q) { t.appendChild(document.createElement("br")); const x = document.createElement("span"); x.dataset.dbw = "tip-next"; x.textContent = birdsFull(q, nowMs); t.appendChild(x); }
     if (d != null && st) { const i = document.createElement("i"); const ib = document.createElement("b"); ib.textContent = `${cursorDay(d, nowMs)}:`; i.appendChild(ib); i.appendChild(document.createTextNode(` ${st}`)); t.appendChild(i); }
     const sm = document.createElement("small"); sm.textContent = "Click to open"; t.appendChild(sm);
     t.hidden = false;
