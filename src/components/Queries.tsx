@@ -135,7 +135,7 @@ import { STEP_METHODS as EDIT_METHODS } from "./queries/centre/QcStepEdit1522";
 import type { RowSpec } from "./reading-pane/QueryTimeline";
 import { courtOf, expectedFor, type QcRow } from "../lib/qcSummary";
 import { nextLine } from "../lib/qcRowLines";
-import { QcPage151, Track151, type State155 } from "./queries/centre/QcPage151";
+import { QcPage151, type State155 } from "./queries/centre/QcPage151";
 import { useLoadFailure } from "./notes/useLoadFailure";
 import { QcFilterPanel151 } from "./queries/centre/QcFilterMenu140";
 import { QcLine156 } from "./queries/centre/QcLine156";
@@ -8317,6 +8317,21 @@ export const Queries: React.FC<{
               const keepWhere = () => setQcF138(emptyQc138Filters());
               const clear151 = () => { keepWhere(); setQcFilter("all"); setQcCzCourt(null); setQcIds(null); };
               const order151 = sections151.flatMap((x) => x.rows.map((r) => r.id));
+              /* the List's and Birds-eye's one door to a query's journey; `set` is the card's order */
+              const act151 = (id: string, mode: DrawerMode | undefined, set: string[]) => {
+                if (isPracticeId(id)) { openPip(); return; }
+                /* v152.2 §1.6 — the row's button is the footer's: it opens the card with that composer */
+                const fa: FootAct | null = mode === "nudge" ? "nudge" : mode === "close" ? "close" : mode === "sent" ? "sent" : mode === "offer" ? "offer" : mode === "resp" ? "resp" : null;
+                if (fa) {
+                  if (cardQueryId === id) { open1522(fa); return; }
+                  qc1522Pending.current = { id, a: fa }; cardSetRef.current = set; onOpenQuery?.(id); return;
+                }
+                /* v151.2 — the row's one action names its journey (lib/qc1512 `rowAct`): a gone-quiet row's is Nudge */
+                if (mode && DRAWER_LIVE[mode]) { stepRow({ mode, queryId: id, ...(mode === "close" ? { preset: { closeWhy: "noreply" as const } } : {}) }); return; }
+                const r = qcById.get(id);
+                const req = r ? trayOpen(qcComing.get(id)?.bucket ?? null, r) : null;
+                if (req) stepRow(req); else onOpenQuery?.(id);
+              };
               /* v153 — the rail's faceted counts, over what the rail does not own (scope, search, the older narrowings) */
               const railBase = qcScoped.filter((r) => (!qcIds || qcIds.has(r.id)) && matchesFilter(r, qcFilter) && matchesFind(r, qcFind) && (!qcCourtOn || tileCourt(r.status) === qcCourtOn));
               /* v156 §2 — the header's line and the collapsed bar's "n of goal" (goal156Of) */
@@ -8371,20 +8386,7 @@ export const Queries: React.FC<{
                   nowMs={now151}
                   selectedId={pipOpen ? PIP_ID : selectedQueryId}
                   onOpen={(id) => { if (isPracticeId(id)) { openPip(); return; } cardSetRef.current = order151; onOpenQuery?.(id); }}
-                  onAct={(id, mode) => {
-                    if (isPracticeId(id)) { openPip(); return; }
-                    /* v152.2 §1.6 — the row's button is the footer's: it opens the card with that composer */
-                    const fa: FootAct | null = mode === "nudge" ? "nudge" : mode === "close" ? "close" : mode === "sent" ? "sent" : mode === "offer" ? "offer" : mode === "resp" ? "resp" : null;
-                    if (fa) {
-                      if (cardQueryId === id) { open1522(fa); return; }
-                      qc1522Pending.current = { id, a: fa }; cardSetRef.current = order151; onOpenQuery?.(id); return;
-                    }
-                    /* v151.2 — the row's one action names its journey (lib/qc1512 `rowAct`): a gone-quiet row's is Nudge */
-                    if (mode && DRAWER_LIVE[mode]) { stepRow({ mode, queryId: id, ...(mode === "close" ? { preset: { closeWhy: "noreply" as const } } : {}) }); return; }
-                    const r = qcById.get(id);
-                    const req = r ? trayOpen(qcComing.get(id)?.bucket ?? null, r) : null;
-                    if (req) stepRow(req); else onOpenQuery?.(id);
-                  }}
+                  onAct={(id, mode) => act151(id, mode, order151)}
                   onImport={() => onNavigate?.("import")}
                   packageNameOf={(r) => { const k = pkgKeyOf(r); return k ? qcPackageName(k) : null; }}
                   agentOf={(r) => qcLivingAgents.get(r.query.agentId) ?? null}
@@ -8394,7 +8396,7 @@ export const Queries: React.FC<{
                      slot: the filter panel's rows (qcBeRows), open and closed; the toolbar's search flies to a row */
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
                     <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
-                      lead={(id) => { const r = qcById.get(id); return r ? <Track151 row={r} /> : null; }}
+                      rowOf={(id) => qcById.get(id) ?? null}
                       titleOf={(id) => { const r = qcById.get(id); return r ? qcMsTitle.get(r.manuscriptId) ?? null : null; }}
                       find={qcFind} findEl={() => qcSheetFindRef.current}
                       onOpen={(id, order) => { cardSetRef.current = order; onOpenQuery?.(id); }}

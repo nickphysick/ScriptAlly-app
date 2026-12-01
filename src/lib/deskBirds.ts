@@ -9,32 +9,39 @@
  *     (`dayState`). This file holds only what a desktop sheet adds: the zoom's sizes, the time scale over a scrolling
  *     track, the ruler, where a name sits, the figure words and the recap's four figures.
  *   - v1.2 (design-refs/desktop-birds-eye-world-v6.html): ONE SMOOTH ZOOM, from the whole campaign fitted to the card to
- *     about a month across it; rows and bars grow with it, which brings in the names and then the two-line detail. No
- *     name column at any zoom. Arrival, back to today and + / − put their day at 72% across (`ANCHOR`).
+ *     about a month across it; rows and bars grow with it. Arrival, back to today and + / − put their day at 72% across
+ *     the chart (`ANCHOR`).
+ *   - v1.4 (design-refs/desktop-birds-eye-world-v11.html): A FIXED AGENT COLUMN (`dbCol`). The track's x still starts at
+ *     the card's left, so a day's x includes the column; the chart is what is right of it. Each bar carries the List's Next
+ *     words (lib/birdsCard), placed by `dbNameAt`. Birds-eye opens on about 12 weeks (`dbOpenZoom`).
  * ⚠️ COPY: never "overdue" or "late" — "wks over", "Past its reply date".
  */
 import { QueryStatus } from "../types";
 import { STAGE_NAME } from "./qcSummary";
-import { dm, isGoneQuiet, num, setAxis, type BwExt, type BwRow } from "./birdsWorld";
+import { dm, isGoneQuiet, num, setAxis, type BwExt, type BwRow, type BwSeg } from "./birdsWorld";
 import { MONTHS_SHORT, dayMonth } from "./dates";
 
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
 export const DB_DAY = 86_400_000;
 /* ── v1.2 (design-refs/desktop-birds-eye-world-v6.html): ONE SMOOTH ZOOM replaces All / Months / Weeks. Zoom 1 fits the
-   whole campaign to the card; the most is about a month across it (`DB_ZOOM_DAYS`). Zoom sets the time scale AND the
-   rows: 24px rows and 16px bars at 1, growing by the zoom's log position to about 60 / 44 by ×5 (ref `scale`). ── */
+   whole campaign to the chart; the most is about a month across it (`DB_ZOOM_DAYS`). Zoom sets the time scale AND the
+   rows. v1.4 (ref v11 `scale`): 50px rows and 26px bars at 1 (the column's two lines need the room), growing by the
+   zoom's log position to 64 / 34 by ×5. ── */
 export const DB_ZOOM_DAYS = 32;
 /** v1.3: the chart keeps this margin (px) inside the card on both sides at every zoom (ref `GUT`) */
 export const DB_GUT = 24;
+/** v1.4: the agent column's width — 250px, 200 in a card narrower than 860 */
+export const DB_COL = 250, DB_COL_NARROW = 200, DB_COL_AT = 860;
+export const dbCol = (sheetW: number): number => (sheetW < DB_COL_AT ? DB_COL_NARROW : DB_COL);
 /** fit all's px a day: the span across the visible track, less a margin each side */
 const fitPpd = (span: number, vis: number): number => (vis - 2 - 2 * DB_GUT) / span;
 /** the most zoom for a span of days in a visible track `vis` px wide: about a month across (never under ×2) */
 export const dbZoomMax = (span: number, vis: number): number => Math.max(2, (vis / DB_ZOOM_DAYS) / fitPpd(span, vis));
-/** the row, bar and mark sizes at a zoom (ref `scale`): full size by ×5, or by the most zoom when that is less */
+/** the row, bar and mark sizes at a zoom (ref v11 `scale`): full size by ×5, or by the most zoom when that is less */
 export function dbSizes(z: number, zmax: number): { rh: number; bh: number; mk: number } {
   const k = Math.min(1, Math.max(0, Math.log(z) / Math.log(Math.min(zmax, 5))));
-  return { rh: Math.round(24 + k * 36), bh: Math.round(16 + k * 28), mk: Math.round(16 + k * 6) };
+  return { rh: Math.round(50 + k * 14), bh: Math.round(26 + k * 8), mk: Math.round(18 + k * 4) };
 }
 /** the slider (0 to 100) is logarithmic: 0 fits the campaign, 100 is the most zoom */
 export const zoomToSlider = (z: number, zmax: number): number => Math.round((Math.log(z) / Math.log(zmax)) * 100);
@@ -43,7 +50,7 @@ export const sliderToZoom = (v: number, zmax: number): number => Math.exp((v / 1
 export const DB_ZOOM_STEP = 1.6;
 /** the band, the ruler and a heading's height (px): the first row sits at BAND + RULER + HEAD from the sheet's top */
 export const DB_BAND = 56, DB_RULER = 32, DB_HEAD = 44, DB_FOLDED_GAP = 8, DB_FOOT = 24;
-/** where an anchor day sits across the visible track on arrival, back to today and + / − */
+/** where an anchor day sits across the visible chart (right of the agent column) on arrival, back to today and + / − */
 export const ANCHOR = 0.72;
 
 export interface DbScale {
@@ -51,7 +58,9 @@ export interface DbScale {
   /** the zoom, clamped to 1…zmax, and the most there is */
   z: number;
   zmax: number;
-  /** the track's width */
+  /** the agent column's width */
+  nc: number;
+  /** the track's width, the agent column's included */
   TW: number;
   /** px per day */
   PPD: number;
@@ -71,23 +80,38 @@ export function dbAxis(rows: readonly BwRow[]): BwExt {
   return { D0: Math.min(ext.D0, ...firsts.map((d) => d - 2)), D1: ext.D1 };
 }
 /** the time scale at a zoom in a sheet `sheetW` wide (ref `scale`): 1 fits, more opens the track out past the card.
- *  v1.3: day D0 sits `DB_GUT` in from the track's start and D1 as far from its end */
+ *  v1.3: day D0 sits `DB_GUT` in from the chart's start and D1 as far from its end. v1.4: the chart starts after the column */
 export function dbScale(rows: readonly BwRow[], zoom: number, sheetW: number): DbScale {
-  const ext = dbAxis(rows), vis = Math.max(120, sheetW), span = ext.D1 - ext.D0, fit = fitPpd(span, vis);
+  const nc = dbCol(sheetW), ext = dbAxis(rows), vis = Math.max(120, sheetW - nc), span = ext.D1 - ext.D0, fit = fitPpd(span, vis);
   const zmax = dbZoomMax(span, vis), z = Math.max(1, Math.min(zmax, zoom));
-  const PPD = fit * z, TW = Math.max(vis - 2, span * PPD + 2 * DB_GUT);
+  const PPD = fit * z, TW = nc + Math.max(vis - 2, span * PPD + 2 * DB_GUT);
   return {
-    ext, z, zmax, TW, PPD, ...dbSizes(z, zmax),
-    X: (d: number) => DB_GUT + (Math.max(ext.D0, Math.min(ext.D1, d)) - ext.D0) * PPD,
-    dayAt: (x: number) => Math.round((x - DB_GUT) / PPD + ext.D0),
+    ext, z, zmax, nc, TW, PPD, ...dbSizes(z, zmax),
+    X: (d: number) => nc + DB_GUT + (Math.max(ext.D0, Math.min(ext.D1, d)) - ext.D0) * PPD,
+    dayAt: (x: number) => Math.round((x - nc - DB_GUT) / PPD + ext.D0),
   };
 }
-/** the scrollLeft that puts `day` at the anchor across the visible track */
-export const scrollFor = (s: DbScale, day: number, vis: number): number => Math.max(0, s.X(day) - vis * ANCHOR);
-/** the day at `at` (0…1) across the visible track for a scroll position */
-export const anchorDay = (s: DbScale, scrollLeft: number, vis: number, at = ANCHOR): number => (scrollLeft + vis * at - DB_GUT) / s.PPD + s.ext.D0;
+/** v1.4: Birds-eye opens on about the last two months — 12 weeks across the chart, today at 72% (`ANCHOR`), so about eight
+ *  and a half weeks before today and three and a half after. A campaign shorter than that opens at fit all. */
+export const DB_OPEN_DAYS = 84;
+export function dbOpenZoom(rows: readonly BwRow[], sheetW: number): number {
+  const dated = rows.filter((r) => r.ev.length);
+  if (!dated.length) return 1;
+  /* the campaign's own span, first query to today: a brand-new one's reply dates may well run 12 weeks on */
+  if (-Math.min(0, ...dated.map((r) => r.ev[0].d)) < DB_OPEN_DAYS) return 1;
+  const ext = dbAxis(rows), vis = Math.max(120, sheetW - dbCol(sheetW));
+  return Math.max(1, vis / DB_OPEN_DAYS / fitPpd(ext.D1 - ext.D0, vis));
+}
+/** the x in the visible card (from its left) where the anchor sits: `ANCHOR` across the chart, right of the column */
+export const anchorX = (s: DbScale, vis: number, at = ANCHOR): number => s.nc + (vis - s.nc) * at;
+/** the scrollLeft that puts `day` at the anchor across the visible chart */
+export const scrollFor = (s: DbScale, day: number, vis: number): number => Math.max(0, s.X(day) - anchorX(s, vis));
+/** the day at `at` (0…1) across the visible chart for a scroll position */
+export const anchorDay = (s: DbScale, scrollLeft: number, vis: number, at = ANCHOR): number => dayUnder(s, scrollLeft, anchorX(s, vis, at));
+/** the day under a point `px` across the visible card (from its left; over the column: the chart's edge) */
+export const dayUnder = (s: DbScale, scrollLeft: number, px: number): number => (scrollLeft + Math.max(s.nc, px) - s.nc - DB_GUT) / s.PPD + s.ext.D0;
 /** the scrollLeft that keeps `day` under the same point `px` across after a zoom (ref `zoomTo`) */
-export const keepDayAt = (s: DbScale, day: number, px: number): number => Math.max(0, s.X(day) - px);
+export const keepDayAt = (s: DbScale, day: number, px: number): number => Math.max(0, s.X(day) - Math.max(s.nc, px));
 
 /* ── the ruler adapts (ref `render`): a month name on each 1st (with its year on January) always; a tick on each Monday
    from 5px a day; the Monday's date from 14px a day. Month names keep 56px clear of the Today pill, dates 40px. ── */
@@ -119,38 +143,30 @@ export function dbRuler(s: DbScale, nowMs: number): DbMark[] {
   }
   return out;
 }
-/* ── v1.2 (design-refs/desktop-birds-eye-world-v6.html): NO NAME COLUMN at any zoom — the name rides in the bar, by
-   the bar's height on screen, as on the phone ── */
-/** a bar this tall (px) carries its name, one line: the glyph track and the name */
-export const DB_NAMED = 21;
-/** a bar this tall carries two lines: the track, the name and the agency on top; each stage's short name and date under */
-export const DB_TWO = 40;
-export const dbNamed = (bh: number): boolean => bh >= DB_NAMED;
-export const dbTwoLine = (bh: number): boolean => bh >= DB_TWO;
-/** v1.3: how far in from the visible area's edges a name's edge sits (px), clear of the 28px fades — left and right */
+/* ── v1.4 (design-refs/desktop-birds-eye-world-v11.html): THE WORDS ON THE BAR — the List's Next words, where the names
+   used to ride. The names are in the agent column ── */
+/** how far in from the visible chart's edges the words' edge sits (px), clear of the 28px fades — left and right */
 export const DB_NAME_IN = 16;
-/** where a name sits (ref `place`), in track px: 12px in from the bar's start or from the visible area's left edge,
- *  whichever is further right (so it slides along the edge as the world pans); a bar too short for it puts the name
- *  just before the bar on the white, and with no room there, just after the bar. `l` / `r` are the visible area's left
- *  and right edges. v1.2 (the brief's rule, past the ref): a name never runs off the visible area's right edge either —
- *  in a bar that runs off the right, it moves left inside the bar while it fits there, else just before the bar. */
-export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinity): { x: number; out: "in" | "before" | "after" } {
-  /* v1.3 (ref `place`): the left edge a name slides along sits 16px in, clear of the 28px edge fade */
-  const e = l + DB_NAME_IN;
-  const lo = Math.max(a, e) + 12, hi = Math.min(b - 10, r - DB_NAME_IN - 12) - w;
+/** where a bar's words sit (ref `place`), in track px: 14px in from the bar's start or from the visible chart's left edge,
+ *  whichever is further right (so they slide along the edge as the world pans); a bar too short for them puts them just
+ *  before the bar on the white, and with no room there, just after it. `l` / `r` are the visible chart's left and right
+ *  edges (the column's edge is the left). They never run off the visible right edge: in a bar that runs off the right, they
+ *  move left inside the bar while they fit there, else just before the bar. `end` is where the bar itself ends, when the
+ *  part words may sit on ends sooner (an offer's navy, which ink cannot be read on). */
+export function dbNameAt(a: number, b: number, w: number, l: number, r = Infinity, end = b): { x: number; out: "in" | "before" | "after" } {
+  const e = l + DB_NAME_IN, rr = r - DB_NAME_IN - 12;
+  const lo = Math.max(a, e) + 14, hi = Math.min(b - 10, rr) - w;
   if (lo <= hi) return { x: lo, out: "in" };
-  /* no room inside — before the bar on the white, where it fits on screen. v1.3: a bar that starts off the visible
-     area's right edge (panned past today) keeps its name against that edge, never past it (v1.2's rule) */
-  if (a - w - 14 >= e) return { x: Math.min(a - w - 14, r - DB_NAME_IN - 12 - w), out: "before" };
+  if (a - w - 14 >= e) return { x: Math.min(a - w - 14, rr - w), out: "before" };
   /* the bar runs off the right and starts too near it: against the right edge, over the bar */
-  if (b - 10 > r - DB_NAME_IN - 12) return { x: Math.max(e + 12, r - DB_NAME_IN - 12 - w), out: "in" };
-  return { x: Math.max(b, e) + 12, out: "after" };
+  if (b - 10 > rr && b === end) return { x: Math.max(e + 14, rr - w), out: "in" };
+  return { x: Math.max(end, e) + 12, out: "after" };
 }
 /** v1.3: the edge fades' width (px); each shows only while there is more of the world off its side */
 export const DB_FADE = 28;
 export const dbFades = (scrollLeft: number, clientWidth: number, scrollWidth: number): { l: boolean; r: boolean } =>
   ({ l: scrollLeft > 0.5, r: scrollLeft + clientWidth < scrollWidth - 0.5 });
-/** a mark (centre `mx`, radius `r`) under a name's box [x, x + w] (4px clear each side) fades so the name reads */
+/** a mark (centre `mx`, radius `r`) under the words' box [x, x + w] (4px clear each side) fades so the words read */
 export const dbUnder = (mx: number, r: number, x: number, w: number): boolean => mx + r > x - 4 && mx - r < x + w + 4;
 
 /* ── v1.3 (design-refs/desktop-birds-eye-world-v9.html): NOTHING OF A QUERY PAST ITS DATE IS DRAWN RIGHT OF TODAY. A
@@ -158,10 +174,18 @@ export const dbUnder = (mx: number, r: number, x: number, w: number): boolean =>
    than the part still to come ("ahead") end at today at the latest (the engine runs an offer on 3 days at least — the
    phone keeps that; the desktop ends it at today). And a piece drawn wider than its span (its 2–3px least width) grows
    LEFT from its end, never past it. The v1.2 fault was CSS, not these spans: a piece's side padding made it 32px wide
-   at least, and `place` padded two-line pieces inline, which outlived a zoom back out — so a piece carries no padding;
-   its words do (`.dbw-pw`). ── */
+   at least, and `place` padded two-line pieces inline, which outlived a zoom back out — so a piece carries no padding.
+   v1.4: nor any words of its own. ── */
 /** the day a piece ends on the desktop: an open query's stage, past and quiet pieces stop at today */
 export const dbPieceEnd = (g: { b: number; k: string }, closed: boolean): number => (closed || g.k === "ahead" ? g.b : Math.min(g.b, 0));
+/** v1.4: an offer ends at today even when it carries an answer-by date (the engine runs it on to that date, which the phone
+ *  keeps): its part still to come is left out, and its stage takes the bar's end */
+export function dbSegs(segs: readonly BwSeg[], offer: boolean): BwSeg[] {
+  if (!offer) return [...segs];
+  const out = segs.filter((g) => g.k !== "ahead").map((g) => ({ ...g }));
+  if (out.length && out.length < segs.length) out[out.length - 1].cont = false;
+  return out;
+}
 /** a piece's left and width in px from its span [a, b]: at least `min` wide, and never reaching past b */
 export function dbPieceBox(a: number, b: number, min: number): { left: number; w: number } {
   const w = Math.max(min, b - a);
@@ -191,8 +215,9 @@ export function dbFigure(r: BwRow, quietDays: number): [string, string] {
 
 /** a stage's words in the peek and the tooltip: the app's names ("Partial requested", "Full sent") */
 export const stageWord = (status: string): string => STAGE_NAME[status as QueryStatus] ?? status;
-/** the peek's hollow last step (ref `peek`): "Send by" for the writer's own date, "Reply expected by" for the agent's */
 export const nextWord = (r: Pick<BwRow, "you" | "sendBy">): string => (r.you || r.sendBy ? "Send by" : "Reply expected by");
+/** v1.4: the stage a query's disc shows — its own, or for a closed one the stage it reached before it closed */
+export const reachedStatus = (r: Pick<BwRow, "closed" | "status" | "ev">): string => (r.closed ? r.ev[r.ev.length - 2]?.status ?? QueryStatus.QUERIED : r.status);
 
 /* ── the recap card (ref `recap`): N queries sent over X days; asked for more, offers, still open, passes ── */
 export interface DbRecap { sent: number; days: number; more: number; offers: number; open: number; passes: number }
