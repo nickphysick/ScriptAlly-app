@@ -8,13 +8,14 @@
  *   · the first task's desk headline (`DeskHead`, the same words the desk writes), larger, its one sub-line, and Start;
  *   · "Then": the next two tasks, the list's own rows;
  *   · one ruled row of the rail's groups;
- *   · how long each has been on the list, on the desks' banded timeline card, capped at 120 days.
+ *   · the waiting line, on the desks' banded timeline card, capped at 120 days.
+ * v3.1: every day count is the task's own desk's.
  * It never scrolls: where the column is too short, "Then" steps aside first, then the line. Every word and shape is
  * computed in lib/todoStart3 and lib/todoArrival. Hovering a group or a disc lights its group in the rail (`onLight`).
  */
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { agentFirst, linePoints, startLabel, spreadDiscs, DISC_SPREAD_PX, type LinePoint } from "../../../lib/todoArrival";
-import { LINE_CAP, LINE_TICKS, cappedLine, groupOldest } from "../../../lib/todoStart3";
+import { LINE_CAP, LINE_TICKS, cappedLine, groupOldest, type DaysOf } from "../../../lib/todoStart3";
 import type { WsTask } from "../../../lib/todoWs";
 import { DeskHead } from "./WsDeskParts";
 import { railGroups } from "./WsRail";
@@ -28,7 +29,8 @@ const PILL_CLEAR = 18;
 export type RunLight = { src: "pile"; id: string; keys: ReadonlySet<string> } | { src: "task"; key: string; group: string; keys: ReadonlySet<string> } | null;
 
 export interface StartProps {
-  now: Date;
+  /** every day count here: the task's own desk's (wsStartDays) */
+  daysOf: DaysOf;
   all: readonly WsTask[];
   /** the category sections the rail draws (wsSections(all, "category")) */
   sections: readonly { id: string; tasks: WsTask[] }[];
@@ -47,9 +49,8 @@ export interface StartProps {
 
 const dayTitle = (p: LinePoint) => `${p.task.title}, ${p.days} ${p.days === 1 ? "day" : "days"}`;
 
-export const WsStart: React.FC<StartProps> = ({ now, all, sections, first, head, sub, then, glyph, onOpen, lit, onLight }) => {
-  const nowMs = now.getTime();
-  const { on, pills, more } = cappedLine(linePoints(all, nowMs));
+export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, head, sub, then, glyph, onOpen, lit, onLight }) => {
+  const { on, pills, more } = cappedLine(linePoints(all, daysOf));
   /* the line's own width and the pills', measured (never the viewport's) */
   const rootRef = useRef<HTMLDivElement>(null), lineRef = useRef<HTMLDivElement>(null), pastRef = useRef<HTMLDivElement>(null);
   const [m, setM] = useState({ w: 0, past: 0 });
@@ -89,7 +90,7 @@ export const WsStart: React.FC<StartProps> = ({ now, all, sections, first, head,
 
       <div className="tsv-grp" data-tsv="groups">
         {railGroups(sections).map((g) => {
-          const o = groupOldest(g.id, g.tasks, nowMs);
+          const o = groupOldest(g.id, g.tasks, daysOf);
           const light = () => onLight({ src: "pile", id: g.id, keys: new Set(g.tasks.map((t) => t.key)) });
           return (
             <button key={g.id} type="button" className="tsv-gc" data-twa-pile={g.id} data-twa-open={g.tasks[0].key} data-quiet={g.id === "house" ? "" : undefined}

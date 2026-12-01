@@ -158,6 +158,8 @@ describe("the run-through's parts (pure)", () => {
 /* Where to start v3 — the pure half (lib/todoStart3); the rendered locks are tests/e2e/todoStart3.measure.ts. RETIRED with
    v2's line and tiles: the axis to the oldest (`lineAxis`), the labels and the bracket (`lineLabels`), the date. */
 describe("Where to start v3 (pure)", () => {
+  /** v3.1: the day count is handed in; these cases are about the words */
+  const D = (at: Date) => (t: WsTask) => lineDays(t, at.getTime());
   const T = (key: string, group: WsTask["group"], kind: WsTask["kind"] = "own", extra: Partial<WsTask> = {}) => ({ key, group, kind, title: key, first: "", agentName: "", agency: "", item: { card: {} }, ...extra } as unknown as WsTask);
   const P = (key: string, days: number): LinePoint => ({ task: T(key, "nudge", "nudge"), days, group: "nudge" });
   it("the line is capped at 120 days; the older are past its end, the oldest first: two at most, else the oldest and a count", () => {
@@ -170,19 +172,19 @@ describe("Where to start v3 (pure)", () => {
   });
   it("the second line is said of the first task only where it is the list's own first; else the greeting stands alone", () => {
     const now = new Date(2026, 10, 28, 9), own = T("y", "yours"), n = T("n", "nudge", "nudge", { agentName: "Ann Lee", first: "Ann", dueDays: -4 } as Partial<WsTask>);
-    expect(startSub(own, [{ id: "yours", tasks: [own] }], "Nick", now)).toBe("Morning, Nick. Nothing from agents needs you today.");
-    expect(startSub(own, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "Nick", now)).toBe("Morning, Nick.");
-    expect(startSub(n, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "", now)).toBe("Morning. Ann’s is the oldest, so start with Ann.");
+    expect(startSub(own, [{ id: "yours", tasks: [own] }], "Nick", now, D(now))).toBe("Morning, Nick. Nothing from agents needs you today.");
+    expect(startSub(own, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "Nick", now, D(now))).toBe("Morning, Nick.");
+    expect(startSub(n, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "", now, D(now))).toBe("Morning. Ann’s is the oldest, so start with Ann.");
   });
   it("a group's oldest: the agent and the row's own count; an own task its words; Housekeeping none", () => {
     const now = Date.now();
     const n = (key: string, days: number) => T(key, "nudge", "nudge", { agentName: key, first: key, dueDays: -days } as Partial<WsTask>);
-    expect(groupOldest("nudge", [n("Greg", 4), n("William", 799), n("Ann", 1)], now)).toEqual({ who: "William", days: "799 days" });
-    expect(groupOldest("nudge", [n("Ann", 1)], now)).toEqual({ who: "Ann", days: "1 day" });
-    expect(groupOldest("nudge", [n("Ann", 0)], now)).toEqual({ who: "Ann", days: "today" });
-    expect(groupOldest("yours", [T("Trim the synopsis", "yours", "own", { userTask: { createdAt: "2026-01-01" } } as Partial<WsTask>), T("Later", "yours", "own", { userTask: { createdAt: "2026-02-01" } } as Partial<WsTask>)], now)).toEqual({ who: "Trim the synopsis", days: null });
-    expect(groupOldest("house", [T("h", "house", "fix")], now)).toBeNull();
-    expect(groupOldest("nudge", [], now)).toBeNull();
+    expect(groupOldest("nudge", [n("Greg", 4), n("William", 799), n("Ann", 1)], D(new Date(now)))).toEqual({ who: "William", days: "799 days" });
+    expect(groupOldest("nudge", [n("Ann", 1)], D(new Date(now)))).toEqual({ who: "Ann", days: "1 day" });
+    expect(groupOldest("nudge", [n("Ann", 0)], D(new Date(now)))).toEqual({ who: "Ann", days: "today" });
+    expect(groupOldest("yours", [T("Trim the synopsis", "yours", "own", { userTask: { createdAt: "2026-01-01" } } as Partial<WsTask>), T("Later", "yours", "own", { userTask: { createdAt: "2026-02-01" } } as Partial<WsTask>)], D(new Date(now)))).toEqual({ who: "Trim the synopsis", days: null });
+    expect(groupOldest("house", [T("h", "house", "fix")], D(new Date(now)))).toBeNull();
+    expect(groupOldest("nudge", [], D(new Date(now)))).toBeNull();
   });
 });
 

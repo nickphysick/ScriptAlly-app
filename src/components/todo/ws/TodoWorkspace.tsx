@@ -81,6 +81,7 @@ import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { startSub } from "../../../lib/todoStart3";
+import { deskDays, sendAskMs, startFigure } from "./wsStartDays";
 import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk, asksHead, fillHead } from "./WsHouseDesks";
@@ -481,7 +482,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     : view.kind === "offer" && deskT.query.status === QueryStatus.OFFER && cardJourneyHosted("offer") ? "offer" : null;
   const jCtx = useMemo(() => (jKind && deskT?.query ? buildJourneyCtx(deskT.query.id, { queries, agents, manuscripts, activities, versions: db.versions as never }, Date.now()) : null),
     [jKind, view?.key, !!sel]); // eslint-disable-line react-hooks/exhaustive-deps
-  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), ...(A.cj as Partial<SendState> | undefined) } : null;
+  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.log, jCtx.nowMs), ...(A.cj as Partial<SendState> | undefined) } : null;
   const jOffer: OfferState | null = jKind === "offer" && jCtx ? { ...OFFER_SPEC.init(jCtx), ...(A.cj as Partial<OfferState> | undefined) } : null;
   const setJ = (p: Record<string, unknown>) => setA((a) => ({ ...a, cj: { ...((a.cj as object | undefined) ?? {}), ...p } }));
   const jUi = (A.ui as Record<string, unknown> | undefined) ?? {};
@@ -855,6 +856,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   if (startT) frameKey.current = startT.key; else if (sel && frameKey.current !== sel.key) frameKey.current = null;
   /* done today: the app's own count (lib/todoCleared, the Done tab's source), from London's midnight */
   const doneToday = useMemo(() => clearedToday({ activities, taskFlags, userTasks, queries, agents }, now).length, [activities, taskFlags, userTasks, queries, agents, now]);
+  /* v3.1 · Phase 2 — Where to start's one day count: each task's, as its own desk's timeline draws it */
+  const logs = useMemo(() => {
+    const m = new Map<string, typeof activities>();
+    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
+    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+    return m;
+  }, [activities]);
+  const daysOf = (t: WsTask): number | null => deskDays(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts });
   const openFromStart = (key: string) => {
     setRunLightState(null); go(key);
     /* its group opens too (Housekeeping starts folded), so the open row is drawn and brought into view */
@@ -919,7 +928,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   };
   /** `onOpen` (Where to start's "Then"): the same row, opening through it, with no quick actions and no list hook */
   const row = (t: WsTask, onOpen?: (key: string) => void) => {
-    const fig = trayFigure(t, now);
+    /* v3.1: a "Then" row is the list's row on its desk's own count */
+    const fig = onOpen ? startFigure(t, daysOf(t), now) : trayFigure(t, now);
     const on = !!sel && sel.key === t.key && !adding;
     const house = t.group === "house";
     /* v58: the query's stage, as custom properties the glyph's disc reads (none for an own task or housekeeping) */
@@ -1105,7 +1115,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         : flow && nd ? nudgeHead(t.first) : jSend && jCtx ? sendHead(jCtx.first, jSend.k) : cAns ? closeHead(t.first, quietFacts(t)) : jOffer && jCtx ? offerHead(jCtx.first)
         : { head: mentorLine(t, t.kind === "quiet" || t.kind === "nudge" ? quietFacts(t) : undefined) };
       const at = order.findIndex((x) => x.key === t.key);
-      main = <WsStart now={new Date(now)} all={all} sections={catSections} first={t} head={head} sub={startSub(t, catSections, userFirst, new Date(now))}
+      main = <WsStart daysOf={daysOf} all={all} sections={catSections} first={t} head={head} sub={startSub(t, catSections, userFirst, new Date(now), daysOf)}
         then={order.slice(at + 1, at + 3).map((x) => row(x, openFromStart))} glyph={avatar} onOpen={openFromStart} lit={litNow} onLight={setRunLight} />;
     } else if (own) {
       /* To-do journeys v1 · Phase 7 — YOUR OWN TASK: one column, the headline, and the task as a paper slip (WsOwnTask's

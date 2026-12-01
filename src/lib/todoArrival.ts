@@ -11,7 +11,7 @@
  * ⚠️ THE HAWK NEVER SAYS IT WILL WATCH, CHECK OR KEEP AN EYE OUT (v53 D12): every line here states what is on the list.
  */
 import { QueryStatus } from "../types";
-import { daysWaiting, trayFigure, type WsGroupId, type WsTask } from "./todoWs";
+import { trayFigure, type WsGroupId, type WsTask } from "./todoWs";
 
 /* ── the desk's mode ─────────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -138,7 +138,7 @@ export interface HawkHead { head: string; sub: string }
  * "…so start with {First}" is said only where Start opens that agent's task (the pile's first task, which is the tray's
  * first in the default grouping).
  */
-export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date): HawkHead {
+export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date, daysOf: (t: WsTask) => number | null = (t) => lineDays(t, now.getTime())): HawkHead {
   const hi = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
   const p = piles[0];
   if (!p || !p.tasks.length) return { head: "Nothing urgent today.", sub: hi };
@@ -147,15 +147,14 @@ export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date): 
   switch (p.id) {
     case "wait": {
       const who = agentFirst(lead) ?? "the agent";
-      const days = daysWaiting(lead, now.getTime());
+      const days = daysOf(lead);
       const pages = p.tasks.every(forPages);
       const head = pages ? `${N} ${s(n, "agent is", "agents are")} waiting for pages.` : `${N} ${s(n, "agent is", "agents are")} waiting on you.`;
       const asked = days != null && forPages(lead) ? `${cap(who)} asked ${ago(days)}, so start with ${who}.` : `Start with ${who}.`;
       return { head, sub: `${hi} ${asked}` };
     }
     case "nudge": {
-      const nowMs = now.getTime();
-      const longest = [...p.tasks].sort((a, b) => (lineDays(b, nowMs) ?? -1) - (lineDays(a, nowMs) ?? -1))[0];
+      const longest = [...p.tasks].sort((a, b) => (daysOf(b) ?? -1) - (daysOf(a) ?? -1))[0];
       const who = longest ? agentFirst(longest) : null;
       const head = `${N} ${s(n, "reply is", "replies are")} overdue.`;
       if (!who) return { head, sub: hi };
@@ -179,12 +178,12 @@ export const startLabel = (t: WsTask | null | undefined): string => {
 /* ── the waiting line ───────────────────────────────────────────────────────────────────────────────────────────── */
 
 export interface LinePoint { task: WsTask; days: number; group: WsGroupId }
-/** one disc per task in the needs-you groups that has a day count on its row (not housekeeping; not an own task without a date) */
-export function linePoints(all: readonly WsTask[], nowMs: number): LinePoint[] {
+/** one disc per task in the needs-you groups that has a day count (`daysOf`: its desk's own, v3.1); not housekeeping, not an own task without a date */
+export function linePoints(all: readonly WsTask[], daysOf: (t: WsTask) => number | null): LinePoint[] {
   const out: LinePoint[] = [];
   for (const t of all) {
     if (!needsYou(t)) continue;
-    const d = lineDays(t, nowMs);
+    const d = daysOf(t);
     if (d == null) continue;
     out.push({ task: t, days: d, group: t.group });
   }
