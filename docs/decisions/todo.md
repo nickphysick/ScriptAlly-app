@@ -2,6 +2,17 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Where to start v3, 1 Dec 2026 — branch `todo-start-v3`, on dev, NOT merged; report reports/todo-start-v3/REPORT.md)
+
+- **Where to start is the first task's own desk, one step earlier** (`startT` / `view` in TodoWorkspace; the left column is WsStart.tsx): the same navy bar, white column, paper column and card. `sel` stays null while it shows, so nothing can be written. v2's card, tiles and full-length line are gone (WsRunThrough deleted).
+- **Each desk exports its headline** (`sendHead`, `nudgeHead`, `offerHead`, `closeHead`, `asksHead`, `fillHead`, `OWN_HEAD`): the desk and Where to start read the same one.
+- **Opening the first task keeps the desk's element** (`data-tsv-frame`) and moves only the left column (wsStartOpen.ts). `--tsv-pvw` holds the card column at its list-open width. ⚠️ React puts new content after the still: query `:scope > .tws-wq`.
+- **The groups' row is the rail's groups**, one cell each (five with Gone quiet). The line is capped at 120 days (lib/todoStart3).
+- **The second line is hawkHead's only where the first task is the list's own first**; otherwise it spoke of another task.
+- **Plain paper behind the card on every desk**: `--tj-paper`.
+- The load outline is still v2's shape.
+- Locks: `tests/e2e/todoStart3.measure.ts` V1–V8.
+
 ## Current state (To-do housekeeping v1, 30 Nov 2026 — branch `todo-housekeeping-v1`, on dev, NOT merged; report reports/todo-housekeeping-v1/REPORT.md)
 
 - **"Fill in what you sent" is one screen per query** (WsBatch54's one-at-a-time, parts in WsHouseDesks): the asks card, the tiles pre-filled from that query's agent, "Save and next", Same as, success after the last. From its first save the desk holds the task it opened (`fillHold`), because the board row changes under it.

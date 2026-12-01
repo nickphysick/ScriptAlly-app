@@ -1,0 +1,55 @@
+{
+ "V8.slim": [
+  {
+   "rate": 1,
+   "shown": false,
+   "seen": false,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": false,
+   "seen": false,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": false,
+   "seen": false,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": false,
+   "seen": false,
+   "header": true,
+   "off": false
+  },
+  {
+   "mid": -18.0050048828125,
+   "slow": {
+    "shown": true,
+    "seen": true,
+    "header": true,
+    "off": false
+   }
+  }
+ ],
+ "V8.send": {
+  "chips": [
+   {
+    "w": "10",
+    "bg": "rgb(42, 58, 82)",
+    "c": "rgb(255, 255, 255)"
+   }
+  ],
+  "r": {
+   "kids": 4,
+   "over": -12,
+   "cs": "wrap"
+  }
+ }
+}
