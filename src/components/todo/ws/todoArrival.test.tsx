@@ -110,7 +110,7 @@ describe("the page wires it (source)", () => {
   const src = readFileSync(join(__dirname, "TodoWorkspace.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
   it("the order[0] fallback is gone; the selection is selectedTask's", () => {
     expect(src).not.toMatch(/\?\?\s*order\[0\]\s*\?\?\s*null/);
-    expect(src).toContain("const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : selectedTask(order, all, selKey);");
+    expect(src).toContain("const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : askHold && askHold.key === selKey ? askHold : selectedTask(order, all, selKey);");
   });
   it("the memory is memory: never localStorage, never sessionStorage", () => {
     const lib = readFileSync(join(__dirname, "..", "..", "..", "lib", "todoArrival.ts"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");

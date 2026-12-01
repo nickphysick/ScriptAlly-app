@@ -14,6 +14,7 @@
  *       agent's encoder, and the next asks task opens; Same as; Undo; after the last one, the success screen
  *   H6  no asks task for an agent whose every query is closed; one open query brings it back
  *   H7  the fit, every state, three sizes
+ *   H8  (Where to start v3.1) Save and next never passes through Where to start, with the server slow to answer
  *   SA_E2E_BASE_URL=http://127.0.0.1:4321 npm run e2e:emu -- tests/e2e/todoHouse.measure.ts --project=measure --workers=1
  */
 import { expect, test, type Page } from "@playwright/test";
@@ -100,7 +101,8 @@ const stored = async (page: Page, id: string, kind: "query" | "agent", is: (v: u
 };
 /** wait for the desk to be on a query (the save waits for the store's answer, so it is waited for, never timed) */
 const onQuery = async (page: Page, q: string, what: string) => { await expect.poll(async () => (await desk(page)).q, { timeout: 15_000, message: what }).toBe(q); await page.waitForTimeout(500); };
-const onBar = async (page: Page, bar: string, what: string) => { await expect.poll(async () => (await desk(page)).bar, { timeout: 15_000, message: what }).toBe(bar); await page.waitForTimeout(500); };
+/** v3.1: …or on a task, by its row: two agents here are called Imogen, so a title cannot tell their desks apart */
+const onRow = async (page: Page, key: string, what: string) => { await expect.poll(async () => (await desk(page)).key, { timeout: 15_000, message: what }).toBe(key); await page.waitForTimeout(500); };
 const W = { width: 1512, height: 982 };
 /** the batch's first three queries, with asks of their own: two different, one with none */
 const THREE = { a: ["Query letter", "Synopsis", "First 10 pages"], b: ["Query letter", "First 3 chapters"] };
@@ -257,15 +259,15 @@ if (want("H5")) test("H5 · what materials does an agent ask for", async ({ page
   await press(page, '[data-tjh="save"]');
   const v = await stored(page, id(all[0].key), "agent", (x) => Array.isArray(x) && x.length > 0);
   expect.soft(v, "the agent's own field, in the agent's encoder").toEqual(["Query letter", "First 3 chapters", "A pitch"]);
-  await onBar(page, all[1].title, "the next asks task");
+  await onRow(page, all[1].key, "the next asks task");
   const c = await desk(page); await page.screenshot({ path: `${DIR}/shots/10-agent-asks-next-same-as.png` });
   expect.soft(c.bar, "the next asks task").toBe(all[1].title); expect.soft(c.kind).toBe("asks"); expect.soft(c.success).toBeNull(); expect.soft(c.tiles.filter((t) => t.includes(":on"))).toEqual([]);
   expect.soft(c.site, "no site saved: no line").toBeNull();
   expect.soft(c.toast).toMatch(/^Saved on \S+ card\.Undo$/); expect.soft(c.same).toMatch(/^Same as \S+?Query letter, 3 chapters, A pitch\. Saves and moves on\.$/);
   expect(await press(page, '[data-tjh="same-go"]')).toBe(true);
   expect.soft(await stored(page, id(all[1].key), "agent", (x) => Array.isArray(x) && x.length > 0), "Same as saves it").toEqual(v);
-  await onBar(page, all[2].title, "and moves on");
-  await page.locator('[data-tws="undo"]').click(); await onBar(page, all[1].title, "Undo goes back to it");
+  await onRow(page, all[2].key, "and moves on");
+  await page.locator('[data-tws="undo"]').click(); await onRow(page, all[1].key, "Undo goes back to it");
   expect.soft(await stored(page, id(all[1].key), "agent", (x) => !Array.isArray(x) || !x.length) ?? [], "Undo").toEqual([]);
   expect.soft((await desk(page)).bar, "back on it").toBe(all[1].title);
   /* the last one in the list: the success screen */
@@ -294,6 +296,41 @@ if (want("H6")) test("H6 · no asks task for an agent whose every query is close
   const back = seed("reopen", moot[0]) as { q: string; was: string };
   try { await expect.poll(async () => (await list(page)).some((r) => r.key.endsWith(`|${moot[0]}`)), { timeout: 15_000, message: "an open query brings it back" }).toBe(true); }
   finally { seed("status", { [back.q]: back.was }); }
+});
+
+/* ── H8 (Where to start v3.1) ── the write takes the task off the list at once; the server's answer comes later. Held back
+   here by 1.5s, so the time between is there to be read: the desk is never Where to start, and lands on the next, or on the
+   success screen after the last */
+if (want("H8")) test("H8 · Save and next never passes through Where to start", async ({ page }) => {
+  await open(page, W);
+  const all = (await list(page)).filter((r) => ASK.test(r.title));
+  expect(all.length, "asks tasks in the list").toBeGreaterThanOrEqual(3);
+  const ids = all.map((r) => r.key.split("|").pop()!);
+  const watch = async (act: () => Promise<unknown>, until: () => Promise<boolean>) => {
+    await page.evaluate(() => {
+      const w = window as unknown as { __h8: { n: number; start: number; on: boolean } }; w.__h8 = { n: 0, start: 0, on: true };
+      const f = () => { if (!w.__h8.on) return; w.__h8.n++; if ([...document.querySelectorAll<HTMLElement>('[data-tws="desk"][data-tsv-open="0"]')].some((e) => e.offsetParent)) w.__h8.start++; requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+    await act();
+    await expect.poll(until, { timeout: 25_000 }).toBe(true);
+    return page.evaluate(() => { const w = (window as unknown as { __h8: { n: number; start: number; on: boolean } }).__h8; w.on = false; return { frames: w.n, start: w.start }; });
+  };
+  await page.route(/google\.firestore\.v1\.Firestore\/(Write|Commit)|:commit/, async (r) => { await new Promise((d) => setTimeout(d, 1500)); await r.continue().catch(() => {}); });
+  const out: unknown[] = [];
+  try {
+    await openRow(page, all[0].key);
+    for (let i = 0; i < 2; i++) {
+      await press(page, '[data-tj-tile="ql"] .tjm-t'); await page.waitForTimeout(200);
+      const w = await watch(() => press(page, '[data-tjh="save"]'), async () => (await desk(page)).key === all[i + 1].key);
+      out.push({ i, ...w }); expect(w.frames, "frames while it saved").toBeGreaterThan(60); expect.soft(w.start, `save ${i + 1}: frames of Where to start`).toBe(0);
+      await page.waitForTimeout(600);
+    }
+    const last = all[all.length - 1];
+    await openRow(page, last.key); await press(page, '[data-tj-tile="syn"] .tjm-t'); await page.waitForTimeout(200);
+    const w = await watch(() => press(page, '[data-tjh="save"]'), async () => (await desk(page)).success !== null);
+    out.push({ last: true, ...w }); expect(w.frames).toBeGreaterThan(60); expect.soft(w.start, "the last: the success screen, with no Where to start before it").toBe(0);
+  } finally { note("H8", out); await page.unrouteAll({ behavior: "ignoreErrors" }); setAsks({ [ids[0]]: [], [ids[1]]: [], [ids[ids.length - 1]]: [] }); }
 });
 
 /* ── H7 · the fit ── */

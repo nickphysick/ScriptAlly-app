@@ -661,6 +661,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setBusy(true);
     const next = askNext(t), after = nextAfterSeq(t), was = askRun;
     setAskHold(t);
+    /* the last save's Undo goes with it: pressed while this one is on its way, it would land on that task instead */
+    setToast(null);
     try {
       const out = await commitCardSave({ uid: currentUser.id, agent: t.agent, queries, patch: { materialsWanted: houseToAgent(a) } as never, resolveTaskFlag: db.resolveTaskFlag });
       if ("error" in out.res) throw new Error(String((out.res as { error: unknown }).error));
