@@ -288,7 +288,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* To-do housekeeping v1 — "Fill in what you sent" one at a time: from its first save the desk holds the task as it was
      opened, because every save takes a query off the board (and the row itself changes name at one, and goes at none) */
   const [fillHold, setFillHold] = useState<{ task: WsTask; next: WsTask | null } | null>(null);
-  const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : selectedTask(order, all, selKey);
+  /* v3.1 · Phase 4 — the asks desk holds its task while it saves: the store drops it from the list the moment the write is
+     made, and the server's answer (and the feed row after it) comes later. With nothing found, the desk was Where to
+     start for all of that time. */
+  const [askHold, setAskHold] = useState<WsTask | null>(null);
+  const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : askHold && askHold.key === selKey ? askHold : selectedTask(order, all, selKey);
   /* To-do Where to start v3 — WHERE TO START IS THE FIRST TASK'S DESK, ONE STEP EARLIER. While it shows, the desk is built
      for that task (`view`): its card, its headline, its place. `sel` is still null, so nothing can be written. */
   const startT = !sel && deskMode({ loaded, all, selected: false }) === "run" ? order[0] ?? seq[0] ?? all.find(needsYou) ?? null : null;
@@ -656,6 +660,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (!t?.agent || !currentUser?.id || busy || held || !houseAny(a)) return;
     setBusy(true);
     const next = askNext(t), after = nextAfterSeq(t), was = askRun;
+    setAskHold(t);
     try {
       const out = await commitCardSave({ uid: currentUser.id, agent: t.agent, queries, patch: { materialsWanted: houseToAgent(a) } as never, resolveTaskFlag: db.resolveTaskFlag });
       if ("error" in out.res) throw new Error(String((out.res as { error: unknown }).error));
@@ -669,7 +674,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     } catch (e) {
       console.error("[to-do] the asks' save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
-    } finally { setBusy(false); }
+    } finally { setAskHold(null); setBusy(false); }
   };
   const signedBack = () => { const g = signed; setSigned(null); cornerHold.current = false; setHeld(null); go(g?.nextKey ?? null); };
   const signedUndo = async () => {
