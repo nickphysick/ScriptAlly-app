@@ -94,11 +94,11 @@ export function dbScale(rows: readonly BwRow[], zoom: number, sheetW: number): D
 /** v1.4: Birds-eye opens on about the last two months — 12 weeks across the chart, today at 72% (`ANCHOR`), so about eight
  *  and a half weeks before today and three and a half after. A campaign shorter than that opens at fit all. */
 export const DB_OPEN_DAYS = 84;
-export function dbOpenZoom(rows: readonly BwRow[], sheetW: number): number {
-  const dated = rows.filter((r) => r.ev.length);
-  if (!dated.length) return 1;
+/** v1.4.1: the campaign's first dated day, in days before today — read over the WHOLE campaign, so a filter never decides it */
+export const dbFirstDay = (rows: readonly BwRow[]): number => rows.reduce((m, r) => (r.ev.length ? Math.min(m, r.ev[0].d) : m), 0);
+export function dbOpenZoom(rows: readonly BwRow[], sheetW: number, first = dbFirstDay(rows)): number {
   /* the campaign's own span, first query to today: a brand-new one's reply dates may well run 12 weeks on */
-  if (-Math.min(0, ...dated.map((r) => r.ev[0].d)) < DB_OPEN_DAYS) return 1;
+  if (-first < DB_OPEN_DAYS) return 1;
   const ext = dbAxis(rows), vis = Math.max(120, sheetW - dbCol(sheetW));
   return Math.max(1, vis / DB_OPEN_DAYS / fitPpd(ext.D1 - ext.D0, vis));
 }

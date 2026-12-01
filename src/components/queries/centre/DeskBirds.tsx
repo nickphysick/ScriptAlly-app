@@ -79,6 +79,8 @@ export interface DeskBirdsProps {
   /** Birds-eye's rows (lib/birdsWorld `bwRowsFromQc`) over the queries the page is scoped to */
   rows: readonly BwRow[];
   nowMs: number;
+  /** v1.4.1 — the whole campaign's first day (`dbFirstDay`), whatever the panel shows: it decides the opening view */
+  firstDay: number;
   /** v1.4.1 — the page header's own count: the band says the same "N queries sent" */
   sent: number;
   /** the writer's "A query goes quiet after", in weeks (Settings) */
@@ -105,7 +107,7 @@ export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
-export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, sent: total, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
   const quietDays = quietWeeks * 7;
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
@@ -134,7 +136,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, sent: total, 
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
   const shutTop = (k: string) => tops.length > 1 && folded.has(k);
   const shutPile = (k: string) => groups.length > 1 && folded.has(k);
-  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW), sheetW) : null), [rows, zoom, sheetW]);
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW, firstDay), sheetW) : null), [rows, zoom, sheetW, firstDay]);
   const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
   const zoomed = (scale?.z ?? 1) > 1.03;
 
@@ -231,11 +233,21 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, sent: total, 
     return { top: top - r.top, bottom: bottom - r.top };
   };
 
+  /* arrival's scroll is still to come (this visit) */
+  const first = useRef(true);
+  /* the scale last laid out, so a change of the card's width (or of the rows) keeps the day at the anchor where it was */
+  const was = useRef<{ s: DbScale; vis: number } | null>(null);
   /* ── the sheet's width (the track fills what the scroll box shows, less its own scrollbar) ── */
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el) return undefined;
-    const read = () => setSheetW(el.clientWidth);
+    /* v1.4.1: the page stays mounted behind the others, so coming back to it is a new visit that no mount marks. The sheet
+       has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
+       was and however it was reached */
+    const read = () => {
+      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setRecap(false); stopReplay(false); }
+      setSheetW(el.clientWidth);
+    };
     read();
     if (typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(read); ro.observe(el);
@@ -296,9 +308,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, sent: total, 
 
   /* arrival puts today at 72%; a zoom keeps its anchor (the day and the row under the point) — once the new scale has
      laid out */
-  const first = useRef(true);
-  /* the scale last laid out, so a change of the card's width (or of the rows) keeps the day at the anchor where it was */
-  const was = useRef<{ s: DbScale; vis: number } | null>(null);
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el || !scale) return;

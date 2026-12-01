@@ -65,6 +65,9 @@ describe("Birds-eye's opening view and disc", () => {
     expect(dbOpenZoom([bw(-83, 10)], 992)).toBe(1);
     expect(dbOpenZoom([bw(-84, 10), bw(-10, 70)], 992)).toBeGreaterThan(1);
     expect(dbOpenZoom([], 992)).toBe(1);
+    /* v1.4.1: the whole campaign decides, never the part a filter leaves */
+    expect(dbOpenZoom([bw(-10, 40)], 992, -200)).toBeGreaterThan(1);
+    const s = dbScale([bw(-10, 40)], dbOpenZoom([bw(-10, 40)], 992, -200), 992); expect((992 - s.nc) / s.PPD).toBeCloseTo(DB_OPEN_DAYS, 6);
   });
   it("an offer ends at today, with or without an answer-by date", () => {
     const r = { ...bw(-40, 11), status: Q.OFFER, ev: [{ d: -40, status: Q.QUERIED }, { d: -3, status: Q.OFFER }] };
