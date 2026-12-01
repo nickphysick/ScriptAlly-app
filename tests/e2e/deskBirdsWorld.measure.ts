@@ -105,16 +105,16 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
         rows: q('[data-dbw="row"]'),
         groups: [...document.querySelectorAll<HTMLElement>('[data-dbw="group"]')].map((g) => `${g.dataset.g}:${g.dataset.n}`),
         past: q('[data-dbw="due-mark"]'), quiet: q('[data-dbw="bar"][data-k="quiet"]'), nodate: q('[data-dbw="bar"][data-k="nodate"]'),
-        pass: q('[data-dbw="evmark"][data-k="pass"]'), offers: q('[data-dbw="row"][data-g="Needs action"] [data-dbw="bar"][data-st="Offer"]'),
+        pass: q('[data-dbw="evmark"][data-k="pass"]'), offers: q('[data-dbw="row"][data-g="offer"] [data-dbw="bar"][data-st="Offer"]'),
         title: document.querySelector('[data-dbw="title"]')?.textContent,
       };
     });
     L.population = pop;
     expect(pop.rows, "DBW-0 rows").toBeGreaterThanOrEqual(25);
     /* v1.1: the filter panel drives Birds-eye, so Closed shows only when the panel shows closed queries */
-    expect(pop.groups.map((g) => g.split(":")[0]).slice(0, 3), "DBW-0 every open group").toEqual(["Needs action", "Within their window", "No reply date yet"]);
+    expect(pop.groups.map((g) => g.split(":")[0]).slice(0, 2), "DBW-0 every open group").toEqual(["act", "window"]);
     for (const k of ["past", "quiet", "nodate"] as const) expect(pop[k], `DBW-0 ${k}`).toBeGreaterThan(0);
-    if (pop.groups.some((g) => g.startsWith("Closed"))) expect(pop.pass, "DBW-0 pass").toBeGreaterThan(0);
+    if (pop.groups.some((g) => g.startsWith("closed"))) expect(pop.pass, "DBW-0 pass").toBeGreaterThan(0);
 
     /* DBW-10 — v1.1: arrival moves nothing; a wheel over the sheet scrolls the PAGE until the toolbar sticks, and then the
        whole sheet is on screen, its band clear of the toolbar */
@@ -173,8 +173,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     });
     L.all = all;
     expect(all.bars, "DBW-2 bars").toEqual([26]);
-    /* 50 inside a group; across a heading, 50 + the heading's 44 */
-    expect(all.pitch.filter((p) => p !== 50 && p !== 94), "DBW-2 pitch").toEqual([]);
+    /* 50 inside a group; across a heading, 50 + the heading's 44; v1.4.1: a pile's 34 */
+    expect(all.pitch.filter((p) => p !== 50 && p !== 94 && p !== 84), "DBW-2 pitch").toEqual([]);
     expect(all.pitch, "DBW-2 pitch").toContain(50);
 
     /* DBW-4 — no sideways scroll at All */

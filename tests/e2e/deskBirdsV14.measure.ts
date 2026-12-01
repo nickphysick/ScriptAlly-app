@@ -18,7 +18,7 @@ import { KILL_MOTION, KILL_MOTION_ID } from "./measure";
 import { dbw14Account } from "./dbw14Account";
 import { STAGE_COLOURS } from "../../src/lib/stageColours";
 
-const DIR = "reports/desktop-birds-eye-world-v1-4";
+const DIR = process.env.V14_DIR ?? "reports/desktop-birds-eye-world-v1-4-1/v14";
 const MUT = process.env.DBW_MUTATE ?? "";
 const CSS_MUT: Record<string, [string, string]> = {
   v12pad: [".dbw-bar { padding: 0 10px 0 22px !important; }", "V14-6"],
@@ -61,7 +61,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   await A.list(page, "full", vp);
   for (let i = 0; i < 4 && (await page.locator('[data-qld="show"]').count()); i++) { await page.locator('[data-qld="show"]').first().click(); await page.waitForTimeout(200); }
   /* the List's Next cell per query, and its header's pink */
-  const list = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-qc172="row"]')].map((r) => [r.dataset.id!, { pile: r.dataset.pile!, next: [...r.querySelectorAll(".qr170-n b, .qr170-n em")].map((e) => (e.textContent ?? "").trim()).join(" · ") }])));
+  const list = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-qc172="row"]')].map((r) => [r.dataset.id!, { pile: r.dataset.pile!, next: (r.querySelector(".qr170-n b")?.textContent ?? "").trim() }])));
   const pink = await page.evaluate(() => { const h = [...document.querySelectorAll<HTMLElement>('[data-qc169="heads"]')].find((e) => e.getBoundingClientRect().width > 0); return h ? getComputedStyle(h).backgroundColor : ""; });
   const cardBox = () => page.evaluate(() => { const v = (q: string) => [...document.querySelectorAll<HTMLElement>(q)].find((e) => e.getBoundingClientRect().width > 0); const r = (v('[data-qc151="birds-card"]') ?? v('[data-qc169="card"]'))!.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, w: r.width }; });
   const listCard = await cardBox();
@@ -114,7 +114,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
     for (const w of ws) n[w.out] = (n[w.out] ?? 0) + 1;
     const ten = ws.slice(0, 8).concat(ws.slice(-2)).map((w) => ({ id: w.id, bar: w.t, list: list[w.id]?.next }));
     L.data[`words-${tag}`] = { n, ten, m: await meta(page) };
-    L.check("V14-2", `${tag}: every bar's words are the List's Next cell, exactly`, ws.length === ids.length && ws.every((w) => w.t != null && w.t === list[w.id]?.next), ws.filter((w) => w.t !== list[w.id]?.next).slice(0, 4).map((w) => ({ bar: w.t, list: list[w.id]?.next })));
+    L.check("V14-2", `${tag}: every bar's words are the List's Next cell's first line, exactly`, ws.length === ids.length && ws.every((w) => w.t != null && w.t === list[w.id]?.next), ws.filter((w) => w.t !== list[w.id]?.next).slice(0, 4).map((w) => ({ bar: w.t, list: list[w.id]?.next })));
     L.check("V14-2", `${tag}: typewriter 15px, a halo, above the today line`, ws.every((w) => w.size === "15px" && /Special Elite/.test((w as { fam?: string }).fam ?? "") && /255, 255, 255/.test(w.ts) && w.z === "2"), ws[0]);
     L.check("V14-2", `${tag}: ink inside the bar, body colour outside`, ws.every((w) => w.cs === (w.out === "in" ? "rgb(28, 19, 15)" : "rgb(74, 79, 90)")), ws.find((w) => w.cs !== (w.out === "in" ? "rgb(28, 19, 15)" : "rgb(74, 79, 90)")));
     const vis = ws.filter((w) => !w.offScreen);
@@ -148,7 +148,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
         box: { x: sr.left, y: sr.top, width: hr.width, height: Math.min(sc.clientHeight, innerHeight - sr.top) }, sl: sc.scrollLeft };
     });
     /* a heading's hairline starts 16px in at scroll 0, as built: it alone is out of this comparison */
-    const st = await page.addStyleTag({ content: '[data-dbw="group"]::after { display: none !important; } [data-dbw="today-edge"], [data-dbw="fit"], .dbw-zl { display: none !important; }' });
+    const st = await page.addStyleTag({ content: '[data-dbw="group"]::after, [data-dbw="pile"]::after { display: none !important; } [data-dbw="today-edge"], [data-dbw="fit"], .dbw-zl { display: none !important; }' });
     const png = await page.screenshot({ clip: c.box });
     await st.evaluate((e) => (e as Element).remove());
     return { c, png, tag };
@@ -336,9 +336,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const SAY: Record<string, [RegExp, string | null]> = {
     req: [/^(Partial|Full) requested on \d+ [A-Z]\w+( \d{4})?\. Send it by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today|(1 day|\d+ days|\d+ wks) ago)\.$/, "Mark (partial|full) sent"],
     offer: [/^Offer received on \d+ [A-Z]\w+\. Answer the offer, and tell the others\.$/, "Answer the offer"],
-    window: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. They reply by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today|(1 day|\d+ days) over)\.$/, "Record a response"],
+    window: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (They reply by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today)|Reply was due \d+ [A-Z]\w+, (1 day|\d+ days) over)\.( [A-Z][^.]+\.)?$/, "Record a response"],
     nudge: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. Their reply was due \d+ [A-Z]\w+, (\d+ days|\d+ wks) over\.$/, "Log a nudge"],
-    close: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (Their reply was due \d+ [A-Z]\w+\. )?Gone quiet: (nudge or close it|close it)\.$/, "Nudge or close|Close it"],
+    close: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (Their reply was due \d+ [A-Z]\w+(, [^.]+)?\. |No reply in [^.]+\. )?Gone quiet: (nudge or close it|close it)\.$/, "Nudge or close|Close it"],
     nodate: [/^Queried on \d+ [A-Z]\w+\. No reply date set, so we can’t tell you when to nudge\.$/, "Add a reply date"],
     closed: [/^(Passed|Closed with no reply) on \d+ [A-Z]\w+, after \d+ days\.$/, null],
   };

@@ -708,7 +708,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     });
     /* v1.4: the List's Next words, at every zoom: `place` sets their x from the bar's start and end, kept here */
     const q = rowOf(r.id);
-    /* v1.4.1: a query with no dated history has no bar; its words stand just after today, where nothing else of the row is */
+    /* v1.4.1: a query with no dated history has no bar; its words stand beside today */
     if (q && !r.ev.length) out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-nobar="1" data-a={X(0).toFixed(1)} data-b={X(0).toFixed(1)} data-end={X(0).toFixed(1)} style={{ left: px(X(0) + 12), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
     else if (a0 != null && q) {
       out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-a={a0.toFixed(1)} data-b={Math.min(b0, wb).toFixed(1)} data-end={b0.toFixed(1)} style={{ left: px(a0 + 14), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);

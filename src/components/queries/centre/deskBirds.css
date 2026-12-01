@@ -109,7 +109,7 @@
 /* v1.4.1: a pile's sub-heading, under Needs action's — stuck below it, quieter, in from its edge */
 .dbw-gh.sub { top: 76px; z-index: 7; height: 34px; }
 .dbw-gh.sub::before { height: 34px; }
-.dbw-gh.sub > .dbw-ghl { height: 28px; padding-left: 36px; }
+.dbw-gh.sub > .dbw-ghl { height: 34px; box-sizing: border-box; padding: 2px 16px 8px 36px; }
 .dbw-gh.sub button { font-weight: 600 !important; }
 .dbw-gh.sub::after { left: 36px; }
 .dbw-gh.sub.shut { margin-bottom: 0; }
@@ -175,6 +175,7 @@
 /* ── the layers ── */
 .dbw-tip { position: fixed; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; max-width: 280px; }
 .dbw-tip b { font-weight: 600; }
+.dbw-tip [data-dbw="tip-next"] { font: 400 14px/1.35 var(--sp-serif) !important; }
 .dbw-tip i { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; font-style: normal; color: #4a4f5a; }
 .dbw-tip i b { color: #1c130f; }
 .dbw-tip small { display: block; margin-top: 4px; font-size: 12px; color: #6b6f78; }
