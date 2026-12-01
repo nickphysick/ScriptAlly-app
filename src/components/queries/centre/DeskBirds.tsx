@@ -37,7 +37,7 @@ import {
   tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbFigure, dbNameAt, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbFigure, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
   dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
@@ -130,7 +130,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
 
   const groups = useMemo(() => bwGroups(rows, f, quietDays), [rows, f, quietDays]);
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
-  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? 1, sheetW) : null), [rows, zoom, sheetW]);
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW), sheetW) : null), [rows, zoom, sheetW]);
   const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
   const zoomed = (scale?.z ?? 1) > 1.03;
 
