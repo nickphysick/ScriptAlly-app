@@ -10,7 +10,8 @@
  *   nodate   Add a reply date      sent 15 Nov
  *   nudge    Nudge                 2 wks over
  *   close    Gone quiet            9 wks over · nudge or close  ("· close it" where no reply means no)
- *   window   They reply by 4 Jan   (a due reminder: your reminder, 26 Nov; past its date, inside the 14 days: 3 days over)
+ *   window   They reply by 4 Jan   (a due reminder: your reminder, 26 Nov)
+ *            Reply was due 26 Nov  3 days over             (past its date, inside the 14 days)
  *   closed   Closed                24 Nov
  */
 import { QueryStatus } from "../types";
@@ -27,6 +28,9 @@ const sod = (ms: number) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); re
 const days = (a: number, b: number) => Math.round((sod(b) - sod(a)) / DAY);
 /** Birds-eye's durations (lib/birdsWorld `num`): days, and weeks from 14 days */
 export const span172 = (n: number): string => (Math.round(n / 7) >= 2 && n >= 14 ? `${Math.round(n / 7)} wks` : `${n} ${n === 1 ? "day" : "days"}`);
+
+/** waiting on the agent: how its date is introduced — before it and on it, or past it but not yet nudge due (Birds-eye v1.4.1) */
+export const replyLead172 = (over: number): string => (over > 0 ? "Reply was due" : "They reply by");
 
 export interface NextCell172 { value: string; line: string | null; you: boolean; mode: DrawerMode | null }
 
@@ -63,7 +67,7 @@ export function nextCell172(r: QcRow, nowMs: number): NextCell172 {
       const rem = r.query ? remindedMs({ ...r, nrmn: false }, nowMs) : null;
       const nudged = r.query ? nudgeMsOf({ ...r, nrmn: false }, nowMs) : null;
       const line = rem != null ? `your reminder, ${shortDate(rem, nowMs)}` : over != null && over > 0 ? `${span172(over)} over` : nudged != null ? `nudged ${shortDate(nudged, nowMs)}` : null;
-      return cell(`They reply by ${nextDay(at as number, nowMs)}`, line);
+      return cell(`${replyLead172(over as number)} ${nextDay(at as number, nowMs)}`, line);
     }
     default: { const unhandled: never = s; return unhandled; }
   }

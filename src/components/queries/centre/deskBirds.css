@@ -67,7 +67,7 @@
 .dbw-inner { position: relative; min-height: 100%; overflow-x: clip; }
 /* v1.3 (ref theme b): the navy band over a pink dates bar, with no hairline under it. On the pink: months in ink, the
    week numbers in ink too (the muted ink measures 2.97:1 there, under 4.5), ticks at 22% ink, month lines at 10% */
-.dbw-ruler { position: sticky; top: 0; z-index: 8; display: flex; height: 32px; background: var(--dbw-ruler); border-bottom: 0; }
+.dbw-ruler { position: sticky; top: 0; z-index: 9; display: flex; height: 32px; background: var(--dbw-ruler); border-bottom: 0; }
 .dbw-rt { position: absolute; left: 0; top: 0; height: 100%; }
 /* v1.4: "Agent", over the column — the List's first heading, on the dates bar's own pink */
 .dbw-rnc { position: sticky; left: 0; z-index: 4; flex: none; box-sizing: border-box; display: flex; align-items: center; width: var(--dbw-nc); height: 100%; padding-left: 18px; background: var(--dbw-ruler); box-shadow: inset -1px 0 0 rgba(28, 19, 15, .1); font: 400 15px/1 var(--dbw-type); color: var(--dbw-ink); }
@@ -106,6 +106,15 @@
 .dbw-gh.shut svg { transform: rotate(-90deg); }
 .dbw-gh::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--dbw-edge); }
 .dbw-gh.shut { margin-bottom: 8px; }
+/* v1.4.1: a pile's sub-heading, under Needs action's — stuck below it, quieter, in from its edge */
+.dbw-gh.sub { top: 76px; z-index: 7; height: 34px; }
+.dbw-gh.sub::before { height: 34px; }
+.dbw-gh.sub > .dbw-ghl { height: 34px; box-sizing: border-box; padding: 2px 16px 8px 36px; }
+.dbw-gh.sub button { font-weight: 600 !important; }
+.dbw-gh.sub::after { left: 36px; }
+.dbw-gh.sub.shut { margin-bottom: 0; }
+/* the Needs action heading over its own piles: solid, so a sub-heading passing under it never shows through */
+.dbw-gh:has(+ .dbw-blk > .dbw-gh.sub) { z-index: 8; background: #fff; }
 /* v1.4: today panned under the column — its pieces on the (full-width) headings go, so none is drawn over the column */
 .dbw[data-todayoff="-1"] .dbw-gtl { visibility: hidden; }
 /* above the heading's own hairline (its ::after), which would otherwise cut the line for 1px where they cross */
@@ -166,6 +175,7 @@
 /* ── the layers ── */
 .dbw-tip { position: fixed; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18); font: 400 14px/1.35 var(--sp-serif); color: #1c130f; pointer-events: none; max-width: 280px; }
 .dbw-tip b { font-weight: 600; }
+.dbw-tip [data-dbw="tip-next"] { font: 400 14px/1.35 var(--sp-serif) !important; }
 .dbw-tip i { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; font-style: normal; color: #4a4f5a; }
 .dbw-tip i b { color: #1c130f; }
 .dbw-tip small { display: block; margin-top: 4px; font-size: 12px; color: #6b6f78; }

@@ -27,6 +27,8 @@ export const QLD = {
     [[[120, "Queried"], [70, "Rejected"]], {}], [[[160, "Queried"], [110, "Partial Requested"], [104, "Partial Sent"], [60, "Rejected"]], {}], [[[140, "Queried"], [5, "Rejected"]], {}], [[[200, "Queried"], [30, "No Response"]], {}],
   ]),
 };
+/* Desktop Birds-eye v1.4.1 — the full campaign and one query nobody dated (no sent date, no history) */
+QLD.undated = [...QLD.full, ["Otto Pell", "Pell Literary", [[0, "Queried"]], { by: null, nodates: true }]];
 export const qldMs = (k) => `qld-${k}-ms`;
 export function qldFixture(uid, nowMs, only) {
   const manuscripts = [], agents = [], queries = [], log = [];
@@ -49,6 +51,7 @@ export function qldFixture(uid, nowMs, only) {
       }
       if (x.nudged != null) d.lastNudgeSentDate = isoAt(nowMs, -x.nudged);
       if (x.remind != null) d.nudgeDate = isoAt(nowMs, -x.remind);
+      if (x.nodates) { delete d.dateSent; delete d.lastStatusChange; queries.push([id, d]); return; }
       queries.push([id, d]);
       ev.forEach(([n, s], j) => log.push([id, `${id}-e${j}`, { id: `${id}-e${j}`, userId: uid, queryId: id, type: s, resultingStatus: s, date: isoAt(nowMs, -n), createdAt: isoAt(nowMs, -n) }]));
     });

@@ -24,7 +24,8 @@
  * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
-import { birdsCard, birdsWords } from "../../../lib/birdsCard";
+import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
+import { birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
@@ -32,12 +33,12 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
-  fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
-  tips, type BwFilter, type BwRow, type BwSeg,
+  REPLAY_MS, bandOf, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
+  fadedEdge, hatchOf, isNoDate, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
+  tips, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbFigure, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
   dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
@@ -56,7 +57,7 @@ const store = {
   get: (k: string): string | null => { try { return window.localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string): void => { try { window.localStorage.setItem(k, v); } catch { /* storage refused: the view still works */ } },
 };
-const readFolded = (): Set<string> => { try { const v = JSON.parse(store.get(DBW_FOLD_KEY) ?? "[]"); return new Set(keepFolds(Array.isArray(v) ? v.map(String) : [])); } catch { return new Set(); } };
+const readFolded = (): Set<string> => { try { const v = JSON.parse(store.get(DBW_FOLD_KEY) ?? "[]"); return new Set(keepPileFolds(Array.isArray(v) ? v.map(String) : [])); } catch { return new Set(); } };
 const calm = (): boolean => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
 
@@ -78,6 +79,10 @@ export interface DeskBirdsProps {
   /** Birds-eye's rows (lib/birdsWorld `bwRowsFromQc`) over the queries the page is scoped to */
   rows: readonly BwRow[];
   nowMs: number;
+  /** v1.4.1 — the whole campaign's first day (`dbFirstDay`), whatever the panel shows: it decides the opening view */
+  firstDay: number;
+  /** v1.4.1 — the page header's own count: the band says the same "N queries sent" */
+  sent: number;
   /** the writer's "A query goes quiet after", in weeks (Settings) */
   quietWeeks: number;
   /** the List's row for a query: its Next words and the card's sentence are read from it (lib/birdsCard) */
@@ -102,17 +107,14 @@ export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
-export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
   const quietDays = quietWeeks * 7;
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
-  const total = useMemo(() => rows.filter((r) => r.ev.length).length, [rows]);
 
   /* v1.2: one smooth zoom (1 fits the campaign). v1.4: every visit opens on about 12 weeks (null until the writer zooms,
      `dbOpenZoom`) */
   const [zoom, setZoom] = useState<number | null>(null);
-  /* v1.1: Birds-eye is filtered by the page's filter panel (its rows arrive filtered); the band's own filter is gone */
-  const f: BwFilter = "all";
   const [folded, setFolded] = useState<Set<string>>(readFolded);
   const [menu, setMenu] = useState<Menu>(null);
   const [bub, setBub] = useState(-1);
@@ -128,9 +130,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
   const [hint, setHint] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setHint(false), 4500); return () => window.clearTimeout(t); }, []);
 
-  const groups = useMemo(() => bwGroups(rows, f, quietDays), [rows, f, quietDays]);
+  /* v1.4.1: the panel's piles (lib/birdsPiles). A heading or a pile shown on its own is never folded, as in the List */
+  const tops = useMemo(() => birdsPiles(rows, rowOf, nowMs, quietDays), [rows, rowOf, nowMs, quietDays]);
+  const groups = useMemo(() => tops.flatMap((t) => t.piles), [tops]);
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
-  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW), sheetW) : null), [rows, zoom, sheetW]);
+  const shutTop = (k: string) => tops.length > 1 && folded.has(k);
+  const shutPile = (k: string) => groups.length > 1 && folded.has(k);
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW, firstDay), sheetW) : null), [rows, zoom, sheetW, firstDay]);
   const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
   const zoomed = (scale?.z ?? 1) > 1.03;
 
@@ -227,11 +233,21 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
     return { top: top - r.top, bottom: bottom - r.top };
   };
 
+  /* arrival's scroll is still to come (this visit) */
+  const first = useRef(true);
+  /* the scale last laid out, so a change of the card's width (or of the rows) keeps the day at the anchor where it was */
+  const was = useRef<{ s: DbScale; vis: number } | null>(null);
   /* ── the sheet's width (the track fills what the scroll box shows, less its own scrollbar) ── */
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el) return undefined;
-    const read = () => setSheetW(el.clientWidth);
+    /* v1.4.1: the page stays mounted behind the others, so coming back to it is a new visit that no mount marks. The sheet
+       has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
+       was and however it was reached */
+    const read = () => {
+      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setRecap(false); stopReplay(false); }
+      setSheetW(el.clientWidth);
+    };
     read();
     if (typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(read); ro.observe(el);
@@ -292,9 +308,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
 
   /* arrival puts today at 72%; a zoom keeps its anchor (the day and the row under the point) — once the new scale has
      laid out */
-  const first = useRef(true);
-  /* the scale last laid out, so a change of the card's width (or of the rows) keeps the day at the anchor where it was */
-  const was = useRef<{ s: DbScale; vis: number } | null>(null);
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el || !scale) return;
@@ -366,12 +379,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
   const fly = useCallback((q: string) => {
     const hit = q.trim() ? searchRows(rows, q, 1)[0] : undefined;
     if (!hit) return;
-    const inGroups = bwGroups(rows, f, quietDays).find((g) => g.rows.some((r) => r.id === hit.id));
-    const g = inGroups ?? bwGroups(rows, "all", quietDays).find((x) => x.rows.some((r) => r.id === hit.id));
-    if (g && folded.has(g.t)) setFolded((s) => { const n = new Set(s); n.delete(g.t); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
+    const t = tops.find((x) => x.piles.some((g) => g.rows.some((r) => r.id === hit.id)));
+    const ks = t ? [t.k, ...t.piles.filter((g) => g.rows.some((r) => r.id === hit.id)).map((g) => g.k)] : [];
+    if (ks.some((k) => folded.has(k))) setFolded((s) => { const n = new Set(s); ks.forEach((k) => n.delete(k)); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
     pendingFly.current = hit.id;
     setFlyId(hit.id);
-  }, [rows, f, quietDays, folded]);
+  }, [rows, tops, folded]);
   useLayoutEffect(() => {
     const id = pendingFly.current, el = sc.current, s = scaleRef.current;
     if (!id || !el || !s) return;
@@ -407,14 +420,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
     const t = tipEl.current;
     if (!t) return;
     if (!r || !e) { t.hidden = true; return; }
-    const [n, u] = dbFigure(r, quietDays), d = hday.current;
-    const now = `${stageWord(r.status)}${hasFig(r) && u ? ` · ${n ? `${n} ` : ""}${u}` : ""}`;
+    const d = hday.current, q = rowOf(r.id);
     const st = d != null ? dayState(r, d, quietDays, nowMs) : null;
     t.innerHTML = "";
     const b = document.createElement("b"); b.textContent = r.name; t.appendChild(b);
     t.appendChild(document.createTextNode(`${r.agency ? `, ${r.agency}` : ""}`));
     t.appendChild(document.createElement("br"));
-    t.appendChild(document.createTextNode(`Now: ${now}`));
+    t.appendChild(document.createTextNode(`Now: ${stageWord(r.status)}`));
+    /* v1.4.1: the whole Next cell, both its lines — the bar carries only the first */
+    if (q) { t.appendChild(document.createElement("br")); const x = document.createElement("span"); x.dataset.dbw = "tip-next"; x.textContent = birdsFull(q, nowMs); t.appendChild(x); }
     if (d != null && st) { const i = document.createElement("i"); const ib = document.createElement("b"); ib.textContent = `${cursorDay(d, nowMs)}:`; i.appendChild(ib); i.appendChild(document.createTextNode(` ${st}`)); t.appendChild(i); }
     const sm = document.createElement("small"); sm.textContent = "Click to open"; t.appendChild(sm);
     t.hidden = false;
@@ -694,7 +708,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
     });
     /* v1.4: the List's Next words, at every zoom: `place` sets their x from the bar's start and end, kept here */
     const q = rowOf(r.id);
-    if (a0 != null && q) {
+    /* v1.4.1: a query with no dated history has no bar; its words stand beside today */
+    if (q && !r.ev.length) out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-nobar="1" data-a={X(0).toFixed(1)} data-b={X(0).toFixed(1)} data-end={X(0).toFixed(1)} style={{ left: px(X(0) + 12), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
+    else if (a0 != null && q) {
       out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-a={a0.toFixed(1)} data-b={Math.min(b0, wb).toFixed(1)} data-end={b0.toFixed(1)} style={{ left: px(a0 + 14), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
     }
     return out;
@@ -729,7 +745,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
   })() : null;
 
   return (
-    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-filter={f} data-arrival="pending" data-replay="idle"
+    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-arrival="pending" data-replay="idle"
       data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
       {/* ── the band: one 56px navy line ── */}
       <div className="dbw-band" data-dbw="band">
@@ -773,28 +789,35 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
           {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(m.x) }} />)}
           <span className="dbw-fz dbw-fzw" style={{ left: px(tx), width: px(Math.max(0, TW - tx)) }} />
           {groups.length === 0 ? <p className="dbw-none" data-dbw="none">No queries match these filters.</p> : null}
-          {groups.map((g) => {
-            const shut = folded.has(g.t);
-            return (
-              <React.Fragment key={g.t}>
-                <div className={`dbw-gh${shut ? " shut" : ""}`} data-dbw="group" data-g={g.t} data-n={g.rows.length} data-folded={shut ? 1 : 0} style={{ width: px(TW) }}>
-                  <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
-                  <div className="dbw-ghl">
-                    <button type="button" data-dbw="fold" aria-expanded={!shut} onClick={() => fold(g.t)}>{SV(IC.chev, 2.4)}{g.label} <em data-dbw="group-count">{g.rows.length}</em></button>
-                  </div>
+          {tops.map((t) => {
+            const solo = t.k !== "act", shut = solo ? shutPile(t.k) : shutTop(t.k);
+            const head = (k: string, label: string, n: number, folds: boolean, sub: boolean) => (
+              <div className={`dbw-gh${sub ? " sub" : ""}${folds ? " shut" : ""}`} data-dbw={sub ? "pile" : "group"} data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
+                <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
+                <div className="dbw-ghl">
+                  <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => fold(k)}>{SV(IC.chev, 2.4)}{label} <em data-dbw="group-count">{n}</em></button>
                 </div>
-                {shut ? null : g.rows.map((r) => {
-                  return (
-                    <div key={r.id} className={`dbw-row${g.t === "Closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
-                      data-dbw="row" data-id={r.id} data-g={g.t} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
+              </div>
+            );
+            /* each heading sticks inside its own block, so one leaves as the next arrives */
+            return (
+              <div key={t.k} className="dbw-blk">
+                {head(t.k, t.label, t.n, shut, false)}
+                {shut ? null : t.piles.map((g) => (
+                  <div key={g.k} className="dbw-blk">
+                    {solo ? null : head(g.k, g.label, g.rows.length, shutPile(g.k), true)}
+                    {!solo && shutPile(g.k) ? null : g.rows.map((r) => (
+            <div key={r.id} className={`dbw-row${g.k === "closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
+                      data-dbw="row" data-id={r.id} data-g={g.k} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>
                       <div className="dbw-nc" data-dbw="who">{disc(r, 32, 20)}<span><b>{r.name}</b>{r.agency ? <small>{r.agency}</small> : null}</span></div>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
                     </div>
-                  );
-                })}
-              </React.Fragment>
+                    ))}
+                  </div>
+                ))}
+              </div>
             );
           })}
           <div style={{ height: 24 }} />

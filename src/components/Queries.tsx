@@ -201,6 +201,7 @@ import { PIP_AGENCY, PIP_AGENT_LINE, PIP_ID, PIP_NAME, currentPractice, endPract
  */
 import { QcBirdsDrawer } from "./queries/centre/QcBirdsDrawer";
 import { DeskBirds } from "./queries/centre/DeskBirds";
+import { dbFirstDay } from "../lib/deskBirds";
 import { bwRowsFromQc } from "../lib/birdsWorld";
 import { QcList, QcListSkeleton } from "./queries/centre/QcList";
 import { QcList132, QcList132Skeleton, QcDeadEnd } from "./queries/centre/QcList132";
@@ -8395,7 +8396,7 @@ export const Queries: React.FC<{
                   /* Desktop Birds-eye world v1 / v1.1 — the phone's world, sized for the desktop (DeskBirds), in the list's own
                      slot: the filter panel's rows (qcBeRows), open and closed; the toolbar's search flies to a row */
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
-                    <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
+                    <DeskBirds key={qcScope} firstDay={dbFirstDay(bwRowsFromQc(qcScoped.filter((r) => !isClosedBw(r)), qcScoped.filter(isClosedBw), qcNow138))} rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks} sent={queriesSent(qcScoped.map((r) => r.query), now151)}
                       rowOf={(id) => qcById.get(id) ?? null}
                       onAct={(id, mode, set) => {
                         /* no reply date: the agent's reply time, the app's one way to give a waiting query its date */
