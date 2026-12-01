@@ -19,6 +19,7 @@ import { LINE_CAP, LINE_TICKS, cappedLine, groupOldest, type DaysOf } from "../.
 import type { WsTask } from "../../../lib/todoWs";
 import { DeskHead } from "./WsDeskParts";
 import { railGroups } from "./WsRail";
+import { fitStart } from "./wsStartFit";
 
 const ARROW = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 /** the line's own inset, and the room kept clear between its end and the pills past it (the ref's) */
@@ -57,10 +58,8 @@ export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, he
   useLayoutEffect(() => {
     const root = rootRef.current, line = lineRef.current;
     if (!root) return undefined;
-    /* what fits: everything; without "Then"; without the line too. Read and set before paint. */
     const fit = () => {
-      root.removeAttribute("data-tsv-drop");
-      for (const d of ["then", "line"]) if (root.scrollHeight > root.clientHeight + 0.5) root.setAttribute("data-tsv-drop", d);
+      fitStart(root);
       const w = line?.clientWidth ?? 0, past = pastRef.current?.offsetWidth ?? 0;
       setM((x) => (x.w === w && x.past === past ? x : { w, past }));
     };

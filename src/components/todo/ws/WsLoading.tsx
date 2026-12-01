@@ -15,8 +15,9 @@
  *    are new (todoWsLoad.css). Every outline is aria-hidden: the workspace says "Loading your tasks" once, politely.
  * ⚠️ STILL: no shimmer, no pulse (R8).
  */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TODO_LOAD, todoLoadClock, type TodoLoadClock, type TodoLoadState } from "../../../lib/todoLoad";
+import { fitStart } from "./wsStartFit";
 import "./todoWsLoad.css";
 
 /** the copy, exactly as ruled (R6, R7) — the only words this adds */
@@ -117,12 +118,22 @@ const CardOutline: React.FC = () => (
  * once; then the headline block, the button, two rows, the groups' row and the line in the white column, and the card on
  * the paper. On Where to start's own classes (todoStart3.css), so each part is where the loaded one will be. Still.
  */
-export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => (
+export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => {
+  const fitRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = fitRef.current;
+    if (!el) return undefined;
+    fitStart(el);
+    const ro = new ResizeObserver(() => fitStart(el));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
   <div className="tws-wsx twl-desk twl-start" data-tws="desk" data-tsv-frame="" data-twl-out="run" data-on={on ? "" : undefined} aria-hidden="true" style={{ containerType: "inline-size" }}>
     <div className="tws-wh" data-band="wait"><h2 className="twl-in"><Bar k="dtitle" on="navy" /></h2></div>
     <div className="tws-wbody">
       <div className="tws-wcol">
-        <div className="tws-wq tsv-wq twl-in"><div className="tjd tsv">
+        <div className="tws-wq tsv-wq twl-in"><div className="tjd tsv" ref={fitRef}>
           <div className="twn2-ctx tjd-ctx"><Bar k="hawk" /><div><Bar k="hl" block /><Bar k="hsub" block /></div></div>
           <div className="tsv-act"><Bar k="sbtn" block /></div>
           <div className="tsv-then"><h6><Bar k="then" /></h6><Row /><Row /></div>
@@ -133,7 +144,8 @@ export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => (
       <div className="tws-wp twl-in"><CardOutline /></div>
     </div>
   </div>
-);
+  );
+};
 
 /** the desk while loading: its navy bar at once (R2); the outline inside it from 150ms (R4) */
 export const DeskOutline: React.FC<{ on: boolean }> = ({ on }) => (

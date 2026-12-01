@@ -98,7 +98,7 @@
 
   /* the load outline (v3.1), in the same places: bars where the words and the figures will be */
   .tws .twl-start .tsv-wq .tjd-ctx { align-items: center; }
-  .tws .twl-start .tjd-ctx [data-twl="hawk"] { width: 56px; height: 76px; border-radius: 8px; }
+  .tws .twl-start .tjd-ctx [data-twl="hawk"] { width: 56px; height: 94px; border-radius: 8px; }
   .tws .twl-start [data-twl="hl"] { width: min(430px, 100%); height: 26px; border-radius: 7px; margin-bottom: 12px; }
   .tws .twl-start [data-twl="hsub"] { width: min(330px, 84%); height: 14px; }
   .tws .twl-start .tjd-ctx > div { flex: 1; min-width: 0; }
@@ -111,7 +111,8 @@
   .tws .twl-start .twl-row [data-twl="t1"] { width: 150px; height: 11px; }
   .tws .twl-start .twl-row [data-twl="t2"] { width: 90px; height: 9px; }
   .tws .twl-start .twl-row [data-twl="fig"] { width: 70px; height: 26px; border-radius: 13px; }
-  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; }
+  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; min-height: 116px; }
+  @container twscol (max-width: 720px) { .tws .twl-start .tsv-gc { min-height: 147px; } }
   .tws .twl-start .tsv-gt { flex-wrap: nowrap; }
   .tws .twl-start [data-twl="gn"] { width: 26px; height: 18px; }
   .tws .twl-start [data-twl="gs"] { width: 70%; height: 9px; margin: 12px 0 6px; }
