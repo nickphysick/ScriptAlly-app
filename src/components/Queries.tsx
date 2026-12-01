@@ -8317,6 +8317,8 @@ export const Queries: React.FC<{
               const keepWhere = () => setQcF138(emptyQc138Filters());
               const clear151 = () => { keepWhere(); setQcFilter("all"); setQcCzCourt(null); setQcIds(null); };
               const order151 = sections151.flatMap((x) => x.rows.map((r) => r.id));
+              /* the page header's "N queries sent", and Birds-eye's band's */
+              const sentN151 = queriesSent(qcScoped.map((r) => r.query), now151);
               /* the List's and Birds-eye's one door to a query's journey; `set` is the card's order */
               const act151 = (id: string, mode: DrawerMode | undefined, set: string[]) => {
                 if (isPracticeId(id)) { openPip(); return; }
@@ -8340,7 +8342,7 @@ export const Queries: React.FC<{
                 <QcPage151
                   state155={state155}
                   loading={showGridSkeleton}
-                  counts={showGridSkeleton || qcLoadFail ? null : { ms: qcLineTitle, sent: queriesSent(qcScoped.map((r) => r.query), now151), active: qcScoped.filter((r) => quickOfRow(r, () => whereItStands(r, now151)) !== "closed").length, heardPct: qcBandFig.heardPct }}
+                  counts={showGridSkeleton || qcLoadFail ? null : { ms: qcLineTitle, sent: sentN151, active: qcScoped.filter((r) => quickOfRow(r, () => whereItStands(r, now151)) !== "closed").length, heardPct: qcBandFig.heardPct }}
                   /* v156 §2 — "this week" as a line on the navy header (v154's bar chart is gone) */
                   ring={<QcLine156 m={goal156} />} goal={goal156}
                   view={qcView150} onView={pickView150}
@@ -8395,7 +8397,7 @@ export const Queries: React.FC<{
                   /* Desktop Birds-eye world v1 / v1.1 — the phone's world, sized for the desktop (DeskBirds), in the list's own
                      slot: the filter panel's rows (qcBeRows), open and closed; the toolbar's search flies to a row */
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
-                    <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
+                    <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks} sent={sentN151}
                       rowOf={(id) => qcById.get(id) ?? null}
                       onAct={(id, mode, set) => {
                         /* no reply date: the agent's reply time, the app's one way to give a waiting query its date */
