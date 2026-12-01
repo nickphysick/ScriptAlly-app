@@ -1,0 +1,228 @@
+{
+ "n": 31,
+ "red": [],
+ "opening": {
+  "z": 13.177,
+  "days": 84,
+  "weeksBefore": 8.6,
+  "weeksAfter": 3.4,
+  "todayAt": 0.72,
+  "scrolls": true
+ },
+ "words": {
+  "opening": {
+   "in": 69,
+   "before": 0,
+   "after": 19
+  },
+  "fit": {
+   "in": 13,
+   "before": 75,
+   "after": 0
+  },
+  "close": {
+   "in": 68,
+   "before": 0,
+   "after": 20
+  }
+ },
+ "counts": {
+  "panel": {
+   "act": 66,
+   "offer": 2,
+   "req": 14,
+   "nudge": 2,
+   "nodate": 4,
+   "close": 44,
+   "wait": 4,
+   "closed": 18
+  },
+  "heads": [
+   {
+    "kind": "group",
+    "k": "act",
+    "label": "Needs action 66",
+    "n": 66
+   },
+   {
+    "kind": "pile",
+    "k": "offer",
+    "label": "Offer to answer 2",
+    "n": 2
+   },
+   {
+    "kind": "pile",
+    "k": "req",
+    "label": "Materials requested 14",
+    "n": 14
+   },
+   {
+    "kind": "pile",
+    "k": "nodate",
+    "label": "Reply date needed 4",
+    "n": 4
+   },
+   {
+    "kind": "pile",
+    "k": "nudge",
+    "label": "Nudge due 2",
+    "n": 2
+   },
+   {
+    "kind": "pile",
+    "k": "close",
+    "label": "Consider closing 44",
+    "n": 44
+   },
+   {
+    "kind": "group",
+    "k": "window",
+    "label": "No action needed 4",
+    "n": 4
+   },
+   {
+    "kind": "group",
+    "k": "closed",
+    "label": "Closed 18",
+    "n": 18
+   }
+  ],
+  "rows": {
+   "offer": 2,
+   "req": 14,
+   "nodate": 4,
+   "nudge": 2,
+   "close": 44,
+   "window": 4,
+   "closed": 18
+  },
+  "header": 88,
+  "band": 88
+ },
+ "grace": [
+  {
+   "id": "probe-goalstress-today",
+   "name": "Elinor Hale, Cavendish & Roe",
+   "overBy": 13,
+   "list": "Reply was due 18 Nov · 13 days over",
+   "birds": "Reply was due 18 Nov"
+  }
+ ],
+ "fit": {
+  "z": 1,
+  "days": 1106.8,
+  "weeksBefore": 143.2,
+  "weeksAfter": 15,
+  "todayAt": 0.905,
+  "scrolls": false
+ },
+ "visits": {
+  "close zoom, page left and back": {
+   "z": 13.177,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, page left and back": {
+   "z": 13.177,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, List and back": {
+   "z": 13.177,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "mid-replay, page left and back": {
+   "z": 13.177,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, reload": {
+   "z": 13.177,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "filtered": {
+   "z": 2.436,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  }
+ },
+ "tip": {
+  "id": "seed-query-23",
+  "tip": "Nudge · 3 wks over",
+  "list": "Nudge · 3 wks over"
+ },
+ "filter": {
+  "nudge": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "act",
+     "label": "Needs action 2",
+     "n": 2
+    },
+    {
+     "kind": "pile",
+     "k": "nudge",
+     "label": "Nudge due 2",
+     "n": 2
+    }
+   ],
+   "rows": {
+    "nudge": 2
+   }
+  },
+  "wait": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "window",
+     "label": "No action needed 4",
+     "n": 4
+    }
+   ],
+   "rows": {
+    "window": 4
+   }
+  },
+  "closed": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "closed",
+     "label": "Closed 18",
+     "n": 18
+    }
+   ],
+   "rows": {
+    "closed": 18
+   }
+  }
+ },
+ "stuck": {
+  "act": 32,
+  "close": 76
+ },
+ "folded": {
+  "window": 4
+ }
+}

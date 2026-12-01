@@ -1,0 +1,152 @@
+{
+ "n": 23,
+ "red": [
+  "V141-1 opening: every bar's words are the List's first line — [[{\"id\":\"seed-pkgq-3\",\"g\":\"Needs action\",\"t\":\"Send your full · asked 23 wks ago\",\"out\":\"in\",\"nobar\":\"\",\"due\":\"\"},{\"pile\":\"req\",\"name\":\"Marcus Reed, Reed & Partners\",\"first\":\"Send your full\",\"full\":\"Send your full · asked 23 wks ago\"}],[{\"id\":\"seed-query-7\",\"g\":\"Needs action\",\"t\":\"Send by 4 Oct · 8 wks over\",\"out\":\"in\",\"nobar\":\"\",\"due\":\"-58\"},{\"pile\":\"req\",\"name\":\"Rachel Lin, Lin Literary\",\"first\":",
+  "V141-2 offer: Birds-eye = panel — {\"panel\":2}",
+  "V141-2 req: Birds-eye = panel — {\"panel\":14}",
+  "V141-2 nodate: Birds-eye = panel — {\"panel\":4}",
+  "V141-2 nudge: Birds-eye = panel — {\"panel\":2}",
+  "V141-2 close: Birds-eye = panel — {\"panel\":44}",
+  "V141-2 closed: Birds-eye = panel — {\"panel\":18}",
+  "V141-2 needs action = panel — {\"panel\":{\"act\":66,\"offer\":2,\"req\":14,\"nudge\":2,\"nodate\":4,\"close\":44,\"wait\":4,\"closed\":18},\"heads\":[{\"kind\":\"group\",\"k\":\"Needs action\",\"label\":\"Needs action 61\",\"n\":61},{\"kind\":\"group\",\"k\":\"Within their window\",\"label\":\"Within their window 3\",\"n\":3},{\"kind\":\"group\",\"k\":\"No reply date yet\",\"label\":\"No reply date set 6\",\"n\":6},{\"kind\":\"group\",\"k\":\"Closed\",\"label\":\"Closed 18\",\"n\":18}],\"rows\":{\"Needs",
+  "V141-2 no action needed = panel — {\"panel\":{\"act\":66,\"offer\":2,\"req\":14,\"nudge\":2,\"nodate\":4,\"close\":44,\"wait\":4,\"closed\":18},\"heads\":[{\"kind\":\"group\",\"k\":\"Needs action\",\"label\":\"Needs action 61\",\"n\":61},{\"kind\":\"group\",\"k\":\"Within their window\",\"label\":\"Within their window 3\",\"n\":3},{\"kind\":\"group\",\"k\":\"No reply date yet\",\"label\":\"No reply date set 6\",\"n\":6},{\"kind\":\"group\",\"k\":\"Closed\",\"label\":\"Closed 18\",\"n\":18}],\"rows\":{\"Needs",
+  "V141-2 the headings, in order — [{\"kind\":\"group\",\"k\":\"Needs action\",\"label\":\"Needs action 61\",\"n\":61},{\"kind\":\"group\",\"k\":\"Within their window\",\"label\":\"Within their window 3\",\"n\":3},{\"kind\":\"group\",\"k\":\"No reply date yet\",\"label\":\"No reply date set 6\",\"n\":6},{\"kind\":\"group\",\"k\":\"Closed\",\"label\":\"Closed 18\",\"n\":18}]",
+  "V141-4 1–13 days over reads \"Reply was due\" in both — [{\"id\":\"probe-goalstress-today\",\"name\":\"Elinor Hale, Cavendish & Roe\",\"overBy\":13,\"list\":\"They reply by 18 Nov · 13 days over\",\"birds\":\"They reply by 18 Nov · 13 days over\"}]",
+  "V141-1 fit: every bar's words are the List's first line — [[{\"id\":\"seed-pkgq-3\",\"g\":\"Needs action\",\"t\":\"Send your full · asked 23 wks ago\",\"out\":\"before\",\"nobar\":\"\",\"due\":\"\"},{\"pile\":\"req\",\"name\":\"Marcus Reed, Reed & Partners\",\"first\":\"Send your full\",\"full\":\"Send your full · asked 23 wks ago\"}],[{\"id\":\"seed-query-7\",\"g\":\"Needs action\",\"t\":\"Send by 4 Oct · 8 wks over\",\"out\":\"before\",\"nobar\":\"\",\"due\":\"-58\"},{\"pile\":\"req\",\"name\":\"Rachel Lin, Lin Literary\",",
+  "V141-1 close: every bar's words are the List's first line — [[{\"id\":\"seed-pkgq-3\",\"g\":\"Needs action\",\"t\":\"Send your full · asked 23 wks ago\",\"out\":\"in\",\"nobar\":\"\",\"due\":\"\"},{\"pile\":\"req\",\"name\":\"Marcus Reed, Reed & Partners\",\"first\":\"Send your full\",\"full\":\"Send your full · asked 23 wks ago\"}],[{\"id\":\"seed-query-7\",\"g\":\"Needs action\",\"t\":\"Send by 4 Oct · 8 wks over\",\"out\":\"in\",\"nobar\":\"\",\"due\":\"-58\"},{\"pile\":\"req\",\"name\":\"Rachel Lin, Lin Literary\",\"first\":",
+  "V141-3 close zoom, page left and back: opens on 12 weeks again — {\"z\":34.132,\"days\":32,\"weeksBefore\":137.2,\"weeksAfter\":-132.6,\"todayAt\":30.002,\"scrolls\":true}",
+  "V141-3 fit all, page left and back: opens on 12 weeks again — {\"z\":1,\"days\":1092.2,\"weeksBefore\":142.2,\"weeksAfter\":13.9,\"todayAt\":0.911,\"scrolls\":false}",
+  "V141-3 mid-replay, page left and back: opens on 12 weeks again — {\"z\":1,\"days\":1092.2,\"weeksBefore\":142.2,\"weeksAfter\":13.9,\"todayAt\":0.911,\"scrolls\":false}",
+  "V141-3 no recap or replay line is left over — \"\""
+ ],
+ "opening": {
+  "z": 13.003,
+  "days": 84,
+  "weeksBefore": 8.6,
+  "weeksAfter": 3.4,
+  "todayAt": 0.72,
+  "scrolls": true
+ },
+ "words": {
+  "opening": {
+   "in": 69,
+   "before": 0,
+   "after": 19
+  },
+  "fit": {
+   "in": 2,
+   "before": 86,
+   "after": 0
+  },
+  "close": {
+   "in": 68,
+   "before": 0,
+   "after": 20
+  }
+ },
+ "counts": {
+  "panel": {
+   "act": 66,
+   "offer": 2,
+   "req": 14,
+   "nudge": 2,
+   "nodate": 4,
+   "close": 44,
+   "wait": 4,
+   "closed": 18
+  },
+  "heads": [
+   {
+    "kind": "group",
+    "k": "Needs action",
+    "label": "Needs action 61",
+    "n": 61
+   },
+   {
+    "kind": "group",
+    "k": "Within their window",
+    "label": "Within their window 3",
+    "n": 3
+   },
+   {
+    "kind": "group",
+    "k": "No reply date yet",
+    "label": "No reply date set 6",
+    "n": 6
+   },
+   {
+    "kind": "group",
+    "k": "Closed",
+    "label": "Closed 18",
+    "n": 18
+   }
+  ],
+  "rows": {
+   "Needs action": 61,
+   "Within their window": 3,
+   "No reply date yet": 6,
+   "Closed": 18
+  },
+  "header": 88,
+  "band": 88
+ },
+ "grace": [
+  {
+   "id": "probe-goalstress-today",
+   "name": "Elinor Hale, Cavendish & Roe",
+   "overBy": 13,
+   "list": "They reply by 18 Nov · 13 days over",
+   "birds": "They reply by 18 Nov · 13 days over"
+  }
+ ],
+ "fit": {
+  "z": 1,
+  "days": 1092.2,
+  "weeksBefore": 142.2,
+  "weeksAfter": 13.9,
+  "todayAt": 0.911,
+  "scrolls": false
+ },
+ "visits": {
+  "close zoom, page left and back": {
+   "z": 34.132,
+   "days": 32,
+   "weeksBefore": 137.2,
+   "weeksAfter": -132.6,
+   "todayAt": 30.002,
+   "scrolls": true
+  },
+  "fit all, page left and back": {
+   "z": 1,
+   "days": 1092.2,
+   "weeksBefore": 142.2,
+   "weeksAfter": 13.9,
+   "todayAt": 0.911,
+   "scrolls": false
+  },
+  "fit all, List and back": {
+   "z": 13.003,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "mid-replay, page left and back": {
+   "z": 1,
+   "days": 1092.2,
+   "weeksBefore": 142.2,
+   "weeksAfter": 13.9,
+   "todayAt": 0.911,
+   "scrolls": false
+  },
+  "fit all, reload": {
+   "z": 13.003,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  }
+ }
+}
