@@ -54,6 +54,7 @@ vi.mock("../../../lib/db", () => ({
 }));
 
 import { TodoWorkspace } from "./TodoWorkspace";
+import { RunOutline } from "./WsLoading";
 
 const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/todo"]}><TodoWorkspace onNavigate={() => {}} /></MemoryRouter>);
 const populated = () => { seed.agents = AGENTS; seed.queries = QUERIES; seed.tasks = [task("t1", "partial_requested", "q1"), task("t2", "full_requested", "q2"), task("t3", "nudge_overdue", "q3")]; return render(); };
@@ -188,16 +189,15 @@ describe("Where to start v3 (pure)", () => {
   });
 });
 
-describe("Phase 3 — the load outline takes the run-through's shape", () => {
-  const strip = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "");
-  it("the outline is built on the run-through's own classes, so the heading and the piles sit where the loaded ones will", () => {
-    const ld = readFileSync(join(__dirname, "WsLoading.tsx"), "utf8");
-    /* RE-POINTED (To-do start v2 · Phase 2): the heading row is the card's band, as on the loaded overview */
-    for (const c of ['className="twa-run twl-run"', 'className="twn-tl twa-card"', 'className="twn-band twa-head"', 'className="twa-top twl-in"', 'className="twa-piles twl-in"', 'className="twa-pile twl-pile"', 'className="twa-line twl-in"']) expect(ld).toContain(c);
-  });
-  /* RE-POINTED (To-do start v2 · Phase 2): the headline's row is one fixed height, loading and loaded */
-  it("the hawk's row holds the same height loading and loaded (a fixed 76px row)", () => {
-    const css = strip(readFileSync(join(__dirname, "todoStart.css"), "utf8"));
-    expect(css).toMatch(/\.tws \.twa-top \{ height: 76px; min-height: 0; margin-top: 0; \}/);
+/* RE-POINTED (v3.1): the outline is v3's shape, on Where to start's own classes */
+describe("the load outline is in v3's shape", () => {
+  it("the bar, the headline block, the button, two rows, the groups' row, the line, and the card beside them", () => {
+    const h = renderToStaticMarkup(<RunOutline on />);
+    const at = ["tws-wh", "tsv-wq", "tjd-ctx", "tsv-act", "tsv-then", "tws-ti", "tsv-grp", "tsv-line", "tws-wp", "twl-card"].map((c) => h.search(new RegExp(`class="[^"]*\\b${c}\\b`)));
+    expect(at.every((n) => n >= 0), at.join()).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(h.match(/data-twl="row"/g)).toHaveLength(2);
+    expect(h.match(/data-twl="cell"/g)).toHaveLength(4);
+    expect(h).not.toMatch(/twa-|>[A-Za-z]/);
   });
 });

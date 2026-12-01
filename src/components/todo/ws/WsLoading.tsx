@@ -6,8 +6,8 @@
  * ITS TASKS ARRIVE. The clock and the phases are lib/todoLoad (pure); this runs the clock and draws:
  *   · the tray's outline — two heading bars and six rows (a 32px disc, two lines, a figure stub);
  *   · the desk's outline — the title in its navy bar, the hawk's bubble, the first question and its tiles, the two later
- *     steps, and the card's frame, band, name and three bubbles; or, when the page will open on "Where to start" (To-do
- *     arrival v1), the run-through's outline (`RunOutline`);
+ *     steps, and the card's frame, band, name and three bubbles; or, when the page will open on "Where to start",
+ *     its outline (`RunOutline`, v3's shape);
  *   · "Still loading your tasks." under the tabs (from 3s), and the failed state in the tray (from 5s, or an error).
  * ⚠️ BUILT FROM THE REAL COMPONENTS' OWN CLASSES (`.tws-ti`, `.tws-av`, `.tws-tx`, `.tws-du`, `.tws-gbw`/`.tws-gb`,
  *    `.tws-wh`, `.tws-wbody`/`.tws-wcol`/`.tws-wq`, `.tws-mnote`, `.tws-rail`/`.tws-st`/`.tws-sn`, `.tws-tiles`,
@@ -101,31 +101,36 @@ export const TrayFailed: React.FC<{ onRetry: () => void; busy?: boolean }> = ({ 
   </div>
 );
 
+/** the query card's outline, in the card column (both outlines draw it) */
+const CardOutline: React.FC = () => (
+  <div className="twl-card" data-twl="card">
+    <Bar k="band" block />
+    <div className="twl-cwho"><span className="twl-cdisc" /><span><Bar k="cname" /><Bar k="cagency" /></span><Bar k="cpill" block /></div>
+    <Bar k="cms" block />
+    <div className="twl-ctabs"><Bar k="ctab" /><Bar k="ctab" /><Bar k="ctab" /><Bar k="ctab" /></div>
+    <Bar k="bub1" block /><Bar k="bub2" block /><Bar k="bub3" block />
+  </div>
+);
+
 /**
- * To-do arrival v1 · Phase 3 — the desk while loading when the page will open on "Where to start" (no task asked for):
- * the run-through's shape, on the run-through's own classes (`.twa-run`, `.twa-head`, `.twa-top`, `.twa-piles`,
- * `.twa-pile`, `.twa-line`), so its heading and its piles sit where the loaded ones will: a bar for the heading and the
- * date, the hawk and its bubble, the button, three piles, the line. To-do start v2: inside the overview's banded card, the
- * hawk beside two bars (the headline and its sub-line). Still, like the desk's; the same timings and fade.
+ * Where to start while its tasks arrive (no task asked for), in v3's shape (To-do Where to start v3.1): the navy bar at
+ * once; then the headline block, the button, two rows, the groups' row and the line in the white column, and the card on
+ * the paper. On Where to start's own classes (todoStart3.css), so each part is where the loaded one will be. Still.
  */
 export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => (
-  <div className="twa-run twl-run" data-twl-out="run" data-on={on ? "" : undefined} aria-hidden="true">
-    {/* To-do start v2 · Phase 2: the card and its band, as the loaded overview has them */}
-    <div className="twn-tl twa-card">
-    <div className="twn-band twa-head"><h2 className="twa-h twl-in"><Bar k="rhead" /></h2><span className="twl-in"><Bar k="rdate" /></span></div>
-    <div className="twa-top twl-in">
-      <div className="twa-headline twl-hl"><Bar k="hawk" /><div><Bar k="hl" block /><Bar k="hsub" block /></div></div>
-      <Bar k="rbtn" block />
-    </div>
-    <div className="twa-piles twl-in">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="twa-pile twl-pile" data-twl="pile">
-          <Bar k="pbig" /><Bar k="ptitle" /><Bar k="psub" />
-          <span className="twa-discs"><span className="twl-pdisc" /><span className="twl-pdisc" /><span className="twl-pdisc" /></span>
-        </div>
-      ))}
-    </div>
-    <div className="twa-line twl-in"><Bar k="lhead" /><div className="twa-track"><span className="twa-axis" /></div></div>
+  <div className="tws-wsx twl-desk twl-start" data-tws="desk" data-tsv-frame="" data-twl-out="run" data-on={on ? "" : undefined} aria-hidden="true" style={{ containerType: "inline-size" }}>
+    <div className="tws-wh" data-band="wait"><h2 className="twl-in"><Bar k="dtitle" on="navy" /></h2></div>
+    <div className="tws-wbody">
+      <div className="tws-wcol">
+        <div className="tws-wq tsv-wq twl-in"><div className="tjd tsv">
+          <div className="twn2-ctx tjd-ctx"><Bar k="hawk" /><div><Bar k="hl" block /><Bar k="hsub" block /></div></div>
+          <div className="tsv-act"><Bar k="sbtn" block /></div>
+          <div className="tsv-then"><h6><Bar k="then" /></h6><Row /><Row /></div>
+          <div className="tsv-grp">{[0, 1, 2, 3].map((i) => <div key={i} className="tsv-gc" data-twl="cell"><span className="tsv-gt"><span className="twl-cdisc" /><Bar k="gn" /></span><Bar k="gs" /></div>)}</div>
+          <div className="twn-tl tsv-line"><h5 className="twn-band"><Bar k="lhead" /></h5><div className="tsv-track"><span className="tsv-axis" style={{ left: 30, right: 30 }} /></div></div>
+        </div></div>
+      </div>
+      <div className="tws-wp twl-in"><CardOutline /></div>
     </div>
   </div>
 );
@@ -154,13 +159,7 @@ export const DeskOutline: React.FC<{ on: boolean }> = ({ on }) => (
         </div>
       </div>
       <div className="tws-wp twl-in">
-        <div className="twl-card" data-twl="card">
-          <Bar k="band" block />
-          <div className="twl-cwho"><span className="twl-cdisc" /><span><Bar k="cname" /><Bar k="cagency" /></span><Bar k="cpill" block /></div>
-          <Bar k="cms" block />
-          <div className="twl-ctabs"><Bar k="ctab" /><Bar k="ctab" /><Bar k="ctab" /><Bar k="ctab" /></div>
-          <Bar k="bub1" block /><Bar k="bub2" block /><Bar k="bub3" block />
-        </div>
+        <CardOutline />
       </div>
     </div>
   </div>

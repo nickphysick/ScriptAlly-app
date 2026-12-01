@@ -68,8 +68,7 @@
   .tws .tsv-grp:has(> :nth-child(5)) > .tsv-gc { padding-inline: 10px; }
 
   /* the waiting line, on the desks' banded card */
-  .tws .twn-tl.tsv-line { margin-top: auto; padding: 0; box-shadow: inset 0 0 0 1px #e6dfd3; position: relative; }
-  .tws .tsv:not([data-tsv-drop]) .tsv-grp + .tsv-line { margin-top: auto; }
+  .tws .twn-tl.tsv-line { margin-top: 22px; padding: 0; box-shadow: inset 0 0 0 1px #e6dfd3; position: relative; }
   .tws .twn-tl.tsv-line .twn-band { margin: 0; padding-inline: 18px; background: #f1ede4; font: 600 15.5px/1.25 var(--tw-serif) !important; color: var(--tw-ink) !important; min-height: 40px; display: flex; align-items: center; }
   .tws .tsv-track { position: relative; height: 92px; box-shadow: inset 1px 0 0 #e6dfd3, inset -1px 0 0 #e6dfd3, inset 0 -1px 0 #e6dfd3; border-radius: 0 0 14px 14px; }
   .tws .tsv-axis { position: absolute; top: 44px; height: 6px; border-radius: 3px; background: #e4e0da; }
@@ -93,10 +92,31 @@
   .tws .tsv-pill i { color: var(--sp-rust); }
   .tws .tsv-more { padding-right: 12px; font: 14px/1.2 var(--tw-serif); color: var(--sp-quiet); }
 
-  /* too short: "Then" first, then the line (a gap is kept above the line where it shows) */
-  .tws .tsv-grp:not(:last-child) { margin-bottom: 18px; }
+  /* too short: "Then" first, then the line. v3.1: the line follows the groups at the column's gap; spare room is below it */
   .tws .tsv:is([data-tsv-drop="then"], [data-tsv-drop="line"]) .tsv-then { display: none; }
   .tws .tsv[data-tsv-drop="line"] .tsv-line { display: none; }
+
+  /* the load outline (v3.1), in the same places: bars where the words and the figures will be */
+  .tws .twl-start .tsv-wq .tjd-ctx { align-items: center; }
+  .tws .twl-start .tjd-ctx [data-twl="hawk"] { width: 56px; height: 76px; border-radius: 8px; }
+  .tws .twl-start [data-twl="hl"] { width: min(430px, 100%); height: 26px; border-radius: 7px; margin-bottom: 12px; }
+  .tws .twl-start [data-twl="hsub"] { width: min(330px, 84%); height: 14px; }
+  .tws .twl-start .tjd-ctx > div { flex: 1; min-width: 0; }
+  .tws .twl-start [data-twl="sbtn"] { width: 190px; height: 40px; border-radius: 10px; }
+  .tws .twl-start .tsv-then h6 { display: flex; align-items: center; height: 20px; }
+  .tws .twl-start [data-twl="then"] { width: 40px; }
+  .tws .twl-start .tsv-then .twl-row { cursor: default; pointer-events: none; }
+  .tws .twl-start .twl-row .twl-disc { border-radius: 50%; background: var(--twl-bar); box-shadow: none; }
+  .tws .twl-start .tsv-then .tws-tx { align-items: center; }
+  .tws .twl-start .twl-row [data-twl="t1"] { width: 150px; height: 11px; }
+  .tws .twl-start .twl-row [data-twl="t2"] { width: 90px; height: 9px; }
+  .tws .twl-start .twl-row [data-twl="fig"] { width: 70px; height: 26px; border-radius: 13px; }
+  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; }
+  .tws .twl-start .tsv-gt { flex-wrap: nowrap; }
+  .tws .twl-start [data-twl="gn"] { width: 26px; height: 18px; }
+  .tws .twl-start [data-twl="gs"] { width: 70%; height: 9px; margin: 12px 0 6px; }
+  .tws .twl-start [data-twl="lhead"] { width: 210px; height: 12px; }
+  .tws .twl-start .tsv-axis { background: var(--twl-bar); }
 
   /* the column that was, while it fades: over the new one, out of reach */
   .tws .tws-wcol.tsv-ghost { position: absolute; inset: 0; overflow: hidden; z-index: 3; background: none; box-shadow: none; pointer-events: none; }
