@@ -8397,6 +8397,11 @@ export const Queries: React.FC<{
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
                     <DeskBirds rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks}
                       rowOf={(id) => qcById.get(id) ?? null}
+                      onAct={(id, mode, set) => {
+                        /* no reply date: the agent's reply time, the app's one way to give a waiting query its date */
+                        if (mode === "date") { const a = qcById.get(id)?.query.agentId; if (a) openAgentCard(a, { tab: "work", focus: "reply", from: "qc" }); return; }
+                        act151(id, mode, set);
+                      }}
                       titleOf={(id) => { const r = qcById.get(id); return r ? qcMsTitle.get(r.manuscriptId) ?? null : null; }}
                       find={qcFind} findEl={() => qcSheetFindRef.current}
                       onOpen={(id, order) => { cardSetRef.current = order; onOpenQuery?.(id); }}

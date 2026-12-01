@@ -215,7 +215,6 @@ export function dbFigure(r: BwRow, quietDays: number): [string, string] {
 
 /** a stage's words in the peek and the tooltip: the app's names ("Partial requested", "Full sent") */
 export const stageWord = (status: string): string => STAGE_NAME[status as QueryStatus] ?? status;
-export const nextWord = (r: Pick<BwRow, "you" | "sendBy">): string => (r.you || r.sendBy ? "Send by" : "Reply expected by");
 /** v1.4: the stage a query's disc shows — its own, or for a closed one the stage it reached before it closed */
 export const reachedStatus = (r: Pick<BwRow, "closed" | "status" | "ev">): string => (r.closed ? r.ev[r.ev.length - 2]?.status ?? QueryStatus.QUERIED : r.status);
 

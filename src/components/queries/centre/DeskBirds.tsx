@@ -24,20 +24,21 @@
  * ⚠️ COPY: never "overdue" or "late"; no "tap"; no he/she for an agent.
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
-import { birdsWords } from "../../../lib/birdsCard";
+import { birdsCard, birdsWords } from "../../../lib/birdsCard";
 import type { QcRow } from "../../../lib/qcSummary";
+import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
   REPLAY_MS, bandOf, bwGroups, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
-  fadedEdge, sheetOf, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
+  fadedEdge, hasFig, hatchOf, isNoDate, keepFolds, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
   tips, type BwFilter, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
   ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbFigure, dbNameAt, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
-  dbUnder, keepDayAt, nextWord, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
+  dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
@@ -89,6 +90,8 @@ export interface DeskBirdsProps {
   findEl: () => HTMLInputElement | null;
   /** open the slide-out query card (the List's), with Birds-eye's order as the card's set */
   onOpen: (id: string, order: string[]) => void;
+  /** v1.4 — open the query's journey (the List's own door); "date": the agent's reply time, which gives the query its date */
+  onAct: (id: string, mode: DrawerMode | "date", order: string[]) => void;
   onExport: () => void;
 }
 
@@ -99,7 +102,7 @@ export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
-export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onExport }) => {
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
   const quietDays = quietWeeks * 7;
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
@@ -704,26 +707,23 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, quietWeeks, r
     return <span className="dbw-dsc" data-dbw="disc" data-st={st} style={{ width: sz, height: sz, background: bandOf(on), color: r.closed ? STAGE_INK : bandInk(st), boxShadow: `0 0 0 1px ${edgeOf(on)}` }}><StatusDot status={st} overrideSize={g} decorative tone="inherit" /></span>;
   };
 
+  /* v1.4 — the card (the landing page's): the disc, the name and agency, one sentence, the one action, "Open query card" */
   const peekRow = peek ? byId.get(peek.id) ?? null : null;
   const peekBody = peekRow ? (() => {
-    const sh = sheetOf(peekRow, quietDays, nowMs), [n, u] = dbFigure(peekRow, quietDays);
+    const q = rowOf(peekRow.id), c = q ? birdsCard(q, nowMs) : null;
+    const open = () => { const id = peekRow.id; setPeek(null); onOpen(id, order); };
     return (
-      <div ref={peekRef} className="dbw-peek" data-dbw="peek" data-dbw-layer="" data-id={peekRow.id} role="dialog" aria-label={`${peekRow.name}: the query's timeline`} style={{ left: px(peek!.x), top: px(peek!.y) }}>
+      <div ref={peekRef} className="dbw-peek" data-dbw="peek" data-dbw-layer="" data-id={peekRow.id} data-k={c?.k ?? ""} role="dialog" aria-label={`${peekRow.name}: where the query stands`} style={{ left: px(peek!.x), top: px(peek!.y) }}>
         <div className="dbw-ph">
           {disc(peekRow, 36, 22)}
           <div><b>{peekRow.name}</b>{peekRow.agency ? <small>{peekRow.agency}</small> : null}</div>
           <button type="button" className="dbw-x" data-dbw="peek-close" aria-label="Close" onClick={() => setPeek(null)}>{SV(IC.x)}</button>
         </div>
-        <span className="dbw-stl" data-dbw="peek-stage" style={{ background: bandOf(peekRow.status), color: bandInk(peekRow.status), boxShadow: `inset 0 0 0 1px ${edgeOf(peekRow.status)}` }}>{stageWord(peekRow.status)}{u ? ` · ${n ? `${n} ` : ""}${u}` : ""}</span>
-        <ul className="dbw-vt" data-dbw="peek-steps">
-          {sh.steps.map((st, i) => st.k === "done"
-            ? <li key={i} data-k="done"><i style={{ background: bandOf(st.status!), boxShadow: `inset 0 0 0 1px ${edgeOf(st.status!)}` }} />{stageWord(st.status!)}<span>{dm(st.d, nowMs)}</span></li>
-            : st.k === "nosendby"
-              ? <li key={i} className="nx" data-k="next"><i />No send-by date yet<span /></li>
-              : <li key={i} className="nx" data-k="next"><i />{nextWord(peekRow)}<span>{dm(st.d, nowMs)}</span></li>)}
-          {isNoDate(peekRow) ? <li className="nx" data-k="next"><i />No reply date set<span /></li> : null}
-        </ul>
-        <button type="button" className="dbw-cta" data-dbw="peek-open" onClick={() => { const id = peekRow.id; setPeek(null); onOpen(id, order); }}>Open query card</button>
+        {c ? <p className="dbw-lead" data-dbw="peek-lead">{c.lead.map((x, i) => (x.b ? <b key={i}>{x.t}</b> : <React.Fragment key={i}>{x.t}</React.Fragment>))}</p> : null}
+        <div className="dbw-pf">
+          {c?.act ? <button type="button" className="dbw-cta" data-dbw="peek-act" data-mode={c.act.mode} onClick={() => { const id = peekRow.id, m = c.act!.mode; setPeek(null); onAct(id, m, order); }}>{c.act.label}</button> : null}
+          <button type="button" className={c?.act ? "dbw-lk" : "dbw-cta"} data-dbw="peek-open" onClick={open}>Open query card</button>
+        </div>
       </div>
     );
   })() : null;
