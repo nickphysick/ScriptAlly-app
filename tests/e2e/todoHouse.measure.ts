@@ -314,6 +314,8 @@ if (want("H8")) test("H8 · Save and next never passes through Where to start", 
     });
     await act();
     await expect.poll(until, { timeout: 25_000 }).toBe(true);
+    /* past the server's late answer, and still there */
+    await page.waitForTimeout(3500); expect(await until(), "and it stays").toBe(true);
     return page.evaluate(() => { const w = (window as unknown as { __h8: { n: number; start: number; on: boolean } }).__h8; w.on = false; return { frames: w.n, start: w.start }; });
   };
   await page.route(/google\.firestore\.v1\.Firestore\/(Write|Commit)|:commit/, async (r) => { await new Promise((d) => setTimeout(d, 1500)); await r.continue().catch(() => {}); });

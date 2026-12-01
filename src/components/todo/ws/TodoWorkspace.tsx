@@ -655,6 +655,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* the run is this sitting at these desks: leaving them ends it (a logged one is still on the desk until it moves on) */
   useEffect(() => { if (!askT && !held) setAskRun(null); }, [!!askT, !!held]); // eslint-disable-line react-hooks/exhaustive-deps
   const askNext = (t: WsTask): WsTask | null => { const i = seq.findIndex((x) => x.key === t.key); return seq.slice(i + 1).find((x) => x.kind === "fix" && x.need === "materials") ?? null; };
+  const askGone = useRef<{ key: string; done: () => void } | null>(null);
+  useEffect(() => { const g = askGone.current; if (g && !liveAll.some((x) => x.key === g.key)) g.done(); }, [liveAll]);
   const saveAsks = async (a: HouseAnswer) => {
     const t = askT;
     if (!t?.agent || !currentUser?.id || busy || held || !houseAny(a)) return;
@@ -663,20 +665,32 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setAskHold(t);
     /* the last save's Undo goes with it: pressed while this one is on its way, it would land on that task instead */
     setToast(null);
+    /* v3.1 — ON AS SOON AS THE WRITE HAS TAKEN THE TASK OFF THE LIST, not once the server has answered (nor the feed row after
+       it): a slow answer held the desk for as long as it took. Undo waits for it; a refusal comes back to the task. */
+    const saved = commitCardSave({ uid: currentUser.id, agent: t.agent, queries, patch: { materialsWanted: houseToAgent(a) } as never, resolveTaskFlag: db.resolveTaskFlag })
+      .then((out) => { if ("error" in out.res) throw new Error(String((out.res as { error: unknown }).error)); return out; });
+    let moved = false;
+    saved.catch((e) => {
+      if (!moved) return;
+      console.error("[to-do] the asks' save failed after moving on", e);
+      cornerHold.current = false; setHeld(null);
+      go(t.key); setA({ house: a }); setAskRun(was);
+      flash("Couldn’t save that. Nothing was changed.");
+    });
     try {
-      const out = await commitCardSave({ uid: currentUser.id, agent: t.agent, queries, patch: { materialsWanted: houseToAgent(a) } as never, resolveTaskFlag: db.resolveTaskFlag });
-      if ("error" in out.res) throw new Error(String((out.res as { error: unknown }).error));
-      const undo = out.undo ? async () => { await out.undo!(); setAskRun(was); } : null;
+      await Promise.race([saved, new Promise<void>((done) => { askGone.current = { key: t.key, done }; })]);
+      moved = true;
+      const undo = async () => { const out = await saved; if (!out.undo) throw new Error("no snapshot"); await out.undo(); setAskRun(was); };
       const n = (was?.n ?? 0) + 1;
       setAskRun({ n, key: t.key, first: t.first, a });
       if (next) {
         go(next.key);
-        flash(`Saved on ${poss(t.first)} card.`, undo ? async () => { await undo(); go(t.key); setA({ house: a }); } : undefined);
+        flash(`Saved on ${poss(t.first)} card.`, async () => { await undo(); go(t.key); setA({ house: a }); });
       } else { setToast(null); raiseSuccess(t, { stamp: "Saved", on: today, line: asksDone(n), sub: "Each is on the agent’s card under “What they ask for”." }, HOUSE, undo, { next: after, stay: false }); }
     } catch (e) {
       console.error("[to-do] the asks' save failed", e);
       flash("Couldn’t save that. Nothing was changed.");
-    } finally { setAskHold(null); setBusy(false); }
+    } finally { askGone.current = null; setAskHold(null); setBusy(false); }
   };
   const signedBack = () => { const g = signed; setSigned(null); cornerHold.current = false; setHeld(null); go(g?.nextKey ?? null); };
   const signedUndo = async () => {
