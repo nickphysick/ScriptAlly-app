@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Where to start v3.1, 1 Dec 2026 — branch `todo-start-v3-1`, on dev, NOT merged; report reports/todo-start-v3-1/REPORT.md)
+
+- **Arrival pins the workspace.** At 1459 and up `holdPage` (wsGlide) puts the page at its end on arrival and holds it there until the tasks are in and 1.2s have passed, or the writer scrolls; coming back from a task glides in (`placePage` has no "up" any more). Below 1459 the fold (`foldOn`) covers Where to start and its load too, so the page header shows there only for a new task, nothing to do, caught up and a failed load.
+- **One day count on Where to start: the desk's** (ws/wsStartDays `deskDays`), handed to lib/todoStart3 and lib/todoArrival as `daysOf`. The list's chip and the desk bar's keep the list's own figure (`trayFigure`). `sendAskMs` is also what the send desk's timeline is given: the feed's request step, else the query's request date, else its last status change, never the day the query went out unless nothing else is known.
+- **The asks desk moves on when its write takes the task off the list** (`askGone`), holding the task on the desk until then (`askHold`); Undo waits for the save, and a save refused later comes back to the task.
+- **A send task closes by the query's status alone**: every send save orders its step after the log (`stepTime`, `monotonicEventTime`), so logging one always moves the status. The harness's Marcus (seed-pkgq-3) and rj-dupe are fixtures whose status was put back by old tests.
+- The load outline is v3's shape (`RunOutline`), with the loaded page's fit (wsStartFit). The overview's `.twa-*` styles are gone.
+- Locks: `tests/e2e/todoStart31.measure.ts` W1–W4, todoHouse H8.
+
 ## Current state (Where to start v3, 1 Dec 2026 — branch `todo-start-v3`, on dev, NOT merged; report reports/todo-start-v3/REPORT.md)
 
 - **Where to start is the first task's own desk, one step earlier** (`startT` / `view` in TodoWorkspace; the left column is WsStart.tsx): the same navy bar, white column, paper column and card. `sel` stays null while it shows, so nothing can be written. v2's card, tiles and full-length line are gone (WsRunThrough deleted).
@@ -10,7 +19,7 @@
 - **The groups' row is the rail's groups**, one cell each (five with Gone quiet). The line is capped at 120 days (lib/todoStart3).
 - **The second line is hawkHead's only where the first task is the list's own first**; otherwise it spoke of another task.
 - **Plain paper behind the card on every desk**: `--tj-paper`.
-- The load outline is still v2's shape.
+- The load outline was v2's shape until v3.1.
 - Locks: `tests/e2e/todoStart3.measure.ts` V1–V8.
 
 ## Current state (To-do housekeeping v1, 30 Nov 2026 — branch `todo-housekeeping-v1`, on dev, NOT merged; report reports/todo-housekeeping-v1/REPORT.md)

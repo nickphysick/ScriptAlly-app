@@ -118,6 +118,8 @@
   .tws .twl-start [data-twl="gs"] { width: 70%; height: 9px; margin: 12px 0 6px; }
   .tws .twl-start [data-twl="lhead"] { width: 210px; height: 12px; }
   .tws .twl-start .tsv-axis { background: var(--twl-bar); }
+  /* the card is white on the paper, as the card is */
+  .tws .twl-start .twl-card { background: #fff; }
 
   /* the column that was, while it fades: over the new one, out of reach */
   .tws .tws-wcol.tsv-ghost { position: absolute; inset: 0; overflow: hidden; z-index: 3; background: none; box-shadow: none; pointer-events: none; }
