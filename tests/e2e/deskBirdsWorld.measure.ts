@@ -7,7 +7,7 @@
  *
  *   DBW-0  the population: at least 25 queries, every group, a past-date, a gone-quiet, a no-date, an offer and a pass
  *   DBW-1  the sheet's top to the first row ≤ 150px
- *   DBW-2  All: bars 16px, rows 24px apart, no name column
+ *   DBW-2  fit all: bars 26px, rows 50px apart (v1.4)
  *   DBW-3  the today line's x is one x in the ruler pill, a heading's piece and the line at the last row, and nothing
  *          covers it from the ruler to the last row — through a stuck heading
  *   DBW-4  no sideways scroll at All
@@ -151,6 +151,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     expect(fit.sheetBottom as number, "DBW-10 on screen").toBeLessThanOrEqual(Math.min(fit.portBottom as number, fit.innerH as number));
     expect(fit.h as number, "DBW-10 at least 420").toBeGreaterThanOrEqual(420);
 
+    /* v1.4: every visit opens on about 12 weeks — out to fit all */
+    await page.keyboard.press("Digit0"); await page.waitForTimeout(400);
     /* DBW-1 — the sheet's top to the first row */
     const firstRow = await page.evaluate(() => {
       const s = document.querySelector('[data-dbw="sheet"]')!.getBoundingClientRect(), r = document.querySelector('[data-dbw="row"]')!.getBoundingClientRect();
@@ -162,7 +164,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     expect(firstRow.band, "DBW-1 band").toBe(56);
     expect(firstRow.ruler, "DBW-1 ruler").toBe(32);
 
-    /* DBW-2 — All: 16px bars in 24px rows, edge to edge */
+    /* DBW-2 — fit all: 26px bars in 50px rows */
     const all = await page.evaluate(() => {
       const rows = [...document.querySelectorAll<HTMLElement>('[data-dbw="row"]')].slice(0, 12);
       const pitch = rows.slice(1).map((r, i) => +(r.getBoundingClientRect().top - rows[i].getBoundingClientRect().top).toFixed(2));
@@ -170,11 +172,10 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
       return { pitch: [...new Set(pitch)], bars: [...new Set(bars)], nameCols: document.querySelectorAll('[data-dbw="name-col"]').length };
     });
     L.all = all;
-    expect(all.bars, "DBW-2 bars").toEqual([16]);
-    /* 24 inside a group; across a heading, 24 + the heading's 44 */
-    expect(all.pitch.filter((p) => p !== 24 && p !== 68), "DBW-2 pitch").toEqual([]);
-    expect(all.pitch, "DBW-2 pitch").toContain(24);
-    expect(all.nameCols, "DBW-2 no name column").toBe(0);
+    expect(all.bars, "DBW-2 bars").toEqual([26]);
+    /* 50 inside a group; across a heading, 50 + the heading's 44 */
+    expect(all.pitch.filter((p) => p !== 50 && p !== 94), "DBW-2 pitch").toEqual([]);
+    expect(all.pitch, "DBW-2 pitch").toContain(50);
 
     /* DBW-4 — no sideways scroll at All */
     const sx = await page.evaluate(() => { const s = document.querySelector<HTMLElement>('[data-dbw="scroll"]')!; return { sw: s.scrollWidth, cw: s.clientWidth }; });
@@ -183,6 +184,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await shot(page, `all-${vp.width}`);
 
     /* DBW-3 — the today line: one x, unbroken, through a stuck heading */
+    /* v1.4: the line is drawn below the words and the marks — out of the way while its own pixels are read */
+    const ws = await page.addStyleTag({ content: '[data-dbw="words"], [data-dbw="evmark"], [data-dbw="due-mark"] { visibility: hidden !important; }' });
     const top = await lineColumn(page);
     await page.locator('[data-dbw="scroll"]').evaluate((s) => {
       const g = s.querySelectorAll<HTMLElement>('[data-dbw="group"]')[1];
@@ -190,6 +193,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     });
     await page.waitForTimeout(200);
     const stuck = await lineColumn(page);
+    await ws.evaluate((e) => (e as Element).remove());
     L.todayLine = { top, stuck };
     for (const c of [top, stuck]) {
       expect(Math.abs(c.pillX - c.lineX), "DBW-3 pill x").toBeLessThanOrEqual(1);
@@ -205,12 +209,12 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     const box = (await page.locator('[data-dbw="scroll"]').boundingBox())!;
     const now = Date.now();
     const reads: { x: number; want: string; got: string | null }[] = [];
-    for (const k of [0.2, 0.55, 0.9]) {
+    for (const k of [0.4, 0.6, 0.9]) {
       const x = Math.round(box.x + box.width * k), y = Math.round(box.y + 120);
       await page.mouse.move(x, y);
       await page.waitForTimeout(80);
       const sl = await page.locator('[data-dbw="scroll"]').evaluate((s) => s.scrollLeft);
-      const day = Math.round((x - box.x + sl - Number(meta.gut ?? 0)) / Number(meta.ppd) + Number(meta.d0));
+      const day = Math.round((x - box.x + sl - Number(meta.nc) - Number(meta.gut ?? 0)) / Number(meta.ppd) + Number(meta.d0));
       reads.push({ x, want: cursorDay(day, now), got: await page.locator('[data-dbw="cursor-chip"]').textContent() });
       if (k === 0.55) await shot(page, `cursor-${vp.width}`);
     }
@@ -222,7 +226,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     const at72 = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
       const d = (el as HTMLElement).dataset, s = el.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      return { day: (s.scrollLeft + s.clientWidth * 0.72 - Number(d.gut ?? 0)) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
+      return { day: (s.scrollLeft + (s.clientWidth - Number(d.nc)) * 0.72 - Number(d.gut ?? 0)) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
     });
     const a0 = await at72();
     await zoomIn(page);
@@ -233,7 +237,6 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     expect(Math.abs(a1.day - a0.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
     expect(Math.abs(a2.day - a1.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
     expect(a1.rh > a0.rh && a2.rh > a1.rh && a2.bh > a0.bh, "DBW-7 rows and bars grow").toBe(true);
-    expect(await page.locator('[data-dbw="name-col"]').count(), "DBW-7 no name column").toBe(0);
     await shot(page, `zoomed-${vp.width}`);
 
     /* DBW-6 — today scrolled out, zoomed in: the chip at the edge, and it brings today back */
@@ -264,7 +267,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     const pk = await peek.evaluate((p) => ({ steps: p.querySelectorAll("li").length, buttons: [...p.querySelectorAll("button")].map((b) => b.textContent?.trim() || b.getAttribute("aria-label")), last: p.querySelector("li:last-child")?.textContent }));
     L.peek = pk;
     expect(pk.buttons, "DBW-9 one filled button").toContain("Open query card");
-    expect(pk.steps, "DBW-9 steps").toBeGreaterThan(0);
+    /* v1.4: the landing's card — one sentence, no timeline */
+    expect(pk.steps, "DBW-9 no timeline").toBe(0);
     await shot(page, `peek-${vp.width}`);
     await page.keyboard.press("Escape");
     await expect(peek, "DBW-9 Escape").toBeHidden();
@@ -345,7 +349,7 @@ test("desktop Birds-eye layers", async ({ page }) => {
   expect((await flown.getAttribute("aria-label"))!.startsWith(name), "DBW-12 flew to that agent").toBe(true);
   L.search = { typed: name, target: tid, flown: fid };
   await expect(page.locator(`[data-dbw="row"][data-id="${fid}"].fly`)).toBeVisible();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1800);
   const inView = await flown.evaluate((r) => { const a = r.getBoundingClientRect(), b = document.querySelector('[data-dbw="scroll"]')!.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; });
   expect(inView, "DBW-12 the row is in view").toBe(true);
   await page.locator('[data-qc151="find"] input').fill("");

@@ -1,0 +1,328 @@
+{
+ "rows": [
+  {
+   "lock": "V14-1",
+   "where": "card l = the List's",
+   "ok": true,
+   "detail": "{\"birds\":408,\"list\":408}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card r = the List's",
+   "ok": true,
+   "detail": "{\"birds\":1240,\"list\":1240}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card t = the List's",
+   "ok": true,
+   "detail": "{\"birds\":531.9375,\"list\":531.9375}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card w = the List's",
+   "ok": true,
+   "detail": "{\"birds\":832,\"list\":832}"
+  },
+  {
+   "lock": "V14-0",
+   "where": "at least 25 queries, the List's own",
+   "ok": true,
+   "detail": "{\"birds\":32,\"list\":32}"
+  },
+  {
+   "lock": "V14-0",
+   "where": "offer",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V14-0",
+   "where": "req",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "lock": "V14-0",
+   "where": "nudge",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "V14-0",
+   "where": "close",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "lock": "V14-0",
+   "where": "nodate",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "lock": "V14-0",
+   "where": "window",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "lock": "V14-0",
+   "where": "closed",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "V14-5",
+   "where": "about 12 weeks across the chart",
+   "ok": true,
+   "detail": "{\"days\":84,\"todayAt\":0.72,\"before\":8.6,\"after\":3.4,\"z\":3.537}"
+  },
+  {
+   "lock": "V14-5",
+   "where": "today at about 72%",
+   "ok": true,
+   "detail": "{\"days\":84,\"todayAt\":0.72,\"before\":8.6,\"after\":3.4,\"z\":3.537}"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: every bar's words are the List's Next cell, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": "{\"id\":\"qld-full-4\",\"t\":\"Send by 10 Nov · 3 wks over\",\"out\":\"in\",\"l\":30,\"r\":383.578125,\"cs\":\"rgb(28, 19, 15)\",\"z\":\"2\",\"size\":\"15px\",\"ts\":\"rgba(255, 255, 255, 0.95) 0px 0px 3px, rgba(255, 255, 255, 0.95) 0px 0px 2px, rgba(255, 255, 255, 0.8) 0px 0px 6px\",\"fam\":\"\\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"under\":[0.14],\"clear\":[1],\"due\":\"-21\",\"closed\":false,\"pastRow\":true,\"past\":0,\"wordsPast\":\"\",\"bar\":3,\"offScreen\":false}"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":3,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "arrival: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":3,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: 200px wide, at the card's left, on every row",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[200],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":200,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":595.9375,\"width\":200,\"height\":204.0625},\"sl\":1062}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: disc 32 with a glyph, name 600 16px, agency italic 14px, both inside the cell",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[200],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":200,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":595.9375,\"width\":200,\"height\":204.0625},\"sl\":1062}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: \"Agent\" over it, typewriter 15px on the List header's pink",
+   "ok": true,
+   "detail": "{\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":200,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"pink\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: a hairline between rows, a 1px rule on the right",
+   "ok": true,
+   "detail": "{\"hair\":\"1px solid rgb(242, 239, 236)\",\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: its pixels are identical at every scroll (nothing is drawn over it)",
+   "ok": false,
+   "detail": "[\"0:DIFFERENT\",\"462:DIFFERENT\",\"1434:DIFFERENT\"]"
+  }
+ ],
+ "data": {
+  "card": {
+   "listCard": {
+    "l": 408,
+    "r": 1240,
+    "t": 531.9375,
+    "w": 832
+   },
+   "birdsCard": {
+    "l": 408,
+    "r": 1240,
+    "t": 531.9375,
+    "w": 832
+   }
+  },
+  "population": {
+   "piles": {
+    "offer": 2,
+    "req": 5,
+    "nodate": 3,
+    "nudge": 4,
+    "close": 8,
+    "window": 6,
+    "closed": 4
+   },
+   "rows": 32
+  },
+  "opening": {
+   "days": 84,
+   "todayAt": 0.72,
+   "before": 8.6,
+   "after": 3.4,
+   "z": 3.537
+  },
+  "words-arrival": {
+   "n": {
+    "in": 28,
+    "before": 2,
+    "after": 2
+   },
+   "ten": [
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 10 Nov · 3 wks over",
+     "list": "Send by 10 Nov · 3 wks over"
+    },
+    {
+     "id": "qld-full-12",
+     "bar": "Nudge · 4 wks over",
+     "list": "Nudge · 4 wks over"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 25 Nov · 6 days over",
+     "list": "Send by 25 Nov · 6 days over"
+    },
+    {
+     "id": "qld-full-13",
+     "bar": "Nudge · 2 wks over",
+     "list": "Nudge · 2 wks over"
+    },
+    {
+     "id": "qld-full-11",
+     "bar": "Nudge · 3 wks over",
+     "list": "Nudge · 3 wks over"
+    },
+    {
+     "id": "qld-full-25",
+     "bar": "They reply by 18 Nov · 13 days over",
+     "list": "They reply by 18 Nov · 13 days over"
+    },
+    {
+     "id": "qld-full-21",
+     "bar": "Gone quiet · 2 wks over · close it",
+     "list": "Gone quiet · 2 wks over · close it"
+    },
+    {
+     "id": "qld-full-10",
+     "bar": "Nudge · 2 wks over",
+     "list": "Nudge · 2 wks over"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed · 2 Oct",
+     "list": "Closed · 2 Oct"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed · 22 Sep",
+     "list": "Closed · 22 Sep"
+    }
+   ],
+   "m": {
+    "z": 3.537,
+    "bh": 32,
+    "rh": 61,
+    "ppd": 7.33333,
+    "d0": -202,
+    "tx": 1705.33,
+    "nc": 200,
+    "gut": 24,
+    "tw": 2250,
+    "sl": 1062,
+    "cw": 816,
+    "sw": 2250
+   }
+  },
+  "column-arrival": {
+   "cells": 32,
+   "l": [
+    0
+   ],
+   "w": [
+    200
+   ],
+   "disc": [
+    32
+   ],
+   "svg": true,
+   "name": [
+    "600 16px"
+   ],
+   "agency": [
+    "italic 14px"
+   ],
+   "fits": 0,
+   "sh": "rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "head": {
+    "t": "Agent",
+    "l": 0,
+    "w": 200,
+    "bg": "rgb(232, 189, 180)",
+    "font": "15px \"Special Elite\", \"Courier New\", Courier, monospace",
+    "rule": "rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset"
+   },
+   "hair": "1px solid rgb(242, 239, 236)",
+   "box": {
+    "x": 416,
+    "y": 595.9375,
+    "width": 200,
+    "height": 204.0625
+   },
+   "sl": 1062
+  },
+  "columnPixels-arrival": [
+   "0:DIFFERENT",
+   "462:DIFFERENT",
+   "1434:DIFFERENT"
+  ]
+ }
+}
