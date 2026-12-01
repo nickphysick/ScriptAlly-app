@@ -25,11 +25,12 @@ import "./todoWs56.css";
 const header = (row: HTMLElement) => row.parentElement?.querySelector<HTMLElement>(":scope > [data-tws='header'] > header");
 const cover = (): null => null;
 
-export const WsSlim56: React.FC<{ todo: number; bd: Breakdown; book: string | null; onAdd: () => void }> = ({ todo, bd, book, onAdd }) => (
+export const WsSlim56: React.FC<{ todo: number | null; bd: Breakdown; book: string | null; onAdd: () => void }> = ({ todo, bd, book, onAdd }) => (
   <SlimBar hook="data-tws56" header={header} cover={cover}
-    title={thingsTitle(todo)}
-    sub={book ? { node: <>for {book}</>, probe: "slim-for" } : null}
-    right={(
+    /* v3.1: the bar shows from arrival now, so it says nothing until the tasks are in */
+    title={todo === null ? "\u00a0" : thingsTitle(todo)}
+    sub={book && todo !== null ? { node: <>for {book}</>, probe: "slim-for" } : null}
+    right={todo === null ? null : (
       <span className="qc156-sw" data-tws56="slim-need">
         <b>{needYou(bd)} need you</b>
         {bd.late > 0 ? <em data-tws56="slim-late">{bd.late} past expected</em> : null}

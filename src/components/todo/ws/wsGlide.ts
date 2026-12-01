@@ -4,7 +4,9 @@
  *
  * To-do journeys v1.2.2 — WHAT THE DESK SCROLLS FOR THE WRITER. Two scrollers and one movement:
  *   · `useStepInView` — the questions column, so the open step is wholly in view when a step opens or the desk advances;
- *   · `placePage` — the page (1459px and up), the workspace into view when a task opens, the header on the way back.
+ *   · `placePage` — the page (1459px and up), the workspace into view when a task opens, and on the way back from one;
+ *   · `holdPage` (To-do Where to start v3.1) — the page on arrival: the workspace in view at once, and kept there while the
+ *     page settles round it (the tasks landing, fonts), until the writer scrolls.
  * A movement gives way to the writer's own scroll, and is instant under reduced motion. Neither ever runs on a redraw.
  */
 import { useEffect } from "react";
@@ -117,17 +119,43 @@ export function useStepInView(col: HTMLElement | null): void {
   }, [col]);
 }
 
-/** the page, once the change has been drawn: "in" — the workspace into view, unless it already is; "up" — the header back */
+/** the page, once the change has been drawn: the workspace into view, unless it already is */
 let stopPage = () => {};
-export function placePage(root: HTMLElement | null, where: "in" | "up"): void {
+export function placePage(root: HTMLElement | null): void {
   requestAnimationFrame(() => {
     const sc = root?.querySelector<HTMLElement>(".wpg-scroll");
     const ws = sc?.querySelector<HTMLElement>('[data-tws="workspace"]');
     if (!sc || !ws || !sc.clientHeight) return;
     stopPage();
-    if (where === "up") { if (sc.scrollTop > 0) stopPage = glide(sc, () => 0, PAGE_MS); return; }
     const s = sc.getBoundingClientRect(), w = ws.getBoundingClientRect();
     if (w.top >= s.top - 0.5 && w.bottom <= s.top + sc.clientHeight + 0.5) return;
     stopPage = glide(sc, () => sc.scrollHeight, PAGE_MS);
   });
+}
+
+/**
+ * v3.1 — arrival: the page at its end (the workspace wholly in view) now, and again whenever its size changes, so the tasks
+ * landing in it leave it where it is. `theirs` is called once when the writer scrolls; the hold is over. Returns its stop.
+ * ⚠️ A page not shown yet has no height: its first real size is what places it.
+ */
+export function holdPage(root: HTMLElement | null, theirs: () => void): () => void {
+  const sc = root?.querySelector<HTMLElement>(".wpg-scroll");
+  if (!sc || typeof ResizeObserver === "undefined") return () => {};
+  stopPage();
+  const put = () => { if (sc.clientHeight) sc.scrollTop = sc.scrollHeight; };
+  const ro = new ResizeObserver(put);
+  const stop = () => {
+    ro.disconnect();
+    sc.removeEventListener("wheel", mine); sc.removeEventListener("touchmove", mine); sc.removeEventListener("pointerdown", bar);
+    window.removeEventListener("keydown", key);
+  };
+  const mine = () => { stop(); theirs(); };
+  const bar = (e: PointerEvent) => { if (e.target === sc) mine(); };
+  const key = (e: KeyboardEvent) => { if (SCROLL_KEYS.has(e.key)) mine(); };
+  put();
+  ro.observe(sc);
+  for (const c of [...sc.children]) ro.observe(c);
+  sc.addEventListener("wheel", mine, { passive: true }); sc.addEventListener("touchmove", mine, { passive: true }); sc.addEventListener("pointerdown", bar);
+  window.addEventListener("keydown", key);
+  return stop;
 }

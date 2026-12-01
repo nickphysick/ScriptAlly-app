@@ -82,7 +82,7 @@ import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { startSub } from "../../../lib/todoStart3";
 import { clearedToday } from "../../../lib/todoCleared";
-import { placePage, useStepInView } from "./wsGlide";
+import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk, asksHead, fillHead } from "./WsHouseDesks";
 import { asksDone, blankHouse, fillDone, houseAny, houseToAgent, type HouseAnswer } from "../../../lib/todoHouse";
 import { commitCardSave } from "../../../lib/agentCardSave";
@@ -172,6 +172,8 @@ const shortTask = (n: WsTask): string => n.kind === "send" ? `${n.first}’s ${n
 export const TASK_RAIL_QUERY = "(min-width: 768px) and (max-width: 1458.98px)";
 /** v1.2.1: the header's fold and return, matching todoJourneys.css */
 const FOLD_MS = 200;
+/** v3.1: how long after the tasks land the page is kept on the workspace while it settles */
+const HOLD_MS = 1200;
 const NUM_WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 /** To-do journeys v1.1 · Phase 3: the success screen's facts, taken when the desk is logged (the answers, for Undo) */
 interface Corner { key: string; words: SuccessWords; ground: string; origin: { x: number; y: number }; nextLabel: string; nextKey: string | null; undo: (() => Promise<void>) | null; answers: Answers; stay?: boolean }
@@ -325,9 +327,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const go = useCallback((key: string | null) => {
     const f = firstRef.current;
     if (f && ((key === f && !selRef.current) || (!key && selRef.current === f))) leaving.current = leaveColumn(rootRef.current);
-    /* v1.2.2 — at the breakpoint and up, opening a task brings the workspace into view and going back brings the header
-       back; below it the fold (v1.2.1) already does this */
-    if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current, key ? "in" : "up");
+    /* v1.2.2 — at the breakpoint and up, opening a task brings the workspace into view, and (v3.1) so does coming back
+       from one; below it the fold (v1.2.1) already does this */
+    if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current);
     if (cornerHold.current) { cornerHold.current = false; setHeld(null); }
     setFillHold(null);
     setListOver(null);
@@ -770,6 +772,19 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      fold has already taken, so it reads the same folded, unfolded or on the way. The slim bar's reader only reads on a
      scroll or a resize, and the header returns on neither: it is asked again once the header is back, and the bar
      stays away (`data-tj-slimoff`) until then. */
+  /* To-do Where to start v3.1 · Phase 1 — ARRIVAL PINS THE WORKSPACE. At the breakpoint and up the page is put at its end on
+     arrival (wsGlide `holdPage`: at once, and kept there until the tasks are in or the writer scrolls); below it the fold,
+     from the first paint, for Where to start as for a task. The header comes back where the desk is neither (caught up,
+     nothing to do, a new task, a failed load). */
+  const foldOn = narrow && !adding && (loaded ? !!selKey || running : load.phase !== "failed");
+  const pinTheirs = useRef(false);
+  useLayoutEffect(() => { pinTheirs.current = false; }, [location.pathname]);
+  useLayoutEffect(() => {
+    if (location.pathname !== "/todo" || narrow || pinTheirs.current) return undefined;
+    const off = holdPage(rootRef.current, () => { pinTheirs.current = true; });
+    const t = loaded ? window.setTimeout(off, HOLD_MS) : 0;
+    return () => { window.clearTimeout(t); off(); };
+  }, [location.pathname, narrow, loaded]);
   useLayoutEffect(() => {
     const page = rootRef.current?.querySelector<HTMLElement>(":scope [data-tws='page']");
     const head = page?.querySelector<HTMLElement>(":scope > [data-tws='header']");
@@ -778,7 +793,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const put = () => {
       if (!head.offsetHeight) return;
       const h = page.getBoundingClientRect().height - ws.getBoundingClientRect().height - parseFloat(getComputedStyle(page).paddingBottom) - parseFloat(getComputedStyle(ws).marginTop);
+      /* a measured place is not a movement: arriving (v3.1) is instant */
+      page.setAttribute("data-tj-still", "");
       page.style.setProperty("--tj-head", `${Math.round(h * 100) / 100}px`);
+      void page.offsetHeight;
+      page.removeAttribute("data-tj-still");
     };
     put();
     const ro = new ResizeObserver(put);
@@ -788,7 +807,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useLayoutEffect(() => {
     const page = rootRef.current?.querySelector<HTMLElement>(":scope [data-tws='page']");
     if (!page) return undefined;
-    if (deskRail) { page.setAttribute("data-tj-slimoff", ""); return undefined; }
+    if (foldOn) { page.setAttribute("data-tj-slimoff", ""); return undefined; }
     if (!page.hasAttribute("data-tj-slimoff")) return undefined;
     /* To-do start v3 · Phase 1 — asked once the header's OWN move has ended (its transitionend), not after a fixed time: a
        busy machine was still moving it 240ms on, so the bar was read against a header that was not back yet, and stayed
@@ -809,7 +828,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const late = () => { if (head?.getAnimations?.().some((a) => a.playState === "running")) t = window.setTimeout(late, FOLD_MS); else back(); };
     t = window.setTimeout(still ? back : late, still ? 0 : FOLD_MS * 2);
     return () => { head?.removeEventListener("transitionend", end); window.clearTimeout(t); cancelAnimationFrame(raf); };
-  }, [deskRail]);
+  }, [foldOn]);
   const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
@@ -1378,10 +1397,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   return (
     <div ref={rootRef} className="tws-root" data-tws="root">
       <WorkspacePageGrid className="tws-wpg" scrollLabel="To-do list" masthead={null}>
-        <div className="tws tws56" data-tws="page" data-tj-fold={deskRail ? "" : undefined}>
+        <div className="tws tws56" data-tws="page" data-tj-fold={foldOn ? "" : undefined}>
           {/* v56: the slim bar, first in the page so it is sticky for the whole page; it takes no space and shows once
               the navy panel has gone under it */}
-          <WsSlim56 todo={all.length} bd={bd} book={statBook} onAdd={openAdd} />
+          <WsSlim56 todo={loaded ? all.length : null} bd={bd} book={statBook} onAdd={openAdd} />
           {/* To-do journeys v1 · Phase 5: the full-screen moment, inside the page so it reads the page's tokens */}
           {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
           {/* v56: the page header is the Query Centre's navy panel — the hawk at the desk, "{n} things to do", "for {book}"
