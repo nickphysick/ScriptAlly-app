@@ -117,8 +117,8 @@
 .dbw-row.glow .dbw-tr, .dbw-row.glow .dbw-nc { animation: dbw-glw 1.4s ease-in-out infinite alternate; }
 .dbw-tr { position: absolute; left: 0; top: 0; }
 /* v1.4 — THE AGENT COLUMN (the landing hero's): sticky, the status disc, the name and the agency; a 1px rule on its right.
-   Everything of the chart passes under it */
-.dbw-nc { position: sticky; left: 0; z-index: 6; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: var(--dbw-nc); height: 100%; padding: 0 16px 0 18px; background: #fff; box-shadow: inset -1px 0 0 var(--dbw-rule); cursor: pointer; transition: background-color .16s; }
+   Everything of the chart passes under it — the row's own hairline too, so the cell covers it and draws its piece */
+.dbw-nc { position: sticky; left: 0; z-index: 6; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: var(--dbw-nc); height: calc(100% + 1px); margin-bottom: -1px; padding: 0 16px 0 18px; border-bottom: 1px solid #f2efec; background: #fff; box-shadow: inset -1px 0 0 var(--dbw-rule); cursor: pointer; transition: background-color .16s; }
 .dbw-nc > span:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .dbw-nc b { font: 600 16px/1.2 var(--dbw-serif) !important; color: var(--dbw-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dbw-nc small { font: italic 400 14px/1.2 var(--dbw-serif) !important; color: var(--dbw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
