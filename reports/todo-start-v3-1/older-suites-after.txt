@@ -1,0 +1,116 @@
+✓ built in 16.84s
+  ✓    1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (17.0s)
+  ✘    2 [measure] › tests/e2e/todoEdges.measure.ts:22:1 › the page runs to its edges — no wrapper between the toolbar and the columns (1.3m)
+  ✘    3 [measure] › tests/e2e/todoEdges.measure.ts:174:1 › the drawer as designed — 640, no reflow, and the index card to its left (1.3m)
+  ✘    4 [measure] › tests/e2e/todoFit.measure.ts:94:62 › fit at 1280×800: every desk, every step (32.3s)
+  ✓    5 [measure] › tests/e2e/todoFit.measure.ts:94:62 › fit at 1512×982: every desk, every step (28.5s)
+  ✓    6 [measure] › tests/e2e/todoFit.measure.ts:94:62 › fit at 1920×1080: every desk, every step (28.9s)
+  ✓    7 [measure] › tests/e2e/todoFit.measure.ts:94:62 › fit at 1366×768: every desk, every step (32.2s)
+  ✓    8 [measure] › tests/e2e/todoFit.measure.ts:94:62 › fit at 1440×900: every desk, every step (32.1s)
+  ✘    9 [measure] › tests/e2e/todoV52.measure.ts:140:3 › L1 + L4 · the frame and the fixed widths at 1280 (1.3m)
+  ✘   10 [measure] › tests/e2e/todoV52.measure.ts:140:3 › L1 + L4 · the frame and the fixed widths at 1512 (5.7s)
+  ✘   11 [measure] › tests/e2e/todoV52.measure.ts:140:3 › L1 + L4 · the frame and the fixed widths at 1920 (5.0s)
+  ✓   15 [measure] › tests/e2e/todoV52.measure.ts:319:1 › L6 + L8 · one question at a time; nothing moves on until the primary is pressed (1512) (7.3s)
+  ✘   16 [measure] › tests/e2e/todoV52.measure.ts:329:5 › L7 · the primary is always in its column and on screen (1280, tray open) (5.0s)
+  ✓   18 [measure] › tests/e2e/todoV52.measure.ts:329:5 › L7 · the primary is always in its column and on screen (1512, tray open) (7.2s)
+  ✓   20 [measure] › tests/e2e/todoV52.measure.ts:329:5 › L7 · the primary is always in its column and on screen (1920, tray open) (7.1s)
+  ✓   24 [measure] › tests/e2e/todoV52.measure.ts:451:1 › L11 · the preview is the Query Centre's own card, and the Contact list's for an agent task (11.5s)
+  ✓   26 [measure] › tests/e2e/todoV52.measure.ts:538:1 › L14 · one count: the Done tab and its intro both say how many were cleared this week, and nothing older s
+  ✓   27 [measure] › tests/e2e/todoV52.measure.ts:585:1 › L15 · a switched-off rule is listed, comes back on, and Undo switches it off again (6.3s)
+  ✘   28 [measure] › tests/e2e/todoV53.measure.ts:166:3 › L1 + L2 + L4 + L12 · the page fits, the footer is pinned, every kind ends on "Check it, then log it" (144
+  ✘   29 [measure] › tests/e2e/todoV53.measure.ts:166:3 › L1 + L2 + L4 + L12 · the page fits, the footer is pinned, every kind ends on "Check it, then log it" (192
+  ✘   30 [measure] › tests/e2e/todoV53.measure.ts:166:3 › L1 + L2 + L4 + L12 · the page fits, the footer is pinned, every kind ends on "Check it, then log it" (136
+  ✘   32 [measure] › tests/e2e/todoV53.measure.ts:209:3 › L3 · a choice alone never moves on (1s) (1920) (1.3m)
+  ✘   35 [measure] › tests/e2e/todoV53.measure.ts:223:3 › L6 · typing dots while the questions are open, and no dashed bubble (1920) (1.3m)
+  ✓   40 [measure] › tests/e2e/todoV53.measure.ts:278:3 › L10 + L11 · no Start here, and "No date" nowhere (1440) (4.3s)
+  ✓   41 [measure] › tests/e2e/todoV53.measure.ts:278:3 › L10 + L11 · no Start here, and "No date" nowhere (1920) (7.2s)
+  ✓   42 [measure] › tests/e2e/todoV53.measure.ts:278:3 › L10 + L11 · no Start here, and "No date" nowhere (1366) (4.4s)
+  ✘   44 [measure] › tests/e2e/todoV53.measure.ts:361:3 › L4 + L5 · a send: the check step's dates are what the save writes, and the future card is the saved card 
+  ✘   47 [measure] › tests/e2e/todoV53.measure.ts:389:3 › L7 · Log it on a nudge (1920) (1.3m)
+  ✘   49 [measure] › tests/e2e/todoV53.measure.ts:447:3 › L8 · the milestone: only when a group empties (1440) (1.3m)
+  ✘   50 [measure] › tests/e2e/todoV53.measure.ts:447:3 › L8 · the milestone: only when a group empties (1920) (10.9s)
+  ✘   51 [measure] › tests/e2e/todoV53.measure.ts:447:3 › L8 · the milestone: only when a group empties (1366) (1.3m)
+  ✘   53 [measure] › tests/e2e/todoV53.measure.ts:515:1 › L14 · the phone To-do draws none of v53's desk (34.2s)
+  ✘   54 [measure] › tests/e2e/todoV54.measure.ts:121:3 › L1 · the header scrolls away and the frame fills the window (1440) (4.6s)
+  ✘   72 [measure] › tests/e2e/todoV55.measure.ts:92:3 › L1 · the tray's head is one line, the bar and the counts line gone (1440) (34.4s)
+  ✘   88 [measure] › tests/e2e/todoV56.measure.ts:170:3 › L1 · the header is the Query Centre's: box, height, drawing, title (1440) (1.1m)
+  ✘   89 [measure] › tests/e2e/todoV56.measure.ts:170:3 › L1 · the header is the Query Centre's: box, height, drawing, title (1717) (1.1m)
+  ✘   90 [measure] › tests/e2e/todoV56.measure.ts:190:3 › L2 · the title clears the ring block by 28px or more (1440) (1.1m)
+  ✓   91 [measure] › tests/e2e/todoV56.measure.ts:190:3 › L2 · the title clears the ring block by 28px or more (1717) (6.2s)
+  ✘   92 [measure] › tests/e2e/todoV56.measure.ts:203:3 › L3 · under 1200 wide the words go and the ring stands alone (1280) (1.1m)
+  ✘   93 [measure] › tests/e2e/todoV56.measure.ts:203:3 › L3 · under 1200 wide the words go and the ring stands alone (1440, full sidebar pinned) (1.1m)
+  ✘   94 [measure] › tests/e2e/todoV56.measure.ts:218:3 › L4 · the slim bar and the pin (1440) (1.1m)
+  ✘   95 [measure] › tests/e2e/todoV56.measure.ts:218:3 › L4 · the slim bar and the pin (1717) (6.9s)
+  ✘   96 [measure] › tests/e2e/todoV56.measure.ts:241:3 › L5 · the workspace is one height at rest and scrolled (1440) (1.1m)
+  ✓   97 [measure] › tests/e2e/todoV56.measure.ts:241:3 › L5 · the workspace is one height at rest and scrolled (1717) (6.6s)
+  ✘   98 [measure] › tests/e2e/todoV56.measure.ts:254:3 › L6 · Next is inside the scroller and the desk when pinned (1366) (1.1m)
+  ✘   99 [measure] › tests/e2e/todoV56.measure.ts:254:3 › L6 · Next is inside the scroller and the desk when pinned (1440) (1.1m)
+  ✘  100 [measure] › tests/e2e/todoV56.measure.ts:267:1 › L7 · a segment (click, and Enter) settles the page and scrolls the tray to its group (1.1m)
+  ✘  101 [measure] › tests/e2e/todoV56.measure.ts:307:1 › L8 · the slim bar's + Add a task opens the same add card as the header's (1.1m)
+  ✘  102 [measure] › tests/e2e/todoV56.measure.ts:327:1 › L9 · no legend; the figures are the tray's (1.1m)
+  ✘  103 [measure] › tests/e2e/todoV56.measure.ts:361:5 › L10 · Query Centre unchanged at rest and scrolled (1440) (1.1m)
+  ✘  104 [measure] › tests/e2e/todoV56.measure.ts:361:5 › L10 · Contact list unchanged at rest and scrolled (1440) (8.9s)
+  ✘  105 [measure] › tests/e2e/todoV56.measure.ts:361:5 › L10 · Query Centre unchanged at rest and scrolled (1717) (1.1m)
+  ✘  106 [measure] › tests/e2e/todoV56.measure.ts:361:5 › L10 · Contact list unchanged at rest and scrolled (1717) (9.1s)
+  ✘  107 [measure] › tests/e2e/todoV56.measure.ts:399:1 › L11 · no phone file changed since the served line (109ms)
+  ✘  108 [measure] › tests/e2e/todoV57.measure.ts:179:3 › M1–M5 + M7 · tray, titles, row strength, preview, tiles, ground (1280) (6.9s)
+  ✘  109 [measure] › tests/e2e/todoV57.measure.ts:179:3 › M1–M5 + M7 · tray, titles, row strength, preview, tiles, ground (1440) (6.9s)
+  ✘  110 [measure] › tests/e2e/todoV57.measure.ts:179:3 › M1–M5 + M7 · tray, titles, row strength, preview, tiles, ground (1717) (8.1s)
+  ✘  111 [measure] › tests/e2e/todoV57.measure.ts:179:3 › M1–M5 + M7 · tray, titles, row strength, preview, tiles, ground (1920) (8.3s)
+  ✓  113 [measure] › tests/e2e/todoV57.measure.ts:232:1 › M6 · the snooze pop-up: options in Source Serif 4, heading in Special Elite (7.0s)
+  ✘  114 [measure] › tests/e2e/todoV57.measure.ts:251:1 › M8 · hover hides the figure and shows both quick actions (11.6s)
+  ✘  115 [measure] › tests/e2e/todoV57.measure.ts:279:1 › M9 · log a send task end to end (and Undo it); the pop-ups, tabs, search, filter menu and collapse open (
+  ✘  116 [measure] › tests/e2e/todoV57.measure.ts:334:3 › M10 · Query Centre unchanged at rest and scrolled (1440) (1.1m)
+  ✘  117 [measure] › tests/e2e/todoV57.measure.ts:334:3 › M10 · Contact list unchanged at rest and scrolled (1440) (8.9s)
+  ✘  118 [measure] › tests/e2e/todoV57.measure.ts:370:1 › M11 · no phone file changed since the served line (101ms)
+  ✘  119 [measure] › tests/e2e/todoV57.measure.ts:395:3 › M12 · the footer fits its column on every step, Next inside it (1440) (6.8s)
+  ✓  120 [measure] › tests/e2e/todoV57.measure.ts:395:3 › M12 · the footer fits its column on every step, Next inside it (1512) (10.0s)
+  ✓  121 [measure] › tests/e2e/todoV57.measure.ts:395:3 › M12 · the footer fits its column on every step, Next inside it (1600) (10.1s)
+  ✓  122 [measure] › tests/e2e/todoV57.measure.ts:395:3 › M12 · the footer fits its column on every step, Next inside it (1717) (10.0s)
+  ✓  123 [measure] › tests/e2e/todoV57.measure.ts:395:3 › M12 · the footer fits its column on every step, Next inside it (1920) (10.2s)
+  ✘  124 [measure] › tests/e2e/todoV57.measure.ts:428:3 › shots · the To-do states (1440) (1.3m)
+  ✓  125 [measure] › tests/e2e/todoV57.measure.ts:428:3 › shots · the To-do states (1920) (14.3s)
+  ✘  126 [measure] › tests/e2e/todoV58.measure.ts:131:3 › shots and readings at 1512 (9.4s)
+  ✘  127 [measure] › tests/e2e/todoV58.measure.ts:131:3 › shots and readings at 1280 (6.3s)
+  ✓  128 [measure] › tests/e2e/todoV58.measure.ts:177:1 › hover: the quick actions swap in without moving the row (6.5s)
+  ✓  129 [measure] › tests/e2e/todoV58.measure.ts:190:1 › phase 4: send rows with no figure (5.9s)
+  ✘  130 [measure] › tests/e2e/todoV581.measure.ts:131:3 › shots and readings at 1512 (22.0s)
+  ✘  131 [measure] › tests/e2e/todoV581.measure.ts:131:3 › shots and readings at 1280 (5.9s)
+  ✓  132 [measure] › tests/e2e/todoV581.measure.ts:197:1 › keyboard: a row reached by Tab shows a navy ring and its two quick actions (7.5s)
+  ✓  133 [measure] › tests/e2e/todoV582.measure.ts:91:3 › wrapped titles and figures at 1512 (5.8s)
+  ✘  134 [measure] › tests/e2e/todoV582.measure.ts:91:3 › wrapped titles and figures at 1280 (6.1s)
+  ✘  135 [measure] › tests/e2e/todoV582.measure.ts:102:1 › 1512: the four opens, and the desk chip says what the row says (6.8s)
+  ✘  136 [measure] › tests/e2e/todoWs.measure.ts:32:3 › the workspace at 1512 (4.4s)
+  ✘  137 [measure] › tests/e2e/todoWs.measure.ts:32:3 › the workspace at 1280 (4.3s)
+  ✘  138 [measure] › tests/e2e/todoWs.measure.ts:71:1 › a send, answered to the summary (nothing is logged) (1.3m)
+  ✓  139 [measure] › tests/e2e/todoWs.measure.ts:98:1 › the snoozed and done tabs, and the pop-ups (4.7s)
+  ✓  140 [measure] › tests/e2e/todoWs.measure.ts:120:1 › each kind of task on the desk (8.2s)
+  ✘  141 [measure] › tests/e2e/todoWs.measure.ts:138:1 › your own task: add it, a step, then delete it (the account is put back) (9.5s)
+  ✘  142 [measure] › tests/e2e/todoWs.measure.ts:171:1 › a nudge, logged and undone: the snackbar, then the task is back (the account is put back) (1.3m)
+  ✓  143 [measure] › tests/e2e/todoWs.measure.ts:195:1 › the preview opens the real card as a drawer (4.7s)
+  ✓  144 [measure] › tests/e2e/todoWs.measure.ts:206:1 › one count: the To do tab = the group headings' sum = m in n/m; the badge says it needs you (4.8s)
+  ✓  145 [measure] › tests/e2e/todoWs.measure.ts:241:1 › the preview is read-only: no button or link inside it takes a click (4.9s)
+  ✘  146 [measure] › tests/e2e/todoWs.measure.ts:276:1 › tags stay reachable: Filters → Manage your tags opens the tags panel (1.3m)
+  ✘  147 [measure] › tests/e2e/todoWs.measure.ts:298:1 › the materials batch: one row; one query at a time; Skip saves nothing; a save opens the next; Snooze snooze
+    expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+  62 failed
+  32 did not run
+  31 passed (44.3m)
