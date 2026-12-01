@@ -56,7 +56,9 @@ export function dbw14Account() {
     },
     async stop() {
       if (user) { await campaign(null); await emu("DELETE", `users/${user.uid}`); await auth("accounts:delete", { idToken: user.idToken }).catch(() => {}); }
-      process.env.SA_E2E_EMAIL = OLD.email; process.env.SA_E2E_PASSWORD = OLD.pw;
+      /* an unset variable is unset again, never the text "undefined" */
+      if (OLD.email == null) delete process.env.SA_E2E_EMAIL; else process.env.SA_E2E_EMAIL = OLD.email;
+      if (OLD.pw == null) delete process.env.SA_E2E_PASSWORD; else process.env.SA_E2E_PASSWORD = OLD.pw;
     },
     /** the Queries page on a campaign, on the List (no stored choices, no "since you last looked") */
     async list(page: Page, k: string, vp: { width: number; height: number }) {

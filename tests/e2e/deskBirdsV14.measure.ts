@@ -174,6 +174,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
     L.check("V14-1", `${tag}: its pixels are identical at every scroll (nothing is drawn over it)`, seen.every((s) => s.endsWith("same")), seen);
   };
   await look("arrival"); await columnAt("arrival");
+  /* this mutation buries the column, so the clicks after here could not reach it */
+  if (MUT === "lowcol") { L.done(0); return; }
   /* a 600px sideways drag */
   {
     const b = (await page.locator('[data-dbw="scroll"]').boundingBox())!, s0 = await meta(page), c0 = await column("drag");
