@@ -170,9 +170,8 @@ test("B6.2 — nothing moves at the swap (load=slow, measured while loading and 
   expect(loaded.headerH).toBe(loading.headerH);
   expect(loaded.wsTop).toBe(loading.wsTop);
   expect(loaded.trayW).toBe(loading.trayW);
-  /* RE-POINTED (Where to start v3): the page-load states stay as they were, so the outline has no desk bar; Where to start
-     now has the desk's own (58px, todoStart3.measure.ts V1) */
-  expect(loading.deskBarH).toBeNull();
+  /* RE-POINTED (Where to start v3.1): the outline is in v3's shape, so the bar is there loading and loaded */
+  expect(loading.deskBarH).toBe(58);
   expect(loaded.deskBarH).toBe(58);
   expect(atSwap.reduce((a, e) => a + e.v, 0)).toBe(0);
 });

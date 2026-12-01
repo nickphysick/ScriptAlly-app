@@ -210,21 +210,26 @@ if (want("V4")) for (const vp of [S1512, S1920]) test(`V4 · the waiting line at
   /* what the list says: every row outside Housekeeping with a count back in time */
   await listOpen(page);
   const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-tws-row]")].filter((e) => e.offsetParent && !["fix", "batch"].includes(e.getAttribute("data-kind")!) && !e.closest('[data-tjl="house"]'))
-    .map((e) => ({ key: e.getAttribute("data-tws-row")!, f: e.querySelector('[data-tws="figure"]')?.getAttribute("aria-label") ?? "" }))
-    .filter((x) => x.f && !/left$/.test(x.f)).map((x) => ({ key: x.key, d: x.f.startsWith("Today") ? 0 : Number(x.f.split(" ")[0]) })));
+    .map((e) => ({ key: e.getAttribute("data-tws-row")!, nudge: e.getAttribute("data-kind") === "nudge", f: e.querySelector('[data-tws="figure"]')?.getAttribute("aria-label") ?? "" }))
+    .filter((x) => !/left$/.test(x.f)).map((x) => ({ key: x.key, nudge: x.nudge, f: !!x.f, d: x.f.startsWith("Today") ? 0 : Number(x.f.split(" ")[0]) })));
   readings[`V4.${vp.width}`] = { ...r, rows: rows.length };
-  const past = rows.filter((x) => x.d > 120).sort((a, b) => b.d - a.d), on = rows.filter((x) => x.d <= 120);
+  /* RE-POINTED (v3.1): a count is its desk's (todoStart31 W2 reads every one of them), so the list says WHO is on the line, not how
+     long: every row with a count back in time, a nudge only where its desk draws one; and the line's own numbers say which side */
+  const past = [...r.pills].sort((a, b) => b.d - a.d), on = r.dots, beyond = r.pills.length + Number(/\d+/.exec(r.more ?? "0")![0]);
   expect(on.length, "tasks on the line").toBeGreaterThan(2); expect(past.length, "tasks past its end").toBeGreaterThan(0);
   expect.soft(r.head).toBe("How long each has been on your list"); expect.soft(r.headEm, "no note after it").toBe(0); expect.soft(r.headStyle).toBe("normal");
   expect.soft(r.ticks.map((t) => t.w)).toEqual(["Today", "30 days", "60 days", "90 days", "120 days"]);
   r.ticks.forEach((t, i) => expect.soft(Math.abs(t.x - (r.axis * i) / 4), `${t.w} in its place`).toBeLessThanOrEqual(1));
-  expect.soft(r.dots.map((d) => d.key).sort(), "one disc a task, up to 120 days").toEqual(on.map((x) => x.key).sort());
+  expect.soft(r.dots.filter((d) => !(d.d <= 120)), "up to 120 days").toEqual([]); expect.soft(new Set(r.dots.map((d) => d.key)).size, "one disc a task").toBe(r.dots.length);
+  const list = new Map(rows.map((x) => [x.key, x]));
+  expect.soft([...r.dots, ...r.pills].filter((d) => !list.has(d.key!)).map((d) => d.key), "each one a row of the list").toEqual([]);
+  expect.soft(r.dots.length + beyond, "every row but a nudge with no expected date").toBeGreaterThanOrEqual(rows.filter((x) => x.f && !x.nudge).length); expect.soft(r.dots.length + beyond).toBeLessThanOrEqual(rows.length);
   const floor = Math.min(20, r.axis / Math.max(1, r.dots.length - 1));
   const xs = r.dots.map((d) => d.x).sort((a, b) => a - b);
   xs.slice(1).forEach((x, i) => expect.soft(x - xs[i], "apart").toBeGreaterThanOrEqual(floor - 0.5));
   expect.soft(xs[0]).toBeGreaterThanOrEqual(-0.5); expect.soft(xs[xs.length - 1]).toBeLessThanOrEqual(r.axis + 0.5);
-  expect.soft(r.pills.map((p) => p.d)).toEqual((past.length > 2 ? past.slice(0, 1) : past).map((p) => p.d));
-  expect.soft(r.more).toBe(past.length > 2 ? `and ${past.length - 1} more` : null);
+  expect.soft(r.pills.map((p) => p.d), "the oldest first").toEqual(past.map((p) => p.d)); expect.soft(r.pills.filter((p) => !(p.d > 120))).toEqual([]);
+  expect.soft(r.pills.length, "two at most, else the oldest and a count").toBe(beyond > 2 ? 1 : beyond);
   for (const p of r.pills) { expect.soft(p.text).toMatch(/\S.* \d+ days$/); expect.soft(p.colour, "the app's rust").toBe(r.rust); expect.soft(p.l, "past the line's end").toBeGreaterThanOrEqual(0); expect.soft(p.over).toBeLessThanOrEqual(0); }
   const f = on.find((x) => x.key === r.first);
   expect.soft(r.labels).toBe(f ? 1 : 0); if (f) expect.soft(r.label).toBe(`${r.name ?? ""} ${f.d}d`.trim());
@@ -334,7 +339,7 @@ const fit = (page: Page) => page.evaluate(() => {
 if (want("V7")) test("V7 · the fit, and what steps aside", async ({ page }) => {
   const out: Record<string, Awaited<ReturnType<typeof fit>>> = {};
   for (const vp of [S1512, S1920, S1280]) { await open(page, vp); out[`${vp.width}x${vp.height}`] = await fit(page); }
-  for (const h of [1000, 900, 860, 820, 780, 740, 720, 700, 680, 660]) { await page.setViewportSize({ width: 1280, height: h }); await page.waitForTimeout(500); out[`1280x${h}`] = await fit(page); }
+  for (const h of [1000, 900, 820, 780, 740, 700, 660, 620, 580, 560]) { await page.setViewportSize({ width: 1280, height: h }); await page.waitForTimeout(500); out[`1280x${h}`] = await fit(page); }
   readings.V7 = out;
   for (const k of ["1512x982", "1920x1080"]) expect.soft([out[k].drop, out[k].then, out[k].line], `${k}: everything shows`).toEqual([null, true, true]);
   for (const [k, f] of Object.entries(out)) {
@@ -357,20 +362,21 @@ if (want("V8")) test("V8 · the slim bar, with the CPU slowed (1280)", async ({ 
   const out: unknown[] = [];
   for (const rate of [1, 6, 6, 6]) {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate });
-    await press(page, '[data-twa="start"]'); await page.waitForTimeout(1800);
-    expect((await slim()).off, "the bar is held off while a task is open").toBe(true);
-    await page.keyboard.press("Escape");
+    /* RE-POINTED (v3.1): Where to start is folded too; the header comes back for a new task */
+    expect((await slim()).off, "the bar is held off while the page is folded").toBe(true);
+    await page.keyboard.press("n"); await page.waitForTimeout(1800);
     await expect.poll(async () => (await slim()).off, { timeout: 15_000 }).toBe(false);
     await page.waitForTimeout(600);
     const r = await slim(); out.push({ rate, ...r });
     expect.soft({ shown: r.shown, header: r.header }, `×${rate}: the header back, no bar over it`).toEqual({ shown: false, header: true });
+    await page.getByRole("button", { name: "Cancel", exact: true }).click(); await page.waitForTimeout(1800);
   }
   /* the read waits for the header's own move: one that starts late, as a busy machine starts it, is still waited for (read 240ms in, the header is still
      off the page, the bar is shown over it, and nothing asks again) */
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await page.addStyleTag({ content: "@media all { .tws.tws56 > .qc151.tws56-hdw.tws56-hdw.tws56-hdw { transition: transform 1s linear 0.7s, visibility 0s !important; } }" });
-  await press(page, '[data-twa="start"]'); await page.waitForTimeout(3000);
-  await page.keyboard.press("Escape"); await page.waitForTimeout(400);
+  await page.waitForTimeout(3000);
+  await page.keyboard.press("n"); await page.waitForTimeout(400);
   const mid = await page.evaluate(() => { const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; return root.querySelector("[data-tws='header'] > header")!.getBoundingClientRect().bottom - root.closest(".wpg-scroll")!.getBoundingClientRect().top; });
   expect(mid, "the slower move is on its way, the header still off the page").toBeLessThan(0);
   await page.waitForTimeout(2600);

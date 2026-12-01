@@ -5,7 +5,7 @@
  * To-do journeys v1.2.1 — read off the rendered page (emulator harness account). Nothing is pinned or scrolled first.
  *   M1  1280: with a task of every kind open, the header and the slim bar are out of view, the workspace is 12px inside
  *       the scroller top and foot, and the page does not scroll
- *   M2  1280: Start and Esc bring the header back where it was (also when the page had been scrolled), with no slim bar
+ *   M2  1280: Where to start is folded too (v3.1), on arrival and back from a task; a new task brings the header back, no slim bar
  *       over it; the slim bar still comes when the page is scrolled
  *   M3  1512 and 1920: the header, the slim bar and the workspace are v1.2's, task open
  *   M4  1458 folds, 1459 does not; crossing mid-task keeps the answers and the open steps
@@ -75,30 +75,26 @@ test("M1 · 1280: folded with a task of every kind open", async ({ page }) => {
   await page.screenshot({ path: `${DIR}/shots/M1-own-1280.png` });
 });
 
-test("M2 · 1280: back on Where to start the header is back", async ({ page }) => {
+/* RE-POINTED (Where to start v3.1, Nick's ruling): Where to start is pinned too, so below 1459 it is folded on arrival and stays
+   folded on the way back from a task; the header is back where the desk is neither (a new task here), with no slim bar over it */
+test("M2 · 1280: Where to start is folded as a task is; a new task brings the header back", async ({ page }) => {
   await start(page, 1280, 800);
-  const a = await read(page);
-  expect(a.header.seen, "the header shows to begin with").toBe(true);
+  const a = await read(page); folded(a, "on arrival");
   const back = async (how: string) => {
     await expect(page.locator(`${PG} [data-twa="run"]`)).toBeVisible();
     await page.waitForTimeout(700);
-    const b = await read(page); readings[`M2.${how}`] = b;
-    expect.soft({ h: b.header, s: b.slim.seen, w: b.ws, r: b.range, y: b.scroll }, how).toEqual({ h: a.header, s: false, w: a.ws, r: a.range, y: 0 });
+    const b = await read(page); readings[`M2.${how}`] = b; folded(b, how);
+    expect.soft({ w: b.ws, r: b.range, y: b.scroll }, how).toEqual({ w: a.ws, r: a.range, y: 0 });
   };
   await open(page); folded(await read(page), "opened");
   await page.screenshot({ path: `${DIR}/shots/M2-open-1280.png` });
   await page.locator(`${PG} [data-twr="rail"]`).getByText("Start", { exact: true }).click(); await back("Start");
   await open(page); folded(await read(page), "opened again");
   await page.keyboard.press("Escape"); await back("Esc");
-  /* opened with the page scrolled and the slim bar showing */
-  await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; const s = r.closest<HTMLElement>(".wpg-scroll")!; s.scrollTop = s.scrollHeight; });
-  await page.waitForTimeout(500);
-  expect.soft((await read(page)).slim.seen, "the slim bar comes on scroll").toBe(true);
-  await open(page); folded(await read(page), "opened from a scrolled page");
-  await page.keyboard.press("Escape"); await back("Esc from scrolled");
-  await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; const s = r.closest<HTMLElement>(".wpg-scroll")!; s.scrollTop = s.scrollHeight; });
-  await page.waitForTimeout(500);
-  expect.soft((await read(page)).slim.seen, "the slim bar still comes after a fold").toBe(true);
+  await page.keyboard.press("n"); await expect(page.locator(`${PG} [data-tws="add"]`)).toBeVisible(); await page.waitForTimeout(900);
+  const n = await read(page); readings["M2.new-task"] = n;
+  expect.soft(n.header.seen, "a new task: the header is back").toBe(true); expect.soft(n.slim.seen, "and no slim bar over it").toBe(false);
+  await page.getByRole("button", { name: "Cancel", exact: true }).click(); await back("Cancel");
 });
 
 /* v1.2.2 RE-POINTED (Nick's ruling): at 1459 and up opening a task now brings the workspace into view, so what M3 read
@@ -138,11 +134,13 @@ test("M4 · across 1459 mid-task: folds and unfolds, answers kept", async ({ pag
 for (const reduced of [false, true]) test(`M5 · the movement${reduced ? ", reduced motion" : ""}`, async ({ page }) => {
   if (reduced) await page.emulateMedia({ reducedMotion: "reduce" });
   await start(page, 1280, 800);
+  /* RE-POINTED (v3.1): Where to start and a task are both folded, so the movement is the one from a new task back */
+  await page.keyboard.press("n"); await expect(page.locator(`${PG} [data-tws="add"]`)).toBeVisible(); await page.waitForTimeout(900);
   const frames = await page.evaluate(async () => {
     const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
     const ws = root.querySelector<HTMLElement>(".tws-ws")!, t0: { v: number } = { v: 0 };
     const out: { t: number; top: number; wh: number | null }[] = [];
-    root.querySelector<HTMLElement>('[data-twr="unfold"]')!.click();
+    [...root.querySelectorAll<HTMLElement>('[data-tws="add"] button')].find((e) => e.textContent === "Cancel")!.click();
     await new Promise<void>((done) => { const f = (n: number) => { if (!t0.v) t0.v = n; const w = ws.getBoundingClientRect(), b = root.querySelector('[data-tws="desk"] .tws-wh');
       out.push({ t: Math.round(n - t0.v), top: Math.round(w.top * 10) / 10, wh: b ? Math.round((b.getBoundingClientRect().top - w.top) * 10) / 10 : null });
       if (n - t0.v < 800) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });

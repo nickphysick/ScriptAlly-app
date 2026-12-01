@@ -237,12 +237,13 @@ const isIn = (v: Awaited<ReturnType<typeof view>>, what: string) => {
   expect.soft(v.headIn, `${what}: the header has scrolled away`).toBe(false);
 };
 if (want("P4")) for (const [w, h] of [[1512, 982], [1920, 1080]] as const) {
-  test(`P4 · ${w}: the workspace into view, the header back`, async ({ page }) => {
+  test(`P4 · ${w}: the workspace into view, and it stays there`, async ({ page }) => {
     await start(page, w, h);
     const a = await view(page);
-    expect(a.headIn, "the header shows to begin with").toBe(true); expect(a.scroll).toBe(0);
+    /* RE-POINTED (Where to start v3.1): the workspace is in view on arrival, and back on Where to start */
+    expect(a.headIn, "pinned on arrival").toBe(false); expect(a.scroll).toBe(a.range);
     const back = async (how: string) => { await expect(page.locator(`${PG} [data-twa="run"]`)).toBeVisible(); await page.waitForTimeout(700); const b = await view(page); readings[`P4.${w}.back.${how}`] = b;
-      expect.soft(b.headIn, `${how}: the header is back in view`).toBe(true); expect.soft(b.head, `${how}: where it was`).toBe(a.head); };
+      expect.soft(b.headIn, `${how}: the header stays away`).toBe(false); expect.soft([b.head, b.top, b.under], `${how}: where it was`).toEqual([a.head, a.top, a.under]); };
     const go = async (how: string) => { await page.waitForTimeout(900); const v = await view(page); readings[`P4.${w}.${how}`] = v; isIn(v, `${w} ${how}`); return v; };
     const top = async () => { await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; r.closest<HTMLElement>(".wpg-scroll")!.scrollTop = 0; }); await page.waitForTimeout(400); expect((await view(page)).scroll, "back at the top to begin").toBe(0); };
     /* from Where to start */
@@ -282,6 +283,8 @@ if (want("P4")) for (const [w, h] of [[1512, 982], [1920, 1080]] as const) {
       return { a, out };
     }, how);
     for (const how of ["in", "up"] as const) {
+      /* RE-POINTED (v3.1): both ways bring the workspace in; the page is put at its top first */
+      await page.evaluate(() => { const q = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; q.closest<HTMLElement>(".wpg-scroll")!.scrollTop = 0; }); await page.waitForTimeout(500);
       const { a, out } = await run(how); readings[`P4.${w}.${how}.${reduced ? "reduced" : "motion"}`] = out;
       const z = out[out.length - 1][1];
       expect(Math.abs(z - a), `${how}: it moved`).toBeGreaterThan(100);
