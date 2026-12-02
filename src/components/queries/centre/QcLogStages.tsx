@@ -22,7 +22,8 @@ import {
   WEEKDAY, calMonthAhead, cardOffer, expectOf, nudgeAnswer, nudgeChips, nudgeDateOf, isPastReply, settleReply, chipOn, daysBefore, replyDefaults, replyReady, toggleUnknown, withWeeks, type ReplyAnswers,
   reviewCounts, showsActive, BUSY_SHOWN, addNote, editNote, deleteNote, notesToSave, type JourneyNote, type ReviewCounts, otherOf, type WentItem, type BookChoice, type Choice, type LogAnswers, type Pieces, type PlanContext, type SampleChoice, type StageAgent, type StageKey, type StagePackage,
 } from "../../../lib/queryActions/logStages";
-import { QcCard154 } from "./QcCard154";
+import { QcCard173 } from "./QcCard173";
+import { PreviewTilt } from "./PreviewTilt";
 import { CLIP } from "./QcSlip153";
 import { NoteArticle, NoteCompose } from "./QcNotes158";
 import "./qcv158.css";
@@ -106,6 +107,9 @@ export interface QcLogStagesProps {
   activeNow?: number;
 
   onSave: (a: LogAnswers) => Promise<Logged | null>;
+  /** Preview cards v3 — the card the review and logged screens draw: the host's slide-out query card over the save's own
+   *  record (`Preview`). Absent (the phone, tests), the list's card stands in. */
+  renderCard?: (pv: Preview) => React.ReactNode;
   /** v1.2 — a door that names a package (a package's builder): it is preselected on the Materials stage, still unanswered,
    *  so the ask card shows over it */
   seedPackageId?: string | null;
@@ -314,7 +318,6 @@ const Odometer: React.FC<{ n: number }> = ({ n }) => {
   );
 };
 
-const noop = () => {};
 
 /* v2.1 · Phase 1 — THE TWO NUMBERS (mock v24 "Big numbers"): at the foot of the review body under a dashed rule, two
    columns with a faint divider — the figure AFTER logging in the journey's typewriter face with a small rose "+1" beside
@@ -856,22 +859,15 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
     const plan = planOf(a, p.ctx, PREVIEW_ID, false, nowMs);
     return plan ? previewOf(plan, nowMs, p.quietWeeks) : null;
   }, [s, phase, p.ctx, nowMs, p.quietWeeks]); // eslint-disable-line react-hooks/exhaustive-deps
-  /* v2 · Phase 6 — THE PREVIEW IS THE QUERIES PAGE'S OWN GRID CARD (QcCard154, `preview`), given the row the save's own
-     record makes (`previewOf`); QcSlip153 leaves this journey. The page's root classes (.qc151.qc153) carry its sheet. */
-  /* v2.2 · Phase 1 (mock v25, screens 01/02/08) — the card runs the column's full width on the review AND the logged
-     screen (D4), with room above it for Plumage colours v3's label (18px on the review, 22 logged) and, while the stamp is
-     on, 34px beneath it for the stamp's hanging half (D3: on the bottom-right corner, half off the edge).
-     ⚠️ `.laq-pvc` IS THE MATERIALS POP-UP'S SIDEWAYS BOUND: QcMatTile keeps its in-card hover inside every clipping
-     ancestor of the card (`boundsOf`), so this wrapper clips sideways at the card's own edges (overflow-x: clip) and
-     reaches far below it (padding, cancelled by a negative margin), so the hover slides to stay inside the card's width
-     and still opens below the tile. The card's own code and sheet are not touched. */
+  /* v2 · Phase 6 — the preview is drawn from the row the save's own record makes (`previewOf`).
+     Preview cards v3 (2 Dec) — that row drawn as the slide-out query card (the host's `renderCard`: JourneyQueryCard), at
+     its own width, turned, and on the logged screen fitted whole into the room left (PreviewTilt); the stamp hangs on its
+     bottom right corner. With no host card (the phone, tests) the list's card stands in. */
   const card = (pv: NonNullable<typeof preview>, stampOn: boolean, sentMs: number | null, where: "review" | "logged") => (
-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${where === "logged" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-qls="preview">
-      <div className="laq-pvc">
-        <QcCard154 row={pv.row} nowMs={nowMs} selected={false} packageName={pv.packageName} act={null} onOpen={noop} onAct={noop} preview />
-      </div>
-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-qls="stamp" aria-hidden="true"><span>Logged</span><small>{dayMon(sentMs ?? nowMs).toUpperCase()}</small></span> : null}
-    </div>
+    <PreviewTilt fit={where === "logged"} k={pv.row} data={{ "data-qls": "preview", "data-where": where }}
+      stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-qls="stamp" aria-hidden="true"><span>Logged</span><small>{dayMon(sentMs ?? nowMs).toUpperCase()}</small></span> : null}>
+      {p.renderCard ? p.renderCard(pv) : <QcCard173 row={pv.row} nowMs={nowMs} packageName={pv.packageName} preview />}
+    </PreviewTilt>
   );
   /* the two quiet numbers under the card: the Dashboard's own functions, without and with this query */
   const counts = useMemo(() => (preview ? reviewCounts(p.bookQueries, preview.query, new Date(nowMs)) : null), [preview, p.bookQueries, nowMs]);
@@ -1137,7 +1133,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
         <div className="laq-in">
           {yTop}
           <div className="laq-sb laq-yayb" data-qls="body">
-          <div className="laq-yay" data-qls="yay">
+          <div className="laq-yay" data-qls="yay" data-pvt-space="">
             <IlloSlot name="celebration · query sent" width={170} height={96} />
             <TypedHead text={`Off to ${L.first}.`} reduce={reduce} />
             <p className="laq-yl" data-qls="yay-line">{line}</p>

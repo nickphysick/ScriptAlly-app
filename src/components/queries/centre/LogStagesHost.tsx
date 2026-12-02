@@ -29,6 +29,8 @@ import { openAddAgent } from "../../../lib/addAgentStore";
 import { emptyCreated, toRemoveOnDiscard, toRemoveOnUndo, withHeld, withLogged, withoutAgent, withoutLogged, heldTaskFor, heldTaskText, heldToComplete, type JourneyCreated } from "../../../lib/queryActions/journeyCreated";
 import { useToast } from "../../toast/ToastProvider";
 import { localYMD } from "../../../lib/shellSidebar";
+import { JourneyQueryCard } from "./JourneyQueryCard";
+import { packagesUnlocked } from "../../../lib/entitlements";
 import { QcLogStages, type Logged } from "./QcLogStages";
 import type { LogAgain } from "../../../lib/queryActions/drawerStore";
 import { useAgentSave } from "../../agents/card/useAgentSave";
@@ -169,6 +171,10 @@ export const LogStagesHost: React.FC<{
       count={queriesSent(forBook, nowMs)} quietWeeks={quietWeeksOf(currentUser)} ctx={model.ctx} book={bookOf(ms.wordCount)} onClose={close}
       onAddNew={onAddNew} onNotSent={onNotSent} bookQueries={forBook}
       activeNow={liveCount(forBook)}
+      /* Preview cards v3 — the review and logged screens draw the slide-out query card over the save's own record */
+      renderCard={(pv) => <JourneyQueryCard q={pv.query} row={pv.row} agent={pv.agent} queries={[...queries.filter((x) => x.id !== pv.query.id), pv.query]}
+        manuscripts={scriptDb.manuscripts} manuscript={ms} packages={packages ?? []} log={[]} nowMs={nowMs} quietWeeks={quietWeeksOf(currentUser)}
+        free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={scriptDb.activities ?? []} />}
       onSave={onSave} seedPackageId={seedPackageId} again={again} leaveRef={leaveRef} />
   );
 };
