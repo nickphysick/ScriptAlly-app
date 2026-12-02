@@ -45,7 +45,7 @@ describe("the panel's boundaries", () => {
   });
   it("a reminder is never a pile: it stays in its window and reads as the timing line", () => {
     const r = waiting(-20, { q: { nudgeDate: "2026-11-26" } });
-    expect([st(r), cell(r)]).toEqual(["window", "They reply by 19 Dec / your reminder, 26 Nov"]);
+    expect([st(r), cell(r)]).toEqual(["window", "Expect reply by 19 Dec / your reminder, 26 Nov"]);
   });
   it("no reply means no: worth closing from 14 days, and no nudge is offered", () => {
     expect([13, 14].map((n) => st(waiting(n, { nrmn: true })))).toEqual(["window", "close"]);
@@ -76,7 +76,7 @@ describe("the Next cell never contradicts its pile", () => {
     ["no date", mk(QueryStatus.QUERIED, "agent", { stageStartMs: NOW - 5 * DAY, sentMs: NOW - 5 * DAY }), "Add a reply date / sent 24 Nov *"],
     ["nudge", waiting(20), "Nudge / 3 wks over *"],
     ["close", waiting(64), "Gone quiet / 9 wks over · nudge or close *"],
-    ["window", waiting(-20), "They reply by 19 Dec / -"],
+    ["window", waiting(-20), "Expect reply by 19 Dec / -"],
     ["grace", waiting(3), "Reply was due 26 Nov / 3 days over"],
     ["closed", mk(QueryStatus.REJECTED, "closed", { stageStartMs: NOW - 5 * DAY }), "Closed / 24 Nov"],
   ] as const)("%s", (_n, r, want) => expect(cell(r)).toBe(want));

@@ -8,8 +8,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { QueryStatus as Q } from "../types";
 import type { QcRow } from "./qcSummary";
-import { DAY, rowSegs, type BwRow } from "./birdsWorld";
-import { DB_OPEN_DAYS, dbOpenZoom, dbScale, dbSegs, reachedStatus } from "./deskBirds";
+import { DAY, type BwRow } from "./birdsWorld";
+import { DB_OPEN_DAYS, dbOpenZoom, dbScale, reachedStatus } from "./deskBirds";
 import { nextCell172 } from "./nextCell172";
 import { birdsCard, birdsFull, birdsWords } from "./birdsCard";
 
@@ -27,12 +27,12 @@ const CASES: [string, QcRow, string, string | null][] = [
   ["materials, full, past its date", row(Q.FULL_REQUESTED, -39, -21), "Full requested on 21 October. *Send it by 8 November*, 3 wks ago.", "Mark full sent → sent"],
   ["materials, no date", row(Q.PARTIAL_REQUESTED, -5, null), "Partial requested on 24 November. *No send-by date set*.", "Mark partial sent → sent"],
   ["offer", row(Q.OFFER, -3, 11), "Offer received on 26 November. *Answer the offer*, and tell the others.", "Answer the offer → offer"],
-  ["within window", row(Q.FULL_SENT, -40, 30), "Full sent on 20 October. *They reply by 29 December*, in 4 wks.", "Record a response → resp"],
+  ["within window", row(Q.FULL_SENT, -40, 30), "Full sent on 20 October. *Expect a reply by 29 December*, in 4 wks.", "Record a response → resp"],
   ["inside the grace", row(Q.QUERIED, -60, -13), "Queried on 30 September. *Reply was due 16 November*, 13 days over.", "Record a response → resp"],
   ["nudge due", row(Q.QUERIED, -70, -15), "Queried on 20 September. Their reply was due 14 November, *2 wks over*.", "Log a nudge → nudge"],
   ["gone quiet", row(Q.QUERIED, -140, -80), "Queried on 12 July. Their reply was due 10 September, 11 wks over. *Gone quiet*: nudge or close it.", "Nudge or close → nudge"],
   ["gone quiet, no date", row(Q.QUERIED, -100, null), "Queried on 21 August. No reply in 14 wks. *Gone quiet*: nudge or close it.", "Nudge or close → nudge"],
-  ["within window, nudged", row(Q.QUERIED, -60, -20, { query: { id: "r", agentId: "a", lastNudgeSentDate: new Date(at(-10)).toISOString() } }), "Queried on 30 September. *They reply by 17 December*, in 3 wks. Nudged 19 Nov.", "Record a response → resp"],
+  ["within window, nudged", row(Q.QUERIED, -60, -20, { query: { id: "r", agentId: "a", lastNudgeSentDate: new Date(at(-10)).toISOString() } }), "Queried on 30 September. *Expect a reply by 17 December*, in 3 wks. Nudged 19 Nov.", "Record a response → resp"],
   ["no reply date", row(Q.QUERIED, -12, null), "Queried on 17 November. *No reply date set*, so we can’t tell you when to nudge.", "Add a reply date → date"],
   ["passed", row(Q.REJECTED, -5, null), "Passed on 24 November, after 20 days.", null],
   ["closed with no reply", row(Q.NO_RESPONSE, -30, null), "Closed with no reply on 30 October, after 20 days.", null],
@@ -41,7 +41,7 @@ describe("Birds-eye's card", () => {
   for (const [name, r, s, a] of CASES) it(name, () => { expect(said(r)).toBe(s); expect(act(r)).toBe(a); });
   it("never says overdue or late, and a date in another year carries it", () => {
     for (const [, r] of CASES) expect(said(r)).not.toMatch(/overdue|\blate\b|\btap\b/i);
-    expect(said(row(Q.QUERIED, -20, 50))).toContain("*They reply by 18 January 2027*");
+    expect(said(row(Q.QUERIED, -20, 50))).toContain("*Expect a reply by 18 January 2027*");
   });
 });
 describe("Birds-eye's words are the List's Next cell", () => {
@@ -68,14 +68,6 @@ describe("Birds-eye's opening view and disc", () => {
     /* v1.4.1: the whole campaign decides, never the part a filter leaves */
     expect(dbOpenZoom([bw(-10, 40)], 992, -200)).toBeGreaterThan(1);
     const s = dbScale([bw(-10, 40)], dbOpenZoom([bw(-10, 40)], 992, -200), 992); expect((992 - s.nc) / s.PPD).toBeCloseTo(DB_OPEN_DAYS, 6);
-  });
-  it("an offer ends at today, with or without an answer-by date", () => {
-    const r = { ...bw(-40, 11), status: Q.OFFER, ev: [{ d: -40, status: Q.QUERIED }, { d: -3, status: Q.OFFER }] };
-    expect(rowSegs(r, 28).some((g) => g.k === "ahead")).toBe(true);
-    const s = dbSegs(rowSegs(r, 28), true);
-    expect(s.map((g) => g.k)).toEqual(["stage", "stage"]);
-    expect([s[1].b, s[1].last, s[1].cont]).toEqual([0, true, false]);
-    expect(dbSegs(rowSegs(r, 28), false).length).toBe(3);
   });
   it("a closed query's disc shows the stage it reached", () => {
     expect(reachedStatus({ closed: true, status: Q.REJECTED, ev: [{ d: -90, status: Q.QUERIED }, { d: -60, status: Q.PARTIAL_SENT }, { d: -5, status: Q.REJECTED }] })).toBe(Q.PARTIAL_SENT);

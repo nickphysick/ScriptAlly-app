@@ -20,6 +20,8 @@ export const STAND172: readonly { k: Stand172; label: string }[] = [
   { k: "offer", label: "Offer to answer" }, { k: "req", label: "Materials requested" }, { k: "nudge", label: "Nudge due" },
   { k: "nodate", label: "Reply date needed" }, { k: "close", label: "Consider closing" }, { k: "window", label: "In their window" },
 ];
+/** each part's colour on the panel's ring and its key (darkest first); Birds-eye's pile lines take the same dots (v1.4.2) */
+export const SW172: Record<string, string> = { offer: "#1c130f", req: "#2a3a52", nudge: "#5c6d88", nodate: "#7d8aa0", close: "#a3adbf", wait: "#dce1e8", closed: "#efeae3" };
 /** the parts Needs action is made of, and No action needed */
 export const ACT172: readonly Stand172[] = ["offer", "req", "nudge", "nodate", "close"];
 export const WAIT172: readonly Stand172[] = ["window"];

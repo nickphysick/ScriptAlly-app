@@ -106,15 +106,16 @@
 .dbw-gh.shut svg { transform: rotate(-90deg); }
 .dbw-gh::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--dbw-edge); }
 .dbw-gh.shut { margin-bottom: 8px; }
-/* v1.4.1: a pile's sub-heading, under Needs action's — stuck below it, quieter, in from its edge */
-.dbw-gh.sub { top: 76px; z-index: 7; height: 34px; }
-.dbw-gh.sub::before { height: 34px; }
-.dbw-gh.sub > .dbw-ghl { height: 34px; box-sizing: border-box; padding: 2px 16px 8px 36px; }
-.dbw-gh.sub button { font-weight: 600 !important; }
-.dbw-gh.sub::after { left: 36px; }
-.dbw-gh.sub.shut { margin-bottom: 0; }
-/* the Needs action heading over its own piles: solid, so a sub-heading passing under it never shows through */
-.dbw-gh:has(+ .dbw-blk > .dbw-gh.sub) { z-index: 8; background: #fff; }
+/* v1.4.2 (ref v12 `.sl`): under Needs action each pile is a slim 24px line, not a heading — a pale ground, a hairline under
+   it, the panel's 8px dot, the pile's name in small capitals and "· N". Its words stick on the left, as a heading's do; it
+   never folds on its own. Its words' box is at least the column's width and its full height (the hairline is an inset
+   shadow on both), so over the column the today line, panned under it, is never drawn over the line or its hairline. */
+.dbw-sl { position: relative; box-sizing: border-box; height: 24px; background: #faf8f5; box-shadow: inset 0 -1px 0 #f3efe9; }
+.dbw-sl > div { position: sticky; left: 0; z-index: 2; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: var(--dbw-nc); height: 24px; padding: 0 16px 0 36px; background: #faf8f5; box-shadow: inset 0 -1px 0 #f3efe9; font: 600 12px/23px var(--dbw-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--dbw-muted); white-space: nowrap; }
+.dbw-sl i.dt { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.dbw-sl em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* the Needs action heading over its own pile lines: solid, so a line passing under its soft foot never shows through */
+.dbw-gh:has(+ .dbw-blk > .dbw-sl) { z-index: 8; background: #fff; }
 /* v1.4: today panned under the column — its pieces on the (full-width) headings go, so none is drawn over the column */
 .dbw[data-todayoff="-1"] .dbw-gtl { visibility: hidden; }
 /* above the heading's own hairline (its ::after), which would otherwise cut the line for 1px where they cross */
@@ -152,6 +153,18 @@
 /* v1.4 — the List's Next words on the bar, in typewriter ink, on a soft white halo so they read on hatching and fading */
 .dbw-wd { position: absolute; z-index: 2; white-space: nowrap; font: 400 15px/18px var(--dbw-type); color: var(--dbw-ink); text-shadow: 0 0 3px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .95), 0 0 6px rgba(255, 255, 255, .8); }
 .dbw-wd[data-out="before"], .dbw-wd[data-out="after"] { color: var(--dbw-body); }
+/* v1.4.2 Phase 1 (ref v12 `.lab.inv`, `.pc.sh`, `.ovd.inv`) — THE OFFER, IN INK. Its words are white typewriter with no
+   halo while they sit on the ink; beside it they are body colour, as any row's. A slow sheen passes over the ink while the
+   offer is inside its answer-by date: a soft white band, about 16% at its brightest, sweeping left to right over 3s, then
+   resting 2s. Reduced motion: the band holds still. The "!" past the date is white, with an ink ring and an ink "!" (set
+   inline from the offer's stage colour). */
+.dbw-wd.inv[data-out="in"] { color: #fff; text-shadow: none; }
+.dbw-bar.sh::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .16) 46%, rgba(255, 255, 255, .05) 54%, transparent 70%); background-size: 220% 100%; background-position: 120% 0; animation: dbw-sheen 5s ease-in-out infinite; }
+@keyframes dbw-sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .dbw-bar.sh::after { animation: none !important; background-position: 40% 0; } }
+.dbw-ovd.inv { background: #fff; }
+/* v1.4.2 Phase 3 (ref `.ovd.soft`): past its date but still in No action needed — a soft "!", white with a 1px grey ring */
+.dbw-ovd.soft { background: #fff; color: var(--dbw-muted); box-shadow: 0 0 0 1px #cfc8bb; }
 /* a mark under the words fades to a whisper so they read; it comes back as they slide past */
 .dbw-row .dbw-mk.under, .dbw-row .dbw-ovd.under { opacity: .14; }
 /* v1.3 — LIFT ON HOVER (ref `.row.hov`): pointing at a bar part lifts that whole bar — its pieces, marks, "!" and

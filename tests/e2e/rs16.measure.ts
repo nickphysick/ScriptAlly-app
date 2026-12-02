@@ -193,7 +193,7 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   const waiting = c.filter((k) => !WANT[k.name]);
   L.check("population: three already have the writer's pages", waiting.length === 3, waiting);
   /* the sent ones: the date they reply by, or (past it) the row's own Nudge — never a send */
-  L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && /^(They reply by|Reply was due) [0-9]+ [A-Z][a-z]{2}/.test(k.wait ?? "")), waiting);
+  L.check("a waiting card: plain words and no button", waiting.filter((k) => k.wait).length > 0 && waiting.filter((k) => k.wait).every((k) => k.act === null && /^(Expect reply by|Reply was due) [0-9]+ [A-Z][a-z]{2}/.test(k.wait ?? "")), waiting);
   L.check("every sent card reads its own next move", waiting.every((k) => (k.act === null) !== (k.wait === null)), waiting);
   /* ⚠️ the card may never contradict the Queries list: the same seven, read off the list's own Next cell */
   const mine = await ev<Record<string, string>>(page, `Object.fromEntries([...document.querySelectorAll('${CARD}')].map((x) => [x.dataset.id, (x.querySelector('[data-qc173="act"]')?.firstChild ?? x.querySelector('.qr170-wait')).textContent + ' | ' + (x.querySelector('[data-qc173="next"] em')?.textContent ?? '')]))`);

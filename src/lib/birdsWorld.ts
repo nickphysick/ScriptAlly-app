@@ -277,9 +277,9 @@ export function stageTx(name: string, date: string, w: number): StageWords {
   return w >= tw(name, 7.4) + tw(date, 6.6) + 24 ? "both" : w >= tw(name, 7.4) + 18 ? "name" : w >= tw(date, 6.6) + 18 ? "date" : "none";
 }
 /** the still-to-come part's lead word, phone and desktop (v1.2 final wording): the writer's own date is "Send by", the
- *  agent's "They reply by" */
-export const aheadLead = (r: Pick<BwRow, "sendBy">): string => (r.sendBy ? "Send by" : "They reply by");
-/** the still-to-come part's words (ref `inBar` "ahead"): "They reply by 14 Jan", then the date, then nothing */
+ *  agent's "Expect reply by" (Desktop Birds-eye v1.4.2; was "They reply by") */
+export const aheadLead = (r: Pick<BwRow, "sendBy">): string => (r.sendBy ? "Send by" : "Expect reply by");
+/** the still-to-come part's words (ref `inBar` "ahead"): "Expect reply by 14 Jan", then the date, then nothing */
 export function aheadTx(lead: string, date: string, w: number): string {
   const t = `${lead} ${date}`;
   return w >= tw(t, 6.6) + 20 ? t : w >= tw(date, 6.6) + 20 ? date : "";
@@ -554,7 +554,7 @@ export function scrubLabel(r: BwRow, day: number, quietDays: number): string | n
 }
 /** what a row was doing on `day`, in words (desktop Birds-eye world v1: the cursor date's tooltip). Read from the same
  *  segments the bars are drawn from (`rowSegs`): "Not sent yet", a stage's name ("Queried", "Partial sent"), "Past its
- *  reply date", "Gone quiet", "Waiting, they reply by 14 Jan", "Send by 14 Jan", "Waiting, no reply date set",
+ *  reply date", "Gone quiet", "Waiting, expect reply by 14 Jan", "Send by 14 Jan", "Waiting, no reply date set",
  *  "Closed: passed". ⚠️ COPY: never "overdue" or "late". */
 export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number): string | null {
   const ev = r.ev;
@@ -564,14 +564,14 @@ export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number
   const stageAt = (): string => { let e = ev[0]; for (const x of ev) if (x.d <= day) e = x; return STAGE_NAME[e.status as QueryStatus] ?? e.status; };
   if (r.closed) return day >= last.d ? `Closed: ${r.outcome.toLowerCase()}` : stageAt();
   if (day > 0) {
-    if (r.due != null && day <= r.due) return `${r.you ? "Send by" : "Waiting, they reply by"} ${dm(r.due, nowMs)}`;
+    if (r.due != null && day <= r.due) return `${r.you ? "Send by" : "Waiting, expect reply by"} ${dm(r.due, nowMs)}`;
     return r.due == null && !r.you ? "Waiting, no reply date set" : null;
   }
   if (isNoDate(r)) return stageAt();
   const g = rowSegs(r, quietDays).find((s) => day >= s.a && day <= s.b + 0.5 && s.k !== "ahead");
   if (g?.k === "past") return "Past its reply date";
   if (g?.k === "quiet") return "Gone quiet";
-  if (g?.k === "stage" && r.due != null && r.due >= 0 && day >= last.d) return `${r.you ? "Send by" : "Waiting, they reply by"} ${dm(r.due, nowMs)}`;
+  if (g?.k === "stage" && r.due != null && r.due >= 0 && day >= last.d) return `${r.you ? "Send by" : "Waiting, expect reply by"} ${dm(r.due, nowMs)}`;
   return stageAt();
 }
 /** how many were out on `day` (the scrubber's pill on the fitted view) */

@@ -56,6 +56,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const list = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-qc172="row"]')].map((r) => [r.dataset.id!, { pile: r.dataset.pile!, name: r.getAttribute("aria-label") ?? "", first: (r.querySelector(".qr170-n b")?.textContent ?? "").trim(), full: [...r.querySelectorAll(".qr170-n b, .qr170-n em")].map((e) => (e.textContent ?? "").trim()).join(" · ") }])));
   await page.evaluate(() => { const p = document.querySelector<HTMLElement>('[data-qc151="page"]')?.closest<HTMLElement>(".wpg-scroll"); if (p) p.scrollTop = 0; });
   await toBirds(page);
+  /* v1.4.2: Closed opens folded on every visit — open it so its rows are counted */
+  const openClosed = async () => { const f = page.locator('[data-dbw="group"][data-g="closed"][data-folded="1"] [data-dbw="fold"]'); if (await f.count()) { await f.evaluate((b) => (b as HTMLElement).click()); await page.waitForTimeout(300); } };
+  await openClosed();
   /* V141-3 */
   const o = await span(page); D.opening = o; await shot("opening");
   check("V141-3 opens on 12 weeks, today at 72%", Math.abs(o.days - 84) <= 2 && Math.abs(o.todayAt - 0.72) <= 0.015, o);
@@ -74,7 +77,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const grace = ws.filter((w) => list[w.id]?.pile === "window" && w.due !== "" && Number(w.due) < 0 && /over$/.test(list[w.id].full)).map((w) => ({ id: w.id, name: list[w.id].name, overBy: -Number(w.due), list: list[w.id].full, birds: w.t }));
   D.grace = grace;
   check("V141-4 1–13 days over reads \"Reply was due\" in both", (LIVE || grace.length >= 2) && grace.every((g) => /^Reply was due \d/.test(g.list) && /^Reply was due \d/.test(g.birds ?? "")), grace);
-  check("V141-4 nothing else says it, and within the window says \"They reply by\"", Object.entries(list).every(([id, r]) => !/^Reply was due/.test(r.first) || grace.some((g) => g.id === id)), "");
+  check("V141-4 nothing else says it, and within the window says \"Expect reply by\"", Object.entries(list).every(([id, r]) => !/^Reply was due/.test(r.first) || grace.some((g) => g.id === id)), "");
   /* fit all, close */
   await page.keyboard.press("Digit0"); await page.waitForTimeout(500); ws = await words(page); (D.words as Record<string, unknown>).fit = tally(ws); D.fit = await span(page); same("fit", ws); await shot("fit");
   for (let i = 0; i < 11; i++) { await page.keyboard.press("Equal"); await page.waitForTimeout(180); }
@@ -104,17 +107,18 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   await page.evaluate(() => { document.querySelector<HTMLElement>('[data-dbw="scroll"]')!.scrollTop = 0; });
   const flt: Record<string, unknown> = {}; D.filter = flt;
   for (const k of ["nudge", "wait", "closed"]) {
-    await page.locator(`.qs172-rb[data-k="${k}"]:visible`).first().click(); await page.waitForTimeout(900);
+    await page.locator(`.qs172-rb[data-k="${k}"]:visible`).first().click(); await page.waitForTimeout(900); await openClosed();
     const f = await counts(page); flt[k] = { heads: f.heads, rows: f.rows };
     const g = k === "wait" ? "window" : k;
     check(`V141-2 filtered to ${k}: that group alone`, Object.keys(f.rows).join() === g && f.rows[g] === c.panel[k] && f.heads.length === (k === "nudge" ? 2 : 1), f);
     if (k === "nudge") { const s = await span(page); visits.filtered = s; check("V141-3 filtered: still 12 weeks", Math.abs(s.days - 84) <= 2, s); await shot("filtered"); }
-    await page.locator(`.qs172-rb[data-k="${k}"]:visible`).first().click(); await page.waitForTimeout(700);
+    await page.locator(`.qs172-rb[data-k="${k}"]:visible`).first().click(); await page.waitForTimeout(700); await openClosed();
   }
   /* the sub-headings stick under Needs action and fold */
   await page.locator('[data-dbw="scroll"]').evaluate((s) => { s.scrollTop = s.querySelector<HTMLElement>('[data-dbw="pile"][data-g="close"]') ? s.querySelector<HTMLElement>('[data-dbw="pile"][data-g="close"]')!.offsetTop + 60 : 0; }); await page.waitForTimeout(300);
   const stuck = await page.evaluate(() => { const t = document.querySelector('[data-dbw="scroll"]')!.getBoundingClientRect().top, y = (q: string) => { const e = document.querySelector(q); return e ? Math.round(e.getBoundingClientRect().top - t) : null; }; return { act: y('[data-dbw="group"][data-g="act"]'), close: y('[data-dbw="pile"][data-g="close"]') }; });
-  D.stuck = stuck; check("V141-2 Needs action sticks under the dates bar, its pile under it", stuck.act === 32 && stuck.close === 76, stuck); await shot("stuck");
+  /* v1.4.2: a pile is a slim line that scrolls under the stuck Needs action heading (it no longer sticks of its own) */
+  D.stuck = stuck; check("V141-2 Needs action sticks under the dates bar; its pile lines scroll under it", stuck.act === 32 && (stuck.close == null || stuck.close < 32), stuck); await shot("stuck");
   for (const k of ["closed", "act"]) { await page.locator(`[data-dbw="group"][data-g="${k}"] [data-dbw="fold"]`).click(); await page.waitForTimeout(250); }
   D.folded = await counts(page).then((x) => x.rows); check("V141-2 Needs action and Closed fold", Object.keys(D.folded as object).join() === "window", D.folded);
   if (A) {

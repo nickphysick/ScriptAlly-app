@@ -29,6 +29,11 @@ export const QLD = {
 };
 /* Desktop Birds-eye v1.4.1 — the full campaign and one query nobody dated (no sent date, no history) */
 QLD.undated = [...QLD.full, ["Otto Pell", "Pell Literary", [[0, "Queried"]], { by: null, nodates: true }]];
+/* Desktop Birds-eye v1.4.2 — the same, and an offer past its answer-by date, and a query nudged twice (each nudge in the
+   activity log, the last on the query too): with a 4-week quiet window its date moves 100 days ago → 42 days ago → 18 ahead */
+QLD.v142 = [...QLD.undated,
+  ["Marta Lind", "Lind Literary", [[100, "Queried"], [25, "Offer"]], { by: -6 }],
+  ["Hugo Sand", "Sand Literary", [[130, "Queried"]], { by: -100, nudged: 10, nudges: [70, 10] }]];
 export const qldMs = (k) => `qld-${k}-ms`;
 export function qldFixture(uid, nowMs, only) {
   const manuscripts = [], agents = [], queries = [], log = [];
@@ -53,6 +58,7 @@ export function qldFixture(uid, nowMs, only) {
       if (x.remind != null) d.nudgeDate = isoAt(nowMs, -x.remind);
       if (x.nodates) { delete d.dateSent; delete d.lastStatusChange; queries.push([id, d]); return; }
       queries.push([id, d]);
+      (x.nudges ?? []).forEach((n, j) => log.push([id, `${id}-n${j}`, { id: `${id}-n${j}`, userId: uid, queryId: id, activityType: "Nudge Sent", eventKey: "nudge_sent", date: isoAt(nowMs, -n), createdAt: isoAt(nowMs, -n) }]));
       ev.forEach(([n, s], j) => log.push([id, `${id}-e${j}`, { id: `${id}-e${j}`, userId: uid, queryId: id, type: s, resultingStatus: s, date: isoAt(nowMs, -n), createdAt: isoAt(nowMs, -n) }]));
     });
   }
