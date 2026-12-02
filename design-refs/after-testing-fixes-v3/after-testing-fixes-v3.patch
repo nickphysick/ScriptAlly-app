@@ -1,0 +1,831 @@
+diff --git a/src/components/queries/centre/AddAgentPanel.tsx b/src/components/queries/centre/AddAgentPanel.tsx
+index 193db071..181c8012 100644
+--- a/src/components/queries/centre/AddAgentPanel.tsx
++++ b/src/components/queries/centre/AddAgentPanel.tsx
+@@ -26,7 +26,10 @@ import { resolveScopedManuscript } from "../../../lib/shellSidebar";
+ import { currentAgentCard, openAgentCard, subscribeAgentCard } from "../../../lib/agentCardStore";
+ import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
+ import { useEditOptions } from "../../agents/card/useEditOptions";
+-import { PreviewAgentCard } from "../../todo/ws/WsPreview";
++import { AgentContactCard } from "./AgentContactCard";
++import { agentFacts } from "../../../lib/contactList";
++import { acPill } from "../../../lib/agentCardV2";
++import { genreLabel } from "../../../lib/genres";
+ import type { Agent } from "../../../types";
+ import { QcAddAgent } from "./QcAddAgent";
+ 
+@@ -73,7 +76,7 @@ export const AddAgentPanel: React.FC = () => {
+ };
+ 
+ const AddAgentHost: React.FC<{ req: AddAgentRequest; leaveRef: React.MutableRefObject<(() => void) | null>; onClose: () => void; onAdded: () => void; behind: boolean; onBehind: (v: boolean) => void }> = ({ req, leaveRef, onClose, onAdded, behind, onBehind }) => {
+-  const { currentUser, agents, queries, activities, manuscripts, addAgent } = useScriptAllyDb();
++  const { currentUser, agents, queries, manuscripts, addAgent } = useScriptAllyDb();
+   const nowMs = useMemo(() => Date.now(), []);
+   const ms = useMemo(() => {
+     let id: string | null = null;
+@@ -96,8 +99,11 @@ const AddAgentHost: React.FC<{ req: AddAgentRequest; leaveRef: React.MutableRefO
+       book={bookOf(ms?.wordCount)}
+       agentOf={agentOf}
+       gapsOf={(a) => agentGaps(a, { hasReopenTask: false }, []).length}
+-      renderCard={(a) => <PreviewAgentCard agent={a} queries={queries} activities={activities} agents={agents} manuscript={ms} manuscripts={manuscripts}
+-        personalGenres={currentUser.personalGenres ?? []} draft={null} nowMs={nowMs} withGaps />}
++      renderCard={(a) => {
++        /* Preview cards v2 — the contact card, from the agent card's own facts (the door, how the agent stands) */
++        const x = agentFacts(a, [], ms?.id ?? null);
++        return <AgentContactCard agent={a} door={x.door} standing={acPill(x).word} genreWord={(g) => genreLabel(g, currentUser.personalGenres ?? [])} />;
++      }}
+       onAdd={async (d) => {
+         const res = await addAgent(agentFromDraft(d));
+         if (!res.success || !res.id) return { error: res.error ?? "Couldn’t add the agent." };
+diff --git a/src/components/queries/centre/AgentContactCard.tsx b/src/components/queries/centre/AgentContactCard.tsx
+new file mode 100644
+index 00000000..2547c482
+--- /dev/null
++++ b/src/components/queries/centre/AgentContactCard.tsx
+@@ -0,0 +1,73 @@
++/**
++ * @license
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * Preview cards v2 — THE CONTACT CARD: an agent's key details on one small card, for the Add an agent journey's review
++ * and added screens (Nick, 2 Dec: the full agent card, shrunk or cut off, was no preview). It is the query card's frame
++ * (QcCard173's framed card A: white, a 6px mat, a hairline inside, a band with the seal, the name and the agency), in
++ * the agent card's slate, so the two cards a journey can end on are a pair.
++ *
++ * ⚠️ EVERY FACT IS THE AGENT CARD'S OWN (lib/agentCardV2 `factBoxes`, `askList`, `acPill`; AgentCard262 `placeOf`), so
++ *    this card cannot say anything the full card does not. An unknown value reads "Not known yet", as it does there.
++ * ⚠️ KEY DETAILS ONLY, ONE LINE EACH: the email, the wishlist, the links and the "checked" date stay on the full card.
++ * ⚠️ A DRAWING: no role, no tab stop, nothing to press. "Open {First}'s card" in the journey's footer is the door.
++ */
++import React from "react";
++import type { Agent } from "../../../types";
++import type { AgentFacts } from "../../../lib/contactList";
++import { agentInitials, agentPrimary } from "../../../lib/agentDisplay";
++import { askList, factBoxes } from "../../../lib/agentCardV2";
++import { placeOf } from "../../agents/contact/AgentCard262";
++import { MaterialIcon } from "../../shared/MaterialIcon";
++import { CLIP } from "./QcSlip153";
++
++const NOT_KNOWN = "Not known yet";
++
++export const AgentContactCard: React.FC<{
++  agent: Agent;
++  door: AgentFacts["door"];
++  /** the label on the card's top edge ("Not queried", or how the query stands) */
++  standing: string;
++  /** a genre as the writer reads it */
++  genreWord?: (g: string) => string;
++}> = ({ agent: a, door, standing, genreWord = (g) => g }) => {
++  const name = agentPrimary(a);
++  const agency = (a.name ?? "").trim() ? ((a.agency ?? "").trim() || (a.agencyUnknown ? "Agency unknown" : "")) : "";
++  const place = placeOf({ country: a.country ?? "", city: a.city ?? "" });
++  const [reply, method, open] = factBoxes(a, door);
++  const email = (a.email ?? "").trim();
++  const asks = askList(a);
++  const genres = (a.genres ?? []).map(genreWord);
++  const rating = typeof a.starRating === "number" ? a.starRating : 0;
++  const row = (k: string, label: string, value: React.ReactNode | null, sub?: string | null) => (
++    <div className="aagc-r" data-aagc="row" data-k={k}>
++      <dt>{label}</dt>
++      <dd className={value ? "" : "is-nil"}>{value ?? NOT_KNOWN}{value && sub ? <small>{sub}</small> : null}</dd>
++    </div>
++  );
++  return (
++    <div className="aagc" data-aagc="card" aria-hidden="true">
++      <span className="aagc-lab" data-aagc="label">{standing}</span>
++      <div className="aagc-in">
++        <div className="aagc-hd" data-aagc="band">
++          <span className="aagc-seal">{agentInitials(a).slice(0, 2)}</span>
++          <span className="aagc-who"><b data-aagc="name">{name}</b>{agency ? <em>{agency}</em> : null}</span>
++          {rating ? <span className="aagc-fit" data-aagc="fit">{"★".repeat(rating)}<i>{"★".repeat(5 - rating)}</i></span> : null}
++        </div>
++        <dl className="aagc-facts">
++          {row("place", "Based in", place.text ? <>{place.flag ? <span className={`${place.flag} aagc-flag`} /> : null}{place.text}</> : null)}
++          {row("method", method.label, method.value ?? (email || null))}
++          {row("door", open.label, open.value)}
++          {row("reply", reply.label, reply.value, reply.sub)}
++          {row("genres", "Genres", genres.length ? genres.join(", ") : null)}
++        </dl>
++        <div className="aagc-ft" data-aagc="asks">
++          <b>Asks for</b>
++          {asks.length
++            ? <ul>{asks.map((x, i) => <li key={i}><span className="aagc-mi">{x.icon ? <MaterialIcon kind={x.icon} size={16} /> : CLIP}</span>{x.label}</li>)}</ul>
++            : <span className="is-nil">{NOT_KNOWN}</span>}
++        </div>
++      </div>
++    </div>
++  );
++};
+diff --git a/src/components/queries/centre/JourneyQueryCard.tsx b/src/components/queries/centre/JourneyQueryCard.tsx
+new file mode 100644
+index 00000000..50714757
+--- /dev/null
++++ b/src/components/queries/centre/JourneyQueryCard.tsx
+@@ -0,0 +1,28 @@
++/**
++ * @license
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * Preview cards v3 — THE QUERY CARD A JOURNEY ENDS ON IS THE SLIDE-OUT QUERY CARD (Nick, 2 Dec: "you're not looking at
++ * my latest query card design"). Not the list's card (QcCard173), not the old grid card (QcCard154): the card that
++ * slides out on the Queries page — the stage strip with its track and capsule, the seal and the name, the book, the
++ * tabs, the thread, the footer — drawn read-only by the To-do desk's own `PreviewQueryCard`, in the desk's own frame
++ * (`.tws-pvz > .spanel.qsp.tws-pvpanel`), so a change to the query card is a change here with no second copy.
++ *
++ * ⚠️ AS TALL AS ITS CONTENT, NOT THE COLUMN: on the Query Centre and the desk the card is always full height (v158). A
++ *    newly logged query has one step, so here the card hugs it (previewTilt.css `.jqc`) and PreviewTilt fits it whole.
++ * ⚠️ A DRAWING: `inert`, nothing to press. "Open {First}'s card" in the journey's footer is the door.
++ */
++import React from "react";
++import { PreviewQueryCard, type QueryCardProps } from "../../todo/ws/WsPreview";
++import "../../todo/ws/todoWs.css";
++
++/** the slide-out card's true width (WsPreview `TRUE_W`: 504 at 1400 and under, else 540) */
++export const journeyCardWidth = (): number => (typeof window !== "undefined" && window.innerWidth <= 1400 ? 504 : 540);
++
++export const JourneyQueryCard: React.FC<Omit<QueryCardProps, "draft" | "mode">> = (p) => (
++  <div className="tws-pvz jqc" data-jqc="card" inert aria-hidden="true" style={{ width: journeyCardWidth() }}>
++    <aside className="spanel tws-pvpanel qsp">
++      <div className="spanel-own"><PreviewQueryCard {...p} draft={null} mode="plain" /></div>
++    </aside>
++  </div>
++);
+diff --git a/src/components/queries/centre/LogStagesHost.tsx b/src/components/queries/centre/LogStagesHost.tsx
+index 45781557..410d93ef 100644
+--- a/src/components/queries/centre/LogStagesHost.tsx
++++ b/src/components/queries/centre/LogStagesHost.tsx
+@@ -29,6 +29,8 @@ import { openAddAgent } from "../../../lib/addAgentStore";
+ import { emptyCreated, toRemoveOnDiscard, toRemoveOnUndo, withHeld, withLogged, withoutAgent, withoutLogged, heldTaskFor, heldTaskText, heldToComplete, type JourneyCreated } from "../../../lib/queryActions/journeyCreated";
+ import { useToast } from "../../toast/ToastProvider";
+ import { localYMD } from "../../../lib/shellSidebar";
++import { JourneyQueryCard } from "./JourneyQueryCard";
++import { packagesUnlocked } from "../../../lib/entitlements";
+ import { QcLogStages, type Logged } from "./QcLogStages";
+ import type { LogAgain } from "../../../lib/queryActions/drawerStore";
+ import { useAgentSave } from "../../agents/card/useAgentSave";
+@@ -169,6 +171,10 @@ export const LogStagesHost: React.FC<{
+       count={queriesSent(forBook, nowMs)} quietWeeks={quietWeeksOf(currentUser)} ctx={model.ctx} book={bookOf(ms.wordCount)} onClose={close}
+       onAddNew={onAddNew} onNotSent={onNotSent} bookQueries={forBook}
+       activeNow={liveCount(forBook)}
++      /* Preview cards v3 — the review and logged screens draw the slide-out query card over the save's own record */
++      renderCard={(pv) => <JourneyQueryCard q={pv.query} row={pv.row} agent={pv.agent} queries={[...queries.filter((x) => x.id !== pv.query.id), pv.query]}
++        manuscripts={scriptDb.manuscripts} manuscript={ms} packages={packages ?? []} log={[]} nowMs={nowMs} quietWeeks={quietWeeksOf(currentUser)}
++        free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={scriptDb.activities ?? []} />}
+       onSave={onSave} seedPackageId={seedPackageId} again={again} leaveRef={leaveRef} />
+   );
+ };
+diff --git a/src/components/queries/centre/PreviewTilt.tsx b/src/components/queries/centre/PreviewTilt.tsx
+new file mode 100644
+index 00000000..fdcefc47
+--- /dev/null
++++ b/src/components/queries/centre/PreviewTilt.tsx
+@@ -0,0 +1,87 @@
++/**
++ * @license
++ * SPDX-License-Identifier: Apache-2.0
++ *
++ * Preview cards v2 — THE CARD A JOURNEY ENDS ON, WHOLE AND AT AN ANGLE. A journey's last screens show the card the
++ * writer has just made (the query card after Log a query, the contact card after Add an agent). The card is drawn at
++ * its own width, turned a degree and a half, and — where `fit` is set — scaled so ALL of it sits in the space the screen has
++ * left: never cut off by the footer, never scrolled to.
++ *
++ * ⚠️ THE SCALE HAS A FLOOR (0.78): below it a card is too small to read. Before the floor is reached the screen gives
++ *    up its illustration and its repeated headline instead (`data-pvt-tight` on the `[data-pvt-space]` ancestor, which that screen's sheet reads),
++ *    and only a window too short for even that scrolls.
++ * ⚠️ TIGHT IS SET, NEVER UNSET, while the screen is up: taking it back when the room returns would put the
++ *    illustration back, take the room away again, and flicker.
++ * ⚠️ MEASURED, NOT DECLARED: the card's size is its rendered box (a ResizeObserver), so a card whose content grows
++ *    (a long agency name wrapping, a fourth material) is still fitted.
++ */
++import React, { useLayoutEffect, useRef, useState } from "react";
++import "./previewTilt.css";
++
++export const PVT_FLOOR = 0.78;
++/** the turn, in degrees (clockwise: the way the slide-out card sits) */
++export const PVT_TURN = 1.5;
++
++/** the scale that fits a card of `h` into `room`, held between the floor and its true size */
++export const fitScale = (h: number, room: number): number => (h > 0 ? Math.max(PVT_FLOOR, Math.min(1, room / h)) : 1);
++
++export const PreviewTilt: React.FC<{
++  /** scale the card to the room the screen has left (a screen that does not scroll); without it the card is its true size */
++  fit?: boolean;
++  /** what hangs on the card's bottom right corner (the Logged / Added stamp) */
++  stamp?: React.ReactNode;
++  /** re-measure when this changes */
++  k?: unknown;
++  data?: Record<string, string>;
++  children: React.ReactNode;
++}> = ({ fit = false, stamp, k, data, children }) => {
++  const box = useRef<HTMLDivElement>(null);
++  const inn = useRef<HTMLDivElement>(null);
++  const [m, setM] = useState<{ w: number; h: number; sc: number } | null>(null);
++  useLayoutEffect(() => {
++    const el = inn.current, bx = box.current;
++    if (!el || !bx) return undefined;
++    const space = fit ? bx.closest<HTMLElement>("[data-pvt-space]") : null;
++    const measure = () => {
++      const w = el.offsetWidth, h = el.offsetHeight;
++      if (!w || !h) return;
++      let sc = 1;
++      if (space) {
++        /* the room: the screen's height, less everything in it that is not this box (its children's own extent, so a
++           screen with space to spare lets the card grow back to its true size) */
++        const top = space.getBoundingClientRect().top - space.scrollTop;
++        let used = 0;
++        for (const c of Array.from(space.children)) {
++          const r = c.getBoundingClientRect();
++          used = Math.max(used, r.bottom - top + (parseFloat(getComputedStyle(c).marginBottom) || 0));
++        }
++        used += parseFloat(getComputedStyle(space).paddingBottom) || 0;
++        const room = space.clientHeight - (used - bx.offsetHeight);
++        if (room < h * PVT_FLOOR && !space.hasAttribute("data-pvt-tight")) { space.setAttribute("data-pvt-tight", ""); requestAnimationFrame(measure); return; }
++        sc = fitScale(h, room);
++      }
++      /* never wider than the column */
++      /* never wider than the column (its content box), with room for the turn's corners */
++      const par = bx.parentElement;
++      const pcs = par ? getComputedStyle(par) : null;
++      const col = par && pcs ? par.clientWidth - (parseFloat(pcs.paddingLeft) || 0) - (parseFloat(pcs.paddingRight) || 0) : w;
++      sc = Math.min(sc, (col - 20) / w);
++      setM((o) => (o && o.w === w && o.h === h && Math.abs(o.sc - sc) < 0.004 ? o : { w, h, sc }));
++    };
++    measure();
++    const ro = new ResizeObserver(measure);
++    ro.observe(el);
++    if (space) ro.observe(space);
++    /* the screen's own entrance (a rise) moves its parts while they are measured: once more when it has settled */
++    const t = window.setTimeout(measure, 1200);
++    return () => { ro.disconnect(); window.clearTimeout(t); };
++  }, [k, fit]); // eslint-disable-line react-hooks/exhaustive-deps
++  const sc = m?.sc ?? 1;
++  return (
++    <div ref={box} className={`pvt${stamp ? " has-stamp" : ""}`} data-pvt="box" data-scale={sc.toFixed(3)} {...data}
++      style={m ? { width: Math.round(m.w * sc), height: Math.round(m.h * sc) } : undefined}>
++      <div ref={inn} className="pvt-in" data-pvt="card" style={{ transform: `rotate(${PVT_TURN}deg) scale(${sc})` }}>{children}</div>
++      {stamp}
++    </div>
++  );
++};
+diff --git a/src/components/queries/centre/QcAddAgent.tsx b/src/components/queries/centre/QcAddAgent.tsx
+index c9b71cf1..356e85be 100644
+--- a/src/components/queries/centre/QcAddAgent.tsx
++++ b/src/components/queries/centre/QcAddAgent.tsx
+@@ -25,7 +25,7 @@
+  *    (`finishShare`, lib/agentCardV2), and the host's `gapsOf` is that list (`agentGaps`). The reference's "of 9" is a
+  *    count the app does not keep.
+  */
+-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
++import React, { useEffect, useMemo, useRef, useState } from "react";
+ import type { Agent } from "../../../types";
+ import { FlowHead } from "../../shared/FlowHead";
+ import { WeekSlider } from "../../forms/WeekSlider";
+@@ -48,6 +48,7 @@ import { addDays, ymd } from "../../../lib/queryActions/dates";
+ import { dayMonY } from "../../../lib/queryActions/logStages";
+ import type { CardDraft } from "../../../lib/cardDraft";
+ import { ICON, useReducedMotion } from "./QcLogStages";
++import { PreviewTilt } from "./PreviewTilt";
+ import "./qcLogStages.css";
+ import "./qcAddAgent.css";
+ 
+@@ -498,8 +499,9 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
+   const addBody = () => (
+     <>
+       <h2 className="laq-qh">Ready to add {first}?</h2>
+-      <p className="laq-qs">This is {poss} card, as it will sit in your Contact list.</p>
+-      <CardFit max={372} k={draft}>{p.renderCard(preview)}</CardFit>
++      <p className="laq-qs">This is what goes on {poss} card.</p>
++      {/* Preview cards v2 — the contact card: the agent's key details, whole, at an angle (not the full card shrunk) */}
++      <PreviewTilt k={draft} data={{ "data-aag": "preview" }}>{p.renderCard(preview)}</PreviewTilt>
+       {fitBlock()}
+       {err ? <p className="laq-err" role="alert" data-aag="error">{err}</p> : null}
+       <div className="aag-rvbw">{numbers(p.onFile + 1, gaps)}</div>
+@@ -514,11 +516,11 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
+         <div className="laq-in">
+           {top}
+           <div className="laq-sb laq-yayb" data-aag="body">
+-            <div className="laq-yay aag-yay" data-aag="done">
++            <div className="laq-yay aag-yay" data-aag="done" data-pvt-space="">
+               <img className="aag-scout" src={SCOUT_ART} alt="" width={118} height={116} data-aag="scout" />
+               <h2 className="laq-yh" data-aag="done-head">{firstOf(added.name)} is on your list.</h2>
+               <p className="laq-yl" data-aag="done-line">{addedLine(added.gaps, added.name, p.fromLog)}</p>
+-              <CardFit max={330} k={added.agent} stamp={<span className="qc-stamp aag-stamp" aria-hidden="true" data-aag="stamp">Added<small>{today}</small></span>}>{p.renderCard(added.agent)}</CardFit>
++              <PreviewTilt fit k={added.agent} data={{ "data-aag": "preview" }} stamp={<span className="qc-stamp aag-stamp" aria-hidden="true" data-aag="stamp">Added<small>{today}</small></span>}>{p.renderCard(added.agent)}</PreviewTilt>
+             </div>
+           </div>
+           <div className="laq-cf" data-aag="foot">
+@@ -584,27 +586,3 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
+   );
+ };
+ 
+-/**
+- * The card, small enough to see whole (screens 14 and 17): the real card at its own width, scaled down so its whole height
+- * fits `max` pixels — never past 0.62 — with no scroll inside it. The scale follows the card's measured height.
+- */
+-const CardFit: React.FC<{ max: number; k: unknown; stamp?: React.ReactNode; children: React.ReactNode }> = ({ max, k, stamp, children }) => {
+-  const inn = useRef<HTMLDivElement>(null);
+-  const [m, setM] = useState<{ w: number; h: number } | null>(null);
+-  useLayoutEffect(() => {
+-    const el = inn.current;
+-    if (!el) return undefined;
+-    const fit = () => { const w = el.offsetWidth, h = el.offsetHeight; if (w && h) setM((o) => (o && o.w === w && o.h === h ? o : { w, h })); };
+-    fit();
+-    const ro = new ResizeObserver(fit);
+-    ro.observe(el);
+-    return () => ro.disconnect();
+-  }, [k]);
+-  const sc = m ? Math.min(0.62, max / m.h) : 0.6;
+-  return (
+-    <div className="aag-pv" data-aag="preview" data-scale={sc.toFixed(4)} style={m ? { width: Math.round(m.w * sc), height: Math.round(m.h * sc) } : undefined}>
+-      <div ref={inn} className="aag-pvin" inert aria-hidden="true" style={{ transform: `scale(${sc})` }}>{children}</div>
+-      {stamp}
+-    </div>
+-  );
+-};
+diff --git a/src/components/queries/centre/QcCardJourney.tsx b/src/components/queries/centre/QcCardJourney.tsx
+index 6b085b96..d6e72444 100644
+--- a/src/components/queries/centre/QcCardJourney.tsx
++++ b/src/components/queries/centre/QcCardJourney.tsx
+@@ -24,7 +24,8 @@ import { MaterialIcon } from "../../shared/MaterialIcon";
+ import { WeekSlider } from "../../forms/WeekSlider";
+ import { IlloSlot } from "../IlloSlot";
+ import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
+-import { QcCard154 } from "./QcCard154";
++import { QcCard173 } from "./QcCard173";
++import { PreviewTilt } from "./PreviewTilt";
+ import { NoteArticle, NoteCompose } from "./QcNotes158";
+ import type { QcRow } from "../../../lib/qcSummary";
+ import { calMonth, monthLong, addNote, editNote, deleteNote, notesToSave, type BookChoice, type Choice, type JourneyNote } from "../../../lib/queryActions/logStages";
+@@ -271,10 +272,9 @@ export function QcCardJourney<S>(p: QcCardJourneyProps<S>): React.ReactElement {
+   const [stamp, setStamp] = useState(false);
+   const [notes, setNotes] = useState<{ notes: JourneyNote[]; open: boolean; draft: string; edit: { id: string; text: string } | null }>({ notes: [], open: false, draft: "", edit: null });
+   const card = (row: QcRow, pkg: string | null, stampOn: boolean, word: string, stampMs: number) => p.phone ? <PhonePreviewCard row={row} data="preview" /> : (
+-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${phase === "done" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-cj="preview">
+-      <div className="laq-pvc"><QcCard154 row={row} nowMs={nowMs} selected={false} packageName={pkg} act={null} onOpen={noop} onAct={noop} preview /></div>
+-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}
+-    </div>
++    <PreviewTilt fit={phase === "done"} k={row} data={{ "data-cj": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
++      <QcCard173 row={row} nowMs={nowMs} packageName={pkg} preview />
++    </PreviewTilt>
+   );
+   const numbers = (cs: readonly CJCount[]) => (
+     <div className="rvb is-big" role="group" aria-label="What this does" data-cj="counts">
+diff --git a/src/components/queries/centre/QcLogStages.tsx b/src/components/queries/centre/QcLogStages.tsx
+index 183fa25e..1465b32b 100644
+--- a/src/components/queries/centre/QcLogStages.tsx
++++ b/src/components/queries/centre/QcLogStages.tsx
+@@ -20,9 +20,11 @@ import {
+   HOW, MILESTONE, PREVIEW_ID, firstName, monthLong, STAGES, celebrationLine, STAGE_LABEL, headline, calMonth, dayMon, dayMonY, howLabel, askItems, askFill, sizeName, NO_LETTER, NO_SYN,
+   planOf, previewOf, sameDay, sod, choiceOfSample, sampleOfChoice, titleName, weekdayDay, whoGroups, yesterday, type Preview,
+   WEEKDAY, calMonthAhead, cardOffer, expectOf, nudgeAnswer, nudgeChips, nudgeDateOf, isPastReply, settleReply, chipOn, daysBefore, replyDefaults, replyReady, toggleUnknown, withWeeks, type ReplyAnswers,
+-  reviewCounts, showsActive, BUSY_SHOWN, addNote, editNote, deleteNote, notesToSave, type JourneyNote, type ReviewCounts, type WentItem, type BookChoice, type Choice, type LogAnswers, type Pieces, type PlanContext, type SampleChoice, type StageAgent, type StageKey, type StagePackage,
++  reviewCounts, showsActive, BUSY_SHOWN, addNote, editNote, deleteNote, notesToSave, type JourneyNote, type ReviewCounts, otherOf, type WentItem, type BookChoice, type Choice, type LogAnswers, type Pieces, type PlanContext, type SampleChoice, type StageAgent, type StageKey, type StagePackage,
+ } from "../../../lib/queryActions/logStages";
+-import { QcCard154 } from "./QcCard154";
++import { QcCard173 } from "./QcCard173";
++import { PreviewTilt } from "./PreviewTilt";
++import { CLIP } from "./QcSlip153";
+ import { NoteArticle, NoteCompose } from "./QcNotes158";
+ import "./qcv158.css";
+ import { WeekSlider } from "../../forms/WeekSlider";
+@@ -105,6 +107,9 @@ export interface QcLogStagesProps {
+   activeNow?: number;
+ 
+   onSave: (a: LogAnswers) => Promise<Logged | null>;
++  /** Preview cards v3 — the card the review and logged screens draw: the host's slide-out query card over the save's own
++   *  record (`Preview`). Absent (the phone, tests), the list's card stands in. */
++  renderCard?: (pv: Preview) => React.ReactNode;
+   /** v1.2 — a door that names a package (a package's builder): it is preselected on the Materials stage, still unanswered,
+    *  so the ask card shows over it */
+   seedPackageId?: string | null;
+@@ -142,7 +147,7 @@ export interface FlowState {
+   /** the pieces screen has been given its starting picks */
+   piecesTouched: boolean;
+   /** v2 — which of the pieces screen's three ticks are open in place (Escape folds them, keeping the tick) */
+-  pOpen: { letter: boolean; syn: boolean; sample: boolean };
++  pOpen: { letter: boolean; syn: boolean; sample: boolean; other: boolean };
+   via: SubmissionMethod | null;
+   /** v2.2 · Phase 2 — the review's notes (the Notes tab's note and writing box): the list, the writing box open and
+    *  its words, the note being edited and its words so far */
+@@ -168,7 +173,7 @@ export const freshState = (nowMs: number): FlowState => ({
+   step: "who", dir: "", find: "", hi: 0, showBusy: false, agentId: null, sent: null, earlier: false,
+   calY: new Date(nowMs).getFullYear(), calM: new Date(nowMs).getMonth(),
+   mat: "fork", packageId: null, pieces: { letterId: null, synopsisId: null, sample: null }, piecesSet: false,
+-  picked: { letterId: null, synopsisId: null, sample: null }, piecesTouched: false, pOpen: { letter: false, syn: false, sample: false },
++  picked: { letterId: null, synopsisId: null, sample: null }, piecesTouched: false, pOpen: { letter: false, syn: false, sample: false, other: false },
+   via: null, notes: [], noteOpen: false, draft: "", noteEdit: null, carried: null, pkgSeed: null, reply: null, replySet: false, nCal: null,
+   notSent: false,
+ });
+@@ -341,10 +346,11 @@ export const ReviewNumbers: React.FC<{ c: ReviewCounts }> = ({ c }) => {
+ export const WhatWent: React.FC<{ items: readonly WentItem[]; pkg: string | null }> = ({ items, pkg }) => (
+   <>
+     <div className="rvw-h" data-qls="went-head"><b>What went</b>{pkg ? <span data-qls="went-pkg">your {pkg} package</span> : null}</div>
+-    <div className={`rvw is-${Math.min(3, Math.max(1, items.length))}`} data-qls="went" role="list">
++    <div className={`rvw is-${items.length === 4 ? 2 : Math.min(3, Math.max(1, items.length))}`} data-qls="went" role="list">
+       {items.map((m, i) => (
+         <div key={i} className="rvw-t" role="listitem" data-qls="went-tile" data-kind={m.kind ?? ""}>
+-          {m.kind ? <span className="rvw-i" aria-hidden="true"><MaterialIcon kind={m.kind} size={30} /></span> : null}
++          {/* Asks parity v1 — a material with no drawing of its own ("Something else") takes the card pill's paperclip */}
++          <span className={`rvw-i${m.kind ? "" : " is-clip"}`} aria-hidden="true">{m.kind ? <MaterialIcon kind={m.kind} size={30} /> : CLIP}</span>
+           <b>{m.name}</b>
+         </div>
+       ))}
+@@ -584,7 +590,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+   const useAsk = () => {
+     if (!fill) return;
+     if (fill.kind === "pkg") answer({ packageId: fill.pkg.id, piecesSet: true, mat: "pkg", pieces: fill.pieces });
+-    else answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: fill.pieces, picked: fill.pieces, piecesTouched: true, pOpen: { letter: false, syn: false, sample: false } });
++    else answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: fill.pieces, picked: fill.pieces, piecesTouched: true, pOpen: { letter: false, syn: false, sample: false, other: false } });
+   };
+   const asks = () => <AskCardView items={items} first={first} fitName={fill?.kind === "pkg" ? fill.pkg.name : null} onUse={useAsk} />;
+   const usePackage = (pk: StagePackage) => {
+@@ -597,7 +603,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+   };
+   /* the pieces screen's first look: the query letter ticked (every query has one) and open; nothing else */
+   const startPicks = (): Partial<FlowState> => (s.piecesTouched ? {} : {
+-    picked: { letterId: dflt.letter ?? NO_LETTER, synopsisId: null, sample: null }, piecesTouched: true, pOpen: { letter: true, syn: false, sample: false },
++    picked: { letterId: dflt.letter ?? NO_LETTER, synopsisId: null, sample: null, other: null }, piecesTouched: true, pOpen: { letter: true, syn: false, sample: false, other: false },
+   });
+   useEffect(() => {
+     if (s.step === "what" && mat === "pcs" && !s.piecesTouched) set(startPicks());
+@@ -612,13 +618,13 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+   /** a change on the pieces screen; while the pieces are the stage's answer it stays the answer, as the old picker's did */
+   const setPicked = (patch: Partial<Pieces>, open?: Partial<FlowState["pOpen"]>) => {
+     const picked = { ...pk, ...patch };
+-    const keep = s.piecesSet && !s.packageId && (!!picked.letterId || !!picked.synopsisId || !!picked.sample);
++    const keep = s.piecesSet && !s.packageId && (!!picked.letterId || !!picked.synopsisId || !!picked.sample || !!otherOf(picked));
+     set({ picked, ...(keep ? { pieces: picked } : {}), ...(open ? { pOpen: { ...s.pOpen, ...open } } : {}) });
+   };
+-  const pieceCount = [!!pc.letterId, !!pc.synopsisId, !!pc.sample].filter(Boolean).length;
++  const pieceCount = [!!pc.letterId, !!pc.synopsisId, !!pc.sample, !!otherOf(pc)].filter(Boolean).length;
+   /* Carry on stands under today's rule: any one piece will do */
+-  const anyPicked = !!pk.letterId || !!pk.synopsisId || !!pk.sample;
+-  const carryOn = () => answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: pk, pOpen: { letter: false, syn: false, sample: false } });
++  const anyPicked = !!pk.letterId || !!pk.synopsisId || !!pk.sample || !!otherOf(pk);
++  const carryOn = () => answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: pk, pOpen: { letter: false, syn: false, sample: false, other: false } });
+ 
+   const forkBody = () => {
+     const n = p.packages.length;
+@@ -667,7 +673,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+       </div>
+     );
+     /** one tick: unticked → ticked and open; ticked and open → unticked (the ref); ticked and folded (Esc) → open */
+-    const tile = (k: "letter" | "syn" | "sample", icon: React.ReactNode, title: string, ticked: boolean, sub: string | null, extra: React.ReactNode | null, tick: (on: boolean) => void) => {
++    const tile = (k: "letter" | "syn" | "sample" | "other", icon: React.ReactNode, title: string, ticked: boolean, sub: string | null, extra: React.ReactNode | null, tick: (on: boolean) => void) => {
+       const open = ticked && s.pOpen[k] && !!extra;
+       return (
+         <div className={`laq-gt${ticked ? " is-on" : ""}`} data-qls="piece" data-k={k} data-on={ticked ? "1" : "0"}>
+@@ -707,6 +713,12 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+               </div>
+             ) : null,
+             (on) => setPicked({ sample: on ? (pk.sample ?? sampleStart) : null }, { sample: on }))}
++          {/* Asks parity v1 — the fourth tick, as the agent card's own "Something else": it opens in place to the writer's
++              words, and what is typed goes on the query as one more material */}
++          {tile("other", null, "Something else", pk.other != null, otherOf(pk),
++            <input className="laq-oth" data-qls="other-tx" value={pk.other ?? ""} maxLength={40} placeholder="Type what else you sent" aria-label="Something else you sent" autoComplete="off"
++              autoFocus onChange={(e) => setPicked({ other: e.target.value })} />,
++            (on) => setPicked({ other: on ? (ask?.other || "") : null }, { other: on }))}
+         </div>
+         {hasNamed ? null : <p className="laq-info laq-gnote" data-qls="generic-note">You haven’t saved any named materials yet, so these go on the query as they are. Name them later on your Materials page if you want to compare versions.</p>}
+         {hasPkgs ? <p className="laq-ask"><button type="button" className="laq-lk" data-qls="back-packages" onClick={() => toMat("pkg")}>Use a saved package instead</button></p> : null}
+@@ -840,7 +852,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+ 
+   /* ── the check stage ── */
+   const answers = (): LogAnswers | null => (s.agentId && s.sent != null && s.via && s.piecesSet
+-    ? { agentId: s.agentId, sent: s.sent, via: s.via, packageId: s.packageId, letterId: pc.letterId, synopsisId: pc.synopsisId, sample: pc.sample, notes: notesToSave({ notes: s.notes, edit: s.noteEdit, draft: s.draft }), ...(rp ? { reply: rp } : {}) }
++    ? { agentId: s.agentId, sent: s.sent, via: s.via, packageId: s.packageId, letterId: pc.letterId, synopsisId: pc.synopsisId, sample: pc.sample, other: s.packageId ? null : otherOf(pc), notes: notesToSave({ notes: s.notes, edit: s.noteEdit, draft: s.draft }), ...(rp ? { reply: rp } : {}) }
+     : null);
+   const preview = useMemo(() => {
+     const a = answers();
+@@ -857,13 +869,13 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+      ancestor of the card (`boundsOf`), so this wrapper clips sideways at the card's own edges (overflow-x: clip) and
+      reaches far below it (padding, cancelled by a negative margin), so the hover slides to stay inside the card's width
+      and still opens below the tile. The card's own code and sheet are not touched. */
++  /* Preview cards v2 — the card at its own width, turned, and on the logged screen fitted whole into the room left
++     (PreviewTilt); the stamp hangs on its bottom right corner */
+   const card = (pv: NonNullable<typeof preview>, stampOn: boolean, sentMs: number | null, where: "review" | "logged") => (
+-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${where === "logged" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-qls="preview">
+-      <div className="laq-pvc">
+-        <QcCard154 row={pv.row} nowMs={nowMs} selected={false} packageName={pv.packageName} act={null} onOpen={noop} onAct={noop} preview />
+-      </div>
+-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-qls="stamp" aria-hidden="true"><span>Logged</span><small>{dayMon(sentMs ?? nowMs).toUpperCase()}</small></span> : null}
+-    </div>
++    <PreviewTilt fit={where === "logged"} k={pv.row} data={{ "data-qls": "preview", "data-where": where }}
++      stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-qls="stamp" aria-hidden="true"><span>Logged</span><small>{dayMon(sentMs ?? nowMs).toUpperCase()}</small></span> : null}>
++      {p.renderCard ? p.renderCard(pv) : <QcCard173 row={pv.row} nowMs={nowMs} packageName={pv.packageName} preview />}
++    </PreviewTilt>
+   );
+   /* the two quiet numbers under the card: the Dashboard's own functions, without and with this query */
+   const counts = useMemo(() => (preview ? reviewCounts(p.bookQueries, preview.query, new Date(nowMs)) : null), [preview, p.bookQueries, nowMs]);
+@@ -1056,7 +1068,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+     if (phase !== "flow") { p.onClose(); return; }
+     if (leaveAsk) { setLeaveAsk(false); return; }
+     if (s.step === "when" && s.earlier) { setS((o) => ({ ...o, earlier: false })); return; }
+-    if (s.step === "what" && (s.pOpen.letter || s.pOpen.syn || s.pOpen.sample)) { setS((o) => ({ ...o, pOpen: { letter: false, syn: false, sample: false } })); return; }
++    if (s.step === "what" && (s.pOpen.letter || s.pOpen.syn || s.pOpen.sample)) { setS((o) => ({ ...o, pOpen: { letter: false, syn: false, sample: false, other: false } })); return; }
+     /* v2.2 · Phase 2 — on the review: an edit in progress, then an EMPTY writing box (one with words is never closed by
+        Escape: it goes on to the leave check); the materials pop-up is its own layer above this one */
+     if (s.step === "check" && s.noteEdit) { setS((o) => ({ ...o, noteEdit: null })); return; }
+@@ -1129,7 +1141,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
+         <div className="laq-in">
+           {yTop}
+           <div className="laq-sb laq-yayb" data-qls="body">
+-          <div className="laq-yay" data-qls="yay">
++          <div className="laq-yay" data-qls="yay" data-pvt-space="">
+             <IlloSlot name="celebration · query sent" width={170} height={96} />
+             <TypedHead text={`Off to ${L.first}.`} reduce={reduce} />
+             <p className="laq-yl" data-qls="yay-line">{line}</p>
+diff --git a/src/components/queries/centre/QcRespondStages.tsx b/src/components/queries/centre/QcRespondStages.tsx
+index 5928d789..e3753dbe 100644
+--- a/src/components/queries/centre/QcRespondStages.tsx
++++ b/src/components/queries/centre/QcRespondStages.tsx
+@@ -25,7 +25,8 @@ import { SampleControl } from "../../queryActions/controls";
+ import type { Book, Sample } from "../../../lib/queryActions/sample";
+ import { IlloSlot } from "../IlloSlot";
+ import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
+-import { QcCard154 } from "./QcCard154";
++import { QcCard173 } from "./QcCard173";
++import { PreviewTilt } from "./PreviewTilt";
+ import { NoteArticle, NoteCompose } from "./QcNotes158";
+ import type { QcRow } from "../../../lib/qcSummary";
+ import { STAGE_NAME } from "../../../lib/qcSummary";
+@@ -516,10 +517,9 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
+   const pv = useMemo(() => (a && s.qid && (s.step === "check" || phase === "done") ? p.previewOf(s.qid, a) : null), [s, phase]); // eslint-disable-line react-hooks/exhaustive-deps
+   const [stamp, setStamp] = useState(false);
+   const card = (row: QcRow, pkg: string | null, stampOn: boolean, stampMs: number) => p.phone ? <PhonePreviewCard row={row} data="preview" /> : (
+-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${phase === "done" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-rar="preview">
+-      <div className="laq-pvc"><QcCard154 row={row} nowMs={nowMs} selected={false} packageName={pkg} act={null} onOpen={noop} onAct={noop} preview /></div>
+-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-rar="stamp" aria-hidden="true"><span>Recorded</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}
+-    </div>
++    <PreviewTilt fit={phase === "done"} k={row} data={{ "data-rar": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-rar="stamp" aria-hidden="true"><span>Recorded</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
++      <QcCard173 row={row} nowMs={nowMs} packageName={pkg} preview />
++    </PreviewTilt>
+   );
+   const tiles = (list: readonly string[]) => (
+     <div className={`rvw is-${Math.min(3, Math.max(1, list.length))}`} data-rar="tiles" role="list">
+diff --git a/src/components/queries/centre/previewTilt.css b/src/components/queries/centre/previewTilt.css
+new file mode 100644
+index 00000000..642460d2
+--- /dev/null
++++ b/src/components/queries/centre/previewTilt.css
+@@ -0,0 +1,25 @@
++/* Preview cards v2 — the card a journey ends on: its own width, turned two degrees, all of it in view (PreviewTilt). */
++.pvt { position: relative; flex: none; margin: 22px auto 14px; }
++.pvt.has-stamp { margin-bottom: 30px; }
++.pvt-in { position: absolute; left: 50%; top: 50%; translate: -50% -50%; transform-origin: 50% 50%; width: max-content; pointer-events: none; }
++.pvt-in > * { margin: 0; }
++/* the stamp hangs on the turned card's bottom right corner, half off its edge */
++.laq .pvt > .laq-stamp, .laq.aag .pvt > .aag-stamp { position: absolute; left: auto; top: auto; right: -6px; bottom: -22px; z-index: 6; }
++/* the card inside is a drawing: still, at its own width */
++.pvt-in > .qc173[data-preview] { flex: none; width: 372px; cursor: default; }
++.pvt-in > .qc173[data-preview]:hover { transform: none; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
++/* a short window: the screen gives up its illustration before the card is made small */
++/* …and its headline, which the journey's header already says ("Logged. Off to {First}!", "{First} is on your list.") */
++.laq [data-pvt-space][data-pvt-tight] :is(.qi-slot, .aag-scout, .laq-yh) { display: none !important; }
++/* …and closes up: less air above the headline and round the card, so the stamp clears the footer */
++.laq [data-pvt-space][data-pvt-tight] { padding-top: 10px; padding-bottom: 6px; }
++.laq [data-pvt-space][data-pvt-tight] .pvt { margin-top: 10px; margin-bottom: 26px; }
++/* Preview cards v3 — the slide-out query card inside a journey (JourneyQueryCard): it hugs its content */
++.pvt-in > .jqc { display: block; padding: 0; pointer-events: none; }
++.pvt-in > .jqc .spanel.tws-pvpanel { flex: none; }
++.pvt-in > .jqc :is(.qc152, .qc152-in, .qc149-card) { height: auto !important; max-height: none !important; min-height: 0 !important; }
++.pvt-in > .jqc .qc152-body { flex: none !important; height: auto !important; max-height: none !important; overflow: visible !important; }
++/* …and keeps its footer's words (where the query stands), without the button: the desk's preview hides the whole footer */
++.pvt-in > .jqc [data-qc1522="footer"] { display: flex !important; }
++.pvt-in > .jqc [data-qc152="reply-btn"] { display: none !important; }
++.laq [data-pvt-space][data-pvt-tight] .pvt > :is(.laq-stamp, .aag-stamp) { bottom: -10px; }
+diff --git a/src/components/queries/centre/qcAddAgent.css b/src/components/queries/centre/qcAddAgent.css
+index d0751012..d1596c7a 100644
+--- a/src/components/queries/centre/qcAddAgent.css
++++ b/src/components/queries/centre/qcAddAgent.css
+@@ -101,9 +101,6 @@
+ .laq.aag .laq-wkb .sa-wk-unkbtn.on { background: var(--ag); color: #fff; }
+ 
+ /* the review: the card, small enough to see whole; the stars; the two numbers */
+-.laq.aag .aag-pv { position: relative; flex: none; margin: 10px auto 0; border-radius: 13px; }
+-.laq.aag .aag-pvin { position: absolute; left: 0; top: 0; width: 560px; transform-origin: 0 0; pointer-events: none; }
+-.laq.aag .aag-pvin .cl262-card { margin: 0; }
+ .laq.aag .aag-stamp { position: absolute; left: auto; right: -14px; top: auto; bottom: 18px; z-index: 6; padding: 6px 12px 5px; border: 2.5px double var(--ag-d); border-radius: 8px; background: rgba(255, 255, 255, .88); color: var(--ag-d); font: 400 19px/1 var(--laq-tw) !important; letter-spacing: .06em; transform: rotate(-8deg); text-align: center; pointer-events: none; }
+ .laq.aag .aag-stamp small { display: block; margin-top: 3px; font: 400 11px/1 var(--laq-tw) !important; letter-spacing: .08em; }
+ .laq.aag .aag-fitb { position: relative; flex: none; display: flex; align-items: center; gap: 4px; margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; background: #f6f3ee; }
+@@ -126,7 +123,6 @@
+ /* the added screen */
+ .laq.aag .aag-scout { display: block; width: 118px; height: 116px; object-fit: contain; animation: laq-rise .55s .05s cubic-bezier(.2, 1.2, .4, 1) both; }
+ .laq.aag .laq-yay .laq-yh { margin: 8px 0 4px; font-size: 28px; }
+-.laq.aag .laq-yay .aag-pv { margin-top: 12px; }
+ 
+ .laq.aag .laq-lnk[hidden], .laq.aag .laq-btn[hidden] { display: none; }
+ @media (prefers-reduced-motion: reduce) { .laq.aag .aag-star, .laq.aag .aag-scout, .laq.aag .aag-box, .laq.aag .aag-pop { transition: none; animation: none; } }
+@@ -144,5 +140,31 @@ body.aag-behind .spanel-scrim:has(+ .spanel[data-aag="panel"]) { z-index: 58; }
+ 
+ /* the preview is the whole card at its natural height (the reference's FIX for its card frame): the card's own fixed
+    height and its scrolling body are let out, here only, so the scale can show all of it with nothing scrolling inside */
+-.laq.aag .aag-pvin :is(.qc152, .qc152-in, .cl262-card, .tws-agcard) { height: auto !important; max-height: none !important; min-height: 0 !important; }
+-.laq.aag .aag-pvin .qc152-in > .qc152-body, .laq.aag .aag-pvin .qc152-body { flex: none !important; height: auto !important; max-height: none !important; overflow: visible !important; }
++
++/* Preview cards v2 — the contact card (AgentContactCard): the query card's frame (qcv173.css `.qc173`), in the agent
++   card's slate (#5e7189, AgentCard262's band). brand.tsx names bare <b>s and spans, so each face is stated !important. */
++.aagc { position: relative; box-sizing: border-box; width: 372px; padding: 6px; border-radius: 20px; background: #fff; color: #1c130f; text-align: left; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
++.aagc *, .aagc *::before, .aagc *::after { box-sizing: border-box; }
++.aagc-in { border: 1px solid #d5dbe2; border-radius: 13px; overflow: hidden; }
++.aagc-lab { position: absolute; z-index: 2; top: -9px; right: 22px; padding: 4px 10px 3px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #d5dbe2; font: 400 12px/1 var(--sp-type) !important; color: #1c130f; white-space: nowrap; }
++.aagc-hd { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 14px; background: #5e7189; }
++.aagc-seal { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #f4eee5; color: #2a3a52; font: 400 13px/1 var(--sp-type) !important; box-shadow: 0 0 0 3px #5e7189, 0 0 0 4px rgba(244, 238, 229, 0.55); }
++.aagc-who { flex: 1; min-width: 0; }
++.aagc-who > b { display: block; font: 600 16.5px/1.2 var(--sp-serif) !important; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.aagc-who > em { display: block; font: italic 400 13.5px/1.25 var(--sp-serif) !important; color: rgba(255, 255, 255, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.aagc-fit { flex: none; font: 400 13px/1 var(--sp-serif) !important; letter-spacing: 1px; color: #f1d9a0; }
++.aagc-fit > i { font-style: normal; color: rgba(255, 255, 255, 0.3); }
++.aagc-facts { margin: 0; padding: 6px 14px 4px; }
++.aagc-r { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0ebe3; }
++.aagc-r:last-child { border-bottom: 0; }
++.aagc-r > dt { font: 400 13px/1.3 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.62); }
++.aagc-r > dd { margin: 0; min-width: 0; font: 500 14.5px/1.3 var(--sp-serif) !important; color: #1c130f; overflow-wrap: anywhere; }
++.aagc-r > dd > small { display: block; margin-top: 1px; font: italic 400 12.5px/1.3 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.62); }
++.aagc .is-nil { font: italic 400 14px/1.3 var(--sp-serif) !important; color: rgba(28, 19, 15, 0.5); }
++.aagc-flag { display: inline-block; width: 18px; height: 13px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; background-size: cover; }
++.aagc-ft { padding: 10px 14px 12px; background: #fbf9f6; border-top: 1px solid #efe8de; }
++.aagc-ft > b { display: block; margin-bottom: 7px; font: 400 13px/1 var(--sp-type) !important; color: #1c130f; }
++.aagc-ft > ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
++.aagc-ft li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; font: 400 13.5px/1.2 var(--sp-serif) !important; color: #1c130f; }
++.aagc-mi { display: grid; place-items: center; width: 16px; height: 16px; color: #2a3a52; }
++.aagc-mi > svg { width: 16px; height: 16px; }
+diff --git a/src/components/queries/centre/qcCardView.ts b/src/components/queries/centre/qcCardView.ts
+index 02323a2d..00128902 100644
+--- a/src/components/queries/centre/qcCardView.ts
++++ b/src/components/queries/centre/qcCardView.ts
+@@ -75,7 +75,8 @@ export function buildCardView(i: CardViewIn) {
+     .sort((a, b) => (a.timeMs ?? Infinity) - (b.timeMs ?? Infinity));
+   const steps: CardStep[] = ledger.map((r0, ix) => ({ key: r0.key, activityId: r0.activityId, title: r0.title, ms: r0.timeMs ?? null, status: r0.kind ? null : r0.status, root: ix === 0 }));
+   const sv = sentView(q, packages as SubmissionPackage[]);
+-  const sent = sv.pieces.map((pc) => ({ label: pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.label, item: pc.item }));
++  /* Asks parity v1 — an extra ("Also: A writing CV") is named by the writer's own words, never by the bare label "Also" */
++  const sent = sv.pieces.map((pc) => ({ label: pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.key === "other" && pc.value ? pc.value : pc.label, item: pc.item }));
+   /* v149.1 Part A — the story, the next step, the strip and the Agent tab, every value from the record (lib/qcCardStory) */
+   const firstName = (ag?.name || "").trim().split(/\s+/)[0] || ag?.agency || "the agent";
+   const storyCtx = { row, first: firstName, nowMs: now, agentWeeks: typeof ag?.responseTimeWeeks === "number" && ag.responseTimeWeeks > 0 ? ag.responseTimeWeeks : null };
+@@ -97,7 +98,7 @@ export function buildCardView(i: CardViewIn) {
+     const free = i.free;
+     const KIND: Record<string, string> = { ql: "Your query letter.", syn: "Your synopsis.", sample: "Your opening sample.", other: "What you sent with the query." };
+     const queryChips = sv.pieces.map((pc) => {
+-      const label = pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.label;
++      const label = pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.key === "other" && pc.value ? pc.value : pc.label;
+       const detail = free ? KIND[pc.key] ?? label
+         : pc.key === "sample" ? capWord(pc.value || "Opening sample")
+         : pc.value ? `${pc.label} · ${pc.value}` : KIND[pc.key] ?? label;
+diff --git a/src/components/queries/centre/qcLogStages.css b/src/components/queries/centre/qcLogStages.css
+index 36ac6b26..ec49355c 100644
+--- a/src/components/queries/centre/qcLogStages.css
++++ b/src/components/queries/centre/qcLogStages.css
+@@ -488,3 +488,10 @@
+ .laq .qc152 .nx-edit textarea:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+ .laq .qc152 .nx-nc { position: static; bottom: auto; z-index: auto; box-shadow: none; margin: 10px 0 14px; }
+ .laq .qc152 .nx-nc textarea:focus-visible, .laq .qc152 .nx-nc button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
++
++/* Asks parity v1 — "Something else" on the pieces screen: the add journey's own text field (.aag-in), under the tick's rule */
++.laq .laq-oth { all: unset; box-sizing: border-box; display: block; width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 400 16px var(--sp-serif); color: var(--laq-ink); }
++.laq .laq-oth::placeholder { font-style: italic; color: #9a948b; }
++.laq .laq-oth:focus { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); }
++
++.laq .rvw-i.is-clip > svg { width: 26px; height: 26px; }
+diff --git a/src/lib/queryActions/logSave.ts b/src/lib/queryActions/logSave.ts
+index dc795f9a..517153e1 100644
+--- a/src/lib/queryActions/logSave.ts
++++ b/src/lib/queryActions/logSave.ts
+@@ -26,13 +26,16 @@ export const IF_NO_STORED: Record<IfNo, string> = {
+ };
+ 
+ /** Materials → the query's stored `materialsWanted`, the shape the rest of the app reads. */
+-export function materialsToQuery(m: Materials): (string | QueryMaterial)[] {
++export function materialsToQuery(m: Materials, other: string | null = null): (string | QueryMaterial)[] {
+   const out: (string | QueryMaterial)[] = [];
+   if (m.ql) out.push("Query Letter");
+   if (m.syn) out.push("Synopsis");
+   /* v54: the one writer — a section from further in keeps where it started; an opening sample is unchanged */
+   const sample = sampleToMaterial(m.s);
+   if (sample) out.push(sample);
++  /* Asks parity v1 — "Something else", as the agent's card stores its own: the writer's words, as one more material.
++     Every reader of a query's materials (the card's pill, the Materials tab, "What went") then lists it. */
++  if (other && other.trim()) out.push(other.trim());
+   return out;
+ }
+ 
+@@ -92,7 +95,7 @@ export function logPayload(p: LogPlan): { payload: Record<string, unknown>; summ
+     agentId: p.agent.id,
+     /* kept in step with sentPackageId for older readers — empty when not a package (§C3) */
+     packageId: p.pkCard ? p.pkCard.id : "",
+-    materialsWanted: materialsToQuery(p.mat),
++    materialsWanted: materialsToQuery(p.mat, p.pkCard ? null : p.pieceV.other),
+     personalisationNotes: "",
+     sendMethod: p.via,
+     dateSent: dayIso(p.sent),
+diff --git a/src/lib/queryActions/logStages.ts b/src/lib/queryActions/logStages.ts
+index 6c4b8120..e95c492b 100644
+--- a/src/lib/queryActions/logStages.ts
++++ b/src/lib/queryActions/logStages.ts
+@@ -256,10 +256,18 @@ export function askWords(ask: GuidelineAsk): string | null {
+   if (ask.ql) b.push("a query letter");
+   if (ask.syn) b.push("a synopsis");
+   if (ask.sample.unit !== "none") b.push(`the ${sampleName(ask.sample)}`);
++  if (ask.other) b.push(ask.other);
+   return b.length > 1 ? `${b.slice(0, -1).join(", ")} and ${b[b.length - 1]}` : b[0];
+ }
+ 
+-export interface Pieces { letterId: string | null; synopsisId: string | null; sample: SampleChoice | null }
++export interface Pieces {
++  letterId: string | null; synopsisId: string | null; sample: SampleChoice | null;
++  /** Asks parity v1 — "Something else": the writer's own words for anything that went besides the three; absent or
++   *  null for none */
++  other?: string | null;
++}
++/** the words of a "Something else" piece, trimmed; null when there are none (a ticked, empty box sends nothing) */
++export const otherOf = (p: Pick<Pieces, "other">): string | null => (p.other ?? "").trim() || null;
+ export const packageFits = (p: StagePackage, ask: GuidelineAsk): boolean => packageMatches(p.card, ask);
+ 
+ /** stand-ins for a piece the book has no named version of: ticked, but recorded with no version id (as before v2) */
+@@ -272,7 +280,7 @@ export const NO_SYN = "__synopsis";
+  *  says nothing (the step's nil line, and no button) */
+ export function askItems(ask: GuidelineAsk | null): string[] {
+   if (!ask || !ask.stated) return [];
+-  return [ask.ql ? "Query letter" : null, ask.syn ? "Synopsis" : null, ask.sample.unit !== "none" ? sizeName(ask.sample) : null].filter((x): x is string => !!x);
++  return [ask.ql ? "Query letter" : null, ask.syn ? "Synopsis" : null, ask.sample.unit !== "none" ? sizeName(ask.sample) : null, ask.other || null].filter((x): x is string => !!x);
+ }
+ 
+ export type AskFill =
+@@ -294,12 +302,15 @@ export function askFill(ask: GuidelineAsk | null, packages: readonly StagePackag
+   const a = ask!;
+   const wantSample = a.sample.unit !== "none";
+   const size = wantSample ? { unit: a.sample.unit as SampleChoice["unit"], amt: a.sample.amt } : null;
+-  const exact = packages.find((p) => packageFits(p, a) && !!p.card.bookVersion === wantSample && !p.card.other);
++  /* Asks parity v1 — a package that holds nothing else is exact only when the card asks for nothing else: with a
++     "Something else" on the card the pieces are filled instead, so the fourth ask goes on the query */
++  const exact = a.other ? undefined : packages.find((p) => packageFits(p, a) && !!p.card.bookVersion === wantSample && !p.card.other);
+   if (exact) return { kind: "pkg", pkg: exact, pieces: { letterId: exact.card.qlId, synopsisId: exact.card.synId, sample: size ? { ...size, bookVersionId: null } : null } };
+   return { kind: "pieces", pieces: {
+     letterId: a.ql ? d.letter ?? NO_LETTER : null,
+     synopsisId: a.syn ? d.synopsis ?? NO_SYN : null,
+     sample: size ? { ...size, bookVersionId: d.book } : null,
++    ...(a.other ? { other: a.other } : {}),
+   } };
+ }
+ 
+@@ -350,6 +361,8 @@ export interface LogAnswers {
+   letterId: string | null;
+   synopsisId: string | null;
+   sample: SampleChoice | null;
++  /** Asks parity v1 — "Something else" that went, in the writer's words (pieces only; a package states its own) */
++  other?: string | null;
+   /** v2.2 · Phase 2 — the notes added on the review, oldest first, each saved as a journal entry on the query (the
+    *  record the query card's Notes tab lists); words left unsaved in the writing box are the last of them */
+   notes: string[];
+@@ -379,7 +392,7 @@ export function materialsOf(a: LogAnswers, ctx: PlanContext): { pkCard: PackageC
+   const syn = ctx.synopses.find((l) => l.id === a.synopsisId) ?? null;
+   const pieceV = pieceVersions(null, mat, ql ? { id: ql.id, versionName: ql.name } : null, syn ? { id: syn.id, versionName: syn.name } : null);
+   const bv = a.sample?.bookVersionId ? ctx.bookVersions.find((b) => b.id === a.sample!.bookVersionId)?.name ?? null : null;
+-  return { pkCard: null, mat, pieceV: { ...pieceV, bookVersion: bv } };
++  return { pkCard: null, mat, pieceV: { ...pieceV, bookVersion: bv, other: (a.other ?? "").trim() || null } };
+ }
+ 
+ export function planOf(a: LogAnswers, ctx: PlanContext, id: string, requery: boolean, nowMs: number = a.sent): LogPlan | null {
+@@ -536,8 +549,8 @@ export interface WentItem { name: string; kind: MaterialIconKind | null }
+  * (`materialIconKind`), never read from the name; a letter or synopsis is named by the version that went when one is
+  * named (the package's or the one picked), else by the material's own words. A material with no icon kind keeps its tile.
+  */
+-export function whatWent(plan: Pick<LogPlan, "mat" | "pieceV">): WentItem[] {
+-  return materialsToQuery(plan.mat).map((item) => {
++export function whatWent(plan: Pick<LogPlan, "mat" | "pieceV" | "pkCard">): WentItem[] {
++  return materialsToQuery(plan.mat, plan.pkCard ? null : plan.pieceV.other).map((item) => {
+     const kind = materialIconKind(item);
+     const own = formatQueryMaterial(item);
+     const name = kind === "letter" ? plan.pieceV.qlVersion?.trim() || own : kind === "synopsis" ? plan.pieceV.synVersion?.trim() || own : own;
+diff --git a/src/lib/queryActions/packages.ts b/src/lib/queryActions/packages.ts
+index cf4c57a3..ac147f51 100644
+--- a/src/lib/queryActions/packages.ts
++++ b/src/lib/queryActions/packages.ts
+@@ -47,7 +47,12 @@ export interface PackageCard {
+   summary: string;
+ }
+ 
+-export interface GuidelineAsk { ql: boolean; syn: boolean; sample: Sample; stated: boolean }
++export interface GuidelineAsk {
++  ql: boolean; syn: boolean; sample: Sample;
++  /** Asks parity v1 — the card's "Something else", in the writer's words ("A writing CV"); "" when the card has none */
++  other?: string;
++  stated: boolean;
++}
+ 
+ /** Live = not retired, by either the status the model has today or the `retiredAt` §C2 adds. */
+ const isLive = (p: { status?: string; retiredAt?: unknown }) => (p.status ?? "Active") !== "Retired" && !(p as { retiredAt?: unknown }).retiredAt;
+@@ -108,7 +113,11 @@ export function guidelineAsk(agent: Agent | null | undefined): GuidelineAsk {
+     const unit = sr.unit === "Pages" ? "pages" : sr.unit === "Words" ? "words" : "chapters";
+     sample = { unit, amt: Number.isFinite(amt) && amt > 0 ? amt : unit === "pages" ? 10 : unit === "words" ? 5000 : 3, from: 1, sect: false, fu: null };
+   }
+-  return { ql, syn, sample, stated: ql || syn || sample.unit !== "none" };
++  /* Asks parity v1 — the card's fourth ask. It was read by the card and by nothing else, so "I sent what {First} asks
++     for" dropped it. */
++  const or = rows.find((r) => r.key === "other" && r.on);
++  const other = or && or.kind === "text" ? or.text.trim() : "";
++  return { ql, syn, sample, other, stated: ql || syn || sample.unit !== "none" || !!other };
+ }
+ 
+ /** A package matches an agent when its letter and synopsis are exactly what they ask for. */
