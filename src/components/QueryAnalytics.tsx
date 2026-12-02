@@ -67,7 +67,10 @@ export const QueryAnalytics: React.FC<{ onNavigate?: (tab: string, sub?: string)
   /* To-do nudge or close v1 · Phase 6 — "past nudge date" counts QUERIES: the derived tasks before any stance (a nudge set
      aside or snoozed is still a query past its nudge date) */
   const { queries, activities, agents, manuscripts, packages, versions, tasksDerived, currentUser, collectionsReady, activitiesReady } = useScriptAllyDb();
-  const tasks = Array.isArray(tasksDerived) ? tasksDerived : [];
+  /* To-do desks v1 · ruling 6 (Nick, 2 Dec) — with nudge reminders switched off for every agent, those queries are left out
+     of "past nudge date"; a nudge set aside or snoozed still counts (the derived list, before any stance) */
+  const nudgeOff = (currentUser?.mutedTaskRules ?? []).includes("nudge_overdue");
+  const tasks = (Array.isArray(tasksDerived) ? tasksDerived : []).filter((t) => !(nudgeOff && t.taskType === "nudge_overdue"));
   const location = useLocation();
   const navigate = useNavigate();
 

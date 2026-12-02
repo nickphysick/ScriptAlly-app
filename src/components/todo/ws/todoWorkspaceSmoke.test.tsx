@@ -56,14 +56,14 @@ describe("the To-do workspace renders", () => {
     rememberTodoTask(todoTaskScope("u1", null), "t1");
     expect(render()).toContain("Tighten the synopsis");
     forgetTodoTask();
-    expect(html).not.toContain("Mark as done") /* To-do journeys v1 · Phase 7: the button reads "Mark as done" */;
+    expect(html).not.toContain("Tick it off") /* RE-POINTED (To-do desks v1 · 2.5): your own task's button reads "Tick it off" */;
     expect(html).not.toContain("Nothing to do yet");
   });
   it("with that task chosen: the desk and its Mark done", () => {
     seed.userTasks = [{ id: "t1", userId: "u1", text: "Tighten the synopsis", done: false, dueDate: today, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
     rememberTodoTask(todoTaskScope("u1", null), "t1");
     const html = render();
-    expect(html).toContain("Mark as done") /* To-do journeys v1 · Phase 7: the button reads "Mark as done" */;
+    expect(html).toContain("Tick it off") /* RE-POINTED (To-do desks v1 · 2.5): your own task's button reads "Tick it off" */;
     /* RE-POINTED (To-do nudge desk v1): the tray's way-back row also says "Where to start"; the desk is what is asserted */
     expect(html).not.toContain('data-twa="run"');
   });

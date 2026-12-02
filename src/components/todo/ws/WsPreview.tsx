@@ -12,6 +12,7 @@
  * ⚠️ THE PENDING CHANGE IS DRAWN BY THE CARD'S OWN RENDERERS: a draft step is a proposed activity in the timeline's
  *    activity shape (`__ghost`), drawn as the query card's own composer draft (dashed, in its colour); a filled field is the agent as it will be once saved.
  */
+import type { DeskNext, NextGlyph } from "../../../lib/todoDeskNext";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { collection, onSnapshot, orderBy, query as fsQuery } from "firebase/firestore";
 import { db as fsdb } from "../../../lib/firebase";
@@ -235,7 +236,29 @@ export const PreviewAgentCard: React.FC<AgentCardProps> = ({ agent: a0, queries,
  * scrolls its own timeline to the draft step; an agent card scrolls to the section the task fills — never past the
  * card's head, so the agent's name is always in view.
  */
-export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOpen: () => void; children: React.ReactNode; focusKey: string }> = ({ kind, label, onOpen, children, focusKey }) => {
+/* ── To-do desks v1 · 1.5 — THE NEXT FOOT: a strip at the card's base, a disc in the stage colour, "Next" over the event, the
+   when on the right (lib/todoDeskNext `deskNext`, from the desk's answers) ── */
+const NEXT_ICON: Record<NextGlyph, React.ReactNode> = {
+  nudge: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6.5v4.2M10 13.4h0" /></svg>,
+  send: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.5L16.5 4l-5.5 13-2-5.5z" /></svg>,
+  offer: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M7 10.2l2.2 2.2L13.4 8" /></svg>,
+  close: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M6.5 10h7" /></svg>,
+  clock: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg>,
+  wait: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg>,
+  reply: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5L3.5 9.5 8 14" /><path d="M4 9.5h7a5 5 0 0 1 5 5v1" /></svg>,
+};
+export const NextFoot: React.FC<{ n: DeskNext; disc: string }> = ({ n, disc }) => (
+  <div className="tdx-next" data-tdx="next" data-glyph={n.glyph}
+    style={{ "--tdx-disc": n.stage === "offer" ? "#2a3a52" : disc, "--tdx-ink": n.stage === "offer" ? "#fff" : undefined } as React.CSSProperties}>
+    <span className="tdx-g" aria-hidden="true">{NEXT_ICON[n.glyph]}</span>
+    <span><small>Next</small><b data-tdx="next-event">{n.event}</b></span>
+    {n.when ? <span className="tdx-wh" data-tdx="next-when">{n.when}</span> : null}
+  </div>
+);
+
+export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOpen: () => void; children: React.ReactNode; focusKey: string;
+  /** To-do desks v1 · 1.5 — the Next foot, at the card's base (query cards on the desks) */
+  next?: React.ReactNode }> = ({ kind, label, onOpen, children, focusKey, next }) => {
   const slot = useRef<HTMLDivElement>(null);
   const [z, setZ] = useState(1);
   const [h, setH] = useState(0);
@@ -304,7 +327,7 @@ export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOp
           only up to it); the agent card still hugs its content */}
       <div className="tws-pvz" data-tws="preview-card" inert style={{ zoom: z, width: TRUE_W(kind), maxHeight: h || undefined, height: kind === "query" && h ? h : undefined } as React.CSSProperties}>
         <aside className={`spanel tws-pvpanel ${kind === "query" ? "qsp" : "qsp apn"}`}>
-          <div className="spanel-own">{children}</div>
+          <div className="spanel-own">{children}{next ?? null}</div>
         </aside>
       </div>
       <span className="tws-pvopen" aria-hidden="true">{label}</span>

@@ -17,7 +17,7 @@ import { addDays, dm, fmt } from "../../../lib/queryActions/dates";
 import type { QuietFacts, WsTask } from "../../../lib/todoWs";
 import { WsReplyTime } from "./WsReplyTime";
 import { stageOf } from "../../../lib/stageColours";
-import { ChoiceRows, DeskHead, DeskSteps, DeskTimeline, OtherWay, ROW_ICON, type DeskStepSpec, type OtherWayOpt, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { ChoiceRows, DeskHead, DeskSteps, DeskTimeline, EXIT_ICON, ROW_ICON, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
 import { policyLine } from "../../../lib/replyPolicyLine";
 
 export type CloseAct = "close" | "wait" | "replied";
@@ -39,10 +39,11 @@ function closeShape(t: WsTask, q: Query, f: QuietFacts, a: CloseAnswers, today: 
   const up = sent && f.windowWeeks ? addDays(sent, f.windowWeeks * 7) : null;
   const points: TlPoint[] = [{ key: "queried", x: 0, glyph: { k: "status", status: q.status === QueryStatus.PARTIAL_SENT || q.status === QueryStatus.FULL_SENT ? q.status : QueryStatus.QUERIED },
     label: q.status === QueryStatus.PARTIAL_SENT ? "Partial sent" : q.status === QueryStatus.FULL_SENT ? "Full sent" : "Queried", date: sent ? dm(sent) : "", row: "dn", align: "lft" }];
-  const segs: TlSeg[] = [{ key: "sent", from: 0, to: up ? 30 : 56, kind: "solid", stage: st }];
+  /* To-do desks v1 · 1.1 — the reply date at 40 (its one-line label collided with the send's at 30) */
+  const segs: TlSeg[] = [{ key: "sent", from: 0, to: up ? 40 : 56, kind: "solid", stage: st }];
   /* nudge or close v1 · Phase 2 — the agent's policy under the reply date, and nowhere else on the desk */
-  if (up && f.windowWeeks) points.push({ key: "up", x: 30, glyph: { k: "ring" }, label: `${f.windowWeeks} weeks up`, date: dm(up), row: "dn", policy: policyLine(f.policy ?? null, q.status) });
-  segs.push({ key: "late", from: up ? 30 : 56, to: 82, kind: "hatch", stage: st });
+  if (up && f.windowWeeks) points.push({ key: "up", x: 40, glyph: { k: "ring" }, label: `${f.windowWeeks} weeks up`, date: dm(up), row: "dn", policy: policyLine(f.policy ?? null, q.status) });
+  segs.push({ key: "late", from: up ? 40 : 56, to: 82, kind: "hatch", stage: st });
   if (f.nudgedOn) points.push({ key: "nudged", x: 56, glyph: { k: "nudge" }, label: "You nudged", date: dm(f.nudgedOn), row: "dn" });
   const closed = a.act === "close";
   const longer = a.act === "wait" && a.wkOk;
@@ -69,9 +70,7 @@ export const closeHead = (f: string, facts: Pick<QuietFacts, "policy">) => ({
 });
 export const CLOSE_SUB = "Close it, or give it longer.";
 
-export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: CloseAnswers; set: (p: Partial<CloseAnswers>) => void; today: Date; maxWeeks: number;
-  /** Phase 3 — the other way out under the headline ("Or: Nudge {first} instead"); none where the page offers none */
-  ways?: OtherWayOpt[] }> = ({ t, q, facts, a, set, today, maxWeeks, ways }) => {
+export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: CloseAnswers; set: (p: Partial<CloseAnswers>) => void; today: Date; maxWeeks: number }> = ({ t, q, facts, a, set, today, maxWeeks }) => {
   const f = t.first;
   const next = addDays(today, a.weeks * 7);
   const steps: DeskStepSpec[] = [{
@@ -79,13 +78,14 @@ export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: 
     small: a.act === "wait" ? <>You’re giving it longer.</> : null,
     onChange: () => set({ act: null, wkOk: false }),
     body: <ChoiceRows name="What do you want to do?" cols={3} data="what" value={a.act} onPick={(k) => set({ act: k as CloseAct, wkOk: false })} opts={[
-      { k: "close", title: "Close it", sub: "Marked as no reply. A reply later reopens it.", icon: ROW_ICON.shut },
-      ...(maxWeeks >= 1 ? [{ k: "wait", title: "Give it longer", sub: "Set another reminder.", icon: ROW_ICON.later }] : []),
-      { k: "replied", title: `${f} replied`, sub: "That’s a reply, so it’s recorded as one.", icon: ROW_ICON.reply },
+      /* To-do desks v1 · 2.4 — the three tiles, in the mock's words */
+      { k: "close", title: "Close it", sub: "Closed with no reply", icon: EXIT_ICON.close },
+      ...(maxWeeks >= 1 ? [{ k: "wait", title: "Give it longer", sub: "It comes back on a day you pick", icon: ROW_ICON.later }] : []),
+      { k: "replied", title: `${f} replied`, sub: "Record the reply", icon: ROW_ICON.reply },
     ]} />,
   }];
   if (a.act === "wait") steps.push({
-    key: "longer", title: "How much longer?", state: a.wkOk ? "done" : "on",
+    key: "longer", title: "How much longer?", state: a.wkOk ? "done" : "on", onChange: () => set({ wkOk: false }),
     small: a.wkOk ? <>It comes back on <b>{fmt(next)}</b>.</> : null,
     /* v1.1 · Phases 2 and 4 — the same control, saying what this does: the task comes back on that day (the hold) */
     body: <WsReplyTime data="longer" label="Give it another" hero="It comes back on" weeks={a.weeks} min={1} max={Math.min(12, maxWeeks)}
@@ -93,7 +93,7 @@ export const WsCloseDesk: React.FC<{ t: WsTask; q: Query; facts: QuietFacts; a: 
   });
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="close">
-      <DeskHead {...closeHead(f, facts)} sub={CLOSE_SUB} alt={ways?.length ? <OtherWay ways={ways} /> : null} />
+      <DeskHead {...closeHead(f, facts)} sub={CLOSE_SUB} />
       <DeskTimeline shape={closeShape(t, q, facts, a, today)} updKey={`${a.act ?? ""}${a.wkOk ? `w${a.weeks}` : ""}`} />
       <DeskSteps label="The decision" solo={steps.length === 1} steps={steps} />
     </div>

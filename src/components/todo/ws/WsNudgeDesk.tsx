@@ -17,7 +17,7 @@ import { MonthGrid } from "../../shared/MonthGrid";
 import { nudgeAnswers, nudgeDayWord, nudgeTimeline, shortDate, type TimelineShape } from "../../../lib/todoNudgeDesk";
 import type { WsTask } from "../../../lib/todoWs";
 import type { Stage } from "../../../lib/stageColours";
-import { DeskTimeline, OtherWay, type OtherWayOpt, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { DeskTimeline, type TlPoint, type TlSeg } from "./WsDeskParts";
 import { nrmnSaved } from "../../../lib/taskPrecedence";
 import { policyLine, type PolicyLine } from "../../../lib/replyPolicyLine";
 import type { NudgeDesk } from "./wsFlows";
@@ -34,9 +34,7 @@ const ICON: Record<"today" | "yesterday" | "other", React.ReactNode> = {
 /** the desk's headline: what Where to start (v3) writes for the same task */
 export const nudgeHead = (first: string) => ({ head: <>{first}’s reply is <em>overdue</em>.</> });
 
-export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stage: Stage | null; otherOpen: boolean; setOtherOpen: (o: boolean) => void;
-  /** To-do nudge or close v1 · Phase 3 — the other way out under the headline ("Or: Close it · Give it longer") */
-  ways?: OtherWayOpt[] }> = ({ t, nd, today, stage, otherOpen, setOtherOpen, ways }) => {
+export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stage: Stage | null; otherOpen: boolean; setOtherOpen: (o: boolean) => void }> = ({ t, nd, today, stage, otherOpen, setOtherOpen }) => {
   const first = nd.facts.first;
   /* nudge or close v1 · Phase 2 — the agent's policy, as saved, under the reply date */
   const policy = policyLine(nrmnSaved(t.query ?? null, t.agent ?? null), t.query?.status);
@@ -61,7 +59,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
       {/* 1 · it's overdue: the hawk beside one headline, no speech bubble */}
       <div className="twn2-ctx" data-twn="context">
         <img src={MENTOR} alt="" />
-        <div><h2>{nudgeHead(first).head}</h2><p>Send a nudge, then log it below.</p>{ways?.length ? <OtherWay ways={ways} /> : null}</div>
+        <div><h2>{nudgeHead(first).head}</h2><p>Send a nudge, then log it below.</p></div>
       </div>
 
       {/* the timeline, there from the start; a pick adds the nudge and the next reminder */}
@@ -70,16 +68,30 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
 
       {/* 2 and 3 · you send it yourself and confirm it; then tell us when */}
       <div className="twn2-steps" data-twn="steps">
+        {/* To-do desks v1 · 1.4 — a finished step folds to its line with Change (step 1's Change un-confirms it, which clears step 2) */}
+        {nd.sent ? (
+          <div className="twn2-stp tjs-stp" data-st="done" data-twn-step="send">
+            <span className="twn2-num" aria-hidden="true">{TICK}</span>
+            <div className="twn2-tx"><b>Send {first} a nudge</b><small data-tj="step-line">You’ve sent it.<button type="button" className="tjs-chg" data-tj="change" aria-label="Change" onClick={nd.confirm}>Change</button></small></div>
+            <span />
+          </div>
+        ) : (
         <div className="twn2-stp" data-st={s1} data-twn-step="send">
-          <span className="twn2-num" aria-hidden="true">{nd.sent ? TICK : "1"}</span>
+          <span className="twn2-num" aria-hidden="true">1</span>
           <div className="twn2-tx">
             <b>Send {first} a nudge<button type="button" className="twn2-info" data-twn="info" aria-label="How to send it" aria-describedby={howId}>i</button></b>
             <small id={howId} className="twn2-how" data-twn="how" role="note">From your own email, the way you sent the query: a short note asking if it reached them.</small>
           </div>
-          <button type="button" className={nd.sent ? "sp-btn sp-btn--fill twn2-sent" : "sp-btn sp-btn--line twn2-sent"} data-twn="sent" aria-pressed={nd.sent} onClick={nd.confirm}>
-            {nd.sent ? <>{TICK}Sent</> : "I’ve sent it"}
-          </button>
+          <button type="button" className="sp-btn sp-btn--line twn2-sent tdx-own" data-twn="sent" aria-pressed={false} onClick={nd.confirm}>I’ve sent it</button>
         </div>
+        )}
+        {nd.picked && nd.unpick ? (
+          <div className="twn2-stp tjs-stp" data-st="done" data-twn-step="when">
+            <span className="twn2-num" aria-hidden="true">{TICK}</span>
+            <div className="twn2-tx"><b>When did you send it?</b><small data-tj="step-line" data-twn="nudged">You sent it <b>{nudgeDayWord(nd.picked, today)}</b>.<button type="button" className="tjs-chg" data-tj="change" aria-label="Change" onClick={() => { setOtherOpen(false); nd.unpick!(); }}>Change</button></small></div>
+            <span />
+          </div>
+        ) : (
         <div className="twn2-stp" data-st={s2} data-twn-step="when" aria-disabled={!nd.sent || undefined}>
           <span className="twn2-num" aria-hidden="true">{nd.picked ? TICK : "2"}</span>
           <div className="twn2-tx">
@@ -106,6 +118,7 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
             ) : null}
           </div>
         </div>
+        )}
       </div>
     </div>
   );
@@ -120,7 +133,12 @@ const ymd = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
  * overdue), Today the typing dots until a day is picked, then "You nudged" (the nudge's glyph) drops in and the next
  * reminder is the nudge glyph at 55%. The shape (lib/todoNudgeDesk `nudgeTimeline`, locked) is unchanged.
  */
-const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null; policy: PolicyLine | null }> = ({ first, picked, shape: s, status, stage, policy }) => {
+const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null; policy: PolicyLine | null }> = ({ first, picked, shape: s0, status, stage, policy }) => {
+  /* To-do desks v1 · 1.1 — on opening the slim line takes the mock's places (sent 0, reply date 40, Today 80): placed by date,
+     the reply date and Today sat close enough for their one-line labels to collide. Once a day is picked the dates place it. */
+  const s: TimelineShape = picked || !s0.due || !s0.today ? s0 : {
+    ...s0, start: { ...s0.start, x: 0 }, due: { ...s0.due, x: 40 }, today: { x: 80 }, solid: { from: 0, to: 40 }, hatch: s0.hatch ? { ...s0.hatch, from: 40, to: 80 } : null,
+  };
   const st = stage ?? "queried";
   const points: TlPoint[] = [{ key: "start", x: s.start.x, glyph: { k: "status", status }, label: s.start.label, date: s.start.date, row: "dn", align: "lft" }];
   if (s.due) points.push({ key: "due", x: s.due.x, glyph: { k: "ring" }, label: s.due.label, date: s.due.date, row: "dn", policy });

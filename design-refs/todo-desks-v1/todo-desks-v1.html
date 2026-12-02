@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk To-do: every desk in the new layout v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root { --type: 'Special Elite', 'Courier New', monospace; --serif: 'Source Serif 4', Georgia, serif;
+    --navy: #2a3a52; --navy2: #2d3a50; --rust: #a4502f; --ink: #1c130f; --quiet: #6b6058; --mut: #8a8076; --hair: #e6e0d6; --paper: #f4f0e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e5df; font-family: var(--serif); color: var(--ink); }
+  .ctl { position: sticky; top: 0; z-index: 20; background: #fbfaf8; border-bottom: 1px solid #e2dcd2; padding: 14px 24px 12px; }
+  .ctl h1 { margin: 0; font: 400 21px var(--type); }
+  .ctl p { margin: 4px 0 8px; font: 15px var(--serif); color: var(--quiet); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 6px; }
+  .seg { display: inline-flex; align-items: center; gap: 8px; } .seg > b { font: 600 14px var(--serif); }
+  .seg > div { display: inline-flex; padding: 3px; border-radius: 10px; background: #efebe5; }
+  .seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 8px; font: 14px var(--serif); color: var(--quiet); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .stage { padding: 20px 24px 40px; }
+  .page { position: relative; width: 1717px; height: 891px; transform-origin: 0 0; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .page > img { position: absolute; inset: 0; width: 1717px; height: 891px; }
+  #card { position: absolute; left: 483px; top: 136px; width: 1195px; height: 731px; background: #fff; border-radius: 0 14px 0 0; overflow: hidden; display: flex; flex-direction: column; }
+  .note { margin: 14px 0 0; max-width: 1150px; font: 15px/1.5 var(--serif); color: var(--quiet); } .note b { color: var(--ink); }
+
+  svg.a { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #bar { flex: none; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 22px; background: var(--navy2); color: #fff; box-shadow: inset 0 -4px 0 var(--stage); }
+  #bar h3 { margin: 0; font: 400 20px var(--type); white-space: nowrap; } #bar em { font: italic 16px var(--serif); color: #c9ced6; } #bar .sp { flex: 1; }
+  .dchip { height: 30px; padding: 0 13px; border-radius: 15px; background: #4b5669; display: inline-flex; align-items: center; font: 15px var(--serif); } .dchip i { font: normal 16px var(--type); margin-right: 5px; }
+  .pos { font: 15px var(--type); color: #c9ced6; }
+  .dar { width: 38px; height: 38px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); display: grid; place-items: center; }
+  #body { flex: 1; display: grid; grid-template-columns: 693px 1fr; min-height: 0; }
+  #left { position: relative; z-index: 2; background: #fff; box-shadow: 14px 0 26px -16px rgba(42,58,82,.26), 1px 0 0 #e4dccf; display: flex; flex-direction: column; min-height: 0; }
+  #right { padding: 26px 40px 30px 34px; background: var(--paper); min-height: 0; display: flex; }
+  .in { flex: 1; padding: 22px 30px 12px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: hidden; }
+
+  .ctx { display: flex; align-items: center; gap: 16px; } .ctx img { width: 46px; flex: none; }
+  .ctx h2 { margin: 0 0 2px; font: 600 24px/1.25 var(--serif); } .ctx h2 em { font: normal 400 1.04em/1 var(--type); color: var(--rust); }
+  .ctx p { margin: 0; font: 16px var(--serif); color: var(--quiet); }
+  .alt { margin-top: 6px; font: 15.5px var(--serif); color: var(--quiet); }
+  .lkb { all: unset; cursor: pointer; font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-color: #b9c0cc; text-underline-offset: 3px; }
+  .alt i { font-style: normal; margin: 0 8px; color: #c4bcb0; }
+
+  /* timeline: card in the column, or a band across the desk */
+  .tl { border-radius: 14px; box-shadow: inset 0 0 0 1px #e6dfd3; overflow: hidden; background: #fff; flex: none; }
+  .tl h5 { margin: 0; height: 38px; padding: 0 18px; display: flex; align-items: center; background: var(--stage); font: 600 15.5px var(--serif); }
+  .gt { position: relative; height: 104px; margin: 0 34px; }
+  .band { flex: none; display: flex; align-items: stretch; background: #fbfaf7; box-shadow: inset 0 -1px 0 var(--hair), inset 0 1px 0 var(--hair); position: relative; z-index: 3; }
+  .band h5 { margin: 0; flex: none; width: 210px; padding: 0 0 0 22px; display: flex; align-items: center; font: 600 15.5px var(--serif); box-shadow: inset 4px 0 0 var(--stage); background: linear-gradient(90deg, var(--stage), transparent); }
+  .band .gt { flex: 1; height: 96px; margin: 0 60px 0 30px; }
+  .gt .sg { position: absolute; top: 34px; height: 6px; border-radius: 3px; background: var(--seg); }
+  .gt .sg.h { background: repeating-linear-gradient(115deg, var(--hatch) 0 8px, #f1eee9 8px 14px); }
+  .gt .pt { position: absolute; top: 23px; width: 28px; height: 28px; margin-left: -14px; } .gt .pt img { width: 28px; }
+  .gt .pt.q { border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .gt .pt.due { width: 14px; height: 14px; margin-left: -7px; top: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--seg-d); }
+  .gt .pt.now { width: 46px; margin-left: -23px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #d6cdc0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .gt .pt.now i, .typing i { width: 6px; height: 6px; border-radius: 50%; background: #b5aa9b; animation: blink 1.2s infinite; } .gt .pt.now i:nth-child(2), .typing i:nth-child(2) { animation-delay: .2s; } .gt .pt.now i:nth-child(3), .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+  .gt .lb { position: absolute; top: 55px; transform: translateX(-50%); text-align: center; font: 14px/1.3 var(--serif); color: var(--quiet); white-space: nowrap; } .gt .lb b { color: var(--ink); margin-left: 5px; }
+  .gt .lb .pl { display: block; font: 600 13.5px var(--serif); color: var(--quiet); }
+  .gt .up { position: absolute; top: 6px; transform: translateX(-50%); font: italic 600 14px var(--serif); color: var(--rust); white-space: nowrap; }
+
+  .steps { border-radius: 14px; box-shadow: inset 0 0 0 1px #e6dfd3; flex: none; }
+  .way { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px; margin: 8px 8px 0; border-radius: 12px; background: #f1eee8; }
+  .way button { all: unset; cursor: pointer; height: 40px; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 9px; font: 600 15.5px var(--serif); color: var(--quiet); }
+  .way button svg, .tile svg, .fb svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .way button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(42,58,82,.18), inset 0 0 0 1.5px var(--navy); }
+  .stp { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 18px; border-top: 1px solid #eee9e1; } .stp:first-child, .way + .stp { border-top: 0; }
+  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 15px var(--serif); box-shadow: inset 0 0 0 1.5px #d6cdc0; color: var(--quiet); } .stp.on .num { background: var(--navy); color: #fff; box-shadow: none; }
+  .stp b { font: 600 17px var(--serif); } .stp.dim > b { color: var(--mut); } .stp small { display: block; font: 15px/1.4 var(--serif); color: var(--quiet); }
+  .sbtn { all: unset; cursor: pointer; height: 40px; padding: 0 18px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--navy); font: 600 15px var(--serif); color: var(--navy); display: inline-flex; align-items: center; white-space: nowrap; }
+  .tiles { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+  .tile { all: unset; cursor: pointer; display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #e3dcd1; font: 600 16px var(--serif); color: var(--ink); } .tile small { font: 400 14px var(--serif); color: var(--quiet); } .tile svg { color: var(--quiet); }
+  .tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--navy); background: #f6f8fb; } .stp.dim .tile { opacity: .55; pointer-events: none; }
+  .ln { grid-column: 2 / -1; display: flex; align-items: center; gap: 14px; margin-top: 6px; font: 15.5px var(--serif); } .ln input { width: 240px; accent-color: var(--navy); } .ln b { font: 400 17px var(--type); }
+  .dfoot { flex: none; display: flex; align-items: center; gap: 14px; height: 66px; padding: 0 22px 0 30px; border-top: 1px solid #eee9e1; font: 15px var(--serif); color: var(--quiet); }
+  .dfoot .sp { flex: 1; } .dfoot em { font-style: italic; margin-right: 6px; }
+  .fb { all: unset; cursor: pointer; height: 38px; padding: 0 14px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #d4cabd; display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--serif); color: var(--navy); } .fb:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .go { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 42px; padding: 0 22px; border-radius: 10px; background: var(--navy); color: #fff; font: 600 15.5px var(--serif); } .go[disabled] { opacity: .4; }
+
+  .qc { flex: 1; display: flex; flex-direction: column; border-radius: 16px; background: #fff; overflow: hidden; transform: rotate(1.6deg); transform-origin: 50% 40%; box-shadow: inset 0 0 0 1px #e1d5ca, 0 12px 26px rgba(42,58,82,.13), 0 2px 6px rgba(42,58,82,.06); min-height: 0; }
+  .qch { flex: none; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--stage); font: 600 15px var(--serif); }
+  .lad { display: inline-flex; align-items: center; } .lad i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); } .lad i.on { background: var(--ink); } .lad s { width: 8px; height: 1.5px; background: var(--ink); }
+  .qcb { flex: 1; padding: 14px 16px 0; display: flex; flex-direction: column; min-height: 0; }
+  .who { display: flex; align-items: center; gap: 12px; } .av { width: 40px; height: 40px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; font: 600 14px var(--serif); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d9d2c6; }
+  .who b { display: block; font: 600 19px var(--serif); } .who small { font: italic 14px var(--serif); color: var(--quiet); }
+  .qrow { margin: 12px 0 10px; padding: 7px 10px; border-radius: 8px; background: #f2efe9; font: 14px var(--serif); color: var(--quiet); } .qrow b { font: 400 15px var(--type); color: var(--ink); margin-left: 6px; }
+  .tabs2 { display: flex; gap: 20px; border-bottom: 1px solid var(--hair); font: 15px var(--serif); color: var(--quiet); } .tabs2 span { padding-bottom: 7px; } .tabs2 span:first-child { color: var(--ink); box-shadow: inset 0 -2px 0 var(--navy); }
+  .thr { flex: 1; padding: 12px 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 0; overflow: hidden; }
+  .bub { align-self: flex-end; max-width: 82%; padding: 8px 12px 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; font: 600 14.5px var(--serif); } .bub small { display: block; text-align: right; font: 400 12.5px var(--serif); color: var(--quiet); }
+  .bub.inn { align-self: flex-start; background: var(--stage); } .gap { font: italic 13px var(--serif); color: var(--mut); }
+  .typing { align-self: flex-end; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; display: flex; gap: 4px; }
+  .nxt { flex: none; display: none; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--hair); background: #faf8f4; }
+  body[data-next="1"] .nxt { display: flex; }
+  .nxt .g { width: 30px; height: 30px; border-radius: 50%; background: var(--stage); display: grid; place-items: center; flex: none; } .nxt .g svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; }
+  .nxt small { display: block; font: 13.5px var(--serif); color: var(--quiet); } .nxt b { font: 600 16px var(--serif); } .nxt .wh { margin-left: auto; font: 14px var(--serif); color: var(--quiet); white-space: nowrap; }
+
+  .slim { margin: -4px 0 0 62px; } .slim .gt { margin: 0 24px 0 14px; height: 92px; }
+  .mk { align-self: center; display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 14px; background: #f6f4f0; font: 13.5px var(--serif); color: var(--quiet); white-space: nowrap; }
+  .mk i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--seg-d); background: #fff; } .mk b { color: var(--ink); font-weight: 600; } .mk span::before { content: '· '; }
+  .gap.r { align-self: center; font-weight: 600; color: var(--rust); }
+  .mini { display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; font: 13.5px var(--serif); color: #c9ced6; } .mini b { font-weight: 400; color: #fff; }
+  .mini .l { width: 70px; height: 4px; border-radius: 2px; background: var(--stage); } .mini .l.h { width: 44px; background: repeating-linear-gradient(115deg, var(--stage) 0 5px, transparent 5px 9px); }
+  .mini .o { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--stage); }
+
+  .steps { overflow: hidden; }
+  body[data-emph="1"] .stp.on { background: #f8f9fc; box-shadow: inset 4px 0 0 var(--navy); }
+  body[data-emph="1"] .stp.on .sbtn { background: var(--navy); color: #fff; box-shadow: none; }
+  body[data-emph="1"] .stp.on .tile { background: #fff; box-shadow: inset 0 0 0 1.5px #b9c2d0; } body[data-emph="1"] .stp.on .tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--navy); background: #eef2f8; }
+  body[data-emph="1"] .fb { box-shadow: none; padding: 0 6px; font-weight: 400; color: var(--quiet); } body[data-emph="1"] .fb:hover { box-shadow: none; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+  body[data-emph="1"] .gt .up { color: var(--quiet); }
+
+  .tiles.two { grid-template-columns: repeat(2, 1fr); }
+  .stp.done { padding: 9px 18px; grid-template-columns: 40px 1fr auto; } .stp.done .dl { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .stp.done b { font-size: 16px; } .stp.done small { display: inline; }
+  .num.ok { width: 26px; height: 26px; justify-self: center; box-shadow: inset 0 0 0 1.5px var(--navy); } .num.ok svg { width: 14px; height: 14px; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tile .bx { width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px #cfc6b8; display: grid; place-items: center; flex: none; } .tile .bx svg { width: 13px; height: 13px; stroke: transparent; stroke-width: 2.6; }
+  .tile[aria-pressed="true"] .bx { background: var(--navy); box-shadow: none; } .tile[aria-pressed="true"] .bx svg { stroke: #fff; }
+  .tile.add { font-weight: 600; font-size: 15px; color: var(--navy); box-shadow: inset 0 0 0 1.5px #d4cabd !important; background: #fff !important; }
+  .gt .pt.star { border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 14px var(--serif); }
+  .gt .pt.due.no { box-shadow: inset 0 0 0 2.5px var(--rust); } .gt .lb .pl.no { color: var(--rust); }
+  #body.solo { grid-template-columns: 1fr; } #body.solo #left { box-shadow: none; } #body.solo .in { max-width: 820px; }
+  .slim .gt { height: 96px; }
+
+  /* Offer: navy, pen nib (Query card v169) */
+  body[data-task="offer"] #bar { box-shadow: inset 0 -4px 0 #a9b6c9; }
+  .nib { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .gt .pt.star { background: #2a3a52; color: #fff; }
+  body[data-task="offer"] .qch { color: #fff; }
+  body[data-task="offer"] .qch .cap { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 13px; background: #fff; color: #2a3a52; font: 600 14px var(--serif); }
+  body[data-task="offer"] .qch .cap .nib { width: 16px; height: 16px; stroke-width: 1.9; }
+  body[data-task="offer"] .lad i { box-shadow: inset 0 0 0 1.5px #fff; } body[data-task="offer"] .lad i.on { background: #fff; } body[data-task="offer"] .lad s { background: #fff; }
+  body[data-task="offer"] .bub.inn.off { background: #fff; box-shadow: inset 0 0 0 1px #d9dee7, 0 8px 18px rgba(42,58,82,.14); padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+  .bub.off .sl { grid-row: span 2; position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; font: 600 12px var(--serif); }
+  .bub.off .sl .nib { position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; padding: 2px; border-radius: 50%; background: #fff; color: #2a3a52; box-shadow: 0 0 0 1px #d9dee7; }
+  .bub.off strong { font: 600 16px var(--serif); color: #2a3a52; }
+  body[data-task="offer"] .nxt .g svg { stroke: #fff; }
+</style>
+</head>
+<body data-task="send" data-next="1" data-emph="1">
+<div class="ctl">
+  <h1>To-do: every desk in the new layout v3</h1>
+  <p>The agreed layout on each kind of task: slim timeline under the headline, one filled button at a time, quiet exits in the footer, the card’s “Next” foot. Each desk works: press through the steps.</p>
+  <div class="row">
+    <span class="seg"><b>Task</b><div><button type="button" data-v="nudge" aria-pressed="false">Nudge</button><button type="button" data-v="send" aria-pressed="true">Send pages</button><button type="button" data-v="offer" aria-pressed="false">Answer an offer</button><button type="button" data-v="quiet" aria-pressed="false">Gone quiet</button><button type="button" data-v="own" aria-pressed="false">Your own task</button></div></span>
+  </div>
+</div>
+<div class="stage">
+  <div class="page" id="page">
+    <img src="dev.jpg" alt="The To-do page on dev, 2 December">
+    <div id="card"></div>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), B = document.body.dataset;
+  const sv = (d) => '<svg viewBox="0 0 20 20">' + d + '</svg>';
+  const I = { nudge: sv('<circle cx="10" cy="10" r="7"/><path d="M10 6.5v4M10 13.3h0"/>'), close: sv('<circle cx="10" cy="10" r="7"/><path d="M6.5 10h7"/>'), clock: sv('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>'), sun: sv('<circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>'), back: sv('<path d="M4 10a6 6 0 1 0 2-4.5M4 3v3h3"/><path d="M10 7v3l2 1.5"/>'), cal: sv('<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/>'), yes: sv('<circle cx="10" cy="10" r="7"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/>'), reply: sv('<path d="M8 5L3.5 9.5 8 14M4 9.500h7a5 5 0 0 1 5 5"/>'), bin: sv('<path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.600L14 6"/>'), tick: sv('<path d="M5 10.500l3.2 3.200L15 6.5"/>'), send: sv('<path d="M3 10l14-6-5 14-2.5-5.500z"/>') };
+  const WHEN = [['today', 'sun', 'Today', 'Wed 2 Dec'], ['yesterday', 'back', 'Yesterday', 'Tue 1 Dec'], ['on another day', 'cal', 'Another day', 'Pick the day']];
+  const T = {
+    nudge: { bar: ['Nudge Daniel', 'Daniel O’Rourke · Inkwell & Stone', '54', 'days past expected', '9/44'], h: 'Daniel’s reply is <em>overdue</em>.', sub: 'Send a nudge, then log it below.', col: ['#d5dee9', '#b8c6d8', '#7d8ea7', '#9fb0c6'],
+      tl: { pts: [['img:disc-full.png', 'Full sent', '17 Jul'], ['ring', '12 weeks up', '9 Oct', 'They reply on pages they asked for'], ['now']], at: [4, 50, 82], hatch: 1, up: 'No reply for two months' },
+      steps: [{ k: 'ok', t: 'Send Daniel a nudge', s: 'From your own email, the way you sent your full: a short note asking if it reached them.', btn: 'I’ve sent it', done: 'You’ve sent it.' }, { k: 'pick', t: 'When did you send it?', o: WHEN, sum: (v) => 'You sent it ' + v + '.' }],
+      alts: [['close', 'Close it'], ['clock', 'Give it longer']], card: { head: 'Full sent', lad: 2, ini: 'DO', name: 'Daniel O’Rourke', ag: 'Inkwell & Stone', thr: '<div class="bub">You sent Daniel your query<small>12 May</small></div><div class="bub inn">Daniel asked for your full manuscript<small>12 May</small></div><span class="gap">66 days later</span><div class="bub">You sent Daniel your full manuscript<small>17 Jul</small></div>' },
+      next: (r) => r ? ['nudge', 'Wait for Daniel’s reply', 'nudged today'] : ['nudge', 'Nudge Daniel', 'overdue'] },
+    send: { bar: ['Send Greg your partial', 'Greg Panetta', '14', 'days waiting', '2/44'], h: 'Greg is waiting for your <em>partial</em>.', sub: 'Send it yourself, then log it below.', col: ['#eddad0', '#e0c3b4', '#c08e77', '#dfae98'],
+      tl: { pts: [['q', 'Queried', '15 Nov'], ['img:disc-partial.png', 'Greg asked', '18 Nov'], ['now']], at: [4, 38, 82], hatch: 1, up: 'Waiting on you for 14 days' },
+      steps: [{ k: 'mats', t: 'Tick what went', s: 'Greg asked for 10 pages and a synopsis. Send it from your own email, then tick what went.', btn: 'I’ve sent it', done: 'You sent the first 10 pages and a synopsis.' }, { k: 'pick', t: 'When did you send it?', o: WHEN, sum: (v) => 'You sent it ' + v + '.' }, { k: 'slide', t: 'When might Greg reply?', s: 'No reply time is saved for Greg, so set one.', btn: 'That’s right', done: 'By 27 Jan, about 8 weeks.' }],
+      alts: [['close', 'Withdraw it']], snooze: 1, card: { head: 'Partial requested', lad: 1, ini: 'GP', name: 'Greg Panetta', ag: 'No agency', thr: '<div class="bub">You sent Greg your query<small>15 Nov</small></div><span class="gap">3 days later</span><div class="bub inn">Greg asked for a partial<small>10 pages · Synopsis · 18 Nov</small></div>' },
+      next: (r) => r ? ['clock', 'Reply expected', 'by 27 Jan'] : ['send', 'Send Greg your partial', '14 days'] },
+    offer: { bar: ['Answer Tom’s offer', 'Tom Ellery · Curtis Vane', '15', 'days to answer', '1/44'], h: 'Tom has <em>offered</em> to represent you.', sub: 'Tell Tom yourself, then log your answer below.', col: ['#2a3a52', '#c3ccda', '#2a3a52', '#a9b6c9'],
+      tl: { pts: [['q', 'Full sent', '2 Jun'], ['star', 'Tom offered', '17 Nov'], ['now'], ['ring', 'Answer by', '17 Dec']], at: [4, 40, 62, 82], hatch: 2, up: '' },
+      steps: [{ k: 'pick', t: 'What did you tell Tom?', o: [['I accepted', 'yes', 'I accepted', ''], ['I turned it down', 'close', 'I turned it down', ''], ['Still deciding', 'clock', 'Still deciding', 'It comes back before 17 Dec']], sum: (v) => v + '.' }, { k: 'pick', t: 'When did you answer?', o: WHEN, sum: (v) => 'You answered ' + v + '.' }],
+      alts: [], card: { head: 'Offer', lad: 3, ini: 'TE', name: 'Tom Ellery', ag: 'Curtis Vane', thr: '<div class="bub">You sent Tom your full manuscript<small>2 Jun</small></div><span class="gap">168 days later</span><div class="bub inn off"><span class="sl">TE<svg viewBox="0 0 24 24" class="nib"><path d="M12 2.5 18 10.5 12 21.5 6 10.5Z"/><path d="M12 21.5V13"/><circle cx="12" cy="11.2" r="1.6"/></svg></span><strong>Congratulations!</strong><span>Tom offered to represent you<small>17 Nov</small></span></div>' },
+      next: (r, a) => r ? ['yes', a[0] === 'I accepted' ? 'Signed with Tom' : a[0] === 'Still deciding' ? 'Answer Tom’s offer' : 'Closed: you turned it down', a[0] === 'Still deciding' ? 'by 17 Dec' : 'today'] : ['yes', 'Answer Tom’s offer', 'by 17 Dec'] },
+    quiet: { bar: ['Consider closing', 'Aisha Kapoor · The Lantern Agency', '7', 'weeks past expected', '12/44'], h: 'No reply from Aisha, and <em>no reply means no</em>.', sub: 'Close it, or give it longer.', col: ['#efe9dd', '#ddd2c0', '#a89a85', '#cbbfa9'],
+      tl: { pts: [['q', 'Query sent', '25 Aug'], ['ring rust', '7 weeks up', '13 Oct', 'No reply means no'], ['now']], at: [4, 50, 82], hatch: 1, up: 'No reply for seven weeks' },
+      steps: [{ k: 'pick', t: 'What do you want to do?', o: [['Closed with no reply', 'close', 'Close it', 'Closed with no reply'], ['It comes back on 16 Dec', 'clock', 'Give it longer', 'It comes back on a day you pick'], ['Aisha replied', 'reply', 'Aisha replied', 'Record the reply']], sum: (v) => v + '.' }],
+      alts: [['nudge', 'Nudge Aisha instead']], card: { head: 'Query sent', lad: 0, ini: 'AK', name: 'Aisha Kapoor', ag: 'The Lantern Agency', thr: '<div class="bub">You sent Aisha your query<small>25 Aug</small></div>' },
+      next: (r, a) => r ? [a[0][0] === 'C' ? 'close' : a[0][0] === 'I' ? 'clock' : 'reply', a[0][0] === 'I' ? 'Back on your list' : a[0], a[0][0] === 'I' ? '16 Dec' : 'today'] : ['close', 'Close it, or give it longer', '7 weeks past'] },
+    own: { bar: ['Your task', 'Added 8 August', '117', 'days on your list', '38/44'], h: '<em>Trim</em> the synopsis to one page.', sub: 'Your own task. Tick it off when it’s done.', col: ['#ece8e1', '#d9d2c6', '#a59c8f', '#cfc7ba'],
+      tl: { pts: [['q', 'Added', '8 Aug'], ['ring', 'You wanted it by', '1 Sep'], ['now']], at: [4, 38, 82], hatch: 1, up: 'Three months past its date' },
+      steps: [{ k: 'ok', t: 'Is it done?', s: 'Nothing else to record.', btn: 'It’s done', done: 'Done today.' }],
+      alts: [['bin', 'Delete it']], snooze: 1, card: null, next: () => null } };
+  const S = { a: [], m: {} };
+
+  function track(p) {
+    const t = p.tl, last = t.at.length - 1; let h = '';
+    for (let i = 0; i < last; i++) h += '<span class="sg' + (i >= t.hatch ? ' h' : '') + '" style="left:' + t.at[i] + '%;width:' + (t.at[i + 1] - t.at[i]) + '%"></span>';
+    t.pts.forEach((pt, i) => { const x = t.at[i], k = pt[0];
+      h += k === 'now' ? '<span class="pt now" style="left:' + x + '%"><i></i><i></i><i></i></span><span class="lb" style="left:' + x + '%"><b style="margin:0">Today</b></span>'
+        : (k.startsWith('img:') ? '<span class="pt" style="left:' + x + '%"><img src="' + k.slice(4) + '" alt=""></span>' : k === 'star' ? '<span class="pt star" style="left:' + x + '%"><svg viewBox=\"0 0 24 24\" class=\"nib\"><path d=\"M12 2.5 18 10.5 12 21.5 6 10.5Z\"/><path d=\"M12 21.5V13\"/><circle cx=\"12\" cy=\"11.2\" r=\"1.6\"/></svg></span>' : '<span class="pt ' + (k === 'q' ? 'q' : 'due' + (k.includes('rust') ? ' no' : '')) + '" style="left:' + x + '%"></span>') +
+          '<span class="lb" style="left:' + x + '%' + (i === 0 ? ';transform:translateX(-14px);text-align:left' : '') + '">' + pt[1] + '<b>' + pt[2] + '</b>' + (pt[3] ? '<span class="pl' + (k.includes('rust') ? ' no' : '') + '">' + pt[3] + '</span>' : '') + '</span>'; });
+    if (t.up) h += '<span class="up" style="left:' + (t.at[t.hatch] + t.at[t.hatch + 1 > last ? last : last]) / 2 + '%">' + t.up + '</span>';
+    return '<div class="gt">' + h + '</div>';
+  }
+  function steps(p) {
+    const act = S.a.length;
+    return p.steps.map((st, i) => {
+      if (i < act) return '<div class="stp done"><span class="num ok">' + I.tick + '</span><div class="dl"><b>' + st.t + '</b><small>' + (st.k === 'pick' ? st.sum(S.a[i]) : st.done) + '</small></div><button type="button" class="lkb" data-chg="' + i + '">Change</button></div>';
+      if (i > act) return '<div class="stp dim"><span class="num">' + (i + 1) + '</span><b>' + st.t + '</b><span></span></div>';
+      let x = '';
+      if (st.k === 'pick') x = '<div class="tiles' + (st.o.length === 2 ? ' two' : '') + '">' + st.o.map((o) => '<button type="button" class="tile" data-opt="' + o[0] + '">' + I[o[1]] + '<span>' + o[2] + (o[3] ? '<small style="display:block">' + o[3] + '</small>' : '') + '</span></button>').join('') + '</div>';
+      if (st.k === 'mats') x = '<div class="tiles">' + [['s', 'Sample', 'First 10 pages'], ['y', 'Synopsis', 'One page']].map((m) => '<button type="button" class="tile" data-m="' + m[0] + '" aria-pressed="' + !S.m[m[0]] + '"><span class="bx">' + I.tick + '</span><span>' + m[1] + '<small style="display:block">' + m[2] + '</small></span></button>').join('') + '<button type="button" class="tile add">+ Something else</button></div>';
+      if (st.k === 'slide') x = '<div class="ln">By <input type="range" min="1" max="16" value="8" aria-label="How many weeks"> <b>27 Jan</b><span style="color:var(--quiet)">about 8 weeks</span></div>';
+      return '<div class="stp on"><span class="num">' + (i + 1) + '</span><div><b>' + st.t + '</b>' + (st.s ? '<small>' + st.s + '</small>' : '') + '</div>' + (st.btn ? '<button type="button" class="sbtn" data-ok="1">' + st.btn + '</button>' : '<span></span>') + x + '</div>';
+    }).join('');
+  }
+  function render() {
+    const p = T[B.task], r = document.documentElement.style, ready = S.a.length >= p.steps.length, left = p.steps.length - S.a.length, c = p.card, nx = p.next(ready, S.a);
+    ['--stage', '--seg', '--seg-d', '--hatch'].forEach((v, i) => r.setProperty(v, p.col[i]));
+    $('card').innerHTML = '<div id="bar"><h3>' + p.bar[0] + '</h3><em>' + p.bar[1] + '</em><span class="sp"></span><span class="dchip"><i>' + p.bar[2] + '</i>' + p.bar[3] + '</span><span class="pos">' + p.bar[4] + '</span><span class="dar"><svg class="a" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></span><span class="dar"><svg class="a" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></span></div>' +
+      '<div id="body"' + (c ? '' : ' class="solo"') + '><div id="left"><div class="in"><div class="ctx"><img src="mentor.png" alt=""><div><h2>' + p.h + '</h2><p>' + p.sub + '</p></div></div><div class="slim">' + track(p) + '</div><div class="steps">' + steps(p) + '</div></div>' +
+      '<div class="dfoot">' + p.alts.map((o) => '<button type="button" class="fb">' + I[o[0]] + o[1] + '</button>').join('') + (p.snooze ? '<button type="button" class="fb">' + I.clock + 'Snooze</button>' : '') + '<span class="sp"></span><em>' + (ready ? 'Ready to log' : left === 1 ? 'One step to go' : (left === 2 ? 'Two' : 'Three') + ' steps to go') + '</em><button type="button" class="go"' + (ready ? '' : ' disabled') + '>' + (c ? 'Log it' : 'Tick it off') + '</button></div></div>' +
+      (c ? '<div id="right"><div class="qc"><div class="qch"><span class="lad">' + [0, 1, 2, 3].map((k) => '<i' + (k === c.lad ? ' class="on"' : '') + '></i>' + (k < 3 ? '<s></s>' : '')).join('') + '</span>' + (c.head === 'Offer' ? '<span class="cap"><svg viewBox=\"0 0 24 24\" class=\"nib\"><path d=\"M12 2.5 18 10.5 12 21.5 6 10.5Z\"/><path d=\"M12 21.5V13\"/><circle cx=\"12\" cy=\"11.2\" r=\"1.6\"/></svg>Offer</span>' : c.head) + '</div><div class="qcb"><div class="who"><span class="av">' + c.ini + '</span><span><b>' + c.name + '</b><small>' + c.ag + '</small></span></div><div class="qrow">Querying<b>Murphy’s Day Out</b></div><div class="tabs2"><span>Tracking</span><span>Agent</span><span>Materials</span><span>Notes</span></div><div class="thr">' + c.thr + '<div class="typing"><i></i><i></i><i></i></div></div></div><div class="nxt"><span class="g">' + I[nx[0]] + '</span><span><small>Next</small><b>' + nx[1] + '</b></span><span class="wh">' + nx[2] + '</span></div></div></div>' : '') + '</div>';
+    $('note').innerHTML = NOTE[B.task] + ' The list on the left is a picture of dev, so its highlighted row doesn’t follow. Sample content: Tom’s, Aisha’s and Greg’s dates, the own task, and every reply time.';
+  }
+  const NOTE = { nudge: '<b>Nudge.</b> As agreed: slim timeline, one filled button at a time, the other ways out quiet in the footer.',
+    send: '<b>Send pages.</b> Three steps. The filled button moves from “I’ve sent it”, through the day, to “That’s right” on the reply time, then to Log it. Finished steps fold to one line. The footer keeps “Withdraw it”, the one other way out this desk has today, and Snooze.',
+    offer: '<b>Offer.</b> The only desk where the reply date is ahead of Today, so the line runs on past the dots to “Answer by”. No other way out in the footer: an offer needs an answer, and “Still deciding” is the hold.',
+    quiet: '<b>Gone quiet.</b> One step with three answers, including “Aisha replied”. The policy sits under the reply date, in rust. The footer offers the nudge instead.',
+    own: '<b>Your own task.</b> No query, so no card: one column. The line shows when you added it and the date you set. “Delete it” and Snooze are the quiet exits.' };
+  document.addEventListener('click', (e) => {
+    const g = (s) => e.target.closest(s);
+    if (g('[data-ok]')) { S.a.push(true); render(); return; }
+    const o = g('[data-opt]'); if (o) { S.a.push(o.dataset.opt); render(); return; }
+    const c = g('[data-chg]'); if (c) { S.a.length = +c.dataset.chg; render(); return; }
+    const m = g('[data-m]'); if (m) { S.m[m.dataset.m] = !S.m[m.dataset.m]; render(); }
+  });
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { B.task = b.dataset.v; S.a = []; S.m = {}; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); render(); }));
+  const page = $('page'), fit = () => { const z = Math.min(1, (document.documentElement.clientWidth - 48) / 1717); page.style.transform = 'scale(' + z + ')'; page.parentElement.style.height = (891 * z + 60) + 'px'; };
+  fit(); window.addEventListener('resize', fit); render();
+}
+</script>
+</body>
+</html>

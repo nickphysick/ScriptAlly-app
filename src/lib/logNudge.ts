@@ -115,9 +115,11 @@ export const buildNudgeWrites = (
   let description = `Nudge sent to ${agentName} at ${agency}`;
   if (description.length > DESC_MAX) description = description.slice(0, DESC_MAX);
 
+  /* To-do desks v1 · ruling 4 (Nick, 2 Dec) — with no check-back date the note says when the task comes back (the dated
+     hold, `nudgeHoldISO`): it was "you asked not to be reminded", which stopped being true when the mute became a hold */
   let details = checkBackISO
     ? `Follow-up reminder set for ${formatCheckBack(checkBackISO)}`
-    : "No follow-up reminder — you asked not to be reminded about this one";
+    : `Comes back on ${formatDate(new Date(nudgeHoldISO(agent, eventISO)), { day: "numeric", month: "short" })}`;
   if (note) details += ` · "${note}"`;
   if (details.length > DETAILS_MAX) details = details.slice(0, DETAILS_MAX);
 

@@ -1,0 +1,306 @@
+[
+ {
+  "desk": "nudge",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "nudge",
+  "vp": 1512,
+  "step": "sent",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "nudge",
+  "vp": 1512,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1512,
+  "step": "sent",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1512,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1512,
+  "step": "reply",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1512,
+  "step": "accepted",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1512,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1512,
+  "step": "others",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet-nrmn",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet-nrmn",
+  "vp": 1512,
+  "step": "close",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet",
+  "vp": 1512,
+  "step": "close",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "own",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": null,
+  "overlaps": []
+ },
+ {
+  "desk": "own",
+  "vp": 1512,
+  "step": "done",
+  "qScroll": 0,
+  "threadScroll": null,
+  "overlaps": []
+ },
+ {
+  "desk": "asks",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 155,
+  "overlaps": []
+ },
+ {
+  "desk": "batch",
+  "vp": 1512,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 0,
+  "overlaps": []
+ },
+ {
+  "desk": "nudge",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "nudge",
+  "vp": 1280,
+  "step": "sent",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "nudge",
+  "vp": 1280,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 218,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1280,
+  "step": "sent",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1280,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "send",
+  "vp": 1280,
+  "step": "reply",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1280,
+  "step": "accepted",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1280,
+  "step": "today",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "offer",
+  "vp": 1280,
+  "step": "others",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet-nrmn",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 218,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet-nrmn",
+  "vp": 1280,
+  "step": "close",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 218,
+  "overlaps": []
+ },
+ {
+  "desk": "quiet",
+  "vp": 1280,
+  "step": "close",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ },
+ {
+  "desk": "own",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": null,
+  "overlaps": []
+ },
+ {
+  "desk": "own",
+  "vp": 1280,
+  "step": "done",
+  "qScroll": 0,
+  "threadScroll": null,
+  "overlaps": []
+ },
+ {
+  "desk": "asks",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 150,
+  "overlaps": []
+ },
+ {
+  "desk": "batch",
+  "vp": 1280,
+  "step": "open",
+  "qScroll": 0,
+  "threadScroll": 185,
+  "overlaps": []
+ }
+]
