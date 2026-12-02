@@ -1459,7 +1459,21 @@
     "design-refs/todo-desks-v1/screens/send-4.png": "3283f9d9e2a03cbb8433356a710f5ce23e2f06cd21ce3f5ad7e76736bf8ca4da",
     "design-refs/todo-desks-v1/todo-desks-v1.html": "49273c8dfafc64f925513858e0f08874149b56c78163eb2baf9f4bcd33651c7b",
     "design-refs/query-letters-v5/query-letters-v5.html": "15d20e7da7c18b00129299de55cea9ae13b73239a0c2a5d78b4ebd091578424a",
-    "design-refs/query-letters-v5/SHA256SUMS": "6ee010ca711c1dcbb891895178675b3202c408e5fb591cfcf121d5d9fa44ac8d"
+    "design-refs/query-letters-v5/SHA256SUMS": "6ee010ca711c1dcbb891895178675b3202c408e5fb591cfcf121d5d9fa44ac8d",
+    "design-refs/versions-v7/versions-v7.html": "0c5aabcbf9028acf74055a1a9efa00e284510770a145f04c5aea2ede3b3fc225",
+    "design-refs/versions-v7/screens/01-tree-1280.png": "7a2ea2bf268b13841c0b4c97d155be14c56f7d7d9c69a9db49408affe226aacc",
+    "design-refs/versions-v7/screens/01-tree-1512.png": "3be93ef42529a30622f06b49277809abda18d42abee21676647444c52f88be25",
+    "design-refs/versions-v7/screens/02-changes-on-hover-1512.png": "f80b73afebc430d4993744187c91efa4fc35b10ad6a56a99aa2957d19a6febef",
+    "design-refs/versions-v7/screens/03-in-use-popover-1512.png": "5912240be4df7c54fac3b0b6f3f59c6efde9abb966776ebe7c9966b631a80852",
+    "design-refs/versions-v7/screens/04-open-version-1512.png": "31071a17ba185052f44c6b40b7b5293a77a2a1d79d101cf0ddf63bc85231febe",
+    "design-refs/versions-v7/screens/05-edit-changes-1512.png": "fb2d97a503f3870d477b712a817cb5094839278f784e8a11fb08c67bcb17821d",
+    "design-refs/versions-v7/screens/06-archive-1512.png": "414d6fca14e523d503ea9bce73001a6569ae19fa330c6ffa8a3a9ed961bf73e5",
+    "design-refs/versions-v7/screens/07-new-version-1512.png": "b604f0600aa65d996cf72479907559fc17008caffa3117ef02e419b7e5875a7e",
+    "design-refs/versions-v7/screens/08-saved-1512.png": "539b6455e575029235817454a7f41e50b3920dd7351e2a9afd271d4f5921d8f2",
+    "design-refs/versions-v7/screens/09-pick-them-1512.png": "6007e669a583e1edd1d77f96fec9629740460ae74547671ab2ad15d233da3ad6",
+    "design-refs/versions-v7/screens/10-just-started-1512.png": "b76b737b46cc20b63e43a36d67fa052fd7a22a416c2e973bed114a1e57246982",
+    "design-refs/versions-v7/screens/11-day-one-1512.png": "a8bda5ac5e56ca0f05c29eea76064ee58630f11c37c1ef07af5dc9cec7b558d7",
+    "design-refs/versions-v7/screens/12-first-save-1512.png": "5788f54248d70a1d4be8edf05bf48ccbb4c1333b2e99fb5fd86c51090756dd3a"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
