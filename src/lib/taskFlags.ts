@@ -159,10 +159,23 @@ export function isFlagSuppressing(flag: TaskFlag, now: number, subjectChangedAtM
   return flagSleeps(flag, now) || dismissalHolds(flag, subjectChangedAtMs);
 }
 
-/** Migrate one legacy DismissedTask into a TaskFlag (permanent → indefinite mute; else the snooze). */
-export function buildTaskFlagFromDismissed(d: DismissedTask, userId: string): TaskFlag {
+/**
+ * To-do nudge or close v1 · Phase 4 — the flags still carrying the old permanent mute (`MUTED_UNTIL`), as the keys the
+ * provider sets aside (dated today: `skippedAt`, `snoozedUntil` cleared). A resolved flag is left alone.
+ */
+export function oldMuteKeys(flags: readonly TaskFlag[]): TaskFlagKey[] {
+  return flags.filter((f) => f.snoozedUntil === MUTED_UNTIL && !f.resolvedAt)
+    .map((f) => ({ taskType: f.taskType, ...(f.queryId ? { queryId: f.queryId } : {}), ...(f.agentId ? { agentId: f.agentId } : {}) } as TaskFlagKey));
+}
+
+/**
+ * Migrate one legacy DismissedTask into a TaskFlag: a permanent one is set aside, dated when it is migrated (To-do nudge
+ * or close v1 · Phase 4 — it was the indefinite mute); else the snooze.
+ */
+export function buildTaskFlagFromDismissed(d: DismissedTask, userId: string, nowISO: string = new Date().toISOString()): TaskFlag {
   const key = flagKeyForTask(d.taskType, d.relatedRecordId);
-  const snoozedUntil = d.dismissType === "permanent" ? MUTED_UNTIL : d.resurfaceDate;
+  const snoozedUntil = d.dismissType === "permanent" ? undefined : d.resurfaceDate;
+  const skippedAt = d.dismissType === "permanent" ? nowISO : undefined;
   return {
     id: taskFlagId(key),
     userId,
@@ -171,5 +184,6 @@ export function buildTaskFlagFromDismissed(d: DismissedTask, userId: string): Ta
     ...(key.agentId ? { agentId: key.agentId } : {}),
     snoozeCount: 1,
     ...(snoozedUntil ? { snoozedUntil } : {}),
+    ...(skippedAt ? { skippedAt } : {}),
   };
 }

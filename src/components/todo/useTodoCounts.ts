@@ -13,6 +13,7 @@
  * expose, the number belongs in `todoCount` where the law lives — not computed at the call site,
  * where it would immediately be a second answer to the same question.
  */
+import { contactPrefsOf } from "../../lib/contactPrefs";
 import { useMemo } from "react";
 import { useScriptAllyDb } from "../../lib/db";
 import { assembleBoard } from "../../lib/todoBoard";
@@ -39,7 +40,7 @@ export function useTodoCounts(): TodoCountsView {
       now, mutedTaskRules: currentUser?.mutedTaskRules,
     };
     const board = assembleBoard({ ...input, today: localYMD(now) });
-    const groups = groupHousekeeping(board.hk, agents, currentUser?.mutedTaskRules, queries);
+    const groups = groupHousekeeping(board.hk, agents, currentUser?.mutedTaskRules, queries, contactPrefsOf(currentUser, new Date(now)).settled);
     const stale = board.hk.filter((c) => c.taskType === "no_response_close");
     // Snoozed is a STANCE, not a lane: a flag that is currently suppressing its task. Counted from
     // the same flags the board reads, so the LIST row and the board's Snoozed column agree.

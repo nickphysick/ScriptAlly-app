@@ -4,7 +4,8 @@
  *
  * Expected back v2.1 — ONE NUDGE-OR-CLOSE RULE. A query 14 days past its reply date is asked to be CLOSED when the
  * policy says silence is a pass — the query's own answer (`nrmnOverride`) first, then the agent's `noResponseMeansNo` —
- * at EVERY stage that waits on the agent (Queried, Partial sent, Full sent, Resubmitted); otherwise it is NUDGED.
+ * at QUERY STAGE (To-do nudge or close v1, Nick, 2 Dec — v2.1 had said every waiting stage); otherwise it is NUDGED. Once the
+ * agent has asked for pages (partial, full, revision sent) an overdue reply is a nudge whatever the policy: p-nrmn and f-nrmn.
  * Every surface reads the one rule (`nrmnFor` + `policyCloses`, lib/taskPrecedence), so they all agree:
  *   · the task engine (`replyTaskFor` → the To-do task, With you's task; db.tsx calls the same `nrmnFor`)
  *   · the Query Centre's stamped row (`stampRows` → `closeLeads`): its Next box (`nextCell172`), its row button (`rowAct`)
@@ -29,8 +30,9 @@ const iso = (d: number) => { const t = new Date(NOW); t.setHours(12, 0, 0, 0); t
 type Case = { id: string; status: QueryStatus; agent?: boolean; override?: boolean; want: "close" | "nudge" };
 const CASES: Case[] = [
   { id: "q-nrmn", status: QueryStatus.QUERIED, agent: true, want: "close" },
-  { id: "p-nrmn", status: QueryStatus.PARTIAL_SENT, agent: true, want: "close" },
-  { id: "f-nrmn", status: QueryStatus.FULL_SENT, agent: true, want: "close" },
+  /* To-do nudge or close v1 — the other way: pages they asked for + no reply means no → a nudge (v2.1 said close) */
+  { id: "p-nrmn", status: QueryStatus.PARTIAL_SENT, agent: true, want: "nudge" },
+  { id: "f-nrmn", status: QueryStatus.FULL_SENT, agent: true, want: "nudge" },
   { id: "q-over-no", status: QueryStatus.QUERIED, agent: false, override: true, want: "close" },
   { id: "q-over-all", status: QueryStatus.QUERIED, agent: true, override: false, want: "nudge" },
   { id: "q-all", status: QueryStatus.QUERIED, agent: false, want: "nudge" },

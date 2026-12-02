@@ -85,10 +85,21 @@ export function laterPath(agentId: string, gap: string, today: Date): UserPaths 
 /** "Show them now": every put-off item back — one leaf, the `later` map emptied. */
 export const showAllPath = (): UserPaths => ({ [`${ROOT}.later`]: {} });
 
-/** "Say it's not stated": the reply gap stops asking — the settled list with this key added. */
-export function settledPath(prefs: ContactPrefs, agentId: string): UserPaths {
-  const key = itemKey(agentId, "reply");
+/**
+ * "Say it's not stated" / "I don't know" (To-do nudge or close v1 · Phase 5): ONE gap of ONE agent stops being asked —
+ * the settled list with "{agentId}:{gap}" added. Reply time, what they ask for and the wishlist; the agent's card shows
+ * it as "Not known" and the gap leaves every count, until the field is filled or it is changed back (`unsettledPath`).
+ */
+export function settledPath(prefs: ContactPrefs, agentId: string, gap: SettleGap = "reply"): UserPaths {
+  const key = itemKey(agentId, gap);
   return { [`${ROOT}.settled`]: prefs.settled.includes(key) ? prefs.settled : [...prefs.settled, key] };
+}
+/** the gaps "I don't know" can settle, and the To-do's need each one is */
+export type SettleGap = "reply" | "materials" | "wishlist";
+export const GAP_OF_NEED = { responseTime: "reply", materials: "materials", mswl: "wishlist" } as const;
+/** the gap asked about again: the key taken out of the settled list */
+export function unsettledPath(prefs: ContactPrefs, agentId: string, gap: SettleGap): UserPaths {
+  return { [`${ROOT}.settled`]: prefs.settled.filter((k) => k !== itemKey(agentId, gap)) };
 }
 
 /** Undo of "Say it's not stated": the list as it was before. */

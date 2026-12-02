@@ -19,7 +19,9 @@ const NOW = new Date(2026, 10, 29, 15).getTime();
 const item = (queryId: string): ListItem => ({ key: `k-${queryId}`, action: { kind: "drawer", request: { mode: "close", queryId } } } as unknown as ListItem);
 const ctx = {
   queries: [
-    { id: "q-no", agentId: "a-no", status: QueryStatus.PARTIAL_SENT },
+    { id: "q-no", agentId: "a-no", status: QueryStatus.QUERIED },
+    /* To-do nudge or close v1 (Nick, 2 Dec): at a stage with pages they asked for, the policy no longer closes */
+    { id: "q-pages", agentId: "a-no", status: QueryStatus.PARTIAL_SENT },
     { id: "q-over", agentId: "a-all", status: QueryStatus.QUERIED, nrmnOverride: true },
     { id: "q-all", agentId: "a-all", status: QueryStatus.QUERIED },
     { id: "q-back", agentId: "a-no", status: QueryStatus.QUERIED, nrmnOverride: false },
@@ -30,8 +32,8 @@ const foot = (o: Partial<FootCtx>) => footer1522({ state: "quiet", status: Query
   dueMs: null, replyMs: NOW - 14 * 86_400_000, nudgeMs: null, quietWeeks: 4, closeLeads: true, toTell: 0, askedFor: null, closedMs: null, closedHow: null, ...o });
 
 describe("v2.1 — no nudge offered where no reply means no", () => {
-  it("the task's policy, through the one rule: the query's override first, every waiting stage", () => {
-    expect(["q-no", "q-over", "q-all", "q-back"].map((id) => taskPolicyCloses(item(id), ctx))).toEqual([true, true, false, false]);
+  it("the task's policy, through the one rule: the query's override first, at query stage only", () => {
+    expect(["q-no", "q-over", "q-all", "q-back", "q-pages"].map((id) => taskPolicyCloses(item(id), ctx))).toEqual([true, true, false, false, false]);
   });
   it("With you: Close it alone where the policy closes; Close it + Log a nudge otherwise", () => {
     expect(nextButtons(item("q-no"), "quiet", true).map((b) => b.label)).toEqual(["Close it"]);

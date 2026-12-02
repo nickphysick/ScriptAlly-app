@@ -183,7 +183,7 @@ export interface TaskPaneHost {
   /**
    * ⚠️ THE EXISTING PER-QUERY MUTE. Close's "Stop asking about this one" and the fill-in's "I can't
    * remember" both land here: it mutes THIS suggestion for THIS query, deletes nothing, and leaves
-   * every other task on the query alone. `dismissTask(…, "permanent")` is the live writer.
+   * every other task on the query alone. (To-do nudge or close v1: there is no permanent mute any more; a dismissal sets it aside.)
    */
   mute?: (card: BoardCard) => void;
 }

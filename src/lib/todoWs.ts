@@ -139,13 +139,14 @@ function kindOf(i: TrayItem, need?: AgentDataNeed): WsKind {
 
 const TYPE_OF: Record<WsKind, WsType | null> = { send: "Send", rr: "Send", own: "Send", offer: "Decide", nudge: "Nudge", quiet: "Close", fix: "Fill in", other: null, batch: "Fill in" };
 
+/** a nudge's and a gone-quiet task's title — also the desk's bar when it is switched in place (nudge or close v1 · Phase 3) */
+export const nudgeOrCloseTitle = (kind: "nudge" | "quiet", first: string): string => (kind === "nudge" ? `Nudge ${first}` : `${poss(first)} gone quiet`);
 function titleOf(kind: WsKind, i: TrayItem, first: string, need?: AgentDataNeed): string {
   switch (kind) {
     case "send": return `Send ${first} your ${i.query && sendKindOf(i.query) === "full" ? "full" : "partial"}`;
     case "rr": return `Send ${first} your revision`;
     case "offer": return `Answer ${poss(first)} offer`;
-    case "nudge": return `Nudge ${first}`;
-    case "quiet": return `${poss(first)} gone quiet`;
+    case "nudge": case "quiet": return nudgeOrCloseTitle(kind, first);
     case "fix": return NEED_TITLE[need!](first);
     case "own": return (i.userTask?.text ?? i.deed).trim() || "Your task";
     default: {
@@ -483,6 +484,8 @@ export interface QuietFacts {
   nrmn: boolean;
   /** the agency's stated reply time, in weeks */
   windowWeeks: number | null;
+  /** To-do nudge or close v1 — the policy as SAVED (lib/taskPrecedence `nrmnSaved`): null = not saved, no line drawn */
+  policy?: boolean | null;
 }
 
 export function mentorLine(t: WsTask, facts?: QuietFacts): string {

@@ -8,6 +8,7 @@
  * to a line with Change; one not reached is its number and title, dimmed); Today / Yesterday / Another day with the
  * nudge desk's calendar popover. Nothing here writes.
  */
+import type { PolicyLine } from "../../../lib/replyPolicyLine";
 import React, { useLayoutEffect, useRef } from "react";
 import type { QueryStatus } from "../../../types";
 import { StatusDot } from "../../StatusDot";
@@ -22,11 +23,22 @@ export const MENTOR = "/images/todo/mentor.webp";
 /* ── the headline ─────────────────────────────────────────────────────────────────────────────── */
 
 /** the hawk beside one headline (the emphasis word an `<em>`: typewriter, rust — todoJourneys.css) and one sub-line */
-export const DeskHead: React.FC<{ art?: string; head: React.ReactNode; sub: React.ReactNode }> = ({ art = MENTOR, head, sub }) => (
+export const DeskHead: React.FC<{ art?: string; head: React.ReactNode; sub: React.ReactNode; alt?: React.ReactNode }> = ({ art = MENTOR, head, sub, alt }) => (
   <div className="twn2-ctx tjd-ctx" data-twn="context" data-tj="head">
     <img src={art} alt="" />
-    <div><h2>{head}</h2><p>{sub}</p></div>
+    <div><h2>{head}</h2><p>{sub}</p>{alt}</div>
   </div>
+);
+
+/**
+ * To-do nudge or close v1 · Phase 3 — THE OTHER WAY OUT, under the headline: "Or: Close it · Give it longer" on a nudge,
+ * "Or: Nudge {first} instead" on a query gone quiet. Picking one switches the desk in place (the page's answers, `j`).
+ */
+export interface OtherWayOpt { k: string; label: string; go: () => void }
+export const OtherWay: React.FC<{ ways: OtherWayOpt[] }> = ({ ways }) => (
+  <p className="tjd-alt" data-tj="alt">Or: {ways.map((w, i) => (
+    <React.Fragment key={w.k}>{i ? <i aria-hidden="true">·</i> : null}<button type="button" data-tj-go={w.k} onClick={w.go}>{w.label}</button></React.Fragment>
+  ))}</p>
 );
 
 /* ── the timeline ─────────────────────────────────────────────────────────────────────────────── */
@@ -45,6 +57,8 @@ export interface TlPoint {
   fresh?: boolean;
   /** a future reminder: the nudge glyph at 55% */
   later?: boolean;
+  /** To-do nudge or close v1 — the agent's policy, under the reply date (lib/replyPolicyLine); "no" rings the node rust */
+  policy?: PolicyLine | null;
 }
 export interface TlSeg { key: string; from: number; to: number; kind: "solid" | "hatch" | "dash"; stage?: Stage }
 export interface TlShape {
@@ -84,7 +98,7 @@ export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: str
   useLabelSpread(lineRef);
   const pc = (n: number) => `${n}%`;
   return (
-    <div className="twn-tl tjt" data-twn="timeline" data-tj={data} data-tj-upd={updKey || undefined}>
+    <div className="twn-tl tjt" data-twn="timeline" data-tj={data} data-tj-upd={updKey || undefined} data-tj-pol={shape.points.some((p) => p.policy) ? "" : undefined}>
       <h5 className="twn-band" data-twn="band"><span key={updKey ? "upd" : "now"} className="twn-ttl">{shape.title}</span></h5>
       <div className="twn-line tjt-line" data-twn="line" ref={lineRef}>
         {shape.segs.map((s) => <span key={`${s.key}|${s.kind === "dash" ? updKey : ""}`} className="twn-seg tjt-seg" data-k={s.kind} data-tj-seg={s.key} style={segVars(s)} />)}
@@ -96,12 +110,12 @@ export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: str
         {shape.points.map((p) => (
           <React.Fragment key={p.fresh ? `${p.key}|${updKey}` : p.key}>
             {p.glyph.k === "ring"
-              ? <span className="twn-p tjt-node" data-twn-pt={p.key} data-tj-pt={p.key} data-tj-node={nodeStage(p.x, shape.segs)} data-fresh={p.fresh ? "" : undefined}
-                  style={{ left: pc(p.x), "--tjt-node": STAGE_COLOURS[nodeStage(p.x, shape.segs)].edge } as React.CSSProperties} />
+              ? <span className="twn-p tjt-node" data-twn-pt={p.key} data-tj-pt={p.key} data-tj-node={nodeStage(p.x, shape.segs)} data-tj-no={p.policy?.no ? "" : undefined} data-fresh={p.fresh ? "" : undefined}
+                  style={{ left: pc(p.x), "--tjt-node": p.policy?.no ? "var(--sp-rust)" : STAGE_COLOURS[nodeStage(p.x, shape.segs)].edge } as React.CSSProperties} />
               : <span className="tjt-g" data-twn-pt={p.key} data-tj-pt={p.key} data-fresh={p.fresh ? "" : undefined} data-later={p.later ? "" : undefined} style={{ left: pc(p.x) }}>{glyphOf(p.glyph)}</span>}
             {p.label || p.date ? (
               <span className={`twn-l twn-${p.row ?? "dn"}${p.align ? ` twn-${p.align}` : ""}${p.fresh ? " twn-nw tjt-fresh" : ""}`} data-twn-lab={p.key} data-twn-x={p.x}
-                style={{ left: p.align === "end" ? `calc(${pc(p.x)} + 8px)` : p.align === "lft" ? `calc(${pc(p.x)} - 8px)` : pc(p.x) }}>{p.label}{p.date ? <b>{p.date}</b> : null}</span>
+                style={{ left: p.align === "end" ? `calc(${pc(p.x)} + 8px)` : p.align === "lft" ? `calc(${pc(p.x)} - 8px)` : pc(p.x) }}>{p.label}{p.date ? <b>{p.date}</b> : null}{p.policy ? <span className="tjt-pol" data-tj="policy" data-no={p.policy.no ? "" : undefined}>{p.policy.text}</span> : null}</span>
             ) : null}
           </React.Fragment>
         ))}

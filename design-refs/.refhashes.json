@@ -1424,7 +1424,21 @@
     "design-refs/todo-start-v3/screens/02-waiting-line.jpg": "38dc93d5c6d91f0009157ae1ebb9fbd99e744d7eb6604f585db7269cfd03d91d",
     "design-refs/todo-start-v3/screens/03-groups-row.jpg": "01d3c689a7a196b73324f7fa235dd6f2c71d51f998a968a37b55505cd7d87fc0",
     "design-refs/todo-start-v3/screens/04-after-start-the-desk.jpg": "f2a6480e52e3705366941bbe29de6451b1a2246baa19710e54d30984afa874a5",
-    "design-refs/todo-start-v3/todo-start-v3.html": "abf7f2676adfc494a916dcf32f901fe1dcf1edc264b74066e07d87cc152d510d"
+    "design-refs/todo-start-v3/todo-start-v3.html": "abf7f2676adfc494a916dcf32f901fe1dcf1edc264b74066e07d87cc152d510d",
+    "design-refs/todo-nudge-close-v1/todo-nudge-close-v1.html": "43e68f2aa418963582619eac2b46329ebd49e3a00c1177cb16684dc73d4aacb4",
+    "design-refs/todo-nudge-close-v1/dev.jpg": "333ae8c017aad31a206d71f6257410d0bbaa1acadbd67aac2abd3a23bd68e555",
+    "design-refs/todo-nudge-close-v1/disc-full.png": "1eaf0b07c95c13a545843233a875b228db3b243db4f92190982f4467989df596",
+    "design-refs/todo-nudge-close-v1/mentor.png": "584c557c57cd2211cc96f449f6838f7b71f0f9c912096ba773685d13250bb755",
+    "design-refs/todo-nudge-close-v1/screens/01-nudge-replies-to-everyone.jpg": "b22d92120c90e6ad18cf4dad206da9d2b9fdfc9aff1f9197acc9b807b100ac01",
+    "design-refs/todo-nudge-close-v1/screens/02-nudge-no-reply-means-no.jpg": "ccd7840f971cf54246b996deaad967ed95203fda67df5ede930c298779f8859f",
+    "design-refs/todo-nudge-close-v1/screens/03-nudge-policy-not-saved.jpg": "737ec97ad5645f441c5ecfe09a0b91ff5c56783af1a0657cdb508cf3d2c1fffd",
+    "design-refs/todo-nudge-close-v1/screens/04-nudge-ready-to-log.jpg": "315b79b51915667d48e382f7f826b0b829c353fa809d7e83837efd5e9ce40b57",
+    "design-refs/todo-nudge-close-v1/screens/05-close-no-reply-means-no.jpg": "06ff17a443ba1bcf07b50aaca1ba7e94bb35e072097144d8b76bec90090abda9",
+    "design-refs/todo-nudge-close-v1/screens/06-close-give-it-longer.jpg": "c6a25a066bf4c300aa740db9ae6e352197d7d3cddf0c6286c058fa3912212ec0",
+    "design-refs/todo-nudge-close-v1/screens/07-close-replies-to-everyone.jpg": "8671ee8dd1682b892eb52df450ef930cf99650f8fa7215436428e175cbc0c9e2",
+    "design-refs/todo-nudge-close-v1/screens/08-close-policy-not-saved.jpg": "fccb82ef6ae6a410dffb8946c2f0ee3dac28ae4f455f94d5619573a823caaadd",
+    "design-refs/todo-nudge-close-v1/screens/09-close-switched-to-nudge.jpg": "1063dfda9ae098b762aa5c9777e980401603d0a6e13d1a4fc1101441db324a84",
+    "design-refs/todo-nudge-close-v1/screens/10-nudge-switched-to-close.jpg": "ee11dca006db1ca35c728c4956edb8b3b9fbb75f49bfaf9d5db149224ff809ae"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

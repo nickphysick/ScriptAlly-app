@@ -10,6 +10,7 @@
  * ⚠️ IT DECIDES NOTHING THE DESKTOP DID NOT. A write here is the desktop's write, in the desktop's order; what a page does
  *    after it (select the next task, show a toast) stays the page's own. The TD52 locks hold the desktop to its baseline.
  */
+import { GAP_OF_NEED, contactPrefsOf, settledPath, settledRestorePath, type SettleGap } from "../../../lib/contactPrefs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
 import { assembleBoardColumns, flagForCard } from "../../../lib/todoColumns";
@@ -19,7 +20,7 @@ import { SWEEP_NEED, groupFor, trayItem, type TrayDb, type TrayItem } from "../.
 import { doneTabRows, quietSuggestion, wsTasks, type QuietFacts, type WsTask } from "../../../lib/todoWs";
 import { clearedThisWeek, type ClearedAct } from "../../../lib/todoCleared";
 import { setAsideItems, setAsideLabel, switchedOffRules, RULE_TITLE, type SetAsideItem } from "../../../lib/taskSettings";
-import { flagKeyForTask, taskFlagId } from "../../../lib/taskFlags";
+import { flagKeyForTask, taskFlagId, isFlagSuppressing, subjectChange } from "../../../lib/taskFlags";
 import { setAsideRules } from "../../../lib/todoSetAside";
 import { snoozeCardWrites } from "../snoozeWrites";
 import { cardJourneyHosted, openCardJourney, openQueryPanel, openResponse, responseHosted } from "../../../lib/queryPanelStore";
@@ -30,10 +31,10 @@ import { commitCardSave } from "../../../lib/agentCardSave";
 import { addDays, dayDiff, fmt, toDay, todayDay } from "../../../lib/queryActions/dates";
 import { ActivityType, QueryStatus, type TaskFlag, type UserTask } from "../../../types";
 import { nrmnOf, lastSendDay } from "../../queryActions/journeys/common";
-import { policyCloses } from "../../../lib/taskPrecedence";
+import { nrmnSaved, policyCloses } from "../../../lib/taskPrecedence";
 import { buildFlow, type Answers, type Flow } from "./wsFlows";
 import { dayFromYmd } from "./WsControls";
-import { queriesMissingMaterials } from "../../../lib/queryMaterialsGap";
+import { materialsSetAside, queriesMissingMaterials } from "../../../lib/queryMaterialsGap";
 import { agentPrimary } from "../../../lib/agentDisplay";
 import type { DismissChoice, SnoozeLimit } from "./WsPops";
 
@@ -53,8 +54,8 @@ export function useWsCore(now: number) {
 
   /* ── the one board, and the tasks it holds ── */
   const { cols, hkGroups } = useMemo(() => assembleBoardColumns({
-    tasks, userTasks, queries, agents, manuscripts, taskFlags, activities, now, today: localYMD(now), mutedTaskRules: currentUser?.mutedTaskRules,
-  }), [tasks, userTasks, queries, agents, manuscripts, taskFlags, activities, now, currentUser?.mutedTaskRules]);
+    tasks, userTasks, queries, agents, manuscripts, taskFlags, activities, now, today: localYMD(now), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
+  }), [tasks, userTasks, queries, agents, manuscripts, taskFlags, activities, now, currentUser?.mutedTaskRules, currentUser?.todoPrefs]); // eslint-disable-line react-hooks/exhaustive-deps
   const live: BoardCard[] = useMemo(() => [...cols.todo, ...cols.today], [cols]);
 
   const trayDb: TrayDb = useMemo(() => ({ queries, agents, manuscripts, userTasks, activities, packages, taskFlags, hkGroups }),
@@ -64,7 +65,11 @@ export function useWsCore(now: number) {
   const memberIds = useCallback((i: TrayItem) => (groupFor(i.card, trayDb)?.members ?? []).map((m) => m.agentId).filter((x): x is string => !!x), [trayDb]);
   /* v51.1 — the materials bulk card ("12 queries have no record of what you sent") is one row per query, each naming its
      agent; its queries are the board's own (queriesMissingMaterials, the same call db.tsx makes to raise the card) */
-  const gaps = useMemo(() => queriesMissingMaterials({ queries, activities, agents, manuscripts, displayName: agentPrimary }), [queries, activities, agents, manuscripts]);
+  /* nudge or close v1 · Phase 5 — the engine's own list: a query set aside ("I don't know") is out, one at a time */
+  const gaps = useMemo(() => {
+    const aside = materialsSetAside(taskFlags, (f) => { const fl = taskFlags.find((x) => x.taskType === f.taskType && x.queryId === f.queryId); return !!fl && isFlagSuppressing(fl, now, subjectChange(fl, activities)?.ms); });
+    return queriesMissingMaterials({ queries, activities, agents, manuscripts, displayName: agentPrimary }).filter((g) => !aside.has(g.queryId));
+  }, [queries, activities, agents, manuscripts, taskFlags, now]);
   const gapMembers = useCallback((i: TrayItem) => (i.card.taskType === "materials_unrecorded_bulk" ? gaps.map((g) => ({ queryId: g.queryId, agentId: g.agentId })) : []), [gaps]);
   const all = useMemo(() => wsTasks(items, agents, sweepNeed, memberIds, now, gapMembers, queries), [items, agents, sweepNeed, memberIds, now, gapMembers, queries]);
   /** the card a task's flag sits on: a sweep member's own card */
@@ -77,14 +82,14 @@ export function useWsCore(now: number) {
   /* ── the task's facts the flows read ── */
   const quietFacts = useCallback((t: WsTask): QuietFacts => {
     const q = t.query;
-    if (!q) return { nudgedOn: null, nrmn: false, windowWeeks: null };
+    if (!q) return { nudgedOn: null, nrmn: false, windowWeeks: null, policy: null };
     const since = lastSendDay(q);
     const nudges = activities.filter((a) => a.queryId === q.id && a.activityType === ActivityType.NUDGE_SENT).map((a) => toDay(a.date)).filter((d): d is Date => !!d);
     const lastN = toDay(q.lastNudgeSentDate);
     const all2 = lastN ? [...nudges, lastN] : nudges;
     const after = all2.filter((d) => !since || d.getTime() >= since.getTime()).sort((a, b) => b.getTime() - a.getTime());
     const wk = typeof t.agent?.responseTimeWeeks === "number" && t.agent.responseTimeWeeks > 0 ? t.agent.responseTimeWeeks : null;
-    return { nudgedOn: after[0] ?? null, nrmn: nrmnOf(q, t.agent ?? null), windowWeeks: wk };
+    return { nudgedOn: after[0] ?? null, nrmn: nrmnOf(q, t.agent ?? null), windowWeeks: wk, policy: nrmnSaved(q, t.agent ?? null) };
   }, [activities]);
 
   const limitFor = useCallback((t: WsTask): SnoozeLimit => {
@@ -142,6 +147,33 @@ export function useWsCore(now: number) {
    * The dismiss choices that write: delete, a switched-off rule, "Not stated", and the plain dismiss. `null` where the
    * choice wrote nothing; `"error"` where the save was refused. ("logit", "card" and "withdraw" are the page's own.)
    */
+  /**
+   * To-do nudge or close v1 · Phase 5 — HOUSEKEEPING'S "I DON'T KNOW", recorded per gap only (it was Dismiss: one flag on
+   * the agent hid every gap; the batch's one flag hid every query, new ones too).
+   *   · an agent's gap (reply time, what they ask for, wishlist): that one gap settled (contactPrefs `settled`) — the
+   *     agent's card shows it "Not known", it leaves every count, and it is changed there
+   *   · what you sent on one query: that query's own record, set aside (`materials_unrecorded` on the query): listed in
+   *     the Done tab's Set aside with Bring back, and back on its own if anything newer happens on the query
+   * Null where the task has no such gap.
+   */
+  const unknownTarget = (t: WsTask, queryId: string | null): { gap: SettleGap; agentId: string } | { queryId: string } | null => {
+    if (t.kind === "fix" && t.agent && t.need) return { gap: GAP_OF_NEED[t.need], agentId: t.agent.id };
+    if (queryId && (t.kind === "batch" || (t.kind === "other" && (t.item.card.taskType === "materials_unrecorded" || t.item.card.taskType === "materials_unrecorded_bulk")))) return { queryId };
+    return null;
+  };
+  const unknownWrite = async (t: WsTask, queryId: string | null): Promise<WsWritten | null> => {
+    const g = unknownTarget(t, queryId);
+    if (!g) return null;
+    if ("gap" in g) {
+      const prefs = contactPrefsOf(currentUser, new Date(now));
+      const before = prefs.settled;
+      await updateUserPaths(settledPath(prefs, g.agentId, g.gap));
+      return { msg: "Saved as Not known.", undo: async () => { await updateUserPaths(settledRestorePath(before)); }, back: true };
+    }
+    const key = { taskType: "materials_unrecorded", queryId: g.queryId };
+    await upsertTaskFlag(key, { skippedAt: new Date().toISOString() });
+    return { msg: "Set aside.", undo: async () => { await upsertTaskFlag(key, { skippedAt: null }); }, back: true };
+  };
   const dismissWrite = async (t: WsTask, c: DismissChoice): Promise<WsWritten | "error" | null> => {
     if (c === "delete" && t.userTask) {
       const was = t.userTask;
@@ -177,7 +209,9 @@ export function useWsCore(now: number) {
   };
 
   /* ── the Snoozed and Done tabs ── */
-  const aside: SetAsideItem[] = useMemo(() => setAsideItems(currentUser, taskFlags, agents, queries, now), [currentUser, taskFlags, agents, queries, now]);
+  /* ⚠️ To-do nudge or close v1 · Phase 5 — WITH THE ACTIVITIES. Without them nothing ever looked newer than a dismissal, so
+     a task that had come back on its own (something newer on its query) was still listed as set aside. */
+  const aside: SetAsideItem[] = useMemo(() => setAsideItems(currentUser, taskFlags, agents, queries, now, activities), [currentUser, taskFlags, agents, queries, now, activities]);
   const snoozed = aside.filter((a) => a.kind === "snooze");
   const dismissed = aside.filter((a) => a.kind !== "snooze");
   const done: ClearedAct[] = useMemo(() => clearedThisWeek({ activities, taskFlags, userTasks, queries, agents }, now), [activities, taskFlags, userTasks, queries, agents, now]);
@@ -200,7 +234,12 @@ export function useWsCore(now: number) {
     }
   };
   /** the Done tab's rows, this week only; their number is the header's "cleared this week" and the tab's count */
-  const doneRows = doneTabRows(done, dismissed, asideTitle, now);
+  /* Phase 5 — the Done tab's rows are what was cleared this week; what was set aside is its own list (`setAsideRows`),
+     with no weekly cut-off */
+  const doneRows = doneTabRows(done, [], asideTitle, now);
+  /** Phase 5 — THE SET ASIDE LIST: every dismissal still holding, newest first, each with Bring back (a switched-off rule
+   *  stays in "Tasks you've switched off") */
+  const setAsideRows = dismissed.filter((a) => a.kind === "dismiss");
   /** v52 (7 Nov): the rules switched off for every agent */
   const offRows = switchedOffRules(currentUser?.mutedTaskRules, currentUser?.todoPrefs?.switchedOffAt);
 
@@ -261,8 +300,8 @@ export function useWsCore(now: number) {
   };
 
   return {
-    db, today, todayYmd, hkGroups, items, all, cardOf, quietFacts, limitFor, snoozeTask, snoozeWords, openCard, dismissWrite, ownDoneWrite,
-    snoozed, dismissed, done, asideTitle, doneRows, offRows, bringBackWrite, makeFlow,
+    db, today, todayYmd, hkGroups, items, all, cardOf, quietFacts, limitFor, snoozeTask, snoozeWords, openCard, dismissWrite, unknownTarget, unknownWrite, ownDoneWrite,
+    snoozed, dismissed, done, asideTitle, doneRows, setAsideRows, offRows, bringBackWrite, makeFlow,
   };
 }
 

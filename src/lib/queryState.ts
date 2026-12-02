@@ -173,13 +173,13 @@ export function daysQuiet(r: StateInput, c: Ctx): number | null {
  * v152.2 §3.2 — on a Gone quiet query, does Close it lead (else Nudge)? The quiet window decides when a query is Gone
  * quiet; this decides what it asks for: a nudged query, or one 8 weeks past its reply date (an undated stage counts
  * from its own day, and is past the 84-day mark by the time it is quiet), leads with Close it — and (v2, widened v2.1)
- * one whose policy says no reply means no (`policyCloses`: every stage waiting on the agent), always.
+ * one whose policy says no reply means no (`policyCloses`: at query stage), always.
  */
 export const CLOSE_LEADS_DAYS = 56;
 export function closeLeads(r: StateInput, c: Ctx): boolean {
   if (queryState(r, c) !== "quiet") return false;
   /* ⚠️ Expected back v2 (29 Nov) — NO REPLY MEANS NO IS CLOSED, NOT NUDGED. The agent's own policy makes the silence a
-     pass, so at every stage waiting on the agent (v2.1, the one rule `policyCloses`) Close it leads from the day it goes
+     pass, so at query stage (the one rule `policyCloses`; v2.1 said every waiting stage, To-do nudge or close v1 narrowed it) Close it leads from the day it goes
      quiet — 14 days past the date — as the To-do task (`replyTask`, the same rule) says. Nudging them goes against their
      own policy. */
   if (policyCloses(r.status, r.nrmn)) return true;

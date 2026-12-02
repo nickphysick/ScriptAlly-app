@@ -152,6 +152,8 @@ export interface BoardInput {
   today: string; // "YYYY-MM-DD" local
   now: number;
   mutedTaskRules?: string[]; // Task Settings (engine tasks are already mute-filtered upstream)
+  /** To-do nudge or close v1 · Phase 5 — the gaps answered "I don't know" (contactPrefs `settled`): out of every group and count */
+  hkSettled?: readonly string[];
 }
 
 /** Defensive ms from a Timestamp | ISO string | Date (the audit fields are `any`). */

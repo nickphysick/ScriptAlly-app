@@ -438,7 +438,9 @@ describe("⚠️ a delay writes through the snooze primitive, never through a co
     expect(page).toContain("snooze: (c, days, label) => snoozeCard(c, days, label)");
     /* the mute is the per-QUERY one. `hideType` mutes the RULE for every query and would be the
        wrong affordance under "stop asking about THIS one". */
-    expect(page).toContain('dismissTask(c.taskType, c.relatedRecordId, "permanent")');
+    /* RE-POINTED (To-do nudge or close v1 · Phase 4): still this task's own flag, now set aside (dated) — never the
+       permanent mute */
+    expect(page).toContain("void upsertTaskFlag(key, { skippedAt: new Date().toISOString() });");
     /* ⚠️ NOT `slice("paneHost")` — IT IS A `const`, AND THE HELPER SAID SO, LOUDLY. `slice` anchors
        on `function <name>` and named the missing anchor rather than widening to the rest of the
        file, which is the behaviour `sliceBetween`'s own rule asks for. The claim is about one line

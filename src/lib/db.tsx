@@ -145,10 +145,11 @@ import { expectedFor } from "./qcSummary";
    same predicate the tracker's ghost rung uses, and `elapsedPhrase` is the app's one scaled figure. */
 import { scheduledReminder } from "./nudgeState";
 import { elapsedPhrase, daysBetween } from "./elapsed";
-import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, MUTED_UNTIL, subjectChange } from "./taskFlags";
+import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, oldMuteKeys, subjectChange, MUTED_UNTIL } from "./taskFlags";
 import { homeCountrySeed } from "./territory";
-import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID } from "./queryMaterialsGap";
+import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID, materialsSetAside, bulkToPerQuery } from "./queryMaterialsGap";
 import { agentPrimary } from "./agentDisplay";
+import { contactPrefsOf } from "./contactPrefs";
 import { agentTaskNeeds, taskSurvivesMute } from "./todoHousekeeping";
 import { buildOfferDecisionWrites, hasOfferDecision, OfferDecision } from "./offerDecision";
 import { applyUserPaths, type UserPaths } from "./userPaths";
@@ -248,7 +249,8 @@ function formatHumanDate(dateInput: string | Date | undefined): string {
  * `("fixed snooze", 0)` — a nearest neighbour that resolved to "keep the existing snooze". A type
  * that cannot express a choice the UI offers is the wrong type; see `dismissTask` for the measure.
  */
-export type DismissType = "permanent" | "fixed snooze" | "custom date" | "lift";
+/** To-do nudge or close v1 · Phase 4 — no "permanent": nothing mutes a task for ever */
+export type DismissType = "fixed snooze" | "custom date" | "lift";
 
 /** Query actions v1 — additive options for `addQuery`: the seed's event key and its details line. */
 export interface AddQueryOpts {
@@ -320,6 +322,9 @@ interface DbContextType {
   tasks: Task[];
   /** v5.1 §I.5 — `tasks` before the rule mutes (`mutedTaskRules`) are applied: what a switched-off rule would raise */
   tasksIgnoringMutes: Task[];
+  /** To-do nudge or close v1 · Phase 6 — every derived task before the writer's stances (snoozed, set aside) and the rule
+   *  mutes: a figure about QUERIES (Analytics' "past nudge date") reads this, so setting a task aside never changes it */
+  tasksDerived: Task[];
   /** v5.1 §I.4 — a flag put back exactly as it was (whole, or absent) */
   restoreTaskFlag: (id: string, flag: TaskFlag | null) => Promise<void>;
   login: (email: string, password?: string) => Promise<boolean>;
@@ -696,6 +701,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [taskFlags, setTaskFlags] = useState<TaskFlag[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksIgnoringMutes, setTasksIgnoringMutes] = useState<Task[]>([]);
+  const [tasksDerived, setTasksDerived] = useState<Task[]>([]);
 
   // Temporary buffer to retain signup pen names
   const signupTempNameRef = useRef<string | null>(null);
@@ -1362,9 +1368,11 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
        ⚠️ AND THE SINGLES ARE SUPPRESSED AT OR ABOVE THE THRESHOLD. Above it the board shows ONE
        bulk task instead, so a gap is never both a row and a member of a group — the same
        double-count `boardColumns` guards for sweeps. */
+    /* nudge or close v1 · Phase 5 — a query whose "what you sent" was set aside is out (its own flag), one at a time */
+    const matAside = materialsSetAside(taskFlags, (f) => { const fl = taskFlags.find((x) => x.taskType === f.taskType && x.queryId === f.queryId); return !!fl && isFlagSuppressing(fl, now.getTime(), subjectChange(fl, activities)?.ms); });
     const materialsGaps = queriesMissingMaterials({
       queries, activities, agents, manuscripts, displayName: agentPrimary,
-    });
+    }).filter((g) => !matAside.has(g.queryId));
     if (isBulkMaterialsGap(materialsGaps.length)) {
       calculatedTasks.push({
         id: "task-materials-bulk",
@@ -1413,6 +1421,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       }
     });
 
+    /* To-do nudge or close v1 · Phase 5 — the gaps the writer answered "I don't know", one at a time (contactPrefs) */
+    const hkSettled = contactPrefsOf(currentUser, now).settled;
     agents.forEach(a => {
       // Dream-agent nudge: 5★, stated open (the line says "is open to subs"), and not set aside.
       if (a.starRating === 5 && a.submissionStatus === SubmissionStatus.OPEN && !a.setAside) {
@@ -1434,7 +1444,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       }
 
       // Shared predicate — the SAME per-field list drives the drawer's needs-highlight + clearing.
-      if (agentTaskNeeds(a, queries).length > 0) {
+      if (agentTaskNeeds(a, queries, hkSettled).length > 0) {
         calculatedTasks.push({
           id: `task-dq-${a.id}`,
           priority: "suggested",
@@ -1458,19 +1468,21 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
        would raise if it were back on ("Would raise · n tasks"), derived here because this is where tasks are made */
     const stanceKept = (t: Task) => {
       const flag = taskFlags.find(f => flagMatchesTask(f, t.taskType, t.relatedRecordId));
-      return !(flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== "offer_received");
+      /* nudge or close v1 · Phase 5 — the bulk card's own flag is not honoured: its gaps are each their own record */
+      return !(flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== "offer_received" && t.taskType !== "materials_unrecorded_bulk");
     };
     setTasksIgnoringMutes(calculatedTasks.filter(stanceKept));
+    setTasksDerived(calculatedTasks);
     const activeTasks = calculatedTasks.filter(t => {
       const flag = taskFlags.find(f => flagMatchesTask(f, t.taskType, t.relatedRecordId));
       // Offers are EXEMPT from snooze-HIDING (journey-logic P4): "I need time" renders the card
       // QUIETER, never hidden — the flag survives to the board, which derives quiet/wake.
       /* v5.1 §I.2 — a dismissal holds only while nothing newer is stored on its query (`subjectChange`) */
-      if (flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== "offer_received") return false;
+      if (flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== "offer_received" && t.taskType !== "materials_unrecorded_bulk") return false;
       // Rule-scope mute ("Stop asking → All of them"): silence the reminder everywhere from this one
       // point. data_quality_poor dies only when ALL its remaining gaps are muted (todoHousekeeping).
       const ag = t.taskType === "data_quality_poor" ? agents.find(a => a.id === t.relatedRecordId) : undefined;
-      return taskSurvivesMute(t.taskType, ag, mutedRules, queries);
+      return taskSurvivesMute(t.taskType, ag, mutedRules, queries, hkSettled);
     });
 
     setTasks(activeTasks);
@@ -3978,6 +3990,32 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   };
 
   /**
+   * To-do nudge or close v1 · Phase 4 (Nick, 2 Dec) — NO MUTE LASTS FOR EVER. A flag still carrying the old permanent mute
+   * (`MUTED_UNTIL`, year 3000: "Stop nudging", the tasks pop-up's tick, a nudge logged with no check-back date, the
+   * legacy dismissedTasks) becomes a set-aside item dated today — `skippedAt`, listed in the Done tab's Set aside with
+   * Bring back, and a query's comes back on its own when anything newer happens on it. Idempotent: once written, the
+   * flag no longer carries the mute. Nothing writes `MUTED_UNTIL` any more (src/lib/noPermanentMute.test.ts).
+   */
+  useEffect(() => {
+    if (!currentUser || !taskFlagsReady) return;
+    const at = new Date().toISOString();
+    for (const key of oldMuteKeys(taskFlags)) void upsertTaskFlag(key, { snoozedUntil: null, skippedAt: at });
+    /* Phase 5 — an old bulk "what you sent" flag becomes per-query records (lib/queryMaterialsGap `bulkToPerQuery`), then
+       is resolved: a new gap is never hidden by it */
+    const bulk = taskFlags.find((f) => f.taskType === "materials_unrecorded_bulk" && !f.resolvedAt && (f.skippedAt || f.snoozedUntil));
+    if (bulk && collectionsReady && activitiesReady) {
+      const gaps = queriesMissingMaterials({ queries, activities, agents, manuscripts, displayName: agentPrimary });
+      const sentMs = (id: string) => { const t = Date.parse(String(queries.find((q) => q.id === id)?.dateSent ?? "")); return Number.isFinite(t) ? t : null; };
+      void (async () => {
+        for (const r of bulkToPerQuery({ skippedAt: bulk.skippedAt, snoozedUntil: bulk.snoozedUntil === MUTED_UNTIL ? undefined : bulk.snoozedUntil }, gaps, sentMs)) {
+          await upsertTaskFlag({ taskType: "materials_unrecorded", queryId: r.queryId } as TaskFlagKey, r.patch);
+        }
+        await upsertTaskFlag({ taskType: bulk.taskType, ...(bulk.queryId ? { queryId: bulk.queryId } : {}) } as TaskFlagKey, { resolvedAt: at });
+      })();
+    }
+  }, [taskFlags, taskFlagsReady, currentUser?.id, collectionsReady, activitiesReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /**
    * Stop suggesting a derived task — the writer's stance, persisted as a taskFlag and nothing else.
    *
    * ⚠️ IT WRITES NO ACTIVITY, AND UNTIL 21 SEP IT DID. This function special-cased `nudge_overdue`
@@ -4018,11 +4056,10 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       return;
     }
 
-    // fixed snooze → snoozedUntil in N days; permanent → the indefinite mute. ("custom date" flows
-    // through logNudge, not here, and keeps whatever the flag already carried.)
+    // fixed snooze → snoozedUntil in N days. ("custom date" flows through logNudge, not here, and keeps whatever the
+    // flag already carried.) There is no permanent mute (To-do nudge or close v1 · Phase 4).
     const snoozedUntil =
       dismissType === "fixed snooze" ? new Date(Date.now() + snoozeDays! * DAY_MS).toISOString()
-      : dismissType === "permanent" ? MUTED_UNTIL
       : undefined;
     await upsertTaskFlag(key, { snoozedUntil, bumpSnooze: true });
   };
@@ -4054,17 +4091,12 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
            nudge fields (exactly what updateQuery wrote here). Either both land or neither.
        2 — after it, and unable to fail the nudge: the PROJECTION twin in the global feed (same build,
            same id), and the task flag that hides nudge_overdue until the check-back date.
-           ⚠️ A DISMISSAL WITH NO RESURFACE DATE IS THE MUTE (journey round, Phase 5): the writer
-           answered "don't ask again", so the suggestion stops for THIS query rather than returning.
-           `MUTED_UNTIL` is the same indefinite value `dismissTask(…, "permanent")` writes, so the
-           two doors reach one state rather than two that have to be kept in step. */
+           ⚠️ To-do nudge or close v1 (Nick, 2 Dec): no check-back date is no longer the permanent mute —
+           it is a dated hold, the agent's reply time from the nudge (or six weeks). */
     const r = await commitNudge(db, currentUser.id, queryId, actId, writes, {
       writeTwin: () => addActivity({ ...writes.activity, id: actId }),
-      writeFlag: () => upsertTaskFlag(flagKeyForTask("nudge_overdue", queryId), {
-        snoozedUntil: writes.dismissal.dismissType === "custom date"
-          ? writes.dismissal.resurfaceDate
-          : MUTED_UNTIL,
-      }),
+      /* To-do nudge or close v1 — always the day it comes back: no check-back date is a dated hold (lib/logNudge `nudgeHoldISO`) */
+      writeFlag: () => upsertTaskFlag(flagKeyForTask("nudge_overdue", queryId), { snoozedUntil: writes.dismissal.resurfaceDate }),
     }, q as unknown as { nudgeDate?: unknown });
     return r.success ? { success: true, activityId: actId, prior } : { success: false, error: r.error };
   };
@@ -4196,6 +4228,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         migrateDismissedTasks,
         tasks,
         tasksIgnoringMutes,
+        tasksDerived,
         restoreTaskFlag,
         login,
         signup,

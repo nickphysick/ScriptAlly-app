@@ -22,6 +22,7 @@ import type { BoardCard } from "../../../lib/todoBoard";
 import {
   NO_WS_FILTERS, WS_GROUPINGS, WS_GROUPS, breakdownOf, mentorLine, passes, milestoneFor, stageVars, wsSections, wsStage,
   type DoneRow, type WsFilters, type WsGrouping, type WsTask,
+  nudgeOrCloseTitle,
 } from "../../../lib/todoWs";
 import { RULE_OFF_WORDS, RULE_TITLE, RULE_PLAIN, type SetAsideItem } from "../../../lib/taskSettings";
 import { openQueryPanel } from "../../../lib/queryPanelStore";
@@ -228,7 +229,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 60000); return () => window.clearInterval(id); }, []);
   /* To-do on the phone v1, Phase A: the workspace's brain is useWsCore, shared with the phone (moved, unchanged) */
   const core = useWsCore(now);
-  const { today, todayYmd, hkGroups: _hk, all: liveAll, quietFacts, limitFor, snoozeTask, openCard, snoozed, doneRows, asideTitle, offRows } = core;
+  const { today, todayYmd, hkGroups: _hk, all: liveAll, quietFacts, limitFor, snoozeTask, openCard, snoozed, doneRows, setAsideRows, asideTitle, offRows } = core;
   void _hk;
 
   /* v53 (D10): while a logged task is stamped and slides out it stays in the tray (the save has already taken it off
@@ -315,6 +316,15 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const view = sel ?? startT;
   useEffect(() => { rememberTodoTask(arrScope, selKey); }, [arrScope, selKey]);
   const [A, setA] = useState<Answers>({});
+  /* To-do nudge or close v1 · Phase 3 — THE OTHER WAY OUT. A nudge's desk switches to closing it (or giving it longer), a
+     gone-quiet desk to a nudge, in place: the switch is the desk's answers (`A.j`), so the answers of the journey left are
+     dropped with it. The desk is built as the other kind (`reKind`); the list's row, the task's key and its snooze stay
+     its own. Each journey saves exactly what it saves today (wsFlows `nudgeFlow`, `quietFlow`). */
+  const jWay: "close" | "nudge" | null = A.j === "close" || A.j === "nudge" ? A.j : null;
+  /* nudge or close v1 · Phase 3 — the nudge and gone-quiet desks have no Dismiss: every way out leaves a true record
+     (log the nudge, close it, give it longer) or Snooze */
+  const noDismiss = (x: WsTask | null): boolean => !!x && (x.kind === "nudge" || x.kind === "quiet");
+  const reKind = (x: WsTask | null): WsTask | null => (x && jWay && (x.kind === "nudge" || x.kind === "quiet") ? { ...x, kind: jWay === "close" ? "quiet" : "nudge" } : x);
   const [qi, setQi] = useState(0);
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -464,6 +474,23 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     flash(w.msg, w.undo ? async () => { await w.undo!(); if (w.back) go(t.key); } : undefined);
   };
 
+  /* To-do nudge or close v1 · Phase 5 — housekeeping's Dismiss is "I don't know", recorded per gap (useWsCore
+     `unknownWrite`): an agent's one gap settled as Not known, or one query's "what you sent" set aside. A batch stays
+     open on its next query. */
+  const unknownQuery = (t: WsTask): string | null => (t.kind === "batch" ? bCur?.queryId ?? null : t.query?.id ?? null);
+  const houseUnknown = (t: WsTask | null): boolean => !!t && !!core.unknownTarget(t, unknownQuery(t));
+  const doUnknown = async (t: WsTask) => {
+    if (busy || held) return;
+    const qid = unknownQuery(t);
+    let w: Awaited<ReturnType<typeof core.unknownWrite>>;
+    try { w = await core.unknownWrite(t, qid); } catch { flash("Couldn’t save that. Nothing was changed."); return; }
+    if (!w) return;
+    if (t.kind === "batch" && bRemaining.length > 1) { setA({}); setQi(0); flash(w.msg, w.undo); return; }
+    const next = nextKeyAfter(t);
+    go(next);
+    flash(w.msg, w.undo ? async () => { await w!.undo!(); go(t.key); } : undefined);
+  };
+
   /* ── the Snoozed and Done tabs ── */
   const clearedN = doneRows.length;
   const turnOn = async (rule: string) => {
@@ -490,7 +517,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* ── the flow on the desk ── */
   const qLog = useQueryLog(currentUser?.id ?? null, (view?.kind === "batch" ? batchFocus : null) ?? deskT?.query?.id ?? null);
   const userFirst = (currentUser?.name ?? "").trim().split(/\s+/)[0] || "";
-  const flow: Flow | null = useMemo(() => core.makeFlow(view, deskT, A, setA, (m) => flash(m)),
+  const flow: Flow | null = useMemo(() => core.makeFlow(reKind(view), reKind(deskT), A, setA, (m) => flash(m)),
     [view, deskT, A, today, currentUser?.id, userFirst, queries, agents, manuscripts, activities, taskFlags]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* To-do journeys v1 · Phases 4–5 — A SEND (partial, full, revision) AND AN OFFER TO ANSWER ARE ASKED ON THE DESK. On the
@@ -511,10 +538,16 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const jLeft = jSend ? sendLeft(jSend) : jOffer && jCtx ? offerLeft(jOffer, jCtx) : 0;
   /* To-do journeys v1 · Phase 6 — CLOSE OR KEEP WAITING on the desk: the Gone quiet flow's own answers (`act`, `why`,
      `weeks`), so its own saves run; "Give it longer" is the flow's hold (Keep waiting), in weeks */
-  const cAns: CloseAnswers | null = view?.kind === "quiet" && deskT?.query && flow ? {
+  const cAns: CloseAnswers | null = reKind(view)?.kind === "quiet" && deskT?.query && flow ? {
     act: A.act === "close" || A.act === "wait" || A.act === "replied" ? A.act : null, weeks: typeof A.weeks === "number" ? A.weeks as number : 4, wkOk: A.wkOk === true,
   } : null;
   const setC = (p: Partial<CloseAnswers>) => setA((a) => ({ ...a, ...p, ...(p.act ? { why: p.act === "close" ? "noreply" : undefined, weeks: typeof a.weeks === "number" ? a.weeks : 4 } : {}) }));
+  /* nudge or close v1 · Phase 3 — the switch: the other journey, its answers fresh ("Close it" and "Give it longer" arrive
+     picked, as the ref's links say); the calendar and any pop close with it */
+  const switchWay = (j: "close" | "nudge", act?: "close" | "wait") => {
+    setA(j === "close" && act ? { j, act, weeks: 4, ...(act === "close" ? { why: "noreply" } : {}) } : { j });
+    setQi(0); setNudgeOther(false); setPop(null);
+  };
   /* the full-screen moment after "I accepted" (Phase 5), the one exception to the corner card */
   const [signed, setSigned] = useState<Signed | null>(null);
 
@@ -763,7 +796,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       else if (matchesShortcut(SHORTCUTS.todoUp, e) && tab === "todo") { e.preventDefault(); move(-1); }
       else if (matchesShortcut(SHORTCUTS.todoSearch, e)) { e.preventDefault(); openSearch(); }
       else if (matchesShortcut(SHORTCUTS.todoSnooze, e) && sel && !held && !adding) { e.preventDefault(); setPop({ kind: "snooze", opener: snzRef.current }); }
-      else if (matchesShortcut(SHORTCUTS.todoDismiss, e) && sel && !held && !adding) { e.preventDefault(); setPop({ kind: "dismiss", opener: disRef.current }); }
+      else if (matchesShortcut(SHORTCUTS.todoDismiss, e) && sel && !held && !adding && houseUnknown(sel)) { e.preventDefault(); void doUnknown(sel); }
+      else if (matchesShortcut(SHORTCUTS.todoDismiss, e) && sel && !held && !adding && !noDismiss(sel)) { e.preventDefault(); setPop({ kind: "dismiss", opener: disRef.current }); }
       else if (matchesShortcut(SHORTCUTS.todoAdd, e)) { e.preventDefault(); setMile(null); setAdding(true); }
     };
     window.addEventListener("keydown", on);
@@ -1072,7 +1106,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       for (const r of doneRows) { const k = dayWord(r.ms, today); byDay.set(k, [...(byDay.get(k) ?? []), r]); }
       return (
         <>
-          <p className="tws-note">{clearedN ? <><b>{clearedN} cleared this week.</b> Anything you dismissed is here too, in case you change your mind.</> : "Nothing cleared yet this week."}</p>
+          <p className="tws-note">{clearedN ? <b>{clearedN} cleared this week.</b> : "Nothing cleared yet this week."}</p>
           {[...byDay].map(([k, list]) => (
             <React.Fragment key={k}>
               <div className="tws-dlab">{k}</div>
@@ -1086,6 +1120,21 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               ))}
             </React.Fragment>
           ))}
+          {/* To-do nudge or close v1 · Phase 5 — SET ASIDE: every task set aside and still holding, whenever it was, each with
+              Bring back; one that came back on its own is not listed */}
+          {setAsideRows.length ? (
+            <div data-tws="set-aside">
+              <div className="tws-dlab">Set aside</div>
+              {setAsideRows.map((a) => (
+                <div key={a.id} className="tws-ti" data-muted="" data-tws-aside={a.id}>
+                  <span className="tws-av" data-k="muted" aria-hidden="true">{DIS}</span>
+                  <span className="tws-tx"><b>{asideTitle(a)}</b><span>{a.at ? `Set aside ${fmt(new Date(a.at))}` : "Set aside"}</span></span>
+                  <span />
+                  <button type="button" className="tws-bb" onClick={() => void bringBack(a)}>Bring back</button>
+                </div>
+              ))}
+            </div>
+          ) : null}
           {offRows.length ? <button type="button" className="tws-offlink" data-tws="off-open" onClick={(e) => setOffPop(e.currentTarget)}>Tasks you’ve switched off ({offRows.length})</button> : null}
         </>
       );
@@ -1183,13 +1232,16 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     } else if (flow && nd) {
       /* To-do nudge desk v1 · Phase 2 — a nudge is one step: the sentence and its three clean answers (no rail, no
          numbers, no check step); Log it in the footer runs the flow's own commit */
-      main = <WsNudgeDesk t={t} nd={nd} today={today} stage={deskStage} otherOpen={nudgeOther} setOtherOpen={setNudgeOther} />;
+      main = <WsNudgeDesk t={t} nd={nd} today={today} stage={deskStage} otherOpen={nudgeOther} setOtherOpen={setNudgeOther}
+        ways={noDismiss(t) ? [{ k: "close", label: "Close it", go: () => switchWay("close", "close") },
+          ...(limitFor(t).ceiling >= 7 ? [{ k: "longer", label: "Give it longer", go: () => switchWay("close", "wait") }] : [])] : undefined} />;
     } else if (jSend && jCtx) {
       /* To-do journeys v1 · Phase 4 — the send asked on the desk (Card journeys v1's Mark sent, in place) */
       main = <WsSendDesk c={jCtx} agency={t.agency} s={jSend} ui={{ when: null, other: null, ...(jUi as Partial<SendUi>) }} set={setJ} setUi={setJUi} today={today} />;
     } else if (cAns && t.query && flow) {
       /* To-do journeys v1 · Phase 6 — close or keep waiting, one decision on the desk */
-      main = <WsCloseDesk t={t} q={t.query} facts={quietFacts(t)} a={cAns} set={setC} today={today} maxWeeks={Math.floor(limitFor(t).ceiling / 7)} />;
+      main = <WsCloseDesk t={t} q={t.query} facts={quietFacts(t)} a={cAns} set={setC} today={today} maxWeeks={Math.floor(limitFor(t).ceiling / 7)}
+        ways={noDismiss(t) ? [{ k: "nudge", label: `Nudge ${t.first} instead`, go: () => switchWay("nudge") }] : undefined} />;
     } else if (jOffer && jCtx) {
       /* To-do journeys v1 · Phase 5 — the offer answered on the desk (Card journeys v1's Answer an offer, in place) */
       main = <WsOfferDesk c={jCtx} s={jOffer} ui={{ when: null, ...(jUi as Partial<OfferUi>) }} set={setJ} setUi={setJUi} today={today} />;
@@ -1352,7 +1404,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const footBtns = (
       <>
           <button ref={snzRef} type="button" className="tws-sb" aria-label="Snooze" title="Snooze (S)" aria-expanded={pop?.kind === "snooze"} onClick={(e) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: e.currentTarget })}>{ZZ}<span>Snooze</span><kbd>S</kbd></button>
-          <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>
+          {houseUnknown(t) && !start ? <button type="button" className="tws-sb" data-tws="unknown" title="I don’t know (D)" onClick={() => void doUnknown(t)}>{DIS}<span>I don’t know</span><kbd>D</kbd></button>
+            : noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>}
       </>
     );
     const foot = (
@@ -1392,7 +1445,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           <div className="tws-wh" data-band={band}>
             {start ? <><h2 data-twa="title">Where to start</h2><span className="tws-sp" />
               {doneToday > 0 ? <span className="tsv-done" data-tsv="done">{TICK}<span><b>{doneToday}</b> done today</span></span> : null}</> : <>
-            <h2 data-tws="desk-title">{t.kind === "batch" && bCur ? `${t.first} · ${bRemaining.indexOf(bCur) + 1} of ${bRemaining.length}` : t.title}</h2>
+            <h2 data-tws="desk-title">{t.kind === "batch" && bCur ? `${t.first} · ${bRemaining.indexOf(bCur) + 1} of ${bRemaining.length}`
+              : noDismiss(t) && jWay ? nudgeOrCloseTitle(reKind(t)!.kind as "nudge" | "quiet", t.first) : t.title}</h2>
             {meta ? <span className="tws-m">{t.kind === "batch" ? t.agency || meta : meta}</span> : null}
             <span className="tws-sp" />
             {chip ? <span className="tws-dchip" data-late={chip.late ? "" : undefined}><b>{chip.b}</b>{chip.s ? ` ${chip.s}` : ""}</span> : null}

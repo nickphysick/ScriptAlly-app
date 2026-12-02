@@ -39,9 +39,10 @@ describe("v2 — no reply means no: Close it, not a nudge, 14 days past the date
     expect(queryState(row(13, false), c4)).toBe("agent");
     expect(NUDGE_GRACE_DAYS).toBe(14);
   });
-  it("v2.1 (replaces v152.2's Queried-only ruling): every stage waiting on the agent closes, not only Queried", () => {
-    expect(closeLeads(row(14, true, QueryStatus.PARTIAL_SENT), c4)).toBe(true);
-    expect(closeLeads(row(14, true, QueryStatus.FULL_SENT), c4)).toBe(true);
+  it("To-do nudge or close v1 (Nick, 2 Dec — replaces v2.1's every-stage rule): the policy closes at query stage only", () => {
+    expect(closeLeads(row(14, true, QueryStatus.QUERIED), c4)).toBe(true);
+    expect(closeLeads(row(14, true, QueryStatus.PARTIAL_SENT), c4)).toBe(false);
+    expect(closeLeads(row(14, true, QueryStatus.FULL_SENT), c4)).toBe(false);
     expect(closeLeads(row(14, false, QueryStatus.PARTIAL_SENT), c4)).toBe(false);
   });
   it("the stamped row, and the Next box say close", () => {

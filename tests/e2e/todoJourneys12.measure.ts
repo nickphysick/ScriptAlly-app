@@ -219,7 +219,8 @@ if (want("L6")) test("L6 · Snooze and Dismiss are words in the footer at 1280, 
       return { words: [...foot.querySelectorAll<HTMLElement>(".tws-sb")].map((b) => b.innerText.trim()), over: Math.round(Math.max(0, ...[...foot.children].map((c) => c.getBoundingClientRect().right - fr.right))) };
     });
     note(`L6.${kind}`, f);
-    expect.soft(f.words, `${kind}: Snooze and Dismiss, in words`).toEqual(["Snooze", "Dismiss"]);
+    /* RE-POINTED (To-do nudge or close v1 · Phase 3): the nudge and gone-quiet desks have no Dismiss — Snooze alone */
+    expect.soft(f.words, `${kind}: Snooze and Dismiss, in words`).toEqual(kind === "nudge" || kind === "quiet" ? ["Snooze"] : ["Snooze", "Dismiss"]);
     expect.soft(f.over, `${kind}: nothing past the footer's edge`).toBe(0);
   }
 });

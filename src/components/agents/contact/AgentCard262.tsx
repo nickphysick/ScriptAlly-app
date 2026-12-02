@@ -31,7 +31,8 @@ import { agentInitials, agentPrimary } from "../../../lib/agentDisplay";
 import { addedLabel } from "../../../lib/contactList";
 import { hrefFor } from "../../../lib/quickAdd";
 import { type AgentCard24Props, RemoveConfirm, useCardModel } from "./AgentCard24";
-import { acColours, acFoot, acPill, acTone, askList, factBoxes, factBoxesShown, finishItems, finishShare, queryBoxLine, type AcAct } from "../../../lib/agentCardV2";
+import { acColours, acFoot, acPill, acTone, askList, factBoxes, factBoxesShown, finishItems, finishShare, queryBoxLine, FINISH_WORDS, type AcAct } from "../../../lib/agentCardV2";
+import { GAP_FOCUS } from "../../../lib/contactHousekeeping";
 import { NxBox, TICK } from "../../queries/centre/QcAgent158";
 import { countryName, flagFor, normaliseCountry } from "../../../lib/territory";
 import "flag-icons/css/flag-icons.min.css";
@@ -925,6 +926,13 @@ export const AgentCard262: React.FC<AgentCard262Props> = (p) => {
       {/* v2.2 — no Contact details section: it is edited in the head (AC7's mutation draws a section here as well) */}
       {isOpen("contact") && kit && mut168("ac7") ? (
         <section className="acv2-sec ag-sec live" data-cl262="sec" data-k="contact-copy" data-acv21="open"><h4>Contact details</h4><div style={{ height: 320 }} /></section>
+      ) : null}
+      {/* To-do nudge or close v1 · Phase 5 — the gaps answered "I don't know": "Not known", each opening its field to change it */}
+      {p.notKnown?.length && !editing ? (
+        <div className="adds acv2-nk" data-acv2="not-known">{p.notKnown.map((k) => (
+          <button key={k} type="button" className="nx-btn gh" data-acv2="not-known" data-k={k}
+            onClick={() => (kit ? applyAsk(GAP_FOCUS[k].tab, GAP_FOCUS[k].focus as AgentCardField) : p.onEdit(GAP_FOCUS[k].tab, GAP_FOCUS[k].focus as AgentCardField))}>{FINISH_WORDS[k]}: Not known</button>
+        ))}</div>
       ) : null}
       {gaps && !editing ? (
         <div className="ag-fin" data-acv2="finish" data-n={gaps.n}>

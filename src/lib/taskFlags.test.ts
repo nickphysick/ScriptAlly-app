@@ -61,8 +61,12 @@ describe("buildTaskFlagFromDismissed — migration", () => {
     expect(f.queryId).toBe("q1");
     expect(f.snoozeCount).toBe(1);
   });
-  it("maps a permanent dismiss to an indefinite mute", () => {
-    expect(buildTaskFlagFromDismissed(dsm({ dismissType: "permanent" }), "u").snoozedUntil).toBe(MUTED_UNTIL);
+  /* RE-POINTED (To-do nudge or close v1 · Phase 4): a permanent dismiss is set aside, never the indefinite mute */
+  it("maps a permanent dismiss to set aside, dated when migrated — never the indefinite mute", () => {
+    const f = buildTaskFlagFromDismissed(dsm({ dismissType: "permanent" }), "u", "2026-12-02T12:00:00.000Z");
+    expect(f.snoozedUntil).toBeUndefined();
+    expect(f.snoozedUntil).not.toBe(MUTED_UNTIL);
+    expect(f.skippedAt).toBe("2026-12-02T12:00:00.000Z");
   });
   it("keys agent tasks by agentId", () => {
     const f = buildTaskFlagFromDismissed(dsm({ taskType: "data_quality_poor", relatedRecordId: "a1", resurfaceDate: "2026-07-20T00:00:00Z" }), "u");

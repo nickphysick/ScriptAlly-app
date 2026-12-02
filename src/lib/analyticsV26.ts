@@ -296,7 +296,9 @@ const toMs = (iso: unknown): number | null => {
  * ⚠️ A REPLY BELONGS TO THE LAST NUDGE BEFORE IT. A reply is an incoming rung of the log (`AGENT_RESPONSE_STATUSES`), or
  *    where the log has none, the query's own dated incoming stages. A nudge's `repliedDays` is the days to the first
  *    reply that belongs to it; a reply before the nudge never counts.
- * `due` = open queries whose FIRST nudge is due and not sent: the task engine's own `nudge_overdue` / `nudge-first`.
+ * `due` = open queries whose FIRST nudge is due and not sent: the task engine's own `nudge_overdue` / `nudge-first`, read
+ *   from the derived list BEFORE the writer's stances (To-do nudge or close v1 · Phase 6): it counts queries, so a nudge
+ *   snoozed or set aside on the To-do list is still counted.
  * Two nudge events on one query on the same calendar day are one nudge.
  */
 export function nudgeResults(items: Enriched[], activities: readonly Activity[], tasks: readonly Task[]): NudgeResults {

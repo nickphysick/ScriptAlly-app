@@ -97,6 +97,8 @@ export function useHostCardProps(agentId: string, o: { preview?: boolean; sequen
     const prefs = contactPrefsOf(currentUser, new Date(nowMs));
     const hasReopenTask = (userTasks ?? []).some((t) => (t as { agentId?: string }).agentId === agent.id && !t.done && !!t.dueDate);
     const gaps = agentGaps(agent, { hasReopenTask }, prefs.settled).filter((g) => !prefs.later[itemKey(agent.id, g)]);
+    /* To-do nudge or close v1 · Phase 5 — a gap answered "I don't know" (settled) that is still empty reads "Not known" */
+    const notKnown = agentGaps(agent, { hasReopenTask }, []).filter((g) => (g === "reply" || g === "materials" || g === "wishlist") && prefs.settled.includes(itemKey(agent.id, g)));
     const first = ((agent.name ?? "").trim().split(/\s+/)[0] || (agent.agency ?? "").trim() || "the agent");
     const seq = o.sequence ?? [];
     const at = seq.indexOf(agent.id);
@@ -153,6 +155,7 @@ export function useHostCardProps(agentId: string, o: { preview?: boolean; sequen
       onDelete: () => { closeAgentCard(); void deleteAgent(agent.id); },
       edit,
       gaps: gaps.length ? { n: gaps.length, focus: GAP_FOCUS[gaps[0]].focus as AgentCardField, tab: GAP_FOCUS[gaps[0]].tab, keys: gaps } : null,
+      notKnown,
       story: { blocks: storyBlocks(rows, toAgent, activities, (id) => titleOf(id) || null, replyWeeksOf(agent), nowMs), heard: heardWords(rows) },
     };
     return { ...base, preview: o.preview };

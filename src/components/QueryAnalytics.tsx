@@ -64,7 +64,10 @@ export function closingLine(replies: number, compareAbove: boolean): string {
 type DevHooks = { __SA_AN26_BENCH?: Benchmarks; __SA_AN26_NO_COMPARE?: boolean; __SA_AN26?: unknown };
 
 export const QueryAnalytics: React.FC<{ onNavigate?: (tab: string, sub?: string) => void }> = ({ onNavigate }) => {
-  const { queries, activities, agents, manuscripts, packages, versions, tasks, currentUser, collectionsReady, activitiesReady } = useScriptAllyDb();
+  /* To-do nudge or close v1 · Phase 6 — "past nudge date" counts QUERIES: the derived tasks before any stance (a nudge set
+     aside or snoozed is still a query past its nudge date) */
+  const { queries, activities, agents, manuscripts, packages, versions, tasksDerived, currentUser, collectionsReady, activitiesReady } = useScriptAllyDb();
+  const tasks = Array.isArray(tasksDerived) ? tasksDerived : [];
   const location = useLocation();
   const navigate = useNavigate();
 

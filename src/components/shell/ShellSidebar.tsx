@@ -16,6 +16,7 @@
  *
  * All derivations live in lib/shellSidebar.ts (pure, unit-locked).
  */
+import { contactPrefsOf } from "../../lib/contactPrefs";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -46,7 +47,7 @@ export function useShellNavCounts(): Record<string, number> {
   const tiles = useMemo(
     () => sidebarBoardTiles({
       tasks, userTasks, queries, agents, manuscripts, taskFlags, activities,
-      now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules,
+      now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tasks, userTasks, queries, agents, manuscripts, taskFlags, currentUser?.mutedTaskRules],
@@ -67,7 +68,7 @@ export function useShellNavCounts(): Record<string, number> {
     const now = Date.now();
     const { cols } = assembleBoardColumns({
       tasks, userTasks, queries, agents, manuscripts, taskFlags, activities,
-      now, today: localYMD(now), mutedTaskRules: currentUser?.mutedTaskRules,
+      now, today: localYMD(now), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
     });
     return boardFigures(cols).cards;
     // eslint-disable-next-line react-hooks/exhaustive-deps

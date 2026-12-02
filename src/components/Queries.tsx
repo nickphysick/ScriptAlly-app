@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
 import { QcSmart172 } from "./queries/centre/QcSmart172";
 import { SendExtras } from "./queryActions/SendExtras";
@@ -1204,32 +1205,6 @@ export const Queries: React.FC<{
       });
     } catch {
       showToast({ message: "Couldn't move that reminder — please try again." });
-    }
-  };
-
-  /* ⚠️ PERMANENT, AND STILL NOT AN ACTIVITY. The nudge stops being asked for; nothing is recorded
-     about the query, because nothing about the query has changed.
-
-     ⚠️ THAT SENTENCE WAS FALSE FOR AS LONG AS IT STOOD (fixed 21 Sep). It describes this function
-     and was read as describing the write — and `dismissTask` special-cased `nudge_overdue` and
-     logged a `NUDGE_SENT` activity before it touched the flag, so "stop nudging" recorded a nudge.
-     The claim is true now because the callee was repaired, not because the caller was careful. */
-  const commitStopNudging = async (q: Query) => {
-    const prior = q.nudgeDate;
-    const priorSetAt = (q as { nudgeSetAt?: string }).nudgeSetAt;
-    setQuick(null);
-    try {
-      await dismissTask("nudge_overdue", q.id, "permanent");
-      showToast({
-        message: "Nudges stopped for this query",
-        undo: async () => {
-          await dismissTask("nudge_overdue", q.id, "lift");
-          if (prior) await updateQuery(q.id, { nudgeDate: prior, nudgeSetAt: priorSetAt ?? deleteField() } as unknown as Partial<Query>);
-          showToast({ message: "Restored" });
-        },
-      });
-    } catch {
-      showToast({ message: "Couldn't stop those nudges — please try again." });
     }
   };
 
@@ -2548,7 +2523,7 @@ export const Queries: React.FC<{
     const today = new Date().toISOString().slice(0, 10);
     const { cols } = assembleBoardColumns({
       tasks, userTasks, queries, agents, manuscripts, taskFlags, activities,
-      today, now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules,
+      today, now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
     });
     /* ⚠️ `liveBoardCards`, WHICH INCLUDES SNOOZED — and that is right for this column where it is
        wrong for the badge. The badge counts what the To-do page SHOWS and snoozed is not on it; a
@@ -7904,7 +7879,9 @@ export const Queries: React.FC<{
             panelRef={quickPanelRef}
             onDismiss={() => setQuick(null)}
             onSnooze={(days) => { void commitQuickSnooze(quickQuery as Query, days); }}
-            onStopNudging={() => { void commitStopNudging(quickQuery as Query); }}
+            /* To-do nudge or close v1 · Phase 4 — "Stop nudging me" no longer mutes the nudge for ever (a record nobody could
+               see or undo): it opens closing it, beside the dial that gives it longer */
+            onStopNudging={() => setQuick({ kind: "close", queryId: quickQuery.id })}
             onCloseQuery={(status) => {
               setQuick(null);
               void commitClose(quickQuery as Query, status, todayInputDate(), "");
@@ -10942,7 +10919,10 @@ export const Queries: React.FC<{
       * like every other popover here.
       */}
     {isTasksOpen && activeQuery && (
-      <TasksPopover scope={{ queryId: activeQuery.id }} style={tasksMenuStyle} panelRef={tasksPanelRef} onClose={() => setIsTasksOpen(false)} />
+      <TasksPopover scope={{ queryId: activeQuery.id }} style={tasksMenuStyle} panelRef={tasksPanelRef} onClose={() => setIsTasksOpen(false)}
+        /* To-do nudge or close v1 · Phase 4 — a nudge or close suggestion opens "close it, or give it longer" (the quick
+           actions' own views) on the tasks button, instead of muting it for ever */
+        onSettle={(kind) => { setIsTasksOpen(false); if (tasksTrigRef.current) openQuick(kind, activeQuery.id, tasksTrigRef.current); }} />
     )}
 
     {/**

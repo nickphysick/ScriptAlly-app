@@ -45,10 +45,13 @@ describe("lock 10 — the old agent drawer is gone", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("the dashboard's data-quality door opens the card at the agent's first gap, from the task", () => {
-    const click = code(sliceBetween(read("components/Dashboard.tsx"), "const handleActionClick", "const handleDismiss", "TaskPanelCard's action"));
-    expect(click).toMatch(/taskType === "data_quality_poor"/);
-    expect(click).toMatch(/openAgentCard\(task\.relatedRecordId,\s*\{[^}]*dataNeedTarget\(agentDataQualityNeeds\(ag\)\)[^}]*from: "task"/);
+  /* RE-POINTED (To-do nudge or close v1 · Phase 4): that door was the old Dashboard's TaskPanelCard, rendered only by a
+     slide-in panel that only a never-called widget opened; it is deleted with them (its Dismiss muted tasks for ever) */
+  it("the old dashboard's unreachable task card, and its door, are gone", () => {
+    const d = code(read("components/Dashboard.tsx"));
+    expect(d).not.toMatch(/const TaskPanelCard\b/);
+    expect(d).not.toMatch(/renderTasksSidebarWidget/);
+    expect(d).not.toMatch(/isTasksPanelOpen && \(/);
   });
 
   /* re-pointed (Contact list v25.2 C3): the QC's "Edit agent ›" still goes through the card's one door, now asking for

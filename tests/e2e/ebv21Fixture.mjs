@@ -8,8 +8,8 @@
  * only task and leads. Every other agent has a closed (passed) query on that manuscript, so nobody is "ready to query".
  *
  *   n-q    Queried,      agent no reply means no                → close, no nudge anywhere
- *   n-p    Partial sent, agent no reply means no                → close (v2.1: every waiting stage)
- *   n-f    Full sent,    agent no reply means no                → close
+ *   n-p    Partial sent, agent no reply means no                → nudge (To-do nudge or close v1: query stage only)
+ *   n-f    Full sent,    agent no reply means no                → nudge
  *   o-no   Queried,      agent replies, query override "no"     → close (the query's own answer first)
  *   o-all  Queried,      agent no reply means no, override "replies" → the nudge
  *   c-all  Queried,      agent replies (the control)            → the nudge
@@ -21,8 +21,9 @@ export const eb21Ms = (id) => `${id}-ms`;
 /** [id, agent name, agency, status, agent policy (true / false), query override (true / false / null), what it must ask for] */
 export const EB21_ROWS = [
   ["eb21-n-q", "Rosalind Ashby", "Ashby & Lowe", "Queried", true, null, "close"],
-  ["eb21-n-p", "Eleanor Voss", "Voss & Hart", "Partial Sent", true, null, "close"],
-  ["eb21-n-f", "Samuel Osei", "Blackfriars", "Full Sent", true, null, "close"],
+  /* To-do nudge or close v1 (Nick, 2 Dec): the policy closes at query stage only; pages they asked for are nudged */
+  ["eb21-n-p", "Eleanor Voss", "Voss & Hart", "Partial Sent", true, null, "nudge"],
+  ["eb21-n-f", "Samuel Osei", "Blackfriars", "Full Sent", true, null, "nudge"],
   ["eb21-o-no", "Ruth Penhallow", "Penhallow Literary", "Queried", false, true, "close"],
   ["eb21-o-all", "Priya Kapoor", "Kapoor Agency", "Queried", true, false, "nudge"],
   ["eb21-c-all", "Tom Ellery", "Ellery Bright", "Queried", false, null, "nudge"],
