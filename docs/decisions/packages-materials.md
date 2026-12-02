@@ -5,7 +5,17 @@
 - Newest recorded build: Submission packages v4 (14 Oct; refs design-refs/packages-v4/, report reports/packages-v4/REPORT.md) over v2's one-page model (27 Sep, open to all).
 - Figures are lib/packageReplies; data and writes are usePackagesModel.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
+- Query letters (`/materials/letters`): v5 (2 Dec, branch `query-letters-v5`, NOT merged) — letters you track, not write. See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Query letters v5 — letters you track, not write (2 Dec 2026; ref design-refs/query-letters-v5; report reports/query-letters-v5/REPORT.md; branch `query-letters-v5`, NOT merged)
+
+- A letter is a way of structuring a query letter: a name, how it's structured (`ManuscriptVersion.notes`), the comps it names (`compIds`) and the queries it went with. No text is written or shown in the app; a stored `contentDraft` is left in the database, unread.
+- Every figure is lib/queryLetters (`letterFacts`, `inUseLetter`, `resolveLetters`, `unpickedQueries`, `letterMarks`, `earlyDaysLine` at 1–9 sent, `attachedLine`). The band counts `unpickedQueries`: not withdrawn, no letter traced, no `sentVersions`. A query the first letter is credited with by the Original rule is still in the band until picked.
+- Navy means "in use" and nothing else on the page: the in-use card's band, its pill and the open letter's "In use for new queries" pill. The open letter's bar is white; selection is a lift and a white pointer.
+- Writers, all with an Undo and no confirm dialogs: `updateManuscriptQuiet({ inUseLetterId })`; `addVersion` (contentType "ref"); `archiveVersion` / `restoreVersion`; `updateVersion({ notes })` and `updateVersion({ compIds })` (a sent letter's recorded comps stay fixed, comps v25's rule); `updateQuery({ sentVersions: [id] })` for Pick them; `updateQuery({ sentLetterFile })` for the sent file, kept by name only.
+- `Query.sentLetterFile` (≤256) is new in firestore.rules: deployed to dev 2 Dec, OWED TO PROD.
+- The page root is `.ql5p`. queryLetters.css (v2) stays loaded for Submission packages, so nothing on this page may match `.qlp`.
 
 ## Branch-only (not on main): `packages-v4`
 

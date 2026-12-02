@@ -923,4 +923,15 @@ console.log("\nControls: entry v1 follow-up 2 — the reminder's set-at stamp:")
   try { await updateDoc(qref, { nudgeSetAt: typeof before.nudgeSetAt === "string" ? before.nudgeSetAt : deleteField() }); console.log("  · restored"); } catch (e) { console.log(`  ⚠️  could not restore: ${e.message}`); }
 }
 
+/* ── Query letters v5 (2 Dec) — the sent letter's file, kept by name on the query ──────────────────────────────────── */
+console.log("\nQuery letters v5 — the sent letter's file name:");
+{
+  const qref = doc(db, "users", uid, "queries", "seed-query-1");
+  const before = (await getDoc(qref)).data() ?? {};
+  await attempt("query sentLetterFile (UPDATE)", "qlv5 D", () => updateDoc(qref, { sentLetterFile: "Probe_query.docx" }));
+  await attempt("sentLetterFile over 256…", "qlv5 D (expect DENIED)", () => updateDoc(qref, { sentLetterFile: "x".repeat(257) }));
+  await attempt("query sentLetterFile removed (UPDATE)", "qlv5 D", () => updateDoc(qref, { sentLetterFile: deleteField() }));
+  try { await updateDoc(qref, { sentLetterFile: typeof before.sentLetterFile === "string" ? before.sentLetterFile : deleteField() }); console.log("  · restored"); } catch (e) { console.log(`  ⚠️  could not restore: ${e.message}`); }
+}
+
 process.exit(0);
