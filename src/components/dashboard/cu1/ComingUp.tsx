@@ -31,7 +31,7 @@ import { cursorDay } from "../../../lib/deskBirds";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import {
   CU_BACK, CU_BAR, CU_BAR_TOP, CU_CAP_H, CU_CAP_TOP, CU_EMPTY_HEAD, CU_EMPTY_LINE, CU_EMPTY_LINK, CU_ROW, CU_RULER, CU_TITLE,
-  EB_FOOT, EB_POLICY_ICON, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebCapText, ebPolicyLine, type CuItem, type CuScale,
+  CU_PRE_HEAD, CU_PRE_LINE, EB_FOOT, EB_POLICY_ICON, cuDayAt, cuEmptyScale, cuRuler, cuScale, ebCapText, ebPolicyLine, type CuItem, type CuScale,
 } from "../../../lib/comingUp";
 import { seeAllParts } from "../../../lib/withYou";
 import { EbInfo } from "./EbInfo";
@@ -99,7 +99,9 @@ export const ComingUp: React.FC<{
   onOpen: (queryId: string) => void;
   onBirds: () => void;
   onLog: () => void;
-}> = ({ loading, items, total, nowMs, quietDays, active, onOpen, onBirds, onLog }) => {
+  /** Dashboard first days v1: before the first query — the card says in words what it will hold; no link, no ruler */
+  pre?: boolean;
+}> = ({ loading, items, total, nowMs, quietDays, active, onOpen, onBirds, onLog, pre = false }) => {
   /* the slice is laid out from the body's measured width (a callback ref: the body can mount after the first render) */
   const [W, setW] = useState(0);
   const ro = useRef<ResizeObserver | null>(null);
@@ -183,7 +185,12 @@ export const ComingUp: React.FC<{
       meta={!loading && total > 0 ? <button type="button" className="d2-link cu-be" data-cu="birds" data-n={total} onClick={onBirds}>{seeAllParts(total)[0]}<span className="d2-ar">{seeAllParts(total)[1]}</span></button> : null}>
       <div className="cu-body" data-cu="body" data-n={items.length} data-empty={empty ? 1 : 0}>
         <div ref={measure} className="cu-in">
-          {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty ? (
+          {loading ? <div className="cu-wait" style={{ height: px(CU_RULER + CU_ROW * 2) }} /> : empty && pre ? (
+            <div className="fd1-w fd1-cu" data-cu="pre">
+              <p className="fd1-wh" data-cu="pre-head">{CU_PRE_HEAD}</p>
+              <p data-cu="pre-line">{CU_PRE_LINE}</p>
+            </div>
+          ) : empty ? (
             /* Dashboard "With you" + "Expected back" v1, Phase 3 (ref v4): the words, the link, then the empty ruler with
                the Today pill across the whole body, a week back to six weeks ahead */
             <>

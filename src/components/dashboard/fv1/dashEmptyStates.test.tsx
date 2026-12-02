@@ -20,7 +20,7 @@ import { comingItems } from "../../../lib/dashList";
 import { buildQcRows } from "../../../lib/qcSummary";
 import { feedEntries } from "../../../lib/dashFeed";
 import { SUMMARY_NONE } from "../../../lib/dashFeedDrawer";
-import { AgentsHoop, ClosedHoop, CLOSED_NONE, MORE_IN_DISCOVER, AGENTS_NONE_V3, NO_ONE_LEFT, stillToQuery } from "../v60/Dash60Left";
+import { AgentsHoop, ClosedHoop, CLOSED_NONE, MORE_IN_DISCOVER, AGENTS_NONE_FD1, NO_ONE_LEFT, stillToQuery } from "../v60/Dash60Left";
 import { QueryMini } from "../v116/MiniCards";
 
 const NOW = new Date(2026, 9, 29, 12);
@@ -101,12 +101,12 @@ describe("DFV-D · Agents on file", () => {
     expect(html).toContain('data-d3="see-them"');
     expect(html).not.toContain(NO_ONE_LEFT);
   });
-  /* RE-POINTED (Dashboard v3, Phase 5): the ref's sentence, Add an agent and Discover */
-  it("with no agents at all, the sentence and the two ways in", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 2): the ring reads "0 agents" and the card says in words what it will hold */
+  it("with no agents at all, the ring at 0 and the words", () => {
     const html = agents([], [q("q1", "a1", QueryStatus.QUERIED, "2026-10-29T10:00:00.000Z")]);
-    expect(html).toContain(AGENTS_NONE_V3.line.replaceAll("'", "&#x27;"));
-    expect(html).toContain(`${AGENTS_NONE_V3.add} →`);
-    expect(html).toContain(`${AGENTS_NONE_V3.discover} →`);
+    expect(html).toContain(">No agents yet.<");
+    expect(html).toContain(AGENTS_NONE_FD1.line.replaceAll("'", "&#x27;"));
+    expect(html).toMatch(/data-d60="hoop-n">0<\/b><small data-d60="hoop-total">agents</);
   });
 });
 

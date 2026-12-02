@@ -20,6 +20,7 @@ import { RING_GEO } from "../../../lib/qc1531";
 import { needArcs, needYou } from "../../../lib/todoHeader54";
 import { RING56_FILL, RING56_SIZE, segLabel56, wordsLine56, type RingKey56 } from "../../../lib/todoHeader56";
 import type { Breakdown } from "../../../lib/todoWs";
+import { setUpThings } from "../../../lib/setUp";
 import { OpenHeader } from "../../shell/OpenHeader";
 import "../../queries/centre/qcv1531.css";
 import "../../queries/centre/qcv1534.css";
@@ -35,6 +36,11 @@ export const TODO_ART_W = 190;
 
 /** "38 things to do", "1 thing to do" */
 export const thingsTitle = (n: number): string => `${n} ${n === 1 ? "thing" : "things"} to do`;
+/**
+ * Dashboard first days v1 · Phase 4: the title with set-up. Only set-up left: "{n} things to set up". Real tasks too:
+ * "{n} things to do", counting both. (The "need you" figure counts real tasks only — `bd` never holds a step.)
+ */
+export const thingsTitleWithSetUp = (todo: number, setUp: number): string => (todo === 0 && setUp > 0 ? setUpThings(setUp) : thingsTitle(todo + setUp));
 
 const onKey = (go: () => void) => (e: React.KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
@@ -74,7 +80,11 @@ export const WsHeader56: React.FC<{
   /** To-do load v1: while the tasks load, "blank" (the frame only) then "outline" (a still bar where the title, the ring's
    *  figure and the two lines will land); null once loaded. The hawk, the "for" line and both buttons draw at once. */
   loading?: "blank" | "outline" | null;
-}> = ({ todo, bd, book, onAdd, onQuickFill, onJump, loading = null }) => {
+  /** Dashboard first days v1: the set-up steps left (0 once finished or hidden) */
+  setUp?: number;
+}> = ({ todo, bd, book, onAdd, onQuickFill, onJump, loading = null, setUp = 0 }) => {
+  /* only set-up left: no "need you" figure (the page has no task that needs the writer) */
+  const onlySetUp = !loading && todo === 0 && setUp > 0;
   const parts = wordsLine56(bd);
   return (
     <div className="qc151 tws56-hdw tws-hd" data-tws="header" data-twl-head={loading ?? undefined}>
@@ -83,14 +93,14 @@ export const WsHeader56: React.FC<{
         attrs={{ "data-tws56": "header" }}
         art={<img src={TODO_HEADER_ART} alt="" width={TODO_ART_W} draggable={false} data-tws56="art" />}
         artClassName="tws56-art"
-        title={loading ? <i className="twl-b" data-on="navy" data-twl="htitle" aria-hidden="true" /> : todo === null ? " " : thingsTitle(todo)}
+        title={loading ? <i className="twl-b" data-on="navy" data-twl="htitle" aria-hidden="true" /> : todo === null ? " " : thingsTitleWithSetUp(todo, setUp)}
         titleAttrs={{ "data-tws54": "title" }}
         forLine={book ? { lead: "for", text: book, attrs: { "data-tws54": "for" } } : null}
         actions={<>
           <button type="button" className="qc1531-b qc1531-b--n tws-addb" data-tws54="add" onClick={onAdd}>+ Add a task</button>
           <button type="button" className="qc1531-b qc1531-b--g" data-tws54="quick-fill" disabled={!onQuickFill} onClick={() => onQuickFill?.()}>Quick fill</button>
         </>}
-        ring={
+        ring={onlySetUp ? null : (
           <div className="tws56-rc" data-tws56="rc">
             <NeedRing56 bd={bd} onJump={onJump} blank={todo === null} hold={loading ? <i className="twl-b" data-on="navy" data-twl="hneed" aria-hidden="true" /> : null} />
             <div className="tws56-words" data-tws56="words">
@@ -105,7 +115,7 @@ export const WsHeader56: React.FC<{
               ) : null}
             </div>
           </div>
-        }
+        )}
       />
     </div>
   );

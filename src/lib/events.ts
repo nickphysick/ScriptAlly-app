@@ -38,6 +38,10 @@ export const EVENTS = {
   opened_app: "WorkspaceShell — the first app load of a calendar day (Europe/London)",
 } as const;
 export type EventName = keyof typeof EVENTS;
+/** Dashboard first days v1 retired the tour and the example dashboard, and with them these four events. Their names
+ *  stay in `EVENTS` because `firestore.rules`' isValidEvent list still carries them (a rules change is Nick's); nothing
+ *  records them now, and events.test.ts fails if anything does. */
+export const RETIRED_EVENTS: ReadonlySet<EventName> = new Set<EventName>(["dashboard_first_seen", "tour_finished", "tour_skipped", "example_opened"]);
 export const EVENT_NAMES = Object.keys(EVENTS) as EventName[];
 
 export type EventPath = StartPath;

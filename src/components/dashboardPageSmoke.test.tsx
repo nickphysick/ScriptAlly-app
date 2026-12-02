@@ -59,11 +59,12 @@ describe("/dashboard renders", () => {
     /* RE-POINTED (Dashboard v2): Top tip is retired */
     expect(html).not.toContain("Top tip");
     expect(html).toContain("Getting started");
+    /* RE-POINTED (Dashboard first days v1): before the first query Getting started is ONE start card, not a sheet */
     /* ⚠️ RETARGETED A SEVENTH TIME (Dashboard first visit v2, Part A): the pre-query page is feed v1's three columns —
        the manuscript card's label says "Getting ready" (italic sentence case) and Getting started is the sheet under it */
     /* RE-POINTED (Dashboard v2): the band carries no status label */
     expect(html).not.toContain(">Getting ready<");
-    expect(html).toContain('data-fv2="gs"');
+    expect(html).toContain('data-fd1="start"');
     expect(html).not.toContain("Ready for lift off?");
     expect(html).not.toContain("Where do I start?");
     /* RETARGETED (Dashboard v93): the founding card is "Your contributions"; its band names it while its stats load */

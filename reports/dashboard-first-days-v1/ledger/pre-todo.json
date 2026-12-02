@@ -1,0 +1,122 @@
+[
+ {
+  "lock": "pop",
+  "where": "day1-ready 1280×800",
+  "ok": true,
+  "detail": "pile [\"agent\",\"query\",\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "day1-ready 1280×800",
+  "ok": true,
+  "detail": "title \"4 things to set up\", ring false"
+ },
+ {
+  "lock": "M7",
+  "where": "day1-ready 1280×800",
+  "ok": true,
+  "detail": "desk agent"
+ },
+ {
+  "lock": "M8",
+  "where": "day1-ready 1280×800",
+  "ok": true,
+  "detail": "badge null"
+ },
+ {
+  "lock": "M1",
+  "where": "day1-ready 1280×800",
+  "ok": true,
+  "detail": "doc 0, clipped 0, cut []"
+ },
+ {
+  "lock": "pop",
+  "where": "day1-ready 1512×982",
+  "ok": true,
+  "detail": "pile [\"agent\",\"query\",\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "day1-ready 1512×982",
+  "ok": true,
+  "detail": "title \"4 things to set up\", ring false"
+ },
+ {
+  "lock": "M7",
+  "where": "day1-ready 1512×982",
+  "ok": true,
+  "detail": "desk agent"
+ },
+ {
+  "lock": "M8",
+  "where": "day1-ready 1512×982",
+  "ok": true,
+  "detail": "badge null"
+ },
+ {
+  "lock": "M1",
+  "where": "day1-ready 1512×982",
+  "ok": true,
+  "detail": "doc 0, clipped 0, cut []"
+ },
+ {
+  "lock": "pop",
+  "where": "ready-agent 1280×800",
+  "ok": true,
+  "detail": "pile [\"agent\",\"query\",\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "ready-agent 1280×800",
+  "ok": true,
+  "detail": "title \"4 things to set up\", ring false"
+ },
+ {
+  "lock": "M7",
+  "where": "ready-agent 1280×800",
+  "ok": true,
+  "detail": "desk agent"
+ },
+ {
+  "lock": "M8",
+  "where": "ready-agent 1280×800",
+  "ok": true,
+  "detail": "badge null"
+ },
+ {
+  "lock": "M1",
+  "where": "ready-agent 1280×800",
+  "ok": true,
+  "detail": "doc 0, clipped 0, cut []"
+ },
+ {
+  "lock": "pop",
+  "where": "ready-agent 1512×982",
+  "ok": true,
+  "detail": "pile [\"agent\",\"query\",\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "ready-agent 1512×982",
+  "ok": true,
+  "detail": "title \"4 things to set up\", ring false"
+ },
+ {
+  "lock": "M7",
+  "where": "ready-agent 1512×982",
+  "ok": true,
+  "detail": "desk agent"
+ },
+ {
+  "lock": "M8",
+  "where": "ready-agent 1512×982",
+  "ok": true,
+  "detail": "badge null"
+ },
+ {
+  "lock": "M1",
+  "where": "ready-agent 1512×982",
+  "ok": true,
+  "detail": "doc 0, clipped 0, cut []"
+ }
+]

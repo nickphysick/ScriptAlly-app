@@ -135,7 +135,8 @@ export const MORE_IN_DISCOVER = "More in Discover";
 /* ⚠️ DASHBOARD v3, Phase 5 (ref design-refs/dashboard-v3.html): the ring's centre is the total and the word "agents";
    under the key, "{n} still to query. See them →" (the Not yet queried agents on the Contact list) or, at none, "No one
    left to query." with Discover; with no agents, the ref's sentence and the two ways in. The band links the Contact list. */
-export const AGENTS_NONE_V3 = { line: "The agents you plan to query live here, with who's been queried and who's next.", add: "Add an agent", discover: "Find agents in Discover" } as const;
+/* Dashboard first days v1, Phase 2: with no agents the card says in words what it will hold — the ring reads "0 agents" */
+export const AGENTS_NONE_FD1 = { title: "No agents yet.", line: "We'll keep everyone you add here, along with where you are with each of them." } as const;
 export const NO_ONE_LEFT = "No one left to query.";
 export const stillToQuery = (n: number): string => `${n.toLocaleString("en-GB")} still to query.`;
 export const SEE_THEM = "See them";
@@ -173,15 +174,13 @@ export const AgentsHoop: React.FC<{ loading: boolean; cov: AgentCoverage; play: 
         </div>
         {none ? (
           <div className="d60-hb fv1-none" data-fv1="agents-none">
-            <div className="d60-hoop fv1-ringnone" aria-hidden="true">
-              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#ece8e1" strokeWidth="9" strokeDasharray="3 4" /></svg>
+            <div className="d60-hoop fv1-ringnone fd1-ring0" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#dbe3ec" strokeWidth="9" /></svg>
+              <div className="d60-hin"><b className="d60-hn" data-d60="hoop-n">0</b><small data-d60="hoop-total">agents</small></div>
             </div>
-            <div className="fv1-nonet">
-              <p className="fv1-nonep" data-d3="agents-none-line">{AGENTS_NONE_V3.line}</p>
-              <p className="d3-agnone">
-                <button type="button" className="d60-ready" data-d3="agents-add" onClick={onAddAgent}>{AGENTS_NONE_V3.add} →</button>
-                <button type="button" className="d60-ready" data-d60="discover" onClick={onDiscover}>{AGENTS_NONE_V3.discover} →</button>
-              </p>
+            <div className="fv1-nonet fd1-w">
+              <p className="fd1-wh" data-d3="agents-none-title">{AGENTS_NONE_FD1.title}</p>
+              <p className="fv1-nonep" data-d3="agents-none-line">{AGENTS_NONE_FD1.line}</p>
             </div>
           </div>
         ) : (

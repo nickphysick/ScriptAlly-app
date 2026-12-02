@@ -175,6 +175,9 @@ export const CU_TITLE = "Expected back";
 export const CU_EMPTY_HEAD = "No replies expected in the next six weeks.";
 export const CU_EMPTY_LINE = "Reply dates show here once a query has one. Two weeks past its date, a query moves to With you.";
 export const CU_EMPTY_LINK = "Log a query";
+/** Dashboard first days v1, Phase 2: before the first query on this manuscript */
+export const CU_PRE_HEAD = "No replies to wait for yet.";
+export const CU_PRE_LINE = "Once you've logged a query, we'll show here when you can expect to hear back from each agent.";
 /** the footnote (ref v4, Info icon "Footnote"): the "i" and one sentence. v1.1: no "N more" line (the head's
     "See all N →" opens Birds-eye) */
 export const EB_FOOT = "No reply two weeks after its date? It moves to With you.";

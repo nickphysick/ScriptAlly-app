@@ -18,6 +18,12 @@
  * is With you — the writer's move (lib/withYou). The head: "With you", the count of every task in the typewriter face,
  * "See all →". The journey card is unchanged. The rows under it are 52px, no hairlines, the soft hover: the stage's
  * StatusDot (15px, no disc), the task in bold over "Name · Agency", the timing on the right.
+ *
+ * DASHBOARD FIRST DAYS v1 · PHASE 3 (ref design-refs/dashboard-first-days-v1.html): from the first query until Getting
+ * started is finished or hidden, set-up lives HERE. With no real task the focus card is the next step ("Setting up", the
+ * deed as the headline, the note, the filled button); the remaining steps are rows beneath, each with its link on the
+ * right. With real tasks they lead as built and every step left follows them as a row. The foot: the five-segment bar,
+ * "{n} of 5 set up", Hide. The rows are `lib/setUp`'s — the same derivation the To-do list's Setting up pile reads.
  */
 import React, { useMemo } from "react";
 import type { QueryStatus } from "../../../types";
@@ -29,6 +35,8 @@ import { Frame } from "./Frame";
 import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageColours";
 import { nextButtons, nextKind, nextLead, nextRow, taskPolicyCloses, type NextLead, type Track } from "../../../lib/nextUp";
 import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllParts, type WyWhen } from "../../../lib/withYou";
+import { gsCopy, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
+import { SETUP_HIDE, SETUP_WORD, setUpOfFive, type SetUpRow } from "../../../lib/setUp";
 import "./nextUp.css";
 
 /** how many tasks the card shows: the top one and the next two */
@@ -103,6 +111,28 @@ export function playJourney(e: React.PointerEvent<HTMLElement>): void {
 }
 export const endJourney = (e: React.PointerEvent<HTMLElement>): void => { e.currentTarget.removeAttribute("data-play"); };
 
+/** Dashboard first days v1 · Phase 3: what With you needs to carry set-up (null once it is finished or hidden) */
+export interface WySetUp {
+  rows: readonly SetUpRow[];
+  path: StartPath | null;
+  /** this book's queries: one is "While you wait to hear back", more is "Nothing else needs you yet" */
+  queries: number;
+  onGo: (go: GsLink) => void;
+  onHide?: () => void;
+  /** "See all {n} →" opens the To-do list, where the same steps are the Setting up pile */
+  onTodo: () => void;
+}
+export const WY_SETUP_WAIT = { one: "While you wait to hear back", more: "Nothing else needs you yet" } as const;
+
+/** the empty ring every set-up step carries (the ref's glyph) */
+export const SetUpRing: React.FC<{ size?: number }> = ({ size = 15 }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+);
+/** the five-segment bar, `done` of them filled */
+export const SetUpSegs: React.FC<{ done: number; total?: number; className?: string }> = ({ done, total = 5, className = "fd1-segs" }) => (
+  <span className={className} aria-hidden="true">{Array.from({ length: total }, (_, i) => <i key={i} className={i < done ? "is-on" : undefined} />)}</span>
+);
+
 const DAY = 86_400_000;
 const dayStart = (ms: number) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
 /** a row under the journey card: its stage, its task in the app's short words, who, and the task's date */
@@ -133,7 +163,9 @@ export const Dash2Next: React.FC<{
   onSeeAll: () => void;
   /** the first reply Expected back shows, for the empty panel's second line; null when Expected back is empty too */
   nextBack?: { name: string; when: string } | null;
-}> = ({ loading, plan, ctx, onView, onStep = onView, onSeeAll, nextBack = null }) => {
+  /** Dashboard first days v1 · Phase 3: set-up, while any step is left and it is not hidden */
+  setUp?: WySetUp | null;
+}> = ({ loading, plan, ctx, onView, onStep = onView, onSeeAll, nextBack = null, setUp = null }) => {
   /* the measurement's review aid (development builds only; the MODE literal is replaced at build time, so production
      ships none of it): `window.__SA_NEXT_LEAD = "<kind>"` puts that kind's first task in the lead, the rest in order,
      so every kind can be measured leading on one seeded account. The plan and its order are untouched. */
@@ -152,16 +184,42 @@ export const Dash2Next: React.FC<{
   const st = lead?.status ?? null;
   const quietHead = lead?.kind === "quiet" && stage !== "offer";
   const head = stage ? (quietHead ? quietBackground(st) : statusBand(st)) : null;
+  /* set-up: every step left; with no real task the first is the focus card and the rest are rows */
+  const left = setUp ? setUp.rows.filter((r) => !r.done) : [];
+  const su = setUp && left.length > 0 ? setUp : null;
+  const suDone = su ? su.rows.filter((r) => r.done).length : 0;
+  const suFocus = su && !top ? left[0] : null;
+  const suRows = su ? (suFocus ? left.slice(1) : left) : [];
+  /* "See all {n} →" counts the real tasks and the set-up steps together, and opens the To-do list */
+  const all = n + (su ? left.length : 0);
+  const seeAll = su ? su.onTodo : onSeeAll;
+  const fc = suFocus && su ? gsCopy(suFocus.key, su.path) : null;
   return (
     <Frame tone="paper" title={WY_TITLE} label={WY_TITLE} probe="next" loading={loading} onPointerEnter={playJourney} onPointerLeave={endJourney}
       bandStyle={head ? { background: head } : undefined} data={{ stage: stage ?? "none" }}
       /* v1.1 — title left, "See all N →" right; no separate count. None to see, no link (the empty panel says so) */
-      meta={n > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={n} onClick={onSeeAll}>{seeAllParts(n)[0]}<span className="d2-ar">{seeAllParts(n)[1]}</span></button> : null}>
-      <div className="d2-body d2-next" data-d2="next" data-n={n}
+      meta={all > 0 && !loading ? <button type="button" className="d2-link" data-d2="see-all" data-n={all} onClick={seeAll}>{seeAllParts(all)[0]}<span className="d2-ar">{seeAllParts(all)[1]}</span></button> : null}>
+      <div className="d2-body d2-next" data-d2="next" data-n={n} data-setup={su ? left.length : undefined}
         /* the measurement's probe: every query With you holds (tests/e2e/dashWithYou.measure.ts, WY-1) */
         data-qids={items.map(queryIdOf).filter(Boolean).join(" ")}>
         {loading ? (
           <div className="d2-nup d2-sk" aria-hidden="true"><span className="d2-skl" /></div>
+        ) : suFocus && fc && su ? (
+          /* Phase 3: no real task — the next set-up step is the focus card */
+          <div className="d2-nup nu-lead fd1-su" data-d2="next-top" data-kind="setup" data-fd1="su-focus" data-key={suFocus.key}>
+            <div className="nu-who" data-nu="who">
+              <span className="fd1-gl" aria-hidden="true"><SetUpRing /></span>
+              <span className="nu-id">
+                <b className="nu-name">{SETUP_WORD}</b>
+                <i className="nu-agency" data-fd1="su-wait">{su.queries === 1 ? WY_SETUP_WAIT.one : WY_SETUP_WAIT.more}</i>
+              </span>
+            </div>
+            <p className="nu-ask" data-nu="ask">{fc.deed}.</p>
+            <p className="nu-sub fd1-su-note" data-fd1="su-note">{fc.note}</p>
+            <div className="nu-acts" data-nu="acts">
+              <button type="button" className="d2-open" data-d2="open-task" data-fd1="su-go" data-go={fc.go} onClick={() => su.onGo(fc.go)}>{fc.link}<span className="d2-ar"> →</span></button>
+            </div>
+          </div>
         ) : !top || !lead ? (
           /* Dashboard "With you" + "Expected back" v1, Phase 3: the last fallback — no task, no housekeeping, no agent
              ready to query. In the journey card's place, a soft slate panel; the next reply only while Expected back has one. */
@@ -201,6 +259,32 @@ export const Dash2Next: React.FC<{
               </ul>
             )}
           </>
+        )}
+        {!loading && su && suRows.length > 0 && (
+          <ul className="d2-later nu-rows fd1-su-rows" data-fd1="su-rows">
+            {suRows.map((r) => {
+              const c = gsCopy(r.key, su.path);
+              return (
+                <li key={r.key}>
+                  <button type="button" className="nu-row" data-fd1="su-row" data-key={r.key} data-go={c.go} onClick={() => su.onGo(c.go)}>
+                    <span className="nu-sg fd1-su-sg"><SetUpRing /></span>
+                    <span className="nu-two">
+                      <b className="nu-task">{c.deed}</b>
+                      <span className="nu-who2">{SETUP_WORD}</span>
+                    </span>
+                    <span className="nu-when fd1-su-link">{c.link} →</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {!loading && su && (
+          <div className="fd1-setfoot" data-fd1="su-foot">
+            <SetUpSegs done={suDone} />
+            <span data-fd1="su-count">{setUpOfFive(suDone)}</span>
+            {su.onHide && <button type="button" className="fd1-hide" data-fd1="su-hide" onClick={su.onHide}>{SETUP_HIDE}</button>}
+          </div>
         )}
       </div>
     </Frame>

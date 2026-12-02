@@ -16,7 +16,7 @@ import { openQueryPanel, openResponse, responseHosted } from "../../../lib/query
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
-import { ComponentType } from "../../../types";
+import { ActivityType } from "../../../types";
 import type { Activity, Agent, Manuscript, ManuscriptStatus, ManuscriptVersion, Query, SmartImportUsage, Task, TaskFlag, User, UserTask } from "../../../types";
 import { scopeActivities, scopeQueries, scopeTasks } from "../../../lib/manuscriptScope";
 import { localYMD } from "../../../lib/shellSidebar";
@@ -27,7 +27,8 @@ import { todoRows } from "../../../lib/dashTodo";
 import { dashList, needsYouIds, type ListAction, type ListPlan } from "../../../lib/dashList";
 import { buildQcRows } from "../../../lib/qcSummary";
 import type { TaskCtx } from "../../../lib/dashTaskCard";
-import { gettingStartedRows } from "../../../lib/dashEmpty";
+import { setUpRows } from "../../../lib/setUp";
+import { agentInitials, agentPrimary } from "../../../lib/agentDisplay";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { openAgentCard } from "../../../lib/agentCardStore";
 import { contactListForStatus } from "../../../lib/contactList";
@@ -40,13 +41,13 @@ import { F1Feed } from "../f1/F1Feed";
 import { agentCoverage, isPreQuery } from "../../../lib/dashFirstUse";
 import { AgentsHoop } from "../v60/Dash60Left";
 import { openNewAgentCard } from "../../../lib/agentCardStore";
-import { foundingFoldWrite, gsSlot, REMINDER_NOT_NOW, REMINDER_YES, shouldAskReminder, answerFor, answerWrite, bookLabel, gsRowDone, dashState, seg, dashPrefsOf, gsHideWrite, gsDoneWrite, lastStepTicked, gsOrder, legacyStartOf, pathAfter, type AnswerChoice, type AnswerWrite, type DashState, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
+import { foundingFoldWrite, winCopy, REMINDER_NOT_NOW, REMINDER_YES, shouldAskReminder, answerFor, answerWrite, dashState, seg, dashPrefsOf, gsHideWrite, gsDoneWrite, lastStepTicked, legacyStartOf, pathAfter, type AnswerChoice, type AnswerWrite, type DashState, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
 import type { UserPaths } from "../../../lib/userPaths";
-import { SetUpCard } from "../fv1/SetUpCard";
-import { GsSheet } from "../fv2/GsSheet";
+import { StartCard } from "../fd1/StartCard";
+import type { SetUpCardKey } from "../../../lib/setUp";
+import { noteFirstWin } from "../../../lib/firstWin";
 import { EmptyFeed } from "../fv2/EmptyFeed";
-import { FirstVisitTour } from "../fv2/FirstVisitTour";
-import { ExampleDashboard } from "../fv2/ExampleDashboard";
+import { ChartQuiet, WithYouQuiet } from "../fd1/Quiet";
 import { ResumeCard } from "../fv2/ResumeCard";
 import { LoadFailed } from "../../notes/LoadFailed";
 import type { PageLoadFailure } from "../../notes/useLoadFailure";
@@ -56,7 +57,6 @@ import type { DraftMeta } from "../../../lib/importDraft";
 /* ⚠️ LOADED WHEN FIRST NEEDED: `lib/importDraft` brings Firebase, and this page is also the onboarding ghost, mounted by
    suites and the import loader with no Firebase to load */
 const draftStore = () => import("../../../lib/importDraft");
-import { TOUR_DONE_PATH, TOUR_STOPS, registerTourReplay, tourDecision, tourState } from "../../../lib/dashTour";
 import { FirstWinStamp } from "../fv1/FirstWinStamp";
 import { Dash2Band } from "../v2/Dash2Band";
 import { UNDATED_FROM, wholeWeeksQuerying } from "../../../lib/dash2";
@@ -66,7 +66,6 @@ import { ComingUp } from "../cu1/ComingUp";
 import { CU_BIRDS_SEARCH, cuWhen, expectedBack } from "../../../lib/comingUp";
 import { withYouIds, withYouItems } from "../../../lib/withYou";
 import { quietWeeksOf } from "../../../lib/queryState";
-import { Dash3GsRow } from "../v3/Dash3GsRow";
 import { Dash3Reminder } from "../v3/Dash3Reminder";
 import { Dash2Next } from "../v2/Dash2Next";
 import { Dash2Active } from "../v2/Dash2Active";
@@ -92,6 +91,8 @@ import "../v2/dash2.css";
 import "../v2/dash2Feed.css";
 /* ⚠️ AND DASHBOARD v3 LAST OF ALL: its rules win every tie */
 import "../v3/dash3.css";
+/* ⚠️ AND DASHBOARD FIRST DAYS v1 LAST OF ALL: the start card and the cards in words before the first query */
+import "../fd1/fd1.css";
 
 export interface Dash58Props {
   loading: boolean;
@@ -126,9 +127,8 @@ export interface Dash58Props {
 
 /** Dashboard first visit v2 (Part A): the task card's last "Then:" while the Getting started sheet is open. */
 export const THEN_FINISH_GS = "finish getting started";
-/** First visit v2 (Part D): how long after the first loaded paint the tour opens — after the first paint's sequence
- *  (`PAINT_MS`), so the spotlight opens on cards where they rest. */
-export const TOUR_SETTLE_MS = 1600;
+/** Dashboard first days v1, Phase 2: the founding strip's line until the second Getting started step is done. */
+export const foundingWelcome = (first: string): string => `You're one of the first writers here${first ? `, ${first}` : ""}. Thanks for coming early.`;
 
 /** Dashboard feed v1, Part C: the founding card's footer line on this page. */
 export const FOUNDING_RANKS_F1 = "Top contributors win a weekly prize.";
@@ -271,28 +271,26 @@ export const Dash58: React.FC<Dash58Props> = ({
     else if (go === "agent") addAgent();
     else if (go === "import") onNavigate("import");
     else if (go === "log") logQuery();
-    /* the query letter is a material: it is written where the letter and synopsis are (Submission packages) */
-    else if (go === "materials" || go === "letter") onNavigate("manuscripts", "Submission packages");
+    /* the letter and synopsis are written where the packages are (Submission packages); Dashboard first days v1: the
+       letter-only step opens Query letters, the page its row's chip names — the same place the To-do desk opens */
+    else if (go === "materials") onNavigate("manuscripts", "Submission packages");
+    else if (go === "letter") onNavigate("manuscripts", "Query letters");
     else if (go === "discover") onNavigate("agents", "Discover");
     /* first visit v2 (Part C): "It's ready →" is the ready answer — READY_TO_QUERY, and not querying yet */
     else if (go === "ready") choose("ready");
     else onNavigate("manuscripts", "Comparable titles");
   };
-  const gsRows = useMemo(() => {
-    const shared = gettingStartedRows({ manuscripts, agentCount: agents.length, queryCount: scopedQueries.length, versions, activeManuscript });
-    /* Part C: a query-letter version saved for this book */
-    const letter = !!scopeId && versions.some((v) => v.manuscriptId === scopeId && v.componentType === ComponentType.QUERY_LETTER);
-    return gsOrder(path).map((k) => ({ key: k, done: gsRowDone(k, { shared, letter }) }));
-  }, [manuscripts, agents.length, scopedQueries.length, versions, activeManuscript, path, scopeId]);
+  /* Dashboard first days v1: ONE derivation (lib/setUp), the same one the To-do list's Setting up pile reads */
+  const gsRows = useMemo(
+    () => setUpRows({ path, manuscripts, agentCount: agents.length, scopedQueryCount: scopedQueries.length, versions, activeManuscript }),
+    [manuscripts, agents.length, scopedQueries.length, versions, activeManuscript, path],
+  );
   const gsHidden = !!scopeId && !!prefs.gsHidden[seg(scopeId)];
   /* first visit v2 (Part A): Getting started is the sheet under the manuscript card — always before the first query,
      and afterwards while any row is undone and the writer has not hidden it. Otherwise the goal sheet has the slot. */
   /* first visit v2 (Part H): every row done → the finish line, until it is closed; closed or hidden → the goal sheet */
-  const [gsClosedNow, setGsClosedNow] = useState(false);
-  const gsClosed = gsClosedNow || (!!scopeId && !!prefs.gsClosed[seg(scopeId)]);
-  const gsAllDone = gsRows.length > 0 && gsRows.every((r) => r.done);
-  const gsWhat = gsSlot({ pre: empty, hidden: gsHidden, closed: gsClosed, allDone: gsAllDone });
-  const gsSheetOpen = gsWhat !== "goal";
+  /* Dashboard first days v1 · Phase 3: the finish line and its slot are retired — once querying, set-up is With you's
+     (until the fifth step strikes "All set up", or the writer hides it) */
   /* Part I: a Getting started row ticking while this page is mounted. The rows already done when it first loads are not
      ticks; nor is anything in the ghost or the example. */
   const gsSeen = useRef<Set<string> | null>(null);
@@ -306,6 +304,8 @@ export const Dash58: React.FC<Dash58Props> = ({
       gsDoneSent.current = true;
       void onPrefs(gsDoneWrite());
       logEvent(currentUser.id, "getting_started_done", path ?? "ready");
+      /* Dashboard first days v1: the stamp strikes once, "All set up" and the day (account-wide, like gsDone) */
+      noteFirstWin({ kind: "setup", uid: currentUser.id, msId: null, ...winCopy.setup(localYMD(Date.now())) });
     }
     gsSeen.current = done;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -539,8 +539,15 @@ export const Dash58: React.FC<Dash58Props> = ({
   /* Dashboard v3, Phase 5: where Getting started sits — read off `pre`, so it follows the loading page's shape memory too.
      All done is gone: v2's finish line is not drawn on this page. */
   const gsLeft = gsRows.filter((r) => !r.done).length;
-  const gsPlace: "lead" | "under-next" | "row" | "none" = pre ? "lead" : !gsSheetOpen || gsLeft === 0 ? "none" : gsLeft === 1 ? "row" : "under-next";
-  const hasAgents = loading ? shape.agents : agents.length > 0;
+  /* Dashboard first days v1: before the first query Getting started is the start card (never a sheet in a column) */
+  const gsPlace: "start" | "with-you" | "none" = pre ? "start" : !gsHidden && gsLeft > 0 ? "with-you" : "none";
+  /* the start card's "{name} is on your contact list.": the agent most recently added with no query for this book */
+  const waiting = useMemo(() => {
+    const queried = new Set(scopedQueries.map((q) => q.agentId));
+    const a = agents.filter((x) => !queried.has(x.id)).sort((x, y) => (y.dateAdded ?? "").localeCompare(x.dateAdded ?? ""))[0];
+    return a ? { name: agentPrimary(a), initials: agentInitials(a) } : null;
+  }, [agents, scopedQueries]);
+  const userFirst = (currentUser?.name ?? "").trim().split(/\s+/)[0] ?? "";
   /* first visit v2 (Part A): which first-visit state the page is in; while loading, the shape memory's */
   /* ── first visit v2 (Part F): a Smart Import review left halfway, for this book (or for a book set-up has not made yet) ── */
   const [draftMeta, setDraftMeta] = useState<DraftMeta | null>(null);
@@ -555,48 +562,11 @@ export const Dash58: React.FC<Dash58Props> = ({
   const resumeDraft = draftMeta && (draftMeta.manuscriptId === null || draftMeta.manuscriptId === scopeId) ? draftMeta : null;
   const fvState: DashState = loading ? (shape.pre ? "pre" : "querying") : dashState(scopedQueries, !!resumeDraft);
 
-  /* ── first visit v2 (Part D): the three-stop tour ──
-     Decided ONCE, on the first loaded dashboard of an account (the stored flag): run it before the first query, or record
-     that it never runs (the first load already has queries). Finishing or skipping stores the flag; it never runs again
-     by itself. "Show me round again" in the "?" menu replays it in the pre-query and resume states. Never in the ghost. */
-  const [tour, setTour] = useState<number | null>(null);
-  const tourDecided = useRef(false);
-  const tourTimer = useRef(0);
-  /* the onboarding ghost and the example (Part E) are for show: neither decides, registers or writes the tour */
-  const isGhost = () => example || !!rootRef.current?.closest(".im-ghost");
-
-  /* ── first visit v2 (Part E): the example dashboard, opened from the empty feed ── */
-  const [exampleOpen, setExampleOpen] = useState(false);
-  const openExample = () => { setExampleOpen(true); logEvent(currentUser?.id, "example_opened", path ?? "ready"); };
-  const closeExample = React.useCallback(() => setExampleOpen(false), []);
-  useEffect(() => {
-    if (loading || !onDash || !currentUser || tourDecided.current || isGhost()) return;
-    tourDecided.current = true;
-    const d = tourDecision(prefs.tour, fvState);
-    /* Part I: the account's first loaded dashboard is the one where the tour is still undecided */
-    if (d !== "none") logEvent(currentUser.id, "dashboard_first_seen", path ?? "ready");
-    if (d === "never") void onPrefs?.(TOUR_DONE_PATH);
-    /* after the page has settled: the first paint's sequence is over and the cards are where they rest */
-    else if (d === "run") tourTimer.current = window.setTimeout(() => setTour(0), TOUR_SETTLE_MS);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, onDash, currentUser, fvState, prefs.tour]);
-  useEffect(() => () => window.clearTimeout(tourTimer.current), []);
-  /* the tour belongs to the pre-query page: if the page leaves that state (a query logged in another tab), it ends */
-  useEffect(() => { if (tour !== null && !loading && !tourState(fvState)) setTour(null); }, [tour, loading, fvState]);
-  const endTour = (how: "finished" | "skipped") => {
-    const stop = (tour ?? 0) + 1;
-    setTour(null);
-    if (!currentUser) return;
-    void onPrefs?.(TOUR_DONE_PATH);
-    logEvent(currentUser.id, how === "finished" ? "tour_finished" : "tour_skipped", path ?? "ready", { stop });
-  };
-  const nextStop = () => { if (tour === null) return; if (tour + 1 >= TOUR_STOPS.length) endTour("finished"); else setTour(tour + 1); };
-  useEffect(() => {
-    if (isGhost()) return undefined;
-    if (!onDash || loading || !tourState(fvState)) { registerTourReplay(null); return undefined; }
-    registerTourReplay(() => setTour(0));
-    return () => registerTourReplay(null);
-  }, [onDash, loading, fvState]);
+  /* Dashboard first days v1: the first-visit tour, its "?" menu door and the example dashboard are retired — with one
+     start card there is nothing left to point at. The stored tour flag stays readable (dashPrefsOf); nothing
+     writes it any more. */
+  /* the start card's pointed-at step rings the cards it fills (fd1.css, `data-fd1-lit`) */
+  const [lit, setLit] = useState<readonly SetUpCardKey[] | null>(null);
   const cov = useMemo(
     () => agentCoverage({ agents, queries, manuscript: activeManuscript, now, todayIso: localYMD(now.getTime()) }),
     [agents, queries, activeManuscript, now],
@@ -639,6 +609,17 @@ export const Dash58: React.FC<Dash58Props> = ({
   const going = useMemo(() => (loading ? null : howItsGoing(scopedQueries, scopedActivities, agents, now.getTime())), [loading, scopedQueries, scopedActivities, agents, now]);
   const author = (currentUser?.name ?? "").trim();
   const title = (activeManuscript?.title ?? "").trim();
+  /* the empty feed's two entries, derived: the book's own date (else its MANUSCRIPT_ADDED activity) and the account's */
+  const feedDate = (iso: string | null | undefined): string | null => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const d = new Date(t);
+    return localYMD(t) === localYMD(now.getTime()) ? "today" : `${d.getDate()} ${MONTHS_SHORT[d.getMonth()] ?? ""}`;
+  };
+  const feedMs = activeManuscript ? {
+    title: title || "your manuscript",
+    date: feedDate(activeManuscript.createdDate ?? scopedActivities.find((a) => a.activityType === ActivityType.MANUSCRIPT_ADDED)?.date),
+  } : null;
 
   /* ── first visit v2 (Part G): the nudge-email ask — once per account, after its first query, under that query's row ── */
   const [reminderSaid, setReminderSaid] = useState<"yes" | "not_now" | null>(null);
@@ -667,10 +648,10 @@ export const Dash58: React.FC<Dash58Props> = ({
   );
 
   return (
-    <div ref={rootRef} className="os-root d58 d2" data-mode="d2" data-scope={scopeId ?? ""} data-fv2={fvState} data-paint={paint ? "1" : undefined} style={noticeListH > 0 ? ({ ["--d58-notice-list-h" as string]: `${noticeListH}px` } as React.CSSProperties) : undefined}>
+    <div ref={rootRef} className="os-root d58 d2" data-mode="d2" data-scope={scopeId ?? ""} data-fv2={fvState} data-paint={paint ? "1" : undefined}
+      data-fd1={pre && !loadFail ? "pre" : undefined} data-fd1-lit={lit?.join(" ") || undefined} style={noticeListH > 0 ? ({ ["--d58-notice-list-h" as string]: `${noticeListH}px` } as React.CSSProperties) : undefined}>
       <DashPopupProvider rootRef={rootRef}>
         <div className="d58-page" data-d58="page" data-loading={loading ? "1" : "0"}>
-          {exampleOpen ? <ExampleDashboard onBack={closeExample} /> : (<>
           {notice && <ImportNoticeRow notice={notice} onDismiss={dismissNotice} onListHeight={setNoticeListH} />}
           {/* ⚠️ DASHBOARD v2 (3 Nov) as v2.2 lays it out (6 Nov; ref design-refs/dashboard-v2-2): the navy title band, the
               founding writer band, then three columns of framed cards — left: With you (Next up until 29 Nov), then Agents on file · middle: the
@@ -681,7 +662,9 @@ export const Dash58: React.FC<Dash58Props> = ({
           <Dash2Band loading={loading} title={title} author={author}
             weeks={loading || loadFail ? null : wholeWeeksQuerying(scopedQueries, now)}
             marks={loading || loadFail ? [] : marks}
-            onRecord={() => onNavigate("queries", "Record a response")} onAddAgent={() => onNavigate("agents", "Add an agent")} />
+            onRecord={() => onNavigate("queries", "Record a response")} onAddAgent={() => onNavigate("agents", "Add an agent")}
+            /* Dashboard first days v1 · Phase 2: no header buttons until the first query on this manuscript */
+            buttons={!pre} />
           {/* ⚠️ DASHBOARD v2.2 (Part A; ref design-refs/dashboard-v2-2): the founding writer is a full-width band under the
               navy header, never a card inside a column. */}
           {/* Part D: the rank last celebrated is `users.foundingSeenTier` (v105's field); never written from the ghost or the example */}
@@ -689,40 +672,37 @@ export const Dash58: React.FC<Dash58Props> = ({
             onSeen={example || !onFoundingSeen ? undefined : onFoundingSeen}
             /* Part E: the fold is `todoPrefs.dash.foundingFolded`, one dotted leaf; absent onPrefs → this view's only */
             folded={prefs.foundingFolded} onFold={onPrefs && !example ? (f) => onPrefs(foundingFoldWrite(f)) : undefined}
-            onAllNotes={example ? undefined : () => navigate("/your-notes")} />
+            onAllNotes={example ? undefined : () => navigate("/your-notes")}
+            /* Dashboard first days v1 · Phase 2: the welcome line until the second Getting started step is done */
+            welcome={!loading && gsRows.filter((r) => r.done).length < 2 ? foundingWelcome(userFirst) : null} />
           {loadFail ? <LoadFailed words={loadFail.words} onRetry={loadFail.retry} busy={loadFail.busy} probe="dashboard" /> : (
           <div className="d2-grid" data-d2="grid">
             {/* ⚠️ DASHBOARD v3 (ref design-refs/dashboard-v3.html), Phase 2: left — With you (Next up until 29 Nov), Agents on file,
                 Getting started; middle — the chart, then Expected back (the Coming up card, renamed 29 Nov); right — the feed */}
+            {/* Dashboard first days v1 · Phase 1: before the first query, ONE start card across the left two columns (the
+                resume card takes its left part while an import draft waits); the feed beside both rows */}
+            {pre && (
+              <StartCard loading={loading} title={title} first={userFirst} path={path} rows={gsRows} onChoose={choose} onGo={goGs}
+                waiting={loading ? null : waiting} onLight={setLit}
+                resume={fvState === "resume" && resumeDraft ? (
+                  <ResumeCard meta={resumeDraft} now={now}
+                    onCarryOn={() => navigate("/import?resume=1")}
+                    onStartAgain={() => { if (draftUid) void draftStore().then((m) => m.deleteDraft(draftUid)).finally(() => navigate("/import?start=smart")); }} />
+                ) : null} />
+            )}
             <div className="d2-col d2-left" data-d2="left" data-gs={gsPlace}>
-              {/* Dashboard v3, Phase 5: Getting started by stage — before the first query the full card leads and Next up is
-                  not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
-                  all done or hidden, gone */}
+              {/* Dashboard first days v1: Getting started by stage — before the first query the start card leads (above); once
+                  querying, its steps are With you's until the fifth is done or the writer hides them */}
               {!pre && <Dash2Next loading={loading} plan={nextPlan} ctx={taskCtx} onView={viewTask} onStep={stepTask} onSeeAll={() => onNavigate(plan.all.tab, plan.all.sub)}
-                nextBack={back.items[0] ? { name: back.items[0].r.name, when: cuWhen(back.items[0].d) } : null} />}
-              {(gsPlace === "lead" || gsPlace === "under-next") && (
-                <div className="d2-gs" data-d2="gs-slot">
-                  <GsSheet loading={loading} rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />
-                </div>
-              )}
+                nextBack={back.items[0] ? { name: back.items[0].r.name, when: cuWhen(back.items[0].d) } : null}
+                /* Dashboard first days v1 · Phase 3: set-up lives in With you once querying (the Getting started sheet and the one-row fold are retired) */
+                setUp={gsPlace === "with-you" ? { rows: gsRows, path, queries: scopedQueries.length, onGo: goGs, onHide: gsHide, onTodo: () => onNavigate("todo") } : null} />}
+              {/* Dashboard first days v1 · Phase 2: With you is in its place before the first query, in words */}
+              {pre && <WithYouQuiet loading={loading} />}
               {agentsCard}
-              {gsPlace === "row" && <Dash3GsRow rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />}
             </div>
             <div className="d2-col d2-mid" data-d2="mid">
-              {pre ? (
-                <div className="d2-setup" data-d2="setup">
-                  {fvState === "resume" && resumeDraft ? (
-                    <ResumeCard meta={resumeDraft} now={now}
-                      onCarryOn={() => navigate("/import?resume=1")}
-                      onStartAgain={() => { if (draftUid) void draftStore().then((m) => m.deleteDraft(draftUid)).finally(() => navigate("/import?start=smart")); }} />
-                  ) : <SetUpCard
-                    loading={loading} title={title} path={path} onChoose={choose}
-                    agents={loading ? (hasAgents ? 1 : 0) : agents.length}
-                    onImport={() => onNavigate("import")} onLog={logQuery} onAddAgent={addAgent} onDiscover={() => onNavigate("agents", "Discover")}
-                    onComps={() => goGs("comps")}
-                  />}
-                </div>
-              ) : (
+              {pre ? <ChartQuiet loading={loading} /> : (
                 <Dash2Active loading={loading} queries={scopedQueries} activities={scopedActivities} agents={agents}
                   activeCount={activeCount} undatedCount={loading ? 0 : undatedLiveCount(scopedQueries)} now={now} going={going}
                   onAddDates={(ids) => navigate(queriesForIds(ids, UNDATED_FROM))} />
@@ -731,11 +711,11 @@ export const Dash58: React.FC<Dash58Props> = ({
                   its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
                   empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
               <ComingUp loading={loading} items={pre ? [] : back.items} total={pre ? 0 : back.total} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
-                onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
+                onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} pre={pre} />
             </div>
             <div className="d2-right" data-d2="right">
               <div className="d2-feed" data-d2="feed">
-                {loading ? <FeedSkeleton /> : pre ? <EmptyFeed onExample={example ? undefined : openExample} /> : (
+                {loading ? <FeedSkeleton /> : pre ? <EmptyFeed manuscript={feedMs} joined={feedDate(currentUser?.trialStartDate)} /> : (
                   <F1Feed loading={loading} activities={scopedActivities} queries={queries} agents={agents} manuscripts={manuscripts} userName={author} now={now}
                     needsYou={needsYou}
                     under={reminderNode && firstQuery ? { queryId: firstQuery.id, node: reminderNode } : null} />
@@ -745,14 +725,13 @@ export const Dash58: React.FC<Dash58Props> = ({
             <FirstWinStamp uid={currentUser?.id ?? null} active={onDash && !loading && !example && !rootRef.current?.closest(".im-ghost")} shown={prefs.wins} onPrefs={onPrefs} />
           </div>
           )}
-          {tour !== null && onDash && !loadFail && <FirstVisitTour stop={tour} onNext={nextStop} onSkip={() => endTour("skipped")} />}
-          </>)}
         </div>
       </DashPopupProvider>
       {/* ⚠️ DASHBOARD v2 (Part F): the hawk in the corner, ONLY WHILE THE DASHBOARD IS THE PAGE ON SCREEN — every page
           stays mounted. Portalled to <body>, so a transform on the stage page can never become his containing block.
           Never in the onboarding ghost or the example. The v59 shadow layer it replaces is retired. */}
-      {onDash && !example && !exampleOpen && typeof document !== "undefined" && !rootRef.current?.closest(".im-ghost") && createPortal(<Dash2Hawk />, document.body)}
+      {/* Dashboard first days v1: one illustration per screen — no corner hawk while the start card (the Mentor) is drawn */}
+      {onDash && !example && !pre && typeof document !== "undefined" && !rootRef.current?.closest(".im-ghost") && createPortal(<Dash2Hawk />, document.body)}
     </div>
   );
 };

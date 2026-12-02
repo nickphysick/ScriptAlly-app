@@ -60,8 +60,10 @@ describe("FV2-A · Getting started is the sheet, the goal sheet takes the slot b
     expect(html).toContain('data-fv2="querying"');
     /* RE-POINTED (Dashboard v2): Active queries is its own card; Getting started heads the left column; no goal sheet */
     expect(html).toContain('data-d2-card="active"');
-    expect(html).toContain('data-fv2="gs"');
-    expect(html).toContain('data-fv2="gs-hide"');
+    /* RE-POINTED (Dashboard first days v1, Phase 3): Getting started is With you's, with Hide at its foot */
+    expect(html).not.toContain('data-fv2="gs"');
+    expect(html).toContain('data-fd1="su-foot"');
+    expect(html).toContain('data-fd1="su-hide"');
     expect(html).not.toContain('data-df1="goal"');
     /* RE-POINTED (Dashboard v3, Phase 1): the band's actions are Record a response and Add an agent; Log a query is the top bar's */
     expect(html).toContain('data-d2="record"');

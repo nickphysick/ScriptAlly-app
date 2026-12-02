@@ -27,20 +27,22 @@ const page = (queries: Query[]) => renderToStaticMarkup(
 const at = (h: string, s: string) => h.indexOf(s);
 
 describe("DB3-5 · Getting started by stage", () => {
-  it("no queries: the full card leads the left column, above Agents on file; no Next up", () => {
+  /* RE-POINTED (Dashboard first days v1): before the first query Getting started is the start card, ahead of every column */
+  it("no queries: the start card leads the grid, above Agents on file; no Getting started sheet", () => {
     const h = page([]);
-    expect(h).toContain('data-gs="lead"');
-    expect(at(h, 'data-fv2="gs"')).toBeGreaterThan(-1);
-    expect(at(h, 'data-fv2="gs"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
-    expect(h).not.toContain('data-d2-card="next"');
-    /* the first-visit pieces the tour stops on are still on the page */
-    for (const s of ['data-fv2="start-card"', 'data-fv2="empty-feed"', 'data-d2-card="coming-up"']) expect(h, s).toContain(s);
+    expect(h).toContain('data-gs="start"');
+    expect(at(h, 'data-fd1="start"')).toBeGreaterThan(-1);
+    expect(at(h, 'data-fd1="start"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
+    expect(h).not.toContain('data-fv2="gs"');
+    for (const s of ['data-fv2="empty-feed"', 'data-d2-card="coming-up"']) expect(h, s).toContain(s);
   });
-  it("queries logged, two or more steps left: the full card directly under Next up", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 3): once querying, the steps left are With you's, above Agents on file */
+  it("queries logged, steps left: set-up inside With you, above Agents on file; no sheet, no fold", () => {
     const h = page(Q);
-    expect(h).toContain('data-gs="under-next"');
-    expect(at(h, 'data-d2-card="next"')).toBeLessThan(at(h, 'data-fv2="gs"'));
-    expect(at(h, 'data-fv2="gs"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
+    expect(h).toContain('data-gs="with-you"');
+    expect(at(h, 'data-d2-card="next"')).toBeLessThan(at(h, 'data-fd1="su-foot"'));
+    expect(at(h, 'data-fd1="su-foot"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
+    expect(h).not.toContain('data-fv2="gs"');
     expect(h).not.toContain('data-d3="gs-row"');
   });
 });

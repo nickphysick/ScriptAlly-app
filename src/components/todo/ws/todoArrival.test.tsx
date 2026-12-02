@@ -76,9 +76,13 @@ describe("arrival opens no task (the page)", () => {
     rememberTodoTask(todoTaskScope("u2", null), "t1");
     expect(render()).toContain("Where to start");
   });
-  it("zero tasks: Nothing to do yet, and no run-through", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 4): this account has no manuscript yet, so set-up is left — the Setting
+     up pile and its desk replace "Nothing to do yet" */
+  it("zero tasks: the Setting up pile and desk, and no run-through", () => {
     const html = render();
-    expect(html).toContain("Nothing to do yet");
+    expect(html).toContain('data-tsu="pile"');
+    expect(html).toContain('data-tsu="desk"');
+    expect(html).not.toContain("Nothing to do yet");
     expect(html).not.toContain("Where to start");
     expect(html, "no way-back row with nothing on the list").not.toContain('data-twn="back"');
   });

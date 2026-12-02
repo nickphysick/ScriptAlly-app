@@ -1,0 +1,26 @@
+[
+ {
+  "lock": "pop",
+  "where": "before",
+  "ok": true,
+  "detail": "steps [\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M9",
+  "where": "dash",
+  "ok": true,
+  "detail": "gs none, keys "
+ },
+ {
+  "lock": "M9",
+  "where": "todo",
+  "ok": true,
+  "detail": "pile , desk null, title \"1 thing to do\""
+ },
+ {
+  "lock": "M9",
+  "where": "dash after reload",
+  "ok": true,
+  "detail": "gs none"
+ }
+]

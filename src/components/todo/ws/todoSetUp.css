@@ -1,0 +1,68 @@
+/* DASHBOARD FIRST DAYS v1 · PHASE 4 — the Setting up pile and desk (ref design-refs/dashboard-first-days-v1.html: .grp .gh.set,
+   .tr, .desk, .dh, .dhead, .five, .parts, .part, .or, .dq, .then, .df). Navy = --sp-anthracite; the pale blue is the ref's
+   #e6ebf2 (the start card's tint family); the muted ink is --sp-quiet. */
+.tws .tsu-pile { --tsu-blue: #e6ebf2; --tsu-ring: #b9ae9f; --tsu-off: #e6dfd3; --tsu-hair: #ebe4da; }
+.tws .tsu-gh { display: flex; align-items: baseline; gap: 12px; padding: 9px 14px; background: var(--tsu-blue); border-bottom: 1px solid var(--tsu-hair); font: 600 17px var(--sp-serif); color: var(--sp-ink); }
+.tws .tsu-gh b { font: 400 20px var(--sp-type); }
+.tws .tsu-gh small { margin-left: auto; font: 400 14px var(--sp-serif); color: var(--sp-quiet); }
+.tws .tsu-row { cursor: pointer; }
+.tws .tsu-row[aria-current="true"] { box-shadow: inset 4px 0 0 var(--sp-anthracite); background: #fff; }
+.tws .tsu-row[aria-current="true"] .tws-tx b { font-weight: 700; }
+.tws .tsu-gd { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tsu-blue); color: var(--sp-anthracite); }
+.tws .tsu-chip { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #f1ece4; font: 400 14px var(--sp-serif); white-space: nowrap; color: var(--sp-ink); }
+.tws .tsu-row[aria-current="true"] .tsu-chip { background: var(--sp-anthracite); color: #fff; }
+.tws .tsu-row:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: -2px; }
+
+/* the desk */
+.tws .tsu-desk { --tsu-blue: #e6ebf2; --tsu-ring: #b9ae9f; --tsu-off: #e6dfd3; --tsu-hair: #ebe4da; display: flex; flex-direction: column; min-height: 100%; background: #fff; }
+.tws .tsu-dh { display: flex; align-items: baseline; gap: 22px; padding: 15px 24px; background: var(--sp-anthracite); color: #fffaf3; }
+.tws .tsu-dh h3 { margin: 0; font: 400 22px var(--sp-type) !important; color: #fffaf3; }
+.tws .tsu-dh i { font: italic 400 16px var(--sp-serif); color: #d9dfe8; }
+.tws .tsu-pos { margin-left: auto; font: 600 14px var(--sp-serif); }
+.tws .tsu-db { flex: 1; padding: 28px 32px; min-width: 0; }
+.tws .tsu-dhead { display: flex; gap: 18px; align-items: flex-start; }
+.tws .tsu-dhead img { flex: none; width: 54px; height: auto; }
+.tws .tsu-dhead h4 { margin: 4px 0 4px; font: 700 26px/1.2 var(--sp-serif) !important; color: var(--sp-ink); }
+.tws .tsu-dhead h4 em { font: 400 26px var(--sp-type); font-style: normal; color: var(--sp-rust); }
+.tws .tsu-dhead p { margin: 0; font-size: 17px; color: var(--sp-muted); }
+.tws .tsu-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 34px 8px 26px; padding: 0; list-style: none; }
+.tws .tsu-five li { position: relative; padding: 26px 14px 0 0; font-size: 14px; line-height: 1.3; color: var(--sp-muted); }
+.tws .tsu-five li::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; background: var(--tsu-off); }
+.tws .tsu-five li:last-child::before { right: 60%; }
+.tws .tsu-five li.is-done::before { background: var(--sp-anthracite); }
+.tws .tsu-five li::after { content: ""; position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--tsu-ring); }
+.tws .tsu-five li.is-done::after { background: var(--sp-anthracite); border-color: var(--sp-anthracite); }
+.tws .tsu-five li.is-cur { color: var(--sp-ink); font-weight: 700; }
+.tws .tsu-five li.is-cur::after { border-color: var(--sp-anthracite); box-shadow: 0 0 0 4px var(--tsu-blue); }
+.tws .tsu-dq { margin: 0 0 12px; font: 400 20px var(--sp-type) !important; color: var(--sp-ink); }
+.tws .tsu-parts { display: flex; flex-direction: column; gap: 10px; }
+.tws .tsu-part { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 4px 12px 12px 4px; background: #f6f8fb; box-shadow: inset 4px 0 0 #c9d3e0; }
+.tws .tsu-part.is-next { box-shadow: inset 4px 0 0 var(--sp-anthracite); }
+.tws .tsu-part.is-ok { background: #fff; box-shadow: inset 0 0 0 1px var(--tsu-hair); }
+.tws .tsu-mk { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--tsu-ring); background: #fff; font: 600 14px var(--sp-serif); color: var(--sp-muted); }
+.tws .tsu-part.is-next .tsu-mk { border-color: var(--sp-anthracite); color: var(--sp-anthracite); }
+.tws .tsu-part.is-ok .tsu-mk { background: var(--sp-anthracite); border-color: var(--sp-anthracite); }
+.tws .tsu-part.is-ok .tsu-mk::after { content: ""; width: 11px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.tws .tsu-disc { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tsu-ring); font: 600 13px var(--sp-serif); color: var(--sp-ink); }
+.tws .tsu-tx { min-width: 0; }
+.tws .tsu-tx b { display: block; font: 600 17px/1.3 var(--sp-serif); color: var(--sp-ink); }
+.tws .tsu-tx span { display: block; font-size: 15.5px; color: var(--sp-muted); }
+.tws .tsu-btn, .tws .tsu-btn2 { margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; font: 600 16px var(--sp-serif); cursor: pointer; white-space: nowrap; }
+.tws .tsu-btn { border: 0; background: var(--sp-anthracite); color: #fff; }
+.tws .tsu-btn:hover { background: var(--sp-anthracite-hov); }
+.tws .tsu-btn2 { border: 1px solid #cfc6b8; background: #fff; color: var(--sp-ink); }
+.tws .tsu-lnk { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; font: 600 15px var(--sp-serif); color: var(--sp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.tws .tsu-or { align-self: flex-start; margin: -2px 0 -2px 26px; font: italic 400 15px var(--sp-serif); color: var(--sp-muted); }
+.tws .tsu-then { display: flex; gap: 10px; margin: 18px 4px 0; font-size: 15.5px; color: var(--sp-muted); }
+.tws .tsu-then b { color: var(--sp-ink); font-weight: 600; }
+.tws .tsu-df { display: flex; align-items: center; gap: 22px; padding: 14px 24px; border-top: 1px solid var(--tsu-hair); font: 600 15px var(--sp-serif); }
+.tws .tsu-df button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--sp-ink); }
+.tws .tsu-df button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tws .tsu-df i { margin-left: auto; font: italic 400 15px var(--sp-serif); color: var(--sp-muted); }
+.tws :is(.tsu-btn, .tsu-btn2, .tsu-lnk, .tsu-df button):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .tws .tsu-db { padding: 22px 20px; }
+  .tws .tsu-part { flex-wrap: wrap; }
+}
+/* a step's deed is read whole: no two-line clamp on these rows (the tray's own rows keep theirs) */
+.tws .tsu-row .tws-tx b { display: block; overflow: visible; -webkit-line-clamp: unset; }

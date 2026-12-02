@@ -24,7 +24,8 @@ const page = (m: Manuscript, opts: { agents?: Agent[]; versions?: ManuscriptVers
       currentUser={{ id: "u1", name: "Audit S1", queryingStage: "starting" } as unknown as User} activeManuscript={m} onNavigate={() => {}} now={new Date(2026, 9, 29, 12)} />
   </MemoryRouter>,
 );
-const rowsOf = (html: string) => [...html.matchAll(/data-fv1="gs-row" data-key="([a-z]+)" data-state="([a-z]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+/* re-pointed (Dashboard first days v1): before the first query the rows are the start card's steps */
+const rowsOf = (html: string) => [...html.matchAll(/data-fd1="step" data-key="([a-z]+)" data-state="([a-z]+)"/g)].map((m) => `${m[1]}:${m[2] === "cur" ? "current" : m[2]}`);
 
 describe("FV2-C · the still writing path's Getting started", () => {
   it("orders manuscript, comps, a shortlisted agent, the letter, then ready — for writing and revising alike", () => {
@@ -48,7 +49,7 @@ describe("FV2-C · the still writing path's Getting started", () => {
     const a = { id: "a1", name: "Tessa Rowe" } as unknown as Agent;
     const html = page(ms(ManuscriptStatus.DRAFTING), { agents: [a], versions: [v] });
     expect(rowsOf(html)).toEqual(["manuscript:done", "comps:current", "agent:done", "letter:done", "ready:todo"]);
-    expect(html).toContain("Add comparable titles →");
+    expect(html).toContain(">Add comparable titles<");
   });
   it("a ready book keeps the ready path's rows", () => {
     expect(rowsOf(page(ms(ManuscriptStatus.READY_TO_QUERY))).map((r) => r.split(":")[0])).toEqual(["manuscript", "agent", "query", "materials", "comps"]);

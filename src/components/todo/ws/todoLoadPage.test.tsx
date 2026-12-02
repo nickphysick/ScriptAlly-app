@@ -90,15 +90,17 @@ describe("the header's ring while loading", () => {
 });
 
 describe("loaded, and really empty", () => {
-  it("loaded with zero tasks: the real empty state shows (\"Nothing to do yet\"), and the page is not busy", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 4): with set-up left (this account has no manuscript), the loaded empty
+     page is the Setting up pile and desk, in place of "Nothing to do yet" */
+  it("loaded with zero tasks: the real empty state shows (the Setting up desk), and the page is not busy", () => {
     store.tasksReady = true;
     const html = render();
-    expect(html).toContain("Nothing to do yet");
+    expect(html).toContain('data-tsu="desk"');
     expect(html).not.toContain('aria-busy="true"');
     expect(html).not.toContain("data-twl-out");
   });
   it("a context with no tasksReady reads collectionsReady, as before", () => {
     store.tasksReady = undefined;
-    expect(render()).toContain("Nothing to do yet");
+    expect(render()).toContain('data-tsu="desk"');
   });
 });

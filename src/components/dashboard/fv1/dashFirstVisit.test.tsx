@@ -52,36 +52,38 @@ describe("DFV-A · the pre-query page", () => {
     const at = (s: string) => html.indexOf(s);
 /* RE-POINTED (Dashboard v2, 3 Nov): the set-up card heads the middle column, Getting started heads the left, the empty feed
        is the right column. Top tip is retired; still no task card and no Active queries card before the first query. */
-    for (const s of ['data-d2="left"', 'data-d2="mid"', 'data-d2="right"', 'data-fv1="setup"', 'data-fv2="gs"', 'data-fv2="empty-feed"']) expect(at(s), s).toBeGreaterThan(-1);
-    expect(at('data-fv2="gs"')).toBeGreaterThan(at('data-d2="left"'));
-    expect(at('data-fv2="gs"')).toBeLessThan(at('data-d2="mid"'));
-    expect(at('data-fv1="setup"')).toBeGreaterThan(at('data-d2="mid"'));
-    expect(at('data-fv1="setup"')).toBeLessThan(at('data-d2="right"'));
+    /* RE-POINTED (Dashboard first days v1): ONE start card leads the grid, before the three columns; no sheet */
+    for (const s of ['data-d2="left"', 'data-d2="mid"', 'data-d2="right"', 'data-fd1="start"', 'data-fv2="empty-feed"']) expect(at(s), s).toBeGreaterThan(-1);
+    expect(at('data-fd1="start"')).toBeLessThan(at('data-d2="left"'));
+    expect(html).not.toContain('data-fv2="gs"');
     expect(at('data-fv2="empty-feed"')).toBeGreaterThan(at('data-d2="right"'));
     expect(html).not.toContain("Top tip");
     expect(html).not.toContain('data-d71="task"');
-    expect(html).not.toContain('data-d2-card="next"');
-    expect(html).not.toContain('data-d2-card="active"');
+    /* RE-POINTED (Dashboard first days v1, Phase 2): With you and Active queries are in their places, in words */
+    expect(html).toContain('data-fd1="wy-quiet"');
+    expect(html).toContain('data-fd1="chart-quiet"');
+    expect(html).not.toContain('data-d2="next"');
   });
   /* RE-POINTED (Dashboard v2): the founding card is the middle column's second card, under the set-up card */
   /* RE-POINTED (Dashboard v2.2): the founding writer is the full-width band above the grid, before the set-up card */
   it("draws the founding band above the grid, before the set-up card", () => {
     expect(html.indexOf('data-d2-card="founding"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-d2-card="founding"')).toBeLessThan(html.indexOf('data-d2="grid"'));
-    expect(html.indexOf('data-d2="grid"')).toBeLessThan(html.indexOf('data-fv1="setup"'));
+    expect(html.indexOf('data-d2="grid"')).toBeLessThan(html.indexOf('data-fd1="start"'));
     expect(html).not.toContain('class="d59-rule"');
   });
-  /* RE-POINTED (Dashboard v3): before the first query the band carries its two outline actions (as the ref's Day one),
-     no stage marks, and no status label of any kind */
-  it("carries its two outline actions and no marks before the first query, and no status label", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 2): before the first query the band carries NO buttons, no stage marks,
+     and no status label of any kind */
+  it("carries no buttons and no marks before the first query, and no status label", () => {
     expect(html).toContain('data-d2="band"');
-    expect(html).toContain('data-d2="buttons"');
+    expect(html).not.toContain('data-d2="buttons"');
     expect(html).not.toContain('data-d3="marks"');
     expect(html).not.toContain('data-d2="log"');
     expect(html).not.toContain(">Getting ready<");
   });
   it("retires the doors, the lift tiles and Where do I start?", () => {
-    for (const gone of ["d60-door", "Ready for lift off?", "Where do I start?", "No queries out yet."]) expect(html).not.toContain(gone);
+    /* "No queries out yet." is back (Dashboard first days v1): the chart's own words before the first query */
+    for (const gone of ["d60-door", "Ready for lift off?", "Where do I start?"]) expect(html).not.toContain(gone);
   });
   /* ⚠️ RETARGETED (Dashboard feed v1, Part A): once a query exists the page is the three columns and the navy header,
      with its buttons, is gone — the first-visit header is the pre-query page's alone. */
@@ -100,14 +102,15 @@ describe("DFV-A · the pre-query page", () => {
 describe("DFV-A · the stored v1 answer still chooses the path where sign-up said nothing", () => {
   it("opens on the question when nothing is stored", () => {
     expect(legacyStartOf(dashPrefsOf(user()), "ms-1")).toBe(null);
-    expect(render([])).toContain('data-asking="1"');
+    /* re-pointed (Dashboard first days v1): the start card asks in its left part */
+    expect(render([])).toContain('data-fv1="question"');
   });
   it("reads the stored v1 answer per manuscript", () => {
     const u = user({ dash: { start: { "ms-1": "notyet", "ms-2": "yes" } } });
     expect(legacyStartOf(dashPrefsOf(u), "ms-1")).toBe("notyet");
     const html = render([], u);
-    expect(html).toContain('data-fv1="path-ready"');
-    expect(html).toContain("Start your contact list");
+    expect(html).toContain('data-path="ready"');
+    expect(html).toContain("You said you haven&#x27;t sent any queries for");
   });
   it("orders Getting started by the answer", () => {
     expect(gsOrder("querying")).toEqual(["manuscript", "query", "agent", "materials", "comps"]);
