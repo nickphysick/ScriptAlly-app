@@ -102,6 +102,8 @@ export interface AgentCard24Props {
   /** Contact list v25.4 D — Housekeeping's gaps for the agent: the count, and the field the edit mode opens at (null:
    *  none, and the Profile tab says nothing about gaps) */
   gaps?: { n: number; focus: AgentCardField; tab: AgentCardTab; /** Agent card v2 — every item, in Housekeeping's order */ keys?: import("../../../lib/contactHousekeeping").GapKey[] } | null;
+  /** To-do nudge or close v1 · Phase 5 — the gaps answered "I don't know": shown "Not known", each opening its field */
+  notKnown?: import("../../../lib/contactHousekeeping").GapKey[];
   /** Contact list v25.5 B — the History tab's query story: every query to the agent, newest first, and the heading's
    *  "waiting to hear back" / "heard back" (lib/contactStory255) */
   story?: { blocks: StoryBlock[]; heard: string | null };

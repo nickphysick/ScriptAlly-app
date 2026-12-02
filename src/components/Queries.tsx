@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
 import { QcSmart172 } from "./queries/centre/QcSmart172";
 import { SendExtras } from "./queryActions/SendExtras";
@@ -2521,7 +2522,7 @@ export const Queries: React.FC<{
     const today = new Date().toISOString().slice(0, 10);
     const { cols } = assembleBoardColumns({
       tasks, userTasks, queries, agents, manuscripts, taskFlags, activities,
-      today, now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules,
+      today, now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
     });
     /* ⚠️ `liveBoardCards`, WHICH INCLUDES SNOOZED — and that is right for this column where it is
        wrong for the badge. The badge counts what the To-do page SHOWS and snoozed is not on it; a

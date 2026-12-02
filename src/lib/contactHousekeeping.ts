@@ -101,9 +101,9 @@ export const agencyNotKnown = (a: Pick<Agent, "name" | "agency" | "agencyUnknown
 export function agentGaps(a: Agent, ctx: Pick<HkAgentCtx, "hasReopenTask">, settled: readonly string[]): GapKey[] {
   const gaps: GapKey[] = [];
   if (!hasWeeks(a) && !settled.includes(itemKey(a.id, "reply"))) gaps.push("reply");
-  if (agentDataQualityNeeds(a).includes("materials")) gaps.push("materials");
+  if (agentDataQualityNeeds(a).includes("materials") && !settled.includes(itemKey(a.id, "materials"))) gaps.push("materials");
   if ((a.genres ?? []).length === 0) gaps.push("genres");
-  if (!(a.mswlNotes ?? "").trim()) gaps.push("wishlist");
+  if (!(a.mswlNotes ?? "").trim() && !settled.includes(itemKey(a.id, "wishlist"))) gaps.push("wishlist");
   if (isDoorClosed(a) && !ctx.hasReopenTask) gaps.push("reopen");
   if (agencyNotKnown(a)) gaps.push("agency");
   return gaps;

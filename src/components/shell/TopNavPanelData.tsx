@@ -9,6 +9,7 @@
  * hook call inside the shell, so the shell stays presentational and this stays the one place the
  * derivations live.
  */
+import { contactPrefsOf } from "../../lib/contactPrefs";
 import React, { useMemo } from "react";
 import { useScriptAllyDb } from "../../lib/db";
 import { sidebarBoardTiles } from "../../lib/shellSidebar";
@@ -24,7 +25,7 @@ export const TopNavPanelData: React.FC<{
     // the column read, so the three cannot disagree about what is overdue.
     const tiles = sidebarBoardTiles({
       tasks, userTasks, queries, agents, manuscripts, taskFlags, activities,
-      now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules,
+      now: Date.now(), mutedTaskRules: currentUser?.mutedTaskRules, hkSettled: contactPrefsOf(currentUser, new Date()).settled,
     });
     // "Saved but never queried" is agentIdleCount's own definition — the Agents pulse line's.
     const idle = agentIdleCount(agents, queries);

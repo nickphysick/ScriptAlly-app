@@ -229,7 +229,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 60000); return () => window.clearInterval(id); }, []);
   /* To-do on the phone v1, Phase A: the workspace's brain is useWsCore, shared with the phone (moved, unchanged) */
   const core = useWsCore(now);
-  const { today, todayYmd, hkGroups: _hk, all: liveAll, quietFacts, limitFor, snoozeTask, openCard, snoozed, doneRows, asideTitle, offRows } = core;
+  const { today, todayYmd, hkGroups: _hk, all: liveAll, quietFacts, limitFor, snoozeTask, openCard, snoozed, doneRows, setAsideRows, asideTitle, offRows } = core;
   void _hk;
 
   /* v53 (D10): while a logged task is stamped and slides out it stays in the tray (the save has already taken it off
@@ -472,6 +472,23 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (!w) return;
     go(next);
     flash(w.msg, w.undo ? async () => { await w.undo!(); if (w.back) go(t.key); } : undefined);
+  };
+
+  /* To-do nudge or close v1 · Phase 5 — housekeeping's Dismiss is "I don't know", recorded per gap (useWsCore
+     `unknownWrite`): an agent's one gap settled as Not known, or one query's "what you sent" set aside. A batch stays
+     open on its next query. */
+  const unknownQuery = (t: WsTask): string | null => (t.kind === "batch" ? bCur?.queryId ?? null : t.query?.id ?? null);
+  const houseUnknown = (t: WsTask | null): boolean => !!t && !!core.unknownTarget(t, unknownQuery(t));
+  const doUnknown = async (t: WsTask) => {
+    if (busy || held) return;
+    const qid = unknownQuery(t);
+    let w: Awaited<ReturnType<typeof core.unknownWrite>>;
+    try { w = await core.unknownWrite(t, qid); } catch { flash("Couldn’t save that. Nothing was changed."); return; }
+    if (!w) return;
+    if (t.kind === "batch" && bRemaining.length > 1) { setA({}); setQi(0); flash(w.msg, w.undo); return; }
+    const next = nextKeyAfter(t);
+    go(next);
+    flash(w.msg, w.undo ? async () => { await w!.undo!(); go(t.key); } : undefined);
   };
 
   /* ── the Snoozed and Done tabs ── */
@@ -779,6 +796,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       else if (matchesShortcut(SHORTCUTS.todoUp, e) && tab === "todo") { e.preventDefault(); move(-1); }
       else if (matchesShortcut(SHORTCUTS.todoSearch, e)) { e.preventDefault(); openSearch(); }
       else if (matchesShortcut(SHORTCUTS.todoSnooze, e) && sel && !held && !adding) { e.preventDefault(); setPop({ kind: "snooze", opener: snzRef.current }); }
+      else if (matchesShortcut(SHORTCUTS.todoDismiss, e) && sel && !held && !adding && houseUnknown(sel)) { e.preventDefault(); void doUnknown(sel); }
       else if (matchesShortcut(SHORTCUTS.todoDismiss, e) && sel && !held && !adding && !noDismiss(sel)) { e.preventDefault(); setPop({ kind: "dismiss", opener: disRef.current }); }
       else if (matchesShortcut(SHORTCUTS.todoAdd, e)) { e.preventDefault(); setMile(null); setAdding(true); }
     };
@@ -1088,7 +1106,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       for (const r of doneRows) { const k = dayWord(r.ms, today); byDay.set(k, [...(byDay.get(k) ?? []), r]); }
       return (
         <>
-          <p className="tws-note">{clearedN ? <><b>{clearedN} cleared this week.</b> Anything you dismissed is here too, in case you change your mind.</> : "Nothing cleared yet this week."}</p>
+          <p className="tws-note">{clearedN ? <b>{clearedN} cleared this week.</b> : "Nothing cleared yet this week."}</p>
           {[...byDay].map(([k, list]) => (
             <React.Fragment key={k}>
               <div className="tws-dlab">{k}</div>
@@ -1102,6 +1120,21 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               ))}
             </React.Fragment>
           ))}
+          {/* To-do nudge or close v1 · Phase 5 — SET ASIDE: every task set aside and still holding, whenever it was, each with
+              Bring back; one that came back on its own is not listed */}
+          {setAsideRows.length ? (
+            <div data-tws="set-aside">
+              <div className="tws-dlab">Set aside</div>
+              {setAsideRows.map((a) => (
+                <div key={a.id} className="tws-ti" data-muted="" data-tws-aside={a.id}>
+                  <span className="tws-av" data-k="muted" aria-hidden="true">{DIS}</span>
+                  <span className="tws-tx"><b>{asideTitle(a)}</b><span>{a.at ? `Set aside ${fmt(new Date(a.at))}` : "Set aside"}</span></span>
+                  <span />
+                  <button type="button" className="tws-bb" onClick={() => void bringBack(a)}>Bring back</button>
+                </div>
+              ))}
+            </div>
+          ) : null}
           {offRows.length ? <button type="button" className="tws-offlink" data-tws="off-open" onClick={(e) => setOffPop(e.currentTarget)}>Tasks you’ve switched off ({offRows.length})</button> : null}
         </>
       );
@@ -1371,7 +1404,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const footBtns = (
       <>
           <button ref={snzRef} type="button" className="tws-sb" aria-label="Snooze" title="Snooze (S)" aria-expanded={pop?.kind === "snooze"} onClick={(e) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: e.currentTarget })}>{ZZ}<span>Snooze</span><kbd>S</kbd></button>
-          {noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>}
+          {houseUnknown(t) && !start ? <button type="button" className="tws-sb" data-tws="unknown" title="I don’t know (D)" onClick={() => void doUnknown(t)}>{DIS}<span>I don’t know</span><kbd>D</kbd></button>
+            : noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>}
       </>
     );
     const foot = (

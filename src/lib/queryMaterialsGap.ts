@@ -174,3 +174,34 @@ export const MATERIALS_GAP_CAVEAT =
 /** The escape hatch's promise, stated once so the button and the task agree about what it does. */
 export const MATERIALS_GAP_ESCAPE =
   "Can't remember what went? Leave it unrecorded — the query stays as it is and this task won't come back.";
+
+/* ── To-do nudge or close v1 · Phase 5 — "I don't know" what went, ONE QUERY AT A TIME ─────────────────────────────────
+   The batch's Dismiss set ONE flag on the bulk card ("materials-unrecorded-all") that hid every gap, including ones that
+   arrived later. Now each "I don't know" is that query's own record (a `materials_unrecorded` flag on its query, set
+   aside: listed in the Done tab's Set aside, Bring back, and back on its own if anything newer happens on the query); the
+   bulk card's own flag is no longer honoured, so a new gap is never hidden. */
+
+/** the queries whose "what you sent" the writer set aside (their own flag still holding) */
+export function materialsSetAside(
+  flags: readonly { taskType: string; queryId?: string; resolvedAt?: string }[],
+  holds: (f: { taskType: string; queryId?: string }) => boolean,
+): Set<string> {
+  return new Set(flags.filter((f) => f.taskType === "materials_unrecorded" && f.queryId && !f.resolvedAt && holds(f)).map((f) => f.queryId!));
+}
+
+/**
+ * An old bulk flag, as per-query records: a dismissal sets aside the gaps that existed when it was made (sent on or
+ * before it), never a later one; a snooze sleeps each current gap until the same day. The bulk flag is then resolved.
+ */
+export function bulkToPerQuery(
+  flag: { skippedAt?: string; snoozedUntil?: string },
+  gaps: readonly { queryId: string }[],
+  sentMsOf: (queryId: string) => number | null,
+): { queryId: string; patch: { skippedAt?: string; snoozedUntil?: string } }[] {
+  if (flag.skippedAt) {
+    const at = Date.parse(flag.skippedAt);
+    return gaps.filter((g) => { const s = sentMsOf(g.queryId); return s != null && s <= at; }).map((g) => ({ queryId: g.queryId, patch: { skippedAt: flag.skippedAt } }));
+  }
+  if (flag.snoozedUntil) return gaps.map((g) => ({ queryId: g.queryId, patch: { snoozedUntil: flag.snoozedUntil } }));
+  return [];
+}

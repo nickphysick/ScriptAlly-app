@@ -108,7 +108,7 @@ describe("Phase 3 — the nudge and gone-quiet desks have no Dismiss; Snooze sta
   const src = readFileSync(new URL("./TodoWorkspace.tsx", import.meta.url), "utf8");
   it("noDismiss is the nudge and the gone-quiet task, and it drops the footer's Dismiss and its D key", () => {
     expect(src).toContain('const noDismiss = (x: WsTask | null): boolean => !!x && (x.kind === "nudge" || x.kind === "quiet");');
-    expect(src).toContain('{noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"}');
+    expect(src).toContain('noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"}');
     expect(src).toMatch(/todoDismiss, e\) && sel && !held && !adding && !noDismiss\(sel\)/);
     expect(src).toMatch(/<button ref=\{snzRef\} type="button" className="tws-sb" aria-label="Snooze"/);
   });

@@ -38,7 +38,7 @@ export const localYMD = (ms: number): string => {
  */
 export function sidebarBoardTiles(input: Omit<BoardInput, "today">): LedgerTiles {
   const board = assembleBoard({ ...input, today: localYMD(input.now) });
-  const groups = groupHousekeeping(board.hk, input.agents, input.mutedTaskRules, input.queries);
+  const groups = groupHousekeeping(board.hk, input.agents, input.mutedTaskRules, input.queries, input.hkSettled);
   const stale = board.hk.filter((c) => c.taskType === "no_response_close");
   return ribbonTiles(board, hkGapCount(groups) + stale.length);
 }

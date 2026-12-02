@@ -420,7 +420,7 @@ export function assembleBoardColumns(input: AssembleColumnsInput): {
     ? input.userTasks.filter((t) => t.id !== input.hiddenUserTaskId)
     : input.userTasks;
   const board = assembleBoard({ ...input, userTasks });
-  const hkGroups = groupHousekeeping(board.hk, input.agents, input.mutedTaskRules, input.queries);
+  const hkGroups = groupHousekeeping(board.hk, input.agents, input.mutedTaskRules, input.queries, input.hkSettled);
   const sweeps = hkGroups.map((g) => sweepCardFor(
     g.rule, g.meta.label, g.members.length, g.members.map((m) => m.card.key),
     /* the rule's own sentence — one vocabulary, declared beside the rule */

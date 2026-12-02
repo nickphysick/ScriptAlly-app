@@ -20,6 +20,7 @@
  *
  * Nothing here is stored; unit-locked in todoHousekeeping.test.ts.
  */
+import { GAP_OF_NEED } from "./contactPrefs";
 import { Agent, Query, TaskFlag } from "../types";
 import { AgentDataNeed, agentDataQualityNeeds, AgentDataQualityInput } from "./agentDataQuality";
 import { isFlagSuppressing } from "./taskFlags";
@@ -114,13 +115,20 @@ export function isRuleMuted(rule: string, muted?: string[] | null): boolean {
  * closed (no reply, rejected, withdrawn). Never queried, or any query still open: it is. The gap itself is untouched
  * (`agentDataQualityNeeds`), so the agent's card and the Contact list read as before.
  */
-export function agentTaskNeeds(agent: AgentDataQualityInput & { id: string }, queries?: readonly Pick<Query, "agentId" | "status">[] | null): AgentDataNeed[] {
-  return agentDataQualityNeeds(agent).filter((n) => n !== "materials" || !asksMoot(agent.id, queries));
+export function agentTaskNeeds(agent: AgentDataQualityInput & { id: string }, queries?: readonly Pick<Query, "agentId" | "status">[] | null, settled?: readonly string[] | null): AgentDataNeed[] {
+  return agentDataQualityNeeds(agent).filter((n) => (n !== "materials" || !asksMoot(agent.id, queries)) && !needSettled(agent, n, settled));
 }
 
-/** An agent's data-quality needs, minus any rule the writer has muted app-wide. */
-export function visibleAgentNeeds(agent: AgentDataQualityInput, muted?: string[] | null): AgentDataNeed[] {
-  return agentDataQualityNeeds(agent).filter((n) => !isRuleMuted(ruleForNeed(n), muted));
+/**
+ * To-do nudge or close v1 · Phase 5 — a gap the writer answered "I don't know" (contactPrefs `settled`, "{agentId}:{gap}")
+ * is not a task and leaves every count; each gap on its own, never the agent's other gaps.
+ */
+export const needSettled = (agent: { id?: string }, n: AgentDataNeed, settled?: readonly string[] | null): boolean =>
+  !!agent.id && !!settled?.includes(`${agent.id}:${GAP_OF_NEED[n]}`);
+
+/** An agent's data-quality needs, minus any rule the writer has muted app-wide, and any gap settled as not known. */
+export function visibleAgentNeeds(agent: AgentDataQualityInput & { id?: string }, muted?: string[] | null, settled?: readonly string[] | null): AgentDataNeed[] {
+  return agentDataQualityNeeds(agent).filter((n) => !isRuleMuted(ruleForNeed(n), muted) && !needSettled(agent, n, settled));
 }
 
 /**
@@ -140,12 +148,12 @@ export function laterHideKey(taskType: string | undefined): string | null {
   return null;
 }
 
-export function taskSurvivesMute(taskType: string, agent: Agent | undefined, muted?: string[] | null, queries?: readonly Pick<Query, "agentId" | "status">[] | null): boolean {
+export function taskSurvivesMute(taskType: string, agent: Agent | undefined, muted?: string[] | null, queries?: readonly Pick<Query, "agentId" | "status">[] | null, settled?: readonly string[] | null): boolean {
   if (taskType === "no_response_close") return !isRuleMuted("no_response_close", muted);
   if (taskType === "nudge_overdue") return !isRuleMuted("nudge_overdue", muted); // Task Settings: "Nudge reminders" off
   // Task Settings: "Your turn to send" off → the send family (fulls/partials/R&R resubmissions)
   if (taskType === "partial_requested" || taskType === "full_requested" || taskType === "revise_resubmit") return !isRuleMuted("send", muted);
-  if (taskType === "data_quality_poor") return !agent || agentTaskNeeds(agent, queries).some((n) => !isRuleMuted(ruleForNeed(n), muted));
+  if (taskType === "data_quality_poor") return !agent || agentTaskNeeds(agent, queries, settled).some((n) => !isRuleMuted(ruleForNeed(n), muted));
   return true;
 }
 
@@ -173,7 +181,7 @@ export interface HkGroup {
  * group. Every agent is included, queried or not (good data on an unqueried agent decides whether
  * to query them); QUERIED agents sort first within each group (stable). Order is HK_RULE_ORDER.
  */
-export function groupHousekeeping(hkCards: BoardCard[], agents: Agent[], muted?: string[] | null, queries?: Query[]): HkGroup[] {
+export function groupHousekeeping(hkCards: BoardCard[], agents: Agent[], muted?: string[] | null, queries?: Query[], settled?: readonly string[] | null): HkGroup[] {
   const byRule = new Map<HkRule, HkMember[]>();
   const push = (rule: HkRule, m: HkMember) => {
     const list = byRule.get(rule) ?? [];
@@ -186,7 +194,7 @@ export function groupHousekeeping(hkCards: BoardCard[], agents: Agent[], muted?:
     if (card.taskType !== "data_quality_poor") continue; // stale (no_response_close) stays individual
     const agent = agents.find((a) => a.id === card.relatedRecordId);
     if (!agent) continue;
-    for (const need of visibleAgentNeeds(agent, muted)) {
+    for (const need of visibleAgentNeeds(agent, muted, settled)) {
       if (need === "materials" && asksMoot(agent.id, queries)) continue;
       push(ruleForNeed(need), {
         card,
