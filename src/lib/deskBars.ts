@@ -19,7 +19,8 @@
  *     nothing right of today, and no "!" (there is no date for it to mark). Any other undated query keeps the no-date
  *     drawing (`nodate`), as built.
  *   - BARS AFTER A LOGGED NUDGE (Phase 5): a query waiting on the agent reads the classifier's own reply date (`due`,
- *     nudges included), so the bar, its words and its pile agree. Each logged nudge this stage restarts the bar from its own
+ *     nudges included), so the bar, its words and its pile agree. Every logged nudge this stage is marked; each one the
+ *     classifier counts (up to its own latest, `counted`) restarts the bar from its own
  *     day: the hatch from the date before it stops at the nudge, the nudge's mark sits there, and the bar runs solid to the
  *     date that nudge gave (the nudge plus the writer's quiet window) — past today when that is ahead. Past the last date
  *     it hatches, with the pile's "!" (Phase 3), and in Consider closing fades from the day the classifier says it went
@@ -77,8 +78,11 @@ export interface DbBarIn {
   due?: number | null;
   /** an undated query gone quiet: the day it crossed the classifier's mark, in days from today */
   quietFrom?: number | null;
-  /** the logged nudges, in days from today (any stage: the bar keeps this stage's) */
+  /** the logged nudges, in days from today (any stage: the bar keeps this stage's) — each gets a mark */
   nudges?: readonly number[];
+  /** the latest nudge the classifier counts (lib/queryState `nudgeMsOf`), in days from today: only nudges up to it restart
+   *  the bar, so the bar never runs on a date the pile and the words do not use; null: it counts none */
+  counted?: number | null;
   /** the agent's "no reply means no" closes it 14 days past its date (lib/queryState Stamped `policyClose`) */
   policyClose?: boolean;
 }
@@ -147,10 +151,13 @@ function offerBar(r: BwRow): DbBar {
 function waitBar(r: BwRow, o: DbBarIn, due: number, quietDays: number): DbBar {
   const ev = r.ev, pieces = earlier(ev), cur = ev[ev.length - 1], st = cur.status;
   const ns = [...new Set((o.nudges ?? []).filter((n) => n >= cur.d && n <= 0))].sort((a, b) => a - b);
+  /* a nudge in the log that the classifier does not count (none on the query, or a later one than it holds) is marked, but
+     moves no date: the bar keeps to the classifier's */
+  const restarts = ns.filter((n) => o.counted != null && n <= o.counted);
   const put = (a: number, b: number, k: DbPieceK, d?: number) => { if (b > a) pieces.push({ a, b, st, k, cur: true, first: !pieces.length, end: false, ...(d != null ? { due: d } : {}) }); };
   /* before the first nudge the stored reply date; after each, the nudge plus the quiet window */
   let c = cur.d, d: number | null = r.due;
-  for (const n of ns) {
+  for (const n of restarts) {
     if (d != null && d < n) { const x = Math.max(c, d); put(c, x, "stage", d); put(x, n, "past"); }
     else put(c, n, "stage", d ?? undefined);
     c = n; d = n + quietDays;
@@ -161,7 +168,7 @@ function waitBar(r: BwRow, o: DbBarIn, due: number, quietDays: number): DbBar {
     const x = Math.max(c, due);
     put(c, x, "stage", due);
     if (o.pile === "close") {
-      const f = Math.min(0, Math.max(x, ns.length ? due : due + (o.policyClose ? NUDGE_GRACE_DAYS : quietDays)));
+      const f = Math.min(0, Math.max(x, restarts.length ? due : due + (o.policyClose ? NUDGE_GRACE_DAYS : quietDays)));
       put(x, f, "past"); put(f, 0, "quiet");
     } else put(x, 0, "past");
     bang = { d: x, k: o.pile === "window" ? "soft" : "navy" };

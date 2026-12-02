@@ -152,7 +152,7 @@ describe("Phase 5 — bars after a logged nudge", () => {
   const p = (b: ReturnType<typeof dbBar>) => b.pieces.map((g) => `${g.k}:${g.a}→${g.b}${g.due != null ? ` by ${g.due}` : ""}`);
   it("nudged 10 days ago, new date 18 days ahead (quiet window 28): the hatch stops at the nudge, solid from it on past today", () => {
     const r = row([[Q.QUERIED, -80]], -30);
-    const b = dbBar(r, 28, { pile: "window", due: 18, nudges: [-10] });
+    const b = dbBar(r, 28, { pile: "window", due: 18, nudges: [-10], counted: -10 });
     expect(p(b)).toEqual(["stage:-80→-30 by -30", "past:-30→-10", "stage:-10→0 by 18", "ahead:0→18 by 18"]);
     expect(b.nudges).toEqual([-10]);
     expect(b.bang).toBeNull();
@@ -163,20 +163,31 @@ describe("Phase 5 — bars after a logged nudge", () => {
   });
   it("the new date has passed too: hatched from it, and the pile's \"!\" there (after a nudge the classifier goes straight to Consider closing)", () => {
     const r = row([[Q.QUERIED, -90]], -50);
-    const b = dbBar(r, 28, { pile: "close", due: -12, nudges: [-40] });
+    const b = dbBar(r, 28, { pile: "close", due: -12, nudges: [-40], counted: -40 });
     expect(p(b)).toEqual(["stage:-90→-50 by -50", "past:-50→-40", "stage:-40→-12 by -12", "quiet:-12→0"]);
     expect(b.bang).toEqual({ d: -12, k: "navy" });
     expect(Math.max(...b.pieces.map((g) => g.b))).toBe(0);
   });
   it("several nudges: each restarts the bar from its own day, with a mark at each", () => {
     const r = row([[Q.QUERIED, -120]], -90);
-    const b = dbBar(r, 28, { pile: "window", due: 23, nudges: [-60, -5, -60] });
+    const b = dbBar(r, 28, { pile: "window", due: 23, nudges: [-60, -5, -60], counted: -5 });
     expect(b.nudges).toEqual([-60, -5]);
     expect(p(b)).toEqual(["stage:-120→-90 by -90", "past:-90→-60", "stage:-60→-32 by -32", "past:-32→-5", "stage:-5→0 by 23", "ahead:0→23 by 23"]);
   });
+  it("a nudge in the log the classifier does not count is marked but moves no date: the bar keeps to the classifier's", () => {
+    /* the log has a nudge 73 days ago; the query's own last nudge is unset, so its date is still the stored one */
+    const r = row([[Q.QUERIED, -331]], -275);
+    const b = dbBar(r, 28, { pile: "close", due: -275, nudges: [-73], counted: null });
+    expect(b.nudges).toEqual([-73]);
+    expect(p(b)).toEqual(["stage:-331→-275 by -275", "past:-275→-247", "quiet:-247→0"]);
+    /* a later logged nudge than the one it counts: the bar restarts at the counted one only */
+    const t = dbBar(row([[Q.QUERIED, -137]], -110), 28, { pile: "close", due: -75, nudges: [-103, -73], counted: -103 });
+    expect(t.nudges).toEqual([-103, -73]);
+    expect(p(t)).toEqual(["stage:-137→-110 by -110", "past:-110→-103", "stage:-103→-75 by -75", "quiet:-75→0"]);
+  });
   it("a nudge from an earlier stage is not this stage's", () => {
     const r = row([[Q.QUERIED, -120], [Q.PARTIAL_SENT, -50]], 9);
-    expect(dbBar(r, 28, { pile: "window", due: 9, nudges: [-80] }).nudges).toEqual([]);
+    expect(dbBar(r, 28, { pile: "window", due: 9, nudges: [-80], counted: null }).nudges).toEqual([]);
   });
   it("no nudge: the bar reads the classifier's date; Consider closing fades from the quiet window past it, or 14 days for \"no reply means no\"", () => {
     const r = row([[Q.QUERIED, -100]], -40);
@@ -189,6 +200,7 @@ describe("Phase 5 — bars after a logged nudge", () => {
     const page = readFileSync(new URL("../components/Queries.tsx", import.meta.url), "utf8");
     expect(desk).toMatch(/nudgesOf\?\.\(r\.id\)/);
     expect(desk).toMatch(/anyToMs\(q\.query\?\.lastNudgeSentDate\)/);
+    expect(desk).toMatch(/const counted = q \? nudgeMsOf\(\{ \.\.\.q, nrmn: false \}, nowMs\) : null;/);
     expect(desk).toMatch(/\{NUDGE_MARK\}<\/i>/);
     expect(desk).toMatch(/dbDayState\(barOf\(r\), r, d, quietDays, nowMs\)/);
     expect(page).toMatch(/nudgesOf=\{\(id\) => qcNudges\.get\(id\) \?\? \[\]\}/);
