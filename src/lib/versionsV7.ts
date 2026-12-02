@@ -18,6 +18,7 @@
  *   · the timeline's axis, positions and lanes; the page's few counted words.
  */
 import type { VersionFields } from "./bookVersions";
+import { MONTHS_SHORT } from "./dates";
 
 /* ══ the tree ═══════════════════════════════════════════════════════════════════════════════════════════════════ */
 
@@ -142,7 +143,6 @@ export function keepInUse(f: VersionFields, use: boolean, was: string | null): V
 
 /* ══ "When each version went out" ═══════════════════════════════════════════════════════════════════════════════ */
 
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const at = (day: string) => Date.parse(`${day}T12:00:00Z`);
 
 /** Where a day sits between the axis start and today, 0–100, clamped. */
@@ -160,7 +160,7 @@ export function monthTicks(firstSaved: string, today: string): { start: string; 
   for (let guard = 0; guard < 240; guard++) {
     const day = `${y}-${String(m + 1).padStart(2, "0")}-01`;
     if (at(day) > at(today)) break;
-    ticks.push({ label: MON[m], pct: timelinePct(day, start, today) });
+    ticks.push({ label: MONTHS_SHORT[m], pct: timelinePct(day, start, today) });
     m += 1; if (m > 11) { m = 0; y += 1; }
   }
   return { start, ticks };
