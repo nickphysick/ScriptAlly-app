@@ -55,6 +55,9 @@ export const PreviewTilt: React.FC<{
           const r = c.getBoundingClientRect();
           used = Math.max(used, r.bottom - top + (parseFloat(getComputedStyle(c).marginBottom) || 0));
         }
+        /* the box's own bottom margin (the stamp's hang) collapses through a wrapper with no padding or border
+           (`.laq-slipw`), so the wrapper's box does not include it: count it from the box itself */
+        used = Math.max(used, bx.getBoundingClientRect().bottom - top + (parseFloat(getComputedStyle(bx).marginBottom) || 0));
         used += parseFloat(getComputedStyle(space).paddingBottom) || 0;
         const room = space.clientHeight - (used - bx.offsetHeight);
         if (room < h * PVT_FLOOR && !space.hasAttribute("data-pvt-tight")) { space.setAttribute("data-pvt-tight", ""); requestAnimationFrame(measure); return; }

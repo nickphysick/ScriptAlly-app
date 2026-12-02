@@ -98,7 +98,7 @@ for (const st of Object.keys(STATUS_DOOR)) {
     await walk(page, L, d.noun, { unknown: false });
     /* S2 the review */
     L.check(`S2 ${d.noun} · the review`, (await text(page, C("q"))) === "Ready to mark it sent?" && (await page.locator('[data-cj="root"][data-step="log"]').count()) === 1, await text(page, C("q")));
-    const pvStatus = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc149c="step"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
+    const pvStatus = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc152="msg"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
     L.check(`S2 ${d.noun} · the card as it will be`, pvStatus === (st === "Revise & Resubmit" ? "Resubmitted" : st.replace("Requested", "Sent")), `preview status ${pvStatus}`);
     const tiles = await page.locator(C("tile-r")).count(), task = await text(page, C("task")), note = await page.locator(C("add-note")).count(), counts = await page.locator(C("count")).count();
     L.check(`S2 ${d.noun} · what went, the task, a note, the numbers`, tiles >= 1 && /^Nudge .+ if there’s no reply/.test(task) && note === 1 && counts === 2, `${tiles} tiles, "${task}", add-note ${note}, ${counts} numbers`);

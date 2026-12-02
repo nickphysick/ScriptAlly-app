@@ -1,0 +1,87 @@
+[
+ {
+  "where": "cjReopen · a card with the door",
+  "ok": true,
+  "detail": "cor-closed"
+ },
+ {
+  "where": "cjReopen review · the slide-out card as it will be",
+  "ok": true,
+  "detail": "{\"box\":true,\"card\":true,\"mode\":\"future\"}"
+ },
+ {
+  "where": "cjReopen done 900 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "cjReopen done 900 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "cjReopen done 900 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)"
+ },
+ {
+  "where": "cjReopen done 900 · scale ≥ 0.85",
+  "ok": true,
+  "detail": "0.863"
+ },
+ {
+  "where": "cjReopen done 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 738.8 / footer 808"
+ },
+ {
+  "where": "cjReopen done 900 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 23.9, right 23.9"
+ },
+ {
+  "where": "cjReopen done 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjReopen done 790 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "cjReopen done 790 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "cjReopen done 790 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.779733, 0.020418, -0.020418, 0.779733, 0, 0)"
+ },
+ {
+  "where": "cjReopen done 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.78"
+ },
+ {
+  "where": "cjReopen done 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 693.8 / footer 698"
+ },
+ {
+  "where": "cjReopen done 790 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 46.9, right 46.9"
+ },
+ {
+  "where": "cjReopen done 790 · the screen does not scroll",
+  "ok": false,
+  "detail": "by 9"
+ },
+ {
+  "where": "cjReopen done 790 · tight: no illustration, no body headline",
+  "ok": true,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false}"
+ }
+]

@@ -1,0 +1,102 @@
+[
+ {
+  "where": "P4 review · the contact card in PreviewTilt, no cl262",
+  "ok": true,
+  "detail": "{\"box\":true,\"contact\":true,\"cl262\":false,\"scale\":1,\"fitBelow\":true,\"line\":[\"This is what goes on Wren’s card.\"],\"transform\":\"matrix(0.999657, 0.0261769, -0.0261769, 0.999657, 0, 0)\"}"
+ },
+ {
+  "where": "P4 review · scale 1, turned 1.5°",
+  "ok": true,
+  "detail": "1 matrix(0.999657, 0.0261769, -0.0261769, 0.999657, 0, 0)"
+ },
+ {
+  "where": "P4 review · Agent fit beneath",
+  "ok": true,
+  "detail": "{\"box\":true,\"contact\":true,\"cl262\":false,\"scale\":1,\"fitBelow\":true,\"line\":[\"This is what goes on Wren’s card.\"],\"transform\":\"matrix(0.999657, 0.0261769, -0.0261769, 0.999657, 0, 0)\"}"
+ },
+ {
+  "where": "P4 review · This is what goes on Wren’s card.",
+  "ok": true,
+  "detail": "[\"This is what goes on Wren’s card.\"]"
+ },
+ {
+  "where": "P4 added 900 · the contact card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":false,\"contact\":true}"
+ },
+ {
+  "where": "P4 added 900 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "P4 added 900 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.940045, 0.0246159, -0.0246159, 0.940045, 0, 0)"
+ },
+ {
+  "where": "P4 added 900 · scale ≥ 0.85",
+  "ok": true,
+  "detail": "0.94"
+ },
+ {
+  "where": "P4 added 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 792.4 / footer 808"
+ },
+ {
+  "where": "P4 added 900 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 84.1, right 84.1"
+ },
+ {
+  "where": "P4 added 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 1"
+ },
+ {
+  "where": "P4 added 900 · the Scout shown",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "P4 added 790 · the contact card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":false,\"contact\":true}"
+ },
+ {
+  "where": "P4 added 790 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "P4 added 790 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.999657, 0.0261769, -0.0261769, 0.999657, 0, 0)"
+ },
+ {
+  "where": "P4 added 790 · scale ≥ 0.95",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "P4 added 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 614.4 / footer 698"
+ },
+ {
+  "where": "P4 added 790 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 72.8, right 72.8"
+ },
+ {
+  "where": "P4 added 790 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "P4 added 790 · tight: no illustration, no body headline",
+  "ok": true,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false}"
+ }
+]

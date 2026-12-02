@@ -1,0 +1,97 @@
+[
+ {
+  "where": "P2 review · the slide-out card in PreviewTilt, no 154 or 173",
+  "ok": true,
+  "detail": "{\"box\":true,\"card\":true,\"old154\":false,\"old173\":false,\"strip\":true,\"tabs\":true,\"steps\":1,\"footer\":true,\"footWords\":true,\"recordBtn\":false,\"closeX\":false,\"pencils\":0,\"transform\":\"matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)\",\"book\":true}"
+ },
+ {
+  "where": "P2 review · turned 1.5°",
+  "ok": true,
+  "detail": "matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)"
+ },
+ {
+  "where": "P2 review · strip, tabs, one query step, footer words",
+  "ok": true,
+  "detail": "{\"box\":true,\"card\":true,\"old154\":false,\"old173\":false,\"strip\":true,\"tabs\":true,\"steps\":1,\"footer\":true,\"footWords\":true,\"recordBtn\":false,\"closeX\":false,\"pencils\":0,\"transform\":\"matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)\",\"book\":true}"
+ },
+ {
+  "where": "P2 review · no Record a response, no ✕, no pencils",
+  "ok": true,
+  "detail": "{\"r\":false,\"x\":false,\"p\":0}"
+ },
+ {
+  "where": "P2 logged 900 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "P2 logged 900 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "P2 logged 900 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)"
+ },
+ {
+  "where": "P2 logged 900 · scale ≥ 0.85",
+  "ok": true,
+  "detail": "0.863"
+ },
+ {
+  "where": "P2 logged 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 751.6 / footer 808"
+ },
+ {
+  "where": "P2 logged 900 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 24.6, right 24.6"
+ },
+ {
+  "where": "P2 logged 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "P2 logged 790 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "P2 logged 790 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "P2 logged 790 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.779733, 0.020418, -0.020418, 0.779733, 0, 0)"
+ },
+ {
+  "where": "P2 logged 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.78"
+ },
+ {
+  "where": "P2 logged 790 · stamp above the footer",
+  "ok": false,
+  "detail": "stamp 711.6 / footer 698"
+ },
+ {
+  "where": "P2 logged 790 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 47.5, right 47.5"
+ },
+ {
+  "where": "P2 logged 790 · the screen does not scroll",
+  "ok": false,
+  "detail": "by 29"
+ },
+ {
+  "where": "P2 logged 790 · tight: no illustration, no body headline",
+  "ok": true,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false}"
+ }
+]

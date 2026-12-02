@@ -1,0 +1,87 @@
+[
+ {
+  "where": "cjClose · a card with the door",
+  "ok": true,
+  "detail": "cor-move-b"
+ },
+ {
+  "where": "cjClose review · the slide-out card as it will be",
+  "ok": true,
+  "detail": "{\"box\":true,\"card\":true,\"mode\":\"future\"}"
+ },
+ {
+  "where": "cjClose done 900 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "cjClose done 900 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "cjClose done 900 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.862667, 0.0225897, -0.0225897, 0.862667, 0, 0)"
+ },
+ {
+  "where": "cjClose done 900 · scale ≥ 0.85",
+  "ok": true,
+  "detail": "0.863"
+ },
+ {
+  "where": "cjClose done 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 714.9 / footer 808"
+ },
+ {
+  "where": "cjClose done 900 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 24.2, right 24.2"
+ },
+ {
+  "where": "cjClose done 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjClose done 790 · the slide-out card in PreviewTilt",
+  "ok": true,
+  "detail": "{\"box\":true,\"slideOut\":true,\"contact\":false}"
+ },
+ {
+  "where": "cjClose done 790 · no old card",
+  "ok": true,
+  "detail": "{\"old154\":false,\"old173\":false,\"cl262\":false}"
+ },
+ {
+  "where": "cjClose done 790 · turned 1.5° clockwise",
+  "ok": true,
+  "detail": "matrix(0.801549, 0.0209893, -0.0209893, 0.801549, 0, 0)"
+ },
+ {
+  "where": "cjClose done 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.802"
+ },
+ {
+  "where": "cjClose done 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 682.9 / footer 698"
+ },
+ {
+  "where": "cjClose done 790 · nothing clipped left or right",
+  "ok": true,
+  "detail": "left 41.1, right 41.1"
+ },
+ {
+  "where": "cjClose done 790 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjClose done 790 · tight: no illustration, no body headline",
+  "ok": true,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false}"
+ }
+]

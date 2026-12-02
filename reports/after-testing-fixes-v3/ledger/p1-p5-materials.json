@@ -1,0 +1,82 @@
+[
+ {
+  "where": "P1 · the ask card lists A writing CV",
+  "ok": true,
+  "detail": "[\"Query letter\",\"Synopsis\",\"First 3 chapters\",\"A writing CV\"]"
+ },
+ {
+  "where": "P1 · a fourth tick, Something else",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "P1 · ticking it opens the field, prefilled from the card",
+  "ok": true,
+  "detail": "A writing CV"
+ },
+ {
+  "where": "P5 · a ticked row's outline is navy",
+  "ok": true,
+  "detail": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset"
+ },
+ {
+  "where": "P5 · a ticked row's ground is the sand",
+  "ok": true,
+  "detail": "rgb(239, 230, 214)"
+ },
+ {
+  "where": "P5 · the tick is navy, its mark white",
+  "ok": true,
+  "detail": "rgb(42, 58, 82) / rgb(255, 255, 255)"
+ },
+ {
+  "where": "P5 · the Something else field's focus ring is navy",
+  "ok": true,
+  "detail": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset"
+ },
+ {
+  "where": "P5 · READ the ask card's ground beside the ticked row's",
+  "ok": true,
+  "detail": "ask rgb(142, 130, 116), ticked rgb(239, 230, 214), gap 111px"
+ },
+ {
+  "where": "P5 · the row title on the sand ≥ 4.5:1",
+  "ok": true,
+  "detail": "{\"fg\":\"rgb(28, 19, 15)\",\"bg\":\"rgb(239, 230, 214)\",\"ratio\":14.76}"
+ },
+ {
+  "where": "P5 · the sub-line on the sand ≥ 4.5:1",
+  "ok": true,
+  "detail": "{\"fg\":\"rgb(111, 100, 91)\",\"bg\":\"rgb(239, 230, 214)\",\"ratio\":4.65}"
+ },
+ {
+  "where": "P5 · a selected radio option: navy ring and dot on the sand",
+  "ok": true,
+  "detail": "{\"ring\":\"rgb(42, 58, 82) 0px 0px 0px 2px inset\",\"ground\":\"rgb(239, 230, 214)\",\"dot\":\"rgb(42, 58, 82)\"}"
+ },
+ {
+  "where": "P5 · no brown on the Materials step",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "P1 · the track reads 4 pieces",
+  "ok": true,
+  "detail": "\"4 pieces\""
+ },
+ {
+  "where": "P1 · What went: four tiles in a 2 × 2 grid",
+  "ok": true,
+  "detail": "{\"n\":4,\"cls\":\"rvw is-2\",\"cols\":2,\"fourth\":{\"kind\":\"\",\"clip\":true,\"name\":\"A writing CV\"}}"
+ },
+ {
+  "where": "P1 · the fourth is A writing CV with the paperclip",
+  "ok": true,
+  "detail": "{\"kind\":\"\",\"clip\":true,\"name\":\"A writing CV\"}"
+ },
+ {
+  "where": "P5 · no brown on the review",
+  "ok": true,
+  "detail": "[]"
+ }
+]

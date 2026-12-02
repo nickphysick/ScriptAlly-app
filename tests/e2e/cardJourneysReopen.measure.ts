@@ -45,7 +45,7 @@ for (const reminder of [true, false]) {
     await page.locator(C("go")).click(); await settle(page, 900);
     L.check("R2 · the track", (await trackOf(page)).join(" ") === "agent:done why:done nudge:done log:now", (await trackOf(page)).join(" "));
     L.check("R2 · the review", (await text(page, C("q"))) === "Ready to reopen it?", await text(page, C("q")));
-    const pv = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc149c="step"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
+    const pv = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc152="msg"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
     L.check("R2 · the card back where it stood", !!pv && !CLOSED.includes(pv), `preview status ${pv}`);
     L.check(`R2 · ${reminder ? "the nudge task" : "no task"}`, (await page.locator(C("task")).count()) === (reminder ? 1 : 0), `${await page.locator(C("task")).count()} task rows`);
     const counts = await page.locator(C("count")).evaluateAll((els) => els.map((e) => `${e.getAttribute("data-k")}${e.getAttribute("data-d")}`));
