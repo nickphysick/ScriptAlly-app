@@ -1,0 +1,250 @@
+{
+ "n": 33,
+ "red": [],
+ "opening": {
+  "z": 3.537,
+  "days": 84,
+  "weeksBefore": 8.6,
+  "weeksAfter": 3.4,
+  "todayAt": 0.72,
+  "scrolls": true
+ },
+ "words": {
+  "opening": {
+   "in": 28,
+   "before": 3,
+   "after": 2
+  },
+  "fit": {
+   "in": 18,
+   "before": 15,
+   "after": 0
+  },
+  "close": {
+   "in": 29,
+   "before": 1,
+   "after": 3
+  }
+ },
+ "counts": {
+  "panel": {
+   "act": 23,
+   "offer": 2,
+   "req": 5,
+   "nudge": 4,
+   "nodate": 4,
+   "close": 8,
+   "wait": 6,
+   "closed": 4
+  },
+  "heads": [
+   {
+    "kind": "group",
+    "k": "act",
+    "label": "Needs action 23",
+    "n": 23
+   },
+   {
+    "kind": "pile",
+    "k": "offer",
+    "label": "Offer to answer· 2",
+    "n": 2
+   },
+   {
+    "kind": "pile",
+    "k": "req",
+    "label": "Materials requested· 5",
+    "n": 5
+   },
+   {
+    "kind": "pile",
+    "k": "nodate",
+    "label": "Reply date needed· 4",
+    "n": 4
+   },
+   {
+    "kind": "pile",
+    "k": "nudge",
+    "label": "Nudge due· 4",
+    "n": 4
+   },
+   {
+    "kind": "pile",
+    "k": "close",
+    "label": "Consider closing· 8",
+    "n": 8
+   },
+   {
+    "kind": "group",
+    "k": "window",
+    "label": "No action needed 6",
+    "n": 6
+   },
+   {
+    "kind": "group",
+    "k": "closed",
+    "label": "Closed 4",
+    "n": 4
+   }
+  ],
+  "rows": {
+   "offer": 2,
+   "req": 5,
+   "nodate": 4,
+   "nudge": 4,
+   "close": 8,
+   "window": 6,
+   "closed": 4
+  },
+  "header": 33,
+  "band": 33
+ },
+ "grace": [
+  {
+   "id": "qld-undated-25",
+   "name": "Oskar Nyman, Nyman Literary",
+   "overBy": 13,
+   "list": "Reply was due 19 Nov · 13 days over",
+   "birds": "Reply was due 19 Nov"
+  },
+  {
+   "id": "qld-undated-24",
+   "name": "Bea Achterberg, Achterberg Literary",
+   "overBy": 1,
+   "list": "Reply was due 1 Dec · 1 day over",
+   "birds": "Reply was due 1 Dec"
+  }
+ ],
+ "fit": {
+  "z": 1,
+  "days": 297.1,
+  "weeksBefore": 30.5,
+  "weeksAfter": 11.9,
+  "todayAt": 0.719,
+  "scrolls": false
+ },
+ "visits": {
+  "close zoom, page left and back": {
+   "z": 3.537,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, page left and back": {
+   "z": 3.537,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, List and back": {
+   "z": 3.537,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "mid-replay, page left and back": {
+   "z": 3.537,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "fit all, reload": {
+   "z": 3.537,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  },
+  "filtered": {
+   "z": 1.892,
+   "days": 84,
+   "weeksBefore": 8.6,
+   "weeksAfter": 3.4,
+   "todayAt": 0.72,
+   "scrolls": true
+  }
+ },
+ "tip": {
+  "id": "qld-undated-12",
+  "tip": "Nudge · 4 wks over",
+  "list": "Nudge · 4 wks over"
+ },
+ "filter": {
+  "nudge": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "act",
+     "label": "Needs action 4",
+     "n": 4
+    },
+    {
+     "kind": "pile",
+     "k": "nudge",
+     "label": "Nudge due· 4",
+     "n": 4
+    }
+   ],
+   "rows": {
+    "nudge": 4
+   }
+  },
+  "wait": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "window",
+     "label": "No action needed 6",
+     "n": 6
+    }
+   ],
+   "rows": {
+    "window": 6
+   }
+  },
+  "closed": {
+   "heads": [
+    {
+     "kind": "group",
+     "k": "closed",
+     "label": "Closed 4",
+     "n": 4
+    }
+   ],
+   "rows": {
+    "closed": 4
+   }
+  }
+ },
+ "stuck": {
+  "act": 32,
+  "close": -60
+ },
+ "folded": {
+  "window": 6
+ },
+ "nobar": 6,
+ "undated": {
+  "pile": "nodate",
+  "name": "Otto Pell, Pell Literary",
+  "first": "Add a reply date",
+  "full": "Add a reply date"
+ },
+ "week": {
+  "z": 1,
+  "days": 179.6,
+  "weeksBefore": 9.6,
+  "weeksAfter": 16.1,
+  "todayAt": 0.373,
+  "scrolls": false
+ }
+}

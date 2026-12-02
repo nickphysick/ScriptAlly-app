@@ -1,0 +1,1777 @@
+{
+ "n": 157,
+ "red": [],
+ "listN": 88,
+ "twice": [
+  {
+   "nm": "Tom Ellery",
+   "xs": [
+    {
+     "id": "cv25-q-08",
+     "pile": "offer",
+     "name": "Tom Ellery, Ellery & Finch"
+    },
+    {
+     "id": "seed-query-ms2-b",
+     "pile": "close",
+     "name": "Tom Ellery, Curtis Vane"
+    },
+    {
+     "id": "seed-pkgq-2",
+     "pile": "close",
+     "name": "Tom Ellery, Curtis Vane"
+    },
+    {
+     "id": "seed-query-2",
+     "pile": "close",
+     "name": "Tom Ellery, Curtis Vane"
+    },
+    {
+     "id": "cor-closed",
+     "pile": "closed",
+     "name": "Tom Ellery, Curtis Vane"
+    },
+    {
+     "id": "seed-query-14",
+     "pile": "closed",
+     "name": "Tom Ellery, Curtis Vane"
+    }
+   ]
+  },
+  {
+   "nm": "Rachel Lin",
+   "xs": [
+    {
+     "id": "seed-query-7",
+     "pile": "req",
+     "name": "Rachel Lin, Lin Literary"
+    },
+    {
+     "id": "seed-query-19",
+     "pile": "close",
+     "name": "Rachel Lin, Lin Literary"
+    },
+    {
+     "id": "seed-pkgq-7",
+     "pile": "close",
+     "name": "Rachel Lin, Lin Literary"
+    }
+   ]
+  },
+  {
+   "nm": "Marcus Reed",
+   "xs": [
+    {
+     "id": "seed-pkgq-3",
+     "pile": "req",
+     "name": "Marcus Reed, Reed & Partners"
+    },
+    {
+     "id": "cor-move-a",
+     "pile": "req",
+     "name": "Marcus Reed, Reed & Partners"
+    },
+    {
+     "id": "cv25-q-07",
+     "pile": "req",
+     "name": "Marcus Reed, Bloomsbury Quill"
+    },
+    {
+     "id": "seed-query-3",
+     "pile": "close",
+     "name": "Marcus Reed, Reed & Partners"
+    },
+    {
+     "id": "seed-query-15",
+     "pile": "closed",
+     "name": "Marcus Reed, Reed & Partners"
+    }
+   ]
+  },
+  {
+   "nm": "Ana Duarte",
+   "xs": [
+    {
+     "id": "seed-query-9",
+     "pile": "req",
+     "name": "Ana Duarte, Duarte Words"
+    },
+    {
+     "id": "seed-pkgq-9",
+     "pile": "close",
+     "name": "Ana Duarte, Duarte Words"
+    },
+    {
+     "id": "seed-query-21",
+     "pile": "close",
+     "name": "Ana Duarte, Duarte Words"
+    }
+   ]
+  },
+  {
+   "nm": "David Marsh",
+   "xs": [
+    {
+     "id": "seed-query-20",
+     "pile": "req",
+     "name": "David Marsh, Marsh & Co"
+    },
+    {
+     "id": "seed-query-8",
+     "pile": "nudge",
+     "name": "David Marsh, Marsh & Co"
+    },
+    {
+     "id": "seed-pkgq-8",
+     "pile": "closed",
+     "name": "David Marsh, Marsh & Co"
+    }
+   ]
+  },
+  {
+   "nm": "Agent not recorded",
+   "xs": [
+    {
+     "id": "probe-un-noagent",
+     "pile": "nodate",
+     "name": "Agent not recorded, "
+    },
+    {
+     "id": "probe-un-both",
+     "pile": "nodate",
+     "name": "Agent not recorded, "
+    }
+   ]
+  },
+  {
+   "nm": "Rosalind Vale",
+   "xs": [
+    {
+     "id": "thin-q-close",
+     "pile": "close",
+     "name": "Rosalind Vale, Vale & Marchetti"
+    },
+    {
+     "id": "thin-q-cohort-1",
+     "pile": "close",
+     "name": "Rosalind Vale, Vale & Marchetti"
+    },
+    {
+     "id": "thin-q-cohort-5",
+     "pile": "close",
+     "name": "Rosalind Vale, Vale & Marchetti"
+    }
+   ]
+  },
+  {
+   "nm": "Mira Kovic",
+   "xs": [
+    {
+     "id": "msv12-q-1",
+     "pile": "close",
+     "name": "Mira Kovic, Old Harbour Literary"
+    },
+    {
+     "id": "msv12-q-7",
+     "pile": "close",
+     "name": "Mira Kovic, Old Harbour Literary"
+    }
+   ]
+  },
+  {
+   "nm": "Priya Nair",
+   "xs": [
+    {
+     "id": "seed-query-4",
+     "pile": "close",
+     "name": "Priya Nair, Northbank Literary"
+    },
+    {
+     "id": "cor-move-b",
+     "pile": "close",
+     "name": "Priya Nair, Northbank Literary"
+    },
+    {
+     "id": "seed-pkgq-4",
+     "pile": "close",
+     "name": "Priya Nair, Northbank Literary"
+    },
+    {
+     "id": "seed-query-16",
+     "pile": "closed",
+     "name": "Priya Nair, Northbank Literary"
+    }
+   ]
+  },
+  {
+   "nm": "Tobias Quint",
+   "xs": [
+    {
+     "id": "thin-q-cohort-2",
+     "pile": "close",
+     "name": "Tobias Quint, Quint Literary"
+    },
+    {
+     "id": "thin-q-cohort-6",
+     "pile": "close",
+     "name": "Tobias Quint, Quint Literary"
+    },
+    {
+     "id": "thin-q-chase",
+     "pile": "close",
+     "name": "Tobias Quint, Quint Literary"
+    }
+   ]
+  },
+  {
+   "nm": "Imogen Farr",
+   "xs": [
+    {
+     "id": "thin-q-cohort-3",
+     "pile": "close",
+     "name": "Imogen Farr, Farr & Boyd"
+    },
+    {
+     "id": "thin-q-remind",
+     "pile": "close",
+     "name": "Imogen Farr, Farr & Boyd"
+    }
+   ]
+  },
+  {
+   "nm": "Devendra Rao",
+   "xs": [
+    {
+     "id": "thin-q-cohort-4",
+     "pile": "close",
+     "name": "Devendra Rao, Rao Agency"
+    },
+    {
+     "id": "thin-q-gap-solo",
+     "pile": "close",
+     "name": "Devendra Rao, Rao Agency"
+    }
+   ]
+  },
+  {
+   "nm": "Peter Vance",
+   "xs": [
+    {
+     "id": "seed-query-10",
+     "pile": "close",
+     "name": "Peter Vance, Vance Associates"
+    },
+    {
+     "id": "seed-pkgq-10",
+     "pile": "close",
+     "name": "Peter Vance, Vance Associates"
+    }
+   ]
+  },
+  {
+   "nm": "Elinor Hale",
+   "xs": [
+    {
+     "id": "seed-query-ms2-a",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "seed-pkgq-1",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "cor-pair",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "probe-dangling-pkg",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "probe-un-noms",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "probe-goalstress-today",
+     "pile": "close",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "seed-query-1",
+     "pile": "closed",
+     "name": "Elinor Hale, Cavendish & Roe"
+    },
+    {
+     "id": "seed-query-13",
+     "pile": "closed",
+     "name": "Elinor Hale, Cavendish & Roe"
+    }
+   ]
+  },
+  {
+   "nm": "Sam Okoro",
+   "xs": [
+    {
+     "id": "seed-query-6",
+     "pile": "close",
+     "name": "Sam Okoro, Okoro Bell"
+    },
+    {
+     "id": "cor-undo",
+     "pile": "close",
+     "name": "Sam Okoro, Okoro Bell"
+    },
+    {
+     "id": "seed-query-18",
+     "pile": "closed",
+     "name": "Sam Okoro, Okoro Bell"
+    },
+    {
+     "id": "seed-pkgq-6",
+     "pile": "closed",
+     "name": "Sam Okoro, Okoro Bell"
+    }
+   ]
+  },
+  {
+   "nm": "Joan Whitfield",
+   "xs": [
+    {
+     "id": "seed-query-5",
+     "pile": "close",
+     "name": "Joan Whitfield, Whitfield Agency"
+    },
+    {
+     "id": "cor-move-c",
+     "pile": "closed",
+     "name": "Joan Whitfield, Whitfield Agency"
+    },
+    {
+     "id": "seed-query-17",
+     "pile": "closed",
+     "name": "Joan Whitfield, Whitfield Agency"
+    },
+    {
+     "id": "seed-pkgq-5",
+     "pile": "closed",
+     "name": "Joan Whitfield, Whitfield Agency"
+    }
+   ]
+  },
+  {
+   "nm": "Douglas Renner",
+   "xs": [
+    {
+     "id": "msv12-q-2",
+     "pile": "close",
+     "name": "Douglas Renner, Renner & Frost"
+    },
+    {
+     "id": "msv12-q-8",
+     "pile": "closed",
+     "name": "Douglas Renner, Renner & Frost"
+    }
+   ]
+  }
+ ],
+ "closedFolded": "1",
+ "panel": {
+  "act": 67,
+  "offer": 2,
+  "req": 14,
+  "nudge": 2,
+  "nodate": 4,
+  "close": 45,
+  "wait": 3,
+  "closed": 18
+ },
+ "opening": {
+  "offers": [
+   {
+    "id": "seed-query-12",
+    "name": "Noah Bright",
+    "pile": "offer",
+    "due": "",
+    "kinds": [
+     "stage",
+     "stage",
+     "stage",
+     "stage",
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 0,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   },
+   {
+    "id": "cv25-q-08",
+    "name": "Tom Ellery",
+    "pile": "offer",
+    "due": "",
+    "kinds": [
+     "stage+sheen"
+    ],
+    "right": 0,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   }
+  ],
+  "bangs": [
+   {
+    "id": "seed-query-7",
+    "name": "Rachel Lin",
+    "pile": "req",
+    "over": 59,
+    "kind": "navy",
+    "list": "Send by 4 Oct · 8 wks over"
+   },
+   {
+    "id": "seed-query-11",
+    "name": "Iris Kwan",
+    "pile": "req",
+    "over": 44,
+    "kind": "navy",
+    "list": "Send by 19 Oct · 6 wks over"
+   },
+   {
+    "id": "seed-query-23",
+    "name": "Rufus Oyelaran",
+    "pile": "nudge",
+    "over": 21,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "seed-query-8",
+    "name": "David Marsh",
+    "pile": "nudge",
+    "over": 18,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "probe-dangling-pkg",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "probe-un-noms",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "probe-goalstress-today",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 14,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-4",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "msv12-q-7",
+    "name": "Mira Kovic",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-4",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · close it"
+   },
+   {
+    "id": "seed-query-22",
+    "name": "Bea Halloran",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "msv12-q-1",
+    "name": "Mira Kovic",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-close",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 431,
+    "kind": "navy",
+    "list": "Gone quiet · 62 wks over · close it"
+   },
+   {
+    "id": "thin-q-cohort-2",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 236,
+    "kind": "navy",
+    "list": "Gone quiet · 34 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-6",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 200,
+    "kind": "navy",
+    "list": "Gone quiet · 29 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-1",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 231,
+    "kind": "navy",
+    "list": "Gone quiet · 33 wks over · close it"
+   },
+   {
+    "id": "seed-query-19",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "over": 275,
+    "kind": "navy",
+    "list": "Gone quiet · 39 wks over · close it"
+   },
+   {
+    "id": "thin-q-cohort-5",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 195,
+    "kind": "navy",
+    "list": "Gone quiet · 28 wks over · close it"
+   },
+   {
+    "id": "cor-undo",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "over": 67,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-chase",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 105,
+    "kind": "navy",
+    "list": "Gone quiet · 15 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-3",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "over": 199,
+    "kind": "navy",
+    "list": "Gone quiet · 28 wks over · nudge or close"
+   },
+   {
+    "id": "seed-cal-passed20-q",
+    "name": "Cormac Bligh",
+    "pile": "close",
+    "over": 85,
+    "kind": "navy",
+    "list": "Gone quiet · 12 wks over · nudge or close"
+   },
+   {
+    "id": "rj-nudge",
+    "name": "Tamsin Probewell",
+    "pile": "close",
+    "over": 114,
+    "kind": "navy",
+    "list": "Gone quiet · 16 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-4",
+    "name": "Devendra Rao",
+    "pile": "close",
+    "over": 176,
+    "kind": "navy",
+    "list": "Gone quiet · 25 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-ms2-a",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 128,
+    "kind": "navy",
+    "list": "Gone quiet · 18 wks over · close it"
+   },
+   {
+    "id": "seed-query-10",
+    "name": "Peter Vance",
+    "pile": "close",
+    "over": 157,
+    "kind": "navy",
+    "list": "Gone quiet · 22 wks over · close it"
+   },
+   {
+    "id": "seed-query-6",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "over": 81,
+    "kind": "navy",
+    "list": "Gone quiet · 12 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-1",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 74,
+    "kind": "navy",
+    "list": "Gone quiet · 11 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-2",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 72,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-5",
+    "name": "Joan Whitfield",
+    "pile": "close",
+    "over": 70,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-ms2-b",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 100,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-10",
+    "name": "Aisha Kapoor",
+    "pile": "close",
+    "over": 98,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-05",
+    "name": "Sophie Dunn",
+    "pile": "close",
+    "over": 98,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cor-move-b",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 65,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-7",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "over": 64,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · close it"
+   },
+   {
+    "id": "seed-query-3",
+    "name": "Marcus Reed",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "seed-cal-near-q",
+    "name": "Wren Ashcombe",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "msv12-q-2",
+    "name": "Douglas Renner",
+    "pile": "close",
+    "over": 43,
+    "kind": "navy",
+    "list": "Gone quiet · 6 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-remind",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-11",
+    "name": "Hester Quinn",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-2",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 36,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-9",
+    "name": "Ana Duarte",
+    "pile": "close",
+    "over": 52,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-21",
+    "name": "Ana Duarte",
+    "pile": "close",
+    "over": 49,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-10",
+    "name": "Peter Vance",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · close it"
+   },
+   {
+    "id": "msv12-q-5",
+    "name": "Sun-hee Park",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-gap-solo",
+    "name": "Devendra Rao",
+    "pile": "close",
+    "over": 34,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · nudge or close"
+   },
+   {
+    "id": "cor-pair",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 32,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · close it"
+   },
+   {
+    "id": "seed-cal-soon-q",
+    "name": "Hester Blaine",
+    "pile": "window",
+    "over": 1,
+    "kind": "soft",
+    "list": "Reply was due 1 Dec · your reminder, 12 Oct"
+   }
+  ],
+  "undatedQuiet": [
+   {
+    "id": "cv25-q-04",
+    "name": "Daniel O’Rourke",
+    "kinds": [
+     "stage -165→-81",
+     "quiet -81→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   },
+   {
+    "id": "cv25-q-03",
+    "name": "Priya Raman",
+    "kinds": [
+     "stage -154→-70",
+     "quiet -70→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   }
+  ],
+  "nudged": [
+   {
+    "id": "seed-query-19",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "nudges": [
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 39 wks over · close it",
+    "kinds": [
+     "stage -331→-275",
+     "past -275→-261",
+     "quiet -261→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -275
+    },
+    "restarts": []
+   },
+   {
+    "id": "thin-q-chase",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 15 wks over · nudge or close",
+    "kinds": [
+     "stage -133→-105",
+     "past -105→-77",
+     "quiet -77→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -105
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-cal-passed20-q",
+    "name": "Cormac Bligh",
+    "pile": "close",
+    "nudges": [
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 wks over · nudge or close",
+    "kinds": [
+     "stage -113→-85",
+     "past -85→-57",
+     "quiet -57→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -85
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-6",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "nudges": [
+     -103,
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 wks over · nudge or close",
+    "kinds": [
+     "stage -137→-81",
+     "past -81→-53",
+     "quiet -53→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -81
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-5",
+    "name": "Joan Whitfield",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 10 wks over · nudge or close",
+    "kinds": [
+     "stage -126→-70",
+     "past -70→-42",
+     "quiet -42→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -70
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-3",
+    "name": "Marcus Reed",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 8 wks over · nudge or close",
+    "kinds": [
+     "stage -115→-59",
+     "past -59→-31",
+     "quiet -31→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -59
+    },
+    "restarts": []
+   },
+   {
+    "id": "thin-q-remind",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "nudges": [
+     -103,
+     -99
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 7 wks over · nudge or close",
+    "kinds": [
+     "stage -103→-47",
+     "past -47→-19",
+     "quiet -19→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -47
+    },
+    "restarts": [
+     -103
+    ]
+   },
+   {
+    "id": "seed-cal-bang-q",
+    "name": "Alasdair Crewe",
+    "pile": "window",
+    "nudges": [
+     -73
+    ],
+    "words": "Expect reply by 9 Dec",
+    "list": "Expect reply by 9 Dec · your reminder, 25 Sep",
+    "kinds": [
+     "stage -105→0",
+     "ahead 0→7"
+    ],
+    "bang": null,
+    "restarts": []
+   }
+  ]
+ },
+ "heads": [
+  {
+   "kind": "group",
+   "k": "act",
+   "h": 44,
+   "text": "Needs action 67",
+   "n": 67
+  },
+  {
+   "kind": "pile",
+   "k": "offer",
+   "h": 24,
+   "text": "Offer to answer· 2",
+   "n": 2
+  },
+  {
+   "kind": "pile",
+   "k": "req",
+   "h": 24,
+   "text": "Materials requested· 14",
+   "n": 14
+  },
+  {
+   "kind": "pile",
+   "k": "nodate",
+   "h": 24,
+   "text": "Reply date needed· 4",
+   "n": 4
+  },
+  {
+   "kind": "pile",
+   "k": "nudge",
+   "h": 24,
+   "text": "Nudge due· 2",
+   "n": 2
+  },
+  {
+   "kind": "pile",
+   "k": "close",
+   "h": 24,
+   "text": "Consider closing· 45",
+   "n": 45
+  },
+  {
+   "kind": "group",
+   "k": "window",
+   "h": 44,
+   "text": "No action needed 3",
+   "n": 3
+  },
+  {
+   "kind": "group",
+   "k": "closed",
+   "h": 44,
+   "text": "Closed 18",
+   "n": 18
+  }
+ ],
+ "headTotal": {
+  "group": 132,
+  "pile": 120,
+  "piles": 5
+ },
+ "shots": {
+  "offer-in": "seed-query-12",
+  "nudged": "seed-query-19",
+  "undated-quiet": "cv25-q-04",
+  "soft-bang": "seed-cal-soon-q",
+  "navy-bang": "seed-query-23"
+ },
+ "tips": [
+  {
+   "id": "thin-q-remind",
+   "name": "Imogen Farr",
+   "day": -101,
+   "tip": "Sun 23 Aug: Waiting, expect reply by 16 Oct"
+  }
+ ],
+ "hawk": {
+  "said": "67 need you: 2 offers to answer, 14 to send, 4 to date and 47 to nudge or close.",
+  "panel": {
+   "act": 67,
+   "offer": 2,
+   "req": 14,
+   "nodate": 4,
+   "nudge": 2,
+   "close": 45
+  },
+  "want": "67 need you: 2 offers to answer, 14 to send, 4 to date and 47 to nudge or close."
+ },
+ "close": {
+  "offers": [
+   {
+    "id": "seed-query-12",
+    "name": "Noah Bright",
+    "pile": "offer",
+    "due": "",
+    "kinds": [
+     "stage",
+     "stage",
+     "stage",
+     "stage",
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 0,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   },
+   {
+    "id": "cv25-q-08",
+    "name": "Tom Ellery",
+    "pile": "offer",
+    "due": "",
+    "kinds": [
+     "stage+sheen"
+    ],
+    "right": 0,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   }
+  ],
+  "bangs": [
+   {
+    "id": "seed-query-7",
+    "name": "Rachel Lin",
+    "pile": "req",
+    "over": 59,
+    "kind": "navy",
+    "list": "Send by 4 Oct · 8 wks over"
+   },
+   {
+    "id": "seed-query-11",
+    "name": "Iris Kwan",
+    "pile": "req",
+    "over": 44,
+    "kind": "navy",
+    "list": "Send by 19 Oct · 6 wks over"
+   },
+   {
+    "id": "seed-query-23",
+    "name": "Rufus Oyelaran",
+    "pile": "nudge",
+    "over": 21,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "seed-query-8",
+    "name": "David Marsh",
+    "pile": "nudge",
+    "over": 18,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "probe-dangling-pkg",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "probe-un-noms",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "probe-goalstress-today",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 14,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-4",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 17,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "msv12-q-7",
+    "name": "Mira Kovic",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-4",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · close it"
+   },
+   {
+    "id": "seed-query-22",
+    "name": "Bea Halloran",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "msv12-q-1",
+    "name": "Mira Kovic",
+    "pile": "close",
+    "over": 335,
+    "kind": "navy",
+    "list": "Gone quiet · 48 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-close",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 431,
+    "kind": "navy",
+    "list": "Gone quiet · 62 wks over · close it"
+   },
+   {
+    "id": "thin-q-cohort-2",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 236,
+    "kind": "navy",
+    "list": "Gone quiet · 34 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-6",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 200,
+    "kind": "navy",
+    "list": "Gone quiet · 29 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-1",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 231,
+    "kind": "navy",
+    "list": "Gone quiet · 33 wks over · close it"
+   },
+   {
+    "id": "seed-query-19",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "over": 275,
+    "kind": "navy",
+    "list": "Gone quiet · 39 wks over · close it"
+   },
+   {
+    "id": "thin-q-cohort-5",
+    "name": "Rosalind Vale",
+    "pile": "close",
+    "over": 195,
+    "kind": "navy",
+    "list": "Gone quiet · 28 wks over · close it"
+   },
+   {
+    "id": "cor-undo",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "over": 67,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-chase",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "over": 105,
+    "kind": "navy",
+    "list": "Gone quiet · 15 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-3",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "over": 199,
+    "kind": "navy",
+    "list": "Gone quiet · 28 wks over · nudge or close"
+   },
+   {
+    "id": "seed-cal-passed20-q",
+    "name": "Cormac Bligh",
+    "pile": "close",
+    "over": 85,
+    "kind": "navy",
+    "list": "Gone quiet · 12 wks over · nudge or close"
+   },
+   {
+    "id": "rj-nudge",
+    "name": "Tamsin Probewell",
+    "pile": "close",
+    "over": 114,
+    "kind": "navy",
+    "list": "Gone quiet · 16 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-cohort-4",
+    "name": "Devendra Rao",
+    "pile": "close",
+    "over": 176,
+    "kind": "navy",
+    "list": "Gone quiet · 25 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-ms2-a",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 128,
+    "kind": "navy",
+    "list": "Gone quiet · 18 wks over · close it"
+   },
+   {
+    "id": "seed-query-10",
+    "name": "Peter Vance",
+    "pile": "close",
+    "over": 157,
+    "kind": "navy",
+    "list": "Gone quiet · 22 wks over · close it"
+   },
+   {
+    "id": "seed-query-6",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "over": 81,
+    "kind": "navy",
+    "list": "Gone quiet · 12 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-1",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 74,
+    "kind": "navy",
+    "list": "Gone quiet · 11 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-2",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 72,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-5",
+    "name": "Joan Whitfield",
+    "pile": "close",
+    "over": 70,
+    "kind": "navy",
+    "list": "Gone quiet · 10 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-ms2-b",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 100,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-10",
+    "name": "Aisha Kapoor",
+    "pile": "close",
+    "over": 98,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-05",
+    "name": "Sophie Dunn",
+    "pile": "close",
+    "over": 98,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "cor-move-b",
+    "name": "Priya Nair",
+    "pile": "close",
+    "over": 65,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · close it"
+   },
+   {
+    "id": "seed-pkgq-7",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "over": 64,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · close it"
+   },
+   {
+    "id": "seed-query-3",
+    "name": "Marcus Reed",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "seed-cal-near-q",
+    "name": "Wren Ashcombe",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "msv12-q-2",
+    "name": "Douglas Renner",
+    "pile": "close",
+    "over": 43,
+    "kind": "navy",
+    "list": "Gone quiet · 6 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-remind",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "cv25-q-11",
+    "name": "Hester Quinn",
+    "pile": "close",
+    "over": 59,
+    "kind": "navy",
+    "list": "Gone quiet · 8 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-2",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 36,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-9",
+    "name": "Ana Duarte",
+    "pile": "close",
+    "over": 52,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "seed-query-21",
+    "name": "Ana Duarte",
+    "pile": "close",
+    "over": 49,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "seed-pkgq-10",
+    "name": "Peter Vance",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · close it"
+   },
+   {
+    "id": "msv12-q-5",
+    "name": "Sun-hee Park",
+    "pile": "close",
+    "over": 47,
+    "kind": "navy",
+    "list": "Gone quiet · 7 wks over · nudge or close"
+   },
+   {
+    "id": "thin-q-gap-solo",
+    "name": "Devendra Rao",
+    "pile": "close",
+    "over": 34,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · nudge or close"
+   },
+   {
+    "id": "cor-pair",
+    "name": "Elinor Hale",
+    "pile": "close",
+    "over": 32,
+    "kind": "navy",
+    "list": "Gone quiet · 5 wks over · close it"
+   },
+   {
+    "id": "seed-cal-soon-q",
+    "name": "Hester Blaine",
+    "pile": "window",
+    "over": 1,
+    "kind": "soft",
+    "list": "Reply was due 1 Dec · your reminder, 12 Oct"
+   }
+  ],
+  "undatedQuiet": [
+   {
+    "id": "cv25-q-04",
+    "name": "Daniel O’Rourke",
+    "kinds": [
+     "stage -165→-81",
+     "quiet -81→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   },
+   {
+    "id": "cv25-q-03",
+    "name": "Priya Raman",
+    "kinds": [
+     "stage -154→-70",
+     "quiet -70→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   }
+  ],
+  "nudged": [
+   {
+    "id": "seed-query-19",
+    "name": "Rachel Lin",
+    "pile": "close",
+    "nudges": [
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 39 wks over · close it",
+    "kinds": [
+     "stage -331→-275",
+     "past -275→-261",
+     "quiet -261→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -275
+    },
+    "restarts": []
+   },
+   {
+    "id": "thin-q-chase",
+    "name": "Tobias Quint",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 15 wks over · nudge or close",
+    "kinds": [
+     "stage -133→-105",
+     "past -105→-77",
+     "quiet -77→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -105
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-cal-passed20-q",
+    "name": "Cormac Bligh",
+    "pile": "close",
+    "nudges": [
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 wks over · nudge or close",
+    "kinds": [
+     "stage -113→-85",
+     "past -85→-57",
+     "quiet -57→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -85
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-6",
+    "name": "Sam Okoro",
+    "pile": "close",
+    "nudges": [
+     -103,
+     -73
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 wks over · nudge or close",
+    "kinds": [
+     "stage -137→-81",
+     "past -81→-53",
+     "quiet -53→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -81
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-5",
+    "name": "Joan Whitfield",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 10 wks over · nudge or close",
+    "kinds": [
+     "stage -126→-70",
+     "past -70→-42",
+     "quiet -42→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -70
+    },
+    "restarts": []
+   },
+   {
+    "id": "seed-query-3",
+    "name": "Marcus Reed",
+    "pile": "close",
+    "nudges": [
+     -103
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 8 wks over · nudge or close",
+    "kinds": [
+     "stage -115→-59",
+     "past -59→-31",
+     "quiet -31→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -59
+    },
+    "restarts": []
+   },
+   {
+    "id": "thin-q-remind",
+    "name": "Imogen Farr",
+    "pile": "close",
+    "nudges": [
+     -103,
+     -99
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 7 wks over · nudge or close",
+    "kinds": [
+     "stage -103→-47",
+     "past -47→-19",
+     "quiet -19→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -47
+    },
+    "restarts": [
+     -103
+    ]
+   },
+   {
+    "id": "seed-cal-bang-q",
+    "name": "Alasdair Crewe",
+    "pile": "window",
+    "nudges": [
+     -73
+    ],
+    "words": "Expect reply by 9 Dec",
+    "list": "Expect reply by 9 Dec · your reminder, 25 Sep",
+    "kinds": [
+     "stage -105→0",
+     "ahead 0→7"
+    ],
+    "bang": null,
+    "restarts": []
+   }
+  ]
+ },
+ "reduced": [
+  {
+   "anim": "none",
+   "pos": "40% 0px"
+  },
+  {
+   "anim": "none",
+   "pos": "40% 0px"
+  }
+ ]
+}

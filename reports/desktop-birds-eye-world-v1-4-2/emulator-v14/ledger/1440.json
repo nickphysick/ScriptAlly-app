@@ -1,0 +1,2176 @@
+{
+ "rows": [
+  {
+   "lock": "V14-1",
+   "where": "card l = the List's",
+   "ok": true,
+   "detail": "{\"birds\":408,\"list\":408}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card r = the List's",
+   "ok": true,
+   "detail": "{\"birds\":1400,\"list\":1400}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card t = the List's",
+   "ok": true,
+   "detail": "{\"birds\":487.125,\"list\":487.125}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "card w = the List's",
+   "ok": true,
+   "detail": "{\"birds\":992,\"list\":992}"
+  },
+  {
+   "lock": "V14-0",
+   "where": "at least 25 queries, the List's own",
+   "ok": true,
+   "detail": "{\"birds\":32,\"list\":32}"
+  },
+  {
+   "lock": "V14-0",
+   "where": "offer",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "lock": "V14-0",
+   "where": "req",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "lock": "V14-0",
+   "where": "nudge",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "V14-0",
+   "where": "close",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "lock": "V14-0",
+   "where": "nodate",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "lock": "V14-0",
+   "where": "window",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "lock": "V14-0",
+   "where": "closed",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "V14-5",
+   "where": "about 12 weeks across the chart",
+   "ok": true,
+   "detail": "{\"days\":84,\"todayAt\":0.72,\"before\":8.6,\"after\":3.4,\"z\":3.49}"
+  },
+  {
+   "lock": "V14-5",
+   "where": "today at about 72%",
+   "ok": true,
+   "detail": "{\"days\":84,\"todayAt\":0.72,\"before\":8.6,\"after\":3.4,\"z\":3.49}"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "arrival: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "arrival: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":3,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "arrival: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":3,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: 250px wide, at the card's left, on every row",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":1247}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: disc 32 with a glyph, name 600 16px, agency italic 14px, both inside the cell",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":1247}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: \"Agent\" over it, typewriter 15px on the List header's pink",
+   "ok": true,
+   "detail": "{\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"pink\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: a hairline between rows, a 1px rule on the right",
+   "ok": true,
+   "detail": "{\"hair\":\"1px solid rgb(242, 239, 236)\",\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "arrival: its pixels are identical at every scroll (nothing is drawn over it)",
+   "ok": true,
+   "detail": "[\"0:same\",\"647:same\",\"1682:same\"]"
+  },
+  {
+   "lock": "V14-1",
+   "where": "a 600px drag pans the chart 600px and leaves the column where it was",
+   "ok": true,
+   "detail": "{\"from\":1247,\"to\":647,\"l0\":[0],\"l1\":[0]}"
+  },
+  {
+   "lock": "V14-8",
+   "where": "a drag opens nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-7",
+   "where": "fit all: every start ≥ 24px right of the column, rounded, no sideways scroll",
+   "ok": true,
+   "detail": "{\"n\":32,\"min\":28.94,\"square\":0,\"h\":[26],\"sw\":976,\"cw\":976,\"see\":true}"
+  },
+  {
+   "lock": "V14-8",
+   "where": "\"See it all\" hides at fit all",
+   "ok": true,
+   "detail": "{\"n\":32,\"min\":28.94,\"square\":0,\"h\":[26],\"sw\":976,\"cw\":976,\"see\":true}"
+  },
+  {
+   "lock": "V14-2",
+   "where": "fit: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "fit: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "fit: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "fit: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "fit: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "fit: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "fit: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "fit: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":7,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "fit: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":7,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: 250px wide, at the card's left, on every row",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":0}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: disc 32 with a glyph, name 600 16px, agency italic 14px, both inside the cell",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":0}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: \"Agent\" over it, typewriter 15px on the List header's pink",
+   "ok": true,
+   "detail": "{\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"pink\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: a hairline between rows, a 1px rule on the right",
+   "ok": true,
+   "detail": "{\"hair\":\"1px solid rgb(242, 239, 236)\",\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "fit: its pixels are identical at every scroll (nothing is drawn over it)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "middle: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":4,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "middle: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":4,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "fades at 0: each on only with more off that side; the left at the column's edge, below the ruler",
+   "ok": true,
+   "detail": "{\"sl\":0,\"more\":true,\"l\":{\"op\":0,\"l\":250,\"w\":28,\"t\":32,\"r\":698},\"r\":{\"op\":1,\"l\":948,\"w\":28,\"t\":32,\"r\":0},\"edge\":{\"hidden\":false,\"t\":\"Today →\",\"l\":893.265625}}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "\"Today →\" with today off the right",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"t\":\"Today →\",\"l\":893.265625}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "fades at 600: each on only with more off that side; the left at the column's edge, below the ruler",
+   "ok": true,
+   "detail": "{\"sl\":600,\"more\":true,\"l\":{\"op\":1,\"l\":250,\"w\":28,\"t\":32,\"r\":698},\"r\":{\"op\":1,\"l\":948,\"w\":28,\"t\":32,\"r\":0},\"edge\":{\"hidden\":false,\"t\":\"Today →\",\"l\":893.265625}}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "fades at 1000000: each on only with more off that side; the left at the column's edge, below the ruler",
+   "ok": true,
+   "detail": "{\"sl\":5516,\"more\":false,\"l\":{\"op\":1,\"l\":250,\"w\":28,\"t\":32,\"r\":698},\"r\":{\"op\":0,\"l\":948,\"w\":28,\"t\":32,\"r\":0},\"edge\":{\"hidden\":false,\"t\":\"← Today\",\"l\":260}}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "the \"← Today\" chip sits 10px right of the column",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"t\":\"← Today\",\"l\":260}"
+  },
+  {
+   "lock": "V14-7",
+   "where": "zoomed close with today off the left: the chip, 10px right of the column",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"t\":\"← Today\",\"l\":260}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "today-under: 250px wide, at the card's left, on every row",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":5516}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "today-under: disc 32 with a glyph, name 600 16px, agency italic 14px, both inside the cell",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":5516}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "today-under: \"Agent\" over it, typewriter 15px on the List header's pink",
+   "ok": true,
+   "detail": "{\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"pink\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "today-under: a hairline between rows, a 1px rule on the right",
+   "ok": true,
+   "detail": "{\"hair\":\"1px solid rgb(242, 239, 236)\",\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "today-under: its pixels are identical at every scroll (nothing is drawn over it)",
+   "ok": true,
+   "detail": "[\"0:same\",\"4916:same\",\"5516:same\"]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "close: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "close: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":14,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "close: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":14,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: 250px wide, at the card's left, on every row",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":4084}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: disc 32 with a glyph, name 600 16px, agency italic 14px, both inside the cell",
+   "ok": true,
+   "detail": "{\"cells\":32,\"l\":[0],\"w\":[250],\"disc\":[32],\"svg\":true,\"name\":[\"600 16px\"],\"agency\":[\"italic 14px\"],\"fits\":0,\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"hair\":\"1px solid rgb(242, 239, 236)\",\"box\":{\"x\":416,\"y\":551.125,\"width\":250,\"height\":348.875},\"sl\":4084}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: \"Agent\" over it, typewriter 15px on the List header's pink",
+   "ok": true,
+   "detail": "{\"head\":{\"t\":\"Agent\",\"l\":0,\"w\":250,\"bg\":\"rgb(232, 189, 180)\",\"font\":\"15px \\\"Special Elite\\\", \\\"Courier New\\\", Courier, monospace\",\"rule\":\"rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset\"},\"pink\":\"rgb(232, 189, 180)\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: a hairline between rows, a 1px rule on the right",
+   "ok": true,
+   "detail": "{\"hair\":\"1px solid rgb(242, 239, 236)\",\"sh\":\"rgb(236, 231, 223) -1px 0px 0px 0px inset\"}"
+  },
+  {
+   "lock": "V14-1",
+   "where": "close: its pixels are identical at every scroll (nothing is drawn over it)",
+   "ok": true,
+   "detail": "[\"0:same\",\"3484:same\",\"5516:same\"]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close-panned: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close-panned: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "close-panned: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "close-panned: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "close-panned: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close-panned: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close-panned: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "close-panned: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "close-panned: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":16,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "close-panned: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":16,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-2",
+   "where": "sliding words sit 30px inside the chart (16 + 14)",
+   "ok": true,
+   "detail": "[30,30,30,30,30,30]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle-after-close: every bar's words are the List's Next cell's first line, exactly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle-after-close: typewriter 15px, a halo, above the today line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle-after-close: ink inside the bar, body colour outside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle-after-close: none under the column, none off the right",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-2",
+   "where": "middle-after-close: every mark under the words is at .14 or less, every other at full strength",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle-after-close: no bar of a past-date query right of today",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle-after-close: their words sit right of today only after their bar",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-6",
+   "where": "middle-after-close: no figure after today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-1",
+   "where": "middle-after-close: no ruler label is cut by the column",
+   "ok": true,
+   "detail": "{\"n\":6,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "middle-after-close: no month label runs into the next",
+   "ok": true,
+   "detail": "{\"n\":6,\"cut\":[],\"hits\":[]}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "the cursor date ignores the column",
+   "ok": true,
+   "detail": "{\"over\":{\"hidden\":true,\"line\":true,\"l\":-416},\"on\":{\"hidden\":false,\"line\":false,\"l\":412.265625}}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "and its chip stays clear of it",
+   "ok": true,
+   "detail": "{\"hidden\":false,\"line\":false,\"l\":252.1328125}"
+  },
+  {
+   "lock": "V14-9",
+   "where": "the List header's pink, no hairline, labels in ink, ticks at 22%",
+   "ok": true,
+   "detail": "{\"bg\":\"rgb(232, 189, 180)\",\"bb\":\"0px\",\"labels\":[\"day rgb(28, 19, 15)\",\"month rgb(28, 19, 15)\"],\"ticks\":[\"rgba(28, 19, 15, 0.22)\"]}"
+  },
+  {
+   "lock": "V14-8",
+   "where": "Ctrl + scroll at 0.45: zooms, and keeps the day under the cursor",
+   "ok": true,
+   "detail": "{\"a\":-79.63459185280612,\"b\":-79.63750260345738,\"z\":6.05}"
+  },
+  {
+   "lock": "V14-8",
+   "where": "Ctrl + scroll at 0.85: zooms, and keeps the day under the cursor",
+   "ok": true,
+   "detail": "{\"a\":37.48081528477218,\"b\":37.651590645710854,\"z\":6.05}"
+  },
+  {
+   "lock": "V14-3",
+   "where": "a row to point at",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "bar: the row and its name take the blush",
+   "ok": true,
+   "detail": "rgb(251, 244, 241)"
+  },
+  {
+   "lock": "V14-3",
+   "where": "bar: a 3px rust edge on the name's left",
+   "ok": true,
+   "detail": "rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset"
+  },
+  {
+   "lock": "V14-3",
+   "where": "bar: the bar lifts 2px, shadow and all",
+   "ok": true,
+   "detail": "{\"bg\":\"rgb(251, 244, 241)\",\"sh\":\"rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"moved\":[-2,-2,-2,-2,-2,-2,-2],\"shadow\":{\"k\":\"shadow\",\"top\":574.625,\"op\":\"1\",\"f\":\"none\"}}"
+  },
+  {
+   "lock": "V14-3",
+   "where": "bar: no other row changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "name: the row and its name take the blush",
+   "ok": true,
+   "detail": "rgb(251, 244, 241)"
+  },
+  {
+   "lock": "V14-3",
+   "where": "name: a 3px rust edge on the name's left",
+   "ok": true,
+   "detail": "rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset"
+  },
+  {
+   "lock": "V14-3",
+   "where": "name: the bar lifts 2px, shadow and all",
+   "ok": true,
+   "detail": "{\"bg\":\"rgb(251, 244, 241)\",\"sh\":\"rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset\",\"moved\":[-2,-2,-2,-2,-2,-2,-2],\"shadow\":{\"k\":\"shadow\",\"top\":574.625,\"op\":\"1\",\"f\":\"none\"}}"
+  },
+  {
+   "lock": "V14-3",
+   "where": "name: no other row changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "in the lifted bar's bottom 1px it stays lifted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "reduced motion: the colours show, nothing moves",
+   "ok": true,
+   "detail": "rgb(251, 244, 241)"
+  },
+  {
+   "lock": "V14-8",
+   "where": "the background neither hovers nor opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-8",
+   "where": "a click on the background opens nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-8",
+   "where": "a drag from the name pans and opens nothing",
+   "ok": true,
+   "detail": "{\"l0\":782,\"l1\":722}"
+  },
+  {
+   "lock": "V14-8",
+   "where": "a click on the bar opens its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "bar: the row keeps the look while its card is open",
+   "ok": true,
+   "detail": "rgb(251, 244, 241)"
+  },
+  {
+   "lock": "V14-4",
+   "where": "Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-8",
+   "where": "a click on the name opens its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-3",
+   "where": "name: the row keeps the look while its card is open",
+   "ok": true,
+   "detail": "rgb(251, 244, 241)"
+  },
+  {
+   "lock": "V14-4",
+   "where": "✕ closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "V14-10",
+   "where": "ink on every colour under the words ≥ 4.5 (an offer's navy is never under them)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-10",
+   "where": "ink on every band, and body on white",
+   "ok": true,
+   "detail": "[[\"queried\",14.76],[\"queried requested\",14.76],[\"partial\",10.95],[\"partial requested\",13.54],[\"full\",10.81],[\"full requested\",13.4],[\"closed\",15.21],[\"closed requested\",15.21]]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-4"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: the sentence",
+   "ok": true,
+   "detail": "Partial requested on 28 October. Send it by 11 November, 3 wks ago."
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"Send it by 11 November\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Mark partial sent\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"req\",\"lead\":\"Partial requested on 28 October. Send it by 11 November, 3 wks ago.\",\"bold\":[\"Send it by 11 November\"],\"act\":\"Mark partial sent\",\"mode\":\"sent\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: \"Mark partial sent\" opens its journey (sent)",
+   "ok": true,
+   "detail": "{\"spy\":[{\"via\":\"card-journey\",\"mode\":\"send\",\"queryId\":\"qld-full-4\"}],\"url\":\"?1796217543053=&q=qld-full-4\",\"composer\":null,\"card\":true,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"Partial requested ⋯ ✕ EV Eleanor Voss Voss Literary With you since 28 Oct The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials"
+  },
+  {
+   "lock": "V14-4",
+   "where": "req: \"Open query card\" opens the slide-out card",
+   "ok": true,
+   "detail": "{\"url\":\"?1796217579414=&q=qld-full-4\",\"card\":true}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-1"
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: the sentence",
+   "ok": true,
+   "detail": "Offer received on 23 November. Answer the offer, and tell the others."
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"Answer the offer\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Answer the offer\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"offer\",\"lead\":\"Offer received on 23 November. Answer the offer, and tell the others.\",\"bold\":[\"Answer the offer\"],\"act\":\"Answer the offer\",\"mode\":\"offer\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "offer: \"Answer the offer\" opens its journey (offer)",
+   "ok": true,
+   "detail": "{\"spy\":[{\"via\":\"card-journey\",\"mode\":\"offer\",\"queryId\":\"qld-full-1\"}],\"url\":\"?1796217585980=&q=qld-full-1\",\"composer\":null,\"card\":true,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"Offer ⋯ ✕ CR Callum Reid Reid Literary With you since 23 Nov The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You s"
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-25"
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: the sentence",
+   "ok": true,
+   "detail": "Queried on 3 October. Reply was due 19 November, 13 days over."
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"Reply was due 19 November\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Record a response\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"window\",\"lead\":\"Queried on 3 October. Reply was due 19 November, 13 days over.\",\"bold\":[\"Reply was due 19 November\"],\"act\":\"Record a response\",\"mode\":\"resp\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "window: \"Record a response\" opens its journey (resp)",
+   "ok": true,
+   "detail": "{\"spy\":[{\"via\":\"response\",\"mode\":\"resp\",\"queryId\":\"qld-full-25\"}],\"url\":\"?1796217593163=\",\"composer\":null,\"card\":false,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"You’ve heard back. Let’s record the details. × ✓ Agent Oskar 2 Reply 3 When 4 Details 5 Record What did Oskar say? Queried since 3 Oct, 60 days ago. Asked for a partia"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-12"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: the sentence",
+   "ok": true,
+   "detail": "Queried on 13 September. Their reply was due 5 November, 4 wks over."
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"4 wks over\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Log a nudge\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"nudge\",\"lead\":\"Queried on 13 September. Their reply was due 5 November, 4 wks over.\",\"bold\":[\"4 wks over\"],\"act\":\"Log a nudge\",\"mode\":\"nudge\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nudge: \"Log a nudge\" opens its journey (nudge)",
+   "ok": true,
+   "detail": "{\"spy\":[],\"url\":\"?1796217600501=&q=qld-full-12\",\"composer\":\"nudge\",\"card\":true,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"Queried ⋯ ✕ JM Jonathan Marsh Marsh Literary With the agent since 13 Sep The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You sent Jonathan your query 13 Sep 80 days later"
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-21"
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: the sentence",
+   "ok": true,
+   "detail": "Queried on 23 September. Their reply was due 17 November, 2 wks over. Gone quiet: close it."
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"Gone quiet\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Close it\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"close\",\"lead\":\"Queried on 23 September. Their reply was due 17 November, 2 wks over. Gone quiet: close it.\",\"bold\":[\"Gone quiet\"],\"act\":\"Close it\",\"mode\":\"close\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "close: \"Close it\" opens its journey (close)",
+   "ok": true,
+   "detail": "{\"spy\":[{\"via\":\"card-journey\",\"mode\":\"close\",\"queryId\":\"qld-full-21\"}],\"url\":\"?1796217607349=&q=qld-full-21\",\"composer\":null,\"card\":true,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"Queried z z z ⋯ ✕ FG Felix Grant Grant Literary With the agent since 23 Sep The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Mate"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-9"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: the sentence",
+   "ok": true,
+   "detail": "Queried on 23 October. No reply date set, so we can’t tell you when to nudge."
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: its one key phrase is bold",
+   "ok": true,
+   "detail": "[\"No reply date set\"]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: the button",
+   "ok": true,
+   "detail": "{\"act\":\"Add a reply date\",\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"nodate\",\"lead\":\"Queried on 23 October. No reply date set, so we can’t tell you when to nudge.\",\"bold\":[\"No reply date set\"],\"act\":\"Add a reply date\",\"mode\":\"date\",\"open\":\"Open query card\",\"openPill\":false,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "nodate: \"Add a reply date\" opens its journey (date)",
+   "ok": true,
+   "detail": "{\"spy\":[],\"url\":\"?1796217614648\",\"composer\":null,\"card\":false,\"dlg\":[\"Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.\",\"Agent fit ★ ★ ★ ★ ★ i 1 / 1 ⋯ ✕ TA Theo Abara ABARA LITERARY Queried + Add email + Add a website The Salt Orchard full Queried 23 Oct Open the query Profile History Notes How Theo works Replies in Not known yet Takes queries"
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: its name opens the card",
+   "ok": true,
+   "detail": "qld-full-30"
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: the sentence",
+   "ok": true,
+   "detail": "Passed on 27 November, after 135 days."
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: no bold",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: the button",
+   "ok": true,
+   "detail": "{\"act\":null,\"open\":\"Open query card\"}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: disc 36, name 600 19px, agency italic, inside the card and the window, no timeline",
+   "ok": true,
+   "detail": "{\"k\":\"closed\",\"lead\":\"Passed on 27 November, after 135 days.\",\"bold\":[],\"act\":null,\"mode\":null,\"open\":\"Open query card\",\"openPill\":true,\"disc\":36,\"name\":\"600 19px\",\"agency\":\"italic\",\"inside\":true,\"steps\":0,\"over\":0}"
+  },
+  {
+   "lock": "V14-4",
+   "where": "closed: \"Open query card\" opens the slide-out card",
+   "ok": true,
+   "detail": "{\"url\":\"?1796217621992=&q=qld-full-30\",\"card\":true}"
+  },
+  {
+   "lock": "V14-5",
+   "where": "the 3-query campaign opens at fit all",
+   "ok": true,
+   "detail": "{\"z\":1,\"bh\":26,\"rh\":50,\"ppd\":4.09697,\"d0\":-60,\"tx\":519.82,\"nc\":250,\"gut\":24,\"tw\":974,\"sl\":0,\"cw\":976,\"sw\":976,\"n\":3}"
+  },
+  {
+   "lock": "V14-5",
+   "where": "on arrival the bars grow and the column is simply there",
+   "ok": true,
+   "detail": "{\"tracks\":3,\"cells\":[{\"a\":0,\"op\":\"1\",\"clip\":\"none\"},{\"a\":0,\"op\":\"1\",\"clip\":\"none\"},{\"a\":0,\"op\":\"1\",\"clip\":\"none\"}]}"
+  },
+  {
+   "lock": "V14-0",
+   "where": "no page errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "data": {
+  "card": {
+   "listCard": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.125,
+    "w": 992
+   },
+   "birdsCard": {
+    "l": 408,
+    "r": 1400,
+    "t": 487.125,
+    "w": 992
+   }
+  },
+  "population": {
+   "piles": {
+    "offer": 2,
+    "req": 5,
+    "nodate": 3,
+    "nudge": 4,
+    "close": 8,
+    "window": 6,
+    "closed": 4
+   },
+   "rows": 32
+  },
+  "opening": {
+   "days": 84,
+   "todayAt": 0.72,
+   "before": 8.6,
+   "after": 3.4,
+   "z": 3.49
+  },
+  "words-arrival": {
+   "n": {
+    "in": 28,
+    "before": 2,
+    "after": 2
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 3.49,
+    "bh": 32,
+    "rh": 61,
+    "ppd": 8.64286,
+    "d0": -202,
+    "tx": 2019.86,
+    "nc": 250,
+    "gut": 24,
+    "tw": 2657.5,
+    "sl": 1247,
+    "cw": 976,
+    "sw": 2658
+   }
+  },
+  "column-arrival": {
+   "cells": 32,
+   "l": [
+    0
+   ],
+   "w": [
+    250
+   ],
+   "disc": [
+    32
+   ],
+   "svg": true,
+   "name": [
+    "600 16px"
+   ],
+   "agency": [
+    "italic 14px"
+   ],
+   "fits": 0,
+   "sh": "rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "head": {
+    "t": "Agent",
+    "l": 0,
+    "w": 250,
+    "bg": "rgb(232, 189, 180)",
+    "font": "15px \"Special Elite\", \"Courier New\", Courier, monospace",
+    "rule": "rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset"
+   },
+   "hair": "1px solid rgb(242, 239, 236)",
+   "box": {
+    "x": 416,
+    "y": 551.125,
+    "width": 250,
+    "height": 348.875
+   },
+   "sl": 1247
+  },
+  "columnPixels-arrival": [
+   "0:same",
+   "647:same",
+   "1682:same"
+  ],
+  "drag": {
+   "from": 1247,
+   "to": 647,
+   "l0": [
+    0
+   ],
+   "l1": [
+    0
+   ]
+  },
+  "fit": {
+   "n": 32,
+   "min": 28.94,
+   "square": 0,
+   "h": [
+    26
+   ],
+   "sw": 976,
+   "cw": 976,
+   "see": true
+  },
+  "words-fit": {
+   "n": {
+    "in": 20,
+    "before": 12,
+    "after": 0
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 1,
+    "bh": 26,
+    "rh": 50,
+    "ppd": 2.47619,
+    "d0": -202,
+    "tx": 774.19,
+    "nc": 250,
+    "gut": 24,
+    "tw": 974,
+    "sl": 0,
+    "cw": 976,
+    "sw": 976
+   }
+  },
+  "column-fit": {
+   "cells": 32,
+   "l": [
+    0
+   ],
+   "w": [
+    250
+   ],
+   "disc": [
+    32
+   ],
+   "svg": true,
+   "name": [
+    "600 16px"
+   ],
+   "agency": [
+    "italic 14px"
+   ],
+   "fits": 0,
+   "sh": "rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "head": {
+    "t": "Agent",
+    "l": 0,
+    "w": 250,
+    "bg": "rgb(232, 189, 180)",
+    "font": "15px \"Special Elite\", \"Courier New\", Courier, monospace",
+    "rule": "rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset"
+   },
+   "hair": "1px solid rgb(242, 239, 236)",
+   "box": {
+    "x": 416,
+    "y": 551.125,
+    "width": 250,
+    "height": 348.875
+   },
+   "sl": 0
+  },
+  "columnPixels-fit": [],
+  "words-middle": {
+   "n": {
+    "in": 29,
+    "before": 2,
+    "after": 1
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 2.56,
+    "bh": 31,
+    "rh": 58,
+    "ppd": 6.33905,
+    "d0": -202,
+    "tx": 1554.49,
+    "nc": 250,
+    "gut": 24,
+    "tw": 2028.56,
+    "sl": 778,
+    "cw": 976,
+    "sw": 2029
+   }
+  },
+  "fades-0": {
+   "sl": 0,
+   "more": true,
+   "l": {
+    "op": 0,
+    "l": 250,
+    "w": 28,
+    "t": 32,
+    "r": 698
+   },
+   "r": {
+    "op": 1,
+    "l": 948,
+    "w": 28,
+    "t": 32,
+    "r": 0
+   },
+   "edge": {
+    "hidden": false,
+    "t": "Today →",
+    "l": 893.265625
+   }
+  },
+  "fades-600": {
+   "sl": 600,
+   "more": true,
+   "l": {
+    "op": 1,
+    "l": 250,
+    "w": 28,
+    "t": 32,
+    "r": 698
+   },
+   "r": {
+    "op": 1,
+    "l": 948,
+    "w": 28,
+    "t": 32,
+    "r": 0
+   },
+   "edge": {
+    "hidden": false,
+    "t": "Today →",
+    "l": 893.265625
+   }
+  },
+  "fades-1000000": {
+   "sl": 5516,
+   "more": false,
+   "l": {
+    "op": 1,
+    "l": 250,
+    "w": 28,
+    "t": 32,
+    "r": 698
+   },
+   "r": {
+    "op": 0,
+    "l": 948,
+    "w": 28,
+    "t": 32,
+    "r": 0
+   },
+   "edge": {
+    "hidden": false,
+    "t": "← Today",
+    "l": 260
+   }
+  },
+  "todayLeft": {
+   "hidden": false,
+   "t": "← Today",
+   "l": 260
+  },
+  "column-today-under": {
+   "cells": 32,
+   "l": [
+    0
+   ],
+   "w": [
+    250
+   ],
+   "disc": [
+    32
+   ],
+   "svg": true,
+   "name": [
+    "600 16px"
+   ],
+   "agency": [
+    "italic 14px"
+   ],
+   "fits": 0,
+   "sh": "rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "head": {
+    "t": "Agent",
+    "l": 0,
+    "w": 250,
+    "bg": "rgb(232, 189, 180)",
+    "font": "15px \"Special Elite\", \"Courier New\", Courier, monospace",
+    "rule": "rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset"
+   },
+   "hair": "1px solid rgb(242, 239, 236)",
+   "box": {
+    "x": 416,
+    "y": 551.125,
+    "width": 250,
+    "height": 348.875
+   },
+   "sl": 5516
+  },
+  "columnPixels-today-under": [
+   "0:same",
+   "4916:same",
+   "5516:same"
+  ],
+  "words-close": {
+   "n": {
+    "in": 29,
+    "before": 0,
+    "after": 3
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 9.162,
+    "bh": 34,
+    "rh": 64,
+    "ppd": 22.6875,
+    "d0": -202,
+    "tx": 4856.88,
+    "nc": 250,
+    "gut": 24,
+    "tw": 6491.69,
+    "sl": 4084,
+    "cw": 976,
+    "sw": 6492
+   }
+  },
+  "column-close": {
+   "cells": 32,
+   "l": [
+    0
+   ],
+   "w": [
+    250
+   ],
+   "disc": [
+    32
+   ],
+   "svg": true,
+   "name": [
+    "600 16px"
+   ],
+   "agency": [
+    "italic 14px"
+   ],
+   "fits": 0,
+   "sh": "rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "head": {
+    "t": "Agent",
+    "l": 0,
+    "w": 250,
+    "bg": "rgb(232, 189, 180)",
+    "font": "15px \"Special Elite\", \"Courier New\", Courier, monospace",
+    "rule": "rgba(28, 19, 15, 0.1) -1px 0px 0px 0px inset"
+   },
+   "hair": "1px solid rgb(242, 239, 236)",
+   "box": {
+    "x": 416,
+    "y": 551.125,
+    "width": 250,
+    "height": 348.875
+   },
+   "sl": 4084
+  },
+  "columnPixels-close": [
+   "0:same",
+   "3484:same",
+   "5516:same"
+  ],
+  "words-close-panned": {
+   "n": {
+    "in": 27,
+    "before": 3,
+    "after": 2
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 9.162,
+    "bh": 34,
+    "rh": 64,
+    "ppd": 22.6875,
+    "d0": -202,
+    "tx": 4856.88,
+    "nc": 250,
+    "gut": 24,
+    "tw": 6491.69,
+    "sl": 3824,
+    "cw": 976,
+    "sw": 6492
+   }
+  },
+  "slid": [
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "words-middle-after-close": {
+   "n": {
+    "in": 26,
+    "before": 6,
+    "after": 0
+   },
+   "ten": [
+    {
+     "id": "qld-full-1",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-0",
+     "bar": "Answer the offer",
+     "list": "Answer the offer"
+    },
+    {
+     "id": "qld-full-4",
+     "bar": "Send by 11 Nov",
+     "list": "Send by 11 Nov"
+    },
+    {
+     "id": "qld-full-2",
+     "bar": "Send by 26 Nov",
+     "list": "Send by 26 Nov"
+    },
+    {
+     "id": "qld-full-5",
+     "bar": "Send by 3 Dec",
+     "list": "Send by 3 Dec"
+    },
+    {
+     "id": "qld-full-3",
+     "bar": "Send by 5 Dec",
+     "list": "Send by 5 Dec"
+    },
+    {
+     "id": "qld-full-6",
+     "bar": "Send your partial",
+     "list": "Send your partial"
+    },
+    {
+     "id": "qld-full-9",
+     "bar": "Add a reply date",
+     "list": "Add a reply date"
+    },
+    {
+     "id": "qld-full-29",
+     "bar": "Closed",
+     "list": "Closed"
+    },
+    {
+     "id": "qld-full-28",
+     "bar": "Closed",
+     "list": "Closed"
+    }
+   ],
+   "m": {
+    "z": 1.398,
+    "bh": 28,
+    "rh": 53,
+    "ppd": 3.46184,
+    "d0": -202,
+    "tx": 973.29,
+    "nc": 250,
+    "gut": 24,
+    "tw": 1243.08,
+    "sl": 161,
+    "cw": 976,
+    "sw": 1243
+   }
+  },
+  "chip": {
+   "over": {
+    "hidden": true,
+    "line": true,
+    "l": -416
+   },
+   "on": {
+    "hidden": false,
+    "line": false,
+    "l": 412.265625
+   },
+   "edge": {
+    "hidden": false,
+    "line": false,
+    "l": 252.1328125
+   }
+  },
+  "ruler": {
+   "bg": "rgb(232, 189, 180)",
+   "bb": "0px",
+   "labels": [
+    "day rgb(28, 19, 15)",
+    "month rgb(28, 19, 15)"
+   ],
+   "ticks": [
+    "rgba(28, 19, 15, 0.22)"
+   ],
+   "pink": "rgb(232, 189, 180)"
+  },
+  "hover-bar": {
+   "bg": "rgb(251, 244, 241)",
+   "sh": "rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "moved": [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "shadow": {
+    "k": "shadow",
+    "top": 574.625,
+    "op": "1",
+    "f": "none"
+   }
+  },
+  "hover-name": {
+   "bg": "rgb(251, 244, 241)",
+   "sh": "rgb(162, 69, 42) 3px 0px 0px 0px inset, rgb(236, 231, 223) -1px 0px 0px 0px inset",
+   "moved": [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "shadow": {
+    "k": "shadow",
+    "top": 574.625,
+    "op": "1",
+    "f": "none"
+   }
+  },
+  "contrast": {
+   "rendered": [
+    [
+     "color(srgb 0.971765 0.955882 0.927647)",
+     16.63
+    ],
+    [
+     "rgb(239, 230, 214)",
+     14.76
+    ],
+    [
+     "rgb(255, 255, 255)",
+     18.27
+    ],
+    [
+     "rgb(232, 192, 175)",
+     10.95
+    ]
+   ],
+   "bands": [
+    [
+     "queried",
+     14.76
+    ],
+    [
+     "queried requested",
+     14.76
+    ],
+    [
+     "partial",
+     10.95
+    ],
+    [
+     "partial requested",
+     13.54
+    ],
+    [
+     "full",
+     10.81
+    ],
+    [
+     "full requested",
+     13.4
+    ],
+    [
+     "closed",
+     15.21
+    ],
+    [
+     "closed requested",
+     15.21
+    ]
+   ],
+   "body": 8.21,
+   "hatch": 18.27
+  },
+  "cards": {
+   "req": {
+    "k": "req",
+    "lead": "Partial requested on 28 October. Send it by 11 November, 3 wks ago.",
+    "bold": [
+     "Send it by 11 November"
+    ],
+    "act": "Mark partial sent",
+    "mode": "sent",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [
+      {
+       "via": "card-journey",
+       "mode": "send",
+       "queryId": "qld-full-4"
+      }
+     ],
+     "url": "?1796217543053=&q=qld-full-4",
+     "composer": null,
+     "card": true,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "Partial requested ⋯ ✕ EV Eleanor Voss Voss Literary With you since 28 Oct The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You sent Eleanor your query 30 Sep 28 days later EV Eleanor asked for a partial Send by 11 Nov 28 Oct Send your partial 21 days past expected · was due 11 Nov Mark partial sent",
+      "Your partial’s gone. Great work! Let’s log the details. × ✓ Agent Eleanor 2 What went 3 Sent 4 Reply time 5 Log What did you send Eleanor? What Eleanor asked for From this reply 10 pages I sent exactly that ✓ A sample First 10 pages Sample Pages Words Chapters − + pages 5 10 25 50 From the opening A specific section Synopsis Cancel Carry on"
+     ]
+    }
+   },
+   "offer": {
+    "k": "offer",
+    "lead": "Offer received on 23 November. Answer the offer, and tell the others.",
+    "bold": [
+     "Answer the offer"
+    ],
+    "act": "Answer the offer",
+    "mode": "offer",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [
+      {
+       "via": "card-journey",
+       "mode": "offer",
+       "queryId": "qld-full-1"
+      }
+     ],
+     "url": "?1796217585980=&q=qld-full-1",
+     "composer": null,
+     "card": true,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "Offer ⋯ ✕ CR Callum Reid Reid Literary With you since 23 Nov The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You sent Callum your query 4 Aug 111 days later CR Congratulations! Callum offered to represent you 23 Nov Callum made an offer 5 days left · Callum wants an answer by 7 Dec Answer the offer",
+      "An answer for Callum. Let’s log the details. × ✓ Agent Callum 2 Answer 3 When 4 Log What did you tell Callum? Callum offered on 23 Nov. I accepted You’re signing with Callum. I turned it down It closes the query. Cancel Pick one to carry on"
+     ]
+    }
+   },
+   "window": {
+    "k": "window",
+    "lead": "Queried on 3 October. Reply was due 19 November, 13 days over.",
+    "bold": [
+     "Reply was due 19 November"
+    ],
+    "act": "Record a response",
+    "mode": "resp",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [
+      {
+       "via": "response",
+       "mode": "resp",
+       "queryId": "qld-full-25"
+      }
+     ],
+     "url": "?1796217593163=",
+     "composer": null,
+     "card": false,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "You’ve heard back. Let’s record the details. × ✓ Agent Oskar 2 Reply 3 When 4 Details 5 Record What did Oskar say? Queried since 3 Oct, 60 days ago. Asked for a partial Some pages or chapters Asked for the full manuscript The whole book Passed It closes the query. Another kind of reply Cancel Pick one to carry on"
+     ]
+    }
+   },
+   "nudge": {
+    "k": "nudge",
+    "lead": "Queried on 13 September. Their reply was due 5 November, 4 wks over.",
+    "bold": [
+     "4 wks over"
+    ],
+    "act": "Log a nudge",
+    "mode": "nudge",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [],
+     "url": "?1796217600501=&q=qld-full-12",
+     "composer": "nudge",
+     "card": true,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "Queried ⋯ ✕ JM Jonathan Marsh Marsh Literary With the agent since 13 Sep The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You sent Jonathan your query 13 Sep 80 days later Following up Query sent · 13 Sep You nudged Jonathan 2 Dec Nudge Jonathan ✕ Send Jonathan a nudge, then log it here. Add Jonathan’s email Sent by Email QueryManager Other When Today Yesterday Another date Cancel Log the nudge"
+     ]
+    }
+   },
+   "close": {
+    "k": "close",
+    "lead": "Queried on 23 September. Their reply was due 17 November, 2 wks over. Gone quiet: close it.",
+    "bold": [
+     "Gone quiet"
+    ],
+    "act": "Close it",
+    "mode": "close",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [
+      {
+       "via": "card-journey",
+       "mode": "close",
+       "queryId": "qld-full-21"
+      }
+     ],
+     "url": "?1796217607349=&q=qld-full-21",
+     "composer": null,
+     "card": true,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "Queried z z z ⋯ ✕ FG Felix Grant Grant Literary With the agent since 23 Sep The Salt Orchard full Adult · Literary · 92,000 words Tracking Agent Materials Notes You sent Felix your query 23 Sep Gone quiet No reply means no from Felix Record it Close the query",
+      "Closing this one. Let’s log the details. × ✓ Agent Felix 2 Why 3 Log Why are you closing it? Queried 23 Sep, 70 days ago. No reply Felix hasn’t answered. I withdrew it You’ve told Felix you’re pulling it. Felix passed That’s a reply, so it’s recorded as one. Cancel Pick one to carry on"
+     ]
+    }
+   },
+   "nodate": {
+    "k": "nodate",
+    "lead": "Queried on 23 October. No reply date set, so we can’t tell you when to nudge.",
+    "bold": [
+     "No reply date set"
+    ],
+    "act": "Add a reply date",
+    "mode": "date",
+    "open": "Open query card",
+    "openPill": false,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0,
+    "went": {
+     "spy": [],
+     "url": "?1796217614648",
+     "composer": null,
+     "card": false,
+     "dlg": [
+      "Filter 32 showing What’s next all 22 need you Needs action 22 Offer to answer 2 Materials requested 5 Nudge due 4 Reply date needed 3 Consider closing 8 No action needed 6 Closed 4 Stage reached any Queried 23 Partial 5 Full 2 Offer 2 Sent any time May ’26 Agent’s reply date any 8w+ ago Today 12w+ ahead Not dated 3 Your send-by date any 4w+ ago Today 8w+ ahead Not dated 1 More filters none set What you sent any Sent by any way Email 11 QueryManager 10 Online form 11 Post 0 Agent fit any ★ ★ ★ ★ ★ 0 rated Where the agent is anywhere Any country ▾ Materials Any Recorded 0 Missing 32 All 32 queries.",
+      "Agent fit ★ ★ ★ ★ ★ i 1 / 1 ⋯ ✕ TA Theo Abara ABARA LITERARY Queried + Add email + Add a website The Salt Orchard full Queried 23 Oct Open the query Profile History Notes How Theo works Replies in Not known yet Takes queries Not known yet Open to queries Open Response time RESPONSE TIME Unknown UNKNOWN 1 week 26 weeks This sets when we suggest a nudge. Leave it as Unknown if you’re not sure. If they don’t reply They always reply No response means no How they take queries Email Online form QueryManager Post + Other Open to queries? Open Closed Wishlist in Theo’s words Quiet, character-led fiction. Genres Theo takes includes yours Literary What Theo asks for Covering letter Synopsis Added 26 A"
+     ]
+    }
+   },
+   "closed": {
+    "k": "closed",
+    "lead": "Passed on 27 November, after 135 days.",
+    "bold": [],
+    "act": null,
+    "mode": null,
+    "open": "Open query card",
+    "openPill": true,
+    "disc": 36,
+    "name": "600 19px",
+    "agency": "italic",
+    "inside": true,
+    "steps": 0,
+    "over": 0
+   }
+  },
+  "week": {
+   "z": 1,
+   "bh": 26,
+   "rh": 50,
+   "ppd": 4.09697,
+   "d0": -60,
+   "tx": 519.82,
+   "nc": 250,
+   "gut": 24,
+   "tw": 974,
+   "sl": 0,
+   "cw": 976,
+   "sw": 976,
+   "n": 3
+  },
+  "grow": {
+   "tracks": 3,
+   "cells": [
+    {
+     "a": 0,
+     "op": "1",
+     "clip": "none"
+    },
+    {
+     "a": 0,
+     "op": "1",
+     "clip": "none"
+    },
+    {
+     "a": 0,
+     "op": "1",
+     "clip": "none"
+    }
+   ]
+  }
+ }
+}

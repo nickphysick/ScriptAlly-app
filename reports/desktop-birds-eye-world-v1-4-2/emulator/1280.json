@@ -1,0 +1,704 @@
+{
+ "n": 87,
+ "red": [],
+ "listN": 35,
+ "twice": [],
+ "closedFolded": "1",
+ "panel": {
+  "act": 24,
+  "offer": 3,
+  "req": 5,
+  "nudge": 4,
+  "nodate": 4,
+  "close": 8,
+  "wait": 7,
+  "closed": 4
+ },
+ "opening": {
+  "offers": [
+   {
+    "id": "qld-v142-33",
+    "name": "Marta Lind",
+    "pile": "offer",
+    "due": "-6",
+    "kinds": [
+     "stage",
+     "stage",
+     "opast"
+    ],
+    "right": 0,
+    "bang": {
+     "kind": "inv",
+     "bg": "rgb(255, 255, 255)",
+     "fg": "rgb(42, 58, 82)",
+     "ring": "rgb(42, 58, 82) 0px 0px 0px 2px",
+     "day": -6
+    },
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   },
+   {
+    "id": "qld-v142-1",
+    "name": "Callum Reid",
+    "pile": "offer",
+    "due": "5",
+    "kinds": [
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 5,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "before",
+     "inv": true,
+     "color": "rgb(74, 79, 90)",
+     "shadow": "rgba(255, 255, 255, 0.95) 0px 0px 3px, rgba(255, 255, 255, 0.95) 0px 0px 2px, rgba(255, 255, 255, 0.8) 0px 0px 6px",
+     "contrast": null
+    }
+   },
+   {
+    "id": "qld-v142-0",
+    "name": "Harriet Vance",
+    "pile": "offer",
+    "due": "11",
+    "kinds": [
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 11,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "before",
+     "inv": true,
+     "color": "rgb(74, 79, 90)",
+     "shadow": "rgba(255, 255, 255, 0.95) 0px 0px 3px, rgba(255, 255, 255, 0.95) 0px 0px 2px, rgba(255, 255, 255, 0.8) 0px 0px 6px",
+     "contrast": null
+    }
+   }
+  ],
+  "bangs": [
+   {
+    "id": "qld-v142-33",
+    "name": "Marta Lind",
+    "pile": "offer",
+    "over": 6,
+    "kind": "inv",
+    "list": "Answer the offer · received 7 Nov"
+   },
+   {
+    "id": "qld-v142-4",
+    "name": "Eleanor Voss",
+    "pile": "req",
+    "over": 21,
+    "kind": "navy",
+    "list": "Send by 11 Nov · 3 wks over"
+   },
+   {
+    "id": "qld-v142-2",
+    "name": "Rosalind Ashby",
+    "pile": "req",
+    "over": 6,
+    "kind": "navy",
+    "list": "Send by 26 Nov · 6 days over"
+   },
+   {
+    "id": "qld-v142-12",
+    "name": "Jonathan Marsh",
+    "pile": "nudge",
+    "over": 27,
+    "kind": "navy",
+    "list": "Nudge · 4 wks over"
+   },
+   {
+    "id": "qld-v142-13",
+    "name": "Ana Kovic",
+    "pile": "nudge",
+    "over": 16,
+    "kind": "navy",
+    "list": "Nudge · 2 wks over"
+   },
+   {
+    "id": "qld-v142-11",
+    "name": "Noah Bright",
+    "pile": "nudge",
+    "over": 20,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "qld-v142-10",
+    "name": "Ottoline Frayn",
+    "pile": "nudge",
+    "over": 15,
+    "kind": "navy",
+    "list": "Nudge · 2 wks over"
+   },
+   {
+    "id": "qld-v142-21",
+    "name": "Felix Grant",
+    "pile": "close",
+    "over": 15,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "qld-v142-18",
+    "name": "Lucy Penrose",
+    "pile": "close",
+    "over": 100,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-17",
+    "name": "Mira Stone",
+    "pile": "close",
+    "over": 80,
+    "kind": "navy",
+    "list": "Gone quiet · 11 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-20",
+    "name": "Ines Duarte",
+    "pile": "close",
+    "over": 50,
+    "kind": "navy",
+    "list": "Gone quiet · 12 days over · nudge or close"
+   },
+   {
+    "id": "qld-v142-16",
+    "name": "Edda Grey",
+    "pile": "close",
+    "over": 64,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-15",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 40,
+    "kind": "navy",
+    "list": "Gone quiet · 6 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-14",
+    "name": "David Reyes",
+    "pile": "close",
+    "over": 29,
+    "kind": "navy",
+    "list": "Gone quiet · 4 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-25",
+    "name": "Oskar Nyman",
+    "pile": "window",
+    "over": 13,
+    "kind": "soft",
+    "list": "Reply was due 19 Nov · 13 days over"
+   },
+   {
+    "id": "qld-v142-24",
+    "name": "Bea Achterberg",
+    "pile": "window",
+    "over": 1,
+    "kind": "soft",
+    "list": "Reply was due 1 Dec · 1 day over"
+   }
+  ],
+  "undatedQuiet": [
+   {
+    "id": "qld-v142-19",
+    "name": "Kit Marlowe",
+    "kinds": [
+     "stage -100→-16",
+     "quiet -16→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   }
+  ],
+  "nudged": [
+   {
+    "id": "qld-v142-20",
+    "name": "Ines Duarte",
+    "pile": "close",
+    "nudges": [
+     -40
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 days over · nudge or close",
+    "kinds": [
+     "stage -90→-50",
+     "past -50→-40",
+     "stage -40→-12",
+     "quiet -12→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -12
+    },
+    "restarts": [
+     -40
+    ]
+   },
+   {
+    "id": "qld-v142-34",
+    "name": "Hugo Sand",
+    "pile": "window",
+    "nudges": [
+     -70,
+     -10
+    ],
+    "words": "Expect reply by 20 Dec",
+    "list": "Expect reply by 20 Dec · nudged 22 Nov",
+    "kinds": [
+     "stage -130→-100",
+     "past -100→-70",
+     "stage -70→-42",
+     "past -42→-10",
+     "stage -10→0",
+     "ahead 0→18"
+    ],
+    "bang": null,
+    "restarts": [
+     -70,
+     -10
+    ]
+   },
+   {
+    "id": "qld-v142-26",
+    "name": "Clara Whitlock",
+    "pile": "window",
+    "nudges": [
+     -10
+    ],
+    "words": "Expect reply by 20 Dec",
+    "list": "Expect reply by 20 Dec · nudged 22 Nov",
+    "kinds": [
+     "stage -80→-30",
+     "past -30→-10",
+     "stage -10→0",
+     "ahead 0→18"
+    ],
+    "bang": null,
+    "restarts": [
+     -10
+    ]
+   }
+  ]
+ },
+ "heads": [
+  {
+   "kind": "group",
+   "k": "act",
+   "h": 44,
+   "text": "Needs action 24",
+   "n": 24
+  },
+  {
+   "kind": "pile",
+   "k": "offer",
+   "h": 24,
+   "text": "Offer to answer· 3",
+   "n": 3
+  },
+  {
+   "kind": "pile",
+   "k": "req",
+   "h": 24,
+   "text": "Materials requested· 5",
+   "n": 5
+  },
+  {
+   "kind": "pile",
+   "k": "nodate",
+   "h": 24,
+   "text": "Reply date needed· 4",
+   "n": 4
+  },
+  {
+   "kind": "pile",
+   "k": "nudge",
+   "h": 24,
+   "text": "Nudge due· 4",
+   "n": 4
+  },
+  {
+   "kind": "pile",
+   "k": "close",
+   "h": 24,
+   "text": "Consider closing· 8",
+   "n": 8
+  },
+  {
+   "kind": "group",
+   "k": "window",
+   "h": 44,
+   "text": "No action needed 7",
+   "n": 7
+  },
+  {
+   "kind": "group",
+   "k": "closed",
+   "h": 44,
+   "text": "Closed 4",
+   "n": 4
+  }
+ ],
+ "headTotal": {
+  "group": 132,
+  "pile": 120,
+  "piles": 5
+ },
+ "shots": {
+  "offer-in": "qld-v142-1",
+  "offer-past": "qld-v142-33",
+  "nudged": "qld-v142-20",
+  "undated-quiet": "qld-v142-19",
+  "soft-bang": "qld-v142-25",
+  "navy-bang": "qld-v142-12"
+ },
+ "tips": [
+  {
+   "id": "qld-v142-20",
+   "name": "Ines Duarte",
+   "day": -38,
+   "tip": "Sun 25 Oct: Waiting, expect reply by 20 Nov"
+  },
+  {
+   "id": "qld-v142-34",
+   "name": "Hugo Sand",
+   "day": -8,
+   "tip": "Tue 24 Nov: Waiting, expect reply by 20 Dec"
+  },
+  {
+   "id": "qld-v142-26",
+   "name": "Clara Whitlock",
+   "day": -8,
+   "tip": "Tue 24 Nov: Waiting, expect reply by 20 Dec"
+  }
+ ],
+ "hawk": {
+  "said": "24 need you: 3 offers to answer, 5 to send, 4 to date and 12 to nudge or close.",
+  "panel": {
+   "act": 24,
+   "offer": 3,
+   "req": 5,
+   "nodate": 4,
+   "nudge": 4,
+   "close": 8
+  },
+  "want": "24 need you: 3 offers to answer, 5 to send, 4 to date and 12 to nudge or close."
+ },
+ "close": {
+  "offers": [
+   {
+    "id": "qld-v142-33",
+    "name": "Marta Lind",
+    "pile": "offer",
+    "due": "-6",
+    "kinds": [
+     "stage",
+     "stage",
+     "opast"
+    ],
+    "right": 0,
+    "bang": {
+     "kind": "inv",
+     "bg": "rgb(255, 255, 255)",
+     "fg": "rgb(42, 58, 82)",
+     "ring": "rgb(42, 58, 82) 0px 0px 0px 2px",
+     "day": -6
+    },
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   },
+   {
+    "id": "qld-v142-1",
+    "name": "Callum Reid",
+    "pile": "offer",
+    "due": "5",
+    "kinds": [
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 5,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   },
+   {
+    "id": "qld-v142-0",
+    "name": "Harriet Vance",
+    "pile": "offer",
+    "due": "11",
+    "kinds": [
+     "stage",
+     "stage+sheen"
+    ],
+    "right": 11,
+    "bang": null,
+    "words": {
+     "t": "Answer the offer",
+     "out": "in",
+     "inv": true,
+     "color": "rgb(255, 255, 255)",
+     "shadow": "none",
+     "contrast": 11.5
+    }
+   }
+  ],
+  "bangs": [
+   {
+    "id": "qld-v142-33",
+    "name": "Marta Lind",
+    "pile": "offer",
+    "over": 6,
+    "kind": "inv",
+    "list": "Answer the offer · received 7 Nov"
+   },
+   {
+    "id": "qld-v142-4",
+    "name": "Eleanor Voss",
+    "pile": "req",
+    "over": 21,
+    "kind": "navy",
+    "list": "Send by 11 Nov · 3 wks over"
+   },
+   {
+    "id": "qld-v142-2",
+    "name": "Rosalind Ashby",
+    "pile": "req",
+    "over": 6,
+    "kind": "navy",
+    "list": "Send by 26 Nov · 6 days over"
+   },
+   {
+    "id": "qld-v142-12",
+    "name": "Jonathan Marsh",
+    "pile": "nudge",
+    "over": 27,
+    "kind": "navy",
+    "list": "Nudge · 4 wks over"
+   },
+   {
+    "id": "qld-v142-13",
+    "name": "Ana Kovic",
+    "pile": "nudge",
+    "over": 16,
+    "kind": "navy",
+    "list": "Nudge · 2 wks over"
+   },
+   {
+    "id": "qld-v142-11",
+    "name": "Noah Bright",
+    "pile": "nudge",
+    "over": 20,
+    "kind": "navy",
+    "list": "Nudge · 3 wks over"
+   },
+   {
+    "id": "qld-v142-10",
+    "name": "Ottoline Frayn",
+    "pile": "nudge",
+    "over": 15,
+    "kind": "navy",
+    "list": "Nudge · 2 wks over"
+   },
+   {
+    "id": "qld-v142-21",
+    "name": "Felix Grant",
+    "pile": "close",
+    "over": 15,
+    "kind": "navy",
+    "list": "Gone quiet · 2 wks over · close it"
+   },
+   {
+    "id": "qld-v142-18",
+    "name": "Lucy Penrose",
+    "pile": "close",
+    "over": 100,
+    "kind": "navy",
+    "list": "Gone quiet · 14 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-17",
+    "name": "Mira Stone",
+    "pile": "close",
+    "over": 80,
+    "kind": "navy",
+    "list": "Gone quiet · 11 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-20",
+    "name": "Ines Duarte",
+    "pile": "close",
+    "over": 50,
+    "kind": "navy",
+    "list": "Gone quiet · 12 days over · nudge or close"
+   },
+   {
+    "id": "qld-v142-16",
+    "name": "Edda Grey",
+    "pile": "close",
+    "over": 64,
+    "kind": "navy",
+    "list": "Gone quiet · 9 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-15",
+    "name": "Tom Ellery",
+    "pile": "close",
+    "over": 40,
+    "kind": "navy",
+    "list": "Gone quiet · 6 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-14",
+    "name": "David Reyes",
+    "pile": "close",
+    "over": 29,
+    "kind": "navy",
+    "list": "Gone quiet · 4 wks over · nudge or close"
+   },
+   {
+    "id": "qld-v142-25",
+    "name": "Oskar Nyman",
+    "pile": "window",
+    "over": 13,
+    "kind": "soft",
+    "list": "Reply was due 19 Nov · 13 days over"
+   },
+   {
+    "id": "qld-v142-24",
+    "name": "Bea Achterberg",
+    "pile": "window",
+    "over": 1,
+    "kind": "soft",
+    "list": "Reply was due 1 Dec · 1 day over"
+   }
+  ],
+  "undatedQuiet": [
+   {
+    "id": "qld-v142-19",
+    "name": "Kit Marlowe",
+    "kinds": [
+     "stage -100→-16",
+     "quiet -16→0"
+    ],
+    "tail": false,
+    "bang": null,
+    "right": 0,
+    "words": "Gone quiet"
+   }
+  ],
+  "nudged": [
+   {
+    "id": "qld-v142-20",
+    "name": "Ines Duarte",
+    "pile": "close",
+    "nudges": [
+     -40
+    ],
+    "words": "Gone quiet",
+    "list": "Gone quiet · 12 days over · nudge or close",
+    "kinds": [
+     "stage -90→-50",
+     "past -50→-40",
+     "stage -40→-12",
+     "quiet -12→0"
+    ],
+    "bang": {
+     "kind": "navy",
+     "bg": "rgb(42, 58, 82)",
+     "fg": "rgb(255, 255, 255)",
+     "ring": "rgb(255, 255, 255) 0px 0px 0px 2px",
+     "day": -12
+    },
+    "restarts": [
+     -40
+    ]
+   },
+   {
+    "id": "qld-v142-34",
+    "name": "Hugo Sand",
+    "pile": "window",
+    "nudges": [
+     -70,
+     -10
+    ],
+    "words": "Expect reply by 20 Dec",
+    "list": "Expect reply by 20 Dec · nudged 22 Nov",
+    "kinds": [
+     "stage -130→-100",
+     "past -100→-70",
+     "stage -70→-42",
+     "past -42→-10",
+     "stage -10→0",
+     "ahead 0→18"
+    ],
+    "bang": null,
+    "restarts": [
+     -70,
+     -10
+    ]
+   },
+   {
+    "id": "qld-v142-26",
+    "name": "Clara Whitlock",
+    "pile": "window",
+    "nudges": [
+     -10
+    ],
+    "words": "Expect reply by 20 Dec",
+    "list": "Expect reply by 20 Dec · nudged 22 Nov",
+    "kinds": [
+     "stage -80→-30",
+     "past -30→-10",
+     "stage -10→0",
+     "ahead 0→18"
+    ],
+    "bang": null,
+    "restarts": [
+     -10
+    ]
+   }
+  ]
+ },
+ "reduced": [
+  {
+   "anim": "none",
+   "pos": "40% 0px"
+  },
+  {
+   "anim": "none",
+   "pos": "40% 0px"
+  }
+ ]
+}
