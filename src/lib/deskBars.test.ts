@@ -96,3 +96,24 @@ describe("Phase 2 — slim pile lines under Needs action", () => {
     expect(desk).toMatch(/setFolded\(readFolded\(\)\)/);
   });
 });
+
+describe("Phase 3 — the soft \"!\"", () => {
+  const over = (n: number) => row([[Q.QUERIED, -60]], -n);
+  it("past its date but still in No action needed (1–13 days over): soft; once Nudge due or Consider closing: navy", () => {
+    expect(dbBar(over(3), 28, { pile: "window" }).bang).toEqual({ d: -3, k: "soft" });
+    expect(dbBar(over(13), 28, { pile: "window" }).bang).toEqual({ d: -13, k: "soft" });
+    expect(dbBar(over(14), 28, { pile: "nudge" }).bang).toEqual({ d: -14, k: "navy" });
+    expect(dbBar(over(40), 28, { pile: "close" }).bang).toEqual({ d: -40, k: "navy" });
+  });
+  it("the hatch from the first day past the date is the same either way", () => {
+    expect(dbBar(over(3), 28, { pile: "window" }).pieces).toEqual(dbBar(over(3), 28, { pile: "nudge" }).pieces);
+  });
+  it("materials past their send-by date keep the navy \"!\" — they are in Needs action", () => {
+    const r = row([[Q.QUERIED, -63], [Q.PARTIAL_REQUESTED, -35]], -21, { you: true, sendBy: true });
+    expect(dbBar(r, 28, { pile: "req" }).bang).toEqual({ d: -21, k: "navy" });
+  });
+  it("the soft \"!\" is white with a 1px #cfc8bb ring and muted text", () => {
+    const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+    expect(css).toContain(".dbw-ovd.soft { background: #fff; color: var(--dbw-muted); box-shadow: 0 0 0 1px #cfc8bb; }");
+  });
+});

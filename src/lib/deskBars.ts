@@ -10,12 +10,16 @@
  *     to today, never beyond, and a white "!" with an ink ring at the date. No answer-by date: solid ink to today, no "!".
  *   - Every other query keeps the phone's pieces, with the desktop's two guards (v1.3): nothing but the part still to come
  *     right of today (`dbPieceEnd`), and a closed query ending at its closing.
+ *   - THE "!" FOLLOWS THE PILE (Phase 3): past its date but still in No action needed (the 1–13 days over, lib/smart172
+ *     `stand172`), it is soft — white, a 1px grey ring, muted. In Nudge due, Consider closing or Materials requested it is
+ *     navy. The hatch from the first day past the date is unchanged.
  * A piece's `cur` is the current stage (full colour); `first` and `end` round the bar's two ends.
  * ⚠️ COPY: never "overdue" or "late".
  */
 import { stageOf } from "./stageColours";
 import { rowSegs, type BwRow } from "./birdsWorld";
 import { dbPieceEnd } from "./deskBirds";
+import type { PileKey } from "./birdsPiles";
 
 export type DbPieceK = "stage" | "ahead" | "past" | "quiet" | "opast";
 export interface DbPiece {
@@ -43,7 +47,10 @@ export interface DbBar {
 export const dbPinstripe = (ink: string): string => `repeating-linear-gradient(135deg,${ink} 0 6px,color-mix(in srgb,${ink} 90%,#fff) 6px 8px)`;
 const isOfferSt = (st: string) => stageOf(st) === "offer";
 
-export function dbBar(r: BwRow, quietDays: number): DbBar {
+/** what the classifier says of the query (lib/birdsPiles: the panel's own pile) */
+export interface DbBarIn { pile?: PileKey | null }
+
+export function dbBar(r: BwRow, quietDays: number, o: DbBarIn = {}): DbBar {
   const ev = r.ev;
   if (!ev.length) return { pieces: [], bang: null, wordsFrom: null };
   if (!r.closed && isOfferSt(r.status)) return offerBar(r);
@@ -53,7 +60,7 @@ export function dbBar(r: BwRow, quietDays: number): DbBar {
   if (r.closed && segs.length > 1) segs = segs.slice(0, -1).map((g, i, xs) => (i === xs.length - 1 ? { ...g, last: true, cont: false } : g));
   let bang: DbBar["bang"] = null;
   const pieces: DbPiece[] = segs.map((g) => {
-    if (g.mark && bang == null) bang = { d: g.a, k: "navy" };
+    if (g.mark && bang == null) bang = { d: g.a, k: o.pile === "window" ? "soft" : "navy" };
     const b = dbPieceEnd(g, r.closed);
     const cur = g.k !== "stage" || g.last;
     return { a: g.a, b, st: g.st, k: g.k, cur, first: g.first, end: g.k === "quiet" || (cur && !g.cont) };

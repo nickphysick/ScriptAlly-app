@@ -162,6 +162,8 @@
 @keyframes dbw-sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { .dbw-bar.sh::after { animation: none !important; background-position: 40% 0; } }
 .dbw-ovd.inv { background: #fff; }
+/* v1.4.2 Phase 3 (ref `.ovd.soft`): past its date but still in No action needed — a soft "!", white with a 1px grey ring */
+.dbw-ovd.soft { background: #fff; color: var(--dbw-muted); box-shadow: 0 0 0 1px #cfc8bb; }
 /* a mark under the words fades to a whisper so they read; it comes back as they slide past */
 .dbw-row .dbw-mk.under, .dbw-row .dbw-ovd.under { opacity: .14; }
 /* v1.3 — LIFT ON HOVER (ref `.row.hov`): pointing at a bar part lifts that whole bar — its pieces, marks, "!" and

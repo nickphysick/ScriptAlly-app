@@ -139,6 +139,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const tops = useMemo(() => birdsPiles(rows, rowOf, nowMs, quietDays), [rows, rowOf, nowMs, quietDays]);
   const groups = useMemo(() => tops.flatMap((t) => t.piles), [tops]);
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
+  /* v1.4.2: each query's pile, which the bar follows (its "!", and from Phase 4 its quiet and its date) */
+  const pileOf = useMemo(() => new Map(groups.flatMap((g) => g.rows.map((r) => [r.id, g.k] as const))), [groups]);
   const shutTop = (k: string) => tops.length > 1 && folded.has(k);
   /* a heading that is one pile (No action needed, Closed) folds as a heading; the piles under Needs action never fold alone */
   const shutPile = (k: string) => groups.length > 1 && folded.has(k);
@@ -669,7 +671,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     } else {
       /* v1.4.2: the desktop's own bar (lib/deskBars). Its pieces already end where they should: nothing of a query past its
          date right of today, an offer's ink on to its answer-by date. A piece wider than its span grows left from its end */
-      const bb = dbBar(r, quietDays);
+      const bb = dbBar(r, quietDays, { pile: pileOf.get(r.id) ?? null });
       bb.pieces.forEach((g, i) => {
         const a = X(g.a), b = X(g.b);
         /* the current stage of a query that reached it today keeps its 3px least width, ending at today */
