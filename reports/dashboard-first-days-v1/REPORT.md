@@ -118,5 +118,6 @@ These are emulator runs (`npm run e2e:emu`, through the slot) at 1280×800 and 1
 ## Branch, dev, worktree
 
 - Branch `dashboard-first-days-v1`, pushed.
-- Dev: DEV_LINE → `DEV_BUNDLE` at https://scriptally-dev.web.app (served `release:"DEV_SHA"`).
+- Dev: `dev/line-tdv11-atf3-fd1` → `index-ePlY_frN.js` at https://scriptally-dev.web.app (served `release:"b5c206ec9"`, matching the build).
+- **Dev moved during this session.** It was serving `dev/line-tdv11-atf3` (`b470ac48f`, After testing fixes v3, seven commits over my base `fe7acb546`). So this branch was merged onto that line as the new branch above. The merge had no file overlap and no conflicts. Gates on the merged line: tsc 0; full Vitest 1 failed (the baseline Phase 6 test) / 14335 passed / 3 skipped. The next dev deploy builds on `dev/line-tdv11-atf3-fd1`.
 - Worktree `/Users/nickphysick/ScriptAlly-dfd1`: removed at the end of the session.
