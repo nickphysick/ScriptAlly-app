@@ -102,7 +102,7 @@ Dev bundle: `index-C6BKIdfW.js`.
 ## 5. Held back or owed
 
 - **Owed to prod: the rules.** `sentLetterFile` in `isValidQuery`, in the query update allowlist and in its own update group. It is on dev only.
-- **For you: the comps pencil on a sent letter.** Should "Comps it names" stay editable once a letter has gone out, which would relax comps v25's fixed rule? It currently refuses, with the line in 1.3.
+- **Ruled (2 Dec): the comps pencil on a sent letter stays fixed**, with the reworded line.
 - **Inherited red:** `todoNudgeClosePhase6.test.ts` on To-do desks v1.
 - **Not run:** `tests/e2e/pageWidth.measure.ts`. Its letters row was re-pointed, because the old selector had matched nothing since v2.4.
 - `queryLetters.css` and `MaterialsLock` stay, because other pages import them.

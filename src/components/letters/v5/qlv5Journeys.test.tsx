@@ -132,6 +132,8 @@ describe("every write goes through an existing writer, with an Undo", () => {
     expect(page).toContain("`New queries now go out with ${byId(id)?.versionName ?? \"this letter\"}.`");
     expect(page).toContain("`${l.versionName} is retired. Its results stay.`");
     expect(page).toContain("`${l.versionName} is back.`");
+    /* ruling 1 (2 Dec): a sent letter's recorded comps stay fixed, and the pencil says what to do instead */
+    expect(page).toContain(`COMPS_FIXED = "These comps went out with your queries, so they're fixed. If you're naming different comps now, add a new letter."`);
   });
   it("a letter in use cannot be retired", () => expect(page).toMatch(/if \(!l \|\| id === use\?\.id\) return;/));
 });

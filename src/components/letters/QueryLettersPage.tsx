@@ -65,7 +65,7 @@ export const FRESH_MS = 4000;
 /** a sent letter whose comps are recorded keeps them (comps v25's rule, enforced by `updateVersion`): the page's words */
 /** the file kinds "+ Attach the letter you sent" offers (kept by name only) */
 export const LETTER_FILE_ACCEPT = ".doc,.docx,.pdf,.txt,.rtf,.odt,.pages";
-export const COMPS_FIXED = "These comps went out with your queries, so they stay as they are.";
+export const COMPS_FIXED = "These comps went out with your queries, so they're fixed. If you're naming different comps now, add a new letter.";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
