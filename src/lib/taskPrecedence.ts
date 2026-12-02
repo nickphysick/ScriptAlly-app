@@ -124,18 +124,32 @@ const AWAITING: ReadonlySet<QueryStatus> = new Set([QueryStatus.QUERIED, QuerySt
  *
  * `nrmnFor` is the ONE read of "does silence mean no?" for a query: the query's own answer (`nrmnOverride`, set in the
  * drawer) first, then the agent's `noResponseMeansNo`; anything not an explicit `true` is no. `policyCloses` is the ONE
- * place that turns it into a close: at EVERY stage waiting on the agent (Queried, Partial sent, Full sent, Resubmitted —
- * v2.1 widened it from Queried only). The task engine (`replyTask`, through db.tsx and `replyTaskFor`), the Query
+ * place that turns it into a close: at query stage only (v2.1 widened it to every waiting stage; To-do nudge or close
+ * v1 narrowed it back, Nick, 2 Dec). The task engine (`replyTask`, through db.tsx and `replyTaskFor`), the Query
  * Centre's states (lib/queryState `clockState`, `closeLeads`, `stampRows` → the Next box, the row button, the card footer,
  * the phone's sheet and lists) and every other reader call these two; none keeps a copy (src/lib/nudgeCloseOneRule.test.ts).
  */
 export function nrmnFor(q: { nrmnOverride?: unknown } | null | undefined, a: { noResponseMeansNo?: unknown } | null | undefined): boolean {
-  return typeof q?.nrmnOverride === "boolean" ? q.nrmnOverride : a?.noResponseMeansNo === true;
+  return nrmnSaved(q, a) === true;
+}
+/**
+ * To-do nudge or close v1 (Nick, 2 Dec) — THE POLICY AS SAVED, for the words drawn on the desk's timeline: the query's
+ * own answer first, then the agent's raw field; `null` where neither is saved, which draws no line (distinct from
+ * `false`, "they reply"). `nrmnFor` is this with "not saved" read as no.
+ */
+export function nrmnSaved(q: { nrmnOverride?: unknown } | null | undefined, a: { noResponseMeansNo?: unknown } | null | undefined): boolean | null {
+  return typeof q?.nrmnOverride === "boolean" ? q.nrmnOverride : typeof a?.noResponseMeansNo === "boolean" ? a.noResponseMeansNo : null;
 }
 /** is this a stage that waits on the agent? */
 export const awaitsAgent = (status: QueryStatus | string): boolean => AWAITING.has(status as QueryStatus);
-/** past the date, does the policy make this a close rather than a nudge? */
-export const policyCloses = (status: QueryStatus | string, nrmn: boolean): boolean => nrmn && awaitsAgent(status);
+/**
+ * past the date, does the policy make this a close rather than a nudge?
+ * ⚠️ AT QUERY STAGE ONLY (To-do nudge or close v1, Nick, 2 Dec — narrowing v2.1's "every waiting stage"). "No reply
+ * means no" is an agency's word about QUERIES; once the agent has asked for pages (partial, full, revision sent) an
+ * overdue reply is a nudge whatever the policy, and the nudge desk's "Or: Close it · Give it longer" covers closing.
+ * Locked both ways in lib/nudgeCloseOneRule.test.ts.
+ */
+export const policyCloses = (status: QueryStatus | string, nrmn: boolean): boolean => nrmn && status === QueryStatus.QUERIED;
 
 export function replyDeadlineMs(inp: ReplyTaskInput): number {
   const { status, responseTimeWeeks } = inp;

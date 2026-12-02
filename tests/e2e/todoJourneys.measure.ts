@@ -392,7 +392,8 @@ if (want("J6")) test("J6 · the close desk: one decision, three choices; Close i
   const a = await deskRead(page);
   note("J6.open", a);
   await page.screenshot({ path: `${DIR}/shots/J6-close-open.png` });
-  expect.soft(a.head).toMatch(/hasn’t replied( to your nudge)?\./);
+  /* RE-POINTED (To-do nudge or close v1 · Phase 2): the headline follows the policy as saved */
+  expect.soft(a.head).toMatch(/^(No reply from \S+, and no reply means no|\S+’s reply is overdue|No reply from \S+ yet)\.$/);
   expect.soft(await page.locator(`${P} [data-tj="what"] [data-tj-pick]`).count(), "three choices").toBe(3);
   expect.soft(await page.locator(`${P} .twn2-num`).count(), "no step numbers").toBe(0);
   expect.soft(a.left).toBe("One step to go");

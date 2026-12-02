@@ -21,8 +21,9 @@ export const eb21Ms = (id) => `${id}-ms`;
 /** [id, agent name, agency, status, agent policy (true / false), query override (true / false / null), what it must ask for] */
 export const EB21_ROWS = [
   ["eb21-n-q", "Rosalind Ashby", "Ashby & Lowe", "Queried", true, null, "close"],
-  ["eb21-n-p", "Eleanor Voss", "Voss & Hart", "Partial Sent", true, null, "close"],
-  ["eb21-n-f", "Samuel Osei", "Blackfriars", "Full Sent", true, null, "close"],
+  /* To-do nudge or close v1 (Nick, 2 Dec): the policy closes at query stage only; pages they asked for are nudged */
+  ["eb21-n-p", "Eleanor Voss", "Voss & Hart", "Partial Sent", true, null, "nudge"],
+  ["eb21-n-f", "Samuel Osei", "Blackfriars", "Full Sent", true, null, "nudge"],
   ["eb21-o-no", "Ruth Penhallow", "Penhallow Literary", "Queried", false, true, "close"],
   ["eb21-o-all", "Priya Kapoor", "Kapoor Agency", "Queried", true, false, "nudge"],
   ["eb21-c-all", "Tom Ellery", "Ellery Bright", "Queried", false, null, "nudge"],

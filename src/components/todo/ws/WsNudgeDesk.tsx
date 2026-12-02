@@ -17,7 +17,9 @@ import { MonthGrid } from "../../shared/MonthGrid";
 import { nudgeAnswers, nudgeDayWord, nudgeTimeline, shortDate, type TimelineShape } from "../../../lib/todoNudgeDesk";
 import type { WsTask } from "../../../lib/todoWs";
 import type { Stage } from "../../../lib/stageColours";
-import { DeskTimeline, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { DeskTimeline, OtherWay, type OtherWayOpt, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { nrmnSaved } from "../../../lib/taskPrecedence";
+import { policyLine, type PolicyLine } from "../../../lib/replyPolicyLine";
 import type { NudgeDesk } from "./wsFlows";
 
 const MENTOR = "/images/todo/mentor.webp";
@@ -32,8 +34,12 @@ const ICON: Record<"today" | "yesterday" | "other", React.ReactNode> = {
 /** the desk's headline: what Where to start (v3) writes for the same task */
 export const nudgeHead = (first: string) => ({ head: <>{first}’s reply is <em>overdue</em>.</> });
 
-export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stage: Stage | null; otherOpen: boolean; setOtherOpen: (o: boolean) => void }> = ({ t, nd, today, stage, otherOpen, setOtherOpen }) => {
+export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stage: Stage | null; otherOpen: boolean; setOtherOpen: (o: boolean) => void;
+  /** To-do nudge or close v1 · Phase 3 — the other way out under the headline ("Or: Close it · Give it longer") */
+  ways?: OtherWayOpt[] }> = ({ t, nd, today, stage, otherOpen, setOtherOpen, ways }) => {
   const first = nd.facts.first;
+  /* nudge or close v1 · Phase 2 — the agent's policy, as saved, under the reply date */
+  const policy = policyLine(nrmnSaved(t.query ?? null, t.agent ?? null), t.query?.status);
   const answers = nudgeAnswers(today, nd.when === "other" ? nd.picked : null);
   /* "Another day" opens the picker (the page holds whether it is open, so key 3 can open it); nothing changes until a
      day is set there */
@@ -55,12 +61,12 @@ export const WsNudgeDesk: React.FC<{ t: WsTask; nd: NudgeDesk; today: Date; stag
       {/* 1 · it's overdue: the hawk beside one headline, no speech bubble */}
       <div className="twn2-ctx" data-twn="context">
         <img src={MENTOR} alt="" />
-        <div><h2>{nudgeHead(first).head}</h2><p>Send a nudge, then log it below.</p></div>
+        <div><h2>{nudgeHead(first).head}</h2><p>Send a nudge, then log it below.</p>{ways?.length ? <OtherWay ways={ways} /> : null}</div>
       </div>
 
       {/* the timeline, there from the start; a pick adds the nudge and the next reminder */}
       <NudgeTimeline first={first} picked={nd.picked} shape={nudgeTimeline(nd.facts, nd.picked, nd.then, today)}
-        status={t.query?.status ?? "Queried"} stage={stage} />
+        status={t.query?.status ?? "Queried"} stage={stage} policy={policy} />
 
       {/* 2 and 3 · you send it yourself and confirm it; then tell us when */}
       <div className="twn2-steps" data-twn="steps">
@@ -114,10 +120,10 @@ const ymd = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
  * overdue), Today the typing dots until a day is picked, then "You nudged" (the nudge's glyph) drops in and the next
  * reminder is the nudge glyph at 55%. The shape (lib/todoNudgeDesk `nudgeTimeline`, locked) is unchanged.
  */
-const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null }> = ({ first, picked, shape: s, status, stage }) => {
+const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null; policy: PolicyLine | null }> = ({ first, picked, shape: s, status, stage, policy }) => {
   const st = stage ?? "queried";
   const points: TlPoint[] = [{ key: "start", x: s.start.x, glyph: { k: "status", status }, label: s.start.label, date: s.start.date, row: "dn", align: "lft" }];
-  if (s.due) points.push({ key: "due", x: s.due.x, glyph: { k: "ring" }, label: s.due.label, date: s.due.date, row: "dn" });
+  if (s.due) points.push({ key: "due", x: s.due.x, glyph: { k: "ring" }, label: s.due.label, date: s.due.date, row: "dn", policy });
   if (s.nudge) points.push({ key: "nudge", x: s.nudge.x, glyph: { k: "nudge" }, label: "You nudged", date: s.nudge.date, row: "dn", fresh: true });
   if (s.nudge && s.next) points.push({ key: "next", x: s.next.x, glyph: { k: "nudge" }, label: "Next reminder", date: s.next.date, row: "up", align: "end", fresh: true, later: true });
   const segs: TlSeg[] = [{ key: "solid", from: s.solid.from, to: s.solid.to, kind: "solid", stage: st }];

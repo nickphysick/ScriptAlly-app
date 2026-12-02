@@ -483,6 +483,8 @@ export interface QuietFacts {
   nrmn: boolean;
   /** the agency's stated reply time, in weeks */
   windowWeeks: number | null;
+  /** To-do nudge or close v1 — the policy as SAVED (lib/taskPrecedence `nrmnSaved`): null = not saved, no line drawn */
+  policy?: boolean | null;
 }
 
 export function mentorLine(t: WsTask, facts?: QuietFacts): string {

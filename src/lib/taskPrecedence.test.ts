@@ -74,7 +74,9 @@ describe("replyTask — the state matrix (exactly one fires per row)", () => {
 
   it("PARTIAL_SENT and FULL_SENT are also awaiting states", () => {
     expect(replyTask(base({ status: QueryStatus.PARTIAL_SENT, dateSent: daysAgo(80) }))).toBe("nudge");
-    expect(replyTask(base({ status: QueryStatus.FULL_SENT, dateSent: daysAgo(80), noResponseMeansNo: true }))).toBe("close");
+    /* To-do nudge or close v1 (Nick, 2 Dec): no reply means no closes at query stage only — a full they asked for is nudged */
+    expect(replyTask(base({ status: QueryStatus.FULL_SENT, dateSent: daysAgo(80), noResponseMeansNo: true }))).toBe("nudge");
+    expect(replyTask(base({ status: QueryStatus.QUERIED, dateSent: daysAgo(80), noResponseMeansNo: true }))).toBe("close");
   });
 });
 

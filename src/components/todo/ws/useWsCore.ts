@@ -30,7 +30,7 @@ import { commitCardSave } from "../../../lib/agentCardSave";
 import { addDays, dayDiff, fmt, toDay, todayDay } from "../../../lib/queryActions/dates";
 import { ActivityType, QueryStatus, type TaskFlag, type UserTask } from "../../../types";
 import { nrmnOf, lastSendDay } from "../../queryActions/journeys/common";
-import { policyCloses } from "../../../lib/taskPrecedence";
+import { nrmnSaved, policyCloses } from "../../../lib/taskPrecedence";
 import { buildFlow, type Answers, type Flow } from "./wsFlows";
 import { dayFromYmd } from "./WsControls";
 import { queriesMissingMaterials } from "../../../lib/queryMaterialsGap";
@@ -77,14 +77,14 @@ export function useWsCore(now: number) {
   /* ── the task's facts the flows read ── */
   const quietFacts = useCallback((t: WsTask): QuietFacts => {
     const q = t.query;
-    if (!q) return { nudgedOn: null, nrmn: false, windowWeeks: null };
+    if (!q) return { nudgedOn: null, nrmn: false, windowWeeks: null, policy: null };
     const since = lastSendDay(q);
     const nudges = activities.filter((a) => a.queryId === q.id && a.activityType === ActivityType.NUDGE_SENT).map((a) => toDay(a.date)).filter((d): d is Date => !!d);
     const lastN = toDay(q.lastNudgeSentDate);
     const all2 = lastN ? [...nudges, lastN] : nudges;
     const after = all2.filter((d) => !since || d.getTime() >= since.getTime()).sort((a, b) => b.getTime() - a.getTime());
     const wk = typeof t.agent?.responseTimeWeeks === "number" && t.agent.responseTimeWeeks > 0 ? t.agent.responseTimeWeeks : null;
-    return { nudgedOn: after[0] ?? null, nrmn: nrmnOf(q, t.agent ?? null), windowWeeks: wk };
+    return { nudgedOn: after[0] ?? null, nrmn: nrmnOf(q, t.agent ?? null), windowWeeks: wk, policy: nrmnSaved(q, t.agent ?? null) };
   }, [activities]);
 
   const limitFor = useCallback((t: WsTask): SnoozeLimit => {
