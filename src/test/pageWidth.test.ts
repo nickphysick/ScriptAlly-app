@@ -60,6 +60,8 @@ const ROOTS: { file: string; sel: RegExp }[] = [
   { file: "src/components/todo/corkboard/corkboard.css", sel: /^(\.wpg-scroll > )?\.cb2-page$/ },
   { file: "src/components/versions/versionsV2.app.css", sel: /^\.wpg-scroll > \.vv2$/ },
   { file: "src/components/letters/queryLetters.css", sel: /^\.qlp( > \*)?$/ },
+  /* Query letters v5 (2 Dec): the page's own root; queryLetters.css stays for Submission packages, which borrows it */
+  { file: "src/components/letters/v5/qlv5.css", sel: /^\.ql5p( > \*)?$/ },
   { file: "src/components/todo/ws/todoWs.css", sel: /^\.tws$/ },
   /* comps v32 (17 Nov): the page's own root states tokens only; the column is the shared rule's */
   { file: "src/components/manuscripts/comps32/comps32.css", sel: /^\.cp32$/ },

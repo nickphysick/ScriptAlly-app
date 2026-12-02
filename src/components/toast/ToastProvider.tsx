@@ -73,6 +73,9 @@ interface ConfirmState extends ConfirmOptions { id: number; }
 export interface NotifyApi {
   showToast: (opts: ToastOptions) => void;
   showConfirm: (opts: ConfirmOptions) => void;
+  /** Query letters v5 — take down every toast on one channel (`replaces`) at once: opening a journey panel clears the
+   *  page's toast. Optional so harness mocks need not provide it; additive, nothing else calls it. */
+  clearToasts?: (channel: string) => void;
 }
 
 const NotifyContext = createContext<NotifyApi | null>(null);
@@ -127,6 +130,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [dismiss, showToast]);
 
+  const clearToasts = useCallback((channel: string) => {
+    setToasts((prev) => prev.filter((t) => t.replaces !== channel));
+  }, []);
+
   const showConfirm = useCallback((opts: ConfirmOptions) => {
     setConfirm({ ...opts, id: ++seq.current });
   }, []);
@@ -155,7 +162,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const phone = useIsMobile();
 
   return (
-    <NotifyContext.Provider value={{ showToast, showConfirm }}>
+    <NotifyContext.Provider value={{ showToast, showConfirm, clearToasts }}>
       {children}
       {createPortal(
         /* ⚠️ THE TOAST HOST IS APP-WIDE, SO THE PALETTE HAS TO BE ROUTE-AWARE. Every other portal in

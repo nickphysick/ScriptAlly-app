@@ -225,6 +225,21 @@ export const KvRest: React.FC<{ k: "desc" | "comps"; title: string; label: strin
   </div>
 );
 
+/** a pencil section open: tick and cross on the right, Esc cancels (the page's layer) */
+export const KvEdit = React.forwardRef<HTMLDivElement, { k: "desc" | "comps"; title: string; err?: string | null; busy?: boolean; onOk: () => void; onNo: () => void; children: React.ReactNode }>(
+  ({ k, title, err, busy, onOk, onNo, children }, ref) => (
+    <div ref={ref} className="ql5-kv is-edit" data-ql5={`kv-${k}`} data-editing="true">
+      <h4 className="ql5-h ql5-kv-t">{title}</h4>
+      <span className="ql5-tc">
+        <button type="button" className="ok" aria-label="Save" data-ql5="kv-ok" disabled={busy} onClick={onOk}>{I.tick}</button>
+        <button type="button" className="no" aria-label="Cancel" data-ql5="kv-no" onClick={onNo}>{I.x}</button>
+      </span>
+      <div className="ql5-kv-v">{children}</div>
+      {err ? <p className="ql5-kv-err" role="alert" data-ql5="kv-err">{err}</p> : null}
+    </div>
+  ),
+);
+
 export const CompChips: React.FC<{ named: readonly CompTitle[] }> = ({ named }) => (
   named.length ? <div>{named.map((c) => <span key={c.id} className="ql5-chip" data-ql5="comp">{I.book}{c.title}</span>)}</div> : <Ghost />
 );
