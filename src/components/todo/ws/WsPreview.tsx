@@ -262,6 +262,29 @@ export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOp
   const slot = useRef<HTMLDivElement>(null);
   const [z, setZ] = useState(1);
   const [h, setH] = useState(0);
+  /* To-do desks v1.1 · ruling 3 — THE THREAD IS ANCHORED TO ITS NEWEST MESSAGE, just above the Next foot: nothing is ever cut
+     off at the bottom; older bubbles go off the top behind a soft fade into the card's white (`data-tdx-over`). Re-anchored
+     whenever the card changes size or content (the desk's answers draw new steps). The card is inert: this only places it. */
+  useLayoutEffect(() => {
+    if (kind !== "query") return undefined;
+    const host = slot.current;
+    if (!host) return undefined;
+    const anchor = () => {
+      const body = host.querySelector<HTMLElement>('[data-qc152="body"]');
+      if (!body) return;
+      const over = body.scrollHeight - body.clientHeight > 1;
+      body.scrollTop = body.scrollHeight;
+      if (over) body.setAttribute("data-tdx-over", ""); else body.removeAttribute("data-tdx-over");
+    };
+    anchor();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => anchor());
+    const body = host.querySelector<HTMLElement>('[data-qc152="body"]');
+    if (body) ro?.observe(body);
+    ro?.observe(host);
+    const mo = typeof MutationObserver === "undefined" ? null : new MutationObserver(() => anchor());
+    mo?.observe(host, { childList: true, subtree: true });
+    return () => { ro?.disconnect(); mo?.disconnect(); };
+  }, [kind, focusKey, z, h]);
   useLayoutEffect(() => {
     const el = slot.current;
     if (!el) return undefined;

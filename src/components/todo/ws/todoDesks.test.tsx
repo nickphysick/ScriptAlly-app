@@ -48,7 +48,9 @@ describe("1.2 / 1.3 / 2.3 · the footer's ways out, the one filled button, the o
   it("each desk's ways out; Snooze only where it belongs", () => {
     expect(page).toContain('jSend && t.query ? [{ k: "withdraw", label: "Withdraw it"');
     expect(page).toContain(": jOffer ? []");
-    expect(page).toContain('own ? [{ k: "delete", label: "Delete it"');
+    /* re-pointed (v1.1 · ruling 4): Edit first, then Delete it and Snooze */
+    expect(page).toContain(': { k: "edit", label: "Edit", icon: EXIT_ICON.pencil, go: () => setA((a) => ({ ...a, ownEdit: true })) }]),');
+    expect(page).toContain('{ k: "delete", label: "Delete it", icon: EXIT_ICON.trash');
     expect(page).toContain('const snoozeHere = (x: WsTask | null): boolean => !!x && x.kind !== "nudge" && x.kind !== "quiet" && x.kind !== "offer";');
   });
   it("the open step: navy edge and tint; its own button filled; a picked tile is outlined, never filled", () => {
@@ -60,5 +62,28 @@ describe("1.2 / 1.3 / 2.3 · the footer's ways out, the one filled button, the o
     expect(page).toContain("const undo = await core.snoozeTask(t, h.days);");
     const j = readFileSync(new URL("./WsJourneyDesks.tsx", import.meta.url), "utf8");
     expect(j).toContain('{ k: "later", title: "Still deciding", sub: `It comes back before ${dm(by ?? hold.until)}`');
+  });
+});
+
+describe("To-do desks v1.1 — rulings on the v1 report (read from source)", () => {
+  const page = readFileSync(new URL("./TodoWorkspace.tsx", import.meta.url), "utf8");
+  const journeys = readFileSync(new URL("./WsJourneyDesks.tsx", import.meta.url), "utf8");
+  it("1 · a saved reply time: the step starts answered and folded, counts for nothing, the Next foot reads it from the start", () => {
+    expect(page).toContain("...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined)");
+    expect(journeys).toContain('state: savedRt ? (s.replyOk ? "done" : "on")');
+    expect(journeys).toContain("<>By <b>{dm(new Date(e ?? addDaysMs((sentDay ?? today).getTime(), s.wk * 7)))}</b>, about {s.wk} {s.wk === 1 ? \"week\" : \"weeks\"}.</>");
+    expect(page).toContain("ready: jReady || savedRt, expectedBy:");
+  });
+  it("3 · the preview's thread is anchored to its newest message, with a fade at the top when older ones go off it", () => {
+    const pv = readFileSync(new URL("./WsPreview.tsx", import.meta.url), "utf8");
+    expect(pv).toContain("body.scrollTop = body.scrollHeight;");
+    expect(readFileSync(new URL("./todoDesks.css", import.meta.url), "utf8")).toContain('.tws .tws-pvz [data-qc152="body"][data-tdx-over] { -webkit-mask-image');
+  });
+  it("4 · Edit opens the editor that was there before v1; Done returns to the desk", () => {
+    expect(page).toContain("if (!heldDoor && A.ownEdit !== true) main = <WsOwnDesk");
+    expect(page).toContain('{ k: "edit", label: "Done", icon: EXIT_ICON.done');
+  });
+  it("5 · Snooze only on the rows whose desks have it", () => {
+    expect(page).toContain('{snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"}');
   });
 });

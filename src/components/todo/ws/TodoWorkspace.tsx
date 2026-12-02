@@ -537,7 +537,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     : view.kind === "offer" && deskT.query.status === QueryStatus.OFFER && cardJourneyHosted("offer") ? "offer" : null;
   const jCtx = useMemo(() => (jKind && deskT?.query ? buildJourneyCtx(deskT.query.id, { queries, agents, manuscripts, activities, versions: db.versions as never }, Date.now()) : null),
     [jKind, view?.key, !!sel]); // eslint-disable-line react-hooks/exhaustive-deps
-  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.log, jCtx.nowMs), ...(A.cj as Partial<SendState> | undefined) } : null;
+  /* To-do desks v1.1 · ruling 1 — with a reply time saved for the agent, "When might {First} reply?" starts answered (the
+     journey's own `replyOk`, at the saved weeks): it folds like a finished step and counts for nothing; Change opens it */
+  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.log, jCtx.nowMs), ...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined) } : null;
   const jOffer: OfferState | null = jKind === "offer" && jCtx ? { ...OFFER_SPEC.init(jCtx), ...(A.cj as Partial<OfferState> | undefined) } : null;
   const setJ = (p: Record<string, unknown>) => setA((a) => ({ ...a, cj: { ...((a.cj as object | undefined) ?? {}), ...p } }));
   const jUi = (A.ui as Record<string, unknown> | undefined) ?? {};
@@ -1052,8 +1054,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               </span>
             ); })() : <span className="tws-du" data-tws="figure" />}
         {onOpen ? null : <span className="tws-qact">
-          <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}
-            onClick={(e) => { e.stopPropagation(); go(t.key); setPop({ kind: "snooze", opener: e.currentTarget as HTMLElement }); }}>{ZZ}</span>
+          {/* To-do desks v1.1 · ruling 5 — Snooze only on the rows whose desks have it (send, own, housekeeping) */}
+          {snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}
+            onClick={(e) => { e.stopPropagation(); go(t.key); setPop({ kind: "snooze", opener: e.currentTarget as HTMLElement }); }}>{ZZ}</span> : null}
           {/* To-do desks v1 · ruling 3 (Nick, 2 Dec) — no Dismiss on a nudge or gone-quiet row, to match their desks */}
           {noDismiss(t) ? null : <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Delete" : "Dismiss"} title={t.kind === "own" ? "Delete" : "Dismiss"}
             onClick={(e) => { e.stopPropagation(); go(t.key); setPop({ kind: "dismiss", opener: e.currentTarget as HTMLElement }); }}>{DIS}</span>}
@@ -1241,7 +1244,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       const added = t.userTask!.createdAt ? new Date(t.userTask!.createdAt) : null;
       /* To-do desks v1 · 2.5 — your own task in the agreed layout (WsOwnDesk): the task as the headline, the slim line, "Is it
          done?", and Tick it off. A query held in Log a query keeps its slip and its "I've sent it", as built. */
-      if (!heldDoor) main = <WsOwnDesk task={t.userTask!} today={today} done={A.ownDone === true} setDone={(d) => setA((a) => ({ ...a, ownDone: d }))} />;
+      /* To-do desks v1.1 · ruling 4 — "Edit" opens the editor that was here before v1 (WsOwnTask's slip: the words, the date,
+         the link, each saved as it settles); "Done" returns to the desk, which reads the task as saved */
+      if (!heldDoor && A.ownEdit !== true) main = <WsOwnDesk task={t.userTask!} today={today} done={A.ownDone === true} setDone={(d) => setA((a) => ({ ...a, ownDone: d }))} />;
       else main = (
         <div className="tjd" data-tj="desk" data-tj-kind="own">
           <DeskHead head={OWN_HEAD}
@@ -1356,7 +1361,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       if (!t.query) return null;
       let n: DeskNextIn | null = null;
       if (nd) n = { k: "nudge", first: t.first, picked: nd.picked ? nudgeDayWord(nd.picked, today) : null };
-      else if (jSend && jCtx) { const e = expectOf(jSend); n = { k: "send", first: jCtx.first, noun: NOUN[jSend.k], days: countOf(t)?.days ?? null, ready: jReady, expectedBy: e != null ? dm(new Date(e)) : null }; }
+      else if (jSend && jCtx) {
+        /* v1.1 · ruling 1 — a saved reply time: "Reply expected · by {date}" from the start (from today until a send day is picked) */
+        const savedRt = !!jCtx.weeks && jSend.replyOk && !jSend.wkNone;
+        const e = expectOf(jSend) ?? (savedRt ? addDays(today, jSend.wk * 7).getTime() : null);
+        n = { k: "send", first: jCtx.first, noun: NOUN[jSend.k], days: countOf(t)?.days ?? null, ready: jReady || savedRt, expectedBy: e != null ? dm(new Date(e)) : null };
+      }
       else if (jOffer && jCtx) { const by = deadlineOf(jCtx); n = { k: "offer", first: jCtx.first, by: by ? dm(by) : null, ans: offerLater ? "later" : jOffer.ans, on: jOffer.whenMs != null ? dayWordsOf(new Date(jOffer.whenMs), today) : null }; }
       else if (cAns) n = { k: "close", first: t.first, past: chip ? `${chip.b} ${chip.s}` : null, act: cAns.act, backOn: cAns.act === "wait" && cAns.wkOk ? dm(addDays(today, cAns.weeks * 7)) : null };
       return n ? <NextFoot n={deskNext(n)} disc={STAGE_COLOURS[deskStage ?? "queried"].band} /> : null;
@@ -1456,7 +1466,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       : cAns && noDismiss(t) ? (t.kind === "quiet" && quietFacts(t).nrmn ? [] : [{ k: "nudge", label: `Nudge ${t.first} instead`, icon: EXIT_ICON.nudge, go: () => switchWay("nudge") }])
       : jSend && t.query ? [{ k: "withdraw", label: "Withdraw it", icon: EXIT_ICON.close, go: () => openQueryDrawer({ mode: "close", queryId: t.query!.id, preset: { closeWhy: "withdraw" } } as never) }, snoozeExit]
       : jOffer ? []
-      : own ? [{ k: "delete", label: "Delete it", icon: EXIT_ICON.trash, title: "Delete (D)", go: (el) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: el }) }, snoozeExit]
+      : own ? [
+        /* v1.1 · ruling 4 — Edit opens the task's editor in place; while it is open the same button reads Done */
+        ...(heldSendDoor(t.userTask) ? [] : [A.ownEdit === true
+          ? { k: "edit", label: "Done", icon: EXIT_ICON.done, go: () => setA((a) => ({ ...a, ownEdit: false })) }
+          : { k: "edit", label: "Edit", icon: EXIT_ICON.pencil, go: () => setA((a) => ({ ...a, ownEdit: true })) }]),
+        { k: "delete", label: "Delete it", icon: EXIT_ICON.trash, title: "Delete (D)", go: (el) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: el }) }, snoozeExit]
       /* 2.6 — housekeeping: the same footer, Snooze and "I don't know" (per gap, nudge-or-close v1) as words with their icon */
       : houseUnknown(t) ? [snoozeExit, { k: "unknown", label: "I don’t know", icon: EXIT_ICON.unsure, title: "I don’t know (D)", go: () => void doUnknown(t) }]
       : null;
