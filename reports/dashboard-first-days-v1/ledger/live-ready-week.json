@@ -1,0 +1,218 @@
+[
+ {
+  "lock": "M1",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "doc 0"
+ },
+ {
+  "lock": "M5",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "no Example"
+ },
+ {
+  "lock": "pop",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "set-up rows [\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "gs with-you, foot \"3 of 5 set up\""
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "lead setup, real 0"
+ },
+ {
+  "lock": "M4",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "\"Nothing else needs you yet\""
+ },
+ {
+  "lock": "M1",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "cut short: []"
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1280×800",
+  "ok": true,
+  "detail": "See all 2 = 0 tasks + 2 steps"
+ },
+ {
+  "lock": "M1",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "doc 0"
+ },
+ {
+  "lock": "M7",
+  "where": "both 1280×800",
+  "ok": true,
+  "detail": "dash [\"materials\",\"comps\"] · todo [\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "the Setting up pile is the last pile"
+ },
+ {
+  "lock": "M1",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "cut short: []"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "title \"3 things to do\", tab 3, steps 2, ring true"
+ },
+ {
+  "lock": "M8",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "badge 1, tasks 1, steps 2"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1280×800",
+  "ok": true,
+  "detail": "desk materials with nothing needing you"
+ },
+ {
+  "lock": "M7",
+  "where": "desk 1280×800",
+  "ok": true,
+  "detail": "desk materials, open materials"
+ },
+ {
+  "lock": "M1",
+  "where": "desk 1280×800",
+  "ok": true,
+  "detail": "clipped 0, doc 0"
+ },
+ {
+  "lock": "M4",
+  "where": "desk 1280×800",
+  "ok": true,
+  "detail": "Setting up 3 of 5 done 1/2 Add your query letter and synopsis So each query records exactly what was sent. Add your first manuscript Add an "
+ },
+ {
+  "lock": "M1",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "doc 0"
+ },
+ {
+  "lock": "M5",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "no Example"
+ },
+ {
+  "lock": "pop",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "set-up rows [\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "gs with-you, foot \"3 of 5 set up\""
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "lead setup, real 0"
+ },
+ {
+  "lock": "M4",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "\"Nothing else needs you yet\""
+ },
+ {
+  "lock": "M1",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "cut short: []"
+ },
+ {
+  "lock": "M7",
+  "where": "dash 1512×982",
+  "ok": true,
+  "detail": "See all 2 = 0 tasks + 2 steps"
+ },
+ {
+  "lock": "M1",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "doc 0"
+ },
+ {
+  "lock": "M7",
+  "where": "both 1512×982",
+  "ok": true,
+  "detail": "dash [\"materials\",\"comps\"] · todo [\"materials\",\"comps\"]"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "the Setting up pile is the last pile"
+ },
+ {
+  "lock": "M1",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "cut short: []"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "title \"3 things to do\", tab 3, steps 2, ring true"
+ },
+ {
+  "lock": "M8",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "badge 1, tasks 1, steps 2"
+ },
+ {
+  "lock": "M7",
+  "where": "todo 1512×982",
+  "ok": true,
+  "detail": "desk materials with nothing needing you"
+ },
+ {
+  "lock": "M7",
+  "where": "desk 1512×982",
+  "ok": true,
+  "detail": "desk materials, open materials"
+ },
+ {
+  "lock": "M1",
+  "where": "desk 1512×982",
+  "ok": true,
+  "detail": "clipped 0, doc 0"
+ },
+ {
+  "lock": "M4",
+  "where": "desk 1512×982",
+  "ok": true,
+  "detail": "Setting up 3 of 5 done 1/2 Add your query letter and synopsis So each query records exactly what was sent. Add your first manuscript Add an "
+ }
+]

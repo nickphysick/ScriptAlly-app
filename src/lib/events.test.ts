@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { EVENTS, EVENT_NAMES, buildEvent } from "./events";
+import { EVENTS, EVENT_NAMES, RETIRED_EVENTS, buildEvent } from "./events";
 
 const SRC = resolve(__dirname, "..");
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
@@ -25,10 +25,14 @@ describe("FV2-I · each event in exactly one place", () => {
     }
   }
   it("every named event is recorded somewhere", () => {
-    expect(EVENT_NAMES.filter((n) => !calls.has(n))).toEqual([]);
+    expect(EVENT_NAMES.filter((n) => !RETIRED_EVENTS.has(n) && !calls.has(n))).toEqual([]);
+  });
+  it("a retired event (the tour, the example: Dashboard first days v1) is recorded nowhere", () => {
+    expect(RETIRED_EVENTS.size).toBe(4);
+    expect([...RETIRED_EVENTS].filter((n) => calls.has(n))).toEqual([]);
   });
   it("and in one place only (a file may hold its call more than once only where the one place has two branches)", () => {
-    for (const n of EVENT_NAMES) expect(new Set(calls.get(n) ?? []).size, `${n}: ${JSON.stringify(calls.get(n))}`).toBe(1);
+    for (const n of EVENT_NAMES.filter((x) => !RETIRED_EVENTS.has(x))) expect(new Set(calls.get(n) ?? []).size, `${n}: ${JSON.stringify(calls.get(n))}`).toBe(1);
   });
   it("no logEvent names an event the list does not", () => {
     expect([...calls.keys()].filter((n) => !(n in EVENTS))).toEqual([]);

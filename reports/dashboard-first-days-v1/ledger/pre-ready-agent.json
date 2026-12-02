@@ -1,0 +1,266 @@
+[
+ {
+  "lock": "M1",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "doc 0, page 0"
+ },
+ {
+  "lock": "pop",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "the start card is on the page"
+ },
+ {
+  "lock": "M2",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "{\"loaded\":true,\"w\":262,\"left\":15,\"right\":541.4375,\"top\":231.5,\"floor\":1}"
+ },
+ {
+  "lock": "M3",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "filled in view: [\"Log a query →\"]"
+ },
+ {
+  "lock": "M5",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "example tags 0"
+ },
+ {
+  "lock": "hdr",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "no header buttons before the first query"
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Let's get you set up"
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Any order you like. Each one ticks off when it's done."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Nothing for you to do yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Once you're querying, we'll put whatever needs you here: a nudge to send, pages an agent has asked for, a query to close."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "No queries out yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "When you start sending, this is where we'll keep a tally of every query you have out with agents."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "No replies to wait for yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Once you've logged a query, we'll show here when you can expect to hear back from each agent."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Your activity"
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "You added The Lantern Keepers"
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "You joined QueryHawk"
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Queries, replies, requests and passes will land here, newest first."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Good start, Anna."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Next: log your first query."
+ },
+ {
+  "lock": "M4",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "Achebe is on your contact list."
+ },
+ {
+  "lock": "M6",
+  "where": "1280×800",
+  "ok": true,
+  "detail": "lit \"wy ch cu\" for fills \"wy ch cu\""
+ },
+ {
+  "lock": "M1",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "doc 0, page 0"
+ },
+ {
+  "lock": "pop",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "the start card is on the page"
+ },
+ {
+  "lock": "M2",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "{\"loaded\":true,\"w\":262,\"left\":15,\"right\":714.6875,\"top\":197.875,\"floor\":1}"
+ },
+ {
+  "lock": "M3",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "filled in view: [\"Log a query →\"]"
+ },
+ {
+  "lock": "M5",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "example tags 0"
+ },
+ {
+  "lock": "hdr",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "no header buttons before the first query"
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Let's get you set up"
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Any order you like. Each one ticks off when it's done."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Nothing for you to do yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Once you're querying, we'll put whatever needs you here: a nudge to send, pages an agent has asked for, a query to close."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "No queries out yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "When you start sending, this is where we'll keep a tally of every query you have out with agents."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "No replies to wait for yet."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Once you've logged a query, we'll show here when you can expect to hear back from each agent."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Your activity"
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "You added The Lantern Keepers"
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "You joined QueryHawk"
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Queries, replies, requests and passes will land here, newest first."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Good start, Anna."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Next: log your first query."
+ },
+ {
+  "lock": "M4",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "Achebe is on your contact list."
+ },
+ {
+  "lock": "M6",
+  "where": "1512×982",
+  "ok": true,
+  "detail": "lit \"wy ch cu\" for fills \"wy ch cu\""
+ }
+]

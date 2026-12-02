@@ -2,6 +2,13 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Dashboard first days v1 — set-up on the To-do list, 2 Dec 2026; branch `dashboard-first-days-v1`, NOT merged; report reports/dashboard-first-days-v1/REPORT.md)
+
+- **The "Setting up" pile (ws/WsSetUp `SetUpPile`) is always the last pile**: derived by `setUpRows`, the Dashboard's own call, and never stored. It has no tick, snooze or delete; the open row takes the navy edge.
+- **Its steps are never tasks.** `all` holds none, so the badge (ShellSidebar's board count) and "need you" never count them. The To do tab and the header count tasks plus steps. With only steps left, the header says "{n} things to set up" and draws no ring.
+- **The set-up desk (`WsSetUpDesk`) opens** when a step is picked, or when nothing needs the writer: it replaces both "Nothing to do yet" and "You're all caught up." while a step is left. Every button opens an existing flow. "It's ready to query" opens the Dashboard, so the desk itself never writes. "Hide setting up" is the Dashboard's `gsHidden`, offered only once querying.
+- CSS prefix `tsu-` (ws/todoSetUp.css). Locks: fd1SetUpLocks.test.tsx; tests/e2e/dashFirstDays.measure.ts.
+
 ## Current state (To-do desks v1, 2 Dec 2026 — branch `todo-desks-v1`, on dev, NOT merged; report reports/todo-desks-v1/REPORT.md)
 
 - **Every desk in the agreed layout** (design-refs/todo-desks-v1; ws/todoDesks.css, loaded last): the slim timeline under the headline (no card or band; one-line labels; middle points at 40); the other ways out in the footer as plain words with their icon (`DeskExits`) — nudge: Close it, Give it longer; gone quiet: Nudge {first} instead unless no reply means no; send: Withdraw it, Snooze; offer: none; own: Delete it, Snooze; housekeeping: Snooze, I don't know. Snooze only there (S too).

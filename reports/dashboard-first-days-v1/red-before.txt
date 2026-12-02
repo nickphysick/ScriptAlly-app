@@ -1,0 +1,22 @@
+Dashboard first days v1 — each lock's named break, run against src/components/todo/ws/fd1SetUpLocks.test.tsx, then restored.
+
+L1 · break: the To-do list reverses the derived rows (src/components/todo/ws/TodoWorkspace.tsx)
+  exit 1 · Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+  red: FD1-L1 · one derivation, the same rows in the same order on both pages > before the first query: the start card's undone steps are the pile's, in order
+  red: FD1-L1 · one derivation, the same rows in the same order on both pages > once querying: With you's set-up rows are the Setting up pile's, in order
+
+L2 · break: the badge adds set-up steps (and imports lib/setUp) (src/components/shell/ShellSidebar.tsx)
+  exit 1 · Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  red: FD1-L2 · the Tasks badge never counts set-up > nothing on the badge's chain reads set-up
+
+L3 · break: the To-do list ignores Hide (src/components/todo/ws/TodoWorkspace.tsx)
+  exit 1 · Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  red: FD1-L3 · Hide takes set-up off both pages > shown, then hidden: gone from With you and from the To-do list
+
+L4 · break: an Example tag on the pre-query chart (src/components/dashboard/fd1/Quiet.tsx)
+  exit 1 · Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  red: FD1-L4 · no Example tag before the first query > the pre-query Dashboard and To-do list carry no Example
+
+L5 · break: With you's pre-query line softened by one word (src/components/dashboard/fd1/Quiet.tsx)
+  exit 1 · Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  red: FD1-L5 · the copy, verbatim > before the first query (the Dashboard)
