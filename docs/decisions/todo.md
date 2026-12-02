@@ -2,6 +2,17 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Nudge or close v1, and Dismiss made honest, 2 Dec 2026 — branch `todo-nudge-close-v1`, on dev, NOT merged; report reports/todo-nudge-close-v1/REPORT.md)
+
+- **The agent's policy is on the desk's timeline at the reply date, and nowhere else** (lib/replyPolicyLine `policyLine`, read through lib/taskPrecedence `nrmnSaved`: the query's `nrmnOverride` first, then the agent's raw `noResponseMeansNo`; not saved = no line). "No reply means no" is rust, and so is that date's ring (set inline: a stylesheet rule loses to the node's inline stage colour). The node stays v3.2's hollow ring, shared by every computed date.
+- **`policyCloses` is query stage only** (Nick, 2 Dec, narrowing v2.1): partial, full or revision sent + no reply means no is a nudge task; the nudge desk's "Or: Close it · Give it longer" covers closing.
+- **The other way out is under the headline**: "Or: Close it · Give it longer" on a nudge, "Or: Nudge {first} instead" on a gone-quiet desk. The switch is the desk's answers (`A.j`, `reKind` in TodoWorkspace); each journey saves what it saved before. Compact keeps the line (`p.tjd-alt`). The nudge and gone-quiet desks have no Dismiss and no D key; Snooze stays.
+- **Nothing writes `MUTED_UNTIL`** (src/lib/noPermanentMute.test.ts scans for it). A nudge with no check-back date is a dated hold (`nudgeHoldISO`: the agent's reply time from the nudge, else 6 weeks). Old mutes are set aside, dated the day they are read (`oldMuteKeys`).
+- **Housekeeping's Dismiss is "I don't know", per gap**: an agent's gap settles in `todoPrefs.contacts.settled` ("{agentId}:{gap}", reply / materials / wishlist) — out of every count (BoardInput `hkSettled`), "Not known" on the card; "what you sent" is one query's own `materials_unrecorded` flag. The bulk card's flag is not honoured; an old one becomes per-query records (`bulkToPerQuery`).
+- **The Done tab lists what was cleared this week, then "Set aside"** — every dismissal still holding, no weekly cut-off, Bring back. `setAsideItems` is given the activities.
+- Analytics' "past nudge date" reads `tasksDerived` (before any stance). The phone's dismissal toast says "Set aside."
+- Locks: `tests/e2e/todoNudgeClose.measure.ts` N1–N5 (seeded: tests/e2e/tnc1Fixture.mjs); todoNudgeClose.test.tsx, replyPolicyLine, noPermanentMute, todoHouseUnknown, todoNudgeClosePhase6, tnc1Fixture tests.
+
 ## Current state (Where to start v3.2, 2 Dec 2026 — branch `todo-start-v3-2`, on dev, NOT merged; report reports/todo-start-v3-2/REPORT.md)
 
 - **Below 1459 Where to start is placed as above it** (Nick, 2 Dec): `holdPage` on arrival and `placePage` on the way back at every desktop width, the header a scroll away and the slim bar shown. `foldOn` is an open task only (while loading: a task the address asks for).
