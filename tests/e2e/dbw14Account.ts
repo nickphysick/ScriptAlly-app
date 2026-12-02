@@ -75,6 +75,9 @@ export function dbw14Account() {
       await page.locator('[data-qc153="bar"] button[data-v="birds"]').click();
       await page.locator('[data-dbw="sheet"][data-tw]').waitFor({ timeout: 15_000 });
       await page.waitForTimeout(1400);
+      /* v1.4.2: Closed opens folded on every visit — open it, so every query has its row (the specs read them all) */
+      const f = page.locator('[data-dbw="group"][data-g="closed"][data-folded="1"] [data-dbw="fold"]');
+      if (await f.count()) { await f.evaluate((b) => (b as HTMLElement).click()); await page.waitForTimeout(300); }
     },
   };
 }

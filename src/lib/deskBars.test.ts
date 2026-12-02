@@ -77,8 +77,11 @@ describe("Phase 2 — slim pile lines under Needs action", () => {
   const panel = readFileSync(new URL("../components/queries/centre/QcSmart172.tsx", import.meta.url), "utf8");
   it("a pile is a 24px line on #faf8f5 with a hairline under it; its name in small capitals, 600 12px, 0.06em", () => {
     const sl = css.match(/^\.dbw-sl \{[^}]*\}/m)![0], words = css.match(/^\.dbw-sl > div \{[^}]*\}/m)![0];
-    expect(sl).toMatch(/box-sizing: border-box; height: 24px; background: #faf8f5; border-bottom: 1px solid #f3efe9;/);
+    expect(sl).toMatch(/box-sizing: border-box; height: 24px; background: #faf8f5; box-shadow: inset 0 -1px 0 #f3efe9;/);
+    expect(words).toMatch(/height: 24px;[^}]*box-shadow: inset 0 -1px 0 #f3efe9;/);
     expect(words).toMatch(/position: sticky; left: 0;/);
+    /* over the column it covers the today line, as a heading's solid column part does */
+    expect(words).toMatch(/min-width: var\(--dbw-nc\);/);
     expect(words).toMatch(/font: 600 12px\/23px var\(--dbw-serif\); letter-spacing: \.06em; text-transform: uppercase; color: var\(--dbw-muted\);/);
     expect(css).toMatch(/\.dbw-sl i\.dt \{ flex: none; width: 8px; height: 8px; border-radius: 50%; \}/);
   });

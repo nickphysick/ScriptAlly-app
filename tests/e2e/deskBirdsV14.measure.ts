@@ -99,8 +99,11 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
       const b = w.getBoundingClientRect(), c = getComputedStyle(w), bars = [...r.querySelectorAll<HTMLElement>('[data-dbw="bar"]')].map((x) => x.getBoundingClientRect());
       const ms = [...r.querySelectorAll<HTMLElement>('[data-dbw="evmark"], [data-dbw="due-mark"]')].map((m) => { const q = m.getBoundingClientRect(); return { over: q.right > b.left && q.left < b.right, near: q.right > b.left - 4.5 && q.left < b.right + 4.5, op: +getComputedStyle(m).opacity }; });
       const offer = !!r.querySelector('[data-dbw="bar"][data-st="Offer"]'), due = r.dataset.due === "" ? null : Number(r.dataset.due);
-      const pastRow = r.dataset.closed !== "1" && (offer || (due != null && due < 0));
-      return { id: r.dataset.id!, t: w.textContent, out: w.dataset.out ?? "", l: b.left - sr.left - nc, r: sr.left + sc.clientWidth - b.right, cs: c.color, z: c.zIndex, size: c.fontSize, ts: c.textShadow, fam: c.fontFamily,
+      /* v1.4.2: an offer runs on in ink to its answer-by date (only past it is it a past-date row); a nudged query waits on
+         the date its nudge gave, so one whose bar runs on ahead is not past its date */
+      const offerPast = !!r.querySelector('[data-dbw="bar"][data-k="opast"]'), ahead = !!r.querySelector('[data-dbw="bar"][data-k="ahead"]');
+      const pastRow = r.dataset.closed !== "1" && (offerPast || (!offer && due != null && due < 0 && !ahead));
+      return { id: r.dataset.id!, inv: w.classList.contains("inv") && w.dataset.out === "in", t: w.textContent, out: w.dataset.out ?? "", l: b.left - sr.left - nc, r: sr.left + sc.clientWidth - b.right, cs: c.color, z: c.zIndex, size: c.fontSize, ts: c.textShadow, fam: c.fontFamily,
         under: ms.filter((m) => m.over).map((m) => m.op), clear: ms.filter((m) => !m.near).map((m) => m.op), due: r.dataset.due ?? "", closed: r.dataset.closed === "1", pastRow,
         past: pastRow ? Math.max(0, ...bars.map((x) => x.right - tx)) : 0,
         /* a past-date query's words right of today: only after a bar that ends at today */
@@ -115,8 +118,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
     const ten = ws.slice(0, 8).concat(ws.slice(-2)).map((w) => ({ id: w.id, bar: w.t, list: list[w.id]?.next }));
     L.data[`words-${tag}`] = { n, ten, m: await meta(page) };
     L.check("V14-2", `${tag}: every bar's words are the List's Next cell's first line, exactly`, ws.length === ids.length && ws.every((w) => w.t != null && w.t === list[w.id]?.next), ws.filter((w) => w.t !== list[w.id]?.next).slice(0, 4).map((w) => ({ bar: w.t, list: list[w.id]?.next })));
-    L.check("V14-2", `${tag}: typewriter 15px, a halo, above the today line`, ws.every((w) => w.size === "15px" && /Special Elite/.test((w as { fam?: string }).fam ?? "") && /255, 255, 255/.test(w.ts) && w.z === "2"), ws[0]);
-    L.check("V14-2", `${tag}: ink inside the bar, body colour outside`, ws.every((w) => w.cs === (w.out === "in" ? "rgb(28, 19, 15)" : "rgb(74, 79, 90)")), ws.find((w) => w.cs !== (w.out === "in" ? "rgb(28, 19, 15)" : "rgb(74, 79, 90)")));
+    L.check("V14-2", `${tag}: typewriter 15px, a halo, above the today line`, ws.every((w) => w.size === "15px" && /Special Elite/.test((w as { fam?: string }).fam ?? "") && ((w as { inv?: boolean }).inv ? w.ts === "none" : /255, 255, 255/.test(w.ts)) && w.z === "2"), ws.find((w) => !((w as { inv?: boolean }).inv ? w.ts === "none" : /255, 255, 255/.test(w.ts))));
+    L.check("V14-2", `${tag}: ink inside the bar, body colour outside`, ws.every((w) => w.cs === (w.out === "in" ? ((w as { inv?: boolean }).inv ? "rgb(255, 255, 255)" : "rgb(28, 19, 15)") : "rgb(74, 79, 90)")), ws.find((w) => w.cs !== (w.out === "in" ? ((w as { inv?: boolean }).inv ? "rgb(255, 255, 255)" : "rgb(28, 19, 15)") : "rgb(74, 79, 90)")));
     const vis = ws.filter((w) => !w.offScreen);
     L.check("V14-2", `${tag}: none under the column, none off the right`, vis.every((w) => w.l >= 15.5 && (w.r >= 15.5 || w.out === "after")), vis.filter((w) => !(w.l >= 15.5 && (w.r >= 15.5 || w.out === "after"))).slice(0, 3));
     L.check("V14-2", `${tag}: every mark under the words is at .14 or less, every other at full strength`, ws.every((w) => w.under.every((o) => o <= 0.14) && (w.closed || w.clear.every((o) => o === 1))), ws.filter((w) => w.under.some((o) => o > 0.14)).slice(0, 3));

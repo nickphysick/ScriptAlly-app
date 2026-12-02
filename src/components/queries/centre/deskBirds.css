@@ -108,9 +108,10 @@
 .dbw-gh.shut { margin-bottom: 8px; }
 /* v1.4.2 (ref v12 `.sl`): under Needs action each pile is a slim 24px line, not a heading — a pale ground, a hairline under
    it, the panel's 8px dot, the pile's name in small capitals and "· N". Its words stick on the left, as a heading's do; it
-   never folds on its own. Over the column it is the same pale ground. */
-.dbw-sl { position: relative; box-sizing: border-box; height: 24px; background: #faf8f5; border-bottom: 1px solid #f3efe9; }
-.dbw-sl > div { position: sticky; left: 0; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 23px; padding: 0 16px 0 36px; background: #faf8f5; font: 600 12px/23px var(--dbw-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--dbw-muted); white-space: nowrap; }
+   never folds on its own. Its words' box is at least the column's width and its full height (the hairline is an inset
+   shadow on both), so over the column the today line, panned under it, is never drawn over the line or its hairline. */
+.dbw-sl { position: relative; box-sizing: border-box; height: 24px; background: #faf8f5; box-shadow: inset 0 -1px 0 #f3efe9; }
+.dbw-sl > div { position: sticky; left: 0; z-index: 2; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: var(--dbw-nc); height: 24px; padding: 0 16px 0 36px; background: #faf8f5; box-shadow: inset 0 -1px 0 #f3efe9; font: 600 12px/23px var(--dbw-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--dbw-muted); white-space: nowrap; }
 .dbw-sl i.dt { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .dbw-sl em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
 /* the Needs action heading over its own pile lines: solid, so a line passing under its soft foot never shows through */
