@@ -15,19 +15,17 @@ import React from "react";
 export const EMPTY_FEED = {
   title: "Your activity lands here",
   text: "Every query you log, and every reply, request, offer and pass, shows up here newest first, with what you sent each agent.",
-  link: "See what a busy dashboard looks like",
   example: "Example",
   exampleLabel: "Example of an activity card",
   exampleHead: "Nadia asked for the full manuscript",
   exampleSub: "Hussain Literary · 31 days to send it",
 } as const;
 
-export const EmptyFeed: React.FC<{ onExample?: () => void }> = ({ onExample }) => (
+export const EmptyFeed: React.FC = () => (
   <section className="fv2-empty" data-fv2="empty-feed" aria-label="Activity feed">
     <h2 className="fv2-et" data-fv2="empty-title">{EMPTY_FEED.title}</h2>
     <p className="fv2-ep">
-      {EMPTY_FEED.text}{" "}
-      {onExample && <button type="button" className="fv2-elink" data-fv2="example-link" onClick={onExample}>{EMPTY_FEED.link}</button>}
+      {EMPTY_FEED.text}
     </p>
     <div className="fv2-ex" role="img" aria-label={EMPTY_FEED.exampleLabel} data-fv2="example-card">
       <span className="fv2-extag">{EMPTY_FEED.example}</span>

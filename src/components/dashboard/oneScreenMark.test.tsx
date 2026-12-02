@@ -103,7 +103,8 @@ describe("every dashboard container header carries one mark", () => {
     "Chart": "OneScreenChart.tsx",
     "Left": "v60/Dash60Left.tsx",
     /* "Lift" (v60/Dash60Lift) is retired — first visit v1, Part E; the set-up card and the tip carry no mark either */
-    "SetUp": "fv1/SetUpCard.tsx",
+    /* re-pointed (Dashboard first days v1): the set-up card is the start card */
+    "SetUp": "fd1/StartCard.tsx",
     /* "Tip" (fv1/MentorTip) and "Right" (v71/Dash71Right) are retired — first visit v2, Part A: the pre-query page is
        feed v1's three columns; Getting started is a sheet and the empty feed carries no mark either */
     "GsSheet": "fv2/GsSheet.tsx",

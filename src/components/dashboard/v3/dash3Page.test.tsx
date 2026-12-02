@@ -27,14 +27,14 @@ const page = (queries: Query[]) => renderToStaticMarkup(
 const at = (h: string, s: string) => h.indexOf(s);
 
 describe("DB3-5 · Getting started by stage", () => {
-  it("no queries: the full card leads the left column, above Agents on file; no Next up", () => {
+  /* RE-POINTED (Dashboard first days v1): before the first query Getting started is the start card, ahead of every column */
+  it("no queries: the start card leads the grid, above Agents on file; no Getting started sheet", () => {
     const h = page([]);
-    expect(h).toContain('data-gs="lead"');
-    expect(at(h, 'data-fv2="gs"')).toBeGreaterThan(-1);
-    expect(at(h, 'data-fv2="gs"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
-    expect(h).not.toContain('data-d2-card="next"');
-    /* the first-visit pieces the tour stops on are still on the page */
-    for (const s of ['data-fv2="start-card"', 'data-fv2="empty-feed"', 'data-d2-card="coming-up"']) expect(h, s).toContain(s);
+    expect(h).toContain('data-gs="start"');
+    expect(at(h, 'data-fd1="start"')).toBeGreaterThan(-1);
+    expect(at(h, 'data-fd1="start"')).toBeLessThan(at(h, 'data-d60="agents-hoop"'));
+    expect(h).not.toContain('data-fv2="gs"');
+    for (const s of ['data-fv2="empty-feed"', 'data-d2-card="coming-up"']) expect(h, s).toContain(s);
   });
   it("queries logged, two or more steps left: the full card directly under Next up", () => {
     const h = page(Q);

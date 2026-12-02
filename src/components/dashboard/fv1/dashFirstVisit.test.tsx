@@ -52,11 +52,10 @@ describe("DFV-A · the pre-query page", () => {
     const at = (s: string) => html.indexOf(s);
 /* RE-POINTED (Dashboard v2, 3 Nov): the set-up card heads the middle column, Getting started heads the left, the empty feed
        is the right column. Top tip is retired; still no task card and no Active queries card before the first query. */
-    for (const s of ['data-d2="left"', 'data-d2="mid"', 'data-d2="right"', 'data-fv1="setup"', 'data-fv2="gs"', 'data-fv2="empty-feed"']) expect(at(s), s).toBeGreaterThan(-1);
-    expect(at('data-fv2="gs"')).toBeGreaterThan(at('data-d2="left"'));
-    expect(at('data-fv2="gs"')).toBeLessThan(at('data-d2="mid"'));
-    expect(at('data-fv1="setup"')).toBeGreaterThan(at('data-d2="mid"'));
-    expect(at('data-fv1="setup"')).toBeLessThan(at('data-d2="right"'));
+    /* RE-POINTED (Dashboard first days v1): ONE start card leads the grid, before the three columns; no sheet */
+    for (const s of ['data-d2="left"', 'data-d2="mid"', 'data-d2="right"', 'data-fd1="start"', 'data-fv2="empty-feed"']) expect(at(s), s).toBeGreaterThan(-1);
+    expect(at('data-fd1="start"')).toBeLessThan(at('data-d2="left"'));
+    expect(html).not.toContain('data-fv2="gs"');
     expect(at('data-fv2="empty-feed"')).toBeGreaterThan(at('data-d2="right"'));
     expect(html).not.toContain("Top tip");
     expect(html).not.toContain('data-d71="task"');
@@ -68,7 +67,7 @@ describe("DFV-A · the pre-query page", () => {
   it("draws the founding band above the grid, before the set-up card", () => {
     expect(html.indexOf('data-d2-card="founding"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-d2-card="founding"')).toBeLessThan(html.indexOf('data-d2="grid"'));
-    expect(html.indexOf('data-d2="grid"')).toBeLessThan(html.indexOf('data-fv1="setup"'));
+    expect(html.indexOf('data-d2="grid"')).toBeLessThan(html.indexOf('data-fd1="start"'));
     expect(html).not.toContain('class="d59-rule"');
   });
   /* RE-POINTED (Dashboard v3): before the first query the band carries its two outline actions (as the ref's Day one),
@@ -100,14 +99,15 @@ describe("DFV-A · the pre-query page", () => {
 describe("DFV-A · the stored v1 answer still chooses the path where sign-up said nothing", () => {
   it("opens on the question when nothing is stored", () => {
     expect(legacyStartOf(dashPrefsOf(user()), "ms-1")).toBe(null);
-    expect(render([])).toContain('data-asking="1"');
+    /* re-pointed (Dashboard first days v1): the start card asks in its left part */
+    expect(render([])).toContain('data-fv1="question"');
   });
   it("reads the stored v1 answer per manuscript", () => {
     const u = user({ dash: { start: { "ms-1": "notyet", "ms-2": "yes" } } });
     expect(legacyStartOf(dashPrefsOf(u), "ms-1")).toBe("notyet");
     const html = render([], u);
-    expect(html).toContain('data-fv1="path-ready"');
-    expect(html).toContain("Start your contact list");
+    expect(html).toContain('data-path="ready"');
+    expect(html).toContain("You said you haven&#x27;t sent any queries for");
   });
   it("orders Getting started by the answer", () => {
     expect(gsOrder("querying")).toEqual(["manuscript", "query", "agent", "materials", "comps"]);

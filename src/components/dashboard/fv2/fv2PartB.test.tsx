@@ -14,13 +14,18 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 
 import { Dash58 } from "../v58/Dash58";
-import { SetUpCard, SETUP_CHOICES } from "../fv1/SetUpCard";
+import { StartCard, SETUP_CHOICES } from "../fd1/StartCard";
+import { setUpRows } from "../../../lib/setUp";
 import { ManuscriptStatus, type Agent, type Manuscript, type User } from "../../../types";
 import { answerFor, answerWrite, pathAfter, type StartPath } from "../../../lib/dashFirstVisit";
 
 const noop = () => {};
+/* Dashboard first days v1: the set-up card is the start card's left part now (re-pointed from fv1/SetUpCard) */
+const ms0 = { id: "m1", title: "Murphy's Day Out" } as unknown as Manuscript;
 const card = (path: StartPath | null, agents = 0) => renderToStaticMarkup(
-  <SetUpCard loading={false} title="Murphy's Day Out" path={path} onChoose={noop} agents={agents} onImport={noop} onLog={noop} onAddAgent={noop} onDiscover={noop} onComps={noop} />,
+  <StartCard loading={false} title="Murphy's Day Out" first="Ann" path={path} onChoose={noop} onGo={noop} onLight={noop}
+    rows={setUpRows({ path, manuscripts: [ms0], agentCount: agents, scopedQueryCount: 0, versions: [], activeManuscript: ms0 })}
+    waiting={agents ? { name: "Rosalind Achebe", initials: "RA" } : null} />,
 );
 
 describe("FV2-B · the answer is read from sign-up", () => {
@@ -43,26 +48,26 @@ describe("FV2-B · the answer is read from sign-up", () => {
 });
 
 describe("FV2-B · the card", () => {
-  it("states each answer as a sentence, with Not right? Change it", () => {
+  it("states each answer as a sentence (first days v1's words), with Change it", () => {
     expect(card("querying")).toContain("You said you&#x27;ve already sent some queries for <em>Murphy&#x27;s Day Out</em>.");
-    expect(card("ready")).toContain("You said <em>Murphy&#x27;s Day Out</em> is ready, and you haven&#x27;t sent any queries yet.");
+    expect(card("ready")).toContain("You said you haven&#x27;t sent any queries for <em>Murphy&#x27;s Day Out</em> yet.");
     expect(card("writing")).toContain("You said <em>Murphy&#x27;s Day Out</em> is still being written.");
     expect(card("revising")).toContain("You said <em>Murphy&#x27;s Day Out</em> is in revision.");
-    for (const p of ["querying", "ready", "writing", "revising"] as const) expect(card(p)).toContain(">Not right? Change it<");
+    for (const p of ["querying", "ready", "writing", "revising"] as const) expect(card(p)).toContain(">Change it<");
     expect(card("querying")).not.toContain('role="radiogroup"');
   });
-  it("draws each path's heading, text and actions", () => {
-    expect(card("querying")).toContain(">Bring your tracker across<");
-    expect(card("ready")).toContain(">Start your contact list<");
-    expect(card("writing")).toContain(">Get ahead while you write<");
-    expect(card("revising")).toContain(">Get ahead while you revise<");
-    expect(card("writing")).toContain("Pick three comparable titles, start a shortlist of agents who&#x27;d suit the book, and draft your query letter. Querying can wait until the book&#x27;s ready.");
-    expect(card("writing")).toContain('data-fv1="go-comps"');
+  it("draws each path's step and its button", () => {
+    expect(card("querying")).toContain(">Import your tracker<");
+    expect(card("querying")).toContain(">Log them one at a time<");
+    expect(card("ready")).toContain(">Add an agent<");
+    expect(card("writing")).toContain(">Add comparable titles<");
+    expect(card("writing")).toContain('data-go="comps"');
   });
-  it("one agent, no query: the answer line is hidden and the path says so", () => {
+  it("one agent, no query: the agent is named over Log a query, and the answer line stays", () => {
     const html = card("ready", 1);
-    expect(html).toContain(">You have 1 agent on file<");
-    expect(html).not.toContain('data-fv1="answer"');
+    expect(html).toContain("is on your contact list.");
+    expect(html).toContain('data-go="log"');
+    expect(html).toContain('data-fv1="answer"');
   });
   it("nothing said: the question, the three answers, and no Done", () => {
     const html = card(null);
@@ -86,8 +91,8 @@ describe("FV2-B · the page reads the account's answer", () => {
     </MemoryRouter>,
   );
   it("ready, not querying, from the stage 'starting'", () => {
-    expect(page("starting")).toContain('data-fv1="path-ready"');
-    expect(page("starting")).toContain("is ready, and you haven&#x27;t sent any queries yet.");
+    expect(page("starting")).toContain('data-path="ready"');
+    expect(page("starting")).toContain("You said you haven&#x27;t sent any queries for <em>The Lantern Keepers</em> yet.");
   });
-  it("already querying, from the stage 'early'", () => expect(page("early")).toContain('data-fv1="path-querying"'));
+  it("already querying, from the stage 'early'", () => expect(page("early")).toContain('data-path="querying"'));
 });
