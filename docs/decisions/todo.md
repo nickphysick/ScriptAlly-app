@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do desks v1, 2 Dec 2026 — branch `todo-desks-v1`, on dev, NOT merged; report reports/todo-desks-v1/REPORT.md)
+
+- **Every desk in the agreed layout** (design-refs/todo-desks-v1; ws/todoDesks.css, loaded last): the slim timeline under the headline (no card or band; one-line labels; middle points at 40); the other ways out in the footer as plain words with their icon (`DeskExits`) — nudge: Close it, Give it longer; gone quiet: Nudge {first} instead unless no reply means no; send: Withdraw it, Snooze; offer: none; own: Delete it, Snooze; housekeeping: Snooze, I don't know. Snooze only there (S too).
+- **One filled button**: the open step's navy edge and #f8f9fc, its own button filled (`tdx-own`); a picked tile is outlined, never filled; Log it fills when every step is answered ("Ready to log").
+- **Every finished step with a Change folds** (DeskSteps; the nudge desk's own steps). The label spread measures again after fonts and on resize.
+- **The preview card's Next foot** is the desk's (lib/todoDeskNext `deskNext`, WsPreview `NextFoot`), inside the card's frame; the card's own Foot stays hidden.
+- **Offer**: navy (bar underline #a9b6c9, the line to "Answer by" hatched in the tint); "Still deciding" is the desk's hold (`offerHold`, the offer's snooze, back the day before the answer is due). **Own task** (WsOwnDesk): the task as the headline, Added → wanted by → Today, "Is it done?", Tick it off.
+- Prefix `tdx-` (`tdk-` is a retired pane's, locked out). Locks: tests/e2e/todoDesks.measure.ts (seeded); todoDeskNext, todoDesks, todoDesksRulings tests.
+
 ## Current state (Nudge or close v1, and Dismiss made honest, 2 Dec 2026 — branch `todo-nudge-close-v1`, on dev, NOT merged; report reports/todo-nudge-close-v1/REPORT.md)
 
 - **The agent's policy is on the desk's timeline at the reply date, and nowhere else** (lib/replyPolicyLine `policyLine`, read through lib/taskPrecedence `nrmnSaved`: the query's `nrmnOverride` first, then the agent's raw `noResponseMeansNo`; not saved = no line). "No reply means no" is rust, and so is that date's ring (set inline: a stylesheet rule loses to the node's inline stage colour). The node stays v3.2's hollow ring, shared by every computed date.
