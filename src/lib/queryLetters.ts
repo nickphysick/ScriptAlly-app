@@ -92,18 +92,19 @@ export function resolveLetters(
 }
 
 /**
- * Query letters v5 — the manuscript's queries that have NO LETTER PICKED: not withdrawn, `traceLetter` "none" and no
- * `sentVersions` recorded (the `unrecorded` test above, the one reading). The striped band counts them and Pick them
- * lists them. A query the first letter is credited with by the Original rule is still one of them until it is picked:
- * the credit is a derivation, never a record.
+ * Query letters v5 — the manuscript's queries that have NO LETTER PICKED and that NO LETTER COUNTS: not withdrawn,
+ * `traceLetter` "none", no `sentVersions` recorded (the `unrecorded` test above), and not resolved to a letter by
+ * `resolveLetters`. Ruling 2 (Nick, 2 Dec): a query sent before the first letter existed is credited to it by the
+ * Original rule, is on that letter's figure, and so is NOT in the band or in Pick them.
  */
 export function unpickedQueries(msId: string, queries: readonly Query[], versions: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[]): Query[] {
-  return queries.filter((q) => q.manuscriptId === msId && q.status !== QueryStatus.WITHDRAWN && unrecorded(q, versions, packages));
+  const resolved = resolveLetters(msId, queries, versions, packages);
+  return queries.filter((q) => q.manuscriptId === msId && q.status !== QueryStatus.WITHDRAWN && unrecorded(q, versions, packages) && !resolved.get(q.id));
 }
 
 /** How many queries the FIRST letter's save would credit (Part D's note). Withdrawn queries are not counted. */
 export function earlierUnrecorded(msId: string, queries: readonly Query[], versions: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[]): number {
-  return unpickedQueries(msId, queries, versions, packages).length;
+  return queries.filter((q) => q.manuscriptId === msId && q.status !== QueryStatus.WITHDRAWN && unrecorded(q, versions, packages)).length;
 }
 
 export interface LetterFacts {

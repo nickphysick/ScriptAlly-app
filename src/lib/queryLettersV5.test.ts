@@ -34,11 +34,21 @@ describe("unpickedQueries — no letter traced, no sent versions, not withdrawn"
     Q("pkgnone", "2026-04-01", { sentHow: "package", packageId: "pnone", sentPackageId: "pnone" }),
   ];
   const ids = unpickedQueries("m1", qs, vs, pk).map((q) => q.id).sort();
-  it("lists the unrecorded queries, including one the first letter is credited with", () => expect(ids).toEqual(["early", "free", "pkgnone"]));
+  it("lists the unrecorded queries the letters do not count", () => expect(ids).toEqual(["free", "pkgnone"]));
+  it("a query sent before the first letter is on that letter's figure and NOT in the band (ruling 2, 2 Dec)", () => {
+    const f = letterFacts(vs[0], qs, resolveLetters("m1", qs, vs, pk), new Map());
+    expect(f.qs.map((q) => q.id)).toContain("early");
+    expect(ids).not.toContain("early");
+  });
+  it("nothing the letters count is in the band", () => {
+    const counted = new Set(letterFacts(vs[0], qs, resolveLetters("m1", qs, vs, pk), new Map()).qs.map((q) => q.id));
+    for (const id of ids) expect(counted.has(id), id).toBe(false);
+  });
   it("leaves out withdrawn, another manuscript's, picked, recorded-without-a-letter and package-traced queries", () => {
     for (const id of ["gone", "other", "picked", "synonly", "viapkg"]) expect(ids).not.toContain(id);
   });
-  it("is the same reading as earlierUnrecorded (one derivation, not two)", () => expect(earlierUnrecorded("m1", qs, vs, pk)).toBe(ids.length));
+  it("earlierUnrecorded still counts every unrecorded query, the credited one included (the first letter's note)", () => expect(earlierUnrecorded("m1", qs, vs, pk)).toBe(3));
+  it("with no letter yet, the two readings agree", () => expect(unpickedQueries("m1", qs, [SYN], pk).length).toBe(earlierUnrecorded("m1", qs, [SYN], pk)));
   it("a pick (sentVersions written) takes the query out", () => {
     const after = qs.map((q) => (q.id === "free" ? { ...q, sentVersions: ["a"] } : q));
     expect(unpickedQueries("m1", after, vs, pk).map((q) => q.id)).not.toContain("free");
