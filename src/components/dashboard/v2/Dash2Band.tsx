@@ -36,7 +36,9 @@ export const Dash2Band: React.FC<{
   marks?: readonly StageMark[];
   onRecord: () => void;
   onAddAgent: () => void;
-}> = ({ loading, title, author, weeks = null, marks = [], onRecord, onAddAgent }) => (
+  /** Dashboard first days v1: no buttons until the first query on this manuscript */
+  buttons?: boolean;
+}> = ({ loading, title, author, weeks = null, marks = [], onRecord, onAddAgent, buttons = true }) => (
   <header className="d2-band" data-d2="band" data-loading={loading ? "1" : "0"}>
     <div className="d2-bandtx">
       {!loading && weeks != null && <p className="d2-wq" data-d2="weeks-tag">{weeksTag(weeks)}</p>}
@@ -53,9 +55,11 @@ export const Dash2Band: React.FC<{
         ))}
       </ul>
     )}
-    <div className="d2-acts" data-d2="buttons">
-      <button type="button" className="d2-pill" data-d2="record" aria-label="Record a response" onClick={onRecord}><Reply /><span>Record a response</span></button>
-      <button type="button" className="d2-pill" data-d2="add-agent" aria-label="Add an agent" onClick={onAddAgent}><AddPerson /><span>Add an agent</span></button>
-    </div>
+    {buttons && (
+      <div className="d2-acts" data-d2="buttons">
+        <button type="button" className="d2-pill" data-d2="record" aria-label="Record a response" onClick={onRecord}><Reply /><span>Record a response</span></button>
+        <button type="button" className="d2-pill" data-d2="add-agent" aria-label="Add an agent" onClick={onAddAgent}><AddPerson /><span>Add an agent</span></button>
+      </div>
+    )}
   </header>
 );

@@ -410,7 +410,8 @@ const WEEK = 7 * 86_400_000;
 
 export const FIRST_POINT = {
   title: "Your first query is out.",
-  line: "The line starts here and grows each week as you send more. Replies, requests and passes show up on it as they happen.",
+  /* Dashboard first days v1, Phase 2 */
+  line: "We'll keep the tally here as you send more.",
 } as const;
 export const BETWEEN = {
   title: "Between rounds.",

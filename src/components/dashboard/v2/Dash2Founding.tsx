@@ -83,7 +83,10 @@ export const Dash2Founding: React.FC<{
   noLast?: boolean;
   /** Your notes v1: the strip's "All your notes" link (dashboard-v2-2's `.fwb-last a`); absent → no link */
   onAllNotes?: () => void;
-}> = ({ loading, uid, seenTier, onSeen, folded, onFold, noLast = false, onAllNotes }) => {
+  /** Dashboard first days v1: until the writer's second Getting started step is done, the strip says this in place of the
+   *  rank and the Like / Don't like / Idea buttons; null → as built */
+  welcome?: string | null;
+}> = ({ loading, uid, seenTier, onSeen, folded, onFold, noLast = false, onAllNotes, welcome = null }) => {
   const { loading: sLoading, error: sError, stats, aided } = useFoundingStats(uid);
   const notes = useLatestNote(uid);
   const [howOpen, setHowOpen] = useState(false);
@@ -161,6 +164,18 @@ export const Dash2Founding: React.FC<{
     role: "group", "aria-label": "Founding writer", "data-d2-card": "founding", "data-loading": busy ? "1" : "0",
     "data-tier": busy ? undefined : tier, "data-done": busy ? undefined : done,
   } as const;
+
+  if (welcome) {
+    return (
+      <section {...common} className="sband sband--rose d22-fw is-folded fd1-fw" data-folded="1" data-fd1="welcome">
+        <div className="d22-strip">
+          <span className="d22-fbadge" aria-hidden="true">{busy ? null : <Art tier={tier} />}</span>
+          {tag}
+          <span className="d22-fstat" data-d2="fw-welcome">{welcome}</span>
+        </div>
+      </section>
+    );
+  }
 
   if (showFolded) {
     const fs = foldStatus(tier, done);

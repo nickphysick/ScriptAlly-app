@@ -16,6 +16,7 @@ import { openQueryPanel, openResponse, responseHosted } from "../../../lib/query
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
+import { ActivityType } from "../../../types";
 import type { Activity, Agent, Manuscript, ManuscriptStatus, ManuscriptVersion, Query, SmartImportUsage, Task, TaskFlag, User, UserTask } from "../../../types";
 import { scopeActivities, scopeQueries, scopeTasks } from "../../../lib/manuscriptScope";
 import { localYMD } from "../../../lib/shellSidebar";
@@ -46,6 +47,7 @@ import { StartCard } from "../fd1/StartCard";
 import type { SetUpCardKey } from "../../../lib/setUp";
 import { GsSheet } from "../fv2/GsSheet";
 import { EmptyFeed } from "../fv2/EmptyFeed";
+import { ChartQuiet, WithYouQuiet } from "../fd1/Quiet";
 import { ResumeCard } from "../fv2/ResumeCard";
 import { LoadFailed } from "../../notes/LoadFailed";
 import type { PageLoadFailure } from "../../notes/useLoadFailure";
@@ -126,6 +128,8 @@ export interface Dash58Props {
 
 /** Dashboard first visit v2 (Part A): the task card's last "Then:" while the Getting started sheet is open. */
 export const THEN_FINISH_GS = "finish getting started";
+/** Dashboard first days v1, Phase 2: the founding strip's line until the second Getting started step is done. */
+export const foundingWelcome = (first: string): string => `You're one of the first writers here${first ? `, ${first}` : ""}. Thanks for coming early.`;
 
 /** Dashboard feed v1, Part C: the founding card's footer line on this page. */
 export const FOUNDING_RANKS_F1 = "Top contributors win a weekly prize.";
@@ -605,6 +609,17 @@ export const Dash58: React.FC<Dash58Props> = ({
   const going = useMemo(() => (loading ? null : howItsGoing(scopedQueries, scopedActivities, agents, now.getTime())), [loading, scopedQueries, scopedActivities, agents, now]);
   const author = (currentUser?.name ?? "").trim();
   const title = (activeManuscript?.title ?? "").trim();
+  /* the empty feed's two entries, derived: the book's own date (else its MANUSCRIPT_ADDED activity) and the account's */
+  const feedDate = (iso: string | null | undefined): string | null => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isFinite(t)) return null;
+    const d = new Date(t);
+    return localYMD(t) === localYMD(now.getTime()) ? "today" : `${d.getDate()} ${MONTHS_SHORT[d.getMonth()] ?? ""}`;
+  };
+  const feedMs = activeManuscript ? {
+    title: title || "your manuscript",
+    date: feedDate(activeManuscript.createdDate ?? scopedActivities.find((a) => a.activityType === ActivityType.MANUSCRIPT_ADDED)?.date),
+  } : null;
 
   /* ── first visit v2 (Part G): the nudge-email ask — once per account, after its first query, under that query's row ── */
   const [reminderSaid, setReminderSaid] = useState<"yes" | "not_now" | null>(null);
@@ -647,7 +662,9 @@ export const Dash58: React.FC<Dash58Props> = ({
           <Dash2Band loading={loading} title={title} author={author}
             weeks={loading || loadFail ? null : wholeWeeksQuerying(scopedQueries, now)}
             marks={loading || loadFail ? [] : marks}
-            onRecord={() => onNavigate("queries", "Record a response")} onAddAgent={() => onNavigate("agents", "Add an agent")} />
+            onRecord={() => onNavigate("queries", "Record a response")} onAddAgent={() => onNavigate("agents", "Add an agent")}
+            /* Dashboard first days v1 · Phase 2: no header buttons until the first query on this manuscript */
+            buttons={!pre} />
           {/* ⚠️ DASHBOARD v2.2 (Part A; ref design-refs/dashboard-v2-2): the founding writer is a full-width band under the
               navy header, never a card inside a column. */}
           {/* Part D: the rank last celebrated is `users.foundingSeenTier` (v105's field); never written from the ghost or the example */}
@@ -655,7 +672,9 @@ export const Dash58: React.FC<Dash58Props> = ({
             onSeen={example || !onFoundingSeen ? undefined : onFoundingSeen}
             /* Part E: the fold is `todoPrefs.dash.foundingFolded`, one dotted leaf; absent onPrefs → this view's only */
             folded={prefs.foundingFolded} onFold={onPrefs && !example ? (f) => onPrefs(foundingFoldWrite(f)) : undefined}
-            onAllNotes={example ? undefined : () => navigate("/your-notes")} />
+            onAllNotes={example ? undefined : () => navigate("/your-notes")}
+            /* Dashboard first days v1 · Phase 2: the welcome line until the second Getting started step is done */
+            welcome={!loading && gsRows.filter((r) => r.done).length < 2 ? foundingWelcome(userFirst) : null} />
           {loadFail ? <LoadFailed words={loadFail.words} onRetry={loadFail.retry} busy={loadFail.busy} probe="dashboard" /> : (
           <div className="d2-grid" data-d2="grid">
             {/* ⚠️ DASHBOARD v3 (ref design-refs/dashboard-v3.html), Phase 2: left — With you (Next up until 29 Nov), Agents on file,
@@ -682,11 +701,13 @@ export const Dash58: React.FC<Dash58Props> = ({
                   <GsSheet loading={loading} rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />
                 </div>
               )}
+              {/* Dashboard first days v1 · Phase 2: With you is in its place before the first query, in words */}
+              {pre && <WithYouQuiet loading={loading} />}
               {agentsCard}
               {gsPlace === "row" && <Dash3GsRow rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />}
             </div>
             <div className="d2-col d2-mid" data-d2="mid">
-              {pre ? null : (
+              {pre ? <ChartQuiet loading={loading} /> : (
                 <Dash2Active loading={loading} queries={scopedQueries} activities={scopedActivities} agents={agents}
                   activeCount={activeCount} undatedCount={loading ? 0 : undatedLiveCount(scopedQueries)} now={now} going={going}
                   onAddDates={(ids) => navigate(queriesForIds(ids, UNDATED_FROM))} />
@@ -695,11 +716,11 @@ export const Dash58: React.FC<Dash58Props> = ({
                   its query's slide-out card; the band's link opens the Queries page on Birds-eye; before the first query, the
                   empty state. The bars grow out of the today line on every arrival on the Dashboard. */}
               <ComingUp loading={loading} items={pre ? [] : back.items} total={pre ? 0 : back.total} nowMs={now.getTime()} quietDays={quietDays} active={onDash && !loading}
-                onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} />
+                onOpen={(id) => openQueryPanel(id, "dashboard")} onBirds={() => navigate(`/queries${CU_BIRDS_SEARCH}`)} onLog={logQuery} pre={pre} />
             </div>
             <div className="d2-right" data-d2="right">
               <div className="d2-feed" data-d2="feed">
-                {loading ? <FeedSkeleton /> : pre ? <EmptyFeed /> : (
+                {loading ? <FeedSkeleton /> : pre ? <EmptyFeed manuscript={feedMs} joined={feedDate(currentUser?.trialStartDate)} /> : (
                   <F1Feed loading={loading} activities={scopedActivities} queries={queries} agents={agents} manuscripts={manuscripts} userName={author} now={now}
                     needsYou={needsYou}
                     under={reminderNode && firstQuery ? { queryId: firstQuery.id, node: reminderNode } : null} />
