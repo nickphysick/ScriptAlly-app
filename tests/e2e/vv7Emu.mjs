@@ -1,18 +1,20 @@
 /**
- * Versions v6 — the VV6 locks' emulator fixture. EMULATOR ONLY (demo-scriptally; refused anywhere else).
+ * Versions v7 — the VV7 locks' emulator fixture (v6's vv6Emu.mjs, extended; v6's was deleted with its locks). EMULATOR ONLY (demo-scriptally; refused anywhere else).
  *
- *   node tests/e2e/vv6Emu.mjs seed        write every vv6- document on the harness account (wipes vv6- first)
- *   node tests/e2e/vv6Emu.mjs facts       what the page should show, worked out HERE from the raw documents
- *   node tests/e2e/vv6Emu.mjs ms [id]     one manuscript document, keys sorted (Undo's exact check)
- *   node tests/e2e/vv6Emu.mjs founding on|off   the harness account's founding flag (users/{uid}/private/entitlement),
+ *   node tests/e2e/vv7Emu.mjs seed        write every vv7- document on the harness account (wipes vv7- first)
+ *   node tests/e2e/vv7Emu.mjs facts       what the page should show, worked out HERE from the raw documents
+ *   node tests/e2e/vv7Emu.mjs ms [id]     one manuscript document, keys sorted (Undo's exact check)
+ *   node tests/e2e/vv7Emu.mjs founding on|off   the harness account's founding flag (users/{uid}/private/entitlement),
  *                                         which the founding writer band reads; the server writes it in real life
  *
  * Three books, the ref's three states (design-refs/versions-v6, its `seed()`; names, dates and figures invented):
- *   · vv6-ms     "everyday": Original 14 sent (9 replied, 1 asked for more), Prologue cut 12 (8/3, 1 full),
+ *   · vv7-ms     "everyday": Original 14 sent (9 replied, 1 asked for more), Prologue cut 12 (8/3, 1 full),
  *                Fast-paced opening IN USE 9 (4/3, 1 full), World-building first 6 (5/0), Dual timeline unsent;
  *                plus 4 queries with no version recorded (the notice).
- *   · vv6-early  "just started": Original 14 (9/1) and Prologue cut IN USE with 3 sent (1/1) — one ranked version.
- *   · vv6-fresh  "day one": no versions, no queries.
+ *   · vv7-early  "just started": Original 14 (9/1) and Prologue cut IN USE with 3 sent (1/1) — one ranked version.
+ *   · vv7-early  "just started" (screen 10 only): Original 8 sent (5/1) and Prologue cut IN USE with 3 sent (1/1).
+ *   · vv7-fresh  "day one": no versions, no queries.
+ *   · vv7-pre    "first save" (screen 12 only): no versions, 6 queries already out.
  *
  * ⚠️ EVERY e2e:emu RUN IMPORTS THE COMMITTED SNAPSHOT AND EXPORTS NOTHING, so a seed lasts as long as this run's
  *    emulators and cannot leave residue for the next one.
@@ -28,14 +30,14 @@ assertTarget(EMULATOR_PROJECT);
 process.env.FIRESTORE_EMULATOR_HOST = EMULATOR_HOSTS.firestore;
 const require = createRequire(resolve(ROOT, "functions/package.json"));
 const admin = require("firebase-admin");
-const db = admin.initializeApp({ projectId: EMULATOR_PROJECT }, "vv6-emu").firestore();
+const db = admin.initializeApp({ projectId: EMULATOR_PROJECT }, "vv7-emu").firestore();
 const { Timestamp } = admin.firestore;
 const { uid } = JSON.parse(readFileSync(resolve(ROOT, "tests/emulator-seed/harness.json"), "utf8"));
 const U = (p) => db.doc(`users/${uid}/${p}`);
 const noon = (day) => `${day}T12:00:00.000Z`;
 const sortKeys = (o) => Array.isArray(o) ? o.map(sortKeys) : o && typeof o === "object" && !(o instanceof Timestamp) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o;
 
-export const MS = "vv6-ms", EARLY = "vv6-early", FRESH = "vv6-fresh";
+export const MS = "vv7-ms", EARLY = "vv7-early", FRESH = "vv7-fresh", PRE = "vv7-pre";
 const NAMES = [["Odile Fenn", "Fenn Literary"], ["Barnaby Cole", "Cole & Pike"], ["Ruth Amari", "Amari Agency"], ["Theo Lansing", "Lansing House"],
   ["Mina Sato", "Sato Literary"], ["Ewan Price", "Price & Holt"], ["Clara Voss", "Voss Books"], ["Idris Lake", "Lake Associates"],
   ["Frieda Moss", "Moss Literary"], ["Gil Hartley", "Hartley Agency"], ["Hana Ito", "Ito & Grey"], ["Joel Ferrer", "Ferrer Lit"]];
@@ -50,14 +52,15 @@ const BOOKS = {
       { n: 2, name: "Fast-paced opening", parent: 1, saved: "2026-10-02", q: [9, 4, 3, 1], changes: ["Moved the harbour scene to page 1", "Stated the premise on page 3", "Trimmed chapter two"], words: 89100, use: true },
       { n: 3, name: "World-building first", parent: 0, saved: "2026-07-20", q: [6, 5, 0, 0], changes: ["Added a passage of world-building before chapter one"], words: 93200 },
       { n: 4, name: "Dual timeline", parent: 2, saved: "2026-11-14", q: [0, 0, 0, 0], changes: ["Alternated the two timelines from chapter one"], words: 90400 },
+      { n: 5, name: "Present tense", parent: 1, saved: "2026-07-25", q: [5, 3, 1, 0], changes: ["Rewrote chapter one in the present tense"], words: 89800, archived: "2026-09-30" },
     ],
     unrecorded: 4,
   },
   [EARLY]: {
-    title: "The Salt Ledger (early)",
+    title: "The Salt Road",
     versions: [
-      { n: 0, name: "Original", parent: null, saved: "2026-05-12", q: [14, 9, 1, 0] },
-      { n: 1, name: "Prologue cut", parent: 0, saved: "2026-07-03", q: [3, 1, 1, 0], changes: ["Cut the prologue", "Opened on chapter one"], words: 89500, use: true },
+      { n: 0, name: "Original", parent: null, saved: "2026-09-20", q: [8, 5, 1, 0] },
+      { n: 1, name: "Prologue cut", parent: 0, saved: "2026-11-04", q: [3, 1, 1, 0], changes: ["Cut the prologue", "Opened on chapter one"], words: 89500, use: true },
     ],
     unrecorded: 0,
   },
@@ -68,7 +71,7 @@ async function wipe() {
   for (const c of ["activities", "agents", "manuscripts", "queries"]) {
     const s = await db.collection(`users/${uid}/${c}`).get();
     for (const d of s.docs) {
-      if (!d.id.startsWith("vv6-")) continue;
+      if (!d.id.startsWith("vv7-")) continue;
       if (c === "queries") for (const a of (await d.ref.collection("activity").get()).docs) await a.ref.delete();
       await d.ref.delete(); n++;
     }
@@ -79,11 +82,11 @@ async function wipe() {
 const day = (base, k) => new Date(Date.parse(`${base}T12:00:00Z`) + k * 864e5).toISOString().slice(0, 10);
 let qn = 0;
 async function query(book, stamp, sent, steps, status) {
-  const id = `vv6-q-${qn++}`;
+  const id = `vv7-q-${qn++}`;
   const ag = qn % NAMES.length;
   const at = (st) => steps.find((s) => s[0] === st)?.[1];
   await U(`queries/${id}`).set({
-    id, userId: uid, manuscriptId: book, agentId: `vv6-ag-${ag}`, packageId: "", status, dateSent: noon(sent), personalisationNotes: "", sendMethod: "Email",
+    id, userId: uid, manuscriptId: book, agentId: `vv7-ag-${ag}`, packageId: "", status, dateSent: noon(sent), personalisationNotes: "", sendMethod: "Email",
     ...(stamp ? { bookVersionId: stamp } : {}),
     ...(at("Partial Requested") ? { partialRequestedDate: noon(at("Partial Requested")) } : {}),
     ...(at("Full Requested") ? { fullRequestedDate: noon(at("Full Requested")) } : {}),
@@ -93,7 +96,7 @@ async function query(book, stamp, sent, steps, status) {
   for (const [st, d] of [["Queried", sent], ...steps]) {
     const slug = st.toLowerCase().replace(/[^a-z]+/g, "-");
     await U(`queries/${id}/activity/act-status-${slug}-${id}`).set({ type: st, resultingStatus: st, createdAt: Timestamp.fromMillis(Date.parse(noon(d))), note: st, queryId: id, reconstructed: true });
-    const fid = `vv6-act-${id}-${slug}`;
+    const fid = `vv7-act-${id}-${slug}`;
     await U(`activities/${fid}`).set({ id: fid, userId: uid, queryId: id, manuscriptId: book, activityType: st === "Queried" ? "Query Sent" : "Status Changed",
       description: st === "Queried" ? `Query sent to ${NAMES[ag][0]} at ${NAMES[ag][1]}` : `${st} — ${NAMES[ag][0]}`, date: noon(d), details: "", resultingStatus: st });
   }
@@ -102,7 +105,7 @@ async function query(book, stamp, sent, steps, status) {
 async function seed() {
   const wiped = await wipe();
   for (let i = 0; i < NAMES.length; i++) {
-    await U(`agents/vv6-ag-${i}`).set({ id: `vv6-ag-${i}`, userId: uid, name: NAMES[i][0], agency: NAMES[i][1], email: "", website: "", genres: ["Thriller"], mswlNotes: "",
+    await U(`agents/vv7-ag-${i}`).set({ id: `vv7-ag-${i}`, userId: uid, name: NAMES[i][0], agency: NAMES[i][1], email: "", website: "", genres: ["Thriller"], mswlNotes: "",
       submissionStatus: "Open", responseTimeWeeks: 8, submissionMethod: "Email", materialsRequired: [], createdDate: noon("2026-01-02") });
   }
   for (const [book, b] of Object.entries(BOOKS)) {
@@ -111,7 +114,8 @@ async function seed() {
     await U(`manuscripts/${book}`).set({ id: book, userId: uid, title: b.title, genre: "Thriller", ageCategory: "Adult", wordCount: 92000, logline: "A harbour, a ledger, a tide.",
       comps: [], status: "Querying", statusChangedDate: noon("2026-05-01"),
       bookVersions: b.versions.map((v) => ({ id: vid(v.n), name: v.name, kind: v.n ? "revision" : "initial", createdDate: v.saved, num: v.n,
-        ...(v.n ? { parentId: vid(v.parent), changes: v.changes, wordCount: v.words } : { original: true }) })),
+        ...(v.n ? { parentId: vid(v.parent), changes: v.changes, wordCount: v.words } : { original: true }),
+        ...(v.archived ? { archived: true, archivedDate: v.archived } : {}) })),
       inUseBookVersionId: vid(use.n), bookVersionSeq: Math.max(...b.versions.map((v) => v.n)) });
     for (const v of b.versions) {
       const [sent, rep, more, full] = v.q;
@@ -128,18 +132,21 @@ async function seed() {
   }
   await U(`manuscripts/${FRESH}`).set({ id: FRESH, userId: uid, title: "Dead Reckoning", genre: "Thriller", ageCategory: "Adult", wordCount: 70000, logline: "A navigator's last chart.",
     comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
-  console.log(`seeded vv6 (${uid}) — wiped ${wiped}, wrote 3 books, ${NAMES.length} agents, ${qn} queries`);
+  await U(`manuscripts/${PRE}`).set({ id: PRE, userId: uid, title: "The Salt Road (day one)", genre: "Thriller", ageCategory: "Adult", wordCount: 92000, logline: "A road, a ledger, a tide.",
+    comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
+  for (let k = 0; k < 6; k++) await query(PRE, null, day("2026-09-21", k * 9), [], "Queried");
+  console.log(`seeded vv7 (${uid}) — wiped ${wiped}, wrote 4 books, ${NAMES.length} agents, ${qn} queries`);
 }
 
 /** Per book: each version's sent / replied / asked for more / asked for the full, from the raw documents. */
 async function facts() {
   const out = {};
-  const qsAll = (await db.collection(`users/${uid}/queries`).get()).docs.map((d) => d.data()).filter((q) => q.id.startsWith("vv6-"));
-  const feed = (await db.collection(`users/${uid}/activities`).get()).docs.map((d) => d.data()).filter((a) => a.id.startsWith("vv6-"));
+  const qsAll = (await db.collection(`users/${uid}/queries`).get()).docs.map((d) => d.data()).filter((q) => q.id.startsWith("vv7-"));
+  const feed = (await db.collection(`users/${uid}/activities`).get()).docs.map((d) => d.data()).filter((a) => a.id.startsWith("vv7-"));
   const MORE = new Set(["Partial Requested", "Partial Sent", "Full Requested", "Full Sent", "Revise & Resubmit", "Resubmitted", "Offer", "Signed"]);
   const FULL = new Set(["Full Requested", "Full Sent", "Offer", "Signed"]);
   const hist = (q) => [q.status, ...feed.filter((a) => a.queryId === q.id).map((a) => a.resultingStatus)];
-  for (const book of [MS, EARLY, FRESH]) {
+  for (const book of [MS, EARLY, FRESH, PRE]) {
     const ms = (await U(`manuscripts/${book}`).get()).data();
     const vs = ms.bookVersions ?? [];
     const orig = vs.find((v) => v.original);
@@ -152,6 +159,7 @@ async function facts() {
         const mine = counted.filter((q) => of(q) === v.id);
         const asked = mine.filter((q) => hist(q).some((s) => MORE.has(s)));
         return { id: v.id, num: v.num, name: v.name, original: !!v.original, archived: !!v.archived, parentId: v.parentId ?? null,
+          saved: v.createdDate, changes: v.changes ?? [],
           sent: mine.length, replied: mine.filter((q) => hist(q).some((s) => s && s !== "Queried" && s !== "No Response" && s !== "Withdrawn")).length,
           more: asked.length, full: asked.filter((q) => hist(q).some((s) => FULL.has(s))).length };
       }),
@@ -165,5 +173,5 @@ if (cmd === "seed") await seed();
 else if (cmd === "facts") await facts();
 else if (cmd === "ms") console.log(JSON.stringify(sortKeys((await U(`manuscripts/${process.argv[3] ?? MS}`).get()).data() ?? null)));
 else if (cmd === "founding") { await U("private/entitlement").set({ founding: process.argv[3] !== "off" }, { merge: true }); console.log(`founding ${process.argv[3] !== "off"}`); }
-else { console.error("usage: vv6Emu.mjs seed|facts|ms [id]|founding on|off"); process.exit(2); }
+else { console.error("usage: vv7Emu.mjs seed|facts|ms [id]|founding on|off"); process.exit(2); }
 process.exit(0);

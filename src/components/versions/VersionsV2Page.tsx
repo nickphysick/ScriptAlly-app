@@ -85,6 +85,19 @@ const scrollerOf = (el: HTMLElement | null): { sc: HTMLElement | null; stuck: nu
   return { sc, stuck };
 };
 
+/**
+ * Query letters v5's QlPop opens BELOW its anchor and never flips (letters/v5 is import-only here). It follows the page
+ * as it scrolls, so before opening one near the foot of the screen the page scrolls just enough to leave it room.
+ */
+const POP_ROOM = 300;
+const roomFor = (anchor: HTMLElement) => {
+  const { sc } = scrollerOf(anchor);
+  if (!sc) return;
+  const bottom = Math.min(sc.getBoundingClientRect().bottom, window.innerHeight);
+  const short = anchor.getBoundingClientRect().bottom + POP_ROOM - bottom;
+  if (short > 0) sc.scrollBy({ top: short });
+};
+
 export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: string) => void; active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
   const { manuscripts, packages, queries, activities, agents, versions: materials, currentUser, collectionsReady, writeVersionChange, updateUserPaths } = db;
@@ -344,13 +357,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                   {un ? <V7Notice n={un} onPick={openPick} /> : null}
                   <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
                     onSelect={(id, how) => select(id, how !== "key")}
-                    onUsePop={(anchor) => setPop((p) => (p?.kind === "use" ? null : { kind: "use", anchor }))} />
+                    onUsePop={(anchor) => { if (pop?.kind !== "use") roomFor(anchor); setPop((p) => (p?.kind === "use" ? null : { kind: "use", anchor })); }} />
                   {selV ? (
                     <div className="v7-sheet v7-sheet--open">
                       <V7Open ms={ms} m={m} v={selV} agents={agentById} stampKey={stampKey}
                         onEdit={onEdit}
                         onUse={() => void onUse(selV.id)}
-                        onArchiveAsk={(anchor) => setPop((p) => (p?.kind === "arch" ? null : { kind: "arch", anchor }))}
+                        onArchiveAsk={(anchor) => { if (pop?.kind !== "arch") roomFor(anchor); setPop((p) => (p?.kind === "arch" ? null : { kind: "arch", anchor })); }}
                         archOpen={pop?.kind === "arch"}
                         onNewFrom={() => openNew(selV.id)}
                         onOpen={(id) => select(id, true)}

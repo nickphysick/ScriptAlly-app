@@ -1,6 +1,57 @@
 # Versions — `/manuscripts/versions`
 
-## Current state (Versions v6, 17 Nov 2026, branch `versions-v6`)
+## Current state (Versions v7, the family tree, 2 Dec 2026, branch `versions-v7`, desktop)
+
+Built to `design-refs/versions-v7/versions-v7.html` (screens 01–12; enrolled in `design-refs/.refhashes.json`). The ref
+is the oracle for structure, order, copy, spacing and interactions, NOT for parts the app already has: the navy header,
+founding band, StatusDot, version disc, toast, and Query letters v5's journey panel, popover and postmark are the app's.
+Page: `src/components/versions/VersionsV2Page.tsx` (name and route kept); parts in `src/components/versions/v7/`
+(`V7Tree`, `V7Open`, `V7Timeline`, `V7Journeys`, `V7Parts`, `versionsV7.css`); pure helpers in `lib/versionsV7.ts`
+(tree layout, path, arrow moves, card width, connector path, words, `keepInUse`, timeline maths). Data layer unchanged:
+every figure `lib/versionsV2`, every write `lib/bookVersions` + one `db.writeVersionChange` batch, Undo = the snapshot
+before it. Locks: `tests/e2e/versionsV7.measure.ts` (VV7-1…14, H1, H2; emulator, fixture `tests/e2e/vv7Emu.mjs`),
+`versionsPageSmoke.test.tsx`, `firstSave.test.tsx`, `lib/versionsV7.test.ts`. Retired: `tests/e2e/RETIRED-versions-v7.md`.
+
+Top to bottom: header ("{n} versions" / "1 version" / "No versions yet", "of {title}", + New version · How it works; no
+Version map) → founding band (founding writers only) → notice ("{n} queries have no version recorded." … Pick them) →
+the tree, no heading and no sheet → the open version on its sheet → "When each version went out" on its sheet → the
+Archived shelf. Day one: the three step cards (no play button). Free: v2's lock in a `.vv2` host; the page root is
+`.vv7` because a `.vv2` root reverts every descendant (`versionsV2.css` `:where(*) { all: revert }`).
+
+## Baked decisions (Versions v7, 2 Dec 2026)
+
+1. The tree: Original top-left; a version's first child continues its row, each later child starts a row below.
+   Columns 72 apart; card width min(276, share), never under 216 — below that the tree box scrolls sideways. Re-laid on
+   resize. Archived versions are not in the tree; a live child joins its nearest live ancestor.
+2. Connectors are squared (22 out, 14 corners), grey #c9c0b2 2px; the open version's path to Original navy 3px; each
+   line has a 24px hit stroke and goes navy 4px on hover.
+3. Cards are four rows of one height with nothing outside the box: band (disc + name, Special Elite 20, two lines at
+   most; navy on the in-use card), fig ("{more} of {sent} asked for more" / "Not sent yet"), funnel on ONE scale (the
+   most-sent live version; faded ghost and four zeros when unsent; Plumage v3's three stage bands read from
+   `lib/stageColours` in code), footer under a dashed rule ("{n} changes" link, or "Where you started" on Original; the
+   In use pill only on the in-use card, with a chevron and popover when more than one version is live).
+4. What changed is never printed on a card: the popover on hover, focus or line hover says "From {parent} to {name}"
+   and the changes ("No changes noted yet" when none); it closes on leave, blur, Escape and scroll. It names the
+   STORED parent, even when that parent is archived.
+5. Selecting lifts the card with a ring and scrolls just enough to show the top of the open sheet without losing the
+   clicked card (`--wpg-stuck-h` respected). A timeline row selects without scrolling. Arrow keys: Left parent, Right
+   first child, Up / Down the nearest card in the row above / below.
+6. Edits are pencils on the open sheet (name, changes, word count; none on Original's name or words), each one
+   `editVersion` batch, toast "Saved." with Undo.
+7. New version: "A new version." / "What did you change?". `saveNewVersion` always makes the new version in use, so the
+   "Use it for new queries" toggle (off by default) is applied with `keepInUse`. The toggle is hidden on the first save,
+   where the first version must be in use. At least one change is required (`saveNewVersion`'s rule): Save is enabled
+   once named and says "Add at least one change." otherwise. A blank word count keeps the parent's.
+8. Pick them: "Which version went?" / "{n} queries to place."; the late line ("Are you sure? This version was saved
+   {laterBy} after you sent the query to {agent}.") shows only when the chosen version was saved after the queried day.
+9. Toasts are the ref's: "{name} saved." (first save: v2's `firstSaveMessage`), "Saved.", "{name} is now in use for new
+   queries. Queries already sent don't change.", "{name} archived. Its results stay.", "{name} is back with your
+   versions.", "{k} queries placed. {n} still to pick." Postmarks: Saved, In use, Back.
+10. "Latest 6 of {n}" and "See all {n} in the Query Centre" count every query with the version, Withdrawn included
+    (`facts.all`); See all opens the Query Centre on those ids (`queriesForIds`).
+11. No new stored fields; `src/types.ts` and `firestore.rules` unchanged.
+
+## Versions v6 (17 Nov 2026, branch `versions-v6`) — superseded by v7
 
 Built to `design-refs/versions-v6/versions-v6.html` (live path `S.mp = 6`, `S.fs = 2`, `S.co = 8`; enrolled in
 `design-refs/.refhashes.json`). Page: `src/components/versions/VersionsV2Page.tsx` (the file keeps its name — App.tsx
@@ -15,7 +66,7 @@ only) → the notice for queries with no version recorded → the list ("{n} ver
 its queries → "Compare your versions" (three measure tiles, one funnel card per version). Day one: header without the
 map, the band, one How it works card. Free: v2's lock, unchanged.
 
-## Baked decisions (17 Nov 2026)
+## v6 baked decisions (17 Nov 2026)
 
 1. The look is the Dashboard's, from its components. Nothing new is invented for cards, buttons or bands. Where the
    Dashboard's part is page-local to another page it is copied beside this page (v6/V6Parts.tsx names each source) and
@@ -40,7 +91,7 @@ map, the band, one How it works card. Free: v2's lock, unchanged.
 12. Archive is the open card's inline confirm and `archiveVersion` for any version but Original and the one in use
     (sent or not). v2's delete of an unsent version is no longer reachable from the page.
 
-## Open items (owners in reports/versions-v6/REPORT.md)
+## v6 open items (owners in reports/versions-v6/REPORT.md)
 
 The How it works film (not built: no play button that does nothing), the two illustrations (swappable placeholders),
 Offer as a fourth funnel piece, archived versions' design, the phone.

@@ -1,0 +1,52 @@
+[
+ {
+  "where": "the fixture: Fast-paced opening has changes",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "hover the link: \"From Prologue cut to Fast-paced opening\"",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "hover the link: every change",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "leaving closes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the line is there",
+  "ok": true,
+  "detail": "{\"x\":676,\"y\":343}"
+ },
+ {
+  "where": "hover the line: \"From Prologue cut to Fast-paced opening\"",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "hover the line: every change",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "focus the link: \"From Prologue cut to Fast-paced opening\"",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "focus the link: every change",
+  "ok": false,
+  "detail": "no popover"
+ },
+ {
+  "where": "Escape closes it",
+  "ok": true,
+  "detail": ""
+ }
+]

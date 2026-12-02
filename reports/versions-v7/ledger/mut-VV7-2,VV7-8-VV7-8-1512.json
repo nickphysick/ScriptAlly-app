@@ -1,0 +1,27 @@
+[
+ {
+  "where": "no horizontal overflow in the scroller",
+  "ok": false,
+  "detail": "2432 vs 1424"
+ },
+ {
+  "where": "none in the document",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "cards at least 216: the tree box does not scroll",
+  "ok": true,
+  "detail": "{\"sw\":2432,\"cw\":1424,\"doc\":0,\"scroll\":\"false\",\"cardW\":276,\"bsw\":1360,\"bcw\":1360}"
+ },
+ {
+  "where": "squeezed: cards stay at 216 and the box scrolls",
+  "ok": true,
+  "detail": "{\"sw\":2432,\"cw\":1424,\"doc\":0,\"scroll\":\"true\",\"cardW\":216,\"bsw\":1092,\"bcw\":700}"
+ },
+ {
+  "where": "squeezed: still no page overflow",
+  "ok": false,
+  "detail": "{\"sw\":2432,\"cw\":1424,\"doc\":0,\"scroll\":\"true\",\"cardW\":216,\"bsw\":1092,\"bcw\":700}"
+ }
+]

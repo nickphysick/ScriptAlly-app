@@ -1,0 +1,42 @@
+[
+ {
+  "where": "the fixture: World-building first has queries and a parent",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"num\":3,\"name\":\"World-building first\",\"original\":false,\"archived\":false,\"parentId\":\"vv7-ms-bv-0\",\"saved\":\"2026-07-20\",\"changes\":[\"Added a passage of world-building before chapter one\"],\"sent\":6,\"replied\":5,\"more\":0,\"full\":0}"
+ },
+ {
+  "where": "archived in the stored manuscript",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "on the Archived shelf",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Bring back is there",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "Bring back: the stored manuscript is as before (the version, its parent link)",
+  "ok": false,
+  "detail": "{\"ageCategory\":\"Adult\",\"bookVersionSeq\":5,\"bookVersions\":[{\"createdDate\":\"2026-05-12\",\"id\":\"vv7-ms-bv-0\",\"kind\":\"initial\",\"name\":\"Original\",\"num\":0,\"original\":t ≠ {\"ageCategory\":\"Adult\",\"bookVersionSeq\":5,\"bookVersions\":[{\"createdDate\":\"2026-05-12\",\"id\":\"vv7-ms-bv-0\",\"kind\":\"initial\",\"name\":\"Original\",\"num\":0,\"original\":t"
+ },
+ {
+  "where": "its card is back",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "its queries are back with it",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"num\":3,\"name\":\"World-building first\",\"original\":false,\"archived\":true,\"parentId\":\"vv7-ms-bv-0\",\"saved\":\"2026-07-20\",\"changes\":[\"Added a passage of world-building before chapter one\"],\"sent\":6,\"replied\":5,\"more\":0,\"full\":0}"
+ },
+ {
+  "where": "the run leaves the manuscript as it found it",
+  "ok": false,
+  "detail": "differs"
+ }
+]

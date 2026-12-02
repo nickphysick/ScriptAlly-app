@@ -1,0 +1,52 @@
+[
+ {
+  "where": "the fixture: Fast-paced opening has changes",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "hover the link: \"From Prologue cut to Fast-paced opening\"",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "hover the link: every change",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "leaving closes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the line is there",
+  "ok": true,
+  "detail": "{\"x\":778,\"y\":748}"
+ },
+ {
+  "where": "hover the line: \"From Prologue cut to Fast-paced opening\"",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "hover the line: every change",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "focus the link: \"From Prologue cut to Fast-paced opening\"",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "focus the link: every change",
+  "ok": true,
+  "detail": "From Prologue cut to Fast-paced opening Moved the harbour scene to page 1 Stated the premise on page 3 Trimmed chapter two"
+ },
+ {
+  "where": "Escape closes it",
+  "ok": true,
+  "detail": ""
+ }
+]

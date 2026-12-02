@@ -1,0 +1,22 @@
+[
+ {
+  "where": "the fixture: Prologue cut has 2 changes",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "Prologue cut: \"2 changes\"",
+  "ok": true,
+  "detail": "2 changes"
+ },
+ {
+  "where": "Original: \"Where you started\"",
+  "ok": true,
+  "detail": "Where you started"
+ },
+ {
+  "where": "the In use pill only on the in-use card",
+  "ok": true,
+  "detail": "vv7-ms-bv-0:0 vv7-ms-bv-1:0 vv7-ms-bv-2:1 vv7-ms-bv-4:0 vv7-ms-bv-3:0"
+ }
+]

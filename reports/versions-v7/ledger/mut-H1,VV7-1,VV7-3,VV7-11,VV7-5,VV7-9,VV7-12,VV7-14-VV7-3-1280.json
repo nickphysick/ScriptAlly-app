@@ -1,0 +1,32 @@
+[
+ {
+  "where": "the fixture has changes to look for",
+  "ok": true,
+  "detail": "8"
+ },
+ {
+  "where": "no changes text in Original",
+  "ok": false,
+  "detail": "Cut the prologue"
+ },
+ {
+  "where": "no changes text in Prologue cut",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "where": "no changes text in Fast-paced opening",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "where": "no changes text in Dual timeline",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "where": "no changes text in World-building first",
+  "ok": true,
+  "detail": "none"
+ }
+]
