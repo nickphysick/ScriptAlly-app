@@ -1,0 +1,1350 @@
+[
+ {
+  "lock": "N5",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "kind": "nudge",
+   "want": "nudge"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": "Daniel’s reply is overdue."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": "Send a nudge, then log it below."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "text": "They reply on pages they asked for",
+   "no": false,
+   "colour": "rgb(107, 96, 88)"
+  }
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "pt": "due",
+   "no": false,
+   "ring": "rgb(159, 179, 200) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": "Or: Close it·Give it longer"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Log it"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 18,
+     "bottom": 560
+    },
+    {
+     "k": "alt",
+     "top": 80,
+     "bottom": 560
+    },
+    {
+     "k": "timeline",
+     "top": 113,
+     "bottom": 377
+    },
+    {
+     "k": "steps",
+     "top": 296,
+     "bottom": 140
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N5",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "kind": "nudge",
+   "want": "nudge"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": "Daniel’s reply is overdue."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": "Send a nudge, then log it below."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "text": "No reply means no",
+   "no": true,
+   "colour": "rgb(122, 63, 49)"
+  }
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "pt": "due",
+   "no": true,
+   "ring": "rgb(122, 63, 49) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": "Or: Close it·Give it longer"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Log it"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 18,
+     "bottom": 560
+    },
+    {
+     "k": "alt",
+     "top": 80,
+     "bottom": 560
+    },
+    {
+     "k": "timeline",
+     "top": 113,
+     "bottom": 377
+    },
+    {
+     "k": "steps",
+     "top": 296,
+     "bottom": 140
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N5",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "kind": "nudge",
+   "want": "nudge"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": "Daniel’s reply is overdue."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": "Send a nudge, then log it below."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": null
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "pt": "due",
+   "no": false,
+   "ring": "rgb(159, 179, 200) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": "Or: Close it·Give it longer"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Log it"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 18,
+     "bottom": 560
+    },
+    {
+     "k": "alt",
+     "top": 80,
+     "bottom": 560
+    },
+    {
+     "k": "timeline",
+     "top": 113,
+     "bottom": 395
+    },
+    {
+     "k": "steps",
+     "top": 278,
+     "bottom": 158
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N5",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "kind": "close",
+   "want": "close"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": "No reply from Aisha, and no reply means no."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": "Close it, or give it longer."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "text": "No reply means no",
+   "no": true,
+   "colour": "rgb(122, 63, 49)"
+  }
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "pt": "up",
+   "no": true,
+   "ring": "rgb(122, 63, 49) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": "Or: Nudge Aisha instead"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Close the query"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 525
+    },
+    {
+     "k": "alt",
+     "top": 115,
+     "bottom": 525
+    },
+    {
+     "k": "timeline",
+     "top": 148,
+     "bottom": 342
+    },
+    {
+     "k": "steps",
+     "top": 331,
+     "bottom": 127
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N5",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "kind": "close",
+   "want": "close"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": "Aisha’s reply is overdue."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": "Close it, or give it longer."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "text": "They reply to every query",
+   "no": false,
+   "colour": "rgb(107, 96, 88)"
+  }
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "pt": "up",
+   "no": false,
+   "ring": "rgb(224, 210, 187) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": "Or: Nudge Aisha instead"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Close the query"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 554
+    },
+    {
+     "k": "alt",
+     "top": 86,
+     "bottom": 554
+    },
+    {
+     "k": "timeline",
+     "top": 119,
+     "bottom": 371
+    },
+    {
+     "k": "steps",
+     "top": 302,
+     "bottom": 156
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N5",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "kind": "close",
+   "want": "close"
+  }
+ },
+ {
+  "lock": "N1 head",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": "No reply from Aisha yet."
+ },
+ {
+  "lock": "N1 sub",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": "Close it, or give it longer."
+ },
+ {
+  "lock": "N1 policy",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": null
+ },
+ {
+  "lock": "N1 ring",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "pt": "up",
+   "no": false,
+   "ring": "rgb(224, 210, 187) 0px 0px 0px 2px"
+  }
+ },
+ {
+  "lock": "N1 other way",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": "Or: Nudge Aisha instead"
+ },
+ {
+  "lock": "N1 footer",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "Close the query"
+  ]
+ },
+ {
+  "lock": "N1 fit",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 554
+    },
+    {
+     "k": "alt",
+     "top": 86,
+     "bottom": 554
+    },
+    {
+     "k": "timeline",
+     "top": 119,
+     "bottom": 389
+    },
+    {
+     "k": "steps",
+     "top": 284,
+     "bottom": 174
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N1 ready",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 18,
+     "bottom": 560
+    },
+    {
+     "k": "alt",
+     "top": 80,
+     "bottom": 560
+    },
+    {
+     "k": "timeline",
+     "top": 113,
+     "bottom": 377
+    },
+    {
+     "k": "steps",
+     "top": 296,
+     "bottom": 142
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N2 to close",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "kind": "close",
+   "title": "Daniel’s gone quiet",
+   "head": "Daniel’s reply is overdue.",
+   "sub": "Close it, or give it longer.",
+   "alt": "Or: Nudge Daniel instead",
+   "policy": {
+    "text": "They reply on pages they asked for",
+    "no": false,
+    "colour": "rgb(107, 96, 88)"
+   },
+   "node": {
+    "pt": "up",
+    "no": false,
+    "ring": "rgb(159, 179, 200) 0px 0px 0px 2px"
+   },
+   "timeline": true,
+   "tlText": "Daniel’s updated timeline",
+   "cardShown": true,
+   "foot": [
+    "Snooze",
+    "Close the query"
+   ],
+   "steps": [
+    "what"
+   ],
+   "picked": [
+    "close"
+   ],
+   "fit": {
+    "qScroll": 0,
+    "deskBottom": 962,
+    "vh": 982,
+    "pageScroll": 0,
+    "footBottom": 962,
+    "kids": [
+     {
+      "k": "context",
+      "top": 24,
+      "bottom": 554
+     },
+     {
+      "k": "alt",
+      "top": 86,
+      "bottom": 554
+     },
+     {
+      "k": "timeline",
+      "top": 119,
+      "bottom": 371
+     },
+     {
+      "k": "steps",
+      "top": 302,
+      "bottom": 156
+     }
+    ]
+   },
+   "onStep": {
+    "top": 302,
+    "bottom": 156
+   }
+  }
+ },
+ {
+  "lock": "N2 stays",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "picked": [
+    "close"
+   ],
+   "card": true
+  }
+ },
+ {
+  "lock": "N2 fit",
+  "where": "tnc-d-every → close",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 554
+    },
+    {
+     "k": "alt",
+     "top": 86,
+     "bottom": 554
+    },
+    {
+     "k": "timeline",
+     "top": 119,
+     "bottom": 371
+    },
+    {
+     "k": "steps",
+     "top": 302,
+     "bottom": 156
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N2 back",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "kind": "nudge",
+   "picked": []
+  }
+ },
+ {
+  "lock": "N2 longer",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "kind": "close",
+   "steps": [
+    "what",
+    "longer"
+   ]
+  }
+ },
+ {
+  "lock": "N1 longer fit",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 525
+    },
+    {
+     "k": "alt",
+     "top": 115,
+     "bottom": 525
+    },
+    {
+     "k": "timeline",
+     "top": 148,
+     "bottom": 342
+    },
+    {
+     "k": "steps",
+     "top": 331,
+     "bottom": 67
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N2 to nudge",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "kind": "nudge",
+   "title": "Nudge Aisha",
+   "head": "Aisha’s reply is overdue.",
+   "sub": "Send a nudge, then log it below.",
+   "alt": "Or: Close it·Give it longer",
+   "policy": {
+    "text": "No reply means no",
+    "no": true,
+    "colour": "rgb(122, 63, 49)"
+   },
+   "node": {
+    "pt": "due",
+    "no": true,
+    "ring": "rgb(122, 63, 49) 0px 0px 0px 2px"
+   },
+   "timeline": true,
+   "tlText": "Aisha’s timeline",
+   "cardShown": true,
+   "foot": [
+    "Snooze",
+    "Log it"
+   ],
+   "steps": [],
+   "picked": [],
+   "fit": {
+    "qScroll": 0,
+    "deskBottom": 962,
+    "vh": 982,
+    "pageScroll": 0,
+    "footBottom": 962,
+    "kids": [
+     {
+      "k": "context",
+      "top": 18,
+      "bottom": 560
+     },
+     {
+      "k": "alt",
+      "top": 80,
+      "bottom": 560
+     },
+     {
+      "k": "timeline",
+      "top": 113,
+      "bottom": 377
+     },
+     {
+      "k": "steps",
+      "top": 296,
+      "bottom": 140
+     }
+    ]
+   },
+   "onStep": {
+    "top": 296,
+    "bottom": 272
+   }
+  }
+ },
+ {
+  "lock": "N2 fit",
+  "where": "tnc-a-no → nudge",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 962,
+   "vh": 982,
+   "pageScroll": 0,
+   "footBottom": 962,
+   "kids": [
+    {
+     "k": "context",
+     "top": 18,
+     "bottom": 560
+    },
+    {
+     "k": "alt",
+     "top": 80,
+     "bottom": 560
+    },
+    {
+     "k": "timeline",
+     "top": 113,
+     "bottom": 377
+    },
+    {
+     "k": "steps",
+     "top": 296,
+     "bottom": 140
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 208
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 281
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 208
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 281
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 483
+    },
+    {
+     "k": "steps",
+     "top": 288,
+     "bottom": 226
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 483
+    },
+    {
+     "k": "steps",
+     "top": 288,
+     "bottom": 299
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 281
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 208
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 281
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 465
+    },
+    {
+     "k": "steps",
+     "top": 306,
+     "bottom": 208
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 483
+    },
+    {
+     "k": "steps",
+     "top": 288,
+     "bottom": 299
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N3 switched",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "deskBottom": 1060,
+   "vh": 1080,
+   "pageScroll": 0,
+   "footBottom": 1060,
+   "kids": [
+    {
+     "k": "context",
+     "top": 24,
+     "bottom": 650
+    },
+    {
+     "k": "alt",
+     "top": 88,
+     "bottom": 650
+    },
+    {
+     "k": "timeline",
+     "top": 121,
+     "bottom": 483
+    },
+    {
+     "k": "steps",
+     "top": 288,
+     "bottom": 226
+    }
+   ]
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "top": 249,
+   "bottom": 226
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-d-every",
+  "ok": true,
+  "note": {
+   "top": 306,
+   "bottom": 61
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "top": 249,
+   "bottom": 226
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-d-no",
+  "ok": true,
+  "note": {
+   "top": 306,
+   "bottom": 61
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "top": 233,
+   "bottom": 242
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-d-none",
+  "ok": true,
+  "note": {
+   "top": 288,
+   "bottom": 79
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "top": 306,
+   "bottom": 61
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-a-no",
+  "ok": true,
+  "note": {
+   "top": 249,
+   "bottom": 226
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "top": 306,
+   "bottom": 61
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-a-every",
+  "ok": true,
+  "note": {
+   "top": 249,
+   "bottom": 226
+  }
+ },
+ {
+  "lock": "N4",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "top": 288,
+   "bottom": 79
+  }
+ },
+ {
+  "lock": "N4 switched",
+  "where": "tnc-a-none",
+  "ok": true,
+  "note": {
+   "top": 233,
+   "bottom": 242
+  }
+ }
+]

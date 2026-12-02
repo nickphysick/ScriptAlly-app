@@ -134,7 +134,7 @@
   /* (the ring's rust is set inline with the node's own colour: WsDeskParts `DeskTimeline`) */
   .tws .tjt .tjt-pol { display: block; margin-top: 2px; font-weight: 600; color: var(--sp-quiet); }
   .tws .tjt .tjt-pol[data-no] { color: var(--sp-rust); }
-  .tws .tjt[data-tj-pol] .twn-line { margin-bottom: 56px; }
+  .tws .tjt[data-tj-pol] .twn-line { margin-bottom: 66px; }
   /* compact: the label is one line ("12 weeks up 9 Oct"), the policy its own line under it (inline, it ran into the
      next label at 1280) */
   .tws .twn2[data-compact] .tjt[data-tj-pol] .twn-line { margin-bottom: 44px; }

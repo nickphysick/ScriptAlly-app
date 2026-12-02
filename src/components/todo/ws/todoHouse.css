@@ -51,6 +51,9 @@
   /* the footer holds one thing more than the other desks' ("Skip this one"): at 1512 its column is 560 wide */
   .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) { gap: 6px; padding-left: 14px; }
   .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) .tws-sb.tws-sb:not(.tws-back) { padding: 0 8px; }
+  /* To-do nudge or close v1 · Phase 5 — "I don't know" is longer than "Dismiss": the batch footer's two words close up
+     (measured at 1512: 12px past the footer's edge at 8px) */
+  .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip):has([data-tws="unknown"]) .tws-sb.tws-sb:not(.tws-back) { padding: 0 3px; }
   .tws [data-tws="desk"] .tws-wf:has(> .tjh-skip) .tws-go { padding-inline: 16px; }
   .tws .tjh-skip { all: unset; cursor: pointer; margin-left: 4px; font: 600 15px var(--tw-serif); color: var(--tw-navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .tws .tjh-skip:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: 2px; }
