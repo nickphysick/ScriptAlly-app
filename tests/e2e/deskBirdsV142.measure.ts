@@ -15,7 +15,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { openRoute } from "./measure";
+import { liftMotionSuppression, openRoute } from "./measure";
 import { dbw14Account } from "./dbw14Account";
 
 const LIVE = process.env.V142_LIVE === "1", REPORT = process.env.V142_REPORT === "1";
@@ -93,6 +93,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   check("V142-6 the List says no \"They reply by\"", Object.values(list).every((r) => !/they reply by/i.test(r.full)), Object.values(list).filter((r) => /they reply by/i.test(r.full)).slice(0, 3));
   await page.evaluate(() => { const p = document.querySelector<HTMLElement>('[data-qc151="page"]')?.closest<HTMLElement>(".wpg-scroll"); if (p) p.scrollTop = 0; });
   await toBirds(page);
+  /* the harness's own motion suppression (openRoute) would read every animation as "none": the sheen is measured as the page draws it */
+  await liftMotionSuppression(page);
   D.closedFolded = await page.locator('[data-dbw="group"][data-g="closed"]').getAttribute("data-folded");
   await openClosed(page);
   await shot("opening");
@@ -137,8 +139,12 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
       const last = r.bars[r.bars.length - 1], ahead = r.bars.find((b) => b.k === "ahead");
       const said = /^Expect reply by (\d+ \w+)/.exec(r.words?.t ?? "")?.[1];
       if (ahead) check(`V142-5 ${tag} ${r.name}: the bar runs to the date its words give, and its pile is No action needed`, !!said && pileOf(r.id) === "window" && Math.abs(ahead.b - Math.round(ahead.b)) < 0.6, { ahead, said });
-      const lastN = Math.max(...r.nudges), before = r.bars.filter((b) => b.k === "past" && b.b <= lastN + 0.6);
-      check(`V142-5 ${tag} ${r.name}: the hatch before the nudge stops at it`, r.bars.filter((b) => b.k === "past" && b.a < lastN - 0.6).every((b) => b.b <= lastN + 0.6), { before, bars: r.bars });
+      /* the nudges that restart the bar (a solid stretch starts there): the ones the classifier counts. A logged nudge it does
+         not count is marked and moves nothing (lib/deskBars `counted`) */
+      const restarts = r.nudges.filter((n) => r.bars.some((b) => b.k === "stage" && Math.abs(b.a - n) < 0.6));
+      (out.nudged as { id: string; restarts?: number[] }[]).find((x) => x.id === r.id)!.restarts = restarts;
+      if (restarts.length) { const lastN = Math.max(...restarts);
+        check(`V142-5 ${tag} ${r.name}: the hatch before the nudge stops at it`, r.bars.filter((b) => b.k === "past" && b.a < lastN - 0.6).every((b) => b.b <= lastN + 0.6), r.bars); }
       check(`V142-5 ${tag} ${r.name}: the words are the List's`, r.words?.t === list[r.id]?.first, { w: r.words?.t, l: list[r.id]?.first });
       void last;
     }
@@ -168,12 +174,18 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   /* V142-5 the tooltip on a day between the nudge and the new date */
   const tips: unknown[] = []; D.tips = tips;
   for (const r of rows.filter((x) => x.nudges.length)) {
-    const lastN = Math.max(...r.nudges), ahead = r.bars.find((b) => b.k === "ahead"), end = ahead ? ahead.b : r.bars[r.bars.length - 1].b;
+    const restarts = r.nudges.filter((n) => r.bars.some((b) => b.k === "stage" && Math.abs(b.a - n) < 0.6));
+    if (!restarts.length) continue;
+    const lastN = Math.max(...restarts), solid = r.bars.find((b) => b.k === "stage" && Math.abs(b.a - lastN) < 0.6)!, ahead = r.bars.find((b) => b.k === "ahead"), end = ahead ? ahead.b : solid.b;
     if (end - lastN < 2) continue;
     const at = Math.min(-1, Math.round(lastN + 2));
     const R = `[data-dbw="row"][data-id="${r.id}"]`;
     await page.locator(R).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(250);
-    const x = await page.evaluate(([id, day]) => { const s = document.querySelector<HTMLElement>('[data-dbw="sheet"]')!, sc = s.querySelector<HTMLElement>('[data-dbw="scroll"]')!, d = s.dataset; return sc.getBoundingClientRect().left + +d.tx! + +day * +d.ppd! - sc.scrollLeft; }, [r.id, at] as const);
+    /* the day in view first: a nudge months back is off the opening view */
+    const x = await page.evaluate(([, day]) => { const s = document.querySelector<HTMLElement>('[data-dbw="sheet"]')!, sc = s.querySelector<HTMLElement>('[data-dbw="scroll"]')!, d = s.dataset, dx = +d.tx! + +day * +d.ppd!;
+      if (dx < sc.scrollLeft + +d.nc! + 40 || dx > sc.scrollLeft + sc.clientWidth - 40) sc.scrollLeft = Math.max(0, dx - +d.nc! - (sc.clientWidth - +d.nc!) / 2);
+      return sc.getBoundingClientRect().left + dx - sc.scrollLeft; }, [r.id, at] as const);
+    await page.waitForTimeout(250);
     const bb = (await page.locator(`${R} [data-dbw="bar"]`).last().boundingBox())!;
     await page.mouse.move(x, bb.y + bb.height / 2); await page.waitForTimeout(350);
     const tip = await page.evaluate(() => document.querySelector('[data-dbw="tooltip"] i')?.textContent ?? null);

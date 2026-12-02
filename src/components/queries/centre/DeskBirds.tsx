@@ -49,7 +49,7 @@ import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/d
 import { dbBar, dbDayState, dbPinstripe, dbQuietFrom, type DbBar } from "../../../lib/deskBars";
 import { anyToMs } from "../../../lib/qcStages";
 import { NUDGE_MARK } from "./QcBubble152";
-import type { Stamped } from "../../../lib/queryState";
+import { nudgeMsOf, type Stamped } from "../../../lib/queryState";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
@@ -153,7 +153,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     const q = rowOf(r.id), pile = pileOf.get(r.id) ?? null, at = q && pile && pile !== "closed" ? nextMs172(q, nowMs) : null;
     const st = q as (QcRow & Stamped) | null, last = q ? anyToMs(q.query?.lastNudgeSentDate) : null;
     const nudges = [...(nudgesOf?.(r.id) ?? []), ...(last != null ? [last] : [])].map((t) => dayFromMs(t, nowMs));
-    return dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: st ? dbQuietFrom(r, st.quietDays) : null, nudges, policyClose: !!st?.policyClose });
+    /* only the nudges the classifier counts move the bar's date (lib/queryState `nudgeMsOf`, its own latest this stage) */
+    const counted = q ? nudgeMsOf({ ...q, nrmn: false }, nowMs) : null;
+    return dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: st ? dbQuietFrom(r, st.quietDays) : null, nudges, counted: counted == null ? null : dayFromMs(counted, nowMs), policyClose: !!st?.policyClose });
   };
   const shutTop = (k: string) => tops.length > 1 && folded.has(k);
   /* a heading that is one pile (No action needed, Closed) folds as a heading; the piles under Needs action never fold alone */
