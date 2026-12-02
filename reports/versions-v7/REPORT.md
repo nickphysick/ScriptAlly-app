@@ -97,7 +97,11 @@ Every ref screen at 1512: `01-tree-1512` (+ `01-tree-full-1512`, `01b-timeline-1
 
 ## Dev deploy
 
-Branch `versions-v7` merged onto the dev line as `dev/line-tdv11-vv7`; served bundle: see the end of this file.
+Dev had moved on since the branch was cut: it served `dev/line-tdv11-atf3-fd1` (b5c206ec9, `index-ePlY_frN.js`,
+Dashboard first days v1 over After testing fixes v3). `versions-v7` (22c8f8434) merged onto it cleanly as
+`dev/line-tdv11-atf3-fd1-vv7` (79f9d61dd). On the merged tree: tsc 0 errors, build:dev clean, the touched specs 85/85.
+Deployed hosting only to scriptally-dev; served bundle **`index-CuSmYxVN.js`**, `release:"79f9d61dd"`, matching the
+build. The e2e locks ran on `versions-v7` itself, not on the merged line.
 
 ## For Nick
 
