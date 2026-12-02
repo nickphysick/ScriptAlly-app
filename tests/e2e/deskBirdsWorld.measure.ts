@@ -96,6 +96,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     const errs: string[] = [];
     page.on("pageerror", (e) => errs.push(String(e)));
     await open(page, vp);
+    /* v1.4.2: Closed opens folded on every visit — open it (without scrolling anything) so its rows are read */
+    await page.evaluate(() => document.querySelector<HTMLElement>('[data-dbw="group"][data-g="closed"][data-folded="1"] [data-dbw="fold"]')?.click()); await page.waitForTimeout(300);
     const L: Record<string, unknown> = {};
 
     /* DBW-0 — the population, proved non-zero before anything is asserted on it */
@@ -173,8 +175,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     });
     L.all = all;
     expect(all.bars, "DBW-2 bars").toEqual([26]);
-    /* 50 inside a group; across a heading, 50 + the heading's 44; v1.4.1: a pile's 34 */
-    expect(all.pitch.filter((p) => p !== 50 && p !== 94 && p !== 84), "DBW-2 pitch").toEqual([]);
+    /* 50 inside a group; across a heading, 50 + the heading's 44; v1.4.2: a pile line's 24 */
+    /* v1.4.2: a pile is a 24px line (v1.4.1's 34px sub-heading is gone) */
+    expect(all.pitch.filter((p) => p !== 50 && p !== 94 && p !== 74), "DBW-2 pitch").toEqual([]);
     expect(all.pitch, "DBW-2 pitch").toContain(50);
 
     /* DBW-4 — no sideways scroll at All */
@@ -349,9 +352,10 @@ test("desktop Birds-eye layers", async ({ page }) => {
   expect((await flown.getAttribute("aria-label"))!.startsWith(name), "DBW-12 flew to that agent").toBe(true);
   L.search = { typed: name, target: tid, flown: fid };
   await expect(page.locator(`[data-dbw="row"][data-id="${fid}"].fly`)).toBeVisible();
-  await page.waitForTimeout(1800);
-  const inView = await flown.evaluate((r) => { const a = r.getBoundingClientRect(), b = document.querySelector('[data-dbw="scroll"]')!.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; });
-  expect(inView, "DBW-12 the row is in view").toBe(true);
+  /* v1.4.2: Closed opens folded, so the last row shown is further from where the search starts and the smooth scroll takes
+     longer — wait for it to arrive (up to 6s) rather than reading at a fixed 1.8s */
+  const inView = () => flown.evaluate((r) => { const a = r.getBoundingClientRect(), b = document.querySelector('[data-dbw="scroll"]')!.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; });
+  await expect.poll(inView, { message: "DBW-12 the row is in view", timeout: 6000 }).toBe(true);
   await page.locator('[data-qc151="find"] input').fill("");
   /* replay: at All, ends on the recap */
   await page.locator('[data-dbw="more"]').click();

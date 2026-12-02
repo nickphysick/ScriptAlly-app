@@ -72,13 +72,15 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const rowShot = async (id: string, k: string) => {
     const clip = await page.evaluate((rid) => {
       const r = document.querySelector<HTMLElement>(`[data-dbw="row"][data-id="${rid}"]`)!, sc = document.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      sc.scrollTop = Math.max(0, r.offsetTop - sc.clientHeight / 2);
-      const port = sc.closest(".wpg-scroll"); if (port) { const top = sc.getBoundingClientRect().top; if (top < 0 || top > innerHeight - 200) (port as HTMLElement).scrollTop += top - 120; }
-      const a = r.getBoundingClientRect(), b = sc.getBoundingClientRect();
-      return { x: b.left, y: Math.max(a.top, b.top) - 6, width: sc.clientWidth, height: Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) + 12 };
+      /* the page first, so the sheet's top sits 120px down; then the sheet, so the row is in the middle of what shows */
+      const port = sc.closest<HTMLElement>(".wpg-scroll"); if (port) port.scrollTop += sc.getBoundingClientRect().top - 120;
+      const vis = Math.min(sc.clientHeight, innerHeight - sc.getBoundingClientRect().top);
+      sc.scrollTop = Math.max(0, r.offsetTop - vis / 2);
+      const a = r.getBoundingClientRect(), b = sc.getBoundingClientRect(), top = Math.max(a.top, b.top, 0), bot = Math.min(a.bottom, b.bottom, innerHeight);
+      return { x: b.left, y: Math.max(0, top - 6), width: sc.clientWidth, height: bot - top + 12 };
     }, id);
     await page.waitForTimeout(250);
-    await page.screenshot({ path: `${DIR}/${k}-${vp.width}.png`, clip });
+    if (clip.height > 12) await page.screenshot({ path: `${DIR}/${k}-${vp.width}.png`, clip });
   };
 
   await openList(page, vp); await unfold(page);
