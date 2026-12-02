@@ -1,0 +1,32 @@
+[
+ {
+  "where": "on arrival: the navy lines are Fast-paced opening's path to Original",
+  "ok": true,
+  "detail": "vv7-ms-bv-1,vv7-ms-bv-2 vs vv7-ms-bv-1,vv7-ms-bv-2"
+ },
+ {
+  "where": "on arrival: drawn navy at 3",
+  "ok": true,
+  "detail": "vv7-ms-bv-4:rgb(201, 192, 178)/2 vv7-ms-bv-3:rgb(201, 192, 178)/2 vv7-ms-bv-1:rgb(42, 58, 82)/3 vv7-ms-bv-2:rgb(42, 58, 82)/3"
+ },
+ {
+  "where": "Dual timeline selected: the navy lines are Dual timeline's path to Original",
+  "ok": true,
+  "detail": "vv7-ms-bv-1,vv7-ms-bv-2,vv7-ms-bv-4 vs vv7-ms-bv-1,vv7-ms-bv-2,vv7-ms-bv-4"
+ },
+ {
+  "where": "Dual timeline selected: drawn navy at 3",
+  "ok": true,
+  "detail": "vv7-ms-bv-3:rgb(201, 192, 178)/2 vv7-ms-bv-1:rgb(42, 58, 82)/3 vv7-ms-bv-2:rgb(42, 58, 82)/3 vv7-ms-bv-4:rgb(42, 58, 82)/3"
+ },
+ {
+  "where": "World-building first selected: the navy lines are World-building first's path to Original",
+  "ok": true,
+  "detail": "vv7-ms-bv-3 vs vv7-ms-bv-3"
+ },
+ {
+  "where": "World-building first selected: drawn navy at 3",
+  "ok": true,
+  "detail": "vv7-ms-bv-1:rgb(201, 192, 178)/2 vv7-ms-bv-2:rgb(201, 192, 178)/2 vv7-ms-bv-4:rgb(201, 192, 178)/2 vv7-ms-bv-3:rgb(42, 58, 82)/3"
+ }
+]

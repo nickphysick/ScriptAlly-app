@@ -1,0 +1,37 @@
+[
+ {
+  "where": "ArrowLeft → Prologue cut (parent)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-1\",\"focus\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "ArrowRight → Fast-paced opening (first child)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-2\",\"focus\":\"vv7-ms-bv-2\"}"
+ },
+ {
+  "where": "ArrowLeft → Prologue cut (parent)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-1\",\"focus\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "ArrowDown → World-building first (nearest in the row below)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-3\",\"focus\":\"vv7-ms-bv-3\"}"
+ },
+ {
+  "where": "ArrowUp → Prologue cut (nearest in the row above)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-1\",\"focus\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "ArrowLeft → Original (parent)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-0\",\"focus\":\"vv7-ms-bv-0\"}"
+ },
+ {
+  "where": "ArrowLeft → Original (Original has none: stays)",
+  "ok": true,
+  "detail": "{\"sel\":\"vv7-ms-bv-0\",\"focus\":\"vv7-ms-bv-0\"}"
+ }
+]

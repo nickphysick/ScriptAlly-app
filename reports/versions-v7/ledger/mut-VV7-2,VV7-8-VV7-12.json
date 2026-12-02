@@ -1,0 +1,47 @@
+[
+ {
+  "where": "the fixture: World-building first has queries and a parent",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"num\":3,\"name\":\"World-building first\",\"original\":false,\"archived\":false,\"parentId\":\"vv7-ms-bv-0\",\"saved\":\"2026-07-20\",\"changes\":[\"Added a passage of world-building before chapter one\"],\"sent\":6,\"replied\":5,\"more\":0,\"full\":0}"
+ },
+ {
+  "where": "archived in the stored manuscript",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "on the Archived shelf",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Bring back is there",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Bring back: the stored manuscript is as before (the version, its parent link)",
+  "ok": true,
+  "detail": "equal"
+ },
+ {
+  "where": "its card is back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "its queries are back with it",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"num\":3,\"name\":\"World-building first\",\"original\":false,\"archived\":false,\"parentId\":\"vv7-ms-bv-0\",\"saved\":\"2026-07-20\",\"changes\":[\"Added a passage of world-building before chapter one\"],\"sent\":6,\"replied\":5,\"more\":0,\"full\":0}"
+ },
+ {
+  "where": "Undo of Bring back restores the snapshot before it (archived)",
+  "ok": true,
+  "detail": "equal"
+ },
+ {
+  "where": "the run leaves the manuscript as it found it",
+  "ok": true,
+  "detail": "equal"
+ }
+]

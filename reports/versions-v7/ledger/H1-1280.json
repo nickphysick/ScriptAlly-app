@@ -1,0 +1,27 @@
+[
+ {
+  "where": "both headers found",
+  "ok": true,
+  "detail": "{\"qc\":{\"left\":112,\"right\":1240,\"height\":242.6875,\"top\":38},\"vv\":{\"left\":112,\"right\":1240,\"height\":227,\"top\":38}}"
+ },
+ {
+  "where": "left",
+  "ok": true,
+  "detail": "QC 112.0 · Versions 112.0"
+ },
+ {
+  "where": "right",
+  "ok": true,
+  "detail": "QC 1240.0 · Versions 1240.0"
+ },
+ {
+  "where": "top",
+  "ok": true,
+  "detail": "QC 38.0 · Versions 38.0"
+ },
+ {
+  "where": "height = the shared header's 227",
+  "ok": true,
+  "detail": "Versions 227.0 (QC 242.7)"
+ }
+]

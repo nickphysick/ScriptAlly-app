@@ -265,7 +265,7 @@ export function nextGuideAfter(page: string, user: User | null | undefined, skip
 export type VersionsGuideKey = "add" | "edit" | "use" | "check";
 
 export const VERSIONS_CHECKLIST: readonly ChecklistItem<VersionsGuideKey>[] = [
-  { key: "add", title: "Add a version", line: "Name it and list what changed.", tip: "A new version becomes the one in use. You can change that any time." },
+  { key: "add", title: "Add a version", line: "Name it and list what changed.", tip: "You choose whether a new version is the one new queries use. You can change that any time." },
   { key: "edit", title: "Edit a version", line: "Rename it, or add a change you missed." },
   { key: "use", title: "Change which version is in use", line: "The one new queries go out with." },
   { key: "check", title: "Check how a version is performing", line: "How far it gets, and every query it went with." },

@@ -1,0 +1,37 @@
+[
+ {
+  "where": "cards found",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "where": "every card the same height (±1)",
+  "ok": true,
+  "detail": "278.0, 278.0, 278.0, 278.0, 278.0"
+ },
+ {
+  "where": "nothing outside Original",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside Prologue cut",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside Fast-paced opening",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside Dual timeline",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside World-building first",
+  "ok": true,
+  "detail": "contained"
+ }
+]

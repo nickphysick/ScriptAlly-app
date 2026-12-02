@@ -1,0 +1,37 @@
+[
+ {
+  "where": "cards found",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "where": "every card the same height (±1)",
+  "ok": true,
+  "detail": "278.0, 278.0, 278.0, 278.0, 278.0"
+ },
+ {
+  "where": "nothing outside Original",
+  "ok": false,
+  "detail": "button.v7-use [268,849,369,877]; svg.ql5-chev [347,858,357,868]; path. [350,861,355,864]"
+ },
+ {
+  "where": "nothing outside Prologue cut",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside Fast-paced opening",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside Dual timeline",
+  "ok": true,
+  "detail": "contained"
+ },
+ {
+  "where": "nothing outside World-building first",
+  "ok": true,
+  "detail": "contained"
+ }
+]

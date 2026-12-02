@@ -1,0 +1,17 @@
+[
+ {
+  "where": "the open sheet is World-building first",
+  "ok": true,
+  "detail": "World-building first"
+ },
+ {
+  "where": "the open sheet's top is on screen",
+  "ok": true,
+  "detail": "{\"top\":106,\"bottom\":792,\"card\":[311,589],\"open\":652,\"name\":\"World-building first\"}"
+ },
+ {
+  "where": "the clicked card's top stays in view",
+  "ok": true,
+  "detail": "{\"top\":106,\"bottom\":792,\"card\":[311,589],\"open\":652,\"name\":\"World-building first\"}"
+ }
+]

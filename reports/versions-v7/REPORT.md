@@ -1,0 +1,122 @@
+# Versions v7 — the family tree (desktop) · report
+
+Branch `versions-v7`, cut from the line dev served (`dev/line-tdv1-qlv5-tdv11` at fe7acb546, `index-BuojK-A_.js`,
+its `release:"fe7acb546"` checked). Design authority `design-refs/versions-v7/versions-v7.html` + screens 01–12
+(SHA256SUMS verified, enrolled in `design-refs/.refhashes.json`). Not merged to main; nothing deployed to prod.
+
+## False premises (named before any fix)
+
+1. **v6's header lock H1 does not hold at 1280.** It asserted the Versions header's height equals the Query Centre's.
+   At 1280 the Query Centre's header is 242.7px (its own right block grows it); the shared `WorkspaceNavyHeader` with no
+   right block is the specified 227, which Versions draws. The v6 baseline never read 1280 (see 4), so this was never
+   seen. H1 is re-pointed: edges and top equal the Query Centre's (±1), height = the shared header's 227 (±1).
+2. **"New queries use…" via the New version toggle cannot be a plain flag.** `saveNewVersion` (read-only here) always
+   makes the new version in use. The toggle is applied after it with `keepInUse` (lib/versionsV7), which puts the
+   previous in-use version back when the toggle is off. On the FIRST save the new version must be in use, so the toggle
+   is hidden there, though the ref (screen 12) shows it switched on.
+3. **"Save version" cannot save a version with no changes.** `saveNewVersion` and `editVersion` refuse an empty
+   changes list. Save is enabled once the version is named and says "Add at least one change." if pressed without one.
+4. **My own baselines were not clean.** The v6 e2e baseline was cut short by bundleGuard ("dist/ is STALE"), because I
+   added v7 files mid-run: 3 passed, 1 refused by the guard, 8 not run (ledger kept in `baseline-v6-ledger/`). The
+   Vitest red in `dates.test.ts` ("one month table") was caused by my Phase 1 and fixed in c55b89996 by reading
+   `MONTHS_SHORT`. The one remaining Vitest red, `todoNudgeClosePhase6.test.ts`, is pre-existing and untouched.
+5. **Query letters v5's popover (`QlPop`) opens below its anchor and never flips.** Archive, near the foot of the
+   screen, opened off-screen (VV7-12's first run timed out on it). letters/** is import-only, so the page scrolls just
+   enough to give the popover room before opening it (`roomFor` in VersionsV2Page.tsx).
+6. **The ref's first-save toast and the brief disagree.** The ref says "{name} saved. Your earlier queries are counted
+   under Original."; the brief says the first save uses `firstSaveMessage` ("Saved {name}. Your {n} earlier queries
+   count towards Original."). The brief's is used.
+
+## Step 0 findings
+
+- Dev line: `origin/dev/line-tdv1-qlv5-tdv11` at fe7acb546 (To-do desks v1.1 over Query letters v5).
+- What survived from v6: the route and `VersionsV2Page.tsx` (rewritten), the data layer (lib/versionsV2,
+  lib/bookVersions, untouched), `funnelGeometry` / `factsCounts` / `ofSent` (lib/versionsV6), v2's lock card, the
+  Explainer and its modal shell, the founding band (copied unchanged as `V7Founding`), the guide.
+- Query-version write path: `db.writeVersionChange(ms.id, null, { queries: [{ id, bookVersionId }] })`, one batch;
+  Undo writes the before list (as v6's picker did). Pick them uses exactly this.
+- V2Tree: no importer outside the page → deleted.
+- Baselines: tsc 0 errors (8 GB heap); `vite build` clean; Vitest 1 failed (pre-existing, above) / 14322 passed /
+  3 skipped; v6 e2e as in false premise 4.
+
+## Commits (one per phase)
+
+| Phase | Commit | What |
+|---|---|---|
+| P1 | 373793ffb, fix c55b89996 | lib/versionsV7.ts + 23 tests (red 23/23 against a stub first); the ref enrolled |
+| P2 | 2c7ac8ca7 | V7Tree, V7Parts, versionsV7.css (unmounted) |
+| P3 | 73e6edff3 | V7Open, V7Timeline (unmounted) |
+| P4 | 6f88d8b7b | the page mounts everything; V7Journeys; v6 deleted; tests re-pointed |
+| P5 | (this commit) | the popover-room fix, locks, fixture, retirements, decisions, this report |
+
+P2–P4 were committed in sequence after the page was built, because the parts only render together; P2 and P3 were
+unmounted when committed.
+
+## Locks — tests/e2e/versionsV7.measure.ts (emulator; fixture tests/e2e/vv7Emu.mjs)
+
+Fixture `vv7-ms`: five live versions (Original → Prologue cut → Fast-paced opening (in use) → Dual timeline (unsent);
+Original → World-building first), Present tense archived with 5 queries, and 4 queries with no version. Populations are
+asserted non-zero first. Green: the final run, 9 passed (2.2m). Red: three runs of named breaks, grouped so that no
+two breaks in one page touch the same subject; every lock not broken in a run read green in it.
+
+| Lock | Green (1512 · 1280) | Break (`VV7_MUTATE`) | Red reading |
+|---|---|---|---|
+| VV7-1 | 4/4 · 4/4 | Original's card moved right 380px | "Original is the top-left card — Original at 380,0"; "Prologue cut is on Original's row" |
+| VV7-2 | 7/7 · 7/7 | one card 320 tall; another's footer pushed 90px down | "every card the same height — 278, 278, 320, …"; "nothing outside Prologue cut — span.v7-foot …" |
+| VV7-3 | 6/6 · 6/6 | a change's text appended to Original's card | "no changes text in Original — Cut the prologue" |
+| VV7-4 | 4/4 · 4/4 | the In use pill cloned into another card | "the In use pill only on the in-use card — bv-0:1 … bv-2:1" |
+| VV7-5 | 10/10 · 10/10 | the changes popover hidden | six readings "no popover" (hover the link, hover the line, focus) |
+| VV7-6 | 6/6 · 6/6 | the navy lines drawn grey at 2 | "drawn navy at 3 — …rgb(201, 192, 178)/2" at all three selections |
+| VV7-7 | 4/4 · 4/4 | World-building first's funnel scaled ×2.4 | "first band shorter — 35.0 vs 34.0"; "in proportion — 1.029 vs 0.429" |
+| VV7-8 | 5/5 · 5/5 | the timeline sheet 2400px wide | "no horizontal overflow in the scroller — 2432 vs 1424" |
+| VV7-9 | 3/3 · 3/3 | the open sheet pushed 3000px down | "the open sheet's top is on screen — open 3416, bottom 892" |
+| VV7-10 | 7/7 · 7/7 | arrow keys swallowed before React | six readings: selection stays on Fast-paced opening |
+| VV7-11 | 7/7 · 7/7 | half of Original's timeline marks hidden | "Original: 14 marks — 7" |
+| VV7-12 | 9/9 (1512) | Bring back hidden | "Bring back is there"; "the stored manuscript is as before" — then restored ("VV7-12 restore: restored") |
+| VV7-13 | 5/5 (1512) | New version from this rerouted to the header's New version | "preselects Prologue cut — bv-2"; "stored with Prologue cut as its parent" |
+| VV7-14 | 7/7 (1512) | the late line hidden | "Dual timeline (saved 2026-11-14) for a query sent 2026-08-10: the line — no line" |
+| H1 | 5/5 · 5/5 | header pushed 50px down | "top — QC 38.0 · Versions 50.0" |
+| H2 | 3/3 · 3/3 | the slim bar hidden | "past the header: shown — shown:false" |
+
+VV7-2's first break (an over-wide name) was too weak: the name shrank in its flex row and the lock stayed green, so it
+was replaced and re-proved alone (run C). The ledgers are in `ledger/` (`mut-<locks>-…` for the red runs).
+
+## Retired and deleted
+
+`tests/e2e/RETIRED-versions-v7.md` names every v6 lock (H1, H2 re-pointed; H3, L1, L2, O1–O3, C1–C3, S1, X1 retired
+with where each now lives) and every deleted component: `versions/v6/` (V6List, V6Compare, V6Open, V6Parts,
+versionsV6.css), `V2Tree.tsx`, `VersionForm` / `Picker` / `PickRow` / `Lineage` / `outcomeLine` from V2Overlays, and
+the comparison and list helpers from lib/versionsV6. `versionsV6.measure.ts` and `vv6Emu.mjs` are deleted.
+
+## Screenshots (`shots/`)
+
+Every ref screen at 1512: `01-tree-1512` (+ `01-tree-full-1512`, `01b-timeline-1512`), `02-changes-on-hover`,
+`03-in-use-popover`, `04-open-version`, `05-edit-changes`, `06-archive`, `07-new-version`, `08-saved`, `09-pick-them`,
+`10-just-started`, `11-day-one`, `12-first-save`. The tree at 1280: `01-tree-1280`, `01-tree-full-1280`,
+`01b-timeline-1280`, `02-changes-on-hover-1280`.
+
+## Dev deploy
+
+Branch `versions-v7` merged onto the dev line as `dev/line-tdv11-vv7`; served bundle: see the end of this file.
+
+## For Nick
+
+Things the data can't supply, or copy that had to change:
+
+1. **The disc.** The ref numbers Original "1" and the rest from 2. The app's disc (v2Bits `Num`) draws Original as a
+   book and numbers the rest from 1 (their stored `num`). Kept the app's, as the brief says.
+2. **First save toggle** (false premise 2): hidden on the first save; the ref shows it on.
+3. **"Add at least one change."** (false premise 3): a version can't be saved without one; the ref lets Save stay
+   pressable and doesn't say.
+4. **Dropped** the ref's "You can change the version on any query" under Original's note: nothing in the app does that
+   now (v6's per-query change went with the picker). Ask if a per-query change should come back.
+5. **"Not noted yet"** for an empty word count on the open sheet is new copy; the ref always has a number.
+6. **The guide's Add tip** said "A new version becomes the one in use." With the toggle that is a choice, so it now
+   reads "You choose whether a new version is the one new queries use. You can change that any time."
+7. **The changes popover names the stored parent**, even when that parent is archived (the tree joins the card to its
+   nearest live ancestor instead). Say if it should name the line it hangs from.
+8. **"Latest 6 of {n}" / "See all {n}"** count every query sent with the version, Withdrawn included.
+9. **The first-save toast** is v2's `firstSaveMessage` (false premise 6), not the ref's wording.
+10. **The timeline** starts at the first version's save month. Queries sent before Original was saved (counted by date,
+    as v2 does) sit at the axis start; the ref's data has none.
+11. **The header art** is still the ArtSlot placeholder (no cut-out supplied).

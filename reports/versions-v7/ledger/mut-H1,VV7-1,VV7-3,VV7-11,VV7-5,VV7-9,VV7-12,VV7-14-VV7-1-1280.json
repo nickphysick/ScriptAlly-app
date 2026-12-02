@@ -1,0 +1,22 @@
+[
+ {
+  "where": "one card per live version",
+  "ok": true,
+  "detail": "5 cards, 5 live"
+ },
+ {
+  "where": "Original is the top-left card",
+  "ok": false,
+  "detail": "Original at 380,0; bv-0@380,0 bv-1@297,0 bv-2@594,0 bv-4@891,0 bv-3@297,302"
+ },
+ {
+  "where": "Prologue cut is on Original's row",
+  "ok": false,
+  "detail": "0 vs 0"
+ },
+ {
+  "where": "World-building first is on a lower row",
+  "ok": true,
+  "detail": "302 vs 0 + 278"
+ }
+]

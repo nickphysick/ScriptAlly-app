@@ -1,0 +1,37 @@
+[
+ {
+  "where": "one row per query with no version",
+  "ok": true,
+  "detail": "4 vs 4"
+ },
+ {
+  "where": "Dual timeline (saved 2026-11-14) for a query sent 2026-08-10: the line",
+  "ok": true,
+  "detail": "Are you sure? This version was saved 3 months after you sent the query to Joel Ferrer."
+ },
+ {
+  "where": "Original (saved 2026-05-12) for a query sent 2026-08-16: no line",
+  "ok": true,
+  "detail": "no line"
+ },
+ {
+  "where": "Fast-paced opening (saved 2026-10-02) for a query sent 2026-08-22: the line",
+  "ok": true,
+  "detail": "Are you sure? This version was saved 6 weeks after you sent the query to Barnaby Cole."
+ },
+ {
+  "where": "World-building first (saved 2026-07-20) for a query sent 2026-08-28: no line",
+  "ok": true,
+  "detail": "no line"
+ },
+ {
+  "where": "both cases exercised",
+  "ok": true,
+  "detail": "2 late, 2 fine"
+ },
+ {
+  "where": "left without saving",
+  "ok": true,
+  "detail": ""
+ }
+]

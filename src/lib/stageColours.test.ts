@@ -343,9 +343,9 @@ describe("rim and rimHi, one pair per stage", () => {
 
 describe("Plumage colours v1 · Phase 4 · the To-do desk and Versions", () => {
   const read = (f: string) => readFileSync(f, "utf8");
-  it("the To-do desk takes the status band where it knows the status; Versions' chart takes the marks", () => {
+  it("the To-do desk takes the status band where it knows the status; Versions' funnel takes the bands", () => {
     expect(read("src/components/todo/ws/TodoWorkspace.tsx")).toContain("stageVars(stage, t.query?.status)");
-    expect(read("src/components/versions/v6/versionsV6.css")).toContain(`--v6-chart-queried: ${STAGE_COLOURS.queried.mark}; --v6-chart-partial: ${STAGE_COLOURS.partial.mark}; --v6-chart-full: ${STAGE_COLOURS.full.mark};`);
-    expect(read("src/components/versions/v6/versionsV6.css")).toContain(`--v6-stage-queried: ${STAGE_COLOURS.queried.band}; --v6-stage-partial: ${STAGE_COLOURS.partial.band}; --v6-stage-full: ${STAGE_COLOURS.full.band};`);
+    /* Versions v7 (2 Dec) deleted v6's sheet: the tree's funnel takes the three stage BANDS from this table in code */
+    expect(read("src/components/versions/v7/V7Parts.tsx")).toContain("[STAGE_COLOURS.queried.band, STAGE_COLOURS.partial.band, STAGE_COLOURS.full.band]");
   });
 });

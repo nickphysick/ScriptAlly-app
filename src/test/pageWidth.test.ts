@@ -58,7 +58,7 @@ const ROOTS: { file: string; sel: RegExp }[] = [
   { file: "src/components/agents/contact/contactV24.css", sel: /^\.clv-group\[data-v24\]$/ },
   { file: "src/components/agents/contact/contactV24.css", sel: /^\.clv-group\[data-v24\] > \.(cl24-hd|clv-main)$/ },
   { file: "src/components/todo/corkboard/corkboard.css", sel: /^(\.wpg-scroll > )?\.cb2-page$/ },
-  { file: "src/components/versions/versionsV2.app.css", sel: /^\.wpg-scroll > \.vv2$/ },
+  { file: "src/components/versions/versionsV2.app.css", sel: /^\.wpg-scroll > \.vv7$/ },
   { file: "src/components/letters/queryLetters.css", sel: /^\.qlp( > \*)?$/ },
   /* Query letters v5 (2 Dec): the page's own root; queryLetters.css stays for Submission packages, which borrows it */
   { file: "src/components/letters/v5/qlv5.css", sel: /^\.ql5p( > \*)?$/ },
@@ -67,7 +67,7 @@ const ROOTS: { file: string; sel: RegExp }[] = [
   { file: "src/components/manuscripts/comps32/comps32.css", sel: /^\.cp32$/ },
 ];
 /** Roots that sit straight in the scroller and must not override the shared rule anywhere in the tree. */
-const SCROLLER_ROOTS = ["qcv-group", "rsp-page", "a26-page", "clv-group", "dv1-page", "vv2", "cpv-page", "tws", "cb2-page", "ms27"];
+const SCROLLER_ROOTS = ["qcv-group", "rsp-page", "a26-page", "clv-group", "dv1-page", "vv7", "cpv-page", "tws", "cb2-page", "ms27"];
 /** Workspace width v2 (8 Nov): Manuscripts (`ms27`) and the Dashboard joined the column. Still on the list: Submission
  *  packages (v43: no hawk clearance any more — its root restates the workspace measure, both sides, in packages/v43/
  *  pk43.css §0, over the generated v26 sheets' own), the older Manuscripts roots, and the reading

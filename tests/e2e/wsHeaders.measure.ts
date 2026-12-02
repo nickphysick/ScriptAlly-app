@@ -112,12 +112,13 @@ const PAGES: Record<string, PageDef> = {
     titleSize: (w) => Math.min(66, Math.max(44, w * 0.036)),
   },
   versions: {
+    /* Versions v7 (2 Dec): the title is "{n} versions"; the first block is the band, the notice or the tree */
     /* Harbour of Glass (msv12-ms): the harness book with versions on file (Murphy's Day Out has none in the model) */
     /* RE-POINTED (Versions v6, 17 Nov): the ref titles the page "Versions" (no figure in the headline), and its first
        section — the founding band, else the notice, else the desk — sits 16 under the header (VV6 S1), not 48 */
-    route: "/manuscripts/versions", root: "[data-vv2='page']", first: "[data-vv6='founding'], [data-vv6='notice'], [data-vv6='desk']", old: "[data-vv2='title']",
-    head: /^Versions$/, empty: "[data-vv6='day-one']", gone: ["[data-vv2='title']", "#vCnt", "[data-vv2='list-sec']", "[data-vv2='tree']"], gap: 16,
-    oldColumn: "[data-vv6='top'], [data-vv6='desk'] { margin-inline: 48px !important; }", init: scope("msv12-ms"), emptyInit: scope(MS_EMPTY), ready: "[data-vv6='desk']",
+    route: "/manuscripts/versions", root: "[data-vv2='page']", first: "[data-vv7='founding'], [data-vv7='notice'], [data-vv7='tree']", old: "[data-vv2='title']",
+    head: /^(\d+ versions?|No versions yet)$/, empty: "[data-vv7='day-one']", gone: ["[data-vv2='title']", "#vCnt", "[data-vv2='list-sec']", "[data-vv2='tree']"], gap: 16,
+    oldColumn: "[data-vv2='under'] { margin-inline: 48px !important; }", init: scope("msv12-ms"), emptyInit: scope(MS_EMPTY), ready: "[data-vv7='tree']",
   },
   /* RE-POINTED (Manuscripts v29, 18 Nov): the book container and the page foot are gone; the first section is the desk
      (the pitch · Details and Your manuscripts), 24 under the header as the v29 ref sets it (its `.head` margin), not 48.

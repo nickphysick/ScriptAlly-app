@@ -10,7 +10,9 @@
    The ref's page is the full sheet with a 24px inner padding on `.mc` and a full-width header (`.mh`). The shared grid
    would add its 1360 cap and 3.2vw gutter on top; the Manuscripts page (the ref's own family, `.ms25`) answers this the
    same way — `max-width: none` and the page pays its own inset. */
-.wpg-scroll > .vv2 {
+.wpg-scroll > .vv7 {
+  /* Versions v7 (2 Dec): the page root is `.vv7` now (a `.vv2` root would revert every descendant, versionsV2.css
+     `:where(*) { all: revert }`); only the lock card's host is `.vv2`. */
   /* page width v1: the shared column (`.wpg-scroll > *`) is the page's width and inset now */
   /* the ref's sheet (`.scroll`, the frame the extractor leaves out) is the size container its @container sheet rules
      and the header's 100cqw inset read; here the page root is that sheet */
@@ -33,4 +35,4 @@ body > .vv2[data-vv2="layer"] {
 
 /* Versions v6 (17 Nov) DELETED the hand-written rules for the surfaces it retired: v2.1's warming-up panel (V2Warming),
    the banner's spacing (#vWarn / .wb), v2.2 B's tinted list panel (V2List) and v2.2 C's empty states (V2Empty). The
-   page's own sheet is v6/versionsV6.css. */
+   page's own sheet is v6/versionsV6.css. Versions v7 (2 Dec) deleted v6; the page's own sheet is v7/versionsV7.css. */

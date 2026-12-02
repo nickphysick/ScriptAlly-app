@@ -1,0 +1,27 @@
+[
+ {
+  "where": "preselects Prologue cut",
+  "ok": true,
+  "detail": "vv7-ms-bv-1"
+ },
+ {
+  "where": "the saved version is the open version",
+  "ok": true,
+  "detail": "Shorter middle"
+ },
+ {
+  "where": "stored with Prologue cut as its parent",
+  "ok": true,
+  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-02\",\"id\":\"bv-lb2kbxopmx6re5nj\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-1\",\"wordCount\":89500}"
+ },
+ {
+  "where": "the version in use did not change (the toggle was off)",
+  "ok": true,
+  "detail": "vv7-ms-bv-2"
+ },
+ {
+  "where": "Undo restores the snapshot",
+  "ok": true,
+  "detail": "equal"
+ }
+]
