@@ -26,7 +26,7 @@
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
 import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
 import { birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
-import { SW172 } from "../../../lib/smart172";
+import { SW172, nextMs172 } from "../../../lib/smart172";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
@@ -35,7 +35,7 @@ import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
   REPLAY_MS, bandOf, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
-  fadedEdge, hatchOf, isNoDate, markOf, replayAt, replayStart, searchRows, seenLabel,
+  fadedEdge, hatchOf, markOf, replayAt, replayStart, searchRows, seenLabel,
   tips, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
@@ -46,7 +46,8 @@ import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { shareCardImage } from "../../../lib/shareCardImage";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
-import { dbBar, dbPinstripe } from "../../../lib/deskBars";
+import { dbBar, dbPinstripe, dbQuietFrom } from "../../../lib/deskBars";
+import type { Stamped } from "../../../lib/queryState";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
@@ -662,7 +663,11 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     if (!s) return [];
     const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, my = L.rh / 2;
     let a0: number | null = null, b0 = 0, sb = 0, wa: number | null = null;
-    if (isNoDate(r)) {
+    /* v1.4.2: the desktop's own bar (lib/deskBars), told what the classifier says: the pile, the date it waits on, and for
+       an undated query gone quiet the day it crossed the mark */
+    const q0 = rowOf(r.id), pile = pileOf.get(r.id) ?? null, at = q0 && pile && pile !== "closed" ? nextMs172(q0, nowMs) : null;
+    const bb = dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: q0 ? dbQuietFrom(r, (q0 as QcRow & Stamped).quietDays) : null });
+    if (bb.nodate) {
       /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
       const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
       out.push(<i key="nd" className="dbw-bar" data-dbw="bar" data-k="nodate" style={{ left: px(a), width: px(Math.max(3, b - a)), top: px(y), height: px(th), background: bandOf(Q), boxShadow: `inset 0 0 0 1px ${edgeOf(Q)}`, borderRadius: `${px(rad)} 0 0 ${px(rad)}` }} />);
@@ -671,7 +676,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     } else {
       /* v1.4.2: the desktop's own bar (lib/deskBars). Its pieces already end where they should: nothing of a query past its
          date right of today, an offer's ink on to its answer-by date. A piece wider than its span grows left from its end */
-      const bb = dbBar(r, quietDays, { pile: pileOf.get(r.id) ?? null });
       bb.pieces.forEach((g, i) => {
         const a = X(g.a), b = X(g.b);
         /* the current stage of a query that reached it today keeps its 3px least width, ending at today */

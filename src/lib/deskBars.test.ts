@@ -8,7 +8,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { QueryStatus } from "../types";
 import type { BwRow } from "./birdsWorld";
-import { dbBar, dbPinstripe } from "./deskBars";
+import { dbBar, dbPinstripe, dbQuietFrom } from "./deskBars";
 
 const Q = QueryStatus;
 const row = (ev: [QueryStatus, number][], due: number | null, x: Partial<BwRow> = {}): BwRow => ({
@@ -115,5 +115,31 @@ describe("Phase 3 — the soft \"!\"", () => {
   it("the soft \"!\" is white with a 1px #cfc8bb ring and muted text", () => {
     const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
     expect(css).toContain(".dbw-ovd.soft { background: #fff; color: var(--dbw-muted); box-shadow: 0 0 0 1px #cfc8bb; }");
+  });
+});
+
+describe("Phase 4 — undated queries that have gone quiet", () => {
+  const und = (ev: [QueryStatus, number][]) => row(ev, null);
+  it("in Consider closing: its stage to the day it crossed the mark, then hatched and fading to today; no tail, nothing past today, no \"!\"", () => {
+    const r = und([[Q.QUERIED, -100]]);
+    const b = dbBar(r, 28, { pile: "close", due: null, quietFrom: null });
+    expect(dbBar(r, 28).nodate).toBe(true); // without the classifier: the phone's no-date drawing
+    expect(b.nodate).toBe(false);
+    expect(b.pieces.map((p) => `${p.k}:${p.a}→${p.b}`)).toEqual(["stage:-100→-16", "quiet:-16→0"]);
+    expect(Math.max(...b.pieces.map((p) => p.b))).toBe(0);
+    expect(b.bang).toBeNull();
+  });
+  it("the crossing day is the stamped days quiet when there is one (a reply entry holds it off)", () => {
+    const r = und([[Q.QUERIED, -150], [Q.PARTIAL_SENT, -120]]);
+    expect(dbQuietFrom(r, 9)).toBe(-9);
+    expect(dbQuietFrom(r, null)).toBe(-36);
+    const b = dbBar(r, 28, { pile: "close", due: null, quietFrom: dbQuietFrom(r, 9) });
+    expect(b.pieces.map((p) => `${p.k}:${p.a}→${p.b}${p.cur ? "" : " (earlier)"}`)).toEqual(["stage:-150→-120 (earlier)", "stage:-120→-9", "quiet:-9→0"]);
+  });
+  it("an undated query not yet in Consider closing keeps the no-date drawing", () => {
+    expect(dbBar(und([[Q.QUERIED, -40]]), 28, { pile: "nodate", due: null }).nodate).toBe(true);
+    /* and with nothing from the classifier, the phone's own test */
+    expect(dbBar(und([[Q.QUERIED, -40]]), 28).nodate).toBe(true);
+    expect(dbBar(row([[Q.QUERIED, -40]], 9), 28).nodate).toBe(false);
   });
 });
