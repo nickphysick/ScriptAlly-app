@@ -35,11 +35,13 @@ export function startSub(first: WsTask, sections: readonly { id: string; tasks: 
 /* ── the groups' row ─────────────────────────────────────────────────────────────────────────────── */
 
 export interface GroupOldest { who: string; days: string | null }
-/** the group's oldest: who (an own task, its words) and how long, as its desk counts it; null for Housekeeping */
+/**
+ * the group's oldest: who (an own task, its words) and how long, as its desk counts it; null for Housekeeping. v3.2: the
+ * group's first task in the list's order (`byWaited`, longest-waited first), so "Oldest", the list and Where to start agree.
+ */
 export function groupOldest(id: WsGroupId, tasks: readonly WsTask[], daysOf: DaysOf): GroupOldest | null {
   if (id === "house" || !tasks.length) return null;
-  const added = (t: WsTask) => Date.parse(t.userTask?.createdAt ?? "") || Infinity;
-  const t = [...tasks].sort((a, b) => (daysOf(b) ?? -1) - (daysOf(a) ?? -1) || added(a) - added(b))[0];
+  const t = tasks[0];
   const d = daysOf(t);
   return { who: agentFirst(t) ?? t.title, days: d == null || t.kind === "own" && d === 0 ? null : d === 0 ? "today" : dayWords(d) };
 }
@@ -48,9 +50,10 @@ export function groupOldest(id: WsGroupId, tasks: readonly WsTask[], daysOf: Day
 
 export const LINE_CAP = 120;
 export const LINE_TICKS: readonly number[] = [0, 30, 60, 90, 120];
-/** up to 120 days, on the line; older, past its end (oldest first): both where there are two or fewer, else the oldest and a count */
+/** up to 120 days, on the line; older, past its end (oldest first): up to two pills, then "and {n} more" (v3.2) */
+export const LINE_PILLS = 2;
 export function cappedLine(points: readonly LinePoint[]): { on: LinePoint[]; pills: LinePoint[]; more: number } {
   const past = points.filter((p) => p.days > LINE_CAP).sort((a, b) => b.days - a.days);
-  const pills = past.length > 2 ? past.slice(0, 1) : past;
+  const pills = past.slice(0, LINE_PILLS);
   return { on: points.filter((p) => p.days <= LINE_CAP), pills, more: past.length - pills.length };
 }

@@ -17,7 +17,7 @@ import {
   forgetTodoTask, greetingFor, hawkHead, headNumber, lineDays, pileSub, runPiles, startLabel, type LinePoint, type Pile,
 } from "../../../lib/todoArrival";
 import { LINE_TICKS, cappedLine, groupOldest, startSub } from "../../../lib/todoStart3";
-import type { WsTask } from "../../../lib/todoWs";
+import { byWaited, type WsTask } from "../../../lib/todoWs";
 
 const DAY = 86400000;
 const iso = (d: number) => new Date(Date.now() + d * DAY).toISOString();
@@ -75,8 +75,8 @@ describe("Where to start renders, populated (smoke)", () => {
     expect([...d.matchAll(/data-twa-pile="([^"]+)"/g)].map((m) => m[1])).toEqual(["wait", "nudge"]);
     expect([...d.matchAll(/data-tsv-then="/g)]).toHaveLength(2);
     expect(text(d)).toContain("Oldest: Jonathan");
-    expect(text(d)).toContain("How long each has been on your list");
-    expect(d, "nothing in italics after the line's heading").toMatch(/data-tsv="line-head">How long each has been on your list<\/h5>/);
+    expect(text(d)).toContain("How long each has waited");
+    expect(d, "nothing in italics after the line's heading").toMatch(/data-tsv="line-head">How long each has waited<\/h5>/);
   });
   it("it stands in the desk's own frame: the desk, its bar and its two columns; no task's title and no footer", () => {
     const d = desk(populated());
@@ -163,13 +163,14 @@ describe("Where to start v3 (pure)", () => {
   const D = (at: Date) => (t: WsTask) => lineDays(t, at.getTime());
   const T = (key: string, group: WsTask["group"], kind: WsTask["kind"] = "own", extra: Partial<WsTask> = {}) => ({ key, group, kind, title: key, first: "", agentName: "", agency: "", item: { card: {} }, ...extra } as unknown as WsTask);
   const P = (key: string, days: number): LinePoint => ({ task: T(key, "nudge", "nudge"), days, group: "nudge" });
-  it("the line is capped at 120 days; the older are past its end, the oldest first: two at most, else the oldest and a count", () => {
+  /* RE-POINTED (v3.2, Nick 2 Dec): two pills, then "and {n} more" (was: past two, the oldest alone and a count) */
+  it("the line is capped at 120 days; the older are past its end, the oldest first: two pills, then a count", () => {
     expect(LINE_TICKS).toEqual([0, 30, 60, 90, 120]);
     const on = [P("a", 0), P("b", 120)];
     expect(cappedLine(on)).toEqual({ on, pills: [], more: 0 });
     expect(cappedLine([...on, P("c", 121)])).toEqual({ on, pills: [P("c", 121)], more: 0 });
     expect(cappedLine([...on, P("c", 121), P("d", 799)])).toEqual({ on, pills: [P("d", 799), P("c", 121)], more: 0 });
-    expect(cappedLine([...on, P("c", 121), P("d", 799), P("e", 300)])).toEqual({ on, pills: [P("d", 799)], more: 2 });
+    expect(cappedLine([...on, P("c", 121), P("d", 799), P("e", 300)])).toEqual({ on, pills: [P("d", 799), P("e", 300)], more: 1 });
   });
   it("the second line is said of the first task only where it is the list's own first; else the greeting stands alone", () => {
     const now = new Date(2026, 10, 28, 9), own = T("y", "yours"), n = T("n", "nudge", "nudge", { agentName: "Ann Lee", first: "Ann", dueDays: -4 } as Partial<WsTask>);
@@ -177,10 +178,13 @@ describe("Where to start v3 (pure)", () => {
     expect(startSub(own, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "Nick", now, D(now))).toBe("Morning, Nick.");
     expect(startSub(n, [{ id: "nudge", tasks: [n] }, { id: "yours", tasks: [own] }], "", now, D(now))).toBe("Morning. Ann’s is the oldest, so start with Ann.");
   });
-  it("a group's oldest: the agent and the row's own count; an own task its words; Housekeeping none", () => {
+  /* RE-POINTED (v3.2): the group's oldest is its first in the list's order (longest-waited first, `byWaited`) */
+  it("a group's oldest: the list's first in that group, on the one count; an own task its words; Housekeeping none", () => {
     const now = Date.now();
     const n = (key: string, days: number) => T(key, "nudge", "nudge", { agentName: key, first: key, dueDays: -days } as Partial<WsTask>);
-    expect(groupOldest("nudge", [n("Greg", 4), n("William", 799), n("Ann", 1)], D(new Date(now)))).toEqual({ who: "William", days: "799 days" });
+    const g = [n("Greg", 4), n("William", 799), n("Ann", 1)].sort(byWaited(D(new Date(now))));
+    expect(g.map((t) => t.key)).toEqual(["William", "Greg", "Ann"]);
+    expect(groupOldest("nudge", g, D(new Date(now)))).toEqual({ who: "William", days: "799 days" });
     expect(groupOldest("nudge", [n("Ann", 1)], D(new Date(now)))).toEqual({ who: "Ann", days: "1 day" });
     expect(groupOldest("nudge", [n("Ann", 0)], D(new Date(now)))).toEqual({ who: "Ann", days: "today" });
     expect(groupOldest("yours", [T("Trim the synopsis", "yours", "own", { userTask: { createdAt: "2026-01-01" } } as Partial<WsTask>), T("Later", "yours", "own", { userTask: { createdAt: "2026-02-01" } } as Partial<WsTask>)], D(new Date(now)))).toEqual({ who: "Trim the synopsis", days: null });

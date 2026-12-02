@@ -261,8 +261,16 @@ export const WS_GROUPINGS: readonly { id: WsGrouping; label: string; hint: strin
 export type WsBand = "wait" | "nudge" | "quiet" | "house" | "yours";
 export interface WsSection { id: string; name: string; band: WsBand; tasks: WsTask[] }
 
-export function wsSections(tasks: readonly WsTask[], g: WsGrouping): WsSection[] {
-  const sorted = [...tasks].sort(byDue);
+/**
+ * v3.2 (Nick, 2 Dec) — LONGEST-WAITED FIRST: given the page's one count (`daysOf`, ws/wsStartDays), every group runs from
+ * the task that has waited longest; a task with no count comes after those with one; ties keep `byDue`'s order.
+ */
+export const byWaited = (daysOf: (t: WsTask) => number | null) => (a: WsTask, b: WsTask): number => {
+  const x = daysOf(a), y = daysOf(b);
+  return (x == null ? 1 : 0) - (y == null ? 1 : 0) || (y ?? 0) - (x ?? 0) || byDue(a, b);
+};
+export function wsSections(tasks: readonly WsTask[], g: WsGrouping, daysOf?: (t: WsTask) => number | null): WsSection[] {
+  const sorted = [...tasks].sort(daysOf ? byWaited(daysOf) : byDue);
   if (g === "category") return WS_GROUPS.map((x) => ({ id: x.id, name: x.name, band: x.id, tasks: sorted.filter((t) => t.group === x.id) }));
   if (g === "urgency") {
     const now = sorted.filter((t) => t.group === "wait" || t.group === "nudge" || t.group === "quiet");

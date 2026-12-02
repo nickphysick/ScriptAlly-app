@@ -69,6 +69,16 @@ const segVars = (s: TlSeg): React.CSSProperties => {
  * the colour of each stage the query was in (hatched where it waited), every event its StatusDot glyph at 26px, a plain
  * date marker a small ring, a future reminder the nudge glyph at 55%. `updKey` replays only the new parts.
  */
+/**
+ * v3.2 (Nick, 2 Dec) — A COMPUTED DATE IS A NODE: a small hollow ring in the colour of the stretch that leads to it (the
+ * stage the query was in), centred where the bar parts for it. ⚠️ It was a white disc ringed in `--twn-slate`, a token
+ * defined nowhere, so every "weeks up", "Reply expected", "Answer by" and "Back on your list" drew a blank gap.
+ */
+export function nodeStage(x: number, segs: readonly TlSeg[]): Stage {
+  /* the last stretch with a stage that ends at it or before it (a dashed stretch ahead has none of its own) */
+  const into = segs.filter((s) => s.stage && s.to <= x + 0.01).sort((a, b) => b.to - a.to)[0] ?? segs.find((s) => s.stage && s.from <= x && x <= s.to);
+  return into?.stage ?? "queried";
+}
 export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: string }> = ({ shape, updKey, data = "timeline" }) => {
   const lineRef = useRef<HTMLDivElement>(null);
   useLabelSpread(lineRef);
@@ -86,7 +96,8 @@ export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: str
         {shape.points.map((p) => (
           <React.Fragment key={p.fresh ? `${p.key}|${updKey}` : p.key}>
             {p.glyph.k === "ring"
-              ? <span className="twn-p" data-twn-pt={p.key} data-tj-pt={p.key} style={{ left: pc(p.x) }} />
+              ? <span className="twn-p tjt-node" data-twn-pt={p.key} data-tj-pt={p.key} data-tj-node={nodeStage(p.x, shape.segs)} data-fresh={p.fresh ? "" : undefined}
+                  style={{ left: pc(p.x), "--tjt-node": STAGE_COLOURS[nodeStage(p.x, shape.segs)].edge } as React.CSSProperties} />
               : <span className="tjt-g" data-twn-pt={p.key} data-tj-pt={p.key} data-fresh={p.fresh ? "" : undefined} data-later={p.later ? "" : undefined} style={{ left: pc(p.x) }}>{glyphOf(p.glyph)}</span>}
             {p.label || p.date ? (
               <span className={`twn-l twn-${p.row ?? "dn"}${p.align ? ` twn-${p.align}` : ""}${p.fresh ? " twn-nw tjt-fresh" : ""}`} data-twn-lab={p.key} data-twn-x={p.x}

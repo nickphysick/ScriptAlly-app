@@ -5,10 +5,10 @@
  * To-do Where to start v3.1 · Phase 2 — ONE DAY COUNT. Every "{n} days" Where to start shows is the one the task's own desk
  * draws on its timeline, read the way that desk reads it:
  *   · a send or a revision: days since the agent asked (`sendAskMs`, which the desk's timeline is given too);
- *   · a nudge: days past the expected date (the desk's hatched stretch); none where the desk draws none;
+ *   · a nudge: days past the expected date (the desk's hatched stretch); else days since what it chases was sent (v3.2);
  *   · an offer: days since it came in; Gone quiet: days since your nudge, else since it went (the desk's "Nothing since");
  *   · an own task: days past its date (0 on the day; one still ahead has none).
- * A desk with no timeline (a telling task) keeps the figure its own bar shows. Never days on the list.
+ * A desk with no timeline (a telling task) keeps the figure its own bar shows. v3.2: the list and the desk bar read it too.
  */
 import { dayDiff } from "../../../lib/queryActions/dates";
 import { nudgeFacts } from "../../../lib/todoNudgeDesk";
@@ -37,6 +37,16 @@ export function sendAskMs(q: Query, log: readonly Activity[], nowMs: number): nu
   return anyMs(row?.date) ?? anyMs(stored) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? nowMs;
 }
 
+/**
+ * v3.2 — THE DAY AN OFFER CAME IN, for the offer desk and its count: the feed's offer step or the stored offer date (the
+ * card journey's `offerMs`), else when the status last moved (as the list read it). ⚠️ `offerMs` alone falls back to
+ * today, so an offer with neither drew "offered · today" and counted 0 days.
+ */
+export function offerCameMs(c: Pick<CJCtx, "q" | "log" | "nowMs">): number {
+  const at = offerMs({ ...c, nowMs: NaN } as unknown as CJCtx);
+  return Number.isFinite(at) ? at : anyMs(c.q.lastStatusChange) ?? c.nowMs;
+}
+
 export interface DeskDayFacts {
   today: Date;
   nowMs: number;
@@ -45,36 +55,51 @@ export interface DeskDayFacts {
   quietFacts: (t: WsTask) => QuietFacts;
 }
 
-/** the desk timeline's own count for a task, in days; null where its desk draws none */
-export function deskDays(t: WsTask, f: DeskDayFacts): number | null {
+/** a task's one count: its days, and what they count ("waiting", "past expected", "since you sent it"…) */
+export interface DeskCount { days: number; words: string }
+
+/**
+ * v3.2 (Nick, 2 Dec) — ONE COUNT EVERYWHERE ON TO-DO: the list's chip, the desk bar's figure, Where to start, its line and
+ * the list's order all read this. A nudge past its expected date counts the days past it (the desk's hatched stretch);
+ * one with no expected date, or one not yet passed, counts the days since what it chases was sent ("since you sent it",
+ * the desk's solid run to today). null only where the task has no count at all (Housekeeping, an own task still ahead).
+ */
+export function deskCount(t: WsTask, f: DeskDayFacts): DeskCount | null {
   const since = (ms: number | null) => (ms == null ? null : Math.max(0, dayDiff(f.today, dayOf(ms))));
+  const as = (days: number | null, words: string): DeskCount | null => (days == null ? null : { days, words });
+  const listed = (): DeskCount | null => {
+    const fig = trayFigure(t, f.nowMs), d = lineDays(t, f.nowMs);
+    return d == null || !fig ? null : { days: d, words: tuckFigure(fig).rest };
+  };
   switch (t.kind) {
-    case "send": case "rr": return t.query ? since(sendAskMs(t.query, f.logOf(t.query.id), f.nowMs)) : lineDays(t, f.nowMs);
+    case "send": case "rr": return t.query ? as(since(sendAskMs(t.query, f.logOf(t.query.id), f.nowMs)), "waiting") : listed();
     case "nudge": {
-      if (!t.query) return lineDays(t, f.nowMs);
+      if (!t.query) return listed();
       const n = nudgeFacts(t.query, t.agent ?? null, t.first);
       /* the desk's own test for its overdue stretch (todoNudgeDesk `nudgeTimeline`) */
-      if (!n.expected || n.weeks == null || dayDiff(n.expected, n.sent ?? f.today) <= 0) return null;
-      const d = dayDiff(f.today, n.expected);
-      return d > 0 ? d : null;
+      const past = n.expected && n.weeks != null && dayDiff(n.expected, n.sent ?? f.today) > 0 ? dayDiff(f.today, n.expected) : 0;
+      if (past > 0) return { days: past, words: "past expected" };
+      return n.sent ? { days: since(n.sent.getTime()) as number, words: "since you sent it" } : listed();
     }
-    case "offer": return t.query ? since(offerMs({ q: t.query, log: f.logOf(t.query.id), nowMs: f.nowMs } as unknown as CJCtx)) : lineDays(t, f.nowMs);
+    case "offer": return t.query ? as(since(offerCameMs({ q: t.query, log: f.logOf(t.query.id), nowMs: f.nowMs })), "since it came in") : listed();
     case "quiet": {
       const q = f.quietFacts(t);
-      return since(q.nudgedOn ? q.nudgedOn.getTime() : anyMs(t.query?.dateSent));
+      return as(since(q.nudgedOn ? q.nudgedOn.getTime() : anyMs(t.query?.dateSent)), "quiet");
     }
-    case "own": return t.dueDays == null || t.dueDays > 0 ? null : -t.dueDays;
-    case "other": return lineDays(t, f.nowMs);
+    case "own": return t.dueDays == null || t.dueDays > 0 ? null : { days: -t.dueDays, words: "past its date" };
+    case "other": return listed();
     case "fix": case "batch": return null;
     default: { const unhandled: never = t.kind; return unhandled; }
   }
 }
+/** the desk timeline's own count for a task, in days; null where it has none */
+export const deskDays = (t: WsTask, f: DeskDayFacts): number | null => deskCount(t, f)?.days ?? null;
 
-const WORDS: Record<WsTask["kind"], string> = { send: "waiting", rr: "waiting", nudge: "past expected", quiet: "quiet", offer: "since it came in", own: "past its date", other: "", fix: "", batch: "" };
-/** the list's chip for a "Then" row, on that count. A task with none keeps a figure that counts forward ("3 days left"), else shows none */
-export function startFigure(t: WsTask, days: number | null, nowMs: number): TrayFigure | null {
+/** the figure a row, a "Then" row and the desk bar show, on that count. A task with none keeps a figure that counts forward ("3 days left"), else shows none */
+export function startFigure(t: WsTask, c: DeskCount | null, nowMs: number): TrayFigure | null {
   const was = trayFigure(t, nowMs);
-  if (days == null) return was && /\bleft$/.test(was.words) ? was : null;
-  if (days === 0) return { n: "Today", words: "", late: was?.late ?? false };
-  return { n: String(days), words: `${days === 1 ? "day" : "days"} ${WORDS[t.kind] || (was ? tuckFigure(was).rest : "")}`.trim(), late: was?.late ?? false };
+  if (c == null) return was && /\bleft$/.test(was.words) ? was : null;
+  if (c.days === 0) return { n: "Today", words: "", late: was?.late ?? false };
+  const one = c.days === 1 ? "day" : "days";
+  return { n: String(c.days), words: c.words ? `${one} ${c.words}` : one, late: was?.late ?? false };
 }

@@ -104,7 +104,7 @@ export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, he
 
       {on.length || pills.length ? (
         <div className="twn-tl tsv-line" data-twa="line">
-          <h5 className="twn-band" data-tsv="line-head">How long each has been on your list</h5>
+          <h5 className="twn-band" data-tsv="line-head">How long each has waited</h5>
           <div className="tsv-track" ref={lineRef} data-tsv="track" style={{ "--tsv-d": `${disc}px` } as React.CSSProperties}>
             <span className="tsv-axis" aria-hidden="true" style={{ left: PAD, right }} />
             {m.w > 0 ? LINE_TICKS.map((d) => <span key={d} className="tsv-tick" data-tsv="tick" style={{ left: xOf(d) }} aria-hidden="true">{d === 0 ? "Today" : `${d} days`}</span>) : null}

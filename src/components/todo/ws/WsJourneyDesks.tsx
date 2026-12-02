@@ -23,7 +23,8 @@ import { DASH_ART, artUrl } from "../../../lib/dashArt";
 import type { CJCtx } from "../../queries/centre/QcCardJourney";
 import { SEND_SPEC, wentWords, type SendState } from "../../queries/centre/cjSend";
 import { WsReplyTime } from "./WsReplyTime";
-import { offerMs, type OfferState } from "../../queries/centre/cjOffer";
+import { type OfferState } from "../../queries/centre/cjOffer";
+import { offerCameMs } from "./wsStartDays";
 import type { Stage } from "../../../lib/stageColours";
 import { stageOf } from "../../../lib/stageColours";
 import { ChoiceRows, DayChoices, DeskHead, DeskSteps, DeskTimeline, ROW_ICON, TICK, dayShort, dayWords, type DayWhen, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
@@ -210,7 +211,7 @@ export const offerLeft = (s: OfferState, c: CJCtx) => (s.ans ? 0 : 1) + (s.whenM
 const deadlineOf = (c: CJCtx): Date | null => { const v = anyMs((c.q as { offerResponseDeadline?: unknown }).offerResponseDeadline); return v != null ? dayOf(v) : null; };
 
 function offerShape(s: OfferState, c: CJCtx, today: Date) {
-  const offered = dayOf(offerMs(c));
+  const offered = dayOf(offerCameMs(c));
   const qMs = anyMs(c.q.dateSent);
   const by = deadlineOf(c);
   /* the stages reached before the offer, from the query's own feed (a partial or a full sent), in order */
@@ -241,7 +242,7 @@ function offerShape(s: OfferState, c: CJCtx, today: Date) {
 export const WsOfferDesk: React.FC<{ c: CJCtx; s: OfferState; ui: OfferUi; set: (p: Partial<OfferState>) => void; setUi: (p: Partial<OfferUi>) => void; today: Date }> = ({ c, s, ui, set, setUi, today }) => {
   const f = c.first;
   const [calOpen, setCalOpen] = useState(false);
-  const offered = dayOf(offerMs(c));
+  const offered = dayOf(offerCameMs(c));
   const by = deadlineOf(c);
   const n = c.othersN;
   const when = s.whenMs != null ? dayOf(s.whenMs) : null;

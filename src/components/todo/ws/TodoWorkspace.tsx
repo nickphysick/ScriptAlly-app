@@ -20,7 +20,7 @@ import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
 import { useScriptAllyDb } from "../../../lib/db";
 import type { BoardCard } from "../../../lib/todoBoard";
 import {
-  NO_WS_FILTERS, WS_GROUPINGS, WS_GROUPS, breakdownOf, deskChip, mentorLine, passes, milestoneFor, stageVars, trayFigure, wsSections, wsStage,
+  NO_WS_FILTERS, WS_GROUPINGS, WS_GROUPS, breakdownOf, mentorLine, passes, milestoneFor, stageVars, wsSections, wsStage,
   type DoneRow, type WsFilters, type WsGrouping, type WsTask,
 } from "../../../lib/todoWs";
 import { RULE_OFF_WORDS, RULE_TITLE, RULE_PLAIN, type SetAsideItem } from "../../../lib/taskSettings";
@@ -81,7 +81,7 @@ import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { startSub } from "../../../lib/todoStart3";
-import { deskDays, sendAskMs, startFigure } from "./wsStartDays";
+import { deskCount, sendAskMs, startFigure, type DeskCount } from "./wsStartDays";
 import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk, asksHead, fillHead } from "./WsHouseDesks";
@@ -266,8 +266,24 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setGroupingPick(g); setShut(new Set());
     void updateUserPaths({ "todoPrefs.trayGrouping": g }).catch(() => flash("Couldn’t save that choice."));
   };
+  /* v3.1 · Phase 2 — the one day count: each task's, as its own desk's timeline draws it. v3.2: the list's chips, the desk
+     bar and the list's order read it too (wsStartDays `deskCount`) */
+  const logs = useMemo(() => {
+    const m = new Map<string, typeof activities>();
+    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
+    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+    return m;
+  }, [activities]);
+  const counts = useMemo(() => {
+    const m = new Map<string, DeskCount | null>();
+    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+    return m;
+  }, [all, logs, today, now, quietFacts]);
+  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+  const daysOf = (t: WsTask): number | null => countOf(t)?.days ?? null;
   const visible = useMemo(() => all.filter((t) => passes(t, filters)), [all, filters]);
-  const sections = useMemo(() => wsSections(visible, grouping), [visible, grouping]);
+  /* v3.2 — within each group, longest-waited first, on that count */
+  const sections = useMemo(() => wsSections(visible, grouping, daysOf), [visible, grouping, counts]); // eslint-disable-line react-hooks/exhaustive-deps
   const order = useMemo(() => sections.flatMap((s) => (shut.has(s.id) ? [] : s.tasks)), [sections, shut]);
   /* ⚠️ ONE COUNT (v51.1): the To do tab, the desk's "n/m" and the group headings all count the rows the tray holds —
      every group, Housekeeping's one-row-per-agent included, a collapsed group too. ‹ › still step only the open groups. */
@@ -759,7 +775,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const statBook = manuscripts.length === 1 ? (manuscripts[0].title ?? "").trim() || null : null;
   /* ── v53 (D3): the breakdown bar reads the category groups the tray draws, so its counts are the groups' counts ── */
   /* v55 (D4): read off EVERY task, never the filtered view — a search or a filter narrows the list, never the counts */
-  const catSections = useMemo(() => wsSections(all, "category"), [all]);
+  const catSections = useMemo(() => wsSections(all, "category", daysOf), [all, counts]); // eslint-disable-line react-hooks/exhaustive-deps
   const bd = useMemo(() => breakdownOf(catSections), [catSections]);
   /* To-do arrival v1: "Where to start" is on the desk (nothing open, something needs the writer); what it lights */
   const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding;
@@ -795,14 +811,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      scroll or a resize, and the header returns on neither: it is asked again once the header is back, and the bar
      stays away (`data-tj-slimoff`) until then. */
   /* To-do Where to start v3.1 · Phase 1 — ARRIVAL PINS THE WORKSPACE. At the breakpoint and up the page is put at its end on
-     arrival (wsGlide `holdPage`: at once, and kept there until the tasks are in or the writer scrolls); below it the fold,
-     from the first paint, for Where to start as for a task. The header comes back where the desk is neither (caught up,
-     nothing to do, a new task, a failed load). */
-  const foldOn = narrow && !adding && (loaded ? !!selKey || running : load.phase !== "failed");
+     arrival (wsGlide `holdPage`: at once, and kept there until the tasks are in or the writer scrolls).
+     v3.2 (Nick, 2 Dec) — BELOW THE BREAKPOINT WHERE TO START IS PLACED THE SAME WAY, the header a scroll away; the fold is for
+     an open task only (and, while loading, for a task the address asks for). */
+  const foldOn = narrow && !adding && (loaded ? !!selKey : load.phase !== "failed" && taskAsked());
   const pinTheirs = useRef(false);
   useLayoutEffect(() => { pinTheirs.current = false; }, [location.pathname]);
   useLayoutEffect(() => {
-    if (location.pathname !== "/todo" || narrow || pinTheirs.current) return undefined;
+    if (location.pathname !== "/todo" || (narrow && taskAsked()) || pinTheirs.current) return undefined;
     const off = holdPage(rootRef.current, () => { pinTheirs.current = true; });
     const t = loaded ? window.setTimeout(off, HOLD_MS) : 0;
     return () => { window.clearTimeout(t); off(); };
@@ -826,6 +842,17 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     ro.observe(head);
     return () => ro.disconnect();
   }, []);
+  /* v3.2 — below the breakpoint, back from a task to Where to start: the fold opens and the header returns above the
+     workspace, so the page is held at its end while it does (the workspace stays where it is; the header is a scroll away) */
+  const wasFolded = useRef(foldOn);
+  useLayoutEffect(() => {
+    const was = wasFolded.current;
+    wasFolded.current = foldOn;
+    if (foldOn || !was || !narrow || selKey || adding) return undefined;
+    const off = holdPage(rootRef.current, () => {});
+    const t = window.setTimeout(off, FOLD_MS * 3);
+    return () => { window.clearTimeout(t); off(); };
+  }, [foldOn]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     const page = rootRef.current?.querySelector<HTMLElement>(":scope [data-tws='page']");
     if (!page) return undefined;
@@ -877,14 +904,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   if (startT) frameKey.current = startT.key; else if (sel && frameKey.current !== sel.key) frameKey.current = null;
   /* done today: the app's own count (lib/todoCleared, the Done tab's source), from London's midnight */
   const doneToday = useMemo(() => clearedToday({ activities, taskFlags, userTasks, queries, agents }, now).length, [activities, taskFlags, userTasks, queries, agents, now]);
-  /* v3.1 · Phase 2 — Where to start's one day count: each task's, as its own desk's timeline draws it */
-  const logs = useMemo(() => {
-    const m = new Map<string, typeof activities>();
-    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
-    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
-    return m;
-  }, [activities]);
-  const daysOf = (t: WsTask): number | null => deskDays(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts });
   const openFromStart = (key: string) => {
     setRunLightState(null); go(key);
     /* its group opens too (Housekeeping starts folded), so the open row is drawn and brought into view */
@@ -950,7 +969,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /** `onOpen` (Where to start's "Then"): the same row, opening through it, with no quick actions and no list hook */
   const row = (t: WsTask, onOpen?: (key: string) => void) => {
     /* v3.1: a "Then" row is the list's row on its desk's own count */
-    const fig = onOpen ? startFigure(t, daysOf(t), now) : trayFigure(t, now);
+    /* v3.1: a "Then" row on its desk's own count; v3.2: every row */
+    const fig = startFigure(t, countOf(t), now);
     const on = !!sel && sel.key === t.key && !adding;
     const house = t.group === "house";
     /* v58: the query's stage, as custom properties the glyph's disc reads (none for an own task or housekeeping) */
@@ -1119,7 +1139,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const t = deskT ?? view;
     /* v3: nothing open and something needs the writer — the first task's desk, before it is opened */
     const start = !sel;
-    const chip = deskChip(t, now);
+    /* v3.2: the desk bar's figure is the row's, on the one count */
+    const chip = (() => { const f = startFigure(t, countOf(t), now); return f ? { b: f.n, s: f.words, late: f.late } : null; })();
     /* v58 (phase 7): the hawk's bubble wears the task's query stage; a task with no query keeps the blush bubble */
     const deskStage = wsStage(t);
     const thread = stageThread(t);
