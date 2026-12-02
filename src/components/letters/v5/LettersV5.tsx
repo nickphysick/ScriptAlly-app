@@ -21,6 +21,7 @@ import type { AnalyticsRow } from "../../../lib/analytics";
 import { attachedLine, earlyDaysLine, letterMarks, type LetterFacts, type MarkKind } from "../../../lib/queryLetters";
 import { STAGE_NAME } from "../../../lib/qcSummary";
 import { agentInitials, agentPrimary, agentSecondary } from "../../../lib/agentDisplay";
+import { dayMonth } from "../../../lib/dates";
 import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 
@@ -51,7 +52,7 @@ export const Ghost: React.FC<{ n?: number }> = ({ n = 2 }) => (
 
 /** The rust postmark ("In use", "Saved", "Back"): stamped on its target for a moment, then it fades (the ref's `.post`). */
 export const Postmark: React.FC<{ word: string; className?: string }> = ({ word, className }) => {
-  const day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }).toUpperCase();
+  const day = dayMonth(new Date()).toUpperCase();
   return <span className={`ql5-post${className ? ` ${className}` : ""}`} data-ql5="postmark" aria-hidden="true">{word}<small>{day}</small></span>;
 };
 

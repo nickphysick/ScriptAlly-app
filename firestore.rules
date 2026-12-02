@@ -1296,11 +1296,11 @@ service cloud.firestore {
             'requestFrom', 'requestFromUnit', 'requestSynopsis', 'closePlan', 'nrmnOverride',
             'offerRefQueryId', 'offerTold', 'offerReply', 'offerToldOn', 'offerCall', 'offerCallOn',
             'withdrawTold', 'agentRecheckOn',
+            // Query letters v5 (2 Dec) — the sent letter's file, kept by name.
+            'sentLetterFile',
             // Package editions (§C3, 28 Sep) — how the materials were recorded.
             'sentHow', 'sentPackageEdition', 'basedOnPackageId', 'basedOnPackageEdition',
             'sentChanges', 'sentCorrectedAt', 'sentCorrectedFrom', 'sentPackageName',
-            // Query letters v5 (2 Dec) — the sent letter's file, kept by name.
-            'sentLetterFile',
             // Versions v2 (D3) — "Which version went?" and Change, and the first-save backfill.
             'bookVersionId'
           ])
