@@ -44,7 +44,6 @@
 .d58.d2 .d2-tone--paper:not([style]) { border-bottom: 1px solid #e3d5c9; }
 .d58.d2 .d2-tone--paper .os-cardttl { color: var(--d2-ink); }
 .d58.d2 .os-card.d60-agents .os-band.d60-band--slate { background: #ffffff; border-bottom: 1px solid #e3d5c9; }
-.d58.d2 .d2-gs .fv2-gsh { padding-bottom: 10px; border-bottom: 1px solid #e3d5c9; }
 
 /* ── Phase 4a · How it's going: the sentence, a line of counts, three bars (the ref's `.fun`) ── */
 .d58.d2 .d3-going { box-sizing: border-box; padding: 18px 18px 16px; }
@@ -65,11 +64,4 @@
 .d58.d2 .d3-agnote { display: block; margin-top: 8px; font-size: 14px; color: var(--d2-muted); list-style: none; }
 .d58.d2 .d3-agnote .d60-ready { display: inline; padding: 0; font-weight: 600; color: var(--d2-ink); }
 .d58.d2 .d3-agnone { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; }
-/* the one-row fold (the ref's `.gs`) */
-.d58.d2 .d3-gsrow { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: #ffffff; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 22px 40px -22px rgba(28, 19, 15, 0.32); font-size: 15px; color: var(--d2-ink); }
-.d58.d2 .d3-gssegs { display: flex; gap: 3px; flex: none; }
-.d58.d2 .d3-gssegs i { width: 16px; height: 4px; border-radius: 2px; background: #ebe4da; }
-.d58.d2 .d3-gssegs i.is-on { background: var(--d2-navy); }
-.d58.d2 .d3-gstx { flex: 1 1 auto; min-width: 0; }
-.d58.d2 .d3-gsrow .d2-link { white-space: nowrap; }
-.d58.d2 .d3-gshide { flex: none; border: 0; background: transparent; padding: 6px; font-size: 14px; color: var(--d2-muted); text-decoration: underline; cursor: pointer; }
+/* Dashboard first days v1: the one-row fold (Dash3GsRow) is retired — set-up is With you's once querying */

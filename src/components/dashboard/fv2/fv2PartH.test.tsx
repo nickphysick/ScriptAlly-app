@@ -2,8 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * FV2-H — Dashboard first visit v2, Part H: the finish line. Ticking the fifth step on the page, Close this list and a
- * reload are FV2 H1, on the running page.
+ * FV2-H — re-pointed by Dashboard first days v1, Phase 3: the finish line, its slot and "Close this list" are retired.
+ * Once querying, set-up lives in With you until the fifth step is done (the "All set up" stamp) or it is hidden.
  */
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
@@ -15,24 +15,21 @@ vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSm
 
 import { Dash58 } from "../v58/Dash58";
 import { ComponentType, QueryStatus, type Agent, type Manuscript, type ManuscriptVersion, type Query, type User } from "../../../types";
-import { FINISH, gsCloseWrite, gsSlot } from "../../../lib/dashFirstVisit";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { winCopy, winKey } from "../../../lib/dashFirstVisit";
 
-describe("FV2-H · what the slot holds", () => {
-  it("the list while a row is undone, the finish line once all are done, the goal sheet once closed or hidden", () => {
-    expect(gsSlot({ pre: false, hidden: false, closed: false, allDone: false })).toBe("list");
-    expect(gsSlot({ pre: false, hidden: false, closed: false, allDone: true })).toBe("finish");
-    expect(gsSlot({ pre: false, hidden: false, closed: true, allDone: true })).toBe("goal");
-    expect(gsSlot({ pre: false, hidden: true, closed: false, allDone: false })).toBe("goal");
-    expect(gsSlot({ pre: true, hidden: true, closed: true, allDone: false })).toBe("list");
+describe("FD1-3 · the finish line is retired; the stamp takes its place", () => {
+  const dir = resolve(__dirname, "..");
+  it("GsSheet, the one-row fold and the finish line are deleted, and the Dashboard imports none of them", () => {
+    for (const f of ["fv2/GsSheet.tsx", "v3/Dash3GsRow.tsx", "fv2/FinishLine.tsx"]) expect(existsSync(resolve(dir, f)), f).toBe(false);
+    const src = readFileSync(resolve(dir, "v58/Dash58.tsx"), "utf8");
+    for (const n of ["GsSheet", "Dash3GsRow", "FinishLine", "gsSlot"]) expect(src, n).not.toMatch(new RegExp(`\\b${n}\\b`));
   });
-  it("closing is one leaf, per manuscript", () => {
-    expect(gsCloseWrite("ms-1")).toEqual({ "todoPrefs.dash.gsClosed.ms-1": true });
-  });
-  it("in the reference's words, with the still-writing path's own steps", () => {
-    expect(FINISH.title).toBe("That's you set up");
-    expect(FINISH.text("querying")).toBe("Manuscript, agents, queries, materials and comparable titles: all in. From here on, the dashboard shows what needs doing next.");
-    expect(FINISH.text("writing").startsWith("Manuscript, comparable titles, a shortlist and your letter: all in.")).toBe(true);
-    expect([FINISH.close, FINISH.note]).toEqual(["Close this list", "With you shows what to do from here."] /* RE-POINTED (Dashboard v2; With you + Expected back v1) */);
+  it("the fifth step's stamp: \"All set up\" and the day, remembered once per account", () => {
+    expect(winCopy.setup("2026-12-09")).toEqual({ title: "All set up", sub: "9 Dec" });
+    expect(winKey("setup", "ms-1")).toBe("setup");
+    expect(winKey("setup", null)).toBe("setup");
   });
 });
 
@@ -49,26 +46,28 @@ describe("FV2-H · on the page", () => {
         currentUser={{ id: "u1", name: "Audit S1", todoPrefs, notifyPrefs: { nudges: true } } as unknown as User} activeManuscript={ms} onNavigate={() => {}} onPrefs={() => {}} now={new Date(2026, 9, 29, 12)} />
     </MemoryRouter>,
   );
-  /* RE-POINTED (Dashboard v3, Phase 5): all done, Getting started is gone from the Dashboard — no finish line */
-  it("all five done: Getting started is gone, and no Then: naming Getting started", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 3): all done, set-up is gone from the Dashboard */
+  it("all five done: set-up is gone from With you", () => {
     const html = page();
-    expect(html).not.toContain('data-fv2="finish"');
-    expect(html).not.toContain('data-fv2="gs"');
     expect(html).toContain('data-gs="none"');
-    expect(html).not.toContain("Then: finish getting started");
+    expect(html).not.toContain('data-fd1="su-foot"');
+    expect(html).not.toContain('data-fd1="su-focus"');
   });
-  /* RE-POINTED (Dashboard v3, Phase 5): one step left folds to the single row, under Agents on file */
-  it("one undone: the one-row fold, under Agents on file", () => {
+  /* RE-POINTED (Dashboard first days v1, Phase 3): one step left is With you's — the focus card when no real task leads,
+     else a row under the real ones; either way the foot says 4 of 5 set up, with Hide */
+  it("one undone: the step is in With you, the foot says 4 of 5 set up", () => {
     const html = page(undefined, [versions[0]]);
-    expect(html).not.toContain('data-fv2="finish"');
-    expect(html).toContain('data-d3="gs-row"');
-    expect(html).toContain("Getting started, 4 of 5 done. Last one: add your query letter and synopsis.");
-    expect(html.indexOf('data-d60="agents-hoop"')).toBeLessThan(html.indexOf('data-d3="gs-row"'));
-  });
-  /* RE-POINTED (Dashboard v2): the goal sheet is retired, so a closed Getting started leaves the slot empty */
-  it("closed: Getting started goes and nothing takes its place", () => {
-    const html = page({ dash: { gsClosed: { "ms-1": true } } });
+    expect(html).toContain('data-gs="with-you"');
+    expect(html).toMatch(/data-fd1="su-(focus|row)"[^>]*data-key="materials"|data-key="materials"[^>]*data-fd1="su-(focus|row)"/);
+    expect(html).toContain("Add your query letter and synopsis");
+    expect(html).toContain(">4 of 5 set up<");
+    expect(html).toContain('data-fd1="su-hide"');
+    expect(html).not.toContain('data-d3="gs-row"');
     expect(html).not.toContain('data-fv2="gs"');
-    expect(html).not.toContain('data-df1="goal"');
+  });
+  it("hidden: set-up goes and nothing takes its place", () => {
+    const html = page({ dash: { gsHidden: { "ms-1": true } } }, [versions[0]]);
+    expect(html).toContain('data-gs="none"');
+    expect(html).not.toContain('data-fd1="su-focus"');
   });
 });

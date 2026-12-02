@@ -99,7 +99,8 @@ export function dashState(scopedQueries: readonly Pick<Query, "status">[], hasDr
 export type StartPath = "querying" | "ready" | "writing" | "revising";
 /** First visit v1's stored dashboard answer, read only for an account that never answered the sign-up stage question. */
 export type LegacyStart = "yes" | "notyet";
-export type WinKind = "query" | "agent" | "import";
+/** Dashboard first days v1: "setup" is the fifth Getting started step ticking — once per account, like gsDone */
+export type WinKind = "query" | "agent" | "import" | "setup";
 
 export interface DashPrefs {
   /** first visit v1's set-up answer per manuscript (legacy; see `answerFor`) */
@@ -213,7 +214,6 @@ export const gsHideWrite = (msId: string): UserPaths => ({ [`${ROOT}.gsHidden.${
 /** first visit v2 (Part H): "Close this list" on the finish line — the list leaves for good (Dashboard v2: nothing takes the slot) */
 /** Dashboard v2.2 (Part E): one dotted leaf, so it never wipes a sibling under `todoPrefs.dash`. */
 export const foundingFoldWrite = (folded: boolean): UserPaths => ({ [`${ROOT}.foundingFolded`]: folded });
-export const gsCloseWrite = (msId: string): UserPaths => ({ [`${ROOT}.gsClosed.${seg(msId)}`]: true });
 
 /** consistency wrap-up v1: the account has had its `getting_started_done` (once per account, whichever book it was on) */
 export const gsDoneWrite = (): UserPaths => ({ [`${ROOT}.gsDone`]: true });
@@ -228,30 +228,11 @@ export function lastStepTicked(prev: ReadonlySet<string> | null, rows: readonly 
   return rows.some((r) => !prev.has(r.key));
 }
 
-/* ── first visit v2, Part H: the finish line ── */
-export const FINISH = {
-  title: "That's you set up",
-  text: (path: StartPath | null) => (path === "writing" || path === "revising"
-    ? "Manuscript, comparable titles, a shortlist and your letter: all in. From here on, the dashboard shows what needs doing next."
-    : "Manuscript, agents, queries, materials and comparable titles: all in. From here on, the dashboard shows what needs doing next."),
-  close: "Close this list",
-  /* Dashboard v2: the goal sheet that used to take this slot is retired, so the note names what does follow */
-  note: "With you shows what to do from here.",
-} as const;
-
-/**
- * What the Getting started slot holds (Parts A and H): the list while a row is undone; the finish line once every row
- * is done and it has not been closed; and nothing — the goal sheet — once it is hidden or closed. Before the first
- * query it is always the list (nothing can be hidden or closed then).
- */
-export function gsSlot(i: { pre: boolean; hidden: boolean; closed: boolean; allDone: boolean }): "list" | "finish" | "goal" {
-  if (i.pre) return i.allDone ? "finish" : "list";
-  if (i.hidden || i.closed) return "goal";
-  return i.allDone ? "finish" : "list";
-}
+/* Dashboard first days v1: the finish line (FINISH), its slot (gsSlot) and "Close this list" (gsCloseWrite) are retired —
+   the fifth step strikes the "All set up" stamp and set-up leaves both pages. A stored gsClosed is still read; nothing writes it. */
 
 /** The key a stamp is remembered by: per kind and manuscript (an agent is the writer's, so it has none). */
-export const winKey = (kind: WinKind, msId: string | null): string => (kind === "agent" ? "agent" : `${kind}_${seg(msId ?? "none")}`);
+export const winKey = (kind: WinKind, msId: string | null): string => (kind === "agent" || kind === "setup" ? kind : `${kind}_${seg(msId ?? "none")}`);
 export const winWrite = (key: string): UserPaths => ({ [`${ROOT}.wins.${key}`]: true });
 
 /* ── first visit v2, Part G: the nudge-email ask ── */
@@ -373,6 +354,8 @@ export const winCopy = {
     title: `${n.toLocaleString("en-GB")} ${n === 1 ? "query" : "queries"} imported`,
     sub: "Your campaign is on the dashboard",
   }),
+  /** Dashboard first days v1: the fifth step, with the day it was finished */
+  setup: (atIso: string): WinCopy => ({ title: "All set up", sub: dayMonth(atIso) }),
 };
 
 /**

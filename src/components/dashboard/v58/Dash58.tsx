@@ -41,11 +41,11 @@ import { F1Feed } from "../f1/F1Feed";
 import { agentCoverage, isPreQuery } from "../../../lib/dashFirstUse";
 import { AgentsHoop } from "../v60/Dash60Left";
 import { openNewAgentCard } from "../../../lib/agentCardStore";
-import { foundingFoldWrite, gsSlot, REMINDER_NOT_NOW, REMINDER_YES, shouldAskReminder, answerFor, answerWrite, dashState, seg, dashPrefsOf, gsHideWrite, gsDoneWrite, lastStepTicked, legacyStartOf, pathAfter, type AnswerChoice, type AnswerWrite, type DashState, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
+import { foundingFoldWrite, winCopy, REMINDER_NOT_NOW, REMINDER_YES, shouldAskReminder, answerFor, answerWrite, dashState, seg, dashPrefsOf, gsHideWrite, gsDoneWrite, lastStepTicked, legacyStartOf, pathAfter, type AnswerChoice, type AnswerWrite, type DashState, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
 import type { UserPaths } from "../../../lib/userPaths";
 import { StartCard } from "../fd1/StartCard";
 import type { SetUpCardKey } from "../../../lib/setUp";
-import { GsSheet } from "../fv2/GsSheet";
+import { noteFirstWin } from "../../../lib/firstWin";
 import { EmptyFeed } from "../fv2/EmptyFeed";
 import { ChartQuiet, WithYouQuiet } from "../fd1/Quiet";
 import { ResumeCard } from "../fv2/ResumeCard";
@@ -66,7 +66,6 @@ import { ComingUp } from "../cu1/ComingUp";
 import { CU_BIRDS_SEARCH, cuWhen, expectedBack } from "../../../lib/comingUp";
 import { withYouIds, withYouItems } from "../../../lib/withYou";
 import { quietWeeksOf } from "../../../lib/queryState";
-import { Dash3GsRow } from "../v3/Dash3GsRow";
 import { Dash3Reminder } from "../v3/Dash3Reminder";
 import { Dash2Next } from "../v2/Dash2Next";
 import { Dash2Active } from "../v2/Dash2Active";
@@ -288,11 +287,8 @@ export const Dash58: React.FC<Dash58Props> = ({
   /* first visit v2 (Part A): Getting started is the sheet under the manuscript card — always before the first query,
      and afterwards while any row is undone and the writer has not hidden it. Otherwise the goal sheet has the slot. */
   /* first visit v2 (Part H): every row done → the finish line, until it is closed; closed or hidden → the goal sheet */
-  const [gsClosedNow, setGsClosedNow] = useState(false);
-  const gsClosed = gsClosedNow || (!!scopeId && !!prefs.gsClosed[seg(scopeId)]);
-  const gsAllDone = gsRows.length > 0 && gsRows.every((r) => r.done);
-  const gsWhat = gsSlot({ pre: empty, hidden: gsHidden, closed: gsClosed, allDone: gsAllDone });
-  const gsSheetOpen = gsWhat !== "goal";
+  /* Dashboard first days v1 · Phase 3: the finish line and its slot are retired — once querying, set-up is With you's
+     (until the fifth step strikes "All set up", or the writer hides it) */
   /* Part I: a Getting started row ticking while this page is mounted. The rows already done when it first loads are not
      ticks; nor is anything in the ghost or the example. */
   const gsSeen = useRef<Set<string> | null>(null);
@@ -306,6 +302,8 @@ export const Dash58: React.FC<Dash58Props> = ({
       gsDoneSent.current = true;
       void onPrefs(gsDoneWrite());
       logEvent(currentUser.id, "getting_started_done", path ?? "ready");
+      /* Dashboard first days v1: the stamp strikes once, "All set up" and the day (account-wide, like gsDone) */
+      noteFirstWin({ kind: "setup", uid: currentUser.id, msId: null, ...winCopy.setup(localYMD(Date.now())) });
     }
     gsSeen.current = done;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -540,7 +538,7 @@ export const Dash58: React.FC<Dash58Props> = ({
      All done is gone: v2's finish line is not drawn on this page. */
   const gsLeft = gsRows.filter((r) => !r.done).length;
   /* Dashboard first days v1: before the first query Getting started is the start card (never a sheet in a column) */
-  const gsPlace: "start" | "under-next" | "row" | "none" = pre ? "start" : !gsSheetOpen || gsLeft === 0 ? "none" : gsLeft === 1 ? "row" : "under-next";
+  const gsPlace: "start" | "with-you" | "none" = pre ? "start" : !gsHidden && gsLeft > 0 ? "with-you" : "none";
   /* the start card's "{name} is on your contact list.": the agent most recently added with no query for this book */
   const waiting = useMemo(() => {
     const queried = new Set(scopedQueries.map((q) => q.agentId));
@@ -691,20 +689,15 @@ export const Dash58: React.FC<Dash58Props> = ({
                 ) : null} />
             )}
             <div className="d2-col d2-left" data-d2="left" data-gs={gsPlace}>
-              {/* Dashboard v3, Phase 5: Getting started by stage — before the first query the full card leads and Next up is
-                  not drawn; two or more steps left, the full card under Next up; one step left, one row under Agents on file;
-                  all done or hidden, gone */}
+              {/* Dashboard first days v1: Getting started by stage — before the first query the start card leads (above); once
+                  querying, its steps are With you's until the fifth is done or the writer hides them */}
               {!pre && <Dash2Next loading={loading} plan={nextPlan} ctx={taskCtx} onView={viewTask} onStep={stepTask} onSeeAll={() => onNavigate(plan.all.tab, plan.all.sub)}
-                nextBack={back.items[0] ? { name: back.items[0].r.name, when: cuWhen(back.items[0].d) } : null} />}
-              {gsPlace === "under-next" && (
-                <div className="d2-gs" data-d2="gs-slot">
-                  <GsSheet loading={loading} rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />
-                </div>
-              )}
+                nextBack={back.items[0] ? { name: back.items[0].r.name, when: cuWhen(back.items[0].d) } : null}
+                /* Dashboard first days v1 · Phase 3: set-up lives in With you once querying (the Getting started sheet and the one-row fold are retired) */
+                setUp={gsPlace === "with-you" ? { rows: gsRows, path, queries: scopedQueries.length, onGo: goGs, onHide: gsHide, onTodo: () => onNavigate("todo") } : null} />}
               {/* Dashboard first days v1 · Phase 2: With you is in its place before the first query, in words */}
               {pre && <WithYouQuiet loading={loading} />}
               {agentsCard}
-              {gsPlace === "row" && <Dash3GsRow rows={gsRows} path={path} onGo={goGs} onHide={gsHide} />}
             </div>
             <div className="d2-col d2-mid" data-d2="mid">
               {pre ? <ChartQuiet loading={loading} /> : (

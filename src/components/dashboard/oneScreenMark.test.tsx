@@ -107,7 +107,8 @@ describe("every dashboard container header carries one mark", () => {
     "SetUp": "fd1/StartCard.tsx",
     /* "Tip" (fv1/MentorTip) and "Right" (v71/Dash71Right) are retired — first visit v2, Part A: the pre-query page is
        feed v1's three columns; Getting started is a sheet and the empty feed carries no mark either */
-    "GsSheet": "fv2/GsSheet.tsx",
+    /* re-pointed (Dashboard first days v1, Phase 3): the Getting started sheet is retired; With you carries set-up */
+    "WithYou": "v2/Dash2Next.tsx",
     "EmptyFeed": "fv2/EmptyFeed.tsx",
     "Task": "v71/Dash71Task.tsx",
     "Feed": "v58/Dash58Feed.tsx",

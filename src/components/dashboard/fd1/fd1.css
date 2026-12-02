@@ -102,3 +102,16 @@
 .d58.d2 .fd1-fw .d22-fstat { flex: 1 1 auto; min-width: 0; }
 /* the strip hides its rank below 1440; the welcome is the whole strip's sentence, so it stays (and may wrap) */
 .d58.d2 .fd1-fw .d22-fstat[data-d2="fw-welcome"] { display: block; white-space: normal; }
+
+/* ── Phase 3 · set-up inside With you once querying (the ref's .focus / .later / .setfoot) ── */
+.d58.d2 .fd1-su { padding: 16px 18px; border-radius: 12px; background: var(--fd1-tint); }
+.d58.d2 .fd1-gl { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--sp-anthracite); }
+.d58.d2 .fd1-su .nu-ask { margin: 14px 0 6px; }
+.d58.d2 .fd1-su .fd1-su-note { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--d2-muted); }
+.d58.d2 .fd1-su-sg { color: var(--fd1-ring); }
+.d58.d2 .fd1-su-link { font-size: 14px; color: var(--sp-quiet); white-space: nowrap; }
+.d58.d2 .fd1-setfoot { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--d2-hair); font-size: 14px; color: var(--sp-quiet); }
+.d58.d2 .fd1-setfoot .fd1-segs { flex: 0 0 96px; margin: 0; }
+.d58.d2 .fd1-hide { margin-left: auto; padding: 4px 0; border: 0; background: none; cursor: pointer; font: 600 14px var(--d58-serif) !important; color: var(--d2-ink); }
+.d58.d2 .fd1-hide:hover { text-decoration: underline; text-underline-offset: 3px; }
+.d58.d2 .fd1-hide:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
