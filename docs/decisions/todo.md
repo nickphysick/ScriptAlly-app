@@ -2,6 +2,12 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do desks v1.1, 2 Dec 2026 — branch `todo-desks-v1-1`, on dev via `dev/line-tdv1-qlv5-tdv11`, NOT merged; report reports/todo-desks-v1-1/REPORT.md)
+
+- **A saved reply time starts the send's third step answered and folded** ("By {date}, about {n} weeks" + Change: `replyOk` true at the saved weeks); it counts for nothing; the Next foot reads "Reply expected" from the start.
+- **The preview card's thread is anchored to its newest message** above the Next foot (WsPreview scrolls the inert body to its end on every size or content change), a fade at the top (`[data-tdx-over]`). The asks desk's agent card keeps its section focus.
+- **Your own task: Edit opens the pre-v1 editor (WsOwnTask) in place; Done returns.** List rows: no Snooze on nudge, gone-quiet or offer rows.
+
 ## Current state (To-do desks v1, 2 Dec 2026 — branch `todo-desks-v1`, on dev, NOT merged; report reports/todo-desks-v1/REPORT.md)
 
 - **Every desk in the agreed layout** (design-refs/todo-desks-v1; ws/todoDesks.css, loaded last): the slim timeline under the headline (no card or band; one-line labels; middle points at 40); the other ways out in the footer as plain words with their icon (`DeskExits`) — nudge: Close it, Give it longer; gone quiet: Nudge {first} instead unless no reply means no; send: Withdraw it, Snooze; offer: none; own: Delete it, Snooze; housekeeping: Snooze, I don't know. Snooze only there (S too).
