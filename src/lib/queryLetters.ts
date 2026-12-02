@@ -107,9 +107,19 @@ export function resolveLetters(
   return out;
 }
 
+/**
+ * Query letters v5 — the manuscript's queries that have NO LETTER PICKED: not withdrawn, `traceLetter` "none" and no
+ * `sentVersions` recorded (the `unrecorded` test above, the one reading). The striped band counts them and Pick them
+ * lists them. A query the first letter is credited with by the Original rule is still one of them until it is picked:
+ * the credit is a derivation, never a record.
+ */
+export function unpickedQueries(msId: string, queries: readonly Query[], versions: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[]): Query[] {
+  return queries.filter((q) => q.manuscriptId === msId && q.status !== QueryStatus.WITHDRAWN && unrecorded(q, versions, packages));
+}
+
 /** How many queries the FIRST letter's save would credit (Part D's note). Withdrawn queries are not counted. */
 export function earlierUnrecorded(msId: string, queries: readonly Query[], versions: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[]): number {
-  return queries.filter((q) => q.manuscriptId === msId && q.status !== QueryStatus.WITHDRAWN && unrecorded(q, versions, packages)).length;
+  return unpickedQueries(msId, queries, versions, packages).length;
 }
 
 export interface LetterFacts {
@@ -200,4 +210,34 @@ export function earlyNote(rows: readonly { name: string; sent: number }[]): stri
   return early.length > 1
     ? `${names} have only gone to a few agents so far, so their bars will move a lot with each reply.`
     : `${names} has only gone to a few agents so far, so its bar will move a lot with each reply.`;
+}
+
+/* ── Query letters v5 (2 Dec): letters you track, not write. Pure readers of `letterFacts`; nothing above changed. ── */
+
+/** A letter with 1 to 9 sent shows the early-days line (the v5 ref; `LETTER_MIN_SENT` stays the old table's 15). */
+export const EARLY_DAYS_BELOW = 10;
+
+/** "Early days: only {n} sent so far" for 1 ≤ sent < EARLY_DAYS_BELOW, else nothing. */
+export const earlyDaysLine = (sent: number): string => (sent >= 1 && sent < EARLY_DAYS_BELOW ? `Early days: only ${sent} sent so far` : "");
+
+export type MarkKind = "more" | "passed" | "wait";
+/**
+ * One mark per counted query (`facts.qs`, withdrawn already out): asked for more, then passed, then no reply yet. "More"
+ * is `isMore` and "passed" is any other reply (`isReply`), so the marks add up to the card's own figures.
+ */
+export function letterMarks(f: Pick<LetterFacts, "qs">, rows: Map<string, AnalyticsRow>): { q: Query; kind: MarkKind }[] {
+  const kindOf = (q: Query): MarkKind => (isMore(q, rows) ? "more" : isReply(q, rows) ? "passed" : "wait");
+  const order: MarkKind[] = ["more", "passed", "wait"];
+  return f.qs.map((q) => ({ q, kind: kindOf(q) })).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+}
+
+/** The open letter's count line (the v5 ref's grammar): of the rows SHOWN, how many have the sent file attached. "these"
+ *  only when the letter went out with more queries than are shown. */
+export function attachedLine(kept: number, shown: number, sent: number): string {
+  if (!shown) return "";
+  const these = sent > shown ? "these " : "";
+  const lead = kept === shown
+    ? (shown === 1 ? "It has" : `All ${these}${shown} have`)
+    : `${kept} of ${these}${shown} ${kept === 1 ? "has" : "have"}`;
+  return `${lead} the letter you sent attached`;
 }
