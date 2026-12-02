@@ -27,7 +27,7 @@ import { type OfferState } from "../../queries/centre/cjOffer";
 import { offerCameMs } from "./wsStartDays";
 import type { Stage } from "../../../lib/stageColours";
 import { stageOf } from "../../../lib/stageColours";
-import { ChoiceRows, DayChoices, DeskHead, DeskSteps, DeskTimeline, ROW_ICON, TICK, dayShort, dayWords, type DayWhen, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
+import { ChoiceRows, DayChoices, DeskHead, DeskSteps, DeskTimeline, EXIT_ICON, ROW_ICON, TICK, dayShort, dayWords, type DayWhen, type DeskStepSpec, type TlPoint, type TlSeg } from "./WsDeskParts";
 
 export const COURIER = artUrl(DASH_ART.courier);
 const dayOf = (ms: number) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
@@ -206,7 +206,14 @@ export function sendSuccess(s: SendState, first: string): { stamp: string; on: D
 
 /* ══ answering an offer ════════════════════════════════════════════════════════════════════════════ */
 
-export interface OfferUi { when: DayWhen | null }
+export interface OfferUi { when: DayWhen | null; /** To-do desks v1 · 2.3 — "Still deciding": the desk's own hold */ later?: boolean }
+/** "Still deciding" comes back the day before the answer is due (or in a week where none is set) */
+export function offerHold(c: CJCtx, today: Date): { days: number; until: Date } {
+  const by = deadlineOf(c);
+  const until = by ? new Date(by.getFullYear(), by.getMonth(), by.getDate() - 1) : new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+  const days = Math.max(1, Math.round((until.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / 86_400_000));
+  return { days, until };
+}
 const asksOthers = (s: OfferState, c: CJCtx) => s.ans === "yes" && c.othersN > 0;
 export const offerReady = (s: OfferState, c: CJCtx) => s.ans != null && s.whenMs != null && (!asksOthers(s, c) || s.others != null);
 export const offerLeft = (s: OfferState, c: CJCtx) => (s.ans ? 0 : 1) + (s.whenMs != null ? 0 : 1) + (s.ans === "no" ? 0 : c.othersN > 0 && s.others == null ? 1 : 0);
@@ -226,19 +233,22 @@ function offerShape(s: OfferState, c: CJCtx, today: Date) {
   const answered = s.ans && s.whenMs != null ? dayOf(s.whenMs) : null;
   const points: TlPoint[] = [{ key: "queried", x: 0, glyph: { k: "status", status: QueryStatus.QUERIED }, label: "Queried", date: qMs != null ? dm(new Date(qMs)) : "", row: "dn", align: "lft" }];
   const segs: TlSeg[] = [];
+  /* To-do desks v1 · 2.3 — the offer's line: what was sent, the offer (the nib on navy), Today, then hatched in the navy tint
+     on to "Answer by" (the mock's 22 / 44 / 66 / 92) */
+  const OX = 44;
   if (last) {
-    points.push({ key: "reached", x: 30, glyph: { k: "status", status: last.status }, label: last.status === QueryStatus.PARTIAL_SENT ? "Partial sent" : last.status === QueryStatus.RESUBMITTED ? "Revision sent" : "Full sent", date: dm(new Date(last.ms)), row: "dn" });
-    segs.push({ key: "q", from: 0, to: 30, kind: "solid", stage: "queried" }, { key: "r", from: 30, to: 62, kind: "solid", stage: stageOf(last.status) });
-  } else segs.push({ key: "q", from: 0, to: 62, kind: "solid", stage: "queried" });
-  points.push({ key: "offer", x: 62, glyph: { k: "status", status: QueryStatus.OFFER }, label: `${c.first} offered`, date: dm(offered), row: "dn" });
+    points.push({ key: "reached", x: 22, glyph: { k: "status", status: last.status }, label: last.status === QueryStatus.PARTIAL_SENT ? "Partial sent" : last.status === QueryStatus.RESUBMITTED ? "Revision sent" : "Full sent", date: dm(new Date(last.ms)), row: "dn" });
+    segs.push({ key: "q", from: 0, to: 22, kind: "solid", stage: "queried" }, { key: "r", from: 22, to: OX, kind: "solid", stage: stageOf(last.status) });
+  } else segs.push({ key: "q", from: 0, to: OX, kind: "solid", stage: "queried" });
+  points.push({ key: "offer", x: OX, glyph: { k: "status", status: QueryStatus.OFFER }, label: `${c.first} offered`, date: dm(offered), row: "dn" });
   if (answered) {
-    segs.push({ key: "answer", from: 62, to: 82, kind: "dash" });
-    points.push({ key: "answer", x: 82, glyph: { k: "status", status: s.ans === "yes" ? QueryStatus.SIGNED : QueryStatus.WITHDRAWN }, label: s.ans === "yes" ? "You accepted" : "You turned it down", date: dayShort(answered, today), row: "dn", fresh: true });
+    segs.push({ key: "answer", from: OX, to: 72, kind: "dash" });
+    points.push({ key: "answer", x: 72, glyph: { k: "status", status: s.ans === "yes" ? QueryStatus.SIGNED : QueryStatus.WITHDRAWN }, label: s.ans === "yes" ? "You accepted" : "You turned it down", date: dayShort(answered, today), row: "dn", fresh: true });
   } else if (by) {
-    segs.push({ key: "by", from: 62, to: 96, kind: "dash" });
-    points.push({ key: "by", x: 96, glyph: { k: "ring" }, label: "Answer by", date: dm(by), row: "up", align: "end" });
-  }
-  return { title: `${c.first}’s ${answered ? "updated timeline" : "timeline"}`, points, segs, today: answered ? null : { x: by ? 80 : 84 }, note: null };
+    segs.push({ key: "wait", from: OX, to: 66, kind: "solid", stage: "offer" }, { key: "by", from: 66, to: 92, kind: "hatch", stage: "offer" });
+    points.push({ key: "by", x: 92, glyph: { k: "ring" }, label: "Answer by", date: dm(by), row: "dn" });
+  } else segs.push({ key: "wait", from: OX, to: 80, kind: "solid", stage: "offer" });
+  return { title: `${c.first}’s ${answered ? "updated timeline" : "timeline"}`, points, segs, today: answered ? null : { x: by ? 66 : 80 }, note: null };
 }
 
 export const WsOfferDesk: React.FC<{ c: CJCtx; s: OfferState; ui: OfferUi; set: (p: Partial<OfferState>) => void; setUi: (p: Partial<OfferUi>) => void; today: Date }> = ({ c, s, ui, set, setUi, today }) => {
@@ -248,20 +258,30 @@ export const WsOfferDesk: React.FC<{ c: CJCtx; s: OfferState; ui: OfferUi; set: 
   const by = deadlineOf(c);
   const n = c.othersN;
   const when = s.whenMs != null ? dayOf(s.whenMs) : null;
+  const later = !!ui.later;
+  const hold = offerHold(c, today);
+  /* To-do desks v1 · 2.3 — three tiles; "Still deciding" is the hold (no second step), the others ask when you answered */
   const steps: DeskStepSpec[] = [
-    { key: "answer", title: `What did you tell ${f}?`, state: s.ans ? "done" : "on",
-      small: s.ans ? (s.ans === "yes" ? <>You <b>accepted</b>.</> : <>You <b>turned it down</b>.</>) : <>{f} offered on {dm(offered)}{by ? ` and asked for an answer by ${dm(by)}` : ""}.</>,
-      onChange: () => { set({ ans: null, whenMs: null, others: null }); setUi({ when: null }); },
-      body: <ChoiceRows name={`What did you tell ${f}?`} cols={2} data="answer" value={s.ans} onPick={(k) => set({ ans: k as "yes" | "no", others: null })} opts={[
-        { k: "yes", title: "I accepted", sub: `You’re signing with ${f}.`, icon: ROW_ICON.yes },
-        { k: "no", title: "I turned it down", sub: "It closes the query.", icon: ROW_ICON.no },
+    { key: "answer", title: `What did you tell ${f}?`, state: s.ans || later ? "done" : "on",
+      small: s.ans === "yes" ? <>I accepted.</> : s.ans === "no" ? <>I turned it down.</> : later ? <>Still deciding. It comes back on <b>{dm(hold.until)}</b>.</>
+        : <>{f} offered on {dm(offered)}{by ? ` and asked for an answer by ${dm(by)}` : ""}.</>,
+      onChange: () => { set({ ans: null, whenMs: null, others: null }); setUi({ when: null, later: false }); },
+      body: <ChoiceRows name={`What did you tell ${f}?`} cols={3} data="answer" value={later ? "later" : s.ans} onPick={(k) => {
+        if (k === "later") { set({ ans: null, whenMs: null, others: null }); setUi({ when: null, later: true }); return; }
+        setUi({ later: false }); set({ ans: k as "yes" | "no", others: null });
+      }} opts={[
+        { k: "yes", title: "I accepted", sub: "", icon: ROW_ICON.yes },
+        { k: "no", title: "I turned it down", sub: "", icon: EXIT_ICON.close },
+        { k: "later", title: "Still deciding", sub: `It comes back before ${dm(by ?? hold.until)}`, icon: ROW_ICON.later },
       ]} /> },
-    { key: "when", title: `When did you tell ${f}?`, state: !s.ans ? "off" : when ? "done" : "on",
-      small: when ? <>You told {f} <b>{dayWords(when, today)}</b>.</> : null,
-      onChange: () => { set({ whenMs: null }); setUi({ when: null }); },
-      body: <DayChoices name={`When did you tell ${f}?`} today={today} min={offered} when={ui.when} picked={when} open={calOpen} setOpen={setCalOpen}
-        footnote={`The day you answered. Not before the offer, on ${dm(offered)}.`} onPick={(k, d) => { setUi({ when: k }); set({ whenMs: d.getTime() }); }} /> },
   ];
+  if (!later) steps.push(
+    { key: "when", title: "When did you answer?", state: !s.ans ? "off" : when ? "done" : "on",
+      small: when ? <>You answered <b>{dayWords(when, today)}</b>.</> : null,
+      onChange: () => { set({ whenMs: null }); setUi({ when: null }); },
+      body: <DayChoices name="When did you answer?" today={today} min={offered} when={ui.when} picked={when} open={calOpen} setOpen={setCalOpen}
+        footnote={`The day you answered. Not before the offer, on ${dm(offered)}.`} onPick={(k, d) => { setUi({ when: k }); set({ whenMs: d.getTime() }); }} /> },
+  );
   if (asksOthers(s, c)) steps.push({ key: "others", title: "Let the other agents know?", state: !when ? "off" : s.others ? "done" : "on",
     small: s.others ? (s.others === "task" ? <>It goes on your to-do list for <b>today</b>.</> : <>Their queries stay open.</>) : <>{n === 1 ? "One of your queries is" : `${cap(numberWord(n))} of your queries are`} still with other agents.</>,
     body: <ChoiceRows name="Let the other agents know?" cols={2} data="others" value={s.others} onPick={(k) => set({ others: k as "task" | "no" })} opts={[

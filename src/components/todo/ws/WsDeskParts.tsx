@@ -66,7 +66,8 @@ const glyphOf = (g: TlGlyph): React.ReactNode => g.k === "status" ? <StatusDot s
   : g.k === "nudge" ? <span className="tjt-nm">{NUDGE_MARK}</span> : null;
 const segVars = (s: TlSeg): React.CSSProperties => {
   const c = STAGE_COLOURS[s.stage ?? "queried"];
-  return { left: `${s.from}%`, width: `${Math.max(0, s.to - s.from)}%`, "--tjt-a": c.edge, "--tjt-b": c.bandRequested } as React.CSSProperties;
+  /* To-do desks v1 · 2.3 — the offer's hatch is in its navy tints (its band is the navy itself) */
+  return { left: `${s.from}%`, width: `${Math.max(0, s.to - s.from)}%`, "--tjt-a": c.edge, "--tjt-b": s.stage === "offer" ? c.tint : c.bandRequested } as React.CSSProperties;
 };
 
 /**
@@ -247,7 +248,7 @@ export const ChoiceRows: React.FC<{ name: string; cols: 2 | 3; value: string | n
   <div className="tjs-rows" role="radiogroup" aria-label={name} data-cols={cols} data-tj={data}>
     {opts.map((o) => (
       <button key={o.k} type="button" className="tjs-row" role="radio" aria-checked={value === o.k} data-tj-pick={o.k} onClick={() => onPick(o.k)}>
-        {o.icon}<b>{o.title}</b><small>{o.sub}</small>
+        {o.icon}<b>{o.title}</b>{o.sub ? <small>{o.sub}</small> : null}
       </button>
     ))}
   </div>
@@ -259,6 +260,7 @@ export const EXIT_ICON = {
   clock: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg>,
   nudge: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6.5v4.2M10 13.4h0" /></svg>,
   trash: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6" /></svg>,
+  unsure: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M8 8a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3M10 13.6h0" /></svg>,
 };
 export interface DeskExit { k: string; label: string; icon: React.ReactNode; go: (opener: HTMLElement) => void; title?: string }
 /** the footer's left side: each way out a plain button, its icon then its words */
