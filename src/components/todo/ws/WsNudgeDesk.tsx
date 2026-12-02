@@ -133,7 +133,12 @@ const ymd = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
  * overdue), Today the typing dots until a day is picked, then "You nudged" (the nudge's glyph) drops in and the next
  * reminder is the nudge glyph at 55%. The shape (lib/todoNudgeDesk `nudgeTimeline`, locked) is unchanged.
  */
-const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null; policy: PolicyLine | null }> = ({ first, picked, shape: s, status, stage, policy }) => {
+const NudgeTimeline: React.FC<{ first: string; picked: Date | null; shape: TimelineShape; status: string; stage: Stage | null; policy: PolicyLine | null }> = ({ first, picked, shape: s0, status, stage, policy }) => {
+  /* To-do desks v1 · 1.1 — on opening the slim line takes the mock's places (sent 0, reply date 40, Today 80): placed by date,
+     the reply date and Today sat close enough for their one-line labels to collide. Once a day is picked the dates place it. */
+  const s: TimelineShape = picked || !s0.due || !s0.today ? s0 : {
+    ...s0, start: { ...s0.start, x: 0 }, due: { ...s0.due, x: 40 }, today: { x: 80 }, solid: { from: 0, to: 40 }, hatch: s0.hatch ? { ...s0.hatch, from: 40, to: 80 } : null,
+  };
   const st = stage ?? "queried";
   const points: TlPoint[] = [{ key: "start", x: s.start.x, glyph: { k: "status", status }, label: s.start.label, date: s.start.date, row: "dn", align: "lft" }];
   if (s.due) points.push({ key: "due", x: s.due.x, glyph: { k: "ring" }, label: s.due.label, date: s.due.date, row: "dn", policy });

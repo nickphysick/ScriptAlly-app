@@ -123,7 +123,11 @@ export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: str
 export function useLabelSpread(lineRef: React.RefObject<HTMLDivElement | null>): void {
   useLayoutEffect(() => {
     const line = lineRef.current;
-    if (!line) return;
+    if (!line) return undefined;
+    /* To-do desks v1 · 1.1 — the slim line's labels are one line ("Queried 15 Nov"), wider than the stacked ones: they are
+       spread again once the fonts are in and whenever the line changes width (measured: a single pass, before the fonts,
+       left "Full sent" under the policy line) */
+    const spread = () => {
     const W = line.clientWidth, PAD = 36, GAP = 6;
     for (const row of ["twn-up", "twn-dn"]) {
       const items = [...line.querySelectorAll<HTMLElement>(`.twn-l.${row}`)].map((el) => {
@@ -152,6 +156,13 @@ export function useLabelSpread(lineRef: React.RefObject<HTMLDivElement | null>):
       }
       for (const it of items) it.el.style.setProperty("--twn-dx", `${Math.round(it.dx)}px`);
     }
+    };
+    spread();
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) spread(); });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => spread());
+    ro?.observe(line);
+    return () => { live = false; ro?.disconnect(); };
   });
 }
 

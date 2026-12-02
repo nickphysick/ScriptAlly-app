@@ -39,10 +39,11 @@ function closeShape(t: WsTask, q: Query, f: QuietFacts, a: CloseAnswers, today: 
   const up = sent && f.windowWeeks ? addDays(sent, f.windowWeeks * 7) : null;
   const points: TlPoint[] = [{ key: "queried", x: 0, glyph: { k: "status", status: q.status === QueryStatus.PARTIAL_SENT || q.status === QueryStatus.FULL_SENT ? q.status : QueryStatus.QUERIED },
     label: q.status === QueryStatus.PARTIAL_SENT ? "Partial sent" : q.status === QueryStatus.FULL_SENT ? "Full sent" : "Queried", date: sent ? dm(sent) : "", row: "dn", align: "lft" }];
-  const segs: TlSeg[] = [{ key: "sent", from: 0, to: up ? 30 : 56, kind: "solid", stage: st }];
+  /* To-do desks v1 · 1.1 — the reply date at 40 (its one-line label collided with the send's at 30) */
+  const segs: TlSeg[] = [{ key: "sent", from: 0, to: up ? 40 : 56, kind: "solid", stage: st }];
   /* nudge or close v1 · Phase 2 — the agent's policy under the reply date, and nowhere else on the desk */
-  if (up && f.windowWeeks) points.push({ key: "up", x: 30, glyph: { k: "ring" }, label: `${f.windowWeeks} weeks up`, date: dm(up), row: "dn", policy: policyLine(f.policy ?? null, q.status) });
-  segs.push({ key: "late", from: up ? 30 : 56, to: 82, kind: "hatch", stage: st });
+  if (up && f.windowWeeks) points.push({ key: "up", x: 40, glyph: { k: "ring" }, label: `${f.windowWeeks} weeks up`, date: dm(up), row: "dn", policy: policyLine(f.policy ?? null, q.status) });
+  segs.push({ key: "late", from: up ? 40 : 56, to: 82, kind: "hatch", stage: st });
   if (f.nudgedOn) points.push({ key: "nudged", x: 56, glyph: { k: "nudge" }, label: "You nudged", date: dm(f.nudgedOn), row: "dn" });
   const closed = a.act === "close";
   const longer = a.act === "wait" && a.wkOk;

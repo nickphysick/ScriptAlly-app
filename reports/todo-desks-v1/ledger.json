@@ -1,0 +1,1338 @@
+[
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": [
+   "Close it",
+   "Give it longer"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1512 sent",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1512 sent",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1512 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1512 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": {
+   "open": "Nudge Daniel",
+   "ready": "Wait for Daniel’s reply",
+   "when": "nudged today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "nudge @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "send @1512",
+  "ok": true,
+  "note": [
+   "Withdraw it",
+   "Snooze"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "send @1512",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "send @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 6
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1512 sent",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1512 sent",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1512 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1512 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1512 reply",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1512 reply",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "send @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "send @1512",
+  "ok": true,
+  "note": {
+   "open": "Send Greg your partial",
+   "ready": "Reply expected",
+   "when": "by 27 Jan"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "send @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "offer @1512",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "offer @1512",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "offer @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1512 accepted",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1512 accepted",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1512 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1512 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1512 others",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1512 others",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "offer @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "offer @1512",
+  "ok": true,
+  "note": {
+   "open": "Answer Tom’s offer",
+   "ready": "Signed with Tom",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "offer @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet-nrmn @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet-nrmn @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": {
+   "text": "Close the query",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet-nrmn @1512 close",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet-nrmn @1512 close",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Close the query",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": {
+   "open": "Close it, or give it longer",
+   "ready": "Closed with no reply",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "quiet-nrmn @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": [
+   "Nudge Ezra instead"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": {
+   "text": "Close the query",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 4
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet @1512 close",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet @1512 close",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Close the query",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": {
+   "open": "Close it, or give it longer",
+   "ready": "Closed with no reply",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "quiet @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "own @1512",
+  "ok": true,
+  "note": [
+   "Delete it",
+   "Snooze"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "own @1512",
+  "ok": true,
+  "note": {
+   "text": "Tick it off",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "own @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1512 done",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1512 done",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "own @1512",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Tick it off",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "own @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "asks @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "asks @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "asks @1512",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "I don’t know"
+  ]
+ },
+ {
+  "lock": "D4 tab",
+  "where": "asks @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 7
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "asks @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "batch @1512 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962,
+   "vh": 982
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "batch @1512 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "batch @1512",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "I don’t know"
+  ]
+ },
+ {
+  "lock": "D4 tab",
+  "where": "batch @1512",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": false,
+   "n": 10
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "batch @1512",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": [
+   "Close it",
+   "Give it longer"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1280 sent",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1280 sent",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "nudge @1280 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "nudge @1280 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": {
+   "open": "Nudge Daniel",
+   "ready": "Wait for Daniel’s reply",
+   "when": "nudged today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "nudge @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "send @1280",
+  "ok": true,
+  "note": [
+   "Withdraw it",
+   "Snooze"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "send @1280",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "send @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 6
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1280 sent",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1280 sent",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1280 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1280 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "send @1280 reply",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "send @1280 reply",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "send @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "send @1280",
+  "ok": true,
+  "note": {
+   "open": "Send Greg your partial",
+   "ready": "Reply expected",
+   "when": "by 27 Jan"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "send @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "offer @1280",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "offer @1280",
+  "ok": true,
+  "note": {
+   "text": "Log it",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "offer @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1280 accepted",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1280 accepted",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1280 today",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1280 today",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "offer @1280 others",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "offer @1280 others",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "offer @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Log it",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "offer @1280",
+  "ok": true,
+  "note": {
+   "open": "Answer Tom’s offer",
+   "ready": "Signed with Tom",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "offer @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet-nrmn @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet-nrmn @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": {
+   "text": "Close the query",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet-nrmn @1280 close",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet-nrmn @1280 close",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Close the query",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": {
+   "open": "Close it, or give it longer",
+   "ready": "Closed with no reply",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "quiet-nrmn @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": [
+   "Nudge Ezra instead"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": {
+   "text": "Close the query",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 4
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "quiet @1280 close",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "quiet @1280 close",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Close the query",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D3 next follows",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": {
+   "open": "Close it, or give it longer",
+   "ready": "Closed with no reply",
+   "when": "today"
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "quiet @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "own @1280",
+  "ok": true,
+  "note": [
+   "Delete it",
+   "Snooze"
+  ]
+ },
+ {
+  "lock": "D2 Log it waits",
+  "where": "own @1280",
+  "ok": true,
+  "note": {
+   "text": "Tick it off",
+   "disabled": true
+  }
+ },
+ {
+  "lock": "D4 tab",
+  "where": "own @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 3
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1280 done",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1280 done",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 ready",
+  "where": "own @1280",
+  "ok": true,
+  "note": {
+   "left": "Ready to log",
+   "primary": {
+    "text": "Tick it off",
+    "disabled": false
+   },
+   "filled": 1
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "own @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "asks @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "asks @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "asks @1280",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "I don’t know"
+  ]
+ },
+ {
+  "lock": "D4 tab",
+  "where": "asks @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": true,
+   "n": 7
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "asks @1280",
+  "ok": true,
+  "note": true
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "batch @1280 open",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780,
+   "vh": 800
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "batch @1280 open",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D2 exits",
+  "where": "batch @1280",
+  "ok": true,
+  "note": [
+   "Snooze",
+   "I don’t know"
+  ]
+ },
+ {
+  "lock": "D4 tab",
+  "where": "batch @1280",
+  "ok": true,
+  "note": {
+   "openBeforeFoot": true,
+   "firstIsOpen": false,
+   "n": 10
+  }
+ },
+ {
+  "lock": "D4 esc",
+  "where": "batch @1280",
+  "ok": true,
+  "note": true
+ }
+]

@@ -70,11 +70,12 @@ function sendShape(s: SendState, c: CJCtx, today: Date) {
   const e = s.replyOk ? expectOf(s) : null;
   const points: TlPoint[] = [
     { key: "queried", x: 0, glyph: { k: "status", status: QueryStatus.QUERIED }, label: "Queried", date: qMs != null ? dm(new Date(qMs)) : "", row: "dn", align: "lft" },
-    { key: "asked", x: 26, glyph: { k: "status", status: s.k === "partial" ? QueryStatus.PARTIAL_REQUESTED : s.k === "full" ? QueryStatus.FULL_REQUESTED : QueryStatus.REVISE_RESUBMIT }, label: `${c.first} asked`, date: dm(askDay), row: "dn" },
+    { key: "asked", x: 40, glyph: { k: "status", status: s.k === "partial" ? QueryStatus.PARTIAL_REQUESTED : s.k === "full" ? QueryStatus.FULL_REQUESTED : QueryStatus.REVISE_RESUBMIT }, label: `${c.first} asked`, date: dm(askDay), row: "dn" },
   ];
   const segs: TlSeg[] = [
-    { key: "queried", from: 0, to: 26, kind: "solid", stage: "queried" },
-    { key: "waiting", from: 26, to: 60, kind: "hatch", stage: reqStage },
+    /* To-do desks v1 · 1.1 — "{First} asked" at 40 (the one-line labels collided at 26) */
+    { key: "queried", from: 0, to: 40, kind: "solid", stage: "queried" },
+    { key: "waiting", from: 40, to: 60, kind: "hatch", stage: reqStage },
   ];
   if (sent) points.push({ key: "sent", x: 60, glyph: { k: "status", status: TARGET[s.k] }, label: "You sent it", date: dayShort(sent, today), row: "dn", fresh: true });
   if (sent && e != null) {
