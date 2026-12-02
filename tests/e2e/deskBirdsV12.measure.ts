@@ -56,7 +56,7 @@ test("phone Birds-eye wording at 390", async ({ page }) => {
   }
   L.data.aheadByLevel = levels;
   const all = Object.values(levels).flat();
-  L.check("V12-12", "phone in-bar: \"They reply by\" / \"Send by\", never \"Reply by\"", all.every((x) => /^(They reply by|Send by) /.test(x) || /^\d+ \w+$/.test(x)), all.slice(0, 10));
+  L.check("V12-12", "phone in-bar: \"Expect reply by\" / \"Send by\", never \"Reply by\"", all.every((x) => /^(Expect reply by|Send by) /.test(x) || /^\d+ \w+$/.test(x)), all.slice(0, 10));
   const said = await page.locator('[data-bw="world"]').first().innerText();
   const old = OLD.filter((re) => re.test(said)).map(String);
   L.check("V12-12", "no old wording in the phone's Birds-eye", old.length === 0, old);

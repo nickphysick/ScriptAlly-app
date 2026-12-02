@@ -74,7 +74,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const grace = ws.filter((w) => list[w.id]?.pile === "window" && w.due !== "" && Number(w.due) < 0 && /over$/.test(list[w.id].full)).map((w) => ({ id: w.id, name: list[w.id].name, overBy: -Number(w.due), list: list[w.id].full, birds: w.t }));
   D.grace = grace;
   check("V141-4 1–13 days over reads \"Reply was due\" in both", (LIVE || grace.length >= 2) && grace.every((g) => /^Reply was due \d/.test(g.list) && /^Reply was due \d/.test(g.birds ?? "")), grace);
-  check("V141-4 nothing else says it, and within the window says \"They reply by\"", Object.entries(list).every(([id, r]) => !/^Reply was due/.test(r.first) || grace.some((g) => g.id === id)), "");
+  check("V141-4 nothing else says it, and within the window says \"Expect reply by\"", Object.entries(list).every(([id, r]) => !/^Reply was due/.test(r.first) || grace.some((g) => g.id === id)), "");
   /* fit all, close */
   await page.keyboard.press("Digit0"); await page.waitForTimeout(500); ws = await words(page); (D.words as Record<string, unknown>).fit = tally(ws); D.fit = await span(page); same("fit", ws); await shot("fit");
   for (let i = 0; i < 11; i++) { await page.keyboard.press("Equal"); await page.waitForTimeout(180); }

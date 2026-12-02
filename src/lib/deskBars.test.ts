@@ -154,9 +154,9 @@ describe("Phase 5 — bars after a logged nudge", () => {
     expect(b.nudges).toEqual([-10]);
     expect(b.bang).toBeNull();
     /* the tooltip on a day between the nudge and the new date: waiting, never gone quiet */
-    expect(dbDayState(b, r, -5, 28, NOW)).toBe("Waiting, they reply by 20 Dec");
+    expect(dbDayState(b, r, -5, 28, NOW)).toBe("Waiting, expect reply by 20 Dec");
     expect(dbDayState(b, r, -20, 28, NOW)).toBe("Past its reply date");
-    expect(dbDayState(b, r, 10, 28, NOW)).toBe("Waiting, they reply by 20 Dec");
+    expect(dbDayState(b, r, 10, 28, NOW)).toBe("Waiting, expect reply by 20 Dec");
   });
   it("the new date has passed too: hatched from it, and the pile's \"!\" there (after a nudge the classifier goes straight to Consider closing)", () => {
     const r = row([[Q.QUERIED, -90]], -50);

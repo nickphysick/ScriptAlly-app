@@ -25,7 +25,7 @@
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
 import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
-import { birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
+import { birdsHawk, birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
 import { SW172, nextMs172 } from "../../../lib/smart172";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
@@ -36,7 +36,7 @@ import { QueryStatus } from "../../../types";
 import {
   REPLAY_MS, bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, setAxis,
   fadedEdge, hatchOf, markOf, replayAt, replayStart, searchRows, seenLabel,
-  tips, type BwRow, type BwSeg,
+  type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
   ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbRecap, dbRuler, dbScale,
@@ -174,7 +174,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     document.addEventListener("visibilitychange", away);
     return () => { document.removeEventListener("visibilitychange", away); recordVisit(); };
   }, [recordVisit]);
-  const lines = useMemo(() => tips(rows, quietDays), [rows, quietDays]);
+  /* v1.4.2: the hawk's lines count the panel's piles (lib/birdsPiles `birdsHawk`), its first "N need you: …" */
+  const lines = useMemo(() => birdsHawk(tops, rows, rowOf, nowMs), [tops, rows, rowOf, nowMs]);
 
   /* ── refs ── */
   const root = useRef<HTMLDivElement>(null);

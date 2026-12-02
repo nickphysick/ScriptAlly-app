@@ -25,7 +25,7 @@
  *     it hatches, with the pile's "!" (Phase 3), and in Consider closing fades from the day the classifier says it went
  *     quiet (at once after a nudge; else 14 days past for a "no reply means no" agent, else the quiet window past).
  *   - THE DAY WORDS (`dbDayState`, the tooltip's "on {day}" line) read the same pieces: a day inside a solid stretch waits
- *     on that stretch's date ("Waiting, they reply by 6 Dec"), never "Gone quiet".
+ *     on that stretch's date ("Waiting, expect reply by 6 Dec"), never "Gone quiet".
  * A piece's `cur` is the current stage (full colour); `first` and `end` round the bar's two ends.
  * ⚠️ COPY: never "overdue" or "late".
  */
@@ -178,7 +178,7 @@ export function dbDayState(bar: DbBar, r: BwRow, day: number, quietDays: number,
   const waits = bar.nudges !== undefined, ev = r.ev;
   if (!waits || !ev.length || day < ev[0].d) return dayState(r, day, quietDays, nowMs);
   const last = bar.pieces[bar.pieces.length - 1];
-  const wait = (d: number) => `Waiting, they reply by ${dm(d, nowMs)}`;
+  const wait = (d: number) => `Waiting, expect reply by ${dm(d, nowMs)}`;
   const p = bar.pieces.find((g) => day >= g.a && day < g.b) ?? (last && day === last.b ? last : undefined);
   if (!p) return day > 0 ? null : dayState(r, day, quietDays, nowMs);
   if (!p.cur) return STAGE_NAME[p.st as QueryStatus] ?? p.st;

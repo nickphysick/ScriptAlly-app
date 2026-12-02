@@ -336,7 +336,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   const SAY: Record<string, [RegExp, string | null]> = {
     req: [/^(Partial|Full) requested on \d+ [A-Z]\w+( \d{4})?\. Send it by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today|(1 day|\d+ days|\d+ wks) ago)\.$/, "Mark (partial|full) sent"],
     offer: [/^Offer received on \d+ [A-Z]\w+\. Answer the offer, and tell the others\.$/, "Answer the offer"],
-    window: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (They reply by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today)|Reply was due \d+ [A-Z]\w+, (1 day|\d+ days) over)\.( [A-Z][^.]+\.)?$/, "Record a response"],
+    window: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (Expect a reply by \d+ [A-Z]\w+( \d{4})?, (in (1 day|\d+ days|\d+ wks)|today)|Reply was due \d+ [A-Z]\w+, (1 day|\d+ days) over)\.( [A-Z][^.]+\.)?$/, "Record a response"],
     nudge: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. Their reply was due \d+ [A-Z]\w+, (\d+ days|\d+ wks) over\.$/, "Log a nudge"],
     close: [/^(Queried|Partial sent|Full sent) on \d+ [A-Z]\w+\. (Their reply was due \d+ [A-Z]\w+(, [^.]+)?\. |No reply in [^.]+\. )?Gone quiet: (nudge or close it|close it)\.$/, "Nudge or close|Close it"],
     nodate: [/^Queried on \d+ [A-Z]\w+\. No reply date set, so we can’t tell you when to nudge\.$/, "Add a reply date"],

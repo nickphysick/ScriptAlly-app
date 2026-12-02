@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { QueryStatus as Q } from "../types";
-import { birdsPiles, keepPileFolds } from "./birdsPiles";
+import { birdsHawk, birdsPiles, keepPileFolds, type BirdsTop, type PileKey } from "./birdsPiles";
 import { bwGroups, type BwRow } from "./birdsWorld";
 import { LIST172, group172 } from "./smart172";
 import { stampRows } from "./queryState";
@@ -46,5 +46,24 @@ describe("Birds-eye's piles are the panel's", () => {
     expect(birdsPiles(bw.filter((r) => ["q4"].includes(r.id)), rowOf, NOW, 28).map((t) => [t.k, t.piles.map((p) => p.k)])).toEqual([["act", ["nudge"]]]);
     /* v1.4.2: a pile never folds on its own and Closed opens folded every visit, so only the two headings are kept */
     expect(keepPileFolds(["act", "Needs action", "closed", "No reply date yet", "window", "nudge", "offer"])).toEqual(["act", "window"]);
+  });
+});
+
+describe("Desktop Birds-eye v1.4.2 — the hawk's first line uses the panel's counts", () => {
+  const mk = (counts: Partial<Record<PileKey, number>>): BirdsTop[] => {
+    const piles = (Object.entries(counts) as [PileKey, number][]).map(([k, c]) => ({ k, label: k, rows: Array.from({ length: c }, (_, i) => ({ id: `${k}${i}`, name: `Agent ${k}${i}`, ev: [] }) as unknown as BwRow) }));
+    return [{ k: "act", label: "Needs action", n: 0, piles }];
+  };
+  const lead = (c: Partial<Record<PileKey, number>>) => birdsHawk(mk(c), [], () => null, NOW)[0];
+  it("{N} need you: the parts in the List's order, empty ones left out, the last two joined with \"and\"", () => {
+    expect(lead({ offer: 1, req: 3, nodate: 2, nudge: 4, close: 7 })).toBe("17 need you: an offer to answer, 3 to send, 2 to date and 11 to nudge or close.");
+    expect(lead({ offer: 2, close: 1 })).toBe("3 need you: 2 offers to answer and 1 to nudge or close.");
+    expect(lead({ req: 1 })).toBe("1 needs you: 1 to send.");
+    expect(lead({ window: 9 })).toBe("Nothing needs you right now.");
+  });
+  it("the other lines count the piles too: waiting on you is offers and materials; the gone-quiet name is Consider closing's first", () => {
+    const ls = birdsHawk(mk({ offer: 1, req: 2, close: 1 }), [], () => null, NOW);
+    expect(ls).toContain("3 things are waiting on you. The ball’s in your court.");
+    expect(ls).toContain("Agent close0 has gone quiet. A nudge, or time to let it go?");
   });
 });

@@ -17,7 +17,7 @@ import { nextCell172, replyLead172, span172 } from "./nextCell172";
 import type { Stamped } from "./queryState";
 import type { DrawerMode } from "./queryActions/drawerStore";
 
-/** v1.4.1 — the bar's words: the Next cell's first line ("Nudge", "They reply by 29 Dec") */
+/** v1.4.1 — the bar's words: the Next cell's first line ("Nudge", "Expect reply by 29 Dec") */
 export const birdsWords = (r: QcRow, nowMs: number): string => nextCell172(r, nowMs).value;
 /** the whole Next cell, on one line: "Nudge · 2 wks over" */
 export function birdsFull(r: QcRow, nowMs: number): string {
@@ -67,7 +67,8 @@ export function birdsCard(r: QcRow, nowMs: number): BirdsCard {
       const n = left ?? 0;
       const line = n < 0 ? null : nextCell172(r, nowMs).line;
       return { k, act: { label: "Record a response", mode: "resp" },
-        lead: [t(`${was}. `), b(`${replyLead172(-n)} ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.${line ? ` ${line[0].toUpperCase()}${line.slice(1)}.` : ""}`)] };
+        /* v1.4.2: "Expect a reply by 6 December, in 4 days." — the card's own sentence, a reply with its article */
+        lead: [t(`${was}. `), b(`${n < 0 ? replyLead172(-n) : "Expect a reply by"} ${longDay(at as number, nowMs)}`), t(`, ${n < 0 ? `${span172(-n)} over` : when(n)}.${line ? ` ${line[0].toUpperCase()}${line.slice(1)}.` : ""}`)] };
     }
     case "nudge": return { k, act: { label: "Log a nudge", mode: "nudge" },
       lead: at != null && left != null ? [t(`${was}. Their reply was due ${longDay(at, nowMs)}, `), b(`${span172(-left)} over`), t(".")] : [t(`${was}. `), b("Nudge due"), t(".")] };

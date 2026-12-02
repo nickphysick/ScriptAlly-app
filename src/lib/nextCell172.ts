@@ -10,7 +10,7 @@
  *   nodate   Add a reply date      sent 15 Nov
  *   nudge    Nudge                 2 wks over
  *   close    Gone quiet            9 wks over · nudge or close  ("· close it" where no reply means no)
- *   window   They reply by 4 Jan   (a due reminder: your reminder, 26 Nov)
+ *   window   Expect reply by 4 Jan (a due reminder: your reminder, 26 Nov)
  *            Reply was due 26 Nov  3 days over             (past its date, inside the 14 days)
  *   closed   Closed                24 Nov
  */
@@ -29,8 +29,9 @@ const days = (a: number, b: number) => Math.round((sod(b) - sod(a)) / DAY);
 /** Birds-eye's durations (lib/birdsWorld `num`): days, and weeks from 14 days */
 export const span172 = (n: number): string => (Math.round(n / 7) >= 2 && n >= 14 ? `${Math.round(n / 7)} wks` : `${n} ${n === 1 ? "day" : "days"}`);
 
-/** waiting on the agent: how its date is introduced — before it and on it, or past it but not yet nudge due (Birds-eye v1.4.1) */
-export const replyLead172 = (over: number): string => (over > 0 ? "Reply was due" : "They reply by");
+/** waiting on the agent: how its date is introduced — before it and on it, or past it but not yet nudge due (Birds-eye v1.4.1).
+ *  Desktop Birds-eye v1.4.2: "Expect reply by" (was "They reply by"), on the List, Birds-eye and the Responses card alike */
+export const replyLead172 = (over: number): string => (over > 0 ? "Reply was due" : "Expect reply by");
 
 export interface NextCell172 { value: string; line: string | null; you: boolean; mode: DrawerMode | null }
 
