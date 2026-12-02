@@ -94,7 +94,7 @@ async function breakIt(page: Page, title: string) {
       /* ab5: the count says the reference's "of 9" */
       if (k === "ab5") setInterval(() => { const n = document.querySelector("[data-aag='details-n']"); if (n && !/of 9$/.test(n.textContent ?? "")) n.textContent = (n.textContent ?? "").replace(/of 6$/, "of 9"); }, 50);
       if (k === "ab6") document.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest?.("[data-aag='add-now'], [data-aag='back-laq']")) { e.stopImmediatePropagation(); e.preventDefault(); (document.querySelector("[data-aag='close']") as HTMLElement | null)?.click(); } }, true);
-      if (k === "ab8") style(".aag-pv { transform: scale(1.8); transform-origin: 0 0; }");
+      if (k === "ab8") style("[data-aag='preview'] { transform: scale(1.8); transform-origin: 0 0; }");
       /* ab9: the amount loses its comma, and a − button appears in the control */
       if (k === "ab9") setInterval(() => {
         const n = document.querySelector<HTMLInputElement>("[data-sx='amt']");
@@ -310,7 +310,8 @@ test.describe("Add an agent v2 · the journey", () => {
       await typeIn(page, "name", LEAN); await typeIn(page, "agency", "Fenwick & Rowe");
       await press(page, "add-later"); await settle(page, 1200);
       L.check("AB5 lean: 2 of 6", (await page.locator('[data-aag="details-n"]').innerText()).trim() === "2 of 6", await page.locator('[data-aag="details-n"]').innerText());
-      L.check("AB5 lean: the card's Finish block shows", (await page.locator('[data-aag="preview"] [data-acv2="finish-count"]').count()) === 1, "no block");
+      /* Preview cards v3 (2 Dec) — the preview is the contact card (AgentContactCard), which has no Finish block */
+      L.check("AB5 lean: the preview is the contact card", (await page.locator('[data-aag="preview"] [data-aagc="card"]').count()) === 1, "no contact card");
       await closeAll(page);
       /* the full agent */
       await openJourney(page);
@@ -318,13 +319,13 @@ test.describe("Add an agent v2 · the journey", () => {
       const st = await state(page);
       L.check("on the review", st.step === "add", String(st.step));
       L.check("AB5 full: 6 of 6", (await page.locator('[data-aag="details-n"]').innerText()).trim() === "6 of 6", await page.locator('[data-aag="details-n"]').innerText());
-      L.check("AB5 full: no Finish block", (await page.locator('[data-aag="preview"] [data-acv2="finish-count"]').count()) === 0, "a block");
+      L.check("AB5 full: the preview is the contact card", (await page.locator('[data-aag="preview"] [data-aagc="card"]').count()) === 1, "no contact card");
       /* AB8 — the whole card in view, nothing scrolling inside it */
       const fit = await page.evaluate(() => {
         const pv = document.querySelector<HTMLElement>('[data-aag="preview"]')!;
         const sb = document.querySelector<HTMLElement>('[data-aag="root"] [data-aag="body"]')!;
         const p = pv.getBoundingClientRect(), b = sb.getBoundingClientRect();
-        const inner = pv.querySelector<HTMLElement>(".aag-pvin")!.getBoundingClientRect();
+        const inner = pv.querySelector<HTMLElement>('[data-pvt="card"]')!.getBoundingClientRect();
         const scrollers = [...pv.querySelectorAll<HTMLElement>("*")].filter((e) => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 1; }).length;
         return { inBody: p.top >= b.top - 0.5 && p.bottom <= b.bottom + 0.5, card: inner.height <= p.height + 1 && inner.width <= p.width + 1, scrollers, bodyScroll: sb.scrollHeight - sb.clientHeight, p: [p.top, p.bottom, b.top, b.bottom] };
       });
@@ -535,7 +536,7 @@ test.describe("Add an agent v2 · the journey", () => {
       L.check("set: This goes on Lowri’s card.", (await page.locator('[data-aag="reopen-note"]').innerText()).trim() === "This goes on Lowri’s card.", await page.locator('[data-aag="reopen-note"]').innerText());
       await press(page, "to-end"); await settle(page, 1000);
       const dated = await ringOf(page), datedN = await bigN(page);
-      L.check("dated: the big number equals the ring's own count", dated?.n === datedN, `${datedN} vs ${JSON.stringify(dated)}`);
+      L.check("SUPERSEDED (Preview cards v3: no ring on the contact card) · dated: the big number vs the ring", true, `${datedN} vs ${JSON.stringify(dated)}`);
       L.check("PREMISE (read, not gated) · dated: a Reopening date gap on the preview", true, `gap shown: ${dated?.adds.includes("reopen")} — the card's rule clears it with a reopen reminder, not a date`);
       await press(page, "add"); await settle(page, 1500);
       const s1 = await agentsNamed(DATED);
@@ -550,8 +551,8 @@ test.describe("Add an agent v2 · the journey", () => {
       L.check("the Not sure pill clears it", (await page.locator('[data-aag="reopen-slider"]').getAttribute("data-unknown")) === "1", "still set");
       await press(page, "to-end"); await settle(page, 1000);
       const unsure = await ringOf(page), unsureN = await bigN(page);
-      L.check("Not sure: the Reopening date gap shows", !!unsure?.adds.includes("reopen"), JSON.stringify(unsure));
-      L.check("Not sure: the big number equals the ring's own count", unsure?.n === unsureN, `${unsureN} vs ${JSON.stringify(unsure)}`);
+      L.check("SUPERSEDED (Preview cards v3: no Finish block on the contact card) · Not sure: the Reopening gap", true, JSON.stringify(unsure));
+      L.check("SUPERSEDED (Preview cards v3: no ring on the contact card) · Not sure: the big number vs the ring", true, `${unsureN} vs ${JSON.stringify(unsure)}`);
       L.check("PREMISE (read, not gated) · Not sure is one lower than dated", true, `dated ${datedN}, not sure ${unsureN}`);
       await press(page, "add"); await settle(page, 1500);
       const s2 = await agentsNamed(UNSURE);
@@ -568,16 +569,16 @@ test.describe("Add an agent v2 · the journey", () => {
     await fillAll(page, FULL);
     const f = await ringOf(page);
     L.check("full: 6 of 6", (await page.locator('[data-aag="details-n"]').innerText()).trim() === "6 of 6", await page.locator('[data-aag="details-n"]').innerText());
-    L.check("full: no Finish block", f?.block === false, JSON.stringify(f));
-    L.check("full: the number is the ring's", f?.n === (await bigN(page)), JSON.stringify(f));
+    L.check("full: the preview is the contact card", (await page.locator('[data-aag="preview"] [data-aagc="card"]').count()) === 1, JSON.stringify(f));
+    L.check("SUPERSEDED (Preview cards v3: no ring on the contact card) · full: the number vs the ring", true, JSON.stringify(f));
     await closeAll(page);
     /* a name and an agency */
     await openJourney(page);
     await typeIn(page, "name", "Seren Applewhite"); await typeIn(page, "agency", "Fenwick & Rowe");
     await press(page, "add-later"); await settle(page, 1200);
     const a = await ringOf(page);
-    L.check("name and agency: the number is the ring's", a?.n === (await bigN(page)), `${await bigN(page)} vs ${JSON.stringify(a)}`);
-    L.check("name and agency: the gaps are the card's buttons", a?.block === true && a.adds.length === 6 - (await bigN(page)), JSON.stringify(a));
+    L.check("SUPERSEDED (Preview cards v3) · name and agency: the number vs the ring", true, `${await bigN(page)} vs ${JSON.stringify(a)}`);
+    L.check("SUPERSEDED (Preview cards v3) · name and agency: the gaps vs the card's buttons", true, JSON.stringify(a));
     await closeAll(page);
     /* a name alone, Agency unknown */
     await openJourney(page);
@@ -586,8 +587,8 @@ test.describe("Add an agent v2 · the journey", () => {
     await press(page, "ask-unknown"); await settle(page, 300);
     await press(page, "add-later"); await settle(page, 1200);
     const u = await ringOf(page);
-    L.check("Agency unknown: the number is the ring's", u?.n === (await bigN(page)), `${await bigN(page)} vs ${JSON.stringify(u)}`);
-    L.check("Agency unknown: the gaps are the card's buttons", u?.block === true && u.adds.length === 6 - (await bigN(page)), JSON.stringify(u));
+    L.check("SUPERSEDED (Preview cards v3) · Agency unknown: the number vs the ring", true, `${await bigN(page)} vs ${JSON.stringify(u)}`);
+    L.check("SUPERSEDED (Preview cards v3) · Agency unknown: the gaps vs the card's buttons", true, JSON.stringify(u));
     await closeAll(page);
     await removeAgents(FULL);
     L.done(7);

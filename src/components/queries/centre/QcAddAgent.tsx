@@ -25,7 +25,7 @@
  *    (`finishShare`, lib/agentCardV2), and the host's `gapsOf` is that list (`agentGaps`). The reference's "of 9" is a
  *    count the app does not keep.
  */
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Agent } from "../../../types";
 import { FlowHead } from "../../shared/FlowHead";
 import { WeekSlider } from "../../forms/WeekSlider";
@@ -48,6 +48,7 @@ import { addDays, ymd } from "../../../lib/queryActions/dates";
 import { dayMonY } from "../../../lib/queryActions/logStages";
 import type { CardDraft } from "../../../lib/cardDraft";
 import { ICON, useReducedMotion } from "./QcLogStages";
+import { PreviewTilt } from "./PreviewTilt";
 import "./qcLogStages.css";
 import "./qcAddAgent.css";
 
@@ -498,8 +499,9 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
   const addBody = () => (
     <>
       <h2 className="laq-qh">Ready to add {first}?</h2>
-      <p className="laq-qs">This is {poss} card, as it will sit in your Contact list.</p>
-      <CardFit max={372} k={draft}>{p.renderCard(preview)}</CardFit>
+      <p className="laq-qs">This is what goes on {poss} card.</p>
+      {/* Preview cards v2 — the contact card: the agent's key details, whole, at an angle (not the full card shrunk) */}
+      <PreviewTilt k={draft} data={{ "data-aag": "preview" }}>{p.renderCard(preview)}</PreviewTilt>
       {fitBlock()}
       {err ? <p className="laq-err" role="alert" data-aag="error">{err}</p> : null}
       <div className="aag-rvbw">{numbers(p.onFile + 1, gaps)}</div>
@@ -514,11 +516,11 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
         <div className="laq-in">
           {top}
           <div className="laq-sb laq-yayb" data-aag="body">
-            <div className="laq-yay aag-yay" data-aag="done">
+            <div className="laq-yay aag-yay" data-aag="done" data-pvt-space="">
               <img className="aag-scout" src={SCOUT_ART} alt="" width={118} height={116} data-aag="scout" />
               <h2 className="laq-yh" data-aag="done-head">{firstOf(added.name)} is on your list.</h2>
               <p className="laq-yl" data-aag="done-line">{addedLine(added.gaps, added.name, p.fromLog)}</p>
-              <CardFit max={330} k={added.agent} stamp={<span className="qc-stamp aag-stamp" aria-hidden="true" data-aag="stamp">Added<small>{today}</small></span>}>{p.renderCard(added.agent)}</CardFit>
+              <PreviewTilt fit k={added.agent} data={{ "data-aag": "preview" }} stamp={<span className="qc-stamp aag-stamp" aria-hidden="true" data-aag="stamp">Added<small>{today}</small></span>}>{p.renderCard(added.agent)}</PreviewTilt>
             </div>
           </div>
           <div className="laq-cf" data-aag="foot">
@@ -584,27 +586,3 @@ export const QcAddAgent: React.FC<QcAddAgentProps> = (p) => {
   );
 };
 
-/**
- * The card, small enough to see whole (screens 14 and 17): the real card at its own width, scaled down so its whole height
- * fits `max` pixels — never past 0.62 — with no scroll inside it. The scale follows the card's measured height.
- */
-const CardFit: React.FC<{ max: number; k: unknown; stamp?: React.ReactNode; children: React.ReactNode }> = ({ max, k, stamp, children }) => {
-  const inn = useRef<HTMLDivElement>(null);
-  const [m, setM] = useState<{ w: number; h: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = inn.current;
-    if (!el) return undefined;
-    const fit = () => { const w = el.offsetWidth, h = el.offsetHeight; if (w && h) setM((o) => (o && o.w === w && o.h === h ? o : { w, h })); };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [k]);
-  const sc = m ? Math.min(0.62, max / m.h) : 0.6;
-  return (
-    <div className="aag-pv" data-aag="preview" data-scale={sc.toFixed(4)} style={m ? { width: Math.round(m.w * sc), height: Math.round(m.h * sc) } : undefined}>
-      <div ref={inn} className="aag-pvin" inert aria-hidden="true" style={{ transform: `scale(${sc})` }}>{children}</div>
-      {stamp}
-    </div>
-  );
-};

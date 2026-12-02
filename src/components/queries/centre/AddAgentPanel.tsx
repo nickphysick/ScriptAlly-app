@@ -26,7 +26,10 @@ import { resolveScopedManuscript } from "../../../lib/shellSidebar";
 import { currentAgentCard, openAgentCard, subscribeAgentCard } from "../../../lib/agentCardStore";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { useEditOptions } from "../../agents/card/useEditOptions";
-import { PreviewAgentCard } from "../../todo/ws/WsPreview";
+import { AgentContactCard } from "./AgentContactCard";
+import { agentFacts } from "../../../lib/contactList";
+import { acPill } from "../../../lib/agentCardV2";
+import { genreLabel } from "../../../lib/genres";
 import type { Agent } from "../../../types";
 import { QcAddAgent } from "./QcAddAgent";
 
@@ -73,7 +76,7 @@ export const AddAgentPanel: React.FC = () => {
 };
 
 const AddAgentHost: React.FC<{ req: AddAgentRequest; leaveRef: React.MutableRefObject<(() => void) | null>; onClose: () => void; onAdded: () => void; behind: boolean; onBehind: (v: boolean) => void }> = ({ req, leaveRef, onClose, onAdded, behind, onBehind }) => {
-  const { currentUser, agents, queries, activities, manuscripts, addAgent } = useScriptAllyDb();
+  const { currentUser, agents, queries, manuscripts, addAgent } = useScriptAllyDb();
   const nowMs = useMemo(() => Date.now(), []);
   const ms = useMemo(() => {
     let id: string | null = null;
@@ -96,8 +99,11 @@ const AddAgentHost: React.FC<{ req: AddAgentRequest; leaveRef: React.MutableRefO
       book={bookOf(ms?.wordCount)}
       agentOf={agentOf}
       gapsOf={(a) => agentGaps(a, { hasReopenTask: false }, []).length}
-      renderCard={(a) => <PreviewAgentCard agent={a} queries={queries} activities={activities} agents={agents} manuscript={ms} manuscripts={manuscripts}
-        personalGenres={currentUser.personalGenres ?? []} draft={null} nowMs={nowMs} withGaps />}
+      renderCard={(a) => {
+        /* Preview cards v2 — the contact card, from the agent card's own facts (the door, how the agent stands) */
+        const x = agentFacts(a, [], ms?.id ?? null);
+        return <AgentContactCard agent={a} door={x.door} standing={acPill(x).word} genreWord={(g) => genreLabel(g, currentUser.personalGenres ?? [])} />;
+      }}
       onAdd={async (d) => {
         const res = await addAgent(agentFromDraft(d));
         if (!res.success || !res.id) return { error: res.error ?? "Couldn’t add the agent." };
