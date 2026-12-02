@@ -1438,7 +1438,9 @@
     "design-refs/todo-nudge-close-v1/screens/07-close-replies-to-everyone.jpg": "8671ee8dd1682b892eb52df450ef930cf99650f8fa7215436428e175cbc0c9e2",
     "design-refs/todo-nudge-close-v1/screens/08-close-policy-not-saved.jpg": "fccb82ef6ae6a410dffb8946c2f0ee3dac28ae4f455f94d5619573a823caaadd",
     "design-refs/todo-nudge-close-v1/screens/09-close-switched-to-nudge.jpg": "1063dfda9ae098b762aa5c9777e980401603d0a6e13d1a4fc1101441db324a84",
-    "design-refs/todo-nudge-close-v1/screens/10-nudge-switched-to-close.jpg": "ee11dca006db1ca35c728c4956edb8b3b9fbb75f49bfaf9d5db149224ff809ae"
+    "design-refs/todo-nudge-close-v1/screens/10-nudge-switched-to-close.jpg": "ee11dca006db1ca35c728c4956edb8b3b9fbb75f49bfaf9d5db149224ff809ae",
+    "design-refs/query-letters-v5/query-letters-v5.html": "15d20e7da7c18b00129299de55cea9ae13b73239a0c2a5d78b4ebd091578424a",
+    "design-refs/query-letters-v5/SHA256SUMS": "6ee010ca711c1dcbb891895178675b3202c408e5fb591cfcf121d5d9fa44ac8d"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
