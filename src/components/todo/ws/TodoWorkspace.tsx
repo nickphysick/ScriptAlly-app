@@ -30,6 +30,11 @@ import { RULE_OFF_WORDS, RULE_TITLE, RULE_PLAIN, type SetAsideItem } from "../..
 import { openQueryPanel } from "../../../lib/queryPanelStore";
 import { openAgentCard } from "../../../lib/agentCardStore";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
+import { openNewAgentCard } from "../../../lib/agentCardStore";
+import { scopeQueries } from "../../../lib/manuscriptScope";
+import { gsHideWrite, type GsKey } from "../../../lib/dashFirstVisit";
+import { setUpHiddenFor, setUpPartsCtx, setUpPathOf, setUpRows, setUpShown, type SetUpGo } from "../../../lib/setUp";
+import { SetUpPile, WsSetUpDesk } from "./WsSetUp";
 import { heldSendDoor } from "../../../lib/queryActions/journeyCreated";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
@@ -242,6 +247,17 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const [held, setHeld] = useState<Held | null>(null);
   const [mile, setMile] = useState<Mile | null>(null);
   const all = useMemo(() => (held && !liveAll.some((t) => t.key === held.task.key) ? [...liveAll, held.task] : liveAll), [liveAll, held]);
+  /* ── Dashboard first days v1 · Phase 4 — SET-UP: the Dashboard's own derivation (lib/setUp), never stored. Shown until
+     the fifth step is done or, once querying, hidden (gsHidden — the Dashboard's Hide; before the first query neither page
+     can hide it). Its rows are not tasks: `all` never holds one, so the badge and "need you" never count them. ── */
+  const suMs = activeManuscriptOf(manuscripts);
+  const suPath = setUpPathOf(currentUser, suMs);
+  const suQueries = scopeQueries(queries, suMs?.id ?? null).length;
+  const suAll = useMemo(() => setUpRows({ path: suPath, manuscripts, agentCount: agents.length, scopedQueryCount: suQueries, versions: db.versions ?? [], activeManuscript: suMs }),
+    [suPath, manuscripts, agents.length, suQueries, db.versions, suMs]);
+  const suRows = setUpShown(suAll, suQueries > 0 && setUpHiddenFor(currentUser, suMs?.id ?? null)) ? suAll : [];
+  const suLeft = suRows.filter((r) => !r.done);
+  const [suKey, setSuKey] = useState<GsKey | null>(null);
   const logged = !!held;
 
   /* ── the tray: tab, filters, grouping ── */
@@ -375,7 +391,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setCorner(null);
     setFadeKey(key && !selRef.current ? key : null);
     setNudgeOther(false);
-    setSelKey(key); setA({}); setQi(0); setMile(null); setAdding(false); setPop(null); setLinkPicking(false); batch.resetSkip(); setBatchView(null); setBatchFocus(null);
+    setSelKey(key); setSuKey(null); setA({}); setQi(0); setMile(null); setAdding(false); setPop(null); setLinkPicking(false); batch.resetSkip(); setBatchView(null); setBatchFocus(null);
     if (key) requestAnimationFrame(() => revealRow(key));
   }, []);
   const move = (dir: 1 | -1) => {
@@ -836,7 +852,28 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const catSections = useMemo(() => wsSections(all, "category", daysOf), [all, counts]); // eslint-disable-line react-hooks/exhaustive-deps
   const bd = useMemo(() => breakdownOf(catSections), [catSections]);
   /* To-do arrival v1: "Where to start" is on the desk (nothing open, something needs the writer); what it lights */
-  const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding;
+  /* Phase 4: the set-up step whose desk is open — the one picked; else, with no task open and none needing the writer
+     (where the desk would say "Nothing to do yet" or "You're all caught up."), the first step left */
+  const suOpen: GsKey | null = !loaded || adding ? null : suKey && suLeft.some((r) => r.key === suKey) ? suKey
+    : !sel && !all.some(needsYou) && suLeft[0] ? suLeft[0].key : null;
+  const openSu = (k: GsKey) => { go(null); setSuKey(k); };
+  const suGo = (g: SetUpGo) => {
+    switch (g.kind) {
+      case "manuscript": onNavigate("manuscripts", "Add a manuscript"); return;
+      case "agent": openNewAgentCard({ from: "button", host: "panel" }); return;
+      case "discover": onNavigate("agents", "Discover"); return;
+      case "log": openQueryDrawer({ mode: "log", ...(suMs ? { manuscriptId: suMs.id } : {}), ...(g.agentId ? { agentId: g.agentId } : {}) } as never); return;
+      case "import": onNavigate("import"); return;
+      case "materials": onNavigate("manuscripts", "Submission packages"); return;
+      case "comps": onNavigate("manuscripts", "Comparable titles"); return;
+      case "letter": onNavigate("manuscripts", "Query letters"); return;
+      /* the desk never writes: "It's ready to query" opens the Dashboard, whose start card holds the answer */
+      case "ready": onNavigate("dashboard"); return;
+      default: { const unhandled: never = g; return unhandled; }
+    }
+  };
+  const suHide = suQueries > 0 && suMs ? () => { setSuKey(null); void updateUserPaths(gsHideWrite(suMs.id)).catch(() => flash("Couldn’t save that choice.")); } : null;
+  const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding && !suOpen;
   /* To-do nudge desk v1 · Phase 1: back to "Where to start" — nothing open, the visit's memory follows (its effect) */
   const goBack = () => { setRunLightState(null); go(null); };
   /** v1.2 · Phase 4: the list over the desk — opened from the rail, folded back by Esc, a click outside or « */
@@ -1165,7 +1202,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         </>
       );
     }
-    if (!all.length) return <div className="tws-empty">Nothing to do yet.</div>;
+    /* Phase 4: before the first query (or with nothing else to do) the Setting up pile is the list */
+    if (!all.length) return suLeft.length ? <SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /> : <div className="tws-empty">Nothing to do yet.</div>;
     /* To-do nudge desk v1 · Phase 1 — THE WAY BACK: "Where to start", pinned above the first group, while it exists */
     return <>{wayBackShown(all) ? (
       <div className="tws-ti twn-back" role="button" tabIndex={0} data-twn="back" aria-current={running ? "true" : undefined}
@@ -1174,7 +1212,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         <span className="tws-tx"><b>Where to start</b><span>Your day at a glance</span></span>
         <kbd className="twn-kbd" aria-hidden="true">Esc</kbd>
       </div>
-    ) : null}{sectionsBody}</>;
+    ) : null}{sectionsBody}{/* Phase 4: always the last pile */}<SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /></>;
   })();
   /* ── render: the desk ── */
   const desk = (() => {
@@ -1192,6 +1230,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       flash(`Added “${text}”.`);
       if (id && selRef.current === before) go(id);
     }} />;
+    /* Phase 4: a set-up step's desk (picked from the pile, or the first step left when the list holds nothing else) */
+    if (suOpen) return <WsSetUpDesk rows={suRows} path={suPath} step={suOpen} onGo={suGo} onHide={suHide}
+      ctx={setUpPartsCtx({ path: suPath, agents, queries, versions: db.versions ?? [], activeManuscript: suMs })} />;
     const mode = deskMode({ loaded, all, selected: !!sel });
     if (mode === "empty") {
       return (
@@ -1557,7 +1598,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             <aside className="tws-tray" data-tws="tray" aria-label="Your tasks" data-tj={over ? "list-over" : undefined}
               role={over ? "dialog" : undefined} aria-modal={over ? false : undefined}>
               <div className="tws55-th">
-                <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length : null}
+                <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}
                   searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
                   menu={menu} onMenu={setMenu}
                   filters={filters} onType={(k) => { setTab("todo"); setFilters((f) => ({ ...f, types: toggleSet(f.types, k) })); }}
@@ -1581,13 +1622,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         <div className="tws tws56" data-tws="page" data-tj-fold={foldOn ? "" : undefined}>
           {/* v56: the slim bar, first in the page so it is sticky for the whole page; it takes no space and shows once
               the navy panel has gone under it */}
-          <WsSlim56 todo={loaded ? all.length : null} bd={bd} book={statBook} onAdd={openAdd} />
+          <WsSlim56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} bd={bd} book={statBook} onAdd={openAdd} />
           {/* To-do journeys v1 · Phase 5: the full-screen moment, inside the page so it reads the page's tokens */}
           {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
           {/* v56: the page header is the Query Centre's navy panel — the hawk at the desk, "{n} things to do", "for {book}"
               between rules (one book only), "+ Add a task" and "Quick fill", the ring and "What needs doing". A segment
               settles the page on the pinned workspace, then scrolls the tray to its group. */}
-          <WsHeader56 todo={loaded ? all.length : null} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"} bd={loaded ? bd : NO_BREAKDOWN} book={statBook}
+          <WsHeader56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"} bd={loaded ? bd : NO_BREAKDOWN} book={statBook}
             onAdd={openAdd}
             onQuickFill={all.some((x) => x.key === "materials-batch") ? () => quickFill() : null}
             onJump={(k) => { settle(); jump(k); }} />

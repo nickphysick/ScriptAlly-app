@@ -271,8 +271,10 @@ export const Dash58: React.FC<Dash58Props> = ({
     else if (go === "agent") addAgent();
     else if (go === "import") onNavigate("import");
     else if (go === "log") logQuery();
-    /* the query letter is a material: it is written where the letter and synopsis are (Submission packages) */
-    else if (go === "materials" || go === "letter") onNavigate("manuscripts", "Submission packages");
+    /* the letter and synopsis are written where the packages are (Submission packages); Dashboard first days v1: the
+       letter-only step opens Query letters, the page its row's chip names — the same place the To-do desk opens */
+    else if (go === "materials") onNavigate("manuscripts", "Submission packages");
+    else if (go === "letter") onNavigate("manuscripts", "Query letters");
     else if (go === "discover") onNavigate("agents", "Discover");
     /* first visit v2 (Part C): "It's ready →" is the ready answer — READY_TO_QUERY, and not querying yet */
     else if (go === "ready") choose("ready");

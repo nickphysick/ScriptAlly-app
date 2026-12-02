@@ -18,19 +18,19 @@ import React from "react";
 import { needYou } from "../../../lib/todoHeader54";
 import type { Breakdown } from "../../../lib/todoWs";
 import { SlimBar } from "../../shell/SlimBar";
-import { thingsTitle } from "./WsHeader56";
+import { thingsTitleWithSetUp } from "./WsHeader56";
 import "../../queries/centre/qcv156.css";
 import "./todoWs56.css";
 
 const header = (row: HTMLElement) => row.parentElement?.querySelector<HTMLElement>(":scope > [data-tws='header'] > header");
 const cover = (): null => null;
 
-export const WsSlim56: React.FC<{ todo: number | null; bd: Breakdown; book: string | null; onAdd: () => void }> = ({ todo, bd, book, onAdd }) => (
+export const WsSlim56: React.FC<{ todo: number | null; bd: Breakdown; book: string | null; onAdd: () => void; /** Dashboard first days v1: set-up steps left */ setUp?: number }> = ({ todo, bd, book, onAdd, setUp = 0 }) => (
   <SlimBar hook="data-tws56" header={header} cover={cover}
     /* v3.1: the bar shows from arrival now, so it says nothing until the tasks are in */
-    title={todo === null ? "\u00a0" : thingsTitle(todo)}
+    title={todo === null ? "\u00a0" : thingsTitleWithSetUp(todo, setUp)}
     sub={book && todo !== null ? { node: <>for {book}</>, probe: "slim-for" } : null}
-    right={todo === null ? null : (
+    right={todo === null || (todo === 0 && setUp > 0) ? null : (
       <span className="qc156-sw" data-tws56="slim-need">
         <b>{needYou(bd)} need you</b>
         {bd.late > 0 ? <em data-tws56="slim-late">{bd.late} past expected</em> : null}

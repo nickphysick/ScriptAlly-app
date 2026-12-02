@@ -115,3 +115,6 @@
 .d58.d2 .fd1-hide { margin-left: auto; padding: 4px 0; border: 0; background: none; cursor: pointer; font: 600 14px var(--d58-serif) !important; color: var(--d2-ink); }
 .d58.d2 .fd1-hide:hover { text-decoration: underline; text-underline-offset: 3px; }
 .d58.d2 .fd1-hide:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+/* the deed and its note are sentences the writer reads whole: they wrap, never trail off (With you's own tasks keep their
+   one-line rule) */
+.d58.d2 .fd1-su .nu-ask, .d58.d2 .fd1-su .fd1-su-note, .d58.d2 .fd1-su-rows .nu-task { white-space: normal; overflow: visible; text-overflow: clip; }
