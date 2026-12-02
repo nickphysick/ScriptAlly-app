@@ -19,7 +19,8 @@
  *    - retire / bring back: `archiveVersion` / `restoreVersion` (status Retired / Active);
  *    - how it's structured: `updateVersion({ notes })`; the comps it names: `updateVersion({ compIds })`, the writer the
  *      Comparable titles picker uses (comp ids minted first through `updateManuscriptQuiet({ comps })`, as it does);
- *    - a picked letter: `updateQuery({ sentVersions: [letterId] })`, the field the edit journey's correction writes.
+ *    - a picked letter: `updateQuery({ sentVersions: [letterId] })`, the field the edit journey's correction writes;
+ *    - the letter a query went with, as a file: `updateQuery({ sentLetterFile })`, its NAME only (no upload).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -38,6 +39,7 @@ import {
 import { openQueryPanel } from "../../lib/queryPanelStore";
 import { queriesForIds } from "../../lib/queriesFilterParam";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
+import { agentPrimary } from "../../lib/agentDisplay";
 import { OpenHeader } from "../shell/OpenHeader";
 import {
   CompChips, DayOne, Ghost, I, KvEdit, KvRest, LetterCard, LettersSkeleton, OpenLetter, RetiredShelf, TryAnother, UnpickedBand,
@@ -61,6 +63,8 @@ export const QL_TOAST = "qlv5";
 /** how long a freshly changed row, chip or shelf item keeps its rust outline */
 export const FRESH_MS = 4000;
 /** a sent letter whose comps are recorded keeps them (comps v25's rule, enforced by `updateVersion`): the page's words */
+/** the file kinds "+ Attach the letter you sent" offers (kept by name only) */
+export const LETTER_FILE_ACCEPT = ".doc,.docx,.pdf,.txt,.rtf,.odt,.pages";
 export const COMPS_FIXED = "These comps went out with your queries, so they stay as they are.";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -290,6 +294,29 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     toast("Undone.");
   };
 
+  /* ── the letter each query went with, as a file: kept by name only ── */
+  const fileRef = useRef<HTMLInputElement>(null);
+  const attachFor = useRef<Query | null>(null);
+  const firstOf = (q: Query) => agentPrimary((agents as Agent[]).find((a) => a.id === q.agentId)).split(" ")[0];
+  const attach = (q: Query) => { setPop(null); attachFor.current = q; if (fileRef.current) { fileRef.current.value = ""; fileRef.current.click(); } };
+  const onFile = async (file: File | undefined) => {
+    const q = attachFor.current;
+    attachFor.current = null;
+    if (!file || !q) return;
+    const name = file.name.slice(0, 256);
+    const before = q.sentLetterFile;
+    markFresh([q.id]);
+    await updateQuery(q.id, { sentLetterFile: name });
+    toast(`Noted: ${firstOf(q)} got ${name}.`, async () => { await updateQuery(q.id, { sentLetterFile: before ?? (deleteField() as unknown as string) }); });
+  };
+  const removeFile = async (q: Query) => {
+    setPop(null);
+    const had = q.sentLetterFile;
+    if (!had) return;
+    await updateQuery(q.id, { sentLetterFile: deleteField() as unknown as string });
+    toast(`Removed ${had}.`, async () => { await updateQuery(q.id, { sentLetterFile: had }); });
+  };
+
   /* ── render ── */
   const loading = !collectionsReady;
   const title = loading ? " " : n === 0 ? NO_LETTERS_TITLE : lettersTitle(n);
@@ -336,6 +363,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
       inUse={selLetter.id === use?.id} solo={n === 1}
       onUse={() => void useFor(selLetter.id)} onRetire={() => void retire(selLetter.id)}
       onOpenQuery={(q) => openQueryPanel(q.id, "other")}
+      fileOf={(q) => q.sentLetterFile?.trim() || null} freshRows={fresh} attPopFor={pop?.kind === "att" ? pop.q.id : null}
+      onAttach={attach} onAttPop={(q, anchor) => setPop((p) => (p?.kind === "att" && p.q.id === q.id ? null : { kind: "att", q, anchor }))}
       onSeeAll={() => navigate(queriesForIds(facts.get(selLetter.id)!.qs.map((q) => q.id), `Sent with ${selLetter.versionName}`))}
       structured={descSection} compsSection={compsSection}
     />
@@ -389,6 +418,16 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
           <small>When you log a query this one is picked for you. You can still choose another each time.</small>
         </QlPop>
       ) : null}
+
+      {pop?.kind === "att" && pop.q.sentLetterFile ? (
+        <QlPop anchor={pop.anchor} label="The letter you sent" data="att-pop" onClose={() => setPop(null)}>
+          <p><b>{pop.q.sentLetterFile}</b><br />The letter {firstOf(pop.q)} got.</p>
+          <button type="button" className="ql5-opt" data-ql5="att-replace" onClick={() => attach(pop.q)}>{I.swap}Replace it</button>
+          <button type="button" className="ql5-opt danger" data-ql5="att-remove" onClick={() => void removeFile(pop.q)}>{I.bin}Remove it</button>
+          <small>QueryHawk keeps the file's name so you know which one went. The file itself stays where it is.</small>
+        </QlPop>
+      ) : null}
+      <input ref={fileRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql5="file-input" onChange={(e) => void onFile(e.target.files?.[0])} />
 
       {journey?.kind === "new" ? (
         <JourneyPanel label="A new letter" data="new">

@@ -10,7 +10,7 @@
  * On the fullest document only "after" is asked, because "before" denies any update to it (the expression limit).
  *
  * The field list and every value are generated from `isValidQuery`'s own clauses, and the populations are asserted
- * non-empty (66 optional fields, every one with at least one invalid value), so a regex that stopped matching fails
+ * non-empty (67 optional fields, every one with at least one invalid value), so a regex that stopped matching fails
  * instead of passing vacuously.
  */
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
@@ -144,7 +144,7 @@ describe("the populations", () => {
     /* a required key is checked on any change, removal included; an optional key when it is written */
     for (const r of ["id", "userId", "manuscriptId", "agentId", "packageId", "status", "sendMethod"]) expect(change).toContain(`(!('${r}' in changed) ||`);
     expect([...change.matchAll(/' in changed\)/g)]).toHaveLength(7);
-    expect([...change.matchAll(/' in written\)/g)]).toHaveLength(66);
+    expect([...change.matchAll(/' in written\)/g)]).toHaveLength(67);
     expect(named.sort()).toEqual([...OPTIONAL.map((o) => o.field), "id", "userId", "manuscriptId", "agentId", "packageId", "status", "sendMethod"].sort());
   });
   it("every key gated inside a group is in that group's hasAny list, and every listed key is gated there", () => {
@@ -158,15 +158,15 @@ describe("the populations", () => {
       expect(gated, listed.join(",")).toEqual(listed);
       seen += gated.length;
     }
-    expect(seen).toBe(73);
+    expect(seen).toBe(74);
     /* nothing is gated outside a group */
     expect(change.slice(0, change.indexOf("&& (!changed.hasAny(["))).not.toMatch(/ in (changed|written)\)/);
   });
-  it("66 optional fields, every one with a valid value and at least two invalid ones", () => {
+  it("67 optional fields (Query letters v5 added sentLetterFile), every one with a valid value and at least two invalid ones", () => {
     /* counted two ways: the clause pattern, and every data.get( in isValidQuery — the pattern once missed the last
        clause (agentRecheckOn ends in ";"), which left it unchecked on update */
-    expect((body.match(/data\.get\(/g) ?? []).length).toBe(66);
-    expect(OPTIONAL).toHaveLength(66);
+    expect((body.match(/data\.get\(/g) ?? []).length).toBe(67);
+    expect(OPTIONAL).toHaveLength(67);
     expect(OPTIONAL.map((o) => o.field)).toContain("agentRecheckOn");
     for (const { field, check } of OPTIONAL) expect(invalidFor(field, check).length, field).toBeGreaterThanOrEqual(2);
     expect(REQUIRED_CHANGES).toHaveLength(5);

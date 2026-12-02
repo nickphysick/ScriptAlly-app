@@ -582,7 +582,10 @@ service cloud.firestore {
         && (data.get('offerCall', null) == null || data.offerCall in ['none', 'booked', 'done'])
         && (data.get('offerCallOn', null) == null || (data.offerCallOn is string && data.offerCallOn.size() <= 64))
         && (data.get('withdrawTold', null) == null || data.withdrawTold is bool)
-        && (data.get('agentRecheckOn', null) == null || (data.agentRecheckOn is string && data.agentRecheckOn.size() <= 64));
+        && (data.get('agentRecheckOn', null) == null || (data.agentRecheckOn is string && data.agentRecheckOn.size() <= 64))
+        // QUERY LETTERS v5 (2 Dec) — the file of the letter this query went with, BY NAME ONLY (no upload: the file stays
+        // where the writer keeps it, as a material's contentType "ref" does). Optional; absent means none noted.
+        && (data.get('sentLetterFile', null) == null || (data.sentLetterFile is string && data.sentLetterFile.size() <= 256));
     }
 
     // ⚠️ RULES BUDGET v1 (24 Nov) — AN UPDATE VALIDATES ONLY THE KEYS IT CHANGES.
@@ -616,7 +619,7 @@ service cloud.firestore {
       return isValidQueryChange(data, d.affectedKeys(), d.addedKeys().union(d.changedKeys()), userId);
     }
     // Every key's check sits inside a group gated on `changed.hasAny(<that group's keys>)`, so an update pays for
-    // the groups it touches, not for all 73 keys. The groups are the app's own writes, so a wide write wastes few gates. ⚠️ A key gated inside a group MUST be in that group's hasAny list,
+    // the groups it touches, not for all 74 keys. The groups are the app's own writes, so a wide write wastes few gates. ⚠️ A key gated inside a group MUST be in that group's hasAny list,
     // or its check never runs — tests/rules/queryUpdateBudget.test.ts asserts the lists and the gates match.
     function isValidQueryChange(data, changed, written, userId) {
       return true
@@ -710,7 +713,10 @@ service cloud.firestore {
           && (!('withdrawTold' in written) || (data.withdrawTold is bool || data.get('withdrawTold', null) == null))
           && (!('agentRecheckOn' in written) || ((data.agentRecheckOn is string && data.agentRecheckOn.size() <= 64) || data.get('agentRecheckOn', null) == null))
           && (!('requery' in written) || (data.requery is bool || data.get('requery', null) == null))
-          && (!('nrmnOverride' in written) || (data.nrmnOverride is bool || data.get('nrmnOverride', null) == null))));
+          && (!('nrmnOverride' in written) || (data.nrmnOverride is bool || data.get('nrmnOverride', null) == null))))
+        // Query letters v5 — the sent letter's file name (the page's attach, replace and remove, and their Undo)
+        && (!changed.hasAny(['sentLetterFile']) || (true
+          && (!('sentLetterFile' in written) || ((data.sentLetterFile is string && data.sentLetterFile.size() <= 256) || data.get('sentLetterFile', null) == null))));
     }
 
     /**
@@ -1293,6 +1299,8 @@ service cloud.firestore {
             // Package editions (§C3, 28 Sep) — how the materials were recorded.
             'sentHow', 'sentPackageEdition', 'basedOnPackageId', 'basedOnPackageEdition',
             'sentChanges', 'sentCorrectedAt', 'sentCorrectedFrom', 'sentPackageName',
+            // Query letters v5 (2 Dec) — the sent letter's file, kept by name.
+            'sentLetterFile',
             // Versions v2 (D3) — "Which version went?" and Change, and the first-save backfill.
             'bookVersionId'
           ])

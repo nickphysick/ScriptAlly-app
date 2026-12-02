@@ -1009,6 +1009,9 @@ export interface Query {
   sentPackageId?: string;
   sentMaterials?: string;
   sentVersions?: string[];
+  /** Query letters v5 — the file of the letter this query went with, kept BY NAME ONLY (no upload; the file stays where
+   *  the writer keeps it). Optional; absent means none noted. firestore.rules: string, at most 256. */
+  sentLetterFile?: string;
   /* PACKAGE EDITIONS (docs/contracts/package-editions.md §C3, 28 Sep) — how the materials were
      recorded, for life. Flat, like everything above. Absent on a query written before editions:
      read through `sentRecordOf` (lib/queryActions/sentRecord.ts), which is the one reader and
