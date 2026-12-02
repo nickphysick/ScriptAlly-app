@@ -78,9 +78,11 @@ describe("dismissTask — the flag, and nothing else", () => {
   });
 
   /** One source for the indefinite mute — db.tsx restated the literal beside the import of it. */
-  it("permanent reads MUTED_UNTIL rather than restating the date", () => {
+  /* RE-POINTED (To-do nudge or close v1 · Phase 4, Nick 2 Dec): there is no permanent mute — dismissTask never writes it */
+  it("there is no permanent dismissal: it never writes MUTED_UNTIL or the year-3000 date", () => {
     const b = body();
-    expect(b).toContain("MUTED_UNTIL");
+    expect(b).not.toContain("MUTED_UNTIL");
+    expect(b).not.toContain('"permanent"');
     expect(b, "the mute date is spelled out again").not.toContain("3000-01-01");
   });
 });
@@ -93,7 +95,7 @@ describe("the nearest-neighbour call shape is gone from the app", () => {
    */
   it("no caller expresses an undo as a zero-day snooze", () => {
     const files = ["../components/Queries.tsx", "../components/Dashboard.tsx", "../components/TasksPopover.tsx",
-      "../components/TasksDropdown.tsx", "../components/todo/ToDoPage.tsx", "../components/todo/HousekeepingSweep.tsx"];
+      "../components/todo/ToDoPage.tsx", "../components/todo/HousekeepingSweep.tsx"];
     for (const f of files) {
       const src = stripComments(readFileSync(new URL(f, import.meta.url), "utf8"));
       expect(src, `${f} undoes a dismissal with a zero-day snooze`).not.toMatch(/"fixed snooze",\s*0\s*\)/);
@@ -101,8 +103,10 @@ describe("the nearest-neighbour call shape is gone from the app", () => {
   });
 
   /** Queries' two undos are the ones that had it, and they are the inverse now. */
-  it("both of Queries' nudge undos call the inverse", () => {
+  /* RE-POINTED (To-do nudge or close v1 · Phase 4): "Stop nudging" no longer mutes, so its undo went with it; the
+     remaining nudge undo calls the inverse */
+  it("Queries' nudge undo calls the inverse", () => {
     const q = stripComments(readFileSync(new URL("../components/Queries.tsx", import.meta.url), "utf8"));
-    expect((q.match(/dismissTask\("nudge_overdue", q\.id, "lift"\)/g) ?? []).length).toBe(2);
+    expect((q.match(/dismissTask\("nudge_overdue", q\.id, "lift"\)/g) ?? []).length).toBe(1);
   });
 });

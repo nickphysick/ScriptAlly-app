@@ -145,7 +145,7 @@ import { expectedFor } from "./qcSummary";
    same predicate the tracker's ghost rung uses, and `elapsedPhrase` is the app's one scaled figure. */
 import { scheduledReminder } from "./nudgeState";
 import { elapsedPhrase, daysBetween } from "./elapsed";
-import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, MUTED_UNTIL, subjectChange } from "./taskFlags";
+import { TaskFlagKey, taskFlagId, flagKeyForTask, flagMatchesTask, isFlagSuppressing, buildTaskFlagFromDismissed, oldMuteKeys, subjectChange } from "./taskFlags";
 import { homeCountrySeed } from "./territory";
 import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID } from "./queryMaterialsGap";
 import { agentPrimary } from "./agentDisplay";
@@ -248,7 +248,8 @@ function formatHumanDate(dateInput: string | Date | undefined): string {
  * `("fixed snooze", 0)` — a nearest neighbour that resolved to "keep the existing snooze". A type
  * that cannot express a choice the UI offers is the wrong type; see `dismissTask` for the measure.
  */
-export type DismissType = "permanent" | "fixed snooze" | "custom date" | "lift";
+/** To-do nudge or close v1 · Phase 4 — no "permanent": nothing mutes a task for ever */
+export type DismissType = "fixed snooze" | "custom date" | "lift";
 
 /** Query actions v1 — additive options for `addQuery`: the seed's event key and its details line. */
 export interface AddQueryOpts {
@@ -3978,6 +3979,19 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   };
 
   /**
+   * To-do nudge or close v1 · Phase 4 (Nick, 2 Dec) — NO MUTE LASTS FOR EVER. A flag still carrying the old permanent mute
+   * (`MUTED_UNTIL`, year 3000: "Stop nudging", the tasks pop-up's tick, a nudge logged with no check-back date, the
+   * legacy dismissedTasks) becomes a set-aside item dated today — `skippedAt`, listed in the Done tab's Set aside with
+   * Bring back, and a query's comes back on its own when anything newer happens on it. Idempotent: once written, the
+   * flag no longer carries the mute. Nothing writes `MUTED_UNTIL` any more (src/lib/noPermanentMute.test.ts).
+   */
+  useEffect(() => {
+    if (!currentUser || !taskFlagsReady) return;
+    const at = new Date().toISOString();
+    for (const key of oldMuteKeys(taskFlags)) void upsertTaskFlag(key, { snoozedUntil: null, skippedAt: at });
+  }, [taskFlags, taskFlagsReady, currentUser?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /**
    * Stop suggesting a derived task — the writer's stance, persisted as a taskFlag and nothing else.
    *
    * ⚠️ IT WRITES NO ACTIVITY, AND UNTIL 21 SEP IT DID. This function special-cased `nudge_overdue`
@@ -4018,11 +4032,10 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       return;
     }
 
-    // fixed snooze → snoozedUntil in N days; permanent → the indefinite mute. ("custom date" flows
-    // through logNudge, not here, and keeps whatever the flag already carried.)
+    // fixed snooze → snoozedUntil in N days. ("custom date" flows through logNudge, not here, and keeps whatever the
+    // flag already carried.) There is no permanent mute (To-do nudge or close v1 · Phase 4).
     const snoozedUntil =
       dismissType === "fixed snooze" ? new Date(Date.now() + snoozeDays! * DAY_MS).toISOString()
-      : dismissType === "permanent" ? MUTED_UNTIL
       : undefined;
     await upsertTaskFlag(key, { snoozedUntil, bumpSnooze: true });
   };
@@ -4054,17 +4067,12 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
            nudge fields (exactly what updateQuery wrote here). Either both land or neither.
        2 — after it, and unable to fail the nudge: the PROJECTION twin in the global feed (same build,
            same id), and the task flag that hides nudge_overdue until the check-back date.
-           ⚠️ A DISMISSAL WITH NO RESURFACE DATE IS THE MUTE (journey round, Phase 5): the writer
-           answered "don't ask again", so the suggestion stops for THIS query rather than returning.
-           `MUTED_UNTIL` is the same indefinite value `dismissTask(…, "permanent")` writes, so the
-           two doors reach one state rather than two that have to be kept in step. */
+           ⚠️ To-do nudge or close v1 (Nick, 2 Dec): no check-back date is no longer the permanent mute —
+           it is a dated hold, the agent's reply time from the nudge (or six weeks). */
     const r = await commitNudge(db, currentUser.id, queryId, actId, writes, {
       writeTwin: () => addActivity({ ...writes.activity, id: actId }),
-      writeFlag: () => upsertTaskFlag(flagKeyForTask("nudge_overdue", queryId), {
-        snoozedUntil: writes.dismissal.dismissType === "custom date"
-          ? writes.dismissal.resurfaceDate
-          : MUTED_UNTIL,
-      }),
+      /* To-do nudge or close v1 — always the day it comes back: no check-back date is a dated hold (lib/logNudge `nudgeHoldISO`) */
+      writeFlag: () => upsertTaskFlag(flagKeyForTask("nudge_overdue", queryId), { snoozedUntil: writes.dismissal.resurfaceDate }),
     }, q as unknown as { nudgeDate?: unknown });
     return r.success ? { success: true, activityId: actId, prior } : { success: false, error: r.error };
   };

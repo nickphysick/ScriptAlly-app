@@ -31,7 +31,9 @@ describe("P2 — undo everywhere (write-then-reverse)", () => {
 
   it("every snooze undo un-bumps (board) — no reversal leaves ×n inflated", () => {
     const boardUnbumps = page.match(/snoozedUntil: null, unbumpSnooze: true/g) ?? [];
-    expect(boardUnbumps.length).toBeGreaterThanOrEqual(4); // quickPause ×2, forkNotNowGroup, forkStale
+    /* RE-POINTED (To-do nudge or close v1 · Phase 4): the mute's undo now clears the set-aside (`skippedAt: null`), so
+       it is no longer a snooze un-bump */
+    expect(boardUnbumps.length).toBeGreaterThanOrEqual(3); // quickPause ×2, forkNotNowGroup, forkStale
     /* the takeover's sweep snooze (three branches) went with its query paths (27 Sep); the
        survivor snoozes nothing, so it has no inverse to get wrong */
     expect(flow).not.toContain("bumpSnooze: true");

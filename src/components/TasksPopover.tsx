@@ -3,7 +3,7 @@
  * component, two scopes: a query (Queries Hub) or an agent (Contact List). It shows BOTH tiers,
  * visibly distinct:
  *   • derived system SUGGESTIONS for the record (the same Task[] the badge counts — never stored;
- *     tick = dismissTask), and
+ *     a nudge's or close's tick opens "close it, or give it longer" — nothing mutes one for ever), and
  *   • the user's STORED tasks scoped to this record (Note.queryId/agentId; tick = complete).
  * Inline-add creates a stored task scoped to the record you're looking at, so it appears
  * immediately in the list you added it to (the whole point of the popover — the user keeps place).
@@ -33,8 +33,11 @@ export const TasksPopover: React.FC<{
   /** §1 — the panel's element, so `useFixedMenu`'s `auto` placement can measure it and flip. */
   panelRef?: React.RefObject<HTMLElement | null>;
   onClose: () => void;
-}> = ({ scope, style, panelRef, onClose }) => {
-  const { tasks, userTasks, dismissTask, updateUserTask, addUserTask } = useScriptAllyDb();
+  /** To-do nudge or close v1 · Phase 4 — a nudge or close suggestion's tick: "give it longer" (the snooze dial, with its
+   *  way to close) or "close it". Nothing here mutes a suggestion for ever. */
+  onSettle?: (kind: "snooze" | "close") => void;
+}> = ({ scope, style, panelRef, onClose, onSettle }) => {
+  const { tasks, userTasks, updateUserTask, addUserTask } = useScriptAllyDb();
   const { showToast } = useToast();
   const ref = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -88,9 +91,12 @@ export const TasksPopover: React.FC<{
           )}
           {suggestions.map((t) => (
             <div key={t.id} className="f12-task f12-task-sug">
-              <button type="button" className="f12-task-tick" aria-label="Dismiss suggestion" title="Dismiss" onClick={() => dismissTask(t.taskType, t.relatedRecordId, "permanent")}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
-              </button>
+              {onSettle && (t.taskType === "nudge_overdue" || t.taskType === "no_response_close") ? (
+                <button type="button" className="f12-task-tick" aria-label={t.taskType === "nudge_overdue" ? "Give it longer" : "Close it"} title={t.taskType === "nudge_overdue" ? "Give it longer" : "Close it"}
+                  onClick={() => onSettle(t.taskType === "nudge_overdue" ? "snooze" : "close")}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+                </button>
+              ) : <span className="f12-task-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg></span>}
               <span className="f12-task-txt">{t.title}<span className="f12-task-tag">SUGGESTED</span></span>
             </div>
           ))}

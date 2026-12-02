@@ -8,8 +8,8 @@
  * only task and leads. Every other agent has a closed (passed) query on that manuscript, so nobody is "ready to query".
  *
  *   n-q    Queried,      agent no reply means no                → close, no nudge anywhere
- *   n-p    Partial sent, agent no reply means no                → close (v2.1: every waiting stage)
- *   n-f    Full sent,    agent no reply means no                → close
+ *   n-p    Partial sent, agent no reply means no                → nudge (To-do nudge or close v1: query stage only)
+ *   n-f    Full sent,    agent no reply means no                → nudge
  *   o-no   Queried,      agent replies, query override "no"     → close (the query's own answer first)
  *   o-all  Queried,      agent no reply means no, override "replies" → the nudge
  *   c-all  Queried,      agent replies (the control)            → the nudge

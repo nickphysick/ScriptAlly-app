@@ -39,27 +39,28 @@ export interface NudgeInput {
 }
 
 /**
- * ⚠️ TWO SHAPES, BECAUSE "COME BACK ON THE 25th" AND "DON'T ASK AGAIN" ARE DIFFERENT ANSWERS
- * (journey round, Phase 5). A union rather than an optional field, so a caller cannot produce a
- * permanent dismissal that still carries a resurface date — a mute with a return date is two
- * instructions, and whichever the reader believes, the other one is a lie.
- *
- * Every existing caller supplies a check-back and gets the `custom date` member byte-identically.
+ * ONE SHAPE: a nudge's dismissal always carries the day the task comes back. ⚠️ To-do nudge or close v1 (Nick, 2 Dec) —
+ * the "permanent" member is gone: a nudge logged with no check-back date used to mute the nudge reminder for ever
+ * (`MUTED_UNTIL`), a record nobody could see or undo. It is now a DATED HOLD (`nudgeHoldISO`).
  */
-export type NudgeDismissalWrite =
-  | {
-      taskType: "nudge_overdue";
-      relatedRecordId: string;
-      dismissedDate: string;
-      resurfaceDate: string;
-      dismissType: "custom date";
-    }
-  | {
-      taskType: "nudge_overdue";
-      relatedRecordId: string;
-      dismissedDate: string;
-      dismissType: "permanent";
-    };
+export type NudgeDismissalWrite = {
+  taskType: "nudge_overdue";
+  relatedRecordId: string;
+  dismissedDate: string;
+  resurfaceDate: string;
+  dismissType: "custom date";
+};
+
+/** the hold when the agent has no saved reply time */
+export const NUDGE_HOLD_WEEKS = 6;
+/**
+ * No check-back date: the nudge reminder comes back after the agent's saved reply time, counted from the day the nudge
+ * went, or six weeks where none is saved.
+ */
+export function nudgeHoldISO(agent: Pick<Agent, "responseTimeWeeks"> | null | undefined, eventISO: string): string {
+  const w = typeof agent?.responseTimeWeeks === "number" && agent.responseTimeWeeks > 0 ? agent.responseTimeWeeks : NUDGE_HOLD_WEEKS;
+  return new Date(new Date(eventISO).getTime() + w * 7 * 86_400_000).toISOString();
+}
 
 export interface NudgeWrites {
   /** AUTHORITATIVE row for the per-query subcollection (users/{uid}/queries/{qid}/activity) — what
@@ -142,23 +143,14 @@ export const buildNudgeWrites = (
       // deliberately NO resultingStatus — non-status event
     },
     queryUpdates: { ...(checkBackISO ? { nudgeDate: checkBackISO } : {}), lastNudgeSentDate: eventISO },
-    dismissal: checkBackISO
-      ? {
-          taskType: "nudge_overdue",
-          relatedRecordId: query.id,
-          dismissedDate: nowISO,
-          resurfaceDate: checkBackISO,
-          dismissType: "custom date",
-        }
-      : {
-          /* ⚠️ THE MUTE, THROUGH THE SAME DISMISSAL THE CHECK-IN USES. "Don't ask again" stops the
-             recurring nudge suggestion for THIS query and nothing else — it deletes no history, and
-             every other task on the query still appears. */
-          taskType: "nudge_overdue",
-          relatedRecordId: query.id,
-          dismissedDate: nowISO,
-          dismissType: "permanent",
-        },
+    /* a check-back date is the day it comes back; none is a dated hold (nudgeHoldISO), never a mute */
+    dismissal: {
+      taskType: "nudge_overdue",
+      relatedRecordId: query.id,
+      dismissedDate: nowISO,
+      resurfaceDate: checkBackISO ?? nudgeHoldISO(agent, eventISO),
+      dismissType: "custom date",
+    },
   };
 };
 

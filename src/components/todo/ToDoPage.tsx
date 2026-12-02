@@ -56,7 +56,7 @@ import {
   BoardCard, USER_TASK_FLAG_TYPE,
   isNoteTask,
 } from "../../lib/todoBoard";
-import { flagKeyForTask, flagMatchesTask, MUTED_UNTIL } from "../../lib/taskFlags";
+import { flagKeyForTask, flagMatchesTask } from "../../lib/taskFlags";
 import {
   choosePicks, rolledOverCards, todayGhosts, MAX_TODAY,
   quickSendPayload, quickNudgePayload, receiptLine, markSentWriteArgs, nudgeWriteArgs, materialOptsForTask, priorSameTypeSend, duplicateSendPrompt, journeyEventISO,
@@ -1260,16 +1260,15 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
        clamps through `lib/todoActions`, chooses its write path by `snoozeVia`, toasts, and offers a
        full undo including the ×n counter. A second dated-task path was the thing to avoid. */
     snooze: (c, days, label) => snoozeCard(c, days, label),
-    /* ⚠️ AND THE MUTE IS THE EXISTING PER-QUERY ONE — `dismissTask(…, "permanent")`, which writes
-       `snoozedUntil: MUTED_UNTIL` on THIS task's flag. It is deliberately NOT `hideType`: that
-       mutes the RULE for every query, and "stop asking about this one" says this one. */
+    /* To-do nudge or close v1 · Phase 4 — "stop asking about this one" SETS IT ASIDE (`skippedAt`, dated today): it was
+       the permanent mute (`MUTED_UNTIL`). Still THIS task's flag, never the rule. */
     mute: (c) => {
       if (!c.taskType || !c.relatedRecordId) return;
-      dismissTask(c.taskType, c.relatedRecordId, "permanent");
       const key = flagKeyForTask(c.taskType, c.relatedRecordId);
-      flash("Won’t ask about this one again", {
+      void upsertTaskFlag(key, { skippedAt: new Date().toISOString() });
+      flash("Set aside", {
         label: "Undo",
-        fn: async () => { await upsertTaskFlag(key, { snoozedUntil: null, unbumpSnooze: true }); flash("Restored"); },
+        fn: async () => { await upsertTaskFlag(key, { skippedAt: null }); flash("Restored"); },
       });
     },
   };
@@ -1671,8 +1670,10 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
     flash(`Snoozed until ${snoozeDateLabel(7)}`, { label: "Undo", fn: async () => { await undo(); flash("Restored"); } });
   }
   function forkNeverThese(g: HkGroup) {
-    g.members.forEach((m) => m.agentId && upsertTaskFlag(flagKeyForTask("data_quality_poor", m.agentId), { snoozedUntil: MUTED_UNTIL }));
-    const undo = async () => { g.members.forEach((m) => m.agentId && upsertTaskFlag(flagKeyForTask("data_quality_poor", m.agentId), { snoozedUntil: null })); };
+    /* nudge or close v1 · Phase 4 — set aside (dated today), never the permanent mute */
+    const at = new Date().toISOString();
+    g.members.forEach((m) => m.agentId && upsertTaskFlag(flagKeyForTask("data_quality_poor", m.agentId), { skippedAt: at }));
+    const undo = async () => { g.members.forEach((m) => m.agentId && upsertTaskFlag(flagKeyForTask("data_quality_poor", m.agentId), { skippedAt: null })); };
     const key = `group-${g.rule}`;
     flash(`Hidden — ${HK_RULES[g.rule].label}`, { label: "Undo", fn: async () => { await undo(); flash("Restored"); } });
   }
@@ -1686,7 +1687,7 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
   function forkStale(c: BoardCard, mode: "notNow" | "neverThis") {
     if (!c.taskType || !c.relatedRecordId) return;
     const key = flagKeyForTask(c.taskType, c.relatedRecordId);
-    const undo = () => upsertTaskFlag(key, { snoozedUntil: null });
+    const undo = () => upsertTaskFlag(key, { skippedAt: null });
     if (mode === "notNow") {
       dismissTask(c.taskType, c.relatedRecordId, "fixed snooze", 7);
       const snoozeUndo = () => upsertTaskFlag(key, { snoozedUntil: null, unbumpSnooze: true }); // full restore, ×n included
@@ -1694,7 +1695,7 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
          and would still have been a second way of saying a date the app now states once */
       flash(`Snoozed until ${snoozeDateLabel(7)}`, { label: "Undo", fn: async () => { await snoozeUndo(); flash("Restored"); } });
     } else {
-      upsertTaskFlag(key, { snoozedUntil: MUTED_UNTIL });
+      upsertTaskFlag(key, { skippedAt: new Date().toISOString() }); /* nudge or close v1 · Phase 4: set aside, never the permanent mute */
       flash(`Hidden — “${c.title}”`, { label: "Undo", fn: async () => { await undo(); flash("Restored"); } });
     }
   }

@@ -734,7 +734,8 @@ describe("§4 (quick actions) · no drawer, no desk, no selection — and one co
    * two cases cannot both be satisfied while the composed path writes one.
    */
   it("snooze writes no activity — the reminder moves, and nothing is recorded", () => {
-    const body = sliceBetween(page, "const commitQuickSnooze", "const commitStopNudging");
+    /* RE-POINTED (To-do nudge or close v1 · Phase 4): commitStopNudging is gone ("Stop nudging me" opens closing) */
+    const body = sliceBetween(page, "const commitQuickSnooze", "const saveDeskClosed");
     for (const w of ["recordQueryResponse", "addActivity", "logNudge", "recordMaterialsSent", "markSentWithReceipt"])
       expect(body, `snooze reached ${w}`).not.toContain(w);
     /* both halves of the one reminder — the page's caption and the board's card */
