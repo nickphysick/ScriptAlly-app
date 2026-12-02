@@ -2,10 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Smoke — `/materials/letters` (Query letters v2, the letter desk). The populated desk, a sent and a draft letter, the
- * page whose active package holds a different letter, the early-days note, day one and loading each render with their
- * own chrome. Its own fixture (pageSmoke's seed has no letters). Kept to
- * claims about words and structure: a smoke that pins appearance becomes the next false red.
+ * Smoke — `/materials/letters` (Query letters v5: letters you track, not write). Every "Start from" state of the
+ * reference renders with its own chrome: three in play (with the band and the retired shelf), only ever one letter,
+ * day one, and loading. Its own fixture (pageSmoke's seed has no letters). Kept to claims about words and structure:
+ * a smoke that pins appearance becomes the next false red.
  */
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
@@ -44,167 +44,124 @@ export const base = (plan: UserPlan = UserPlan.PRO) => ({
   agents: [{ id: "a1", userId: "u1", name: "Ada Reader", agency: "Reader & Co", genres: [] }],
 });
 const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/materials/letters"]}><QueryLettersPage /></MemoryRouter>);
-const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-const ids = (h: string) => (h.match(/data-ql="row" data-id="([^"]+)"/g) ?? []).map((c) => c.match(/data-id="([^"]+)"/)![1]);
+const cards = (h: string) => (h.match(/data-ql5="card" data-id="([^"]+)"/g) ?? []).map((c) => c.match(/data-id="([^"]+)"/)![1]);
 
-describe("/materials/letters renders the letter desk", () => {
-  const populated = () => ({
-    ...base(), manuscripts: [MS({ inUseLetterId: "l2" })],
+describe("/materials/letters renders the v5 page", () => {
+  const many = () => ({
+    ...base(), manuscripts: [MS({ inUseLetterId: "l2", comps: [{ id: "c1", title: "Elizabeth Is Missing", author: "Emma Healey", year: 2014, publisher: "Viking" }] })],
     versions: [
-      L("l1", "Query letter v1", "2026-03-01T10:00:00.000Z"),
-      L("l2", "Query letter v2", "2026-05-20T10:00:00.000Z", { parentId: "l1", changes: ["Hook moved to the first line"] }),
-      L("l3", "Open on the harbour", "2026-11-03T10:00:00.000Z", { parentId: "l2", changes: ["New opening line"] }),
+      L("l1", "Bio-first", "2026-03-01T10:00:00.000Z", { notes: "Opens with who I am." }),
+      L("l2", "Hook-first", "2026-05-20T10:00:00.000Z", { notes: "Opens on Murphy walking out.", compIds: ["c1"] }),
+      L("l3", "Voice-led", "2026-11-03T10:00:00.000Z"),
       L("l0", "Old letter", "2026-01-01T10:00:00.000Z", { status: "Retired" }),
     ],
-    queries: [Q("q1", QueryStatus.QUERIED, { sentVersions: ["l2"] }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { sentVersions: ["l2"] })],
+    queries: [
+      Q("q1", QueryStatus.QUERIED, { sentVersions: ["l2"] }),
+      Q("q2", QueryStatus.PARTIAL_REQUESTED, { sentVersions: ["l2"] }),
+      Q("q3", QueryStatus.QUERIED, { dateSent: "2026-10-01T00:00:00.000Z" }),
+    ],
   });
 
-  it("populated: the Query Centre's navy header (no tip), the rows in page order, the in-use letter selected and read in full", () => {
-    state.data = populated();
+  it("three in play: the header, the band, the section, the cards in page order and the open letter", () => {
+    state.data = many();
     const h = render();
     const t = text(h);
-    expect(h).toContain('class="qc1531-hd qlp-hd"');
+    expect(h).toMatch(/<div class="qc151 qc153 qlp-hdw"><header class="qc1531-hd qlp-hd"/);
     expect(t).toContain("3 query letters");
     expect(t).toContain("for Harbour of Glass");
     expect(t).toContain("+ New letter");
-    expect(t).toContain("Upload a file");
-    /* v2.4: the Query Centre's navy header (OpenHeader in a .qc151.qc153 wrapper); no tip, no in-use block, no picker */
-    expect(h).toMatch(/<div class="qc151 qc153 qlp-hdw"><header class="qc1531-hd qlp-hd"/);
-    expect(h).not.toContain('data-ql="tip');
-    expect(t).not.toContain("Top tip");
-    expect(h).not.toContain('data-ql="in-use"');
-    expect(h).not.toContain('data-ql="change"');
-    expect(t).not.toContain("Going out with new queries");
-    expect(ids(h)).toEqual(["l2", "l3", "l1"]);
-    expect(h).toMatch(/data-ql="row" data-id="l2" aria-current="true"/);
+    expect(t).not.toContain("Upload a file");
+    expect(h).toContain('data-ql5-state="many"');
+    expect(t).toContain("1 query doesn't have a letter picked. Say which letter each one went with, so it counts.");
+    expect(t).toContain("Pick them");
+    expect(t).toContain("Which letter is landing");
+    expect(t).toContain("Every letter you send is tailored to its agent, so no two are identical. Each one here is a way of structuring them, and every query that used it counts towards it.");
+    expect(cards(h)).toEqual(["l2", "l3", "l1"]);
+    expect(h).toMatch(/data-ql5="card" data-id="l2" data-selected="true" data-in-use="true"/);
+    expect(t).toContain("1 of 2 asked for more");
+    expect(t).toContain("Early days: only 2 sent so far");
+    expect(t).toContain("Not sent yet");
+    expect(t).toContain("1 comp named");
     expect(t).toContain("In use for new queries");
-    expect(t).toContain("Query letter v1 saved 1 Mar Not sent yet"); // the first letter is the retired l0 (firstLetter counts retired ones)
-    expect(t).toContain("Query letter v2 opens here.");
-    expect(t).toContain("How it's doing");
-    expect(t).toMatch(/2 sent 1 replied 1 asked for more/);
-    expect(t).toContain("The queries it went with");
-    expect(t).toContain("Show retired · 1");
-    expect(h).toContain('data-page-title="true"');
+    expect(t).toContain("Queries sent with this letter");
+    expect(t).toContain("How it's structured");
+    expect(t).toContain("Comps it names");
+    expect(t).toContain("Elizabeth Is Missing");
   });
 
-  it("a sent letter: the lock line and New version, never Edit; the switch to show what changed from its parent", () => {
-    state.data = populated();
+  it("the in-use letter is the open one: no Use or Retire on its bar", () => {
+    state.data = many();
+    const h = render();
+    expect(h).toMatch(/data-ql5="open" data-id="l2"/);
+    expect(h).not.toContain('data-ql5="use"');
+    expect(h).not.toContain('data-ql5="retire"');
+  });
+
+  it("the retired shelf, only while there is a retired letter", () => {
+    state.data = many();
+    const t = text(render());
+    expect(t).toContain("Retired Letters you've stopped sending. Their results stay.");
+    expect(t).toContain("Old letter");
+    expect(t).toContain("Bring back");
+    state.data = { ...many(), versions: many().versions.filter((v) => v.id !== "l0") };
+    expect(text(render())).not.toContain("Letters you've stopped sending");
+  });
+
+  it("no letter text is shown, and nothing offers to write one", () => {
+    state.data = many();
+    const t = text(render());
+    expect(t).not.toContain("opens here");
+    expect(t).not.toMatch(/Copy the text|Show what changed|Paste|New version|Edit the letter/);
+  });
+
+  it("only ever one letter: its own section, the dashed panel, no bar buttons, no In use pill on the open letter", () => {
+    state.data = { ...many(), manuscripts: [MS()], versions: [L("s1", "Query letter", "2026-03-01T10:00:00.000Z")], queries: [Q("q1", QueryStatus.QUERIED, { sentVersions: ["s1"] })] };
     const h = render();
     const t = text(h);
-    expect(h).toContain('data-ql="lock-line"');
-    expect(t).toContain("This letter has gone out, so its text stays as it was sent. To change it, start a new version from it.");
-    expect(h).toContain('data-ql="new-version"');
-    expect(h).not.toContain('data-ql="edit"');
-    expect(t).toContain("Show what changed from Query letter v1");
-    expect(h).not.toContain("<textarea");
+    expect(h).toContain('data-ql5-state="one"');
+    expect(t).toContain("1 query letter");
+    expect(t).toContain("Your query letter");
+    expect(t).toContain("Trying a different letter? Add one with a different structure, pick it on your next queries, and see which gets more requests.");
+    expect(t).not.toContain("In use for new queries");
+    expect(h).not.toContain('data-ql5="use"');
+    expect(h).not.toContain('data-ql5="retire"');
+    expect(t).not.toContain("have a letter picked");
   });
 
-  it("a draft in use: the draft line and Edit, no lock line", () => {
-    state.data = { ...populated(), manuscripts: [MS({ inUseLetterId: "l3" })] };
+  it("day one: How it works, the three steps and the closing line, word for word", () => {
+    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
     const h = render();
     const t = text(h);
-    expect(t).toContain("A draft. Edit it as much as you like until it goes out.");
-    expect(h).toContain('data-ql="edit"');
-    expect(h).not.toContain('data-ql="lock-line"');
-    expect(t).toContain("Not sent yet. Pick this letter when you log a query and its replies will be counted here.");
-  });
-
-  it("v1's surfaces are gone: no ring or chart in the header, no card grid, no landing band", () => {
-    state.data = populated();
-    const h = render();
-    for (const probe of ['data-ql="ring"', 'data-ql="grid"', 'data-ql="card"', 'id="ql-landing"', 'data-ql="landing"', 'data-ql="jump"', "<svg viewBox=\"0 0 84 84\""]) {
-      expect(h, probe).not.toContain(probe);
-    }
-    expect(text(h)).not.toContain("Which letter is landing?");
-  });
-
-  it("the active package holds another letter: the in-use letter says package sends go with it, and changes nothing", () => {
-    state.data = {
-      ...base(), manuscripts: [MS({ inUseLetterId: "l1", activePackageId: "p1" })],
-      versions: [L("l1", "Query letter v1", "2026-03-01T10:00:00.000Z"), L("l2", "Query letter v2", "2026-05-20T10:00:00.000Z")],
-      packages: [{ id: "p1", userId: "u1", manuscriptId: "m1", packageName: "Coastal", queryLetterVersionId: "l2", synopsisVersionId: "", samplePagesVersionId: "", createdDate: "2026-05-01" }],
-      queries: [],
-    };
-    const h = render();
-    const t = text(h);
-    expect(t).toContain("Package sends go with Coastal 's letter: Query letter v2");
-    expect(h).toMatch(/data-ql="letter-meta"[^]*data-ql="pkg-letter"/); // under the in-use letter's name and meta, not in the header
-    expect(h).not.toMatch(/<header[^]*data-ql="pkg-letter"[^]*<\/header>/);
-  });
-
-  it("the early-days note appears only while two or more sent letters are compared and one is under fifteen", () => {
-    const one = Array.from({ length: 15 }, (_, i) => Q(`a${i}`, QueryStatus.QUERIED, { sentVersions: ["l1"] }));
-    state.data = {
-      ...base(), manuscripts: [MS()],
-      versions: [L("l1", "Query letter v1", "2026-03-01T10:00:00.000Z"), L("l2", "Query letter v2", "2026-05-20T10:00:00.000Z")],
-      queries: [...one, Q("b", QueryStatus.QUERIED, { sentVersions: ["l2"] })],
-    };
-    expect(text(render())).toContain("Query letter v2 has only gone to a few agents so far, so its bar will move a lot with each reply.");
-    state.data = { ...state.data, queries: one };
-    expect(render()).not.toContain('data-ql="list-note"');
-  });
-
-  it("day one: the title, no buttons, the three numbered lines and the paste sheet", () => {
-    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [Q("q1", QueryStatus.QUERIED)] };
-    const h = render();
-    const t = text(h);
-    expect(h).toContain('data-state="empty"');
+    expect(h).toContain('data-ql5-state="day-one"');
     expect(t).toContain(NO_LETTERS_TITLE);
+    expect(t).toContain("+ New letter");
+    expect(t).toContain("How it works");
+    expect(t).toContain(`Name your letter. Call it by how it's structured, like "Hook-first", and say in a line what makes it that.`);
+    expect(t).toContain("Pick it when you log a query. You'll tailor it for each agent, and that's fine: it still counts as the same letter. Attach the one you sent if you like.");
+    expect(t).toContain("See which letter lands. Each one shows how many agents asked for more.");
+    expect(t).toContain("You write your letters wherever you already write. QueryHawk keeps track of which one went where.");
+  });
+
+  it("day one with queries out: no band (there is no letter to pick yet)", () => {
+    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [Q("q1", QueryStatus.QUERIED)] };
+    expect(text(render())).not.toContain("have a letter picked");
+  });
+
+  it("loading: the skeleton, no spinner, no buttons", () => {
+    state.data = { ...many(), collectionsReady: false };
+    const h = render();
+    expect(h).toContain('data-ql5="skeleton"');
     expect(h).not.toContain('data-ql="new"');
-    expect(h).not.toContain('data-ql="upload"');
-    expect(t).toContain("Paste your letter, or upload it.");
-    expect(t).toContain("Pick it when you log a query.");
-    expect(t).toContain("See which letter lands.");
-    expect(t).toContain("Or upload the file you keep it in");
-    expect(t).toContain("Save letter");
-    expect(h).not.toContain('data-ql="in-use"');
+    expect(h).not.toMatch(/spinner|animate-spin/);
   });
 
-  it("loading: the skeleton at the desk's three columns, no spinner", () => {
-    state.data = { ...populated(), collectionsReady: false };
-    const h = render();
-    expect(h).toContain('data-state="loading"');
-    expect(h).toContain('data-ql="skeleton"');
-    expect(h).not.toContain('data-ql="row"');
-  });
-
-  it("v2.4: an unsent letter with no text says 'No text saved', not a blank sheet", () => {
-    state.data = { ...populated(), manuscripts: [MS({ inUseLetterId: "lf" })], versions: [...populated().versions, L("lf", "Voice-led", "2026-11-05T10:00:00.000Z", { contentDraft: undefined, contentType: "ref", fileName: "voice.docx" })] };
-    const h = render();
-    const t = text(h);
-    expect(h).toContain('data-state="no-text"');
-    /* RE-POINTED (v2.4): v2.1's "The words aren't here yet" copy → the ref's "No text saved" */
-    expect(t).toContain("No text saved It's kept in voice.docx. Paste your letter in, or upload the file.");
-    expect(t).not.toContain("The words aren't here yet");
-    expect(h).toContain('data-ql="paste-text"');
-    expect(h).toContain('data-ql="upload-for"');
-    expect(h).not.toContain('data-ql="filebox"');
-    expect(h).not.toContain('data-ql="lock-line"');
-  });
-
-  it("v2.4: a sent letter with no text says it has gone out, 'No text saved', and that it can be added once", () => {
-    state.data = {
-      ...populated(), manuscripts: [MS({ inUseLetterId: "lb" })],
-      versions: [...populated().versions, L("lb", "Covering letter 4", "2026-08-21T10:00:00.000Z", { contentDraft: undefined, contentType: "ref" })],
-      queries: [...populated().queries, Q("q9", QueryStatus.QUERIED, { sentVersions: ["lb"] }), Q("q10", QueryStatus.QUERIED, { sentVersions: ["lb"] })],
-    };
-    const h = render();
-    const t = text(h);
-    expect(h).toContain('data-state="sent-no-text"');
-    /* RE-POINTED (v2.4): the lock line, heading and paragraph are the ref's; the note beneath is removed */
-    expect(t).toContain("This letter has gone out. No text saved Add the text you sent, or upload the file. You can do this once, and its results won't change.");
-    expect(t).not.toContain("What did this letter say?");
-    expect(t).not.toContain("You can add it once");
-    expect(h).toContain('data-ql="add-text"');
-    expect(h).toContain('data-ql="new-version"');
-  });
-
-  it("copy: no pronoun for an agent, no verdict words", () => {
-    state.data = populated();
+  it("copy: no pronoun for an agent, no verdict words, no tap", () => {
+    state.data = many();
     const t = text(render());
     expect(t).not.toMatch(/\b(he|she|him|her|his|hers)\b/i);
-    expect(t).not.toMatch(/\b(overdue|late|best|winner)\b/i);
+    expect(t).not.toMatch(/\b(overdue|late|failing|best|winner|tap)\b/i);
   });
 
   it("the route is registered with the router and the shell", () => {
