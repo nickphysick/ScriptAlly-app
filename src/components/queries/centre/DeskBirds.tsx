@@ -26,6 +26,7 @@
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
 import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
 import { birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
+import { SW172 } from "../../../lib/smart172";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
@@ -58,7 +59,8 @@ const store = {
   get: (k: string): string | null => { try { return window.localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string): void => { try { window.localStorage.setItem(k, v); } catch { /* storage refused: the view still works */ } },
 };
-const readFolded = (): Set<string> => { try { const v = JSON.parse(store.get(DBW_FOLD_KEY) ?? "[]"); return new Set(keepPileFolds(Array.isArray(v) ? v.map(String) : [])); } catch { return new Set(); } };
+/** v1.4.2: the folds kept on this device (Needs action, No action needed), and Closed — folded at the start of every visit */
+const readFolded = (): Set<string> => { try { const v = JSON.parse(store.get(DBW_FOLD_KEY) ?? "[]"); return new Set([...keepPileFolds(Array.isArray(v) ? v.map(String) : []), "closed"]); } catch { return new Set(["closed"]); } };
 const calm = (): boolean => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
 
@@ -138,6 +140,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const groups = useMemo(() => tops.flatMap((t) => t.piles), [tops]);
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
   const shutTop = (k: string) => tops.length > 1 && folded.has(k);
+  /* a heading that is one pile (No action needed, Closed) folds as a heading; the piles under Needs action never fold alone */
   const shutPile = (k: string) => groups.length > 1 && folded.has(k);
   const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW, firstDay), sheetW) : null), [rows, zoom, sheetW, firstDay]);
   const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
@@ -248,7 +251,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
        has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
        was and however it was reached */
     const read = () => {
-      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setRecap(false); stopReplay(false); }
+      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setRecap(false); stopReplay(false); setFolded(readFolded()); }
       setSheetW(el.clientWidth);
     };
     read();
@@ -376,7 +379,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   useEffect(() => { if (!toast) return undefined; const t = window.setTimeout(() => setToast(null), 2600); return () => window.clearTimeout(t); }, [toast]);
 
   /* ── folding ── */
-  const fold = (t: string) => setFolded((s) => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
+  const fold = (t: string) => setFolded((s) => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); store.set(DBW_FOLD_KEY, JSON.stringify(keepPileFolds([...n]))); return n; });
 
   /* ── search flies to the first match: unfold its group, clear a filter if it hides it, then the navy edge ── */
   const fly = useCallback((q: string) => {
@@ -384,7 +387,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     if (!hit) return;
     const t = tops.find((x) => x.piles.some((g) => g.rows.some((r) => r.id === hit.id)));
     const ks = t ? [t.k, ...t.piles.filter((g) => g.rows.some((r) => r.id === hit.id)).map((g) => g.k)] : [];
-    if (ks.some((k) => folded.has(k))) setFolded((s) => { const n = new Set(s); ks.forEach((k) => n.delete(k)); store.set(DBW_FOLD_KEY, JSON.stringify([...n])); return n; });
+    if (ks.some((k) => folded.has(k))) setFolded((s) => { const n = new Set(s); ks.forEach((k) => n.delete(k)); store.set(DBW_FOLD_KEY, JSON.stringify(keepPileFolds([...n]))); return n; });
     pendingFly.current = hit.id;
     setFlyId(hit.id);
   }, [rows, tops, folded]);
@@ -804,8 +807,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
           {groups.length === 0 ? <p className="dbw-none" data-dbw="none">No queries match these filters.</p> : null}
           {tops.map((t) => {
             const solo = t.k !== "act", shut = solo ? shutPile(t.k) : shutTop(t.k);
-            const head = (k: string, label: string, n: number, folds: boolean, sub: boolean) => (
-              <div className={`dbw-gh${sub ? " sub" : ""}${folds ? " shut" : ""}`} data-dbw={sub ? "pile" : "group"} data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
+            const head = (k: string, label: string, n: number, folds: boolean) => (
+              <div className={`dbw-gh${folds ? " shut" : ""}`} data-dbw="group" data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
                 <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
                 <div className="dbw-ghl">
                   <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => fold(k)}>{SV(IC.chev, 2.4)}{label} <em data-dbw="group-count">{n}</em></button>
@@ -815,11 +818,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
             /* each heading sticks inside its own block, so one leaves as the next arrives */
             return (
               <div key={t.k} className="dbw-blk">
-                {head(t.k, t.label, t.n, shut, false)}
+                {head(t.k, t.label, t.n, shut)}
                 {shut ? null : t.piles.map((g) => (
                   <div key={g.k} className="dbw-blk">
-                    {solo ? null : head(g.k, g.label, g.rows.length, shutPile(g.k), true)}
-                    {!solo && shutPile(g.k) ? null : g.rows.map((r) => (
+                    {/* v1.4.2: under Needs action each pile is a slim 24px line — the panel's dot, its name in small capitals, its count */}
+                    {solo ? null : <div className="dbw-sl" data-dbw="pile" data-g={g.k} data-n={g.rows.length} style={{ width: px(TW) }}><div><i className="dt" data-dbw="pile-dot" style={{ background: SW172[g.k] }} />{g.label}<em data-dbw="group-count">· {g.rows.length}</em></div></div>}
+                    {g.rows.map((r) => (
             <div key={r.id} className={`dbw-row${g.k === "closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
                       data-dbw="row" data-id={r.id} data-g={g.k} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}

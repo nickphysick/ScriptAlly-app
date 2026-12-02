@@ -106,15 +106,15 @@
 .dbw-gh.shut svg { transform: rotate(-90deg); }
 .dbw-gh::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--dbw-edge); }
 .dbw-gh.shut { margin-bottom: 8px; }
-/* v1.4.1: a pile's sub-heading, under Needs action's — stuck below it, quieter, in from its edge */
-.dbw-gh.sub { top: 76px; z-index: 7; height: 34px; }
-.dbw-gh.sub::before { height: 34px; }
-.dbw-gh.sub > .dbw-ghl { height: 34px; box-sizing: border-box; padding: 2px 16px 8px 36px; }
-.dbw-gh.sub button { font-weight: 600 !important; }
-.dbw-gh.sub::after { left: 36px; }
-.dbw-gh.sub.shut { margin-bottom: 0; }
-/* the Needs action heading over its own piles: solid, so a sub-heading passing under it never shows through */
-.dbw-gh:has(+ .dbw-blk > .dbw-gh.sub) { z-index: 8; background: #fff; }
+/* v1.4.2 (ref v12 `.sl`): under Needs action each pile is a slim 24px line, not a heading — a pale ground, a hairline under
+   it, the panel's 8px dot, the pile's name in small capitals and "· N". Its words stick on the left, as a heading's do; it
+   never folds on its own. Over the column it is the same pale ground. */
+.dbw-sl { position: relative; box-sizing: border-box; height: 24px; background: #faf8f5; border-bottom: 1px solid #f3efe9; }
+.dbw-sl > div { position: sticky; left: 0; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 23px; padding: 0 16px 0 36px; background: #faf8f5; font: 600 12px/23px var(--dbw-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--dbw-muted); white-space: nowrap; }
+.dbw-sl i.dt { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.dbw-sl em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* the Needs action heading over its own pile lines: solid, so a line passing under its soft foot never shows through */
+.dbw-gh:has(+ .dbw-blk > .dbw-sl) { z-index: 8; background: #fff; }
 /* v1.4: today panned under the column — its pieces on the (full-width) headings go, so none is drawn over the column */
 .dbw[data-todayoff="-1"] .dbw-gtl { visibility: hidden; }
 /* above the heading's own hairline (its ::after), which would otherwise cut the line for 1px where they cross */

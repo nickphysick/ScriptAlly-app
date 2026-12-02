@@ -28,5 +28,6 @@ export function birdsPiles(rows: readonly BwRow[], rowOf: (id: string) => QcRow 
   const top = (k: BirdsTop["k"], label: string, ps: BirdsPile[]): BirdsTop => ({ k, label, n: ps.reduce((n, p) => n + p.rows.length, 0), piles: ps });
   return [top("act", "Needs action", piles.filter((p) => isAct(p.k))), top("window", LIST_LABEL172.window, piles.filter((p) => p.k === "window")), top("closed", LIST_LABEL172.closed, piles.filter((p) => p.k === "closed"))].filter((t) => t.piles.length);
 }
-/** the folds kept on this device: Needs action, and any pile */
-export const keepPileFolds = (xs: readonly string[]): string[] => xs.filter((x) => x === "act" || (LIST172 as readonly string[]).includes(x));
+/** the folds kept on this device: Needs action and No action needed. v1.4.2: a pile is a slim line under Needs action and
+ *  never folds on its own, and Closed opens folded on every visit, so neither is kept */
+export const keepPileFolds = (xs: readonly string[]): string[] => xs.filter((x) => x === "act" || x === "window");

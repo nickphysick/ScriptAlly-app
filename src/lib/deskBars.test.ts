@@ -70,3 +70,29 @@ describe("every other query keeps its pieces, with the desktop's guards", () => 
     expect(b.pieces.map((p) => [p.k, p.a, p.b, p.end])).toEqual([["stage", -120, -70, true]]);
   });
 });
+
+describe("Phase 2 — slim pile lines under Needs action", () => {
+  const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  const panel = readFileSync(new URL("../components/queries/centre/QcSmart172.tsx", import.meta.url), "utf8");
+  it("a pile is a 24px line on #faf8f5 with a hairline under it; its name in small capitals, 600 12px, 0.06em", () => {
+    const sl = css.match(/^\.dbw-sl \{[^}]*\}/m)![0], words = css.match(/^\.dbw-sl > div \{[^}]*\}/m)![0];
+    expect(sl).toMatch(/box-sizing: border-box; height: 24px; background: #faf8f5; border-bottom: 1px solid #f3efe9;/);
+    expect(words).toMatch(/position: sticky; left: 0;/);
+    expect(words).toMatch(/font: 600 12px\/23px var\(--dbw-serif\); letter-spacing: \.06em; text-transform: uppercase; color: var\(--dbw-muted\);/);
+    expect(css).toMatch(/\.dbw-sl i\.dt \{ flex: none; width: 8px; height: 8px; border-radius: 50%; \}/);
+  });
+  it("its dot is the panel's own colour for that pile (one table, lib/smart172), its count \"· N\", and it has no fold of its own", () => {
+    expect(desk).toMatch(/style=\{\{ background: SW172\[g\.k\] \}\}/);
+    expect(panel).not.toMatch(/const SW172/);
+    expect(panel).toMatch(/\bSW172\b[^\n]*from "\.\.\/\.\.\/\.\.\/lib\/smart172"/);
+    const line = desk.slice(desk.indexOf('className="dbw-sl"'), desk.indexOf('className="dbw-sl"') + 400);
+    expect(line).toContain("· {g.rows.length}");
+    expect(line).not.toMatch(/button|fold\(/);
+  });
+  it("Closed opens folded on every visit; only Needs action and No action needed keep their fold", () => {
+    expect(desk).toContain('return new Set([...keepPileFolds(Array.isArray(v) ? v.map(String) : []), "closed"]);');
+    expect(desk).toContain("JSON.stringify(keepPileFolds([...n]))");
+    expect(desk).toMatch(/setFolded\(readFolded\(\)\)/);
+  });
+});

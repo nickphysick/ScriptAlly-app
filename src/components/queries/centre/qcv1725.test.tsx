@@ -109,6 +109,9 @@ describe("v172.5 · 2 the ring replaces the three counts and the Include closed 
     expect(src).toMatch(/GAP = [^;]*2\.2/);
     expect(css).toMatch(/\.qs172-rsvg \{[^}]*width: 132px; height: 132px/);
     expect(css).toMatch(/\.qs172-rsvg \.arc \{[^}]*stroke-width: 14/);
-    for (const c of ["#1c130f", "#2a3a52", "#5c6d88", "#7d8aa0", "#a3adbf", "#dce1e8", "#efeae3"]) expect(src).toContain(c);
+    /* Desktop Birds-eye v1.4.2: the colours moved to lib/smart172 (SW172), which Birds-eye's pile lines read too */
+    const lib = readFileSync(new URL("../../../lib/smart172.ts", import.meta.url), "utf8");
+    for (const c of ["#1c130f", "#2a3a52", "#5c6d88", "#7d8aa0", "#a3adbf", "#dce1e8", "#efeae3"]) expect(lib).toContain(c);
+    expect(src).toMatch(/\bSW172\b[^\n]*from "\.\.\/\.\.\/\.\.\/lib\/smart172"/);
   });
 });

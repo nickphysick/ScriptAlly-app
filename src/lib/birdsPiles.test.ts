@@ -44,6 +44,7 @@ describe("Birds-eye's piles are the panel's", () => {
   });
   it("one pile alone is its heading alone; retired fold names are dropped", () => {
     expect(birdsPiles(bw.filter((r) => ["q4"].includes(r.id)), rowOf, NOW, 28).map((t) => [t.k, t.piles.map((p) => p.k)])).toEqual([["act", ["nudge"]]]);
-    expect(keepPileFolds(["act", "Needs action", "closed", "No reply date yet", "window"])).toEqual(["act", "closed", "window"]);
+    /* v1.4.2: a pile never folds on its own and Closed opens folded every visit, so only the two headings are kept */
+    expect(keepPileFolds(["act", "Needs action", "closed", "No reply date yet", "window", "nudge", "offer"])).toEqual(["act", "window"]);
   });
 });
