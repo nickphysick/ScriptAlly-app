@@ -98,7 +98,8 @@ function stageWords(st: QueryStatus, f: string): { title: string; dir: HistDir; 
 /** the response type, in the app's existing words (the drawer's EVENT_LABEL) */
 const CLOSED_WORD: Partial<Record<QueryStatus, string>> = { [QueryStatus.REJECTED]: "Passed", [QueryStatus.NO_RESPONSE]: "No reply" };
 
-const isNudge = (a: Activity) => a.eventKey === "nudge_sent" || (!a.eventKey && a.activityType === "Nudge Sent");
+/** a logged nudge in the activity log (Desktop Birds-eye v1.4.2 draws a mark at each) */
+export const isNudge = (a: Pick<Activity, "eventKey" | "activityType">) => a.eventKey === "nudge_sent" || (!a.eventKey && a.activityType === "Nudge Sent");
 
 export function agentHistory({ agent, queries, activities, notes, titleOf, nowMs }: HistoryInput): HistEntry[] {
   const f = firstOf(agent);

@@ -455,6 +455,7 @@ import { QM1_ART } from "./queries/phone/qm1Art";
  *  stamped state), falling back to the status's court on an unstamped row */
 const isClosedBw = (r: QcRow): boolean => quickOfRow(r, () => (tileCourt(r.status) === "closed" ? "closed" : "agent")) === "closed";
 import { queriesSent } from "../lib/dash2";
+import { isNudge } from "../lib/agentHistory";
 
 // Materials are rendered through the single formatQueryMaterial helper (src/lib/materials.ts) —
 // the one place a material (legacy string or structured QueryMaterial) becomes display text.
@@ -4184,6 +4185,12 @@ export const Queries: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [qcScoped, qcBoardCards]);
   const qcById = new Map(qcRows.map((r) => [r.id, r]));
+  /* Desktop Birds-eye v1.4.2: each query's logged nudges (ms) from the activity log — the bar draws a mark at each */
+  const qcNudges = useMemo(() => {
+    const m = new Map<string, number[]>();
+    for (const a of activities) { if (!a.queryId || !isNudge(a)) continue; const t = anyToMs(a.date); if (t != null) (m.get(a.queryId) ?? m.set(a.queryId, []).get(a.queryId)!).push(t); }
+    return m;
+  }, [activities]);
   const sortedList = qcVisible.map((r) => r.query);
   /* ── the head's line, and the sentence's manuscript scope ──
      ⚠️ THE PAGE IS NOT SCOPED TO A MANUSCRIPT BY DEFAULT — the scope is the sentence's, default All —
@@ -8398,6 +8405,7 @@ export const Queries: React.FC<{
                   birds={qcView150 === "birds" && !showGridSkeleton ? (
                     <DeskBirds key={qcScope} firstDay={dbFirstDay(bwRowsFromQc(qcScoped.filter((r) => !isClosedBw(r)), qcScoped.filter(isClosedBw), qcNow138))} rows={bwRowsFromQc(qcBeRows.filter((r) => !isClosedBw(r)), qcBeRows.filter(isClosedBw), qcNow138)} nowMs={qcNow138} quietWeeks={qcQuietWeeks} sent={queriesSent(qcScoped.map((r) => r.query), now151)}
                       rowOf={(id) => qcById.get(id) ?? null}
+                      nudgesOf={(id) => qcNudges.get(id) ?? []}
                       onAct={(id, mode, set) => {
                         /* no reply date: the agent's reply time, the app's one way to give a waiting query its date */
                         if (mode === "date") { const a = qcById.get(id)?.query.agentId; if (a) openAgentCard(a, { tab: "work", focus: "reply", from: "qc" }); return; }

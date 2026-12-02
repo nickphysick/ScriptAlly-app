@@ -34,7 +34,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, bandOf, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
+  REPLAY_MS, bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, setAxis,
   fadedEdge, hatchOf, markOf, replayAt, replayStart, searchRows, seenLabel,
   tips, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
@@ -46,7 +46,9 @@ import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { shareCardImage } from "../../../lib/shareCardImage";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
-import { dbBar, dbPinstripe, dbQuietFrom } from "../../../lib/deskBars";
+import { dbBar, dbDayState, dbPinstripe, dbQuietFrom, type DbBar } from "../../../lib/deskBars";
+import { anyToMs } from "../../../lib/qcStages";
+import { NUDGE_MARK } from "./QcBubble152";
 import type { Stamped } from "../../../lib/queryState";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
@@ -89,6 +91,8 @@ export interface DeskBirdsProps {
   sent: number;
   /** the writer's "A query goes quiet after", in weeks (Settings) */
   quietWeeks: number;
+  /** v1.4.2 — the logged nudges of a query (ms), from the activity log; the bar restarts at each (lib/deskBars) */
+  nudgesOf?: (id: string) => readonly number[];
   /** the List's row for a query: its Next words and the card's sentence are read from it (lib/birdsCard) */
   rowOf: (id: string) => QcRow | null;
   /** the manuscript's title, for news lines that would start with the same agent's name (the phone's rule) */
@@ -113,7 +117,7 @@ export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
-export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, nudgesOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
   const quietDays = quietWeeks * 7;
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
@@ -142,6 +146,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
   /* v1.4.2: each query's pile, which the bar follows (its "!", and from Phase 4 its quiet and its date) */
   const pileOf = useMemo(() => new Map(groups.flatMap((g) => g.rows.map((r) => [r.id, g.k] as const))), [groups]);
+  /* v1.4.2: the desktop's own bar (lib/deskBars), told what the classifier says: the pile, the date it waits on (nudges
+     included), the logged nudges, and for an undated query gone quiet the day it crossed the mark. The bar and the
+     tooltip's day words both read it */
+  const barOf = (r: BwRow): DbBar => {
+    const q = rowOf(r.id), pile = pileOf.get(r.id) ?? null, at = q && pile && pile !== "closed" ? nextMs172(q, nowMs) : null;
+    const st = q as (QcRow & Stamped) | null, last = q ? anyToMs(q.query?.lastNudgeSentDate) : null;
+    const nudges = [...(nudgesOf?.(r.id) ?? []), ...(last != null ? [last] : [])].map((t) => dayFromMs(t, nowMs));
+    return dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: st ? dbQuietFrom(r, st.quietDays) : null, nudges, policyClose: !!st?.policyClose });
+  };
   const shutTop = (k: string) => tops.length > 1 && folded.has(k);
   /* a heading that is one pile (No action needed, Closed) folds as a heading; the piles under Needs action never fold alone */
   const shutPile = (k: string) => groups.length > 1 && folded.has(k);
@@ -430,7 +443,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     if (!t) return;
     if (!r || !e) { t.hidden = true; return; }
     const d = hday.current, q = rowOf(r.id);
-    const st = d != null ? dayState(r, d, quietDays, nowMs) : null;
+    /* v1.4.2: the day words read the bar's own pieces (lib/deskBars `dbDayState`), so they agree with what is drawn */
+    const st = d != null ? dbDayState(barOf(r), r, d, quietDays, nowMs) : null;
     t.innerHTML = "";
     const b = document.createElement("b"); b.textContent = r.name; t.appendChild(b);
     t.appendChild(document.createTextNode(`${r.agency ? `, ${r.agency}` : ""}`));
@@ -663,10 +677,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     if (!s) return [];
     const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, my = L.rh / 2;
     let a0: number | null = null, b0 = 0, sb = 0, wa: number | null = null;
-    /* v1.4.2: the desktop's own bar (lib/deskBars), told what the classifier says: the pile, the date it waits on, and for
-       an undated query gone quiet the day it crossed the mark */
-    const q0 = rowOf(r.id), pile = pileOf.get(r.id) ?? null, at = q0 && pile && pile !== "closed" ? nextMs172(q0, nowMs) : null;
-    const bb = dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: q0 ? dbQuietFrom(r, (q0 as QcRow & Stamped).quietDays) : null });
+    const bb = barOf(r);
     if (bb.nodate) {
       /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
       const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
@@ -710,6 +721,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
           title={d.k === "inv" ? "Past its answer-by date" : "Past its reply date"}
           style={{ left: px(x), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz), ...(d.k === "inv" ? { color: ink, boxShadow: `0 0 0 2px ${ink}` } : {}) }}>!</i>);
       }
+      /* Phase 5: a mark at each logged nudge — the query card's nudge glyph, the "!" in a ring */
+      (bb.nudges ?? []).forEach((n) => out.push(<i key={`n${n}`} className="dbw-mk dbw-nm" data-dbw="evmark" data-k="nudge" data-day={n} data-x={X(n).toFixed(1)} data-r={L.mk / 2} title="You nudged" style={{ left: px(X(n)), top: px(my), width: px(L.mk), height: px(L.mk) }}>{NUDGE_MARK}</i>));
     }
     /* v1.3 (ref `.shd`): the lift's shadow, under the bar's full length and shaped to its rounded ends — first in the
        row so every piece draws over it; it shows only while the row is lifted (`.hov`) */

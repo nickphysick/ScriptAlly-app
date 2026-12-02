@@ -8,7 +8,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { QueryStatus } from "../types";
 import type { BwRow } from "./birdsWorld";
-import { dbBar, dbPinstripe, dbQuietFrom } from "./deskBars";
+import { dbBar, dbDayState, dbPinstripe, dbQuietFrom } from "./deskBars";
 
 const Q = QueryStatus;
 const row = (ev: [QueryStatus, number][], due: number | null, x: Partial<BwRow> = {}): BwRow => ({
@@ -141,5 +141,54 @@ describe("Phase 4 — undated queries that have gone quiet", () => {
     /* and with nothing from the classifier, the phone's own test */
     expect(dbBar(und([[Q.QUERIED, -40]]), 28).nodate).toBe(true);
     expect(dbBar(row([[Q.QUERIED, -40]], 9), 28).nodate).toBe(false);
+  });
+});
+
+describe("Phase 5 — bars after a logged nudge", () => {
+  const NOW = new Date(2026, 11, 2, 12).getTime();
+  const p = (b: ReturnType<typeof dbBar>) => b.pieces.map((g) => `${g.k}:${g.a}→${g.b}${g.due != null ? ` by ${g.due}` : ""}`);
+  it("nudged 10 days ago, new date 18 days ahead (quiet window 28): the hatch stops at the nudge, solid from it on past today", () => {
+    const r = row([[Q.QUERIED, -80]], -30);
+    const b = dbBar(r, 28, { pile: "window", due: 18, nudges: [-10] });
+    expect(p(b)).toEqual(["stage:-80→-30 by -30", "past:-30→-10", "stage:-10→0 by 18", "ahead:0→18 by 18"]);
+    expect(b.nudges).toEqual([-10]);
+    expect(b.bang).toBeNull();
+    /* the tooltip on a day between the nudge and the new date: waiting, never gone quiet */
+    expect(dbDayState(b, r, -5, 28, NOW)).toBe("Waiting, they reply by 20 Dec");
+    expect(dbDayState(b, r, -20, 28, NOW)).toBe("Past its reply date");
+    expect(dbDayState(b, r, 10, 28, NOW)).toBe("Waiting, they reply by 20 Dec");
+  });
+  it("the new date has passed too: hatched from it, and the pile's \"!\" there (after a nudge the classifier goes straight to Consider closing)", () => {
+    const r = row([[Q.QUERIED, -90]], -50);
+    const b = dbBar(r, 28, { pile: "close", due: -12, nudges: [-40] });
+    expect(p(b)).toEqual(["stage:-90→-50 by -50", "past:-50→-40", "stage:-40→-12 by -12", "quiet:-12→0"]);
+    expect(b.bang).toEqual({ d: -12, k: "navy" });
+    expect(Math.max(...b.pieces.map((g) => g.b))).toBe(0);
+  });
+  it("several nudges: each restarts the bar from its own day, with a mark at each", () => {
+    const r = row([[Q.QUERIED, -120]], -90);
+    const b = dbBar(r, 28, { pile: "window", due: 23, nudges: [-60, -5, -60] });
+    expect(b.nudges).toEqual([-60, -5]);
+    expect(p(b)).toEqual(["stage:-120→-90 by -90", "past:-90→-60", "stage:-60→-32 by -32", "past:-32→-5", "stage:-5→0 by 23", "ahead:0→23 by 23"]);
+  });
+  it("a nudge from an earlier stage is not this stage's", () => {
+    const r = row([[Q.QUERIED, -120], [Q.PARTIAL_SENT, -50]], 9);
+    expect(dbBar(r, 28, { pile: "window", due: 9, nudges: [-80] }).nudges).toEqual([]);
+  });
+  it("no nudge: the bar reads the classifier's date; Consider closing fades from the quiet window past it, or 14 days for \"no reply means no\"", () => {
+    const r = row([[Q.QUERIED, -100]], -40);
+    expect(p(dbBar(r, 28, { pile: "close", due: -40, nudges: [] }))).toEqual(["stage:-100→-40 by -40", "past:-40→-12", "quiet:-12→0"]);
+    expect(p(dbBar(r, 28, { pile: "close", due: -40, nudges: [], policyClose: true }))).toEqual(["stage:-100→-40 by -40", "past:-40→-26", "quiet:-26→0"]);
+    expect(p(dbBar(r, 28, { pile: "nudge", due: -20, nudges: [] })).slice(-1)).toEqual(["past:-20→0"]);
+  });
+  it("the view takes the nudges from the activity log and the query's last nudge, and draws the query card's nudge glyph", () => {
+    const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+    const page = readFileSync(new URL("../components/Queries.tsx", import.meta.url), "utf8");
+    expect(desk).toMatch(/nudgesOf\?\.\(r\.id\)/);
+    expect(desk).toMatch(/anyToMs\(q\.query\?\.lastNudgeSentDate\)/);
+    expect(desk).toMatch(/\{NUDGE_MARK\}<\/i>/);
+    expect(desk).toMatch(/dbDayState\(barOf\(r\), r, d, quietDays, nowMs\)/);
+    expect(page).toMatch(/nudgesOf=\{\(id\) => qcNudges\.get\(id\) \?\? \[\]\}/);
+    expect(page).toMatch(/!isNudge\(a\)/);
   });
 });
