@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Comparable titles v25, Part E: the comps a letter mentions. A centred dialog, portalled, on the escape stack above
- * the comp drawer. Also rendered by the Letters page (letters/LetterDesk.tsx), always with a letter.
+ * the comp drawer. (The Letters page rendered it too until Query letters v5, which edits a letter's comps in place.)
  *
  * Three kinds of letter:
  *   - not sent: tick and Save, as often as you like;

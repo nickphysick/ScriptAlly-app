@@ -35,7 +35,8 @@ const PAGES: { route: string; col: string; blocks: string[] }[] = [
   { route: "/agents", col: ".clv-group", blocks: [".cl24-hd", ".clv-main"] },
   { route: "/agents/discover", col: ".dv1-ae", blocks: [".dv1-ae"] },
   { route: "/manuscripts/versions", col: ".vv2 .mc", blocks: [".vv2 .mc"] },
-  { route: "/materials/letters", col: ".qlp > .qlp-head", blocks: [".qlp > .qlp-head"] },
+  /* RE-POINTED (Query letters v5, 2 Dec): `.qlp > .qlp-head` had matched nothing since v2.4's header; the page's root is .ql5p */
+  { route: "/materials/letters", col: ".ql5p > .qlp-hdw", blocks: [".ql5p > .qlp-hdw", ".ql5p > .ql5-frame"] },
   { route: "/manuscripts/comps", col: ".cp30", blocks: [] } /* comps v30 renders .cp30 (re-pointed, workspace width v2) */,
   { route: "/todo", col: ".tws", blocks: [".tws-hd", ".tws-ws"] },
   /* RE-POINTED (Workspace headers v1, 14 Nov): at ≥768px the page header is the shared navy header (`.cb2 .wsnh`), not `.cb2-hd` */
@@ -55,7 +56,7 @@ const label = (s: (typeof SIZES)[number]) => `${s.width}×${s.height} ${s.open ?
 async function mutate(page: Page) {
   const css: string[] = [];
   if (broken("indent")) css.push(".ws-pagebar .ws-ftab { left: 40px !important; }");
-  if (broken("banner")) css.push(".qc151, .cl24-hd, .rsp5, .a17-flow, .dv1-ae, .vv2 .mh, .qlp > .qlp-head, .cv-group, .tws, .cb2 .wsnh { margin-inline: -20px !important; width: auto !important; }"); /* RE-POINTED (Workspace headers v1, 14 Nov): .cb2-hd → .cb2 .wsnh */
+  if (broken("banner")) css.push(".qc151, .cl24-hd, .rsp5, .a17-flow, .dv1-ae, .vv2 .mh, .ql5p > .qlp-hdw, .cv-group, .tws, .cb2 .wsnh { margin-inline: -20px !important; width: auto !important; }"); /* RE-POINTED (Workspace headers v1, 14 Nov): .cb2-hd → .cb2 .wsnh */
   if (broken("cap1100")) css.push(":root { --work-max: 1164px !important; }");
   if (broken("gutter24")) css.push(":root { --work-gutter: 24px !important; }");
   if (broken("row1500")) css.push(".qc151 > *, .clv-main, .rsp5 > *, .cb2-wallwrap, .tws { min-width: 1500px !important; }");

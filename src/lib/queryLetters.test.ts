@@ -2,14 +2,14 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Query letters v1 — the one "in use" reader, the Original-rule credit (by derivation), the package-letter line and
- * the 15-sent threshold.
+ * Query letters v1 — the one "in use" reader, the Original-rule credit (by derivation) and the 15-sent threshold.
+ * (Query letters v5 retired the package-letter line, "how sure" and "what changed" with the desk that showed them.)
  */
 import { describe, it, expect } from "vitest";
 import { ComponentType, QueryStatus } from "../types";
 import type { Manuscript, ManuscriptVersion, Query, SubmissionPackage } from "../types";
 import {
-  LETTER_MIN_SENT, changedLine, earlierUnrecorded, firstLetterNote, howSure, inUseLetter, letterFacts, lettersTitle, packageLetterDiffers, resolveLetters,
+  LETTER_MIN_SENT, earlierUnrecorded, firstLetterNote, inUseLetter, letterFacts, lettersTitle, resolveLetters,
 } from "./queryLetters";
 
 const ms = (x: Partial<Manuscript> = {}) => ({ id: "m1", activePackageId: undefined, inUseLetterId: undefined, ...x }) as Manuscript;
@@ -25,18 +25,6 @@ describe("inUseLetter — stored, else the active package's, else the newest liv
   it("the active package's letter when nothing is stored", () => expect(inUseLetter(ms({ activePackageId: "p" }), vs, [P("p", "a")])?.id).toBe("a"));
   it("else the newest live letter", () => expect(inUseLetter(ms(), vs, [])?.id).toBe("b"));
   it("none when there is no live letter", () => expect(inUseLetter(ms(), [vs[2]], [])).toBeNull());
-});
-
-describe("packageLetterDiffers — says so, changes nothing", () => {
-  const vs = [L("a", "2026-01-01"), L("b", "2026-02-01")];
-  it("the active package holds another letter", () => {
-    const d = packageLetterDiffers(ms({ inUseLetterId: "a", activePackageId: "p" }), vs, [P("p", "b")]);
-    expect(d?.pkg.id).toBe("p"); expect(d?.letter.id).toBe("b");
-  });
-  it("the same letter, or no package letter: nothing to say", () => {
-    expect(packageLetterDiffers(ms({ inUseLetterId: "b", activePackageId: "p" }), vs, [P("p", "b")])).toBeNull();
-    expect(packageLetterDiffers(ms({ inUseLetterId: "a", activePackageId: "p" }), vs, [P("p", "")])).toBeNull();
-  });
 });
 
 describe("resolveLetters — the Original rule, by derivation", () => {
@@ -70,17 +58,7 @@ describe("resolveLetters — the Original rule, by derivation", () => {
 
 describe("words", () => {
   it("the title", () => { expect(lettersTitle(1)).toBe("1 query letter"); expect(lettersTitle(4)).toBe("4 query letters"); });
-  it("how sure, at 15", () => {
-    expect(LETTER_MIN_SENT).toBe(15);
-    expect(howSure(14)).toBe("Early days: only 14 sent");
-    expect(howSure(15)).toBe("Enough to go on");
-  });
-  it("what changed", () => {
-    expect(changedLine({ changes: ["A", "B"] })).toBe("A; B");
-    expect(changedLine({ notes: " note " })).toBe("note");
-    expect(changedLine({}, true)).toBe("The first letter");
-    expect(changedLine({})).toBe("");
-  });
+  it("letterFacts' own early flag stays at 15; the page's early-days line is v5's 10 (EARLY_DAYS_BELOW)", () => expect(LETTER_MIN_SENT).toBe(15));
   it("the first letter's note", () => {
     expect(firstLetterNote(12)).toBe("You already have 12 queries out. We'll count them towards this letter. If that's not right, it's easy to change on each query.");
   });

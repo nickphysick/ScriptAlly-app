@@ -57,22 +57,6 @@ export function inUseLetter(
   return fromPkg ?? live[0];
 }
 
-/**
- * Part 1 of Nick's 6 Nov amendment: when the active package holds a DIFFERENT live letter from the in-use one, package
- * sends go out with the package's. The page says so; neither value is changed.
- */
-export function packageLetterDiffers(
-  ms: Pick<Manuscript, "id" | "activePackageId" | "inUseLetterId"> | null,
-  versions: readonly ManuscriptVersion[],
-  packages: readonly SubmissionPackage[],
-): { pkg: SubmissionPackage; letter: ManuscriptVersion } | null {
-  const pkg = activePackageOf(ms, packages);
-  const use = inUseLetter(ms, versions, packages);
-  if (!pkg || !use || !pkg.queryLetterVersionId || pkg.queryLetterVersionId === use.id) return null;
-  const letter = versions.find((v) => v.id === pkg.queryLetterVersionId && isLetter(v));
-  return letter ? { pkg, letter } : null;
-}
-
 /** A query that records nothing about a letter: no `sentVersions`, and no package naming one. */
 const unrecorded = (q: Query, versions: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[]): boolean =>
   !(Array.isArray(q.sentVersions) && q.sentVersions.length > 0) && traceLetter(q, versions, packages).kind === "none";
@@ -158,18 +142,7 @@ export function letterFacts(
   };
 }
 
-/** The table's "How sure" words. */
-export const howSure = (sent: number): string => (sent < LETTER_MIN_SENT ? `Early days: only ${sent} sent` : "Enough to go on");
-
-/** The card's and the drawer's what-changed line: the stored changes, else the writer's note, else "The first letter"
- *  for the manuscript's oldest letter, else nothing. */
-export function changedLine(v: Pick<ManuscriptVersion, "changes" | "notes">, isFirst = false): string {
-  if (v.changes?.length) return v.changes.join("; ");
-  if (v.notes?.trim()) return v.notes.trim();
-  return isFirst ? "The first letter" : "";
-}
-
-/** Page order: in use first, then newest. Retired letters are left to the "Show retired" fold. */
+/** Page order: in use first, then newest. Retired letters go to the retired shelf. */
 export function pageOrder(letters: readonly ManuscriptVersion[], inUseId: string | null): ManuscriptVersion[] {
   return [...letters].sort((a, b) => (a.id === inUseId ? -1 : b.id === inUseId ? 1 : newestFirst(a, b)));
 }
@@ -177,40 +150,9 @@ export function pageOrder(letters: readonly ManuscriptVersion[], inUseId: string
 /** "{n} query letters" / "1 query letter". */
 export const lettersTitle = (n: number): string => `${n} query letter${n === 1 ? "" : "s"}`;
 
-/** Words in a letter body, counted the app's way (whitespace runs). */
-export const countWords = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
-
-/** The letter's paragraphs, for the card's paper (first four). */
-export const openingParas = (t: string | undefined, n = 4): string[] =>
-  String(t ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).slice(0, n);
-
 /** Part D's note, said when the first letter is saved with queries already out. */
 export const firstLetterNote = (n: number): string =>
   `You already have ${n} ${n === 1 ? "query" : "queries"} out. We'll count ${n === 1 ? "it" : "them"} towards this letter. If that's not right, it's easy to change on each query.`;
-
-/* ── Query letters v2 (12 Nov): pure helpers for the letter desk. Nothing above this line changed. ───────────────── */
-
-/** A square-bracketed gap: up to 80 characters on one line (design-refs/query-letters-v2's `GAP`). */
-export const BRACKET_GAP = /\[[^\]\n]{1,80}\]/g;
-
-/** Every distinct `[...]` in the text, in reading order. It reports what is there; it never says what to write. */
-export function bracketGaps(text: string): string[] {
-  const out: string[] = [];
-  for (const m of String(text ?? "").match(BRACKET_GAP) ?? []) if (!out.includes(m)) out.push(m);
-  return out;
-}
-
-/** The note under "Your letters" while letters under `LETTER_MIN_SENT` are being compared: only when more than one
- *  letter has gone out and at least one of them is early. The ref's wording; "their bars" when more than one. */
-export function earlyNote(rows: readonly { name: string; sent: number }[]): string {
-  const sent = rows.filter((r) => r.sent > 0);
-  const early = sent.filter((r) => r.sent < LETTER_MIN_SENT);
-  if (sent.length < 2 || !early.length) return "";
-  const names = early.map((r) => r.name).join(" and ");
-  return early.length > 1
-    ? `${names} have only gone to a few agents so far, so their bars will move a lot with each reply.`
-    : `${names} has only gone to a few agents so far, so its bar will move a lot with each reply.`;
-}
 
 /* ── Query letters v5 (2 Dec): letters you track, not write. Pure readers of `letterFacts`; nothing above changed. ── */
 
