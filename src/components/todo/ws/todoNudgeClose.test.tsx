@@ -6,6 +6,7 @@
  * at the reply date and nowhere else (Phase 2), the headlines by the policy as saved, and the other way out under the
  * headline (Phase 3). The page's own measurements are tests/e2e/todoNudgeClose.measure.ts.
  */
+import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -100,5 +101,19 @@ describe("Phase 3 — the other way out, under the headline", () => {
   it("gone quiet: Or: Nudge Aisha instead", () => {
     const h = closeDesk(true, query(), [{ k: "nudge", label: "Nudge Aisha instead", go }]);
     expect(text(/<p class="tjd-alt"[\s\S]*?<\/p>/.exec(h)![0])).toBe("Or: Nudge Aisha instead");
+  });
+});
+
+describe("Phase 3 — the nudge and gone-quiet desks have no Dismiss; Snooze stays (TodoWorkspace, read from source)", () => {
+  const src = readFileSync(new URL("./TodoWorkspace.tsx", import.meta.url), "utf8");
+  it("noDismiss is the nudge and the gone-quiet task, and it drops the footer's Dismiss and its D key", () => {
+    expect(src).toContain('const noDismiss = (x: WsTask | null): boolean => !!x && (x.kind === "nudge" || x.kind === "quiet");');
+    expect(src).toContain('{noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"}');
+    expect(src).toMatch(/todoDismiss, e\) && sel && !held && !adding && !noDismiss\(sel\)/);
+    expect(src).toMatch(/<button ref=\{snzRef\} type="button" className="tws-sb" aria-label="Snooze"/);
+  });
+  it("the switch is the desk's answers: the flow and the close desk are built as the other kind", () => {
+    expect(src).toContain("core.makeFlow(reKind(view), reKind(deskT), A, setA");
+    expect(src).toContain('const cAns: CloseAnswers | null = reKind(view)?.kind === "quiet"');
   });
 });
