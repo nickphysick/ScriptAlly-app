@@ -47,7 +47,12 @@ export interface PackageCard {
   summary: string;
 }
 
-export interface GuidelineAsk { ql: boolean; syn: boolean; sample: Sample; stated: boolean }
+export interface GuidelineAsk {
+  ql: boolean; syn: boolean; sample: Sample;
+  /** Asks parity v1 — the card's "Something else", in the writer's words ("A writing CV"); "" when the card has none */
+  other?: string;
+  stated: boolean;
+}
 
 /** Live = not retired, by either the status the model has today or the `retiredAt` §C2 adds. */
 const isLive = (p: { status?: string; retiredAt?: unknown }) => (p.status ?? "Active") !== "Retired" && !(p as { retiredAt?: unknown }).retiredAt;
@@ -108,7 +113,11 @@ export function guidelineAsk(agent: Agent | null | undefined): GuidelineAsk {
     const unit = sr.unit === "Pages" ? "pages" : sr.unit === "Words" ? "words" : "chapters";
     sample = { unit, amt: Number.isFinite(amt) && amt > 0 ? amt : unit === "pages" ? 10 : unit === "words" ? 5000 : 3, from: 1, sect: false, fu: null };
   }
-  return { ql, syn, sample, stated: ql || syn || sample.unit !== "none" };
+  /* Asks parity v1 — the card's fourth ask. It was read by the card and by nothing else, so "I sent what {First} asks
+     for" dropped it. */
+  const or = rows.find((r) => r.key === "other" && r.on);
+  const other = or && or.kind === "text" ? or.text.trim() : "";
+  return { ql, syn, sample, other, stated: ql || syn || sample.unit !== "none" || !!other };
 }
 
 /** A package matches an agent when its letter and synopsis are exactly what they ask for. */

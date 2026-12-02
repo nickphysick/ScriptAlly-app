@@ -256,10 +256,18 @@ export function askWords(ask: GuidelineAsk): string | null {
   if (ask.ql) b.push("a query letter");
   if (ask.syn) b.push("a synopsis");
   if (ask.sample.unit !== "none") b.push(`the ${sampleName(ask.sample)}`);
+  if (ask.other) b.push(ask.other);
   return b.length > 1 ? `${b.slice(0, -1).join(", ")} and ${b[b.length - 1]}` : b[0];
 }
 
-export interface Pieces { letterId: string | null; synopsisId: string | null; sample: SampleChoice | null }
+export interface Pieces {
+  letterId: string | null; synopsisId: string | null; sample: SampleChoice | null;
+  /** Asks parity v1 — "Something else": the writer's own words for anything that went besides the three; absent or
+   *  null for none */
+  other?: string | null;
+}
+/** the words of a "Something else" piece, trimmed; null when there are none (a ticked, empty box sends nothing) */
+export const otherOf = (p: Pick<Pieces, "other">): string | null => (p.other ?? "").trim() || null;
 export const packageFits = (p: StagePackage, ask: GuidelineAsk): boolean => packageMatches(p.card, ask);
 
 /** stand-ins for a piece the book has no named version of: ticked, but recorded with no version id (as before v2) */
@@ -272,7 +280,7 @@ export const NO_SYN = "__synopsis";
  *  says nothing (the step's nil line, and no button) */
 export function askItems(ask: GuidelineAsk | null): string[] {
   if (!ask || !ask.stated) return [];
-  return [ask.ql ? "Query letter" : null, ask.syn ? "Synopsis" : null, ask.sample.unit !== "none" ? sizeName(ask.sample) : null].filter((x): x is string => !!x);
+  return [ask.ql ? "Query letter" : null, ask.syn ? "Synopsis" : null, ask.sample.unit !== "none" ? sizeName(ask.sample) : null, ask.other || null].filter((x): x is string => !!x);
 }
 
 export type AskFill =
@@ -294,12 +302,15 @@ export function askFill(ask: GuidelineAsk | null, packages: readonly StagePackag
   const a = ask!;
   const wantSample = a.sample.unit !== "none";
   const size = wantSample ? { unit: a.sample.unit as SampleChoice["unit"], amt: a.sample.amt } : null;
-  const exact = packages.find((p) => packageFits(p, a) && !!p.card.bookVersion === wantSample && !p.card.other);
+  /* Asks parity v1 — a package that holds nothing else is exact only when the card asks for nothing else: with a
+     "Something else" on the card the pieces are filled instead, so the fourth ask goes on the query */
+  const exact = a.other ? undefined : packages.find((p) => packageFits(p, a) && !!p.card.bookVersion === wantSample && !p.card.other);
   if (exact) return { kind: "pkg", pkg: exact, pieces: { letterId: exact.card.qlId, synopsisId: exact.card.synId, sample: size ? { ...size, bookVersionId: null } : null } };
   return { kind: "pieces", pieces: {
     letterId: a.ql ? d.letter ?? NO_LETTER : null,
     synopsisId: a.syn ? d.synopsis ?? NO_SYN : null,
     sample: size ? { ...size, bookVersionId: d.book } : null,
+    ...(a.other ? { other: a.other } : {}),
   } };
 }
 
@@ -350,6 +361,8 @@ export interface LogAnswers {
   letterId: string | null;
   synopsisId: string | null;
   sample: SampleChoice | null;
+  /** Asks parity v1 — "Something else" that went, in the writer's words (pieces only; a package states its own) */
+  other?: string | null;
   /** v2.2 · Phase 2 — the notes added on the review, oldest first, each saved as a journal entry on the query (the
    *  record the query card's Notes tab lists); words left unsaved in the writing box are the last of them */
   notes: string[];
@@ -379,7 +392,7 @@ export function materialsOf(a: LogAnswers, ctx: PlanContext): { pkCard: PackageC
   const syn = ctx.synopses.find((l) => l.id === a.synopsisId) ?? null;
   const pieceV = pieceVersions(null, mat, ql ? { id: ql.id, versionName: ql.name } : null, syn ? { id: syn.id, versionName: syn.name } : null);
   const bv = a.sample?.bookVersionId ? ctx.bookVersions.find((b) => b.id === a.sample!.bookVersionId)?.name ?? null : null;
-  return { pkCard: null, mat, pieceV: { ...pieceV, bookVersion: bv } };
+  return { pkCard: null, mat, pieceV: { ...pieceV, bookVersion: bv, other: (a.other ?? "").trim() || null } };
 }
 
 export function planOf(a: LogAnswers, ctx: PlanContext, id: string, requery: boolean, nowMs: number = a.sent): LogPlan | null {
@@ -536,8 +549,8 @@ export interface WentItem { name: string; kind: MaterialIconKind | null }
  * (`materialIconKind`), never read from the name; a letter or synopsis is named by the version that went when one is
  * named (the package's or the one picked), else by the material's own words. A material with no icon kind keeps its tile.
  */
-export function whatWent(plan: Pick<LogPlan, "mat" | "pieceV">): WentItem[] {
-  return materialsToQuery(plan.mat).map((item) => {
+export function whatWent(plan: Pick<LogPlan, "mat" | "pieceV" | "pkCard">): WentItem[] {
+  return materialsToQuery(plan.mat, plan.pkCard ? null : plan.pieceV.other).map((item) => {
     const kind = materialIconKind(item);
     const own = formatQueryMaterial(item);
     const name = kind === "letter" ? plan.pieceV.qlVersion?.trim() || own : kind === "synopsis" ? plan.pieceV.synVersion?.trim() || own : own;

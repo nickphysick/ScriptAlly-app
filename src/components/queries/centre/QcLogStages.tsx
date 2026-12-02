@@ -20,9 +20,10 @@ import {
   HOW, MILESTONE, PREVIEW_ID, firstName, monthLong, STAGES, celebrationLine, STAGE_LABEL, headline, calMonth, dayMon, dayMonY, howLabel, askItems, askFill, sizeName, NO_LETTER, NO_SYN,
   planOf, previewOf, sameDay, sod, choiceOfSample, sampleOfChoice, titleName, weekdayDay, whoGroups, yesterday, type Preview,
   WEEKDAY, calMonthAhead, cardOffer, expectOf, nudgeAnswer, nudgeChips, nudgeDateOf, isPastReply, settleReply, chipOn, daysBefore, replyDefaults, replyReady, toggleUnknown, withWeeks, type ReplyAnswers,
-  reviewCounts, showsActive, BUSY_SHOWN, addNote, editNote, deleteNote, notesToSave, type JourneyNote, type ReviewCounts, type WentItem, type BookChoice, type Choice, type LogAnswers, type Pieces, type PlanContext, type SampleChoice, type StageAgent, type StageKey, type StagePackage,
+  reviewCounts, showsActive, BUSY_SHOWN, addNote, editNote, deleteNote, notesToSave, type JourneyNote, type ReviewCounts, otherOf, type WentItem, type BookChoice, type Choice, type LogAnswers, type Pieces, type PlanContext, type SampleChoice, type StageAgent, type StageKey, type StagePackage,
 } from "../../../lib/queryActions/logStages";
 import { QcCard154 } from "./QcCard154";
+import { CLIP } from "./QcSlip153";
 import { NoteArticle, NoteCompose } from "./QcNotes158";
 import "./qcv158.css";
 import { WeekSlider } from "../../forms/WeekSlider";
@@ -142,7 +143,7 @@ export interface FlowState {
   /** the pieces screen has been given its starting picks */
   piecesTouched: boolean;
   /** v2 — which of the pieces screen's three ticks are open in place (Escape folds them, keeping the tick) */
-  pOpen: { letter: boolean; syn: boolean; sample: boolean };
+  pOpen: { letter: boolean; syn: boolean; sample: boolean; other: boolean };
   via: SubmissionMethod | null;
   /** v2.2 · Phase 2 — the review's notes (the Notes tab's note and writing box): the list, the writing box open and
    *  its words, the note being edited and its words so far */
@@ -168,7 +169,7 @@ export const freshState = (nowMs: number): FlowState => ({
   step: "who", dir: "", find: "", hi: 0, showBusy: false, agentId: null, sent: null, earlier: false,
   calY: new Date(nowMs).getFullYear(), calM: new Date(nowMs).getMonth(),
   mat: "fork", packageId: null, pieces: { letterId: null, synopsisId: null, sample: null }, piecesSet: false,
-  picked: { letterId: null, synopsisId: null, sample: null }, piecesTouched: false, pOpen: { letter: false, syn: false, sample: false },
+  picked: { letterId: null, synopsisId: null, sample: null }, piecesTouched: false, pOpen: { letter: false, syn: false, sample: false, other: false },
   via: null, notes: [], noteOpen: false, draft: "", noteEdit: null, carried: null, pkgSeed: null, reply: null, replySet: false, nCal: null,
   notSent: false,
 });
@@ -341,10 +342,11 @@ export const ReviewNumbers: React.FC<{ c: ReviewCounts }> = ({ c }) => {
 export const WhatWent: React.FC<{ items: readonly WentItem[]; pkg: string | null }> = ({ items, pkg }) => (
   <>
     <div className="rvw-h" data-qls="went-head"><b>What went</b>{pkg ? <span data-qls="went-pkg">your {pkg} package</span> : null}</div>
-    <div className={`rvw is-${Math.min(3, Math.max(1, items.length))}`} data-qls="went" role="list">
+    <div className={`rvw is-${items.length === 4 ? 2 : Math.min(3, Math.max(1, items.length))}`} data-qls="went" role="list">
       {items.map((m, i) => (
         <div key={i} className="rvw-t" role="listitem" data-qls="went-tile" data-kind={m.kind ?? ""}>
-          {m.kind ? <span className="rvw-i" aria-hidden="true"><MaterialIcon kind={m.kind} size={30} /></span> : null}
+          {/* Asks parity v1 — a material with no drawing of its own ("Something else") takes the card pill's paperclip */}
+          <span className={`rvw-i${m.kind ? "" : " is-clip"}`} aria-hidden="true">{m.kind ? <MaterialIcon kind={m.kind} size={30} /> : CLIP}</span>
           <b>{m.name}</b>
         </div>
       ))}
@@ -584,7 +586,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
   const useAsk = () => {
     if (!fill) return;
     if (fill.kind === "pkg") answer({ packageId: fill.pkg.id, piecesSet: true, mat: "pkg", pieces: fill.pieces });
-    else answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: fill.pieces, picked: fill.pieces, piecesTouched: true, pOpen: { letter: false, syn: false, sample: false } });
+    else answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: fill.pieces, picked: fill.pieces, piecesTouched: true, pOpen: { letter: false, syn: false, sample: false, other: false } });
   };
   const asks = () => <AskCardView items={items} first={first} fitName={fill?.kind === "pkg" ? fill.pkg.name : null} onUse={useAsk} />;
   const usePackage = (pk: StagePackage) => {
@@ -597,7 +599,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
   };
   /* the pieces screen's first look: the query letter ticked (every query has one) and open; nothing else */
   const startPicks = (): Partial<FlowState> => (s.piecesTouched ? {} : {
-    picked: { letterId: dflt.letter ?? NO_LETTER, synopsisId: null, sample: null }, piecesTouched: true, pOpen: { letter: true, syn: false, sample: false },
+    picked: { letterId: dflt.letter ?? NO_LETTER, synopsisId: null, sample: null, other: null }, piecesTouched: true, pOpen: { letter: true, syn: false, sample: false, other: false },
   });
   useEffect(() => {
     if (s.step === "what" && mat === "pcs" && !s.piecesTouched) set(startPicks());
@@ -612,13 +614,13 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
   /** a change on the pieces screen; while the pieces are the stage's answer it stays the answer, as the old picker's did */
   const setPicked = (patch: Partial<Pieces>, open?: Partial<FlowState["pOpen"]>) => {
     const picked = { ...pk, ...patch };
-    const keep = s.piecesSet && !s.packageId && (!!picked.letterId || !!picked.synopsisId || !!picked.sample);
+    const keep = s.piecesSet && !s.packageId && (!!picked.letterId || !!picked.synopsisId || !!picked.sample || !!otherOf(picked));
     set({ picked, ...(keep ? { pieces: picked } : {}), ...(open ? { pOpen: { ...s.pOpen, ...open } } : {}) });
   };
-  const pieceCount = [!!pc.letterId, !!pc.synopsisId, !!pc.sample].filter(Boolean).length;
+  const pieceCount = [!!pc.letterId, !!pc.synopsisId, !!pc.sample, !!otherOf(pc)].filter(Boolean).length;
   /* Carry on stands under today's rule: any one piece will do */
-  const anyPicked = !!pk.letterId || !!pk.synopsisId || !!pk.sample;
-  const carryOn = () => answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: pk, pOpen: { letter: false, syn: false, sample: false } });
+  const anyPicked = !!pk.letterId || !!pk.synopsisId || !!pk.sample || !!otherOf(pk);
+  const carryOn = () => answer({ packageId: null, piecesSet: true, mat: "pcs", pieces: pk, pOpen: { letter: false, syn: false, sample: false, other: false } });
 
   const forkBody = () => {
     const n = p.packages.length;
@@ -667,7 +669,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
       </div>
     );
     /** one tick: unticked → ticked and open; ticked and open → unticked (the ref); ticked and folded (Esc) → open */
-    const tile = (k: "letter" | "syn" | "sample", icon: React.ReactNode, title: string, ticked: boolean, sub: string | null, extra: React.ReactNode | null, tick: (on: boolean) => void) => {
+    const tile = (k: "letter" | "syn" | "sample" | "other", icon: React.ReactNode, title: string, ticked: boolean, sub: string | null, extra: React.ReactNode | null, tick: (on: boolean) => void) => {
       const open = ticked && s.pOpen[k] && !!extra;
       return (
         <div className={`laq-gt${ticked ? " is-on" : ""}`} data-qls="piece" data-k={k} data-on={ticked ? "1" : "0"}>
@@ -707,6 +709,12 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
               </div>
             ) : null,
             (on) => setPicked({ sample: on ? (pk.sample ?? sampleStart) : null }, { sample: on }))}
+          {/* Asks parity v1 — the fourth tick, as the agent card's own "Something else": it opens in place to the writer's
+              words, and what is typed goes on the query as one more material */}
+          {tile("other", null, "Something else", pk.other != null, otherOf(pk),
+            <input className="laq-oth" data-qls="other-tx" value={pk.other ?? ""} maxLength={40} placeholder="Type what else you sent" aria-label="Something else you sent" autoComplete="off"
+              autoFocus onChange={(e) => setPicked({ other: e.target.value })} />,
+            (on) => setPicked({ other: on ? (ask?.other || "") : null }, { other: on }))}
         </div>
         {hasNamed ? null : <p className="laq-info laq-gnote" data-qls="generic-note">You haven’t saved any named materials yet, so these go on the query as they are. Name them later on your Materials page if you want to compare versions.</p>}
         {hasPkgs ? <p className="laq-ask"><button type="button" className="laq-lk" data-qls="back-packages" onClick={() => toMat("pkg")}>Use a saved package instead</button></p> : null}
@@ -840,7 +848,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
 
   /* ── the check stage ── */
   const answers = (): LogAnswers | null => (s.agentId && s.sent != null && s.via && s.piecesSet
-    ? { agentId: s.agentId, sent: s.sent, via: s.via, packageId: s.packageId, letterId: pc.letterId, synopsisId: pc.synopsisId, sample: pc.sample, notes: notesToSave({ notes: s.notes, edit: s.noteEdit, draft: s.draft }), ...(rp ? { reply: rp } : {}) }
+    ? { agentId: s.agentId, sent: s.sent, via: s.via, packageId: s.packageId, letterId: pc.letterId, synopsisId: pc.synopsisId, sample: pc.sample, other: s.packageId ? null : otherOf(pc), notes: notesToSave({ notes: s.notes, edit: s.noteEdit, draft: s.draft }), ...(rp ? { reply: rp } : {}) }
     : null);
   const preview = useMemo(() => {
     const a = answers();
@@ -1056,7 +1064,7 @@ export const QcLogStages: React.FC<QcLogStagesProps> = (p) => {
     if (phase !== "flow") { p.onClose(); return; }
     if (leaveAsk) { setLeaveAsk(false); return; }
     if (s.step === "when" && s.earlier) { setS((o) => ({ ...o, earlier: false })); return; }
-    if (s.step === "what" && (s.pOpen.letter || s.pOpen.syn || s.pOpen.sample)) { setS((o) => ({ ...o, pOpen: { letter: false, syn: false, sample: false } })); return; }
+    if (s.step === "what" && (s.pOpen.letter || s.pOpen.syn || s.pOpen.sample || s.pOpen.other)) { setS((o) => ({ ...o, pOpen: { letter: false, syn: false, sample: false, other: false } })); return; }
     /* v2.2 · Phase 2 — on the review: an edit in progress, then an EMPTY writing box (one with words is never closed by
        Escape: it goes on to the leave check); the materials pop-up is its own layer above this one */
     if (s.step === "check" && s.noteEdit) { setS((o) => ({ ...o, noteEdit: null })); return; }

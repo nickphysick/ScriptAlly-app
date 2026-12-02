@@ -488,3 +488,10 @@
 .laq .qc152 .nx-edit textarea:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 .laq .qc152 .nx-nc { position: static; bottom: auto; z-index: auto; box-shadow: none; margin: 10px 0 14px; }
 .laq .qc152 .nx-nc textarea:focus-visible, .laq .qc152 .nx-nc button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+
+/* Asks parity v1 — "Something else" on the pieces screen: the add journey's own text field (.aag-in), under the tick's rule */
+.laq .laq-oth { all: unset; box-sizing: border-box; display: block; width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 400 16px var(--sp-serif); color: var(--laq-ink); }
+.laq .laq-oth::placeholder { font-style: italic; color: #9a948b; }
+.laq .laq-oth:focus { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); }
+
+.laq .rvw-i.is-clip > svg { width: 26px; height: 26px; }

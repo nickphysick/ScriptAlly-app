@@ -26,13 +26,16 @@ export const IF_NO_STORED: Record<IfNo, string> = {
 };
 
 /** Materials → the query's stored `materialsWanted`, the shape the rest of the app reads. */
-export function materialsToQuery(m: Materials): (string | QueryMaterial)[] {
+export function materialsToQuery(m: Materials, other: string | null = null): (string | QueryMaterial)[] {
   const out: (string | QueryMaterial)[] = [];
   if (m.ql) out.push("Query Letter");
   if (m.syn) out.push("Synopsis");
   /* v54: the one writer — a section from further in keeps where it started; an opening sample is unchanged */
   const sample = sampleToMaterial(m.s);
   if (sample) out.push(sample);
+  /* Asks parity v1 — "Something else", as the agent's card stores its own: the writer's words, as one more material.
+     Every reader of a query's materials (the card's pill, the Materials tab, "What went") then lists it. */
+  if (other && other.trim()) out.push(other.trim());
   return out;
 }
 
@@ -92,7 +95,7 @@ export function logPayload(p: LogPlan): { payload: Record<string, unknown>; summ
     agentId: p.agent.id,
     /* kept in step with sentPackageId for older readers — empty when not a package (§C3) */
     packageId: p.pkCard ? p.pkCard.id : "",
-    materialsWanted: materialsToQuery(p.mat),
+    materialsWanted: materialsToQuery(p.mat, p.pkCard ? null : p.pieceV.other),
     personalisationNotes: "",
     sendMethod: p.via,
     dateSent: dayIso(p.sent),

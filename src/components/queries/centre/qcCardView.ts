@@ -75,7 +75,8 @@ export function buildCardView(i: CardViewIn) {
     .sort((a, b) => (a.timeMs ?? Infinity) - (b.timeMs ?? Infinity));
   const steps: CardStep[] = ledger.map((r0, ix) => ({ key: r0.key, activityId: r0.activityId, title: r0.title, ms: r0.timeMs ?? null, status: r0.kind ? null : r0.status, root: ix === 0 }));
   const sv = sentView(q, packages as SubmissionPackage[]);
-  const sent = sv.pieces.map((pc) => ({ label: pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.label, item: pc.item }));
+  /* Asks parity v1 — an extra ("Also: A writing CV") is named by the writer's own words, never by the bare label "Also" */
+  const sent = sv.pieces.map((pc) => ({ label: pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.key === "other" && pc.value ? pc.value : pc.label, item: pc.item }));
   /* v149.1 Part A — the story, the next step, the strip and the Agent tab, every value from the record (lib/qcCardStory) */
   const firstName = (ag?.name || "").trim().split(/\s+/)[0] || ag?.agency || "the agent";
   const storyCtx = { row, first: firstName, nowMs: now, agentWeeks: typeof ag?.responseTimeWeeks === "number" && ag.responseTimeWeeks > 0 ? ag.responseTimeWeeks : null };
@@ -97,7 +98,7 @@ export function buildCardView(i: CardViewIn) {
     const free = i.free;
     const KIND: Record<string, string> = { ql: "Your query letter.", syn: "Your synopsis.", sample: "Your opening sample.", other: "What you sent with the query." };
     const queryChips = sv.pieces.map((pc) => {
-      const label = pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.label;
+      const label = pc.key === "sample" && pc.value ? capWord(pc.value.split(" · ")[0]) : pc.key === "other" && pc.value ? pc.value : pc.label;
       const detail = free ? KIND[pc.key] ?? label
         : pc.key === "sample" ? capWord(pc.value || "Opening sample")
         : pc.value ? `${pc.label} · ${pc.value}` : KIND[pc.key] ?? label;
