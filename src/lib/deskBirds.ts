@@ -18,7 +18,7 @@
  */
 import { QueryStatus } from "../types";
 import { STAGE_NAME } from "./qcSummary";
-import { dm, isGoneQuiet, num, setAxis, type BwExt, type BwRow, type BwSeg } from "./birdsWorld";
+import { dm, isGoneQuiet, num, setAxis, type BwExt, type BwRow } from "./birdsWorld";
 import { MONTHS_SHORT, dayMonth } from "./dates";
 
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
@@ -178,14 +178,6 @@ export const dbUnder = (mx: number, r: number, x: number, w: number): boolean =>
    v1.4: nor any words of its own. ── */
 /** the day a piece ends on the desktop: an open query's stage, past and quiet pieces stop at today */
 export const dbPieceEnd = (g: { b: number; k: string }, closed: boolean): number => (closed || g.k === "ahead" ? g.b : Math.min(g.b, 0));
-/** v1.4: an offer ends at today even when it carries an answer-by date (the engine runs it on to that date, which the phone
- *  keeps): its part still to come is left out, and its stage takes the bar's end */
-export function dbSegs(segs: readonly BwSeg[], offer: boolean): BwSeg[] {
-  if (!offer) return [...segs];
-  const out = segs.filter((g) => g.k !== "ahead").map((g) => ({ ...g }));
-  if (out.length && out.length < segs.length) out[out.length - 1].cont = false;
-  return out;
-}
 /** a piece's left and width in px from its span [a, b]: at least `min` wide, and never reaching past b */
 export function dbPieceBox(a: number, b: number, min: number): { left: number; w: number } {
   const w = Math.max(min, b - a);

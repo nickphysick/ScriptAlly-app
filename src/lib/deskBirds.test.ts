@@ -60,7 +60,10 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
     const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
     const imp = /import \{([^}]+)\} from "\.\.\/\.\.\/\.\.\/lib\/birdsWorld"/.exec(src)?.[1] ?? "";
     /* v1.4.1: bwGroups left with the phone's groups (lib/birdsPiles: the panel's piles). v1.1: bwCounts left with the band's own filter (the page's filter panel filters Birds-eye) */
-    for (const fn of ["rowSegs", "changes", "tips", "searchRows", "dayState", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    for (const fn of ["changes", "tips", "searchRows", "dayState", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    /* v1.4.2: the bar is the desktop's own (lib/deskBars), which still starts from the phone's pieces for all but the offer */
+    expect(src).toMatch(/import \{[^}]*\bdbBar\b[^}]*\} from "\.\.\/\.\.\/\.\.\/lib\/deskBars"/);
+    expect(readFileSync(new URL("./deskBars.ts", import.meta.url), "utf8")).toMatch(/import \{[^}]*\browSegs\b[^}]*\} from "\.\/birdsWorld"/);
     /* and defines none of them itself */
     expect(src).not.toMatch(/function (bwGroups|rowSegs|isGoneQuiet|changes|tips)\b/);
   });
@@ -300,7 +303,9 @@ describe("Desktop Birds-eye world v1.3 — nothing of a query past its date is d
     expect(css.match(/^\.dbw-bar \{[^}]*\}/m)![0]).toMatch(/padding: 0;/);
     expect(css + desk).not.toMatch(/dbw-pw/);
     expect(desk).not.toMatch(/\.style\.padding/);
-    expect(desk).toMatch(/X\(dbPieceEnd\(g, r\.closed\)\)/);
+    /* v1.4.2: the pieces' ends are the desktop bar's (lib/deskBars, through dbPieceEnd); the view draws them as given */
+    expect(readFileSync(new URL("./deskBars.ts", import.meta.url), "utf8")).toMatch(/dbPieceEnd\(g, r\.closed\)/);
+    expect(desk).toMatch(/const a = X\(g\.a\), b = X\(g\.b\);/);
   });
 });
 

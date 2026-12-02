@@ -34,17 +34,18 @@ import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
   REPLAY_MS, bandOf, changes, dayFromMs, dayState, dm, edgeOf, fadedBand, setAxis,
-  fadedEdge, hatchOf, isNoDate, markOf, replayAt, replayStart, rowSegs, searchRows, seenLabel,
+  fadedEdge, hatchOf, isNoDate, markOf, replayAt, replayStart, searchRows, seenLabel,
   tips, type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSegs,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbRecap, dbRuler, dbScale,
   dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { shareCardImage } from "../../../lib/shareCardImage";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
+import { dbBar, dbPinstripe } from "../../../lib/deskBars";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
@@ -101,6 +102,8 @@ export interface DeskBirdsProps {
 }
 
 type Menu = null | "more" | "key";
+/** an earlier stage's piece, for the phone's faded look (`segBg` with `last` false) */
+const SEG0: BwSeg = { a: 0, b: 0, d: 0, st: "", k: "stage", first: false, last: false, cont: false };
 /** v1.2 — the parts of a bar that open its query (and show its tooltip): the stage segments, the hatched or fading part,
  *  the no-date tail, the marks, the "!" and the bar's words. v1.4: and the agent in the column (`who`). Everything else in the world is background, for dragging. */
 export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"evmark\"], [data-dbw=\"due-mark\"], [data-dbw=\"words\"], [data-dbw=\"hit\"], [data-dbw=\"who\"]";
@@ -649,11 +652,11 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const months = ruler.filter((m) => m.k === "month");
 
   /* v1.4 — the bar carries the List's Next words, at every zoom, on a white halo. Their x is set by `place` (refs, on every
-     scroll), never by a render. An offer's navy takes no ink, so a row's words end before it (`wb`) */
+     scroll), never by a render. v1.4.2: an offer's words are white on its ink, from the offer's own piece */
   const bar = (r: BwRow): React.ReactNode[] => {
     if (!s) return [];
     const out: React.ReactNode[] = [], y = (L.rh - L.bh) / 2, th = L.bh, rad = th / 2, my = L.rh / 2;
-    let a0: number | null = null, b0 = 0, wb = Infinity, sb = 0;
+    let a0: number | null = null, b0 = 0, sb = 0, wa: number | null = null;
     if (isNoDate(r)) {
       /* no reply date (the phone's `ndRow`): its bar in the Queried colours to today, then a dashed tail fading out */
       const Q = QueryStatus.QUERIED, a = X(r.ev[0].d), b = X(0);
@@ -661,35 +664,43 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
       out.push(<i key="ndt" className="dbw-ndt" data-dbw="ndt" style={{ left: px(b), width: px(Math.max(0, X(28) - b)), top: px(y), height: px(th), borderColor: edgeOf(Q) }} />);
       a0 = a; b0 = b + (X(28) - b) * 0.5; sb = a + Math.max(3, b - a);
     } else {
-      let segs: BwSeg[] = dbSegs(rowSegs(r, quietDays), !r.closed && stageOf(r.status) === "offer");
-      /* closed: the bar ends at the closing (the phone's short grey cap is dropped; the pass's own mark sits there) */
-      if (r.closed && segs.length > 1) { segs = segs.slice(0, -1); const l = segs[segs.length - 1]; segs[segs.length - 1] = { ...l, last: true, cont: false }; }
-      segs.forEach((g, i) => {
-        /* v1.3: an open query's pieces (all but the part still to come) end at today; a piece wider than its span grows
-           left from its end (`dbPieceEnd`, `dbPieceBox`) — so nothing of a query past its date is drawn right of today */
-        const a = X(g.a), b = X(dbPieceEnd(g, r.closed));
+      /* v1.4.2: the desktop's own bar (lib/deskBars). Its pieces already end where they should: nothing of a query past its
+         date right of today, an offer's ink on to its answer-by date. A piece wider than its span grows left from its end */
+      const bb = dbBar(r, quietDays);
+      bb.pieces.forEach((g, i) => {
+        const a = X(g.a), b = X(g.b);
         /* the current stage of a query that reached it today keeps its 3px least width, ending at today */
-        if (b - a < 1 && !(g.k === "stage" && g.last)) return;
-        const k = `${i}`, e = edgeOf(g.st);
+        if (b - a < 1 && !(g.k === "stage" && g.cur)) return;
+        const k = `${i}`, ink = g.k === "opast" || (g.cur && stageOf(g.st) === "offer"), e = ink ? bandOf(g.st) : edgeOf(g.st);
+        const rl = g.first ? px(rad) : "0", rr = g.end ? px(rad) : "0", radius = `${rl} ${rr} ${rr} ${rl}`;
+        /* an edge on top and bottom; on the left at the bar's start, on the right at its end (a quiet tail fades, open) */
+        const sh = `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${g.first ? `,inset 1px 0 0 ${e}` : ""}${g.end && g.k !== "quiet" ? `,inset -1px 0 0 ${e}` : ""}`;
+        const gap = g.k === "stage" && !g.cur ? 2 : 0, bx = dbPieceBox(a, b - gap, g.k === "stage" ? 3 : 2), w = bx.w;
+        b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
+        const box: React.CSSProperties = { left: px(bx.left), width: px(w), top: px(y), height: px(th), borderRadius: radius };
+        const data = { "data-dbw": "bar", "data-k": g.k, "data-st": g.st, "data-cur": g.cur ? 1 : 0, "data-b": b.toFixed(1), "data-ink": ink ? 1 : 0 };
         if (g.k === "stage") {
-          const gap = g.last ? 0 : 2, bx = dbPieceBox(a, b - gap, 3), w = bx.w, rr = g.last && !g.cont;
-          b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
-          if (stageOf(g.st) === "offer") wb = Math.min(wb, bx.left);
-          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k="stage" data-st={g.st} data-cur={g.last ? 1 : 0} data-b={b.toFixed(1)}
-            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), ...cssOf(segBg(g)), borderRadius: `${g.first ? px(rad) : 0} ${rr ? px(rad) : 0} ${rr ? px(rad) : 0} ${g.first ? px(rad) : 0}` }} />);
+          out.push(<i key={k} className={`dbw-bar${g.sheen ? " sh" : ""}`} {...data}
+            style={{ ...box, ...(g.cur ? { background: bandOf(g.st), boxShadow: sh } : cssOf(segBg({ ...SEG0, st: g.st }))) }} />);
         } else if (g.k === "ahead") {
-          const bx = dbPieceBox(a, b, 2), w = bx.w;
-          b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
-          out.push(<i key={k} className="dbw-bar ah" data-dbw="bar" data-k="ahead" data-st={g.st} data-b={b.toFixed(1)}
-            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: bandOf(g.st), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e},inset -1px 0 0 ${e}`, borderRadius: `0 ${px(rad)} ${px(rad)} 0` }} />);
+          out.push(<i key={k} className="dbw-bar ah" {...data} style={{ ...box, background: bandOf(g.st), boxShadow: sh }} />);
+        } else if (g.k === "opast") {
+          /* Phase 1: an offer past its answer-by date — a fine pinstripe in two inks, the second the ink lightened 10% */
+          out.push(<i key={k} className="dbw-bar" {...data} style={{ ...box, background: dbPinstripe(bandOf(g.st)), boxShadow: sh }} />);
         } else {
-          const bx = dbPieceBox(a, b, 2), w = bx.w, quiet = g.k === "quiet";
-          b0 = Math.max(b0, b); sb = Math.max(sb, bx.left + w); if (a0 == null) a0 = bx.left;
-          out.push(<i key={k} className="dbw-bar" data-dbw="bar" data-k={g.k} data-st={g.st} data-b={b.toFixed(1)}
-            style={{ left: px(bx.left), width: px(w), top: px(y), height: px(th), background: hatchAt(g.st, a), boxShadow: `inset 0 1px 0 ${e},inset 0 -1px 0 ${e}${!quiet && !g.cont ? `,inset -1px 0 0 ${e}` : ""}`, borderRadius: quiet || !g.cont ? `0 ${px(rad)} ${px(rad)} 0` : 0, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
-          if (g.mark) { const sz = Math.min(18, th + 2); out.push(<i key={`${k}!`} className="dbw-ovd" data-dbw="due-mark" data-x={a.toFixed(1)} data-r={sz / 2} title="Past its reply date" style={{ left: px(a), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz) }}>!</i>); }
+          const quiet = g.k === "quiet";
+          out.push(<i key={k} className="dbw-bar" {...data}
+            style={{ ...box, background: hatchAt(g.st, a), boxShadow: sh, ...(quiet ? { WebkitMaskImage: QUIET_FADE, maskImage: QUIET_FADE } : {}) }} />);
         }
       });
+      if (bb.wordsFrom != null) wa = X(bb.wordsFrom);
+      if (bb.bang) {
+        /* the "!" at the date: navy; white with an ink ring and an ink "!" for an offer past its answer-by date */
+        const d = bb.bang, x = X(d.d), sz = Math.min(18, th + 2), ink = bandOf(QueryStatus.OFFER);
+        out.push(<i key="!" className={`dbw-ovd${d.k === "navy" ? "" : ` ${d.k}`}`} data-dbw="due-mark" data-bang={d.k} data-day={d.d} data-x={x.toFixed(1)} data-r={sz / 2}
+          title={d.k === "inv" ? "Past its answer-by date" : "Past its reply date"}
+          style={{ left: px(x), top: px(my), width: px(sz), height: px(sz), fontSize: px(sz * 0.7), lineHeight: px(sz), ...(d.k === "inv" ? { color: ink, boxShadow: `0 0 0 2px ${ink}` } : {}) }}>!</i>);
+      }
     }
     /* v1.3 (ref `.shd`): the lift's shadow, under the bar's full length and shaped to its rounded ends — first in the
        row so every piece draws over it; it shows only while the row is lifted (`.hov`) */
@@ -711,7 +722,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     /* v1.4.1: a query with no dated history has no bar; its words stand beside today */
     if (q && !r.ev.length) out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-nobar="1" data-a={X(0).toFixed(1)} data-b={X(0).toFixed(1)} data-end={X(0).toFixed(1)} style={{ left: px(X(0) + 12), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
     else if (a0 != null && q) {
-      out.push(<span key="wd" className="dbw-wd" data-dbw="words" data-a={a0.toFixed(1)} data-b={Math.min(b0, wb).toFixed(1)} data-end={b0.toFixed(1)} style={{ left: px(a0 + 14), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
+      /* v1.4.2: an offer's words start at the offer, in white on its ink ("inv"); beside it, in body colour, where they do not fit */
+      const from = wa ?? a0;
+      out.push(<span key="wd" className={`dbw-wd${wa != null ? " inv" : ""}`} data-dbw="words" data-a={from.toFixed(1)} data-b={b0.toFixed(1)} data-end={b0.toFixed(1)} style={{ left: px(from + 14), top: px(y + (th - 18) / 2) }}>{birdsWords(q, nowMs)}</span>);
     }
     return out;
   };

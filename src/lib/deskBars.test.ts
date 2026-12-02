@@ -1,0 +1,72 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Desktop Birds-eye world v1.4.2 — the desktop's own bar (lib/deskBars).
+ */
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { QueryStatus } from "../types";
+import type { BwRow } from "./birdsWorld";
+import { dbBar, dbPinstripe } from "./deskBars";
+
+const Q = QueryStatus;
+const row = (ev: [QueryStatus, number][], due: number | null, x: Partial<BwRow> = {}): BwRow => ({
+  id: "r", name: "Agent", agency: "", status: ev[ev.length - 1][0], you: false, sendBy: false, closed: false, outcome: "",
+  ev: ev.map(([status, d]) => ({ d, status })), due, fromMs: null, toMs: null, pasts: "", dueMs: null, ...x,
+});
+const kinds = (r: BwRow) => dbBar(r, 28).pieces.map((p) => `${p.k}:${p.a}→${p.b}${p.cur ? "" : " (earlier)"}${p.sheen ? " sheen" : ""}`);
+
+describe("Phase 1 — the offer, in ink", () => {
+  it("inside its answer-by date: solid ink from the day it came in to the date, past today, with the sheen; no \"!\"", () => {
+    const r = row([[Q.QUERIED, -95], [Q.FULL_SENT, -55], [Q.OFFER, -3]], 11);
+    expect(kinds(r)).toEqual(["stage:-95→-55 (earlier)", "stage:-55→-3 (earlier)", "stage:-3→11 sheen"]);
+    expect(dbBar(r, 28).bang).toBeNull();
+    /* the words start at the offer's own piece */
+    expect(dbBar(r, 28).wordsFrom).toBe(-3);
+  });
+  it("past it: solid to the date, then the pinstripe to today and never beyond, and the white \"!\" at the date", () => {
+    const r = row([[Q.QUERIED, -120], [Q.OFFER, -20]], -6);
+    const b = dbBar(r, 28);
+    expect(kinds(r)).toEqual(["stage:-120→-20 (earlier)", "stage:-20→-6", "opast:-6→0"]);
+    expect(b.bang).toEqual({ d: -6, k: "inv" });
+    expect(Math.max(...b.pieces.map((p) => p.b))).toBe(0);
+    /* the sheen passes only while it is inside its date */
+    expect(b.pieces.some((p) => p.sheen)).toBe(false);
+  });
+  it("no answer-by date: solid ink to today, no \"!\"", () => {
+    const r = row([[Q.QUERIED, -60], [Q.OFFER, -9]], null);
+    expect(kinds(r)).toEqual(["stage:-60→-9 (earlier)", "stage:-9→0 sheen"]);
+    expect(dbBar(r, 28).bang).toBeNull();
+  });
+  it("the pinstripe is two inks at 135°: 6px of the ink, 2px of it lightened 10%", () => {
+    expect(dbPinstripe("#2a3a52")).toBe("repeating-linear-gradient(135deg,#2a3a52 0 6px,color-mix(in srgb,#2a3a52 90%,#fff) 6px 8px)");
+  });
+  it("the view reads the ink from the offer's stage colour, never a value of its own", () => {
+    const desk = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+    expect(desk).toMatch(/dbPinstripe\(bandOf\(g\.st\)\)/);
+    expect(desk).toMatch(/ink = bandOf\(QueryStatus\.OFFER\)/);
+    expect(desk).not.toMatch(/#2a3a52/i);
+  });
+  it("reduced motion: the sheen holds still", () => {
+    const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{ \.dbw-bar\.sh::after \{ animation: none !important; background-position: [^;]+; \} \}/);
+    expect(css).toMatch(/rgba\(255, 255, 255, \.16\)/);
+  });
+});
+
+describe("every other query keeps its pieces, with the desktop's guards", () => {
+  it("past its date: hatched to today, and the navy \"!\" at the date", () => {
+    const r = row([[Q.QUERIED, -60]], -4);
+    expect(kinds(r)).toEqual(["stage:-60→-4", "past:-4→0"]);
+    expect(dbBar(r, 28).bang).toEqual({ d: -4, k: "navy" });
+  });
+  it("inside its date: the stage to today, then the part still to come", () => {
+    expect(kinds(row([[Q.QUERIED, -45]], 11))).toEqual(["stage:-45→0", "ahead:0→11"]);
+  });
+  it("closed: it ends at the closing", () => {
+    const r = row([[Q.QUERIED, -120], [Q.REJECTED, -70]], null, { closed: true, outcome: "Passed" });
+    const b = dbBar(r, 28);
+    expect(b.pieces.map((p) => [p.k, p.a, p.b, p.end])).toEqual([["stage", -120, -70, true]]);
+  });
+});

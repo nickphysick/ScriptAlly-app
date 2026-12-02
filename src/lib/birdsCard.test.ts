@@ -8,8 +8,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { QueryStatus as Q } from "../types";
 import type { QcRow } from "./qcSummary";
-import { DAY, rowSegs, type BwRow } from "./birdsWorld";
-import { DB_OPEN_DAYS, dbOpenZoom, dbScale, dbSegs, reachedStatus } from "./deskBirds";
+import { DAY, type BwRow } from "./birdsWorld";
+import { DB_OPEN_DAYS, dbOpenZoom, dbScale, reachedStatus } from "./deskBirds";
 import { nextCell172 } from "./nextCell172";
 import { birdsCard, birdsFull, birdsWords } from "./birdsCard";
 
@@ -68,14 +68,6 @@ describe("Birds-eye's opening view and disc", () => {
     /* v1.4.1: the whole campaign decides, never the part a filter leaves */
     expect(dbOpenZoom([bw(-10, 40)], 992, -200)).toBeGreaterThan(1);
     const s = dbScale([bw(-10, 40)], dbOpenZoom([bw(-10, 40)], 992, -200), 992); expect((992 - s.nc) / s.PPD).toBeCloseTo(DB_OPEN_DAYS, 6);
-  });
-  it("an offer ends at today, with or without an answer-by date", () => {
-    const r = { ...bw(-40, 11), status: Q.OFFER, ev: [{ d: -40, status: Q.QUERIED }, { d: -3, status: Q.OFFER }] };
-    expect(rowSegs(r, 28).some((g) => g.k === "ahead")).toBe(true);
-    const s = dbSegs(rowSegs(r, 28), true);
-    expect(s.map((g) => g.k)).toEqual(["stage", "stage"]);
-    expect([s[1].b, s[1].last, s[1].cont]).toEqual([0, true, false]);
-    expect(dbSegs(rowSegs(r, 28), false).length).toBe(3);
   });
   it("a closed query's disc shows the stage it reached", () => {
     expect(reachedStatus({ closed: true, status: Q.REJECTED, ev: [{ d: -90, status: Q.QUERIED }, { d: -60, status: Q.PARTIAL_SENT }, { d: -5, status: Q.REJECTED }] })).toBe(Q.PARTIAL_SENT);
