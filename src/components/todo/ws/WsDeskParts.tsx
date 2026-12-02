@@ -23,23 +23,14 @@ export const MENTOR = "/images/todo/mentor.webp";
 /* ── the headline ─────────────────────────────────────────────────────────────────────────────── */
 
 /** the hawk beside one headline (the emphasis word an `<em>`: typewriter, rust — todoJourneys.css) and one sub-line */
-export const DeskHead: React.FC<{ art?: string; head: React.ReactNode; sub: React.ReactNode; alt?: React.ReactNode }> = ({ art = MENTOR, head, sub, alt }) => (
+export const DeskHead: React.FC<{ art?: string; head: React.ReactNode; sub: React.ReactNode }> = ({ art = MENTOR, head, sub }) => (
   <div className="twn2-ctx tjd-ctx" data-twn="context" data-tj="head">
     <img src={art} alt="" />
-    <div><h2>{head}</h2><p>{sub}</p>{alt}</div>
+    <div><h2>{head}</h2><p>{sub}</p></div>
   </div>
 );
 
-/**
- * To-do nudge or close v1 · Phase 3 — THE OTHER WAY OUT, under the headline: "Or: Close it · Give it longer" on a nudge,
- * "Or: Nudge {first} instead" on a query gone quiet. Picking one switches the desk in place (the page's answers, `j`).
- */
-export interface OtherWayOpt { k: string; label: string; go: () => void }
-export const OtherWay: React.FC<{ ways: OtherWayOpt[] }> = ({ ways }) => (
-  <p className="tjd-alt" data-tj="alt">Or: {ways.map((w, i) => (
-    <React.Fragment key={w.k}>{i ? <i aria-hidden="true">·</i> : null}<button type="button" data-tj-go={w.k} onClick={w.go}>{w.label}</button></React.Fragment>
-  ))}</p>
-);
+/* To-do desks v1 · 1.2 — the other ways out are the footer's (`DeskExits`): the "Or:" line under the headline is gone */
 
 /* ── the timeline ─────────────────────────────────────────────────────────────────────────────── */
 
@@ -187,7 +178,9 @@ export interface DeskStepSpec {
 export const DeskSteps: React.FC<{ steps: DeskStepSpec[]; solo?: boolean; label?: string }> = ({ steps, solo, label }) => (
   <div className="twn2-steps tjs" data-twn="steps" data-tj="steps" aria-label={label}>
     {steps.map((s, i) => {
-      const folded = s.state === "done" && !s.right && i < steps.length - 1;
+      /* To-do desks v1 · 1.4 — every finished step that can be changed folds to its line with Change (the screens: the
+         "I've sent it" step and the last one too) */
+      const folded = s.state === "done" && !!s.onChange;
       const open = s.state === "on" || (s.state === "done" && !folded);
       return (
         <div key={s.key} className="twn2-stp tjs-stp" data-st={s.state} data-tj-step={s.key} data-solo={solo ? "" : undefined} aria-disabled={s.state === "off" || undefined}>
@@ -196,7 +189,7 @@ export const DeskSteps: React.FC<{ steps: DeskStepSpec[]; solo?: boolean; label?
             <b>{s.title}</b>
             {s.state !== "off" && s.small ? <small data-tj="step-line">{s.small}{folded && s.onChange ? <button type="button" className="tjs-chg" data-tj="change" onClick={s.onChange} aria-label="Change">Change</button> : null}</small> : null}
           </div>
-          {s.right ?? <span />}
+          {folded ? <span /> : s.right ?? <span />}
           {open && s.body ? <div className="tjs-body" data-tj="step-body">{s.body}</div> : null}
         </div>
       );
@@ -258,6 +251,22 @@ export const ChoiceRows: React.FC<{ name: string; cols: 2 | 3; value: string | n
       </button>
     ))}
   </div>
+);
+
+/** To-do desks v1 · 1.2 — the footer's ways out: plain words with their icon (the mock's set) */
+export const EXIT_ICON = {
+  close: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M6.5 10h7" /></svg>,
+  clock: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg>,
+  nudge: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6.5v4.2M10 13.4h0" /></svg>,
+  trash: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6" /></svg>,
+};
+export interface DeskExit { k: string; label: string; icon: React.ReactNode; go: (opener: HTMLElement) => void; title?: string }
+/** the footer's left side: each way out a plain button, its icon then its words */
+export const DeskExits: React.FC<{ exits: DeskExit[]; refs?: Record<string, React.Ref<HTMLButtonElement>> }> = ({ exits, refs }) => (
+  <>{exits.map((x) => (
+    <button key={x.k} ref={refs?.[x.k]} type="button" className="tws-sb tdx-x" data-tdx-exit={x.k} title={x.title}
+      onClick={(e) => x.go(e.currentTarget)}>{x.icon}<span>{x.label}</span></button>
+  ))}</>
 );
 
 export const ROW_ICON = {

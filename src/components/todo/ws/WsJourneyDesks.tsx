@@ -39,7 +39,7 @@ const anyMs = (v: unknown): number | null => {
 
 /* ══ sending ═══════════════════════════════════════════════════════════════════════════════════════ */
 
-const NOUN = { partial: "partial", full: "full", rr: "revision" } as const;
+export const NOUN = { partial: "partial", full: "full", rr: "revision" } as const;
 const TARGET = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_SENT, rr: QueryStatus.RESUBMITTED } as const;
 
 /** the desk's own answers beside the journey's state: which day button, and the free "something else" line */
@@ -146,7 +146,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
     </div>
   );
   const sentBtn = (
-    <button type="button" className={s.wentOk ? "sp-btn sp-btn--fill twn2-sent" : "sp-btn sp-btn--line twn2-sent"} data-tj="sent" aria-pressed={s.wentOk} disabled={!s.wentOk && !went.length}
+    <button type="button" className={s.wentOk ? "sp-btn sp-btn--fill twn2-sent" : "sp-btn sp-btn--line twn2-sent tdx-own"} data-tj="sent" aria-pressed={s.wentOk} disabled={!s.wentOk && !went.length}
       onClick={() => { if (s.wentOk) { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); } else { set({ wentOk: true }); setSmpOpen(false); setElseOpen(false); } }}>
       {s.wentOk ? <>{TICK}Sent</> : "I’ve sent it"}
     </button>
@@ -162,6 +162,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
       <DeskTimeline shape={sendShape(s, c, today)} updKey={`${sentDay ? sentDay.getTime() : ""}${s.replyOk ? `r${s.wkNone ? "u" : s.wk}` : ""}`} />
       <DeskSteps label="The steps" steps={[
         { key: "went", title: "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
+          onChange: () => { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); },
           small: s.wentOk ? <>You sent <b>{andList(went.map((x) => x.toLowerCase()))}</b>.</> : <>{askSentence(s, f)} Send it from your own email, then tick what went.</>,
           body: s.wentOk ? null : tiles },
         { key: "when", title: "When did you send it?", state: !s.wentOk ? "off" : s.sentMs != null ? "done" : "on",
@@ -172,6 +173,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
             onPick={(k, d) => { setUi({ when: k }); set({ sentMs: d.getTime() }); }} /> },
         { key: "reply", title: `When might ${f} reply?`, state: s.sentMs == null || !s.wentOk ? "off" : s.replyOk ? "done" : "on",
           small: s.replyOk ? (e == null ? <>No reply date yet, so no reminder.</> : <>Reply expected by <b>{fmt(new Date(e))}</b>.{s.nudge ? " I’ll remind you to nudge then." : " No reminder."}</>) : from,
+          onChange: () => set({ replyOk: false }),
           /* To-do journeys v1.1 · Phase 2 — the reply time, redrawn (WsReplyTime), the journey's own state unchanged */
           body: <WsReplyTime data="reply" label="Reply time" hero="Reply expected by" weeks={s.wk} unknown={s.wkNone} min={1} max={26}
             start={{ weeks: startWk, title: c.weeks ? "Their usual" : `Usual for a ${NOUN[s.k]}` }} date={e != null ? new Date(e) : null}
@@ -208,7 +210,7 @@ export interface OfferUi { when: DayWhen | null }
 const asksOthers = (s: OfferState, c: CJCtx) => s.ans === "yes" && c.othersN > 0;
 export const offerReady = (s: OfferState, c: CJCtx) => s.ans != null && s.whenMs != null && (!asksOthers(s, c) || s.others != null);
 export const offerLeft = (s: OfferState, c: CJCtx) => (s.ans ? 0 : 1) + (s.whenMs != null ? 0 : 1) + (s.ans === "no" ? 0 : c.othersN > 0 && s.others == null ? 1 : 0);
-const deadlineOf = (c: CJCtx): Date | null => { const v = anyMs((c.q as { offerResponseDeadline?: unknown }).offerResponseDeadline); return v != null ? dayOf(v) : null; };
+export const deadlineOf = (c: CJCtx): Date | null => { const v = anyMs((c.q as { offerResponseDeadline?: unknown }).offerResponseDeadline); return v != null ? dayOf(v) : null; };
 
 function offerShape(s: OfferState, c: CJCtx, today: Date) {
   const offered = dayOf(offerCameMs(c));

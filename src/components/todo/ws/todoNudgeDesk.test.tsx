@@ -73,7 +73,8 @@ describe("the nudge desk renders: overdue, then the two steps", () => {
     expect(desk).toMatch(/<b>Send William a nudge<button type="button" class="twn2-info" data-twn="info" aria-label="How to send it" aria-describedby="(twn2-how-[\w-]+)">i<\/button><\/b>/);
     const howId = /aria-describedby="(twn2-how-[\w-]+)"/.exec(desk)![1];
     expect(desk, "the how-to line is the info mark's description").toContain(`<small id="${howId}" class="twn2-how" data-twn="how" role="note">From your own email, the way you sent the query: a short note asking if it reached them.</small>`);
-    expect(desk).toMatch(/class="sp-btn sp-btn--line twn2-sent" data-twn="sent" aria-pressed="false">I’ve sent it</);
+    /* RE-POINTED (To-do desks v1 · 1.3): the open step's own button carries `tdx-own` (filled while its step is open) */
+    expect(desk).toMatch(/class="sp-btn sp-btn--line twn2-sent tdx-own" data-twn="sent" aria-pressed="false">I’ve sent it</);
     expect(desk).toMatch(/data-st="off" data-twn-step="when" aria-disabled="true"/);
     const ans = [...desk.matchAll(/data-twn-when="(\w+)"[^>]*? disabled="" tabindex="-1"><span class="twn2-ic">[\s\S]*?<\/span><b>(?:<span class="twn2-full">)?([^<]+)/g)].map((m) => `${m[1]}|${m[2]}`);
     expect(ans).toEqual(["today|Today", "yesterday|Yesterday", "other|Another day"]);

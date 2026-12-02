@@ -90,7 +90,10 @@ describe("a send task on the desktop: asked on the desk", () => {
     expect(f).toMatch(/data-tj="left">Three steps to go</);
     expect(f).toMatch(/data-log="" disabled="">Log it</);
     expect(f).toContain("Snooze");
-    expect(f).toContain("Dismiss");
+    /* RE-POINTED (To-do desks v1 · 1.2): a send's footer is Withdraw it and Snooze, as plain words with their icon */
+    expect(f).toContain("<span>Withdraw it</span>");
+    expect(f).toContain("<span>Snooze</span>");
+    expect(f).not.toContain("Dismiss");
     expect(html, "no door to the journey").not.toContain(">Mark sent<");
   });
   it("a nudge keeps its own desk: Log it disabled, two steps to go", () => {

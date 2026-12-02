@@ -30,16 +30,16 @@ const query = (o: Partial<Query> = {}): Query => ({ id: "q", agentId: "a", statu
 const task = (q: Query, a: Agent, kind: "quiet" | "nudge"): WsTask => ({ key: `k-${kind}`, group: "nudge", kind, title: "", first: "Aisha", agentName: a.name, agency: "The Lantern Agency", query: q, agent: a, item: { card: {} } } as unknown as WsTask);
 const NONE: CloseAnswers = { act: null, weeks: 4, wkOk: false };
 
-function closeDesk(nrmn: boolean | undefined, q = query(), ways?: { k: string; label: string; go: () => void }[]) {
+function closeDesk(nrmn: boolean | undefined, q = query()) {
   const a = agent(nrmn);
   const policy = typeof q.nrmnOverride === "boolean" ? q.nrmnOverride : nrmn ?? null;
-  return renderToStaticMarkup(<WsCloseDesk t={task(q, a, "quiet")} q={q} a={NONE} set={() => {}} today={TODAY} maxWeeks={8} ways={ways}
+  return renderToStaticMarkup(<WsCloseDesk t={task(q, a, "quiet")} q={q} a={NONE} set={() => {}} today={TODAY} maxWeeks={8}
     facts={{ nudgedOn: null, nrmn: policy === true, windowWeeks: 7, policy }} />);
 }
-function nudgeDesk(nrmn: boolean | undefined, q: Query, ways?: { k: string; label: string; go: () => void }[]) {
+function nudgeDesk(nrmn: boolean | undefined, q: Query) {
   const a = agent(nrmn);
   const nd: NudgeDesk = { facts: nudgeFacts(q, a, "Aisha"), sent: false, when: null, picked: null, then: TODAY, confirm: () => {}, pick: () => {} };
-  return renderToStaticMarkup(<WsNudgeDesk t={task(q, a, "nudge")} nd={nd} today={TODAY} stage={null} otherOpen={false} setOtherOpen={() => {}} ways={ways} />);
+  return renderToStaticMarkup(<WsNudgeDesk t={task(q, a, "nudge")} nd={nd} today={TODAY} stage={null} otherOpen={false} setOtherOpen={() => {}} />);
 }
 const policyOf = (html: string) => /data-tj="policy"[^>]*>([^<]*)</.exec(html)?.[1] ?? null;
 const ringNo = (html: string, key: string) => new RegExp(`data-tj-pt="${key}"[^>]*data-tj-no=""`).test(html);
@@ -95,15 +95,17 @@ describe("Phase 2 — the headlines, by the policy as saved", () => {
   });
 });
 
-describe("Phase 3 — the other way out, under the headline", () => {
-  const go = () => {};
-  it("a nudge: Or: Close it · Give it longer", () => {
-    const h = nudgeDesk(false, query(), [{ k: "close", label: "Close it", go }, { k: "longer", label: "Give it longer", go }]);
-    expect(text(/<p class="tjd-alt"[\s\S]*?<\/p>/.exec(h)![0])).toBe("Or: Close it·Give it longer");
+/* RE-POINTED (To-do desks v1 · 1.2, Nick 2 Dec): the other way out moved from under the headline to the footer */
+describe("the other way out, in the footer (To-do desks v1)", () => {
+  const src = readFileSync(new URL("./TodoWorkspace.tsx", import.meta.url), "utf8");
+  it("no Or: line on either desk", () => {
+    expect(nudgeDesk(false, query())).not.toContain("tjd-alt");
+    expect(closeDesk(true)).not.toContain("tjd-alt");
   });
-  it("gone quiet: Or: Nudge Aisha instead", () => {
-    const h = closeDesk(true, query(), [{ k: "nudge", label: "Nudge Aisha instead", go }]);
-    expect(text(/<p class="tjd-alt"[\s\S]*?<\/p>/.exec(h)![0])).toBe("Or: Nudge Aisha instead");
+  it("a nudge: Close it and Give it longer; gone quiet: Nudge {first} instead, unless no reply means no", () => {
+    expect(src).toContain('nd && noDismiss(t) ? [{ k: "close", label: "Close it", icon: EXIT_ICON.close, go: () => switchWay("close", "close") },');
+    expect(src).toContain('[{ k: "longer", label: "Give it longer", icon: EXIT_ICON.clock, go: () => switchWay("close", "wait") }]');
+    expect(src).toContain('cAns && noDismiss(t) ? (t.kind === "quiet" && quietFacts(t).nrmn ? [] : [{ k: "nudge", label: `Nudge ${t.first} instead`');
   });
 });
 
@@ -121,9 +123,3 @@ describe("Phase 3 — the nudge and gone-quiet desks have no Dismiss; Snooze sta
   });
 });
 
-describe("Phase 3 — the other way out survives compact (todoJourneys.css)", () => {
-  it("compact hides the header's second line, never the Or: line", () => {
-    const css = readFileSync(new URL("./todoJourneys.css", import.meta.url), "utf8");
-    expect(css).toContain(".tws .twn2[data-compact] .twn2-ctx p.tjd-alt { display: block;");
-  });
-});

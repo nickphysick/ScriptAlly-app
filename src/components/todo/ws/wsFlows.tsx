@@ -123,6 +123,8 @@ export interface NudgeDesk {
   confirm: () => void;
   /** a no-op while step 1 is not confirmed */
   pick: (when: NudgeWhen, day?: Date) => void;
+  /** To-do desks v1 · 1.4 — step 2's Change: the day cleared, step 1 kept */
+  unpick?: () => void;
 }
 
 const dateOf = (A: Answers, k: string, today: Date): Date => (typeof A[k] === "string" ? dayFromYmd(A[k] as string) : today);
@@ -349,6 +351,7 @@ function nudgeFlow(ctx: FlowCtx): Flow {
       const d = w === "today" ? today : w === "yesterday" ? addDays(today, -1) : day!;
       set({ when: w, date: ymd(d) });
     },
+    unpick: () => set({ when: undefined, date: undefined }),
   };
   const nw = buildNudgeWrites(q, t.agent ?? null, { checkBackDate: dayIso(then), note: "", eventDate: dayIso(sent) } as never, new Date());
   const ghost = nw.nested;

@@ -62,7 +62,7 @@ export const WsReplyTime: React.FC<{
         ) : null}
         {onUnknown ? <button type="button" className="tjs-chg tjr-unk" data-tj="rt-unknown" onClick={onUnknown}>{unknown ? "Set a time" : "I don’t know"}</button> : null}
         <span />
-        <button type="button" className="sp-btn sp-btn--line tjm-ok" data-tj={`${data}-ok`} aria-pressed={ok} onClick={onOk}>{ok ? <>{TICK}Set</> : "That’s right"}</button>
+        <button type="button" className={ok ? "sp-btn sp-btn--line tjm-ok" : "sp-btn sp-btn--line tjm-ok tdx-own"} data-tj={`${data}-ok`} aria-pressed={ok} onClick={onOk}>{ok ? <>{TICK}Set</> : "That’s right"}</button>
       </div>
     </div>
   );
