@@ -55,9 +55,11 @@ const view = (page: Page) => page.evaluate(() => {
 const pinned = (v: Awaited<ReturnType<typeof view>>, what: string, w: number) => {
   expect.soft(v.headSeen, `${what}: the header is out of view`).toBe(false);
   expect.soft(v.inWindow, `${what}: top and bottom in the window`).toBe(true);
-  expect.soft(v.top, `${what}: its top`).toBe(w >= 1459 ? 72 : 12); expect.soft(v.under, `${what}: its bottom`).toBe(12);
-  expect.soft(v.slim, `${what}: the slim bar`).toBe(w >= 1459);
-  if (w >= 1459) expect.soft(v.slimWords, what).toMatch(/^\d+ things? to do/);
+  /* RE-POINTED (v3.2, Nick 2 Dec): below 1459 too, Where to start is placed as above it (was: the fold, 12 from the top) */
+  void w;
+  expect.soft(v.top, `${what}: its top`).toBe(72); expect.soft(v.under, `${what}: its bottom`).toBe(12);
+  expect.soft(v.slim, `${what}: the slim bar`).toBe(true);
+  expect.soft(v.slimWords, what).toMatch(/^\d+ things? to do/);
 };
 const upTo0 = async (page: Page) => { await page.evaluate(() => { const q = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; q.closest<HTMLElement>(".wpg-scroll")!.scrollTop = 0; }); await page.waitForTimeout(500); };
 
@@ -79,8 +81,8 @@ for (const [w, h] of SIZES) test(`W1 · arrival at ${w}×${h}`, async ({ page })
   readings[`W1.${w}`] = { a, b, frames: frames.length, tops: [...new Set(frames)] };
   pinned(a, "arrival", w); pinned(b, "a second load", w);
   expect(frames.length, "frames read").toBeGreaterThan(20);
-  expect.soft([...new Set(frames)], "never anywhere else on the way: instant").toEqual([w >= 1459 ? 72 : 12]);
-  if (w >= 1459) {
+  expect.soft([...new Set(frames)], "never anywhere else on the way: instant").toEqual([72]);
+  {
     expect(a.range, "the page has the header to scroll to").toBeGreaterThan(100);
     await page.mouse.move(w / 2, h / 2); await page.mouse.wheel(0, -900); await page.waitForTimeout(400); await upTo0(page); await page.waitForTimeout(1500);
     const u = await view(page); readings[`W1.${w}.up`] = u;
@@ -156,7 +158,8 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
     const lab = (k: string, what: string) => (d.labs[k]?.includes(dayBack(n)) ? null : `${what} “${d.labs[k] ?? "none"}”, not ${dayBack(n)}`);
     switch (kind) {
       case "send": case "rr": return new RegExp(`^Waiting on you for ${n} days?$`).test(d.note) ? lab("asked", "asked") : `the note says “${d.note}”`;
-      case "nudge": return lab("due", "weeks up");
+      /* v3.2: a nudge not past an expected date counts from what it chases (the timeline's first point) */
+      case "nudge": return d.labs.due ? lab("due", "weeks up") : lab("start", "sent");
       case "offer": return lab("offer", "offered");
       case "quiet": return d.labs.nudged ? lab("nudged", "nudged") : lab("queried", "queried");
       case "own": return new RegExp(`Was due \\w{3} ${dayBack(n)}$`).test(d.slip) ? null : `the slip says “${d.slip}”`;
@@ -170,7 +173,7 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
     if (r!.kind === "other") continue;
     if (!desks.has(s.key)) desks.set(s.key, await read(s.key));
     kinds[r!.kind] = (kinds[r!.kind] ?? 0) + 1;
-    if (Number(/^\d+/.exec(r!.list)?.[0]) !== s.days) moved++;
+    if ((r!.list.startsWith("Today") ? 0 : Number(/^\d+/.exec(r!.list)?.[0])) !== s.days) moved++;
     const no = says(r!.kind, desks.get(s.key)!, s.days); if (no) wrong.push(`${s.where} ${r!.kind} “${s.title}” ${s.days}: ${no}`);
   }
   /* the groups' oldest: who is on the list, and that task's desk */
@@ -188,7 +191,8 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
   for (const k of ["send", "nudge", "quiet", "own"]) expect(kinds[k] ?? 0, `${k}s read`).toBeGreaterThan(0);
   expect(new Set((shown.out as Shown[]).map((s) => s.where)).size, "the second line, Then, the line and the pills").toBe(4);
   expect(oldest.length, "groups with an oldest").toBeGreaterThanOrEqual(3);
-  expect(moved, "some of them are not the list's own figure (or this proves nothing)").toBeGreaterThan(0);
+  /* RE-POINTED (v3.2, Nick 2 Dec): one count everywhere, so the list's figure is the same one (was: some differ) */
+  expect.soft(moved, "the list's own figure is the same").toBe(0);
   expect.soft(wrong, "counts that are not the desk's").toEqual([]);
 });
 

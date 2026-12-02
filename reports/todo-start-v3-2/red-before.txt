@@ -1,0 +1,76 @@
+✓ 4217 modules transformed.
+✓ built in 5m 2s
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (23.7s)
+  ✘  2 [measure] › tests/e2e/todoStart32.measure.ts:57:59 › X1 · below 1459, Where to start scrolls as above it, at 1280×800 (7.6s)
+  ✘  3 [measure] › tests/e2e/todoStart32.measure.ts:57:59 › X1 · below 1459, Where to start scrolls as above it, at 1366×768 (7.1s)
+  ✘  4 [measure] › tests/e2e/todoStart32.measure.ts:90:1 › X2 · one count, and the order it gives (27.6s)
+  ✘  5 [measure] › tests/e2e/todoStart32.measure.ts:149:60 › X3 · the waiting line past 120 days, at 1280 (9.3s)
+  ✘  6 [measure] › tests/e2e/todoStart32.measure.ts:149:60 › X3 · the waiting line past 120 days, at 1920 (20.5s)
+  ✘  7 [measure] › tests/e2e/todoStart32.measure.ts:193:1 › X4 · every computed date on a desk's timeline is a node (46.5s)
+    Error: Where to start: no fold
+    Expected: false
+    Received: true
+    Error: the slim bar shows
+    Expected: true
+    Received: false
+    Error: placed as at 1512: 72 from the top, 12 from the bottom
+    - Expected  - 1
+    + Received  + 1
+    -   72,
+    +   12,
+    Error: the header is there to scroll to
+    Expected: > 100
+    Received:   0
+    Error: Where to start: no fold
+    Expected: false
+    Received: true
+    Error: the slim bar shows
+    Expected: true
+    Received: false
+    Error: placed as at 1512: 72 from the top, 12 from the bottom
+    - Expected  - 1
+    + Received  + 1
+    -   72,
+    +   12,
+    Error: the header is there to scroll to
+    Expected: > 100
+    Received:   0
+    Error: nudges counted since they were sent (or this proves nothing)
+    Expected: > 0
+    Received:   0
+    Error: tasks past 120 days (or this proves nothing)
+    Expected: > 2
+    Received:   0
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "How long each has waited"
+    Received: "How long each has been on your list"
+    Error: two pills
+    Expected: 2
+    Received: 1
+    Error: then the rest
+    Expected: "and 14 more"
+    Received: "and 15 more"
+    Error: a node on every desk kind that has a computed date
+    - Expected  - 1
+    + Received  + 0
+    -   "offer",
+    Error: every node draws its ring
+    - Expected  -  1
+    + Received  + 12
+    - Array []
+    + Array [
+    +   "send Send Marcus your full: Reply expected27 Jan",
+    +   "send Send Ana your full: Reply expected27 Jan",
+    +   "nudge Nudge Sophie: 12 weeks up26 Aug",
+    +   "nudge Nudge Aisha: 12 weeks up26 Aug",
+    +   "quiet Rosalind’s gone quiet: 6 weeks up27 Sep",
+    +   "quiet Rosalind’s gone quiet: 6 weeks up27 Sep",
+    +   "quiet Rosalind’s gone quiet: Back on your list30 Dec",
+    +   "quiet Mira’s gone quiet: 8 weeks up5 May",
+    +   "quiet Mira’s gone quiet: 8 weeks up5 May",
+    +   "quiet Mira’s gone quiet: Back on your list30 Dec",
+    + ]
+  6 failed
+  1 passed (2.9m)
+Error: Script "node tests/emulator-seed/authUser.mjs && 'node' 'scripts/emu-e2e-inner.mjs' 'tests/e2e/todoStart32.measure.ts'" exited with code 1
+done

@@ -133,7 +133,8 @@ if (want("K1")) test("K1 · the waiting label: to today, then Waited {n} days; Y
   await page.locator(`${PG} [data-tj-when="other"]`).click();
   /* the ask day: the earliest open day (the calendar opens no day before the ask) */
   const prev = page.locator(`${PG} [data-mg="prev"]`);
-  for (let i = 0; i < 24 && (await prev.isEnabled()); i++) await prev.click();
+  /* v3.2: the first send is now the longest-waited (958 days in the harness), so the calendar goes further back than two years */
+  for (let i = 0; i < 48 && (await prev.isEnabled()); i++) await prev.click();
   await page.locator(`${PG} .mg-day:not([disabled])`).first().click(); await settle(page, 300);
   const askDay = await label(page);
   note("K1", { first, before, today, afterChange, yest, askDay });

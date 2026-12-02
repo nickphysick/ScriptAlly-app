@@ -1,0 +1,7 @@
+offer from today: 1 failed | 8 passed (9) | ["one count: an offer with no offer date is counted from when its status moved, never from today > 102 days since it came in, on the desk's timeline and the count alike"]
+nudge loses its count: 1 failed | 8 passed (9) | ['one count: a nudge never loses its count > with no reply time stored, the days since what it chases was sent: "{n} days since you sent it"']
+order by byDue: 1 failed | 8 passed (9) | ["the order follows the count: longest-waited first in each group > by the count, a task with none last, ties in byDue's order"]
+one pill and a count: 1 failed | 8 passed (9) | ['the waiting line: every task past 120 days is pinned past its end > two pills, then "and {n} more"']
+node colour gone: 1 failed | 8 passed (9) | ["a computed date on a desk's timeline is a node in the stage colour > every ring is drawn with its colour"]
+node reads the first stretch: 2 failed | 7 passed (9) | ["a computed date on a desk's timeline is a node in the stage colour > its stage is the stretch leading to it; a dashed stretch reads the one before", "a computed date on a desk's timeline is a node in the stage colour > every ring is drawn with its colour"]
+old heading: 1 failed | 8 passed (9) | ['the waiting line: every task past 120 days is pinned past its end > the heading']

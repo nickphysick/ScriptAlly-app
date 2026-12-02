@@ -1,0 +1,903 @@
+{
+ "X2": {
+  "start": {
+   "first": "task-full-seed-pkgq-3",
+   "line": {
+    "task-offer-cv25-q-08": 0,
+    "task-nudge-seed-cal-soon-q": 1,
+    "task-nudge-thin-q-gap-solo": 34,
+    "task-nudge-seed-query-2": 36,
+    "cbseed-t3": 37,
+    "cbseed-t2": 40,
+    "task-nudge-msv12-q-2": 43,
+    "task-zztd51i3mvgv7nze": 43,
+    "task-zztd51i3mvd0hg51": 45,
+    "task-nudge-msv12-q-5": 47,
+    "task-nudge-thin-q-remind": 47,
+    "cbseed-n5": 47,
+    "cbseed-t1": 48,
+    "task-nudge-cv25-q-11": 59,
+    "seed-cal-task": 63,
+    "task-full-cv25-q-09": 69,
+    "seed-cal-carried": 70,
+    "task-no-res-close-rj-nudge": 72,
+    "task-no-res-close-seed-cal-passed20-q": 73,
+    "task-full-msv12-q-4": 74,
+    "task-full-rj-send": 81,
+    "task-partial-msv12-q-3": 81,
+    "task-partial-cv25-q-07": 83,
+    "task-full-rj-dupe": 84,
+    "task-partial-cor-move-a": 86,
+    "task-partial-cv25-q-06": 91,
+    "task-nudge-cv25-q-05": 98,
+    "task-nudge-cv25-q-10": 98,
+    "task-no-res-close-seed-query-3": 103,
+    "task-no-res-close-seed-query-5": 103,
+    "task-no-res-close-thin-q-chase": 103,
+    "task-offer-seed-query-12": 105,
+    "task-full-seed-query-9": 105,
+    "task-partial-seed-query-20": 105,
+    "task-partial-seed-query-7": 105,
+    "task-no-res-close-seed-query-22": 105,
+    "task-no-res-close-seed-cal-near-q": 115,
+    "task-no-res-close-cor-pair": 116,
+    "task-no-res-close-seed-pkgq-7": 120,
+    "task-full-seed-cal-passed865-q": 958
+   },
+   "then": [
+    {
+     "key": "task-full-seed-query-9",
+     "label": "105 days waiting"
+    },
+    {
+     "key": "task-partial-seed-query-20",
+     "label": "105 days waiting"
+    }
+   ],
+   "oldest": [
+    {
+     "g": "wait",
+     "open": "task-full-seed-pkgq-3",
+     "text": "Oldest: Ottoline, 958 days"
+    },
+    {
+     "g": "nudge",
+     "open": "task-nudge-msv12-q-1",
+     "text": "Oldest: Sophie, 98 days"
+    },
+    {
+     "g": "quiet",
+     "open": "task-no-res-close-thin-q-close",
+     "text": "Oldest: Rosalind, 473 days"
+    },
+    {
+     "g": "yours",
+     "open": "seed-cal-carried",
+     "text": "Oldest: Chase the Blaine partial, 70 days"
+    },
+    {
+     "g": "house",
+     "open": "materials-batch",
+     "text": "None of it is urgent"
+    }
+   ],
+   "more": 15
+  },
+  "rows": [
+   {
+    "key": "task-full-seed-pkgq-3",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your full",
+    "label": "165 days waiting"
+   },
+   {
+    "key": "task-full-seed-query-9",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Ana your full",
+    "label": "105 days waiting"
+   },
+   {
+    "key": "task-partial-seed-query-20",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send David your partial",
+    "label": "105 days waiting"
+   },
+   {
+    "key": "task-offer-cv25-q-08",
+    "kind": "offer",
+    "group": "wait",
+    "title": "Answer Tom’s offer",
+    "label": "102 days since it came in"
+   },
+   {
+    "key": "task-partial-cv25-q-06",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Clara your partial",
+    "label": ""
+   },
+   {
+    "key": "task-full-rj-dupe",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Tobias your full",
+    "label": "84 days waiting"
+   },
+   {
+    "key": "task-partial-cv25-q-07",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your partial",
+    "label": ""
+   },
+   {
+    "key": "task-full-rj-send",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Imogen your full",
+    "label": "81 days waiting"
+   },
+   {
+    "key": "task-partial-msv12-q-3",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Edda your partial",
+    "label": "81 days waiting"
+   },
+   {
+    "key": "task-full-msv12-q-4",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Theo your full",
+    "label": "74 days waiting"
+   },
+   {
+    "key": "task-full-cv25-q-09",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Jonathan your full",
+    "label": ""
+   },
+   {
+    "key": "task-partial-seed-query-7",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Rachel your partial",
+    "label": "59 days past expected"
+   },
+   {
+    "key": "task-offer-seed-query-12",
+    "kind": "offer",
+    "group": "wait",
+    "title": "Answer Noah’s offer",
+    "label": "105 days since it came in"
+   },
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Ottoline your full",
+    "label": ""
+   },
+   {
+    "key": "task-partial-cor-move-a",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your partial",
+    "label": "86 days waiting"
+   },
+   {
+    "key": "task-rr-seed-query-11",
+    "kind": "rr",
+    "group": "wait",
+    "title": "Send Iris your revision",
+    "label": "157 days waiting"
+   },
+   {
+    "key": "task-nudge-msv12-q-1",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Mira",
+    "label": "335 days past expected"
+   },
+   {
+    "key": "task-nudge-cv25-q-05",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Sophie",
+    "label": "98 days past expected"
+   },
+   {
+    "key": "task-nudge-cv25-q-10",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Aisha",
+    "label": "98 days past expected"
+   },
+   {
+    "key": "task-nudge-seed-query-2",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Tom",
+    "label": "89 days since your reminder"
+   },
+   {
+    "key": "task-nudge-thin-q-remind",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Imogen",
+    "label": "75 days since your reminder"
+   },
+   {
+    "key": "task-nudge-cv25-q-11",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Hester",
+    "label": "59 days past expected"
+   },
+   {
+    "key": "task-nudge-seed-cal-bang-q",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Alasdair",
+    "label": "59 days since your reminder"
+   },
+   {
+    "key": "task-nudge-seed-cal-soon-q",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Hester",
+    "label": "51 days since your reminder"
+   },
+   {
+    "key": "task-nudge-msv12-q-5",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Sun-hee",
+    "label": "47 days past expected"
+   },
+   {
+    "key": "task-nudge-msv12-q-2",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Douglas",
+    "label": "43 days past expected"
+   },
+   {
+    "key": "task-nudge-thin-q-gap-solo",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Devendra",
+    "label": "34 days past expected"
+   },
+   {
+    "key": "task-no-res-close-thin-q-close",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "label": "472 days quiet"
+   },
+   {
+    "key": "task-no-res-close-msv12-q-7",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Mira’s gone quiet",
+    "label": "267 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-cohort-3",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Imogen’s gone quiet",
+    "label": "254 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-cohort-4",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Devendra’s gone quiet",
+    "label": "245 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-ms2-a",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Elinor’s gone quiet",
+    "label": "184 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-ms2-b",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tom’s gone quiet",
+    "label": "184 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-undo",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Sam’s gone quiet",
+    "label": "151 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-9",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Ana’s gone quiet",
+    "label": "136 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-chase",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tobias’ gone quiet",
+    "label": "132 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-10",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Peter’s gone quiet",
+    "label": "131 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-2",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tom’s gone quiet",
+    "label": "128 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-5",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Joan’s gone quiet",
+    "label": "126 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-move-b",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Priya’s gone quiet",
+    "label": "121 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-7",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rachel’s gone quiet",
+    "label": "120 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-pair",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Elinor’s gone quiet",
+    "label": "116 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-near-q",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Wren’s gone quiet",
+    "label": "115 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-3",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Marcus’ gone quiet",
+    "label": "115 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-passed20-q",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Cormac’s gone quiet",
+    "label": "113 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-22",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Bea’s gone quiet",
+    "label": "105 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-23",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rufus’ gone quiet",
+    "label": "105 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-8",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "David’s gone quiet",
+    "label": "102 days quiet"
+   },
+   {
+    "key": "task-no-res-close-rj-nudge",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tamsin’s gone quiet",
+    "label": "71 days quiet"
+   },
+   {
+    "key": "seed-cal-carried",
+    "kind": "own",
+    "group": "yours",
+    "title": "Chase the Blaine partial",
+    "label": "70 days past its date"
+   },
+   {
+    "key": "seed-cal-task",
+    "kind": "own",
+    "group": "yours",
+    "title": "Reread the O'Rourke pages before Thursday",
+    "label": "63 days past its date"
+   },
+   {
+    "key": "cbseed-t1",
+    "kind": "own",
+    "group": "yours",
+    "title": "Read chapters 1–3 aloud",
+    "label": "48 days past its date"
+   },
+   {
+    "key": "cbseed-n5",
+    "kind": "own",
+    "group": "yours",
+    "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+    "label": "47 days past its date"
+   },
+   {
+    "key": "task-zztd51i3mvd0hg51",
+    "kind": "own",
+    "group": "yours",
+    "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+    "label": "45 days past its date"
+   },
+   {
+    "key": "task-zztd51i3mvgv7nze",
+    "kind": "own",
+    "group": "yours",
+    "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+    "label": "43 days past its date"
+   },
+   {
+    "key": "cbseed-t2",
+    "kind": "own",
+    "group": "yours",
+    "title": "Book a one-to-one at the writing festival",
+    "label": "40 days past its date"
+   },
+   {
+    "key": "cbseed-t3",
+    "kind": "own",
+    "group": "yours",
+    "title": "Update the bio paragraph",
+    "label": "37 days past its date"
+   }
+  ],
+  "bar": {
+   "task-full-seed-pkgq-3": "165 days waiting",
+   "task-full-seed-query-9": "105 days waiting",
+   "task-partial-seed-query-20": "105 days waiting",
+   "task-offer-cv25-q-08": "102 days since it came in",
+   "task-partial-cv25-q-06": "",
+   "task-full-rj-dupe": "84 days waiting",
+   "task-partial-cv25-q-07": "",
+   "task-full-rj-send": "81 days waiting",
+   "task-partial-msv12-q-3": "81 days waiting",
+   "task-full-msv12-q-4": "74 days waiting",
+   "task-full-cv25-q-09": "",
+   "task-partial-seed-query-7": "59 days past expected",
+   "task-offer-seed-query-12": "105 days since it came in",
+   "task-full-seed-cal-passed865-q": "",
+   "task-partial-cor-move-a": "86 days waiting",
+   "task-rr-seed-query-11": "157 days waiting",
+   "task-nudge-msv12-q-1": "335 days past expected",
+   "task-nudge-cv25-q-05": "98 days past expected",
+   "task-nudge-cv25-q-10": "98 days past expected",
+   "task-nudge-seed-query-2": "89 days since your reminder",
+   "task-nudge-thin-q-remind": "75 days since your reminder",
+   "task-nudge-cv25-q-11": "59 days past expected",
+   "task-nudge-seed-cal-bang-q": "59 days since your reminder",
+   "task-nudge-seed-cal-soon-q": "51 days since your reminder",
+   "task-nudge-msv12-q-5": "47 days past expected",
+   "task-nudge-msv12-q-2": "43 days past expected",
+   "task-nudge-thin-q-gap-solo": "34 days past expected",
+   "task-no-res-close-thin-q-close": "472 days quiet",
+   "task-no-res-close-msv12-q-7": "267 days quiet",
+   "task-no-res-close-thin-q-cohort-3": "254 days quiet",
+   "task-no-res-close-thin-q-cohort-4": "245 days quiet",
+   "task-no-res-close-seed-query-ms2-a": "184 days quiet",
+   "task-no-res-close-seed-query-ms2-b": "184 days quiet",
+   "task-no-res-close-cor-undo": "151 days quiet",
+   "task-no-res-close-seed-pkgq-9": "136 days quiet",
+   "task-no-res-close-thin-q-chase": "132 days quiet",
+   "task-no-res-close-seed-pkgq-10": "131 days quiet",
+   "task-no-res-close-seed-pkgq-2": "128 days quiet",
+   "task-no-res-close-seed-query-5": "126 days quiet",
+   "task-no-res-close-cor-move-b": "121 days quiet",
+   "task-no-res-close-seed-pkgq-7": "120 days quiet",
+   "task-no-res-close-cor-pair": "116 days quiet",
+   "task-no-res-close-seed-cal-near-q": "115 days quiet",
+   "task-no-res-close-seed-query-3": "115 days quiet",
+   "task-no-res-close-seed-cal-passed20-q": "113 days quiet",
+   "task-no-res-close-seed-query-22": "105 days quiet",
+   "task-no-res-close-seed-query-23": "105 days quiet",
+   "task-no-res-close-seed-query-8": "102 days quiet",
+   "task-no-res-close-rj-nudge": "71 days quiet",
+   "seed-cal-carried": "70 days past its date",
+   "seed-cal-task": "63 days past its date",
+   "cbseed-t1": "48 days past its date",
+   "cbseed-n5": "47 days past its date",
+   "task-zztd51i3mvd0hg51": "45 days past its date",
+   "task-zztd51i3mvgv7nze": "43 days past its date",
+   "cbseed-t2": "40 days past its date",
+   "cbseed-t3": "37 days past its date"
+  },
+  "wrong": [
+   "line 0 ≠ list “102 days since it came in” (offer Answer Tom’s offer)",
+   "line 91 ≠ list “” (send Send Clara your partial)",
+   "line 83 ≠ list “” (send Send Marcus your partial)",
+   "line 69 ≠ list “” (send Send Jonathan your full)",
+   "line 105 ≠ list “59 days past expected” (send Send Rachel your partial)",
+   "line 958 ≠ list “” (send Send Ottoline your full)",
+   "line 36 ≠ list “89 days since your reminder” (nudge Nudge Tom)",
+   "line 47 ≠ list “75 days since your reminder” (nudge Nudge Imogen)",
+   "line 1 ≠ list “51 days since your reminder” (nudge Nudge Hester)",
+   "line 103 ≠ list “132 days quiet” (quiet Tobias’ gone quiet)",
+   "line 103 ≠ list “126 days quiet” (quiet Joan’s gone quiet)",
+   "line 103 ≠ list “115 days quiet” (quiet Marcus’ gone quiet)",
+   "line 73 ≠ list “113 days quiet” (quiet Cormac’s gone quiet)",
+   "line 72 ≠ list “71 days quiet” (quiet Tamsin’s gone quiet)"
+  ],
+  "lost": [
+   "send Send Clara your partial: “”",
+   "send Send Marcus your partial: “”",
+   "send Send Jonathan your full: “”",
+   "send Send Ottoline your full: “”"
+  ],
+  "withCount": 53,
+  "onLine": 55,
+  "disorder": [
+   "wait #5: null then 84",
+   "wait #7: null then 81",
+   "wait #11: null then 59",
+   "wait #12: 59 then 105",
+   "wait #14: null then 86",
+   "wait #15: 86 then 157"
+  ],
+  "firstGroup": "wait",
+  "firstRow": "task-full-seed-pkgq-3",
+  "sinceSent": 0
+ },
+ "X3.1280": {
+  "head": "How long each has been on your list",
+  "pills": [
+   {
+    "title": "Send Ottoline your full, 958 days",
+    "in": true
+   }
+  ],
+  "more": "and 15 more",
+  "dots": [
+   0,
+   1,
+   34,
+   36,
+   37,
+   40,
+   43,
+   43,
+   45,
+   47,
+   47,
+   47,
+   48,
+   59,
+   63,
+   69,
+   70,
+   72,
+   73,
+   74,
+   81,
+   81,
+   83,
+   84,
+   86,
+   91,
+   98,
+   98,
+   103,
+   103,
+   103,
+   105,
+   105,
+   105,
+   105,
+   105,
+   115,
+   116,
+   120
+  ],
+  "pastIn": true,
+  "over": 0
+ },
+ "X3.1920": {
+  "head": "How long each has been on your list",
+  "pills": [
+   {
+    "title": "Send Ottoline your full, 958 days",
+    "in": true
+   }
+  ],
+  "more": "and 15 more",
+  "dots": [
+   0,
+   1,
+   34,
+   36,
+   37,
+   40,
+   43,
+   43,
+   45,
+   47,
+   47,
+   47,
+   48,
+   59,
+   63,
+   69,
+   70,
+   72,
+   73,
+   74,
+   81,
+   81,
+   83,
+   84,
+   86,
+   91,
+   98,
+   98,
+   103,
+   103,
+   103,
+   105,
+   105,
+   105,
+   105,
+   105,
+   115,
+   116,
+   120
+  ],
+  "pastIn": true,
+  "over": 16
+ },
+ "X4": {
+  "out": [
+   {
+    "kind": "send",
+    "title": "Send Marcus your full",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "send",
+    "title": "Send Marcus your full",
+    "steps": [
+     "[data-tj=\"sent\"]",
+     "[data-tj-when=\"today\"]",
+     "[data-tj=\"reply-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "reply",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "Reply expected27 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "send",
+    "title": "Send Ana your full",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "send",
+    "title": "Send Ana your full",
+    "steps": [
+     "[data-tj=\"sent\"]",
+     "[data-tj-when=\"today\"]",
+     "[data-tj=\"reply-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "reply",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "Reply expected27 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Mira",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 2
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Sophie",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "due",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "12 weeks up26 Aug"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Aisha",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "due",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "12 weeks up26 Aug"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "6 weeks up27 Sep"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "steps": [
+     "[data-tj=\"what\"] [data-tj-pick=\"wait\"]",
+     "[data-tj=\"longer-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "6 weeks up27 Sep"
+     },
+     {
+      "key": "next",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "Back on your list30 Dec"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "quiet",
+    "title": "Mira’s gone quiet",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "8 weeks up5 May"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "quiet",
+    "title": "Mira’s gone quiet",
+    "steps": [
+     "[data-tj=\"what\"] [data-tj-pick=\"wait\"]",
+     "[data-tj=\"longer-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "8 weeks up5 May"
+     },
+     {
+      "key": "next",
+      "stage": null,
+      "ring": null,
+      "w": 16,
+      "dy": 0,
+      "label": "Back on your list30 Dec"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "offer",
+    "title": "Answer Tom’s offer",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "offer",
+    "title": "Answer Noah’s offer",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 4
+   }
+  ],
+  "kinds": [
+   "nudge",
+   "quiet",
+   "send"
+  ]
+ }
+}

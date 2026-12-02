@@ -1,0 +1,24 @@
+tsc exit 0
+ Test Files  1012 passed | 1 skipped (1013)
+      Tests  14168 passed | 4 skipped (14172)
+vitest done
+  ✘   13 [measure] › tests/e2e/todoHouse.measure.ts:304:17 › H8 · Save and next never passes through Where to start (34.1s)
+  ✘   73 [measure] › tests/e2e/todoLoadV1.measure.ts:121:3 › the switch: load=slow (12.5s)
+  ✘   76 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1280 (10.4s)
+  ✘   77 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1366 (11.6s)
+  ✘   78 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1512 (10.8s)
+  ✘   79 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1920 (10.6s)
+  ✘  119 [measure] › tests/e2e/todoStart31.measure.ts:196:1 › W3 · logging a send takes its task off the list (1.4m)
+    Error: and it stays
+    Error: expect(received).toBe(expected) // Object.is equality
+      146 |     if (c === "fail") expect(l.some((e) => e.what.includes("failed"))).toBe(true);
+    Error: expect(received).toMatch(expected)
+    Error: expect(received).toMatch(expected)
+    Error: expect(received).toMatch(expected)
+    Error: expect(received).toMatch(expected)
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+  7 failed
+  114 passed (28.7m)
+Error: Script "node tests/emulator-seed/authUser.mjs && 'node' 'scripts/emu-e2e-inner.mjs' 'tests/e2e/todoStart31.measure.ts' 'tests/e2e/todoStart3.measure.ts' 'tests/e2e/todoStart.measure.ts' 'tests/e2e/todoArrival.measure.ts' 'tests/e2e/todoJourneys.measure.ts' 'tests/e2e/todoJourneys11.measure.ts' 'tests/e2e/todoJourneys12.measure.ts' 'tests/e2e/todoJourneys121.measure.ts' 'tests/e2e/todoJourneys122.measure.ts' 'tests/e2e/todoHouse.measure.ts' 'tests/e2e/todoNudgeDesk.measure.ts' 'tests/e2e/todoLoadV1.measure.ts'" exited with code 1
+finished

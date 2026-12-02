@@ -9,7 +9,7 @@
  *   V3  the groups' row: one cell a rail group, the rail's counts and discs; a cell opens its group's first task; "Then" is
  *       the next two rows, and one opens its task
  *   V4  the waiting line: five ticks, Today to 120; every disc at most 120 days, at least 20px apart; the older pinned past
- *       the end (two at most, else the oldest and "and n more"); the first task's label; no italic note in its header
+ *       the end (two pills, then "and n more", v3.2); the first task's label; no italic note in its header
  *   V5  Start (and Enter, and the rail's first group) keeps the query card's element, within 1px of its place in the desk
  *       on every frame; the typing dots come on it; Esc and the rail's Start are the same in reverse; the left column's
  *       still comes and goes; nothing under reduced motion
@@ -217,7 +217,7 @@ if (want("V4")) for (const vp of [S1512, S1920]) test(`V4 · the waiting line at
      long: every row with a count back in time, a nudge only where its desk draws one; and the line's own numbers say which side */
   const past = [...r.pills].sort((a, b) => b.d - a.d), on = r.dots, beyond = r.pills.length + Number(/\d+/.exec(r.more ?? "0")![0]);
   expect(on.length, "tasks on the line").toBeGreaterThan(2); expect(past.length, "tasks past its end").toBeGreaterThan(0);
-  expect.soft(r.head).toBe("How long each has been on your list"); expect.soft(r.headEm, "no note after it").toBe(0); expect.soft(r.headStyle).toBe("normal");
+  expect.soft(r.head).toBe("How long each has waited"); expect.soft(r.headEm, "no note after it").toBe(0); expect.soft(r.headStyle).toBe("normal");
   expect.soft(r.ticks.map((t) => t.w)).toEqual(["Today", "30 days", "60 days", "90 days", "120 days"]);
   r.ticks.forEach((t, i) => expect.soft(Math.abs(t.x - (r.axis * i) / 4), `${t.w} in its place`).toBeLessThanOrEqual(1));
   expect.soft(r.dots.filter((d) => !(d.d <= 120)), "up to 120 days").toEqual([]); expect.soft(new Set(r.dots.map((d) => d.key)).size, "one disc a task").toBe(r.dots.length);
@@ -229,7 +229,8 @@ if (want("V4")) for (const vp of [S1512, S1920]) test(`V4 · the waiting line at
   xs.slice(1).forEach((x, i) => expect.soft(x - xs[i], "apart").toBeGreaterThanOrEqual(floor - 0.5));
   expect.soft(xs[0]).toBeGreaterThanOrEqual(-0.5); expect.soft(xs[xs.length - 1]).toBeLessThanOrEqual(r.axis + 0.5);
   expect.soft(r.pills.map((p) => p.d), "the oldest first").toEqual(past.map((p) => p.d)); expect.soft(r.pills.filter((p) => !(p.d > 120))).toEqual([]);
-  expect.soft(r.pills.length, "two at most, else the oldest and a count").toBe(beyond > 2 ? 1 : beyond);
+  /* RE-POINTED (v3.2, Nick 2 Dec): two pills, then "and {n} more" (was: past two, the oldest alone and a count) */
+  expect.soft(r.pills.length, "two pills at most, then a count").toBe(Math.min(2, beyond));
   for (const p of r.pills) { expect.soft(p.text).toMatch(/\S.* \d+ days$/); expect.soft(p.colour, "the app's rust").toBe(r.rust); expect.soft(p.l, "past the line's end").toBeGreaterThanOrEqual(0); expect.soft(p.over).toBeLessThanOrEqual(0); }
   const f = on.find((x) => x.key === r.first);
   expect.soft(r.labels).toBe(f ? 1 : 0); if (f) expect.soft(r.label).toBe(`${r.name ?? ""} ${f.d}d`.trim());
@@ -362,27 +363,30 @@ if (want("V8")) test("V8 · the slim bar, with the CPU slowed (1280)", async ({ 
   const out: unknown[] = [];
   for (const rate of [1, 6, 6, 6]) {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate });
-    /* RE-POINTED (v3.1): Where to start is folded too; the header comes back for a new task */
+    /* RE-POINTED (v3.2, Nick 2 Dec): Where to start is placed, not folded; a task folds, and back from it the bar is let go
+       once the header has returned (the page held at its end, so the bar shows) */
+    await page.locator(`${PG} [data-twa="start"]`).click(); await page.waitForTimeout(1200);
     expect((await slim()).off, "the bar is held off while the page is folded").toBe(true);
-    await page.keyboard.press("n"); await page.waitForTimeout(1800);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(1800);
     await expect.poll(async () => (await slim()).off, { timeout: 15_000 }).toBe(false);
     await page.waitForTimeout(600);
     const r = await slim(); out.push({ rate, ...r });
-    expect.soft({ shown: r.shown, header: r.header }, `×${rate}: the header back, no bar over it`).toEqual({ shown: false, header: true });
-    await page.getByRole("button", { name: "Cancel", exact: true }).click(); await page.waitForTimeout(1800);
+    expect.soft(r.shown, `×${rate}: back on Where to start, the bar`).toBe(true);
   }
   /* the read waits for the header's own move: one that starts late, as a busy machine starts it, is still waited for (read 240ms in, the header is still
      off the page, the bar is shown over it, and nothing asks again) */
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await page.addStyleTag({ content: "@media all { .tws.tws56 > .qc151.tws56-hdw.tws56-hdw.tws56-hdw { transition: transform 1s linear 0.7s, visibility 0s !important; } }" });
   await page.waitForTimeout(3000);
-  await page.keyboard.press("n"); await page.waitForTimeout(400);
+  /* v3.2: the header's return is from a task back to Where to start */
+  await page.locator(`${PG} [data-twa="start"]`).click(); await page.waitForTimeout(3000);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   const mid = await page.evaluate(() => { const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!; return root.querySelector("[data-tws='header'] > header")!.getBoundingClientRect().bottom - root.closest(".wpg-scroll")!.getBoundingClientRect().top; });
   expect(mid, "the slower move is on its way, the header still off the page").toBeLessThan(0);
   await page.waitForTimeout(2600);
   const slow = await slim(); out.push({ mid, slow }); readings["V8.slim"] = out;
   expect.soft(slow.off, "and the bar is let go once it has ended").toBe(false);
-  expect.soft({ shown: slow.shown, header: slow.header }, "a slower move: no bar over the header").toEqual({ shown: false, header: true });
+  expect.soft(slow.shown, "a slower move: the bar once it has ended, over the page held at its end").toBe(true);
 });
 if (want("V8")) test("V8 · the send desk's amount and free line (1512)", async ({ page }) => {
   await open(page, S1512);

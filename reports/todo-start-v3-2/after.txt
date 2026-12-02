@@ -1,0 +1,186 @@
+✓ 4217 modules transformed.
+✓ built in 49.20s
+  ✓    1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (21.4s)
+  ✓    2 [measure] › tests/e2e/todoArrival.measure.ts:112:3 › arrival, a pile, Start, a nudge and the tray at 1280 (10.1s)
+  ✓    3 [measure] › tests/e2e/todoArrival.measure.ts:112:3 › arrival, a pile, Start, a nudge and the tray at 1512 (15.2s)
+  ✓    4 [measure] › tests/e2e/todoArrival.measure.ts:112:3 › arrival, a pile, Start, a nudge and the tray at 1920 (12.3s)
+  ✓    5 [measure] › tests/e2e/todoArrival.measure.ts:216:1 › the tray's titles: none wraps where it did not at 1920 before (4ms)
+  ✓    6 [measure] › tests/e2e/todoArrival.measure.ts:229:1 › the load outline takes the run-through's shape: nothing moves when the tasks land (load=slow, 1512) (12.6s)
+  ✓    7 [measure] › tests/e2e/todoHouse.measure.ts:123:17 › H1 · pre-filled from each query's own agent's asks (21.1s)
+  ✓    8 [measure] › tests/e2e/todoHouse.measure.ts:147:17 › H2 · the difference line, which never blocks; the sample editor; something else (27.9s)
+  ✓    9 [measure] › tests/e2e/todoHouse.measure.ts:180:17 › H3 · save advances in place; Same as; Undo; the success screen after the last (31.3s)
+  ✓   10 [measure] › tests/e2e/todoHouse.measure.ts:215:17 › H4 · Why does this matter? is closed every time (21.4s)
+  ✘   11 [measure] › tests/e2e/todoHouse.measure.ts:238:17 › H5 · what materials does an agent ask for (5.0m)
+  ✓   12 [measure] › tests/e2e/todoHouse.measure.ts:287:17 › H6 · no asks task for an agent whose every query is closed (7.4s)
+  ✓   13 [measure] › tests/e2e/todoHouse.measure.ts:304:17 › H8 · Save and next never passes through Where to start (23.7s)
+  ✓   14 [measure] › tests/e2e/todoHouse.measure.ts:339:89 › H7 · the fit at 1280 (29.0s)
+  ✓   15 [measure] › tests/e2e/todoHouse.measure.ts:339:89 › H7 · the fit at 1512 (26.8s)
+  ✓   16 [measure] › tests/e2e/todoHouse.measure.ts:339:89 › H7 · the fit at 1920 (27.5s)
+  ✓   17 [measure] › tests/e2e/todoJourneys.measure.ts:85:17 › J1 · the list: trays in the pile colours, the chip's name, a folded group, the rows per group (1512) (6.6s)
+  ✓   18 [measure] › tests/e2e/todoJourneys.measure.ts:157:41 › J2 · list, desk and card as one flow at 1280 (5.0s)
+  ✓   19 [measure] › tests/e2e/todoJourneys.measure.ts:157:41 › J2 · list, desk and card as one flow at 1512 (5.3s)
+  ✓   20 [measure] › tests/e2e/todoJourneys.measure.ts:157:41 › J2 · list, desk and card as one flow at 1920 (5.3s)
+  ✓   21 [measure] › tests/e2e/todoJourneys.measure.ts:228:17 › J3 · the shared parts on the nudge desk: the emphasis word, the glyphs, Today's dots, the quiet footer (1512) (7.6s)
+  ✓   22 [measure] › tests/e2e/todoJourneys.measure.ts:267:52 › J4 · the send desk (send): tick what went, when, the reply time, Log it; the corner card; Undo (1512) (13.4s)
+  ✓   23 [measure] › tests/e2e/todoJourneys.measure.ts:267:52 › J4 · the send desk (rr): tick what went, when, the reply time, Log it; the corner card; Undo (1512) (13.5s)
+  ✓   24 [measure] › tests/e2e/todoJourneys.measure.ts:339:17 › J5 · the offer desk: the answer, when, the others; yes is full screen; Esc goes back; Undo (1512) (12.7s)
+  ✓   25 [measure] › tests/e2e/todoJourneys.measure.ts:387:17 › J6 · the close desk: one decision, three choices; Close it and Give it longer show on the line; Give it longer's corner card; Undo (1512) (14.9s)
+  ✓   26 [measure] › tests/e2e/todoJourneys.measure.ts:439:17 › J7 · your own task: one column, the slip at an angle that straightens; Mark as done stamps it, the corner card, Undo (1512) (11.0s)
+  ✓   27 [measure] › tests/e2e/todoJourneys.measure.ts:497:41 › J9 · the fit at 1280×800: every desk, the send desk with step three open first (16.9s)
+  ✓   28 [measure] › tests/e2e/todoJourneys.measure.ts:497:41 › J9 · the fit at 1512×982: every desk, the send desk with step three open first (14.6s)
+  ✓   29 [measure] › tests/e2e/todoJourneys.measure.ts:497:41 › J9 · the fit at 1920×1080: every desk, the send desk with step three open first (14.9s)
+  ✘   30 [measure] › tests/e2e/todoJourneys11.measure.ts:119:17 › K1 · the waiting label: to today, then Waited {n} days; Yesterday one fewer; the ask day; Change (1512) (9.1s)
+  ✓   31 [measure] › tests/e2e/todoJourneys11.measure.ts:168:41 › K2 · reply time, redrawn, at 1280: no capitals, the date and chip move, I don't know, inside its card (7.2s)
+  ✓   32 [measure] › tests/e2e/todoJourneys11.measure.ts:168:41 › K2 · reply time, redrawn, at 1512: no capitals, the date and chip move, I don't know, inside its card (6.9s)
+  ✓   33 [measure] › tests/e2e/todoJourneys11.measure.ts:168:41 › K2 · reply time, redrawn, at 1920: no capitals, the date and chip move, I don't know, inside its card (6.9s)
+  ✓   34 [measure] › tests/e2e/todoJourneys11.measure.ts:203:17 › K3 · the success screen: send, nudge and close — both columns, the new stage's ground, a hover holds it, Undo (1512) (29.7s)
+  ✓   35 [measure] › tests/e2e/todoJourneys11.measure.ts:274:17 › K4 · left alone, the success screen leaves after 4.5 seconds for the next task (1512) (14.6s)
+  ✓   36 [measure] › tests/e2e/todoJourneys11.measure.ts:300:17 › K5 · Give it longer: it comes back on, Back on your list, no typing dots (1512) (7.5s)
+  ✓   37 [measure] › tests/e2e/todoJourneys11.measure.ts:322:41 › K6 · the waiting line's discs are at least 22px apart, each its own target, at 1280 (4.7s)
+  ✓   38 [measure] › tests/e2e/todoJourneys11.measure.ts:322:41 › K6 · the waiting line's discs are at least 22px apart, each its own target, at 1512 (4.7s)
+  ✓   39 [measure] › tests/e2e/todoJourneys11.measure.ts:322:41 › K6 · the waiting line's discs are at least 22px apart, each its own target, at 1920 (4.8s)
+  ✓   40 [measure] › tests/e2e/todoJourneys11.measure.ts:348:17 › K7 · an offer turned down: the answer, when, Log your answer, the success screen, Undo (1512) (11.9s)
+  ✓   41 [measure] › tests/e2e/todoJourneys11.measure.ts:378:17 › K8 · Esc on the Signed screen does what Back to my list does (1512) (9.4s)
+  ✓   42 [measure] › tests/e2e/todoJourneys12.measure.ts:83:17 › L2 · a finished step that is not the last is one line high at 1512 (6.4s)
+  ✓   43 [measure] › tests/e2e/todoJourneys12.measure.ts:111:17 › L3 · below the breakpoint an open task shows the rail with its group highlighted (1280); at 1512 the full list (13.2s)
+  ✓   44 [measure] › tests/e2e/todoJourneys12.measure.ts:147:17 › L4 · the list over the desk (1280): », Esc, outside click with answers kept, a task chosen, focus (9.6s)
+  ✓   45 [measure] › tests/e2e/todoJourneys12.measure.ts:188:17 › L5 · resizing across the breakpoint mid-task keeps the answers and reopens no finished step (7.4s)
+  ✓   46 [measure] › tests/e2e/todoJourneys12.measure.ts:212:17 › L6 · Snooze and Dismiss are words in the footer at 1280, nothing past its edge (9.7s)
+  ✓   47 [measure] › tests/e2e/todoJourneys12.measure.ts:228:17 › L7 · at 1280 the success screen covers the desk's body (not the rail); the Signed screen the page (16.9s)
+  ✓   48 [measure] › tests/e2e/todoJourneys121.measure.ts:61:1 › M1 · 1280: folded with a task of every kind open (13.5s)
+  ✓   49 [measure] › tests/e2e/todoJourneys121.measure.ts:87:1 › M2 · 1280: Where to start is placed, a task folds, and back; a new task too (10.8s)
+  ✓   50 [measure] › tests/e2e/todoJourneys121.measure.ts:110:76 › M3 · 1512: the header and the workspace are v1.2's, a task open (6.6s)
+  ✓   51 [measure] › tests/e2e/todoJourneys121.measure.ts:110:76 › M3 · 1920: the header and the workspace are v1.2's, a task open (6.5s)
+  ✓   52 [measure] › tests/e2e/todoJourneys121.measure.ts:125:1 › M4 · across 1459 mid-task: folds and unfolds, answers kept (8.9s)
+  ✓   53 [measure] › tests/e2e/todoJourneys121.measure.ts:142:38 › M5 · the movement (6.4s)
+  ✓   54 [measure] › tests/e2e/todoJourneys121.measure.ts:142:38 › M5 · the movement, reduced motion (6.4s)
+  ✓   55 [measure] › tests/e2e/todoJourneys122.measure.ts:71:17 › P1 · 1280: the nudge desk's step one fits in ten fresh opens out of ten (39.6s)
+  ✓   56 [measure] › tests/e2e/todoJourneys122.measure.ts:110:17 › P2 · 1280: every desk and step, the open step is wholly in view (31.8s)
+  ✓   57 [measure] › tests/e2e/todoJourneys122.measure.ts:146:40 › P3 · the movement (9.1s)
+  ✓   58 [measure] › tests/e2e/todoJourneys122.measure.ts:146:40 › P3 · the movement, reduced motion (9.0s)
+  ✓   59 [measure] › tests/e2e/todoJourneys122.measure.ts:168:3 › P3 · typing: nothing moves (9.1s)
+  ✓   60 [measure] › tests/e2e/todoJourneys122.measure.ts:183:3 › P3 · the writer's own scroll is not fought (11.4s)
+  ✓   61 [measure] › tests/e2e/todoJourneys122.measure.ts:209:3 › P3 · in view already: nothing moves (1920) (10.2s)
+  ✓   62 [measure] › tests/e2e/todoJourneys122.measure.ts:240:3 › P4 · 1512: the workspace into view, and it stays there (13.7s)
+  ✓   63 [measure] › tests/e2e/todoJourneys122.measure.ts:275:40 › P4 · 1512: the movement (7.8s)
+  ✓   64 [measure] › tests/e2e/todoJourneys122.measure.ts:275:40 › P4 · 1512: the movement, reduced motion (7.8s)
+  ✓   65 [measure] › tests/e2e/todoJourneys122.measure.ts:240:3 › P4 · 1920: the workspace into view, and it stays there (14.0s)
+  ✓   66 [measure] › tests/e2e/todoJourneys122.measure.ts:275:40 › P4 · 1920: the movement (7.7s)
+  ✓   67 [measure] › tests/e2e/todoJourneys122.measure.ts:275:40 › P4 · 1920: the movement, reduced motion (7.8s)
+  ✓   68 [measure] › tests/e2e/todoJourneys122.measure.ts:303:17 › P5 · 1280 and 1458: opening folds; the page is never glided (10.8s)
+  ✓   69 [measure] › tests/e2e/todoLoadV1.measure.ts:88:1 › a cold load (cache emptied, listen slowed 900ms) (11.1s)
+  ✓   70 [measure] › tests/e2e/todoLoadV1.measure.ts:101:1 › a warm load (cache kept) (7.7s)
+  ✓   71 [measure] › tests/e2e/todoLoadV1.measure.ts:121:3 › the switch: load=fast (7.4s)
+  ✓   72 [measure] › tests/e2e/todoLoadV1.measure.ts:121:3 › the switch: load=normal (7.4s)
+  ✘   73 [measure] › tests/e2e/todoLoadV1.measure.ts:121:3 › the switch: load=slow (11.5s)
+  ✓   74 [measure] › tests/e2e/todoLoadV1.measure.ts:121:3 › the switch: load=fail (12.2s)
+  ✓   75 [measure] › tests/e2e/todoLoadV1.measure.ts:150:1 › B6.2 — nothing moves at the swap (load=slow, measured while loading and once loaded) (11.2s)
+  ✘   76 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1280 (10.2s)
+  ✘   77 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1366 (10.4s)
+  ✘   78 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1512 (10.0s)
+  ✘   79 [measure] › tests/e2e/todoNudgeDesk.measure.ts:153:3 › the nudge desk in every state at 1920 (10.0s)
+  ✓   80 [measure] › tests/e2e/todoNudgeDesk.measure.ts:236:1 › frames after a pick at 1512 (0.1s, 0.5s, 1.0s) (6.0s)
+  -   81 [measure] › tests/e2e/todoNudgeDesk.measure.ts:256:6 › 1920 is pixel-identical to before compact
+  ✓   82 [measure] › tests/e2e/todoStart.measure.ts:103:3 › S1 · the rail on arrival at 1280 (4.8s)
+  ✓   83 [measure] › tests/e2e/todoStart.measure.ts:103:3 › S1 · the rail on arrival at 1512 (4.8s)
+  ✓   84 [measure] › tests/e2e/todoStart.measure.ts:103:3 › S1 · the rail on arrival at 1920 (4.9s)
+  ✓   85 [measure] › tests/e2e/todoStart.measure.ts:134:1 › S2 · every door unfolds the list with its own task open; Esc folds it back (1512) (50.9s)
+  ✓   86 [measure] › tests/e2e/todoStart.measure.ts:188:3 › S6 · one filled button on Where to start at 1280 (5.2s)
+  ✓   87 [measure] › tests/e2e/todoStart.measure.ts:188:3 › S6 · one filled button on Where to start at 1512 (4.8s)
+  ✓   88 [measure] › tests/e2e/todoStart.measure.ts:188:3 › S6 · one filled button on Where to start at 1920 (4.9s)
+  ✓   89 [measure] › tests/e2e/todoStart.measure.ts:260:3 › S10 · the preview card at 1.6°, every task type; straight on hover and focus; no clip or scrollbar at 1280 (22.4s)
+  ✓   90 [measure] › tests/e2e/todoStart.measure.ts:260:3 › S10 · the preview card at 1.6°, every task type; straight on hover and focus; no clip or scrollbar at 1512 (22.8s)
+  ✓   91 [measure] › tests/e2e/todoStart.measure.ts:260:3 › S10 · the preview card at 1.6°, every task type; straight on hover and focus; no clip or scrollbar at 1920 (23.0s)
+  ✓   92 [measure] › tests/e2e/todoStart.measure.ts:315:3 › S11 · the fit at 1280×800: Where to start, a nudge open, a nudge ready to log (6.3s)
+  ✓   93 [measure] › tests/e2e/todoStart.measure.ts:315:3 › S11 · the fit at 1512×982: Where to start, a nudge open, a nudge ready to log (6.3s)
+  ✓   94 [measure] › tests/e2e/todoStart.measure.ts:315:3 › S11 · the fit at 1920×1080: Where to start, a nudge open, a nudge ready to log (6.4s)
+  ✓   95 [measure] › tests/e2e/todoStart.measure.ts:340:1 › S12 · side-by-sides against the four screens (1512) (512ms)
+  ✓   96 [measure] › tests/e2e/todoStart3.measure.ts:89:57 › V1 · the bar is the desk bar at 1280 (7.4s)
+  ✓   97 [measure] › tests/e2e/todoStart3.measure.ts:89:57 › V1 · the bar is the desk bar at 1512 (6.8s)
+  ✓   98 [measure] › tests/e2e/todoStart3.measure.ts:89:57 › V1 · the bar is the desk bar at 1920 (7.0s)
+  ✓   99 [measure] › tests/e2e/todoStart3.measure.ts:111:17 › V2 · the headline is the first task's own desk's (36.3s)
+  ✓  100 [measure] › tests/e2e/todoStart3.measure.ts:155:17 › V3 · the groups' row and Then (11.6s)
+  ✘  101 [measure] › tests/e2e/todoStart3.measure.ts:193:50 › V4 · the waiting line at 1512 (7.7s)
+  ✘  102 [measure] › tests/e2e/todoStart3.measure.ts:193:50 › V4 · the waiting line at 1920 (6.2s)
+  ✓  103 [measure] › tests/e2e/todoStart3.measure.ts:277:57 › V5 · Start without a jump at 1280 (11.2s)
+  ✓  104 [measure] › tests/e2e/todoStart3.measure.ts:277:57 › V5 · Start without a jump at 1512 (11.4s)
+  ✓  105 [measure] › tests/e2e/todoStart3.measure.ts:277:57 › V5 · Start without a jump at 1920 (11.4s)
+  ✓  106 [measure] › tests/e2e/todoStart3.measure.ts:301:17 › V5 · reduced motion: instant (5.8s)
+  ✓  107 [measure] › tests/e2e/todoStart3.measure.ts:310:17 › V6 · plain paper behind the card, everywhere (12.9s)
+  ✘  108 [measure] › tests/e2e/todoStart3.measure.ts:339:17 › V7 · the fit, and what steps aside (19.7s)
+  ✓  109 [measure] › tests/e2e/todoStart3.measure.ts:358:17 › V8 · the slim bar, with the CPU slowed (1280) (30.1s)
+  ✓  110 [measure] › tests/e2e/todoStart3.measure.ts:390:17 › V8 · the send desk's amount and free line (1512) (8.1s)
+  ✓  111 [measure] › tests/e2e/todoStart3.measure.ts:410:20 › SHOTS · against the four screens (6.7s)
+  ✓  112 [measure] › tests/e2e/todoStart31.measure.ts:67:29 › W1 · arrival at 1280×800 (10.3s)
+  ✓  113 [measure] › tests/e2e/todoStart31.measure.ts:67:29 › W1 · arrival at 1512×982 (10.4s)
+  ✓  114 [measure] › tests/e2e/todoStart31.measure.ts:67:29 › W1 · arrival at 1920×1080 (10.5s)
+  ✓  115 [measure] › tests/e2e/todoStart31.measure.ts:92:1 › W1 · arriving from another page, and from a load the writer scrolled during (17.2s)
+  ✓  116 [measure] › tests/e2e/todoStart31.measure.ts:109:38 › W1 · back from a task (15.1s)
+  ✓  117 [measure] › tests/e2e/todoStart31.measure.ts:109:38 › W1 · back from a task, reduced motion (15.2s)
+  ✘  118 [measure] › tests/e2e/todoStart31.measure.ts:133:1 › W2 · every count on Where to start is its own desk's (20.5s)
+  ✓  119 [measure] › tests/e2e/todoStart31.measure.ts:200:1 › W3 · logging a send takes its task off the list (24.1s)
+  ✓  120 [measure] › tests/e2e/todoStart31.measure.ts:236:29 › W4 · the line, the chips, the cells and the outline at 1280 (7.3s)
+  ✓  121 [measure] › tests/e2e/todoStart31.measure.ts:236:29 › W4 · the line, the chips, the cells and the outline at 1512 (7.3s)
+  ✓  122 [measure] › tests/e2e/todoStart31.measure.ts:236:29 › W4 · the line, the chips, the cells and the outline at 1920 (6.9s)
+  ✓  123 [measure] › tests/e2e/todoStart32.measure.ts:57:59 › X1 · below 1459, Where to start scrolls as above it, at 1280×800 (10.8s)
+  ✓  124 [measure] › tests/e2e/todoStart32.measure.ts:57:59 › X1 · below 1459, Where to start scrolls as above it, at 1366×768 (11.0s)
+  ✓  125 [measure] › tests/e2e/todoStart32.measure.ts:90:1 › X2 · one count, and the order it gives (22.5s)
+  ✓  126 [measure] › tests/e2e/todoStart32.measure.ts:149:1 › X3 · the waiting line past 120 days, at 1280 and 1920 (11.2s)
+  ✓  127 [measure] › tests/e2e/todoStart32.measure.ts:199:1 › X4 · every computed date on a desk's timeline is a node (35.5s)
+    Error: Same as saves it
+    - Expected  - 5
+    + Received  + 1
+    - Array [
+    -   "Query letter",
+    -   "First 3 chapters",
+    -   "A pitch",
+    - ]
+    + Array []
+    Error: locator.click: Test ended.
+      - waiting for locator('[data-tws="undo"]')
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "Sent the day Ottoline asked"
+    Received: "Waited 227 days"
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: true
+    Received: false
+      146 |     if (c === "fail") expect(l.some((e) => e.what.includes("failed"))).toBe(true);
+    Error: expect(received).toMatch(expected)
+    Expected pattern: /^You nudged \S+ on \w{3} \d{1,2} \w{3}\. Next reminder \d{1,2} \w{3}\.$/
+    Received string:  "You nudged Alasdair yesterday. Next reminder 29 Dec."
+    Error: expect(received).toMatch(expected)
+    Expected pattern: /^You nudged \S+ on \w{3} \d{1,2} \w{3}\. Next reminder \d{1,2} \w{3}\.$/
+    Received string:  "You nudged Alasdair yesterday. Next reminder 29 Dec."
+    Error: expect(received).toMatch(expected)
+    Expected pattern: /^You nudged \S+ on \w{3} \d{1,2} \w{3}\. Next reminder \d{1,2} \w{3}\.$/
+    Received string:  "You nudged Alasdair yesterday. Next reminder 29 Dec."
+    Error: expect(received).toMatch(expected)
+    Expected pattern: /^You nudged \S+ on \w{3} \d{1,2} \w{3}\. Next reminder \d{1,2} \w{3}\.$/
+    Received string:  "You nudged Alasdair yesterday. Next reminder 29 Dec."
+    Error: two at most, else the oldest and a count
+    Expected: 1
+    Received: 2
+    Error: two at most, else the oldest and a count
+    Expected: 1
+    Received: 2
+    Error: 1280x580: nothing scrolls, nothing cut ({"drop":"line","then":false,"line":false,"groups":true,"over":40,"wqOver":0,"colOver":0,"cut":40,"room":-40,"gaps":[20,22],"h":284,"w":592,"headLines":1,"sideways":0})
+    - Expected  - 2
+    + Received  + 2
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    Error: 1280x560: nothing scrolls, nothing cut ({"drop":"line","then":false,"line":false,"groups":true,"over":60,"wqOver":0,"colOver":0,"cut":60,"room":-60,"gaps":[20,22],"h":264,"w":592,"headLines":1,"sideways":0})
+    - Expected  - 2
+    + Received  + 2
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    Error: the list's own figure is the same
+    Expected: 0
+    Received: 1
+  11 failed
+  115 passed (31.9m)
+Error: Script "node tests/emulator-seed/authUser.mjs && 'node' 'scripts/emu-e2e-inner.mjs' 'tests/e2e/todoStart32.measure.ts' 'tests/e2e/todoStart31.measure.ts' 'tests/e2e/todoStart3.measure.ts' 'tests/e2e/todoStart.measure.ts' 'tests/e2e/todoArrival.measure.ts' 'tests/e2e/todoJourneys.measure.ts' 'tests/e2e/todoJourneys11.measure.ts' 'tests/e2e/todoJourneys12.measure.ts' 'tests/e2e/todoJourneys121.measure.ts' 'tests/e2e/todoJourneys122.measure.ts' 'tests/e2e/todoHouse.measure.ts' 'tests/e2e/todoNudgeDesk.measure.ts' 'tests/e2e/todoLoadV1.measure.ts'" exited with code 1
+finished

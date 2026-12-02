@@ -298,7 +298,9 @@ if (want("P4")) for (const [w, h] of [[1512, 982], [1920, 1080]] as const) {
     }
   });
 }
-if (want("P5")) test("P5 · 1280 and 1458: the page never moves on opening or going back", async ({ page }) => {
+/* RE-POINTED (Where to start v3.2, Nick 2 Dec): below 1459 Where to start is placed (the page at its end) and a task folds, so
+   opening takes the page to its top as the header folds away; what is kept is that nothing glides the page there */
+if (want("P5")) test("P5 · 1280 and 1458: opening folds; the page is never glided", async ({ page }) => {
   for (const [w, h] of [[1280, 800], [1458, 900]] as const) {
     await start(page, w, h);
     const ys = await page.evaluate(async () => {
@@ -308,6 +310,8 @@ if (want("P5")) test("P5 · 1280 and 1458: the page never moves on opening or go
     });
     const v = await view(page); readings[`P5.${w}`] = { ys, v };
     expect(v.task, `${w}: a task is open`).toBeTruthy();
-    expect.soft(ys, `${w}: the page did not move`).toEqual([0]);
+    expect.soft(v.scroll, `${w}: the page at its top, the header folded`).toBe(0);
+    expect.soft(v.top, `${w}: the workspace 12px in`).toBe(12);
+    expect.soft(ys.every((y, i) => i === 0 || y <= ys[i - 1]), `${w}: only ever up, as the fold takes the header (${ys})`).toBe(true);
   }
 });

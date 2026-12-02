@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Where to start v3.2, 2 Dec 2026 — branch `todo-start-v3-2`, on dev, NOT merged; report reports/todo-start-v3-2/REPORT.md)
+
+- **Below 1459 Where to start is placed as above it** (Nick, 2 Dec): `holdPage` on arrival and `placePage` on the way back at every desktop width, the header a scroll away and the slim bar shown. `foldOn` is an open task only (while loading: a task the address asks for).
+- **One count everywhere on To-do** (ws/wsStartDays `deskCount`: days and their words): the list's chips, the desk bar, "Then", the line, "Oldest" and the second line all read it. A nudge past its expected date counts the days past it; otherwise the days since what it chases was sent, "{n} days since you sent it". `trayFigure` stays for the phone and for a task with no count ("3 days left").
+- **Every group runs longest-waited first** (`byWaited` in lib/todoWs, given `daysOf`); a task with no count comes after, ties in `byDue`'s order. The headline's task, "Then", "Oldest" (the group's first) and the list therefore agree by construction.
+- **The waiting line pins everything past 120 days past its end: two pills, then "and {n} more"**; its heading is "How long each has waited".
+- **A computed date on a desk timeline is a node** (`nodeStage`, `.tjt-node`): a 14px hollow ring in the stage colour of the stretch leading to it. ⚠️ Before, `.twn-p`'s ring read `--twn-slate`, defined nowhere, so every such date was a blank white gap.
+- Locks: `tests/e2e/todoStart32.measure.ts` X1–X4; `src/components/todo/ws/todoStart32.test.tsx`.
+
 ## Current state (Where to start v3.1, 1 Dec 2026 — branch `todo-start-v3-1`, on dev, NOT merged; report reports/todo-start-v3-1/REPORT.md)
 
 - **Arrival pins the workspace.** At 1459 and up `holdPage` (wsGlide) puts the page at its end on arrival and holds it there until the tasks are in and 1.2s have passed, or the writer scrolls; coming back from a task glides in (`placePage` has no "up" any more). Below 1459 the fold (`foldOn`) covers Where to start and its load too, so the page header shows there only for a new task, nothing to do, caught up and a failed load.
