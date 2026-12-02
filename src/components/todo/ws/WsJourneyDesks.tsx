@@ -157,6 +157,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const sentDay = s.sentMs != null ? dayOf(s.sentMs) : null;
   /* the starting value the notch marks: the journey's own (the agent's weeks, else the stage's window), unchanged */
   const startWk = SEND_SPEC.init(c).wk;
+  const savedRt = !!c.weeks;
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="send">
       <DeskHead {...sendHead(f, s.k)} sub="Send it yourself, then log it below." />
@@ -172,8 +173,11 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
           body: <DayChoices name="When did you send it?" today={today} min={dayOf(s.askMs)} when={ui.when} picked={sentDay} open={calOpen} setOpen={setCalOpen}
             footnote={`The day it went. Not before ${f} asked, on ${dm(dayOf(s.askMs))}.`}
             onPick={(k, d) => { setUi({ when: k }); set({ sentMs: d.getTime() }); }} /> },
-        { key: "reply", title: `When might ${f} reply?`, state: s.sentMs == null || !s.wentOk ? "off" : s.replyOk ? "done" : "on",
-          small: s.replyOk ? (e == null ? <>No reply date yet, so no reminder.</> : <>Reply expected by <b>{fmt(new Date(e))}</b>.{s.nudge ? " I’ll remind you to nudge then." : " No reminder."}</>) : from,
+        /* To-do desks v1.1 · ruling 1 — a saved reply time: answered from the start, folded ("By {date}, about {n} weeks"),
+           counted for nothing; Change opens it at the saved time. With none saved it is a step to answer, as before. */
+        { key: "reply", title: `When might ${f} reply?`, state: savedRt ? (s.replyOk ? "done" : "on") : s.sentMs == null || !s.wentOk ? "off" : s.replyOk ? "done" : "on",
+          small: savedRt && s.replyOk && !s.wkNone ? <>By <b>{dm(new Date(e ?? addDaysMs((sentDay ?? today).getTime(), s.wk * 7)))}</b>, about {s.wk} {s.wk === 1 ? "week" : "weeks"}.</>
+            : s.replyOk ? (e == null ? <>No reply date yet, so no reminder.</> : <>Reply expected by <b>{fmt(new Date(e))}</b>.{s.nudge ? " I’ll remind you to nudge then." : " No reminder."}</>) : from,
           onChange: () => set({ replyOk: false }),
           /* To-do journeys v1.1 · Phase 2 — the reply time, redrawn (WsReplyTime), the journey's own state unchanged */
           body: <WsReplyTime data="reply" label="Reply time" hero="Reply expected by" weeks={s.wk} unknown={s.wkNone} min={1} max={26}

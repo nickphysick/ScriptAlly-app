@@ -1,5 +1,55 @@
 [
  {
+  "lock": "D6 rows",
+  "where": "list @1512",
+  "ok": true,
+  "note": {
+   "rows": [
+    {
+     "kind": "offer",
+     "snooze": false,
+     "dismiss": true
+    },
+    {
+     "kind": "send",
+     "snooze": true,
+     "dismiss": true
+    },
+    {
+     "kind": "nudge",
+     "snooze": false,
+     "dismiss": false
+    },
+    {
+     "kind": "quiet",
+     "snooze": false,
+     "dismiss": false
+    },
+    {
+     "kind": "quiet",
+     "snooze": false,
+     "dismiss": false
+    },
+    {
+     "kind": "own",
+     "snooze": true,
+     "dismiss": false
+    }
+   ],
+   "bad": []
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "nudge @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "nudge @1512 open",
   "ok": true,
@@ -44,6 +94,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "nudge @1512 sent",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "nudge @1512 sent",
   "ok": true,
@@ -57,6 +116,15 @@
   "where": "nudge @1512 sent",
   "ok": true,
   "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "nudge @1512 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -103,6 +171,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "send @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "send @1512 open",
   "ok": true,
@@ -143,7 +221,16 @@
   "note": {
    "openBeforeFoot": true,
    "firstIsOpen": true,
-   "n": 6
+   "n": 7
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "send @1512 sent",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
   }
  },
  {
@@ -162,6 +249,15 @@
   "note": []
  },
  {
+  "lock": "D5 thread",
+  "where": "send @1512 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "send @1512 today",
   "ok": true,
@@ -173,21 +269,6 @@
  {
   "lock": "D1 labels",
   "where": "send @1512 today",
-  "ok": true,
-  "note": []
- },
- {
-  "lock": "D1 no scroll",
-  "where": "send @1512 reply",
-  "ok": true,
-  "note": {
-   "qScroll": 0,
-   "foot": 962
-  }
- },
- {
-  "lock": "D1 labels",
-  "where": "send @1512 reply",
   "ok": true,
   "note": []
  },
@@ -209,7 +290,7 @@
   "where": "send @1512",
   "ok": true,
   "note": {
-   "open": "Send Greg your partial",
+   "open": "Reply expected",
    "ready": "Reply expected",
    "when": "by 27 Jan"
   }
@@ -219,6 +300,16 @@
   "where": "send @1512",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "offer @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -262,6 +353,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "offer @1512 accepted",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "offer @1512 accepted",
   "ok": true,
@@ -277,6 +377,15 @@
   "note": []
  },
  {
+  "lock": "D5 thread",
+  "where": "offer @1512 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "offer @1512 today",
   "ok": true,
@@ -290,6 +399,15 @@
   "where": "offer @1512 today",
   "ok": true,
   "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "offer @1512 others",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -336,6 +454,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "quiet-nrmn @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "quiet-nrmn @1512 open",
   "ok": true,
@@ -374,6 +502,15 @@
    "openBeforeFoot": true,
    "firstIsOpen": true,
    "n": 3
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "quiet-nrmn @1512 close",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
   }
  },
  {
@@ -419,6 +556,16 @@
   "where": "quiet-nrmn @1512",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "quiet @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -464,6 +611,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "quiet @1512 close",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "quiet @1512 close",
   "ok": true,
@@ -508,6 +664,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "own @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "own @1512 open",
   "ok": true,
@@ -528,6 +694,7 @@
   "where": "own @1512",
   "ok": true,
   "note": [
+   "Edit",
    "Delete it",
    "Snooze"
   ]
@@ -548,7 +715,64 @@
   "note": {
    "openBeforeFoot": true,
    "firstIsOpen": true,
-   "n": 3
+   "n": 4
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1512 edit",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1512 edit",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1512 edit",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1512 back",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1512 back",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 962
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1512 back",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1512 done",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
   }
  },
  {
@@ -584,6 +808,16 @@
   "where": "own @1512",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "asks @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 155,
+   "nextInside": true,
+   "agentCard": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -625,6 +859,16 @@
   "where": "asks @1512",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "batch @1512 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -668,6 +912,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "nudge @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "nudge @1280 open",
   "ok": true,
@@ -712,6 +966,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "nudge @1280 sent",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "nudge @1280 sent",
   "ok": true,
@@ -725,6 +988,15 @@
   "where": "nudge @1280 sent",
   "ok": true,
   "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "nudge @1280 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -771,6 +1043,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "send @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "send @1280 open",
   "ok": true,
@@ -811,7 +1093,16 @@
   "note": {
    "openBeforeFoot": true,
    "firstIsOpen": true,
-   "n": 6
+   "n": 7
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "send @1280 sent",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
   }
  },
  {
@@ -830,6 +1121,15 @@
   "note": []
  },
  {
+  "lock": "D5 thread",
+  "where": "send @1280 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "send @1280 today",
   "ok": true,
@@ -841,21 +1141,6 @@
  {
   "lock": "D1 labels",
   "where": "send @1280 today",
-  "ok": true,
-  "note": []
- },
- {
-  "lock": "D1 no scroll",
-  "where": "send @1280 reply",
-  "ok": true,
-  "note": {
-   "qScroll": 0,
-   "foot": 780
-  }
- },
- {
-  "lock": "D1 labels",
-  "where": "send @1280 reply",
   "ok": true,
   "note": []
  },
@@ -877,7 +1162,7 @@
   "where": "send @1280",
   "ok": true,
   "note": {
-   "open": "Send Greg your partial",
+   "open": "Reply expected",
    "ready": "Reply expected",
    "when": "by 27 Jan"
   }
@@ -887,6 +1172,16 @@
   "where": "send @1280",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "offer @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -930,6 +1225,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "offer @1280 accepted",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "offer @1280 accepted",
   "ok": true,
@@ -945,6 +1249,15 @@
   "note": []
  },
  {
+  "lock": "D5 thread",
+  "where": "offer @1280 today",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "offer @1280 today",
   "ok": true,
@@ -958,6 +1271,15 @@
   "where": "offer @1280 today",
   "ok": true,
   "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "offer @1280 others",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -1004,6 +1326,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "quiet-nrmn @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "quiet-nrmn @1280 open",
   "ok": true,
@@ -1042,6 +1374,15 @@
    "openBeforeFoot": true,
    "firstIsOpen": true,
    "n": 3
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "quiet-nrmn @1280 close",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
   }
  },
  {
@@ -1087,6 +1428,16 @@
   "where": "quiet-nrmn @1280",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "quiet @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -1132,6 +1483,15 @@
   }
  },
  {
+  "lock": "D5 thread",
+  "where": "quiet @1280 close",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "quiet @1280 close",
   "ok": true,
@@ -1176,6 +1536,16 @@
   "note": true
  },
  {
+  "lock": "D5 thread",
+  "where": "own @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true,
+   "agentCard": false
+  }
+ },
+ {
   "lock": "D1 no scroll",
   "where": "own @1280 open",
   "ok": true,
@@ -1196,6 +1566,7 @@
   "where": "own @1280",
   "ok": true,
   "note": [
+   "Edit",
    "Delete it",
    "Snooze"
   ]
@@ -1216,7 +1587,64 @@
   "note": {
    "openBeforeFoot": true,
    "firstIsOpen": true,
-   "n": 3
+   "n": 4
+  }
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1280 edit",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1280 edit",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1280 edit",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1280 back",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
+  }
+ },
+ {
+  "lock": "D1 no scroll",
+  "where": "own @1280 back",
+  "ok": true,
+  "note": {
+   "qScroll": 0,
+   "foot": 780
+  }
+ },
+ {
+  "lock": "D1 labels",
+  "where": "own @1280 back",
+  "ok": true,
+  "note": []
+ },
+ {
+  "lock": "D5 thread",
+  "where": "own @1280 done",
+  "ok": true,
+  "note": {
+   "hiddenBelow": null,
+   "nextInside": true
   }
  },
  {
@@ -1252,6 +1680,16 @@
   "where": "own @1280",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "asks @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 150,
+   "nextInside": true,
+   "agentCard": true
+  }
  },
  {
   "lock": "D1 no scroll",
@@ -1293,6 +1731,16 @@
   "where": "asks @1280",
   "ok": true,
   "note": true
+ },
+ {
+  "lock": "D5 thread",
+  "where": "batch @1280 open",
+  "ok": true,
+  "note": {
+   "hiddenBelow": 0,
+   "nextInside": true,
+   "agentCard": false
+  }
  },
  {
   "lock": "D1 no scroll",

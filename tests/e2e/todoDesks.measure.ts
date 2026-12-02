@@ -170,6 +170,11 @@ const read = (page: Page) => page.evaluate(() => {
   const q = root.querySelector<HTMLElement>('[data-tws="questions"]')!;
   const foot = root.querySelector<HTMLElement>('[data-tws="footer"]');
   const body = root.querySelector<HTMLElement>('[data-tws="side"] [data-qc152="body"]');
+  /* v1.1 · ruling 3 — what of the thread is hidden below the card's visible edge, and whether the Next foot is wholly inside the card */
+  const foot2 = root.querySelector<HTMLElement>('[data-tws="side"] [data-tdx="next"]');
+  const frame = root.querySelector<HTMLElement>('[data-tws="side"] .spanel-own');
+  const fr = frame?.getBoundingClientRect(), nr = foot2?.getBoundingClientRect();
+  const nextInside = !foot2 || (!!fr && !!nr && nr.top >= fr.top - 1 && nr.bottom <= fr.bottom + 1 && nr.height > 20);
   /* label overlap: every pair of the timeline's labels, by their boxes */
   const labs = [...q.querySelectorAll<HTMLElement>(".tjt .twn-l")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => ({ k: e.getAttribute("data-twn-lab"), r: e.getBoundingClientRect() }));
   const overlaps: string[] = [];
@@ -189,6 +194,7 @@ const read = (page: Page) => page.evaluate(() => {
   const firstFoot = focusables.findIndex((e) => !!e.closest('[data-tws="footer"]'));
   return {
     qScroll: q.scrollHeight - q.clientHeight, threadScroll: body ? body.scrollHeight - body.clientHeight : null,
+    hiddenBelow: body ? Math.max(0, Math.round(body.scrollHeight - body.clientHeight - body.scrollTop)) : null, nextInside,
     footBottom: foot ? Math.round(foot.getBoundingClientRect().bottom) : null, vh: innerHeight, overlaps, clipped,
     exits: foot ? [...foot.querySelectorAll<HTMLElement>("[data-tdx-exit], .tws-sb")].map((b) => b.textContent?.trim()) : [],
     left: foot?.querySelector('[data-tj="left"]')?.textContent?.trim() ?? null, primary: primary ? { text: primary.textContent?.trim(), disabled: primary.disabled } : null,
@@ -198,17 +204,24 @@ const read = (page: Page) => page.evaluate(() => {
   };
 });
 type R = Awaited<ReturnType<typeof read>>;
-const press = async (page: Page, sel: string) => { await page.locator(`${PG} [data-tws="questions"] ${sel}`).first().click(); await page.waitForTimeout(800); };
+const press = async (page: Page, sel: string) => {
+  /* "footer:" — a button in the desk's footer (Edit, Done) */
+  if (sel.startsWith("footer:")) await page.locator(`${PG} [data-tws="footer"] ${sel.slice(7)}`).first().click();
+  else await page.locator(`${PG} [data-tws="questions"] ${sel}`).first().click();
+  await page.waitForTimeout(900);
+};
 
 interface DeskRun { id: string; match: string; exits: string[]; steps: { name: string; sel: string }[]; shots?: [string, string] }
 const DESKS: DeskRun[] = [
   { id: "nudge", match: "tdx-d", exits: ["Close it", "Give it longer"], steps: [{ name: "sent", sel: '[data-twn="sent"]' }, { name: "today", sel: '[data-twn-when="today"]' }] },
-  { id: "send", match: "tdx-g", exits: ["Withdraw it", "Snooze"], steps: [{ name: "sent", sel: '[data-tj="sent"]' }, { name: "today", sel: '[data-tj-when="today"]' }, { name: "reply", sel: '[data-tj="reply-ok"]' }] },
+  /* v1.1 · ruling 1 — Greg's reply time is saved, so "When might Greg reply?" starts answered: ready after two steps */
+  { id: "send", match: "tdx-g", exits: ["Withdraw it", "Snooze"], steps: [{ name: "sent", sel: '[data-tj="sent"]' }, { name: "today", sel: '[data-tj-when="today"]' }] },
   /* the others step stays where other queries are open (this account has some) */
   { id: "offer", match: "tdx-t", exits: [], steps: [{ name: "accepted", sel: '[data-tj="answer"] [data-tj-pick="yes"]' }, { name: "today", sel: '[data-tj-when="today"]' }, { name: "others", sel: '[data-tj="others"] [data-tj-pick="no"]' }] },
   { id: "quiet-nrmn", match: "tdx-a", exits: [], steps: [{ name: "close", sel: '[data-tj-pick="close"]' }] },
   { id: "quiet", match: "tdx-e", exits: ["Nudge Ezra instead"], steps: [{ name: "close", sel: '[data-tj-pick="close"]' }] },
-  { id: "own", match: "Trim the synopsis", exits: ["Delete it", "Snooze"], steps: [{ name: "done", sel: '[data-tdx="own-done"]' }] },
+  /* v1.1 · ruling 4 — Edit opens the editor, Done returns to the desk, then It's done */
+  { id: "own", match: "Trim the synopsis", exits: ["Edit", "Delete it", "Snooze"], steps: [{ name: "edit", sel: 'footer:[data-tdx-exit="edit"]' }, { name: "back", sel: 'footer:[data-tdx-exit="edit"]' }, { name: "done", sel: '[data-tdx="own-done"]' }] },
   { id: "asks", match: "tdx-m-ag", exits: ["Snooze", "I don’t know"], steps: [] },
   { id: "batch", match: "materials-batch", exits: ["Snooze", "I don’t know"], steps: [] },
 ];
@@ -216,11 +229,22 @@ const DESKS: DeskRun[] = [
 for (const vp of [{ width: 1512, height: 982 }, { width: 1280, height: 800 }]) {
   test(`D1–D4 · every desk at ${vp.width} × ${vp.height}`, async ({ page }) => {
     await openPage(page);
+    /* v1.1 · ruling 5 — Snooze only on the send, own-task and housekeeping rows (read once, at 1512, off the list) */
+    if (vp.width === 1512) {
+      await openDesk(page, "tdx-d", vp);
+      const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-tws="page"] [data-tws-row]')].filter((e) => e.getBoundingClientRect().width > 0)
+        .map((e) => ({ kind: e.getAttribute("data-kind"), snooze: !!e.querySelector('[aria-label="Snooze"], [aria-label="Move it"]'), dismiss: !!e.querySelector('[aria-label="Dismiss"]') })));
+      /* nudge and gone quiet: no Snooze, no Dismiss; an offer: no Snooze (its Dismiss says an offer can't be dismissed, as built) */
+      const bad = rows.filter((r) => (r.kind === "nudge" || r.kind === "quiet") ? r.snooze || r.dismiss : r.kind === "offer" ? r.snooze : (r.kind === "send" || r.kind === "own") && !r.snooze);
+      check("D6 rows", "list @1512", rows.length >= 5 && bad.length === 0, { rows, bad });
+    }
     for (const d of DESKS) {
       await openDesk(page, d.match, vp);
       const at = `${d.id} @${vp.width}`;
       const r0 = await read(page);
-      fits.push({ desk: d.id, vp: vp.width, step: "open", qScroll: r0.qScroll, threadScroll: r0.threadScroll, overlaps: r0.overlaps });
+      fits.push({ desk: d.id, vp: vp.width, step: "open", qScroll: r0.qScroll, threadScroll: r0.threadScroll, hiddenBelow: r0.hiddenBelow, overlaps: r0.overlaps });
+      /* the asks desk's preview is the agent card, scrolled to the section asked about (not a thread): read, reported, not gated */
+      check("D5 thread", `${at} open`, d.id === "asks" ? true : (r0.hiddenBelow ?? 0) === 0 && r0.nextInside, { hiddenBelow: r0.hiddenBelow, nextInside: r0.nextInside, agentCard: d.id === "asks" });
       if (vp.width === 1512) await page.screenshot({ path: `${DIR}/shots/${d.id}-open.png` });
       check("D1 no scroll", `${at} open`, r0.qScroll <= 1 && (r0.footBottom ?? 0) <= r0.vh, { qScroll: r0.qScroll, foot: r0.footBottom, vh: r0.vh });
       check("D1 labels", `${at} open`, r0.overlaps.length === 0, r0.overlaps);
@@ -232,14 +256,16 @@ for (const vp of [{ width: 1512, height: 982 }, { width: 1280, height: 800 }]) {
       for (const s of d.steps) {
         await press(page, s.sel);
         last = await read(page);
-        fits.push({ desk: d.id, vp: vp.width, step: s.name, qScroll: last.qScroll, threadScroll: last.threadScroll, overlaps: last.overlaps });
+        fits.push({ desk: d.id, vp: vp.width, step: s.name, qScroll: last.qScroll, threadScroll: last.threadScroll, hiddenBelow: last.hiddenBelow, overlaps: last.overlaps });
+        check("D5 thread", `${at} ${s.name}`, (last.hiddenBelow ?? 0) === 0 && last.nextInside, { hiddenBelow: last.hiddenBelow, nextInside: last.nextInside });
         check("D1 no scroll", `${at} ${s.name}`, last.qScroll <= 1 && (last.footBottom ?? 0) <= last.vh, { qScroll: last.qScroll, foot: last.footBottom });
         check("D1 labels", `${at} ${s.name}`, last.overlaps.length === 0, last.overlaps);
       }
       if (d.steps.length) {
         if (vp.width === 1512) await page.screenshot({ path: `${DIR}/shots/${d.id}-ready.png` });
         check("D2 ready", at, last.left === "Ready to log" && !last.primary?.disabled && last.filled === 1, { left: last.left, primary: last.primary, filled: last.filled });
-        if (nextOpen != null) check("D3 next follows", at, last.next !== nextOpen, { open: nextOpen, ready: last.next, when: last.nextWhen });
+        /* v1.1 · ruling 1 — a saved reply time reads "Reply expected" from the start, so the send's foot is already its last word */
+        if (nextOpen != null) check("D3 next follows", at, d.id === "send" ? nextOpen === "Reply expected" && last.next === "Reply expected" : last.next !== nextOpen, { open: nextOpen, ready: last.next, when: last.nextWhen });
       }
       /* Esc: back to Where to start */
       await page.keyboard.press("Escape");

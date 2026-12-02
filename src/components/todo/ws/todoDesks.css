@@ -67,3 +67,9 @@
   .tws .tws-wq .tjs-rows[data-cols="3"] .tjs-row b { font-size: 15.5px; line-height: 1.25; }
   .tws .tws-wq .tjs-rows[data-cols="3"] .tjs-row small { font-size: 13.5px; line-height: 1.3; }
 }
+
+/* To-do desks v1.1 · ruling 3 — the preview card's thread, anchored to its newest message (WsPreview): when older bubbles
+   go off the top, a soft fade into the card's white says so */
+@media (min-width: 768px) {
+  .tws .tws-pvz [data-qc152="body"][data-tdx-over] { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px); mask-image: linear-gradient(to bottom, transparent 0, #000 56px); }
+}

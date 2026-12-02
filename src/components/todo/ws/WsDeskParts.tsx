@@ -271,6 +271,8 @@ export const EXIT_ICON = {
   clock: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg>,
   nudge: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6.5v4.2M10 13.4h0" /></svg>,
   trash: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6" /></svg>,
+  pencil: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-3.6L13 4.4a1.4 1.4 0 0 1 2 0l.6.6a1.4 1.4 0 0 1 0 2L7.6 15 4 16z" /></svg>,
+  done: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.4l3.2 3L15 6.6" /></svg>,
   unsure: <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M8 8a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3M10 13.6h0" /></svg>,
 };
 export interface DeskExit { k: string; label: string; icon: React.ReactNode; go: (opener: HTMLElement) => void; title?: string }
