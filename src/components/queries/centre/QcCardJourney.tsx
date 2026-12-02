@@ -5,7 +5,7 @@
  * Card journeys v1 (design-refs/card-journeys-v1) — THE SHELL OF THE FOUR CARD JOURNEYS: Mark sent, Close, Answer an
  * offer, Reopen. It is Record a response's shell, not a second one: the same `.laq` / `.rar` classes (qcLogStages.css,
  * qcRespondStages.css), the navy head with the Archivist's head (FlowHead), the track and its `StepValue`, the big rows,
- * the calendar, the app's WeekSlider, the tick tiles, the review card (the real grid card, QcCard154 `preview`), the
+ * the calendar, the app's WeekSlider, the tick tiles, the review card (the slide-out query card through the host's `renderCard`, Preview cards v3), the
  * stamp, the big numbers, the Notes tab's own note parts, the discard bar.
  *
  * A journey is a SPEC (`CJSpec`): its steps, what each asks, its plans (the existing writers), its review extras and its
@@ -24,7 +24,8 @@ import { MaterialIcon } from "../../shared/MaterialIcon";
 import { WeekSlider } from "../../forms/WeekSlider";
 import { IlloSlot } from "../IlloSlot";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
-import { QcCard154 } from "./QcCard154";
+import { QcCard173 } from "./QcCard173";
+import { PreviewTilt } from "./PreviewTilt";
 import { NoteArticle, NoteCompose } from "./QcNotes158";
 import type { QcRow } from "../../../lib/qcSummary";
 import { calMonth, monthLong, addNote, editNote, deleteNote, notesToSave, type BookChoice, type Choice, type JourneyNote } from "../../../lib/queryActions/logStages";
@@ -127,6 +128,10 @@ export interface QcCardJourneyProps<S> {
   spec: CJSpec<S>;
   ctx: CJCtx;
   /** the review's card and numbers, from the save's own plans */
+  /** Preview cards v3 — the card the review and done screens draw: the host's slide-out query card (JourneyQueryCard)
+   *  over the preview's own query and row, "as it will be" on the review and live on the done screen. Absent (the phone,
+   *  tests), the list's card stands in. */
+  renderCard?: (row: QcRow, done: boolean) => React.ReactNode;
   previewOf: (s: S) => CJPreview | null;
   onSave: (s: S, notes: string[]) => Promise<CJSaved | null>;
   /** the saved query's row as the page has it now (the finish screen's card) */
@@ -144,7 +149,6 @@ export interface QcCardJourneyProps<S> {
   onPhoneSaved?: (saved: CJSaved, head: [string, string]) => void;
 }
 
-const noop = () => {};
 
 export function QcCardJourney<S>(p: QcCardJourneyProps<S>): React.ReactElement {
   const { spec, ctx: c } = p;
@@ -271,10 +275,9 @@ export function QcCardJourney<S>(p: QcCardJourneyProps<S>): React.ReactElement {
   const [stamp, setStamp] = useState(false);
   const [notes, setNotes] = useState<{ notes: JourneyNote[]; open: boolean; draft: string; edit: { id: string; text: string } | null }>({ notes: [], open: false, draft: "", edit: null });
   const card = (row: QcRow, pkg: string | null, stampOn: boolean, word: string, stampMs: number) => p.phone ? <PhonePreviewCard row={row} data="preview" /> : (
-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${phase === "done" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-cj="preview">
-      <div className="laq-pvc"><QcCard154 row={row} nowMs={nowMs} selected={false} packageName={pkg} act={null} onOpen={noop} onAct={noop} preview /></div>
-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}
-    </div>
+    <PreviewTilt fit={phase === "done"} k={row} data={{ "data-cj": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
+      {p.renderCard ? p.renderCard(row, phase === "done") : <QcCard173 row={row} nowMs={nowMs} packageName={pkg} preview />}
+    </PreviewTilt>
   );
   const numbers = (cs: readonly CJCount[]) => (
     <div className="rvb is-big" role="group" aria-label="What this does" data-cj="counts">
@@ -430,7 +433,7 @@ export function QcCardJourney<S>(p: QcCardJourneyProps<S>): React.ReactElement {
         <div className="laq-in">
           {top(f.head, true)}
           <div className="laq-sb laq-yayb" data-cj="body">
-            <div className="laq-yay" data-cj="done">
+            <div className="laq-yay" data-cj="done" data-pvt-space="">
               <IlloSlot name={f.slot} width={170} height={96} />
               <h2 className="laq-yh" data-cj="done-head">{f.big}</h2>
               <p className="laq-yl" data-cj="done-line">{f.line[0]}{f.line[1] != null ? <b>{f.line[1]}</b> : null}{f.line[2]}</p>

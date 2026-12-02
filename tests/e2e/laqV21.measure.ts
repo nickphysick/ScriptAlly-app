@@ -78,7 +78,7 @@ async function discard(p: Page) {
 /** the review screen's geometry: the card's left edge against the heading's, and whether the body scrolls */
 const review = (p: Page) => R(p).evaluate((root) => {
   const h = root.querySelector<HTMLElement>("h2.laq-qh")!.getBoundingClientRect();
-  const c = root.querySelector<HTMLElement>('[data-qls="preview"] [data-qc154="card"]')!.getBoundingClientRect();
+  const c = root.querySelector<HTMLElement>('[data-qls="preview"] [data-jqc="card"]')!.getBoundingClientRect();
   const col = root.querySelector<HTMLElement>('[data-qls="body"]')!;
   const cs = getComputedStyle(col);
   const inner = col.getBoundingClientRect().right - parseFloat(cs.paddingRight);
@@ -115,8 +115,8 @@ test("V21-1 — review: one sub-line, the card on the heading's edge, What went,
     await p.waitForTimeout(500);
     const r = await review(p);
     READ[`review3@${zoom}`] = r;
-    ok(Math.abs(r.cardLeft - r.headLeft) < 0.6, `the card's left edge on the heading's (${r.cardLeft} vs ${r.headLeft}) at ${zoom}`);
-    ok(Math.abs(r.cardRight - r.colRight) < 0.6, `the card runs the column's width (${r.cardRight} vs ${r.colRight}) at ${zoom}`);
+    /* Preview cards v3 (2 Dec) superseded v2.2's full-width card: the slide-out card at its own width, turned, inside the column */
+    ok(r.cardRight <= r.colRight + 0.6 && r.cardLeft >= r.headLeft - 12, `the card inside the column (${r.cardLeft}–${r.cardRight}, column to ${r.colRight}) at ${zoom}`);
     ok(r.sub.length === 1 && r.sub[0] === "This is the card you’ll see on your Queries page.", `one sub-line (${JSON.stringify(r.sub)})`);
     ok(!r.foot, "no 'Something not right?' line");
     ok(r.tiles.length >= 1 && r.tiles.every((t) => !t.startsWith(":") || true), `What went tiles (${JSON.stringify(r.tiles)})`);

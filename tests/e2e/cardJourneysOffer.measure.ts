@@ -54,7 +54,7 @@ test("card journeys v1 · Answer an offer: accepted, with the task", async ({ pa
     L.check("F2 · the task row", /^Tell the other \d+ agents? you’ve signed/.test(await text(page, C("task"))), await text(page, C("task")));
   } else L.check("F1 · others not asked: no other query open", others === "Ready to log your answer?", others);
   L.check("F2 · the review", (await text(page, C("q"))) === "Ready to log your answer?", await text(page, C("q")));
-  const pv = await page.locator(`${C("preview")} [data-qc154="card"]`).first().getAttribute("data-status");
+  const pv = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc149c="step"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
   L.check("F2 · the card as it will be", pv === "Signed", `preview status ${pv}`);
   L.check("F2 · Log answer", (await text(page, C("save"))).startsWith("Log answer") && (await page.locator(C("add-note")).count()) === 1, await text(page, C("save")));
   L.check("F2 · nothing cut off at 1440 × 900", (await cutOff(page)).length === 0, JSON.stringify(await cutOff(page)));
@@ -77,7 +77,7 @@ test("card journeys v1 · Answer an offer: turned down", async ({ page }) => {
   await page.locator(`${C("answer")}[data-k="no"]`).click(); await settle(page, 900);
   await page.locator(`${C("when")}[data-k="today"]`).click(); await settle(page, 900);
   L.check("F3 · no Others step", (await trackOf(page)).join(" ") === "agent:done answer:done when:done log:now", (await trackOf(page)).join(" "));
-  const pv = await page.locator(`${C("preview")} [data-qc154="card"]`).first().getAttribute("data-status");
+  const pv = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc149c="step"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
   L.check("F3 · the card as it will be", pv === "Withdrawn", `preview status ${pv}`);
   L.check("F3 · nothing cut off at 1440 × 900", (await cutOff(page)).length === 0, JSON.stringify(await cutOff(page)));
   await save(page);

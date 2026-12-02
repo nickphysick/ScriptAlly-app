@@ -192,26 +192,8 @@
 .laq .laq-qsamp .qad-step b { width: 74px; }
 .laq .laq-qsamp .qad-step.sm b { width: 64px; }
 
-/* v2 · Phase 6 — the check: the preview is the Queries page's own grid card (QcCard154 `preview`), under the page's root
-   classes so its sheet applies, v2.1: the column's full width (v2 had it 425 wide and centred). Not a control: no pointer, no lift. */
-.laq .laq-pv { position: relative; }
-.laq .laq-pvw.qc151.qc153 { padding-top: 0; width: 425px; max-width: 100%; margin: 18px auto 0; font: inherit; }
-/* v2.2 · Phase 1 (mock v25 `.rv2 .qcp`, `.rvc-w.rv2 .qcp`) — the card runs the column's full width on BOTH screens, its
-   left edge on the column's (D4); 18px above it on the review and 22 on the logged screen for Plumage colours v3's label
-   (it sits on the top edge, about 11px above the frame); 34px beneath it while the stamp is on, for its hanging half */
-.laq .laq-pvw.qc151.qc153.is-wide { display: flow-root; width: 100%; max-width: none; margin: 18px 0 0; } /* flow-root: .laq-pvc's negative margin stays inside */
-.laq .laq-pvw.qc151.qc153.is-wide.is-logged { margin: 22px 0 34px; }
-.laq .laq-pvw.qc151.qc153.is-wide.has-stamp { margin-bottom: 34px; }
-/* the materials pop-up's sideways bound (see QcLogStages `card`): clipped sideways at the card's edges, open far below it.
-   Its reach below is padding cancelled by a negative margin, so it takes no room; it takes no pointer either (the card
-   does), so nothing under that reach loses a click. */
-.laq .laq-pvc { overflow-x: clip; overflow-y: visible; padding-bottom: 200px; margin-bottom: -200px; pointer-events: none; }
-.laq .laq-pvc > * { pointer-events: auto; }
-/* the logged screen has nothing under the card to reach into (the reach would only add a scroll bar): no bound there */
-.laq .laq-pvw.is-logged .laq-pvc { overflow: visible; padding-bottom: 0; margin-bottom: 0; }
-.laq .laq-pvw .qc154-card[data-preview] { margin: 0; cursor: default; }
-.laq .laq-pvw.is-wide .qc154-card[data-preview] { width: 100%; max-width: none; }
-.laq .laq-pvw .qc154-card[data-preview]:hover { transform: none; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
+/* v2 · Phase 6 → Preview cards v3 (2 Dec) — the review and logged previews are PreviewTilt (previewTilt.css); the old grid
+   card wrapper (.laq-pv / .laq-pvw / .laq-pvc) left with QcCard154. */
 /* Consistency roll-out v1.1, Phase 6: the note box takes the text field (primitives.css `.sp-fld`): radius 9 → 10, the 1px
    edge inside (it was a 1px #d9cfc2 border, so the padding gains that 1px and the text does not move), 14.5 → 16, and the
    1.5px navy edge at focus. A textarea keeps its own height: 58, stated, since two rows of 16 would make it 62.4. */

@@ -14,7 +14,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
 import type { Query } from "../../../types";
-import { buildQcRows } from "../../../lib/qcSummary";
+import { buildQcRows, type QcRow } from "../../../lib/qcSummary";
 import { quietWeeksOf, stampRows } from "../../../lib/queryState";
 import { readFeed, readLog } from "../../../lib/qc152Write";
 import { buildJourneyCtx, saveJourney } from "./cardJourneySave";
@@ -22,6 +22,8 @@ import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
 import { cardJourneySaved, type CardJourneyKind } from "../../../lib/queryPanelStore";
 import { useToast } from "../../toast/ToastProvider";
 import { feedRowsOf, queryAfter } from "../../../lib/queryActions/respondStages";
+import { JourneyQueryCard, journeyCardOf } from "./JourneyQueryCard";
+import { packagesUnlocked } from "../../../lib/entitlements";
 import { QcCardJourney, type CJCtx, type CJSaved, type CJSpec } from "./QcCardJourney";
 import type { RawActivityDoc } from "../../../lib/recomputeFields";
 import { CJ_SPECS } from "./cardJourneySpecs";
@@ -119,5 +121,14 @@ export const CardJourneyHost: React.FC<{
     return { undo, counts: pv?.counts ?? [] };
   };
 
-  return <QcCardJourney spec={spec} ctx={ctx} previewOf={previewOf} onSave={onSave} rowOf={rowOf} onClose={onClose} onHandOver={onHandOver} fromCard={fromCard} leaveRef={leaveRef} phone={phone} verb={verb} onPhoneSaved={onPhoneSaved} />;
+  /* Preview cards v3 — the review and done screens draw the slide-out query card over the preview's own query and row */
+  const renderCard = (row: QcRow, done: boolean) => {
+    const live0 = (queries as Query[]).find((x) => x.id === row.id);
+    if (!live0) return null;
+    const c = journeyCardOf(live0, row, done);
+    return <JourneyQueryCard q={c.q} row={row} agent={agents.find((x) => x.id === live0.agentId) ?? null} queries={(queries as Query[]).map((x) => (x.id === live0.id ? c.q : x))}
+      manuscripts={manuscripts} manuscript={manuscripts.find((m) => m.id === live0.manuscriptId) ?? null} packages={scriptDb.packages ?? []} uid={currentUser?.id ?? null}
+      nowMs={nowMs} quietWeeks={quietWeeks} free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={activities} mode={c.mode} draft={c.draft} />;
+  };
+  return <QcCardJourney spec={spec} ctx={ctx} previewOf={previewOf} onSave={onSave} rowOf={rowOf} onClose={onClose} onHandOver={onHandOver} fromCard={fromCard} leaveRef={leaveRef} phone={phone} verb={verb} onPhoneSaved={onPhoneSaved} renderCard={renderCard} />;
 };

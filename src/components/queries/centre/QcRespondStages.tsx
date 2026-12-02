@@ -25,7 +25,8 @@ import { SampleControl } from "../../queryActions/controls";
 import type { Book, Sample } from "../../../lib/queryActions/sample";
 import { IlloSlot } from "../IlloSlot";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
-import { QcCard154 } from "./QcCard154";
+import { QcCard173 } from "./QcCard173";
+import { PreviewTilt } from "./PreviewTilt";
 import { NoteArticle, NoteCompose } from "./QcNotes158";
 import type { QcRow } from "../../../lib/qcSummary";
 import { STAGE_NAME } from "../../../lib/qcSummary";
@@ -77,6 +78,10 @@ export interface QcRespondStagesProps {
   seedKind?: RKind | null;
   ctxOf: (queryId: string) => RespCtx | null;
   /** the review's card and numbers, from the save's own plans */
+  /** Preview cards v3 — the card the review and done screens draw: the host's slide-out query card (JourneyQueryCard)
+   *  over the preview's own query and row, "as it will be" on the review and live on the done screen. Absent (the phone,
+   *  tests), the list's card stands in. */
+  renderCard?: (row: QcRow, done: boolean) => React.ReactNode;
   previewOf: (queryId: string, a: RespAnswers) => { row: QcRow; packageName: string | null; counts: RespCounts } | null;
   onSave: (queryId: string, a: RespAnswers, notes: string[]) => Promise<RespSaved | null>;
   /** v2.1 — the saved query's row as the page has it now (the recorded screen's card) */
@@ -133,7 +138,6 @@ function isDone(s: RState, k: RStage): boolean {
 /** the first step not yet answered (the review when every one is) */
 const nextOf = (s: RState): RStage => { const sg = stagesOf(s.kind); for (let i = 0; i < sg.length - 1; i++) if (!isDone(s, sg[i])) return sg[i]; return "check"; };
 
-const noop = () => {};
 
 export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const { nowMs } = p;
@@ -516,10 +520,9 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const pv = useMemo(() => (a && s.qid && (s.step === "check" || phase === "done") ? p.previewOf(s.qid, a) : null), [s, phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const [stamp, setStamp] = useState(false);
   const card = (row: QcRow, pkg: string | null, stampOn: boolean, stampMs: number) => p.phone ? <PhonePreviewCard row={row} data="preview" /> : (
-    <div className={`laq-pv laq-pvw qc151 qc153 is-wide${phase === "done" ? " is-logged" : ""}${stampOn ? " has-stamp" : ""}`} data-rar="preview">
-      <div className="laq-pvc"><QcCard154 row={row} nowMs={nowMs} selected={false} packageName={pkg} act={null} onOpen={noop} onAct={noop} preview /></div>
-      {stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-rar="stamp" aria-hidden="true"><span>Recorded</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}
-    </div>
+    <PreviewTilt fit={phase === "done"} k={row} data={{ "data-rar": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-rar="stamp" aria-hidden="true"><span>Recorded</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
+      {p.renderCard ? p.renderCard(row, phase === "done") : <QcCard173 row={row} nowMs={nowMs} packageName={pkg} preview />}
+    </PreviewTilt>
   );
   const tiles = (list: readonly string[]) => (
     <div className={`rvw is-${Math.min(3, Math.max(1, list.length))}`} data-rar="tiles" role="list">
@@ -755,7 +758,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
         <div className="laq-in">
           {top(true)}
           <div className="laq-sb laq-yayb" data-rar="body">
-            <div className="laq-yay" data-rar="done">
+            <div className="laq-yay" data-rar="done" data-pvt-space="">
               <IlloSlot name={slot} width={170} height={96} />
               <h2 className="laq-yh" data-rar="done-head">{yh}</h2>
               <p className="laq-yl" data-rar="done-line">{yl}</p>

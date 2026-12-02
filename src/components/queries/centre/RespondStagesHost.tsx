@@ -14,7 +14,7 @@
 import React, { useMemo, useRef } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
 import { ComponentType, QueryStatus, type Agent, type Query } from "../../../types";
-import { buildQcRows } from "../../../lib/qcSummary";
+import { buildQcRows, type QcRow } from "../../../lib/qcSummary";
 import { stampRows } from "../../../lib/queryState";
 import { commitMany, readLog, readFeed, refusedMarks } from "../../../lib/qc152Write";
 import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
@@ -25,6 +25,8 @@ import { isLive } from "../../queryActions/journeys/common";
 import { responseSaved } from "../../../lib/queryPanelStore";
 import { useToast } from "../../toast/ToastProvider";
 import { feedRowsOf, othersFor, planOfResponse, queryAfter, respCounts, type RKind, type RespAnswers } from "../../../lib/queryActions/respondStages";
+import { JourneyQueryCard, journeyCardOf } from "./JourneyQueryCard";
+import { packagesUnlocked } from "../../../lib/entitlements";
 import { QcRespondStages, type RespCtx, type RespQuery, type RespSaved } from "./QcRespondStages";
 
 const isLiveVersion = (v: { status?: string; retiredAt?: unknown }) => (v.status ?? "Active") !== "Retired" && !v.retiredAt;
@@ -103,6 +105,16 @@ export const RespondStagesHost: React.FC<{
      its card while that card was open over the journey shows when the journey comes back */
   const rowOf = (id: string) => rows.find((r) => r.id === id) ?? null;
 
+  /* Preview cards v3 — the review and done screens draw the slide-out query card over the preview's own query and row */
+  const renderCard = (row: QcRow, done: boolean) => {
+    const live0 = (queries as Query[]).find((x) => x.id === row.id);
+    if (!live0) return null;
+    const c = journeyCardOf(live0, row, done);
+    return <JourneyQueryCard q={c.q} row={row} agent={agents.find((x) => x.id === live0.agentId) ?? null} queries={(queries as Query[]).map((x) => (x.id === live0.id ? c.q : x))}
+      manuscripts={manuscripts} manuscript={manuscripts.find((m) => m.id === live0.manuscriptId) ?? null} packages={scriptDb.packages ?? []} uid={currentUser?.id ?? null}
+      nowMs={nowMs} quietWeeks={quietWeeks} free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={activities} mode={c.mode} draft={c.draft} />;
+  };
+
   if (!currentUser) return null;
 
   const onSave = async (id: string, a: RespAnswers, notes: string[]): Promise<RespSaved | null> => {
@@ -152,7 +164,7 @@ export const RespondStagesHost: React.FC<{
 
   return (
     <QcRespondStages nowMs={nowMs} queries={list} seedQueryId={seedQueryId && list.some((x) => x.id === seedQueryId) ? seedQueryId : null} seedKind={seedKind ?? null}
-      ctxOf={ctxOf} previewOf={previewOf} rowOf={rowOf} onSave={onSave} onClose={onClose} leaveRef={leaveRef} behind={behind} phone={phone} onPhoneSaved={onPhoneSaved} />
+      ctxOf={ctxOf} previewOf={previewOf} rowOf={rowOf} onSave={onSave} onClose={onClose} leaveRef={leaveRef} behind={behind} phone={phone} onPhoneSaved={onPhoneSaved} renderCard={renderCard} />
   );
 };
 

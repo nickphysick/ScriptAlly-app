@@ -22,7 +22,7 @@ const head = (page: Page) => text(page, '[data-cj="root"] .flh-t');
 
 async function review(page: Page, L: Ledger, tag: string, status: string) {
   L.check(`${tag} · the review`, (await text(page, C("q"))) === "Ready to close it?", await text(page, C("q")));
-  const pv = await page.locator(`${C("preview")} [data-qc154="card"]`).first().getAttribute("data-status");
+  const pv = await page.locator(`${C("preview")} [data-jqc="card"] [data-qc149c="step"][data-status]`).last().getAttribute("data-status") /* Preview cards v3: the slide-out card's newest step */;
   L.check(`${tag} · the card as it will be`, pv === status, `preview status ${pv}`);
   const line = await text(page, C("nudge-off"));
   L.check(`${tag} · the reminder line`, /^Any reminder to nudge .+ comes off your to-do list\.$/.test(line), `"${line}"`);
