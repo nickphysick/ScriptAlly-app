@@ -111,7 +111,7 @@ export const DeskTimeline: React.FC<{ shape: TlShape; updKey: string; data?: str
           <React.Fragment key={p.fresh ? `${p.key}|${updKey}` : p.key}>
             {p.glyph.k === "ring"
               ? <span className="twn-p tjt-node" data-twn-pt={p.key} data-tj-pt={p.key} data-tj-node={nodeStage(p.x, shape.segs)} data-tj-no={p.policy?.no ? "" : undefined} data-fresh={p.fresh ? "" : undefined}
-                  style={{ left: pc(p.x), "--tjt-node": STAGE_COLOURS[nodeStage(p.x, shape.segs)].edge } as React.CSSProperties} />
+                  style={{ left: pc(p.x), "--tjt-node": p.policy?.no ? "var(--sp-rust)" : STAGE_COLOURS[nodeStage(p.x, shape.segs)].edge } as React.CSSProperties} />
               : <span className="tjt-g" data-twn-pt={p.key} data-tj-pt={p.key} data-fresh={p.fresh ? "" : undefined} data-later={p.later ? "" : undefined} style={{ left: pc(p.x) }}>{glyphOf(p.glyph)}</span>}
             {p.label || p.date ? (
               <span className={`twn-l twn-${p.row ?? "dn"}${p.align ? ` twn-${p.align}` : ""}${p.fresh ? " twn-nw tjt-fresh" : ""}`} data-twn-lab={p.key} data-twn-x={p.x}

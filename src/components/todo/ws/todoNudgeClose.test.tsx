@@ -50,6 +50,9 @@ describe("Phase 2 — the policy on the timeline, at the reply date", () => {
     expect(policyOf(h)).toBe("No reply means no");
     expect(h).toMatch(/data-tj="policy" data-no=""/);
     expect(ringNo(h, "up")).toBe(true);
+    /* the paint itself: the node's own inline colour is rust (a stylesheet rule lost to the inline stage colour) */
+    expect(h).toMatch(/data-tj-pt="up"[^>]*style="[^"]*--tjt-node:var\(--sp-rust\)/);
+    expect(closeDesk(false)).not.toContain("--tjt-node:var(--sp-rust)");
   });
   it("gone quiet, they reply: 'They reply to every query' at query stage, the ring the stage's", () => {
     const h = closeDesk(false);
@@ -115,5 +118,12 @@ describe("Phase 3 — the nudge and gone-quiet desks have no Dismiss; Snooze sta
   it("the switch is the desk's answers: the flow and the close desk are built as the other kind", () => {
     expect(src).toContain("core.makeFlow(reKind(view), reKind(deskT), A, setA");
     expect(src).toContain('const cAns: CloseAnswers | null = reKind(view)?.kind === "quiet"');
+  });
+});
+
+describe("Phase 3 — the other way out survives compact (todoJourneys.css)", () => {
+  it("compact hides the header's second line, never the Or: line", () => {
+    const css = readFileSync(new URL("./todoJourneys.css", import.meta.url), "utf8");
+    expect(css).toContain(".tws .twn2[data-compact] .twn2-ctx p.tjd-alt { display: block;");
   });
 });

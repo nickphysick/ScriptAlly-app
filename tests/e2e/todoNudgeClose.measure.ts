@@ -106,10 +106,32 @@ async function openDesk(page: Page, id: string, vp: { width: number; height: num
   await expect(page.locator(`${PG} [data-twr="rail"]`)).toBeVisible({ timeout: 60_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
-  const row = page.locator(`${PG} [data-tws-row]`).first();
-  if (!(await row.isVisible().catch(() => false))) await page.locator(`${PG} [data-twr="unfold"]`).click().catch(() => {});
-  await page.waitForTimeout(500);
-  await page.locator(`${PG} [data-tws-row]`).first().click();
+  /* ⚠️ THE TASK BY ITS OWN QUERY, never "the first row": the list holds every manuscript's tasks, so the first row was
+     always the same one (the first run read Daniel's desk six times). "tnc-d-no" is a prefix of "tnc-d-none", so the id
+     must end the match. */
+  const find = () => page.evaluate((qid) => {
+    const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
+    const re = new RegExp(`${qid}(?![a-z-])`);
+    /* a row is `data-tws-row` in the list, `data-twa-open` / `data-tsv-then` on the rail while Where to start shows */
+    const keyOf = (e: Element) => e.getAttribute("data-tws-row") ?? e.getAttribute("data-twa-open") ?? e.getAttribute("data-tsv-then") ?? "";
+    const el = [...root.querySelectorAll<HTMLElement>("[data-tws-row], [data-twa-open], [data-tsv-then]")].find((e) => e.getBoundingClientRect().width > 0 && re.test(keyOf(e)));
+    if (!el) return false;
+    el.click(); return true;
+  }, id);
+  /* a task the page reopens on load folds the list away: Esc goes back to Where to start, whose rail lists them */
+  if (await page.locator(`${PG} [data-tws="questions"]`).isVisible().catch(() => false)) { await page.keyboard.press("Escape"); await page.waitForTimeout(800); }
+  /* the list loads after the shell: wait for its rows (the skeleton has none) */
+  await page.waitForFunction(() => [...document.querySelectorAll<HTMLElement>("[data-tws-row], [data-twa-open], [data-tsv-then]")].some((e) => e.getBoundingClientRect().width > 0), undefined, { timeout: 60_000 });
+  await page.waitForTimeout(600);
+  if (!(await find())) {
+    await page.locator(`${PG} [data-twr="unfold"]`).click().catch(() => {});
+    await page.waitForTimeout(500);
+    for (const g of ["wait", "nudge", "quiet", "house", "yours"]) { const shut = page.locator(`${PG} .tjl-tray[data-tjl="${g}"][data-shut] .tws-gb`); if (await shut.count()) await shut.first().click().catch(() => {}); }
+    await page.waitForTimeout(400);
+    const seen = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-tws-row], [data-twa-open], [data-tsv-then]")]
+      .map((e) => `${e.getAttribute("data-tws-row") ?? e.getAttribute("data-twa-open") ?? e.getAttribute("data-tsv-then")}:${e.getBoundingClientRect().width > 0 ? "shown" : "hidden"}`));
+    expect(await find(), `the row for ${id} — rows: ${seen.join(", ")}`).toBe(true);
+  }
   await expect(page.locator(`${PG} [data-tws="questions"]`)).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1200);
 }
@@ -139,6 +161,7 @@ const read = (page: Page) => page.evaluate(() => {
     tlText: q.querySelector('[data-twn="timeline"] h5')?.textContent?.trim() ?? "",
     cardShown: !!card && card.getBoundingClientRect().width > 0,
     foot: foot ? [...foot.querySelectorAll<HTMLElement>("button")].map((b) => b.getAttribute("aria-label") ?? b.textContent?.trim() ?? "") : [],
+    steps: [...q.querySelectorAll<HTMLElement>("[data-tj-step]")].map((e) => e.getAttribute("data-tj-step")),
     picked: [...q.querySelectorAll<HTMLElement>('[aria-pressed="true"], [aria-checked="true"]')].map((e) => e.getAttribute("data-tj-pick") ?? e.getAttribute("data-twn-when") ?? e.getAttribute("data-twn") ?? ""),
     fit: { qScroll: q.scrollHeight - q.clientHeight, deskBottom: Math.round(dr.bottom), vh: innerHeight, pageScroll: document.scrollingElement!.scrollHeight - innerHeight,
       footBottom: foot ? Math.round(foot.getBoundingClientRect().bottom) : null, kids },
@@ -173,7 +196,9 @@ test("N1, N2, N5 · every desk at 1512 × 982, both switches, the screens", asyn
     check("N1 head", id, r.head === HEADS[id], r.head);
     check("N1 sub", id, r.sub === (want === "nudge" ? "Send a nudge, then log it below." : "Close it, or give it longer."), r.sub);
     check("N1 policy", id, (r.policy?.text ?? null) === POLICY[id] && (r.policy ? r.policy.no === (POLICY[id] === "No reply means no") : true), r.policy);
-    check("N1 ring", id, !!r.node && r.node.no === (POLICY[id] === "No reply means no"), r.node);
+    /* the ring's own paint: rust exactly where the line is rust (the attribute alone passed while the ring stayed slate) */
+    const wantNo = POLICY[id] === "No reply means no";
+    check("N1 ring", id, !!r.node && r.node.no === wantNo && (r.node.ring.startsWith("rgb(122, 63, 49)") === wantNo), r.node);
     check("N1 other way", id, r.alt === (want === "nudge" ? "Or: Close it·Give it longer" : `Or: Nudge ${id.startsWith("tnc-d") ? "Daniel" : "Aisha"} instead`), r.alt);
     check("N1 footer", id, r.foot.includes("Snooze") && !r.foot.includes("Dismiss") && !r.foot.includes("Delete"), r.foot);
     check("N1 fit", id, fits(r), r.fit);
@@ -202,7 +227,8 @@ test("N1, N2, N5 · every desk at 1512 × 982, both switches, the screens", asyn
   /* Give it longer arrives picked */
   await press(page, '[data-tj-go="longer"]');
   const rLonger = await read(page);
-  check("N2 longer", "tnc-d-every", rLonger.kind === "close" && rLonger.picked.includes("wait"), rLonger.picked);
+  /* Give it longer arrives picked: its step folds to its line and "How much longer?" opens */
+  check("N2 longer", "tnc-d-every", rLonger.kind === "close" && rLonger.steps.includes("longer"), { kind: rLonger.kind, steps: rLonger.steps });
 
   /* screen 06 — closing, give it longer */
   await openDesk(page, "tnc-a-no", vp);
@@ -235,7 +261,10 @@ test("N3 · 1920 × 1080: every desk and both switches fit", async ({ page }) =>
 test("N4 · 1280 × 800: the open step is inside the questions column", async ({ page }) => {
   const vp = { width: 1280, height: 800 };
   for (const [id] of TNC_ROWS as unknown as [string][]) {
-    await openDesk(page, id, vp);
+    /* opened where the list is shown (below 1459 the rail lists no rows), then the window narrowed to 1280 */
+    await openDesk(page, id, { width: 1512, height: 982 });
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(1500);
     const r = await read(page);
     await shot(page, `n4-1280-${id}`);
     check("N4", id, !!r.onStep && r.onStep.top >= 0 && r.onStep.bottom >= 0, r.onStep);
