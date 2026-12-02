@@ -27,8 +27,10 @@
 .laq {
   --laq-ink: #1c130f; --laq-mut: #6f645b; --laq-mut2: #9a8f84; --laq-paper: #f6f3ee; --laq-line: #e2d9cc;
   --laq-navy: var(--sp-anthracite); --laq-harbour: #2f4a5c; --laq-rust: var(--sp-rust);
-  /* materials fork v1 — the packages/materials object colour */
-  --laq-ochre: #9a7233; --laq-ochre-ink: #7a5a22; --laq-ochre-tint: #f6efe2;
+  /* the selected colour (Nick, 2 Dec): a navy tick and outline on the Queried sand. It was the brown of materials fork v1
+     (#9a7233, "the packages/materials object colour"), which Plumage colours retired. The tint is the Queried band,
+     lib/stageColours `STAGE_COLOURS.queried.band` (#efe6d6): change the two together. */
+  --laq-sel: #2a3a52; --laq-sel-ink: #2a3a52; --laq-sel-tint: #efe6d6;
   --laq-tw: var(--sp-type); --laq-se: var(--sp-serif); --laq-mono: var(--sp-mono);
   position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; text-align: left;
   font: 400 16px/1.5 var(--laq-se); color: var(--laq-ink);
@@ -305,20 +307,20 @@
 .laq .laq-chip:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 .laq .laq-ncal { margin: 0 14px 12px 44px; }
 
-/* materials fork v1 (design-refs/log-query-materials-fork-v1/) — THE FORK, THE PIECES' GROUPS. The ochre is the
-   packages/materials object colour; selection is the ring's filled centre as well as the ochre, never colour alone.
+/* materials fork v1 (design-refs/log-query-materials-fork-v1/) — THE FORK, THE PIECES' GROUPS. The selected
+   colour is --laq-sel (navy on the Queried sand, 2 Dec); selection is the ring's filled centre as well, never colour alone.
    The tiles sit side by side while the panel is wide (540) and stack below about 520 of panel (the 504 panel); the
    query is on the body's own width, never the viewport's. */
 .laq .laq-sb[data-qls="body"] { container-type: inline-size; }
 .laq .laq-fork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .laq .laq-tile { all: unset; box-sizing: border-box; cursor: pointer; min-height: 214px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 10px;
   border-radius: 16px; background: #fdf9f5; box-shadow: inset 0 0 0 1.5px #ddd3c6; }
-.laq .laq-tile:hover { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); }
+.laq .laq-tile:hover { box-shadow: inset 0 0 0 1.5px var(--laq-sel); }
 .laq .laq-tile:focus-visible { box-shadow: inset 0 0 0 2px var(--laq-navy); outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.laq .laq-ti { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 11px; background: var(--laq-ochre); color: #fff; }
+.laq .laq-ti { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 11px; background: var(--laq-sel); color: #fff; }
 .laq .laq-tt { font: 400 21px/1.2 var(--laq-tw) !important; font-family: var(--laq-tw) !important; color: var(--laq-ink); }
 .laq .laq-td { font: 400 15px/1.45 var(--laq-se); color: var(--laq-mut); }
-.laq .laq-tm { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; font: italic 400 14.5px var(--laq-se); color: var(--laq-ochre-ink); }
+.laq .laq-tm { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; font: italic 400 14.5px var(--laq-se); color: var(--laq-sel-ink); }
 @container (max-width: 470px) {
   .laq .laq-fork { grid-template-columns: minmax(0, 1fr); }
   .laq .laq-tile { min-height: 0; }
@@ -330,12 +332,12 @@
 @container (max-width: 360px) { .laq .laq-opts { grid-template-columns: minmax(0, 1fr); } }
 .laq .laq-opt { all: unset; box-sizing: border-box; cursor: pointer; min-height: 52px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;
   border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px #ddd3c6; font: 400 15.5px/1.3 var(--laq-se); color: var(--laq-ink); }
-.laq .laq-opt:hover { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); }
+.laq .laq-opt:hover { box-shadow: inset 0 0 0 1.5px var(--laq-sel); }
 .laq .laq-opt:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.laq .laq-opt.is-on { background: var(--laq-ochre-tint); box-shadow: inset 0 0 0 2px var(--laq-ochre); }
+.laq .laq-opt.is-on { background: var(--laq-sel-tint); box-shadow: inset 0 0 0 2px var(--laq-sel); }
 .laq .laq-on { min-width: 0; overflow-wrap: anywhere; }
 .laq .laq-rdo { flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #8c8177; background: #fff; box-shadow: inset 0 0 0 3px #fff; }
-.laq .laq-opt.is-on .laq-rdo { border-color: var(--laq-ochre); background: var(--laq-ochre); }
+.laq .laq-opt.is-on .laq-rdo { border-color: var(--laq-sel); background: var(--laq-sel); }
 /* the footer's right side: the tip and Carry on share one slot of the button's height, so the swap moves nothing */
 .laq .laq-slot { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 42px; }
 .laq .laq-gen + .laq-ask, .laq .laq-big + .laq-ask { margin-top: 12px; }
@@ -398,15 +400,15 @@
 .laq .laq-todo b { display: block; font: 500 16.5px/1.25 var(--laq-se); }
 .laq .laq-todo span span { display: block; font: 400 13.5px/1.4 var(--laq-se); color: var(--laq-mut); }
 
-/* v2 · Phase 4 — one pieces screen: three ticks, each opening in place (the ref's v21 `.laq-gen` rules; ochre is the
-   materials object colour the fork already uses) */
+/* v2 · Phase 4 — one pieces screen: three ticks, each opening in place (the ref's v21 `.laq-gen` rules; a ticked row
+   takes the selected colour, --laq-sel) */
 .laq .laq-gen { display: grid; gap: 8px; }
 .laq .laq-gt { border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #ddd3c6; }
-.laq .laq-gt.is-on { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); background: #fbf7ef; }
+.laq .laq-gt.is-on { box-shadow: inset 0 0 0 1.5px var(--laq-sel); background: var(--laq-sel-tint); }
 .laq .laq-gt > button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border-radius: 14px; }
 .laq .laq-gt > button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 .laq .laq-ck { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #b9ad9e; background: #fff; color: #fff; font-size: 14px; }
-.laq .laq-gt.is-on .laq-ck { background: var(--laq-ochre); box-shadow: none; }
+.laq .laq-gt.is-on .laq-ck { background: var(--laq-sel); box-shadow: none; }
 .laq .laq-gt .laq-tx b { display: flex; align-items: center; gap: 6px; font: 500 16.5px/1.25 var(--laq-se); }
 .laq .laq-gt .laq-tx span { display: block; font: 400 13.5px/1.4 var(--laq-se); color: var(--laq-mut); }
 .laq .laq-gs { margin: 0 14px; padding: 14px 0; border-top: 1px dashed rgba(28,19,15,.18); animation: laq-fadein .2s ease-out both; }
@@ -474,6 +476,6 @@
 /* Asks parity v1 — "Something else" on the pieces screen: the add journey's own text field (.aag-in), under the tick's rule */
 .laq .laq-oth { all: unset; box-sizing: border-box; display: block; width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 400 16px var(--sp-serif); color: var(--laq-ink); }
 .laq .laq-oth::placeholder { font-style: italic; color: #9a948b; }
-.laq .laq-oth:focus { box-shadow: inset 0 0 0 1.5px var(--laq-ochre); }
+.laq .laq-oth:focus { box-shadow: inset 0 0 0 1.5px var(--laq-sel); }
 
 .laq .rvw-i.is-clip > svg { width: 26px; height: 26px; }
