@@ -109,7 +109,6 @@ import { AnchoredPanel } from "./AnchoredPanel";
 import { FilterMenu, SortMenu, SnoozePanel } from "./TodoFrameMenus";
 import { SetAsidePanel } from "./SetAsidePanel";
 import { setAsideItems } from "../../lib/taskSettings";
-import { TaskDismissDialog } from "./TaskDismissDialog";
 import {
   applyView, groupCounts as viewGroupCounts, GroupId, isFiltered, isSorted, ListView, parseView,
   typeCounts as viewTypeCounts, viewTotal, VIEW_DEFAULT,
@@ -2132,15 +2131,6 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
               />
             </AnchoredPanel>
           )}
-          {stripDismiss && (
-            <TaskDismissDialog
-              deed={taskDeed(stripDismiss)}
-              hasQuery={!!stripDismiss.relatedRecordId && !stripDismiss.userTaskId}
-              agent={stripDismiss.who}
-              onKeep={() => setStripDismiss(null)}
-              onDismiss={() => { dismissCard(stripDismiss); setStripDismiss(null); }}
-            />
-          )}
           {snoozeAnchor && docked.card && (
             <AnchoredPanel anchor={snoozeAnchor} ariaLabel="Snooze this task" variant="panel"
               onClose={(back) => { const a = snoozeAnchor; setSnoozeAnchor(null); if (back) a?.focus(); }}>
@@ -2150,18 +2140,6 @@ export const ToDoPage: React.FC<ToDoPageProps> = ({ onNavigate }) => {
                 onConfirm={(days, when) => { snoozeCard(docked.card!, days, when); setSnoozeAnchor(null); }}
               />
             </AnchoredPanel>
-          )}
-          {/* ⚠️ THE CONFIRM SITS BESIDE THE SNOOZE PANEL, and both read `docked.card` rather than
-              the row that was clicked — the pane is the open task, so the two doors and the card
-              can never come to be about different things. */}
-          {dismissOpen && docked.card && (
-            <TaskDismissDialog
-              deed={taskDeed(docked.card)}
-              hasQuery={!!docked.card.relatedRecordId && !docked.card.userTaskId}
-              agent={docked.card.who}
-              onKeep={() => setDismissOpen(false)}
-              onDismiss={() => { dismissCard(docked.card!); setDismissOpen(false); }}
-            />
           )}
           {/* ⚠️ THE SPLIT HAS TWO SHAPES AND THE CLASS IS THE ONLY THING THAT SAYS WHICH — the
               contract's `.stage` / `.stage.open`. At rest there is ONE track and the list has the

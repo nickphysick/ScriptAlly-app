@@ -322,6 +322,9 @@ interface DbContextType {
   tasks: Task[];
   /** v5.1 §I.5 — `tasks` before the rule mutes (`mutedTaskRules`) are applied: what a switched-off rule would raise */
   tasksIgnoringMutes: Task[];
+  /** To-do nudge or close v1 · Phase 6 — every derived task before the writer's stances (snoozed, set aside) and the rule
+   *  mutes: a figure about QUERIES (Analytics' "past nudge date") reads this, so setting a task aside never changes it */
+  tasksDerived: Task[];
   /** v5.1 §I.4 — a flag put back exactly as it was (whole, or absent) */
   restoreTaskFlag: (id: string, flag: TaskFlag | null) => Promise<void>;
   login: (email: string, password?: string) => Promise<boolean>;
@@ -698,6 +701,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [taskFlags, setTaskFlags] = useState<TaskFlag[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksIgnoringMutes, setTasksIgnoringMutes] = useState<Task[]>([]);
+  const [tasksDerived, setTasksDerived] = useState<Task[]>([]);
 
   // Temporary buffer to retain signup pen names
   const signupTempNameRef = useRef<string | null>(null);
@@ -1468,6 +1472,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       return !(flag && isFlagSuppressing(flag, nowMs, subjectChange(flag, activities)?.ms) && t.taskType !== "offer_received" && t.taskType !== "materials_unrecorded_bulk");
     };
     setTasksIgnoringMutes(calculatedTasks.filter(stanceKept));
+    setTasksDerived(calculatedTasks);
     const activeTasks = calculatedTasks.filter(t => {
       const flag = taskFlags.find(f => flagMatchesTask(f, t.taskType, t.relatedRecordId));
       // Offers are EXEMPT from snooze-HIDING (journey-logic P4): "I need time" renders the card
@@ -4223,6 +4228,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         migrateDismissedTasks,
         tasks,
         tasksIgnoringMutes,
+        tasksDerived,
         restoreTaskFlag,
         login,
         signup,

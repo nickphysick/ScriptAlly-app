@@ -180,7 +180,9 @@ export const PhoneTaskScreen: React.FC<PhoneTaskScreenProps> = ({ core, tasks, s
     const w = await core.dismissWrite(sel, c).finally(() => { saving.current = false; });
     if (w === "error") { flash("Couldn’t save that. Nothing was changed."); return; }
     if (!w) return;
-    flash(w.msg, w.undo);
+    /* To-do nudge or close v1 · Phase 6 — the phone has no Done tab, so a dismissal says what it did: "Set aside", with
+       Undo (the desktop's words promise a Done tab); every other choice keeps its own words */
+    flash(c === "dismiss" ? "Set aside." : w.msg, w.undo);
     go(next);
   };
 
