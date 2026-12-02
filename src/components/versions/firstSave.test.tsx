@@ -2,36 +2,41 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Versions v2.2 C4 — the first save with NO earlier queries (design-refs/versions-v2-2, S37). The form must say that
- * Original is saved too and why, its diagram's Original reads "Your original manuscript", and the toast names Original;
- * nothing anywhere says "your 0 queries". With queries out, the v2 wording stands.
+ * The first save (Versions v2.2 C4, re-pointed by Versions v7 at its New version journey, design-refs/versions-v7). With
+ * queries already out the journey says they are counted under Original; with none it says nothing about earlier
+ * queries, and nothing anywhere says "your 0 queries". The toast is v2's `firstSaveMessage`.
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { Manuscript } from "../../types";
+import type { Manuscript, Query } from "../../types";
+import { QueryStatus } from "../../types";
 import { firstSaveMessage, versionsModel } from "../../lib/versionsV2";
-import { VersionForm } from "./V2Overlays";
+
+vi.mock("../../lib/firebase", async () => (await import("../../test/pageSmoke")).firebaseMock());
+import { NewVersionPanel } from "./v7/V7Journeys";
 
 const ms = { id: "m1", userId: "u1", title: "Dead Reckoning", genre: "Thriller", ageCategory: "Adult", wordCount: 70000, logline: "", status: "Querying", statusChangedDate: "2026-09-01" } as unknown as Manuscript;
+const q = (i: number) => ({ id: `q${i}`, userId: "u1", manuscriptId: "m1", agentId: "a1", packageId: "", status: QueryStatus.QUERIED, dateSent: "2026-09-10T00:00:00.000Z" }) as unknown as Query;
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
-const form = (earlier: number) => text(renderToStaticMarkup(
-  <VersionForm ms={ms} m={versionsModel(ms, [], [], [], new Map())} edit={null} earlier={earlier} onClose={() => {}} onSave={() => {}} onDetails={() => {}} />,
-));
+const panel = (earlier: number) => {
+  const qs = Array.from({ length: earlier }, (_, i) => q(i));
+  return text(renderToStaticMarkup(<NewVersionPanel ms={ms} m={versionsModel(ms, qs, [], [], new Map())} from={null} onSave={async () => true} onClose={() => {}} />));
+};
 
-describe("C4 — the first save with no earlier queries", () => {
-  it("the form says Original is saved too, and its diagram's Original has no query count", () => {
-    const t = form(0);
-    expect(t).toContain("We’ll save your original manuscript as Original too, so this version has somewhere to start from.");
-    expect(t).toContain("Your original manuscript");
+describe("C4 — the first save", () => {
+  it("with no earlier queries the journey says nothing about them", () => {
+    const t = panel(0);
+    expect(t).toContain("A new version.");
     expect(t).not.toMatch(/0 quer/);
     expect(t).not.toContain("You already have");
+    /* the first save has no "started from" and no in-use toggle: the first version is in use */
+    expect(t).not.toContain("Which version did you start from?");
+    expect(t).not.toContain("Use it for new queries");
   });
-  it("with queries out the form keeps the earlier-queries note and the count", () => {
-    const t = form(4);
+  it("with queries out the journey keeps the earlier-queries note and the count", () => {
+    const t = panel(4);
     expect(t).toContain("You already have 4 queries out.");
-    expect(t).toContain("Your original manuscript · 4 queries");
-    expect(t).not.toContain("so this version has somewhere to start from");
   });
   it("the toast: Original with it, or the earlier queries counting towards it", () => {
     expect(firstSaveMessage("Ferry at dawn", 0)).toBe("Saved Ferry at dawn, and Original with it.");
