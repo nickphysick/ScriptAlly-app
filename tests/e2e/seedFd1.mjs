@@ -14,6 +14,8 @@
  *                                                agents' records incomplete, so housekeeping gives it real tasks
  * Every other account's agents are complete (reply time, materials, wishlist, genre), so it has no real task.
  *   all-done                                     agent, query, letter and synopsis, three comparable titles
+ *   first-today                                  one agent, one query sent TODAY (the chart's first point)
+ *   all-closed                                   six agents, six queries, every one closed (Between rounds)
  * The e2e run imports a snapshot and exports nothing, so what this writes is gone when the run ends.
  */
 import { readFileSync } from "node:fs";
@@ -56,6 +58,11 @@ const STATES = {
   "ready-week": { stage: "starting", status: "Ready to Query", agents: 6, queries: 6, letter: true },
   "imported": { stage: "early", status: "Querying", agents: 14, queries: 14, old: true, gaps: true },
   "all-done": { stage: "starting", status: "Querying", agents: 1, queries: 1, letter: true, synopsis: true, comps: 3 },
+  /* Dashboard chart: first point v1 — the chart's two empty treatments (lib/dashFirstVisit `chartEmpty`). "first" needs
+     under two days on the record, so this account's one query is sent TODAY; ready-query's (yesterday) is not "first". */
+  "first-today": { stage: "starting", status: "Ready to Query", agents: 1, queries: 1, today: true },
+  /* every query closed: Between rounds */
+  "all-closed": { stage: "early", status: "Querying", agents: 6, queries: 6, closed: true, letter: true },
 };
 
 async function wipe(uid) {
@@ -92,10 +99,11 @@ for (const [key, s] of Object.entries(STATES)) {
     });
   }
   for (let i = 0; i < s.queries; i++) {
-    const sent = s.old ? 20 + i * 6 : i + 1;
+    const sent = s.today ? 0 : s.closed ? 40 + i * 4 : s.old ? 20 + i * 6 : i + 1;
     await u.collection("queries").doc(`fd1-q-${i}`).set({
-      id: `fd1-q-${i}`, userId: uid, manuscriptId: msId, agentId: `fd1-ag-${i}`, status: "Queried", sendMethod: "Email",
+      id: `fd1-q-${i}`, userId: uid, manuscriptId: msId, agentId: `fd1-ag-${i}`, status: s.closed ? "Rejected" : "Queried", sendMethod: "Email",
       dateSent: ymd(sent), personalisationNotes: "", packageId: "",
+      ...(s.closed ? { lastStatusChange: iso(4 + i * 3), responseReceivedAt: iso(4 + i * 3) } : {}),
     });
   }
   const version = (id, componentType, name) => u.collection("versions").doc(id).set({

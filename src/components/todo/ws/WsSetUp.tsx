@@ -20,7 +20,7 @@
 import React from "react";
 import { gsCopy, type GsKey, type StartPath } from "../../../lib/dashFirstVisit";
 import {
-  SETUP_HIDE_DESK, SETUP_WORD, doneOfFive, lowerFirst, setUpParts, setUpWhere,
+  SETUP_HIDE_DESK, SETUP_WORD, doneOfFive, lowerFirst, setUpGoLabel, setUpParts, setUpWhere,
   type SetUpGo, type SetUpPartsCtx, type SetUpRow,
 } from "../../../lib/setUp";
 import { MENTOR } from "./WsDeskParts";
@@ -57,7 +57,7 @@ export const SetUpPile: React.FC<{
             onClick={() => onOpen(r.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(r.key); } }} title={c.deed}>
             <span className="tsu-gd" aria-hidden="true"><Ring /></span>
             <span className="tws-tx"><b>{c.deed}</b><span>{SETUP_WORD}</span></span>
-            <span className="tsu-chip" data-tsu="chip">{setUpWhere(r.key, path)} →</span>
+            <span className="tsu-chip" data-tsu="chip">{setUpGoLabel(setUpWhere(r.key, path))}</span>
           </div>
         );
       })}
@@ -112,7 +112,7 @@ export const WsSetUpDesk: React.FC<{
                   <span className="tsu-tx"><b>{p.title}</b>{p.sub ? <span>{p.sub}</span> : null}</span>
                   {p.ok
                     ? (p.open ? <button type="button" className="tsu-lnk" data-tsu="open" onClick={() => onGo(p.open!)}>Open</button> : null)
-                    : <button type="button" className={isNext ? "tsu-btn" : "tsu-btn2"} data-tsu="go" data-filled={isNext ? "1" : "0"} onClick={() => onGo(p.go)}>{p.btn}{isNext ? " →" : ""}</button>}
+                    : <button type="button" className={isNext ? "tsu-btn" : "tsu-btn2"} data-tsu="go" data-filled={isNext ? "1" : "0"} onClick={() => onGo(p.go)}>{isNext ? setUpGoLabel(p.btn) : p.btn}</button>}
                 </div>
               </React.Fragment>
             );

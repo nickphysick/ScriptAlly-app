@@ -36,7 +36,7 @@ import { STAGE_COLOURS, quietBackground, statusBand } from "../../../lib/stageCo
 import { nextButtons, nextKind, nextLead, nextRow, taskPolicyCloses, type NextLead, type Track } from "../../../lib/nextUp";
 import { WY_NEXT_LEAD, WY_NOTHING, WY_TITLE, WY_VERB, queryIdOf, withYouItems, wyWhen, seeAllParts, type WyWhen } from "../../../lib/withYou";
 import { gsCopy, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
-import { SETUP_HIDE, SETUP_WORD, setUpOfFive, type SetUpRow } from "../../../lib/setUp";
+import { SETUP_HIDE, SETUP_WORD, setUpGoLabel, setUpOfFive, type SetUpRow } from "../../../lib/setUp";
 import "./nextUp.css";
 
 /** how many tasks the card shows: the top one and the next two */
@@ -217,7 +217,7 @@ export const Dash2Next: React.FC<{
             <p className="nu-ask" data-nu="ask">{fc.deed}.</p>
             <p className="nu-sub fd1-su-note" data-fd1="su-note">{fc.note}</p>
             <div className="nu-acts" data-nu="acts">
-              <button type="button" className="d2-open" data-d2="open-task" data-fd1="su-go" data-go={fc.go} onClick={() => su.onGo(fc.go)}>{fc.link}<span className="d2-ar"> →</span></button>
+              <button type="button" className="d2-open" data-d2="open-task" data-fd1="su-go" data-go={fc.go} onClick={() => su.onGo(fc.go)}>{setUpGoLabel(fc.link)}</button>
             </div>
           </div>
         ) : !top || !lead ? (
@@ -272,7 +272,7 @@ export const Dash2Next: React.FC<{
                       <b className="nu-task">{c.deed}</b>
                       <span className="nu-who2">{SETUP_WORD}</span>
                     </span>
-                    <span className="nu-when fd1-su-link">{c.link} →</span>
+                    <span className="nu-when fd1-su-link">{setUpGoLabel(c.link)}</span>
                   </button>
                 </li>
               );

@@ -10,6 +10,7 @@
  *   L3 Hide takes set-up off both pages
  *   L4 no "Example" tag before the first query
  *   L5 the copy appears verbatim
+ *   L6 (Dashboard chart: first point v1) every set-up button label is "{label} →", the space never at an element's edge
  *   (the tour cannot start: fv2PartD.test.tsx)
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -160,5 +161,33 @@ describe("FD1-L5 · the copy, verbatim", () => {
     expect(t).toContain(">Hide setting up<");
     fx.queries = [];
     expect(todo()).toMatch(/>\d+ things to set up</);
+  });
+});
+
+describe("FD1-L6 · every set-up button label is \"{label} →\", with a space no element can swallow", () => {
+  /* the arrow and its space are one string (lib/setUp `setUpGoLabel`): a space that opens or closes an element can
+     collapse (With you's "Add materials→", an inline-block span's leading space) */
+  const edge = /\s<\/[a-z0-9]+>→|>\s+→/;
+  const arrows = (html: string) => (html.match(/→/g) ?? []).length;
+  it("the start card, With you's set-up focus and rows, and the To-do pile and desk", () => {
+    const pre = dash(), preTodo = todo();
+    fx.queries = [query];
+    const d = dash(), t = todo();
+    for (const [where, h] of [["start card", pre], ["With you", d], ["To-do (pre-query)", preTodo], ["To-do", t]] as const) {
+      expect(arrows(h), `${where}: a population`).toBeGreaterThan(0);
+      expect(h, where).not.toMatch(edge);
+    }
+    /* the focus button, the one that read "Add materials→": an account whose agent is complete has no real task, so
+       set-up is With you's focus card */
+    const whole = { ...agent, responseTimeWeeks: 8, materialsWanted: ["Query Letter"], mswlNotes: "Literary fiction.", genres: ["Literary"], submissionStatus: "Open", email: "a@b.test", website: "https://b.test" } as unknown as Agent;
+    const f = renderToStaticMarkup(
+      <MemoryRouter initialEntries={["/dashboard"]}>
+        <Dash58 loading={false} queries={fx.queries} agents={[whole]} manuscripts={[ms]} versions={[]} tasks={[]} userTasks={[]} activities={[]} taskFlags={[]}
+          currentUser={user()} activeManuscript={ms} onNavigate={() => {}} onPrefs={() => {}} now={new Date(2026, 11, 2, 12)} />
+      </MemoryRouter>,
+    );
+    expect(f, "a population: the set-up focus card").toContain('data-fd1="su-focus"');
+    expect(f).not.toMatch(edge);
+    expect(f).toMatch(/data-fd1="su-go"[^>]*>[^<]+ →<\/button>/);
   });
 });

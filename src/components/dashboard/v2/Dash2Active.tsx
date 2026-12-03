@@ -16,6 +16,18 @@
  * agents asked to read more.", a line of counts, then three bars: Queries sent, Asked for more, Offers (a dashed empty
  * bar at zero). Facts only (`howItsGoing`, lib/dash3: the analytics rows' history rungs). Bars take the stage table's bands.
  *
+ * DASHBOARD CHART: FIRST POINT v1 (ref design-refs/dashboard-first-days-v1.html, "First query in"): Active gives the
+ * chart's two empty treatments a live reader. `chartEmpty` (lib/dashFirstVisit) decides, by its own rule and nothing
+ * else — "first" under two days on the record (the daily ledger, the reading OneScreenChart gave it), "between" once
+ * every query has closed:
+ *   first   — in place of the line: `FIRST_POINT`'s headline and line, the four weeks from the query's, one navy point
+ *             at the first week and beside it "Queried {agent}" (600) over "{agency} · {date}" (muted).
+ *   between — `BETWEEN`'s headline and line over the ordinary line, its scale's top at `BETWEEN_HEADROOM` × the peak so
+ *             the plateau sits under the words.
+ * Sent and How it's going are untouched. THE BAND: the pill ("+N this week") sits beside the title while title, pill
+ * and toggle fit on one line; when they don't (measured, `ResizeObserver` on the band row — never a breakpoint, so it
+ * holds at any zoom) it drops onto its own line under the title, inside the band, and the toggle keeps the first line.
+ *
  * ⚠️ EVERY FIGURE IS AN EXISTING DERIVATION (lib/dash2): Active's totals are the ledger's weekly stock and its card's
  * rows are `weekMix` folded by `weekCallout`; Sent counts each query once at its first-sent date. A query with no sent
  * date is in neither plot.
@@ -35,6 +47,8 @@ import { StatusDot } from "../../StatusDot";
 import { QueryStatus } from "../../../types";
 import { goingHeading, goingSub, type HowItsGoing } from "../../../lib/dash3";
 import { STAGE_COLOURS, stageInk } from "../../../lib/stageColours";
+import { BETWEEN, BETWEEN_HEADROOM, FIRST_POINT, chartEmpty } from "../../../lib/dashFirstVisit";
+import { dailyLedger } from "../../../lib/oneScreen";
 
 export const PLOT_H = 270;
 export const EDGE = 22;
@@ -49,6 +63,10 @@ const BOTTOM = 34;
 const SENT_TOP = 44;
 const TIP_W = 250;
 const SENT_AGENTS = 3;
+/** The first point's x: the ref's 30 — the plot's edge inset and a little more, so the week label under it stays inside */
+export const FIRST_X = EDGE + 8;
+/** …and its height over the baseline (the ref's 18) */
+const FIRST_LIFT = 18;
 
 export type ChartMode = "active" | "sent" | "going";
 export const GOING_TITLE = "How it’s going";
@@ -105,6 +123,15 @@ export const Dash2Active: React.FC<{
   }, [loading, mode]);
 
   const all = useMemo(() => (loading ? [] : dash2Weeks(queries, now)), [loading, queries, now]);
+  /* the chart's empty treatments: chartEmpty's own rule, read off the daily ledger as OneScreenChart read it. ⚠️ READ
+     BEFORE `max` below, which takes Between's headroom. */
+  const sparse = useMemo(() => loading || dailyLedger([...queries], now).length < 2, [loading, queries, now]);
+  const fv = useMemo(
+    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount, sparse })),
+    [loading, queries, agents, activeCount, undatedCount, sparse],
+  );
+  const first = fv?.kind === "first" ? fv : null;
+  const between = fv?.kind === "between";
   const weeks = useMemo(() => visibleWeeks(all, w, EDGE), [all, w]);
   const offset = all.length - weeks.length;
   const index = useMemo(() => activityIndex(activities), [activities]);
@@ -119,7 +146,7 @@ export const Dash2Active: React.FC<{
   const bot = H - BOTTOM;
   const xs = weeks.map((_, i) => (weeks.length === 1 ? w - EDGE : EDGE + (i * (w - 2 * EDGE)) / (weeks.length - 1)));
   /* Active */
-  const max = Math.max(1, ...weeks.map((p) => p.total)) * HEADROOM;
+  const max = Math.max(1, ...weeks.map((p) => p.total)) * (between ? BETWEEN_HEADROOM : HEADROOM);
   const ys = weeks.map((p) => bot - (p.total / max) * (bot - TOP));
   const pts: [number, number][] = xs.map((x, i) => [x, ys[i]]);
   const line = pts.length ? [[0, ys[0]] as [number, number], ...pts, [w, ys[ys.length - 1]] as [number, number]] : [];
@@ -168,12 +195,40 @@ export const Dash2Active: React.FC<{
   const undated = useMemo(() => (loading ? [] : undatedSentIds(queries)), [loading, queries]);
   const change = mode !== "going" && fresh > 0 ? (mode === "sent" ? `${fresh} this week` : `+${fresh} this week`) : null;
 
+  /* the band: does title + pill + toggle fit on one line? Measured from the items' own widths (the title never wraps,
+     so its scrollWidth is its text however the row squeezes it), never a breakpoint. */
+  const titleRef = useRef<HTMLSpanElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
+  const togRef = useRef<HTMLSpanElement | null>(null);
+  const [under, setUnder] = useState(false);
+  useLayoutEffect(() => {
+    const t = titleRef.current;
+    const row = t?.closest<HTMLElement>(".os-bandrow") ?? null;
+    if (!t || !row) return undefined;
+    const h2 = t.closest<HTMLElement>("h2") ?? t;
+    const fit = () => {
+      const p = pillRef.current;
+      if (!p) { setUnder(false); return; }
+      const meta = togRef.current?.closest<HTMLElement>(".d2-meta") ?? togRef.current;
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const need = h2.scrollWidth + p.scrollWidth + (meta?.offsetWidth ?? 0) + 2 * gap;
+      setUnder(need > row.clientWidth);
+    };
+    fit();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+    ro?.observe(row); ro?.observe(h2); if (pillRef.current) ro?.observe(pillRef.current);
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; ro?.disconnect(); };
+  }, [title, change, mode, loading]);
+
   return (
-    <Frame tone="navy" label="Active queries" probe="active" loading={loading} className="d22-chart" data={{ mode }}
-      title={<span data-d2="chart-count">{title}</span>}
-      after={change ? <span className="d2-bpill" data-d2="this-week">{change}</span> : null}
+    <Frame tone="navy" label="Active queries" probe="active" loading={loading} className="d22-chart"
+      data={{ mode, pill: change ? (under ? "under" : "beside") : undefined }}
+      title={<span ref={titleRef} data-d2="chart-count">{title}</span>}
+      after={change ? <>{under && <i className="d22-brk" aria-hidden="true" />}<span ref={pillRef} className="d2-bpill" data-d2="this-week">{change}</span></> : null}
       meta={
-        <span className="d22-tog" role="tablist" aria-label="Chart" data-d2="chart-toggle">
+        <span ref={togRef} className="d22-tog" role="tablist" aria-label="Chart" data-d2="chart-toggle">
           {(going ? (["active", "sent", "going"] as const) : (["active", "sent"] as const)).map((m) => (
             <button key={m} type="button" role="tab" aria-selected={mode === m} aria-controls="d22-plot" data-m={m} onClick={() => pick(m)}>
               {MODE_LABEL[m]}
@@ -184,7 +239,32 @@ export const Dash2Active: React.FC<{
       {mode === "going" && going ? <Going g={going} /> : (
       <div className="d2-aq" data-d2="aq">
         <div className={`d2-plot${mode === "sent" ? " is-sent" : ""}`} id="d22-plot" role="tabpanel" ref={plotRef} data-d2="plot" data-mode={mode} style={{ height: H }}>
-          {w > 0 && weeks.length > 0 && mode === "active" && (
+          {fv && mode === "active" && (
+            /* the empty treatment's headline, top left of the plot (fv1's own head) */
+            <div className="fv1-chead d2-fvhead" data-d2="chart-head" data-kind={fv.kind}>
+              <p className="fv1-chttl">{first ? FIRST_POINT.title : BETWEEN.title}</p>
+              <p className="fv1-chp">{first ? FIRST_POINT.line : BETWEEN.line(fv.kind === "between" ? fv.n : 0)}</p>
+            </div>
+          )}
+          {first && mode === "active" && (
+            /* the first point, in place of the line: the baseline, one navy point at the query's week, its label */
+            <div className="d2-fp" data-d2="first">
+              <i className="d2-fpbase" aria-hidden="true" style={{ top: bot }} />
+              <i className="d2-fppt" data-d2="first-point" aria-hidden="true" style={{ left: FIRST_X, top: bot - FIRST_LIFT }} />
+              <div className="d2-fplab" data-d2="first-label" style={{ left: FIRST_X + 14, top: bot - FIRST_LIFT }}>
+                <b>{first.who}</b><span>{first.sub}</span>
+              </div>
+              {w > 0 && (
+                <div className="d2-axis" aria-hidden="true">
+                  {first.weeks.map((l, k) => (
+                    <span key={k} data-d2="first-axis"
+                      style={{ left: k === first.weeks.length - 1 ? w - EDGE : FIRST_X + (k * (w - EDGE - FIRST_X)) / (first.weeks.length - 1), transform: k === first.weeks.length - 1 ? "translateX(-100%)" : "translateX(-50%)" }}>{l}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {w > 0 && weeks.length > 0 && mode === "active" && !first && (
             <>
               <svg className="d2-plotsvg" width={w} height={H} viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
                 <defs>
@@ -230,7 +310,7 @@ export const Dash2Active: React.FC<{
               })}
             </>
           )}
-          {w > 0 && weeks.length > 0 && (
+          {w > 0 && weeks.length > 0 && !(first && mode === "active") && (
             <div className="d2-axis" aria-hidden="true">
               {labels.map((l, k) => (
                 <span key={l.i} data-d2="axis" className={l.text === "Today" ? "is-today" : undefined}

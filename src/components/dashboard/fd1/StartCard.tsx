@@ -16,7 +16,7 @@
  */
 import React, { useEffect, useId, useRef, useState } from "react";
 import { choiceOf, gsCopy, type AnswerChoice, type GsLink, type StartPath } from "../../../lib/dashFirstVisit";
-import { SETUP_FOOT, SETUP_TITLE, bubbleHi, bubbleLine, doneOfFive, setUpAlt, setUpFills, type SetUpCardKey, type SetUpRow } from "../../../lib/setUp";
+import { SETUP_FOOT, SETUP_TITLE, bubbleHi, bubbleLine, doneOfFive, setUpAlt, setUpGoLabel, setUpFills, type SetUpCardKey, type SetUpRow } from "../../../lib/setUp";
 import { AgentDisc } from "../../shared/AgentDisc";
 import { Frame } from "../v2/Frame";
 /* ⚠️ fd1.css IS IMPORTED BY Dash58, LAST OF ALL its sheets: the bundle orders sheets by first import, and these rules win ties */
@@ -134,7 +134,7 @@ export const StartCard: React.FC<StartCardProps> = ({ loading, title, first, pat
                 {c && row && (
                   <div className="fd1-acts">
                     <button ref={btnRef} type="button" className="fv1-btn fd1-btn" data-fd1="go" data-go={c.go} disabled={loading} onClick={() => onGo(c.go)}>
-                      {c.link}<span aria-hidden="true">{" →"}</span>
+                      {setUpGoLabel(c.link)}
                     </button>
                     {alt && <button type="button" className="fv1-lnk" data-fd1="alt" data-go={alt.go} disabled={loading} onClick={() => onGo(alt.go)}>{alt.label}</button>}
                   </div>

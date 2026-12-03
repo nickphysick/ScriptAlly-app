@@ -57,10 +57,10 @@ describe("FV2-B · the card", () => {
     expect(card("querying")).not.toContain('role="radiogroup"');
   });
   it("draws each path's step and its button", () => {
-    expect(card("querying")).toContain(">Import your tracker<");
+    expect(card("querying")).toContain(">Import your tracker →<");
     expect(card("querying")).toContain(">Log them one at a time<");
-    expect(card("ready")).toContain(">Add an agent<");
-    expect(card("writing")).toContain(">Add comparable titles<");
+    expect(card("ready")).toContain(">Add an agent →<");
+    expect(card("writing")).toContain(">Add comparable titles →<");
     expect(card("writing")).toContain('data-go="comps"');
   });
   it("one agent, no query: the agent is named over Log a query, and the answer line stays", () => {
