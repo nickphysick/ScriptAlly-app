@@ -1,0 +1,88 @@
+/**
+ * Feed live v1 · Phase 1 — `recordedAt` is stamped once, at create, by one helper, on LIVE writes only.
+ *
+ * The write sites are the Step 0 table (reports/feed-live-v1/REPORT.md). The LIVE ones spread `recordedNow()`; the
+ * HISTORIC ones never do; an edit, a move or an undo's restore carries the stored row as it was.
+ */
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { readFileSync } from "fs";
+import { resolve } from "path";
+import { fakeStore, fakeFirestoreModule } from "../test/fakeFirestore";
+vi.mock("firebase/firestore", () => fakeFirestoreModule);
+import { writeActivity } from "./activityWrite";
+import { ActivityType } from "../types";
+
+const act = { activityType: ActivityType.AGENT_ADDED, description: "d", manuscriptId: "", queryId: "", date: "2026-12-03T12:00:00.000Z", details: "" };
+const stored = (id: string) => fakeStore.docs.get(`users/u1/activities/${id}`) as Record<string, unknown> | undefined;
+const src = (p: string) => readFileSync(resolve(__dirname, "../..", p), "utf8");
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+
+describe("writeActivity stamps recordedAt", () => {
+  beforeEach(() => { fakeStore.reset(); });
+
+  it("a LIVE write is stamped now, as a full ISO datetime", async () => {
+    const before = Date.now();
+    await writeActivity({} as never, "u1", { ...act, id: "a-live" });
+    const r = stored("a-live")!;
+    expect(r.recordedAt).toMatch(ISO);
+    expect(new Date(r.recordedAt as string).getTime()).toBeGreaterThanOrEqual(before);
+    /* the real day is untouched */
+    expect(r.date).toBe(act.date);
+  });
+
+  it("a HISTORIC write is not stamped", async () => {
+    await writeActivity({} as never, "u1", { ...act, id: "a-hist" }, { historic: true });
+    expect(stored("a-hist")).toBeDefined();
+    expect("recordedAt" in stored("a-hist")!).toBe(false);
+  });
+
+  it("a caller cannot pass its own value", async () => {
+    await writeActivity({} as never, "u1", { ...act, id: "a-smuggle", recordedAt: "1999-01-01T00:00:00.000Z" } as never);
+    expect(stored("a-smuggle")!.recordedAt).not.toBe("1999-01-01T00:00:00.000Z");
+    await writeActivity({} as never, "u1", { ...act, id: "a-smuggle-h", recordedAt: "1999-01-01T00:00:00.000Z" } as never, { historic: true });
+    expect("recordedAt" in stored("a-smuggle-h")!).toBe(false);
+  });
+});
+
+describe("the write sites (Step 0 table)", () => {
+  const db = src("src/lib/db.tsx");
+  const body = (name: string) => {
+    const at = db.indexOf(`  const ${name} = async`);
+    expect(at, name).toBeGreaterThan(0);
+    const next = db.indexOf("\n  const ", at + 10);
+    return db.slice(at, next);
+  };
+
+  it("LIVE direct writes in db.tsx spread recordedNow()", () => {
+    for (const fn of ["addQuery", "updateQueryStatus", "recordMaterialsSent"]) expect(body(fn), fn).toMatch(/recordedNow\(\)/);
+  });
+
+  it("LIVE direct writes elsewhere spread recordedNow()", () => {
+    for (const p of [
+      "src/lib/recordResponse.ts", "src/lib/saveQueryEdits.ts", "src/lib/queryActions/stepSaves.ts",
+      "src/components/queryActions/journeys/OfferJourney.tsx",
+    ]) expect(src(p), p).toMatch(/recordedNow\(\)/);
+    /* both of stepSaves' writes */
+    expect(src("src/lib/queryActions/stepSaves.ts").match(/recordedNow\(\)/g)?.length).toBe(2);
+  });
+
+  it("an imported query seeds nothing (its rows are the import's), and an imported history row is historic", () => {
+    expect(src("src/lib/addQueryShape.ts")).toMatch(/return !opts\?\.imported;/);
+    expect(body("addQuery")).toMatch(/if \(!seedsOwnHistory\(opts\)\) return \[\];\s*\n\s*const logged = recordedNow\(\);/);
+    expect(src("src/components/ImportCsv.tsx")).toMatch(/addActivity\(actData, \{ historic: true \}\)/);
+  });
+
+  it("HISTORIC writers never stamp", () => {
+    /* the email import is an import: "Import no clock" (importNoClock.test.ts) already forbids it the clock */
+    for (const p of ["src/lib/importEvent.ts", "src/lib/smartImportCommit.ts", "src/lib/emailImportCommit.ts"]) expect(src(p), p).not.toMatch(/recordedAt|recordedNow/);
+  });
+
+  it("edits, moves and restores never stamp", () => {
+    for (const fn of ["editActivity", "moveActivity", "deleteActivities"]) expect(body(fn), fn).not.toMatch(/recordedNow|recordedAt/);
+  });
+
+  it("nothing derives from it: recomputeQuery never reads it", () => {
+    const rq = src("src/lib/recomputeQuery.ts");
+    expect(rq).not.toMatch(/recordedAt/);
+  });
+});

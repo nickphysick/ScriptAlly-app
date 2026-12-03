@@ -724,7 +724,8 @@ export const ImportCsv: React.FC<{
             details
           };
 
-          const res = await addActivity(actData);
+          /* Feed live v1: an imported history row is HISTORIC — no `recordedAt`, placed by its own date */
+          const res = await addActivity(actData, { historic: true });
           if (res.success) {
             successfulCount++;
             runLogs.push(LOG.eventAdded(description));

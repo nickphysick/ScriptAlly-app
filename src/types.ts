@@ -1143,6 +1143,13 @@ export interface Activity {
   /** Feed wording v1.1: a "told other agents" step's feed row carries its count, as its log step does (never read back
    *  out of `description`). Absent on every told row written before. */
   toldCount?: number;
+  /**
+   * Feed live v1: the moment the writer did this in the app, a full ISO datetime. Stamped ONCE, at create, by the one
+   * helper (lib/recordedAt `recordedNow`) on every LIVE write; an edit or a correction never changes it, and a HISTORIC
+   * write (an import, a backfill) never has one. The feed places and clocks a row by it (`feedAt`).
+   * ⚠️ PLACEMENT ONLY: nothing derives a query's status or dates from it — `date` stays the real day.
+   */
+  recordedAt?: string;
 }
 
 export interface JournalEntry {

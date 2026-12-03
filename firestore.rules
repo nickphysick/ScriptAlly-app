@@ -994,7 +994,10 @@ service cloud.firestore {
         && (!data.keys().hasAny(['toldCount']) || (data.toldCount is int && data.toldCount >= 1 && data.toldCount <= 500))
         // Controls: entry v1 (24 Nov): an 'Agent Reply' twin's kind and new date, the nested row's own two keys.
         && (!data.keys().hasAny(['replyKind']) || (data.replyKind is string && data.replyKind in ['chaser', 'holding', 'note']))
-        && (!data.keys().hasAny(['replyDate']) || (data.replyDate is string && data.replyDate.size() <= 32));
+        && (!data.keys().hasAny(['replyDate']) || (data.replyDate is string && data.replyDate.size() <= 32))
+        // Feed live v1 (3 Dec): when the writer logged the event in the app, a full ISO datetime. OPTIONAL: imports and
+        // every row written before have none. Placement in the feed only; nothing derives from it.
+        && (!data.keys().hasAny(['recordedAt']) || (data.recordedAt is string && data.recordedAt.size() <= 64));
     }
 
     function isValidJournalEntry(data, userId) {
@@ -1340,7 +1343,10 @@ service cloud.firestore {
             // Feed wording v1.1: a told step's edit moves its count on the feed twin with its words
             'toldCount',
             // Controls: entry v1 (24 Nov): an 'Agent Reply' twin's kind and new date, corrected through editActivity
-            'replyKind', 'replyDate'])
+            'replyKind', 'replyDate',
+            // Feed live v1: the client never changes it (an edit or move carries it unchanged); allowed so a set over an
+            // existing row cannot be refused on it
+            'recordedAt'])
         );
       }
 

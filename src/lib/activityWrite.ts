@@ -18,17 +18,25 @@
 import { doc, setDoc, type Firestore } from "firebase/firestore";
 import type { Activity } from "../types";
 import { logFirestoreFailure } from "./firestoreErrorLog";
+import { recordedNow, withoutRecordedAt } from "./recordedAt";
 
-export type ActivityInput = Omit<Activity, "id" | "userId"> & { id?: string };
+/** Feed live v1: a caller never passes `recordedAt` — `writeActivity` stamps it (lib/recordedAt). */
+export type ActivityInput = Omit<Activity, "id" | "userId" | "recordedAt"> & { id?: string };
+/**
+ * Feed live v1: `historic` marks a write that records the past in bulk (an import's rows). It gets no `recordedAt`, so
+ * the feed places it by `date` and an import never fills today. Every other write is LIVE and is stamped now.
+ */
+export type ActivityWriteOpts = { historic?: boolean };
 /** Not a discriminated union: with strictNullChecks off, `success` would not narrow it. */
 export type ActivityWriteResult = { success: boolean; id: string; error?: string };
 
 /** The message a caller may show. The logged one carries the path, which carries the uid. */
 export const ACTIVITY_WRITE_FAILED = "Failed to persist activity.";
 
-export async function writeActivity(firestore: Firestore, uid: string, act: ActivityInput): Promise<ActivityWriteResult> {
+export async function writeActivity(firestore: Firestore, uid: string, act: ActivityInput, opts: ActivityWriteOpts = {}): Promise<ActivityWriteResult> {
   const id = act.id || "act-" + Math.random().toString(36).substr(2, 9);
-  const newAct: Activity = { ...act, id, userId: uid };
+  /* ⚠️ any value a caller smuggled in is dropped: the stamp is this function's, at create */
+  const newAct: Activity = { ...withoutRecordedAt(act), ...(opts.historic ? {} : recordedNow()), id, userId: uid };
   try {
     await setDoc(doc(firestore, "users", uid, "activities", id), newAct);
     return { success: true, id };

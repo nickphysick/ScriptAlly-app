@@ -116,14 +116,18 @@ describe("DFV-D · the smaller fixes", () => {
     const items = comingItems(buildQcRows(qs, [TESSA], [], NOW.getTime()), NOW.getTime());
     expect(items[0].date).toEqual({ dow: "WED", day: "9", mon: "Dec" });
   });
-  it("a backdated send is not listed under Today, and a close counts its silence from the sent date", () => {
+  /* Feed live v1 (baked decision): the feed is ordered by when the writer did it, so a backdated send logged on 29 Oct
+     sits on 29 Oct (it was kept off the feed by its sent date before); the real day goes in the sentence (Phase 3). */
+  it("a backdated send sits on the day it was logged, and a close counts its silence from the sent date", () => {
     const sent = q("q1", "a1", QueryStatus.NO_RESPONSE, "2026-06-15T11:00:00.000Z", "2026-10-29T11:03:00.000Z");
     const acts = [
       { id: "s", queryId: "q1", manuscriptId: "ms-1", date: "2026-10-29T11:00:00.000Z", eventKey: "query_sent", resultingStatus: QueryStatus.QUERIED, activityType: "QUERY_SENT", description: "" },
       { id: "c", queryId: "q1", manuscriptId: "ms-1", date: "2026-10-29T11:03:00.000Z", eventKey: "closed_no_reply", resultingStatus: QueryStatus.NO_RESPONSE, activityType: "STATUS_CHANGE", description: "" },
     ] as unknown as Activity[];
-    const e = feedEntries({ activities: acts, queries: [sent], agents: [TESSA], manuscripts: [MS], now: NOW, seenAt: null, honestDates: true });
-    expect(e.find((x) => x.id === "s")).toBeUndefined(); // 15 June is outside the 30-day window — never "Today"
+    const e = feedEntries({ activities: acts, queries: [sent], agents: [TESSA], manuscripts: [MS], now: NOW, seenAt: null });
+    const send = e.find((x) => x.id === "s")!;
+    expect(send.at).toBe(Date.parse("2026-10-29T11:00:00.000Z"));
+    expect(send.realAt).toBe(Date.parse("2026-06-15T11:00:00.000Z"));
     const close = e.find((x) => x.id === "c")!;
     expect(close.say.map((s) => s.t).join("")).not.toContain("minutes");
   });

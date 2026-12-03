@@ -20,6 +20,7 @@ import { ActivityType, type Activity, type Agent, type Manuscript, ManuscriptSta
 import type { FeedSeg } from "./dashFeed";
 import type { ActivityInput } from "./activityWrite";
 import { CLOSED_DETAIL } from "./agentList";
+import { feedAt } from "./feedAt";
 
 /* ── 1 · the subject ───────────────────────────────────────────────────────────────────────────── */
 
@@ -261,7 +262,8 @@ const keyOf = (name: string | undefined, agency: string | undefined) => `${(name
 export function foldAgentBursts(activities: readonly Activity[]): Activity[] {
   const isUpd = (a: Activity) => a.activityType === ActivityType.AGENT_UPDATED && !a.batchCount && !a.queryId
     && (!!a.subjectName || !!a.subjectAgency);
-  const t = (a: Activity) => new Date(a.date).getTime();
+  /* Feed live v1: the burst is in the time the writer did it (`feedAt`) */
+  const t = (a: Activity) => feedAt(a);
   const upd = activities.filter(isUpd).slice().sort((x, y) => t(y) - t(x));
   type Burst = { head: Activity; keys: Set<string>; oldestAt: number; groups: Set<string>; previousName?: string; changedTo?: string; agency?: string };
   const bursts: Burst[] = [];

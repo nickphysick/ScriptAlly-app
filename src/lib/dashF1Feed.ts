@@ -21,7 +21,7 @@
  * only while the query still stands at the request (`FeedEntry.need`).
  */
 import { ActivityType, QueryStatus, type Agent, type Manuscript, type Query } from "../types";
-import { agentHref, feedClock, MANUSCRIPTS_HREF, provenanceOf, sayText, type FeedEntry, type FeedSeg } from "./dashFeed";
+import { agentHref, feedClock, realDayOn, MANUSCRIPTS_HREF, provenanceOf, sayText, type FeedEntry, type FeedSeg } from "./dashFeed";
 import type { DrawerEvent, FeedFilter } from "./dashFeedDrawer";
 import { anyToMs } from "./qcStages";
 import { dayMonth } from "./dates";
@@ -215,14 +215,14 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
     if (by != null) figs.push({ label: "Send by", value: dayMonth(by) });
   } else if (kind === "offer") {
     say = e.status === QueryStatus.SIGNED ? (n) => [{ t: "You signed with " }, p(n)] : (n) => [p(n), { t: " offered to represent " }, ...book];
-    const offerMs = span?.startMs ?? e.at;
+    const offerMs = span?.startMs ?? e.realAt;
     if (sentMs != null) figs.push({ label: "Weeks querying", value: String(Math.max(0, Math.round((offerMs - sentMs) / (7 * DAY)))) });
     const by = anyToMs(q.offerResponseDeadline);
     if (by != null) figs.push({ label: "Reply by", value: dayMonth(by) });
   } else {
     const full = e.status === QueryStatus.FULL_SENT;
     say = (n) => [{ t: full ? "Your full manuscript is with " : "Your partial is with " }, p(n)];
-    const sendMs = span?.startMs ?? e.at;
+    const sendMs = span?.startMs ?? e.realAt;
     if (full && typeof ms?.wordCount === "number" && ms.wordCount > 0) figs.push({ label: "Words", value: ms.wordCount.toLocaleString("en-GB") });
     if (sentMs != null) figs.push({ label: "Days since query", value: String(days(sentMs, sendMs)) });
     if (!full && prev && prev.status === QueryStatus.PARTIAL_REQUESTED) figs.push({ label: "Days to send", value: String(days(prev.startMs, sendMs)) });
@@ -235,6 +235,10 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
     const named = pieces.map((p) => ({ name: p.key === "sample" ? "Opening sample" : p.label, version: (p.value ?? "").trim() }));
     mats = named.length ? named.slice(0, 3) : null;
   }
+  /* Feed live v1: the real day, where it is not the logged day, straight after the sentence's names (the open card's top
+     and the collapsed row alike); the stops and figures keep their own real dates */
+  const on = realDayOn(e.realAt, e.at);
+  if (on) { const bare = say; say = (n) => [...bare(n), { t: on, when: true }]; }
   /* ⚠️ A NAME IS NEVER SAID TWICE (feed wording v1): a nameless agent's agency IS its name, so it is said once */
   const agencyOnce = provenanceOf(who, agency);
   const headline = say(first);
@@ -246,7 +250,8 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
     type: "big", id: e.id, kind, dir: e.dir, queryId: q.id, status: e.status,
     headline, top: say(who),
     figs: figs.slice(0, 2), stops: journeyStops(row, q, !!e.need, ctx.now), pkg, mats,
-    sub, time: feedClock(e.at),
+    /* Feed live v1: the logged time (`at` is `feedAt`); none where the entry has none (an old row given a day only) */
+    sub, time: e.noClock ? "" : feedClock(e.at),
   };
 }
 
@@ -278,6 +283,9 @@ function sentTogether(group: readonly DrawerEvent[], ctx: F1Ctx): F1Mini {
     if (i > 0) say.push({ t: i === people.length - 1 ? " and " : ", " });
     say.push(n);
   });
+  /* Feed live v1: every send in the group shares one real day (`f1Days` groups them so); it goes after the names */
+  const on = realDayOn(group[0].entry.realAt, group[0].entry.at);
+  if (on) say.push({ t: on, when: true });
   const last = group[0];
   /* several queries: no one query to open, so no row click — only the names */
   return { ...miniOf(last), id: `sent-${group.map((g) => g.entry.id).join("+")}`, say, go: null };
@@ -299,12 +307,17 @@ export function f1Days(events: readonly DrawerEvent[], filter: FeedFilter, ctx: 
     if (last && last.key === key) last.evs.push(ev); else groups.push({ key, evs: [ev] });
   }
   return groups.map(({ key, evs }) => {
-    const sends = evs.filter((ev) => isQuerySend(ev.entry));
+    /* Feed live v1: the sends logged on one day share a row only where they also share a REAL day, so the row's one date
+       clause is true of every name in it; each set sits where its newest send stands */
+    const realKey = (ev: DrawerEvent) => midnight(Number.isFinite(ev.entry.realAt) ? ev.entry.realAt : ev.entry.at);
+    const sendSets = new Map<number, DrawerEvent[]>();
+    for (const ev of evs) if (isQuerySend(ev.entry)) sendSets.set(realKey(ev), [...(sendSets.get(realKey(ev)) ?? []), ev]);
     const items: F1Item[] = [];
-    let sentPlaced = false;
+    const placed = new Set<number>();
     for (const ev of evs) {
-      if (isQuerySend(ev.entry) && sends.length > 1) {
-        if (!sentPlaced) { items.push(sentTogether(sends, ctx)); sentPlaced = true; }
+      const sends = isQuerySend(ev.entry) ? sendSets.get(realKey(ev)) ?? [] : [];
+      if (sends.length > 1) {
+        if (!placed.has(realKey(ev))) { items.push(sentTogether(sends, ctx)); placed.add(realKey(ev)); }
         continue;
       }
       const kind = bigKind(ev.entry);

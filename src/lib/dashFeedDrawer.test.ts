@@ -7,7 +7,7 @@ import { drawerDays, drawerEvents, drawerSummary, earlierWindow, todayCount, win
 const NOW = new Date(2026, 9, 9, 15, 0, 0);
 const at = (d: number, h = 10) => new Date(2026, 9, d, h).getTime();
 const e = (id: string, t: number, dir: "in" | "out", over: Partial<FeedEntry> = {}): FeedEntry => ({
-  id, at: t, time: "10:00am", dayLabel: "", pill: "Partial requested", status: QueryStatus.PARTIAL_REQUESTED, state: "you", app: false,
+  id, at: t, realAt: t, time: "10:00am", dayLabel: "", pill: "Partial requested", status: QueryStatus.PARTIAL_REQUESTED, state: "you", app: false,
   say: [{ t: "x" }], provenance: "", action: null, requery: null, queryId: "q1", isNew: false,
   dir, activityType: "Status Changed", who: "A", agency: "Agency", need: null, met: null, ...over,
 });
