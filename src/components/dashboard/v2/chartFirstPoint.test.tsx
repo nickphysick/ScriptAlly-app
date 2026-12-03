@@ -5,9 +5,13 @@
  * DASHBOARD CHART: FIRST POINT v1 — the locks (the rendered band is tests/e2e/dashChartFirstPoint.measure.ts, C1).
  *   CFP-1 Active draws the first point exactly when `chartEmpty` says "first" — never for "between", never for an
  *         ordinary chart; "between" draws Between rounds over the line
+ *   CFP-2 the band decides the pill's line by measuring (a ResizeObserver on the band row), never by a breakpoint, and
+ *         the "under" layout puts the pill on its own line beneath the title
  */
 import { describe, expect, it } from "vitest";
 import React from "react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryStatus, type Agent, type Query } from "../../../types";
 import { Dash2Active } from "./Dash2Active";
@@ -54,5 +58,23 @@ describe("CFP-1 · the first point shows exactly when chartEmpty says first", ()
     const h = draw(YESTERDAY, 1);
     expect(h).not.toContain('data-d2="first"');
     expect(h).not.toContain('data-d2="chart-head"');
+  });
+});
+
+describe("CFP-2 · the band measures, never a breakpoint", () => {
+  const src = readFileSync(resolve(__dirname, "./Dash2Active.tsx"), "utf8");
+  const css = readFileSync(resolve(__dirname, "./dash2Active.css"), "utf8");
+  it("a ResizeObserver on the band row decides `data-pill`", () => {
+    expect(src).toMatch(/closest<HTMLElement>\(".os-bandrow"\)/);
+    expect(src).toMatch(/ro\?\.observe\(row\)/);
+    expect(src).toContain('pill: change ? (under ? "under" : "beside") : undefined');
+  });
+  it("'under' wraps the row: the toggle on the first line, a full-width break, then the pill", () => {
+    const rule = css.slice(css.indexOf("Dashboard chart: first point v1"));
+    expect(rule).toMatch(/\[data-pill="under"\] \.os-bandrow \{ flex-wrap: wrap;/);
+    expect(rule).toMatch(/\[data-pill="under"\] \.os-bandrow > \.d22-brk \{ order: 2; flex: 0 0 100%;/);
+    expect(rule).toMatch(/\[data-pill="under"\] \.os-bandrow > \.d2-bpill \{ order: 3; \}/);
+    /* no breakpoint touches the pill */
+    expect(css).not.toMatch(/@media[^{]*\{[^}]*d2-bpill/);
   });
 });

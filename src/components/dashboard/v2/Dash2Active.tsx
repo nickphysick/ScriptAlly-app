@@ -24,7 +24,9 @@
  *             at the first week and beside it "Queried {agent}" (600) over "{agency} · {date}" (muted).
  *   between — `BETWEEN`'s headline and line over the ordinary line, its scale's top at `BETWEEN_HEADROOM` × the peak so
  *             the plateau sits under the words.
- * Sent and How it's going are untouched.
+ * Sent and How it's going are untouched. THE BAND: the pill ("+N this week") sits beside the title while title, pill
+ * and toggle fit on one line; when they don't (measured, `ResizeObserver` on the band row — never a breakpoint, so it
+ * holds at any zoom) it drops onto its own line under the title, inside the band, and the toggle keeps the first line.
  *
  * ⚠️ EVERY FIGURE IS AN EXISTING DERIVATION (lib/dash2): Active's totals are the ledger's weekly stock and its card's
  * rows are `weekMix` folded by `weekCallout`; Sent counts each query once at its first-sent date. A query with no sent
@@ -193,13 +195,40 @@ export const Dash2Active: React.FC<{
   const undated = useMemo(() => (loading ? [] : undatedSentIds(queries)), [loading, queries]);
   const change = mode !== "going" && fresh > 0 ? (mode === "sent" ? `${fresh} this week` : `+${fresh} this week`) : null;
 
+  /* the band: does title + pill + toggle fit on one line? Measured from the items' own widths (the title never wraps,
+     so its scrollWidth is its text however the row squeezes it), never a breakpoint. */
+  const titleRef = useRef<HTMLSpanElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
+  const togRef = useRef<HTMLSpanElement | null>(null);
+  const [under, setUnder] = useState(false);
+  useLayoutEffect(() => {
+    const t = titleRef.current;
+    const row = t?.closest<HTMLElement>(".os-bandrow") ?? null;
+    if (!t || !row) return undefined;
+    const h2 = t.closest<HTMLElement>("h2") ?? t;
+    const fit = () => {
+      const p = pillRef.current;
+      if (!p) { setUnder(false); return; }
+      const meta = togRef.current?.closest<HTMLElement>(".d2-meta") ?? togRef.current;
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const need = h2.scrollWidth + p.scrollWidth + (meta?.offsetWidth ?? 0) + 2 * gap;
+      setUnder(need > row.clientWidth);
+    };
+    fit();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+    ro?.observe(row); ro?.observe(h2); if (pillRef.current) ro?.observe(pillRef.current);
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) fit(); });
+    return () => { live = false; ro?.disconnect(); };
+  }, [title, change, mode, loading]);
+
   return (
     <Frame tone="navy" label="Active queries" probe="active" loading={loading} className="d22-chart"
-      data={{ mode }}
-      title={<span data-d2="chart-count">{title}</span>}
-      after={change ? <span className="d2-bpill" data-d2="this-week">{change}</span> : null}
+      data={{ mode, pill: change ? (under ? "under" : "beside") : undefined }}
+      title={<span ref={titleRef} data-d2="chart-count">{title}</span>}
+      after={change ? <>{under && <i className="d22-brk" aria-hidden="true" />}<span ref={pillRef} className="d2-bpill" data-d2="this-week">{change}</span></> : null}
       meta={
-        <span className="d22-tog" role="tablist" aria-label="Chart" data-d2="chart-toggle">
+        <span ref={togRef} className="d22-tog" role="tablist" aria-label="Chart" data-d2="chart-toggle">
           {(going ? (["active", "sent", "going"] as const) : (["active", "sent"] as const)).map((m) => (
             <button key={m} type="button" role="tab" aria-selected={mode === m} aria-controls="d22-plot" data-m={m} onClick={() => pick(m)}>
               {MODE_LABEL[m]}

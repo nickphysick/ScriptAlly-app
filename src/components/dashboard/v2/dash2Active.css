@@ -98,6 +98,14 @@
 .d58.d2 .d23-undated a:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 2px; }
 
 /* ── Dashboard chart: first point v1 ─────────────────────────────────────────────────────────────────────────────
+   THE BAND: Dash2Active measures whether title + pill + toggle fit on one line (ResizeObserver on the band row) and
+   says so in `data-pill`. "under": the row wraps, the toggle keeps the first line (right), a zero-height break, then the
+   pill on its own line directly under the title. The band grows to fit; nothing is shortened or hidden. */
+.d58.d2 .d22-chart[data-pill="under"] .os-bandrow { flex-wrap: wrap; row-gap: 2px; }
+.d58.d2 .d22-chart[data-pill="under"] .os-bandrow > h2 { order: 0; }
+.d58.d2 .d22-chart[data-pill="under"] .os-bandrow > .d2-meta { order: 1; }
+.d58.d2 .d22-chart[data-pill="under"] .os-bandrow > .d22-brk { order: 2; flex: 0 0 100%; height: 0; }
+.d58.d2 .d22-chart[data-pill="under"] .os-bandrow > .d2-bpill { order: 3; }
 /* THE EMPTY TREATMENTS: fv1's headline (its font tokens), held in the plot whatever the window's height — the 819px rule
    that hid its line was the one-screen chart's, whose plot shrank; this plot is a fixed 270px */
 .d58.d2 .d22-chart .d2-fvhead .fv1-chp { display: block; max-width: 420px; }
