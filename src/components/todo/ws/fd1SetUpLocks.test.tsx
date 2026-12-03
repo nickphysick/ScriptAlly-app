@@ -10,7 +10,9 @@
  *   L3 Hide takes set-up off both pages
  *   L4 no "Example" tag before the first query
  *   L5 the copy appears verbatim
- *   L6 (Dashboard chart: first point v1) every set-up button label is "{label} →", the space never at an element's edge
+ *   L6 (Dashboard chart: first point v1, re-pointed v1.1) every set-up button label is "{label} →" (shared/SetUpGoLabel): the
+ *      space a no-break space outside the arrow's span, never at an element's edge; the arrow nudges on hover and focus,
+ *      and not under reduced motion
  *   (the tour cannot start: fv2PartD.test.tsx)
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -165,16 +167,19 @@ describe("FD1-L5 · the copy, verbatim", () => {
 });
 
 describe("FD1-L6 · every set-up button label is \"{label} →\", with a space no element can swallow", () => {
-  /* the arrow and its space are one string (lib/setUp `setUpGoLabel`): a space that opens or closes an element can
-     collapse (With you's "Add materials→", an inline-block span's leading space) */
+  /* a space that opens or closes an element can collapse (With you's "Add materials→", an inline-block span's leading
+     space). v1.1: the arrow is SetUpGoLabel's own span so it can move, and its space is U+00A0 at the end of the label */
   const edge = /\s<\/[a-z0-9]+>→|>\s+→/;
-  const arrows = (html: string) => (html.match(/→/g) ?? []).length;
+  const ARROW = '<span class="su-ar" aria-hidden="true">→</span>';
+  const arrows = (html: string) => html.split(ARROW).length - 1;
+  const spaced = (html: string) => html.split(ARROW).slice(0, -1).filter((before) => /[^\s>]\u00a0$/.test(before)).length;
   it("the start card, With you's set-up focus and rows, and the To-do pile and desk", () => {
     const pre = dash(), preTodo = todo();
     fx.queries = [query];
     const d = dash(), t = todo();
     for (const [where, h] of [["start card", pre], ["With you", d], ["To-do (pre-query)", preTodo], ["To-do", t]] as const) {
       expect(arrows(h), `${where}: a population`).toBeGreaterThan(0);
+      expect(spaced(h), `${where}: every set-up arrow has its no-break space before it`).toBe(arrows(h));
       expect(h, where).not.toMatch(edge);
     }
     /* the focus button, the one that read "Add materials→": an account whose agent is complete has no real task, so
@@ -188,6 +193,15 @@ describe("FD1-L6 · every set-up button label is \"{label} →\", with a space n
     );
     expect(f, "a population: the set-up focus card").toContain('data-fd1="su-focus"');
     expect(f).not.toMatch(edge);
-    expect(f).toMatch(/data-fd1="su-go"[^>]*>[^<]+ →<\/button>/);
+    expect(f).toMatch(/data-fd1="su-go"[^>]*>[^<]+\u00a0<span class="su-ar" aria-hidden="true">→<\/span><\/button>/);
+  });
+  it("the nudge: the arrow steps 4px right on the button's hover and keyboard focus, and not under reduced motion", () => {
+    const css = readFileSync(resolve(__dirname, "../../shared/setUpGoLabel.css"), "utf8");
+    expect(css).toMatch(/\.su-ar \{ display: inline-block; transition: transform 200ms ease; \}/);
+    expect(css).toMatch(/:is\(button, a, \[role="button"\]\):is\(:hover, :focus-visible\) \.su-ar \{ transform: translateX\(4px\); \}/);
+    const reduced = css.slice(css.indexOf("prefers-reduced-motion: reduce"));
+    expect(css).toContain("prefers-reduced-motion: reduce");
+    expect(reduced).toMatch(/\.su-ar \{ transition: none; \}/);
+    expect(reduced).toMatch(/:focus-visible\) \.su-ar \{ transform: none; \}/);
   });
 });

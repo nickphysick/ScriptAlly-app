@@ -49,7 +49,7 @@ describe("FV2-C · the still writing path's Getting started", () => {
     const a = { id: "a1", name: "Tessa Rowe" } as unknown as Agent;
     const html = page(ms(ManuscriptStatus.DRAFTING), { agents: [a], versions: [v] });
     expect(rowsOf(html)).toEqual(["manuscript:done", "comps:current", "agent:done", "letter:done", "ready:todo"]);
-    expect(html).toContain(">Add comparable titles →<");
+    expect(html).toContain(">Add comparable titles\u00a0<span class=\"su-ar\" aria-hidden=\"true\">→</span><");
   });
   it("a ready book keeps the ready path's rows", () => {
     expect(rowsOf(page(ms(ManuscriptStatus.READY_TO_QUERY))).map((r) => r.split(":")[0])).toEqual(["manuscript", "agent", "query", "materials", "comps"]);

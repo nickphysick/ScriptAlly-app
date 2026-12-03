@@ -194,8 +194,7 @@
   flex-direction: column;
   min-height: 0;
   /* ⚠️ EACH CARD IS A SIZE CONTAINER, so a title scales with ITS card and not with the window — the
-     narrow closed card steps its title down while the wide feed beside it does not. A container
-     query cannot restyle the container itself, which is why `--stand` is on `.os-frame`. */
+     narrow closed card steps its title down while the wide feed beside it does not. */
   container-type: inline-size;
 }
 /**
@@ -242,10 +241,6 @@
   min-width: 0;
 }
 .os-bandrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
-/* ⚠️ THE ACTIVE CARD'S BAND ROW WRAPS (the v34 mockup, 19 Sep) — it holds the title AND the range
-   control, 16px apart. Side by side the band is still 62px; when the card is too narrow for both, the
-   control drops to its own line INSIDE the band (see the container rule in §5) and the band is 97. */
-.os-lead .os-bandrow { gap: 16px; row-gap: 11px; flex-wrap: wrap; justify-content: flex-start; }
 /* ⚠️ THE CHIP IS AN OUTLINE ON THE NAVY, NOT A FILL. A filled chip on a solid band reads as a second
    surface inside the header; the outline reads as a label on it. Cream at .85 against cream text at
    full, so the chip sits under the title rather than beside it in weight. */
@@ -256,11 +251,6 @@
   padding: 5px 11px;
 }
 .os-band button.os-mini:hover { border-color: rgba(245, 241, 235, 0.55); color: #f5f1eb; }
-/* the short campaign's quiet suffix — "SINCE 2 SEP" */
-.os-since {
-  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(245, 241, 235, 0.6); white-space: nowrap; margin-right: auto; padding-top: 6px;
-}
 
 /* the head: title and eyebrow at the left, one chip at the right */
 .os-hd {
@@ -442,145 +432,7 @@ button.os-mini:hover { border-color: rgba(28, 19, 15, 0.3); }
 .os-qarow:hover .os-qarowlab { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(28, 19, 15, 0.3); }
 
 /* ══ §5 · THE CHART ═══════════════════════════════════════════════════════════════════════════ */
-/**
- * ⚠️ `--stand` IS THE WIDTH KEPT CLEAR FOR THE MENTOR, AND IT IS ON THE FRAME, NOT THE CARD. The card
- * is the size container, and a container query cannot restyle the container element itself — so the
- * `@container` rule below that zeroes it could never reach a value set on `.os-lead`.
- */
-.os-lead > .os-frame { --stand: 70px; }
-/**
- * ⚠️ THE PLOT TAKES ITS HEIGHT FROM THE CARD, AND THE DRAWING NEVER TAKES PART IN LAYOUT. `flex: 1 1 0`
- * with a floor; `.os-acdraw` is absolute inside it. An svg with a viewBox has a ratio of its own, and
- * in the flow that ratio set the card's height — every widening of the window made the whole row
- * taller and it never came back down.
- */
-.os-acplot { position: relative; flex: 1 1 0; min-height: 170px; }
-.os-acdraw {
-  position: absolute; left: 0; top: 0;
-  width: calc(100% - var(--stand)); height: 100%;
-  z-index: 1;
-}
-.os-acdraw > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-.os-acweeks { cursor: crosshair; }
-.os-achit { cursor: pointer; }
-/* the white disc scales about its own centre, with the glyph above it, on one clock */
-.os-acdisc { transition: transform 0.15s ease; }
-/* the baseline rule: from the plot's left edge to the frame's inner right edge, under his feet */
-.os-acground {
-  position: absolute; left: 0; right: -22px; top: 92.5%;
-  border-top: 1.5px solid rgba(28, 19, 15, 0.16);
-  z-index: 0;
-}
-/**
- * ⚠️ THE GLYPH LAYER — HTML over the drawing, the same box, inert. A glyph is centred on its disc
- * by the svg's own coordinates (`left`/`top` inline) and scales by the disc's factor.
- */
-.os-acglyphs { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.os-acglyph {
-  position: absolute; width: 19px; height: 19px; border-radius: 50%;
-  display: grid; place-items: center;
-  transform: translate(-50%, -50%) scale(1);
-  transition: transform 0.15s ease;
-  outline-offset: 2px;
-}
-.os-acglyph.at { transform: translate(-50%, -50%) scale(1.25); }
-.os-acglyph:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.os-acglyphn { font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 500; line-height: 1; color: var(--dash-ink); }
-/* two digits inside a 14px ring */
-.os-acglyphn--wide { font-size: 7.5px; letter-spacing: -0.02em; }
 
-/**
- * ⚠️ THE MENTOR LEANS ON THE FRAME'S INNER RIGHT EDGE, AND HIS CLAWS ARE ON THE BASELINE.
- * `right: -22px` is the frame's padding, so his back is flush with the line. The floor in the artwork
- * is 97.05% of the way down the image, and that point sits on the plot's 92.5% — the same fraction
- * `dashChart.PLOT.baseline` draws the line's floor at. Change one and the other is wrong.
- */
-.os-mentor {
-  position: absolute; z-index: 3; right: -22px;
-  height: 150px; top: calc(92.5% - 150px * 0.9705);
-  pointer-events: none;
-  /* the two drawings blend with EACH OTHER and with nothing behind them */
-  isolation: isolate;
-}
-.os-mentor img { display: block; height: 100%; width: auto; transition: opacity 0.16s linear; }
-/* ⚠️ `plus-lighter` — ADDITIVE. With the first going 1→0 as the second goes 0→1 on one linear clock,
-   the pair always sums to 100% and the white card never shows through his chest mid-fade. */
-.os-mentor-b { position: absolute; inset: 0; opacity: 0; mix-blend-mode: plus-lighter; }
-.os-lead:hover .os-mentor-a, .os-lead:focus-within .os-mentor-a { opacity: 0; }
-.os-lead:hover .os-mentor-b, .os-lead:focus-within .os-mentor-b { opacity: 1; }
-
-/**
- * ⚠️ ONE SLOT PER WEEK, UNDER THE DRAWING AND NOT UNDER THE MENTOR. The bar is the slot's own
- * `::before`, so it cannot drift from the label it belongs to; `flex: 1 1 0` with `min-width: 0`
- * keeps the bars even however long a label is, and `nowrap` keeps a date on one line.
- */
-.os-acx {
-  display: flex;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  line-height: 1.5;
-  color: var(--sp-quiet);
-  margin-top: 8px;
-  margin-right: var(--stand);
-  flex: none;
-}
-/* The line under the axis for live queries the chart cannot place (import-truth). The card's own
-   sentence dress, as `.os-sparse span`; it takes its height from the plot, which is the flexible part. */
-.os-acmore {
-  flex: none;
-  margin: 6px var(--stand) 0 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.3;
-  color: var(--sp-quiet);
-}
-.os-acx span { flex: 1 1 0; min-width: 0; white-space: nowrap; text-align: center; position: relative; padding-top: 10px; min-height: 25.8px; box-sizing: border-box; }
-.os-acx span::before {
-  content: "";
-  position: absolute; left: 4px; right: 4px; top: 0;
-  height: 4px; border-radius: 2px;
-  background: var(--dash-stone);
-}
-.os-acx span.hot::before { background: var(--dash-rose); }
-.os-acx span.at { color: var(--dash-ink); }
-.os-acx span.at::before { background: var(--dash-navy); }
-/* under 560px of CARD, every other week keeps its bar and loses its words */
-@container (max-width: 560px) { .os-acx span:nth-child(even) { font-size: 0; } }
-/* a safety net: with row one's tracks this cannot happen above the ≤1279 step */
-@container (max-width: 350px) {
-  .os-mentor { display: none; }
-  .os-lead > .os-frame { --stand: 0px; }
-  .os-acground { right: 0; }
-}
-
-.os-sparse { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 16px; }
-.os-sparse.on { display: grid; }
-.os-sparse span { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 13.5px; color: var(--sp-quiet); }
-
-/* ── the range control: the whole campaign, and the eight weeks in view — IN THE NAVY BAND ──────
-   (the v34 mockup, 19 Sep; it sat under the date axis in v33, with two labels, both retired) */
-.os-mm { margin: 0 0 0 auto; flex: 0 1 178px; min-width: 120px; max-width: 200px; display: block; }
-.os-mm--arrive { animation: os-mm-in 1.1s ease both; }
-@keyframes os-mm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.os-mmtrack {
-  position: relative; height: 24px; border-radius: 7px; overflow: hidden; touch-action: pan-y;
-  background: rgba(245, 241, 235, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(245, 241, 235, 0.2);
-}
-.os-mmtrack > svg { display: block; width: 100%; height: 24px; }
-.os-mmwin {
-  position: absolute; top: 0; bottom: 0; box-sizing: border-box;
-  background: rgba(245, 241, 235, 0.24); border: 1.5px solid #f5f1eb; border-radius: 7px;
-  cursor: grab;
-}
-.os-mmwin:active { cursor: grabbing; }
-.os-mmwin:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
-.os-mmwin i { position: absolute; top: 6px; bottom: 6px; left: 4px; width: 2px; border-radius: 2px; background: #f5f1eb; }
-.os-mmwin i + i { left: auto; right: 4px; }
-/* ⚠️ NEVER HIDDEN. 470px of CARD or less — a 1280px window — and the control takes the full line
-   beneath the title, still inside the band. */
-@container (max-width: 470px) { .os-mm { flex-basis: 100%; max-width: none; margin-left: 0; } }
 
 /* ══ §6 · CLOSED ══════════════════════════════════════════════════════════════════════════════ */
 .os-clpie { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 6px 0 2px; }
@@ -675,30 +527,6 @@ button.os-mini:hover { border-color: rgba(28, 19, 15, 0.3); }
 .os-tip.on { opacity: 1; transform: none; transition: opacity 0.16s 0.28s, transform 0.16s 0.28s; }
 .os-tip.pinned { pointer-events: auto; transition-delay: 0s !important; background: rgba(255, 253, 250, 0.93); border-color: rgba(28, 19, 15, 0.3); }
 .os-tip p { margin: 0; }
-.os-tip-ey { font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-quiet); }
-.os-tip-big { font-family: var(--os-type, "Courier New", Courier, monospace); font-size: 20px; line-height: 1.15; margin-top: 5px !important; }
-.os-tip-name { font-size: 19px; }
-.os-tip-sub { font-size: 13px; line-height: 1.45; color: var(--sp-muted); margin-top: 3px !important; }
-.os-tip-sub i { font-style: italic; }
-.os-tip-list { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(28, 19, 15, 0.11); display: grid; gap: 8px; }
-.os-tip-list li { display: grid; grid-template-columns: 16px 1fr; gap: 9px; align-items: start; font-size: 13.5px; line-height: 1.4; }
-.os-tip-list li > span, .os-tip-list li b, .os-tip-list li em { font-family: inherit; }
-.os-tip-list li b { font-weight: 600; }
-.os-tip-list li em { display: block; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sp-quiet); margin-top: 3px; }
-.os-tip-list li em:only-child { margin-top: 0; }
-.os-tip-list li.os-tip-st { grid-template-columns: 16px 1fr auto; align-items: center; }
-.os-tip-list li.os-tip-st b { font-variant-numeric: tabular-nums; }
-.os-tip-st--undated { color: var(--sp-muted); }
-.os-tip-st--undated i { width: 16px; height: 16px; box-sizing: border-box; border: 1px dashed rgba(28, 19, 15, 0.3); border-radius: 50%; display: block; }
-.os-tip-list--plain { gap: 5px; }
-.os-tip-list--plain li { display: block; font-size: 13px; color: var(--sp-muted); }
-.os-tip-link, .os-tip-rowlink {
-  font: inherit; color: #1c130f; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
-  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(28, 19, 15, 0.3);
-}
-.os-tip-link { display: inline-block; margin-top: 10px; font-size: 13px; }
-.os-tip-rowlink { text-decoration: none; }
-.os-tip-rowlink:hover { text-decoration: underline; }
 
 /* ══ §6c · THE GREETING'S SHADOW ═══════════════════════════════════════════════════════════════
    Behind the cards, inert, absolute inside the content — it scrolls with the page — and FREE TO RUN UP

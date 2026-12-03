@@ -1,0 +1,8 @@
+/* Dashboard chart: first point v1.1, Phase 3 — the set-up arrow's nudge (SetUpGoLabel.tsx): 4px right, 200ms, ease, on the
+   button's own hover and keyboard focus; the motion With you's head arrow has (dash59.css `.d2-ar`). */
+.su-ar { display: inline-block; transition: transform 200ms ease; }
+:is(button, a, [role="button"]):is(:hover, :focus-visible) .su-ar { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .su-ar { transition: none; }
+  :is(button, a, [role="button"]):is(:hover, :focus-visible) .su-ar { transform: none; }
+}

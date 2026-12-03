@@ -118,10 +118,6 @@
 .d58 .df1-q :is(.d58-active > .os-card, .d60-card):hover { transform: none; box-shadow: none; }
 .d58 .df1-q :is(.d58-active > .os-card, .d60-card) > .os-frame { border: 0; border-radius: 0; }
 .d58 .df1-q .os-band { display: none; }
-/* the note under the axis is removed here; the hawk is at most 138px */
-.d58 .df1-q .os-acmore { display: none; }
-.d58 .df1-q .os-mentor { height: min(138px, 78%); }
-.d58 .df1-q .os-lead .os-acplot { margin-top: 14px; }
 /* Closed: the built ring and legend, centred in the card */
 .d58 .df1-q .d60-closed .d60-hb { flex: 1 1 0; justify-content: center; }
 

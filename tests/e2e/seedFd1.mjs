@@ -16,6 +16,10 @@
  *   all-done                                     agent, query, letter and synopsis, three comparable titles
  *   first-today                                  one agent, one query sent TODAY (the chart's first point)
  *   all-closed                                   six agents, six queries, every one closed (Between rounds)
+ *   first-ten                                    one agent, one query sent TEN DAYS ago and still open (first point v1.1)
+ *   two-sent                                     two agents, two open queries (the ordinary chart)
+ *   one-closed                                   one agent, one query, closed (Between rounds, "Your query is closed.")
+ *   three-closed                                 three agents, three queries, every one closed (Between rounds, plural)
  * The e2e run imports a snapshot and exports nothing, so what this writes is gone when the run ends.
  */
 import { readFileSync } from "node:fs";
@@ -58,11 +62,16 @@ const STATES = {
   "ready-week": { stage: "starting", status: "Ready to Query", agents: 6, queries: 6, letter: true },
   "imported": { stage: "early", status: "Querying", agents: 14, queries: 14, old: true, gaps: true },
   "all-done": { stage: "starting", status: "Querying", agents: 1, queries: 1, letter: true, synopsis: true, comps: 3 },
-  /* Dashboard chart: first point v1 — the chart's two empty treatments (lib/dashFirstVisit `chartEmpty`). "first" needs
-     under two days on the record, so this account's one query is sent TODAY; ready-query's (yesterday) is not "first". */
+  /* Dashboard chart: first point v1 — the chart's two empty treatments (lib/dashFirstVisit `chartEmpty`). v1 made
+     "first" need under two days on the record, so this account's one query is sent TODAY (v1.1 dropped that rule). */
   "first-today": { stage: "starting", status: "Ready to Query", agents: 1, queries: 1, today: true },
   /* every query closed: Between rounds */
   "all-closed": { stage: "early", status: "Querying", agents: 6, queries: 6, closed: true, letter: true },
+  /* Dashboard chart: first point v1.1 — "first" is now one query sent and still open, however long ago */
+  "first-ten": { stage: "starting", status: "Querying", agents: 1, queries: 1, sentDays: 10 },
+  "two-sent": { stage: "starting", status: "Querying", agents: 2, queries: 2 },
+  "one-closed": { stage: "early", status: "Querying", agents: 1, queries: 1, closed: true },
+  "three-closed": { stage: "early", status: "Querying", agents: 3, queries: 3, closed: true },
 };
 
 async function wipe(uid) {
@@ -99,7 +108,7 @@ for (const [key, s] of Object.entries(STATES)) {
     });
   }
   for (let i = 0; i < s.queries; i++) {
-    const sent = s.today ? 0 : s.closed ? 40 + i * 4 : s.old ? 20 + i * 6 : i + 1;
+    const sent = s.today ? 0 : s.sentDays !== undefined ? s.sentDays + i : s.closed ? 40 + i * 4 : s.old ? 20 + i * 6 : i + 1;
     await u.collection("queries").doc(`fd1-q-${i}`).set({
       id: `fd1-q-${i}`, userId: uid, manuscriptId: msId, agentId: `fd1-ag-${i}`, status: s.closed ? "Rejected" : "Queried", sendMethod: "Email",
       dateSent: ymd(sent), personalisationNotes: "", packageId: "",

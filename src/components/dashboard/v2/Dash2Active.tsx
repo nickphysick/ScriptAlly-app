@@ -18,7 +18,7 @@
  *
  * DASHBOARD CHART: FIRST POINT v1 (ref design-refs/dashboard-first-days-v1.html, "First query in"): Active gives the
  * chart's two empty treatments a live reader. `chartEmpty` (lib/dashFirstVisit) decides, by its own rule and nothing
- * else — "first" under two days on the record (the daily ledger, the reading OneScreenChart gave it), "between" once
+ * else — "first" while exactly one query has been sent and it is still open, however long ago (v1.1), "between" once
  * every query has closed:
  *   first   — in place of the line: `FIRST_POINT`'s headline and line, the four weeks from the query's, one navy point
  *             at the first week and beside it "Queried {agent}" (600) over "{agency} · {date}" (muted).
@@ -36,7 +36,6 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./dash2Active.css";
 import { createPortal } from "react-dom";
 import type { Activity, Agent, Query } from "../../../types";
-import { activeTitle } from "../OneScreenChart";
 import {
   ADD_THE_DATES, activityIndex, breakdownFor, dash2Weeks, dateLabels, queriesSent, sentCount, UNDATED_FROM, undatedSentIds, undatedSentLine, sentThisWeek, sentWeekAria, sentWeeks, visibleWeeks, weekAria,
 } from "../../../lib/dash2";
@@ -48,7 +47,6 @@ import { QueryStatus } from "../../../types";
 import { goingHeading, goingSub, type HowItsGoing } from "../../../lib/dash3";
 import { STAGE_COLOURS, stageInk } from "../../../lib/stageColours";
 import { BETWEEN, BETWEEN_HEADROOM, FIRST_POINT, chartEmpty } from "../../../lib/dashFirstVisit";
-import { dailyLedger } from "../../../lib/oneScreen";
 
 export const PLOT_H = 270;
 export const EDGE = 22;
@@ -67,6 +65,15 @@ const SENT_AGENTS = 3;
 export const FIRST_X = EDGE + 8;
 /** …and its height over the baseline (the ref's 18) */
 const FIRST_LIFT = 18;
+
+/** "18 active queries" · "1 active query" · "No active queries" — and, when queries are live but none has a sent date
+ *  the chart can place, how many and why nothing is drawn. Moved here from OneScreenChart (first point v1.1, Phase 4),
+ *  unchanged, when that component was retired. */
+export const activeTitle = (n: number | null, undated = 0): string =>
+  n === null ? "Active queries"
+    : n === 0 && undated > 0
+      ? `${undated.toLocaleString("en-GB")} active ${undated === 1 ? "query has" : "queries have"} no sent date yet.`
+      : n === 0 ? "No active queries" : `${n.toLocaleString("en-GB")} active ${n === 1 ? "query" : "queries"}`;
 
 export type ChartMode = "active" | "sent" | "going";
 export const GOING_TITLE = "How it’s going";
@@ -123,12 +130,11 @@ export const Dash2Active: React.FC<{
   }, [loading, mode]);
 
   const all = useMemo(() => (loading ? [] : dash2Weeks(queries, now)), [loading, queries, now]);
-  /* the chart's empty treatments: chartEmpty's own rule, read off the daily ledger as OneScreenChart read it. ⚠️ READ
-     BEFORE `max` below, which takes Between's headroom. */
-  const sparse = useMemo(() => loading || dailyLedger([...queries], now).length < 2, [loading, queries, now]);
+  /* the chart's empty treatments: chartEmpty's own rule (v1.1: one query sent and still open → first, however old).
+     ⚠️ READ BEFORE `max` below, which takes Between's headroom. */
   const fv = useMemo(
-    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount, sparse })),
-    [loading, queries, agents, activeCount, undatedCount, sparse],
+    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount })),
+    [loading, queries, agents, activeCount, undatedCount],
   );
   const first = fv?.kind === "first" ? fv : null;
   const between = fv?.kind === "between";

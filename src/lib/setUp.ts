@@ -64,10 +64,7 @@ export const SETUP_HIDE_DESK = "Hide setting up";
 export const doneOfFive = (done: number, total = 5): string => `${done} of ${total} done`;
 export const setUpOfFive = (done: number, total = 5): string => `${done} of ${total} set up`;
 export const setUpThings = (n: number): string => `${n} ${n === 1 ? "thing" : "things"} to set up`;
-/** Dashboard chart: first point v1 — EVERY SET-UP BUTTON'S LABEL, "{label} →": one string, the space in it, so no
- *  element boundary can swallow the space (With you's arrow sat in an inline-block span whose leading space collapsed:
- *  "Add materials→"). Locked by fd1SetUpLocks L6. */
-export const setUpGoLabel = (label: string): string => `${label} →`;
+/* Every set-up button's "{label} →" is components/shared/SetUpGoLabel (first point v1.1, Phase 3: the arrow moves again). */
 export const lowerFirst = (s: string): string => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 /** The bubble's greeting: the first visit (one step done), two, three or more. */

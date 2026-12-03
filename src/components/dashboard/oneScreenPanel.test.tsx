@@ -172,7 +172,7 @@ describe("the card is the ref's paper, and it reads its values from tokens", () 
 describe("the band era is over, and nothing of it is left reachable", () => {
   const bare = readFileSync(resolve(__dirname, "./oneScreen.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   /* the page's files since Dashboard v58 */
-  const files = ["OneScreenChart", "v58/Dash58", "v60/Dash60Left", "fd1/StartCard", "fv1/GettingStarted", "v2/Dash2Next" /* re-pointed (first days v1): the sheet is retired */, "fv2/EmptyFeed", "v71/Dash71Task", "v58/Dash58Feed", "v58/Dash58Header", "v105/Dash105Founding"];
+  const files = [/* "OneScreenChart" retired (first point v1.1) */ "v58/Dash58", "v60/Dash60Left", "fd1/StartCard", "fv1/GettingStarted", "v2/Dash2Next" /* re-pointed (first days v1): the sheet is retired */, "fv2/EmptyFeed", "v71/Dash71Task", "v58/Dash58Feed", "v58/Dash58Header", "v105/Dash105Founding"];
 
   it("⚠️ no band rule survives in the sheet", () => {
     for (const sel of [".os-ahead", ".os-th2", ".os-lh", ".os-ll", ".os-bandkey", ".os-lbody"]) {
@@ -201,14 +201,7 @@ describe("the band era is over, and nothing of it is left reachable", () => {
       expect(cssRuleCount(bare, sel), sel).toBe(0);
     }
     expect(bare).not.toContain("::-moz-range-track");
-    const chart = readFileSync(resolve(__dirname, "./OneScreenChart.tsx"), "utf8");
-    expect(chart).not.toContain('type="range"');
-    /* ⚠️ v33 — AND THE GRAIN CHIP WENT TOO. The grain follows the campaign's length now (daily and
-       stepped under twelve weeks, weekly and smoothed after), so there is nothing to state: no grain
-       is named anywhere in the card, and the one control it has is the minimap's window. */
-    const code = chart.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-    expect(code).not.toMatch(/Daily|Weekly|Monthly/);
-    expect(code).not.toContain('data-probe="chart-controls"');
+    /* the chart these operated (OneScreenChart) is itself retired — first point v1.1, Phase 4 */
   });
 });
 
