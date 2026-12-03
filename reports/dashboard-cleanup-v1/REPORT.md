@@ -104,4 +104,6 @@ The K2 red-before is the before run, against the unfixed build. One intermediate
 
 ## Dev
 
-(filled in at deploy)
+- Dev had not moved: it still served `bd9b64234`, this branch's base. The dev line is this branch's tip, pushed as **`dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1`** (980b37ca6).
+- Deployed from a clean checkout of that pushed tip. Dev serves **`index--wZG1vWy.js`**, `release:"980b37ca6"`, verified against the build: https://scriptally-dev.web.app
+- Gates on that tree: tsc 0; build clean; Vitest 1 failed (Phase 6, baseline) / 14292 passed.
