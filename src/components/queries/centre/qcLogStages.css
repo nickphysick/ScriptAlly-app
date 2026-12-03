@@ -28,7 +28,7 @@
   --laq-ink: #1c130f; --laq-mut: #6f645b; --laq-mut2: #9a8f84; --laq-paper: #f6f3ee; --laq-line: #e2d9cc;
   --laq-navy: var(--sp-anthracite); --laq-harbour: #2f4a5c; --laq-rust: var(--sp-rust);
   /* the selected colour (Nick, 2 Dec): a navy tick and outline on the Queried sand. It was the brown of materials fork v1
-     (#9a7233, "the packages/materials object colour"), which Plumage colours retired. The tint is the Queried band,
+     ("the packages/materials object colour", an ochre), which Plumage colours retired. The tint is the Queried band,
      lib/stageColours `STAGE_COLOURS.queried.band` (#efe6d6): change the two together. */
   --laq-sel: #2a3a52; --laq-sel-ink: #2a3a52; --laq-sel-tint: #efe6d6;
   --laq-tw: var(--sp-type); --laq-se: var(--sp-serif); --laq-mono: var(--sp-mono);
@@ -166,6 +166,12 @@
 
 /* v1.2 — WHAT {FIRST} ASKS FOR (the reference's `.asks`): Queried sand, the asks as one wrapping row, a foot under a rule */
 .laq .laq-asks { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #efe7da; animation: laq-fadein .25s ease-out both; }
+/* After testing fixes v3.1 (Nick, 3 Dec): Log a query's "What {First} asks for" is the agent's word, so it sits on the agent
+   card's pale slate with its hairline (Add an agent's --ag-t / --ag-l), apart from the navy-on-sand ticks below it */
+.laq[data-qls="root"] .laq-asks { background: #eef2f6; box-shadow: inset 0 0 0 1px #c3cedb; }
+/* on the slate: "From {First}'s card" at 4.5:1 or better (#7d7268 reads 4.2:1 there), and the slate's hairline above the foot */
+.laq[data-qls="root"] .laq-asks .laq-ah span { color: var(--laq-mut); }
+.laq[data-qls="root"] .laq-asks .laq-af { border-top-color: #c3cedb; }
 .laq .laq-ah { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; }
 .laq .laq-ah b { font: 600 var(--sp-body-size) var(--laq-se); }
 .laq .laq-ah span { margin-left: auto; font: italic 400 13px var(--laq-se); color: #7d7268; }
