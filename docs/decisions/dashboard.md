@@ -2,7 +2,8 @@
 
 ## Current state
 
-- **Newest: Dashboard chart: first point v1.1 (3 Dec; branch `dashboard-chart-first-point-v1-1`, NOT merged): the first point shows while exactly one query has been sent and it is still open, however old; Between rounds says "Your query is closed." for one; every set-up arrow nudges on hover and focus (shared/SetUpGoLabel); OneScreenChart and its styles are deleted.**
+- **Newest: Dashboard clean-up v1 (3 Dec; branch `dashboard-cleanup-v1`, NOT merged): lib/dashPins and lib/dashChart deleted; on Between rounds the "Today" axis label is measured 8px clear of the 0 circle, and the label before it gives way when crowded.**
+- Before it: **Dashboard chart: first point v1.1 (3 Dec; branch `dashboard-chart-first-point-v1-1`, NOT merged): the first point shows while exactly one query has been sent and it is still open, however old; Between rounds says "Your query is closed." for one; every set-up arrow nudges on hover and focus (shared/SetUpGoLabel); OneScreenChart and its styles are deleted.**
 - Before it: **Dashboard chart: first point v1 (3 Dec; branch `dashboard-chart-first-point-v1`, NOT merged): the live Active queries card draws `chartEmpty`'s first point and Between rounds; the band's pill drops under the title when the line can't hold it; one set-up arrow label.** Section below.
 - Before it: **Dashboard first days v1 (2 Dec; branch `dashboard-first-days-v1`, NOT merged) — before the first query one start card leads (no tour, no example dashboard) and every card says in words what it will hold; once querying, set-up is With you's until the fifth step strikes "All set up" or it is hidden.**
 - Before it: Expected back v2.1 (29 Nov; branch `dashboard-expected-back-v2-1`, NOT merged) — one nudge-or-close rule (`nrmnFor` + `policyCloses`, lib/taskPrecedence) at every waiting stage; no nudge offered where no reply means no; "not asked" stays unset.** Section below.
@@ -16,6 +17,12 @@
 - The v33/v34/v16/v37 sections are older builds; their notes hold only where v58–v60 kept the part (the chart card).
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Dashboard clean-up v1 — dashPins/dashChart retired, Today clear of the 0 circle (3 Dec; no ref; report reports/dashboard-cleanup-v1/REPORT.md; branch `dashboard-cleanup-v1`, NOT merged)
+- **lib/dashPins, lib/dashChart and lib/oneScreen `hermiteCoeffs` are deleted.** They belonged to the retired OneScreenChart and had no live importer. Lock: DCU-1 (v2/dashCleanup.test.ts), which also scans for imports.
+- **⚠️ Between rounds only: the "Today" label is MEASURED clear of the 0 circle** (Dash2Active `clearToday`, `TODAY_CLEAR` = 8, `ringOf` reads the circle's box-shadow ring). The label starts right-aligned to the plot's right edge, then moves left to 8px short of the ring; the circle never moves. On a ResizeObserver and fonts-ready, never a fixed width.
+- **The label before "Today" gives way** (`data-yield`, `visibility: hidden`) when the moved label would come within 8px of it, which is the axis's own thinning. The ordinary chart, first point, Sent and How it's going keep the old placement. Locks: DCU-2 (source), tests/e2e/dashCleanup.measure.ts K2.
+- Known and left: Sent's lone-week "Today" overruns the plot (Sent was out of scope).
 
 ## Dashboard chart: first point v1.1 — first point until the second query, one-query Between rounds, the arrow's nudge, OneScreenChart retired (3 Dec; no new ref; report reports/dashboard-chart-first-point-v1-1/REPORT.md; branch `dashboard-chart-first-point-v1-1`, NOT merged)
 - **⚠️ "first" = exactly one query has a sent date, and it is still open (`closedAt` null). Time is not a factor.** `chartEmpty` no longer takes `sparse`. A second send gives the ordinary chart; the one query closing gives "between". Locks: CFP11-1/2 (chartFirstPoint.test.tsx).
