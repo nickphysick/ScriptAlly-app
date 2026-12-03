@@ -96,3 +96,17 @@
 .d58.d2 .d23-undated { margin: 0; padding: 10px 22px 14px; font-family: var(--d58-serif); font-size: 12.5px; line-height: 1.4; color: var(--sp-quiet); }
 .d58.d2 .d23-undated a { color: #1c130f; text-decoration: underline; text-underline-offset: 2px; }
 .d58.d2 .d23-undated a:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 2px; }
+
+/* ── Dashboard chart: first point v1 ─────────────────────────────────────────────────────────────────────────────
+/* THE EMPTY TREATMENTS: fv1's headline (its font tokens), held in the plot whatever the window's height — the 819px rule
+   that hid its line was the one-screen chart's, whose plot shrank; this plot is a fixed 270px */
+.d58.d2 .d22-chart .d2-fvhead .fv1-chp { display: block; max-width: 420px; }
+/* the first point (ref "First query in"): a baseline, one navy point, its label in ink and muted, the week axis in the
+   quiet ink Sent uses (there is no navy fill behind it here) */
+.d58.d2 .d2-fp { position: absolute; inset: 0; pointer-events: none; }
+.d58.d2 .d2-fpbase { position: absolute; left: 8px; right: 8px; height: 1px; background: rgba(28, 19, 15, 0.14); }
+.d58.d2 .d2-fppt { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--d58-navy); transform: translate(-50%, -50%); }
+.d58.d2 .d2-fplab { position: absolute; display: grid; gap: 1px; transform: translateY(-50%); white-space: nowrap; }
+.d58.d2 .d2-fplab b { font-weight: 600; font-size: 14.5px; line-height: 1.3; color: var(--d58-ink); }
+.d58.d2 .d2-fplab span { font-size: 14px; line-height: 1.3; color: var(--sp-muted); }
+.d58.d2 .d2-fp .d2-axis span { color: var(--sp-quiet); }
