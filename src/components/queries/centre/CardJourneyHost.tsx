@@ -128,7 +128,8 @@ export const CardJourneyHost: React.FC<{
     const c = journeyCardOf(live0, row, done);
     return <JourneyQueryCard q={c.q} row={row} agent={agents.find((x) => x.id === live0.agentId) ?? null} queries={(queries as Query[]).map((x) => (x.id === live0.id ? c.q : x))}
       manuscripts={manuscripts} manuscript={manuscripts.find((m) => m.id === live0.manuscriptId) ?? null} packages={scriptDb.packages ?? []} uid={currentUser?.id ?? null}
-      nowMs={nowMs} quietWeeks={quietWeeks} free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={activities} mode={c.mode} draft={c.draft} />;
+      nowMs={nowMs} quietWeeks={quietWeeks} free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={activities} mode={c.mode} draft={c.draft}
+      foldWhenShort={done && kind === "send"} />;
   };
   return <QcCardJourney spec={spec} ctx={ctx} previewOf={previewOf} onSave={onSave} rowOf={rowOf} onClose={onClose} onHandOver={onHandOver} fromCard={fromCard} leaveRef={leaveRef} phone={phone} verb={verb} onPhoneSaved={onPhoneSaved} renderCard={renderCard} />;
 };

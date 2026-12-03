@@ -72,13 +72,15 @@
 .laq.rar .rar-chk.is-on .laq-ck { background: var(--sm, var(--navy)); box-shadow: none; color: #fff; }
 
 /* ── the query's status colour through the form ── */
+/* where a journey has no status colour (--sm unset) a selection falls back to Log a query's: navy on the Queried sand
+   (#2a3a52 on #efe6d6, Nick 3 Dec), never the retired ochre */
 .laq.rar .sa-wk-slider::-webkit-slider-thumb { background: var(--sm, #2a3a52); }
 .laq.rar .sa-wk-slider::-moz-range-thumb { background: var(--sm, #2a3a52); }
-.laq.rar .laq-gt.is-on { box-shadow: inset 0 0 0 1.5px var(--sm, #9a7233); background: var(--st2, #fbf7ef); }
-.laq.rar .laq-gt.is-on .laq-ck { background: var(--sm, #9a7233); }
-.laq.rar .laq-opt:hover { box-shadow: inset 0 0 0 1.5px var(--sm, #9a7233); }
-.laq.rar .laq-opt.is-on { box-shadow: inset 0 0 0 1.5px var(--sm, #9a7233); background: var(--st2, #f6efe2); }
-.laq.rar .laq-opt.is-on .laq-rdo { border-color: var(--sm, #9a7233); background: var(--sm, #9a7233); }
+.laq.rar .laq-gt.is-on { box-shadow: inset 0 0 0 1.5px var(--sm, #2a3a52); background: var(--st2, #efe6d6); }
+.laq.rar .laq-gt.is-on .laq-ck { background: var(--sm, #2a3a52); }
+.laq.rar .laq-opt:hover { box-shadow: inset 0 0 0 1.5px var(--sm, #2a3a52); }
+.laq.rar .laq-opt.is-on { box-shadow: inset 0 0 0 1.5px var(--sm, #2a3a52); background: var(--st2, #efe6d6); }
+.laq.rar .laq-opt.is-on .laq-rdo { border-color: var(--sm, #2a3a52); background: var(--sm, #2a3a52); }
 .laq.rar .laq-nopt.is-on { box-shadow: inset 0 0 0 1.5px var(--sm, var(--navy)); background: var(--st2, #fff); }
 .laq.rar .laq-nopt.is-on .laq-rd { box-shadow: inset 0 0 0 5.5px var(--sm, var(--navy)); }
 .laq.rar .laq-asks { background: var(--sc, #efe7da); }

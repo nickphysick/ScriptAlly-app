@@ -1,0 +1,27 @@
+[
+ {
+  "where": "R4 · qcLogStages.css: no brown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "R4 · qcRespondStages.css: no brown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "R4 · qcCardJourney.css: no brown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "R4 · qcAddAgent.css: no brown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "R4 · previewTilt.css: no brown",
+  "ok": true,
+  "detail": "[]"
+ }
+]

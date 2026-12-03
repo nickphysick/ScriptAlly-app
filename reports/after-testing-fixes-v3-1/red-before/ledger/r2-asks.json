@@ -1,0 +1,47 @@
+[
+ {
+  "where": "R2 · the ask card is the agent's card (not the empty one)",
+  "ok": true,
+  "detail": "card"
+ },
+ {
+  "where": "R2 · the ask card's ground is the pale slate #eef2f6",
+  "ok": false,
+  "detail": "rgb(239, 231, 218)"
+ },
+ {
+  "where": "R2 · a #c3cedb hairline round it",
+  "ok": false,
+  "detail": "none | rgb(28, 19, 15) 0px"
+ },
+ {
+  "where": "R2 · a ticked row is still navy on the sand",
+  "ok": true,
+  "detail": "rgb(239, 230, 214) / rgb(42, 58, 82) 0px 0px 0px 1.5px inset"
+ },
+ {
+  "where": "R2 · heading on the slate ≥ 4.5:1",
+  "ok": true,
+  "detail": "{\"text\":\"What Vera asks for\",\"fg\":\"rgb(28, 19, 15)\",\"bg\":\"rgb(239, 231, 218)\",\"ratio\":14.89}"
+ },
+ {
+  "where": "R2 · from on the slate ≥ 4.5:1",
+  "ok": false,
+  "detail": "{\"text\":\"From Vera's card\",\"fg\":\"rgb(125, 114, 104)\",\"bg\":\"rgb(239, 231, 218)\",\"ratio\":3.82}"
+ },
+ {
+  "where": "R2 · item on the slate ≥ 4.5:1",
+  "ok": true,
+  "detail": "{\"text\":\"Query letter\",\"fg\":\"rgb(28, 19, 15)\",\"bg\":\"rgb(239, 231, 218)\",\"ratio\":14.89}"
+ },
+ {
+  "where": "R2 · foot on the slate ≥ 4.5:1",
+  "ok": true,
+  "detail": "{\"text\":\"I sent what Vera asks for\",\"fg\":\"rgb(91, 79, 71)\",\"bg\":\"rgb(239, 231, 218)\",\"ratio\":6.45}"
+ },
+ {
+  "where": "R2 · READ fit: not on this card",
+  "ok": true,
+  "detail": "absent"
+ }
+]

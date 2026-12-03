@@ -1,0 +1,280 @@
+{
+ "asks": {
+  "kind": "card",
+  "ground": "rgb(238, 242, 246)",
+  "hairline": "rgb(195, 206, 219) 0px 0px 0px 1px inset | rgb(28, 19, 15) 0px",
+  "footRule": "rgb(195, 206, 219)",
+  "tickedGround": "rgb(239, 230, 214)",
+  "tickedRing": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset"
+ },
+ "asksContrast": {
+  "heading": {
+   "text": "What Vera asks for",
+   "fg": "rgb(28, 19, 15)",
+   "bg": "rgb(238, 242, 246)",
+   "ratio": 16.24
+  },
+  "from": {
+   "text": "From Vera's card",
+   "fg": "rgb(111, 100, 91)",
+   "bg": "rgb(238, 242, 246)",
+   "ratio": 5.11
+  },
+  "item": {
+   "text": "Query letter",
+   "fg": "rgb(28, 19, 15)",
+   "bg": "rgb(238, 242, 246)",
+   "ratio": 16.24
+  },
+  "foot": {
+   "text": "I sent what Vera asks for",
+   "fg": "rgb(91, 79, 71)",
+   "bg": "rgb(238, 242, 246)",
+   "ratio": 7.03
+  },
+  "fit": null
+ },
+ "laq900": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 1,
+  "fold": null,
+  "cardH": 484,
+  "stamp": 701.1,
+  "foot": 808
+ },
+ "laq790": {
+  "scale": 0.842,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 1,
+  "fold": null,
+  "cardH": 484,
+  "stamp": 691.1,
+  "foot": 698
+ },
+ "rarFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "rar900": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 574,
+  "stamp": 734.5,
+  "foot": 808
+ },
+ "rar790": {
+  "scale": 0.789,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 574,
+  "stamp": 692.5,
+  "foot": 698
+ },
+ "cjSendFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "cjSend900": {
+  "scale": 0.849,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 3,
+  "fold": null,
+  "cardH": 663,
+  "stamp": 800.8,
+  "foot": 808
+ },
+ "cjSend790": {
+  "scale": 0.78,
+  "scroll": 17,
+  "tight": true,
+  "over": true,
+  "line": false,
+  "steps": 2,
+  "fold": "1 earlier step · show",
+  "cardH": 602,
+  "stamp": 707.8,
+  "foot": 698
+ },
+ "cjCloseFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "cjClose900": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 521,
+  "stamp": 687.6,
+  "foot": 808
+ },
+ "cjClose790": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 521,
+  "stamp": 687.6,
+  "foot": 698
+ },
+ "cjOfferFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "cjOffer900": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 521,
+  "stamp": 687.8,
+  "foot": 808
+ },
+ "cjOffer790": {
+  "scale": 0.86,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 521,
+  "stamp": 685.8,
+  "foot": 698
+ },
+ "cjReopenFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "cjReopen900": {
+  "scale": 0.863,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 547,
+  "stamp": 711.5,
+  "foot": 808
+ },
+ "cjReopen790": {
+  "scale": 0.828,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 2,
+  "fold": null,
+  "cardH": 547,
+  "stamp": 692.5,
+  "foot": 698
+ },
+ "aag900": {
+  "scale": 0.94,
+  "scroll": 1,
+  "tight": false,
+  "over": false,
+  "line": true,
+  "steps": null,
+  "fold": null,
+  "cardH": 327,
+  "stamp": 792.4,
+  "foot": 808
+ },
+ "aag790": {
+  "scale": 1,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": true,
+  "steps": null,
+  "fold": null,
+  "cardH": 327,
+  "stamp": 614.4,
+  "foot": 698
+ }
+}

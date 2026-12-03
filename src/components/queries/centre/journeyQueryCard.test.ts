@@ -49,3 +49,22 @@ describe("every desktop journey's preview is the slide-out card (source)", () =>
     });
   }
 });
+
+describe("After testing fixes v3.1 — a short end screen (source)", () => {
+  const src = (f: string) => readFileSync(new URL(`./${f}`, import.meta.url), "utf8");
+  it("only the card journeys' Send folds, only on its done screen, through the card's own fold (latest two)", async () => {
+    const { FOLD_LATEST_TWO } = await import("./JourneyQueryCard");
+    expect(FOLD_LATEST_TWO).toEqual({ over: 2, keep: 2 });
+    expect(src("CardJourneyHost.tsx")).toMatch(/foldWhenShort=\{done && kind === "send"\}/);
+    for (const f of ["LogStagesHost.tsx", "RespondStagesHost.tsx", "AddAgentPanel.tsx"]) expect(src(f)).not.toMatch(/foldWhenShort/);
+    const card = src("QcCard152.tsx");
+    expect(card).toMatch(/msgIdx\.length > foldAt\.over \? msgIdx\.length - foldAt\.keep : 0/);
+    expect(src("JourneyQueryCard.tsx")).toMatch(/<ThreadFoldCtx\.Provider value=\{FOLD_LATEST_TWO\}>/);
+  });
+  it("the tight list drops the query journeys' explanatory line, not Add an agent's; the floor stays 0.78", async () => {
+    const css = src("previewTilt.css");
+    expect(css).toMatch(/\.laq:not\(\.aag\) \[data-pvt-space\]\[data-pvt-tight\] \.laq-yl \{ display: none !important; \}/);
+    const { PVT_FLOOR } = await import("./PreviewTilt");
+    expect(PVT_FLOOR).toBe(0.78);
+  });
+});

@@ -12,15 +12,20 @@
  *    and only a window too short for even that scrolls.
  * ⚠️ TIGHT IS SET, NEVER UNSET, while the screen is up: taking it back when the room returns would put the
  *    illustration back, take the room away again, and flicker.
+ * ⚠️ STILL TOO TALL (After testing fixes v3.1, Nick 3 Dec): when even the tight screen leaves less than the floor needs,
+ *    the box says so — `data-pvt-over` on the space and `PvtOver` to the card inside — and a card that can be shorter
+ *    (the card journeys' Send: the thread's own fold, the latest two steps) is. Set, never unset, like tight.
  * ⚠️ MEASURED, NOT DECLARED: the card's size is its rendered box (a ResizeObserver), so a card whose content grows
  *    (a long agency name wrapping, a fourth material) is still fitted.
  */
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { createContext, useLayoutEffect, useRef, useState } from "react";
 import "./previewTilt.css";
 
 export const PVT_FLOOR = 0.78;
 /** the turn, in degrees (clockwise: the way the slide-out card sits) */
 export const PVT_TURN = 1.5;
+/** true inside a fitted box whose screen is tight and still too short for the card at the floor */
+export const PvtOver = createContext(false);
 
 /** the scale that fits a card of `h` into `room`, held between the floor and its true size */
 export const fitScale = (h: number, room: number): number => (h > 0 ? Math.max(PVT_FLOOR, Math.min(1, room / h)) : 1);
@@ -38,6 +43,7 @@ export const PreviewTilt: React.FC<{
   const box = useRef<HTMLDivElement>(null);
   const inn = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<{ w: number; h: number; sc: number } | null>(null);
+  const [over, setOver] = useState(false);
   useLayoutEffect(() => {
     const el = inn.current, bx = box.current;
     if (!el || !bx) return undefined;
@@ -61,6 +67,7 @@ export const PreviewTilt: React.FC<{
         used += parseFloat(getComputedStyle(space).paddingBottom) || 0;
         const room = space.clientHeight - (used - bx.offsetHeight);
         if (room < h * PVT_FLOOR && !space.hasAttribute("data-pvt-tight")) { space.setAttribute("data-pvt-tight", ""); requestAnimationFrame(measure); return; }
+        if (room < h * PVT_FLOOR - 0.5 && !space.hasAttribute("data-pvt-over")) { space.setAttribute("data-pvt-over", ""); setOver(true); }
         sc = fitScale(h, room);
       }
       /* never wider than the column */
@@ -83,7 +90,7 @@ export const PreviewTilt: React.FC<{
   return (
     <div ref={box} className={`pvt${stamp ? " has-stamp" : ""}`} data-pvt="box" data-scale={sc.toFixed(3)} {...data}
       style={m ? { width: Math.round(m.w * sc), height: Math.round(m.h * sc) } : undefined}>
-      <div ref={inn} className="pvt-in" data-pvt="card" style={{ transform: `rotate(${PVT_TURN}deg) scale(${sc})` }}>{children}</div>
+      <div ref={inn} className="pvt-in" data-pvt="card" style={{ transform: `rotate(${PVT_TURN}deg) scale(${sc})` }}><PvtOver.Provider value={over}>{children}</PvtOver.Provider></div>
       {stamp}
     </div>
   );
