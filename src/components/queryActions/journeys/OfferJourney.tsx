@@ -28,6 +28,7 @@ import type { JourneyProps } from "../QueryDrawer";
 import type { Guard, JourneyStep, JourneyView } from "../journey";
 import { emptyView } from "./ResponseJourney";
 import { agentName, dayIn, dayOut, firstName, isLive, nrmnOf, seedOf, statusWords, whoLine } from "./common";
+import { recordedNow } from "../../../lib/recordedAt";
 
 type Reply = "wait" | "full" | "aside" | "offer";
 const REPLY: [Reply, string][] = [["wait", "Waiting"], ["full", "Wants the full"], ["aside", "Stepped aside"], ["offer", "Offered too"]];
@@ -209,7 +210,7 @@ export function OfferJourney({ req, today, children }: JourneyProps) {
         const id = "act-" + Math.random().toString(36).slice(2, 11);
         const note = `Offer call booked for ${fmt(callOn)}`;
         await setDoc(doc(fsdb, "users", uid, "queries", q.id, "activity", id), { type: "Offer call", createdAt: new Date().toISOString(), note, queryId: q.id, agentName: agent?.name || "The agent", eventKey: "offer_call" });
-        await setDoc(doc(fsdb, "users", uid, "activities", id), { id, userId: uid, queryId: q.id, manuscriptId: q.manuscriptId, activityType: ActivityType.STATUS_CHANGED, description: `Offer call booked with ${agent?.name || "the agent"}`, date: new Date().toISOString(), details: note, eventKey: "offer_call" });
+        await setDoc(doc(fsdb, "users", uid, "activities", id), { id, userId: uid, queryId: q.id, manuscriptId: q.manuscriptId, activityType: ActivityType.STATUS_CHANGED, description: `Offer call booked with ${agent?.name || "the agent"}`, date: new Date().toISOString(), details: note, eventKey: "offer_call", ...recordedNow() });
       }
       if (dec === "wait") {
         return { queryId: q.id, message: `Offer progress saved · ${agentName(agent)}`, sub: `ANSWER BY ${up(offerBy)}`, touched: [q.id] };

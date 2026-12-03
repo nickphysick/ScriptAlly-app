@@ -116,7 +116,8 @@ import { queriesForManuscript, queriesForAgent, activityIdsForQueries, flagIdsFo
 import { recomputeQuery as recomputeQueryOnline, subcollectionDocToDerivable, monotonicEventTime } from "./recomputeQuery";
 import { importedSentDate, seedsOwnHistory } from "./addQueryShape";
 import { buildNudgeWrites, reconcileNudge, NUDGE_NESTED_TYPE, type StoredNudge } from "./logNudge";
-import { writeActivity } from "./activityWrite";
+import { writeActivity, type ActivityInput, type ActivityWriteOpts } from "./activityWrite";
+import { recordedNow } from "./recordedAt";
 import { createManuscript, updateManuscriptFields } from "./manuscriptWrite";
 import { narrate } from "./narrate";
 import { agentSubject, agentUpdateActivity, manuscriptChange, manuscriptSubject, removedOf } from "./feedHouse";
@@ -551,7 +552,8 @@ interface DbContextType {
   setUserTaskColour: (id: string, colour: StoredNoteColour) => Promise<boolean>;
 
   // Activity Actions
-  addActivity: (act: Omit<Activity, "id" | "userId"> & { id?: string }) => Promise<{ success: boolean; error?: string }>;
+  /** Feed live v1: LIVE by default (stamped `recordedAt` now); `{ historic: true }` for an import's rows. */
+  addActivity: (act: ActivityInput, opts?: ActivityWriteOpts) => Promise<{ success: boolean; error?: string }>;
   deleteActivity: (id: string) => Promise<void>;
   /** Correction primitive: one query's raw activity documents, for previewing a move's other side. */
   readQueryActivity: (queryId: string) => Promise<{ id: string; data: Record<string, unknown> }[]>;
@@ -2624,7 +2626,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     // reproduces the seeded status immediately — without depending on the backfill timer.
     const nowMs = Date.now();
     const seedActivities = (): Activity[] => {
+      /* Feed live v1: an import seeds nothing here (HISTORIC), so every seed below is the writer's own act — LIVE */
       if (!seedsOwnHistory(opts)) return [];
+      const logged = recordedNow();
       const out: Activity[] = [
         {
           id: "act-" + Math.random().toString(36).substr(2, 9),
@@ -2637,6 +2641,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           details: opts?.details ?? `Sent via ${q.sendMethod || agent?.submissionMethod || "Email"}`,
           resultingStatus: QueryStatus.QUERIED,
           ...(opts?.eventKey ? { eventKey: opts.eventKey } : {}),
+          ...logged,
         },
       ];
       if (newQ.status && newQ.status !== QueryStatus.QUERIED) {
@@ -2651,6 +2656,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           date: new Date(nowMs + 1).toISOString(),
           details: "",
           resultingStatus: newQ.status,
+          ...logged,
         });
       }
       return out;
@@ -2884,10 +2890,13 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     // Status / pipeline dates are NOT written here — the log changes, then recompute derives them.
     try {
       const manuscriptTitle = manuscripts.find(m => m.id === targetQ.manuscriptId)?.title || "";
+      /* Feed live v1: a status change is the writer's act (LIVE) — one stamp for the batch, at create */
+      const logged = recordedNow();
       for (const act of missedActivities) {
          const actId = "act-" + Math.random().toString(36).substr(2, 9);
          await setDoc(doc(db, "users", currentUser.id, "activities", actId), {
            ...act,
+           ...logged,
            id: actId
          });
          // Authoritative per-query log entry — this is what recompute derives from (and what
@@ -3040,7 +3049,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         manuscriptTitle,
         ...(eventKey ? { eventKey } : {}),
       });
-      await setDoc(doc(db, "users", currentUser.id, "activities", actId), { ...activity, id: actId });
+      /* Feed live v1: materials sent is the writer's act (LIVE) */
+      await setDoc(doc(db, "users", currentUser.id, "activities", actId), { ...activity, ...recordedNow(), id: actId });
       await recompute(queryId);
       return { activityId: actId, prior };
     } catch (e) {
@@ -3540,9 +3550,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   // ⚠️ IT NEVER THROWS (timeline writer fix v1): a failure is logged and returned as
   // `{ success: false, error }` — see lib/activityWrite.ts. A caller whose entry IS the record checks
   // `success`; every narration caller carries on, because its own action already landed.
-  const addActivity = async (act: Omit<Activity, "id" | "userId"> & { id?: string }): Promise<{ success: boolean; error?: string }> => {
+  const addActivity = async (act: ActivityInput, opts?: ActivityWriteOpts): Promise<{ success: boolean; error?: string }> => {
     if (!currentUser) return { success: false, error: "Session required." };
-    const r = await writeActivity(db, currentUser.id, act);
+    const r = await writeActivity(db, currentUser.id, act, opts);
     return r.success ? { success: true } : { success: false, error: r.error };
   };
 

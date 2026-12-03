@@ -19,6 +19,7 @@ import { Firestore, collection, doc, writeBatch, updateDoc, deleteDoc, deleteFie
 import { QueryStatus, ActivityType, QueryMaterial } from "../types";
 import { recomputeQuery } from "./recomputeQuery";
 import { writerExpectedWrite, WRITER_EXPECTED_FIELD, WRITER_EXPECTED_SET_AT_FIELD } from "./expectedDate";
+import { recordedNow } from "./recordedAt";
 
 export interface QueryEditAppend {
   /** Local temp id (display only); the real subcollection id is minted at commit. */
@@ -145,6 +146,8 @@ export async function commitQueryEdits(
         date: new Date(a.timeMs).toISOString(),
         details: "",
         resultingStatus: a.status,
+        /* Feed live v1: a correction that ADDS an event is logged now (LIVE); an edit to an existing one never restamps */
+        ...recordedNow(),
       });
     }
 

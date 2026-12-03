@@ -24,6 +24,7 @@ import { addDays, dayIso, futureWeeks, offWeekend } from "./dates";
 
 type Db = ReturnType<typeof useScriptAllyDb>;
 import type { SentKind } from "./sendKind";
+import { recordedNow } from "../recordedAt";
 export type { SentKind } from "./sendKind";
 const TARGET: Record<SentKind, QueryStatus> = { partial: QueryStatus.PARTIAL_SENT, full: QueryStatus.FULL_SENT, rr: QueryStatus.RESUBMITTED };
 const KEY: Record<SentKind, EventKey> = { partial: "partial_sent", full: "full_sent", rr: "resubmitted" };
@@ -84,7 +85,7 @@ export async function saveNudgeSent(db: Db, q: Query, agent: Agent | null, p: Nu
   const id = "act-" + Math.random().toString(36).slice(2, 11);
   const details = `${w.activity.details} · via ${p.viaWords}`;
   await setDoc(doc(fsdb, "users", uid, "queries", q.id, "activity", id), { ...w.nested, note: details, eventKey: "nudge_sent" });
-  await setDoc(doc(fsdb, "users", uid, "activities", id), { ...w.activity, details, id, userId: uid, eventKey: "nudge_sent" });
+  await setDoc(doc(fsdb, "users", uid, "activities", id), { ...w.activity, details, id, userId: uid, eventKey: "nudge_sent", ...recordedNow() });
   await db.updateQuery(q.id, { lastNudgeSentDate: w.queryUpdates.lastNudgeSentDate, closePlan: dayIso(p.then), nudgeDate: deleteField() } as unknown as Partial<Query>);
 }
 
@@ -121,7 +122,7 @@ export async function saveOfferDecision(db: Db, q: Query, agent: Agent | null, d
   const nowIso = new Date().toISOString();
   const note = `Offer accepted — ${agent?.name || "the agent"} now represents this manuscript`;
   await setDoc(doc(fsdb, "users", uid, "queries", q.id, "activity", id), { type: QueryStatus.SIGNED, resultingStatus: QueryStatus.SIGNED, createdAt: nowIso, note, queryId: q.id, agentName: agent?.name || "The agent", eventKey: "signed" });
-  await setDoc(doc(fsdb, "users", uid, "activities", id), { id, userId: uid, queryId: q.id, manuscriptId: q.manuscriptId, activityType: ActivityType.OFFER_ACCEPTED, description: note, date: nowIso, details: "", resultingStatus: QueryStatus.SIGNED, eventKey: "signed" });
+  await setDoc(doc(fsdb, "users", uid, "activities", id), { id, userId: uid, queryId: q.id, manuscriptId: q.manuscriptId, activityType: ActivityType.OFFER_ACCEPTED, description: note, date: nowIso, details: "", resultingStatus: QueryStatus.SIGNED, eventKey: "signed", ...recordedNow() });
   await recomputeQuery(uid, q.id);
   let n = 0;
   for (const o of d.withdraw) {

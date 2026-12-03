@@ -33,6 +33,7 @@ import { db, handleFirestoreError, OperationType } from "./firebase";
 import { QueryStatus, ActivityType, type EventKey } from "../types";
 import { recomputeQuery, monotonicEventTime } from "./recomputeQuery";
 import { formatDate } from "./dates";
+import { recordedNow } from "./recordedAt";
 
 /** Shape of the payload produced by RecordResponseModal.onSave. */
 export interface RecordResponseData {
@@ -391,6 +392,8 @@ export async function recordQueryResponse(
         /* fix-delete-entry: this row and its log entry have different ids, so the row names its entry — which is
            what lets "It never happened" take both. (A create is not allowlisted by field; an update is.) */
         logEntryId: activityDocRef.id,
+        /* Feed live v1: a recorded response is the writer's act (LIVE) */
+        ...recordedNow(),
       });
       legacyWritten = true;
     } catch (err) {
