@@ -1,0 +1,67 @@
+[
+ {
+  "where": "rar · R4 no status colour inherited",
+  "ok": true,
+  "detail": "\"(unset)\""
+ },
+ {
+  "where": "rar · R4 a selected option: navy ring and dot on the sand",
+  "ok": false,
+  "detail": "{\"ring\":\"rgb(154, 114, 51) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(246, 239, 226)\",\"dot\":\"rgb(154, 114, 51)\",\"dotRing\":\"rgb(154, 114, 51)\"}"
+ },
+ {
+  "where": "rar · R4 a ticked tile: navy ring and tick on the sand",
+  "ok": false,
+  "detail": "{\"ring\":\"rgb(154, 114, 51) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(251, 247, 239)\",\"tick\":\"rgb(154, 114, 51)\"}"
+ },
+ {
+  "where": "rar · R4 no brown anywhere in the journey",
+  "ok": false,
+  "detail": "[\"div.laq-opt.is-on\",\"span.laq-rdo\",\"div.laq-gt.is-on\",\"span.laq-ck\"]"
+ },
+ {
+  "where": "rar 900 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "rar 900 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.863"
+ },
+ {
+  "where": "rar 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "rar 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 761.7 / footer 808"
+ },
+ {
+  "where": "rar 790 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "rar 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.78"
+ },
+ {
+  "where": "rar 790 · the screen does not scroll",
+  "ok": false,
+  "detail": "by 30"
+ },
+ {
+  "where": "rar 790 · stamp above the footer",
+  "ok": false,
+  "detail": "stamp 714.7 / footer 698"
+ },
+ {
+  "where": "rar 790 · tight: no illustration, headline or explanatory line",
+  "ok": false,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false,\"line\":true}"
+ }
+]

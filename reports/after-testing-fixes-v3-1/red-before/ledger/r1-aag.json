@@ -1,0 +1,52 @@
+[
+ {
+  "where": "aag 900 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "aag 900 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.94"
+ },
+ {
+  "where": "aag 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 1"
+ },
+ {
+  "where": "aag 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 792.4 / footer 808"
+ },
+ {
+  "where": "aag 900 · its line stays (not the query journeys' rule)",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "aag 790 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "aag 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "aag 790 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "aag 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 614.4 / footer 698"
+ },
+ {
+  "where": "aag 790 · its line stays (not the query journeys' rule)",
+  "ok": true,
+  "detail": "true"
+ }
+]

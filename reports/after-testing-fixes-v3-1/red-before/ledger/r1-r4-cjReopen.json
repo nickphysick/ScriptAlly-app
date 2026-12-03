@@ -1,0 +1,77 @@
+[
+ {
+  "where": "cjReopen · a card with the door",
+  "ok": true,
+  "detail": "cor-closed"
+ },
+ {
+  "where": "cjReopen · R4 no status colour inherited",
+  "ok": true,
+  "detail": "\"(unset)\""
+ },
+ {
+  "where": "cjReopen · R4 a selected option: navy ring and dot on the sand",
+  "ok": false,
+  "detail": "{\"ring\":\"rgb(154, 114, 51) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(246, 239, 226)\",\"dot\":\"rgb(154, 114, 51)\",\"dotRing\":\"rgb(154, 114, 51)\"}"
+ },
+ {
+  "where": "cjReopen · R4 a ticked tile: navy ring and tick on the sand",
+  "ok": false,
+  "detail": "{\"ring\":\"rgb(154, 114, 51) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(251, 247, 239)\",\"tick\":\"rgb(154, 114, 51)\"}"
+ },
+ {
+  "where": "cjReopen · R4 no brown anywhere in the journey",
+  "ok": false,
+  "detail": "[\"div.laq-opt.is-on\",\"span.laq-rdo\",\"div.laq-gt.is-on\",\"span.laq-ck\"]"
+ },
+ {
+  "where": "cjReopen 900 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "cjReopen 900 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.863"
+ },
+ {
+  "where": "cjReopen 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjReopen 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 738.8 / footer 808"
+ },
+ {
+  "where": "cjReopen 790 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "cjReopen 790 · scale ≥ 0.78",
+  "ok": true,
+  "detail": "0.78"
+ },
+ {
+  "where": "cjReopen 790 · the screen does not scroll",
+  "ok": false,
+  "detail": "by 9"
+ },
+ {
+  "where": "cjReopen 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 693.8 / footer 698"
+ },
+ {
+  "where": "cjReopen 790 · tight: no illustration, headline or explanatory line",
+  "ok": false,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false,\"line\":true}"
+ },
+ {
+  "where": "cjReopen · no fold on this journey",
+  "ok": true,
+  "detail": "null / null"
+ }
+]
