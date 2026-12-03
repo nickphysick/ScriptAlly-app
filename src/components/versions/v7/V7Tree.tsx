@@ -132,7 +132,9 @@ export const V7Tree: React.FC<V7TreeProps> = ({ m, layout: t, sel, scaleMax, sta
   const parentName = (v: V2Version): string => {
     const stored = v.parentId ? byId.get(v.parentId) : null;
     const tp = t.parent.get(v.id);
-    return stored?.name ?? (tp ? byId.get(tp)?.name ?? "" : "");
+    /* the stored parent by name; an archived one says so (ruling 7, 3 Dec) */
+    if (stored) return stored.archived ? `${stored.name} (archived)` : stored.name;
+    return tp ? byId.get(tp)?.name ?? "" : "";
   };
   const hv = hov ? byId.get(hov) ?? null : null;
 

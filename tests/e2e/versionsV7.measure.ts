@@ -16,10 +16,15 @@
  *   VV7-8  no horizontal page overflow; the tree box scrolls only when cards would go under 216
  *   VV7-9  selecting a card shows the open sheet for it and the clicked card stays in view
  *   VV7-10 arrow keys: Left parent, Right first child, Up / Down the nearest card in the row above / below
- *   VV7-11 timeline rows = live versions; marks = that version's queries
+ *   VV7-11 timeline rows = live versions; marks = that version's queries (sent + Withdrawn: the timeline lists both)
  *   VV7-12 Archive then Bring back restores the version, its parent link and its queries; Undo restores the snapshot
  *   VV7-13 New version from this preselects its parent; the saved version becomes the open version
  *   VV7-14 Pick them shows the "saved … after you sent" line only when the version was saved after the queried day
+ *   VV7-17 the swap button on an open version's query row changes that query's version: it leaves one version's list and
+ *          counts and joins the other's, the "saved … after you sent" line shows for a later version, and Undo puts
+ *          both back (ruling 4, 3 Dec)
+ *   VV7-18 the open sheet's {n} ("Latest 6 of {n}", "See all {n}", else its row count) equals the card's sent for every
+ *          live version: Withdrawn is left out of both (ruling 8, 3 Dec)
  *   H1, H2 (re-pointed from v6): the navy header's edges and top equal the Query Centre's (±1), its height the shared
  *          header's 227 (±1); the slim bar past it
  *
@@ -40,14 +45,14 @@ test.describe.configure({ mode: process.env.VV7_MUTATE ? "default" : "serial" })
 test.setTimeout(300_000);
 const DIR = "reports/versions-v7";
 const MUT = process.env.VV7_MUTATE ?? "";
-const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-7", "VV7-8", "VV7-9", "VV7-10", "VV7-11", "VV7-12", "VV7-13", "VV7-14", "H1", "H2"];
+const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-7", "VV7-8", "VV7-9", "VV7-10", "VV7-11", "VV7-12", "VV7-13", "VV7-14", "VV7-17", "VV7-18", "H1", "H2"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV7_SHOTS === "1";
 const VPS = [{ width: 1512, height: 900 }, { width: 1280, height: 800 }];
 const CARD_MIN = 216; // restated ON PURPOSE: the lock must not read the number it checks
 const emu = (...a: string[]): string => execFileSync("node", ["tests/e2e/vv7Emu.mjs", ...a], { encoding: "utf8" }).trim().split("\n").pop()!;
-type FV = { id: string; num: number; name: string; original: boolean; archived: boolean; parentId: string | null; saved: string; changes: string[]; sent: number; replied: number; more: number; full: number };
+type FV = { id: string; num: number; name: string; original: boolean; archived: boolean; parentId: string | null; saved: string; changes: string[]; sent: number; replied: number; more: number; full: number; withdrawn: number };
 type Facts = Record<string, { inUse: string | null; unrecorded: number; versions: FV[] }>;
 let F: Facts;
 const BOOK = "vv7-ms";
@@ -134,6 +139,7 @@ test.beforeAll(() => {
   expect(live().length, "fixture: five live versions").toBe(5);
   expect(F[BOOK].versions.filter((v) => v.archived && v.sent > 0).length, "fixture: an archived version with queries").toBe(1);
   expect(F[BOOK].unrecorded, "fixture: four queries with no version").toBe(4);
+  expect(live().filter((v) => v.withdrawn > 0 && v.sent > 6).length, "fixture: Withdrawn on a version with more than six sent").toBeGreaterThan(0);
 });
 
 for (const vp of VPS) {
@@ -264,7 +270,7 @@ for (const vp of VPS) {
       }, ROOT);
       L11.check("rows = live versions", tl.length === live().length && live().every((v) => tl.some((t) => t.id === v.id)), tl.map((t) => t.id).join(","));
       L11.check("the fixture has queries to mark", live().reduce((s, v) => s + v.sent, 0) > 20, "");
-      for (const v of live()) { const t = tl.find((x) => x.id === v.id); L11.check(`${v.name}: ${v.sent} marks`, t?.marks === v.sent, String(t?.marks)); }
+      for (const v of live()) { const t = tl.find((x) => x.id === v.id); L11.check(`${v.name}: ${v.sent + v.withdrawn} marks`, t?.marks === v.sent + v.withdrawn, String(t?.marks)); }
       L11.done(7);
       if (SHOTS && !MUT) { await page.locator(vis('[data-vv7="timeline"]')).scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await shot(page, `01b-timeline-${vp.width}`); }
     });
@@ -427,6 +433,16 @@ test.describe("VV7 journeys @ 1512", () => {
     const pressed = await page.locator('[data-vv7j="new"] [data-vv7j="from-chip"][aria-pressed="true"]').evaluateAll((es) => es.map((e) => e.getAttribute("data-id")));
     L.check(`preselects ${from.name}`, pressed.join() === from.id, pressed.join() || "none");
     await page.locator('[data-vv7j="name"]').fill("Shorter middle");
+    /* ruling 3: Save with no change says so inline, under the changes field, and no toast */
+    const toasts0 = await page.locator(".sa-toast:visible").count();
+    await page.locator('[data-vv7j="save"]').click(); await page.waitForTimeout(500);
+    const need = page.locator('[data-vv7j="new"] [data-vv7j="need-change"]');
+    const needOk = await need.isVisible().catch(() => false) && (await need.innerText()) === "Add at least one change.";
+    const under = await page.evaluate(() => {
+      const i = document.querySelector<HTMLElement>('[data-vv7j="new"] [data-vv7j="change-in"]'), n = document.querySelector<HTMLElement>('[data-vv7j="new"] [data-vv7j="need-change"]');
+      return !!i && !!n && n.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 1 && n.getBoundingClientRect().top - i.getBoundingClientRect().bottom < 40;
+    });
+    L.check("Save with no change: \"Add at least one change.\" inline under the changes field, no toast", needOk && under && (await page.locator(".sa-toast:visible").count()) === toasts0, `${needOk} ${under}`);
     await page.locator('[data-vv7j="change-in"]').fill("Cut chapter nine");
     await page.locator('[data-vv7j="change-add"]').click();
     await shot(page, "07-new-version-1512");
@@ -443,7 +459,7 @@ test.describe("VV7 journeys @ 1512", () => {
     await toastUndo(page);
     const end = emu("ms", BOOK);
     L.check("Undo restores the snapshot", end === before, end === before ? "equal" : "differs");
-    L.done(5);
+    L.done(6);
   });
 
   test("VV7-14 Pick them: the late line", async ({ page }) => {
@@ -473,6 +489,83 @@ test.describe("VV7 journeys @ 1512", () => {
     await page.locator('[data-vv7j="discard"]').click(); await page.waitForTimeout(500);
     L.check("left without saving", (await page.locator('[data-vv7j="pick"]').count()) === 0, "");
     L.done(n + 3);
+  });
+
+  test("VV7-17 Change a sent query's version", async ({ page }) => {
+    await openBook(page, BOOK, vp);
+    if (M("VV7-17")) await page.evaluate(() => window.addEventListener("click", (e) => {
+      if ((e.target as Element | null)?.closest('[data-vv2="pick-save"]')) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true));
+    const L = new Ledger("VV7-17");
+    const from = byId(id(1)), to = byId(id(0)), later = byId(id(4));
+    L.check("the fixture: Prologue cut and Original both have queries", from.sent > 0 && to.sent > 0 && later.saved > from.saved, `${from.sent} ${to.sent}`);
+    const sentOf = async (vid: string) => { const t = await page.locator(`${card(vid)} [data-vv7="card-fig"]`).innerText({ timeout: 15_000 }).catch(() => ""); return Number(/of (\d+) asked/.exec(t)?.[1] ?? 0); };
+    const rowIds = () => page.locator(vis('[data-vv7="open"] [data-vv7="qrow"]')).evaluateAll((es) => es.map((e) => e.getAttribute("data-id")));
+    await page.locator(hit(from.id)).click({ timeout: 30_000 }); await page.waitForTimeout(600);
+    const qid = (await rowIds())[0]!;
+    const q0 = emu("q", qid);
+    const swap = page.locator(vis(`[data-vv7="open"] [data-vv7="qrow"][data-id="${qid}"] [data-vv7="qswap"]`));
+    const label = await swap.getAttribute("aria-label");
+    L.check("the swap button names the agent and is titled \"Change version\"", !!label?.startsWith("Change the version for ") && (await swap.getAttribute("title")) === "Change version", String(label));
+    await swap.click(); await page.waitForTimeout(600);
+    const pk = page.locator('[data-vv2="layer"] [data-vv2="picker"]');
+    L.check("it opens the Picker for that query", await pk.isVisible().catch(() => false), "");
+    const opt = (name: string) => pk.locator(".vp-o", { has: page.locator(`b:text-is("${name}")`) }).first();
+    await opt(later.name).click(); await page.waitForTimeout(300);
+    const lateT = await pk.locator('[data-vv2="late"]').innerText({ timeout: 5_000 }).catch(() => "");
+    L.check(`${later.name} (saved after the query went): the "saved … after you sent" line`, /was saved .* after you sent the query to /.test(lateT), lateT || "no line");
+    await pk.locator('[data-vv2="pick-trigger"]').click(); await page.waitForTimeout(300);
+    await opt(to.name).click(); await page.waitForTimeout(300);
+    L.check(`${to.name} (saved before): no such line`, !(await pk.locator('[data-vv2="late"]').isVisible().catch(() => false)), "");
+    await shot(page, "13-change-version-1512");
+    await page.locator('[data-vv2="pick-save"]').click(); await page.waitForTimeout(1200);
+    /* the toast lives 6 s: every reading before Undo is quick, and nothing navigates */
+    const toastT = await page.locator(".sa-toast:visible").first().innerText({ timeout: 5_000 }).catch(() => "");
+    L.check("a toast with Undo", toastT.includes(`now counts towards ${to.name}.`) && (await page.locator(".sa-toast-undo:visible").count()) > 0, toastT || "no toast");
+    const s1 = await sentOf(from.id), s0 = await sentOf(to.id);
+    L.check(`${from.name}'s card: ${from.sent} → ${from.sent - 1} sent`, s1 === from.sent - 1, String(s1));
+    L.check(`${to.name}'s card: ${to.sent} → ${to.sent + 1} sent`, s0 === to.sent + 1, String(s0));
+    L.check(`it left ${from.name}'s list`, !(await rowIds()).includes(qid), "");
+    const stored = JSON.parse(emu("q", qid));
+    L.check(`stored: the query names ${to.name}`, stored?.bookVersionId === to.id, JSON.stringify(stored));
+    await page.locator(hit(to.id)).click({ timeout: 30_000 }).catch(() => {}); await page.waitForTimeout(400);
+    const inTo = await page.locator(vis(`[data-vv7="open"] [data-vv7="qrow"][data-id="${qid}"]`)).count();
+    const toN = Number(/of (\d+)/.exec(await page.locator(vis('[data-vv7="open"] [data-vv7="latest"]')).innerText({ timeout: 5_000 }).catch(() => ""))?.[1] ?? -1);
+    L.check(`it joined ${to.name}'s list and its {n}`, inTo === 1 && toN === to.sent + 1, `${inTo} row · of ${toN}`);
+    if (await page.locator(".sa-toast-undo:visible").count()) await toastUndo(page);
+    L.check("Undo: both cards back", (await sentOf(from.id)) === from.sent && (await sentOf(to.id)) === to.sent, `${await sentOf(from.id)} · ${await sentOf(to.id)}`);
+    const q1 = emu("q", qid);
+    L.check("Undo: the stored query as before", q1 === q0, `${q1} vs ${q0}`);
+    L.done(13);
+  });
+
+  test("VV7-18 the open sheet's {n} is the card's sent", async ({ page }) => {
+    await openBook(page, BOOK, vp);
+    if (M("VV7-18")) await page.evaluate(() => {
+      /* the break: the sheet counts one more than it should (as when Withdrawn was listed) */
+      const bump = () => document.querySelectorAll<HTMLElement>('[data-vv7="latest"], [data-vv7="see-all"]').forEach((e) => {
+        if (e.dataset.bumped === e.textContent) return;
+        e.textContent = (e.textContent ?? "").replace(/(of |See all )(\d+)/, (_m, w: string, n: string) => `${w}${+n + 1}`); e.dataset.bumped = e.textContent;
+      });
+      /* and lists one row fewer (the first row of every sheet hidden), which reds the versions with six or fewer */
+      const hide = () => { const r = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv7="open"] [data-vv7="qrow"]'); if (r && r.style.display !== "none") r.style.display = "none"; };
+      new MutationObserver(() => { bump(); hide(); }).observe(document.body, { subtree: true, childList: true, characterData: true }); bump(); hide();
+    });
+    const L = new Ledger("VV7-18");
+    L.check("the fixture: a version with Withdrawn and more than six sent", live().some((v) => v.withdrawn > 0 && v.sent > 6), "");
+    for (const v of live()) {
+      await page.locator(hit(v.id)).click({ timeout: 30_000 }).catch(() => {}); await page.waitForTimeout(600);
+      const fig = await page.locator(`${card(v.id)} [data-vv7="card-fig"]`).innerText({ timeout: 15_000 }).catch(() => "");
+      const cardSent = Number(/of (\d+) asked/.exec(fig)?.[1] ?? 0);
+      const rows = await page.locator(vis('[data-vv7="open"] [data-vv7="qrow"]')).evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length);
+      const latest = await page.locator(vis('[data-vv7="open"] [data-vv7="latest"]')).innerText({ timeout: 5_000 }).catch(() => "");
+      const all = await page.locator(vis('[data-vv7="open"] [data-vv7="see-all"]')).innerText({ timeout: 5_000 }).catch(() => "");
+      const n = latest ? Number(/of (\d+)/.exec(latest)?.[1]) : rows;
+      const allN = all ? Number(/See all (\d+)/.exec(all)?.[1]) : rows;
+      L.check(`${v.name}: card ${cardSent} = fixture ${v.sent}; sheet {n} ${n}, See all ${allN}, rows ${rows}`,
+        cardSent === v.sent && n === cardSent && allN === cardSent && rows === Math.min(6, cardSent), `${latest || "-"} · ${all || "-"} · ${rows} rows`);
+    }
+    L.done(live().length + 1);
   });
 
   /* the rest of the ref's screens, for the report (no locks read here) */

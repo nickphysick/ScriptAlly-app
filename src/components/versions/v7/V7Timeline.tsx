@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Versions v7 — "When each version went out" (design-refs/versions-v7 `timeline`, screen 01), on its own sheet. One row
- * per live version in save order; a month axis from the first version saved to today, today's line in the app's rust.
+ * per live version in save order; a month axis from the first version saved or the first query sent, whichever is
+ * earlier (ruling 10, 3 Dec), to today, today's line in the app's rust.
  * Each row: the disc (navy when in use) and name; a pin on the day it was saved; a pale span from its first query to its
  * latest; one StatusDot mark per query on its queried day, stacked in up to three lanes when close; "Not sent yet" beside
  * the pin when it has none. Clicking a row selects that version without scrolling (the page's `onSelect`).
@@ -14,7 +15,7 @@ import React from "react";
 import { QueryStatus } from "../../../types";
 import type { VersionsModel } from "../../../lib/versionsV2";
 import { dayOfStored } from "../../../lib/versionsV2";
-import { markLanes, monthTicks, timelinePct } from "../../../lib/versionsV7";
+import { axisFrom, markLanes, monthTicks, timelinePct } from "../../../lib/versionsV7";
 import { STAGE_NAME } from "../../../lib/qcSummary";
 import { StatusDot } from "../../StatusDot";
 import { fillOf } from "../../letters/v5/LettersV5";
@@ -30,7 +31,9 @@ const KEY: readonly [QueryStatus, string][] = [
 export const V7Timeline: React.FC<{ m: VersionsModel; sel: string | null; today: string; onSelect: (id: string) => void }> = ({ m, sel, today, onSelect }) => {
   const rows = [...m.live].sort((a, b) => (a.createdDate < b.createdDate ? -1 : a.createdDate > b.createdDate ? 1 : a.num - b.num));
   if (!rows.length) return null;
-  const { start, ticks } = monthTicks(rows[0].createdDate, today);
+  /* every query on the book: each version's (archived too) and the ones with no version recorded */
+  const sentDays = [...[...m.facts.values()].flatMap((f) => f.all), ...m.unrecorded].map((q) => dayOfStored(q.dateSent));
+  const { start, ticks } = monthTicks(axisFrom(rows[0].createdDate, sentDays), today);
   const pct = (day: string) => timelinePct(day, start, today);
   return (
     <section className="v7-tl" aria-label="When each version went out" data-vv7="timeline">

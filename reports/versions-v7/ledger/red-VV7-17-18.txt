@@ -1,0 +1,21 @@
+# VV7-17 / VV7-18 red runs, 3 Dec (the ledgers were removed before the green run; these are the runs' own lines)
+
+## run red2: VV7_MUTATE=VV7-17,VV7-18
+  ✗ VV7-17 · a toast with Undo — no toast
+  ✗ VV7-17 · Prologue cut's card: 12 → 11 sent — 12
+  ✗ VV7-17 · Original's card: 14 → 15 sent — 14
+  ✗ VV7-17 · it left Prologue cut's list — 
+  ✗ VV7-17 · stored: the query names Original — {"id":"vv7-q-25","bookVersionId":"vv7-ms-bv-1"}
+  ✗ VV7-17 · it joined Original's list and its {n} — 1 row · of 12
+[VV7-17 under VV7-17,VV7-18] 7/13 green
+  ✗ VV7-18 · Original: card 14 = fixture 14; sheet {n} 10, See all 10, rows 6 — Latest 6 of 10 · See all 10 in the Query Centre · 6 rows
+  ✗ VV7-18 · Prologue cut: card 12 = fixture 12; sheet {n} 10, See all 10, rows 6 — Latest 6 of 10 · See all 10 in the Query Centre · 6 rows
+  ✗ VV7-18 · Fast-paced opening: card 9 = fixture 9; sheet {n} 10, See all 10, rows 6 — Latest 6 of 10 · See all 10 in the Query Centre · 6 rows
+[VV7-18 under VV7-17,VV7-18] 3/6 green
+
+## run red3: VV7_MUTATE=VV7-18 (the break widened to hide each sheet's first row)
+  ✗ VV7-18 · Original: card 14 = fixture 14; sheet {n} 10, See all 10, rows 5 — Latest 6 of 10 · See all 10 in the Query Centre · 5 rows
+  ✗ VV7-18 · Prologue cut: card 12 = fixture 12; sheet {n} 10, See all 10, rows 5 — Latest 6 of 10 · See all 10 in the Query Centre · 5 rows
+  ✗ VV7-18 · Fast-paced opening: card 9 = fixture 9; sheet {n} 10, See all 10, rows 5 — Latest 6 of 10 · See all 10 in the Query Centre · 5 rows
+  ✗ VV7-18 · World-building first: card 6 = fixture 6; sheet {n} 5, See all 5, rows 5 — - · - · 5 rows
+[VV7-18 under VV7-18] 2/6 green

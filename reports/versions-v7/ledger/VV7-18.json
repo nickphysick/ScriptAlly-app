@@ -1,0 +1,32 @@
+[
+ {
+  "where": "the fixture: a version with Withdrawn and more than six sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Original: card 14 = fixture 14; sheet {n} 14, See all 14, rows 6",
+  "ok": true,
+  "detail": "Latest 6 of 14 · See all 14 in the Query Centre · 6 rows"
+ },
+ {
+  "where": "Prologue cut: card 12 = fixture 12; sheet {n} 12, See all 12, rows 6",
+  "ok": true,
+  "detail": "Latest 6 of 12 · See all 12 in the Query Centre · 6 rows"
+ },
+ {
+  "where": "Fast-paced opening: card 9 = fixture 9; sheet {n} 9, See all 9, rows 6",
+  "ok": true,
+  "detail": "Latest 6 of 9 · See all 9 in the Query Centre · 6 rows"
+ },
+ {
+  "where": "World-building first: card 6 = fixture 6; sheet {n} 6, See all 6, rows 6",
+  "ok": true,
+  "detail": "- · - · 6 rows"
+ },
+ {
+  "where": "Dual timeline: card 0 = fixture 0; sheet {n} 0, See all 0, rows 0",
+  "ok": true,
+  "detail": "- · - · 0 rows"
+ }
+]

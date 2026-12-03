@@ -1,0 +1,67 @@
+[
+ {
+  "where": "the fixture: Prologue cut and Original both have queries",
+  "ok": true,
+  "detail": "12 14"
+ },
+ {
+  "where": "the swap button names the agent and is titled \"Change version\"",
+  "ok": true,
+  "detail": "Change the version for Ruth Amari"
+ },
+ {
+  "where": "it opens the Picker for that query",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Dual timeline (saved after the query went): the \"saved … after you sent\" line",
+  "ok": true,
+  "detail": "Are you sure? Dual timeline was saved 4 months after you sent the query to Ruth Amari."
+ },
+ {
+  "where": "Original (saved before): no such line",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a toast with Undo",
+  "ok": true,
+  "detail": "Ruth Amari now counts towards Original.\nUNDO\n✕"
+ },
+ {
+  "where": "Prologue cut's card: 12 → 11 sent",
+  "ok": true,
+  "detail": "11"
+ },
+ {
+  "where": "Original's card: 14 → 15 sent",
+  "ok": true,
+  "detail": "15"
+ },
+ {
+  "where": "it left Prologue cut's list",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "stored: the query names Original",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-q-25\",\"bookVersionId\":\"vv7-ms-bv-0\"}"
+ },
+ {
+  "where": "it joined Original's list and its {n}",
+  "ok": true,
+  "detail": "1 row · of 15"
+ },
+ {
+  "where": "Undo: both cards back",
+  "ok": true,
+  "detail": "12 · 14"
+ },
+ {
+  "where": "Undo: the stored query as before",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-q-25\",\"bookVersionId\":\"vv7-ms-bv-1\"} vs {\"id\":\"vv7-q-25\",\"bookVersionId\":\"vv7-ms-bv-1\"}"
+ }
+]

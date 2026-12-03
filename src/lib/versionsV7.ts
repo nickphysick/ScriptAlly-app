@@ -152,9 +152,17 @@ export function timelinePct(day: string, start: string, today: string): number {
   return Math.max(0, Math.min(100, ((at(day) - at(start)) / span) * 100));
 }
 
-/** The month axis: from the first of the month the first version was saved, a tick at each month's first day. */
-export function monthTicks(firstSaved: string, today: string): { start: string; ticks: { label: string; pct: number }[] } {
-  const start = `${firstSaved.slice(0, 7)}-01`;
+/**
+ * Where the axis starts (ruling 10, 3 Dec): whichever is earlier, the first version saved or the first query sent on
+ * the book (`sentDays`, any order, blanks ignored). Queries sent before Original was saved then sit on the axis.
+ */
+export function axisFrom(firstSaved: string, sentDays: readonly (string | null)[]): string {
+  return sentDays.reduce<string>((min, d) => (d && d < min ? d : min), firstSaved);
+}
+
+/** The month axis: from the first of `from`'s month (`axisFrom`), a tick at each month's first day. */
+export function monthTicks(from: string, today: string): { start: string; ticks: { label: string; pct: number }[] } {
+  const start = `${from.slice(0, 7)}-01`;
   const ticks: { label: string; pct: number }[] = [];
   let y = +start.slice(0, 4), m = +start.slice(5, 7) - 1;
   for (let guard = 0; guard < 240; guard++) {
