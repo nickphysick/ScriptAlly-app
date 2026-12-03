@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  CARD_MAX, CARD_MIN, TREE_GAP, askedLine, cardWidth, changesWord, connectorPath, keepInUse, markLanes, monthTicks,
+  CARD_MAX, CARD_MIN, TREE_GAP, askedLine, cardWidth, changesWord, connectorPath, axisFrom, keepInUse, markLanes, monthTicks,
   pathToRoot, timelinePct, treeLayout, treeMove, versionsTitle, type TreeNodeIn,
 } from "./versionsV7";
 
@@ -150,6 +150,12 @@ describe("the timeline", () => {
     expect(m.start).toBe("2026-05-01");
     expect(m.ticks.map((x) => x.label)).toEqual(["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
     expect(m.ticks[0].pct).toBe(0);
+  });
+  it("starts the axis at whichever is earlier, the first query sent or the first version saved (ruling 10)", () => {
+    expect(axisFrom("2026-05-12", ["2026-06-02", null, "2026-03-01", "2026-04-20"])).toBe("2026-03-01");
+    expect(axisFrom("2026-05-12", ["2026-06-02", null])).toBe("2026-05-12");
+    expect(axisFrom("2026-05-12", [])).toBe("2026-05-12");
+    expect(monthTicks(axisFrom("2026-05-12", ["2026-03-01"]), "2026-12-02").ticks[0].label).toBe("Mar");
   });
   it("stacks marks that sit close into up to three lanes", () => {
     expect(markLanes([10, 10.5, 11, 11.2, 30])).toEqual([0, 1, 2, 0, 0]);

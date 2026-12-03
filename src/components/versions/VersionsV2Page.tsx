@@ -33,7 +33,7 @@ import {
 } from "../../lib/bookVersions";
 import { buildRows } from "../../lib/analytics";
 import { versionsUnlocked } from "../../lib/entitlements";
-import { firstSaveMessage, hasGoneOut, versionsModel } from "../../lib/versionsV2";
+import { VERSION_NOT_SURE, firstSaveMessage, hasGoneOut, versionsModel } from "../../lib/versionsV2";
 import { factsCounts } from "../../lib/versionsV6";
 import { versionsTitle } from "../../lib/versionsV7";
 import { openQueryPanel } from "../../lib/queryPanelStore";
@@ -47,8 +47,8 @@ import { PageChecklist } from "../shell/guide/PageChecklist";
 import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
-import { today } from "./v2Bits";
-import { Explainer, Layer, ModalShell } from "./V2Overlays";
+import { agentLine, today } from "./v2Bits";
+import { Explainer, Layer, ModalShell, Picker } from "./V2Overlays";
 import { V7DayOne, V7Founding, V7Notice, V7Shelf } from "./v7/V7Parts";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V7Open, type EditResult } from "./v7/V7Open";
@@ -120,6 +120,8 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const fresh = m.versions.length === 0;
 
   const [how, setHow] = useState(false);
+  /** the query whose version is being changed (the open sheet's swap button; ruling 4, 3 Dec) */
+  const [moving, setMoving] = useState<Query | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [pop, setPop] = useState<Pop>(null);
   const [journey, setJourney] = useState<Journey>(null);
@@ -281,6 +283,23 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     return true;
   };
 
+  /** Change one sent query's version: v2's change path, unchanged (one batch; Undo writes the query's old value back). */
+  const onMoved = async (picks: Map<string, string | null>, q: Query) => {
+    if (!ms || locked) return;
+    const entries = [...picks];
+    const before = entries.map(([qid]) => ({ id: qid, bookVersionId: (msQueries.find((x) => x.id === qid)?.bookVersionId ?? null) as string | null }));
+    const after = entries.map(([qid, vid]) => ({ id: qid, bookVersionId: vid ?? VERSION_NOT_SURE }));
+    const ok = await writeVersionChange(ms.id, null, { queries: after });
+    if (!ok) { showToast({ message: "That didn't save. Check your connection and try again.", replaces: CHANNEL }); return; }
+    setMoving(null);
+    const who = agentLine(q, agentById).name;
+    const to = entries[0]?.[1] ? m.versions.find((v) => v.id === entries[0][1]) : null;
+    showToast({
+      message: to ? `${who} now counts towards ${to.name}.` : `${who} is out of the comparison until you choose a version.`,
+      replaces: CHANNEL, undo: async () => { await writeVersionChange(ms.id, null, { queries: before }); }, undoneMessage: "Undone.",
+    });
+  };
+
   /** Open a version. From a card, a link or a line the page scrolls just enough to show the open sheet. */
   const select = (id: string, scroll: boolean) => {
     if (locked) return;
@@ -368,6 +387,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                         onNewFrom={() => openNew(selV.id)}
                         onOpen={(id) => select(id, true)}
                         onOpenQuery={(q) => openQueryPanel(q.id, "other")}
+                        onChangeVersion={(q) => { if (!locked) { setPop(null); setMoving(q); } }}
                         onSeeAll={(qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${selV.name}`))} />
                     </div>
                   ) : null}
@@ -412,6 +432,9 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
         ) : null}
 
         <Layer attrs={attrs}>
+          <ModalShell open={!!moving} kind="p" onClose={() => setMoving(null)} vv="picker" k={moving?.id}>
+            {moving ? <Picker q={moving} m={m} agents={agentById} onClose={() => setMoving(null)} onSave={(p) => void onMoved(p, moving)} /> : null}
+          </ModalShell>
           <ModalShell open={how} kind="m" onClose={() => setHow(false)} vv="how">
             <Explainer onClose={() => setHow(false)} onNew={() => { setHow(false); openNew(null); }} />
           </ModalShell>

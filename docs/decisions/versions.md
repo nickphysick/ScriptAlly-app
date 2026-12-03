@@ -1,6 +1,6 @@
 # Versions — `/manuscripts/versions`
 
-## Current state (Versions v7, the family tree, 2 Dec 2026, branch `versions-v7`, desktop)
+## Current state (Versions v7, the family tree, 2 Dec 2026, rulings applied 3 Dec, branch `versions-v7`, desktop)
 
 Built to `design-refs/versions-v7/versions-v7.html` (screens 01–12; enrolled in `design-refs/.refhashes.json`). The ref
 is the oracle for structure, order, copy, spacing and interactions, NOT for parts the app already has: the navy header,
@@ -9,7 +9,7 @@ Page: `src/components/versions/VersionsV2Page.tsx` (name and route kept); parts 
 (`V7Tree`, `V7Open`, `V7Timeline`, `V7Journeys`, `V7Parts`, `versionsV7.css`); pure helpers in `lib/versionsV7.ts`
 (tree layout, path, arrow moves, card width, connector path, words, `keepInUse`, timeline maths). Data layer unchanged:
 every figure `lib/versionsV2`, every write `lib/bookVersions` + one `db.writeVersionChange` batch, Undo = the snapshot
-before it. Locks: `tests/e2e/versionsV7.measure.ts` (VV7-1…14, H1, H2; emulator, fixture `tests/e2e/vv7Emu.mjs`),
+before it. Locks: `tests/e2e/versionsV7.measure.ts` (VV7-1…14, 17, 18, H1, H2; emulator, fixture `tests/e2e/vv7Emu.mjs`),
 `versionsPageSmoke.test.tsx`, `firstSave.test.tsx`, `lib/versionsV7.test.ts`. Retired: `tests/e2e/RETIRED-versions-v7.md`.
 
 Top to bottom: header ("{n} versions" / "1 version" / "No versions yet", "of {title}", + New version · How it works; no
@@ -32,24 +32,36 @@ Archived shelf. Day one: the three step cards (no play button). Free: v2's lock 
    In use pill only on the in-use card, with a chevron and popover when more than one version is live).
 4. What changed is never printed on a card: the popover on hover, focus or line hover says "From {parent} to {name}"
    and the changes ("No changes noted yet" when none); it closes on leave, blur, Escape and scroll. It names the
-   STORED parent, even when that parent is archived.
+   STORED parent; an archived one reads "{name} (archived)" (ruling 7, 3 Dec).
 5. Selecting lifts the card with a ring and scrolls just enough to show the top of the open sheet without losing the
    clicked card (`--wpg-stuck-h` respected). A timeline row selects without scrolling. Arrow keys: Left parent, Right
    first child, Up / Down the nearest card in the row above / below.
 6. Edits are pencils on the open sheet (name, changes, word count; none on Original's name or words), each one
-   `editVersion` batch, toast "Saved." with Undo.
+   `editVersion` batch, toast "Saved." with Undo. An empty word count reads "No word count yet" (ruling 5).
 7. New version: "A new version." / "What did you change?". `saveNewVersion` always makes the new version in use, so the
    "Use it for new queries" toggle (off by default) is applied with `keepInUse`. The toggle is hidden on the first save,
-   where the first version must be in use. At least one change is required (`saveNewVersion`'s rule): Save is enabled
-   once named and says "Add at least one change." otherwise. A blank word count keeps the parent's.
+   where the first version must be in use (ruling 2). At least one change is required (`saveNewVersion`'s rule): Save
+   is enabled once named and, pressed without one, says "Add at least one change." inline under the changes field —
+   never a toast (ruling 3; the open sheet's changes pencil does the same). A blank word count keeps the parent's.
 8. Pick them: "Which version went?" / "{n} queries to place."; the late line ("Are you sure? This version was saved
    {laterBy} after you sent the query to {agent}.") shows only when the chosen version was saved after the queried day.
 9. Toasts are the ref's: "{name} saved." (first save: v2's `firstSaveMessage`), "Saved.", "{name} is now in use for new
    queries. Queries already sent don't change.", "{name} archived. Its results stay.", "{name} is back with your
    versions.", "{k} queries placed. {n} still to pick." Postmarks: Saved, In use, Back.
-10. "Latest 6 of {n}" and "See all {n} in the Query Centre" count every query with the version, Withdrawn included
-    (`facts.all`); See all opens the Query Centre on those ids (`queriesForIds`).
+10. The open sheet lists, counts ("Latest 6 of {n}") and links ("See all {n} in the Query Centre") the version's
+    queries WITHOUT Withdrawn (v2's `counts`), so {n} equals the card's sent (ruling 8, VV7-18). The timeline still
+    marks Withdrawn queries. See all opens the Query Centre on those ids (`queriesForIds`).
 11. No new stored fields; `src/types.ts` and `firestore.rules` unchanged.
+12. A sent query's version can be changed (ruling 4, 3 Dec): each row of the open sheet's "Queries sent with this
+    version" has a swap button at its right end (aria-label "Change the version for {agent}", title "Change version")
+    that opens v2's `Picker` in change mode (V2Overlays; the assign mode stays deleted, Pick them replaced it). It
+    writes v2's path — one `writeVersionChange(ms, null, { queries })` batch, "Not sure yet" = `VERSION_NOT_SURE` — with
+    the "saved … after you sent" warning; toast "{agent} now counts towards {name}." with Undo. The rest of the row still
+    opens the query card. Original's note ends "You can change the version on any query." (VV7-17)
+13. The timeline axis starts at the month of whichever is earlier: the first query sent on the book or the first
+    version saved (`axisFrom`, ruling 10). The disc is the app's (Original = bookmark, the rest their num; ruling 1);
+    the first-save toast is `firstSaveMessage` (ruling 9); the guide's Add tip is the toggle's (ruling 6); the header
+    art is still a placeholder (ruling 11).
 
 ## Versions v6 (17 Nov 2026, branch `versions-v6`) — superseded by v7
 

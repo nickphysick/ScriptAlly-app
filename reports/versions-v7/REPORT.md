@@ -103,7 +103,57 @@ Dashboard first days v1 over After testing fixes v3). `versions-v7` (22c8f8434) 
 Deployed hosting only to scriptally-dev; served bundle **`index-CuSmYxVN.js`**, `release:"79f9d61dd"`, matching the
 build. The e2e locks ran on `versions-v7` itself, not on the merged line.
 
-## For Nick
+## Round 2 — Nick's rulings (3 Dec)
+
+### First: every lock on the merged line, as served
+
+Run against `dev/line-tdv11-atf3-fd1-vv7` at 79f9d61dd (the tree behind `index-CuSmYxVN.js`), in a clean worktree, before
+anything changed: **8 passed, 1 skipped (screens only), all 16 locks green at both widths** — H1 5/5 · H2 3/3 · VV7-1
+4/4 · VV7-2 7/7 · VV7-3 6/6 · VV7-4 4/4 · VV7-5 10/10 · VV7-6 6/6 · VV7-7 4/4 · VV7-8 5/5 · VV7-9 3/3 · VV7-10 7/7 ·
+VV7-11 7/7 at 1512 and 1280; VV7-12 9/9 · VV7-13 5/5 · VV7-14 7/7. Every ledger was byte-identical to the
+`versions-v7` run's, except VV7-13's generated version id and today's date. Nothing read differently, so no STOP.
+
+### False premises
+
+1. **Ruling 3 was already true.** "Add at least one change." was already inline under the changes field (the New
+   version panel's `need-change` line, and the open sheet's pencil `kv-err` line); neither ever toasted. The report's
+   wording ("Save says…") did not say where. Nothing changed; VV7-13 now locks it (inline, under the field, no toast).
+2. **"The existing Picker" no longer existed.** v7 P4 deleted v2's `Picker` / `PickRow` from V2Overlays. Its change
+   mode is restored unchanged from 6f88d8b7b^ (the assign mode stays deleted: Pick them replaced it). v6 never opened
+   change mode either; the per-query change had been unreachable since v6, not just since v7.
+3. **The fixture had no Withdrawn query**, so ruling 8 could not be proved on it. Two are added (one each on Original
+   and Prologue cut, the two versions with more than six sent), written after every other query so no earlier id or
+   agent moves. VV7-11's expected marks are now sent + Withdrawn, because the timeline marks Withdrawn queries too.
+4. **The first red run of VV7-17/18 read nothing**: both timed out (5 min) at a machine load of 107, on reads with no
+   timeout under the break (the Picker stays open). Each read in the two locks now has a timeout; the next red run read.
+   The first VV7-18 break's CSS half matched nothing (`:first-of-type` hit the header div), so only the three versions
+   with more than six sent went red; the break was widened and re-proved alone.
+
+### What changed
+
+| Ruling | Change |
+|---|---|
+| 1, 2, 6, 9, 11 | none (agreed) |
+| 3 | none in the page (false premise 1); VV7-13 gains the reading |
+| 4 | swap button at each query row's right end of the open sheet (aria-label "Change the version for {agent}", title "Change version"); opens v2's Picker in change mode; v2's write (one batch; "Not sure yet" = `VERSION_NOT_SURE`), the "saved … after you sent" warning, toast "{agent} now counts towards {name}." + Undo; the rest of the row still opens the query card. Original's note ends "You can change the version on any query." (the ref's line) |
+| 5 | "No word count yet" |
+| 7 | the changes popover: "From Present tense (archived) to …" when the stored parent is archived |
+| 8 | the open sheet lists, counts and links `facts.all.filter(counts)` — Withdrawn left out of the rows, "Latest 6 of {n}" and "See all {n}" |
+| 10 | `axisFrom` (lib/versionsV7, 4 new test lines): the axis starts at the month of the earlier of the first query sent on the book (any version, archived or none) and the first version saved. On the fixture: March, not May |
+
+### New locks
+
+| Lock | Green (1512) | Break (`VV7_MUTATE`) | Red reading |
+|---|---|---|---|
+| VV7-17 | 13/13 | Save in the Picker swallowed before React | 6 red: "a toast with Undo — no toast"; "Prologue cut's card: 12 → 11 — 12"; "Original's card: 14 → 15 — 14"; "it left Prologue cut's list"; "stored: the query names Original — vv7-ms-bv-1"; "it joined Original's list — of 12" |
+| VV7-18 | 6/6 | each sheet's {n} one too many, and its first row hidden | 4 red: Original, Prologue cut, Fast-paced opening ("Latest 6 of 10 … 5 rows"), World-building first ("rows 5"); Dual timeline (nothing sent) correctly green |
+
+Red lines: `ledger/red-VV7-17-18.txt`. Final green on `versions-v7`: **11 passed (3.0m), all 18 locks** — every v7
+lock as before, VV7-11 7/7 against the new expected marks, VV7-13 6/6, VV7-17 13/13, VV7-18 6/6. Gates: tsc 0 errors
+(8 GB heap); `vite build` clean; the touched unit files 118/118. New screenshot `shots/13-change-version-1512`; the
+timeline and open-sheet shots are refreshed.
+
+## For Nick (round 1 — every item is ruled; see Round 2)
 
 Things the data can't supply, or copy that had to change:
 

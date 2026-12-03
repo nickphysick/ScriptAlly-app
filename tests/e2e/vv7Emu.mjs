@@ -4,13 +4,15 @@
  *   node tests/e2e/vv7Emu.mjs seed        write every vv7- document on the harness account (wipes vv7- first)
  *   node tests/e2e/vv7Emu.mjs facts       what the page should show, worked out HERE from the raw documents
  *   node tests/e2e/vv7Emu.mjs ms [id]     one manuscript document, keys sorted (Undo's exact check)
+ *   node tests/e2e/vv7Emu.mjs q <id>      one query's id and bookVersionId (VV7-17's Undo check)
  *   node tests/e2e/vv7Emu.mjs founding on|off   the harness account's founding flag (users/{uid}/private/entitlement),
  *                                         which the founding writer band reads; the server writes it in real life
  *
  * Three books, the ref's three states (design-refs/versions-v6, its `seed()`; names, dates and figures invented):
  *   · vv7-ms     "everyday": Original 14 sent (9 replied, 1 asked for more), Prologue cut 12 (8/3, 1 full),
  *                Fast-paced opening IN USE 9 (4/3, 1 full), World-building first 6 (5/0), Dual timeline unsent;
- *                plus 4 queries with no version recorded (the notice).
+ *                plus 4 queries with no version recorded (the notice), and one Withdrawn query each on Original and
+ *                Prologue cut (listed on the timeline, never counted).
  *   · vv7-early  "just started": Original 14 (9/1) and Prologue cut IN USE with 3 sent (1/1) — one ranked version.
  *   · vv7-early  "just started" (screen 10 only): Original 8 sent (5/1) and Prologue cut IN USE with 3 sent (1/1).
  *   · vv7-fresh  "day one": no versions, no queries.
@@ -135,6 +137,9 @@ async function seed() {
   await U(`manuscripts/${PRE}`).set({ id: PRE, userId: uid, title: "The Salt Road (day one)", genre: "Thriller", ageCategory: "Adult", wordCount: 92000, logline: "A road, a ledger, a tide.",
     comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
   for (let k = 0; k < 6; k++) await query(PRE, null, day("2026-09-21", k * 9), [], "Queried");
+  /* Withdrawn (ruling 8, 3 Dec): one each on Original and Prologue cut, the two with more than six sent, so the open
+     sheet's "Latest 6 of {n}" has one to leave out. Written LAST so every earlier query keeps its id and agent. */
+  for (const [vn, d] of [[0, "2026-04-10"], [1, "2026-07-21"]]) await query(MS, `${MS}-bv-${vn}`, d, [["Withdrawn", day(d, 5)]], "Withdrawn");
   console.log(`seeded vv7 (${uid}) — wiped ${wiped}, wrote 4 books, ${NAMES.length} agents, ${qn} queries`);
 }
 
@@ -161,7 +166,8 @@ async function facts() {
         return { id: v.id, num: v.num, name: v.name, original: !!v.original, archived: !!v.archived, parentId: v.parentId ?? null,
           saved: v.createdDate, changes: v.changes ?? [],
           sent: mine.length, replied: mine.filter((q) => hist(q).some((s) => s && s !== "Queried" && s !== "No Response" && s !== "Withdrawn")).length,
-          more: asked.length, full: asked.filter((q) => hist(q).some((s) => FULL.has(s))).length };
+          more: asked.length, full: asked.filter((q) => hist(q).some((s) => FULL.has(s))).length,
+          withdrawn: qsAll.filter((q) => q.manuscriptId === book && q.status === "Withdrawn" && of(q) === v.id).length };
       }),
     };
   }
@@ -172,6 +178,7 @@ const cmd = process.argv[2];
 if (cmd === "seed") await seed();
 else if (cmd === "facts") await facts();
 else if (cmd === "ms") console.log(JSON.stringify(sortKeys((await U(`manuscripts/${process.argv[3] ?? MS}`).get()).data() ?? null)));
+else if (cmd === "q") { const d = (await U(`queries/${process.argv[3]}`).get()).data(); console.log(JSON.stringify(d ? { id: d.id, bookVersionId: d.bookVersionId ?? null } : null)); }
 else if (cmd === "founding") { await U("private/entitlement").set({ founding: process.argv[3] !== "off" }, { merge: true }); console.log(`founding ${process.argv[3] !== "off"}`); }
 else { console.error("usage: vv7Emu.mjs seed|facts|ms [id]|founding on|off"); process.exit(2); }
 process.exit(0);

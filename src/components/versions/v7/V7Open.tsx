@@ -17,6 +17,7 @@ import type { Agent, Manuscript, Query } from "../../../types";
 import { MAX_CHANGES, MAX_CHANGE_LEN, MAX_VERSION_NAME, type EditVersionInput, type V2Version, type VersionRefusal } from "../../../lib/bookVersions";
 import type { VersionsModel } from "../../../lib/versionsV2";
 import { factsCounts, ofSent } from "../../../lib/versionsV6";
+import { counts } from "../../../lib/versionsV2";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { I, Postmark, StagePill } from "../../letters/v5/LettersV5";
 import { agentLine, commas, longDay, sentDay, shortDay } from "../v2Bits";
@@ -49,17 +50,21 @@ export interface V7OpenProps {
   onNewFrom: () => void;
   onOpen: (id: string) => void;
   onOpenQuery: (q: Query) => void;
+  /** the row's swap button: v2's Picker in change mode for that query (ruling 4, 3 Dec) */
+  onChangeVersion: (q: Query) => void;
   onSeeAll: (qs: readonly Query[]) => void;
 }
 
-export const V7Open: React.FC<V7OpenProps> = ({ ms, m, v, agents, stampKey, onEdit, onUse, onArchiveAsk, archOpen, onNewFrom, onOpen, onOpenQuery, onSeeAll }) => {
+export const V7Open: React.FC<V7OpenProps> = ({ ms, m, v, agents, stampKey, onEdit, onUse, onArchiveAsk, archOpen, onNewFrom, onOpen, onOpenQuery, onChangeVersion, onSeeAll }) => {
   const f = m.facts.get(v.id)!;
   const c = factsCounts(f);
   const use = v.id === m.inUse;
   const multi = m.live.length > 1;
   const parent = v.parentId ? m.versions.find((x) => x.id === v.parentId) ?? null : null;
   const words = wordsOf(v, ms);
-  const shown = f.all.slice(0, OPEN_ROWS);
+  /* Withdrawn left out (v2's `counts`), so the list and its "{n}" match the card's sent (ruling 8, 3 Dec) */
+  const listed = f.all.filter(counts);
+  const shown = listed.slice(0, OPEN_ROWS);
 
   /* ── the pencils: one open at a time; Esc cancels ── */
   const [pen, setPen] = useState<Pen | null>(null);
@@ -109,7 +114,7 @@ export const V7Open: React.FC<V7OpenProps> = ({ ms, m, v, agents, stampKey, onEd
       ) : null}
       {parent ? <ul className="v7-fl-c" data-vv7="flow-changes">{list2.length ? list2.map((x, i) => <li key={i}>{x}</li>) : <li className="none">No changes noted yet</li>}</ul> : null}
       <div className="v7-fl now"><Disc v={v} size="s" /><span><b>{v.name}</b>{words ? <em>{commas(words)} words</em> : null}</span></div>
-      {parent ? null : <p className="v7-rootnote">Queries sent before you saved your first version are counted here.</p>}
+      {parent ? null : <p className="v7-rootnote">Queries sent before you saved your first version are counted here. You can change the version on any query.</p>}
     </div>
   );
 
@@ -149,23 +154,26 @@ export const V7Open: React.FC<V7OpenProps> = ({ ms, m, v, agents, stampKey, onEd
               </div>
             </div>
           </>) : null}
-          <div className="ql5-oh"><h4 className="ql5-h ql5-oh-t">Queries sent with this version</h4>{f.all.length > shown.length ? <span>Latest {shown.length} of {f.all.length}</span> : null}</div>
-          {!f.all.length ? (
+          <div className="ql5-oh"><h4 className="ql5-h ql5-oh-t">Queries sent with this version</h4>{listed.length > shown.length ? <span data-vv7="latest">Latest {shown.length} of {listed.length}</span> : null}</div>
+          {!listed.length ? (
             <p className="ql5-quiet v7-quiet" data-vv7="not-sent">Not sent yet. Pick {v.name} when you log a query and it will be counted here.</p>
           ) : (<>
             {shown.map((q) => {
               const a = agentLine(q, agents);
               const d = sentDay(q);
               return (
-                <button key={q.id} type="button" className="v7-qrow" data-vv7="qrow" data-id={q.id} data-status={q.status} onClick={() => onOpenQuery(q)}>
-                  <span className="ql5-qi" style={{ width: 36, height: 36 }} aria-hidden="true">{a.initials}</span>
-                  <span className="v7-qn"><b>{a.name}</b>{a.agency ? <em>{a.agency}</em> : null}</span>
-                  <StagePill status={q.status} />
-                  <span className="v7-qd">{d ? `Queried ${shortDay(d)}` : ""}</span>
-                </button>
+                <div key={q.id} className="v7-qrow" data-vv7="qrow" data-id={q.id} data-status={q.status}>
+                  <button type="button" className="v7-qopen" data-vv7="qopen" onClick={() => onOpenQuery(q)}>
+                    <span className="ql5-qi" style={{ width: 36, height: 36 }} aria-hidden="true">{a.initials}</span>
+                    <span className="v7-qn"><b>{a.name}</b>{a.agency ? <em>{a.agency}</em> : null}</span>
+                    <StagePill status={q.status} />
+                    <span className="v7-qd">{d ? `Queried ${shortDay(d)}` : ""}</span>
+                  </button>
+                  <button type="button" className="v7-qswap" aria-label={`Change the version for ${a.name}`} title="Change version" data-vv7="qswap" onClick={() => onChangeVersion(q)}>{I.swap}</button>
+                </div>
               );
             })}
-            {f.all.length > shown.length ? <button type="button" className="ql5-lnk ql5-more" data-vv7="see-all" onClick={() => onSeeAll(f.all)}>See all {f.all.length} in the Query Centre</button> : null}
+            {listed.length > shown.length ? <button type="button" className="ql5-lnk ql5-more" data-vv7="see-all" onClick={() => onSeeAll(listed)}>See all {listed.length} in the Query Centre</button> : null}
           </>)}
         </div>
         <div className="ql5-or" data-vv7="open-right">
@@ -203,7 +211,7 @@ export const V7Open: React.FC<V7OpenProps> = ({ ms, m, v, agents, stampKey, onEd
               <div className="ql5-kv" data-vv7="kv-words">
                 <h4 className="ql5-h ql5-kv-t">Word count</h4>
                 {v.original ? null : <button type="button" className="ql5-pen" aria-label="Edit the word count" title="Edit" data-vv7="pen-words" onClick={() => open("words")}>{I.pen}</button>}
-                <p className="ql5-kv-v" data-vv7="words">{words ? `${commas(words)} words` : "Not noted yet"}</p>
+                <p className="ql5-kv-v" data-vv7="words">{words ? `${commas(words)} words` : "No word count yet"}</p>
                 {stampKey === `words:${v.id}` ? <Postmark word="Saved" className="is-kv" /> : null}
               </div>
             )}
