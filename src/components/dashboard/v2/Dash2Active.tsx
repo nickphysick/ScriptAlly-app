@@ -36,7 +36,6 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./dash2Active.css";
 import { createPortal } from "react-dom";
 import type { Activity, Agent, Query } from "../../../types";
-import { activeTitle } from "../OneScreenChart";
 import {
   ADD_THE_DATES, activityIndex, breakdownFor, dash2Weeks, dateLabels, queriesSent, sentCount, UNDATED_FROM, undatedSentIds, undatedSentLine, sentThisWeek, sentWeekAria, sentWeeks, visibleWeeks, weekAria,
 } from "../../../lib/dash2";
@@ -66,6 +65,15 @@ const SENT_AGENTS = 3;
 export const FIRST_X = EDGE + 8;
 /** …and its height over the baseline (the ref's 18) */
 const FIRST_LIFT = 18;
+
+/** "18 active queries" · "1 active query" · "No active queries" — and, when queries are live but none has a sent date
+ *  the chart can place, how many and why nothing is drawn. Moved here from OneScreenChart (first point v1.1, Phase 4),
+ *  unchanged, when that component was retired. */
+export const activeTitle = (n: number | null, undated = 0): string =>
+  n === null ? "Active queries"
+    : n === 0 && undated > 0
+      ? `${undated.toLocaleString("en-GB")} active ${undated === 1 ? "query has" : "queries have"} no sent date yet.`
+      : n === 0 ? "No active queries" : `${n.toLocaleString("en-GB")} active ${n === 1 ? "query" : "queries"}`;
 
 export type ChartMode = "active" | "sent" | "going";
 export const GOING_TITLE = "How it’s going";

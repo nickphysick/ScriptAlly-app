@@ -7,12 +7,14 @@
  *         ordinary chart; "between" draws Between rounds over the line
  *   CFP11-1..3 (first point v1.1) one open query, however old, is "first"; a second send ends it; one closed query
  *         reads "Your query is closed."
+ *   CFP11-4 (v1.1, Phase 4) OneScreenChart is gone: the file, and every import of it in src/ and tests/
  *   CFP-2 the band decides the pill's line by measuring (a ResizeObserver on the band row), never by a breakpoint, and
  *         the "under" layout puts the pill on its own line beneath the title
  */
 import { describe, expect, it } from "vitest";
 import React from "react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryStatus, type Agent, type Query } from "../../../types";
@@ -94,5 +96,20 @@ describe("CFP-2 · the band measures, never a breakpoint", () => {
     expect(rule).toMatch(/\[data-pill="under"\] \.os-bandrow > \.d2-bpill \{ order: 3; \}/);
     /* no breakpoint touches the pill */
     expect(css).not.toMatch(/@media[^{]*\{[^}]*d2-bpill/);
+  });
+});
+
+describe("CFP11-4 · OneScreenChart is retired", () => {
+  const ROOT = resolve(__dirname, "../../../..");
+  const files = execSync("git ls-files src tests", { cwd: ROOT, encoding: "utf8" }).trim().split("\n")
+    .filter((f) => /\.(tsx?|mjs|cjs|js)$/.test(f) && existsSync(resolve(ROOT, f)));
+  it("the file is deleted, and activeTitle lives with the live chart", () => {
+    expect(existsSync(resolve(__dirname, "../OneScreenChart.tsx"))).toBe(false);
+    expect(readFileSync(resolve(__dirname, "./Dash2Active.tsx"), "utf8")).toMatch(/export const activeTitle = /);
+  });
+  it("nothing in src/ or tests/ imports it", () => {
+    expect(files.length, "a population: the source files scanned").toBeGreaterThan(500);
+    const importer = /(?:from\s*|import\s*\(\s*|require\(\s*)["'][^"']*\/OneScreenChart(?:\.tsx?)?["']/;
+    expect(files.filter((f) => importer.test(readFileSync(resolve(ROOT, f), "utf8")))).toEqual([]);
   });
 });

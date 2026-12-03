@@ -137,21 +137,14 @@
 
 /* ── the two framed cards ──────────────────────────────────────────────────────────────────── */
 
-/* Active queries is today's card (`OneScreenPanel` + `OneScreenChart`), given the column's spare
-   height. Only its band is re-set: the title's size and the band's padding. */
+/* Active queries (v2/Dash2Active, in v2/Frame) is given the column's spare height. Only the band is re-set: the title's
+   size and the band's padding. (OneScreenChart, the card this once styled, was retired by first point v1.1.) */
 .d58-left > .os-card { flex: none; }
 .d58-active { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .d58-active > .os-card { flex: 1 1 0; min-height: 0; }
-.d58 .os-lead > .os-frame, .d58 .d60-card > .os-frame { padding: 0; }
+.d58 .d60-card > .os-frame { padding: 0; }
 .d58 .os-band { margin: 0; padding: 10px 22px; }
-.d58 .os-lead .os-bandrow { flex-wrap: nowrap; }
 .d58 .os-cardttl { font-size: 26px; line-height: 26px; letter-spacing: 0; }
-.d58 .os-lead > .os-frame > :not(.os-band) { margin-inline: 22px; }
-.d58 .os-lead .os-acplot { min-height: 120px; margin-top: 10px; }
-.d58 .os-lead > .os-frame > :last-child { margin-bottom: 8px; }
-/* the drawing stands on the chart's floor (92.5% down the plot) and is never taller than the plot
-   can hold: on a short window it scales with the chart instead of climbing into the band */
-.d58 .os-mentor { top: auto; height: min(150px, 78%); bottom: calc(7.5% - min(150px, 78%) * 0.0295); }
 
 .d58-link {
   flex: none; padding: 0; border: 0; background: none; cursor: pointer;
@@ -300,7 +293,6 @@
   .d58-byline > span { font-size: 16.5px; line-height: 23px; }
   .d58 .os-band { padding: 9px 18px; }
   .d58 .os-cardttl { font-size: 23px; line-height: 26px; }
-  .d58 .os-lead > .os-frame > :not(.os-band) { margin-inline: 18px; }
 }
 /* below the supported size the page flows: one column, and each card its own height */
 @media (max-width: 1099px) {

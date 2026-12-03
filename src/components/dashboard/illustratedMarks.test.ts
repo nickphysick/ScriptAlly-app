@@ -58,10 +58,9 @@ describe("trap 1 — the white field", () => {
        back without its traps being thought about, which is how the white square returns; and a second
        blend of any kind is a decision nobody has taken. */
     expect(bare, "a multiply on the live page is the white-field fix coming back").not.toMatch(/mix-blend-mode:\s*multiply/);
-    expect(bare.match(/mix-blend-mode/g)?.length, "exactly one blend on the live page: the Mentor's").toBe(1);
-    expect(bare).toMatch(/\.os-mentor-b\s*\{[^}]*mix-blend-mode:\s*plus-lighter/);
-    /* …and it needs its isolation, or it adds onto the chart behind him too — the pair is one mechanism */
-    expect(bare).toMatch(/\.os-mentor\s*\{[^}]*isolation:\s*isolate/);
+    /* RE-POINTED (Dashboard chart: first point v1.1, Phase 4): the Mentor's cross-dissolve went with OneScreenChart,
+       so the sheet now carries NO blend — and a new one is still a decision nobody has taken */
+    expect(bare.match(/mix-blend-mode/g)?.length ?? 0, "no blend on the live page since the Mentor went").toBe(0);
   });
 
   it("⚠️ and it is BARE — no plate, no border, no fill behind it", () => {

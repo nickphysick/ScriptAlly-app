@@ -117,12 +117,8 @@
 
 /* the chart: the active line draws (the path carries pathLength="1"), the fill fades in under it, the
    end dot pops in with a slight overshoot */
-.d58[data-paint="1"] .os-acline { stroke-dasharray: 1; animation: d59Draw 700ms cubic-bezier(0.4, 0, 0.2, 1) 250ms backwards; }
-@keyframes d59Draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .d58[data-paint="1"] [data-probe="chart-fill"] { animation: d59Fade 500ms ease 600ms backwards; }
 @keyframes d59Fade { from { opacity: 0; } to { opacity: 1; } }
-.d58[data-paint="1"] .os-aclast { transform-box: fill-box; transform-origin: center; animation: d59Pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) 900ms backwards; }
-@keyframes d59Pop { from { transform: scale(0); } to { transform: none; } }
 
 /* the figures count up from 0 over 650ms, ease-out cubic. The text underneath is always the true
    figure (CountUp.tsx); the counter is drawn over it only while the paint runs. */
@@ -145,7 +141,7 @@
 @keyframes d59Count { from { --d59-n: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .d58[data-paint="1"] :is(.d58-left, .d58-right, .os-acline, [data-probe="chart-fill"], .os-aclast, .d59-n) { animation: none; }
+  .d58[data-paint="1"] :is(.d58-left, .d58-right, [data-probe="chart-fill"], .d59-n) { animation: none; }
   .d58[data-paint="1"] .d59-n { -webkit-text-fill-color: currentcolor; }
   .d58[data-paint="1"] .d59-n::after { content: none; }
 }

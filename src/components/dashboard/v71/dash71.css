@@ -472,7 +472,6 @@
   .d58:is([data-mode="q"], [data-mode="pre"]) .d71-head { margin-bottom: 10px; }
   .d58:is([data-mode="q"], [data-mode="pre"]) .d71-head .d58-byline { display: none; }
   .d58[data-mode="q"] .d58-left { gap: 12px; }
-  .d58[data-mode="q"] .os-lead .os-acplot { min-height: 80px; }
 }
 
 /* a narrow task card: "N OF M" gives way, the arrows and the segments stay. ⚠️ 340px, NOT 300 (v77): the

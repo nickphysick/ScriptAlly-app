@@ -29,7 +29,7 @@ export const Skel: React.FC<{ bars: ("h" | "grow" | "")[] }> = ({ bars }) => (
 );
 
 export interface OneScreenPanelProps {
-  /** The container's own class — `os-qa`, `os-lead`, `os-cl`, `os-feed`, `os-todo`. */
+  /** The container's own class — `os-qa`, `os-cl`, `os-feed`, `os-todo`. */
   variant: string;
   /** Firestore still resolving → the skeleton overlay, and the content goes `opacity: 0`. */
   loading?: boolean;

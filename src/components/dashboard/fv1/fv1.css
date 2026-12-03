@@ -144,17 +144,6 @@
 .d58 .fv1-chead { position: absolute; z-index: 2; left: 22px; top: 18px; max-width: min(440px, 62%); pointer-events: none; }
 .d58 .fv1-chttl { margin: 0; font: 400 22px/1.15 var(--d58-type) !important; color: var(--d58-ink); }
 .d58 .fv1-chp { margin: 8px 0 0; font: 400 15px/1.5 var(--d58-serif) !important; color: var(--sp-muted); }
-.d58 .fv1-first { position: absolute; inset: 0; }
-.d58 .fv1-firstsvg { position: absolute; inset: 0; display: block; }
-.d58 .fv1-firstlab, .d58 .fv1-closedmark {
-  position: absolute; z-index: 2; pointer-events: none;
-  padding: 8px 12px; border-radius: 10px; background: var(--d58-ink); color: #fff; white-space: nowrap;
-}
-.d58 .fv1-firstlab { left: 36px; display: grid; gap: 2px; }
-.d58 .fv1-firstlab b { font: 400 16px/1.2 var(--d58-type) !important; color: #fff; }
-.d58 .fv1-firstlab span { font: 400 14px/1.35 var(--d58-serif) !important; color: #fff; }
-.d58 .fv1-closedmark { padding: 6px 10px; border-radius: 9px; font: 400 13px/1.2 var(--d58-serif) !important; transform: translate(calc(-100% - 10px), -50%); }
-.d58 .os-acx .fv1-wk { flex: 1 1 0; }
 /* a short card (≤819px tall): the body line gives way so the headline never sits on the line */
 @media (max-height: 819px) { .d58 .fv1-chp { display: none; } }
 

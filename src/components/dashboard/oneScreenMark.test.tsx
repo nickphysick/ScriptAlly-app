@@ -100,7 +100,7 @@ describe("every dashboard container header carries one mark", () => {
      census now asserts the page's own files carry none rather than counting two. */
   const files = {
     /* the page's files since Dashboard v58: the kept chart card and the four v58 parts */
-    "Chart": "OneScreenChart.tsx",
+    /* "Chart" (OneScreenChart) is retired — first point v1.1, Phase 4; the live chart is v2/Dash2Active */
     "Left": "v60/Dash60Left.tsx",
     /* "Lift" (v60/Dash60Lift) is retired — first visit v1, Part E; the set-up card and the tip carry no mark either */
     /* re-pointed (Dashboard first days v1): the set-up card is the start card */
