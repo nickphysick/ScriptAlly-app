@@ -7,9 +7,12 @@
  *
  *   C1 the band: in every mode (Active, Sent, How it's going) the "+N this week" pill's box never intersects the title's;
  *      nothing in the band is clipped (every band child inside the band); no horizontal overflow on the page
- *   C2 the chart's state: first-today (one query, sent today) → the first point (headline, line, point, label) and no
- *      line chart; ready-week (six queries) → the line chart and no first point; all-closed → Between rounds over the
- *      line; ready-query (one query, sent YESTERDAY) → chartEmpty says null, so the ordinary chart
+ *   C2 the chart's state (first point v1.1): first-today (one query, sent today) and first-ten (one query, sent ten
+ *      days ago, still open) → the first point (headline, line, point, label) and no line chart; two-sent (two open
+ *      queries) → the ordinary chart and no first point; one-closed → Between rounds, "Your query is closed."; three-closed
+ *      → Between rounds, "All 3 queries are closed."
+ *   C3 (v1.1) the set-up button's arrow (shared/SetUpGo): a visible gap between the label's last letter and the arrow;
+ *      the arrow steps right on hover and on keyboard focus; under reduced motion it does not move
  *
  * Run: npm run e2e:emu -- tests/e2e/dashChartFirstPoint.measure.ts
  * The run before the fix (Step 0) is the red-before: the same file against the unfixed build.
@@ -21,8 +24,13 @@ import { openRoute } from "./measure";
 
 type VP = { width: number; height: number };
 const SIZES: VP[] = [{ width: 1280, height: 800 }, { width: 1512, height: 982 }];
-const DIR = process.env.CFP_DIR ?? "reports/dashboard-chart-first-point-v1";
-const ACCOUNTS = ["first-today", "ready-query", "ready-week", "all-closed"] as const;
+const DIR = process.env.CFP_DIR ?? "reports/dashboard-chart-first-point-v1-1";
+const ACCOUNTS = ["first-today", "first-ten", "two-sent", "one-closed", "three-closed"] as const;
+const FIRST = new Set<string>(["first-today", "first-ten"]);
+const BETWEEN_WORDS: Record<string, string> = {
+  "one-closed": "Your query is closed. Log a query when you're ready to start the next round.",
+  "three-closed": "All 3 queries are closed. Log a query when you're ready to start the next round.",
+};
 
 type Row = { lock: string; where: string; ok: boolean; detail: string };
 const rows: Row[] = [];
@@ -110,16 +118,16 @@ for (const key of ACCOUNTS) {
           check("C1 nothing clipped in the band", where(m), c.clipped.length === 0 && c.bandScroll <= 0, `outside: ${c.clipped.join(", ") || "none"}; row overflow ${c.bandScroll}`);
           check("C1 no horizontal overflow", where(m), c.docOverflow <= 0, `document overflow ${c.docOverflow}`);
           if (m === "active") {
-            if (key === "first-today") {
+            if (FIRST.has(key)) {
               check("C2 first point", where(m), c.first && !!c.point && c.head?.kind === "first" && !c.line && c.weeks === 0,
                 `first ${c.first}, point ${!!c.point}, head ${c.head?.kind}, line ${c.line}, week dots ${c.weeks}`);
               check("C2 first point · the words", where(m), c.head?.text.includes("Your first query is out.") === true && c.head?.text.includes("We'll keep the tally here as you send more.") === true
                 && /^Queried Rosalind Achebe\s+Achebe & Lowe · \d{1,2} [A-Z][a-z]{2}$/.test(c.label ?? ""), `head "${c.head?.text}", label "${c.label}"`);
               check("C2 first point · the axis", where(m), c.firstAxis.length === 4, `week labels: ${c.firstAxis.join(" / ")}`);
               check("C2 first point · the title stays", where(m), c.titleText === "1 active query", `title "${c.titleText}"`);
-            } else if (key === "all-closed") {
+            } else if (BETWEEN_WORDS[key]) {
               check("C2 between rounds", where(m), c.head?.kind === "between" && c.line && !c.first, `head ${c.head?.kind}, line ${c.line}, first ${c.first}`);
-              check("C2 between rounds · the words", where(m), c.head?.text.includes("Between rounds.") === true && c.head?.text.includes("All 6 queries are closed.") === true, `head "${c.head?.text}"`);
+              check("C2 between rounds · the words", where(m), c.head?.text.includes("Between rounds.") === true && c.head?.text.includes(BETWEEN_WORDS[key]) === true && !c.head?.text.includes("All 1"), `head "${c.head?.text}"`);
             } else {
               check("C2 the ordinary chart", where(m), c.line && c.weeks > 0 && !c.first && !c.head, `line ${c.line}, week dots ${c.weeks}, first ${c.first}, head ${c.head?.kind ?? "none"}`);
             }
@@ -133,6 +141,70 @@ for (const key of ACCOUNTS) {
     });
   });
 }
+
+/** C3 · the set-up arrow: the first visible SetUpGo arrow inside a button on the dashboard. */
+async function arrow(page: Page) {
+  return page.evaluate(() => {
+    const root = [...document.querySelectorAll<HTMLElement>(".os-root.d58")].find((r) => r.getClientRects().length > 0) ?? null;
+    const a = [...(root?.querySelectorAll<HTMLElement>(".su-ar") ?? [])].find((e) => e.getClientRects().length > 0 && e.closest('button, a, [role="button"]')) ?? null;
+    if (!a) return null;
+    const btn = a.closest<HTMLElement>('button, a, [role="button"]')!;
+    const text = a.previousSibling;
+    let gap = -1, lastChar = "";
+    if (text && text.nodeType === 3) {
+      const t = text.textContent ?? "";
+      lastChar = t.slice(-1);
+      const r = document.createRange();
+      r.setStart(text, Math.max(0, t.length - 2)); r.setEnd(text, t.length - 1);
+      gap = a.getBoundingClientRect().left - r.getBoundingClientRect().right;
+    }
+    const m = new DOMMatrixReadOnly(getComputedStyle(a).transform === "none" ? undefined : getComputedStyle(a).transform);
+    return { gap, nbsp: lastChar === "\u00a0", dx: m.m41, btn: btn.dataset.fd1 ?? btn.dataset.tsu ?? btn.className, label: btn.innerText, focusVisible: btn.matches(":focus-visible") };
+  });
+}
+
+test("C3 · the set-up arrow keeps its space and nudges on hover and focus", async ({ page }) => {
+  test.setTimeout(240_000);
+  await as("first-ten", async () => {
+    for (const vp of SIZES) {
+      const where = `first-ten ${vp.width}`;
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await openDash(page, "first-ten", vp);
+      await page.mouse.move(2, 2);
+      const rest = await arrow(page);
+      check("C3 a population", where, !!rest, rest ? `button ${rest.btn} "${rest.label}"` : "no set-up arrow on the dashboard");
+      if (!rest) continue;
+      check("C3 the space", where, rest.nbsp && rest.gap >= 2, `last char no-break space ${rest.nbsp}, gap label→arrow ${rest.gap.toFixed(1)}px`);
+      check("C3 still at rest", where, Math.abs(rest.dx) < 0.5, `dx ${rest.dx}`);
+      const btn = page.locator('.os-root.d58 .su-ar').filter({ visible: true }).first().locator('xpath=ancestor::*[self::button or self::a or @role="button"][1]');
+      await btn.hover();
+      await page.waitForTimeout(450);
+      const hov = await arrow(page);
+      check("C3 nudges on hover", where, !!hov && hov.dx >= 3.5 && hov.dx <= 4.5, `dx ${hov?.dx}`);
+      check("C3 the space on hover", where, !!hov && hov.gap >= 2, `gap ${hov?.gap.toFixed(1)}px`);
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(450);
+      /* keyboard focus: Tab until the button holds it (programmatic focus may not count as focus-visible) */
+      let foc = await arrow(page);
+      for (let i = 0; i < 80 && !(foc?.focusVisible); i++) { await page.keyboard.press("Tab"); foc = await arrow(page); }
+      await page.waitForTimeout(450);
+      foc = await arrow(page);
+      check("C3 nudges on keyboard focus", where, !!foc && foc.focusVisible && foc.dx >= 3.5 && foc.dx <= 4.5, `focus-visible ${foc?.focusVisible}, dx ${foc?.dx}`);
+      readings[`C3 ${where}`] = { rest, hov, foc };
+      /* reduced motion: hover and focus move nothing */
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.waitForTimeout(100);
+      const rFoc = await arrow(page);
+      await btn.hover();
+      await page.waitForTimeout(450);
+      const rHov = await arrow(page);
+      check("C3 reduced motion: no nudge", where, !!rFoc && !!rHov && Math.abs(rFoc.dx) < 0.5 && Math.abs(rHov.dx) < 0.5, `focused dx ${rFoc?.dx}, hovered dx ${rHov?.dx}`);
+      readings[`C3 ${where} reduced`] = { rFoc, rHov };
+      console.log(`  C3 ${where}: ${rest.btn} "${rest.label}" gap ${rest.gap.toFixed(1)} · hover dx ${hov?.dx} · focus dx ${foc?.dx} · reduced ${rFoc?.dx}/${rHov?.dx}`);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+    }
+  });
+});
 
 test.afterAll(() => {
   mkdirSync(`${DIR}/ledger`, { recursive: true });
