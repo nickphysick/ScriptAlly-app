@@ -106,12 +106,11 @@ export const Picker: React.FC<{ q: Query; m: VersionsModel; agents: Map<string, 
   const [ch, setCh] = useState<Map<string, string | null>>(() => new Map([[q.id, m.resolved.get(q.id) ?? null]]));
   const [open, setOpen] = useState(0);
   const was = m.resolved.get(q.id) ?? null, cur = ch.get(q.id) ?? null;
-  const wasV = was ? m.versions.find((x) => x.id === was) : null;
   const who = agentLine(q, agents).name;
   const same = cur === was;
   return (
     <>
-      <div className="cx-ph"><div className="tx"><h3 id="cxPkT">Which version went to {who}?</h3><small>Now counted under {wasV ? (wasV.original ? "the original" : wasV.name) : "no version"}</small></div><button type="button" className="cx-x" aria-label="Close" onClick={onClose}><XMark /></button></div>
+      <div className="cx-ph"><div className="tx"><h3 id="cxPkT">Which version went to {who}?</h3></div><button type="button" className="cx-x" aria-label="Close" onClick={onClose}><XMark /></button></div>
       <div className="vp-list"><PickRow i={0} q={q} m={m} agents={agents} cur={cur} open={open === 0} onToggle={() => setOpen(open === 0 ? -1 : 0)} onPick={(id) => { setCh(new Map([[q.id, id]])); setOpen(-1); }} /></div>
       <div className="cx-pf">
         <span className="cx-nt" id="mvN">{same ? "Pick the version that went." : cur ? `Moves to ${m.versions.find((x) => x.id === cur)?.name}.` : "It will stay out of the comparison."}</span>
