@@ -15,16 +15,23 @@
  *    the draft's new step, through the card's own derivation), "logged" the live card just after it. Log a query passes
  *    neither — its query is new, its record is the save's own (`log` empty). A journey over an existing query passes no
  *    `log` and the card reads the query's own activity log (`useQueryLog`, the desk's reader).
+ * ⚠️ `foldWhenShort` (After testing fixes v3.1, Nick 3 Dec — the card journeys' Send): on an end screen that is tight and
+ *    still too short at the floor (PreviewTilt's `PvtOver`), the thread shows only its latest two steps, through the
+ *    card's own fold ("N earlier steps · show", QcCard152 `ThreadFoldCtx`). Nothing else about the card changes.
  */
-import React from "react";
+import React, { useContext } from "react";
 import { PreviewQueryCard, useQueryLog, type QueryCardProps } from "../../todo/ws/WsPreview";
 import type { Draft } from "../../todo/ws/wsFlows";
+import { PvtOver } from "./PreviewTilt";
+import { ThreadFoldCtx } from "./QcCard152";
 import "../../todo/ws/todoWs.css";
 
 /** the slide-out card's true width (WsPreview `TRUE_W`: 504 at 1400 and under, else 540) */
 export const journeyCardWidth = (): number => (typeof window !== "undefined" && window.innerWidth <= 1400 ? 504 : 540);
 
 export type JourneyCardMode = "plain" | "future" | "logged";
+/** the fold a short end screen uses: more than two steps, and all but the latest two sit behind the fold */
+export const FOLD_LATEST_TWO = { over: 2, keep: 2 } as const;
 
 export const JourneyQueryCard: React.FC<Omit<QueryCardProps, "draft" | "mode" | "log"> & {
   /** the query's activity log; absent, it is read live for `uid` */
@@ -33,12 +40,17 @@ export const JourneyQueryCard: React.FC<Omit<QueryCardProps, "draft" | "mode" | 
   mode?: JourneyCardMode;
   /** "future" only: the save's new step and the fields it leaves (the desk's Draft) */
   draft?: Draft | null;
-}> = ({ log, uid, mode = "plain", draft = null, ...p }) => {
+  /** fold the thread to its latest two steps when the end screen has no room for the card at the floor */
+  foldWhenShort?: boolean;
+}> = ({ log, uid, mode = "plain", draft = null, foldWhenShort = false, ...p }) => {
   const liveLog = useQueryLog(log ? null : uid ?? null, log ? null : p.q.id);
+  const short = useContext(PvtOver);
+  const fold = foldWhenShort && short;
+  const body = <PreviewQueryCard {...p} log={log ?? liveLog} draft={draft} mode={mode} />;
   return (
-    <div className="tws-pvz jqc" data-jqc="card" data-jqc-mode={mode} inert aria-hidden="true" style={{ width: journeyCardWidth() }}>
+    <div className="tws-pvz jqc" data-jqc="card" data-jqc-mode={mode} data-jqc-fold={fold ? "2" : undefined} inert aria-hidden="true" style={{ width: journeyCardWidth() }}>
       <aside className="spanel tws-pvpanel qsp">
-        <div className="spanel-own"><PreviewQueryCard {...p} log={log ?? liveLog} draft={draft} mode={mode} /></div>
+        <div className="spanel-own">{fold ? <ThreadFoldCtx.Provider value={FOLD_LATEST_TWO}>{body}</ThreadFoldCtx.Provider> : body}</div>
       </aside>
     </div>
   );

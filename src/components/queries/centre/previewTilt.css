@@ -11,9 +11,13 @@
 /* a short window: the screen gives up its illustration before the card is made small */
 /* …and its headline, which the journey's header already says ("Logged. Off to {First}!", "{First} is on your list.") */
 .laq [data-pvt-space][data-pvt-tight] :is(.qi-slot, .aag-scout, .laq-yh) { display: none !important; }
+/* …and its explanatory line ("{First} usually replies within …"), which the card's footer already says (Nick, 3 Dec).
+   Not Add an agent's: its line names what the agent's card still lacks, and the contact card has no footer to say it. */
+.laq:not(.aag) [data-pvt-space][data-pvt-tight] .laq-yl { display: none !important; }
 /* …and closes up: less air above the headline and round the card, so the stamp clears the footer */
 .laq [data-pvt-space][data-pvt-tight] { padding-top: 10px; padding-bottom: 6px; }
-.laq [data-pvt-space][data-pvt-tight] .pvt { margin-top: 10px; margin-bottom: 26px; }
+/* (v3.1: the bottom margin is the tight stamp's own hang, 10px, plus the 8px of air the untight one keeps — 22 + 8 = 30) */
+.laq [data-pvt-space][data-pvt-tight] .pvt { margin-top: 10px; margin-bottom: 18px; }
 /* Preview cards v3 — the slide-out query card inside a journey (JourneyQueryCard): it hugs its content */
 .pvt-in > .jqc { display: block; padding: 0; pointer-events: none; }
 .pvt-in > .jqc .spanel.tws-pvpanel { flex: none; }

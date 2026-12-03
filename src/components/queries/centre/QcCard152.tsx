@@ -230,6 +230,9 @@ function readSnap160(root: HTMLElement): Snap160 {
 
 export const FOLD_OVER = 5;
 export const FOLD_KEEP = 3;
+/** After testing fixes v3.1 — a drawing of the card that must be shorter (a journey's end screen with no room left, see
+    PreviewTilt's `PvtOver`) folds sooner, with this same fold: more than `over` steps fold all but the last `keep` */
+export const ThreadFoldCtx = React.createContext<{ over: number; keep: number }>({ over: FOLD_OVER, keep: FOLD_KEEP });
 
 /** v169 — how long the arrival runs, from the mock */
 const PLAY_MS = 2600;
@@ -339,6 +342,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* §2.8 the fold opens for this card only, and folds again when the card reopens */
   const [unfold, setUnfold] = useState(false);
   useEffect(() => { setUnfold(false); }, [r.id]);
+  const foldAt = React.useContext(ThreadFoldCtx);
   useLayoutEffect(() => { if (!built.has(r.id)) { built.add(r.id); setBuildId(r.id); } else setBuildId(null); }, [r.id]);
   /* v169 — the arrival plays once, as the card opens (and for each query stepped to); never under reduced motion */
   const [play, setPlay] = useState<string | null>(null);
@@ -576,7 +580,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   );
   /* §2.8 the fold: with more than five steps, everything before the last three sits behind one button */
   const msgIdx = thread.map((it, i) => (it.t === "msg" ? i : -1)).filter((i) => i >= 0);
-  const folded = !unfold && msgIdx.length > FOLD_OVER ? msgIdx.length - FOLD_KEEP : 0;
+  const folded = !unfold && msgIdx.length > foldAt.over ? msgIdx.length - foldAt.keep : 0;
   const shown0 = folded ? thread.slice(msgIdx[folded]) : thread;
   /* v160 — the leaving steps, each after the nearest step that stood before it and is still drawn */
   const outKeys = new Set([...leaving, ...goneNow].map((l) => l.item.key));
