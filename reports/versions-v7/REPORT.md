@@ -180,6 +180,15 @@ counts as on `versions-v7`). Hosting only to scriptally-dev from the clean pushe
 Final green on `versions-v7`: **10 passed, 1 skipped (screens), all 18 locks**. tsc 0 (8 GB heap); `versionsV7`
 unit 24/24.
 
+### Round 3 dev deploy
+
+Dev had moved again: it served `dev/line-vv7-atf31-cfp1-vv7r-atf32` (1de42e1e2, `index-CEma2feP.js`: After testing
+fixes v3.2 over the round 2 vv7 line). `versions-v7` (e389893a8) merged onto it cleanly as
+`dev/line-vv7-atf31-cfp1-vv7r-atf32-vv7f` (dc0ae4b2f), pushed. On the merged tree: tsc 0, the Versions unit files
+65/65, and **every lock on the merged line: 10 passed, 1 skipped (screens), all 18 green (188 checks)**. Hosting only
+to scriptally-dev from the clean pushed tip, guarded on dev still serving `index-CEma2feP.js`; served bundle
+**`index-DwH6uC_o.js`**, `release:"dc0ae4b2f"`, matching the build.
+
 ## For Nick (round 1 — every item is ruled; see Round 2)
 
 Things the data can't supply, or copy that had to change:
