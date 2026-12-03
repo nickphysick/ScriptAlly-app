@@ -153,4 +153,7 @@ Shots (the Active card): shots/{first-today,first-ten,two-sent,one-closed,three-
 
 ## Dev
 
-See the dev line below (filled in at deploy).
+- Dev had moved again by deploy time: it served `index-CEma2feP.js` = `dev/line-vv7-atf31-cfp1-vv7r-atf32` (1de42e1e2, After testing fixes v3.2), which already contains this branch's base.
+- This branch was merged onto it, with no conflicts, as **`dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11`** (merge bd9b64234).
+- Gates on the merged line: tsc 0; Vitest 1 failed (Phase 6, baseline) / 14336 passed.
+- Deployed from a clean checkout of the pushed tip. Dev serves **`index-BkaYF2lK.js`**, `release:"bd9b64234"`, verified against the build: https://scriptally-dev.web.app
