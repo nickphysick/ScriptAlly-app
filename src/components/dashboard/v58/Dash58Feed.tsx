@@ -25,6 +25,7 @@ import { FeedSay } from "../../shared/FeedSay";
 import { FeedIcon } from "../../shared/FeedIcon";
 import { feedIconKind } from "../../../lib/feedIcon";
 import { feedEntries, type FeedSeg } from "../../../lib/dashFeed";
+import { feedAt } from "../../../lib/feedAt";
 import {
   FEED_FILTERS, SUMMARY_NOUN, SUMMARY_NONE, defaultFrom, drawerDays, drawerEvents, drawerSummary, earlierWindow, rangeLabel,
   windowEndLine, type DrawerEvent, type FeedFilter,
@@ -53,7 +54,7 @@ const ImportRow: React.FC<{ ev: DrawerEvent; onOpenQueries: () => void }> = ({ e
       data-counts={JSON.stringify(im.counts)}>
       <span className="d58-evico d58-evimpdisc" data-d58="ev-disc"><FeedIcon kind="import" /></span>
       <div className="d58-evmain">
-        <div className="d58-evtop"><span className="d58-evtag" data-d58="ev-tag">{tag}</span><time>{e.time}</time></div>
+        <div className="d58-evtop"><span className="d58-evtag" data-d58="ev-tag">{tag}</span>{e.time && <time>{e.time}</time>}</div>
         <p className="d58-evsay" data-d58="ev-say"><Segs say={say} /></p>
         {im.groups.length > 0 && (
           <div className="d58-evgroups" data-d58="ev-groups">{im.groups.map((g) => <span key={g}>{g}</span>)}</div>
@@ -85,9 +86,9 @@ export const FeedRow: React.FC<{ ev: DrawerEvent; onAct: (queryId: string, mode:
         {(() => { const k = feedIconKind(e); return k ? <FeedIcon kind={k} /> : !e.status ? <FeedIcon kind="nudge" /> : <StatusDot status={e.status} overrideSize={24} decorative />; })()}
       </span>
       <div className="d58-evmain">
-        {!house && <div className="d58-evtop"><span className="d58-evtag" data-d58="ev-tag">{tag}</span><time>{e.time}</time></div>}
+        {!house && <div className="d58-evtop"><span className="d58-evtag" data-d58="ev-tag">{tag}</span>{e.time && <time>{e.time}</time>}</div>}
         <p className="d58-evsay" data-d58="ev-say"><Segs say={say} /></p>
-        {house && <time>{e.time}</time>}
+        {house && e.time && <time>{e.time}</time>}
         {!house && meta && <span className="d58-evmeta" data-d58="ev-meta">{meta}</span>}
         {!house && (e.need && e.queryId ? (
           <button type="button" className="d58-evact" data-d58="ev-act" onClick={() => onAct(e.queryId as string, actModeFor(e.status))}>{e.need.label} →</button>
@@ -107,9 +108,7 @@ export const Dash58Feed: React.FC<{
   now: Date;
   onClose: () => void;
   onAct: (queryId: string, mode: DrawerMode) => void;
-  /** first visit v1 (D4): sends dated by their sent date (`feedEntries`'s honestDates) — the desktop passes it */
-  honestDates?: boolean;
-}> = ({ title, activities, queries, scopedQueries, agents, manuscripts, now, onClose, onAct, honestDates = false }) => {
+}> = ({ title, activities, queries, scopedQueries, agents, manuscripts, now, onClose, onAct }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const { trapTab, scrimClick } = useOverlay(rootRef, { onEscape: onClose, captureEscape: true, scrimClasses: ["d58-wash"], onScrimClick: onClose });
   const [filter, setFilter] = useState<FeedFilter>("all");
@@ -129,8 +128,8 @@ export const Dash58Feed: React.FC<{
   }, []);
 
   const entries = useMemo(
-    () => feedEntries({ activities, queries, agents, manuscripts, now, seenAt: null, from, honestDates }),
-    [activities, queries, agents, manuscripts, now, from, honestDates],
+    () => feedEntries({ activities, queries, agents, manuscripts, now, seenAt: null, from }),
+    [activities, queries, agents, manuscripts, now, from],
   );
   const qcRows = useMemo(() => buildQcRows(scopedQueries, agents, activities, now.getTime()), [scopedQueries, agents, activities, now]);
   const days = useMemo(() => drawerDays(drawerEvents(entries, qcRows, filter), now), [entries, qcRows, filter, now]);
@@ -139,7 +138,8 @@ export const Dash58Feed: React.FC<{
   /* the end line names imported dates only when the window holds an import */
   const holdsImport = entries.some((e) => !!e.imported);
   const earlier = earlierWindow(from);
-  const hasEarlier = useMemo(() => activities.some((a) => { const t = new Date(a.date).getTime(); return Number.isFinite(t) && t < from; }), [activities, from]);
+  /* Feed live v1: "Show earlier" reads the same time the rows are placed by */
+  const hasEarlier = useMemo(() => activities.some((a) => { const t = feedAt(a); return Number.isFinite(t) && t < from; }), [activities, from]);
 
   return createPortal(
     <div

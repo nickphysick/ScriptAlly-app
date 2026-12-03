@@ -215,14 +215,14 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
     if (by != null) figs.push({ label: "Send by", value: dayMonth(by) });
   } else if (kind === "offer") {
     say = e.status === QueryStatus.SIGNED ? (n) => [{ t: "You signed with " }, p(n)] : (n) => [p(n), { t: " offered to represent " }, ...book];
-    const offerMs = span?.startMs ?? e.at;
+    const offerMs = span?.startMs ?? e.realAt;
     if (sentMs != null) figs.push({ label: "Weeks querying", value: String(Math.max(0, Math.round((offerMs - sentMs) / (7 * DAY)))) });
     const by = anyToMs(q.offerResponseDeadline);
     if (by != null) figs.push({ label: "Reply by", value: dayMonth(by) });
   } else {
     const full = e.status === QueryStatus.FULL_SENT;
     say = (n) => [{ t: full ? "Your full manuscript is with " : "Your partial is with " }, p(n)];
-    const sendMs = span?.startMs ?? e.at;
+    const sendMs = span?.startMs ?? e.realAt;
     if (full && typeof ms?.wordCount === "number" && ms.wordCount > 0) figs.push({ label: "Words", value: ms.wordCount.toLocaleString("en-GB") });
     if (sentMs != null) figs.push({ label: "Days since query", value: String(days(sentMs, sendMs)) });
     if (!full && prev && prev.status === QueryStatus.PARTIAL_REQUESTED) figs.push({ label: "Days to send", value: String(days(prev.startMs, sendMs)) });
@@ -246,7 +246,8 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
     type: "big", id: e.id, kind, dir: e.dir, queryId: q.id, status: e.status,
     headline, top: say(who),
     figs: figs.slice(0, 2), stops: journeyStops(row, q, !!e.need, ctx.now), pkg, mats,
-    sub, time: feedClock(e.at),
+    /* Feed live v1: the logged time (`at` is `feedAt`); none where the entry has none (an old row given a day only) */
+    sub, time: e.noClock ? "" : feedClock(e.at),
   };
 }
 

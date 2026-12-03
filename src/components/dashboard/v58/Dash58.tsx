@@ -38,6 +38,7 @@ import { MONTHS_SHORT } from "../../../lib/dates";
 import { readImportNotice, clearImportNotice, onImportNoticeChange, noticeHeadline, noticeWhy, noticeToggle, NOTICE_DISMISS, type ImportNotice } from "../../../lib/importNotice";
 import { DashPopupProvider } from "../DashPopup";
 import { F1Feed } from "../f1/F1Feed";
+import { useMinuteClock } from "../../../lib/useMinuteClock";
 import { agentCoverage, isPreQuery } from "../../../lib/dashFirstUse";
 import { AgentsHoop } from "../v60/Dash60Left";
 import { openNewAgentCard } from "../../../lib/agentCardStore";
@@ -210,9 +211,17 @@ export const Dash58: React.FC<Dash58Props> = ({
   activeManuscript, onNavigate, now: nowProp, versions = [], smartImportUsage = null,
   onFoundingSeen, onPrefs, onGoal, onAnswer, example = false, loadFailure,
 }) => {
-  /* one clock per mount: a new Date on every render would rebuild every derivation below */
-  const [mountedAt] = useState(() => new Date());
-  const now = nowProp ?? mountedAt;
+  /* Feed live v1: a clock that moves — re-read when the activities change, each minute, and on return to the tab — but
+     changes at most once a minute, so every derivation below rebuilds once a minute, never on every render. A `now`
+     prop (tests, the example) still wins. */
+  const ticking = useMinuteClock(activities);
+  const now = nowProp ?? ticking;
+  /* a DEV-ONLY review aid (feed live v1): `window.__SA_RENDERS.dash58` counts this page's renders. The MODE test is at
+     the call site, so a production build folds it away. */
+  if (import.meta.env.MODE !== "production" && typeof window !== "undefined") {
+    const w = window as unknown as { __SA_RENDERS?: Record<string, number> };
+    w.__SA_RENDERS = { ...w.__SA_RENDERS, dash58: (w.__SA_RENDERS?.dash58 ?? 0) + 1 };
+  }
   const navigate = useNavigate();
   /* ⚠️ BOTH AID READS CARRY THE MODE GATE AT THE CALL SITE. `MODE` is replaced statically, so in a
      production build each branch is dead and the aid's module is unreachable — a guard inside the

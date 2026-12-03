@@ -35,6 +35,7 @@ import { buildRows } from "../../../lib/analytics";
 import { dayN, firstSentMs, streakLine } from "../../../lib/phoneV4";
 import { activeSeries, weekChange } from "../../../lib/phoneV41";
 import { feedEntries } from "../../../lib/dashFeed";
+import { useMinuteClock } from "../../../lib/useMinuteClock";
 import { dayMonth } from "../../../lib/dates";
 import { QueryStatus, type Activity } from "../../../types";
 import { Chev, Cta, LapCard as LapCard0, Link4 } from "../v4/V4Parts";
@@ -88,8 +89,11 @@ export const TodayV5: React.FC<{ loading?: boolean }> = ({ loading = false }) =>
   const state = todayState(aid?.queries === 0 ? 0 : v.qs.length, tasks.length, false);
 
 
-  const feed = useMemo(() => (loading ? [] : feedEntries({ activities, queries, agents, manuscripts, now: new Date(now), seenAt: null, honestDates: true })
-    .filter((e) => !e.app).slice(0, 4)), [loading, activities, queries, agents, manuscripts, now]);
+  /* Feed live v1: the feed's own moving clock (the page's `now` moves on navigation only), so a row logged here shows at
+     once and "today" rolls over at midnight */
+  const feedNow = useMinuteClock(activities);
+  const feed = useMemo(() => (loading ? [] : feedEntries({ activities, queries, agents, manuscripts, now: feedNow, seenAt: null })
+    .filter((e) => !e.app).slice(0, 4)), [loading, activities, queries, agents, manuscripts, feedNow]);
 
   /* the header (v5): the need pill opens To do, where Up next's tasks now are */
   const series = useMemo(() => activeSeries(queries, now), [queries, now]);

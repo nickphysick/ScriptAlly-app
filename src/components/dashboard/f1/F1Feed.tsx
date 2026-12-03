@@ -22,6 +22,7 @@ import { Link, useNavigate } from "react-router-dom";
 import type { Activity, Agent, Manuscript, Query } from "../../../types";
 import type { FeedSeg } from "../../../lib/dashFeed";
 import { feedEntries, sayText } from "../../../lib/dashFeed";
+import { feedAt } from "../../../lib/feedAt";
 import { drawerEvents, type FeedFilter } from "../../../lib/dashFeedDrawer";
 import { buildQcRows } from "../../../lib/qcSummary";
 import { F1_EARLIER, F1_END, F1_NOTHING, F1_WINDOW_DAYS, f1Days, f1From, type F1Big, type F1Mini } from "../../../lib/dashF1Feed";
@@ -45,7 +46,8 @@ const FoldGlyph = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 /** Feed wording v1.1 · a card's sub-line: the agency or the title in italic, then the time ("Hussain Literary · 9:40am") */
 const SubLine: React.FC<{ c: F1Big; df1: string }> = ({ c, df1 }) => (
   <small className="df1-sub" data-df1={df1}>
-    {c.sub.length > 0 && <><Segs say={c.sub} /> · </>}<time className="df1-t" data-df1="time">{c.time}</time>
+    {/* Feed live v1: an old row given a day and never a time has no clock, and no separator before one */}
+    {c.sub.length > 0 && <Segs say={c.sub} />}{c.sub.length > 0 && c.time && " · "}{c.time && <time className="df1-t" data-df1="time">{c.time}</time>}
   </small>
 );
 
@@ -125,7 +127,7 @@ const Mini: React.FC<{ m: F1Mini }> = ({ m }) => (
       {m.icon ? <FeedIcon kind={m.icon} /> : m.status ? <StatusDot status={m.status} overrideSize={20} decorative /> : null}
     </span>
     {/* Feed wording v1.1 · the time sits under the sentence, on its own line; no right-hand time column */}
-    <span className="df1-mtx"><span data-df1="mini-say" data-say="1"><Segs say={m.say} /></span><time className="df1-t" data-df1="time">{m.time}</time></span>
+    <span className="df1-mtx"><span data-df1="mini-say" data-say="1"><Segs say={m.say} /></span>{m.time && <time className="df1-t" data-df1="time">{m.time}</time>}</span>
   </div>
 );
 
@@ -149,7 +151,14 @@ export const F1Feed: React.FC<{
   const [windows, setWindows] = useState(1);
   const from = f1From(now, windows);
   const entries = useMemo(
-    () => (loading ? [] : feedEntries({ activities, queries, agents, manuscripts, now, seenAt: null, from, honestDates: true })),
+    () => {
+      /* a DEV-ONLY review aid (feed live v1): `window.__SA_RENDERS.feed` counts the feed's rebuilds; folded away in production */
+      if (import.meta.env.MODE !== "production" && typeof window !== "undefined") {
+        const w = window as unknown as { __SA_RENDERS?: Record<string, number> };
+        w.__SA_RENDERS = { ...w.__SA_RENDERS, feed: (w.__SA_RENDERS?.feed ?? 0) + 1 };
+      }
+      return loading ? [] : feedEntries({ activities, queries, agents, manuscripts, now, seenAt: null, from });
+    },
     [loading, activities, queries, agents, manuscripts, now, from],
   );
   const qcRows = useMemo(() => buildQcRows(queries, agents, activities, now.getTime()), [queries, agents, activities, now]);
@@ -158,7 +167,8 @@ export const F1Feed: React.FC<{
     () => f1Days(events, filter, { queries, agents, manuscripts, qcRows, userName, now }),
     [events, filter, queries, agents, manuscripts, qcRows, userName, now],
   );
-  const hasEarlier = useMemo(() => activities.some((a) => { const t = new Date(a.date).getTime(); return Number.isFinite(t) && t < from; }), [activities, from]);
+  /* Feed live v1: "Show earlier" reads the same time the rows are placed by */
+  const hasEarlier = useMemo(() => activities.some((a) => { const t = feedAt(a); return Number.isFinite(t) && t < from; }), [activities, from]);
   const open = (id: string) => navigate(`/queries?q=${encodeURIComponent(id)}`);
   /* the collapsed rows the writer has opened, by event id — this session only */
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());

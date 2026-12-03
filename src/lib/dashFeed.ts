@@ -36,6 +36,7 @@ import { stageSentAt } from "./dashBreakdown";
 import type { State } from "./queryCardFacts";
 import { isImportActivity, importSentence, importGroupLine, IMPORT_ROUTE_LABEL, type ImportCounts, type ImportRoute } from "./importEvent";
 import { foldAgentBursts, houseSay, sweepSay } from "./feedHouse";
+import { endOfToday, feedAt, hasClock } from "./feedAt";
 
 const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -59,10 +60,16 @@ export const linkRuns = (say: FeedSeg[], agentTo: string | null, msTo: string | 
 
 export interface FeedEntry {
   id: string;
-  /** when it happened, ms */
+  /** Feed live v1: when the writer logged it, ms (`feedAt`) — the ONE time a row is placed by: its day, its order, the
+   *  window, the "new" mark, the today count */
   at: number;
-  /** "1:05pm" */
+  /** Feed live v1: when it really happened, ms — `date`, or a send's own sent date where that is earlier. The sentence
+   *  names its day where it differs from `at`'s; an open card's stops and figures fall back to it. */
+  realAt: number;
+  /** "1:05pm", the logged time; "" on an old row that was given a day and never a time */
   time: string;
+  /** Feed live v1: set (true) only on that old row — no `recordedAt`, `date` exactly local noon — so a card shows no clock */
+  noClock?: true;
   /** "Today" · "Yesterday" · "Wed 19 Aug" — the rule this entry sits under */
   dayLabel: string;
   /** the pill's words — the verb of the row */
@@ -135,15 +142,11 @@ export interface FeedInput {
   now: Date;
   /** when the writer last had the dashboard open; null on a device that has never shown it */
   seenAt: number | null;
-  /** where the window starts (ms). Absent, the last `FEED_DAYS` days. */
+  /** where the window starts (ms), on `feedAt`. Absent, the last `FEED_DAYS` days. */
   from?: number;
-  /**
-   * First visit v1 (D4), the desktop only: a query's send is dated by its SENT date, not by when it was logged, and
-   * "after … without a reply" counts from that sent date. Without it a query logged today with an earlier sent date
-   * sat under "Today", and a June query closed in October read "after 3 minutes without a reply" (the minutes
-   * between logging and closing). The phone keeps the old reading until dashboard-mobile-v1 takes this up.
-   */
-  honestDates?: boolean;
+  /* Feed live v1: `honestDates` is gone. It moved a send to its sent date; a row is now placed by when it was logged
+     (`feedAt`) on every surface, and the sent date is the send's REAL day (`realAt`), which the elapsed clause counts
+     from and the sentence names. Every caller passed `true` except the unmounted v58 drawer. */
 }
 
 /** The record of a query going out: the drawer's `query_sent`, or (before event keys) a rung to Queried. */
@@ -462,35 +465,40 @@ const metOn = (status: QueryStatus | null, q: Query, log: readonly Activity[], a
 export const feedEntries = (i: FeedInput): FeedEntry[] => {
   const nowMs = i.now.getTime();
   const from = i.from ?? nowMs - FEED_DAYS * DAY;
+  /* Feed live v1: nothing logged today waits for the clock to catch up (a picked day is stamped at noon) */
+  const until = endOfToday(i.now);
   /* built over the WHOLE activity list, not the window: a query sent two months ago still anchors an
      event from last week, and windowing the anchor loses the elapsed clause on every older query */
   const queriedAt = queriedTimes(i.activities);
   const out: FeedEntry[] = [];
-  /* honest dates (D4): a send is when it was sent; everything else is when it was recorded */
+  /* the real day (first visit v1's honest dates): a send is when it was sent — addQuery's seed is dated when it was
+     logged and the picked day is the query's `dateSent` — and everything else is its `date` */
   const sentOf = (q: Query | undefined): number | null => {
     const v = q?.dateSent ? new Date(q.dateSent).getTime() : NaN;
     return Number.isFinite(v) ? v : null;
   };
-  const whenOf = (x: Activity): number => {
-    const logged = new Date(x.date).getTime();
-    if (!i.honestDates || !isSendEvent(x) || !x.queryId) return logged;
+  const realOf = (x: Activity): number => {
+    const dated = new Date(x.date).getTime();
+    if (!isSendEvent(x) || !x.queryId) return dated;
     const sent = sentOf(i.queries.find((q) => q.id === x.queryId));
-    return sent !== null && sent < logged ? sent : logged;
+    return sent !== null && sent < dated ? sent : dated;
   };
 
-  /* Feed wording v1: updates to one agent less than ten minutes apart read as one row (display only) */
-  for (const { a, t } of foldAgentBursts(i.activities)
-    .map((x) => ({ a: x, t: whenOf(x) }))
-    .filter((x) => Number.isFinite(x.t) && x.t >= from && x.t <= nowMs)
+  /* Feed wording v1: updates to one agent less than ten minutes apart read as one row (display only).
+     Feed live v1: placed, ordered and windowed by `feedAt` alone — newest logged first. */
+  for (const { a, t, real } of foldAgentBursts(i.activities)
+    .map((x) => ({ a: x, t: feedAt(x), real: realOf(x) }))
+    .filter((x) => Number.isFinite(x.t) && x.t >= from && x.t <= until)
     .sort((x, y) => y.t - x.t)) {
+    const time = hasClock(a) ? feedClock(t) : "";
     /* THE IMPORT'S EVENT (import review v1): about a manuscript, never a query, so it has no subject
        and no status for the rows below to read. Its own branch, before the drops it would hit. */
     if (isImportActivity(a)) {
       const title = (i.manuscripts.find((m) => m.id === a.manuscriptId)?.title ?? "").trim();
       const c = a.importCounts;
       out.push({
-        id: a.id, at: t,
-        time: feedClock(t),
+        id: a.id, at: t, realAt: real,
+        time, ...(time ? {} : { noClock: true as const }),
         dayLabel: dayLabelFor(t, i.now),
         pill: EVENT_LABEL.imported, status: null, state: null, app: false,
         say: linkRuns(importSentence(c, title), null, title ? MANUSCRIPTS_HREF : null), provenance: "", action: null, requery: null, queryId: null,
@@ -544,9 +552,11 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
       const agent = q ? i.agents.find((x) => x.id === q.agentId) : undefined;
       who = (agent?.name || agent?.agency || "").trim();
       const msTitle = i.manuscripts.find((m) => m.id === a.manuscriptId)?.title;
-      const anchorAt = i.honestDates ? (sentOf(q) ?? querySentAt(a.queryId ?? "", queriedAt, q)) : querySentAt(a.queryId ?? "", queriedAt, q);
+      const anchorAt = sentOf(q) ?? querySentAt(a.queryId ?? "", queriedAt, q);
+      /* ⚠️ THE ELAPSED CLAUSE MEASURES REAL DATES: the event's real day from the query's sent date. A row may now be
+         dated later today than the clock (a picked day at noon), which is no contradiction in the record. */
       say = describeEvent(
-        shape.status, who, (msTitle ?? "").trim(), trustedElapsed(anchorAt, t, nowMs),
+        shape.status, who, (msTitle ?? "").trim(), trustedElapsed(anchorAt, real, Math.max(nowMs, real)),
         String(a.activityType),
         q?.ifNoResponse === "Mark as no response automatically",
         typeof a.eventKey === "string" ? a.eventKey : null,
@@ -566,12 +576,13 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
     const evQuery = a.queryId ? i.queries.find((x) => x.id === a.queryId) : undefined;
     const need = evQuery && shape.status && NEED_LABEL[shape.status] && evQuery.status === shape.status
       ? { label: NEED_LABEL[shape.status] as string } : null;
-    const met = need || !evQuery ? null : metOn(shape.status, evQuery, i.activities, t);
+    const met = need || !evQuery ? null : metOn(shape.status, evQuery, i.activities, real);
 
     out.push({
       id: a.id,
       at: t,
-      time: feedClock(t),
+      realAt: real,
+      time, ...(time ? {} : { noClock: true as const }),
       dayLabel: dayLabelFor(t, i.now),
       pill,
       status: shape.status,
