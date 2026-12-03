@@ -29,6 +29,12 @@ const Go: React.FC<{ to: string; kind: string; children: React.ReactNode }> = ({
 export const FeedSay: React.FC<{ say: readonly FeedSeg[] }> = ({ say }) => (
   <>
     {say.map((s, i) => {
+      /* Feed live v1: the real day, " on Sat 28 Nov" — plain, regular weight, never a link; its words never part
+         (the leading space stays outside, so the line may still break before "on") */
+      if (s.when) {
+        const lead = s.t.startsWith(" ") ? " " : "";
+        return <React.Fragment key={i}>{lead}<span className="fs-when" data-feed-when="1">{s.t.slice(lead.length)}</span></React.Fragment>;
+      }
       const kind = s.who ? "who" : s.em ? "em" : "text";
       const inner = s.to ? <Go to={s.to} kind={kind}>{s.t}</Go> : s.t;
       return s.who ? <b key={i}>{inner}</b> : s.em ? <i key={i}>{inner}</i> : <React.Fragment key={i}>{inner}</React.Fragment>;

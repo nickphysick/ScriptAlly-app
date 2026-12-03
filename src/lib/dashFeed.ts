@@ -47,7 +47,7 @@ export const FEED_DAYS = 30;
 
 /** One run of a sentence. `em` marks the manuscript, `who` the person. `to` (feed wording v1.1) is where the run links:
  *  set only when the subject is still on its list, and always resolved from an id, never from the words. */
-export type FeedSeg = { t: string; em?: boolean; who?: boolean; to?: string };
+export type FeedSeg = { t: string; em?: boolean; who?: boolean; to?: string; when?: boolean };
 
 /** An agent's card on the Contact list (AgentList opens `?agent={id}`). */
 export const agentHref = (id: string): string => `/agents?agent=${encodeURIComponent(id)}`;
@@ -262,6 +262,12 @@ export const describeEvent = (
   eventKey?: string | null,
   /** Feed wording v1.1: a "told other agents" row's carried count (`Activity.toldCount`) */
   toldCount?: number | null,
+  /**
+   * Feed live v1: the real day, " on Sat 28 Nov" (`realDayOn`), where it differs from the day the writer logged it.
+   * One plain run (`when`), placed straight after the main clause and its names, before any trailing clause. Absent or
+   * null, every sentence is byte-identical to before.
+   */
+  on?: string | null,
 ): FeedSeg[] | null => {
   /* Feed wording v1 (one voice): no sentence ends with a full stop, none carries a dash. [X] the person, [T] the
      manuscript; where the record has no title, the sentence is the one that needs none. */
@@ -270,29 +276,30 @@ export const describeEvent = (
   const ofT: FeedSeg[] = msTitle ? [{ t: " of " }, ...book] : [];
   const forT: FeedSeg[] = msTitle ? [{ t: " for " }, ...book] : [];
   const clause = elapsedClause(elapsedMs);
+  const D: FeedSeg[] = on ? [{ t: on, when: true }] : [];
   /**
    * ⚠️ THE NUDGE IS BUILT, NEVER READ OFF THE RECORD (Nick, 20 Sep). `logNudge` stores
    * "Nudge sent to {agent} at {agency}"; printing that would put a second vocabulary in a feed
    * written in one voice, and it is the writer's own act, so the subject is "You".
    */
   if (!status && activityType === ActivityType.NUDGE_SENT && who) {
-    return [{ t: "You nudged " }, ...they, ...(clause ? [{ t: `, ${clause} after you queried` }] : [])];
+    return [{ t: "You nudged " }, ...they, ...D, ...(clause ? [{ t: `, ${clause} after you queried` }] : [])];
   }
   if (!who) return null;
   /* the rows that carry no status of their own (Step 0.4): a holding reply, and the To-do board's offer accepted */
   if (!status && activityType === LEGACY_HOLDING_TYPE) {
-    return [...they, { t: " sent a holding reply" }, ...(msTitle ? [{ t: " about " }, ...book] : [])];
+    return [...they, { t: " sent a holding reply" }, ...(msTitle ? [{ t: " about " }, ...book] : []), ...D];
   }
   if (!status && activityType === ActivityType.OFFER_ACCEPTED) {
-    return [{ t: "You accepted the offer from " }, ...they, ...forT];
+    return [{ t: "You accepted the offer from " }, ...they, ...forT, ...D];
   }
   /* Feed wording v1.1 (Nick's rulings): the offer's two status-less steps. A told row written before v1.1 carries no
      count, so it has no sentence here and reads its stored words, as built. */
   if (!status && eventKey === "offer_told" && typeof toldCount === "number" && toldCount >= 1) {
-    return [{ t: `You told ${toldCount} other ${toldCount === 1 ? "agent" : "agents"} about the offer from ` }, ...they];
+    return [{ t: `You told ${toldCount} other ${toldCount === 1 ? "agent" : "agents"} about the offer from ` }, ...they, ...D];
   }
   if (!status && eventKey === "offer_call") {
-    return [{ t: "You booked a call with " }, ...they, ...(msTitle ? [{ t: " about " }, ...book] : [])];
+    return [{ t: "You booked a call with " }, ...they, ...(msTitle ? [{ t: " about " }, ...book] : []), ...D];
   }
   if (!status) return null;
   /* see `autoCloseArmed` — "you closed it" only where the app could not have */
@@ -347,13 +354,17 @@ export const describeEvent = (
      */
     case QueryStatus.NO_RESPONSE:
       if (byWriter) {
-        return [{ t: "You closed your query" }, ...to, ...forT, { t: clause ? ` after ${clause} without a reply` : " without a reply" }];
+        return [{ t: "You closed your query" }, ...to, ...forT, ...D, { t: clause ? ` after ${clause} without a reply` : " without a reply" }];
       }
-      head = [{ t: "Your query" }, ...to, ...forT, { t: " closed without a reply" }];
-      break;
+      /* the date sits after the verb, before "without a reply"; with no date the run is the one it always was */
+      head = D.length ? [{ t: "Your query" }, ...to, ...forT, { t: " closed" }, ...D, { t: " without a reply" }]
+        : [{ t: "Your query" }, ...to, ...forT, { t: " closed without a reply" }];
+      if (clause) head.push({ t: `, ${clause} after you queried` });
+      return head;
     default:
       return null;
   }
+  head.push(...D);
   if (clause && status !== QueryStatus.QUERIED) head.push({ t: `, ${clause} after you queried` });
   return head;
 };
@@ -437,6 +448,19 @@ export const dayLabelFor = (at: number, now: Date): string => {
   if (diff === 0) return "Today";
   if (diff === 1) return "Yesterday";
   return `${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+};
+
+/**
+ * Feed live v1 — the real day, as the sentence says it: " on Sat 28 Nov" (`dayLabelFor`'s third form), with the year
+ * where it is not the logged day's year (" on Sat 28 Nov 2025"). Always the date, never "yesterday" or "5 days ago".
+ * Null where the real day IS the logged day (the sentence is then byte-identical to before), or either is unreadable.
+ */
+export const realDayOn = (realAt: number | undefined, loggedAt: number): string | null => {
+  if (realAt === undefined || !Number.isFinite(realAt) || !Number.isFinite(loggedAt)) return null;
+  const r = new Date(realAt);
+  const l = new Date(loggedAt);
+  if (r.getFullYear() === l.getFullYear() && r.getMonth() === l.getMonth() && r.getDate() === l.getDate()) return null;
+  return ` on ${WD[r.getDay()]} ${r.getDate()} ${MONTHS[r.getMonth()]}${r.getFullYear() !== l.getFullYear() ? ` ${r.getFullYear()}` : ""}`;
 };
 
 /** What an open request asks of the writer — the drawer's ink action on a reply card. */
@@ -561,8 +585,14 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
         q?.ifNoResponse === "Mark as no response automatically",
         typeof a.eventKey === "string" ? a.eventKey : null,
         typeof a.toldCount === "number" ? a.toldCount : null,
+        /* Feed live v1: housekeeping rows never reach here, so never take the clause */
+        realDayOn(real, t),
       )
-        ?? [{ t: a.description?.trim() || who }];
+        ?? (() => {
+          /* a stored sentence (a reply that moves nothing, an older row): the date at its end */
+          const on = realDayOn(real, t);
+          return [{ t: a.description?.trim() || who }, ...(on ? [{ t: on, when: true }] : [])];
+        })();
       say = linkRuns(say, agent ? agentHref(agent.id) : null, msTitle?.trim() ? MANUSCRIPTS_HREF : null);
       provenance = (agent?.agency ?? "").trim();
     }
