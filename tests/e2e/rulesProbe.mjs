@@ -934,4 +934,16 @@ console.log("\nQuery letters v5 — the sent letter's file name:");
   try { await updateDoc(qref, { sentLetterFile: typeof before.sentLetterFile === "string" ? before.sentLetterFile : deleteField() }); console.log("  · restored"); } catch (e) { console.log(`  ⚠️  could not restore: ${e.message}`); }
 }
 
+/* ── Feed live v1 (3 Dec) — when the writer logged an event, on the feed row ───────────────────────────────────────── */
+console.log("\nFeed live v1 — recordedAt on the feed row:");
+{
+  const fref = doc(db, "users", uid, "activities", "probe-feed-live");
+  const at = new Date().toISOString();
+  const row = { id: "probe-feed-live", userId: uid, queryId: "seed-query-1", manuscriptId: "seed-ms-1", activityType: "Nudge Sent", description: "probe", date: at, details: "" };
+  await attempt("feed row + recordedAt (CREATE)", "fl1 P1", () => setDoc(fref, { ...row, recordedAt: at }));
+  await attempt("recordedAt not a string…", "fl1 P1 (expect DENIED)", () => setDoc(fref, { ...row, recordedAt: 12 }));
+  await attempt("recordedAt changed by a set (UPDATE)", "fl1 P1", () => setDoc(fref, { ...row, recordedAt: new Date(Date.now() + 1000).toISOString() }));
+  try { await deleteDoc(fref); console.log("  · probe entry removed"); } catch (e) { console.log(`  ⚠️  could not remove ${fref.id}: ${e.message}`); }
+}
+
 process.exit(0);
