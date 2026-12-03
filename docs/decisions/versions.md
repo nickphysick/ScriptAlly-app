@@ -49,16 +49,18 @@ Archived shelf. Day one: the three step cards (no play button). Free: v2's lock 
    queries. Queries already sent don't change.", "{name} archived. Its results stay.", "{name} is back with your
    versions.", "{k} queries placed. {n} still to pick." Postmarks: Saved, In use, Back.
 10. The open sheet lists, counts ("Latest 6 of {n}") and links ("See all {n} in the Query Centre") the version's
-    queries WITHOUT Withdrawn (v2's `counts`), so {n} equals the card's sent (ruling 8, VV7-18). The timeline still
-    marks Withdrawn queries. See all opens the Query Centre on those ids (`queriesForIds`).
+    queries WITHOUT Withdrawn (v2's `counts`), so {n} equals the card's sent (ruling 8, VV7-18). The timeline leaves
+    Withdrawn off too, marks and axis (follow-up, 3 Dec), so each version's marks equal its card's sent (VV7-11,
+    VV7-18). See all opens the Query Centre on those ids (`queriesForIds`).
 11. No new stored fields; `src/types.ts` and `firestore.rules` unchanged.
 12. A sent query's version can be changed (ruling 4, 3 Dec): each row of the open sheet's "Queries sent with this
     version" has a swap button at its right end (aria-label "Change the version for {agent}", title "Change version")
-    that opens v2's `Picker` in change mode (V2Overlays; the assign mode stays deleted, Pick them replaced it). It
+    that opens v2's `Picker` in change mode (V2Overlays; the assign mode stays deleted, Pick them replaced it; no
+    "Now counted under …" line under its heading — follow-up, 3 Dec). It
     writes v2's path — one `writeVersionChange(ms, null, { queries })` batch, "Not sure yet" = `VERSION_NOT_SURE` — with
     the "saved … after you sent" warning; toast "{agent} now counts towards {name}." with Undo. The rest of the row still
     opens the query card. Original's note ends "You can change the version on any query." (VV7-17)
-13. The timeline axis starts at the month of whichever is earlier: the first query sent on the book or the first
+13. The timeline axis starts at the month of whichever is earlier: the first counted query sent on the book or the first
     version saved (`axisFrom`, ruling 10). The disc is the app's (Original = bookmark, the rest their num; ruling 1);
     the first-save toast is `firstSaveMessage` (ruling 9); the guide's Add tip is the toggle's (ruling 6); the header
     art is still a placeholder (ruling 11).

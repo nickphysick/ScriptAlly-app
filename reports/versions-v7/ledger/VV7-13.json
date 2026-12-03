@@ -17,7 +17,7 @@
  {
   "where": "stored with Prologue cut as its parent",
   "ok": true,
-  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-03\",\"id\":\"bv-c3e9wtu5mx7b5esp\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-1\",\"wordCount\":89500}"
+  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-03\",\"id\":\"bv-6xsum9iqmx838upp\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-1\",\"wordCount\":89500}"
  },
  {
   "where": "the version in use did not change (the toggle was off)",

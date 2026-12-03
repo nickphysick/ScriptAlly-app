@@ -28,5 +28,30 @@
   "where": "Dual timeline: card 0 = fixture 0; sheet {n} 0, See all 0, rows 0",
   "ok": true,
   "detail": "- · - · 0 rows"
+ },
+ {
+  "where": "Original: timeline marks 14 = card's sent 14",
+  "ok": true,
+  "detail": "14"
+ },
+ {
+  "where": "Prologue cut: timeline marks 12 = card's sent 12",
+  "ok": true,
+  "detail": "12"
+ },
+ {
+  "where": "Fast-paced opening: timeline marks 9 = card's sent 9",
+  "ok": true,
+  "detail": "9"
+ },
+ {
+  "where": "World-building first: timeline marks 6 = card's sent 6",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "where": "Dual timeline: timeline marks 0 = card's sent 0",
+  "ok": true,
+  "detail": "0"
  }
 ]

@@ -153,6 +153,33 @@ lock as before, VV7-11 7/7 against the new expected marks, VV7-13 6/6, VV7-17 13
 (8 GB heap); `vite build` clean; the touched unit files 118/118. New screenshot `shots/13-change-version-1512`; the
 timeline and open-sheet shots are refreshed.
 
+### Round 2 dev deploy
+
+Dev had moved again: it served `dev/line-vv7-atf31-cfp1` (cd3b96a78, `index-BnYbvoO2.js`: Dashboard chart first point
+v1 over After testing fixes v3.1 over the round 1 vv7 line). `versions-v7` (fecc84686) merged onto it cleanly as
+`dev/line-vv7-atf31-cfp1-vv7r` (87eaa7876), pushed. On the merged tree: tsc 0, `vite build` clean, the 11 Versions
+unit files 247/247, and **every lock on the merged line: 10 passed, 1 skipped (screens), all 18 green** (the same
+counts as on `versions-v7`). Hosting only to scriptally-dev from the clean pushed tip, guarded on dev still serving
+`index-BnYbvoO2.js`; served bundle **`index-lRAb3TTy.js`**, `release:"87eaa7876"`, matching the build.
+
+## Round 3 — three follow-ups (3 Dec)
+
+1. **Change-version pop-up:** the italic "Now counted under …" line under its heading is gone (V2Overlays `Picker`).
+2. **Withdrawn off the timeline:** `V7Timeline` filters each version's marks and the axis's days through v2's `counts`,
+   so the timeline, the card's figure and the open sheet's list count the same queries. VV7-11 now expects each
+   version's sent (Original 14, Prologue cut 12, Fast-paced opening 9, World-building first 6, Dual timeline 0).
+   VV7-18 gains one check per live version: its timeline marks equal its card's sent.
+   - **Red first, on the real page** (no `VV7_MUTATE`): the check ran against the unchanged timeline and read red
+     exactly where Withdrawn sits — Original 15 marks vs card 14, Prologue cut 13 vs 12; the other three green.
+     `ledger/red-VV7-18-timeline.txt`.
+   - **Green after the fix:** VV7-18 11/11, VV7-11 7/7 at both widths.
+3. **H2 at 1280 read red once** in the first green run ("past the header: shown" false; machine load 65): its read
+   came at a fixed 700 ms after the scroll. It now waits up to 5 s for the bar to show (the bar must still show); the
+   next run was green. Nothing in this round touches the header.
+
+Final green on `versions-v7`: **10 passed, 1 skipped (screens), all 18 locks**. tsc 0 (8 GB heap); `versionsV7`
+unit 24/24.
+
 ## For Nick (round 1 — every item is ruled; see Round 2)
 
 Things the data can't supply, or copy that had to change:

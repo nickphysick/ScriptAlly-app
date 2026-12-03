@@ -1,0 +1,12 @@
+VV7-18 timeline check, red before the fix (3 Dec, follow-up): the unchanged page, no VV7_MUTATE — Withdrawn still drawn on the timeline
+OK  the fixture: a version with Withdrawn and more than six sent | 
+OK  Original: card 14 = fixture 14; sheet {n} 14, See all 14, rows 6 | Latest 6 of 14 · See all 14 in the Query Centre · 6 rows
+OK  Prologue cut: card 12 = fixture 12; sheet {n} 12, See all 12, rows 6 | Latest 6 of 12 · See all 12 in the Query Centre · 6 rows
+OK  Fast-paced opening: card 9 = fixture 9; sheet {n} 9, See all 9, rows 6 | Latest 6 of 9 · See all 9 in the Query Centre · 6 rows
+OK  World-building first: card 6 = fixture 6; sheet {n} 6, See all 6, rows 6 | - · - · 6 rows
+OK  Dual timeline: card 0 = fixture 0; sheet {n} 0, See all 0, rows 0 | - · - · 0 rows
+RED Original: timeline marks 15 = card's sent 14 | 15
+RED Prologue cut: timeline marks 13 = card's sent 12 | 13
+OK  Fast-paced opening: timeline marks 9 = card's sent 9 | 9
+OK  World-building first: timeline marks 6 = card's sent 6 | 6
+OK  Dual timeline: timeline marks 0 = card's sent 0 | 0
