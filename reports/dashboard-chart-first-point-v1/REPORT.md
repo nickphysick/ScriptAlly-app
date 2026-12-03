@@ -125,5 +125,6 @@ Each break was applied in this worktree, the locks run, and the file copied back
 ## Branch, dev, worktree
 
 - Branch `dashboard-chart-first-point-v1`, pushed.
-- Dev: DEV_LINE
+- Dev: `dev/line-vv7-atf31-cfp1` → `index-BnYbvoO2.js` at https://scriptally-dev.web.app (served `release:"cd3b96a78"`, matching the build).
+- **Dev moved during this session too.** It went from `79f9d61dd` to `dev/line-vv7-atf31` (`cae074340`, After testing fixes v3.1 over my base), so this branch was merged onto that line as the branch above. There was no file overlap and no conflict. Gates on the merged line: tsc 0; full Vitest 1 failed (the baseline Phase 6 test) / 14356 passed / 3 skipped. The next dev deploy builds on `dev/line-vv7-atf31-cfp1`.
 - Worktree `/Users/nickphysick/ScriptAlly-dcfp1`: removed at the end of the session.
