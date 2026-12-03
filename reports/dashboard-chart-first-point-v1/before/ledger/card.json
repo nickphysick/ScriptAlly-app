@@ -1,0 +1,1530 @@
+{
+ "rows": [
+  {
+   "lock": "C0",
+   "where": "first-today 1280 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1280 active",
+   "ok": false,
+   "detail": "title 510–635×407–424, pill 594–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "title right 635, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 first point",
+   "where": "first-today 1280 active",
+   "ok": false,
+   "detail": "first false, point false, head undefined, line true, week dots 1"
+  },
+  {
+   "lock": "C2 first point · the words",
+   "where": "first-today 1280 active",
+   "ok": false,
+   "detail": "head \"undefined\", label \"null\""
+  },
+  {
+   "lock": "C2 first point · the axis",
+   "where": "first-today 1280 active",
+   "ok": false,
+   "detail": "week labels: "
+  },
+  {
+   "lock": "C2 first point · the title stays",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "title \"1 active query\""
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1280 sent",
+   "ok": false,
+   "detail": "title 510–617×407–424, pill 601–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "title right 617, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "title right 634, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "first-today 1512 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1512 active",
+   "ok": false,
+   "detail": "title 585–733×405–425, pill 731–808×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "title right 733, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 first point",
+   "where": "first-today 1512 active",
+   "ok": false,
+   "detail": "first false, point false, head undefined, line true, week dots 1"
+  },
+  {
+   "lock": "C2 first point · the words",
+   "where": "first-today 1512 active",
+   "ok": false,
+   "detail": "head \"undefined\", label \"null\""
+  },
+  {
+   "lock": "C2 first point · the axis",
+   "where": "first-today 1512 active",
+   "ok": false,
+   "detail": "week labels: "
+  },
+  {
+   "lock": "C2 first point · the title stays",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "title \"1 active query\""
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "title 585–711×405–425, pill 721–791×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "title right 711, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "title right 731, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "ready-query 1280 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1280 active",
+   "ok": false,
+   "detail": "title 510–635×407–424, pill 594–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1280 active",
+   "ok": true,
+   "detail": "title right 635, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 the ordinary chart",
+   "where": "ready-query 1280 active",
+   "ok": true,
+   "detail": "line true, week dots 1, first false, head none"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1280 sent",
+   "ok": false,
+   "detail": "title 510–617×407–424, pill 601–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1280 sent",
+   "ok": true,
+   "detail": "title right 617, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1280 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1280 going",
+   "ok": true,
+   "detail": "title right 634, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "ready-query 1512 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1512 active",
+   "ok": false,
+   "detail": "title 585–733×405–425, pill 731–808×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1512 active",
+   "ok": true,
+   "detail": "title right 733, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 the ordinary chart",
+   "where": "ready-query 1512 active",
+   "ok": true,
+   "detail": "line true, week dots 1, first false, head none"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1512 sent",
+   "ok": true,
+   "detail": "title 585–711×405–425, pill 721–791×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1512 sent",
+   "ok": true,
+   "detail": "title right 711, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-query 1512 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-query 1512 going",
+   "ok": true,
+   "detail": "title right 731, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-query 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-query 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "ready-week 1280 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1280 active",
+   "ok": false,
+   "detail": "title 510–653×407–424, pill 594–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "title right 653, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 the ordinary chart",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "line true, week dots 2, first false, head none"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1280 sent",
+   "ok": false,
+   "detail": "title 510–635×407–424, pill 601–671×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "title right 635, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "title right 634, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "ready-week 1512 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1512 active",
+   "ok": false,
+   "detail": "title 585–754×405–425, pill 731–808×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "title right 754, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 the ordinary chart",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "line true, week dots 2, first false, head none"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "title 585–732×405–425, pill 738–808×407–424"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "title right 732, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "title right 731, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "all-closed 1280 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1280 active",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1280 active",
+   "ok": true,
+   "detail": "title right 664, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 between rounds",
+   "where": "all-closed 1280 active",
+   "ok": false,
+   "detail": "head undefined, line true, first false"
+  },
+  {
+   "lock": "C2 between rounds · the words",
+   "where": "all-closed 1280 active",
+   "ok": false,
+   "detail": "head \"undefined\""
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1280 sent",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1280 sent",
+   "ok": true,
+   "detail": "title right 635, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1280 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1280 going",
+   "ok": true,
+   "detail": "title right 634, toggle left 681"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C0",
+   "where": "all-closed 1512 card",
+   "ok": true,
+   "detail": "the Active queries card is on the page"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1512 active",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1512 active",
+   "ok": true,
+   "detail": "title right 766, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C2 between rounds",
+   "where": "all-closed 1512 active",
+   "ok": false,
+   "detail": "head undefined, line true, first false"
+  },
+  {
+   "lock": "C2 between rounds · the words",
+   "where": "all-closed 1512 active",
+   "ok": false,
+   "detail": "head \"undefined\""
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1512 sent",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1512 sent",
+   "ok": true,
+   "detail": "title right 732, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "C1 pill clear of title",
+   "where": "all-closed 1512 going",
+   "ok": true,
+   "detail": "no pill in this mode"
+  },
+  {
+   "lock": "C1 toggle clear of title",
+   "where": "all-closed 1512 going",
+   "ok": true,
+   "detail": "title right 731, toggle left 818"
+  },
+  {
+   "lock": "C1 nothing clipped in the band",
+   "where": "all-closed 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "C1 no horizontal overflow",
+   "where": "all-closed 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  }
+ ],
+ "readings": {
+  "first-today 1280 active": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 635.1875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 125.34375,
+    "h": 17
+   },
+   "pill": {
+    "l": 593.609375,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 active query",
+   "pillText": "+1 this week"
+  },
+  "first-today 1280 sent": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 616.6875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 106.84375,
+    "h": 17
+   },
+   "pill": {
+    "l": 600.75,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 query sent",
+   "pillText": "1 this week"
+  },
+  "first-today 1280 going": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 633.71875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 123.875,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "first-today 1512 active": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 732.625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 147.46875,
+    "h": 20
+   },
+   "pill": {
+    "l": 730.859375,
+    "r": 808.25,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 active query",
+   "pillText": "+1 this week"
+  },
+  "first-today 1512 sent": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 710.84375,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 125.6875,
+    "h": 20
+   },
+   "pill": {
+    "l": 720.84375,
+    "r": 791.09375,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 query sent",
+   "pillText": "1 this week"
+  },
+  "first-today 1512 going": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 730.890625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 145.734375,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "ready-query 1280 active": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 635.1875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 125.34375,
+    "h": 17
+   },
+   "pill": {
+    "l": 593.609375,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 active query",
+   "pillText": "+1 this week"
+  },
+  "ready-query 1280 sent": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 616.6875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 106.84375,
+    "h": 17
+   },
+   "pill": {
+    "l": 600.75,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 query sent",
+   "pillText": "1 this week"
+  },
+  "ready-query 1280 going": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 633.71875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 123.875,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "ready-query 1512 active": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 732.625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 147.46875,
+    "h": 20
+   },
+   "pill": {
+    "l": 730.859375,
+    "r": 808.25,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 active query",
+   "pillText": "+1 this week"
+  },
+  "ready-query 1512 sent": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 710.84375,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 125.6875,
+    "h": 20
+   },
+   "pill": {
+    "l": 720.84375,
+    "r": 791.09375,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "1 query sent",
+   "pillText": "1 this week"
+  },
+  "ready-query 1512 going": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 730.890625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 145.734375,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "ready-week 1280 active": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 653.171875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 143.328125,
+    "h": 17
+   },
+   "pill": {
+    "l": 593.609375,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 active queries",
+   "pillText": "+3 this week"
+  },
+  "ready-week 1280 sent": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 634.65625,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 124.8125,
+    "h": 17
+   },
+   "pill": {
+    "l": 600.75,
+    "r": 671,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 queries sent",
+   "pillText": "3 this week"
+  },
+  "ready-week 1280 going": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 633.71875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 123.875,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "ready-week 1512 active": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 753.78125,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 168.625,
+    "h": 20
+   },
+   "pill": {
+    "l": 730.859375,
+    "r": 808.25,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 77.390625,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 active queries",
+   "pillText": "+3 this week"
+  },
+  "ready-week 1512 sent": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 732,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 146.84375,
+    "h": 20
+   },
+   "pill": {
+    "l": 738,
+    "r": 808.25,
+    "t": 407.328125,
+    "b": 424.21875,
+    "w": 70.25,
+    "h": 16.890625
+   },
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 queries sent",
+   "pillText": "3 this week"
+  },
+  "ready-week 1512 going": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 730.890625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 145.734375,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "all-closed 1280 active": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 663.765625,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 153.921875,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "No active queries",
+   "pillText": ""
+  },
+  "all-closed 1280 sent": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 634.65625,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 124.8125,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 queries sent",
+   "pillText": ""
+  },
+  "all-closed 1280 going": {
+   "band": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 446.59375,
+    "h": 64
+   },
+   "title": {
+    "l": 509.84375,
+    "r": 633.71875,
+    "t": 407.15625,
+    "b": 424.15625,
+    "w": 123.875,
+    "h": 17
+   },
+   "pill": null,
+   "toggle": {
+    "l": 681,
+    "r": 920.4375,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 239.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  },
+  "all-closed 1512 active": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 766.234375,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 181.078125,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "No active queries",
+   "pillText": ""
+  },
+  "all-closed 1512 sent": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 732,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 146.84375,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "6 queries sent",
+   "pillText": ""
+  },
+  "all-closed 1512 going": {
+   "band": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 383.78125,
+    "b": 447.78125,
+    "w": 544.53125,
+    "h": 64
+   },
+   "title": {
+    "l": 585.15625,
+    "r": 730.890625,
+    "t": 405.28125,
+    "b": 425.28125,
+    "w": 145.734375,
+    "h": 20
+   },
+   "pill": null,
+   "toggle": {
+    "l": 818.25,
+    "r": 1093.6875,
+    "t": 395.78125,
+    "b": 435.78125,
+    "w": 275.4375,
+    "h": 40
+   },
+   "pillAt": null,
+   "titleText": "How it’s going",
+   "pillText": ""
+  }
+ }
+}

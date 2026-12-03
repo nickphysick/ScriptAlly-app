@@ -2,7 +2,8 @@
 
 ## Current state
 
-- **Newest: Dashboard first days v1 (2 Dec; branch `dashboard-first-days-v1`, NOT merged) — before the first query one start card leads (no tour, no example dashboard) and every card says in words what it will hold; once querying, set-up is With you's until the fifth step strikes "All set up" or it is hidden.**
+- **Newest: Dashboard chart: first point v1 (3 Dec; branch `dashboard-chart-first-point-v1`, NOT merged): the live Active queries card draws `chartEmpty`'s first point and Between rounds; the band's pill drops under the title when the line can't hold it; one set-up arrow label.** Section below.
+- Before it: **Dashboard first days v1 (2 Dec; branch `dashboard-first-days-v1`, NOT merged) — before the first query one start card leads (no tour, no example dashboard) and every card says in words what it will hold; once querying, set-up is With you's until the fifth step strikes "All set up" or it is hidden.**
 - Before it: Expected back v2.1 (29 Nov; branch `dashboard-expected-back-v2-1`, NOT merged) — one nudge-or-close rule (`nrmnFor` + `policyCloses`, lib/taskPrecedence) at every waiting stage; no nudge offered where no reply means no; "not asked" stays unset.** Section below.
 - Before it: Dashboard Expected back v2 (29 Nov; branch `dashboard-expected-back-v2`, NOT merged) — captions give the reply window ("Next 2 weeks", no "Reply due"); the row tooltip names the agent's reply policy.
 - Before it: Dashboard hover v1 (29 Nov; branch `dashboard-hover-v1`, NOT merged) — With you and Expected back lift 3px on hover; With you's journey draws itself once per arrival; its rows slide 4px; Expected back's rows get one sheen to the reply date.
@@ -14,6 +15,12 @@
 - The v33/v34/v16/v37 sections are older builds; their notes hold only where v58–v60 kept the part (the chart card).
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Dashboard chart: first point v1 — the live chart's empty treatments, the band's pill (3 Dec; ref design-refs/dashboard-first-days-v1.html "First query in"; report reports/dashboard-chart-first-point-v1/REPORT.md; branch `dashboard-chart-first-point-v1`, NOT merged)
+- **⚠️ `chartEmpty` decides, by its own rule and nothing else.** Dash2Active computes `sparse` from the daily ledger, as OneScreenChart did. "first" therefore means the first query was sent TODAY (under two days on the record); from the next day the ordinary chart draws. "between" means every query has closed (the scale's top at `BETWEEN_HEADROOM`). Lock: CFP-1, src/components/dashboard/v2/chartFirstPoint.test.tsx.
+- **The band's pill is placed by measurement, never a breakpoint.** A ResizeObserver on the band row compares title `scrollWidth` + pill + toggle + gaps with the row, and sets `data-pill` to beside/under. "under" wraps the row: the toggle stays on line one, then a zero-height break, then the pill under the title. Lock: CFP-2, plus the rendered C1 in tests/e2e/dashChartFirstPoint.measure.ts.
+- **Every set-up arrow label is `setUpGoLabel` (lib/setUp), one string.** A space in its own inline-block span collapses. Lock: FD1-L6.
+- OneScreenChart stays because Dash2Active imports `activeTitle` from it; the component is mounted by no route.
 
 ## Dashboard first days v1 — one start card, cards in words, set-up on the To-do list (2 Dec; ref design-refs/dashboard-first-days-v1.html; report reports/dashboard-first-days-v1/REPORT.md; branch `dashboard-first-days-v1`, NOT merged)
 - **⚠️ ONE DERIVATION: `setUpRows` (lib/setUp), called once by Dash58 and once by the To-do list's TodoWorkspace.** Rows are records, never flags. FD1-L1 renders both pages from one account and compares the order.
