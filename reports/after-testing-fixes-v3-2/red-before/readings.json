@@ -1,0 +1,43 @@
+{
+ "cjSendFallback": {
+  "inheritedSm": "(unset)",
+  "opt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "dot": "rgb(42, 58, 82)",
+   "dotRing": "rgb(42, 58, 82)"
+  },
+  "gt": {
+   "ring": "rgb(42, 58, 82) 0px 0px 0px 1.5px inset",
+   "ground": "rgb(239, 230, 214)",
+   "tick": "rgb(42, 58, 82)"
+  },
+  "brown": []
+ },
+ "cjSend900": {
+  "scale": 0.849,
+  "floor": null,
+  "scroll": 0,
+  "tight": true,
+  "over": false,
+  "line": false,
+  "steps": 3,
+  "fold": null,
+  "cardH": 663,
+  "stamp": 800.8,
+  "foot": 808
+ },
+ "cjSend790": {
+  "scale": 0.78,
+  "floor": null,
+  "scroll": 17,
+  "tight": true,
+  "over": true,
+  "line": false,
+  "steps": 2,
+  "fold": "1 earlier step · show",
+  "cardH": 602,
+  "stamp": 707.8,
+  "foot": 698
+ }
+}

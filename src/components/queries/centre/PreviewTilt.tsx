@@ -22,13 +22,16 @@ import React, { createContext, useLayoutEffect, useRef, useState } from "react";
 import "./previewTilt.css";
 
 export const PVT_FLOOR = 0.78;
+/** After testing fixes v3.2 (Nick 3 Dec) — the one screen allowed lower: the card journeys' Send, done (its thread already
+ *  folded to the latest two). Every other screen stays at PVT_FLOOR. */
+export const PVT_FLOOR_SEND_DONE = 0.75;
 /** the turn, in degrees (clockwise: the way the slide-out card sits) */
 export const PVT_TURN = 1.5;
 /** true inside a fitted box whose screen is tight and still too short for the card at the floor */
 export const PvtOver = createContext(false);
 
 /** the scale that fits a card of `h` into `room`, held between the floor and its true size */
-export const fitScale = (h: number, room: number): number => (h > 0 ? Math.max(PVT_FLOOR, Math.min(1, room / h)) : 1);
+export const fitScale = (h: number, room: number, floor: number = PVT_FLOOR): number => (h > 0 ? Math.max(floor, Math.min(1, room / h)) : 1);
 
 export const PreviewTilt: React.FC<{
   /** scale the card to the room the screen has left (a screen that does not scroll); without it the card is its true size */
@@ -38,8 +41,11 @@ export const PreviewTilt: React.FC<{
   /** re-measure when this changes */
   k?: unknown;
   data?: Record<string, string>;
+  /** this screen's floor, where it differs from PVT_FLOOR (v3.2: cjSend done only). TIGHT still trips at PVT_FLOOR, so the
+   *  screen gives up its illustration and line exactly as before; only "over" and the scale's clamp read this one. */
+  floor?: number;
   children: React.ReactNode;
-}> = ({ fit = false, stamp, k, data, children }) => {
+}> = ({ fit = false, stamp, k, data, floor = PVT_FLOOR, children }) => {
   const box = useRef<HTMLDivElement>(null);
   const inn = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<{ w: number; h: number; sc: number } | null>(null);
@@ -67,8 +73,8 @@ export const PreviewTilt: React.FC<{
         used += parseFloat(getComputedStyle(space).paddingBottom) || 0;
         const room = space.clientHeight - (used - bx.offsetHeight);
         if (room < h * PVT_FLOOR && !space.hasAttribute("data-pvt-tight")) { space.setAttribute("data-pvt-tight", ""); requestAnimationFrame(measure); return; }
-        if (room < h * PVT_FLOOR - 0.5 && !space.hasAttribute("data-pvt-over")) { space.setAttribute("data-pvt-over", ""); setOver(true); }
-        sc = fitScale(h, room);
+        if (room < h * floor - 0.5 && !space.hasAttribute("data-pvt-over")) { space.setAttribute("data-pvt-over", ""); setOver(true); }
+        sc = fitScale(h, room, floor);
       }
       /* never wider than the column */
       /* never wider than the column (its content box), with room for the turn's corners */
@@ -85,10 +91,10 @@ export const PreviewTilt: React.FC<{
     /* the screen's own entrance (a rise) moves its parts while they are measured: once more when it has settled */
     const t = window.setTimeout(measure, 1200);
     return () => { ro.disconnect(); window.clearTimeout(t); };
-  }, [k, fit]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [k, fit, floor]); // eslint-disable-line react-hooks/exhaustive-deps
   const sc = m?.sc ?? 1;
   return (
-    <div ref={box} className={`pvt${stamp ? " has-stamp" : ""}`} data-pvt="box" data-scale={sc.toFixed(3)} {...data}
+    <div ref={box} className={`pvt${stamp ? " has-stamp" : ""}`} data-pvt="box" data-scale={sc.toFixed(3)} data-floor={floor.toFixed(2)} {...data}
       style={m ? { width: Math.round(m.w * sc), height: Math.round(m.h * sc) } : undefined}>
       <div ref={inn} className="pvt-in" data-pvt="card" style={{ transform: `rotate(${PVT_TURN}deg) scale(${sc})` }}><PvtOver.Provider value={over}>{children}</PvtOver.Provider></div>
       {stamp}

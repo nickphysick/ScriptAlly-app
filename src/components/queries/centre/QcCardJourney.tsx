@@ -25,7 +25,7 @@ import { WeekSlider } from "../../forms/WeekSlider";
 import { IlloSlot } from "../IlloSlot";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { QcCard173 } from "./QcCard173";
-import { PreviewTilt } from "./PreviewTilt";
+import { PreviewTilt, PVT_FLOOR, PVT_FLOOR_SEND_DONE } from "./PreviewTilt";
 import { NoteArticle, NoteCompose } from "./QcNotes158";
 import type { QcRow } from "../../../lib/qcSummary";
 import { calMonth, monthLong, addNote, editNote, deleteNote, notesToSave, type BookChoice, type Choice, type JourneyNote } from "../../../lib/queryActions/logStages";
@@ -275,7 +275,7 @@ export function QcCardJourney<S>(p: QcCardJourneyProps<S>): React.ReactElement {
   const [stamp, setStamp] = useState(false);
   const [notes, setNotes] = useState<{ notes: JourneyNote[]; open: boolean; draft: string; edit: { id: string; text: string } | null }>({ notes: [], open: false, draft: "", edit: null });
   const card = (row: QcRow, pkg: string | null, stampOn: boolean, word: string, stampMs: number) => p.phone ? <PhonePreviewCard row={row} data="preview" /> : (
-    <PreviewTilt fit={phase === "done"} k={row} data={{ "data-cj": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
+    <PreviewTilt fit={phase === "done"} floor={phase === "done" && spec.kind === "send" ? PVT_FLOOR_SEND_DONE : PVT_FLOOR} k={row} data={{ "data-cj": "preview" }} stamp={stampOn ? <span className={`laq-stamp${reduce ? "" : " is-thump"}`} data-cj="stamp" aria-hidden="true"><span>{word}</span><small>{dm(stampMs).toUpperCase()}</small></span> : null}>
       {p.renderCard ? p.renderCard(row, phase === "done") : <QcCard173 row={row} nowMs={nowMs} packageName={pkg} preview />}
     </PreviewTilt>
   );
