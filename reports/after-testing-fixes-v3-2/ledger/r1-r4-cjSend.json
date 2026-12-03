@@ -1,0 +1,87 @@
+[
+ {
+  "where": "cjSend · a card with the door",
+  "ok": true,
+  "detail": "cor-move-a"
+ },
+ {
+  "where": "cjSend · R4 no status colour inherited",
+  "ok": true,
+  "detail": "\"(unset)\""
+ },
+ {
+  "where": "cjSend · R4 a selected option: navy ring and dot on the sand",
+  "ok": true,
+  "detail": "{\"ring\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(239, 230, 214)\",\"dot\":\"rgb(42, 58, 82)\",\"dotRing\":\"rgb(42, 58, 82)\"}"
+ },
+ {
+  "where": "cjSend · R4 a ticked tile: navy ring and tick on the sand",
+  "ok": true,
+  "detail": "{\"ring\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"ground\":\"rgb(239, 230, 214)\",\"tick\":\"rgb(42, 58, 82)\"}"
+ },
+ {
+  "where": "cjSend · R4 no brown anywhere in the journey",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "cjSend 900 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "cjSend 900 · scale ≥ 0.75",
+  "ok": true,
+  "detail": "0.849"
+ },
+ {
+  "where": "cjSend 900 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjSend 900 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 800.8 / footer 808"
+ },
+ {
+  "where": "cjSend 790 · the preview is there",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "cjSend 790 · scale ≥ 0.75",
+  "ok": true,
+  "detail": "0.75"
+ },
+ {
+  "where": "cjSend 790 · the screen does not scroll",
+  "ok": true,
+  "detail": "by 0"
+ },
+ {
+  "where": "cjSend 790 · stamp above the footer",
+  "ok": true,
+  "detail": "stamp 689.8 / footer 698"
+ },
+ {
+  "where": "cjSend 790 · tight: no illustration, headline or explanatory line",
+  "ok": true,
+  "detail": "{\"tight\":true,\"illo\":false,\"head\":false,\"line\":false}"
+ },
+ {
+  "where": "cjSend 790 · still too tall when tight: the latest two steps, through the card's fold",
+  "ok": true,
+  "detail": "{\"attr\":\"2\",\"steps\":2,\"fold\":\"1 earlier step · show\"}"
+ },
+ {
+  "where": "cjSend · v3.2: the done screen's floor is 0.75, at 900 and 790",
+  "ok": true,
+  "detail": "0.75 / 0.75"
+ },
+ {
+  "where": "cjSend 790 · v3.2: still folded to the latest two (no further)",
+  "ok": true,
+  "detail": "{\"attr\":\"2\",\"steps\":2,\"fold\":\"1 earlier step · show\"}"
+ }
+]

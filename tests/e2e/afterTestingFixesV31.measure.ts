@@ -9,6 +9,8 @@
  *       ticked rows stay navy on sand; every text on the slate 4.5:1 or better
  *   R4  Record a response and the card journeys with no status colour (--sm unset): navy on sand, never the brown; no
  *       #9a7233 / #7a5a22 left in a journey sheet
+ *   v3.2 (Nick 3 Dec)  cjSend's done screen alone may scale to 0.75 (`data-floor` on its box; every other end screen
+ *       keeps 0.78); its fold stays at two; if it still scrolls at 0.75 the scroll is accepted and read, not failed
  * Every write is undone in the same run; the seeded agent and the one Add an agent adds are deleted through the
  * emulator's REST at the end. The run imports the snapshot and exports nothing.
  *
@@ -80,7 +82,7 @@ async function readEnd(page: Page, root: string) {
     const jqc = box?.querySelector<HTMLElement>('[data-jqc="card"]');
     const fold = jqc?.querySelector<HTMLElement>('[data-qc152="fold"]');
     return {
-      box: !!box, scale: box ? parseFloat(box.dataset.scale ?? "1") : null, tight: space?.hasAttribute("data-pvt-tight") ?? null, over: space?.hasAttribute("data-pvt-over") ?? null,
+      box: !!box, scale: box ? parseFloat(box.dataset.scale ?? "1") : null, floor: box?.dataset.floor ?? null, tight: space?.hasAttribute("data-pvt-tight") ?? null, over: space?.hasAttribute("data-pvt-over") ?? null,
       cardH: box?.querySelector<HTMLElement>('[data-pvt="card"]')?.offsetHeight ?? null,
       stampBottom: stamp ? Math.round(stamp.getBoundingClientRect().bottom * 10) / 10 : null, footTop: foot ? Math.round(foot.getBoundingClientRect().top * 10) / 10 : null,
       scrolls: space ? space.scrollHeight > space.clientHeight + 1 : null, scrollBy: space ? space.scrollHeight - space.clientHeight : null,
@@ -91,11 +93,14 @@ async function readEnd(page: Page, root: string) {
   }, root);
 }
 type End = Awaited<ReturnType<typeof readEnd>>;
-const row = (e: End) => ({ scale: e.scale, scroll: e.scrollBy, tight: e.tight, over: e.over, line: e.line, steps: e.steps, fold: e.fold, cardH: e.cardH, stamp: e.stampBottom, foot: e.footTop });
+const row = (e: End) => ({ scale: e.scale, floor: e.floor, scroll: e.scrollBy, tight: e.tight, over: e.over, line: e.line, steps: e.steps, fold: e.fold, cardH: e.cardH, stamp: e.stampBottom, foot: e.footTop });
 function endChecks(L: Ledger, tag: string, e: End, h: 900 | 790, aag = false) {
   L.check(`${tag} · the preview is there`, e.box, String(e.box));
-  L.check(`${tag} · scale ≥ 0.78`, (e.scale ?? 0) >= 0.78, String(e.scale));
-  L.check(`${tag} · the screen does not scroll`, e.scrolls === false, `by ${e.scrollBy}`);
+  /* v3.2: cjSend's done screen alone may go to 0.75; if it still scrolls there, the scroll is accepted (Nick 3 Dec) */
+  const send = tag.startsWith("cjSend"), min = send ? 0.75 : 0.78;
+  L.check(`${tag} · scale ≥ ${min}`, (e.scale ?? 0) >= min - 0.0005, String(e.scale));
+  if (send && e.scrolls && (e.scale ?? 1) <= 0.7505) L.check(`${tag} · scrolls at the 0.75 floor (accepted, v3.2)`, true, `by ${e.scrollBy}`);
+  else L.check(`${tag} · the screen does not scroll`, e.scrolls === false, `by ${e.scrollBy}`);
   L.check(`${tag} · stamp above the footer`, e.stampBottom != null && e.footTop != null && e.stampBottom <= e.footTop, `stamp ${e.stampBottom} / footer ${e.footTop}`);
   if (h === 790 && !aag) L.check(`${tag} · tight: no illustration, headline or explanatory line`, e.tight === true && !e.illo && !e.head && !e.line, JSON.stringify({ tight: e.tight, illo: e.illo, head: e.head, line: e.line }));
   if (h === 900 && !aag && !e.tight) L.check(`${tag} · not tight: the explanatory line shows`, e.line, String(e.line));
@@ -369,6 +374,11 @@ for (const [name, j] of Object.entries(CJ)) {
     const e7 = await cjSave(page); READ[`${name}790`] = row(e7);
     endChecks(L, `${name} 790`, e7, 790);
     if (name === "cjSend" && e7.over) L.check("cjSend 790 · still too tall when tight: the latest two steps, through the card's fold", e7.foldAttr === "2" && e7.steps === 2 && /earlier steps? · show/.test(e7.fold ?? ""), JSON.stringify({ attr: e7.foldAttr, steps: e7.steps, fold: e7.fold }));
+    /* v3.2 — cjSend's done screen carries the 0.75 floor; every other screen keeps 0.78; the fold stays at two */
+    if (name === "cjSend") {
+      L.check("cjSend · v3.2: the done screen's floor is 0.75, at 900 and 790", e9.floor === "0.75" && e7.floor === "0.75", `${e9.floor} / ${e7.floor}`);
+      L.check("cjSend 790 · v3.2: still folded to the latest two (no further)", e7.foldAttr === "2" && e7.steps === 2, JSON.stringify({ attr: e7.foldAttr, steps: e7.steps, fold: e7.fold }));
+    } else L.check(`${name} · v3.2: the floor stays 0.78`, e9.floor === "0.78" && e7.floor === "0.78", `${e9.floor} / ${e7.floor}`);
     if (name !== "cjSend") L.check(`${name} · no fold on this journey`, e7.foldAttr == null && e9.foldAttr == null, `${e9.foldAttr} / ${e7.foldAttr}`);
     await shotOf(page, '[data-cj="root"]', `${name}-done-1440x790`);
     await cjUndo(page);

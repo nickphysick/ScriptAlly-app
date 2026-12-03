@@ -67,4 +67,15 @@ describe("After testing fixes v3.1 — a short end screen (source)", () => {
     const { PVT_FLOOR } = await import("./PreviewTilt");
     expect(PVT_FLOOR).toBe(0.78);
   });
+  it("v3.2: cjSend's done screen alone may go to 0.75; tight still trips at 0.78", async () => {
+    const { PVT_FLOOR_SEND_DONE, fitScale } = await import("./PreviewTilt");
+    expect(PVT_FLOOR_SEND_DONE).toBe(0.75);
+    expect(fitScale(600, 300)).toBe(0.78);
+    expect(fitScale(600, 300, PVT_FLOOR_SEND_DONE)).toBe(0.75);
+    expect(src("QcCardJourney.tsx")).toMatch(/floor=\{phase === "done" && spec\.kind === "send" \? PVT_FLOOR_SEND_DONE : PVT_FLOOR\}/);
+    for (const f of ["QcLogStages.tsx", "QcRespondStages.tsx", "QcAddAgent.tsx"]) expect(src(f)).not.toMatch(/floor=/);
+    const pt = src("PreviewTilt.tsx");
+    expect(pt).toMatch(/room < h \* PVT_FLOOR && !space\.hasAttribute\("data-pvt-tight"\)/);
+    expect(pt).toMatch(/room < h \* floor - 0\.5 && !space\.hasAttribute\("data-pvt-over"\)/);
+  });
 });
