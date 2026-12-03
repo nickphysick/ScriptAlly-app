@@ -18,7 +18,7 @@
  *
  * DASHBOARD CHART: FIRST POINT v1 (ref design-refs/dashboard-first-days-v1.html, "First query in"): Active gives the
  * chart's two empty treatments a live reader. `chartEmpty` (lib/dashFirstVisit) decides, by its own rule and nothing
- * else — "first" under two days on the record (the daily ledger, the reading OneScreenChart gave it), "between" once
+ * else — "first" while exactly one query has been sent and it is still open, however long ago (v1.1), "between" once
  * every query has closed:
  *   first   — in place of the line: `FIRST_POINT`'s headline and line, the four weeks from the query's, one navy point
  *             at the first week and beside it "Queried {agent}" (600) over "{agency} · {date}" (muted).
@@ -48,7 +48,6 @@ import { QueryStatus } from "../../../types";
 import { goingHeading, goingSub, type HowItsGoing } from "../../../lib/dash3";
 import { STAGE_COLOURS, stageInk } from "../../../lib/stageColours";
 import { BETWEEN, BETWEEN_HEADROOM, FIRST_POINT, chartEmpty } from "../../../lib/dashFirstVisit";
-import { dailyLedger } from "../../../lib/oneScreen";
 
 export const PLOT_H = 270;
 export const EDGE = 22;
@@ -123,12 +122,11 @@ export const Dash2Active: React.FC<{
   }, [loading, mode]);
 
   const all = useMemo(() => (loading ? [] : dash2Weeks(queries, now)), [loading, queries, now]);
-  /* the chart's empty treatments: chartEmpty's own rule, read off the daily ledger as OneScreenChart read it. ⚠️ READ
-     BEFORE `max` below, which takes Between's headroom. */
-  const sparse = useMemo(() => loading || dailyLedger([...queries], now).length < 2, [loading, queries, now]);
+  /* the chart's empty treatments: chartEmpty's own rule (v1.1: one query sent and still open → first, however old).
+     ⚠️ READ BEFORE `max` below, which takes Between's headroom. */
   const fv = useMemo(
-    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount, sparse })),
-    [loading, queries, agents, activeCount, undatedCount, sparse],
+    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount })),
+    [loading, queries, agents, activeCount, undatedCount],
   );
   const first = fv?.kind === "first" ? fv : null;
   const between = fv?.kind === "between";

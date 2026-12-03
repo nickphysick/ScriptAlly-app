@@ -398,7 +398,8 @@ export const FIRST_POINT = {
 } as const;
 export const BETWEEN = {
   title: "Between rounds.",
-  line: (n: number) => `All ${n.toLocaleString("en-GB")} ${n === 1 ? "query is" : "queries are"} closed. Log a query when you're ready to start the next round.`,
+  /* Dashboard chart: first point v1.1, Phase 2 — one query reads "Your query is closed.", never "All 1 query" */
+  line: (n: number) => `${n === 1 ? "Your query is" : `All ${n.toLocaleString("en-GB")} queries are`} closed. Log a query when you're ready to start the next round.`,
 } as const;
 
 /** Between rounds the line is drawn against 1.6x its peak, so the plateau sits under the two-line headline: measured,
@@ -413,22 +414,25 @@ export type ChartEmpty =
  * What the chart says instead of a blank plot (Part D1), or null for an ordinary chart.
  *  · "between" — queries exist and none is active (and none is waiting undated): the history stays, its last point
  *    marked "All closed · {d MMM}" (the latest close).
- *  · "first" — under two days of data: the first point on the baseline, labelled "Queried {agent}" over
- *    "{agency} · {d MMM}", and the week axis that follows it.
+ *  · "first" — exactly one query has ever been sent and it is still open, however long ago it went (Dashboard chart:
+ *    first point v1.1, Phase 1 — the "under two days of data" condition is gone): the first point on the baseline,
+ *    labelled "Queried {agent}" over "{agency} · {d MMM}", and the week axis that follows it. A second send hands the
+ *    chart back to the ordinary line; the one query closing hands it to "between".
  */
 export function chartEmpty(input: {
-  queries: readonly Query[]; agents: readonly Agent[]; activeCount: number | null; undatedCount: number; sparse: boolean;
+  queries: readonly Query[]; agents: readonly Agent[]; activeCount: number | null; undatedCount: number;
 }): ChartEmpty | null {
-  const { queries, agents, activeCount, undatedCount, sparse } = input;
+  const { queries, agents, activeCount, undatedCount } = input;
   if (queries.length === 0 || activeCount === null) return null;
   if (activeCount === 0 && undatedCount === 0) {
     const last = Math.max(...queries.map((q) => closedAt(q) ?? -Infinity));
     return { kind: "between", n: queries.length, mark: Number.isFinite(last) ? `All closed · ${dm(last)}` : "All closed" };
   }
-  if (!sparse) return null;
-  const dated = queries.map((q) => ({ q, at: sentAt(q) })).filter((x): x is { q: Query; at: number } => x.at !== null).sort((a, b) => a.at - b.at);
+  const dated = queries.map((q) => ({ q, at: sentAt(q) })).filter((x): x is { q: Query; at: number } => x.at !== null);
+  /* exactly one send on the record, and that query still open — time is not a factor */
+  if (dated.length !== 1) return null;
   const first = dated[0];
-  if (!first) return null;
+  if (closedAt(first.q) !== null) return null;
   const agent = agents.find((a) => a.id === first.q.agentId) ?? null;
   const name = agent ? agentPrimary(agent) : "";
   const agency = (agent?.agency ?? "").trim();

@@ -155,8 +155,8 @@ export const OneScreenChart: React.FC<{
   /* first visit v1 (D1): never a blank plot — the first point under two days of data, and "Between rounds" once every
      query has closed. Read before the title, which drops the "since" and the range control between rounds. */
   const fv = useMemo(
-    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount, sparse })),
-    [loading, queries, agents, activeCount, undatedCount, sparse],
+    () => (loading ? null : chartEmpty({ queries, agents, activeCount, undatedCount })),
+    [loading, queries, agents, activeCount, undatedCount],
   );
   const between = fv?.kind === "between";
   /* between rounds the line's peak sits lower, under the headline (D1) — BETWEEN_HEADROOM */

@@ -31,8 +31,8 @@ const q = (id: string, agentId: string, status: QueryStatus, sent: string, close
 const TESSA = agent("a1", "Tessa Rowe", "Rowe Literary");
 
 describe("DFV-D · the chart is never a blank plot", () => {
-  it("S3 — under two days of data: the first point, its label and the weeks that follow", () => {
-    const e = chartEmpty({ queries: [q("q1", "a1", QueryStatus.QUERIED, "2026-10-29T10:00:00.000Z")], agents: [TESSA], activeCount: 1, undatedCount: 0, sparse: true });
+  it("S3 — one query sent and still open: the first point, its label and the weeks that follow", () => {
+    const e = chartEmpty({ queries: [q("q1", "a1", QueryStatus.QUERIED, "2026-10-29T10:00:00.000Z")], agents: [TESSA], activeCount: 1, undatedCount: 0 });
     expect(e).toEqual({ kind: "first", who: "Queried Tessa Rowe", sub: "Rowe Literary · 29 Oct", weeks: ["29 Oct", "5 Nov", "12 Nov", "19 Nov"] });
     expect(FIRST_POINT.title).toBe("Your first query is out.");
   });
@@ -42,11 +42,11 @@ describe("DFV-D · the chart is never a blank plot", () => {
       q("q2", "a1", QueryStatus.REJECTED, "2026-09-10T10:00:00.000Z", "2026-10-26T10:00:00.000Z"),
       q("q3", "a1", QueryStatus.NO_RESPONSE, "2026-09-12T10:00:00.000Z", "2026-10-02T10:00:00.000Z"),
     ];
-    expect(chartEmpty({ queries: qs, agents: [TESSA], activeCount: 0, undatedCount: 0, sparse: false })).toEqual({ kind: "between", n: 3, mark: "All closed · 26 Oct" });
+    expect(chartEmpty({ queries: qs, agents: [TESSA], activeCount: 0, undatedCount: 0 })).toEqual({ kind: "between", n: 3, mark: "All closed · 26 Oct" });
     expect(BETWEEN.line(3)).toBe("All 3 queries are closed. Log a query when you're ready to start the next round.");
   });
-  it("an ordinary chart is left alone", () => {
-    expect(chartEmpty({ queries: [q("q1", "a1", QueryStatus.QUERIED, "2026-09-01T10:00:00.000Z")], agents: [TESSA], activeCount: 1, undatedCount: 0, sparse: false })).toBeNull();
+  it("an ordinary chart is left alone (first point v1.1: two sends, so not \"first\", however recent)", () => {
+    expect(chartEmpty({ queries: [q("q1", "a1", QueryStatus.QUERIED, "2026-09-01T10:00:00.000Z"), q("q2", "a1", QueryStatus.QUERIED, "2026-10-28T10:00:00.000Z")], agents: [TESSA], activeCount: 2, undatedCount: 0 })).toBeNull();
   });
 });
 
