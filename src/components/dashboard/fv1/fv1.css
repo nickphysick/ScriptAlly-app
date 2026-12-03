@@ -139,8 +139,8 @@
 }
 
 /* ── D1 · the chart's empty treatments ─────────────────────────────────────────────────────────────
-   The headline sits top-left of the plot, above the line (the ref's 46/40); the first point is drawn on the
-   baseline the line will grow from (dashChart's PLOT.baseline), and its label is the chart's dark pill. */
+   The headline sits top-left of the plot, above the line (the ref's 46/40). The first point itself is drawn by
+   v2/Dash2Active (dash2Active.css `.d2-fp`). */
 .d58 .fv1-chead { position: absolute; z-index: 2; left: 22px; top: 18px; max-width: min(440px, 62%); pointer-events: none; }
 .d58 .fv1-chttl { margin: 0; font: 400 22px/1.15 var(--d58-type) !important; color: var(--d58-ink); }
 .d58 .fv1-chp { margin: 8px 0 0; font: 400 15px/1.5 var(--d58-serif) !important; color: var(--sp-muted); }

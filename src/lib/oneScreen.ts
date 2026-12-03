@@ -261,26 +261,8 @@ export const monotonePath = (p: [number, number][]): string => {
 /* ⚠️ THE SAMPLED, CLAMPED STACK IS RETIRED WITH THE BANDS IT DREW (dashboard stage 3, 17 Sep) —
    `sampleCurve` and `sampleStack` existed so adjacent cumulative boundaries could not cross between
    knots, and there is one line now. The lesson stands for any future stack: fitting each boundary on
-   its own lets them cross; sample once, clamp, then draw. `hermiteCoeffs` stays — `dashChart` reads
-   the same tangents to put its event dots on the drawn curve. */
-
-/** Fritsch–Carlson tangents for one series of evenly spaced values. */
-export const hermiteCoeffs = (vals: readonly number[]): number[] => {
-  const n = vals.length;
-  if (n < 2) return vals.map(() => 0);
-  const d: number[] = [];
-  for (let i = 0; i < n - 1; i++) d.push(vals[i + 1] - vals[i]);
-  const m: number[] = new Array(n).fill(0);
-  m[0] = d[0];
-  m[n - 1] = d[n - 2];
-  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
-  for (let i = 0; i < n - 1; i++) {
-    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
-    const a = m[i] / d[i], b = m[i + 1] / d[i], q = a * a + b * b;
-    if (q > 9) { const t = 3 / Math.sqrt(q); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
-  }
-  return m;
-};
+   its own lets them cross; sample once, clamp, then draw. `hermiteCoeffs`, kept for dashChart's event
+   dots, went with dashChart (Dashboard clean-up v1). */
 
 /* ══════════════════════════ §3 · EVENT PINS ══════════════════════════ */
 
