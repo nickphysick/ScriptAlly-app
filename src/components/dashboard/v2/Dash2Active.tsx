@@ -28,6 +28,9 @@
  * and toggle fit on one line; when they don't (measured, `ResizeObserver` on the band row — never a breakpoint, so it
  * holds at any zoom) it drops onto its own line under the title, inside the band, and the toggle keeps the first line.
  *
+ * DASHBOARD CLEAN-UP v1: on Between rounds the "Today" axis label is measured clear of the 0 circle (8px from its ring),
+ * right-aligned to the plot's edge or further left — never a fixed width. Ordinary chart and first point unchanged.
+ *
  * ⚠️ EVERY FIGURE IS AN EXISTING DERIVATION (lib/dash2): Active's totals are the ledger's weekly stock and its card's
  * rows are `weekMix` folded by `weekCallout`; Sent counts each query once at its first-sent date. A query with no sent
  * date is in neither plot.
@@ -65,6 +68,18 @@ const SENT_AGENTS = 3;
 export const FIRST_X = EDGE + 8;
 /** …and its height over the baseline (the ref's 18) */
 const FIRST_LIFT = 18;
+/** Between rounds: the least clear space between the "Today" label and the 0 circle's visible box (clean-up v1) */
+export const TODAY_CLEAR = 8;
+/** A circle's visible reach past its box: the largest spread + blur of its centred box-shadow rings, read off the page. */
+export const ringOf = (el: Element): number => {
+  const sh = getComputedStyle(el).boxShadow;
+  if (!sh || sh === "none") return 0;
+  let max = 0;
+  for (const m of sh.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px\s+(-?[\d.]+)px/g)) {
+    if (Number(m[1]) === 0 && Number(m[2]) === 0) max = Math.max(max, Number(m[3]) + Number(m[4]));
+  }
+  return max;
+};
 
 /** "18 active queries" · "1 active query" · "No active queries" — and, when queries are live but none has a sent date
  *  the chart can place, how many and why nothing is drawn. Moved here from OneScreenChart (first point v1.1, Phase 4),
@@ -228,6 +243,54 @@ export const Dash2Active: React.FC<{
     return () => { live = false; ro?.disconnect(); };
   }, [title, change, mode, loading]);
 
+  /* DASHBOARD CLEAN-UP v1 — Between rounds: the "Today" label stays on the axis line, right-aligned to the plot's
+     right edge, and never under or touching the 0 circle. The circle stays put; when the two would meet, the label's
+     right edge moves left to TODAY_CLEAR px short of the circle's visible box (its rect plus its box-shadow ring).
+     MEASURED — the label's own box and the circle's own size and ring, re-read on resize and once fonts land — never a
+     fixed width, so it holds at any zoom. The ordinary chart and the first point are untouched (null → as before). */
+  const todayRef = useRef<HTMLSpanElement | null>(null);
+  const nowRef = useRef<HTMLButtonElement | null>(null);
+  const [todayRight, setTodayRight] = useState<number | null>(null);
+  /* …and when the moved label would come within TODAY_CLEAR of the label before it, that one gives way (hidden, still
+     measured, so it comes back when there is room) — the axis already drops labels rather than crowd them */
+  const [yieldPrev, setYieldPrev] = useState(false);
+  const clearToday = between && mode === "active" && !loading;
+  const nowY = ys.length ? ys[ys.length - 1] : 0;
+  useLayoutEffect(() => {
+    if (!clearToday) { setTodayRight(null); setYieldPrev(false); return undefined; }
+    const plot = plotRef.current;
+    const read = () => {
+      const sp = todayRef.current;
+      if (!plot || !sp || w <= 0) return;
+      let right = w;
+      const btn = nowRef.current;
+      if (btn) {
+        const ring = ringOf(btn);
+        /* the circle is placed by `left`/`top` at its centre (translate(-50%, -50%)), so its offsets ARE its centre */
+        const cx = btn.offsetLeft, cy = btn.offsetTop;
+        const halfW = btn.offsetWidth / 2 + ring, halfH = btn.offsetHeight / 2 + ring;
+        const p = plot.getBoundingClientRect(), b = sp.getBoundingClientRect();
+        const top = b.top - p.top, bottom = b.bottom - p.top;
+        const clearBelow = top >= cy + halfH + TODAY_CLEAR, clearAbove = bottom <= cy - halfH - TODAY_CLEAR;
+        if (!clearBelow && !clearAbove) right = Math.min(right, cx - halfW - TODAY_CLEAR);
+      }
+      setTodayRight((r) => (r !== null && Math.abs(r - right) < 0.5 ? r : right));
+      const prev = sp.previousElementSibling;
+      if (prev) {
+        const pr = prev.getBoundingClientRect(), pl = plot.getBoundingClientRect();
+        setYieldPrev(pr.right - pl.left + TODAY_CLEAR > right - sp.getBoundingClientRect().width);
+      } else setYieldPrev(false);
+    };
+    read();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(read) : null;
+    if (plot) ro?.observe(plot);
+    if (todayRef.current) ro?.observe(todayRef.current);
+    if (nowRef.current) ro?.observe(nowRef.current);
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) read(); });
+    return () => { live = false; ro?.disconnect(); };
+  }, [clearToday, w, weeks.length, nowY]);
+
   return (
     <Frame tone="navy" label="Active queries" probe="active" loading={loading} className="d22-chart"
       data={{ mode, pill: change ? (under ? "under" : "beside") : undefined }}
@@ -284,7 +347,7 @@ export const Dash2Active: React.FC<{
               </svg>
               {hk !== null && <i className="d2-vline" data-d2="vline" style={{ left: xs[hk] }} />}
               {weeks.map((p, i) => (
-                <button key={p.start.getTime()} type="button"
+                <button key={p.start.getTime()} type="button" ref={p.now ? nowRef : undefined}
                   className={p.now ? "d2-wk is-now" : "d2-dot"} data-d2="week" data-i={i + offset} data-total={p.total} data-at={p.atMs}
                   style={{ left: xs[i], top: ys[i] }}
                   aria-label={weekAria(p.label, p.total)} aria-describedby={hk === i ? "d2-wtip" : undefined}
@@ -319,8 +382,12 @@ export const Dash2Active: React.FC<{
           {w > 0 && weeks.length > 0 && !(first && mode === "active") && (
             <div className="d2-axis" aria-hidden="true">
               {labels.map((l, k) => (
-                <span key={l.i} data-d2="axis" className={l.text === "Today" ? "is-today" : undefined}
-                  style={{ left: xs[l.i], transform: k === 0 ? "none" : k === labels.length - 1 ? "translateX(-100%)" : "translateX(-50%)" }}>{l.text}</span>
+                l.text === "Today" && clearToday && todayRight !== null
+                  ? <span key={l.i} ref={todayRef} data-d2="axis" data-clear="1" className="is-today" style={{ left: todayRight, transform: "translateX(-100%)" }}>{l.text}</span>
+                  : <span key={l.i} ref={l.text === "Today" ? todayRef : undefined} data-d2="axis" className={l.text === "Today" ? "is-today" : undefined}
+                    data-yield={clearToday && yieldPrev && k === labels.length - 2 ? "1" : undefined}
+                    style={{ left: xs[l.i], transform: k === 0 ? "none" : k === labels.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
+                      ...(clearToday && yieldPrev && k === labels.length - 2 ? { visibility: "hidden" as const } : null) }}>{l.text}</span>
               ))}
             </div>
           )}
