@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The Next cell (Next cell pill v1, 4 Dec 2026; branch `next-cell-pill-v1`, NOT merged):** where the query is in Needs action, the cell is the 28 Nov pill again (`.qr170-act.t-navy` / `.t-nudge` by `rowAct` tone, one line, an arrow) with its reason in italics under it, outside the button; the 30 Nov box (`.qld-nx`) is gone. One component (`QcNext172`), one rule, on the row and the card footer. The `close` pile reads "Consider closing" (and so does Birds-eye's bar, which is this value).
 - **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
 - **The List's headings under What's next (Query list headings v1, 4 Dec 2026; branch `query-list-headings-v1`, NOT merged):** Needs action, No action needed and Closed are one top-level look; each pile under Needs action is a Birds-eye line. Section below.
 - **The List's opening state (Query list default v1, 30 Nov 2026; branch `query-list-default-v1`, NOT merged):** Group What's next (the panel's seven piles, Needs action over the first five), Sort Next date ↑; one classifier (`stand172`) for panel, List, Next cell, calm line and slide-out card; view stored at `qh.qc.view.v2`. The words are "Needs action" everywhere. Section below; it supersedes v172.5's rule 2, and v155's quiet panel.
@@ -14,6 +15,16 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Next cell pill v1 — the action is the 28 Nov pill again (4 Dec 2026)
+
+Nick, 4 Dec, on the box: "i didn't ask for those giant multi-lined cta buttons on the rows either." Refs: design-refs/next-cell-pill-v1/ (screens only; the values are the old code's, `git show 34d00b24d~1:` QcRow170.tsx and qcv169.css). Report: reports/next-cell-pill-v1/REPORT.md.
+
+1. **The pill** (`QcNext172`, queryListDefault.css): `button.qr170-act.t-navy|t-nudge`, 32px, radius 16, padding 0 14 (0 12 at 1400–1519.98px, 0 11 below 1400), `--sp-type` 400 14px (13.5, 13), the arrow `<span aria-hidden>→</span>` `--sp-serif` 600 15px 8px after, sliding 4px on hover of the row (or of a card that is not a preview), no transition under reduced motion. Navy `#2a3a52`/`#fbf7f0`, hover `#334763`; light white/`#2a3a52`, 1.5px inset `#c3cbd6`, `#2a3a52` on hover. Focus 2px `#2a3a52`, offset 2.
+2. **The reason** is an `<em>` after the button inside `span.qld-pc`: italic 12.5px, one line with an ellipsis, 4px under, `#5b4f47` (not 28 Nov's `rgba(28, 19, 15, 0.6)`, 4.78 on white).
+3. **Tone** is `rowAct(r, nowMs).tone`: navy for "navy", light for anything else or none. Measured: offer and req navy; nodate, nudge, close light.
+4. **Nothing to press** (`preview`, or `nodate` whose cell has no journey) draws the same pill as a span; hover rules are on `button` only. Cells that are not the writer's (in their window, closed) are unchanged.
+5. **"Consider closing"** is the `close` pile's big line (Nick, 28 Nov). It is also Birds-eye's bar words (`birdsWords` = this value by design); Birds-eye's card sentence keeps its own "Gone quiet:".
 
 ## Query list headings v1 — the piles as Birds-eye lines (4 Dec 2026)
 

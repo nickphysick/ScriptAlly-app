@@ -76,7 +76,7 @@ const MUTATIONS: Record<string, { css?: string; js?: string }> = {
   /* replaceState refused: the parameter stays */
   R11: { js: `const rs = history.replaceState.bind(history); history.replaceState = (a, b, u) => rs(a, b, /answer=/.test(location.href) && u && !/answer=/.test(String(u)) ? location.href : u);` },
   /* the card's outline in another navy */
-  R12: { css: `.qc173 .qld-nx { box-shadow: inset 0 0 0 1.5px #334763 !important; }` },
+  R12: { css: `.qc173 .qr170-act { box-shadow: inset 0 0 0 1.5px #334763 !important; }` },
   /* one fewer waiting on the writer */
   R4: { js: obs(`const b = document.querySelector('[data-rsp15="read-on-line"] b'); if (b && !b.dataset.mut) { b.dataset.mut = '1'; b.textContent = '3'; }`) },
   /* the example at full size: it overruns its box */
@@ -199,7 +199,7 @@ if (run("R3")) test("R3 · the button runs the row's journey; the card opens the
   const mine = await ev<Record<string, string>>(page, `Object.fromEntries([...document.querySelectorAll('${CARD}')].map((x) => [x.dataset.id, (x.querySelector('[data-qc173="act"]')?.firstChild ?? x.querySelector('.qr170-wait')).textContent + ' | ' + (x.querySelector('[data-qc173="next"] em')?.textContent ?? '')]))`);
   await openQc(page, { width: 1512, height: 982 }, { group: "attention" });
   const V = await visiblePage(page);
-  const theirs = await page.evaluate(([v, ids]) => Object.fromEntries((ids as string[]).map((id) => { const n = document.querySelector(`${v}[data-qc172='row'][data-id='${id}'] .qr170-n`); return [id, n ? `${n.querySelector("b")?.textContent} | ${n.querySelector("em")?.textContent ?? ""}` : null]; })), [V, Object.keys(mine)] as const);
+  const theirs = await page.evaluate(([v, ids]) => Object.fromEntries((ids as string[]).map((id) => { const n = document.querySelector(`${v}[data-qc172='row'][data-id='${id}'] .qr170-n`); return [id, n ? `${(n.querySelector(".qr170-act")?.firstChild ?? n.querySelector("b"))?.textContent} | ${n.querySelector("em")?.textContent ?? ""}` : null]; })), [V, Object.keys(mine)] as const);
   for (const [id, words] of Object.entries(mine)) L.check(`${id}: the list row's words`, theirs[id] === words, [words, theirs[id]]);
   /* the button: the card journey of the row's mode */
   for (const [name, kind] of [["Clara Beaumont", "send"], ["Tom Ellery", "offer"]] as const) {
@@ -329,7 +329,7 @@ if (run("R11")) test("R11 · an old ?answer= link opens the standard card once, 
 if (run("R12")) test("R12 · the card's Next button is the list row's", async ({ page }) => {
   const L = new Ledger("R12");
   const PROPS = ["backgroundColor", "boxShadow", "borderRadius", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "display", "flexDirection", "alignItems", "rowGap", "textAlign", "cursor", "fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight", "color", "maxWidth", "textWrap", "whiteSpace", "transitionDuration", "outlineStyle", "outlineWidth", "outlineColor"];
-  const read = (sel: string) => ev<Record<string, string[]> | null>(page, `(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; const P = ${JSON.stringify(PROPS)}; const g = (e) => { const c = getComputedStyle(e); return P.map((k) => k + ': ' + c[k]); }; const em = b.querySelector('em'); return { cls: [b.className, b.tagName], button: g(b), value: g(b.querySelector('b')), line: em ? g(em) : [] }; })()`);
+  const read = (sel: string) => ev<Record<string, string[]> | null>(page, `(() => { const b = document.querySelector(${JSON.stringify(sel)}); if (!b) return null; const P = ${JSON.stringify(PROPS)}; const g = (e) => { const c = getComputedStyle(e); return P.map((k) => k + ': ' + c[k]); }; const em = b.parentElement.querySelector(':scope > em'); return { cls: [b.className, b.tagName], button: g(b), arrow: g(b.querySelector('span')), line: em ? g(em) : [] }; })()`);
   for (const size of [SZ, { width: 1280, height: 800 }]) {
     await open(page, MS.full, size, "R12");
     const ids = await ev<string[]>(page, `[...document.querySelectorAll('${CARD}')].filter((x) => x.querySelector('[data-qc173="act"]')).map((x) => x.dataset.id)`);
@@ -347,7 +347,7 @@ if (run("R12")) test("R12 · the card's Next button is the list row's", async ({
     await openQc(page, size, { group: "attention" });
     const V = await visiblePage(page);
     for (const id of ids) {
-      const sel = `${V}[data-qc172='row'][data-id='${id}'] button.qld-nx`;
+      const sel = `${V}[data-qc172='row'][data-id='${id}'] button.qr170-act`;
       await page.mouse.move(5, 5); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); await page.waitForTimeout(200);
       const rest = await read(sel);
       await page.locator(sel).hover(); await page.waitForTimeout(250);
@@ -380,7 +380,7 @@ if (run("R5")) test("R5 · Nothing back yet: the example card", async ({ page })
       const b = box.getBoundingClientRect(), k = c.getBoundingClientRect(), l = c.querySelector('[data-qc173="label"]').getBoundingClientRect(); const ex = box.querySelector('em').getBoundingClientRect();
       const all = [...document.querySelectorAll('.rsp15-ex')];
       return { n: box.querySelectorAll('[data-qc173="card"]').length, old: document.querySelectorAll('.rsp15-ex [data-qc154="card"]').length,
-        foc: box.querySelectorAll('a[href], button, input, select, textarea, [tabindex], [role="button"], [contenteditable]').length, scale: k.width / c.offsetWidth, act: c.querySelector('.qld-nx b').textContent,
+        foc: box.querySelectorAll('a[href], button, input, select, textarea, [tabindex], [role="button"], [contenteditable]').length, scale: k.width / c.offsetWidth, act: c.querySelector('.qr170-act').textContent.replace('→', '').trim(),
         over: [b.left - k.left, b.top - l.top, k.right - b.right, k.bottom - b.bottom], h: all.map((x) => x.getBoundingClientRect().height), fth: [...document.querySelectorAll('.rsp15-fth')].map((x) => x.getBoundingClientRect().top), ex: [ex.bottom - l.top, l.right - ex.left] }; })()`);
     L.check(`${size.width} population: the example is QcCard173, once`, r && r.n === 1 && r.old === 0, r ?? "none");
     if (!r) continue;
