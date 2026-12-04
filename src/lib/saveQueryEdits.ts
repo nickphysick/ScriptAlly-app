@@ -15,11 +15,12 @@
  * the corrected status. Exact QueryStatus enum strings throughout (in lockstep with emailImportCommit).
  */
 import { withReminderStamp } from "./reminderStamp";
-import { Firestore, collection, doc, writeBatch, updateDoc, deleteDoc, deleteField, Timestamp } from "firebase/firestore";
+import { Firestore, collection, doc, getDocs, writeBatch, updateDoc, deleteDoc, deleteField, Timestamp } from "firebase/firestore";
 import { QueryStatus, ActivityType, QueryMaterial } from "../types";
 import { recomputeQuery } from "./recomputeQuery";
 import { writerExpectedWrite, WRITER_EXPECTED_FIELD, WRITER_EXPECTED_SET_AT_FIELD } from "./expectedDate";
 import { recordedNow } from "./recordedAt";
+import { getActivityTime } from "./queryDerivation";
 
 export interface QueryEditAppend {
   /** Local temp id (display only); the real subcollection id is minted at commit. */
@@ -95,6 +96,37 @@ export function hasQueryEdits(ops: QueryEditOps): boolean {
   return ops.appends.length > 0 || ops.edits.length > 0 || ops.deletes.length > 0
     || ops.dateSentMs !== undefined
     || (ops.queryFields !== undefined && Object.keys(ops.queryFields).length > 0);
+}
+
+/**
+ * QUERY REAL DATES v1 — the Queried history entry moves with `dateSent`.
+ *
+ * The drawer, the Query Centre's "Date sent" popover and the phone editor all change the stored send date
+ * through here, and none of them moved the log's Queried entry — so the Tracking card, the derived dates and
+ * every later step's clamp kept the old day while "First queried" showed the new one. When the send date
+ * moves to another day, the earliest Queried entry moves to local noon of that day (the Tracking card's own
+ * convention, `planFix`), never later than now, and never at or after the query's next entry (ordering IS the
+ * status). Null when nothing moves: no new send date, no Queried entry, the entry already on that day, or an
+ * edit in the same save already places it.
+ */
+export function sentEntryMove(
+  log: readonly { id: string; data: Record<string, unknown> }[],
+  ops: Pick<QueryEditOps, "dateSentMs" | "edits" | "deletes">,
+  nowMs: number,
+): { id: string; timeMs: number } | null {
+  if (ops.dateSentMs === undefined || !Number.isFinite(ops.dateSentMs)) return null;
+  const live = log.filter((x) => !ops.deletes.includes(x.id)).map((x) => {
+    const e = ops.edits.find((ed) => ed.id === x.id);
+    return { id: x.id, status: e?.status ?? x.data.resultingStatus ?? x.data.type, t: e?.timeMs ?? getActivityTime(x.data.createdAt), edited: e?.timeMs !== undefined };
+  });
+  const sent = live.filter((x) => x.status === QueryStatus.QUERIED).sort((a, b) => a.t - b.t)[0];
+  if (!sent || sent.edited) return null;
+  const day = new Date(ops.dateSentMs);
+  if (new Date(sent.t).toDateString() === day.toDateString()) return null;
+  day.setHours(12, 0, 0, 0);
+  const next = Math.min(Infinity, ...live.filter((x) => x.id !== sent.id).map((x) => x.t));
+  const timeMs = Math.min(day.getTime(), nowMs, next - 1);
+  return timeMs === sent.t ? null : { id: sent.id, timeMs };
 }
 
 /**
@@ -180,7 +212,16 @@ export async function commitQueryEdits(
     // Stored inputs — the send date (root), plus the Prompt-4 query fields (method / materials /
     // personalisation / reassignment). All non-derived; recompute still owns status/dates/round.
     const queryPatch: Record<string, unknown> = {};
-    if (ops.dateSentMs !== undefined) queryPatch.dateSent = new Date(ops.dateSentMs).toISOString();
+    if (ops.dateSentMs !== undefined) {
+      queryPatch.dateSent = new Date(ops.dateSentMs).toISOString();
+      /* Query real dates v1: the Queried entry (and its same-id feed twin) moves with it, in this batch */
+      const log = (await getDocs(actCol)).docs.map((d) => ({ id: d.id, data: d.data() }));
+      const mv = sentEntryMove(log, ops, Date.now());
+      if (mv) {
+        batch.update(doc(actCol, mv.id), { createdAt: Timestamp.fromMillis(mv.timeMs) });
+        twinEdits.push({ id: mv.id, patch: { date: new Date(mv.timeMs).toISOString() } });
+      }
+    }
     if (ops.queryFields) {
       const f = ops.queryFields;
       if (f.sendMethod !== undefined) queryPatch.sendMethod = f.sendMethod;

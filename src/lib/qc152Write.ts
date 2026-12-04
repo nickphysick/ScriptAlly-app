@@ -345,6 +345,9 @@ export function planFix(c: PlanCtx & { feed: RawActivityDoc[] }, draft: readonly
       const d = new Date(s.dayMs); d.setHours(12, 0, 0, 0);
       next.createdAt = typeof cur.data.createdAt === "string" ? d.toISOString() : Timestamp.fromMillis(d.getTime());
       changed = true;
+      /* Query real dates v1: the sent step and the query's stored send date are one fact — "First queried", Birds-eye,
+         the chart and Expected back read `dateSent`, so moving the step moves it too (the same noon) */
+      if (s.kind === "queried") query.dateSent = d.toISOString();
     }
     const mats = storeMats(s.materials);
     if (JSON.stringify(cur.data.materials ?? []) !== JSON.stringify(mats)) { if (mats.length) next.materials = mats; else delete next.materials; changed = true; }

@@ -21,7 +21,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { computeRecomputedFields, type RawActivityDoc } from "./recomputeFields";
 import { seedSentAtMs } from "./addQueryShape";
-import { stepTime, planRecord } from "./qc152Write";
+import { stepTime, planRecord, planFix } from "./qc152Write";
+import { sentEntryMove } from "./saveQueryEdits";
 import { buildTimelineRows } from "../components/reading-pane/QueryTimeline";
 import { getActivityTime } from "./queryDerivation";
 import { sliceBetween } from "../test/sliceBetween";
@@ -98,5 +99,49 @@ describe("4b · a later reply stands on its own day", () => {
     const sent = rows.find((r) => r.status === QueryStatus.QUERIED);
     expect(partial && dayOf(partial.timeMs!)).toBe("2026-12-1");
     expect(sent && dayOf(sent.timeMs!)).toBe("2026-11-27");
+  });
+});
+describe("4c · moving the sent step on the Tracking card moves dateSent with it", () => {
+  it("planFix writes dateSent 25 Nov when the Queried step moves to 25 Nov", () => {
+    const log = [seedLog("2026-11-27")];
+    const plan = planFix(ctx(query("2026-11-27"), log), [{ id: "act-seed", kind: "queried", dayMs: at(2026, 10, 25, 0), materials: [] }], [], null);
+    expect(plan.set.length).toBeGreaterThan(0);
+    expect(dayOfIso(plan.query.dateSent as string), "planFix moved the entry and left dateSent behind").toBe("2026-11-25");
+  });
+
+  it("a fix that leaves the Queried step's day alone writes no dateSent", () => {
+    const log = [seedLog("2026-11-27")];
+    const plan = planFix(ctx(query("2026-11-27"), log), [{ id: "act-seed", kind: "queried", dayMs: at(2026, 10, 27, 0), materials: [] }], [], null);
+    expect("dateSent" in plan.query).toBe(false);
+  });
+});
+
+describe("S5 · the Edit Query drawer's send date moves the Queried entry too", () => {
+  const log = (): RawActivityDoc[] => [
+    seedLog("2026-11-27"),
+    { id: "act-p", data: { type: QueryStatus.PARTIAL_REQUESTED, resultingStatus: QueryStatus.PARTIAL_REQUESTED, createdAt: new Date(at(2026, 11, 1, 12)).toISOString() } },
+  ];
+  const none = { edits: [], deletes: [] };
+
+  it("a new send day moves the earliest Queried entry to local noon of it", () => {
+    expect(sentEntryMove(log(), { ...none, dateSentMs: at(2026, 10, 25, 0) }, NOW)).toEqual({ id: "act-seed", timeMs: at(2026, 10, 25, 12) });
+  });
+  it("never at or after the query's next entry, and never later than now", () => {
+    expect(sentEntryMove(log(), { ...none, dateSentMs: at(2026, 11, 1, 0) }, NOW)).toEqual({ id: "act-seed", timeMs: at(2026, 11, 1, 12) - 1 });
+    expect(sentEntryMove([seedLog("2026-11-27")], { ...none, dateSentMs: at(2026, 11, 4, 0) }, NOW)).toEqual({ id: "act-seed", timeMs: NOW });
+  });
+  it("moves nothing when the day is unchanged, there is no send date, no Queried entry, or the save already edits it", () => {
+    expect(sentEntryMove(log(), { ...none, dateSentMs: at(2026, 10, 27, 0) }, NOW)).toBeNull();
+    expect(sentEntryMove(log(), none, NOW)).toBeNull();
+    expect(sentEntryMove(log().slice(1), { ...none, dateSentMs: at(2026, 10, 25, 0) }, NOW)).toBeNull();
+    expect(sentEntryMove(log(), { edits: [{ id: "act-seed", timeMs: at(2026, 10, 26, 12) }], deletes: [], dateSentMs: at(2026, 10, 25, 0) }, NOW)).toBeNull();
+  });
+  it("commitQueryEdits writes the move in its batch, and the feed twin follows", () => {
+    const code = readFileSync(join(__dirname, "saveQueryEdits.ts"), "utf8");
+    const at0 = code.indexOf("queryPatch.dateSent = new Date(ops.dateSentMs).toISOString();");
+    const block = code.slice(at0, code.indexOf("if (ops.queryFields)", at0));
+    expect(block).toContain("sentEntryMove(log, ops, Date.now())");
+    expect(block).toContain("batch.update(doc(actCol, mv.id), { createdAt: Timestamp.fromMillis(mv.timeMs) })");
+    expect(block).toContain("twinEdits.push({ id: mv.id");
   });
 });

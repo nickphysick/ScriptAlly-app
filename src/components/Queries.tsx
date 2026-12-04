@@ -10862,8 +10862,9 @@ export const Queries: React.FC<{
       * §6 — THE DATE EDITOR THE TWO TRACKING CELLS OPEN.
       *
       * ⚠️ IT WRITES THROUGH `commitQueryEdits`, THE PATH THE EDIT DRAWER ALREADY USES — `dateSentMs`
-      * for the send (which the drawer also passes, because the send date lives in the ACTIVITY LOG
-      * and `recomputeQuery` derives `dateSent` from it) and `queryFields.responseDeadline` for the
+      * for the send (which the drawer also passes; `dateSent` is a STORED field — `recomputeQuery` never
+      * writes it — and `commitQueryEdits` moves the log's Queried entry with it, Query real dates v1) and
+      * `queryFields.responseDeadline` for the
       * expected date, which is a stored override rather than a derived field. `recomputeQuery`
       * remains the single writer for everything derived from either; nothing here writes a derived
       * field directly.
