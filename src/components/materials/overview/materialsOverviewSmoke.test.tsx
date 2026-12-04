@@ -13,7 +13,7 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
-import { MaterialsOverviewPage, MO_HEADING } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -39,3 +39,54 @@ describe("/materials (the overview) renders", () => {
     expect(html).not.toContain('data-mov="s1"');
   });
 });
+
+/* v2 (design-refs/materials-overview-v2.html): the page's order, and the sample as its own step — never a box inside
+   "What goes with it", never inside the package outline. */
+describe("materials overview v2 — the structure", () => {
+  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  const at = (html: string, id: string) => html.indexOf(`data-mov="${id}"`);
+
+  it("draws the steps in the ref's order: 1, 2, the sample, 3, 4, 5", () => {
+    const html = seeded();
+    const ids = ["why", "s1", "s2", "ss", "s3", "s4", "s5"];
+    const pos = ids.map((id) => at(html, id));
+    expect(pos.every((x) => x >= 0), JSON.stringify(Object.fromEntries(ids.map((id, i) => [id, pos[i]])))).toBe(true);
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
+    expect(STEPS.map((x) => x.id)).toEqual(["s1", "s2", "ss", "s3", "s4", "s5"]);
+    expect(STEPS.find((x) => x.id === "ss")?.n).toBe(0);
+  });
+
+  it("the sample has its own step; What goes with it holds three boxes and the outline, no sample", () => {
+    const html = seeded();
+    const s3 = html.slice(at(html, "s3"), at(html, "s4"));
+    expect(s3).not.toContain('data-mov="sample');
+    expect(s3.match(/class="mov-xcell"/g)?.length).toBe(3);
+    expect(s3).toContain('data-mov="letters-card"');
+    expect(s3).toContain('data-mov="synopsis"');
+    expect(s3).toContain('data-mov="extras"');
+    expect(s3).toContain("These can be saved together as a package");
+    expect(s3).toContain("Your letter, your synopsis and anything else you send alongside the sample.");
+    const ss = html.slice(at(html, "ss"), at(html, "s3"));
+    expect(ss).toContain("A sample is a cut from the front of the version you&#x27;re sending.");
+  });
+
+  it("step 5's sentence is the ref's", () => {
+    expect(seeded()).toContain("One version, the sample that agent asked for, and the pieces that went with it.");
+  });
+
+  it("one trunk between each pair of panels, and no side line for the sample", () => {
+    const html = seeded();
+    expect(html.match(/data-mov-trunk="/g)?.length).toBe(5);
+    expect(html).not.toContain("mov-pass");
+    expect(html).not.toContain('data-mov-wire="5-in"');
+  });
+
+  it("the lines' legs sit on the columns' centres", () => {
+    expect(legsOf(1)).toEqual([12]);
+    expect(legsOf(2)).toEqual([6, 18]);
+    expect(legsOf(3)).toEqual([4, 12, 20]);
+    expect(fanD([4, 12, 20])).toBe("M12 0V20M4 20H20M4 20V44M12 20V44M20 20V44");
+    expect(mergeD([6, 18])).toBe("M6 0V24M18 0V24M6 24H18M12 24V44");
+  });
+});
+

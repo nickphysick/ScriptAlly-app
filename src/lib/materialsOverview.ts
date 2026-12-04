@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html) — EVERYTHING THE OVERVIEW PAGE SHOWS, IN ONE
+ * Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html), v2 (design-refs/materials-overview-v2.html) — EVERYTHING THE OVERVIEW PAGE SHOWS, IN ONE
  * PURE SELECTOR. The page draws what this returns and derives nothing itself.
  *
  * ⚠️ DERIVED OVER STORED. Nothing here is new data: every figure is read through the library its own page reads —
@@ -284,12 +284,13 @@ export function selectMaterialsOverview({ ms, queries, materials, packages, agen
     const rec = sentRecordOf(latestQ);
     const pkg = rec.packageId ? msPkgs.find((p) => p.id === rec.packageId) ?? null : null;
     const chips: LatestQuery["chips"] = [];
+    /* v2: the version, then the sample (a cut of that version), then the package when one was used, the letter, the synopsis */
     const vid = vm.resolved.get(latestQ.id); const vn = vName(vid); if (vn) chips.push({ kind: "version", name: vn });
+    const s = sampleOf(latestQ); if (s) chips.push({ kind: "sample", name: capFirst(sampleName(s)), unit: s.unit as SampleRow["unit"] });
     if (rec.how === "package" && rec.packageName) chips.push({ kind: "package", name: rec.packageName });
     const lid = resolved.get(latestQ.id)?.letterId ?? null; const ln = matName(lid); if (ln) chips.push({ kind: "letter", name: ln });
     const sent = new Set([...(rec.versions ?? []), ...(pkg?.synopsisVersionId ? [pkg.synopsisVersionId] : [])]);
     for (const id of sent) { const m = mats.find((x) => x.id === id); if (m?.componentType === ComponentType.SYNOPSIS) chips.push({ kind: "synopsis", name: m.versionName }); }
-    const s = sampleOf(latestQ); if (s) chips.push({ kind: "sample", name: capFirst(sampleName(s)), unit: s.unit as SampleRow["unit"] });
     const a = agentOf(latestQ);
     latest = { id: latestQ.id, agent: agentPrimary(a), agency: agentSecondary(a), initials: agentInitials(a), day: dayOfStored(latestQ.dateSent), chips };
   }

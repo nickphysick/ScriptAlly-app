@@ -2,18 +2,21 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Materials overview v1 — the measurements (ref design-refs/materials-overview-v1.html). At 1512×982 and 1280×800, in
- * all three states (Day one: "DB60 Pre-query", nothing on file; Everyday: "The Smoke Test"; Busy: "The Busy Fixture",
- * seven versions and seven packages, written by `movEmu.mjs busy` and removed in the same run):
+ * Materials overview v1 and v2 — the measurements (ref design-refs/materials-overview-v2.html). At 1512×982 and 1280×800,
+ * in all three states (Day one: "DB60 Pre-query", nothing on file; Everyday: "The Smoke Test"; Busy: "The Busy Fixture",
+ * seven versions and seven packages, written by `movEmu.mjs busy` and removed in the same run), with every panel played:
  *
- *   MOV-M1 every line ends within 1px of its box's centre, on its edge (a leg into the dashed package outline ends on
- *          the outline, centred on the box inside it; the Sample's leg carries on to the Sample's own top edge);
- *   MOV-M2 the Sample's line never touches a package box;
- *   MOV-M3 nothing is clipped, and nothing runs past the page's right edge;
- *   MOV-M4 every click target is at least 24×24.
+ *   MOV-M1 every fan and gathering line ends within 1px of the centre of the box it joins, on its edge (a leg into the
+ *          dashed package outline ends on the outline, centred on the box inside it); a line that leaves a panel ends
+ *          on the panel's bottom edge, on the trunk;
+ *   MOV-M2 the trunk is continuous between every pair of panels: it starts on one panel's bottom edge and ends on the
+ *          next one's top edge, on the centre line, under that panel's number (or the sample's ring);
+ *   MOV-M3 no text is clipped or overlapping, and nothing runs past the page's right edge;
+ *   MOV-M4 every click target is at least 24×24;
+ *   MOV-M5 the step navigator covers no content (1280 and wider).
+ *   (v1's "the Sample's line never touches a package box" is gone with that line: v2 has one trunk.)
  *
- * Each claim is proved able to fail in the same run (MOV-SELF): a wire nudged 3px, a package widened across the
- * Sample's line, a box made to overflow, a button shrunk — each is seen.
+ * Each claim is proved able to fail in the same run (MOV-SELF).
  *
  * Then the shell (MOV-N): the rail panel's rows, groups and tallies; the tabs; ⌘K finds "Materials overview".
  *
@@ -46,105 +49,79 @@ async function openState(page: Page, msId: string, size: { width: number; height
 }
 
 /* ── the probe: runs in the page, returns problems (empty = pass) plus its readings ── */
-type Reading = { problems: string[]; ends: number; pass: number; targets: number };
+type Reading = { problems: string[]; ends: number; trunks: number; targets: number };
 function probe(): Reading {
   const problems: string[] = [];
   const roots = [...document.querySelectorAll<HTMLElement>(".mov")].filter((e) => e.getBoundingClientRect().width > 0);
-  if (roots.length !== 1) return { problems: [`visible .mov roots: ${roots.length}`], ends: 0, pass: 0, targets: 0 };
+  if (roots.length !== 1) return { problems: [`visible .mov roots: ${roots.length}`], ends: 0, trunks: 0, targets: 0 };
   const root = roots[0];
-  const vis = (e: Element) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  const vis = (e: Element) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none"; };
   const R = (e: Element) => e.getBoundingClientRect();
   const fx = (n: number) => n.toFixed(2);
+  const cx = (r: DOMRect) => r.left + r.width / 2;
+  const panels = [...root.querySelectorAll<HTMLElement>(".mov-jr:not(.is-sk) > .mov-pn")].filter(vis);
 
-  /* M1 — the line ends */
-  type T = { kind: string; r: DOMRect; box?: DOMRect };
-  const brk = [...root.querySelectorAll(".mov-brk")].filter(vis).map(R)[0];
-  const smpCell = [...root.querySelectorAll(".mov-t3 > .mov-cell")].find((c) => c.querySelector(":scope > .is-smp") && vis(c));
-  const targets: T[] = [
-    ...[...root.querySelectorAll<HTMLElement>(".mov-nd")].filter(vis).map((e) => ({ kind: e.dataset.mov || "box", r: R(e) })),
-    ...[...root.querySelectorAll(".mov-st > i")].filter(vis).map((e) => ({ kind: "step-circle", r: R(e) })),
-    ...[...root.querySelectorAll(".mov-st")].filter(vis).map((e) => ({ kind: "step-block", r: R(e) })),
-    ...[...root.querySelectorAll(".mov-pass")].filter(vis).map((e) => ({ kind: "pass", r: R(e) })),
-    ...[...root.querySelectorAll(".mov-brk-t")].filter(vis).map((e) => ({ kind: "package-label", r: R(e) })),
-  ];
-  /* the Sample's bridge (its cell's ::before) is part of the Sample's line: read it from the browser */
-  let bridge: DOMRect | null = null;
-  if (smpCell) {
-    const b = getComputedStyle(smpCell, "::before");
-    const h = parseFloat(b.height) || 0;
-    const c = R(smpCell);
-    if (b.content !== "none" && h > 0) bridge = new DOMRect(c.left + c.width / 2 - 1, c.top + parseFloat(b.top), 2, h);
-    const box = R(smpCell.querySelector(".is-smp")!);
-    if (!bridge) problems.push("M1 the Sample's bridge is missing");
-    else {
-      if (Math.abs(bridge.bottom - box.top) > 1) problems.push(`M1 sample bridge ends ${fx(box.top - bridge.bottom)}px from the Sample's top`);
-      if (Math.abs(bridge.left + 1 - (box.left + box.width / 2)) > 1) problems.push(`M1 sample bridge is ${fx(bridge.left + 1 - (box.left + box.width / 2))}px off the Sample's centre`);
-      targets.push({ kind: "sample-bridge", r: bridge, box });
-    }
-  }
+  /* M1 — the lines inside each panel */
   let ends = 0;
-  for (const svg of root.querySelectorAll<SVGSVGElement>("svg.mov-wire")) {
+  for (const svg of root.querySelectorAll<SVGSVGElement>("svg.mov-xw")) {
     if (!vis(svg)) continue;
+    const pn = svg.closest(".mov-pn")!;
+    const pr = R(pn);
     const r = R(svg);
     const [, , vw, vh] = svg.getAttribute("viewBox")!.split(/\s+/).map(Number);
     const d = svg.querySelector("path")!.getAttribute("d")!;
     const segs = [...d.matchAll(/M([\d.]+) ([\d.]+)V([\d.]+)/g)].map((m) => ({ x: +m[1], y0: +m[2], y1: +m[3] }));
-    for (const s of segs) {
-      const px = r.left + (s.x / vw) * r.width;
-      for (const y of [s.y0, s.y1]) {
+    const xg = svg.parentElement!;
+    const isFan = xg.classList.contains("mov-xg") && svg === xg.firstElementChild;
+    const row = xg.querySelector(":scope > .mov-xrow");
+    const boxes = row ? [...row.querySelectorAll(":scope > .mov-xcell > .mov-xc")].filter(vis).map(R) : [];
+    const outline = row ? [...row.querySelectorAll(":scope > .mov-brk2")].filter(vis).map(R)[0] : undefined;
+    const label = row ? [...row.querySelectorAll(":scope > .mov-brk2-t")].filter(vis).map(R)[0] : undefined;
+    for (const sg of segs) {
+      const px = r.left + (sg.x / vw) * r.width;
+      for (const y of [sg.y0, sg.y1]) {
         if (y !== 0 && y !== vh) continue;
         ends++;
         const py = r.top + (y / vh) * r.height;
-        const down = y === vh;
-        const name = `${svg.dataset.movWire} ${down ? "bottom" : "top"} @${fx(px)}`;
-        /* the target: the nearest beyond this end that spans the leg's x */
-        const c = targets.filter((t) => px >= t.r.left - 2 && px <= t.r.right + 2 && (down ? t.r.top >= py - 2 : t.r.bottom <= py + 2) && (down || t.kind !== "step-circle"));
-        c.sort((a, b) => (down ? a.r.top - b.r.top : b.r.bottom - a.r.bottom));
-        let t = c[0];
-        if (!t) { problems.push(`M1 ${name}: meets nothing`); continue; }
-        /* a leg into the dashed outline ends on the outline, centred on the box inside it */
-        let edge = down ? t.r.top : t.r.bottom;
-        if (down && brk && px > brk.left && px < brk.right && brk.top < t.r.top && brk.top >= py - 2) edge = brk.top;
-        const cx = (t.box ?? t.r).left + (t.box ?? t.r).width / 2;
-        const dx = px - cx, dy = down ? edge - py : py - edge;
-        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) problems.push(`M1 ${name} → ${t.kind}: dx ${fx(dx)} dy ${fx(dy)}`);
+        const name = `${svg.dataset.movWire} ${y === vh ? "bottom" : "top"} @${fx(px)}`;
+        const off = (dx: number, dy: number, what: string) => { if (Math.abs(dx) > 1 || Math.abs(dy) > 1) problems.push(`M1 ${name} → ${what}: dx ${fx(dx)} dy ${fx(dy)}`); };
+        if (isFan && y === 0) { off(px - cx(pr), 0, "the panel's centre line"); continue; }
+        if (isFan) {
+          const b = boxes.filter((x) => px >= x.left - 2 && px <= x.right + 2).sort((a, c) => a.top - c.top)[0];
+          if (!b) { problems.push(`M1 ${name}: meets no box`); continue; }
+          off(px - cx(b), (outline ? outline.top : b.top) - py, outline ? "the package outline" : "its box");
+          continue;
+        }
+        if (y === vh) { off(px - cx(pr), pr.bottom - py, "the panel's bottom edge"); continue; }
+        /* a top end below the boxes: a gathering leg (its box's bottom), or a line down from what sits above it */
+        const above = boxes.filter((x) => px >= x.left - 2 && px <= x.right + 2 && x.bottom <= py + 2).sort((a, c) => c.bottom - a.bottom)[0];
+        if (above && !label) { off(px - cx(above), py - above.bottom, "its box"); continue; }
+        const prev = label ?? (svg.previousElementSibling ? R(svg.previousElementSibling) : undefined);
+        if (!prev) { problems.push(`M1 ${name}: meets nothing`); continue; }
+        off(px - cx(prev), py - prev.bottom, label ? "the package label" : "what sits above it");
       }
     }
   }
 
-  /* M2 — the Sample's line (the bridge, the run below its box, the pass through step 4, its leg into step 5) touches no
-     package box */
-  const pkgs = [...root.querySelectorAll('[data-mov="s4"] .mov-nd')].filter(vis).map(R);
-  const runs: DOMRect[] = [];
-  if (bridge) runs.push(bridge);
-  const t3 = [...root.querySelectorAll(".mov-t3")].find(vis);
-  if (t3) {
-    const a = getComputedStyle(t3, "::after");
-    if (a.content !== "none" && a.display !== "none") {
-      const tr = R(t3), h = parseFloat(a.height);
-      runs.push(new DOMRect(tr.left + tr.width * 0.875 - 1, tr.bottom - h, 2, h));
-    }
-  }
-  for (const p of root.querySelectorAll(".mov-pass")) if (vis(p)) { const pr = R(p); runs.push(new DOMRect(pr.left + pr.width / 2 - 1, pr.top, 2, pr.height)); }
-  const w5 = [...root.querySelectorAll<SVGSVGElement>('svg[data-mov-wire="5-in"]')].find(vis);
-  if (w5) {
-    const r = R(w5);
-    const [, , vw, vh] = w5.getAttribute("viewBox")!.split(/\s+/).map(Number);
-    const d = w5.querySelector("path")!.getAttribute("d")!;
-    const sx = 21;
-    const leg = [...d.matchAll(/M([\d.]+) ([\d.]+)V([\d.]+)/g)].find((m) => +m[1] === sx);
-    if (leg) runs.push(new DOMRect(r.left + (sx / vw) * r.width - 1, r.top + (+leg[2] / vh) * r.height, 2, ((+leg[3] - +leg[2]) / vh) * r.height));
-    const bar = d.match(/M([\d.]+) ([\d.]+)H([\d.]+)/);
-    if (bar) { const x0 = r.left + (+bar[1] / vw) * r.width, x1 = r.left + (+bar[3] / vw) * r.width, y = r.top + (+bar[2] / vh) * r.height; runs.push(new DOMRect(x0, y - 1, x1 - x0, 2)); }
-  }
-  if (pkgs.length && !runs.length) problems.push("M2 the Sample's line was not found");
-  for (const run of runs) for (const p of pkgs) {
-    const gapX = Math.max(p.left - run.right, run.left - p.right), gapY = Math.max(p.top - run.bottom, run.top - p.bottom);
-    if (gapX < 1 && gapY < 1) problems.push(`M2 the Sample's line (${fx(run.left)},${fx(run.top)} ${fx(run.width)}×${fx(run.height)}) touches a package box (${fx(p.left)}–${fx(p.right)})`);
-  }
+  /* M2 — the trunk */
+  const trunks = [...root.querySelectorAll<HTMLElement>(".mov-jr:not(.is-sk) > .mov-trunk")].filter(vis);
+  if (panels.length && trunks.length !== panels.length - 1) problems.push(`M2 ${trunks.length} trunks for ${panels.length} panels`);
+  trunks.forEach((t, i) => {
+    const tr = R(t), a = panels[i] ? R(panels[i]) : null, b = panels[i + 1] ? R(panels[i + 1]) : null;
+    const tag = `M2 trunk ${t.dataset.movTrunk}`;
+    if (!a || !b) { problems.push(`${tag}: no panel on one side`); return; }
+    if (Math.abs(tr.top - a.bottom) > 1) problems.push(`${tag} starts ${fx(tr.top - a.bottom)}px from the panel above`);
+    if (Math.abs(tr.bottom - b.top) > 1) problems.push(`${tag} ends ${fx(b.top - tr.bottom)}px from the panel below`);
+    if (Math.abs(cx(tr) - cx(a)) > 1 || Math.abs(cx(tr) - cx(b)) > 1) problems.push(`${tag} is off the centre line by ${fx(cx(tr) - cx(a))}px`);
+    const mark = panels[i + 1].querySelector(":scope > .mov-pn-no, :scope > .mov-pn-dot");
+    if (!mark || !vis(mark)) problems.push(`${tag}: the panel below has no number or ring`);
+    else { const mr = R(mark); if (Math.abs(cx(mr) - cx(tr)) > 1 || !(mr.top < b.top && mr.bottom > b.top)) problems.push(`${tag}: the number is not on the trunk (dx ${fx(cx(mr) - cx(tr))})`); }
+    if (getComputedStyle(t).opacity !== "1") problems.push(`${tag} is not fully drawn`);
+  });
 
-  /* M3 — nothing clipped; nothing past the right edge. Deliberate, and named: the shared header's "for" line ellipsis
-     (it must carry the full title in `title`), and the paper cover's four-line clamp (the full title sits beside it). */
+  /* M3 — nothing clipped, nothing overlapping, nothing past the right edge. Deliberate, and named: the shared header's
+     "for" line ellipsis (it must carry the full title in `title`), and the paper cover's four-line clamp (the full
+     title sits beside it). */
   const rr = R(root);
   for (const e of root.querySelectorAll<HTMLElement>("*")) {
     if (!vis(e)) continue;
@@ -159,10 +136,22 @@ function probe(): Reading {
       if (!e.querySelector('[data-mov="for"][title]')) problems.push("M3 the header's title is ellipsised with no title attribute");
       continue;
     }
-    if (e.matches(".mov-tp b")) continue;
+    if (e.matches(".mov-tp3 b, .art-box, .art-ph, .art")) continue;
     problems.push(`M3 clipped: ${(e.className || e.tagName).toString().slice(0, 60)} ${e.scrollWidth}×${e.scrollHeight} in ${e.clientWidth}×${e.clientHeight}`);
   }
   if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push(`M3 the document scrolls sideways (${document.documentElement.scrollWidth} > ${window.innerWidth})`);
+  /* overlap: within a panel, no two of its blocks (boxes, the hero, chips, the latest card, the heading, the drawing,
+     the outline's label, the number) cross unless one holds the other */
+  const BLOCKS = ".mov-xc, .mov-ms, .mov-cut, .mov-lq, .mov-pn-tx, .mov-pn-art, .mov-brk2-t, .mov-pn-no, .mov-smp-e, .mov-qend-n, .mov-btnc, .mov-cuts > .mov-lnk";
+  for (const pn of panels) {
+    const bs = [...pn.querySelectorAll(BLOCKS)].filter(vis);
+    for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+      if (bs[i].contains(bs[j]) || bs[j].contains(bs[i])) continue;
+      const a = R(bs[i]), b = R(bs[j]);
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 1 && oy > 1) problems.push(`M3 overlap in ${(pn as HTMLElement).dataset.mov}: ${(bs[i].className as string).toString().split(" ")[0]} × ${(bs[j].className as string).toString().split(" ")[0]} (${fx(ox)}×${fx(oy)})`);
+    }
+  }
 
   /* M4 — every click target is at least 24×24 */
   const clickables = [...root.querySelectorAll<HTMLElement>("button, a[href], [role='menuitem']")].filter(vis);
@@ -170,16 +159,27 @@ function probe(): Reading {
     const r = R(b);
     if (r.width < 24 || r.height < 24) problems.push(`M4 ${b.dataset.mov ?? b.className ?? b.tagName} is ${fx(r.width)}×${fx(r.height)}`);
   }
-  return { problems, ends, pass: runs.length, targets: clickables.length };
+
+  /* M5 — the step navigator covers nothing (it is hidden below 1100px) */
+  const nav = [...root.querySelectorAll(".mov-jnav")].filter(vis).map(R)[0];
+  if (nav && window.innerWidth >= 1280) {
+    const content = [...root.querySelectorAll(".mov-pn, .mov-why, .mov-jr-h, .wsnh")].filter(vis).map(R);
+    for (const c of content) {
+      const ox = Math.min(c.right, nav.right) - Math.max(c.left, nav.left), oy = Math.min(c.bottom, nav.bottom) - Math.max(c.top, nav.top);
+      if (ox > 0 && oy > 0) { problems.push(`M5 the navigator covers content by ${fx(ox)}px`); break; }
+    }
+  }
+  return { problems, ends, trunks: trunks.length, targets: clickables.length };
 }
 
 for (const size of SIZES) {
   for (const [state, msId] of STATES) {
-    test(`MOV-M ${state} at ${size.width}×${size.height}: lines, the Sample's line, clipping, targets`, async ({ page }) => {
+    test(`MOV-M ${state} at ${size.width}×${size.height}: lines, the trunk, clipping and overlap, targets`, async ({ page }) => {
       await openState(page, msId, size);
       const r = await page.evaluate(probe);
-      console.log(`[MOV-M] ${state} ${size.width}: ${r.ends} line ends, ${r.pass} Sample runs, ${r.targets} targets`, r.problems.length ? `\n  ${r.problems.join("\n  ")}` : "· clean");
-      expect(r.ends, "the probe found the lines").toBeGreaterThan(20);
+      console.log(`[MOV-M] ${state} ${size.width}: ${r.ends} line ends, ${r.trunks} trunks, ${r.targets} targets`, r.problems.length ? `\n  ${r.problems.join("\n  ")}` : "· clean");
+      expect(r.ends, "the probe found the lines").toBeGreaterThan(12);
+      expect(r.trunks, "five trunks join six panels").toBe(5);
       expect(r.problems).toEqual([]);
       if (SHOTS) {
         await page.evaluate(() => { for (const s of document.querySelectorAll("*")) if (s.scrollTop) s.scrollTop = 0; });
@@ -189,7 +189,7 @@ for (const size of SIZES) {
   }
 }
 
-test("MOV-SELF each claim can fail: a nudged wire, a package across the Sample's line, an overflow, a small button", async ({ page }) => {
+test("MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, an overlap, a small button", async ({ page }) => {
   await openState(page, "seed-ms-1", SIZES[0]);
   expect((await page.evaluate(probe)).problems, "clean before the breaks").toEqual([]);
   const seen = async (css: string, tag: string) => {
@@ -200,8 +200,9 @@ test("MOV-SELF each claim can fail: a nudged wire, a package across the Sample's
     await h.evaluate((n) => (n as Element).remove());
   };
   await seen('.mov svg[data-mov-wire="2-fan"] { transform: translateX(3px) }', "M1");
-  await seen('.mov [data-mov="s4"] .mov-pk3 { width: 140% }', "M2");
-  await seen('.mov [data-mov="synopsis"] .mov-nd-n { overflow: hidden; white-space: nowrap; max-width: 20px }', "M3");
+  await seen('.mov [data-mov-trunk="2-s"] { margin-bottom: 6px !important }', "M2");
+  await seen('.mov [data-mov="synopsis"] .mov-xc-n { overflow: hidden; white-space: nowrap; max-width: 20px }', "M3 clipped");
+  await seen('.mov [data-mov="s3"] .mov-brk2-t { bottom: 120px !important }', "M3 overlap");
   await seen('.mov [data-mov="hide"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
   expect((await page.evaluate(probe)).problems, "clean after the breaks are lifted").toEqual([]);
 });
@@ -229,7 +230,7 @@ test("MOV-N the shell: the rail panel, the tabs, ⌘K", async ({ page }) => {
     expect(read.map((x) => x.replace(/ \d+$/, ""))).toEqual(["Overview", "# Your book", "Manuscripts", "Versions", "# What you send", "Query letters", "Comparable titles", "Submission packages"]);
     expect(read.filter((x) => / \d+$/.test(x))).toHaveLength(5);
     /* the letters tally is the letters box's own count */
-    const boxN = await page.locator('.mov [data-mov="letters-card"] .mov-cnt').first().textContent();
+    const boxN = await page.locator('.mov [data-mov="letters-card"] .mov-xc-c').first().textContent();
     expect(read.find((x) => x.startsWith("Query letters"))).toBe(`Query letters ${boxN?.trim()}`);
     expect(await menu.locator(".rm-ct").count(), "no attention badge in the panel").toBe(0);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/rail-panel-1512.png` });
