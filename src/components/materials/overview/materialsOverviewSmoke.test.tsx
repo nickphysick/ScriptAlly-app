@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { renderPage, renderPageSeeded, setActiveManuscript } from "../../../test/pageSmoke";
+import { renderPage, renderPageSeeded, renderPageSeededWith, setActiveManuscript } from "../../../test/pageSmoke";
 
 vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke")).dbMock());
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
@@ -30,5 +30,12 @@ describe("/materials (the overview) renders", () => {
     const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
     expect(html).toContain(MO_HEADING);
     expect(html).toContain("The Smoke Test");
+  });
+
+  /* Loading draws the skeleton in the page's own layout (no spinner), and no box is clickable yet. */
+  it("draws the loading skeleton before the collections arrive", () => {
+    const html = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: false });
+    expect(html).toContain('data-mov="skeleton"');
+    expect(html).not.toContain('data-mov="s1"');
   });
 });

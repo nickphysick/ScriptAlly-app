@@ -384,7 +384,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     <div className="mov" data-mov="page" data-mov-state={state}>
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
-        forLine={ms ? { lead: "for", text: <span data-mov="for">{ms.title}</span> } : null}
+        forLine={ms ? { lead: "for", text: <span data-mov="for" title={ms.title}>{ms.title}</span> } : null}
         actions={
           <div className="mov-addw">
             <button ref={addBtn} type="button" className="qc1531-b qc1531-b--n" data-mov="add" aria-haspopup="menu" aria-expanded={addOpen} disabled={loading}
