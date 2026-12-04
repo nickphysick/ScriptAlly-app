@@ -7,6 +7,8 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { renderPage, renderPageSeeded, renderPageSeededWith, setActiveManuscript } from "../../../test/pageSmoke";
 
 vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke")).dbMock());
@@ -90,3 +92,38 @@ describe("materials overview v2 — the structure", () => {
   });
 });
 
+/* v2 Phase 4: the step navigator — the six steps in order, each named, the sample a ring; only on the visible page */
+describe("materials overview v2 — the step navigator", () => {
+  it("lists 1, 2, the sample's ring, 3, 4, 5, each naming its step", () => {
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    const at = html.lastIndexOf("<nav", html.indexOf('data-mov="jnav"'));
+    const nav = html.slice(at, html.indexOf("</nav>", at));
+    expect(nav).toContain('aria-label="Steps on this page"');
+    expect([...nav.matchAll(/data-to="([a-z0-9]+)"/g)].map((m) => m[1])).toEqual(["s1", "s2", "ss", "s3", "s4", "s5"]);
+    expect([...nav.matchAll(/<i aria-hidden="true">([^<]*)<\/i>/g)].map((m) => m[1])).toEqual(["1", "2", "", "3", "4", "5"]);
+    for (const st of STEPS) expect(nav).toContain(`<span>${st.h.replace(/'/g, "&#x27;")}</span>`);
+    expect(nav.match(/class="is-ring"/g)?.length).toBe(1);
+  });
+  it("is not drawn while the page is mounted but not the one showing", () => {
+    setActiveManuscript();
+    expect(renderPageSeeded(<MaterialsOverviewPage active={false} />, "/materials")).not.toContain('data-mov="jnav"');
+  });
+});
+
+/* v2 Phase 3: the motion's rules, read off the stylesheet — no var() inside a keyframe, and nothing but transform,
+   opacity and clip-path (plus the navigator's colours) ever transitions */
+describe("materials overview v2 — the motion's rules", () => {
+  const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  it("no keyframe reads a custom property", () => {
+    const frames = [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)];
+    expect(frames.length).toBeGreaterThan(0);
+    for (const [, name, body] of frames) expect(body, name).not.toContain("var(");
+  });
+  it("every motion transition moves only transform, opacity or clip-path", () => {
+    const motion = css.slice(css.indexOf(".mov .mov-jr.is-anim"));
+    const props = [...motion.matchAll(/transition:\s*([^;}]+)/g)].flatMap((m) => m[1].replace(/\([^)]*\)/g, "").split(",").map((x) => x.trim().split(/\s+/)[0]));
+    const allowed = new Set(["transform", "opacity", "clip-path", "none", "background-color", "box-shadow"]);
+    expect(props.filter((x) => !allowed.has(x))).toEqual([]);
+  });
+});

@@ -406,3 +406,24 @@
   .mov .mov-xc, .mov .mov-ms { transition: none; }
   .mov .mov-xc:hover { transform: none !important; }
 }
+
+/* ── Phase 4 · the step navigator (ref .jnav). Fixed down the right edge, centred in the 32px gutter the stage leaves
+   between the journey's right edge and its own (measured: 1240→1272 at 1280, 1472→1504 at 1512), so a marker at its
+   largest (26px × 1.15) never covers the page. Every marker is a 26×26 target; the sample's 14px ring is drawn inside
+   its button, never the button itself. Hidden from 1100px down, where the gutter goes. */
+.mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.mov .mov-jnav button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9ad9e; color: #5b4f47; transition: background-color .2s, box-shadow .2s, transform .2s; }
+.mov .mov-jnav i { font: 400 13px/1 var(--sp-type); font-style: normal; }
+.mov .mov-jnav button.is-ring { background: none; box-shadow: none; }
+.mov .mov-jnav button.is-ring i { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9ad9e; transition: background-color .2s, box-shadow .2s; }
+.mov .mov-jnav button.on { background: var(--mov-navy); color: var(--mov-cream); box-shadow: 0 0 0 1.5px var(--mov-navy); transform: scale(1.15); }
+.mov .mov-jnav button.is-ring.on { background: none; box-shadow: none; }
+.mov .mov-jnav button.is-ring.on i { background: var(--mov-navy); box-shadow: 0 0 0 1.5px var(--mov-navy); }
+.mov .mov-jnav button:focus-visible { outline: 2px solid var(--mov-navy); outline-offset: 2px; }
+.mov .mov-jnav span { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); padding: 6px 12px; border-radius: 8px; background: var(--ink-shell); color: var(--mov-cream); font: 400 14px/1 var(--sp-serif); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.mov .mov-jnav button:hover span, .mov .mov-jnav button:focus-visible span { opacity: 1; }
+/* the drawings start 46px outside their panel and slide in: clip the panel's sides while that can happen, so nothing
+   reaches into the navigator's gutter (the number still sits over the top edge — only x is clipped) */
+.mov .mov-jr.is-anim > .mov-pn { overflow-x: clip; }
+@media (max-width: 1100px) { .mov .mov-jnav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }

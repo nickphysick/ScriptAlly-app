@@ -231,6 +231,19 @@ const CountUp: React.FC<{ to: number }> = ({ to }) => {
   return <b ref={ref} data-count={to}>{v ?? to}</b>;
 };
 
+/** Phase 4 · the step navigator: a fixed column of markers down the right edge — 1, 2, the sample's ring, 3, 4, 5. The
+ *  step in view is marked; each names its step on hover and focus; click (or Enter) scrolls to it. Hidden from 1100px
+ *  down (CSS). Every marker is a 26×26 button, the ring included — its 14px ring is drawn inside. */
+const JourneyNav: React.FC<{ on: StepId | null; go: (id: StepId) => void }> = ({ on, go }) => (
+  <nav className="mov-jnav" aria-label="Steps on this page" data-mov="jnav">
+    {STEPS.map((st) => (
+      <button key={st.id} type="button" className={`${st.n ? "" : "is-ring"}${on === st.id ? " on" : ""}`.trim() || undefined} aria-current={on === st.id ? "step" : undefined} data-to={st.id} onClick={() => go(st.id)}>
+        <i aria-hidden="true">{st.n || ""}</i><span>{st.h}</span>
+      </button>
+    ))}
+  </nav>
+);
+
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
@@ -305,6 +318,29 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     box.addEventListener("focusin", onFocus);
     return () => { io.disconnect(); box.removeEventListener("focusin", onFocus); box.classList.remove("is-anim"); };
   }, [loading, active]);
+
+  /* ── Phase 4 · which step is in view: the panel crossing the middle tenth of the viewport */
+  const [navOn, setNavOn] = useState<StepId | null>(null);
+  useEffect(() => {
+    const box = jrRef.current;
+    if (!box || loading || !active || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setNavOn((e.target as HTMLElement).dataset.mov as StepId); }), { rootMargin: "-45% 0px -45% 0px" });
+    box.querySelectorAll(":scope > .mov-pn").forEach((p) => io.observe(p));
+    return () => io.disconnect();
+  }, [loading, active]);
+  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (translateY 36px), and scrollIntoView
+     aims at the transformed box — the step then lands 36px too high once it plays. Aim at the laid-out box instead
+     (the transform's y taken back off), 60px below the scroller's top so the stamped number sits clear of its edge. */
+  const goStep = (id: StepId) => {
+    const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
+    if (!pn) return;
+    let sc: HTMLElement | null = pn.parentElement;
+    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const tf = getComputedStyle(pn).transform;
+    const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
+    const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
+    (sc ?? window).scrollBy({ top, behavior: motionOn() ? "smooth" : "auto" });
+  };
 
   /* which boxes are on day one (each on its own) */
   const firstLetters = !o.letters.any;
@@ -504,6 +540,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
 
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
+          {active ? <JourneyNav on={navOn} go={goStep} /> : null}
 
           <Panel id="s1" ground="white">
             {msHero}
