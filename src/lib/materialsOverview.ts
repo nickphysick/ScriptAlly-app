@@ -1,0 +1,302 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html) — EVERYTHING THE OVERVIEW PAGE SHOWS, IN ONE
+ * PURE SELECTOR. The page draws what this returns and derives nothing itself.
+ *
+ * ⚠️ DERIVED OVER STORED. Nothing here is new data: every figure is read through the library its own page reads —
+ *    versions through `versionsModel` (Versions), letters through `resolveLetters` / `letterFacts` / `unpickedQueries`
+ *    (Query letters), packages through `sentRecordOf` (Submission packages), samples through `sampleOfMaterials`.
+ *    "Asked for more" is `isMore` everywhere, so the overview cannot disagree with the page a box opens.
+ * ⚠️ FACTS ONLY. No label here ranks or appraises: "most used" only chooses which package is drawn in the middle slot.
+ * ⚠️ THE FOLD RULES ARE THE BRIEF'S (Phase 1) and materialsOverview.test.ts locks each one.
+ */
+import type { Agent, CompTitle, Manuscript, ManuscriptVersion, Query, SubmissionPackage } from "../types";
+import { ComponentType, QueryStatus } from "../types";
+import type { AnalyticsRow } from "./analytics";
+import { readVersions, type V2Version } from "./bookVersions";
+import { manuscriptComps } from "./comps";
+import { compsInLetter } from "./compUsage";
+import { inUseLetter, isLiveLetter, letterFacts, lettersFor, resolveLetters, unpickedQueries, activePackageOf } from "./queryLetters";
+import { sentRecordOf } from "./queryActions/sentRecord";
+import { capFirst, sampleName, type Sample } from "./queryActions/sample";
+import { sampleOfMaterials } from "./sentSample";
+import { dayOfStored, isMore, isReply, versionsModel } from "./versionsV2";
+import { agentInitials, agentPrimary, agentSecondary } from "./agentDisplay";
+import { ageDisplay, mainGenre } from "./manuscriptV29";
+
+/* ══ results ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+export type MarkKind = "more" | "passed" | "wait";
+export interface Mark { id: string; kind: MarkKind; status: string }
+/** "X of Y asked for more", and one mark per query (at most `MAX_MARKS`; `extra` is the rest) */
+export interface Result { more: number; sent: number; marks: Mark[]; extra: number }
+
+/** the most marks a box draws; beyond it the row ends "+N more" */
+export const MAX_MARKS = 36;
+const MARK_ORDER: MarkKind[] = ["more", "passed", "wait"];
+const counted = (q: Query) => q.status !== QueryStatus.WITHDRAWN;
+
+/** One result over the queries that went with something. Withdrawn queries are never counted. Marks: asked for more,
+ *  then passed, then no reply yet — the Query letters page's own order (`letterMarks`). */
+export function resultOf(qs: readonly Query[], rows: Map<string, AnalyticsRow>): Result {
+  const live = qs.filter(counted);
+  const kindOf = (q: Query): MarkKind => (isMore(q, rows) ? "more" : isReply(q, rows) ? "passed" : "wait");
+  const all = live.map((q) => ({ id: q.id, kind: kindOf(q), status: String(q.status) }))
+    .sort((a, b) => MARK_ORDER.indexOf(a.kind) - MARK_ORDER.indexOf(b.kind));
+  return {
+    more: all.filter((m) => m.kind === "more").length,
+    sent: all.length,
+    marks: all.slice(0, MAX_MARKS),
+    extra: Math.max(0, all.length - MAX_MARKS),
+  };
+}
+
+/** "X of Y asked for more" — the sentence alone (a folded box shows only this). */
+export const askedSentence = (r: Pick<Result, "more" | "sent">): string => `${r.more} of ${r.sent} asked for more`;
+
+/* ══ the shape ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+export interface VersionBox { kind: "one"; id: string; name: string; line: string; inUse: boolean; result: Result }
+export interface StackBox { kind: "stack"; ids: string[]; title: string; line: string; result: Pick<Result, "more" | "sent"> }
+export type VersionSlot = VersionBox | StackBox | null;
+
+export interface Row { id: string; name: string; note: string; inUse?: boolean }
+export interface MoreRow { more: number }
+
+export interface PackagePart { kind: "version" | "letter" | "synopsis" | "extra"; name: string }
+export interface PackageBox { kind: "one"; id: string; name: string; parts: PackagePart[]; inUse: boolean; result: Result }
+export type PackageSlot = PackageBox | StackBox;
+
+export interface SampleRow { key: string; label: string; unit: "pages" | "words" | "chapters"; n: number }
+
+export interface LatestQuery {
+  id: string;
+  agent: string;
+  agency: string;
+  initials: string;
+  /** "YYYY-MM-DD", or null when the query records no send day */
+  day: string | null;
+  chips: { kind: "version" | "package" | "letter" | "synopsis" | "extra" | "sample"; name: string; unit?: SampleRow["unit"] }[];
+}
+
+export interface MaterialsOverview {
+  manuscript: { title: string; facts: string[]; logline: string } | null;
+  versions: { slots: [VersionSlot, VersionSlot, VersionSlot]; count: number };
+  letters: { count: number; rows: Row[]; more: number; unpicked: number; any: boolean };
+  comps: { count: number; named: string[]; more: number };
+  synopses: { count: number; rows: Row[]; more: number };
+  extras: { count: number; rows: Row[] };
+  samples: { rows: SampleRow[]; more: number; distinct: number; example: { agent: string; initials: string; sample: string } | null };
+  packages: { slots: PackageSlot[]; count: number };
+  queries: { sent: number; latest: LatestQuery | null };
+}
+
+export interface OverviewInput {
+  ms: Manuscript | null;
+  queries: readonly Query[];
+  /** every material (`ManuscriptVersion`) the writer has; filtered to the manuscript here */
+  materials: readonly ManuscriptVersion[];
+  packages: readonly SubmissionPackage[];
+  agents: readonly Agent[];
+  /** Analytics' rows (`buildRows`), keyed by query id — the one source of "asked for more" */
+  rows: Map<string, AnalyticsRow>;
+}
+
+/* ══ helpers ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const isLivePkg = (p: SubmissionPackage) => (p.status ?? "Active") !== "Retired" && !p.retiredAt;
+const sentDay = (q: Query, rows: Map<string, AnalyticsRow>): number => {
+  const r = rows.get(q.id)?.sentMs;
+  if (typeof r === "number") return r;
+  const d = dayOfStored(q.dateSent);
+  return d ? Date.parse(`${d}T12:00:00Z`) : 0;
+};
+const sum = (rs: readonly Pick<Result, "more" | "sent">[]) => rs.reduce((a, r) => ({ more: a.more + r.more, sent: a.sent + r.sent }), { more: 0, sent: 0 });
+/** "A, B and N more" over names; two or fewer are named with no tail */
+export function nameRun(names: readonly string[], shown = 2): string {
+  if (names.length <= shown) return names.length === 2 ? `${names[0]} and ${names[1]}` : names.join("");
+  return `${names.slice(0, shown).join(", ")} and ${names.length - shown} more`;
+}
+
+/* ══ the versions row ══════════════════════════════════════════════════════════════════════════════════════
+   Always three slots. One: the middle, in use. Two or three: all, oldest on the left. More than three: the in-use one
+   on the right, the most recently added other in the middle, the rest folded into one stack on the left. */
+export function versionSlots(vs: readonly V2Version[], inUse: string | null, resultFor: (id: string) => Result): [VersionSlot, VersionSlot, VersionSlot] {
+  const box = (v: V2Version): VersionBox => ({ kind: "one", id: v.id, name: v.name, line: v.changes[0] ?? "", inUse: v.id === inUse, result: resultFor(v.id) });
+  const oldest = [...vs].sort((a, b) => a.num - b.num);
+  if (oldest.length === 0) return [null, null, null];
+  if (oldest.length === 1) return [null, box(oldest[0]), null];
+  if (oldest.length === 2) return [box(oldest[0]), box(oldest[1]), null];
+  if (oldest.length === 3) return [box(oldest[0]), box(oldest[1]), box(oldest[2])];
+  const right = oldest.find((v) => v.id === inUse) ?? oldest[oldest.length - 1];
+  const others = oldest.filter((v) => v.id !== right.id);
+  const middle = others[others.length - 1];
+  const folded = others.filter((v) => v.id !== middle.id);
+  const stack: StackBox = {
+    kind: "stack", ids: folded.map((v) => v.id),
+    title: `${folded.length} earlier versions`,
+    line: `${folded[0].name} to ${folded[folded.length - 1].name}`,
+    result: sum(folded.map((v) => resultFor(v.id))),
+  };
+  return [stack, box(middle), box(right)];
+}
+
+/* ══ the packages row ══════════════════════════════════════════════════════════════════════════════════════
+   None: no slots (the page draws one empty box). One to three: all, in use on the right (the rest oldest first). More
+   than three: in use on the right, the most used other in the middle, the rest folded on the left. None in use: the
+   two most used (the most used on the right) and the stack. */
+export function packageSlots(ps: readonly PackageBox[], created: (id: string) => string): PackageSlot[] {
+  if (ps.length === 0) return [];
+  const byAge = [...ps].sort((a, b) => created(a.id).localeCompare(created(b.id)));
+  const use = byAge.find((p) => p.inUse) ?? null;
+  if (byAge.length <= 3) return use ? [...byAge.filter((p) => p !== use), use] : byAge;
+  /* most used: most queries, then the newest */
+  const byUse = [...byAge].sort((a, b) => (b.result.sent - a.result.sent) || created(b.id).localeCompare(created(a.id)));
+  const right = use ?? byUse[0];
+  const middle = byUse.find((p) => p !== right)!;
+  const folded = byAge.filter((p) => p !== right && p !== middle);
+  const stack: StackBox = {
+    kind: "stack", ids: folded.map((p) => p.id),
+    title: `${folded.length} more packages`,
+    line: nameRun(folded.map((p) => p.name)),
+    result: sum(folded.map((p) => p.result)),
+  };
+  return [stack, middle, right];
+}
+
+/* ══ the selector ═════════════════════════════════════════════════════════════════════════════════════════ */
+
+export const LETTER_ROWS = 3;
+export const SYNOPSIS_ROWS = 4;
+export const SAMPLE_ROWS = 3;
+
+export function selectMaterialsOverview({ ms, queries, materials, packages, agents, rows }: OverviewInput): MaterialsOverview {
+  const msId = ms?.id ?? "";
+  const msQueries = ms ? queries.filter((q) => q.manuscriptId === msId) : [];
+  const live = msQueries.filter(counted);
+  const mats = materials.filter((m) => m.manuscriptId === msId);
+  const msPkgs = packages.filter((p) => p.manuscriptId === msId);
+  const livePkgs = msPkgs.filter(isLivePkg);
+  const versionsAll = readVersions(ms);
+  const vName = (id: string | null | undefined) => (id ? versionsAll.find((v) => v.id === id)?.name ?? null : null);
+  const matName = (id: string | null | undefined) => (id ? mats.find((m) => m.id === id)?.versionName ?? null : null);
+
+  /* 1 · the manuscript */
+  const manuscript = ms ? {
+    title: ms.title,
+    facts: [ageDisplay(ms.ageCategory), mainGenre(ms), typeof ms.wordCount === "number" && ms.wordCount > 0 ? `${ms.wordCount.toLocaleString("en-GB")} words` : ""].filter(Boolean),
+    logline: (ms.logline ?? "").trim(),
+  } : null;
+
+  /* 2 · versions (live only: an archived version is put away) */
+  const vm = versionsModel(ms, msQueries, msPkgs, mats, rows);
+  const vResult = (id: string) => resultOf(vm.facts.get(id)?.qs ?? [], rows);
+  const versions = { slots: versionSlots(vm.live, vm.inUse, vResult), count: vm.live.length };
+
+  /* 3a · query letters: live, in use first, then most sent (then newest) */
+  const letters = lettersFor(msId, mats);
+  const liveLetters = letters.filter(isLiveLetter);
+  const use = inUseLetter(ms, mats, msPkgs);
+  const resolved = ms ? resolveLetters(msId, msQueries, mats, msPkgs) : new Map();
+  const sentOf = new Map(liveLetters.map((l) => [l.id, letterFacts(l, msQueries, resolved, rows).sent]));
+  const ordered = liveLetters
+    .map((l, i) => ({ l, i }))
+    .sort((a, b) => (a.l.id === use?.id ? -1 : b.l.id === use?.id ? 1 : ((sentOf.get(b.l.id) ?? 0) - (sentOf.get(a.l.id) ?? 0)) || (a.i - b.i)))
+    .map((x) => x.l);
+  const letterRows: Row[] = ordered.slice(0, LETTER_ROWS).map((l) => {
+    const n = sentOf.get(l.id) ?? 0;
+    return { id: l.id, name: l.versionName, note: n ? `${n} sent` : "not sent yet", inUse: l.id === use?.id };
+  });
+
+  /* 3b · comps: the two the in-use letter names first, otherwise the two most recently added (the shelf's last two) */
+  const shelf: CompTitle[] = ms ? manuscriptComps(ms) : [];
+  const inLetter = use ? compsInLetter(shelf, use) : [];
+  const recent = [...shelf].reverse();
+  const pickTwo = [...inLetter, ...recent.filter((c) => !inLetter.includes(c))].slice(0, 2).map((c) => c.title);
+  const comps = { count: shelf.length, named: pickTwo, more: Math.max(0, shelf.length - pickTwo.length) };
+
+  /* 3c · synopses (live), newest first, with the live packages that hold each */
+  const synopses = mats.filter((m) => m.componentType === ComponentType.SYNOPSIS && (m.status ?? "Active") !== "Retired")
+    .sort((a, b) => String(b.createdDate ?? "").localeCompare(String(a.createdDate ?? "")));
+  const inPkgs = (n: number) => (n ? `in ${plural(n, "package")}` : "not in a package");
+  const synRows: Row[] = synopses.slice(0, SYNOPSIS_ROWS).map((s) => ({ id: s.id, name: s.versionName, note: inPkgs(livePkgs.filter((p) => p.synopsisVersionId === s.id).length) }));
+
+  /* 3d · also sends: the manuscript's extras, with the live packages that tick each */
+  const extras = (ms?.extras ?? []).filter((x) => (x.name ?? "").trim());
+  const extraRows: Row[] = extras.map((x) => ({ id: x.id, name: x.name, note: inPkgs(livePkgs.filter((p) => (p.extraIds ?? []).includes(x.id)).length) }));
+
+  /* 3e · samples: the distinct samples recorded on counted queries, by how many queries */
+  const sampleOf = (q: Query): Sample | null => { const s = sampleOfMaterials(q.materialsWanted); return s && s.unit !== "none" ? s : null; };
+  const tally = new Map<string, SampleRow>();
+  for (const q of live) {
+    const s = sampleOf(q);
+    if (!s) continue;
+    const key = sampleName(s);
+    const r = tally.get(key) ?? { key, label: capFirst(key), unit: s.unit as SampleRow["unit"], n: 0 };
+    r.n += 1;
+    tally.set(key, r);
+  }
+  const sampleList = [...tally.values()].sort((a, b) => (b.n - a.n) || a.key.localeCompare(b.key));
+  const newest = [...live].sort((a, b) => (sentDay(b, rows) - sentDay(a, rows)) || String(b.id).localeCompare(String(a.id)));
+  const withSample = newest.find((q) => !!sampleOf(q)) ?? null;
+  const agentOf = (q: Query) => agents.find((a) => a.id === q.agentId) ?? null;
+  const example = withSample ? { agent: agentPrimary(agentOf(withSample)), initials: agentInitials(agentOf(withSample)), sample: sampleName(sampleOf(withSample)) } : null;
+
+  /* 4 · packages (live), each with its credited queries */
+  const pkgBoxes: PackageBox[] = livePkgs.map((p) => {
+    const parts: PackagePart[] = [];
+    const v = vName(p.bookVersionId); if (v) parts.push({ kind: "version", name: v });
+    const l = matName(p.queryLetterVersionId); if (l) parts.push({ kind: "letter", name: l });
+    const s = matName(p.synopsisVersionId); if (s) parts.push({ kind: "synopsis", name: s });
+    for (const id of p.extraIds ?? []) { const x = extras.find((e) => e.id === id); if (x) parts.push({ kind: "extra", name: x.name }); }
+    const credited = msQueries.filter((q) => { const r = sentRecordOf(q); return r.how === "package" && r.packageId === p.id; });
+    return { kind: "one", id: p.id, name: p.packageName, parts, inUse: activePackageOf(ms, msPkgs)?.id === p.id, result: resultOf(credited, rows) };
+  });
+  const created = (id: string) => String(msPkgs.find((p) => p.id === id)?.createdDate ?? "");
+
+  /* 5 · the latest query and what went with it */
+  const latestQ = newest[0] ?? null;
+  let latest: LatestQuery | null = null;
+  if (latestQ) {
+    const rec = sentRecordOf(latestQ);
+    const pkg = rec.packageId ? msPkgs.find((p) => p.id === rec.packageId) ?? null : null;
+    const chips: LatestQuery["chips"] = [];
+    const vid = vm.resolved.get(latestQ.id); const vn = vName(vid); if (vn) chips.push({ kind: "version", name: vn });
+    if (rec.how === "package" && rec.packageName) chips.push({ kind: "package", name: rec.packageName });
+    const lid = resolved.get(latestQ.id)?.letterId ?? null; const ln = matName(lid); if (ln) chips.push({ kind: "letter", name: ln });
+    const sent = new Set([...(rec.versions ?? []), ...(pkg?.synopsisVersionId ? [pkg.synopsisVersionId] : [])]);
+    for (const id of sent) { const m = mats.find((x) => x.id === id); if (m?.componentType === ComponentType.SYNOPSIS) chips.push({ kind: "synopsis", name: m.versionName }); }
+    const s = sampleOf(latestQ); if (s) chips.push({ kind: "sample", name: capFirst(sampleName(s)), unit: s.unit as SampleRow["unit"] });
+    const a = agentOf(latestQ);
+    latest = { id: latestQ.id, agent: agentPrimary(a), agency: agentSecondary(a), initials: agentInitials(a), day: dayOfStored(latestQ.dateSent), chips };
+  }
+
+  return {
+    manuscript,
+    versions,
+    letters: { count: liveLetters.length, rows: letterRows, more: Math.max(0, liveLetters.length - LETTER_ROWS), unpicked: ms ? unpickedQueries(msId, msQueries, mats, msPkgs).length : 0, any: letters.length > 0 },
+    comps,
+    synopses: { count: synopses.length, rows: synRows, more: Math.max(0, synopses.length - SYNOPSIS_ROWS) },
+    extras: { count: extraRows.length, rows: extraRows },
+    samples: { rows: sampleList.slice(0, SAMPLE_ROWS), more: Math.max(0, sampleList.length - SAMPLE_ROWS), distinct: sampleList.length, example },
+    packages: { slots: packageSlots(pkgBoxes, created), count: pkgBoxes.length },
+    queries: { sent: live.length, latest },
+  };
+}
+
+/* ══ the words the page prints around the figures (pure, so the tests can read them) ══════════════════════ */
+
+/** "1 query to pick" / "3 queries to pick"; nothing at zero */
+export const pickLine = (n: number): string => (n > 0 ? `${plural(n, "query", "queries")} to pick` : "");
+/** the sample box's lead: three or fewer distinct lengths, or more */
+export const sampleLead = (distinct: number): string => (distinct > SAMPLE_ROWS ? "Picked on each query. The lengths you've sent most:" : "Picked on each query. You've sent these so far:");
+/** the comps box's line: two named then "and N more"; one or two named alone; none is the empty line */
+export const compsLine = (c: MaterialsOverview["comps"]): string =>
+  c.count === 0 ? "The books you name in your letter. None yet."
+    : c.more > 0 ? `${c.named.join(", ")} and ${c.more} more`
+      : c.named.join(c.named.length === 2 ? " and " : "");
+/** "39 queries sent" */
+export const sentTitle = (n: number): string => `${plural(n, "query", "queries")} sent`;
