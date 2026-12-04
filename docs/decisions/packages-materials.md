@@ -6,8 +6,19 @@
 - Figures are lib/packageReplies; data and writes are usePackagesModel.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Query letters (`/materials/letters`): v5 (2 Dec, branch `query-letters-v5`, NOT merged) — letters you track, not write. See its section below.
-- Materials overview (`/materials`, desktop): v1 (4 Dec, branch `materials-overview-v1`, NOT merged) — how a book's materials come together, in five steps. See its section below.
+- Materials overview (`/materials`, desktop): v2 (4 Dec, branch `materials-overview-v2`, NOT merged) — v1's page rebuilt as a journey of six panels on one trunk, assembling as you scroll, with a step navigator. See its section below; v1's section stays for the selector and the Hide rule.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Materials overview v2 — the journey (4 Dec 2026; ref design-refs/materials-overview-v2.html, SHA256 f92182a0…ca27; report reports/materials-overview-v2/REPORT.md; branch `materials-overview-v2`, NOT merged)
+
+- Order: banner → "How everything comes together" → 1 Your manuscript → 2 Its versions → The sample (unnumbered, a ring on the trunk) → 3 What goes with it (Query letters with comps inside, Synopsis, Also sends, in the dashed package outline) → 4 Your packages → 5 A query. `STEPS` in MaterialsOverviewPage.tsx is the one list (panels, art slots, the navigator).
+- The sample is its own step, a cut of the version, never a box in step 3 and never inside the package outline. v1's Sample side line and its "never touches a package box" measurement are gone; one navy trunk joins every panel.
+- Grounds white, stone, blush, white, stone, navy. Colours the app has no token for come from the ref and are named in `.mov`'s `--mov-*` block (stone, blush ground and edges, trunk grey, art hatch). Package bands are Harbour (#1d4b63, `PACKAGE_COLOURS[0]`).
+- Six ArtSlot slots `materials-step-*`, alternating left/right; their briefs are captions in ART_SLOTS and never render.
+- Latest-query chips run version, sample, package, letter, synopsis (`selectMaterialsOverview`).
+- Motion (plays once per visit, per part, on an IntersectionObserver at bottom −16%): only transform, opacity and clip-path; `is-anim` is added only when motion is allowed and IO exists, so reduced motion and no-IO are the markup's final state; focus inside an unplayed panel reveals it and everything above at once (`is-now`). The number stamp is Query letters v5's postmark curve, copied as `mov-stamp` (no var() in keyframes — locked in the smoke). The count (`CountUp`) keeps its final number in the markup. While animating, panels clip on x only (drawings start 46px outside).
+- Navigator (`JourneyNav`): fixed at right 11px, centred in the 32px gutter the stage leaves (covers nothing at ≥1280, measured); 26×26 targets, the sample's 14px ring drawn inside; hidden ≤1100px; scrolls by the laid-out box, not scrollIntoView (an unplayed panel's 36px rise made it land short).
+- Locks: materialsOverviewSmoke.test.tsx (order, the sample's own step, trunks, legs, the navigator, the motion's stylesheet rules). Measured in tests/e2e/materialsOverview.measure.ts: M1–M5 at 1512 and 1280 in all three states, MOV-RM, MOV-NOIO, MOV-T (≤3s), MOV-NAV, each with a planted break.
 
 ## Materials overview v1 — how everything comes together (4 Dec 2026; ref design-refs/materials-overview-v1.html; report reports/materials-overview-v1/REPORT.md; branch `materials-overview-v1`, NOT merged)
 

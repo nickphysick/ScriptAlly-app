@@ -14,6 +14,13 @@
  *   MOV-M3 no text is clipped or overlapping, and nothing runs past the page's right edge;
  *   MOV-M4 every click target is at least 24×24;
  *   MOV-M5 the step navigator covers no content (1280 and wider).
+ * Motion (Phase 3):
+ *   MOV-RM under reduced motion, without scrolling, nothing in a panel or trunk has opacity 0 or a transform;
+ *   MOV-NOIO with no IntersectionObserver, the same — the final state is the markup's own;
+ *   MOV-T  with motion on, each panel is final (played, no animation running, nothing at opacity 0) within 3s of
+ *          being scrolled into view; a planted 3.5s delay is caught.
+ * The navigator (Phase 4): MOV-NAV marks the step in view, names it on hover and on focus, scrolls to it on click and
+ *   on Enter, and is gone at 1100px.
  *   (v1's "the Sample's line never touches a package box" is gone with that line: v2 has one trunk.)
  *
  * Each claim is proved able to fail in the same run (MOV-SELF).
@@ -24,7 +31,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { openRoute } from "./measure";
+import { openRoute, liftMotionSuppression } from "./measure";
 
 const SIZES = [{ width: 1512, height: 982 }, { width: 1280, height: 800 }];
 const STATES: [string, string][] = [["day-one", "db60-pre"], ["everyday", "seed-ms-1"], ["busy", "busy-ms"]];
@@ -35,8 +42,8 @@ test.describe.configure({ mode: "serial" });
 test.beforeAll(() => { console.log("[MOV] fixture:", emu("busy")); });
 test.afterAll(() => { console.log("[MOV] restore:", emu("remove")); });
 
-async function openState(page: Page, msId: string, size: { width: number; height: number }) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+async function openState(page: Page, msId: string, size: { width: number; height: number }, motion = false) {
+  await page.emulateMedia({ reducedMotion: motion ? "no-preference" : "reduce" });
   await page.addInitScript((id) => {
     try {
       localStorage.setItem("scriptally_active_manuscript_id", id);
@@ -45,6 +52,8 @@ async function openState(page: Page, msId: string, size: { width: number; height
     } catch { /* storage refused */ }
   }, msId);
   await openRoute(page, "/materials", size);
+  /* openRoute strips every animation and transition; a motion run takes that sheet back off */
+  if (motion) await liftMotionSuppression(page);
   await expect(page.locator('.mov [data-mov="s5"]').first()).toBeVisible({ timeout: 30_000 });
 }
 
@@ -204,7 +213,169 @@ test("MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, 
   await seen('.mov [data-mov="synopsis"] .mov-xc-n { overflow: hidden; white-space: nowrap; max-width: 20px }', "M3 clipped");
   await seen('.mov [data-mov="s3"] .mov-brk2-t { bottom: 120px !important }', "M3 overlap");
   await seen('.mov [data-mov="hide"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
+  await seen(".mov .mov-jnav { right: 40px !important }", "M5");
   expect((await page.evaluate(probe)).problems, "clean after the breaks are lifted").toEqual([]);
+});
+
+/* ── motion ── the still check: nothing hidden or displaced. The outline's label is centred with a static
+   translateX(-50%) — layout, not motion — and is the one transform allowed. */
+function still(): string[] {
+  const jr = [...document.querySelectorAll<HTMLElement>(".mov-jr")].find((e) => e.getBoundingClientRect().width > 0);
+  if (!jr) return ["no journey"];
+  const bad: string[] = [];
+  for (const e of jr.querySelectorAll<HTMLElement>(".mov-pn, .mov-pn *, .mov-trunk")) {
+    const r = e.getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    const cs = getComputedStyle(e);
+    const name = ((e.className as unknown as { baseVal?: string }).baseVal ?? e.className).toString().split(" ")[0] || e.tagName;
+    if (cs.opacity === "0") bad.push(`opacity 0: ${name}`);
+    /* an animation's fill can hold `transform: none` as the identity matrix — the same place, so not a displacement */
+    const moved = (t: string) => t !== "none" && t !== "matrix(1, 0, 0, 1, 0, 0)";
+    if (moved(cs.transform) && !e.matches(".mov-brk2-t")) bad.push(`transform: ${name} ${cs.transform}`);
+    if (e.matches(".mov-trunk") && moved(getComputedStyle(e, "::after").transform)) bad.push(`transform: ${name}::after`);
+  }
+  return bad;
+}
+
+test("MOV-RM reduced motion: nothing hidden or moved, without scrolling", async ({ page }) => {
+  for (const [state, msId] of STATES) {
+    await openState(page, msId, SIZES[0]);
+    const bad = await page.evaluate(still);
+    console.log(`[MOV-RM] ${state}:`, bad.length ? bad.slice(0, 4).join(" | ") : "clean");
+    expect(bad, state).toEqual([]);
+  }
+  const h = await page.addStyleTag({ content: '.mov [data-mov="s5"] .mov-lq { opacity: 0 }' });
+  expect((await page.evaluate(still)).some((x) => x.startsWith("opacity 0")), "a hidden card is seen").toBe(true);
+  await h.evaluate((n) => (n as Element).remove());
+});
+
+test("MOV-NOIO no IntersectionObserver: the final state, motion preference on", async ({ page }) => {
+  await page.addInitScript(() => { delete (window as unknown as { IntersectionObserver?: unknown }).IntersectionObserver; });
+  await openState(page, "seed-ms-1", SIZES[0], true);
+  const bad = await page.evaluate(still);
+  console.log("[MOV-NOIO]", bad.length ? bad.slice(0, 4).join(" | ") : "clean");
+  expect(bad).toEqual([]);
+});
+
+/* scroll each panel in (centred, instantly) and time it until it has played, nothing is running and nothing is at 0 */
+async function timePanels(page: Page): Promise<{ id: string; ms: number | null; zero: string[] }[]> {
+  return page.evaluate(async () => {
+    const jr = [...document.querySelectorAll<HTMLElement>(".mov-jr")].find((e) => e.getBoundingClientRect().width > 0)!;
+    const out: { id: string; ms: number | null; zero: string[] }[] = [];
+    for (const pn of jr.querySelectorAll<HTMLElement>(":scope > .mov-pn")) {
+      pn.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior });
+      const t0 = performance.now(); let ms: number | null = null;
+      while (performance.now() - t0 < 4500) {
+        await new Promise((r) => setTimeout(r, 50));
+        if (pn.classList.contains("is-in") && !pn.getAnimations({ subtree: true }).some((a) => a.playState === "running")) { ms = Math.round(performance.now() - t0); break; }
+      }
+      const zero = [...pn.querySelectorAll<HTMLElement>("*")].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).opacity === "0").map((e) => e.className.toString().split(" ")[0]);
+      out.push({ id: pn.dataset.mov ?? "?", ms, zero });
+    }
+    return out;
+  });
+}
+
+test("MOV-T motion on: each panel is final within 3s of arriving; a 3.5s delay is caught", async ({ page }) => {
+  test.setTimeout(180_000);
+  for (const [state, msId] of STATES) {
+    await openState(page, msId, SIZES[0], true);
+    await expect(page.locator(".mov-jr.is-anim").first()).toBeAttached();
+    const t = await timePanels(page);
+    console.log(`[MOV-T] ${state}:`, t.map((x) => `${x.id} ${x.ms}ms${x.zero.length ? ` (at 0: ${x.zero.join(",")})` : ""}`).join(" · "));
+    for (const x of t) { expect(x.ms, `${state} ${x.id} final`).not.toBeNull(); expect(x.ms!, `${state} ${x.id}`).toBeLessThanOrEqual(3000); expect(x.zero, `${state} ${x.id}`).toEqual([]); }
+    /* played through, the page is exactly its still state: nothing left hidden or displaced */
+    expect(await page.evaluate(still), `${state} played through`).toEqual([]);
+  }
+  /* focus inside a panel that has not played shows it, and every panel above it, at once — numbers included */
+  await openState(page, "seed-ms-1", SIZES[0], true);
+  /* judge only the panels focus revealed: one already in view at load is mid-stamp, legitimately */
+  const before = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".mov-jr.is-anim > .mov-pn.is-in")].filter((p) => p.getBoundingClientRect().width > 0).map((p) => p.dataset.mov));
+  await page.locator('.mov [data-mov="s4"] button').first().focus();
+  const shown = await page.evaluate((was) => [...document.querySelectorAll<HTMLElement>(".mov-jr.is-anim > .mov-pn")].filter((p) => p.getBoundingClientRect().width > 0).slice(0, 5).filter((p) => !was.includes(p.dataset.mov!)).map((p) => `${p.dataset.mov} ${p.classList.contains("is-in")} ${getComputedStyle(p.querySelector(".mov-pn-no, .mov-pn-dot")!).opacity}`), before);
+  expect(shown.length, "focus revealed the panels above s4").toBeGreaterThanOrEqual(3);
+  console.log("[MOV-T] focus in s4:", shown.join(" · "));
+  for (const x of shown) expect(x, "revealed by focus, number shown").toMatch(/ true 1$/);
+  /* with every animation stripped (the harness's own sheet), a played panel is still final — numbers included */
+  await openState(page, "seed-ms-1", SIZES[0], true);
+  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important }" });
+  await timePanels(page);
+  const stripped = await page.evaluate(still);
+  console.log("[MOV-T] motion stripped:", stripped.length ? stripped.slice(0, 4).join(" | ") : "clean");
+  expect(stripped).toEqual([]);
+  /* the planted break */
+  await openState(page, "seed-ms-1", SIZES[0], true);
+  await page.addStyleTag({ content: ".mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-h { transition-delay: 3.5s !important }" });
+  const t = await timePanels(page);
+  console.log("[MOV-T] planted 3.5s:", t.map((x) => `${x.id} ${x.ms}`).join(" · "));
+  expect(t.some((x) => x.ms === null || x.ms > 3000), "the planted delay is seen").toBe(true);
+});
+
+test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ page }) => {
+  await openState(page, "seed-ms-1", SIZES[1]);
+  const nav = page.locator(".mov-jnav").first();
+  await expect(nav).toBeVisible();
+  expect(await nav.locator("button").evaluateAll((bs) => bs.map((b) => (b as HTMLElement).dataset.to))).toEqual(["s1", "s2", "ss", "s3", "s4", "s5"]);
+  const landed = (id: string) => page.evaluate((x) => {
+    const pn = [...document.querySelectorAll<HTMLElement>(`.mov-jr > .mov-pn[data-mov="${x}"]`)].find((e) => e.getBoundingClientRect().width > 0)!;
+    return Math.round(pn.getBoundingClientRect().top - document.querySelector("#app-stage-scroll")!.getBoundingClientRect().top);
+  }, id);
+  const on = () => nav.locator("button.on").getAttribute("data-to");
+  /* click */
+  await nav.locator('[data-to="s4"]').click();
+  await page.waitForTimeout(400);
+  expect(await landed("s4"), "s4 lands 60px below the stage top").toBe(60);
+  await expect.poll(on).toBe("s4");
+  expect(await nav.locator('[data-to="s4"]').getAttribute("aria-current")).toBe("step");
+  /* hover names it */
+  await nav.locator('[data-to="ss"]').hover();
+  await expect.poll(() => nav.locator('[data-to="ss"] span').evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  await expect(nav.locator('[data-to="ss"] span')).toHaveText("The sample");
+  await page.mouse.move(400, 400);
+  /* keyboard: focus names it, Enter goes there */
+  await nav.locator('[data-to="s2"]').focus();
+  await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+  await expect.poll(() => nav.locator('[data-to="s2"] span').evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  expect(await landed("s2")).toBe(60);
+  await expect.poll(on).toBe("s2");
+  /* gone at 1100 */
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await expect(nav).toBeHidden();
+  console.log("[MOV-NAV] marks, names, click and Enter land at 60px; hidden at 1100");
+});
+
+/* frame sequences for the report (only with MOV_SHOTS): one panel (Its versions) and the query panel, each scrolled in
+   from just below the fold, shot against the page's own clock since the panel's is-in */
+test("MOV-FRAMES the motion, frame by frame (report only)", async ({ page }) => {
+  test.skip(!SHOTS, "MOV_SHOTS not set");
+  test.setTimeout(120_000);
+  for (const id of ["s2", "s5"]) {
+    await openState(page, "seed-ms-1", SIZES[0], true);
+    const sel = `.mov-jr.is-anim > .mov-pn[data-mov="${id}"]`;
+    await page.evaluate((x) => {
+      const pn = [...document.querySelectorAll<HTMLElement>(x)].find((e) => e.getBoundingClientRect().width > 0)!;
+      const st = document.querySelector<HTMLElement>("#app-stage-scroll")!;
+      st.scrollTop += pn.getBoundingClientRect().top - innerHeight - 40;
+    }, sel);
+    await page.waitForTimeout(300);
+    await page.evaluate((x) => {
+      const pn = [...document.querySelectorAll<HTMLElement>(x)].find((e) => e.getBoundingClientRect().width > 0)!;
+      (window as unknown as { __tin: number }).__tin = 0;
+      new MutationObserver(() => { const w = window as unknown as { __tin: number }; if (!w.__tin && pn.classList.contains("is-in")) w.__tin = performance.now(); }).observe(pn, { attributes: true });
+      pn.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior });
+    }, sel);
+    const want = [0, 300, 600, 900, 1300, 1800, 2600];
+    const t0 = Date.now();
+    while (want.length && Date.now() - t0 < 4000) {
+      const ms = await page.evaluate(() => { const w = window as unknown as { __tin: number }; return w.__tin ? Math.round(performance.now() - w.__tin) : -1; });
+      if (ms < want[0]) { await page.waitForTimeout(20); continue; }
+      const box = (await page.locator(sel).first().boundingBox())!;
+      await page.screenshot({ path: `${SHOTS}/frames/${id}-${String(ms).padStart(4, "0")}.png`, clip: { x: box.x, y: Math.max(0, box.y - 40), width: box.width, height: Math.min(box.height + 40, SIZES[0].height - Math.max(0, box.y - 40)) }, animations: "allow" });
+      while (want.length && want[0] <= ms) want.shift();
+    }
+  }
 });
 
 test("MOV-N the shell: the rail panel, the tabs, ⌘K", async ({ page }) => {

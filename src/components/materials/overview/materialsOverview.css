@@ -206,6 +206,9 @@
 
 /* the package outline round letters, synopsis and also sends; the label closes it, on the trunk */
 .mov .mov-pkgo { padding: 22px 9px 46px; }
+/* the outline pads its sides by 9px, so its three columns' centres sit 6px in from the row's sixths: the fan into it is
+   inset by the same 9px, or its outer legs miss their boxes by 6px (measured, MOV-M1) */
+.mov .mov-xg.in-mov-pkgo > .mov-xw:first-child { width: calc(100% - 18px); margin: 0 9px; }
 .mov .mov-brk2 { position: absolute; inset: 0 0 22px 0; border: 2.5px dashed var(--mov-navy); border-radius: 30px; pointer-events: none; }
 .mov .mov-brk2-t { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--mov-navy); color: var(--mov-cream); font: 600 16.5px/1 var(--sp-serif); white-space: nowrap; }
 .mov .mov-brk2-t svg { width: 18px; height: 18px; }
@@ -361,14 +364,18 @@
 /* 3 · its number is stamped on — the app's postmark stamp (Query letters' `ql5-post`: scale 1.6 to 1, .26s, the same
    overshoot curve), landing square */
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-no { opacity: 0; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-no { animation: mov-stamp .26s cubic-bezier(.2, .9, .3, 1.3) .25s both; }
+/* ⚠️ the played state is opacity 1 in its own right, not only by the animation's fill: `is-now` (focus) sets animation
+   none, and a number whose final state lived in the fill stayed invisible (measured, MOV-T) */
+.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-no { opacity: 1; animation: mov-stamp .26s cubic-bezier(.2, .9, .3, 1.3) .25s both; }
 @keyframes mov-stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 1; transform: none; } }
 /* 4 · the drawing slides in from its own side; the heading and sentence rise beside it */
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-art { opacity: 0; transform: translateX(-46px) rotate(-2deg); transition: opacity .5s ease-out .3s, transform .5s ease-out .3s; }
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-top.is-r .mov-pn-art { transform: translateX(46px) rotate(2deg); }
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { opacity: 0; transform: translateY(14px); transition: opacity .4s ease-out .35s, transform .4s ease-out .35s; }
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { transition-delay: .45s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
+/* ⚠️ the right-hand start (.is-r, one class more) must be matched here too, or a right-hand drawing stays 46px out
+   for good (measured, MOV-T motion stripped) */
+.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-top.is-r .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
 /* 5 · the fan draws downward, the boxes land left to right, then the gathering lines draw */
 .mov .mov-jr.is-anim > .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .35s ease-out .6s; }
 .mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn .mov-ms + .mov-xw { transition-delay: 1.25s; }

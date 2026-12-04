@@ -200,7 +200,7 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
   ({ n, probe, gather = true, narrow, cls, before, after, children }) => {
     const xs = legsOf(n);
     return (
-      <div className={`mov-xg${narrow ? " is-narrow" : ""}`}>
+      <div className={`mov-xg${narrow ? " is-narrow" : ""}${cls ? ` in-${cls}` : ""}`}>
         <Wire d={fanD(xs)} h={44} probe={`${probe}-fan`} />
         <div className={`mov-xrow c${Math.min(3, Math.max(1, n))}${cls ? ` ${cls}` : ""}`}>{before}{children}{after}</div>
         {gather ? <Wire d={mergeD(xs)} h={44} probe={`${probe}-gather`} /> : <Wire d="M12 0V44" h={44} probe={`${probe}-down`} />}
