@@ -37,7 +37,7 @@
 :is(.cp30, .cp30-layer) .cp30-lnk { border: 0; background: none; padding: 0; font: 400 15.5px/1.3 var(--c30-serif); color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(28, 19, 15, .3); white-space: nowrap; }
 :is(.cp30, .cp30-layer) .cp30-lnk:hover { text-decoration-color: currentColor; }
 
-/* Comps v32: v30's notice, shelf, cards, list, letter cards and Scout section are retired (comps32/ replaces them);
+/* Comps v32: v30's notice, shelf, cards, list, letter cards and Scout section are retired (comps32/, and since v46 comps46/, replace them);
    what stays is the buttons, the how-it-works pop-up, the light ✕ and the drawer's head. */
 
 /* ═════════ how it works (the empty page's container, and the pop-up's) ═════════ */

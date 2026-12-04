@@ -10,10 +10,7 @@ import { Query, QueryStatus } from "../types";
 import type { CompRow } from "./compsLibrary";
 import { averageAsked, letterRate } from "./compUsage";
 import { analyticsModel } from "./analyticsModel";
-import {
-  NO_FILTER, ageChip, filterShelf, noticeOf, pendiumNote, pendiumOrder, pickRecord, pickTip, podiumOf, statOf,
-  sortShelf, whereCounts,
-} from "./compsShelf";
+import { ageChip, pickRecord, pickTip, podiumOf, sortShelf } from "./compsShelf";
 
 const NOW = 2026;
 const row = (o: Partial<CompRow> & { title: string; index: number }): CompRow => ({
@@ -36,19 +33,6 @@ describe("CX28 S3 · the age chip (v30: two tones, no sage)", () => {
   it("rust begins at 6, never at 5", () => { expect(ageChip(NOW - 5, NOW)!.tone).toBe("plain"); expect(ageChip(NOW - 6, NOW)!.tone).toBe("old"); });
 });
 
-describe("CP30 S3 (unit) · the stat card, by state", () => {
-  const L = (id: string, sent: boolean) => ({ id, name: `Letter ${id}`, short: id, sent, packages: [] });
-  it("a sent card names only the letters that went out; under five is early days; the meter is the rate in tens", () => {
-    const s = statOf(row({ title: "S", index: 0, where: "sent", queries: qs(4), askedForMore: 1, letters: [L("A", true), L("D", false), L("B", true)] }));
-    expect(s).toEqual({ kind: "sent", queries: 4, asked: 1, pct: 25, on: 3, letters: ["Letter A", "Letter B"], early: true });
-    expect(statOf(row({ title: "T", index: 1, where: "sent", queries: qs(9), askedForMore: 6, letters: [L("A", true)] }))).toMatchObject({ pct: 67, on: 7, early: false });
-  });
-  it("draft names the unsent letters; shelf says nothing more", () => {
-    expect(statOf(row({ title: "D", index: 1, where: "unsent", letters: [L("V3", false)] }))).toEqual({ kind: "draft", letters: ["Letter V3"] });
-    expect(statOf(row({ title: "N", index: 2 }))).toEqual({ kind: "shelf" });
-  });
-});
-
 describe("CX28 S4 · the sort", () => {
   const rows = [
     row({ title: "The Zebra", index: 0, where: "sent", queries: qs(2), askedForMore: 2, comp: { title: "The Zebra", year: 2019 } }),
@@ -62,27 +46,6 @@ describe("CX28 S4 · the sort", () => {
   it("best response, highest first, never-sent last", () => expect(t("rate")).toEqual(["The Zebra", "Kiwi", "Mango", "Apple"]));
   it("newest first", () => expect(t("newest")).toEqual(["Apple", "Mango", "Kiwi", "The Zebra"]));
   it("A to Z ignores a leading The", () => expect(t("az")).toEqual(["Apple", "Kiwi", "Mango", "The Zebra"]));
-});
-
-describe("CX28 S5 (unit) · filters compose; counts sum", () => {
-  const rows = [
-    row({ title: "A", index: 0, where: "sent", queries: qs(1) }), row({ title: "B", index: 1, where: "unsent", kind: "tv" }),
-    row({ title: "C", index: 2, kind: "tv", comp: { title: "C", publisher: "BBC Two" } }), row({ title: "D", index: 3 }),
-  ];
-  it("where AND find (v30: no type filter)", () => {
-    expect(filterShelf(rows, { where: "shelf", find: "" }).map((r) => r.comp.title)).toEqual(["C", "D"]);
-    expect(filterShelf(rows, { ...NO_FILTER, find: "bbc" }).map((r) => r.comp.title)).toEqual(["C"]);
-    expect(filterShelf(rows, { where: "sent", find: "bbc" })).toEqual([]);
-  });
-  it("the where counts sum to the comp count", () => { const c = whereCounts(rows); expect(c.sent + c.draft + c.shelf).toBe(rows.length); expect(c).toEqual({ sent: 1, draft: 1, shelf: 2 }); });
-});
-
-describe("CP32 B1 (unit) · the band's letter", () => {
-  it("the unrecorded sent letter with the most queries (ties: the oldest); none, none", () => {
-    expect(noticeOf([{ letterId: "L1", name: "Hook-first", queries: 5 }])).toEqual({ letterId: "L1", name: "Hook-first", queries: 5 });
-    expect(noticeOf([{ letterId: "L1", name: "A", queries: 2 }, { letterId: "L2", name: "B", queries: 7 }, { letterId: "L3", name: "C", queries: 7 }])).toMatchObject({ letterId: "L2" });
-    expect(noticeOf([])).toBeNull();
-  });
 });
 
 describe("CP32 P (unit) · podiumOf", () => {
@@ -100,16 +63,6 @@ describe("CP32 P (unit) · podiumOf", () => {
     expect(flat([r(0, 9, 6), r(1, 3, 3)])).toEqual([["k0", 1, false, 67]]);
     expect(flat([r(0, 4, 4), r(1, 0, 0)])).toEqual([]);
     expect(flat([])).toEqual([]);
-  });
-  it("the Comp-pendium: ranked in podium order, then the rest by queries, then letters, then the writer's order", () => {
-    const L = (id: string) => ({ id, name: id, short: id, sent: false, packages: [] });
-    const rows = [row({ title: "A", index: 0 }), r(1, 3, 1), r(2, 9, 6), row({ title: "D", index: 3, where: "unsent", letters: [L("x")] }), r(4, 6, 1)];
-    expect(pendiumOrder(rows).map((x) => x.key)).toEqual(["k2", "k4", "k1", "k3", "k0"]);
-  });
-  it("the Comp-pendium's note: letters with comps only, summed; null when none mentioned comps", () => {
-    const rate = (id: string) => ({ L1: { asked: 6, sent: 9, pct: 67 }, L2: { asked: 1, sent: 5, pct: 20 }, L3: { asked: 3, sent: 4, pct: 75 } } as Record<string, { asked: number; sent: number; pct: number }>)[id];
-    expect(pendiumNote([{ id: "L1", compIds: ["a"] }, { id: "L2", compIds: [] }, { id: "L3" }], rate, 24)).toEqual({ lq: 9, lm: 6, tot: 24 });
-    expect(pendiumNote([{ id: "L2", compIds: [] }], rate, 5)).toBeNull();
   });
 });
 

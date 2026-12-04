@@ -64,7 +64,7 @@ const ROOTS: { file: string; sel: RegExp }[] = [
   { file: "src/components/letters/v5/qlv5.css", sel: /^\.ql5p( > \*)?$/ },
   { file: "src/components/todo/ws/todoWs.css", sel: /^\.tws$/ },
   /* comps v32 (17 Nov): the page's own root states tokens only; the column is the shared rule's */
-  { file: "src/components/manuscripts/comps32/comps32.css", sel: /^\.cp32$/ },
+  { file: "src/components/manuscripts/comps46/comps46.css", sel: /^\.cp46$/ },
 ];
 /** Roots that sit straight in the scroller and must not override the shared rule anywhere in the tree. */
 const SCROLLER_ROOTS = ["qcv-group", "rsp-page", "a26-page", "clv-group", "dv1-page", "vv7", "cpv-page", "tws", "cb2-page", "ms27"];

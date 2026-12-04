@@ -191,14 +191,21 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the header's paragraph is still on the page").not.toContain('data-cp="lead"');
     expect(html, "How it works is not in the header").toMatch(/data-cp="how"[^>]*>How it works</);
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
-    expect(html, "the shelf did not render").toContain("Your shelf");
-    expect(html, "the comp's row did not render").toMatch(/data-cp="row"[^>]*>[\s\S]*The Smoke Comp/);
-    expect(html, "the row's line did not run").toMatch(/data-cp="row-line"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
-    expect(html, "the open comp did not render").toMatch(/data-cp="open"[^>]*>[\s\S]*Why it compares/);
+    /* RE-POINTED (comps v46, 4 Dec): the banner, the library card (toolbar, grouped cards, each with its match), the
+       Scout's "Coming soon" column, then the podium. v32's shelf, open comp and Comp-pendium are retired
+       (tests/e2e/RETIRED-comps-v46.md). */
+    expect(html, "the header has a right-hand block").toContain("wsnh-hd--two");
+    expect(html, "the banner did not render").toContain("Every title like yours, in one place");
+    expect(html, "the toolbar did not render").toMatch(/data-cp="toolbar"[\s\S]*data-cp="show"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"/);
+    expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
+    expect(html, "the card's match did not run").toMatch(/data-cp="shares-n"[^>]*>\d+ of (8|10)</);
+    expect(html, "the card's verdict did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);
+    expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
+    expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
+    expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
     expect(html, "the podium did not render").toContain("The podium");
-    expect(html, "the Comp-pendium did not render").toContain("The Comp-pendium");
-    expect(html, "the Scout strip is not inside the Comp-pendium").toMatch(/data-cp="pendium"[\s\S]*data-cp="scout"/);
-    expect(html, "v30's paper cards are still on the page").not.toContain('data-cp="card"');
+    expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");
+    expect(html, "v32's Comp-pendium is still on the page").not.toContain("The Comp-pendium");
     expect(html, "v30's letter cards are still on the page").not.toContain("Which letter named which comps");
     /* v28's light header, slip and "What's landing" are gone */
     expect(html, "v28's light header is still on the page").not.toContain('data-slh="header"');

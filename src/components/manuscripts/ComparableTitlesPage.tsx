@@ -2,17 +2,18 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Comparable titles v32 (17 Nov; refs design-refs/comps-v32/), a restyle and re-layout of v30 (7 Nov). Route
+ * Comparable titles v46 (4 Dec; ref design-refs/comps-v46/comparable-titles-v46.html), a re-layout of v32. Route
  * /manuscripts/comps.
  *
  * Comps are TRACKED: a comp has a stable id, a query letter records the comps it mentions, and every query is traced
  * to its letter, so each comp knows which queries it went out with (lib/compUsage).
- * The page (v32): the shared navy header (the current letter's comps on its right), the striped band for a sent letter
- * whose comps were never chosen, "Your shelf" and the open comp side by side, the podium, and the Comp-pendium closed
- * by the Scout strip. With no comps: the navy header and the "How it works" card. A shelf row, a podium step or a
- * Comp-pendium row opens that comp in the card beside the shelf; adding and editing stay in the drawer; the band and
- * "Add to a letter" open the picker. v30's detail drawer, letter cards, Cards / List switch and Scout section are
- * retired (tests/e2e/RETIRED-comps-v32.md).
+ * The page (v46): the shared navy header (no right-hand block); the banner; the library card (search, show, group,
+ * sort; one quiet line for a sent letter whose comps were never chosen; the cards in their groups) beside the Scout's
+ * sticky "Coming soon" column; the podium; the app's footer. Every card shows what the comp shares with the manuscript
+ * and whether it is recommended (lib/compMatch). A card or a podium card opens the comp's detail drawer
+ * (comps46/CompDetail46); adding and editing stay in the comp drawer; "Choose its comps" and "Add to a letter" open the
+ * picker. With no comps: the navy header and the "How it works" card. v32's shelf, open card, striped band and
+ * Comp-pendium are retired (tests/e2e/RETIRED-comps-v46.md).
  *
  * ⚠️ STORE FACTS. The order is array position; every figure is derived at render. Every comp write
  * goes through `normalizeComp` and `withCompIds`, so optional fields stay omit-empty and every comp
@@ -23,27 +24,26 @@
  *
  * ⚠️ SCOPE IS THE SIDEBAR SWITCHER'S, READ EVERY RENDER, never latched in state.
  * ⚠️ THE CURRENT LETTER IS `inUseLetter` (lib/queryLetters), the Letters page's "In use for new queries".
+ * ⚠️ "LATER" ON THE LETTER REMINDER LASTS THIS VISIT: it is page state, cleared when the route is left, never stored.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { deleteField } from "firebase/firestore";
 import { useScriptAllyDb } from "../../lib/db";
-import { CompTitle, ManuscriptVersion } from "../../types";
+import { CompShares, CompTitle, ManuscriptVersion } from "../../types";
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
 import { AppFooter } from "../shell/AppFooter";
 import { isShelvedPresentation } from "../../lib/manuscriptPage";
 import { CompDraft, MAX_COMPS, manuscriptComps, normalizeComp, withCompAdded, withCompEdited, withCompRemoved } from "../../lib/comps";
 import { currentYear } from "../../lib/compsPage";
 import { SAVE_FAILED, runWrite } from "../../lib/compsWrite";
-import { MAX_LETTER_COMPS, averageAsked, compKey, compsInLetter, letterRate, usageModel, withCompIds } from "../../lib/compUsage";
+import { MAX_LETTER_COMPS, compKey, compsInLetter, letterRate, usageModel, withCompIds } from "../../lib/compUsage";
 import { buildRows } from "../../lib/compsLibrary";
-import {
-  NO_FILTER, andList, filterShelf, noticeOf, pendiumNote, pendiumOrder, podiumOf, sortShelf, whereCounts,
-  type ShelfFilter, type ShelfSort,
-} from "../../lib/compsShelf";
+import { andList, podiumOf } from "../../lib/compsShelf";
+import { matchComp, type CompMatch, type MatchBook } from "../../lib/compMatch";
+import { filter46, groups46, sort46, type Group46, type Item46, type Show46, type Sort46 } from "../../lib/compsLibrary46";
 import { inUseLetter } from "../../lib/queryLetters";
-import { queriesForIds } from "../../lib/queriesFilterParam";
 import { nextVersionName } from "../../lib/versionLock";
 import { escapeDepth } from "../../lib/escapeStack";
 import { useToast } from "../toast/ToastProvider";
@@ -53,16 +53,17 @@ import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { CompsExplainDialog } from "./comps28/CompsExplainDialog";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsTop32, type TopState32 } from "./comps32/CompsTop32";
-import { CompsBand32 } from "./comps32/CompsBand32";
-import { CompsDeskSkeleton32, CompsOpen32, CompsShelf32, type OpenLetter, type OpenView } from "./comps32/CompsDesk32";
-import { CompsPodium32 } from "./comps32/CompsPodium32";
-import { CompsFirst32, CompsPendium32 } from "./comps32/CompsPendium32";
+import { CompsTop46, type TopState46 } from "./comps46/CompsTop46";
+import { CompsDesk46, type DeskNotice } from "./comps46/CompsDesk46";
+import { CompsPodium46 } from "./comps46/CompsPodium46";
+import { CompsFirst46 } from "./comps46/CompsFirst46";
+import { CompDetail46, type DetailLetter } from "./comps46/CompDetail46";
+import { WhyPop46 } from "./comps46/WhyPop46";
 import "./compsV2.css";
 import "./comps25/compsV25.css";
 import "./comps28/comps28.css";
 import "./comps30/comps30.css";
-import "./comps32/comps32.css";
+import "./comps46/comps46.css";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -74,15 +75,21 @@ export const ComparableTitlesPage: React.FC<{
   const { currentUser, manuscripts, versions, packages, queries, activities, agents, updateManuscript, updateVersion, addVersion, deleteVersion, collectionsReady, updateUserPaths } = useScriptAllyDb();
   const { showToast } = useToast();
   const location = useLocation();
-  const navigate = useNavigate();
   const routeActive = location.pathname === COMPS_ROUTE;
 
   /* ⚠️ EVERY HOOK ABOVE THE FIRST EARLY RETURN. */
-  const [filter, setFilter] = useState<ShelfFilter>(NO_FILTER);
-  const [sort, setSort] = useState<ShelfSort>("own");
-  /** v32: the comp open in the card beside the shelf (null: the first in the shown order) */
-  const [openKey, setOpenKey] = useState<string | null>(null);
-  const [openView, setOpenView] = useState<OpenView>("letters");
+  const [show, setShow] = useState<Show46>("all");
+  const [group, setGroup] = useState<Group46>("rec");
+  const [sort, setSort] = useState<Sort46>("own");
+  const [find, setFind] = useState("");
+  /** v46: the cards whose pills are unfolded (folded away on load) */
+  const [openPills, setOpenPills] = useState<ReadonlySet<string>>(() => new Set());
+  /** v46: the comp open in the detail drawer */
+  const [detailKey, setDetailKey] = useState<string | null>(null);
+  /** v46: "What makes a comp recommended?" */
+  const [why, setWhy] = useState(false);
+  /** v46: letters whose reminder was put off with "Later", for this visit only */
+  const [laterIds, setLaterIds] = useState<ReadonlySet<string>>(() => new Set());
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   /** the "How it works" pop-up, from the header */
@@ -95,11 +102,8 @@ export const ComparableTitlesPage: React.FC<{
   const compsRef = useRef<CompTitle[]>([]);
   const pageRef = useRef<HTMLDivElement | null>(null);
   const findRef = useRef<HTMLInputElement | null>(null);
-  const gridRef = useRef<HTMLDivElement | null>(null);
   const primaryRef = useRef<HTMLButtonElement | null>(null);
   const busyRef = useRef(false);
-  /** a row to focus once the page has repainted (a podium step or a Comp-pendium row opened it) */
-  const focusRow = useRef<string | null>(null);
 
   /* a dev-only review aid, gated HERE on the build mode so production never carries the module */
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -124,23 +128,28 @@ export const ComparableTitlesPage: React.FC<{
     comps, usage: model.usage, letters, packages: packages.filter((p) => p.manuscriptId === shown.id),
     queries, agents, asked: model.asked, letterOfQuery: model.letterOfQuery,
   }) : []), [model, shown, comps, letters, packages, queries, agents]);
-  const view = useMemo(() => sortShelf(filterShelf(rows, filter), sort), [rows, filter, sort]);
-  const counts = useMemo(() => whereCounts(rows), [rows]);
   const nowLetter = useMemo(() => inUseLetter(activeMs, versions, packages), [activeMs, versions, packages]);
   const currentKeys = useMemo(() => {
     const ids = new Set(compsInLetter(comps, nowLetter).map((c) => c.id));
     return new Set(comps.flatMap((c, i) => (c.id && ids.has(c.id) ? [compKey(c, i)] : [])));
   }, [comps, nowLetter]);
   const now = currentYear();
-  const notice = noticeOf(model?.unrecorded ?? []);
+  /* v46: the manuscript side of every match (its Edit details drawer's fields) */
+  const book: MatchBook = useMemo(() => ({
+    title: activeMs?.title ?? "", genre: activeMs?.genre ?? "", subGenres: activeMs?.subGenres, ageCategory: activeMs?.ageCategory ?? "",
+    wordCount: activeMs?.wordCount ?? 0, period: activeMs?.period, settingCountry: activeMs?.settingCountry, settingKind: activeMs?.settingKind,
+  }), [activeMs]);
+  const items: Item46[] = useMemo(() => rows.map((row) => ({ row, m: matchComp(row.comp, book, now), current: currentKeys.has(row.key) })), [rows, book, now, currentKeys]);
+  const matchByKey = useMemo(() => new Map<string, CompMatch>(items.map((i) => [i.row.key, i.m])), [items]);
+  const shownItems = useMemo(() => sort46(filter46(items, show, find), sort), [items, show, find, sort]);
+  const groups = useMemo(() => groups46(shownItems, group, sort), [shownItems, group, sort]);
+  /* v46: one sent letter at a time, oldest first, skipping those put off this visit */
+  const notice: DeskNotice | null = useMemo(() => {
+    const u = (model?.unrecorded ?? []).find((l) => !laterIds.has(l.letterId));
+    return u ? { letterId: u.letterId, name: u.name, queries: u.queries } : null;
+  }, [model, laterIds]);
   const places = useMemo(() => podiumOf(rows), [rows]);
-  const book = useMemo(() => pendiumOrder(rows), [rows]);
-  const note = useMemo(() => {
-    if (!model || !activeMs) return null;
-    return pendiumNote(letters, (id) => letterRate(model, id), averageAsked(activeMs, queries, activities).sent);
-  }, [model, activeMs, letters, queries, activities]);
-  /* the open comp: the one chosen, else the first in the shown order */
-  const openRow = rows.find((r) => r.key === openKey) ?? rows.find((r) => r.key === view[0]?.key) ?? rows[0] ?? null;
+  const detailRow = detailKey ? rows.find((r) => r.key === detailKey) ?? null : null;
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
 
   const openAdd = useCallback(() => {
@@ -151,7 +160,7 @@ export const ComparableTitlesPage: React.FC<{
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || how || explain;
+  const anyLayer = !!drawer || !!picker || how || explain || !!detailRow || why;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -181,13 +190,10 @@ export const ComparableTitlesPage: React.FC<{
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  /* a podium step or a Comp-pendium row opened a comp: its shelf row takes focus once it is painted */
+  /* "Later" lasts this visit: leaving the page brings the reminder back next time */
   useEffect(() => {
-    const k = focusRow.current;
-    if (!k) return;
-    focusRow.current = null;
-    pageRef.current?.querySelector<HTMLElement>(`[data-cp="row"][data-key="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
-  });
+    if (!routeActive) setLaterIds((s) => (s.size ? new Set() : s));
+  }, [routeActive]);
 
   if (!currentUser) return null;
 
@@ -215,7 +221,7 @@ export const ComparableTitlesPage: React.FC<{
     const [comp] = withCompIds([normalizeComp({ ...draft, source: "user" })]);
     const next = withCompAdded(compsRef.current, comp);
     void commit(next);
-    if (!o.again) { setDrawer(null); setFilter(NO_FILTER); setOpenKey(comp.id!); }
+    if (!o.again) { setDrawer(null); setShow("all"); setFind(""); }
     showToast({
       message: `Added ${comp.title}.`,
       undo: async () => {
@@ -364,13 +370,33 @@ export const ComparableTitlesPage: React.FC<{
   const isEmpty = comps.length === 0;
   const empty = !loading && !!activeMs && isEmpty;
   const listed = !loading && !!activeMs && !isEmpty;
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setHow(false); setPicker({ letterId, forKey }); };
-  /** open a comp from the podium or the Comp-pendium: clear the shelf's filter, open it, bring the cards up */
-  const openFromBelow = (key: string) => {
-    setFilter(NO_FILTER);
-    setOpenKey(key);
-    focusRow.current = key;
-    gridRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setHow(false); setPicker({ letterId, forKey }); };
+  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailKey(key); };
+  const openEdit = (key: string, focus?: "note" | "details") => {
+    setDetailKey(null);
+    setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
+  };
+  const togglePills = (key: string) => setOpenPills((s) => {
+    const n = new Set(s);
+    if (!n.delete(key)) n.add(key);
+    return n;
+  });
+  /** v46 §4: a "only you can say" toggle in the detail drawer is a write, at once; the score follows */
+  const toggleShare = (key: string, k: keyof CompShares) => {
+    const at = indexOfKey(key);
+    if (at < 0) return;
+    const c = compsRef.current[at];
+    const on = c.shares?.[k] === true;
+    void commit(compsRef.current.map((x, i) => (i === at ? { ...x, shares: { ...x.shares, [k]: !on } } : x)));
+  };
+  /** v46 §6: "Later" puts this letter's reminder off for this visit; the next one (if any) shows */
+  const later = (letterId: string) => {
+    const name = model?.unrecorded.find((l) => l.letterId === letterId)?.name ?? "this letter";
+    setLaterIds((s) => new Set(s).add(letterId));
+    showToast({
+      message: `Okay. You can set ${name}’s comps from the Letters page whenever you like.`,
+      undo: () => setLaterIds((s) => { const n = new Set(s); n.delete(letterId); return n; }),
+    });
   };
   /* v30 §D, kept: one leaf, read back from the user document, so it survives a reload */
   const scoutAsked = !!currentUser.notifyPrefs?.comps;
@@ -383,11 +409,11 @@ export const ComparableTitlesPage: React.FC<{
     });
   };
   const letterById = new Map(letters.map((l) => [l.id, l]));
-  const openLetters: OpenLetter[] = openRow ? openRow.letters.map((l) => {
+  const detailLetters: DetailLetter[] = detailRow ? detailRow.letters.map((l) => {
     const v = letterById.get(l.id);
     return {
       id: l.id, name: l.name, sent: l.sent,
-      others: compsInLetter(comps, v).filter((c) => c.id !== openRow.comp.id).map((c) => c.title),
+      others: compsInLetter(comps, v).filter((c) => c.id !== detailRow.comp.id).map((c) => c.title),
       rate: model ? letterRate(model, l.id) : { asked: 0, sent: 0, pct: null },
     };
   }) : [];
@@ -396,45 +422,30 @@ export const ComparableTitlesPage: React.FC<{
     const s = r ? r.letters.filter((l) => l.sent) : [];
     return s.length === 1 ? `Sent in ${s[0].name}` : `Sent in ${s.length} letters`;
   };
-  const top: TopState32 = loading ? { kind: "loading" }
+  const top: TopState46 = loading ? { kind: "loading" }
     : !activeMs ? { kind: "nobook" }
       : isEmpty ? { kind: "empty", book: activeMs.title }
-        : {
-          kind: "listed", book: activeMs.title, total: comps.length, full,
-          current: nowLetter ? {
-            id: nowLetter.id, name: nowLetter.versionName, sent: model?.sentByLetter.get(nowLetter.id) ?? 0,
-            titles: compsInLetter(comps, nowLetter).map((c) => c.title),
-          } : null,
-        };
+        : { kind: "listed", book: activeMs.title, total: comps.length, full };
 
   return (
     <WorkspacePageGrid scrollLabel="Comparable titles" masthead={null}>
-      <div className="cpv-page cp30 cp32" data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        <CompsTop32 state={top} addRef={primaryRef}
-          onAdd={activeMs ? openAdd : () => undefined} onHow={() => setHow(true)} onExplain={() => setExplain(true)}
-          onSeeLetter={() => onNavigate?.("manuscripts", "Query letters")} />
-        {loading ? <CompsDeskSkeleton32 /> : null}
-        {empty ? <CompsFirst32 /> : null}
+      <div className="cpv-page cp30 cp46" data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
+        <CompsTop46 state={top} addRef={primaryRef}
+          onAdd={activeMs ? openAdd : () => undefined} onHow={() => setHow(true)} onExplain={() => setExplain(true)} />
+        {empty ? <CompsFirst46 /> : null}
         {listed ? (
           <>
-            {notice ? <CompsBand32 notice={notice} onChoose={(id) => openPicker(id)} /> : null}
-            <div className="cp32-grid" data-cp="grid" ref={gridRef}>
-              <CompsShelf32
-                rows={rows} view={view} counts={counts} filter={filter} sort={sort} openKey={openRow?.key ?? null}
-                currentKeys={currentKeys} canAdd={!full} findRef={findRef}
-                onFilter={setFilter} onSort={setSort} onOpen={(k) => setOpenKey(k)} onAdd={openAdd}
-              />
-              {openRow ? (
-                <CompsOpen32 row={openRow} letters={openLetters} view={openView} now={now}
-                  letterNameOf={(id) => letterById.get(id)?.versionName ?? ""}
-                  onView={setOpenView}
-                  onEdit={(focusNote) => setDrawer({ mode: "edit", key: openRow.key, focusNote })}
-                  onAddToLetter={() => openPicker(null, openRow.key)}
-                  onAllQueries={() => navigate(queriesForIds(openRow.queries.map((q) => q.id), `Sent with ${openRow.comp.title}`))} />
-              ) : null}
-            </div>
-            <CompsPodium32 places={places} sentIn={sentIn} onOpen={openFromBelow} />
-            <CompsPendium32 rows={book} note={note} scoutAsked={scoutAsked} onOpen={openFromBelow} onScout={toggleScout} />
+            <CompsDesk46
+              items={items} groups={groups} shownCount={shownItems.length}
+              show={show} group={group} sort={sort} find={find} findRef={findRef}
+              notice={notice} openPills={openPills} canAdd={!full} book={book} now={now} scoutAsked={scoutAsked}
+              onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
+              onClear={() => { setShow("all"); setFind(""); }}
+              onTogglePills={togglePills} onOpen={openDetail} onFix={(k) => openEdit(k, "details")}
+              onWhy={() => setWhy(true)} onAdd={openAdd}
+              onChooseComps={(id) => openPicker(id)} onLater={later} onScout={toggleScout}
+            />
+            <CompsPodium46 places={places} matchOf={(k) => matchByKey.get(k) ?? null} sentIn={sentIn} onOpen={openDetail} />
           </>
         ) : null}
         {empty || listed ? <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
@@ -449,8 +460,18 @@ export const ComparableTitlesPage: React.FC<{
             onSave={(d) => { if (editRow) save(editRow.key, d); }}
             onAdd={add}
             onRemove={() => editRow && remove(editRow.key)}
-            onShowExisting={(index) => { const c = comps[index]; if (c) { setDrawer(null); setFilter(NO_FILTER); setOpenKey(compKey(c, index)); } }}
+            onShowExisting={(index) => { const c = comps[index]; if (c) { setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
+            match={{ book, now }}
           />
+          <CompDetail46
+            row={routeActive ? detailRow : null} m={detailRow ? matchByKey.get(detailRow.key) ?? null : null} bookTitle={activeMs.title}
+            letters={detailLetters}
+            onClose={() => setDetailKey(null)}
+            onToggle={(k) => { if (detailRow) toggleShare(detailRow.key, k); }}
+            onEdit={(focus) => { if (detailRow) openEdit(detailRow.key, focus); }}
+            onAddToLetter={() => { if (detailRow) openPicker(null, detailRow.key); }}
+          />
+          <WhyPop46 open={routeActive && why && listed} onClose={() => setWhy(false)} />
           <CompLetterPicker
             request={routeActive ? picker : null} letters={letters} currentLetterId={nowLetter?.id ?? null} comps={comps} rows={rows} now={now}
             sentByLetter={model?.sentByLetter ?? new Map()}

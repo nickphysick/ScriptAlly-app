@@ -25,8 +25,12 @@
  * through the escape stack.
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { CompMedia, CompTitle } from "../../types";
-import { CompDraft } from "../../lib/comps";
+import { CompFame, CompMedia, CompTitle, SettingKind, StoryPeriod } from "../../types";
+import { CompDraft, COMP_FAMES, SETTING_KINDS, STORY_PERIODS } from "../../lib/comps";
+import { CANONICAL_GENRES, genreDisplay, normaliseStoredGenre } from "../../lib/genres";
+import { AGE_LABELS, normaliseAgeCategory } from "../../lib/ageCategories";
+import { FAME_WORDS, matchComp, type MatchBook } from "../../lib/compMatch";
+import { Verdict46 } from "./comps46/CompCard46";
 import { ready } from "../../lib/compUsage";
 import { CompKind, kindOf } from "../../lib/compsLibrary";
 import { CompExplainer } from "./comps25/CompExplainer";
@@ -80,11 +84,43 @@ export function readyState(d: Pick<CompTitle, "title" | "year" | "media" | "publ
   return d.title.trim() ? "needs" : "idle";
 }
 
-interface Fields { title: string; who: string; pub: string; year: string; media: CompMedia; tags: string[]; tagText: string; note: string }
+/* comps v46: the details matched against the manuscript, held as the selects' and inputs' strings ("" = not chosen) */
+interface Fields {
+  title: string; who: string; pub: string; year: string; media: CompMedia; tags: string[]; tagText: string; note: string;
+  genre: string; age: string; words: string; period: string; country: string; kind: string; fame: string;
+}
 const fieldsOf = (c?: CompTitle): Fields => ({
   title: c?.title ?? "", who: c?.author ?? "", pub: c?.publisher ?? "", year: c?.year != null ? String(c.year) : "",
   media: c?.media ?? "book", tags: splitTags(c?.matchAxis).slice(0, MAX_TAGS), tagText: "", note: c?.note ?? "",
+  genre: c?.genre?.trim() ? normaliseStoredGenre(c.genre.trim()) : "", age: c?.ageCategory ? (normaliseAgeCategory(c.ageCategory) ?? c.ageCategory) : "",
+  words: c?.wordCount ? String(c.wordCount) : "", period: c?.period ?? "", country: c?.settingCountry ?? "", kind: c?.settingKind ?? "", fame: c?.fame ?? "",
 });
+
+/** A words field's number: digits only ("90,000" and "about 90000" read as 90000); 0 or none is not filled in. */
+export const wordsOf = (raw: string): number | undefined => {
+  const n = parseInt(raw.replace(/\D/g, ""), 10);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+
+/**
+ * The matching details as a draft's fields (comps v46). Every key is named, `undefined` when not filled in, so an edit
+ * clears what the writer emptied. Age category and length are a book's only: a film or TV comp saves neither.
+ * `shares` and the cover are not form fields here: they ride from the comp being edited.
+ */
+export function detailsOf(f: Fields, initial?: CompTitle): Pick<CompDraft, "genre" | "ageCategory" | "wordCount" | "period" | "settingCountry" | "settingKind" | "fame" | "shares" | "coverUrl"> {
+  const book = f.media === "book";
+  return {
+    genre: f.genre || undefined,
+    ageCategory: book ? f.age || undefined : undefined,
+    wordCount: book ? wordsOf(f.words) : undefined,
+    period: (STORY_PERIODS as readonly string[]).includes(f.period) ? (f.period as StoryPeriod) : undefined,
+    settingCountry: f.country.trim() || undefined,
+    settingKind: (SETTING_KINDS as readonly string[]).includes(f.kind) ? (f.kind as SettingKind) : undefined,
+    fame: (COMP_FAMES as readonly string[]).includes(f.fame) ? (f.fame as CompFame) : undefined,
+    shares: initial?.shares,
+    coverUrl: book ? initial?.coverUrl : undefined,
+  };
+}
 
 export interface CompFormApi {
   mode: "add" | "edit";
@@ -109,6 +145,8 @@ export interface CompFormApi {
   yearRef: React.RefObject<HTMLInputElement | null>;
   noteRef: React.RefObject<HTMLTextAreaElement | null>;
   tagRef: React.RefObject<HTMLInputElement | null>;
+  /** comps v46: the first of the matching details (the genre), focused by "Add details →" */
+  detailsRef: React.RefObject<HTMLSelectElement | null>;
 }
 
 export interface CompFormOptions {
@@ -117,6 +155,8 @@ export interface CompFormOptions {
   mode: "add" | "edit";
   initial?: CompTitle;
   focusNote?: boolean;
+  /** comps v46: open on the matching details ("Add details →") */
+  focusDetails?: boolean;
   /** the list, for the duplicate check (add only): title and index */
   existing: { title: string; index: number }[];
   /** the writer has no comps on this manuscript yet: the explainer opens */
@@ -150,13 +190,18 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
   const yearRef = useRef<HTMLInputElement | null>(null);
   const noteRef = useRef<HTMLTextAreaElement | null>(null);
   const tagRef = useRef<HTMLInputElement | null>(null);
+  const detailsRef = useRef<HTMLSelectElement | null>(null);
 
   const focusNote = !!o.focusNote;
+  const focusDetails = !!o.focusDetails;
   useEffect(() => {
     /* a frame later: the drawer's body is mounted by then */
-    const id = requestAnimationFrame(() => (focusNote ? noteRef.current : titleRef.current)?.focus({ preventScroll: focusNote ? false : true }));
+    const id = requestAnimationFrame(() => {
+      const el = focusDetails ? detailsRef.current : focusNote ? noteRef.current : titleRef.current;
+      el?.focus({ preventScroll: !(focusNote || focusDetails) });
+    });
     return () => cancelAnimationFrame(id);
-  }, [focusTick, focusNote]);
+  }, [focusTick, focusNote, focusDetails]);
 
   const set = useCallback((patch: Partial<Fields>) => {
     setF((x) => ({ ...x, ...patch }));
@@ -169,6 +214,7 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     title: f.title, author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined,
     year: /^\d{4}$/.test(y) ? +y : undefined, media: f.media,
     matchAxis: joinTags(f.tags) || undefined, note: f.note.trim() || undefined,
+    ...detailsOf(f, o.initial),
   };
 
   const save = (opt: { again?: boolean; force?: boolean } = {}) => {
@@ -185,6 +231,7 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     o.onSave({
       title: t, author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined, year: y ? +y : undefined,
       media: f.media, matchAxis: joinTags(tags) || undefined, note: f.note.trim() || undefined,
+      ...detailsOf(f, o.mode === "edit" ? o.initial : undefined),
     }, { again });
     if (again) {
       /* the drawer stays open for the next one: every field empty, the type back on Book, the explainer folded */
@@ -202,7 +249,7 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     explain, setExplain,
     addTag: (raw) => setF((x) => ({ ...x, tags: withTag(x.tags, raw), tagText: "" })),
     removeTag: (i) => setF((x) => ({ ...x, tags: x.tags.filter((_, j) => j !== i) })),
-    save, onShowExisting: o.onShowExisting, titleRef, yearRef, noteRef, tagRef,
+    save, onShowExisting: o.onShowExisting, titleRef, yearRef, noteRef, tagRef, detailsRef,
   };
 }
 
@@ -220,10 +267,94 @@ const SectionHead: React.FC<{ n: number; title: string; tag?: string }> = ({ n, 
   <p className="cf-sech" data-cf="section-head"><span className="cf-n" aria-hidden="true">{n}</span><span>{title}</span>{tag && <em>{tag}</em>}</p>
 );
 
+/* ══ comps v46: the details we match against the manuscript ════════════════════════════════════ */
+
+export const DETAILS_HEAD = "Details we match against your manuscript";
+export const WORDS_HINT = "A rough figure is fine. 300 pages is about 90,000 words.";
+export const FAME_HINT = "The best comps did well but aren’t the biggest books around. Agents see those in a lot of letters.";
+const GENRE_CHOICES = [...CANONICAL_GENRES].sort((a, b) => a.label.localeCompare(b.label, "en-GB"));
+
+/** The block under "Why it compares": the live line, then the seven fields (age and words for a book only). */
+export const CompDetailsBlock: React.FC<{ form: CompFormApi; match?: { book: MatchBook; now: number } }> = ({ form, match }) => {
+  const { f, set } = form;
+  const book = f.media === "book";
+  const m = match ? matchComp(form.draft, match.book, match.now) : null;
+  /* a stored genre outside the list (an older label) still shows as chosen */
+  const genreKnown = !f.genre || GENRE_CHOICES.some((g) => g.id === f.genre);
+  const ageKnown = !f.age || AGE_LABELS.includes(f.age);
+  return (
+    <section className="cf-sec cf-det" data-cf="section" data-section="details">
+      <h3 className="cf-deth" data-cf="details-head">{DETAILS_HEAD}</h3>
+      {m ? (
+        <div className="cf-live" data-cf="live" aria-live="polite">
+          <b data-cf="live-n">{`Shares ${m.n} of ${m.of} so far`}</b><Verdict46 m={m} />
+        </div>
+      ) : null}
+      <label className="cf-fld" htmlFor="cpv-f-genre">
+        <span>Genre</span>
+        <select id="cpv-f-genre" ref={form.detailsRef} value={f.genre} onChange={(e) => set({ genre: e.target.value })}>
+          <option value="">Choose</option>
+          {!genreKnown ? <option value={f.genre}>{genreDisplay(f.genre)}</option> : null}
+          {GENRE_CHOICES.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
+        </select>
+      </label>
+      {book ? (
+        <>
+          <label className="cf-fld" htmlFor="cpv-f-age" data-cf="book-only">
+            <span>Age category</span>
+            <select id="cpv-f-age" value={f.age} onChange={(e) => set({ age: e.target.value })}>
+              <option value="">Choose</option>
+              {!ageKnown ? <option value={f.age}>{f.age}</option> : null}
+              {AGE_LABELS.map((a) => <option key={a} value={a}>{a}</option>)}
+            </select>
+          </label>
+          <label className="cf-fld" htmlFor="cpv-f-words" data-cf="book-only">
+            <span>About how many words?</span>
+            <input id="cpv-f-words" inputMode="numeric" autoComplete="off" value={f.words} onChange={(e) => set({ words: e.target.value })} />
+            <small className="cf-hint">{WORDS_HINT}</small>
+          </label>
+        </>
+      ) : null}
+      <label className="cf-fld" htmlFor="cpv-f-period">
+        <span>Period</span>
+        <select id="cpv-f-period" value={f.period} onChange={(e) => set({ period: e.target.value })}>
+          <option value="">Choose</option>
+          {STORY_PERIODS.map((p) => <option key={p} value={p}>{p}</option>)}
+        </select>
+      </label>
+      <div className="cf-pair">
+        <label className="cf-fld" htmlFor="cpv-f-country">
+          <span>Country it’s set in</span>
+          <input id="cpv-f-country" autoComplete="off" maxLength={80} value={f.country} onChange={(e) => set({ country: e.target.value })} />
+        </label>
+        <label className="cf-fld" htmlFor="cpv-f-kind">
+          <span>Kind of place</span>
+          <select id="cpv-f-kind" value={f.kind} onChange={(e) => set({ kind: e.target.value })}>
+            <option value="">Choose</option>
+            {SETTING_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
+          </select>
+        </label>
+      </div>
+      <label className="cf-fld" htmlFor="cpv-f-fame">
+        <span>How well known is it?</span>
+        <select id="cpv-f-fame" value={f.fame} onChange={(e) => set({ fame: e.target.value })}>
+          <option value="">Choose</option>
+          {COMP_FAMES.map((k) => <option key={k} value={k}>{FAME_WORDS[k]}</option>)}
+        </select>
+        <small className="cf-hint">{FAME_HINT}</small>
+      </label>
+    </section>
+  );
+};
+
 export const CompFormBody: React.FC<{
   form: CompFormApi;
   first: boolean;
-}> = ({ form, first }) => {
+  /** comps v46: the manuscript the live line matches against (absent: no live line) */
+  match?: { book: MatchBook; now: number };
+  /** comps v46: the cover field, drawn under "Why it compares" (books only; the drawer supplies it) */
+  cover?: React.ReactNode;
+}> = ({ form, first, match, cover }) => {
   const { f, set, state } = form;
   const copy = FIELD_COPY[f.media];
   const enterSaves = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -338,6 +469,9 @@ export const CompFormBody: React.FC<{
           <small className="cf-hint" data-cf="note-hint">Just for you. Agents don&rsquo;t see this.</small>
         </label>
       </section>
+
+      {f.media === "book" && cover ? cover : null}
+      <CompDetailsBlock form={form} match={match} />
 
     </form>
   );

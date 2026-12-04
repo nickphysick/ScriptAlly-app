@@ -22,12 +22,13 @@ import type { CompDraft } from "../../../lib/comps";
 import type { CompRow } from "../../../lib/compsLibrary";
 import { HalfDrawer } from "../../shell/HalfDrawer";
 import { CompFormBody, CompFormFoot, TypeIcon, useCompForm } from "../CompForm";
+import type { MatchBook } from "../../../lib/compMatch";
 import { Close30, Media30 } from "../comps30/marks30";
 
 export const DRAWER_WIDTH = "min(640px, 54vw)";
 
 export type DrawerState =
-  | { mode: "edit"; key: string; focusNote?: boolean }
+  | { mode: "edit"; key: string; focusNote?: boolean; focusDetails?: boolean }
   | { mode: "add" };
 
 export const CompDrawer: React.FC<{
@@ -44,6 +45,8 @@ export const CompDrawer: React.FC<{
   onAdd: (draft: CompDraft, o: { again: boolean }) => void;
   onRemove: () => void;
   onShowExisting: (index: number) => void;
+  /** comps v46: the manuscript the form's live line matches against */
+  match?: { book: MatchBook; now: number };
 }> = (p) => {
   const { state, row } = p;
   const open = !!state && (state.mode === "add" || !!row);
@@ -56,6 +59,7 @@ export const CompDrawer: React.FC<{
     mode: state?.mode === "edit" ? "edit" : "add",
     initial: state?.mode === "edit" ? c : undefined,
     focusNote: state?.mode === "edit" && !!state.focusNote,
+    focusDetails: state?.mode === "edit" && !!state.focusDetails,
     existing: p.comps.map((x, index) => ({ title: x.title, index })),
     first,
     onSave: (d, o) => (state?.mode === "edit" ? p.onSave(d) : p.onAdd(d, o)),
@@ -95,7 +99,7 @@ export const CompDrawer: React.FC<{
 
   return (
     <HalfDrawer probe="comp" open={open} onClose={p.onClose} onDim={p.onClose} label={state?.mode === "edit" ? "Edit a comp" : "Add a comp"} width={DRAWER_WIDTH} head={head} foot={foot} bodyRef={bodyRef}>
-      {state ? <CompFormBody form={form} first={first} /> : null}
+      {state ? <CompFormBody form={form} first={first} match={p.match} /> : null}
     </HalfDrawer>
   );
 };
