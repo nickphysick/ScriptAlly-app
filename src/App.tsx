@@ -29,6 +29,7 @@ import { ComparableTitlesPage } from "./components/manuscripts/ComparableTitlesP
 import { VersionsV2Page } from "./components/versions/VersionsV2Page";
 import { QueryLettersPage } from "./components/letters/QueryLettersPage";
 import { MaterialsLock } from "./components/letters/MaterialsLock";
+import { MaterialsOverviewPage } from "./components/materials/overview/MaterialsOverviewPage";
 import { ImportPage } from "./components/import/ImportPage";
 import { BrandStudio } from "./components/BrandStudio";
 import { AddManuscriptFocusForm } from "./components/AddManuscriptFocusForm";
@@ -658,6 +659,9 @@ function AppContent() {
   const todoPage = todoPageForPath(path);
   const agentsDiscover = path === "/agents/discover";
   const manuscriptsComps = path === "/manuscripts/comps";
+  /* Materials overview v1 (4 Dec): bare `/materials` on a computer is the Overview; on a phone it stays the dock's
+     Materials tab (MaterialsRoute, in the "materials" stage below) */
+  const materialsOverview = routeBase(path) === "/materials" && !isPhoneNow;
   const manuscriptsVersions = path === "/manuscripts/versions";
 
   return (
@@ -801,8 +805,13 @@ function AppContent() {
         {/* Sidebar materials v1 (6 Nov) — the Materials section's own route. Query letters is a placeholder until the
             Query letters pack; Comparable titles and Submission packages keep their old addresses. */}
         {/* Phone app v5: below 768px `/materials` is the dock's Materials tab (MaterialsRoute chooses by width) */}
-        <StagePage name="materials" active={routeKey === "materials"}>
-          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials"} /></MaterialsLock></MaterialsRoute>
+        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview}>
+          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview} /></MaterialsLock></MaterialsRoute>
+        </StagePage>
+        {/* Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html): the section's index on a computer.
+            The same gate as the pages it leads to (read-only on Free). */}
+        <StagePage name="materials-overview" active={materialsOverview}>
+          <MaterialsLock page="overview"><MaterialsOverviewPage active={materialsOverview} /></MaterialsLock>
         </StagePage>
 
         {/* Secondary pages mount on demand (same lifecycle as the old conditional render).

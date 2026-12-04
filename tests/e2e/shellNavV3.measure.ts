@@ -18,12 +18,14 @@ import { openRoute } from "./measure";
 
 const WIDE = { width: 1512, height: 982 };
 const SIZES = [{ width: 1280, height: 800 }, WIDE, { width: 1728, height: 1117 }];
+/* materials overview v1 (4 Dec): the Overview first, then the book, then what you send; full names but Packages */
 const MATERIALS: [string, string, string][] = [
-  ["/materials/letters", "m-letters", "Letters"],
-  ["/queries/packages", "q-pkg", "Packages"],
-  ["/manuscripts/comps", "m-comps", "Comps"],
+  ["/materials", "m-overview", "Overview"],
+  ["/manuscripts", "m-ms", "Manuscripts"],
   ["/manuscripts/versions", "m-ver", "Versions"],
-  ["/manuscripts", "m-ms", "Manuscript"],
+  ["/materials/letters", "m-letters", "Query letters"],
+  ["/manuscripts/comps", "m-comps", "Comparable titles"],
+  ["/queries/packages", "q-pkg", "Packages"],
 ];
 const SHOTS = process.env.SNV3_SHOTS ?? "";
 
@@ -93,7 +95,7 @@ test.describe("shell nav v3 — the tab strip, measured", () => {
     ];
     const ORDER: Record<string, string[]> = {
       queries: ["q-centre", "q-responses", "q-analytics"], agents: ["a-list", "a-disc"],
-      materials: ["m-letters", "q-pkg", "m-comps", "m-ver", "m-ms"], tasks: ["list", "noteboard"],
+      materials: ["m-overview", "m-ms", "m-ver", "m-letters", "m-comps", "q-pkg"], tasks: ["list", "noteboard"],
     };
     const ids = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-shell="tabs"] [data-tab]')]
       .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map((e) => e.dataset.tab!));
@@ -125,10 +127,10 @@ test.describe("shell nav v3 — the tab strip, measured", () => {
     const ids = MATERIALS.map((m) => m[1]);
     expect(order(before)).toEqual(ids);
     expect(order(after), "the order is unchanged").toEqual(ids);
-    expect(Math.abs(after["m-letters"] - before["m-letters"]), "the first tab's left edge").toBeLessThan(0.5);
-    /* ⚠️ THE BRIEF'S LITERAL READING CANNOT HOLD WITH THE REF'S VALUES: Packages, left of Comps, moves by the old
-       current tab's growth (19px vs 16px type, 22 vs 16 padding) and its right lane. Recorded, not asserted. */
-    console.log("[SNV3-E2] Packages moved by", (after["q-pkg"] - before["q-pkg"]).toFixed(1), "px (Letters settled)");
+    expect(Math.abs(after["m-overview"] - before["m-overview"]), "the first tab's left edge").toBeLessThan(0.5);
+    /* ⚠️ THE BRIEF'S LITERAL READING CANNOT HOLD WITH THE REF'S VALUES: a tab right of the old current one moves by that
+       tab's growth (19px vs 16px type, 22 vs 16 padding) and its right lane. Recorded, not asserted. */
+    console.log("[SNV3-E2] Packages moved by", (after["q-pkg"] - before["q-pkg"]).toFixed(1), "px (Query letters settled)");
     /* the stronger claim that does hold: a tab left of BOTH the old and the new current tab never moves */
     await page.locator('[data-shell="tabs"] [data-tab="m-ms"]').click();
     await expect(page).toHaveURL(/\/manuscripts$/);
@@ -136,7 +138,7 @@ test.describe("shell nav v3 — the tab strip, measured", () => {
     const third = await lefts();
     console.log("[SNV3-E2] → on Manuscripts", JSON.stringify(third));
     expect(order(third), "the order is unchanged").toEqual(ids);
-    for (const id of ["m-letters", "q-pkg"]) expect(Math.abs(third[id] - after[id]), `${id} left of both`).toBeLessThan(0.5);
+    for (const id of ["m-overview"]) expect(Math.abs(third[id] - after[id]), `${id} left of both`).toBeLessThan(0.5);
     /* self-check: the current tab jumping to the front is seen */
     await addCss(page, '[data-shell="tabs"] .ws-fttab.is-cur { order: -1 }');
     const broken = await lefts();
@@ -161,6 +163,12 @@ test.describe("shell nav v3 — the tab strip, measured", () => {
             await page.evaluate((px) => {
               const slot = document.querySelector<HTMLElement>('[data-shell="page-slot"]');
               const s = document.createElement("span"); s.dataset.snv3Pill = ""; s.style.cssText = `display:inline-block;width:${px}px;height:36px;margin-right:10px`;
+              /* ⚠️ THE STAND-IN FOLDS AS THE REAL PILL DOES (materials overview v1, 4 Dec): the strip may plan on the pill
+                 folding to 38px (`planWithFolds` level 2, `data-fold` on the slot). A stand-in that never folds made the
+                 strip plan for room that never came — six full Materials names overlapped the search field. */
+              const fold = document.createElement("style"); fold.dataset.snv3Fold = "";
+              fold.textContent = '[data-shell="page-slot"][data-fold] [data-snv3-pill] { width: 38px !important }';
+              document.head.appendChild(fold);
               slot?.appendChild(s);
             }, w);
             await page.waitForTimeout(400);
@@ -176,10 +184,10 @@ test.describe("shell nav v3 — the tab strip, measured", () => {
       console.log(`[SNV3-F1]\n${rows.join("\n")}`);
       /* self-check: live resting tabs drawn wider than the fit measured them overlap the search field */
       await addCss(page, '[data-shell="tabs"] .ws-fttab:not(.is-cur) { padding: 0 90px !important }');
-      expect(fitProblems(await readTabs(page), "Manuscript").length, "the break (tabs wider than fitted) is seen").toBeGreaterThan(0);
+      expect(fitProblems(await readTabs(page), "Packages").length, "the break (tabs wider than fitted) is seen").toBeGreaterThan(0);
       await dropBreaks(page);
       await addCss(page, '[data-shell="tabs"] .ws-ftab .ws-ftn { display: inline-block; max-width: 30px; overflow: hidden }');
-      expect(fitProblems(await readTabs(page), "Manuscript").length, "the break (current name clipped) is seen").toBeGreaterThan(0);
+      expect(fitProblems(await readTabs(page), "Packages").length, "the break (current name clipped) is seen").toBeGreaterThan(0);
       await dropBreaks(page);
     });
   }

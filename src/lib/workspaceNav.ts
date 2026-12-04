@@ -27,9 +27,14 @@ import type { ShellChild, ShellHit, ShellSection } from "./workspaceShell";
 import { TODO_ROUTES } from "./todoRoutes";
 
 export interface WorkspaceNavInput {
-  /** The To-do board's own total. The ONLY count in the nav (Amendment 1, H5). */
+  /** The To-do board's own total. The only ATTENTION count in the nav (Amendment 1, H5). */
   todo: number;
+  /** The Materials rows' plain tallies in the rail panel (materials overview v1): how many of each the writer has,
+   *  for the book in scope. Not attention — drawn as plain figures, never as the To-do badge. */
+  materials?: MaterialsTallies;
 }
+
+export interface MaterialsTallies { manuscripts: number; versions: number; letters: number; comps: number; packages: number }
 
 /**
  * ⚠️ COUNTS ARE INJECTED, NEVER READ HERE. This file has no db imports, so the nav is unit-
@@ -99,22 +104,26 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
         { id: "a-disc", label: "Discover", path: "/agents/discover", icon: "compass", pro: "discover" },
       ],
     },
-    /* ⚠️ MATERIALS: what goes out with a query, then the book itself. The Pro marks are the PAGES' own (shell nav v3):
-       the three materials pages carry "materials", Versions "versions", Manuscripts none — so a Free writer's rail
-       click on Materials lands on Manuscripts. The section carries no mark. Comps and Packages keep their old
-       addresses (/manuscripts/comps, /queries/packages). `tabLabel` is the tab strip's short name only. */
+    /* ⚠️ MATERIALS (materials overview v1, 4 Dec; ref design-refs/materials-overview-v1.html): the Overview first and
+       the section's default, then the book (Manuscripts, Versions), then what goes out with a query (Query letters,
+       Comparable titles, Submission packages). `group` names the rail panel's plain label above a row; `tally` is the
+       row's plain count there, injected by the shell (never read here). The Pro marks are the PAGES' own: the
+       Overview and the three "what you send" pages carry "materials", Versions "versions", Manuscripts none, so a
+       Free writer's rail click on Materials lands on Manuscripts. Comps and Packages keep their old addresses
+       (/manuscripts/comps, /queries/packages). The tabs name each page in full but Packages. */
     {
       id: "materials",
       label: "Materials",
       icon: "mail",
-      def: "m-letters",
+      def: "m-overview",
       children: [
-        { id: "m-letters", label: "Query letters", tabLabel: "Letters", path: "/materials/letters", icon: "letter", pro: "materials" },
-        { id: "q-pkg", label: "Submission packages", tabLabel: "Packages", path: "/queries/packages", icon: "folder", pro: "materials" },
-        { id: "m-comps", label: "Comparable titles", tabLabel: "Comps", path: "/manuscripts/comps", icon: "books", pro: "materials" },
+        { id: "m-overview", label: "Materials overview", navLabel: "Overview", tabLabel: "Overview", path: "/materials", icon: "layers", pro: "materials" },
+        { id: "m-ms", label: "Manuscripts", path: "/manuscripts", icon: "library", group: "Your book", tally: input.materials?.manuscripts },
         /* Manuscripts v27 Part E — Versions on its own page. Pro, dormant under founding access. */
-        { id: "m-ver", label: "Versions", path: "/manuscripts/versions", icon: "versions", pro: "versions" },
-        { id: "m-ms", label: "Manuscripts", tabLabel: "Manuscript", path: "/manuscripts", icon: "library" },
+        { id: "m-ver", label: "Versions", path: "/manuscripts/versions", icon: "versions", pro: "versions", tally: input.materials?.versions },
+        { id: "m-letters", label: "Query letters", path: "/materials/letters", icon: "letter", pro: "materials", group: "What you send", tally: input.materials?.letters },
+        { id: "m-comps", label: "Comparable titles", path: "/manuscripts/comps", icon: "books", pro: "materials", tally: input.materials?.comps },
+        { id: "q-pkg", label: "Submission packages", tabLabel: "Packages", path: "/queries/packages", icon: "folder", pro: "materials", tally: input.materials?.packages },
       ],
     },
     /* ⚠️ ITS ROWS ARE `TODO_ROUTES` — the one definition of the To-do pages. The count rides the To-do list row

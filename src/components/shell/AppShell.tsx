@@ -22,10 +22,12 @@ import { PageBoundary } from "../PageBoundary";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
-  ArrowLeftRight, Book, BookCopy, CalendarDays, Compass, FilePenLine, LayoutGrid, Library, LineChart, ListChecks,
+  ArrowLeftRight, Book, BookCopy, CalendarDays, Compass, FilePenLine, Layers, LayoutGrid, Library, LineChart, ListChecks,
   Mail, MessageSquareText, Send, Settings, StickyNote, Sun, Users,
 } from "lucide-react";
 import { parchment } from "../../lib/designTokens";
+import { materialsTallies } from "../../lib/materialsOverview";
+import { scopedManuscript } from "../../lib/manuscriptSummary";
 import { ShellTopBar } from "./ShellV2";
 import { BetaStrip } from "./BetaStrip";
 import { DeletionBanner } from "../settings/DeletionBanner";
@@ -231,6 +233,8 @@ export const WORKSPACE_ICONS: Record<string, React.ReactNode> = {
   folder: <Book aria-hidden="true" />,
   /* Manuscripts v27 Part E — Versions: the mock's ⇆ */
   versions: <ArrowLeftRight aria-hidden="true" />,
+  /* materials overview v1 — the Overview row: the ref's stacked sheets */
+  layers: <Layers aria-hidden="true" />,
   /* Your notes v1 — the page's glyph; shell nav v3: the account menu's "Your notes" row draws it */
   notes: <MessageSquareText aria-hidden="true" />,
   settings: <Settings aria-hidden="true" />,
@@ -239,7 +243,7 @@ export const WORKSPACE_ICONS: Record<string, React.ReactNode> = {
 export const AppShell: React.FC<AppShellProps> = ({ routeKey, onNavigate, searchQuery, setSearchQuery, theme, children }) => {
   // The palette's corpus reads these — already in memory on every route (DbProvider), so the
   // palette never fetches. currentUser/logout feed the mobile you-menu (Mobile Pass 1).
-  const { agents, queries, manuscripts, activities, currentUser, logout, tasks, userTasks, taskFlags, entitlement } = useScriptAllyDb();
+  const { agents, queries, manuscripts, activities, currentUser, logout, tasks, userTasks, taskFlags, entitlement, versions: materialDocs, packages } = useScriptAllyDb();
 
   /* ⚠️ ONE FIGURE IN THE NAV NOW (Amendment 1, H5). The Queries attention count went with the
      filter children: with the sidebar carrying destinations rather than views, there is nothing
@@ -247,9 +251,16 @@ export const AppShell: React.FC<AppShellProps> = ({ routeKey, onNavigate, search
      its way to being a dashboard. `attentionCount` is NOT deleted — it still drives the hub's
      own filter and the parked mega panel. */
   const navCounts = useShellNavCounts();
+  /* materials overview v1: the Materials rows' plain tallies in the rail panel, for the book the pages show
+     (`scopedManuscript`, the pages' own resolver), re-read on every route like the pages read it */
+  const storedMs = useMemo(() => { try { return localStorage.getItem("scriptally_active_manuscript_id"); } catch { return null; } }, [routeKey]);
+  const tallies = useMemo(
+    () => materialsTallies(manuscripts, scopedManuscript(manuscripts, storedMs), materialDocs, packages),
+    [manuscripts, storedMs, materialDocs, packages],
+  );
   const sections = useMemo(
-    () => workspaceSections({ todo: navCounts.todo ?? 0 }),
-    [navCounts.todo],
+    () => workspaceSections({ todo: navCounts.todo ?? 0, materials: tallies }),
+    [navCounts.todo, tallies],
   );
 
   const stageRef = useRef<HTMLDivElement>(null);

@@ -43,7 +43,9 @@ export type ArtSlotName =
   | "dash-mentor-pointing"   // Dashboard feed v1: the Mentor and the chick, pointing, in the Top tip's header
   /* Workspace headers v1 (14 Nov): the navy header's drawing on six more workspace pages (the Corkboard reuses
      "corkboard-header") — placeholders until the cut-outs arrive */
-  | "responses-header" | "analytics-header" | "discover-header" | "comps-header" | "versions-header" | "manuscripts-header";
+  | "responses-header" | "analytics-header" | "discover-header" | "comps-header" | "versions-header" | "manuscripts-header"
+  /* Materials overview v1 (4 Dec): the Overview's navy header and its blush "What an agent sees" banner — placeholders */
+  | "materials-header" | "materials-guide";
 
 interface SlotBrief {
   /** The illustrator's brief, one line — rendered as the placeholder's own caption. */
@@ -196,6 +198,16 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
     caption: "The Comparable titles header — the Archivist carrying books, cut out, for the navy panel.",
     w: 190, h: 142,
     alt: "The Archivist hawk carrying a stack of books",
+  },
+  "materials-header": {
+    caption: "The Materials overview header — a hawk laying out a letter, a synopsis and pages, cut out, for the navy panel.",
+    w: 190, h: 142,
+    alt: "A hawk laying out a query letter, a synopsis and a sample of pages",
+  },
+  "materials-guide": {
+    caption: "The Materials overview banner — an agent's desk with a letter, a synopsis and opening pages, on blush.",
+    w: 132, h: 99,
+    alt: "An agent's desk with a query letter, a synopsis and opening pages",
   },
   "versions-header": {
     caption: "The Versions header — the Scribe writing in his book, cut out, for the navy panel.",

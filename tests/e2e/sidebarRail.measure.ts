@@ -43,8 +43,9 @@ async function stripTabs(page: Page): Promise<string[]> {
 test.describe("sidebar rail v1 — Phase 1, the nav model", () => {
   /* shell nav v3 (13 Nov): the strip is the section's pages in nav order, whichever is current */
   test("SR1.1 the tab strip follows the sections", async ({ page }) => {
-    const MATERIALS = ["Query letters", "Submission packages", "Comparable titles", "Versions", "Manuscripts"];
-    for (const [route, name] of [["/manuscripts", "Manuscript"], ["/manuscripts/versions", "Versions"], ["/materials/letters", "Letters"], ["/queries/packages", "Packages"]]) {
+    /* materials overview v1 (4 Dec): the Overview first; the tab names are full but Packages */
+    const MATERIALS = ["Materials overview", "Manuscripts", "Versions", "Query letters", "Comparable titles", "Submission packages"];
+    for (const [route, name] of [["/materials", "Overview"], ["/manuscripts", "Manuscripts"], ["/manuscripts/versions", "Versions"], ["/materials/letters", "Query letters"], ["/queries/packages", "Packages"]]) {
       await openRoute(page, route, WIDE);
       await expect(page.locator('[data-shell="tabs"] .ws-ftn')).toHaveText(name);
       const t = await stripTabs(page);
@@ -507,10 +508,11 @@ test.describe("sidebar materials v1 — the regrouped rail", () => {
     await expect(page.locator(".wsr-nav .wsr-sep")).toHaveCount(0);
     await expect(page.locator('[data-go="more"]')).toHaveCount(0);
     await page.locator('.wsr-ni[data-go="materials"]').click();
-    await expect(page).toHaveURL(/\/materials\/letters$/);
+    /* materials overview v1 (4 Dec): the section's default is the Overview */
+    await expect(page).toHaveURL(/\/materials$/);
     await expect(page.locator('.wsr-ni[data-go="materials"]')).toHaveClass(/wsr-on/);
     await expect(page.locator('.wsr-nav .wsr-on')).toHaveCount(1);
-    await expect(page.locator('[data-ql="page"]')).toBeVisible();
+    await expect(page.locator('.mov [data-mov="s1"]').first()).toBeVisible();
     await openRoute(page, "/manuscripts", WIDE);
     if (broken("lit")) await page.evaluate(() => document.querySelector(".wsr-ni[data-go=materials]")?.classList.remove("wsr-on"));
     await expect(page.locator('.wsr-ni[data-go="materials"]')).toHaveClass(/wsr-on/);
@@ -532,7 +534,7 @@ test.describe("sidebar materials v1 — the regrouped rail", () => {
     const names = await page.locator(".ws-pin .ws-ni").evaluateAll((els) => els.map((e) => (e.querySelector(".ws-lbl")?.textContent ?? "").trim()));
     console.log("[SR6.2] full sidebar rows", JSON.stringify(names));
     expect(names).toEqual(["Dashboard", "Queries", "Responses", "Analytics", "Contact list", "Discover",
-      "Query letters", "Submission packages", "Comparable titles", "Versions", "Manuscripts", "To-do list", "Corkboard"]);
+      "Overview", "Manuscripts", "Versions", "Query letters", "Comparable titles", "Submission packages", "To-do list", "Corkboard"]);
     await expect(page.locator('.ws-pin .ws-ni.on')).toHaveAttribute("aria-label", "Query letters");
     /* a founding writer sees no Pro mark */
     expect(await page.locator('[data-shell="pro"]').count()).toBe(0);
@@ -561,8 +563,9 @@ test.describe("sidebar rail v1 — the full sidebar's height", () => {
         cardBottom: card?.getBoundingClientRect().bottom ?? 0, vh: innerHeight, spare: nav.clientHeight - nav.scrollHeight };
     });
     console.log("[SR5]", JSON.stringify(r));
-    /* shell nav v3 (13 Nov): Dashboard and twelve pages, under five groups (Dashboard has no heading) */
-    expect(r.rows).toBe(13);
+    /* shell nav v3 (13 Nov): Dashboard and twelve pages, under five groups (Dashboard has no heading); materials
+       overview v1 (4 Dec) added the Overview: thirteen pages */
+    expect(r.rows).toBe(14);
     expect(r.heads, "four group headings").toBe(4);
     expect(r.card, "the full feedback card shows").toBe(true);
     expect(r.cut, "rows outside the nav's box").toEqual([]);

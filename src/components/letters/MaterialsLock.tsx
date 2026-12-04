@@ -25,7 +25,7 @@ import { readOnly } from "../../lib/entitlements";
 import type { ProFeature } from "../../lib/planRules";
 import "./materialsLock.css";
 
-export type MaterialsPage = "letters" | "comps" | "packages" | "scout";
+export type MaterialsPage = "letters" | "comps" | "packages" | "overview" | "scout";
 
 /**
  * PLAN RULES v1 — PRO WORK ON FREE IS READ-ONLY, NOT LOCKED AWAY. On Query letters, Comparable titles and Submission
@@ -33,10 +33,12 @@ export type MaterialsPage = "letters" | "comps" | "packages" | "scout";
  * and one line says so with a "See Pro plans" link. Nothing is deleted. The Scout is different: it is not the writer's
  * own work, so a Free writer gets the lock card, not a read-only view of it.
  */
-export const READ_ONLY_LINE: Record<"letters" | "comps" | "packages", string> = {
+export const READ_ONLY_LINE: Record<"letters" | "comps" | "packages" | "overview", string> = {
   letters: "Your query letters are kept and readable on Free. Writing and editing them is part of Pro.",
   comps: "Your comparable titles are kept and readable on Free. Adding and editing them is part of Pro.",
   packages: "Your submission packages are kept and readable on Free. Building and editing them is part of Pro.",
+  /* Materials overview v1 (4 Dec): the Overview takes the same gate as the pages it leads to */
+  overview: "Your materials are kept and readable on Free. Adding and editing them is part of Pro.",
 };
 
 export const LOCK_COPY: Record<"scout", { h: string; body: string; free: string }> = {
@@ -83,7 +85,7 @@ export const MaterialsLockGate: React.FC<{ page: MaterialsPage; locked: boolean;
   );
 };
 
-const FEATURE: Record<MaterialsPage, ProFeature> = { letters: "letters", comps: "comps", packages: "packages", scout: "scout" };
+const FEATURE: Record<MaterialsPage, ProFeature> = { overview: "letters", letters: "letters", comps: "comps", packages: "packages", scout: "scout" };
 
 /** The gate with the signed-in writer's entitlement (plan rules v1: the one resolver). Founding writers, paid Pro and
  *  trial accounts never see it. The nav's Pro mark for the same page (`navLockedFor`) is the same answer. */
