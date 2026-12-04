@@ -52,8 +52,10 @@ async function mutate(page: Page, lock: string) {
 const coverOf = (sel: string) => `(() => {
   const c = document.querySelector(${JSON.stringify(sel)});
   if (!c) return null;
-  const r = c.getBoundingClientRect(), img = c.querySelector('img'), jk = c.querySelector('[data-cp="jacket"]');
-  return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, t: getComputedStyle(c).transform, it: img ? getComputedStyle(img).transform : 'none',
+  const img = c.querySelector('img'), jk = c.querySelector('[data-cp="jacket"]');
+  /* the LAID-OUT size (offsetWidth/Height): the podium tilts its whole card, which would swell a bounding box; a tilt on
+     the cover itself is read separately, from its computed transform */
+  return { w: c.offsetWidth, h: c.offsetHeight, t: getComputedStyle(c).transform, it: img ? getComputedStyle(img).transform : 'none',
     draws: img ? 'img' : jk ? 'jacket' : 'nothing', src: img ? img.getAttribute('src') : null };
 })()`;
 const cardSel = (k: string) => `[data-cp="page"] [data-cp="card"][data-key="${k}"]`;
