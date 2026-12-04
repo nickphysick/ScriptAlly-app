@@ -172,4 +172,7 @@ R3 failed once in the combined run before any check: its seed script got `auth/i
 
 ## Deploy (dev hosting only)
 
-DEPLOY
+- **What dev served before:** `index-CmPoGjsw.js`. Dev had moved since Step 0 (another session's deploy at 17:57): the line `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2` at `a4ae0d8bf` (comps v51 and Materials overview v2 over my `…-qlh1`). Confirmed by rebuilding that tip in a clean scratch checkout: `index-CmPoGjsw.js`.
+- **The new line:** `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1` = that tip + `next-cell-pill-v1` (`668bbc204`), merge `c0701d69c`, no conflicts. On it: tsc clean; nextCell172, closeNrmn, birdsCard, nudgeCloseOneRule, qcRow170Dom, qcv1723, stageColours 98/98. Pushed; built from the clean pushed tip (`npm run build:dev`).
+- **Deployed:** `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`, guarded on dev still serving `index-CmPoGjsw.js`. **Dev now serves `index-7b4EQl7d.js`**, the hash of that build. Its Query Centre chunk (`AppRoot-fzVZC8Cp.js`) carries `qld-pc` and "Consider closing" and no `.qld-nx`; its CSS carries the pill's rules. Hosting only: no rules, no functions, nothing to prod.
+- The branch's `cfe30fd19` (on `query-list-headings-v1`) is not on the served line; its cherry-pick `2b0b24eb7` is.
