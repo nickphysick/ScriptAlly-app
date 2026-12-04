@@ -5,8 +5,8 @@
  * Comparable titles v46: the ref's marks (design-refs/comps-v46/comparable-titles-v46.html — `I`, `TICK`, `BAR`, `DOTS`,
  * `CK`, `NOK`, `CHEV`, `mark()`, `cover()`), drawn as the ref draws them. Book, film and TV are an icon, never a colour.
  *
- * ⚠️ THE COVER IS AN UPLOADED THUMBNAIL OR THE BLANK COVER-SHAPED PANEL WITH THE KIND ICON. The ref's drawn placeholder
- *    covers (`art()` and its palette) are sample art and are not ported.
+ * ⚠️ THE COVER IS AN UPLOADED THUMBNAIL OR, FROM v51, THE TYPED JACKET (below). The refs' drawn placeholder covers
+ *    (v46's `art()`, v51's `JKP` and `L0`–`L5`) are stand-ins for uploaded covers and are not ported.
  */
 import React from "react";
 import type { CompKind } from "../../../lib/compsLibrary";
@@ -67,9 +67,44 @@ export const Postmark46: React.FC<{ pct: number; className?: string }> = ({ pct,
   </span>
 );
 
-/** The cover: the uploaded thumbnail, or the blank cover-shaped panel with the kind icon. */
-export const Cover46: React.FC<{ url?: string | null; kind: CompKind; className?: string }> = ({ url, kind, className }) => (
-  <span className={`cp46-cvi${url ? "" : " is-none"}${className ? ` ${className}` : ""}`} data-cp="cover" data-has={url ? "1" : "0"}>
-    {url ? <img className="cp46-cv" alt="" src={url} loading="lazy" /> : <Ic46 n={kind} />}
+/* ══ comps v51 (design-refs/comps-v51/comparable-titles-v51.html): proper covers, the typed jacket, the wash, the meter ══
+ * ⚠️ A COVER IS UPRIGHT AND FLAT, as a book site shows it: no tilt, no spine shading, no sheen (the ref's v51 block,
+ *    `body.cs-plain`). Its size is the place's (card 84 × 126, the Scout's example 120 × 180, the drawer head 48 × 72,
+ *    the podium 52 × 78, the add/edit drawer's preview unchanged at 64 × 96), set in comps46.css.
+ * ⚠️ A COMP WITH NO COVER SHOWS THE TYPED JACKET (the ref's `jacket()`, its `c.art == null` branch): a cloth colour
+ *    picked from `CLOTH51` by `hsh51` of the title, a thin inset frame, the title in the typewriter face, a short rule,
+ *    the author, the kind's icon in a ring. Its type is sized from the cover's width (`100cqw / 12`). It is decoration:
+ *    `aria-hidden`; the real title and author are the text beside it. The ref's drawn sample covers (`JKP`, `L0`–`L5`)
+ *    are stand-ins for uploaded covers and are not ported.
+ */
+
+/** The ref's five cloth colours, in its order. */
+export const CLOTH51 = ["#e9dfcb", "#edd3c8", "#d5dfe9", "#e6e1d9", "#f0e3c4"] as const;
+/** The ref's `hsh()`, exactly: a stable hash of a string (by code point, first UTF-16 unit of each). */
+export const hsh51 = (s: string): number => {
+  let h = 7;
+  for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+};
+/** A title's cloth colour: the same title always gets the same one of the five. */
+export const clothFor = (title: string): string => CLOTH51[hsh51(title) % CLOTH51.length];
+/** The jacket's author line: a film's "dir. " is dropped (the ref's `by`). */
+export const jacketBy = (author?: string): string => (author ?? "").trim().replace(/^dir\. /, "");
+
+/** The typed jacket a comp shows when it has no cover. */
+export const Jacket51: React.FC<{ title: string; author?: string; kind: CompKind }> = ({ title, author, kind }) => (
+  <span className="cp51-jk" aria-hidden="true" data-cp="jacket" style={{ "--jk-bg": clothFor(title) } as React.CSSProperties}>
+    <span className="cp51-jk-f" />
+    <span className="cp51-jk-t">{title}</span>
+    <span className="cp51-jk-r" />
+    <span className="cp51-jk-a">{jacketBy(author)}</span>
+    <span className="cp51-jk-k"><Ic46 n={kind} /></span>
+  </span>
+);
+
+/** The cover: the uploaded thumbnail, or the typed jacket. */
+export const Cover46: React.FC<{ url?: string | null; kind: CompKind; title: string; author?: string; className?: string }> = ({ url, kind, title, author, className }) => (
+  <span className={`cp46-cvi${url ? "" : " is-jk"}${className ? ` ${className}` : ""}`} data-cp="cover" data-has={url ? "1" : "0"}>
+    {url ? <img className="cp46-cv" alt="" src={url} loading="lazy" /> : <Jacket51 title={title} author={author} kind={kind} />}
   </span>
 );

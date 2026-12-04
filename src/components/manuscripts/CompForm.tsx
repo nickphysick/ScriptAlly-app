@@ -320,14 +320,14 @@ export const WORDS_HINT = "A rough figure is fine. 300 pages is about 90,000 wor
 export const FAME_HINT = "The best comps did well but aren’t the biggest books around. Agents see those in a lot of letters.";
 const GENRE_CHOICES = [...CANONICAL_GENRES].sort((a, b) => a.label.localeCompare(b.label, "en-GB"));
 
-/** comps v46 §5: the cover field (books only): the thumbnail or the blank panel, "Choose a picture", "Remove it". */
+/** comps v46 §5: the cover field (books only): the thumbnail or (v51) the typed jacket, "Choose a picture", "Remove it". */
 export const CoverField: React.FC<{ form: CompFormApi }> = ({ form }) => {
   const fileRef = useRef<HTMLInputElement | null>(null);
   return (
     <div className="cf-fld cf-cover" data-cf="cover">
       <span id="cpv-l-cover">Cover</span>
       <div className="cf-cvup">
-        <Cover46 url={form.coverShown} kind="book" className="is-form" />
+        <Cover46 url={form.coverShown} kind="book" title={form.draft.title} author={form.draft.author} className="is-form" />
         <div className="cf-cvx">
           <span className="cf-cvb">
             <button type="button" className="cv-ghost" data-cf="cover-choose" aria-describedby="cpv-cover-line" onClick={() => fileRef.current?.click()}>Choose a picture</button>

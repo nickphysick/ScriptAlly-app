@@ -125,15 +125,20 @@
 :is(.cp46, .cp46-layer) .cp46-vd svg { flex: none; width: 17px; height: 17px; }
 :is(.cp46, .cp46-layer) .cp46-vd.is-rec { font-weight: 600; color: var(--c46-ink); }
 
-/* the cover: a small thumbnail, or the blank cover-shaped panel with the kind icon */
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi { position: relative; display: block; flex: none; width: 58px; height: 87px; }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi::after { content: ""; position: absolute; inset: 0; border-radius: 2px 4px 4px 2px; box-shadow: inset 3px 0 0 rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(0, 0, 0, .08); pointer-events: none; }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cv { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 6px 10px -4px rgba(28, 19, 15, .5); }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi.is-none { display: grid; place-items: center; border-radius: 2px 4px 4px 2px; background: #fff; color: #8a7d73; }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi.is-none::after { box-shadow: inset 0 0 0 1px #d9d1c5; }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi.is-none svg { width: 22px; height: 22px; }
+/* the cover (comps v51): upright and flat, as a book site shows it — radius 2, a 1px edge and a small soft shadow
+   (the ref's `body.cs-plain :is(.ct,.spv) .cvi`). An uploaded thumbnail, or the typed jacket sized from its width. */
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi { position: relative; display: block; flex: none; width: 84px; height: 126px; container-type: size; overflow: hidden; border-radius: 2px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .14), 0 2px 5px rgba(28, 19, 15, .16); }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cv { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the typed jacket (the ref's `.jk` › `.jk.proof`, with v51's flat ending: radius 2, no sheen, no grain) */
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; background: var(--jk-bg); color: #2e2622; font-size: calc(100cqw / 12); }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-f { position: absolute; inset: .65em; border: .5px solid rgba(46, 38, 34, .45); border-radius: .1em; }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-t { position: absolute; left: 1.5em; right: 1.3em; top: 2em; text-align: center; font: 400 1.14em/1.22 var(--sp-type); letter-spacing: 0; overflow-wrap: anywhere; }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-r { position: absolute; left: 50%; top: 52%; width: 2.2em; margin-left: -1.1em; border-top: .5px solid rgba(46, 38, 34, .55); }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-a { position: absolute; left: 1.3em; right: 1.3em; top: calc(52% + .9em); text-align: center; font: 400 .7em/1.2 var(--sp-type); letter-spacing: .02em; opacity: .8; overflow-wrap: anywhere; }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-k { position: absolute; left: 50%; bottom: 1.25em; width: 2.3em; height: 2.3em; margin-left: -1.15em; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 .5px rgba(46, 38, 34, .5); }
+:is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-k svg { width: 1.25em; height: 1.25em; stroke-width: 1.6; }
 :is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi.is-small { width: 40px; height: 60px; }
-:is(.cp46, .cp46-layer, .cv-layer.cf) .cp46-cvi.is-small svg { width: 17px; height: 17px; }
 
 /* the postmark (the podium's; a ranked card's is smaller) */
 :is(.cp46, .cp46-layer) .cp46-pmark { position: absolute; top: -18px; right: -14px; width: 96px; height: 96px; transform: rotate(9deg); color: var(--c46-navy); }
@@ -168,8 +173,7 @@
 .cp46 button.cp46-podc:hover .cp46-pcard, .cp46 button.cp46-podc:focus-visible .cp46-pcard { transform: translateY(-6px) rotate(0); box-shadow: 0 0 0 1px #d9d1c5, 0 22px 30px -16px rgba(28, 19, 15, .4); }
 .cp46 button.cp46-podc:focus-visible { outline: 0; }
 .cp46 button.cp46-podc:focus-visible .cp46-pcard { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.cp46 .cp46-pcard > .cp46-cvi { width: 46px; height: 69px; margin: 0 0 12px; }
-.cp46 .cp46-pcard > .cp46-cvi.is-none { background: var(--c46-oat); }
+.cp46 .cp46-pcard > .cp46-cvi { width: 52px; height: 78px; margin: 0 0 12px; }
 .cp46 .cp46-pcard b { display: block; padding-right: 76px; font: 600 21px/1.25 var(--c46-serif); overflow-wrap: anywhere; }
 .cp46 .cp46-pcard > span:not(.cp46-cvi):not(.cp46-pmark) { display: block; margin-top: 2px; font: 400 15px/1.4 var(--c46-serif); color: var(--sp-quiet); }
 .cp46 .cp46-pcard > span.cp46-pres { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #d9d1c5; font-size: 16px; color: var(--c46-ink); }
@@ -209,10 +213,7 @@
 
 /* ══ the comp's drawer (portalled) ══════════════════════════════════════════════════════════════════════════════ */
 .cp46-layer.cp46-dh { position: relative; display: flow-root; min-height: 110px; padding: 22px 24px; background: var(--c46-navy); color: var(--c46-cream); }
-.cp46-layer.cp46-dh .cp46-cvi { float: left; width: 44px; height: 66px; margin: 0 16px 0 0; }
-.cp46-layer.cp46-dh .cp46-cvi.is-none { background: rgba(244, 238, 229, .12); color: #f4eee5; }
-.cp46-layer.cp46-dh .cp46-cvi.is-none::after { box-shadow: inset 0 0 0 1px rgba(244, 238, 229, .3); }
-.cp46-layer.cp46-dh .cp46-cvi.is-none svg { width: 18px; height: 18px; }
+.cp46-layer.cp46-dh .cp46-cvi { float: left; width: 48px; height: 72px; margin: 0 16px 0 0; }
 .cp46-layer.cp46-dh .cp46-dhx { padding-right: 44px; }
 .cp46-layer.cp46-dh h3.cp46-dtl { margin: 0; font: 400 24px/1.1 var(--c46-type) !important; color: var(--c46-cream) !important; overflow-wrap: anywhere; }
 .cp46-layer.cp46-dh small { display: block; margin-top: 6px; font: italic 400 14px/1.35 var(--c46-serif); color: rgba(244, 238, 229, .8); }
@@ -313,7 +314,7 @@
 }
 .cv-layer.cf .cf-fld select:focus { box-shadow: var(--sp-fld-focus); }
 
-/* the cover field (CompForm `CoverField`, books only): the thumbnail or the blank panel, then the two actions */
+/* the cover field (CompForm `CoverField`, books only): the thumbnail or the typed jacket, then the two actions */
 .cv-layer.cf .cf-cover { margin-top: 28px; }
 .cv-layer.cf .cf-cvup { display: flex; gap: 16px; align-items: flex-start; }
 .cv-layer.cf .cp46-cvi.is-form { width: 64px; height: 96px; }

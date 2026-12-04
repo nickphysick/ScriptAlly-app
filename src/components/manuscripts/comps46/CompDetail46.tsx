@@ -51,7 +51,7 @@ export const CompDetail46: React.FC<{
   const q = row?.queries.length ?? 0;
   const head = row && c ? (
     <div className="cp30-layer cp46-layer cp46-dh" data-cp="detail-head">
-      <Cover46 url={c.coverUrl} kind={row.kind} className="is-head" />
+      <Cover46 url={c.coverUrl} kind={row.kind} title={c.title} author={c.author} className="is-head" />
       <div className="cp46-dhx">
         <h3 className="cp46-dtl" data-cp="detail-title">{c.title}</h3>
         <small data-cp="detail-sub">{[MEDIA_WORD[c.media ?? "book"], c.author, c.publisher, c.year ? String(c.year) : ""].filter(Boolean).join(" · ")}</small>

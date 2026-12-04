@@ -4,7 +4,7 @@
  *
  * Comparable titles v46 §6: the podium, below the library — the top three comps (`podiumOf`) as tilted paper cards on
  * three typewriter-numbered steps (2nd · 1st · 3rd), the navy postmark with the percentage, the heading "The podium"
- * on the navy base, and the line under it. v46 adds each card's cover (or the blank panel) and its verdict line.
+ * on the navy base, and the line under it. v46 adds each card's cover (v51: or the typed jacket) and its verdict line.
  * Ported from v32's podium (retired with comps32/).
  *
  * ⚠️ PLACES ARE `podiumOf`'s (lib/compsShelf): equal percentages share a place and say "equal". Percentages are
@@ -54,7 +54,7 @@ export const CompsPodium46: React.FC<{
               onClick={() => onOpen(r.key)}>
               <span className="cp46-pcard">
                 <Postmark46 pct={p.pct} />
-                <Cover46 url={r.comp.coverUrl} kind={r.kind} className="is-pod" />
+                <Cover46 url={r.comp.coverUrl} kind={r.kind} title={r.comp.title} author={r.comp.author} className="is-pod" />
                 <b data-cp="podium-title">{r.comp.title}</b>
                 <span>{[r.comp.author?.trim(), r.comp.year ? String(r.comp.year) : ""].filter(Boolean).join(" · ")}</span>
                 <span className="cp46-pres" data-cp="podium-res">{r.askedForMore} of {r.queries.length} agents asked for more</span>

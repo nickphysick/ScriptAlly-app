@@ -154,7 +154,7 @@ export const CompsDesk46: React.FC<{
               <p className="cp46-sd-l">{SCOUT_LINE46}</p>
               <div className="cp46-sg" data-cp="scout-example">
                 <div className="cp46-sg-t">
-                  <Cover46 kind="book" url={null} className="is-small" />
+                  <Cover46 kind="book" url={SCOUT_EXAMPLE.coverUrl} title={SCOUT_EXAMPLE.title} author={SCOUT_EXAMPLE.author} className="is-small" />
                   <div className="cp46-sg-x"><b>{SCOUT_EXAMPLE.title}</b><em>{`${SCOUT_EXAMPLE.author} · ${SCOUT_EXAMPLE.year}`}</em></div>
                   <span className="cp46-pill is-small" data-cp="scout-example-pill">Example</span>
                 </div>

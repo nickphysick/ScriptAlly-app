@@ -91,7 +91,7 @@ export const CompCard46: React.FC<{
     <div className="cp46-ct" data-cp="card" data-key={row.key} data-status={m.status} data-kind={row.kind}>
       {ranked ? <Postmark46 pct={compRate(row) ?? 0} className="is-card" /> : null}
       <div className="cp46-ct-top">
-        <Cover46 url={c.coverUrl} kind={row.kind} />
+        <Cover46 url={c.coverUrl} kind={row.kind} title={c.title} author={c.author} />
         <div className="cp46-ct-tx">
           <button type="button" className="cp46-ct-n cp46-open" data-cp="card-open" data-cx-key={`card:${row.key}`} onClick={onOpen}>{c.title}</button>
           <span className="cp46-ct-b" data-cp="card-by">{[c.author?.trim(), c.year ? String(c.year) : ""].filter(Boolean).join(" · ")}</span>
