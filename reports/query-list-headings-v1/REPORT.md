@@ -5,7 +5,7 @@ Nick's ruling, 4 Dec 2026: "go with birds eye lines". Branch `query-list-heading
 ## False premises and things found at Step 0
 
 1. **Dev no longer served `ebc10e1e2`.** At 12:37Z dev served `index-CGzITZhg.js`, built from `comps-v46` (99c56da28's code, cut from ebc10e1e2). This branch is cut from the pushed tip of `comps-v46` (195fc1e0b). Its diff from ebc10e1e2 does not touch `QcPage151.tsx`, `queryListDefault.css`, `smart172.ts` or the measure, so the brief's line numbers held.
-2. **The comps-v46 deploy dropped Materials overview v1 from dev.** `dev/line-…-qrd1-mov1` (a56ce941a, deployed 12:06Z) is not an ancestor of `comps-v46`. This branch's deploy line is built on what dev serves, so Materials overview stays off dev. That needs Nick's ruling. This branch does not fix it.
+2. **Materials overview v1 was briefly off dev.** The comps-v46 deploy at 12:25Z did not contain `dev/line-…-qrd1-mov1`. By deploy time another session had merged both into `dev/line-…-qrd1-cv46-mov1` (585c051ee), and dev served that. This branch's deploy is built on that line, so dev now carries comps-v46, Materials overview and these headings.
 3. **CLAUDE.md says "Direct-to-main only, no feature branches".** Its Deployment section also says "merge yours into it as a new branch". The brief and the established dev-line practice use branches, so I followed the brief.
 4. **`qldFixture.mjs` has six campaigns, not four.** It also has `undated` and `v142`, added by Desktop Birds-eye v1.4.1/v1.4.2. The new locks use the brief's four. The existing `campaigns at …` test still loops over all six, and its `WANT` table has no `undated` entry. So it throws `Cannot read properties of undefined (reading 'offer')` at `undated`. This happens on every build. It is the only red in that test: one, week, fort and full pass. I did not fix it. It needs `WANT` rows for `undated` and `v142` (or the loop narrowed), and that change belongs to the v1.4.x measures.
 5. Every other premise in 0.4 and 0.5 held. The other readers of the heading (`qc1533`, `qc154`, `lf1`, `pc3`, `deskBirdsV14x` measures) read Group = Status or Birds-eye. They are untouched.
@@ -82,6 +82,16 @@ All in `shots/`:
 - `before-` / `after-{one,week,fort,full}-{1440,1280}.png`: the whole card. These are taken with the window made 3200px tall, because the list scrolls inside the page.
 - `before-` / `after-close-open-{1440,1280}.png`: Consider closing, opened.
 
+## Deploy (dev hosting only)
+
+1. **Checked what dev was serving.** It served `index-CjrvFJ-Z.js`. A clean `build:dev` of `origin/dev/line-…-qrd1-cv46-mov1` at 585c051ee gave the same hash, so that is the line dev was built from.
+2. **Built a new line.** Created `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1`, which merges this branch onto that line with no conflicts, and pushed it at c68a39a12.
+3. **Gated the merged line.** In a clean checkout of the pushed tip: tsc exit 0, and `build:dev` passed with no errors.
+4. **Deployed.** The deploy command first re-checked that dev still served the expected bundle. It then ran `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`.
+5. **Confirmed.** Dev now serves `index-lj9pFgO2.js`, the hash from that build.
+
+Nothing else was deployed: no rules, no functions, nothing to prod.
+
 ## Chosen here, not in the brief
 
 - **Pile reason never wraps.** It is `white-space: nowrap` with an ellipsis, so a long reason cannot break the fixed 34px. No reason clips at 1280 today.
@@ -91,6 +101,5 @@ All in `shots/`:
 
 ## Left
 
-- Materials overview v1 is off dev (item 2): it needs a ruling and a merge onto the line.
 - The `campaigns at …` test has no `WANT` rows for `undated` or `v142` (item 4).
 - Closed's Hide when open (top-level) is not separately measured. Its rule is the same `margin-left: auto` path as No action needed's reason.
