@@ -220,11 +220,12 @@ const LOCKS: Lock[] = [
     const btn = page.locator('[data-cp="page"] [data-cp="scout-btn"]');
     const before = await btn.getAttribute("aria-pressed");
     await btn.click();
-    await page.waitForTimeout(800);
+    /* the snackbar is waited for (at most 4 s), never read after a fixed pause: under load it can be late */
+    const said = await page.waitForFunction(() => [...document.querySelectorAll('.sa-toast, [data-pa="snack"]')].some((e) => /We’ll let you know when the Scout is ready\./.test(e.textContent ?? "")),
+      null, { timeout: 4000 }).then(() => true).catch(() => false);
     const after = [await btn.getAttribute("aria-pressed"), (await btn.textContent())?.trim()];
-    const toast = await ev<string>(page, `[...document.querySelectorAll('[role="status"], [role="alert"], .toast, [data-toast]')].map((e) => e.textContent).join(' | ')`);
     check("M6", vp, "pressed: “We’ll let you know”", after, ["true", "We’ll let you know"]);
-    check("M6", vp, "the snackbar's words, as today", /We’ll let you know when the Scout is ready\./.test(toast), true);
+    check("M6", vp, "the snackbar's words, as today", said, true);
     await btn.click();
     await page.waitForTimeout(800);
     check("M6", vp, "pressed again: back as it was", await btn.getAttribute("aria-pressed"), before);
