@@ -28,6 +28,8 @@
  * and toggle fit on one line; when they don't (measured, `ResizeObserver` on the band row — never a breakpoint, so it
  * holds at any zoom) it drops onto its own line under the title, inside the band, and the toggle keeps the first line.
  *
+ * DASHBOARD CLEAN-UP v1.1: a lone axis label is the LAST label, so it is right-aligned at its week like every other last
+ * label (Sent with one week drew its lone "Today" from the week's x with no transform, past the plot's right edge).
  * DASHBOARD CLEAN-UP v1: on Between rounds the "Today" axis label is measured clear of the 0 circle (8px from its ring),
  * right-aligned to the plot's edge or further left — never a fixed width. Ordinary chart and first point unchanged.
  *
@@ -386,7 +388,7 @@ export const Dash2Active: React.FC<{
                   ? <span key={l.i} ref={todayRef} data-d2="axis" data-clear="1" className="is-today" style={{ left: todayRight, transform: "translateX(-100%)" }}>{l.text}</span>
                   : <span key={l.i} ref={l.text === "Today" ? todayRef : undefined} data-d2="axis" className={l.text === "Today" ? "is-today" : undefined}
                     data-yield={clearToday && yieldPrev && k === labels.length - 2 ? "1" : undefined}
-                    style={{ left: xs[l.i], transform: k === 0 ? "none" : k === labels.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
+                    style={{ left: xs[l.i], transform: k === labels.length - 1 ? "translateX(-100%)" : k === 0 ? "none" : "translateX(-50%)",
                       ...(clearToday && yieldPrev && k === labels.length - 2 ? { visibility: "hidden" as const } : null) }}>{l.text}</span>
               ))}
             </div>
