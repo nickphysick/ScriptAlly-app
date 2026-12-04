@@ -191,7 +191,7 @@ The Dashboard was left open throughout. Other pages were reached by in-app navig
 | One write: a recorded reply (new bundle) | 24 → 27 (+3) | 2 → 4 (+2) |
 | The import (2 agents, 2 queries) | 36 → 104 (+68) | 8 → 25 (+17) |
 
-The feed rebuilds once a minute when idle, as designed. Dash58 rendered one more time than the clock explains over the idle window. That is a snapshot or another timer, not the minute clock; not chased. Before Feed live the idle figure was 0 by construction (no clock); the cost is one feed rebuild per minute.
+The feed rebuilds once a minute when idle, as designed. Dash58 rendered one more time than the clock explains over the idle window. Its source is not the minute clock. **OPEN** (Nick, 4 Dec: leave it): the cause is unidentified, possibly a snapshot listener or another timer. Before Feed live the idle figure was 0 by construction (no clock); the cost is one feed rebuild per minute.
 
 #### Seen on the way (pre-existing, not Feed live's, not changed)
 
@@ -200,7 +200,7 @@ The feed rebuilds once a minute when idle, as designed. Dash58 rendered one more
 
 #### Test data
 
-All created on dev in this run and removed through the app: agents Feedlive Probe, Feedlive Second, Feedlive Third, Feedlive Import A, Feedlive Import B, with their queries. Harriet Vane-Coe's reply was undone. William Tan's two test nudges were deleted as steps and its close was undone, so William Tan is as it was. What stays: the feed's narration rows (added, updated, removed, the import). One row, "You added Feedlive Third", carries the shimmed `recordedAt` of 14:27 today, so it sits at the top of Today until then.
+All created on dev in this run and removed through the app: agents Feedlive Probe, Feedlive Second, Feedlive Third, Feedlive Import A, Feedlive Import B, with their queries. Harriet Vane-Coe's reply was undone. William Tan's two test nudges were deleted as steps and its close was undone, so William Tan is as it was. What stays: the feed's narration rows (added, updated, removed, the import). The one row carrying the shimmed `recordedAt` (14:27), "You added Feedlive Third" (`act-added-agent-agent-ybka2qhqc`), was deleted on dev after the run, so nothing on Today sits in the future. The shim lived only in that browser tab (`window.Date` replaced from the console) and was removed there. It was never in source, so no commit carries it.
 
 ## The prod rules diff (Nick to deploy before this code reaches prod)
 
@@ -221,6 +221,9 @@ All created on dev in this run and removed through the app: agents Feedlive Prob
 Prod's `isValidActivity` already lets an unknown key through on create, so new code on old prod rules would create rows fine. A set over an existing row that changes `recordedAt` would be refused, but no client path does that.
 
 ## Deferred, with owners
+
+- **The unexplained idle Dash58 render** (Phase 4 render counts): OPEN, left by ruling. Owner: a later pass, if it matters.
+- **Query history's real send day:** briefed in docs/briefs/query-history-real-dates.md. Owner: Nick to choose the option.
 
 - **"passed on Tidewrack on Sat 28 Nov"** reads "on" twice; **"Your full manuscript is with X on Sat 28 Nov"** puts the date after a state, not an act. Both follow the brief's rule ("straight after the main clause and its names"). Rewording either is a new sentence, which the brief rules out. Owner: Nick to rule.
 - **The Versions v7 follow-ups off dev** (false premise 1). Owner: Nick / the Versions v7 stream.
