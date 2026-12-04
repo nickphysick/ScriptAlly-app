@@ -288,11 +288,14 @@ L9 (`tests/e2e/comps46.measure.ts`) already proves upload, the cover on the card
 - [ ] **Attachments on prod:** unchanged by this work. `storage.rules`' attachments rules are as they were.
 - [ ] **Order:** rules before the hosting that carries comps v46. Otherwise covers and the three manuscript fields
       fail on prod.
+- [ ] **Covers have only been proved on the emulator** (L9 and the rules suite), never on a real bucket: dev has no
+      Storage and, by Nick's ruling of 4 Dec, will not get it. So the first prod deploy of comps v46 needs the cover
+      check run on prod straight after the Storage rules go out: upload a cover, see it on the card, in the drawer head
+      and on the podium card, then "Remove it" and confirm the stored file is gone.
 - [ ] Unrelated to this work, still noted: `storage.rules`' `betaFeedback` match and its terminal deny sit outside
       `match /b/{bucket}/o` (§1.8).
 
-### For dev, once Nick has run Get Started
+### Dev covers: off, by ruling (4 Dec)
 
-- [ ] `firebase deploy --only storage --config firebase.dev.json --project scriptally-dev`, from a clean checkout of
-      `comps-v46`.
-- [ ] Then run the dev check above.
+Nick's ruling: leave dev covers off. Storage is not to be set up on the dev project and no Storage rules go to dev.
+`storage.dev.rules` and its tests stay on the branch as they are.
