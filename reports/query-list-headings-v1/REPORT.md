@@ -7,7 +7,7 @@ Nick's ruling, 4 Dec 2026: "go with birds eye lines". Branch `query-list-heading
 1. **Dev no longer served `ebc10e1e2`.** At 12:37Z dev served `index-CGzITZhg.js`, built from `comps-v46` (99c56da28's code, cut from ebc10e1e2). This branch is cut from the pushed tip of `comps-v46` (195fc1e0b). Its diff from ebc10e1e2 does not touch `QcPage151.tsx`, `queryListDefault.css`, `smart172.ts` or the measure, so the brief's line numbers held.
 2. **Materials overview v1 was briefly off dev.** The comps-v46 deploy at 12:25Z did not contain `dev/line-…-qrd1-mov1`. By deploy time another session had merged both into `dev/line-…-qrd1-cv46-mov1` (585c051ee), and dev served that. This branch's deploy is built on that line, so dev now carries comps-v46, Materials overview and these headings.
 3. **CLAUDE.md says "Direct-to-main only, no feature branches".** Its Deployment section also says "merge yours into it as a new branch". The brief and the established dev-line practice use branches, so I followed the brief.
-4. **`qldFixture.mjs` has six campaigns, not four.** It also has `undated` and `v142`, added by Desktop Birds-eye v1.4.1/v1.4.2. The new locks use the brief's four. The existing `campaigns at …` test still loops over all six, and its `WANT` table has no `undated` entry. So it throws `Cannot read properties of undefined (reading 'offer')` at `undated`. This happens on every build. It is the only red in that test: one, week, fort and full pass. I did not fix it. It needs `WANT` rows for `undated` and `v142` (or the loop narrowed), and that change belongs to the v1.4.x measures.
+4. **`qldFixture.mjs` has six campaigns, not four.** It also has `undated` and `v142`, added by Desktop Birds-eye v1.4.1/v1.4.2. The new locks use the brief's four. The existing `campaigns at …` test still loops over all six, and its `WANT` table has no `undated` entry. So it throws `Cannot read properties of undefined (reading 'offer')` at `undated`. This happens on every build. It is the only red in that test: one, week, fort and full pass. Fixed later in this branch by narrowing the loop (see "Follow-up" below); `WANT` is unchanged.
 5. Every other premise in 0.4 and 0.5 held. The other readers of the heading (`qc1533`, `qc154`, `lf1`, `pc3`, `deskBirdsV14x` measures) read Group = Status or Birds-eye. They are untouched.
 
 ## Gates
@@ -73,7 +73,7 @@ On this branch, all of these equal the base at both sizes. Text, label, count an
 ### Existing locks in the file
 
 - **`memory, keyboard, contrast`:** passes.
-- **`campaigns at …`:** one, week, fort and full pass. It fails at `undated`, for the fixture reason in item 4 above, and would fail the same way on the base.
+- **`campaigns at …`:** one, week, fort and full pass. It failed at `undated` until the follow-up below narrowed it to those four.
 
 ### Shots
 
@@ -99,7 +99,10 @@ Nothing else was deployed: no rules, no functions, nothing to prod.
 - **Status and None use the menu's description line.** The measure picks Group = Status and None by that line, with a dispatched click. At 800px tall, the "No grouping" item sits below the fold.
 - **`heads()` waits for the list body before reading.** It saves `no-list.png` if the body never appears. One 1440 run read the list before it rendered (`fort`); a later run did not repeat it.
 
+## Follow-up (cfe30fd19, test-only, no redeploy)
+
+- `campaigns at …` now runs over its own four campaigns (one, week, fort, full), the same `OWN` list `headings at …` reads, so a campaign added to the shared qldFixture can no longer fail it. `WANT` is unchanged; `undated` and `v142` stay with the Desktop Birds-eye v1.4.1/v1.4.2 measures. Whole file run with `npm run e2e:emu` at 1440×900 and 1280×800: 6 passed (setup, campaigns at 1440/1280, memory/keyboard/contrast, headings at 1440/1280).
+
 ## Left
 
-- The `campaigns at …` test has no `WANT` rows for `undated` or `v142` (item 4).
 - Closed's Hide when open (top-level) is not separately measured. Its rule is the same `margin-left: auto` path as No action needed's reason.
