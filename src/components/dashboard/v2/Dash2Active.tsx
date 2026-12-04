@@ -28,6 +28,9 @@
  * and toggle fit on one line; when they don't (measured, `ResizeObserver` on the band row — never a breakpoint, so it
  * holds at any zoom) it drops onto its own line under the title, inside the band, and the toggle keeps the first line.
  *
+ * DASHBOARD CLEAN-UP v1.1: on Between rounds the plateau sits HEAD_CLEAR (8px) under the headline block, measured: the
+ * headline's bottom is read off the page (after fonts land, on resize), and the scale's top rises from BETWEEN_HEADROOM
+ * only as far as that needs — the plateau is pushed down, never up. The ordinary chart and the first point are unchanged.
  * DASHBOARD CLEAN-UP v1.1: a lone axis label is the LAST label, so it is right-aligned at its week like every other last
  * label (Sent with one week drew its lone "Today" from the week's x with no transform, past the plot's right edge).
  * DASHBOARD CLEAN-UP v1: on Between rounds the "Today" axis label is measured clear of the 0 circle (8px from its ring),
@@ -72,6 +75,10 @@ export const FIRST_X = EDGE + 8;
 const FIRST_LIFT = 18;
 /** Between rounds: the least clear space between the "Today" label and the 0 circle's visible box (clean-up v1) */
 export const TODAY_CLEAR = 8;
+/** Between rounds: the least clear space between the headline block's bottom and the plateau's top (clean-up v1.1) */
+export const HEAD_CLEAR = 8;
+/** half the line's 2.2 stroke — the plateau's reach above its own y where no dot is drawn */
+const LINE_HALF = 1.1;
 /** A circle's visible reach past its box: the largest spread + blur of its centred box-shadow rings, read off the page. */
 export const ringOf = (el: Element): number => {
   const sh = getComputedStyle(el).boxShadow;
@@ -165,11 +172,19 @@ export const Dash2Active: React.FC<{
   const [tipH, setTipH] = useState(200);
   const tipRef = (el: HTMLDivElement | null) => { if (el) { const h = el.offsetHeight; if (h > 0 && Math.abs(h - tipH) > 1) setTipH(h); } };
 
+  /* DASHBOARD CLEAN-UP v1.1 — Between rounds: the lowest y the plateau's top may reach, px from the plot's top (the
+     headline block's measured bottom + HEAD_CLEAR + the plateau's own reach above its line: a dot and its ring). null
+     until measured, and always null off Between rounds. ⚠️ DECLARED ABOVE `max`, WHICH READS IT DURING RENDER. */
+  const headRef = useRef<HTMLDivElement | null>(null);
+  const [headB, setHeadB] = useState<number | null>(null);
+
   const H = PLOT_H;
   const bot = H - BOTTOM;
+  /* the headroom that puts the peak's top at headB: peak/max·(bot − TOP) ≤ bot − headB */
+  const betweenFit = headB === null ? 0 : (bot - TOP) / Math.max(1, bot - headB);
   const xs = weeks.map((_, i) => (weeks.length === 1 ? w - EDGE : EDGE + (i * (w - 2 * EDGE)) / (weeks.length - 1)));
   /* Active */
-  const max = Math.max(1, ...weeks.map((p) => p.total)) * (between ? BETWEEN_HEADROOM : HEADROOM);
+  const max = Math.max(1, ...weeks.map((p) => p.total)) * (between ? Math.max(BETWEEN_HEADROOM, betweenFit) : HEADROOM);
   const ys = weeks.map((p) => bot - (p.total / max) * (bot - TOP));
   const pts: [number, number][] = xs.map((x, i) => [x, ys[i]]);
   const line = pts.length ? [[0, ys[0]] as [number, number], ...pts, [w, ys[ys.length - 1]] as [number, number]] : [];
@@ -293,6 +308,28 @@ export const Dash2Active: React.FC<{
     return () => { live = false; ro?.disconnect(); };
   }, [clearToday, w, weeks.length, nowY]);
 
+  /* DASHBOARD CLEAN-UP v1.1 — Between rounds: measure the headline block (its own box, once fonts land and on every
+     resize of it or the plot) and the plateau's reach (a dot's size and its box-shadow ring), never a fixed width */
+  useLayoutEffect(() => {
+    if (!between || mode !== "active" || loading) { setHeadB(null); return undefined; }
+    const head = headRef.current, plot = plotRef.current;
+    const readHead = () => {
+      if (!head || !plot) return;
+      const p = plot.getBoundingClientRect(), h = head.getBoundingClientRect();
+      const dot = plot.querySelector<HTMLElement>("button.d2-dot");
+      const reach = Math.max(LINE_HALF, dot ? dot.offsetHeight / 2 + ringOf(dot) : 0);
+      const y = h.bottom - p.top + HEAD_CLEAR + reach;
+      setHeadB((v) => (v !== null && Math.abs(v - y) < 0.5 ? v : y));
+    };
+    readHead();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(readHead) : null;
+    if (head) ro?.observe(head);
+    if (plot) ro?.observe(plot);
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) readHead(); });
+    return () => { live = false; ro?.disconnect(); };
+  }, [between, mode, loading, w]);
+
   return (
     <Frame tone="navy" label="Active queries" probe="active" loading={loading} className="d22-chart"
       data={{ mode, pill: change ? (under ? "under" : "beside") : undefined }}
@@ -312,7 +349,7 @@ export const Dash2Active: React.FC<{
         <div className={`d2-plot${mode === "sent" ? " is-sent" : ""}`} id="d22-plot" role="tabpanel" ref={plotRef} data-d2="plot" data-mode={mode} style={{ height: H }}>
           {fv && mode === "active" && (
             /* the empty treatment's headline, top left of the plot (fv1's own head) */
-            <div className="fv1-chead d2-fvhead" data-d2="chart-head" data-kind={fv.kind}>
+            <div ref={between ? headRef : undefined} className="fv1-chead d2-fvhead" data-d2="chart-head" data-kind={fv.kind}>
               <p className="fv1-chttl">{first ? FIRST_POINT.title : BETWEEN.title}</p>
               <p className="fv1-chp">{first ? FIRST_POINT.line : BETWEEN.line(fv.kind === "between" ? fv.n : 0)}</p>
             </div>
