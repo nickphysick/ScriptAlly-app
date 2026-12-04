@@ -24,7 +24,7 @@ Dev: https://scriptally-dev.web.app/manuscripts/comps serves `index-CGzITZhg.js`
 6. **"Only you see it" (covers).** `storage.rules` lets only the owner read the path. But `coverUrl` is a Storage download
    URL, as the app's attachments use, and a download URL works for anyone who holds it. It is stored only in the writer's
    own manuscript document. The copy is true for the app; it is not true of a leaked URL.
-7. **Dev has no Storage rules release at all**, and `firebase.dev.json` has no `storage` block. I deployed no Storage rules,
+7. **Dev has no Storage rules release at all.** (Correction: `firebase.dev.json` did have a `storage` block, pointing at `storage.rules`; see §8.) I deployed no Storage rules,
    so **cover upload does not work on dev until that is decided.** Deploying them would also open attachment uploads on dev
    for the first time. The emulator run (L9) is where covers are proved.
 8. **A pre-existing oddity, not fixed:** in `storage.rules` the `betaFeedback` match and the terminal deny sit outside
@@ -106,3 +106,193 @@ Retired list: `tests/e2e/RETIRED-comps-v46.md`.
 - A cover replaced inside the 6.5 s Undo window, with the tab then closed, leaves an orphaned file (the delete is a
   timer in the page).
 - The banner's illustration slot (300×156) is a placeholder panel; no art was supplied.
+
+## 8. Follow-up, 4 Dec: dev Storage rules for covers only (commit `195fc1e0b`)
+
+### Outcome: written and tested, NOT deployed. Storage is not set up on the dev project.
+
+`firebase deploy --only storage --config firebase.dev.json --project scriptally-dev`, run from a clean detached checkout
+of the pushed tip `195fc1e0b`, stopped before uploading anything:
+
+```
+i  storage: ensuring required API firebasestorage.googleapis.com is enabled...
+Error: Firebase Storage has not been set up on project 'scriptally-dev'. Go to
+https://console.firebase.google.com/project/scriptally-dev/storage and click 'Get Started' to set up Firebase Storage.
+```
+
+There is no default bucket on dev, so there is nothing to attach rules to. The Get Started step creates the bucket
+(choosing a location, and for a `*.firebasestorage.app` bucket the Blaze plan). That is a console and account setting,
+so it is Nick's step and I did not take it. **The dev check below therefore was not run.** Once the bucket exists, the
+deploy command above is the whole of it, and the check can be run as written.
+
+- Dev hosting: I deployed none. The Materials overview session is merging `comps-v46` at `195fc1e0b` with
+  materials-overview-v1 into `dev/line-…-qrd1-cv46-mov1` and deploying hosting from that, because my earlier
+  v46 hosting deploy had replaced its build. The page code in this commit (the `>=` cap and the `pagehide` delete)
+  reaches dev through that line.
+- Prod: untouched. No rules or hosting deploy to prod.
+
+### What the commit does
+
+- **`storage.dev.rules` (new, dev only).** `firebase.dev.json`'s existing `storage` block now points here, instead of at
+  `storage.rules`. Deploying `storage.rules` to dev would have opened attachment uploads there too.
+- **Attachments: explicitly denied.** Without this file, the change *would* have opened the attachments path on dev,
+  because `storage.rules` carries attachment rules. So the dev file denies that path in so many words
+  (`allow read, write: if false`) ahead of the default deny. Opening attachments on dev stays a separate decision.
+- **`storage.rules` (the prod file).** One change: the covers size check is now `< 100 * 1024` (under 100 KB), where it
+  was "at most". The attachments rules are untouched.
+- **The client refuses the same:** `uploadCover` and `CompForm`'s picker now refuse `>= COVER_MAX_BYTES`. A unit test
+  asserts both rules files carry `request.resource.size < 100 * 1024`, and that exactly 100 KB is refused before any
+  upload.
+- **Old cover deleted when the tab closes (the two-small-fixes brief).**
+  - What I did: a replaced or removed cover that is still waiting on its Undo is now deleted at once on `pagehide`
+    (and on unmount), with its timer cleared. Closing the tab no longer leaves it behind for that reason. A source
+    test locks this.
+  - Why not "as part of the save": the save's Undo must put the old cover back, so the old file has to exist until
+    the Undo has gone. Deleting it during the save would mean keeping its bytes and re-uploading them on Undo. Reading
+    those bytes back in the browser from Cloud Storage needs CORS configured on the bucket. That bucket-level change
+    would touch prod too, and the brief said to leave a bigger change alone.
+  - Best effort, not a guarantee: a browser can cut off the delete request as the tab closes. A failed delete is
+    logged with its URL by `deleteCover`, so it never fails silently.
+
+### The rules, as they would be deployed (`storage.dev.rules` at `195fc1e0b`, header comment trimmed)
+
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/compCovers/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && resource == null
+        && request.resource.size < 100 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+    match /users/{userId}/manuscripts/{manuscriptId}/attachments/{fileName} {
+      allow read, write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+
+How the rules meet the brief:
+- **No update rule.** Every cover is a new file under a random name. `resource == null` is there because the emulator
+  lets `create` overwrite a file that already exists.
+- **Create and delete are separate rules.** On a delete `request.resource` is null, so a size check written on `write`
+  would deny every delete.
+
+### Rules-test results, in full
+
+Command: `npm run test:rules`, through the emulator guard. Result: **10 files passed, 1 skipped; 624 tests passed,
+12 skipped, 0 failed.** The skipped file and tests were already skipped before this change.
+
+The Storage file, run again with the verbose reporter (Storage emulator only): **47 of 47 passed.**
+- The first 15 below are the prod file's cases, already in the file. The two 100 KB cases changed to match "under 100 KB".
+- The next 16 are the dev file's cases: 15 cases plus the covers-block equality test.
+- The last 16 are the red-first proofs. Each case is re-run with its own fault loaded into the emulator and must fail.
+  Each fault's text is asserted to appear exactly once in `storage.dev.rules`, and a test asserts every case has a fault.
+
+- ✓ Storage rules — manuscript attachments > allows the owner to upload a valid file
+- ✓ Storage rules — manuscript attachments > denies a file one byte over 25 MB
+- ✓ Storage rules — manuscript attachments > denies a content type outside the allowlist
+- ✓ Storage rules — manuscript attachments > denies writing into another user's path
+- ✓ Storage rules — manuscript attachments > denies an unauthenticated upload
+- ✓ Storage rules — manuscript attachments > denies reading another user's file
+- ✓ Storage rules — manuscript attachments > allows the owner to delete their own file
+- ✓ Storage rules — manuscript attachments > denies a path outside the attachments tree, even for the owner
+- ✓ Storage rules — comp covers > allows the owner to upload a JPEG one byte under 100 KB
+- ✓ Storage rules — comp covers > denies a cover of exactly 100 KB
+- ✓ Storage rules — comp covers > denies anything but a JPEG
+- ✓ Storage rules — comp covers > denies writing a cover into another user's folder
+- ✓ Storage rules — comp covers > denies reading another user's cover
+- ✓ Storage rules — comp covers > allows the owner to delete their cover ("Remove it")
+- ✓ Storage rules — comp covers > denies overwriting a cover (every cover is a new file)
+- ✓ Storage rules (dev) — comp covers only > the owner can upload a JPEG cover
+- ✓ Storage rules (dev) — comp covers only > the owner can read their cover
+- ✓ Storage rules (dev) — comp covers only > the owner can delete their cover
+- ✓ Storage rules (dev) — comp covers only > another signed-in writer cannot read it
+- ✓ Storage rules (dev) — comp covers only > another signed-in writer cannot write into the owner's covers
+- ✓ Storage rules (dev) — comp covers only > another signed-in writer cannot delete it
+- ✓ Storage rules (dev) — comp covers only > a signed-out request cannot read it
+- ✓ Storage rules (dev) — comp covers only > a signed-out request cannot write one
+- ✓ Storage rules (dev) — comp covers only > a non-JPEG (PNG) is refused
+- ✓ Storage rules (dev) — comp covers only > a 150 KB file is refused
+- ✓ Storage rules (dev) — comp covers only > exactly 100 KB is refused; one byte under is allowed
+- ✓ Storage rules (dev) — comp covers only > an existing cover cannot be overwritten
+- ✓ Storage rules (dev) — comp covers only > a write to the attachments path is refused, even for its owner
+- ✓ Storage rules (dev) — comp covers only > the attachments path cannot be read, even by its owner
+- ✓ Storage rules (dev) — comp covers only > any other path is refused
+- ✓ Storage rules (dev) — comp covers only > the covers block is storage.rules' covers block, character for character
+- ✓ Storage rules (dev) — red first: each case fails under its fault > every case has a fault
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: the owner can upload a JPEG cover
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: the owner can read their cover
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: the owner can delete their cover
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: another signed-in writer cannot read it
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: another signed-in writer cannot write into the owner's covers
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: another signed-in writer cannot delete it
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: a signed-out request cannot read it
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: a signed-out request cannot write one
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: a non-JPEG (PNG) is refused
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: a 150 KB file is refused
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: exactly 100 KB is refused; one byte under is allowed
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: an existing cover cannot be overwritten
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: a write to the attachments path is refused, even for its owner
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: the attachments path cannot be read, even by its owner
+- ✓ Storage rules (dev) — red first: each case fails under its fault > RED: any other path is refused
+
+Each RED test's fault:
+
+| Case | Fault loaded |
+|---|---|
+| Owner can upload | the create rule's auth check becomes `if false` |
+| Owner can read | the read rule set to `if false` |
+| Owner can delete | the delete rule set to `if false` |
+| Another writer cannot read | the read rule loses `request.auth.uid == userId` |
+| Another writer cannot write | the create rule loses `request.auth.uid == userId` |
+| Another writer cannot delete | the delete rule loses `request.auth.uid == userId` |
+| Signed out cannot read | the read rule set to `if true` |
+| Signed out cannot write | the create rule's auth checks become `if true` (type and size kept) |
+| Non-JPEG refused | the type check becomes `image/.*` |
+| 150 KB refused | the cap raised to 200 KB |
+| Exactly 100 KB refused | `<` becomes `<=` |
+| No overwrite | `resource == null` removed |
+| Attachments write refused | the attachments deny becomes `if request.auth != null` |
+| Attachments read refused | the attachments deny becomes `if request.auth != null` |
+| Any other path refused | the default deny becomes `if true` |
+
+Exact find/replace pairs: `FAULTS` in `tests/rules/storage.rules.test.ts`.
+
+Other gates:
+- tsc: clean.
+- Vitest, 25 touched spec files (the comps specs, plus every spec that reads `firebase.dev.json`): 308 of 308 passed.
+- `vite build`: exit 0, with no error or warning lines.
+
+### Dev check: NOT RUN
+
+The check was to upload a cover on dev, see it on the card, in the drawer head and on the podium, then "Remove it" and
+confirm the stored file is gone. It needs the dev bucket, which does not exist. Nothing was uploaded. On the emulator,
+L9 (`tests/e2e/comps46.measure.ts`) already proves upload, the cover on the card, and the stored file gone after
+"Remove it".
+
+### Prod checklist for Nick (nothing here has been done to prod)
+
+- [ ] **Firestore rules:** deploy `firestore.rules` from this line (`npm run deploy:rules`). It adds the manuscript's
+      `period`, `settingCountry` and `settingKind`, both to the update `hasOnly()` allowlist and to field validation.
+      Without it, saving any of the three is denied silently.
+- [ ] **Storage rules:** deploy `storage.rules` (via `firebase.json`, never `storage.dev.rules`). Its new
+      `match /users/{userId}/compCovers/{fileName}` block lets only the owner read, create and delete. A create needs
+      `resource == null`, `image/jpeg`, and a size `< 100 * 1024`. There is no update rule.
+- [ ] **Attachments on prod:** unchanged by this work. `storage.rules`' attachments rules are as they were.
+- [ ] **Order:** rules before the hosting that carries comps v46. Otherwise covers and the three manuscript fields
+      fail on prod.
+- [ ] Unrelated to this work, still noted: `storage.rules`' `betaFeedback` match and its terminal deny sit outside
+      `match /b/{bucket}/o` (§1.8).
+
+### For dev, once Nick has run Get Started
+
+- [ ] `firebase deploy --only storage --config firebase.dev.json --project scriptally-dev`, from a clean checkout of
+      `comps-v46`.
+- [ ] Then run the dev check above.
