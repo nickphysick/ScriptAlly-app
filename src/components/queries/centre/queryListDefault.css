@@ -71,7 +71,7 @@
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-wait { padding: 0; font: 400 15px/1.25 var(--sp-type) !important; color: #1c130f; }
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) em { max-width: 100%; padding: 0; overflow: visible; white-space: normal; text-wrap: balance; font: italic 400 13.5px/1.25 var(--sp-serif) !important; color: #5b4f47; }
   /* the pill's reason: one line, 4px under it, an ellipsis if it runs long */
-  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc > em { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-wrap: wrap; font: italic 400 12.5px/1.2 var(--sp-serif) !important; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc > em { overflow: hidden; text-wrap: nowrap; white-space: nowrap; text-overflow: ellipsis; font: italic 400 12.5px/1.2 var(--sp-serif) !important; }
 }
 @media (min-width: 768px) and (max-width: 1399.98px) {
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act { padding: 0 11px; font-size: 13px !important; }
