@@ -2,10 +2,23 @@
 
 ## Current state
 
-- Newest recorded build: Comparable titles v27.1 (12 Oct), on v27's header/empty page, v26's add-and-edit drawer and v25's model (comps logged against query letters).
+- Newest build: **Comparable titles v46 (4 Dec)**, branch `comps-v46` (report reports/comps-v46/REPORT.md): the library cards with a match score against the manuscript, the detail drawer, covers, the Scout's Coming soon column and the podium. It replaces v32's page (17 Nov), whose shelf, open card, band and Comp-pendium are retired. The model (comps logged against query letters, `lib/compUsage`) is v25's.
+- Older recorded build: Comparable titles v27.1 (12 Oct), on v27's header/empty page, v26's add-and-edit drawer and v25's model.
 - v2 (27 Sep) is the older page; its write-path notes (`runWrite`, no silent failure) still stand.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Comparable titles v46 — library cards, the match score, covers (4 Dec; ref design-refs/comps-v46/comparable-titles-v46.html; report reports/comps-v46/REPORT.md; branch `comps-v46`)
+- **The match is `lib/compMatch.ts`, pure, and nothing it says is stored.** A book is compared on 10 things, a film or TV on 8: genre, age category (books), length (books, within 25%), period, setting (country OR kind of place), and the writer's own five calls (readership, premise, voice, tone, themes). A field empty on either side is not shared. Genre counts against the main genre or an "also fits" one.
+- **Three outcomes.** Recommended needs every key check: genre, age (books), the last five years (`now - year <= 5`), fame "mid", shares at least half. A filled-in failure wins ("Not recommended"); else a missing genre, age, fame or YEAR is "Needs …". While a detail is missing, "shares at least half" is never a failure. **The year rule is ours, not the brief's:** the ref's comps always have a year, the app's year is optional.
+- **The manuscript gained `period`, `settingCountry`, `settingKind`** (Edit details drawer, two plain fields). That needed a `firestore.rules` change (allowlist + validation), despite the brief's "no migration".
+- **The page:** the shared navy header with no right-hand block (two-track form); a banner; the library card (search, show, group, sort as native selects — the Contact list's Group menu and the Filter panel do not take these options); one quiet reminder line for the oldest sent letter with no comps recorded ("Later" is page state for this visit); the cards; the Scout in a sticky right column (under the library below 1160); the podium below; the footer. Day one keeps the three-step card only.
+- **A card's title is its button and its `::after` covers the card**; "Shares x of y" and "Add details →" sit above it (z-index 1). The pills are not in the DOM until "Shares" is clicked.
+- **The detail drawer's five toggles write at once** through the page's `commit` (no silent failure, the drawer stays open).
+- **The add/edit form names every matching field in its draft (`detailsOf`), `undefined` when cleared,** so `withCompEdited`'s merge clears an emptied field; the save toast's Undo restores the whole comp, cover included.
+- **Covers (books only), `lib/compCover.ts`:** shrunk in the browser to 240 wide, JPEG 0.82; only the thumbnail is uploaded, on Save, to `users/{uid}/compCovers/cv_<random>.jpg`; over 100 KB is refused (client and `storage.rules`). `coverUrl` is a Storage download URL: the owner-only read rule guards the path, the URL itself works for whoever holds it, and it is kept only in the writer's own manuscript document. A replaced or removed cover is deleted 6.5 s after the save (past the toast), Undo cancels that; closing the tab inside that window leaves an orphan. **`storage.rules` needs `resource == null` on create**: the emulator lets `create` overwrite.
+- **Retired:** `comps32/`; from `lib/compsShelf.ts` every helper only v32 read; the cp32 e2e suite (tests/e2e/RETIRED-comps-v46.md).
+- **Locks:** L1, L2 unit (`compMatch.test.ts`, with `compsLibrary46.test.ts`); L3–L10 in `tests/e2e/comps46.measure.ts` on `seedComps46.mjs`, mutations in `comps46Mutate.mjs`, `CP46_PROVE=1` for red-first.
 
 ## Branch-only (not on main): `comps-v27-1`
 
