@@ -45,7 +45,10 @@ export type ArtSlotName =
      "corkboard-header") — placeholders until the cut-outs arrive */
   | "responses-header" | "analytics-header" | "discover-header" | "comps-header" | "versions-header" | "manuscripts-header"
   /* Materials overview v1 (4 Dec): the Overview's navy header and its blush "What an agent sees" banner — placeholders */
-  | "materials-header" | "materials-guide";
+  | "materials-header" | "materials-guide"
+  /* Materials overview v2 (4 Dec): a drawing beside every step's heading, alternating left and right — placeholders */
+  | "materials-step-manuscript" | "materials-step-versions" | "materials-step-sample"
+  | "materials-step-materials" | "materials-step-packages" | "materials-step-query";
 
 interface SlotBrief {
   /** The illustrator's brief, one line — rendered as the placeholder's own caption. */
@@ -208,6 +211,38 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
     caption: "The Materials overview banner — an agent's desk with a letter, a synopsis and opening pages, on blush.",
     w: 132, h: 99,
     alt: "An agent's desk with a query letter, a synopsis and opening pages",
+  },
+  /* Materials overview v2: the six step drawings (design-refs/materials-overview-v2.html, its `.artx` boxes: 300 × 225,
+     the sample's 320 × 240). The briefs are the build prompt's, verbatim. */
+  "materials-step-manuscript": {
+    caption: "The Scribe at the desk with the finished manuscript, pages squared up and tied with string",
+    w: 300, h: 225,
+    alt: "The Scribe hawk at a desk with a finished manuscript tied with string",
+  },
+  "materials-step-versions": {
+    caption: "The Archivist setting three bound drafts side by side, a ribbon marking the newest",
+    w: 300, h: 225,
+    alt: "The Archivist hawk setting out three bound drafts, a ribbon in the newest",
+  },
+  "materials-step-sample": {
+    caption: "A hawk pulling a few pages from the front of a book",
+    w: 320, h: 240,
+    alt: "A hawk pulling a few pages from the front of a book",
+  },
+  "materials-step-materials": {
+    caption: "The Scribe laying a letter, a synopsis and a card out on the desk",
+    w: 300, h: 225,
+    alt: "The Scribe hawk laying out a letter, a synopsis and a card on a desk",
+  },
+  "materials-step-packages": {
+    caption: "The Archivist tying a bundle with string and writing its label",
+    w: 300, h: 225,
+    alt: "The Archivist hawk tying a bundle with string and writing its label",
+  },
+  "materials-step-query": {
+    caption: "The Courier lifting off with the envelope in its talons",
+    w: 300, h: 225,
+    alt: "The Courier hawk lifting off with an envelope in its talons",
   },
   "versions-header": {
     caption: "The Versions header — the Scribe writing in his book, cut out, for the navy panel.",

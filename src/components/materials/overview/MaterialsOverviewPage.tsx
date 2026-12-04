@@ -2,20 +2,24 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html) — `/materials` on a computer: how a writer's
- * manuscript, versions, materials, packages and queries come together, as one journey in five numbered steps.
+ * Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html) and v2 (design-refs/materials-overview-v2.html)
+ * — `/materials` on a computer: how a writer's manuscript, versions, sample, materials, packages and queries come
+ * together, as one illustrated journey that assembles as the writer scrolls.
  *
  * ⚠️ EVERY FIGURE IS `selectMaterialsOverview` (lib/materialsOverview). This file draws; it derives nothing and writes
  *    nothing to the database. The one thing it remembers is the banner's "Hide this", on this device for this writer.
+ * ⚠️ v2 ORDER: banner → heading → 1 Your manuscript → 2 Its versions → The sample → 3 What goes with it → 4 Your
+ *    packages → 5 A query (`STEPS`). The sample is a cut of the version, so it has its own unnumbered step after the
+ *    versions, is never inside the package outline, and has no line of its own: ONE TRUNK runs straight down the page.
  * ⚠️ EVERY BOX IS ONE CLICK TARGET, AND NO BUTTON IS INSIDE ANOTHER. The ref nests the Comparable titles box (and the
- *    Day one query box's "Log your first query") inside its parent's button; here each is a sibling button laid in the
- *    same card, its own Tab stop. The card's padding around it still goes where the card goes (`onCardClick`).
+ *    Day one query's "Log your first query") inside its parent's button; here each is a sibling button laid in the
+ *    same card, its own Tab stop, and a click anywhere else on the card still opens the card's page.
  * ⚠️ DAY ONE IS PER BOX. Each box swaps from its empty state (what it is for, and a faded sample tagged "Example") to
  *    the writer's own the moment that kind of thing first exists; the page is never all-or-nothing. The Example
  *    contents are the ref's fixed text, the only words from the ref's mock data in this file.
- * ⚠️ THE LINES ARE MEASURED, NOT GUESSED: each leg sits on its column's centre (column centres in a viewBox the width
- *    of the row), and materialsOverview.measure.ts holds every end within 1px of the box it joins. Below 1100px the boxes stack
- *    and the lines go.
+ * ⚠️ THE LINES ARE MEASURED, NOT GUESSED: each leg sits on its column's centre, and materialsOverview.measure.ts holds
+ *    every end within 1px of the box it joins and the trunk continuous between panels. Below 1100px the boxes stack and
+ *    the thin lines go; the trunk stays.
  */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -29,12 +33,12 @@ import { PACKAGES_PATH } from "../../../lib/packagesRoute";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import {
-  compsLine, pickLine, sampleLead, selectMaterialsOverview, sentTitle,
+  compsLine, pickLine, selectMaterialsOverview,
   type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
-import { ArtSlot } from "../../todo/ArtSlot";
+import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
 import { useToast } from "../../toast/ToastProvider";
 import "./materialsOverview.css";
@@ -46,15 +50,21 @@ export const WHY_H = "What an agent sees of your book";
 export const WHY_LEAD = "An agent decides from a letter, a synopsis and a sample of your opening pages.";
 export const WHY_EVERY = (title: string) => `This page keeps yours for ${title} in one place and shows how they fit together, so you always know what went out with each query.`;
 export const WHY_FIRST = "Nothing's on file yet, and you can log queries without any of it. Add things as you go and this page fills in, so you always know what went out with each query.";
+/** v2: the page's six steps, top to bottom — five numbered, and the sample (unnumbered, a ring on the line) after the
+ *  versions, because a sample is a cut of the version you send. The navigator reads the same list. */
 export const STEPS = [
-  { h: "Your manuscript", p: "The book you're querying." },
-  { h: "Its versions", p: "Each redraft you send out is a version, so you can see which one does best with agents." },
-  { h: "What goes with it", p: "Your letter, your synopsis and anything else you send. The sample stays separate, because each agent asks for a different amount." },
-  { h: "Your packages", p: "A package is a version plus the letter, synopsis and extras you send with it, saved under a name. Pick one when you log a query and it's all attached in one go. You don't have to use them." },
-  { h: "A query", p: "One version, the pieces that went with it and the sample that agent asked for." },
-] as const;
+  { id: "s1", n: 1, side: "l", art: "materials-step-manuscript", h: "Your manuscript", p: "The book you're querying." },
+  { id: "s2", n: 2, side: "r", art: "materials-step-versions", h: "Its versions", p: "Each redraft you send out is a version, so you can see which one does best with agents." },
+  { id: "ss", n: 0, side: "l", art: "materials-step-sample", h: "The sample", p: "A sample is a cut from the front of the version you're sending. Each agent asks for a different amount, so you pick it on each query." },
+  { id: "s3", n: 3, side: "r", art: "materials-step-materials", h: "What goes with it", p: "Your letter, your synopsis and anything else you send alongside the sample." },
+  { id: "s4", n: 4, side: "l", art: "materials-step-packages", h: "Your packages", p: "A package is a version plus the letter, synopsis and extras you send with it, saved under a name. Pick one when you log a query and it's all attached in one go. You don't have to use them." },
+  { id: "s5", n: 5, side: "r", art: "materials-step-query", h: "A query", p: "One version, the sample that agent asked for, and the pieces that went with it." },
+] as const satisfies readonly { id: string; n: number; side: "l" | "r"; art: ArtSlotName; h: string; p: string }[];
+export type StepId = (typeof STEPS)[number]["id"];
+const step = (id: StepId) => STEPS.find((x) => x.id === id)!;
 export const FIRST_VERSION_LINE = "The version you're starting with. When you redraft and send that out, add it as a new version.";
 export const PACKAGE_BRACKET = "These can be saved together as a package";
+export const SAMPLE_NONE = "Nothing to set up here. The lengths you send will show up once you log a query.";
 export const ADD_ITEMS = [
   { k: "version", label: "A version" },
   { k: "letter", label: "A query letter" },
@@ -103,38 +113,57 @@ const unitIcon = (u: SampleRow["unit"] | undefined) => (u === "chapters" ? IC.ch
 const partIcon = (k: string) => (k === "version" ? IC.vers : k === "letter" ? IC.letter : k === "synopsis" ? IC.syn : k === "package" ? IC.pkg : k === "extra" ? IC.bio : IC.pages);
 
 /* ══ the lines ═════════════════════════════════════════════════════════════════════════════════════════════════
-   A row's legs are its columns' centres in a viewBox `w` units wide stretched over the row (`preserveAspectRatio:
-   none`, `vector-effect: non-scaling-stroke`), so x = (i + .5) / n of the row whatever its pixel width. */
-const Wire: React.FC<{ d: string; h: number; w?: number; probe?: string }> = ({ d, h, w = 24, probe }) => (
-  <svg className="mov-wire" style={{ height: h }} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true" data-mov-wire={probe}>
+   v2: ONE TRUNK straight down the page (`Trunk`, between panels), and inside a panel thinner lines that fan from the
+   centre to each box and gather again beneath them. A row's legs are its columns' centres in a viewBox 24 units wide
+   stretched over the row (`preserveAspectRatio: none`, `vector-effect: non-scaling-stroke`), so x = (i + .5) / n of the
+   row whatever its pixel width; materialsOverview.measure.ts holds every end within 1px of the box it joins. */
+const Wire: React.FC<{ d: string; h: number; probe: string }> = ({ d, h, probe }) => (
+  <svg className="mov-xw" style={{ height: h }} viewBox={`0 0 24 ${h}`} preserveAspectRatio="none" aria-hidden="true" data-mov-wire={probe}>
     <path d={d} />
   </svg>
 );
-/** a fan: one trunk at `trunk`, a bar at `at` across the legs, each leg to the bottom (`down`) or the top (`up`) */
-function fan(legs: number[], trunk: number, at: number, h: number, dir: "down" | "up"): string {
-  if (!legs.length) return `M${trunk} 0V${h}`;
-  const lo = Math.min(trunk, ...legs), hi = Math.max(trunk, ...legs);
-  const bar = lo === hi ? "" : `M${lo} ${at}H${hi}`;
-  return dir === "down"
-    ? `M${trunk} 0V${at}${bar}${legs.map((x) => `M${x} ${at}V${h}`).join("")}`
-    : `${legs.map((x) => `M${x} 0V${at}`).join("")}${bar}M${trunk} ${at}V${h}`;
-}
-/** step 5's lines in: each package's leg (the packages row is 3/4 of the width, so its 18-unit legs ARE 24-unit x's),
- *  the sample's straight run down at 21 (its column's centre), a bar joining them, and one trunk to the query */
-const queryIn = (pkgLegs: number[]) => `${pkgLegs.map((x) => `M${x} 0V28`).join("")}M21 0V28M${Math.min(...pkgLegs)} 28H21M12 28V72`;
-const centres = (filled: boolean[], w: number) => filled.flatMap((f, i) => (f ? [((i + 0.5) * w) / filled.length] : []));
+/** the legs of a row of n boxes (one, two or three) */
+export const legsOf = (n: number): number[] => Array.from({ length: Math.max(1, Math.min(3, n)) }, (_, i) => ((i + 0.5) * 24) / Math.max(1, Math.min(3, n)));
+/** a fan: down the centre, a bar across the legs, each leg down to its box (the ref's `fan`) */
+export const fanD = (xs: number[]): string => (xs.length === 1 ? "M12 0V44" : `M12 0V20M${xs[0]} 20H${xs[xs.length - 1]}${xs.map((x) => `M${x} 20V44`).join("")}`);
+/** gathering: each leg up from its box to a bar, and one line on down the centre (the ref's `merge`) */
+export const mergeD = (xs: number[]): string => (xs.length === 1 ? "M12 0V44" : `${xs.map((x) => `M${x} 0V24`).join("")}M${xs[0]} 24H${xs[xs.length - 1]}M12 24V44`);
+const Trunk: React.FC<{ probe: string }> = ({ probe }) => <div className="mov-trunk" aria-hidden="true" data-mov-trunk={probe} />;
 
 /* ══ parts ═════════════════════════════════════════════════════════════════════════════════════════════════════ */
-const Step: React.FC<{ n: number }> = ({ n }) => (
-  <div className="mov-st" data-mov="step" data-n={n}><i aria-hidden="true">{n}</i><h3 className="mov-h">{STEPS[n - 1].h}</h3><p>{STEPS[n - 1].p}</p></div>
-);
-const InUse: React.FC = () => <span className="mov-use" data-mov="in-use">{IC.tick}In use</span>;
+type Ground = "white" | "stone" | "blush" | "navy";
+type Tone = "stone" | "navy" | "pink" | "harb" | "gap";
+
+/** a step: its own rounded panel; the number (or the sample's ring) on its top edge, on the trunk; a drawing beside
+ *  the heading, on the step's own side (left, right, left, right, left, right down the page) */
+const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; children?: React.ReactNode }> =
+  ({ id, ground, inText, children }) => {
+    const s = step(id);
+    const art = <div className="mov-pn-art" data-mov="art"><ArtSlot name={s.art} className="mov-art" /></div>;
+    const text = (
+      <div className="mov-pn-tx">
+        <h3 className="mov-h mov-pn-h">{s.h}</h3>
+        <p className="mov-pn-p">{s.p}</p>
+        {inText}
+      </div>
+    );
+    return (
+      <section className={`mov-pn is-${ground}`} data-mov={id} data-step={id}>
+        {s.n ? <i className="mov-pn-no" aria-hidden="true">{s.n}</i> : <i className="mov-pn-dot" aria-hidden="true" />}
+        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}</> : <>{text}{art}</>}</div>
+        {children}
+      </section>
+    );
+  };
+
+const InUse: React.FC<{ band?: boolean }> = ({ band }) => <span className={band ? "mov-xc-u" : "mov-use"} data-mov="in-use">{IC.tick}In use</span>;
 const Ex: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => (
   <span className={`mov-ex${className ? ` ${className}` : ""}`} data-mov="example"><span className="mov-ex-t">Example</span>{children}</span>
 );
 const It: React.FC<{ name: string; note?: string; use?: boolean }> = ({ name, note, use }) => (
   <span className="mov-it"><b>{name}</b>{use ? <InUse /> : null}{note ? <em>{note}</em> : null}</span>
 );
+const Tx: React.FC<{ t: string }> = ({ t }) => (t ? <span className="mov-xc-x">{t}</span> : null);
 const MARK_WORD = { more: "Asked for more", passed: "Passed", wait: "No reply yet" } as const;
 const PARTIAL = new Set(["Partial Requested", "Partial Sent"]);
 const markFill = (kind: keyof typeof MARK_WORD, status: string) => (kind === "wait" ? "q" : kind === "passed" ? "c" : PARTIAL.has(status) ? "p" : "f");
@@ -155,17 +184,65 @@ const Res: React.FC<{ r: Pick<Result, "more" | "sent"> & Partial<Pick<Result, "m
   </span>
 );
 
-/** a box: one button over the whole card */
-const Box: React.FC<{ go: () => void; cls?: string; probe: string; icon: React.ReactNode; name: string; n?: number | null; line?: string; children?: React.ReactNode; label?: string }> =
-  ({ go, cls, probe, icon, name, n, line, children, label }) => (
-    <div className="mov-cell">
-      <button type="button" className={`mov-nd${cls ? ` ${cls}` : ""}`} data-mov={probe} onClick={go} aria-label={label}>
-        <span className="mov-nd-h"><span className="mov-ic">{icon}</span><span className="mov-nd-n">{name}</span>{n != null ? <span className="mov-cnt">{n}</span> : null}</span>
-        {line ? <span className="mov-nd-x">{line}</span> : null}
-        {children}
+/** a box: a band coloured by kind over a body, one button over the whole card */
+const XBox: React.FC<{ go: () => void; tone: Tone; cls?: string; probe: string; icon: React.ReactNode; name: string; n?: number | null; use?: boolean; children?: React.ReactNode }> =
+  ({ go, tone, cls, probe, icon, name, n, use, children }) => (
+    <div className="mov-xcell">
+      <button type="button" className={`mov-xc t-${tone}${cls ? ` ${cls}` : ""}`} data-mov={probe} onClick={go}>
+        <span className="mov-xc-h"><span className="mov-xc-i">{icon}</span><span className="mov-xc-n">{name}</span>{use ? <InUse band /> : null}{n != null ? <span className="mov-xc-c">{n}</span> : null}</span>
+        <span className="mov-xc-b">{children}</span>
       </button>
     </div>
   );
+
+/** a row of boxes between a fan and (optionally) a gathering */
+const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boolean; cls?: string; before?: React.ReactNode; after?: React.ReactNode; children: React.ReactNode }> =
+  ({ n, probe, gather = true, narrow, cls, before, after, children }) => {
+    const xs = legsOf(n);
+    return (
+      <div className={`mov-xg${narrow ? " is-narrow" : ""}${cls ? ` in-${cls}` : ""}`}>
+        <Wire d={fanD(xs)} h={44} probe={`${probe}-fan`} />
+        <div className={`mov-xrow c${Math.min(3, Math.max(1, n))}${cls ? ` ${cls}` : ""}`}>{before}{children}{after}</div>
+        {gather ? <Wire d={mergeD(xs)} h={44} probe={`${probe}-gather`} /> : <Wire d="M12 0V44" h={44} probe={`${probe}-down`} />}
+      </div>
+    );
+  };
+
+/** motion only when the writer has not asked for less, and the browser can tell us what is in view */
+const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+/** the query count: its final number in the markup; when its panel plays, it runs up from zero (900ms, easing out) */
+const CountUp: React.FC<{ to: number }> = ({ to }) => {
+  const ref = useRef<HTMLElement>(null);
+  const [v, setV] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let raf = 0, timer = 0;
+    const run = () => {
+      timer = window.setTimeout(() => {
+        let t0 = 0;
+        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
+        setV(0); raf = requestAnimationFrame(tick);
+      }, 500);
+    };
+    el.addEventListener("mov-count", run);
+    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); };
+  }, [to]);
+  return <b ref={ref} data-count={to}>{v ?? to}</b>;
+};
+
+/** Phase 4 · the step navigator: a fixed column of markers down the right edge — 1, 2, the sample's ring, 3, 4, 5. The
+ *  step in view is marked; each names its step on hover and focus; click (or Enter) scrolls to it. Hidden from 1100px
+ *  down (CSS). Every marker is a 26×26 button, the ring included — its 14px ring is drawn inside. */
+const JourneyNav: React.FC<{ on: StepId | null; go: (id: StepId) => void }> = ({ on, go }) => (
+  <nav className="mov-jnav" aria-label="Steps on this page" data-mov="jnav">
+    {STEPS.map((st) => (
+      <button key={st.id} type="button" className={`${st.n ? "" : "is-ring"}${on === st.id ? " on" : ""}`.trim() || undefined} aria-current={on === st.id ? "step" : undefined} data-to={st.id} onClick={() => go(st.id)}>
+        <i aria-hidden="true">{st.n || ""}</i><span>{st.h}</span>
+      </button>
+    ))}
+  </nav>
+);
 
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
@@ -213,17 +290,57 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
   };
 
-  /* the steps fade up once as they come into view (none under reduced motion) */
-  const infRef = useRef<HTMLDivElement>(null);
+  /* ── Phase 3 · the page assembles as you scroll. Each trunk and panel plays ONCE, the first time it comes into view on
+     this visit (re-armed each time the page becomes the active one). The final state is the markup's own: with reduced
+     motion, or with no IntersectionObserver, nothing is ever hidden, and the count shows its final number. Keyboard
+     focus moving into a panel that has not played reveals it at once (`is-now`: no transitions). */
+  const jrRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const box = infRef.current;
-    if (!box || loading || typeof IntersectionObserver === "undefined") return undefined;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const box = jrRef.current;
+    if (!box || loading || !active || !motionOn()) return undefined;
     box.classList.add("is-anim");
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-    box.querySelectorAll(".mov-rv").forEach((s) => io.observe(s));
+    const parts = [...box.querySelectorAll<HTMLElement>(":scope > .mov-pn, :scope > .mov-trunk")];
+    parts.forEach((p) => p.classList.remove("is-in", "is-now"));
+    const play = (el: Element, now = false) => {
+      if (el.classList.contains("is-in")) return;
+      el.classList.add("is-in");
+      if (now) el.classList.add("is-now");
+      else el.querySelector("[data-count]")?.dispatchEvent(new CustomEvent("mov-count"));
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -16% 0px" });
+    parts.forEach((p) => io.observe(p));
+    const onFocus = (e: FocusEvent) => {
+      const pn = (e.target as Element).closest?.(".mov-pn");
+      if (!pn || pn.parentElement !== box || pn.classList.contains("is-in")) return;
+      /* the panel, and every trunk and panel above it, at once */
+      for (const p of parts) { if (p.compareDocumentPosition(pn) & Node.DOCUMENT_POSITION_FOLLOWING || p === pn) { play(p, true); io.unobserve(p); } }
+    };
+    box.addEventListener("focusin", onFocus);
+    return () => { io.disconnect(); box.removeEventListener("focusin", onFocus); box.classList.remove("is-anim"); };
+  }, [loading, active]);
+
+  /* ── Phase 4 · which step is in view: the panel crossing the middle tenth of the viewport */
+  const [navOn, setNavOn] = useState<StepId | null>(null);
+  useEffect(() => {
+    const box = jrRef.current;
+    if (!box || loading || !active || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setNavOn((e.target as HTMLElement).dataset.mov as StepId); }), { rootMargin: "-45% 0px -45% 0px" });
+    box.querySelectorAll(":scope > .mov-pn").forEach((p) => io.observe(p));
     return () => io.disconnect();
-  }, [loading]);
+  }, [loading, active]);
+  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (translateY 36px), and scrollIntoView
+     aims at the transformed box — the step then lands 36px too high once it plays. Aim at the laid-out box instead
+     (the transform's y taken back off), 60px below the scroller's top so the stamped number sits clear of its edge. */
+  const goStep = (id: StepId) => {
+    const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
+    if (!pn) return;
+    let sc: HTMLElement | null = pn.parentElement;
+    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const tf = getComputedStyle(pn).transform;
+    const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
+    const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
+    (sc ?? window).scrollBy({ top, behavior: motionOn() ? "smooth" : "auto" });
+  };
 
   /* which boxes are on day one (each on its own) */
   const firstLetters = !o.letters.any;
@@ -237,38 +354,57 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
 
   /* ── 1 · the manuscript ── */
   const m = o.manuscript;
-  const msBox = m ? (
-    <div className="mov-cell">
-      <button type="button" className="mov-nd mov-msn" data-mov="manuscript" onClick={go(GO.manuscript)}>
-        <span className="mov-tp" aria-hidden="true"><b>{m.title}</b><i /><i /></span>
-        <span className="mov-msn-t">
-          <span className="mov-nd-n">{m.title}</span>
-          {m.facts.length ? <span className="mov-facts">{m.facts.map((f) => <span key={f}>{f}</span>)}</span> : null}
-          {m.logline ? <span className="mov-nd-x">“{m.logline}”</span> : null}
-        </span>
-      </button>
-    </div>
-  ) : null;
+  const msHero = m ? (
+    <button type="button" className="mov-ms" data-mov="manuscript" onClick={go(GO.manuscript)}>
+      <span className="mov-tp3" aria-hidden="true"><b>{m.title}</b><i /><i /></span>
+      <span className="mov-ms-t">
+        <span className="mov-ms-n">{m.title}</span>
+        {m.facts.length ? <span className="mov-facts">{m.facts.map((f) => <span key={f}>{f}</span>)}</span> : null}
+        {m.logline ? <span className="mov-ms-q">“{m.logline}”</span> : null}
+      </span>
+    </button>
+  ) : (
+    <button type="button" className="mov-ms is-gap" data-mov="manuscript" onClick={go(GO.manuscript)}>
+      <span className="mov-ms-t"><span className="mov-ms-n">No manuscript yet</span><span className="mov-ms-q">Add the book you're querying.</span></span>
+    </button>
+  );
 
-  /* ── 2 · versions ── */
-  const vSlots = o.versions.slots;
-  const oneFresh = o.versions.count === 1 && vSlots[1]?.kind === "one" && vSlots[1].result.sent === 0;
-  const vBox = (s: VersionSlot, i: number) => {
-    if (!s) return <span key={i} className="mov-cell" />;
+  /* ── 2 · versions: the filled slots only, oldest on the left (v1's fold rules) ── */
+  const vSlots = o.versions.slots.filter((s): s is Exclude<VersionSlot, null> => !!s);
+  const oneFresh = o.versions.count === 1 && vSlots[0]?.kind === "one" && vSlots[0].result.sent === 0;
+  const vBox = (s: Exclude<VersionSlot, null>, i: number) => {
     if (s.kind === "stack") {
-      return <Box key={i} go={go(GO.versions)} cls="is-stk" probe="version-stack" icon={IC.vers} name={s.title} line={s.line}><Res r={s.result} /></Box>;
+      return <XBox key={i} go={go(GO.versions)} tone="stone" cls="is-stk" probe="version-stack" icon={IC.vers} name={s.title}><Tx t={s.line} /><Res r={s.result} /></XBox>;
     }
     if (oneFresh) {
       return (
-        <Box key={i} go={go(GO.versions)} probe="version" icon={IC.vers} name={s.name} line={FIRST_VERSION_LINE}>
-          <span className="mov-mk-row mov-gh-m" aria-hidden="true"><i /><i /><i /><i /><i /></span>{s.inUse ? <InUse /> : null}
-        </Box>
+        <XBox key={i} go={go(GO.versions)} tone={s.inUse ? "navy" : "stone"} probe="version" icon={IC.vers} name={s.name} use={s.inUse}>
+          <Tx t={FIRST_VERSION_LINE} /><span className="mov-mk-row mov-gh-m" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+        </XBox>
       );
     }
-    return <Box key={i} go={go(GO.versions)} probe="version" icon={IC.vers} name={s.name} line={s.line}><Res r={s.result} />{s.inUse ? <InUse /> : null}</Box>;
+    return <XBox key={i} go={go(GO.versions)} tone={s.inUse ? "navy" : "stone"} probe="version" icon={IC.vers} name={s.name} use={s.inUse}><Tx t={s.line} /><Res r={s.result} /></XBox>;
   };
   const noVersions = o.versions.count === 0;
-  const vFilled = noVersions ? [false, true, false] : vSlots.map((s) => !!s);
+
+  /* ── the sample: a cut of the version ── */
+  const cut = (icon: React.ReactNode, name: string, n: number | undefined, i: number) => (
+    <span className="mov-cut" key={name} style={{ "--i": i } as React.CSSProperties}>{icon}{name}{n != null ? <em>{n}</em> : null}</span>
+  );
+  const sampleBody = noSample ? (<>
+    <div className="mov-cuts is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
+      {cut(IC.chap, "First three chapters", undefined, 0)}{cut(IC.pages, "First 50 pages", undefined, 1)}{cut(<MaterialIcon kind="words" size={19} />, "First 10,000 words", undefined, 2)}
+    </div>
+    <p className="mov-smp-n" data-mov="sample-none">{SAMPLE_NONE}</p>
+  </>) : (<>
+    <div className="mov-cuts" data-mov="sample-rows">
+      {o.samples.rows.map((r, i) => cut(unitIcon(r.unit), r.label, r.n, i))}
+      {o.samples.more ? <button type="button" className="mov-lnk" data-mov="sample-more" onClick={go(GO.sample)}>and {o.samples.more} more lengths</button> : null}
+    </div>
+    {o.samples.example ? (
+      <p className="mov-smp-e" data-mov="sample-eg"><span className="mov-qi">{o.samples.example.initials}</span><span>Latest: {o.samples.example.agent} asked for the <b>{o.samples.example.sample}</b></span></p>
+    ) : null}
+  </>);
 
   /* ── 3 · what goes with it ── */
   const pick = pickLine(o.letters.unpicked);
@@ -278,107 +414,94 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
       <span className="mov-cin-x">{compsLine(o.comps)}</span>
     </button>
   );
-  /* the letters card: its own button over the card, and the comps box a sibling inside it */
+  /* the letters card: its own button over the band and body, and the comps box a sibling inside it; a click anywhere
+     else in the card (its padding) opens Query letters too */
   const lettersCard = (
-    <div className="mov-cell">
-      <div className={`mov-nd mov-card${firstLetters ? " is-first" : ""}`} data-mov="letters-card"
-        onClick={(e) => { if (e.target === e.currentTarget) navigate(GO.letters); }}>
+    <div className="mov-xcell">
+      <div className={`mov-xc mov-card t-${firstLetters ? "gap is-first" : "pink"}`} data-mov="letters-card"
+        onClick={(e) => { if (!(e.target as Element).closest("button")) navigate(GO.letters); }}>
         {firstLetters ? <span className="mov-start" data-mov="start-here">Start here</span> : null}
         <button type="button" className="mov-card-b" data-mov="letters" onClick={go(GO.letters)}>
-          <span className="mov-nd-h"><span className="mov-ic">{IC.letter}</span><span className="mov-nd-n">Query letters</span>{firstLetters ? null : <span className="mov-cnt">{o.letters.count}</span>}</span>
-          {firstLetters ? (<>
-            <span className="mov-nd-x">Keep track of each letter you send and how it does with agents.</span>
-            <Ex><span className="mov-its"><It name="Hook-first" note="24 sent" /><It name="Comps-forward" note="3 sent" /></span></Ex>
-            <span className="mov-btn2">Add a letter</span>
-          </>) : (<>
-            <span className="mov-its" data-mov="letter-rows">
-              {o.letters.rows.map((r) => <It key={r.id} name={r.name} note={r.note} use={r.inUse} />)}
-              {o.letters.more ? <It name={`and ${o.letters.more} more`} /> : null}
-            </span>
-            {pick ? <span className="mov-flag" data-mov="pick">{pick}</span> : null}
-          </>)}
+          <span className="mov-xc-h"><span className="mov-xc-i">{IC.letter}</span><span className="mov-xc-n">Query letters</span>{firstLetters ? null : <span className="mov-xc-c">{o.letters.count}</span>}</span>
+          <span className="mov-xc-b">
+            {firstLetters ? (<>
+              <Tx t="Keep track of each letter you send and how it does with agents." />
+              <Ex><span className="mov-its"><It name="Hook-first" note="24 sent" /><It name="Comps-forward" note="3 sent" /></span></Ex>
+              <span className="mov-btn2">Add a letter</span>
+            </>) : (<>
+              <span className="mov-its" data-mov="letter-rows">
+                {o.letters.rows.map((r) => <It key={r.id} name={r.name} note={r.note} use={r.inUse} />)}
+                {o.letters.more ? <It name={`and ${o.letters.more} more`} /> : null}
+              </span>
+              {pick ? <span className="mov-flag" data-mov="pick">{pick}</span> : null}
+            </>)}
+          </span>
         </button>
-        {compsBox}
+        <span className="mov-xc-foot">{compsBox}</span>
       </div>
     </div>
   );
   const synBox = noSyn ? (
-    <Box go={go(GO.synopsis)} cls="is-gap" probe="synopsis" icon={IC.syn} name="Synopsis" line="Your synopsis, in each length agents ask for.">
+    <XBox go={go(GO.synopsis)} tone="gap" probe="synopsis" icon={IC.syn} name="Synopsis">
+      <Tx t="Your synopsis, in each length agents ask for." />
       <Ex><span className="mov-its"><It name="One page" /><It name="Two pages" /></span></Ex><span className="mov-go">Add a synopsis</span>
-    </Box>
+    </XBox>
   ) : (
-    <Box go={go(GO.synopsis)} probe="synopsis" icon={IC.syn} name="Synopsis" n={o.synopses.count}>
+    <XBox go={go(GO.synopsis)} tone="pink" probe="synopsis" icon={IC.syn} name="Synopsis" n={o.synopses.count}>
       <span className="mov-its">{o.synopses.rows.map((r) => <It key={r.id} name={r.name} note={r.note} />)}{o.synopses.more ? <It name={`and ${o.synopses.more} more`} /> : null}</span>
       <span className="mov-shts" aria-hidden="true"><i /><i /></span>
-    </Box>
+    </XBox>
   );
   const extrasBox = noExtras ? (
-    <Box go={go(GO.extras)} cls="is-gap" probe="extras" icon={IC.bio} name="Also sends" line="Anything else an agent asks for. Nothing here yet.">
+    <XBox go={go(GO.extras)} tone="gap" probe="extras" icon={IC.bio} name="Also sends">
+      <Tx t="Anything else an agent asks for. Nothing here yet." />
       <span className="mov-egs"><span>{IC.bio}Author bio</span><span>{IC.syn}Series outline</span><span>{IC.chap}Chapter breakdown</span></span><span className="mov-go">Add one</span>
-    </Box>
+    </XBox>
   ) : (
-    <Box go={go(GO.extras)} probe="extras" icon={IC.bio} name="Also sends" n={o.extras.count}>
+    <XBox go={go(GO.extras)} tone="pink" probe="extras" icon={IC.bio} name="Also sends" n={o.extras.count}>
       <span className="mov-its">{o.extras.rows.map((r) => <It key={r.id} name={r.name} note={r.note} />)}</span>
-    </Box>
-  );
-  const sampleBox = noSample ? (
-    <Box go={go(GO.sample)} cls="is-smp" probe="sample" icon={IC.pages} name="Sample" line="Picked on each query, to match what that agent asks for. Nothing to set up here.">
-      <Ex><span className="mov-lens"><span>{IC.chap}First three chapters</span><span>{IC.pages}First 50 pages</span></span></Ex>
-    </Box>
-  ) : (
-    <Box go={go(GO.sample)} cls="is-smp" probe="sample" icon={IC.pages} name="Sample" line={sampleLead(o.samples.distinct)}>
-      <span className="mov-lens" data-mov="sample-rows">
-        {o.samples.rows.map((r) => <span key={r.key}>{unitIcon(r.unit)}{r.label}<em>{r.n}</em></span>)}
-        {o.samples.more ? <span className="mov-mor2" data-mov="sample-more">and {o.samples.more} more lengths</span> : null}
-      </span>
-      {o.samples.example ? (
-        <span className="mov-eg" data-mov="sample-eg"><span className="mov-qi">{o.samples.example.initials}</span><span>{o.samples.example.agent} asked for the <b>{o.samples.example.sample}</b></span></span>
-      ) : null}
-    </Box>
+    </XBox>
   );
 
   /* ── 4 · packages ── */
   const pSlots = o.packages.slots;
-  const pn = Math.max(1, pSlots.length);
   const pBox = (s: PackageSlot) => s.kind === "stack" ? (
-    <Box key={s.ids.join()} go={go(GO.packages)} cls="is-stk" probe="package-stack" icon={IC.pkg} name={s.title} line={s.line}><Res r={s.result} /></Box>
+    <XBox key={s.ids.join()} go={go(GO.packages)} tone="harb" cls="is-stk" probe="package-stack" icon={IC.pkg} name={s.title}><Tx t={s.line} /><Res r={s.result} /></XBox>
   ) : (
-    <Box key={s.id} go={go(GO.packages)} probe="package" icon={IC.pkg} name={s.name}>
+    <XBox key={s.id} go={go(GO.packages)} tone="harb" probe="package" icon={IC.pkg} name={s.name} use={s.inUse}>
       {s.parts.length ? <span className="mov-lens mov-pcs">{s.parts.map((p, i) => <span key={i}>{partIcon(p.kind)}{p.name}</span>)}</span> : null}
-      <Res r={s.result} />{s.inUse ? <InUse /> : null}
-    </Box>
+      <Res r={s.result} />
+    </XBox>
   );
 
-  /* ── 5 · the query ── */
+  /* ── 5 · the query: the destination ── */
   const lq = o.queries.latest;
-  const queryCard = noQueries ? (
-    <div className="mov-cell">
-      <div className="mov-nd mov-card is-qry" data-mov="query-card" onClick={(e) => { if (e.target === e.currentTarget) navigate(GO.queries); }}>
-        <button type="button" className="mov-card-b" data-mov="query" onClick={go(GO.queries)}>
-          <span className="mov-nd-h"><span className="mov-ic">{IC.send}</span><span className="mov-nd-n">No queries yet</span></span>
-          <span className="mov-nd-x">When you log one, it remembers the version, the pieces and the sample that went with it.</span>
+  const sent = o.queries.sent;
+  const queryEnd = (
+    <div className="mov-qend-w">
+      <button type="button" className="mov-qend" data-mov="query" onClick={go(GO.queries)}>
+        <span className="mov-qend-n" data-mov="query-count">
+          {noQueries ? "No queries yet" : <><CountUp to={sent} /> {sent === 1 ? "query" : "queries"} sent</>}
+        </span>
+        <span className="mov-qend-x">{noQueries ? "When you log one, it remembers the version, the sample and the pieces that went with it." : "Each one remembers what went with it. Your latest:"}</span>
+        {noQueries ? (
           <span className="mov-lq is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
             <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
-            <span className="mov-lq-c"><span>{IC.vers}First draft</span><span>{IC.letter}Hook-first</span><span>{IC.syn}One-page synopsis</span><span className="s">{IC.chap}First three chapters</span></span>
+            <span className="mov-lq-c">{[[IC.vers, "First draft"], [IC.chap, "First three chapters"], [IC.letter, "Hook-first"], [IC.syn, "One-page synopsis"]].map(([ic, t], i) => <span key={i} className={i === 1 ? "s" : undefined} style={{ "--i": i } as React.CSSProperties}>{ic}{t}</span>)}</span>
           </span>
-        </button>
-        <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button>
-      </div>
+        ) : lq ? (
+          <span className="mov-lq" data-mov="latest">
+            <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
+            {lq.chips.length ? <span className="mov-lq-c" data-mov="latest-chips">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined} data-kind={c.kind} style={{ "--i": i } as React.CSSProperties}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
+          </span>
+        ) : null}
+      </button>
+      {noQueries ? <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button> : null}
     </div>
-  ) : (
-    <Box go={go(GO.queries)} cls="is-qry" probe="query" icon={IC.send} name={sentTitle(o.queries.sent)} line="Each one remembers what went with it. Your latest:">
-      {lq ? (
-        <span className="mov-lq" data-mov="latest">
-          <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
-          {lq.chips.length ? <span className="mov-lq-c">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
-        </span>
-      ) : null}
-    </Box>
   );
 
-  /* the lines' legs: versions (3 columns), the four boxes of step 3, packages (n of 3/4), and the sample's column */
-  const vLegs = centres(vFilled, 24);
-  const pLegs = centres(Array.from({ length: pn }, () => true), 18);
+  const vN = noVersions ? 1 : vSlots.length;
+  const pN = noPkgs ? 1 : pSlots.length;
 
   return (
     <div className="mov" data-mov="page" data-mov-state={state}>
@@ -415,74 +538,68 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </div>
         ) : null}
 
-        <div ref={infRef} className="mov-inf" data-mov="card">
-          <h2 className="mov-h mov-inf-h">{MO_HEADING}</h2>
+        <div ref={jrRef} className="mov-jr" data-mov="card">
+          <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
+          {active ? <JourneyNav on={navOn} go={goStep} /> : null}
 
-          <section className="mov-rv" data-mov="s1">
-            <Step n={1} />
-            <Wire d="M12 0V32" h={32} probe="1-down" />
-            <div className="mov-tb mov-t1">{msBox}</div>
-          </section>
+          <Panel id="s1" ground="white">
+            {msHero}
+            <Wire d="M12 0V44" h={44} probe="1-down" />
+          </Panel>
+          <Trunk probe="1-2" />
 
-          <section className="mov-rv" data-mov="s2">
-            <Wire d="M12 0V64" h={64} probe="2-in" />
-            <Step n={2} />
-            <Wire d={fan(vLegs, 12, 20, 44, "down")} h={44} probe="2-fan" />
-            <div className="mov-tb mov-t2">
-              {noVersions ? (<>
-                <span className="mov-cell" />
-                <Box go={go(GO.versions)} cls="is-gap" probe="version" icon={IC.vers} name="No versions yet" line="Each redraft you send out is a version." />
-                <span className="mov-cell" />
-              </>) : vSlots.map(vBox)}
-            </div>
-          </section>
+          <Panel id="s2" ground="stone">
+            <Row n={vN} probe="2">
+              {noVersions ? (
+                <XBox go={go(GO.versions)} tone="gap" probe="version" icon={IC.vers} name="No versions yet"><Tx t="Each redraft you send out is a version." /></XBox>
+              ) : vSlots.map(vBox)}
+            </Row>
+          </Panel>
+          <Trunk probe="2-s" />
 
-          <section className="mov-rv" data-mov="s3">
-            <Wire d={fan(vLegs, 12, 28, 72, "up")} h={72} probe="3-in" />
-            <Step n={3} />
-            <Wire d={fan([3, 9, 15, 21], 12, 20, 50, "down")} h={50} probe="3-fan" />
-            <div className="mov-tb mov-t3">
-              <span className="mov-brk" aria-hidden="true" data-mov="bracket" />
-              {lettersCard}{synBox}{extrasBox}{sampleBox}
-              <span className="mov-brk-t" data-mov="bracket-label">{IC.pkg}{PACKAGE_BRACKET}</span>
-            </div>
-          </section>
+          <Panel id="ss" ground="blush" inText={sampleBody} />
+          <Trunk probe="s-3" />
 
-          <section className="mov-rv mov-s4" data-mov="s4">
-            <div className="mov-s4l">
-              <Wire d="M9 0V64" h={64} w={18} probe="4-in" />
-              <Step n={4} />
-              <Wire d={fan(pLegs, 9, 20, 44, "down")} h={44} w={18} probe="4-fan" />
-              <div className={`mov-pk3 n${pn}`}>
-                {noPkgs ? (
-                  <Box go={go(GO.packages)} cls="is-gap" probe="package" icon={IC.pkg} name="No packages yet" line="Once you have a letter and a synopsis, you can save them with a version as a package.">
-                    <Ex><span className="mov-lens mov-pcs"><span>{IC.vers}First draft</span><span>{IC.letter}Hook-first</span><span>{IC.syn}One-page synopsis</span></span></Ex>
-                  </Box>
-                ) : pSlots.map(pBox)}
-              </div>
-            </div>
-            <span className="mov-pass" aria-hidden="true" data-mov="pass" />
-          </section>
+          <Panel id="s3" ground="white">
+            <Row n={3} probe="3" gather={false} cls="mov-pkgo"
+              before={<span className="mov-brk2" aria-hidden="true" data-mov="bracket" />}
+              after={<span className="mov-brk2-t" data-mov="bracket-label">{IC.pkg}{PACKAGE_BRACKET}</span>}>
+              {lettersCard}{synBox}{extrasBox}
+            </Row>
+          </Panel>
+          <Trunk probe="3-4" />
 
-          <section className="mov-rv" data-mov="s5">
-            <Wire d={queryIn(pLegs)} h={72} probe="5-in" />
-            <Step n={5} />
-            <Wire d="M12 0V32" h={32} probe="5-down" />
-            <div className="mov-tb mov-t1">{queryCard}</div>
-          </section>
+          <Panel id="s4" ground="stone">
+            <Row n={pN} probe="4" narrow={pN === 2}>
+              {noPkgs ? (
+                <XBox go={go(GO.packages)} tone="gap" probe="package" icon={IC.pkg} name="No packages yet">
+                  <Tx t="Once you have a letter and a synopsis, you can save them with a version as a package." />
+                  <Ex><span className="mov-lens mov-pcs"><span>{IC.vers}First draft</span><span>{IC.letter}Hook-first</span><span>{IC.syn}One-page synopsis</span></span></Ex>
+                </XBox>
+              ) : pSlots.map(pBox)}
+            </Row>
+          </Panel>
+          <Trunk probe="4-5" />
+
+          <Panel id="s5" ground="navy">{queryEnd}</Panel>
         </div>
       </>)}
     </div>
   );
 };
 
-/** loading: the same layout in skeleton boxes, no spinner */
+/** loading: the same panels in skeleton, no spinner */
 const Skeleton: React.FC = () => (
-  <div className="mov-inf is-sk" data-mov="skeleton" aria-busy="true" aria-label="Loading your materials">
+  <div className="mov-jr is-sk" data-mov="skeleton" aria-busy="true" aria-label="Loading your materials">
     <i className="mov-sk mov-sk--h" />
-    {[1, 3, 4, 1].map((n, r) => (
-      <div key={r} className={`mov-tb mov-sk-row n${n}`}>{Array.from({ length: n }, (_, i) => <span key={i} className="mov-cell"><span className="mov-sk mov-sk--box" /></span>)}</div>
+    {([["white", 1], ["stone", 3], ["blush", 0], ["white", 3], ["stone", 2], ["navy", 1]] as const).map(([g, n], r) => (
+      <React.Fragment key={r}>
+        {r ? <div className="mov-trunk" aria-hidden="true" /> : null}
+        <div className={`mov-pn is-${g} mov-sk-pn`}>
+          <i className="mov-sk mov-sk--t" />
+          {n ? <div className={`mov-xrow c${n}`}>{Array.from({ length: n }, (_, i) => <span key={i} className="mov-xcell"><span className="mov-sk mov-sk--box" /></span>)}</div> : <i className="mov-sk mov-sk--cuts" />}
+        </div>
+      </React.Fragment>
     ))}
   </div>
 );
-

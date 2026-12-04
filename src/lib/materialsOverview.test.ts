@@ -191,7 +191,7 @@ describe("synopses, extras, the latest query", () => {
     const o = run({ ms: ms({ extras: [{ id: "x1", name: "Author bio" }] }), packages: [P("p1", { extraIds: ["x1"] })] });
     expect(o.extras.rows).toEqual([{ id: "x1", name: "Author bio", note: "in 1 package" }]);
   });
-  it("the latest query names its agent, agency and day, and what went with it, sample last", () => {
+  it("the latest query names its agent, agency and day, and what went with it: version, sample, package, letter, synopsis (v2)", () => {
     const o = run({
       ms: ms({ bookVersions: [BV(1)] }),
       materials: [L("Hook-first"), S("One page")],
@@ -202,7 +202,7 @@ describe("synopses, extras, the latest query", () => {
     expect(sentTitle(o.queries.sent)).toBe("2 queries sent");
     expect(o.queries.latest).toMatchObject({ agent: "Marcus Okafor", agency: "Bell & Okafor", day: "2026-11-28" });
     expect(o.queries.latest?.chips.map((c) => [c.kind, c.name])).toEqual([
-      ["version", "Draft 1"], ["package", "New round"], ["letter", "Hook-first"], ["synopsis", "One page"], ["sample", "First 3 chapters"],
+      ["version", "Draft 1"], ["sample", "First 3 chapters"], ["package", "New round"], ["letter", "Hook-first"], ["synopsis", "One page"],
     ]);
   });
 });

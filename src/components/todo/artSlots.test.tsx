@@ -51,6 +51,9 @@ const NAMES: ArtSlotName[] = [
   "responses-header", "analytics-header", "discover-header", "comps-header", "versions-header", "manuscripts-header",
   // Materials overview v1 (4 Dec): the Overview's header and banner — placeholders
   "materials-header", "materials-guide",
+  // Materials overview v2 (4 Dec): a drawing beside each of the page's six steps — placeholders
+  "materials-step-manuscript", "materials-step-versions", "materials-step-sample",
+  "materials-step-materials", "materials-step-packages", "materials-step-query",
 ];
 
 describe("⚠️ ONE component, TEN slots — the briefs are the contract", () => {
