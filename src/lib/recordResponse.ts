@@ -385,7 +385,9 @@ export async function recordQueryResponse(
         manuscriptId: query.manuscriptId || "",
         activityType: ActivityType.STATUS_CHANGED,
         description,
-        date: new Date().toISOString(),
+        /* Feed live v1: the REAL day — the reply's own event time, as its log entry carries it (and as the Query Centre's
+           composer and updateQueryStatus already write it). When it was logged is `recordedAt`, below. */
+        date: eventTime.toDate().toISOString(),
         details,
         resultingStatus: newStatus,
         ...(data.eventKey ? { eventKey: data.eventKey } : {}),
