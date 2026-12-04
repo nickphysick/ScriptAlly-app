@@ -2,7 +2,8 @@
 
 ## Current state
 
-- **Newest: Dashboard clean-up v1 (3 Dec; branch `dashboard-cleanup-v1`, NOT merged): lib/dashPins and lib/dashChart deleted; on Between rounds the "Today" axis label is measured 8px clear of the 0 circle, and the label before it gives way when crowded.**
+- **Newest: Dashboard clean-up v1.1 (4 Dec; branch `dashboard-cleanup-v1-1`, NOT merged): a lone axis label is right-aligned as the last label (Sent's lone "Today" sits inside the plot); on Between rounds the plateau is measured 8px under the headline; lib/oneScreen keeps only its five live exports.**
+- Before it: **Dashboard clean-up v1 (3 Dec; branch `dashboard-cleanup-v1`, NOT merged): lib/dashPins and lib/dashChart deleted; on Between rounds the "Today" axis label is measured 8px clear of the 0 circle, and the label before it gives way when crowded.**
 - Before it: **Dashboard chart: first point v1.1 (3 Dec; branch `dashboard-chart-first-point-v1-1`, NOT merged): the first point shows while exactly one query has been sent and it is still open, however old; Between rounds says "Your query is closed." for one; every set-up arrow nudges on hover and focus (shared/SetUpGoLabel); OneScreenChart and its styles are deleted.**
 - Before it: **Dashboard chart: first point v1 (3 Dec; branch `dashboard-chart-first-point-v1`, NOT merged): the live Active queries card draws `chartEmpty`'s first point and Between rounds; the band's pill drops under the title when the line can't hold it; one set-up arrow label.** Section below.
 - Before it: **Dashboard first days v1 (2 Dec; branch `dashboard-first-days-v1`, NOT merged) — before the first query one start card leads (no tour, no example dashboard) and every card says in words what it will hold; once querying, set-up is With you's until the fifth step strikes "All set up" or it is hidden.**
@@ -17,6 +18,13 @@
 - The v33/v34/v16/v37 sections are older builds; their notes hold only where v58–v60 kept the part (the chart card).
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Dashboard clean-up v1.1 — Sent's lone "Today", Between rounds headline clearance, lib/oneScreen sweep (4 Dec; no ref; report reports/dashboard-cleanup-v1-1/REPORT.md; branch `dashboard-cleanup-v1-1`, NOT merged)
+- **A lone axis label is the LAST label.** Dash2Active's axis decides "last → `translateX(-100%)`" before "first → no transform", so with one week, as in Sent with one query sent this week, the label is right-aligned at its week inside the plot. Locks: DCU11-1 (source) and e2e K3 (rendered).
+- **⚠️ Between rounds only: the plateau is MEASURED 8px under the headline block** (`HEAD_CLEAR` = 8). A layout effect reads the headline's bottom plus the plateau's reach above its line: a week dot's half-height plus its ring, or half the stroke where no dot is drawn. It re-reads after fonts land and whenever the headline or plot resizes. `max` takes `Math.max(BETWEEN_HEADROOM, betweenFit)`, so the plateau only ever moves down. The measurement is null off Between rounds, so the ordinary chart keeps `HEADROOM`. The 0 circle sits on the baseline, so v1's "Today" clearance is unaffected. Locks: DCU11-2 and e2e K4.
+- **The plateau's top counts its dots**, not just the stroke. Before the fix, the bare line cleared the headline by 9.9px at 1512 while the dots were 5px from it.
+- **lib/oneScreen exports only `closedAt`, `sentAt`, `sentBy`, `dailyLedger`, `aggregateLedger` and `LedgerPoint`.** `Freq` is unexported. Lock: DCU11-3 (every export has a live importer). The `runStage` scope cases now use `chartEmpty`.
+- Not checked here: lib/dashWindow and lib/dashPhone have no non-test importer either. They were outside this sweep's scope.
 
 ## Dashboard clean-up v1 — dashPins/dashChart retired, Today clear of the 0 circle (3 Dec; no ref; report reports/dashboard-cleanup-v1/REPORT.md; branch `dashboard-cleanup-v1`, NOT merged)
 - **lib/dashPins, lib/dashChart and lib/oneScreen `hermiteCoeffs` are deleted.** They belonged to the retired OneScreenChart and had no live importer. Lock: DCU-1 (v2/dashCleanup.test.ts), which also scans for imports.

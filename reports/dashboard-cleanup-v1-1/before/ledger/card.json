@@ -1,0 +1,1276 @@
+{
+ "rows": [
+  {
+   "lock": "K0 card",
+   "where": "first-today 1280 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "title r 635.2, pill l 509.8"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "title r 635.2, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "4 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "first-today 1280 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "title r 616.7, pill l 509.8"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "title r 616.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "1 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "first-today 1280 sent",
+   "ok": false,
+   "detail": "outside: Today"
+  },
+  {
+   "lock": "K3 a population",
+   "where": "first-today 1280 sent",
+   "ok": true,
+   "detail": "1 labels: Today"
+  },
+  {
+   "lock": "K3 Sent's lone Today inside the plot",
+   "where": "first-today 1280 sent",
+   "ok": false,
+   "detail": "Today 916.8–953.3; plot 491.8–938.4"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "title r 633.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "first-today 1512 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "title r 732.6, pill l 585.2"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "title r 732.6, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "4 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "first-today 1512 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "title r 710.8, pill l 720.8"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "title r 710.8, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "1 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "first-today 1512 sent",
+   "ok": false,
+   "detail": "outside: Today"
+  },
+  {
+   "lock": "K3 a population",
+   "where": "first-today 1512 sent",
+   "ok": true,
+   "detail": "1 labels: Today"
+  },
+  {
+   "lock": "K3 Sent's lone Today inside the plot",
+   "where": "first-today 1512 sent",
+   "ok": false,
+   "detail": "Today 1090.2–1126.7; plot 567.2–1111.7"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "title r 730.9, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "first-today 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "one-closed 1280 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "title r 663.8, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "4 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K4 a population",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "head true, plateau true, 6 dots"
+  },
+  {
+   "lock": "K4 headline clears the plateau by 8px",
+   "where": "one-closed 1280 active",
+   "ok": false,
+   "detail": "head bottom 544.1; line top 554, dot top 549; gap 5px"
+  },
+  {
+   "lock": "K2 a population",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "head between, Today true, circle true holding \"0\""
+  },
+  {
+   "lock": "K2 Today clears the 0 circle by 8px",
+   "where": "one-closed 1280 active",
+   "ok": true,
+   "detail": "Today 850.8–887.3 × 693.5–709.8; circle+ring 895.3–938.3 × 662.3–705.3; apart 8px"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "title r 616.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "one-closed 1280 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1280 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1280 going",
+   "ok": true,
+   "detail": "title r 633.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "one-closed 1512 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "title r 766.2, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "4 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K4 a population",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "head true, plateau true, 6 dots"
+  },
+  {
+   "lock": "K4 headline clears the plateau by 8px",
+   "where": "one-closed 1512 active",
+   "ok": false,
+   "detail": "head bottom 544.1; line top 554, dot top 549; gap 5px"
+  },
+  {
+   "lock": "K2 a population",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "head between, Today true, circle true holding \"0\""
+  },
+  {
+   "lock": "K2 Today clears the 0 circle by 8px",
+   "where": "one-closed 1512 active",
+   "ok": true,
+   "detail": "Today 1024.2–1060.7 × 693.5–709.8; circle+ring 1068.7–1111.7 × 662.3–705.3; apart 8px"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "title r 710.8, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "one-closed 1512 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "one-closed 1512 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "one-closed 1512 going",
+   "ok": true,
+   "detail": "title r 730.9, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "one-closed 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "one-closed 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "three-closed 1280 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "title r 663.8, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K4 a population",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "head true, plateau true, 7 dots"
+  },
+  {
+   "lock": "K4 headline clears the plateau by 8px",
+   "where": "three-closed 1280 active",
+   "ok": false,
+   "detail": "head bottom 566.6; line top 554, dot top 549; gap -17.5px"
+  },
+  {
+   "lock": "K2 a population",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "head between, Today true, circle true holding \"0\""
+  },
+  {
+   "lock": "K2 Today clears the 0 circle by 8px",
+   "where": "three-closed 1280 active",
+   "ok": true,
+   "detail": "Today 850.8–887.3 × 693.5–709.8; circle+ring 895.3–938.3 × 662.3–705.3; apart 8px"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "title r 634.1, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "three-closed 1280 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1280 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1280 going",
+   "ok": true,
+   "detail": "title r 633.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "three-closed 1512 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "title r 766.2, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K4 a population",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "head true, plateau true, 7 dots"
+  },
+  {
+   "lock": "K4 headline clears the plateau by 8px",
+   "where": "three-closed 1512 active",
+   "ok": false,
+   "detail": "head bottom 544.1; line top 554, dot top 549; gap 5px"
+  },
+  {
+   "lock": "K2 a population",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "head between, Today true, circle true holding \"0\""
+  },
+  {
+   "lock": "K2 Today clears the 0 circle by 8px",
+   "where": "three-closed 1512 active",
+   "ok": true,
+   "detail": "Today 1024.2–1060.7 × 693.5–709.8; circle+ring 1068.7–1111.7 × 662.3–705.3; apart 8px"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "title r 731.4, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "5 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "three-closed 1512 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "three-closed 1512 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "three-closed 1512 going",
+   "ok": true,
+   "detail": "title r 730.9, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "three-closed 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "three-closed 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "ready-week 1280 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "title r 653.2, pill l 509.8"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "title r 653.2, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "2 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "ready-week 1280 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "title r 634.7, pill l 509.8"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "title r 634.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "2 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "ready-week 1280 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "title r 633.7, toggle l 681"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1280 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K0 card",
+   "where": "ready-week 1512 -",
+   "ok": true,
+   "detail": "card true, modes active/sent/going"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "title r 753.8, pill l 585.2"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "title r 753.8, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "2 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "ready-week 1512 active",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "title r 732, pill l 585.2"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "title r 732, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "document overflow 0"
+  },
+  {
+   "lock": "K1 axis labels apart",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "2 labels; meeting: none"
+  },
+  {
+   "lock": "K1 axis labels inside the plot",
+   "where": "ready-week 1512 sent",
+   "ok": true,
+   "detail": "outside: none"
+  },
+  {
+   "lock": "K1 pill clear of title",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "no pill"
+  },
+  {
+   "lock": "K1 toggle clear of title",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "title r 730.9, toggle l 818.3"
+  },
+  {
+   "lock": "K1 nothing clipped in the band",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "outside: none; row overflow 0"
+  },
+  {
+   "lock": "K1 no horizontal overflow",
+   "where": "ready-week 1512 going",
+   "ok": true,
+   "detail": "document overflow 0"
+  }
+ ],
+ "readings": {
+  "first-today 1280 sent": {
+   "today": {
+    "l": 916.84375,
+    "r": 953.34375,
+    "t": 714.421875,
+    "b": 730.671875,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "plot": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 468.671875,
+    "b": 738.671875,
+    "w": 446.59375,
+    "h": 270
+   }
+  },
+  "first-today 1512 sent": {
+   "today": {
+    "l": 1090.15625,
+    "r": 1126.65625,
+    "t": 693.53125,
+    "b": 709.78125,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "plot": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 447.78125,
+    "b": 717.78125,
+    "w": 544.53125,
+    "h": 270
+   }
+  },
+  "one-closed 1280 active": {
+   "today": {
+    "l": 850.84375,
+    "r": 887.34375,
+    "t": 693.53125,
+    "b": 709.78125,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "circle": {
+    "l": 898.84375,
+    "r": 934.84375,
+    "t": 665.78125,
+    "b": 701.78125,
+    "w": 36,
+    "h": 36
+   },
+   "ring": {
+    "l": 895.34375,
+    "r": 938.34375,
+    "t": 662.28125,
+    "b": 705.28125
+   },
+   "gap": 8,
+   "head": {
+    "l": 513.84375,
+    "r": 790.71875,
+    "t": 465.78125,
+    "b": 544.078125,
+    "w": 276.875,
+    "h": 78.296875
+   },
+   "plateau": {
+    "lineTop": 553.9812530517578,
+    "dotTop": 549.03125,
+    "top": 549.03125,
+    "dots": 6
+   },
+   "headGap": 4.953125,
+   "plot": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 447.78125,
+    "b": 717.78125,
+    "w": 446.59375,
+    "h": 270
+   },
+   "yielded": [
+    "23 Nov"
+   ],
+   "axis": [
+    {
+     "text": "19 Oct",
+     "l": 513.84375,
+     "r": 550.71875
+    },
+    {
+     "text": "2 Nov",
+     "l": 631.1640625,
+     "r": 665.1796875
+    },
+    {
+     "text": "9 Nov",
+     "l": 698.3359375,
+     "r": 732.3515625
+    },
+    {
+     "text": "Today",
+     "l": 850.84375,
+     "r": 887.34375
+    }
+   ]
+  },
+  "one-closed 1512 active": {
+   "today": {
+    "l": 1024.15625,
+    "r": 1060.65625,
+    "t": 693.53125,
+    "b": 709.78125,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "circle": {
+    "l": 1072.15625,
+    "r": 1108.15625,
+    "t": 665.78125,
+    "b": 701.78125,
+    "w": 36,
+    "h": 36
+   },
+   "ring": {
+    "l": 1068.65625,
+    "r": 1111.65625,
+    "t": 662.28125,
+    "b": 705.28125
+   },
+   "gap": 8,
+   "head": {
+    "l": 589.15625,
+    "r": 926.765625,
+    "t": 465.78125,
+    "b": 544.078125,
+    "w": 337.609375,
+    "h": 78.296875
+   },
+   "plateau": {
+    "lineTop": 553.9812530517578,
+    "dotTop": 549.03125,
+    "top": 549.03125,
+    "dots": 6
+   },
+   "headGap": 4.953125,
+   "plot": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 447.78125,
+    "b": 717.78125,
+    "w": 544.53125,
+    "h": 270
+   },
+   "yielded": [
+    "23 Nov"
+   ],
+   "axis": [
+    {
+     "text": "19 Oct",
+     "l": 589.15625,
+     "r": 626.03125
+    },
+    {
+     "text": "2 Nov",
+     "l": 739.1484375,
+     "r": 773.1640625
+    },
+    {
+     "text": "9 Nov",
+     "l": 822.6484375,
+     "r": 856.6640625
+    },
+    {
+     "text": "Today",
+     "l": 1024.15625,
+     "r": 1060.65625
+    }
+   ]
+  },
+  "three-closed 1280 active": {
+   "today": {
+    "l": 850.84375,
+    "r": 887.34375,
+    "t": 693.53125,
+    "b": 709.78125,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "circle": {
+    "l": 898.84375,
+    "r": 934.84375,
+    "t": 665.78125,
+    "b": 701.78125,
+    "w": 36,
+    "h": 36
+   },
+   "ring": {
+    "l": 895.34375,
+    "r": 938.34375,
+    "t": 662.28125,
+    "b": 705.28125
+   },
+   "gap": 8,
+   "head": {
+    "l": 513.84375,
+    "r": 790.71875,
+    "t": 465.78125,
+    "b": 566.578125,
+    "w": 276.875,
+    "h": 100.796875
+   },
+   "plateau": {
+    "lineTop": 553.9812530517578,
+    "dotTop": 549.03125,
+    "top": 549.03125,
+    "dots": 7
+   },
+   "headGap": -17.546875,
+   "plot": {
+    "l": 491.84375,
+    "r": 938.4375,
+    "t": 447.78125,
+    "b": 717.78125,
+    "w": 446.59375,
+    "h": 270
+   },
+   "yielded": [],
+   "axis": [
+    {
+     "text": "12 Oct",
+     "l": 513.84375,
+     "r": 550.71875
+    },
+    {
+     "text": "26 Oct",
+     "l": 610.546875,
+     "r": 647.421875
+    },
+    {
+     "text": "9 Nov",
+     "l": 727.1171875,
+     "r": 761.1328125
+    },
+    {
+     "text": "16 Nov",
+     "l": 781.328125,
+     "r": 822.046875
+    },
+    {
+     "text": "Today",
+     "l": 850.84375,
+     "r": 887.34375
+    }
+   ]
+  },
+  "three-closed 1512 active": {
+   "today": {
+    "l": 1024.15625,
+    "r": 1060.65625,
+    "t": 693.53125,
+    "b": 709.78125,
+    "w": 36.5,
+    "h": 16.25
+   },
+   "circle": {
+    "l": 1072.15625,
+    "r": 1108.15625,
+    "t": 665.78125,
+    "b": 701.78125,
+    "w": 36,
+    "h": 36
+   },
+   "ring": {
+    "l": 1068.65625,
+    "r": 1111.65625,
+    "t": 662.28125,
+    "b": 705.28125
+   },
+   "gap": 8,
+   "head": {
+    "l": 589.15625,
+    "r": 926.765625,
+    "t": 465.78125,
+    "b": 544.078125,
+    "w": 337.609375,
+    "h": 78.296875
+   },
+   "plateau": {
+    "lineTop": 553.9812530517578,
+    "dotTop": 549.03125,
+    "top": 549.03125,
+    "dots": 7
+   },
+   "headGap": 4.953125,
+   "plot": {
+    "l": 567.15625,
+    "r": 1111.6875,
+    "t": 447.78125,
+    "b": 717.78125,
+    "w": 544.53125,
+    "h": 270
+   },
+   "yielded": [],
+   "axis": [
+    {
+     "text": "12 Oct",
+     "l": 589.15625,
+     "r": 626.03125
+    },
+    {
+     "text": "26 Oct",
+     "l": 713.859375,
+     "r": 750.734375
+    },
+    {
+     "text": "9 Nov",
+     "l": 858.4296875,
+     "r": 892.4453125
+    },
+    {
+     "text": "16 Nov",
+     "l": 926.640625,
+     "r": 967.359375
+    },
+    {
+     "text": "Today",
+     "l": 1024.15625,
+     "r": 1060.65625
+    }
+   ]
+  }
+ }
+}

@@ -12,8 +12,13 @@
  *   K2 Between rounds (Active, one-closed and three-closed): the "Today" axis label (`span[data-d2="axis"].is-today`)
  *      and the 0 circle (`button.d2-wk.is-now`, its visible box = its rect + its 3.5px ring) are at least 8px apart
  *
+ *   K3 Sent, one query sent today (one week, so "Today" is the only axis label): the label sits fully inside the plot
+ *      (DASHBOARD CLEAN-UP v1.1, Phase 1)
+ *   K4 Between rounds (Active, one-closed and three-closed): the plateau's top — the line's stroke and its dots with
+ *      their ring — sits at least 8px below the headline block's bottom edge (v1.1, Phase 2)
+ *
  * Run: npm run e2e:emu -- tests/e2e/dashCleanup.measure.ts       (DCU_DIR=… names where the ledger and shots go)
- * The run against the unfixed build is the red-before (K2 at 1512).
+ * The run against the unfixed build is the red-before (v1: K2 at 1512; v1.1: K3 at both sizes, K4 at 1280).
  */
 import { test, expect, type Page } from "@playwright/test";
 import { execSync } from "node:child_process";
@@ -22,7 +27,7 @@ import { openRoute } from "./measure";
 
 type VP = { width: number; height: number };
 const SIZES: VP[] = [{ width: 1280, height: 800 }, { width: 1512, height: 982 }];
-const DIR = process.env.DCU_DIR ?? "reports/dashboard-cleanup-v1/after";
+const DIR = process.env.DCU_DIR ?? "reports/dashboard-cleanup-v1-1/after";
 const ACCOUNTS = ["first-today", "one-closed", "three-closed", "ready-week"] as const;
 const BETWEEN = new Set<string>(["one-closed", "three-closed"]);
 /** the 0 circle's ring (`box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #1c130f`) is part of what can be touched */
@@ -80,6 +85,18 @@ async function card(page: Page) {
       plot: box(plot), axis,
       now: box(c?.querySelector('button.d2-wk.is-now')), yielded,
       nowText: c?.querySelector<HTMLElement>("button.d2-wk.is-now")?.textContent ?? null,
+      headBox: box(c?.querySelector('[data-d2="chart-head"]')),
+      /* the plateau's top: the line's stroke (its path's own box, less half the stroke) and every week dot with its ring */
+      plateau: (() => {
+        const svg = c?.querySelector<SVGSVGElement>(".d2-plotsvg") ?? null;
+        const path = svg?.querySelector<SVGPathElement>('path[fill="none"]') ?? null;
+        if (!svg || !path) return null;
+        const sw = parseFloat(path.getAttribute("stroke-width") ?? "0") / 2;
+        const lineTop = svg.getBoundingClientRect().top + path.getBBox().y - sw;
+        const ring = (e: Element) => { let m = 0; for (const x of getComputedStyle(e).boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px\s+(-?[\d.]+)px/g)) if (+x[1] === 0 && +x[2] === 0) m = Math.max(m, +x[3] + +x[4]); return m; };
+        const dots = [...(c?.querySelectorAll<HTMLElement>("button.d2-dot") ?? [])].map((d) => d.getBoundingClientRect().top - ring(d));
+        return { lineTop, dotTop: dots.length ? Math.min(...dots) : null, top: Math.min(lineTop, ...dots), dots: dots.length };
+      })(),
     };
   });
 }
@@ -114,23 +131,35 @@ for (const key of ACCOUNTS) {
             const touching = ax.flatMap((a, i) => ax.slice(i + 1).filter((b) => meets(a.box, b.box)).map((b) => `${a.text}×${b.text}`));
             check("K1 axis labels apart", where(m), ax.length > 0 && touching.length === 0, `${ax.length} labels; meeting: ${touching.join(", ") || "none"}`);
             const outside = c.plot ? ax.filter((a) => a.box.l < c.plot!.l - 0.5 || a.box.r > c.plot!.r + 0.5).map((a) => a.text) : ["no plot"];
-            /* ⚠️ KNOWN, OUT OF SCOPE: Sent with ONE week (first-today) anchors its lone "Today" label at the week's x with
-               no transform, so it runs past the plot's right edge. Sent is a do-not-touch for this pass; the reading is
-               kept in the ledger as its own lock and reported, never counted as a pass. */
-            const known = key === "first-today" && m === "sent";
-            check(known ? "K1x known: Sent's lone Today label (out of scope)" : "K1 axis labels inside the plot", where(m), known || outside.length === 0, `outside: ${outside.join(", ") || "none"}${known ? " (known, Sent, not asserted)" : ""}`);
+            check("K1 axis labels inside the plot", where(m), outside.length === 0, `outside: ${outside.join(", ") || "none"}`);
+          }
+          if (m === "sent" && key === "first-today") {
+            /* v1.1 Phase 1: one week, so "Today" is the axis's only label — and it sits fully inside the plot */
+            const t = c.axis.find((a) => a.today)?.box ?? null;
+            check("K3 a population", where(m), c.axis.length === 1 && !!t, `${c.axis.length} labels: ${c.axis.map((a) => a.text).join(", ")}`);
+            check("K3 Sent's lone Today inside the plot", where(m), !!t && !!c.plot && t.l >= c.plot.l - 0.5 && t.r <= c.plot.r + 0.5,
+              `Today ${px(t?.l)}–${px(t?.r)}; plot ${px(c.plot?.l)}–${px(c.plot?.r)}`);
+            readings[where(m)] = { today: t, plot: c.plot };
+            console.log(`  ${where(m)}: Today ${px(t?.l)}–${px(t?.r)} · plot ${px(c.plot?.l)}–${px(c.plot?.r)}`);
+            mkdirSync(`${DIR}/shots`, { recursive: true });
+            await page.locator('.os-root.d58 [data-d2-card="active"]').filter({ visible: true }).first().screenshot({ path: `${DIR}/shots/${key}-sent-${vp.width}.png` });
           }
           if (m === "active" && BETWEEN.has(key)) {
             const today = c.axis.find((a) => a.today)?.box ?? null;
             const ring = c.now ? grow(c.now, RING) : null;
             const gap = today && ring ? apart(today, ring) : -1;
+            const hb = c.headBox, pt = c.plateau;
+            const hgap = hb && pt ? pt.top - hb.b : -1;
+            check("K4 a population", where(m), !!hb && !!pt && pt.dots > 0, `head ${!!hb}, plateau ${!!pt}, ${pt?.dots ?? 0} dots`);
+            check("K4 headline clears the plateau by 8px", where(m), hgap >= CLEAR,
+              `head bottom ${px(hb?.b)}; line top ${px(pt?.lineTop)}, dot top ${px(pt?.dotTop ?? undefined)}; gap ${px(hgap)}px`);
             check("K2 a population", where(m), c.head === "between" && !!today && !!ring && c.nowText === "0", `head ${c.head}, Today ${!!today}, circle ${!!ring} holding "${c.nowText}"`);
             check("K2 Today clears the 0 circle by 8px", where(m), gap >= CLEAR,
               `Today ${px(today?.l)}–${px(today?.r)} × ${px(today?.t)}–${px(today?.b)}; circle+ring ${px(ring?.l)}–${px(ring?.r)} × ${px(ring?.t)}–${px(ring?.b)}; apart ${px(gap)}px`);
-            readings[where(m)] = { today, circle: c.now, ring, gap, plot: c.plot, yielded: c.yielded, axis: c.axis.map((a) => ({ text: a.text, l: a.box.l, r: a.box.r })) };
-            console.log(`  ${where(m)}: Today ${px(today?.l)}–${px(today?.r)} × ${px(today?.t)}–${px(today?.b)} · circle+ring ${px(ring?.l)}–${px(ring?.r)} × ${px(ring?.t)}–${px(ring?.b)} · apart ${px(gap)}px · plot right ${px(c.plot?.r)} · gave way: ${c.yielded.join(", ") || "none"}`);
+            readings[where(m)] = { today, circle: c.now, ring, gap, head: hb, plateau: pt, headGap: hgap, plot: c.plot, yielded: c.yielded, axis: c.axis.map((a) => ({ text: a.text, l: a.box.l, r: a.box.r })) };
+            console.log(`  ${where(m)}: Today ${px(today?.l)}–${px(today?.r)} × ${px(today?.t)}–${px(today?.b)} · circle+ring ${px(ring?.l)}–${px(ring?.r)} × ${px(ring?.t)}–${px(ring?.b)} · apart ${px(gap)}px · plot right ${px(c.plot?.r)} · gave way: ${c.yielded.join(", ") || "none"} · head bottom ${px(hb?.b)}, plateau top ${px(pt?.top)} (line ${px(pt?.lineTop)}), gap ${px(hgap)}px`);
             mkdirSync(`${DIR}/shots`, { recursive: true });
-            await page.locator('.os-root.d58 [data-d2-card="active"]').filter({ visible: true }).first().screenshot({ path: `${DIR}/shots/${key}-${vp.width}.png` });
+            await page.locator('.os-root.d58 [data-d2-card="active"]').filter({ visible: true }).first().screenshot({ path: `${DIR}/shots/${key}-between-${vp.width}.png` });
           }
         }
         await page.locator('.os-root.d58 [data-d2-card="active"] [data-d2="chart-toggle"] button[data-m="active"]').filter({ visible: true }).first().click();
@@ -148,5 +177,7 @@ test.afterAll(() => {
   /* populations: every account, both sizes, and Between rounds read at both sizes */
   expect(rows.length).toBeGreaterThan(80);
   expect(rows.filter((r) => r.lock === "K2 a population" && r.ok).length).toBe(4);
+  expect(rows.filter((r) => r.lock === "K3 a population" && r.ok).length).toBe(2);
+  expect(rows.filter((r) => r.lock === "K4 a population" && r.ok).length).toBe(4);
   expect(bad.map((r) => `${r.lock} · ${r.where} — ${r.detail}`)).toEqual([]);
 });
