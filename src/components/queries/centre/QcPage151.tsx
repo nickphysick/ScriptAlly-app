@@ -18,7 +18,7 @@ import "./queryListDefault.css";
 import { CALM_HEAD, calmLine } from "../../../lib/queryListCalm";
 import { FOLD_DISCS, FOLD_PAST, foldLine, foldStatus, type FoldKey } from "../../../lib/queryListFolds";
 import type { QcFolds } from "../../../lib/qcViewMemory";
-import { ACT172, listWhy172 } from "../../../lib/smart172";
+import { ACT172, SW172, listWhy172 } from "../../../lib/smart172";
 import React, { useEffect, useRef, useState } from "react";
 import { useStableFn } from "../../../lib/useStableFn";
 import { QueryStatus, type Agent } from "../../../types";
@@ -458,7 +458,8 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                   <button type="button" className="qc151-btn qc151-btn--g" data-qc151="empty-reset" onClick={p.onClearApplied}>Clear all</button>
                 </div>
               ) : wrap169(<>{calm ? <p className="qld-calm" data-qld="calm"><i aria-hidden="true">✓</i><span><b>{CALM_HEAD}</b>{calm.line}</span></p> : null}{p.sections.map((s) => {
-                /* Query list default v1 — one Needs action heading over its five piles */
+                /* Query list default v1 — one Needs action heading over its five piles. Query list headings v1: a pile's heading is a
+                   Birds-eye line (`qld-pile`, the panel's dot); No action needed and Closed are top-level (`qld-tl`), like Needs action */
                 const top = whatsNext && s.key === actFirst ? <div className="qld-top" data-qld="top"><b>Needs action</b><small>{actN}</small></div> : null;
                 const fk: FoldKey | null = s.key === "closed" && (whatsNext || p.group === "status") ? "closed" : whatsNext && s.key === "close" && s.rows.length > FOLD_PAST ? "close" : null;
                 /* a pile picked in the panel is the only group: it shows its rows */
@@ -470,9 +471,9 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                   <React.Fragment key={s.key}>{top}
                   <section className={`qc153-grp${isAct ? " is-act" : ""}`} data-qc1511="group" data-k={s.key} id={folds ? `qc-fold-${fk}` : undefined} aria-label={s.label || "Queries"}>
                     {s.label ? (
-                      <div className={`qc153-sec${whatsNext ? " qld-sec" : ""}`} data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
+                      <div className={`qc153-sec${whatsNext ? ` qld-sec ${isAct ? "qld-pile" : "qld-tl"}` : ""}`} data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
                         style={{ "--sw": sectionSwatch(p.group, s.key) } as React.CSSProperties}>
-                        <b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small>{whatsNext ? null : <i className="qc1533-rule" aria-hidden="true" />}
+                        {isAct ? <i className="qld-dot" aria-hidden="true" style={{ background: SW172[s.key] }} /> : null}<b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small>{whatsNext ? null : <i className="qc1533-rule" aria-hidden="true" />}
                         {why ? <em>{why}</em> : whatsNext ? <em aria-hidden="true" /> : null}
                         {folds && open ? <button type="button" className="qld-hide" data-qld="hide" aria-expanded={true} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, false, e.currentTarget)}>Hide</button> : null}
                       </div>
