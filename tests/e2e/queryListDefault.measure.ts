@@ -111,9 +111,11 @@ const WANT: Record<string, Record<string, number>> = {
   one: { window: 1 }, week: { window: 3 }, fort: { req: 1, window: 5, closed: 1 },
   full: { offer: 2, req: 5, nodate: 3, nudge: 4, close: 8, window: 6, closed: 4 },
 };
+/* This file's own campaigns. qldFixture is shared: Desktop Birds-eye v1.4.1 and v1.4.2 added undated and v142 for their own measures, so a campaign added there later must not fail these tests. */
+const OWN = ["one", "week", "fort", "full"] as const;
 for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
   const out: Record<string, unknown> = {};
-  for (const k of Object.keys(QLD)) {
+  for (const k of OWN) {
     const V = await open(page, k, vp);
     const rest = await read(page, V);
     mkdirSync(DIR, { recursive: true });
@@ -291,8 +293,7 @@ for (const vp of SIZES) test(`headings at ${vp.width}`, async ({ page }) => {
   mkdirSync(`${QLH}/shots`, { recursive: true }); mkdirSync(`${QLH}/ledger`, { recursive: true });
   const rec: Record<string, unknown> = {}, con: Record<string, number> = {};
   const was = QBASE ? null : JSON.parse(readFileSync(`${QLH}/ledger/before-${vp.width}.json`, "utf8")) as Record<string, { text: ReturnType<typeof textOf>; style?: ReturnType<typeof styleOf> }>;
-  /* the brief's four campaigns (undated and v142 belong to other measures; a switch away from them races the cache) */
-  for (const k of ["one", "week", "fort", "full"]) {
+  for (const k of OWN) {
     const V = await open(page, k, vp);
     await shot(page, `${V}.qc169-card`, `${QLH}/shots/${QTAG}-${k}-${vp.width}.png`, vp);
     const { heads: hs, key } = await heads(page, V);
