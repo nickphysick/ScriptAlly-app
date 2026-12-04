@@ -39,8 +39,15 @@
 .rmenu .rm-ic { flex: none; width: 18px; display: grid; place-items: center; opacity: 0.6; color: inherit; }
 .rmenu .rm-ic svg { width: 15px; height: 15px; }
 .rmenu .rm-row.cur .rm-ic { opacity: 1; color: var(--ink-terra); }
-.rmenu .rm-row > :is(.rm-pro, .rm-ct) { margin-left: auto; }
-.rmenu .rm-row > .rm-pro + .rm-ct { margin-left: 6px; }
+.rmenu .rm-row > :is(.rm-pro, .rm-ct, .rm-n) { margin-left: auto; }
+.rmenu .rm-row > .rm-pro + :is(.rm-ct, .rm-n) { margin-left: 6px; }
+/* materials overview v1 (ref `.rp-g`, `.rp button i`): a group label is a hairline and a quiet sentence-case line, and a
+   tally is a plain figure in the type face — neither is the To-do badge */
+.rmenu .rm-g {
+  display: block; margin-top: 6px; padding: 10px 10px 5px; border-top: 1px solid rgba(var(--ink-cream-rgb), 0.12);
+  font: 400 13px/1 var(--sp-serif); color: rgba(var(--ink-cream-rgb), 0.56);
+}
+.rmenu .rm-n { flex: none; font: 400 14.5px/1 var(--sp-type); color: rgba(var(--ink-cream-rgb), 0.62); }
 .rmenu .rm-ct {
   flex: none; min-width: 22px; height: 18px; padding: 0 6px; border-radius: 9px; background: var(--ink-terra); color: var(--ink-shell);
   font: 600 10px/18px "JetBrains Mono", monospace; text-align: center;

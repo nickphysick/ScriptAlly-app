@@ -60,7 +60,7 @@ describe("shell nav v3 — the nav's Pro marks", () => {
     user.founding = false;
     const h = render("/manuscripts/versions");
     expect(taggedHeads(h)).toEqual([]);
-    expect(taggedRows(h)).toEqual(["Discover", "Query letters", "Submission packages", "Comparable titles", "Versions"]);
+    expect(taggedRows(h)).toEqual(["Discover", "Materials overview", "Versions", "Query letters", "Comparable titles", "Submission packages"]);
     expect(h).not.toContain("wsr-pro");
   });
 
@@ -90,8 +90,8 @@ describe("shell nav v3 — the rail is five places", () => {
     expect(h).not.toContain("wsm-");
   });
 
-  it("SNV3-R2 on each of the thirteen pages the right row is lit, and only that one", () => {
-    expect(NAV_PATHS).toHaveLength(13);
+  it("SNV3-R2 on each of the fourteen pages the right row is lit, and only that one", () => {
+    expect(NAV_PATHS).toHaveLength(14);
     for (const [path, sec] of NAV_PATHS) {
       const lit = railRows(render(path)).filter((m) => /\bwsr-on\b/.test(m[1])).map((m) => m[2]);
       expect(lit, path).toEqual([sec]);
@@ -122,7 +122,7 @@ describe("shell nav v3 — the rail is five places", () => {
     const open: string[] = [];
     const el2 = SidebarRailView(railProps({ onGo: (p: string) => open.push(p) })) as React.ReactElement;
     (findButtons(el2).find((b) => b.props["data-go"] === "materials")!.props.onClick as () => void)();
-    expect(open).toEqual(["/materials/letters"]);
+    expect(open).toEqual(["/materials"]); /* materials overview v1: the section's default is the Overview */
   });
 });
 

@@ -238,8 +238,10 @@ export function useRailMenu({ sections, icons = {}, hit, locked, onGo, disabled 
       {pages.map((p) => {
         const cur = hit?.section === sec.id && hit?.child === p.id;
         return (
+          <React.Fragment key={p.id}>
+          {/* materials overview v1: a plain group label above the row that opens a group — typography, not a control */}
+          {p.group ? <span className="rm-g" role="presentation" data-shell="rail-group">{p.group}</span> : null}
           <button
-            key={p.id}
             type="button"
             role="menuitem"
             tabIndex={-1}
@@ -254,7 +256,10 @@ export function useRailMenu({ sections, icons = {}, hit, locked, onGo, disabled 
             {typeof p.count === "number" && p.count > 0 && (
               <span className="rm-ct" data-shell="count" aria-label={`${p.count} need you now`}>{inkCount(p.count)}</span>
             )}
+            {/* a plain tally (how many there are), not attention: a figure, never the badge */}
+            {typeof p.tally === "number" && (p.count ?? 0) === 0 && <span className="rm-n" data-shell="tally">{p.tally}</span>}
           </button>
+          </React.Fragment>
         );
       })}
     </div>,

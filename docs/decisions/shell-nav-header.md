@@ -2,6 +2,7 @@
 
 ## Current state
 
+- **Materials overview v1 (4 Dec, branch `materials-overview-v1`, NOT merged): Materials opens on its Overview; the rail panel groups the pages under plain labels with plain tallies.** Section below.
 - **Sidebar layout v1 (28 Nov, branch `sidebar-layout-v1`, NOT merged): one grid for the rail and the expanded sidebar, one order (pages, then a foot of manuscript · Feedback · account), the manuscript tile in place of the spine, the rail's hover panels restyled, the hawk opens the sidebar.** Section below. It supersedes manuscript spine v1 and parts of shell rail menu v1 (offsets, timings, "no icons, no counts").
 - **Shell rail menu v1 (14 Nov, branch `shell-rail-menu-v1`, NOT merged): hovering a rail row shows that place's pages beside the rail.** A shortcut over the tabs, not a replacement. Section below.
 - **Shell nav v3 (13 Nov, branch `shell-nav-v3`, NOT merged): the rail is places, a place's pages are folder tabs, More is retired.** Section below. It supersedes sidebar rail v2's "five pages and More" and ink shell v1's "current page first, siblings after".
@@ -9,6 +10,12 @@
 - Older shell sections (capsule bar, rail rebuild, chrome slab, content caps, page header v1/v2) are history where the ink shell replaced them; their CSS findings stand.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Materials overview v1 — the Materials section's order, groups and tallies (4 Dec; ref design-refs/materials-overview-v1.html; report reports/materials-overview-v1/REPORT.md; branch `materials-overview-v1`, NOT merged)
+- Materials' pages: Overview (`/materials`, label "Materials overview", the section's `def`), then Manuscripts and Versions, then Query letters, Comparable titles and Submission packages. Tabs name each in full but Packages; the expanded sidebar lists the same order.
+- `ShellChild.group` draws a plain sentence-case label above a row in the rail panel ("Your book", "What you send"): a hairline and quiet type, not a control. `ShellChild.tally` is a plain figure (`.rm-n`), never the To-do badge. AppShell injects the tallies from `materialsTallies` (the same filters the overview counts with) for the book `scopedManuscript` resolves.
+- This relaxes rail menu v1's "no headings" and Amendment 1 H5's "the only count is To-do" for the Materials panel only: the To-do count is still the only ATTENTION count. Nick's call, asked in the report.
+- A Free writer's rail click on Materials still lands on Manuscripts (the Overview carries the "materials" mark).
 
 ## Sidebar layout v1 — alignment, one order, the manuscript tile, rail hover pages (28 Nov; ref design-refs/sidebar-layout-v1/; report reports/sidebar-layout-v1/REPORT.md; branch `sidebar-layout-v1`, NOT merged)
 - **One grid, published on `.ws-panel`** (sidebarRail.css): `--sbl-top-h` 64px (the bar's height, inkShell.css `.ws-pagebar`), `--sbl-nav-top` = that + 28 (the sheet's top plus the Dashboard's first-content offset), the icon axis at 40px (the rail's centre). Both layers read it, so nothing jumps when the sidebar opens. ⚠️ No shared page-padding token exists: the Dashboard's band sits 28 under the sheet, Queries' and the Contact list's headers 38 (30 + 8). The nav aligns to 28; page content was not moved. Change the bar's height and `--sbl-top-h` must follow (SBL1-A1 measures it).

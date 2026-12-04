@@ -72,7 +72,10 @@
 .mov .mov-t1 { grid-template-columns: 1fr minmax(0, 620px) 1fr; }
 .mov .mov-t1 > .mov-cell { grid-column: 2; }
 .mov .mov-t2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mov .mov-t3 { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0 38px; }
+.mov .mov-t3 { --mov-t3-top: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--mov-t3-top) 0 38px; }
+/* the three package legs end on the dashed outline; the Sample sits outside it, so its leg carries on across the
+   row's top inset to the Sample's own top edge (the same --mov-t3-top, so the two cannot drift apart) */
+.mov .mov-t3 > .mov-cell:has(> .is-smp)::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--mov-t3-top)); height: var(--mov-t3-top); border-left: 2px solid var(--mov-wire); margin-left: -1px; }
 .mov .mov-t3::after { content: ""; position: absolute; left: 87.5%; bottom: 0; height: 38px; border-left: 2px solid var(--mov-wire); margin-left: -1px; }
 .mov .mov-cell { position: relative; display: flex; padding: 0 12px; min-width: 0; }
 
@@ -261,7 +264,7 @@
   .mov .mov-t1 > .mov-cell, .mov .mov-pk3.n1 > .mov-cell { grid-column: 1; }
   .mov .mov-cell { padding: 0; }
   .mov .mov-cell:empty { display: none; }
-  .mov .mov-t3 { padding: 0; }
+  .mov .mov-t3 { --mov-t3-top: 0px; padding: 0; }
   .mov .mov-brk-t { position: static; transform: none; justify-self: start; }
   /* stacked, the label closes the package's three boxes and the Sample comes after it: a Sample is never part of a package */
   .mov .mov-t3 > .mov-cell:has(> .is-smp) { order: 1; }

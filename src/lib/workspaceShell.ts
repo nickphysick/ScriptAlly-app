@@ -48,6 +48,12 @@ export interface ShellChild {
    *  sidebar rail v1 makes every Pro tag DORMANT): the rail and the full sidebar draw the tag only when the
    *  user is NOT entitled (lib/entitlements). With today's founding access nobody sees one. */
   pro?: ProEntitlement;
+  /** The rail panel's plain group label drawn ABOVE this row (materials overview v1: "Your book", "What you send").
+   *  Typography only: not clickable, no state. The tab strip ignores it. */
+  group?: string;
+  /** A plain tally in the rail panel (how many there are), not attention: drawn as a figure, never as the To-do
+   *  badge. Injected by the shell; undefined draws nothing. */
+  tally?: number;
 }
 
 /** The entitlements a nav mark can name (lib/entitlements). Shell nav v3: every mark is a PAGE's; "materials" is

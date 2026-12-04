@@ -6,7 +6,18 @@
 - Figures are lib/packageReplies; data and writes are usePackagesModel.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Query letters (`/materials/letters`): v5 (2 Dec, branch `query-letters-v5`, NOT merged) — letters you track, not write. See its section below.
+- Materials overview (`/materials`, desktop): v1 (4 Dec, branch `materials-overview-v1`, NOT merged) — how a book's materials come together, in five steps. See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Materials overview v1 — how everything comes together (4 Dec 2026; ref design-refs/materials-overview-v1.html; report reports/materials-overview-v1/REPORT.md; branch `materials-overview-v1`, NOT merged)
+
+- Bare `/materials` on a computer is the overview (StagePage `materials-overview`, App.tsx); on a phone it stays the Phone v5 Materials tab. `desktopV5Redirect` no longer sends it to the dashboard.
+- One pure selector, `selectMaterialsOverview` (src/lib/materialsOverview.ts), reads only what exists: versions (`versionsModel`), letters (`lettersFor`/`isLiveLetter`/`inUseLetter`), comps (`manuscriptComps`, `compsInLetter`), synopses, extras, samples (`sampleOfMaterials`, `sampleName`), packages (live only) and the latest counted query. Results ("N of M asked for more") are Analytics' rows (`buildRows`). Nothing new is stored; no rules change.
+- Slots: one version in the middle; two left and right with the middle empty; three oldest first; more than three fold into a stack ("N earlier versions", "A to B", one combined result) with the in-use version on the right. Packages fold the same way ("N more packages", their names). The in-use pill marks what is in use; nothing appraises.
+- The Day one "Example" contents are the only fixed words that look like data; every other figure is derived.
+- The lines: SVG wires with `preserveAspectRatio: none`, legs at column centres. Legs into the dashed package outline end on the outline; the Sample's leg carries on to the Sample's own top edge (its cell's `::before`, sized by `--mov-t3-top`, which is also the row's top inset). Stacked (≤1100px) the wires hide and the Sample follows the package label.
+- "Hide this" is per user in localStorage (`sa.materialsOverview.whyHidden.<uid>`), with an Undo toast. Free writers see the page read-only through `MaterialsLock page="overview"` (feature "letters", the nav's "materials" mark).
+- Locks: src/lib/materialsOverview.test.ts (selector, tallies), materialsOverviewSmoke.test.tsx (empty, seeded, loading). Measured: tests/e2e/materialsOverview.measure.ts (line ends within 1px, the Sample's line clear of every package box, nothing clipped, targets ≥24×24, at 1512 and 1280 in all three states; Busy written by tests/e2e/movEmu.mjs and removed in the same run).
 
 ## Query letters v5 — letters you track, not write (2 Dec 2026; ref design-refs/query-letters-v5; report reports/query-letters-v5/REPORT.md; branch `query-letters-v5`, NOT merged)
 

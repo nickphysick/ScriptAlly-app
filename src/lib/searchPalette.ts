@@ -522,6 +522,7 @@ const NAV_PAGE_META: Readonly<Record<string, { id: string; subtitle: string; key
   "/agents": { id: "page:agents", subtitle: "Everyone you are querying", keywords: "agents contact list contacts" },
   "/agents/discover": { id: "page:discover", subtitle: "Find new agents", keywords: "scout community" },
   "/manuscripts": { id: "page:manuscripts", subtitle: "Your shelf", keywords: "manuscript manuscripts book synopsis" },
+  "/materials": { id: "page:materials-overview", subtitle: "How your materials come together", keywords: "materials overview synopsis sample how it fits together" },
   "/materials/letters": { id: "page:letters", subtitle: "Your query letters", keywords: "letters query letters materials" },
   "/queries/packages": { id: "page:packages", subtitle: "Submission package workshop", keywords: "packages submission packages materials" },
   "/manuscripts/versions": { id: "page:versions", subtitle: "Every version of your book, and what each one landed", keywords: "drafts revisions" },

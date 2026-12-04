@@ -10,7 +10,7 @@ import { ComponentType, QueryStatus } from "../types";
 import type { Agent, BookVersion, CompTitle, Manuscript, ManuscriptVersion, Query, SubmissionPackage } from "../types";
 import type { AnalyticsRow } from "./analytics";
 import {
-  MAX_MARKS, compsLine, pickLine, resultOf, sampleLead, selectMaterialsOverview, sentTitle, type OverviewInput, type PackageBox, type VersionBox,
+  MAX_MARKS, compsLine, materialsTallies, pickLine, resultOf, sampleLead, selectMaterialsOverview, sentTitle, type OverviewInput, type PackageBox, type VersionBox,
 } from "./materialsOverview";
 
 const BV = (n: number, x: Partial<BookVersion> = {}) =>
@@ -211,5 +211,21 @@ describe("facts only — no appraisal words in anything the selector returns", (
   it("never 'best', 'worst', 'overdue' or 'poor'", () => {
     const o = run({ ms: ms({ bookVersions: [1, 2, 3, 4, 5].map((n) => BV(n)) }), packages: [1, 2, 3, 4, 5].map((n) => P(`p${n}`)) });
     expect(JSON.stringify(o)).not.toMatch(/\b(best|worst|overdue|poor)\b/i);
+  });
+});
+
+describe("the rail panel's tallies agree with the page's own counts", () => {
+  it("live versions, live letters, comps, live packages for the book; manuscripts on the shelf", () => {
+    const book = ms({ bookVersions: [BV(1), BV(2), BV(3, { archived: true } as Partial<BookVersion>)], comps: [{ id: "c1", title: "T1" } as CompTitle, { id: "c2", title: "T2" } as CompTitle] });
+    const other = ms({ id: "m2", title: "Other" });
+    const mats = [L("a"), L("b"), L("r", { status: "Retired" }), L("x", { manuscriptId: "m2" })];
+    const pkgs = [P("p1"), P("p2", { status: "Retired" }), P("p3"), P("p4", { manuscriptId: "m2" })];
+    const t = materialsTallies([book, other], book, mats, pkgs);
+    const o = run({ ms: book, materials: mats, packages: pkgs });
+    expect(t).toEqual({ manuscripts: 2, versions: 2, letters: 2, comps: 2, packages: 2 });
+    expect([t.versions, t.letters, t.comps, t.packages]).toEqual([o.versions.count, o.letters.count, o.comps.count, o.packages.count]);
+  });
+  it("no book in scope: nothing but the shelf", () => {
+    expect(materialsTallies([], null, [L("a")], [P("p1")])).toEqual({ manuscripts: 0, versions: 0, letters: 0, comps: 0, packages: 0 });
   });
 });

@@ -174,6 +174,25 @@ export const LETTER_ROWS = 3;
 export const SYNOPSIS_ROWS = 4;
 export const SAMPLE_ROWS = 3;
 
+/**
+ * The rail panel's plain tallies for the Materials rows (materials overview v1): the shelf's manuscripts, then the book
+ * in scope's live versions, live letters, comps and live packages — the SAME filters the page's boxes count with, so
+ * the panel and the page can never disagree. No query is read, so the shell can afford it on every render.
+ */
+export function materialsTallies(
+  manuscripts: readonly Manuscript[], ms: Manuscript | null,
+  materials: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[],
+): { manuscripts: number; versions: number; letters: number; comps: number; packages: number } {
+  const msId = ms?.id ?? "";
+  return {
+    manuscripts: manuscripts.length,
+    versions: readVersions(ms).filter((v) => !v.archived).length,
+    letters: ms ? lettersFor(msId, materials.filter((m) => m.manuscriptId === msId)).filter(isLiveLetter).length : 0,
+    comps: ms ? manuscriptComps(ms).length : 0,
+    packages: packages.filter((p) => p.manuscriptId === msId && isLivePkg(p)).length,
+  };
+}
+
 export function selectMaterialsOverview({ ms, queries, materials, packages, agents, rows }: OverviewInput): MaterialsOverview {
   const msId = ms?.id ?? "";
   const msQueries = ms ? queries.filter((q) => q.manuscriptId === msId) : [];
