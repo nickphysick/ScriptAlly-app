@@ -1,0 +1,438 @@
+{
+ "one": {
+  "text": [
+   {
+    "k": "window",
+    "text": "No action needed1with agents, inside the time they gave",
+    "label": "No action needed",
+    "count": "1",
+    "aria": "No action needed"
+   }
+  ]
+ },
+ "week": {
+  "text": [
+   {
+    "k": "window",
+    "text": "No action needed3with agents, inside the time they gave",
+    "label": "No action needed",
+    "count": "3",
+    "aria": "No action needed"
+   }
+  ]
+ },
+ "fort": {
+  "text": [
+   {
+    "k": "top",
+    "text": "Needs action1",
+    "label": null,
+    "count": null,
+    "aria": null
+   },
+   {
+    "k": "req",
+    "text": "Materials requested1yours to send",
+    "label": "Materials requested",
+    "count": "1",
+    "aria": "Materials requested"
+   },
+   {
+    "k": "window",
+    "text": "No action needed5with agents, inside the time they gave",
+    "label": "No action needed",
+    "count": "5",
+    "aria": "No action needed"
+   },
+   {
+    "k": "closed",
+    "text": "Closed1",
+    "label": "Closed",
+    "count": "1",
+    "aria": "Closed"
+   }
+  ]
+ },
+ "full": {
+  "text": [
+   {
+    "k": "top",
+    "text": "Needs action22",
+    "label": null,
+    "count": null,
+    "aria": null
+   },
+   {
+    "k": "offer",
+    "text": "Offer to answer2answer it, or tell the others",
+    "label": "Offer to answer",
+    "count": "2",
+    "aria": "Offer to answer"
+   },
+   {
+    "k": "req",
+    "text": "Materials requested5yours to send",
+    "label": "Materials requested",
+    "count": "5",
+    "aria": "Materials requested"
+   },
+   {
+    "k": "nodate",
+    "text": "Reply date needed3so we know when to nudge",
+    "label": "Reply date needed",
+    "count": "3",
+    "aria": "Reply date needed"
+   },
+   {
+    "k": "nudge",
+    "text": "Nudge due4past the date they gave",
+    "label": "Nudge due",
+    "count": "4",
+    "aria": "Nudge due"
+   },
+   {
+    "k": "close",
+    "text": "Consider closing8gone quiet for 4 weeks or more",
+    "label": "Consider closing",
+    "count": "8",
+    "aria": "Consider closing"
+   },
+   {
+    "k": "window",
+    "text": "No action needed6with agents, inside the time they gave",
+    "label": "No action needed",
+    "count": "6",
+    "aria": "No action needed"
+   },
+   {
+    "k": "closed",
+    "text": "Closed4",
+    "label": "Closed",
+    "count": "4",
+    "aria": "Closed"
+   }
+  ]
+ },
+ "full-close-open": {
+  "text": [
+   {
+    "k": "top",
+    "text": "Needs action22",
+    "label": null,
+    "count": null,
+    "aria": null
+   },
+   {
+    "k": "offer",
+    "text": "Offer to answer2answer it, or tell the others",
+    "label": "Offer to answer",
+    "count": "2",
+    "aria": "Offer to answer"
+   },
+   {
+    "k": "req",
+    "text": "Materials requested5yours to send",
+    "label": "Materials requested",
+    "count": "5",
+    "aria": "Materials requested"
+   },
+   {
+    "k": "nodate",
+    "text": "Reply date needed3so we know when to nudge",
+    "label": "Reply date needed",
+    "count": "3",
+    "aria": "Reply date needed"
+   },
+   {
+    "k": "nudge",
+    "text": "Nudge due4past the date they gave",
+    "label": "Nudge due",
+    "count": "4",
+    "aria": "Nudge due"
+   },
+   {
+    "k": "close",
+    "text": "Consider closing8gone quiet for 4 weeks or moreHide",
+    "label": "Consider closing",
+    "count": "8",
+    "aria": "Consider closing"
+   },
+   {
+    "k": "window",
+    "text": "No action needed6with agents, inside the time they gave",
+    "label": "No action needed",
+    "count": "6",
+    "aria": "No action needed"
+   },
+   {
+    "k": "closed",
+    "text": "Closed4",
+    "label": "Closed",
+    "count": "4",
+    "aria": "Closed"
+   }
+  ]
+ },
+ "only-req": {
+  "text": [
+   {
+    "k": "top",
+    "text": "Needs action5",
+    "label": null,
+    "count": null,
+    "aria": null
+   },
+   {
+    "k": "req",
+    "text": "Materials requested5yours to send",
+    "label": "Materials requested",
+    "count": "5",
+    "aria": "Materials requested"
+   }
+  ]
+ },
+ "group-status": {
+  "text": [
+   {
+    "k": "Queried",
+    "text": "Queried20",
+    "label": "Queried",
+    "count": "20",
+    "aria": "Queried"
+   },
+   {
+    "k": "Partial Requested",
+    "text": "Partial requested3",
+    "label": "Partial requested",
+    "count": "3",
+    "aria": "Partial requested"
+   },
+   {
+    "k": "Partial Sent",
+    "text": "Partial sent1",
+    "label": "Partial sent",
+    "count": "1",
+    "aria": "Partial sent"
+   },
+   {
+    "k": "Full Requested",
+    "text": "Full requested2",
+    "label": "Full requested",
+    "count": "2",
+    "aria": "Full requested"
+   },
+   {
+    "k": "Offer",
+    "text": "Offer2",
+    "label": "Offer",
+    "count": "2",
+    "aria": "Offer"
+   },
+   {
+    "k": "closed",
+    "text": "Closed4",
+    "label": "Closed",
+    "count": "4",
+    "aria": "Closed"
+   }
+  ],
+  "style": [
+   {
+    "k": "Queried",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   },
+   {
+    "k": "Partial Requested",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   },
+   {
+    "k": "Partial Sent",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   },
+   {
+    "k": "Full Requested",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   },
+   {
+    "k": "Offer",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   },
+   {
+    "k": "closed",
+    "h": 46.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "pad": "14px 14px 8px 18px",
+    "mt": 0,
+    "bt": "0px solid rgb(28, 19, 15)",
+    "name": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "19px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "24.7px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "cnt": {
+     "font-family": "\"Special Elite\", \"Courier New\", Courier, monospace",
+     "font-size": "13.5px",
+     "font-weight": "400",
+     "font-style": "normal",
+     "line-height": "13.5px",
+     "letter-spacing": "normal",
+     "text-transform": "none",
+     "color": "rgb(28, 19, 15)"
+    },
+    "before": "none",
+    "reason": null,
+    "dot": false
+   }
+  ]
+ },
+ "group-none": {
+  "text": [],
+  "style": []
+ }
+}

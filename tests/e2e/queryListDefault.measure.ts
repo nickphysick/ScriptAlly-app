@@ -232,3 +232,144 @@ test("memory, keyboard, contrast", async ({ page }) => {
   writeFileSync(`${DIR}/ledger/memory.json`, JSON.stringify({ con, cards }, null, 1));
   console.log(JSON.stringify(cards));
 });
+
+/* ══ Query list headings v1 — the What's next headings as Birds-eye lines (design-refs/query-list-headings-v1/) ══
+   QLH_BASELINE=1 records the headings' text and the Status / None headings' computed style on the base build (the
+   red-before); without it, every lock below runs and the text and the other groupings are compared with that record.
+   Run: npm run e2e:emu -- tests/e2e/queryListDefault.measure.ts --project measure -g "headings" */
+const QLH = "reports/query-list-headings-v1", QBASE = process.env.QLH_BASELINE === "1", QTAG = QBASE ? "before" : "after";
+type Head = { k: string; kind: string; text: string; label: string | null; count: string | null; aria: string | null; h: number; bg: string; shadow: string; pad: string; mt: number;
+  bt: string; first: boolean; right: number; bodyRight: number; emRight: number | null; hideRight: number | null; prevGap: number | null; prevBorder: string | null; sectionBorder: string;
+  name: Record<string, string>; cnt: Record<string, string>; before: string; reason: Record<string, string> | null; dot: { w: number; h: number; bg: string; left: number; nameLeft: number } | null };
+async function heads(page: Page, V: string): Promise<{ heads: Head[]; key: Record<string, string> }> {
+  await page.locator(`${V}[data-qc151='table'] .qc169-body`).waitFor({ timeout: 20_000 }).catch(async (e) => { await page.screenshot({ path: `${QLH}/no-list.png` }); console.log("no list:", await page.evaluate(() => [location.href, document.querySelectorAll('[data-qc151=\"table\"]').length, document.querySelectorAll('[data-sa-vis=\"1\"]').length].join(' '))); throw e; });
+  return page.evaluate((V) => {
+    const list = document.querySelector(`${V}[data-qc151='table']`)!;
+    const body = list.querySelector(".qc169-body")!.getBoundingClientRect();
+    const st = (e: Element | null, p: string[]) => { if (!e) return {}; const c = getComputedStyle(e); return Object.fromEntries(p.map((x) => [x, c.getPropertyValue(x)])); };
+    const F = ["font-family", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-transform", "color"];
+    const out = [...list.querySelectorAll<HTMLElement>("[data-qld='top'], [data-qc153='heading']")].map((h) => {
+      const sec = h.closest<HTMLElement>("[data-qc1511='group']"), c = getComputedStyle(h), r = h.getBoundingClientRect();
+      const em = h.querySelector("em"), hide = h.querySelector("[data-qld='hide']"), dot = h.querySelector<HTMLElement>(".qld-dot"), b = h.querySelector("b")!;
+      const prev = (sec ?? h).previousElementSibling as HTMLElement | null;
+      const prevLast = prev && prev.matches("[data-qc1511='group']") ? (prev.querySelector(".qc154-grid > :last-child, [data-qld='fold']") as HTMLElement | null) : null;
+      const top = h.matches("[data-qld='top']") ? h : sec!;
+      return {
+        k: sec?.dataset.k ?? "top", kind: h.classList.contains("qld-pile") ? "pile" : h.classList.contains("qld-tl") || h.matches("[data-qld='top']") ? "top" : "other",
+        text: h.textContent ?? "", label: h.getAttribute("data-label"), count: h.getAttribute("data-count"), aria: sec?.getAttribute("aria-label") ?? null,
+        h: Math.round(r.height * 10) / 10, bg: c.backgroundColor, shadow: c.boxShadow, pad: c.padding, mt: parseFloat(c.marginTop), bt: `${c.borderTopWidth} ${c.borderTopStyle} ${c.borderTopColor}`,
+        first: !top.previousElementSibling || top.previousElementSibling.matches("[data-qld='calm']"),
+        right: r.right, bodyRight: body.right, emRight: em && em.textContent ? em.getBoundingClientRect().right : null, hideRight: hide ? hide.getBoundingClientRect().right : null,
+        prevGap: prevLast ? Math.round((r.top - prevLast.getBoundingClientRect().bottom) * 10) / 10 : null,
+        prevBorder: prevLast ? `${getComputedStyle(prevLast).borderBottomWidth}` : null, sectionBorder: sec ? getComputedStyle(sec).borderTopWidth : "",
+        name: st(b, F), cnt: st(h.querySelector("small"), F), before: h.querySelector("small") ? getComputedStyle(h.querySelector("small")!, "::before").content : "",
+        reason: em && em.textContent ? st(em, [...F, "text-align"]) : null,
+        dot: dot ? { w: dot.getBoundingClientRect().width, h: dot.getBoundingClientRect().height, bg: getComputedStyle(dot).backgroundColor, left: dot.getBoundingClientRect().right, nameLeft: b.getBoundingClientRect().left } : null,
+      };
+    });
+    const key = Object.fromEntries([...document.querySelectorAll<HTMLElement>(`${V}.qs172-rb`)].map((x) => [x.dataset.k!, x.querySelector("i") ? getComputedStyle(x.querySelector("i")!).backgroundColor : ""]));
+    return { heads: out, key };
+  }, V);
+}
+/** the list scrolls inside the page, so a shot of the whole card is taken with the window made tall, then put back */
+async function shot(page: Page, sel: string, path: string, vp: { width: number; height: number }) {
+  await page.setViewportSize({ width: vp.width, height: 3200 }); await page.waitForTimeout(500);
+  await page.locator(sel).screenshot({ path });
+  await page.setViewportSize(vp); await page.waitForTimeout(500);
+}
+async function regroup(page: Page, V: string, line: string) {
+  await page.locator(`${V}[data-qc153='group']`).click(); await page.waitForTimeout(250);
+  /* at 800 high the menu's last item can sit below the fold: dispatch the click rather than scroll for it */
+  await page.getByText(line, { exact: true }).dispatchEvent("click"); await page.waitForTimeout(500);
+}
+const lum = (s: string) => { const [r, g, b] = (s.match(/[\d.]+/g) ?? []).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return Math.round(((x + 0.05) / (y + 0.05)) * 100) / 100; };
+const textOf = (hs: Head[]) => hs.map((h) => ({ k: h.k, text: h.text, label: h.label, count: h.count, aria: h.aria }));
+const styleOf = (hs: Head[]) => hs.map((h) => ({ k: h.k, h: h.h, bg: h.bg, shadow: h.shadow, pad: h.pad, mt: h.mt, bt: h.bt, name: h.name, cnt: h.cnt, before: h.before, reason: h.reason, dot: !!h.dot }));
+
+for (const vp of SIZES) test(`headings at ${vp.width}`, async ({ page }) => {
+  mkdirSync(`${QLH}/shots`, { recursive: true }); mkdirSync(`${QLH}/ledger`, { recursive: true });
+  const rec: Record<string, unknown> = {}, con: Record<string, number> = {};
+  const was = QBASE ? null : JSON.parse(readFileSync(`${QLH}/ledger/before-${vp.width}.json`, "utf8")) as Record<string, { text: ReturnType<typeof textOf>; style?: ReturnType<typeof styleOf> }>;
+  /* the brief's four campaigns (undated and v142 belong to other measures; a switch away from them races the cache) */
+  for (const k of ["one", "week", "fort", "full"]) {
+    const V = await open(page, k, vp);
+    await shot(page, `${V}.qc169-card`, `${QLH}/shots/${QTAG}-${k}-${vp.width}.png`, vp);
+    const { heads: hs, key } = await heads(page, V);
+    rec[k] = { text: textOf(hs) };
+    if (k === "full") {
+      await page.locator(`${V}[data-k='close'] [data-qld='show']`).click(); await page.waitForTimeout(300);
+      await shot(page, `${V}[data-qc1511='group'][data-k='close']`, `${QLH}/shots/${QTAG}-close-open-${vp.width}.png`, vp);
+      const open2 = (await heads(page, V)).heads;
+      rec["full-close-open"] = { text: textOf(open2) };
+      if (!QBASE) {
+        const c = open2.find((h) => h.k === "close")!;
+        expect.soft(c.hideRight, "Hide at the 18px inset").not.toBeNull();
+        expect.soft(Math.round(c.bodyRight - 1 - 18 - c.hideRight!), "Hide's right edge at the card's 18px inset").toBe(0);
+        expect.soft(c.emRight! <= c.hideRight!, "reason before Hide").toBe(true);
+        expect.soft(c.h, "close pile still 34 with Hide").toBe(34);
+      }
+      await page.locator(`${V}[data-k='close'] [data-qld='hide']`).click(); await page.waitForTimeout(300);
+    }
+    if (QBASE) continue;
+    expect.soft(textOf(hs), `${k} text, label, count`).toEqual(was![k].text);
+    const piles = hs.filter((h) => h.kind === "pile"), tops = hs.filter((h) => h.kind === "top");
+    for (const p of piles) {
+      const m = `${vp.width} ${k} ${p.k}`;
+      expect.soft(p.h, `${m} height`).toBe(34);
+      expect.soft(p.bg, `${m} ground`).toBe("rgb(250, 248, 245)");
+      expect.soft(p.shadow, `${m} hairlines`).toBe("rgb(240, 235, 228) 0px 1px 0px 0px inset, rgb(240, 235, 228) 0px -1px 0px 0px inset");
+      expect.soft(p.pad, `${m} padding`).toBe("0px 18px");
+      expect.soft(p.dot && [p.dot.w, p.dot.h], `${m} dot size`).toEqual([8, 8]);
+      expect.soft(p.dot?.bg, `${m} dot = the panel key's`).toBe(key[p.k]);
+      expect.soft(Math.round(p.dot!.nameLeft - p.dot!.left), `${m} dot 8px before the name`).toBe(8);
+      expect.soft(p.name, `${m} name`).toMatchObject({ "font-size": "13px", "font-weight": "600", "letter-spacing": "0.78px", "text-transform": "uppercase", color: "rgb(74, 79, 90)" });
+      expect.soft(p.name["font-family"], `${m} name serif`).toMatch(/Source Serif/);
+      expect.soft(p.cnt, `${m} count`).toMatchObject({ "font-size": "14px", "font-weight": "400", "letter-spacing": "normal", "text-transform": "none", color: "rgb(91, 79, 71)" });
+      expect.soft(p.before, `${m} count's "· "`).toBe('"· "');
+      expect.soft(p.sectionBorder, `${m} no group border`).toBe("0px");
+      if (p.reason) { expect.soft(p.reason, `${m} reason`).toMatchObject({ "font-size": "14px", "font-style": "italic", color: "rgb(91, 79, 71)", "text-align": "right" });
+        if (p.hideRight == null) expect.soft(Math.round(p.bodyRight - 1 - 18 - p.emRight!), `${m} reason at the 18px inset`).toBe(0); }
+      if (p.prevGap != null) { expect.soft(p.prevGap, `${m} flush under the last pile's last row`).toBe(0); expect.soft(p.prevBorder, `${m} no line under the last row`).toBe("0px"); }
+      con[`${k} ${p.k} name on ground`] = ratio(p.name.color, p.bg); con[`${k} ${p.k} count on ground`] = ratio(p.cnt.color, p.bg);
+      if (p.reason) con[`${k} ${p.k} reason on ground`] = ratio(p.reason.color, p.bg);
+    }
+    for (const h of tops) {
+      const m = `${vp.width} ${k} ${h.k}`;
+      expect.soft({ name: h.name, cnt: h.cnt, pad: h.pad }, `${m} same as Needs action / each other`).toEqual({ name: tops[0].name, cnt: tops[0].cnt, pad: tops[0].pad });
+      expect.soft(h.name, `${m} name`).toMatchObject({ "font-size": "22px", "font-weight": "400", color: "rgb(28, 19, 15)" });
+      expect.soft(h.name["font-family"], `${m} typewriter`).toMatch(/Special Elite/);
+      expect.soft(h.cnt, `${m} count`).toMatchObject({ "font-size": "16px", color: "rgb(91, 79, 71)" });
+      expect.soft(h.pad, `${m} padding`).toBe("20px 18px 10px");
+      expect.soft(h.before, `${m} no "· "`).toMatch(/^(none|normal)$/);
+      if (h.first) { expect.soft(h.mt, `${m} first: no space`).toBe(0); expect.soft(h.bt, `${m} first: no rule`).toMatch(/^0px/); }
+      else { expect.soft(h.mt, `${m} 14px above`).toBe(14); expect.soft(h.bt, `${m} the rule`).toBe("1px solid rgb(226, 221, 211)"); }
+      if (h.reason) { expect.soft(h.reason["text-align"], `${m} reason right`).toBe("right"); if (h.hideRight == null) expect.soft(Math.round(h.bodyRight - 1 - 18 - h.emRight!), `${m} reason at the 18px inset`).toBe(0);
+        con[`${k} ${h.k} reason on white`] = ratio(h.reason.color, "rgb(255, 255, 255)"); }
+      if (h.hideRight != null) expect.soft(Math.round(h.bodyRight - 1 - 18 - h.hideRight), `${m} Hide at the 18px inset`).toBe(0);
+    }
+    expect.soft(hs.every((h) => h.kind !== "other"), `${k} every What's next heading is a pile or top-level`).toBe(true);
+    if (k === "one" || k === "week") expect.soft(tops.find((h) => h.k === "window")?.first, `${k} No action needed follows the calm line`).toBe(true);
+    console.log(`${vp.width} ${k}: ${hs.map((h) => `${h.kind}:${h.k} h${h.h} mt${h.mt}`).join(" | ")}`);
+  }
+  /* a pile picked in the panel: the only group, the same pile line */
+  {
+    const V = await open(page, "full", vp);
+    await page.locator(`${V}.qs172-rb[data-k='req']`).click(); await page.waitForTimeout(400);
+    const only = (await heads(page, V)).heads;
+    rec["only-req"] = { text: textOf(only) };
+    if (!QBASE) { const p = only.find((h) => h.k === "req")!; expect.soft([p.kind, p.h, p.bg], "picked pile is a pile line").toEqual(["pile", 34, "rgb(250, 248, 245)"]); expect.soft(textOf(only)).toEqual(was!["only-req"].text); }
+    await page.locator(`${V}.qs172-rb[data-k='req']`).click(); await page.waitForTimeout(300);
+    /* the other groupings compute exactly as on the base build */
+    for (const [g, line] of [["status", "Queried, partial requested, partial sent and so on"], ["none", "One list, in the order you sort by"]] as const) {
+      await regroup(page, V, line);
+      const hs = (await heads(page, V)).heads;
+      rec[`group-${g}`] = { text: textOf(hs), style: styleOf(hs) };
+      if (!QBASE) { expect.soft(textOf(hs), `${g} text`).toEqual(was![`group-${g}`].text); expect.soft(styleOf(hs), `${g} style`).toEqual(was![`group-${g}`].style); }
+    }
+    await regroup(page, V, "What it needs from you: send, nudge, wait or close");
+  }
+  writeFileSync(`${QLH}/ledger/${QTAG}-${vp.width}.json`, JSON.stringify(rec, null, 1));
+  if (!QBASE) { writeFileSync(`${QLH}/ledger/contrast-${vp.width}.json`, JSON.stringify(con, null, 1)); console.log("contrast", JSON.stringify(con));
+    for (const [k, v] of Object.entries(con)) expect.soft(v, k).toBeGreaterThanOrEqual(4.5); }
+});

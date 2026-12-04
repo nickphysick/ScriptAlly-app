@@ -1,15 +1,33 @@
 /* Query list default v1 (design-refs/query-list-default-v3.html) — the List grouped by What's next: the Needs action heading
-   over its five piles, each pile's heading with its count and reason. Desktop only. */
+   over its five piles. Query list headings v1 (design-refs/query-list-headings-v1/, Nick 4 Dec: "go with birds eye lines"):
+   Needs action, No action needed and Closed are top-level headings that look alike; each pile under Needs action is a
+   Birds-eye line (deskBirds.css `.dbw-sl`, sized up for the List's rows). Desktop only; the pile's dot is hidden below. */
+.qld-dot { display: none; }
 @media (min-width: 768px) {
-  .qc169 .qld-top { display: flex; align-items: baseline; gap: 10px; padding: 16px 18px 0; }
-  .qc151 .qc169 .qld-top b { font: 400 22px/1.2 var(--sp-type) !important; color: #1c130f; }
-  .qc151 .qc169 .qld-top small { font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  /* in What's next no group draws qcv169's border between groups: the pile lines' hairlines and the top-level rule do it */
+  .qc169 .qc153-grp.qc153-grp:has(> .qld-sec) { border-top: 0; }
   .qc169 .qld-top + .qc153-grp { border-top: 0; }
-  /* a pile's heading: its name in navy, its count plain, its reason beside it */
-  .qc151.qc153 .qc169 .qld-sec.qc153-sec { align-items: baseline; gap: 8px; padding-top: 20px; }
-  .qc151.qc153 .qc169 .qld-sec.qc153-sec b { font: 700 17px/1.2 var(--sp-serif) !important; color: #2a3a52; }
-  .qc151.qc153 .qc169 .qld-sec.qc153-sec small { display: inline; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
-  .qc151.qc153 .qc169 .qld-sec.qc153-sec em { flex: 1; margin-left: 6px; text-align: left; font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+
+  /* ── top-level: Needs action (its own element), No action needed, Closed ── */
+  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 20px 18px 10px; }
+  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) b { font: 400 22px/1.2 var(--sp-type) !important; color: #1c130f; }
+  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) small { display: inline; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  .qc151.qc153 .qc169 .qld-sec.qld-tl em { margin-left: auto; text-align: right; font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  /* one that is not the first thing in the list sits 14px lower under a rule across the card */
+  .qc151.qc153 .qc169 :is(.qld-top:not(:first-child), .qc153-grp > .qld-sec.qld-tl) { margin-top: 14px; border-top: 1px solid #e2ddd3; }
+  .qc151.qc153 .qc169 :is(.qc169-body > .qc153-grp:first-child, .qld-calm + .qc153-grp) > .qld-sec.qld-tl { margin-top: 0; border-top: 0; }
+
+  /* ── a pile under Needs action: a 34px line on a pale ground, hairlines top and bottom (inset), the panel's dot ── */
+  .qc151.qc153 .qc169 .qld-sec.qld-pile { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 34px; margin: 0; padding: 0 18px;
+    background: #faf8f5; box-shadow: inset 0 1px 0 #f0ebe4, inset 0 -1px 0 #f0ebe4; }
+  .qc151.qc153 .qc169 .qld-pile .qld-dot { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+  .qc151.qc153 .qc169 .qld-sec.qld-pile b { flex: none; font: 600 13px/1 var(--sp-serif) !important; letter-spacing: .06em; text-transform: uppercase; color: #4a4f5a; }
+  .qc151.qc153 .qc169 .qld-sec.qld-pile small { display: inline; flex: none; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none;
+    font: 400 14px/1 var(--sp-serif) !important; letter-spacing: normal; text-transform: none; color: #5b4f47; }
+  .qc151.qc153 .qc169 .qld-sec.qld-pile small::before { content: "· "; }
+  .qc151.qc153 .qc169 .qld-sec.qld-pile em { min-width: 0; margin-left: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right;
+    font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  .qc169 .qld-pile + .qld-fold { margin-top: 12px; }
 }
 
 /* ── the folds: Consider closing past five, and Closed ── */
