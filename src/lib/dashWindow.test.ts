@@ -6,7 +6,15 @@
  */
 import { describe, expect, it } from "vitest";
 import { QueryStatus, type Query } from "../types";
-import { aggregateLedger, dailyLedger, rangeWindow } from "./oneScreen";
+import { aggregateLedger, dailyLedger, type LedgerPoint } from "./oneScreen";
+
+/* the cut the page drew before — `rangeWindow`, inlined here when lib/oneScreen dropped it (clean-up v1.1, Phase 3) */
+const rangeWindow = (rows: LedgerPoint[], days: number): LedgerPoint[] => {
+  if (days <= 0 || rows.length === 0) return rows;
+  const cutoff = rows[rows.length - 1].end.getTime() - days * 86400000;
+  const win = rows.filter((r) => r.end.getTime() >= cutoff);
+  return win.length >= 2 ? win : rows.slice(-2);
+};
 import {
   campaignStage, clampWindowEnd, firstMonthLabel, longView, MINIMAP_AFTER_DAYS, rangeSentence, sinceLabel, thumbnailSeries,
   WINDOW_DAYS, windowBox, windowFraction,
