@@ -57,7 +57,7 @@
    The reason keeps the box's #5b4f47 (7.91 on white; the 28 Nov rgba(28, 19, 15, 0.6) was 4.78) ── */
 @media (min-width: 768px) {
   :is(.qc169 .qr170-n, .qc173 .qc173-ft) > span { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%; }
-  :is(.qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc { gap: 4px; }
+  :is(.qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc { gap: 4px; text-align: center; }
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 16px; cursor: pointer; white-space: nowrap; font: 400 14px/1 var(--sp-type) !important; transition: background 0.12s, box-shadow 0.12s; }
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) span.qr170-act { cursor: inherit; }
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act > span { display: inline-block; font: 600 15px/1 var(--sp-serif) !important; transition: transform 0.25s; }
