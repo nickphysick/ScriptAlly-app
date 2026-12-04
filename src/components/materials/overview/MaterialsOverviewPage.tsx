@@ -208,6 +208,29 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
     );
   };
 
+/** motion only when the writer has not asked for less, and the browser can tell us what is in view */
+const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+/** the query count: its final number in the markup; when its panel plays, it runs up from zero (900ms, easing out) */
+const CountUp: React.FC<{ to: number }> = ({ to }) => {
+  const ref = useRef<HTMLElement>(null);
+  const [v, setV] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let raf = 0, timer = 0;
+    const run = () => {
+      timer = window.setTimeout(() => {
+        let t0 = 0;
+        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
+        setV(0); raf = requestAnimationFrame(tick);
+      }, 500);
+    };
+    el.addEventListener("mov-count", run);
+    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); };
+  }, [to]);
+  return <b ref={ref} data-count={to}>{v ?? to}</b>;
+};
+
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
@@ -254,7 +277,34 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
   };
 
+  /* ── Phase 3 · the page assembles as you scroll. Each trunk and panel plays ONCE, the first time it comes into view on
+     this visit (re-armed each time the page becomes the active one). The final state is the markup's own: with reduced
+     motion, or with no IntersectionObserver, nothing is ever hidden, and the count shows its final number. Keyboard
+     focus moving into a panel that has not played reveals it at once (`is-now`: no transitions). */
   const jrRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = jrRef.current;
+    if (!box || loading || !active || !motionOn()) return undefined;
+    box.classList.add("is-anim");
+    const parts = [...box.querySelectorAll<HTMLElement>(":scope > .mov-pn, :scope > .mov-trunk")];
+    parts.forEach((p) => p.classList.remove("is-in", "is-now"));
+    const play = (el: Element, now = false) => {
+      if (el.classList.contains("is-in")) return;
+      el.classList.add("is-in");
+      if (now) el.classList.add("is-now");
+      else el.querySelector("[data-count]")?.dispatchEvent(new CustomEvent("mov-count"));
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -16% 0px" });
+    parts.forEach((p) => io.observe(p));
+    const onFocus = (e: FocusEvent) => {
+      const pn = (e.target as Element).closest?.(".mov-pn");
+      if (!pn || pn.parentElement !== box || pn.classList.contains("is-in")) return;
+      /* the panel, and every trunk and panel above it, at once */
+      for (const p of parts) { if (p.compareDocumentPosition(pn) & Node.DOCUMENT_POSITION_FOLLOWING || p === pn) { play(p, true); io.unobserve(p); } }
+    };
+    box.addEventListener("focusin", onFocus);
+    return () => { io.disconnect(); box.removeEventListener("focusin", onFocus); box.classList.remove("is-anim"); };
+  }, [loading, active]);
 
   /* which boxes are on day one (each on its own) */
   const firstLetters = !o.letters.any;
@@ -302,17 +352,17 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   const noVersions = o.versions.count === 0;
 
   /* ── the sample: a cut of the version ── */
-  const cut = (icon: React.ReactNode, name: string, n?: number) => (
-    <span className="mov-cut" key={name}>{icon}{name}{n != null ? <em>{n}</em> : null}</span>
+  const cut = (icon: React.ReactNode, name: string, n: number | undefined, i: number) => (
+    <span className="mov-cut" key={name} style={{ "--i": i } as React.CSSProperties}>{icon}{name}{n != null ? <em>{n}</em> : null}</span>
   );
   const sampleBody = noSample ? (<>
     <div className="mov-cuts is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
-      {cut(IC.chap, "First three chapters")}{cut(IC.pages, "First 50 pages")}{cut(<MaterialIcon kind="words" size={19} />, "First 10,000 words")}
+      {cut(IC.chap, "First three chapters", undefined, 0)}{cut(IC.pages, "First 50 pages", undefined, 1)}{cut(<MaterialIcon kind="words" size={19} />, "First 10,000 words", undefined, 2)}
     </div>
     <p className="mov-smp-n" data-mov="sample-none">{SAMPLE_NONE}</p>
   </>) : (<>
     <div className="mov-cuts" data-mov="sample-rows">
-      {o.samples.rows.map((r) => cut(unitIcon(r.unit), r.label, r.n))}
+      {o.samples.rows.map((r, i) => cut(unitIcon(r.unit), r.label, r.n, i))}
       {o.samples.more ? <button type="button" className="mov-lnk" data-mov="sample-more" onClick={go(GO.sample)}>and {o.samples.more} more lengths</button> : null}
     </div>
     {o.samples.example ? (
@@ -395,18 +445,18 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     <div className="mov-qend-w">
       <button type="button" className="mov-qend" data-mov="query" onClick={go(GO.queries)}>
         <span className="mov-qend-n" data-mov="query-count">
-          {noQueries ? "No queries yet" : <><b data-count={sent}>{sent}</b> {sent === 1 ? "query" : "queries"} sent</>}
+          {noQueries ? "No queries yet" : <><CountUp to={sent} /> {sent === 1 ? "query" : "queries"} sent</>}
         </span>
         <span className="mov-qend-x">{noQueries ? "When you log one, it remembers the version, the sample and the pieces that went with it." : "Each one remembers what went with it. Your latest:"}</span>
         {noQueries ? (
           <span className="mov-lq is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
             <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
-            <span className="mov-lq-c"><span>{IC.vers}First draft</span><span className="s">{IC.chap}First three chapters</span><span>{IC.letter}Hook-first</span><span>{IC.syn}One-page synopsis</span></span>
+            <span className="mov-lq-c">{[[IC.vers, "First draft"], [IC.chap, "First three chapters"], [IC.letter, "Hook-first"], [IC.syn, "One-page synopsis"]].map(([ic, t], i) => <span key={i} className={i === 1 ? "s" : undefined} style={{ "--i": i } as React.CSSProperties}>{ic}{t}</span>)}</span>
           </span>
         ) : lq ? (
           <span className="mov-lq" data-mov="latest">
             <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
-            {lq.chips.length ? <span className="mov-lq-c" data-mov="latest-chips">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined} data-kind={c.kind}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
+            {lq.chips.length ? <span className="mov-lq-c" data-mov="latest-chips">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined} data-kind={c.kind} style={{ "--i": i } as React.CSSProperties}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
           </span>
         ) : null}
       </button>
