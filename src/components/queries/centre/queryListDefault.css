@@ -51,13 +51,34 @@
   .qc151 .qc169 .qld-calm i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #2a3a52; color: #fff; font: normal 700 14px/1 var(--sp-serif) !important; }
 }
 
-/* ── the Next cell: a navy outline only where the query is in Needs action. The query card
-   (QcCard173) draws the same cell: one rule, two places ── */
+/* ── the Next cell (Next cell pill v1, 4 Dec): where the query is in Needs action, the 28 Nov pill (Query Centre v172.5,
+   qcv169.css before 34d00b24d) — the action on one line with an arrow, navy or light by rowAct's tone — and its reason in
+   small italics under it, outside the button. The query card (QcCard173) draws the same cell: one rule, two places.
+   The reason keeps the box's #5b4f47 (7.91 on white; the 28 Nov rgba(28, 19, 15, 0.6) was 4.78) ── */
 @media (min-width: 768px) {
   :is(.qc169 .qr170-n, .qc173 .qc173-ft) > span { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%; }
-  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qld-nx { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #2a3a52; font: 400 15px/1.25 var(--sp-serif); text-align: center; cursor: pointer; }
-  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) button.qld-nx:hover { background: #f2f4f8; }
-  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qld-nx:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
-  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qld-nx b, :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-wait { padding: 0; font: 400 15px/1.25 var(--sp-type) !important; color: #1c130f; }
+  :is(.qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc { gap: 4px; text-align: center; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 16px; cursor: pointer; white-space: nowrap; font: 400 14px/1 var(--sp-type) !important; transition: background 0.12s, box-shadow 0.12s; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) span.qr170-act { cursor: inherit; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act > span { display: inline-block; font: 600 15px/1 var(--sp-serif) !important; transition: transform 0.25s; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act.t-navy { background: #2a3a52; color: #fbf7f0; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) button.qr170-act.t-navy:hover { background: #334763; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act.t-nudge { background: #fff; color: #2a3a52; box-shadow: inset 0 0 0 1.5px #c3cbd6; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) button.qr170-act.t-nudge:hover { box-shadow: inset 0 0 0 1.5px #2a3a52; }
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+  :is(.qr170, .qc173:not([data-preview])):hover .qr170-act > span { transform: translateX(4px); }
+  /* the cells that are not an action (in their window, closed): unchanged */
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-wait { padding: 0; font: 400 15px/1.25 var(--sp-type) !important; color: #1c130f; }
   :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) em { max-width: 100%; padding: 0; overflow: visible; white-space: normal; text-wrap: balance; font: italic 400 13.5px/1.25 var(--sp-serif) !important; color: #5b4f47; }
+  /* the pill's reason: one line, 4px under it, an ellipsis if it runs long */
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) > .qld-pc > em { overflow: hidden; text-wrap: nowrap; white-space: nowrap; text-overflow: ellipsis; font: italic 400 12.5px/1.2 var(--sp-serif) !important; }
+}
+@media (min-width: 768px) and (max-width: 1399.98px) {
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act { padding: 0 11px; font-size: 13px !important; }
+}
+@media (min-width: 1400px) and (max-width: 1519.98px) {
+  :is(.qc151 .qc169 .qr170-n, .qc173 .qc173-ft) .qr170-act { padding: 0 12px; font-size: 13.5px !important; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .qr170-act > span { transition: none !important; }
 }

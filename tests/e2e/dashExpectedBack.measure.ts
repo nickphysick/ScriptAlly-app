@@ -289,10 +289,10 @@ for (const vp of SIZES) {
     await page.waitForFunction((ids) => ids.every((id) => !!document.querySelector(`[data-qc172="row"][data-id="${id}"]`)), [EB2_PAST.close, EB2_PAST.nudge], { timeout: 45_000 }).catch(() => {});
     const nx = await page.evaluate((ids) => ids.map((id) => {
       const r = [...document.querySelectorAll<HTMLElement>(`[data-qc172="row"][data-id="${id}"]`)].find((e) => e.getBoundingClientRect().width > 0) ?? document.querySelector<HTMLElement>(`[data-qc172="row"][data-id="${id}"]`);
-      const a = r?.querySelector(".qld-nx b, .qr170-wait");
+      const a = r?.querySelector(".qr170-n .qr170-act, .qr170-wait");
       return { id, next: a ? (a.textContent ?? "").replace("→", "").trim() : null };
     }), [EB2_PAST.close, EB2_PAST.nudge]);
-    L.check("EB-8", `${at} · ${closeName}`, nx[0].next === "Gone quiet", JSON.stringify(nx[0]));
+    L.check("EB-8", `${at} · ${closeName}`, nx[0].next === "Consider closing", JSON.stringify(nx[0]));
     L.check("EB-8", `${at} · ${nudgeName}`, nx[1].next === "Nudge", JSON.stringify(nx[1]));
 
     L.write(`${TAG}-${at}`);

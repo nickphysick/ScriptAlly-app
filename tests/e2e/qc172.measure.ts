@@ -470,7 +470,7 @@ test("L12 · every your-move and offer row with a dated track has a reason line"
   const V = await openList(page, WIDE);
   const r = await page.evaluate((V) => [...document.querySelectorAll<HTMLElement>(`${V}[data-qc172='row']`)]
     .filter((row) => (row.dataset.court === "you" || row.dataset.court === "offer") && (row.querySelector(".qr170-sp.is-cur em")?.textContent ?? "").trim() !== "" && (row.querySelector(".qr170-sp.is-cur em")?.textContent ?? "").trim() !== "–")
-    .map((row) => ({ name: row.querySelector(".qr170-who b")?.textContent ?? "", ss: row.dataset.ss ?? "", act: row.querySelector(".qld-nx b")?.textContent?.replace("→", "").trim() ?? row.querySelector(".qr170-wait")?.textContent ?? "", line: (row.querySelector(".qr170-n em")?.textContent ?? "").trim() })), V);
+    .map((row) => ({ name: row.querySelector(".qr170-who b")?.textContent ?? "", ss: row.dataset.ss ?? "", act: row.querySelector(".qr170-n .qr170-act")?.textContent?.replace("→", "").trim() ?? row.querySelector(".qr170-wait")?.textContent ?? "", line: (row.querySelector(".qr170-n em")?.textContent ?? "").trim() })), V);
   L.check("population", r.length > 0, `${r.length} rows`);
   L.check("population · a row with no stage start recorded", r.some((x) => x.ss === "none"), r.filter((x) => x.ss === "none").map((x) => x.name).join(", ") || "none");
   const empty = r.filter((x) => !x.line);

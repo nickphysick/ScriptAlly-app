@@ -1,0 +1,1514 @@
+{
+ "rows": {
+  "one": [
+   {
+    "id": "qld-one-0",
+    "pile": "window",
+    "rowH": 93.4,
+    "value": "Expect reply by 29 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   }
+  ],
+  "week": [
+   {
+    "id": "qld-week-1",
+    "pile": "window",
+    "rowH": 93.4,
+    "value": "Expect reply by 12 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-week-0",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 23 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-week-2",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 26 Feb",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   }
+  ],
+  "fort": [
+   {
+    "id": "qld-fort-3",
+    "pile": "req",
+    "rowH": 93.4,
+    "value": "Send by 17 Dec",
+    "line": "in 13 days",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-fort-1",
+    "pile": "window",
+    "rowH": 93.4,
+    "value": "Expect reply by 5 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-fort-4",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 10 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-fort-5",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 13 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-fort-0",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 17 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-fort-2",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 17 Feb",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-fort-6",
+    "pile": "closed",
+    "rowH": 93.4,
+    "value": "Closed",
+    "line": "1 Dec",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   }
+  ],
+  "full": [
+   {
+    "id": "qld-full-1",
+    "pile": "offer",
+    "rowH": 93.4,
+    "value": "Answer the offer",
+    "line": "received 25 Nov",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-0",
+    "pile": "offer",
+    "rowH": 94.4,
+    "value": "Answer the offer",
+    "line": "received 1 Dec",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-4",
+    "pile": "req",
+    "rowH": 93.4,
+    "value": "Send by 13 Nov",
+    "line": "3 wks over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-2",
+    "pile": "req",
+    "rowH": 94.4,
+    "value": "Send by 28 Nov",
+    "line": "6 days over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-5",
+    "pile": "req",
+    "rowH": 94.4,
+    "value": "Send by 5 Dec",
+    "line": "in 1 day",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-3",
+    "pile": "req",
+    "rowH": 94.4,
+    "value": "Send by 7 Dec",
+    "line": "in 3 days",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-6",
+    "pile": "req",
+    "rowH": 94.4,
+    "value": "Send your partial",
+    "line": "asked 5 days ago",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-navy",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(42, 58, 82)",
+     "color": "rgb(251, 247, 240)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "none",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-9",
+    "pile": "nodate",
+    "rowH": 93.4,
+    "value": "Add a reply date",
+    "line": "sent 25 Oct",
+    "tag": "SPAN",
+    "pill": {
+     "tag": "SPAN",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": -1
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-8",
+    "pile": "nodate",
+    "rowH": 94.4,
+    "value": "Add a reply date",
+    "line": "sent 19 Nov",
+    "tag": "SPAN",
+    "pill": {
+     "tag": "SPAN",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": -1
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-7",
+    "pile": "nodate",
+    "rowH": 94.4,
+    "value": "Add a reply date",
+    "line": "sent 22 Nov",
+    "tag": "SPAN",
+    "pill": {
+     "tag": "SPAN",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": -1
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-12",
+    "pile": "nudge",
+    "rowH": 93.4,
+    "value": "Nudge",
+    "line": "4 wks over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-11",
+    "pile": "nudge",
+    "rowH": 94.4,
+    "value": "Nudge",
+    "line": "3 wks over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-13",
+    "pile": "nudge",
+    "rowH": 94.4,
+    "value": "Nudge",
+    "line": "2 wks over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-10",
+    "pile": "nudge",
+    "rowH": 94.4,
+    "value": "Nudge",
+    "line": "2 wks over",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-18",
+    "pile": "close",
+    "rowH": 93.4,
+    "value": "Consider closing",
+    "line": "14 wks over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-17",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "11 wks over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-16",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "9 wks over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-15",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "6 wks over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-14",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "4 wks over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-21",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "2 wks over · close it",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-20",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "12 days over · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-19",
+    "pile": "close",
+    "rowH": 94.4,
+    "value": "Consider closing",
+    "line": "no reply in 14 wks · nudge or close",
+    "tag": "BUTTON",
+    "pill": {
+     "tag": "BUTTON",
+     "cls": "qr170-act t-nudge",
+     "h": 32,
+     "font": "400 13px \"Special Elite\"",
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(42, 58, 82)",
+     "radius": "16px",
+     "pad": "0px 11px 0px 11px",
+     "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+     "ws": "nowrap",
+     "gap": "8px",
+     "over": 0,
+     "inside": true,
+     "arrow": "→|true|600 15px \"Source Serif 4\"",
+     "emInside": false,
+     "tab": 0
+    },
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 12.5px",
+     "ws": "nowrap",
+     "gap": 4,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-25",
+    "pile": "window",
+    "rowH": 93.4,
+    "value": "Reply was due 21 Nov",
+    "line": "13 days over",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-24",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Reply was due 3 Dec",
+    "line": "1 day over",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-26",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 22 Dec",
+    "line": "nudged 24 Nov",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-27",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 26 Dec",
+    "line": "your reminder, 2 Dec",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-22",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 11 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-full-23",
+    "pile": "window",
+    "rowH": 94.4,
+    "value": "Expect reply by 23 Jan",
+    "line": "",
+    "tag": null,
+    "pill": null,
+    "em": null
+   },
+   {
+    "id": "qld-full-30",
+    "pile": "closed",
+    "rowH": 93.4,
+    "value": "Closed",
+    "line": "29 Nov",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-31",
+    "pile": "closed",
+    "rowH": 94.4,
+    "value": "Closed",
+    "line": "4 Nov",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-29",
+    "pile": "closed",
+    "rowH": 94.4,
+    "value": "Closed",
+    "line": "5 Oct",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   },
+   {
+    "id": "qld-full-28",
+    "pile": "closed",
+    "rowH": 94.4,
+    "value": "Closed",
+    "line": "25 Sep",
+    "tag": null,
+    "pill": null,
+    "em": {
+     "color": "rgb(91, 79, 71)",
+     "font": "italic 13.5px",
+     "ws": "normal",
+     "gap": -1,
+     "oneLine": true,
+     "clipped": false
+    }
+   }
+  ]
+ },
+ "journeys": {
+  "offer": {
+   "id": "qld-full-1",
+   "opened": {
+    "journey": "offer",
+    "panel": true
+   },
+   "reason": {
+    "journey": null,
+    "panel": true
+   }
+  },
+  "req": {
+   "id": "qld-full-4",
+   "opened": {
+    "journey": "send",
+    "panel": true
+   },
+   "reason": {
+    "journey": null,
+    "panel": true
+   }
+  },
+  "nodate": {
+   "id": "qld-full-9",
+   "opened": {
+    "journey": null,
+    "panel": true
+   },
+   "reason": {
+    "journey": null,
+    "panel": true
+   }
+  },
+  "nudge": {
+   "id": "qld-full-12",
+   "opened": {
+    "journey": null,
+    "panel": false
+   },
+   "reason": {
+    "journey": null,
+    "panel": true
+   }
+  },
+  "close": {
+   "id": "qld-full-18",
+   "opened": {
+    "journey": "close",
+    "panel": true
+   },
+   "reason": {
+    "journey": null,
+    "panel": true
+   }
+  }
+ },
+ "footer": {
+  "offer": {
+   "h": null,
+   "pill": null,
+   "em": null
+  },
+  "req": {
+   "h": null,
+   "pill": null,
+   "em": null
+  },
+  "nodate": {
+   "h": null,
+   "pill": null,
+   "em": null
+  },
+  "nudge": {
+   "h": null,
+   "pill": null,
+   "em": null
+  },
+  "close": {
+   "h": null,
+   "pill": null,
+   "em": null
+  },
+  "responses": {
+   "h": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    86,
+    86,
+    86
+   ],
+   "cells": [
+    {
+     "id": "qld-full-0",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Answer the offer",
+     "line": "received 1 Dec",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-6",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Send your partial",
+     "line": "asked 5 days ago",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-1",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Answer the offer",
+     "line": "received 25 Nov",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-3",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Send by 7 Dec",
+     "line": "in 3 days",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-2",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Send by 28 Nov",
+     "line": "6 days over",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-5",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Send by 5 Dec",
+     "line": "in 1 day",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-4",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Send by 13 Nov",
+     "line": "3 wks over",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-navy",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(42, 58, 82)",
+      "color": "rgb(251, 247, 240)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "none",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    },
+    {
+     "id": "qld-full-13",
+     "pile": "",
+     "rowH": 277.6,
+     "value": "Nudge",
+     "line": "2 wks over",
+     "tag": "BUTTON",
+     "pill": {
+      "tag": "BUTTON",
+      "cls": "qr170-act t-nudge",
+      "h": 32,
+      "font": "400 13px \"Special Elite\"",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(42, 58, 82)",
+      "radius": "16px",
+      "pad": "0px 11px 0px 11px",
+      "shadow": "rgb(195, 203, 214) 0px 0px 0px 1.5px inset",
+      "ws": "nowrap",
+      "gap": "8px",
+      "over": 0,
+      "inside": true,
+      "arrow": "→|true|600 15px \"Source Serif 4\"",
+      "emInside": false,
+      "tab": 0
+     },
+     "em": {
+      "color": "rgb(91, 79, 71)",
+      "font": "italic 12.5px",
+      "ws": "nowrap",
+      "gap": 4,
+      "oneLine": true,
+      "clipped": false
+     }
+    }
+   ]
+  }
+ },
+ "changed": [
+  {
+   "k": "full",
+   "id": "qld-full-18",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-17",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-16",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-15",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-14",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-21",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-20",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  },
+  {
+   "k": "full",
+   "id": "qld-full-19",
+   "pile": "close",
+   "before": "Gone quiet",
+   "after": "Consider closing"
+  }
+ ],
+ "tones": {
+  "req": [
+   "qr170-act t-navy"
+  ],
+  "offer": [
+   "qr170-act t-navy"
+  ],
+  "nodate": [
+   "qr170-act t-nudge"
+  ],
+  "nudge": [
+   "qr170-act t-nudge"
+  ],
+  "close": [
+   "qr170-act t-nudge"
+  ]
+ },
+ "con": {
+  "navy pill": 10.77,
+  "reason on white": 7.91,
+  "light pill": 11.5
+ },
+ "keyboard": {
+  "pill": true,
+  "ring": "2px solid rgb(42, 58, 82) 2px",
+  "tabs": 2
+ },
+ "slide": 4,
+ "still": "0s"
+}

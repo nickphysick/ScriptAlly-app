@@ -4,7 +4,7 @@
  *
  * Query Centre v172 — the list's row: the agent's seal and name; where it stands as the four steps, each with the day
  * it was reached; how it was sent (the method's icon and word); the materials as an icon pill; and the next move,
- * worded from the query's pile (lib/nextCell172); a pile that needs action is a button in a navy outline.
+ * worded from the query's pile (lib/nextCell172); a pile that needs action is the 28 Nov pill (QcNext172).
  */
 import React, { useRef, useState } from "react";
 import type { QcRow } from "../../../lib/qcSummary";
@@ -14,6 +14,7 @@ import { materialGroups } from "../../../lib/qc1533";
 import { stageOf } from "../../../lib/stageColours";
 import { MatTile } from "./QcMatTile";
 import { QcNext172 } from "./QcNext172";
+import { rowAct } from "../../../lib/qc1512";
 import { QcSteps170, replayStep170 } from "./QcSteps170";
 import { sendMethodLabel } from "../../../lib/agentDisplay";
 /* how it was sent: the app's own words, with a line drawing each */
@@ -45,7 +46,7 @@ export const QcRow170: React.FC<{ row: QcRow; nowMs: number; selected: boolean; 
       <span className="qr170-sm" title={sendMethodLabel(r.query.sendMethod) || undefined}>{(() => { const m = String(r.query.sendMethod ?? "").toLowerCase().trim(); const l = sendMethodLabel(r.query.sendMethod); return l ? <>{METHOD_ICON[m] ?? METHOD_ICON["online form"]}<span>{l}</span></> : <span className="is-none">–</span>; })()}</span>
       <span className="qr170-m">{mats ? <MatTile pill id={r.id} g={mats} onOpen={setPop} cardRef={ref} /> : null}</span>
       <span className="qr170-n">
-        <QcNext172 a={a} onAct={(mode) => onAct(r.id, mode)} />
+        <QcNext172 a={a} tone={rowAct(r, nowMs)?.tone} onAct={(mode) => onAct(r.id, mode)} />
       </span>
     </div>
   );

@@ -99,7 +99,7 @@ async function read(page: Page, V: string) {
         k: (g as HTMLElement).dataset.k, head: tx(g.querySelector("[data-qc153='heading']")), n: +((g.querySelector("[data-qc154='head']") as HTMLElement)?.dataset.count ?? g.querySelectorAll("[data-qc172='row']").length),
         fold: tx(g.querySelector("[data-qld='fold']")), discs: g.querySelectorAll("[data-qld='fold'] .qld-st i").length, hide: !!g.querySelector("[data-qld='hide']"),
         rows: [...g.querySelectorAll<HTMLElement>("[data-qc172='row']")].map((r) => ({ name: tx(r.querySelector(".qr170-who b")), next: tx(r.querySelector(".qr170-n")), nextMs: r.dataset.next ?? "", pile: r.dataset.pile ?? "",
-          outline: getComputedStyle(r.querySelector(".qld-nx") ?? r).boxShadow.includes("42, 58, 82") && !!r.querySelector(".qld-nx"), over: (() => { const n = r.querySelector<HTMLElement>(".qr170-n")!; return Math.round(Math.max(0, ...[...n.querySelectorAll<HTMLElement>("*")].map((e) => e.scrollWidth - e.clientWidth).filter((x) => x > 1), n.scrollWidth - n.clientWidth)); })() })),
+          outline: !!r.querySelector(".qr170-n .qr170-act"), over: (() => { const n = r.querySelector<HTMLElement>(".qr170-n")!; return Math.round(Math.max(0, ...[...n.querySelectorAll<HTMLElement>("*")].map((e) => e.scrollWidth - e.clientWidth).filter((x) => x > 1), n.scrollWidth - n.clientWidth)); })() })),
       })),
       panel: Object.fromEntries([...document.querySelectorAll<HTMLElement>(`${V}.qs172-rb`)].map((b) => [b.dataset.k!, +(b.querySelector("em")?.textContent ?? 0)])),
       panelLabels: [...document.querySelectorAll<HTMLElement>(`${V}.qs172-rb .l`)].map((e) => e.innerText),
@@ -111,9 +111,11 @@ const WANT: Record<string, Record<string, number>> = {
   one: { window: 1 }, week: { window: 3 }, fort: { req: 1, window: 5, closed: 1 },
   full: { offer: 2, req: 5, nodate: 3, nudge: 4, close: 8, window: 6, closed: 4 },
 };
+/* This file's own campaigns. qldFixture is shared: Desktop Birds-eye v1.4.1 and v1.4.2 added undated and v142 for their own measures, so a campaign added there later must not fail these tests. */
+const OWN = ["one", "week", "fort", "full"] as const;
 for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
   const out: Record<string, unknown> = {};
-  for (const k of Object.keys(QLD)) {
+  for (const k of OWN) {
     const V = await open(page, k, vp);
     const rest = await read(page, V);
     mkdirSync(DIR, { recursive: true });
@@ -144,7 +146,7 @@ for (const vp of SIZES) test(`campaigns at ${vp.width}`, async ({ page }) => {
       if (g.k !== "closed") { expect.soft(dated, `${k} ${g.k} earliest first`).toEqual([...dated].sort((a, b) => a - b)); expect.soft(ms.slice(dated.length).every((x) => x == null), `${k} ${g.k} undated last`).toBe(true); }
       for (const r of g.rows) {
         expect.soft(r.pile, r.name).toBe(g.k);
-        expect.soft(r.outline, `${r.name} outline`).toBe(ACT.includes(g.k!));
+        expect.soft(r.outline, `${r.name} a pill`).toBe(ACT.includes(g.k!));
         expect.soft(r.over, `${vp.width} ${k} ${r.name}: "${r.next}" clipped`).toBe(0);
       }
       console.log(`${vp.width} ${k} ${g.k} ${g.n}: ${g.rows.slice(0, 3).map((r) => `${r.name} — ${r.next}`).join(" | ")}`);
@@ -215,7 +217,7 @@ test("memory, keyboard, contrast", async ({ page }) => {
     const ratio = (s: string) => { const [r, g, b, a = 1] = rgba(s); const m = [r, g, b].map((v) => v * a + 255 * (1 - a)); return 1.05 / (lum(m) + 0.05); };
     const out: Record<string, number> = {};
     for (const e of document.querySelectorAll<HTMLElement>(`${V}.qr170-n b, ${V}.qr170-n em`)) out[`${e.tagName} ${getComputedStyle(e).color}`] = ratio(getComputedStyle(e).color);
-    const bx = getComputedStyle(document.querySelector(`${V}.qld-nx`)!).boxShadow; out[`outline ${bx}`] = ratio(bx.slice(0, bx.indexOf(")") + 1));
+    for (const p of document.querySelectorAll<HTMLElement>(`${V}.qr170-act`)) { const c = getComputedStyle(p), [x, y] = [lum(rgba(c.color)), lum(rgba(c.backgroundColor))].sort((m, n) => n - m); out[`pill ${c.color} on ${c.backgroundColor}`] = (x + 0.05) / (y + 0.05); }
     return out;
   }, V);
   console.log("contrast", JSON.stringify(con));
@@ -291,8 +293,7 @@ for (const vp of SIZES) test(`headings at ${vp.width}`, async ({ page }) => {
   mkdirSync(`${QLH}/shots`, { recursive: true }); mkdirSync(`${QLH}/ledger`, { recursive: true });
   const rec: Record<string, unknown> = {}, con: Record<string, number> = {};
   const was = QBASE ? null : JSON.parse(readFileSync(`${QLH}/ledger/before-${vp.width}.json`, "utf8")) as Record<string, { text: ReturnType<typeof textOf>; style?: ReturnType<typeof styleOf> }>;
-  /* the brief's four campaigns (undated and v142 belong to other measures; a switch away from them races the cache) */
-  for (const k of ["one", "week", "fort", "full"]) {
+  for (const k of OWN) {
     const V = await open(page, k, vp);
     await shot(page, `${V}.qc169-card`, `${QLH}/shots/${QTAG}-${k}-${vp.width}.png`, vp);
     const { heads: hs, key } = await heads(page, V);
@@ -372,4 +373,169 @@ for (const vp of SIZES) test(`headings at ${vp.width}`, async ({ page }) => {
   writeFileSync(`${QLH}/ledger/${QTAG}-${vp.width}.json`, JSON.stringify(rec, null, 1));
   if (!QBASE) { writeFileSync(`${QLH}/ledger/contrast-${vp.width}.json`, JSON.stringify(con, null, 1)); console.log("contrast", JSON.stringify(con));
     for (const [k, v] of Object.entries(con)) expect.soft(v, k).toBeGreaterThanOrEqual(4.5); }
+});
+
+/* ══ Next cell pill v1 — the Next cell's action back to the 28 Nov pill (design-refs/next-cell-pill-v1/), on the row
+   and on the query card's footer. NCP_BASELINE=1 records the base build (row heights, each cell's words, the journey a
+   press opens, the card footer's height); without it every lock runs against that record.
+   Run: npm run e2e:emu -- tests/e2e/queryListDefault.measure.ts --project measure -g "pill" */
+const NCP = "reports/next-cell-pill-v1", NBASE = process.env.NCP_BASELINE === "1", NTAG = NBASE ? "before" : "after";
+const PILES = ["offer", "req", "nodate", "nudge", "close"] as const;
+type Cell = { id: string; pile: string; rowH: number; value: string; line: string; tag: string | null; pill: Record<string, string | number | boolean> | null; em: Record<string, string | number | boolean> | null };
+/** every row's Next cell (or the card footers' with `scope` = a card selector), read the same way on both builds */
+async function cells(page: Page, V: string, scope?: string): Promise<Cell[]> {
+  return page.evaluate(([V, scope]) => {
+    const els = scope ? [...document.querySelectorAll<HTMLElement>(scope)].filter((e) => e.getBoundingClientRect().width > 1) : [...document.querySelectorAll<HTMLElement>(`${V}[data-qc172='row']`)];
+    return els.map((row) => {
+      const cell = row.querySelector<HTMLElement>(scope ? ".qc173-ft" : ".qr170-n")!;
+      const p = cell.querySelector<HTMLElement>(".qr170-act"), old = cell.querySelector<HTMLElement>(".qld-nx");
+      const em = cell.querySelector<HTMLElement>("em"), c = p ? getComputedStyle(p) : null, cr = cell.getBoundingClientRect();
+      const arrow = p?.querySelector<HTMLElement>("span");
+      const value = (p ? (p.textContent ?? "").replace("→", "") : cell.querySelector("b")?.textContent ?? "").trim();
+      return {
+        id: row.dataset.id ?? "", pile: row.dataset.pile ?? "", rowH: Math.round(row.getBoundingClientRect().height * 10) / 10, value, line: (em?.textContent ?? "").trim(),
+        tag: (p ?? old)?.tagName ?? null,
+        pill: p && c ? {
+          tag: p.tagName, cls: p.className, h: Math.round(p.getBoundingClientRect().height * 10) / 10, font: `${c.fontWeight} ${c.fontSize} ${c.fontFamily.split(",")[0]}`, bg: c.backgroundColor, color: c.color,
+          radius: c.borderRadius, pad: `${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}`, shadow: c.boxShadow, ws: c.whiteSpace, gap: c.columnGap,
+          over: p.scrollWidth - p.clientWidth, inside: p.getBoundingClientRect().left >= cr.left - 0.5 && p.getBoundingClientRect().right <= cr.right + 0.5,
+          arrow: arrow ? `${arrow.textContent}|${arrow.getAttribute("aria-hidden")}|${getComputedStyle(arrow).fontWeight} ${getComputedStyle(arrow).fontSize} ${getComputedStyle(arrow).fontFamily.split(",")[0]}` : "",
+          emInside: !!em && p.contains(em), tab: p.tabIndex,
+        } : null,
+        em: em && em.textContent ? { color: getComputedStyle(em).color, font: `${getComputedStyle(em).fontStyle} ${getComputedStyle(em).fontSize}`, ws: getComputedStyle(em).whiteSpace,
+          gap: p ? Math.round((em.getBoundingClientRect().top - p.getBoundingClientRect().bottom) * 10) / 10 : -1, oneLine: em.getBoundingClientRect().height < parseFloat(getComputedStyle(em).fontSize) * 1.6,
+          clipped: em.scrollWidth > em.clientWidth } : null,
+      };
+    });
+  }, [V, scope ?? ""] as const);
+}
+/** what a press opened: the standard journey's kind, or the query's own panel */
+async function opened(page: Page) {
+  return page.evaluate(() => {
+    const vis = (s: string) => [...document.querySelectorAll<HTMLElement>(s)].filter((e) => e.getBoundingClientRect().width > 1);
+    const cj = vis('[data-cj="root"]');
+    return { journey: cj.length === 1 ? cj[0].dataset.kind ?? "?" : cj.length ? `${cj.length} journeys` : null, panel: vis("[data-qc1522='footer']").length > 0 };
+  });
+}
+async function shut(page: Page) { for (let i = 0; i < 2; i++) { await page.keyboard.press("Escape"); await page.waitForTimeout(600); } await page.mouse.move(5, 5); }
+const PRESS = ".qr170-n button";
+/** open every fold (Consider closing folds at more than five), so every row is on the page */
+async function unfold(page: Page, V: string) { for (let i = 0; i < 4 && (await page.locator(`${V}[data-qld='show']`).count()); i++) { await page.locator(`${V}[data-qld='show']`).first().click(); await page.waitForTimeout(200); } await page.locator(`${V}[data-qc172='row']`).first().waitFor();
+  /* the rows arrive in more than one render: wait until the count holds */
+  for (let n = -1, i = 0; i < 20; i++) { await page.waitForTimeout(600); const m = await page.locator(`${V}[data-qc172='row']`).count(); if (m > 0 && m === n) break; n = m; } }
+
+for (const vp of SIZES) test(`pill at ${vp.width}`, async ({ page }) => {
+  test.setTimeout(600_000);
+  page.setDefaultTimeout(20_000);
+  mkdirSync(`${NCP}/shots`, { recursive: true }); mkdirSync(`${NCP}/ledger`, { recursive: true });
+  const was = NBASE ? null : JSON.parse(readFileSync(`${NCP}/ledger/before-${vp.width}.json`, "utf8")) as { rows: Record<string, Cell[]>; journeys: Record<string, unknown>; footer: Record<string, unknown> };
+  const rec: { rows: Record<string, Cell[]>; journeys: Record<string, unknown>; footer: Record<string, unknown>; changed: unknown[]; tones: Record<string, string[]>; con: Record<string, number> } = { rows: {}, journeys: {}, footer: {}, changed: [], tones: {}, con: {} };
+  for (const k of OWN) {
+    const V = await open(page, k, vp);
+    await unfold(page, V);
+    await shot(page, `${V}.qc169-card`, `${NCP}/shots/${NTAG}-list-${k}-${vp.width}.png`, vp);
+    const cs = await cells(page, V);
+    rec.rows[k] = cs;
+    if (NBASE) continue;
+    const before = new Map(was!.rows[k].map((c) => [c.id, c]));
+    expect.soft(cs.map((c) => c.id).sort(), `${k} same rows`).toEqual([...before.keys()].sort());
+    for (const c of cs) {
+      const b = before.get(c.id)!;
+      expect.soft(c.rowH, `${k} ${c.id} row height (base ${b.rowH})`).toBeLessThanOrEqual(b.rowH + 0.5);
+      if (c.value !== b.value) rec.changed.push({ k, id: c.id, pile: c.pile, before: b.value, after: c.value });
+      expect.soft(c.line, `${k} ${c.id} reason line unchanged`).toBe(b.line);
+      const act = (PILES as readonly string[]).includes(c.pile);
+      if (!act) { expect.soft(c.pill, `${k} ${c.id} ${c.pile}: no pill`).toBeNull(); continue; }
+      const p = c.pill!;
+      (rec.tones[c.pile] ??= []).includes(String(p.cls)) || rec.tones[c.pile].push(String(p.cls));
+      expect.soft(p.h, `${k} ${c.id} pill 32 high (one line)`).toBe(32);
+      expect.soft(p.ws, `${k} ${c.id} pill never wraps`).toBe("nowrap");
+      expect.soft(p.over, `${k} ${c.id} pill text not clipped`).toBeLessThanOrEqual(0);
+      expect.soft(p.inside, `${k} ${c.id} pill inside its column`).toBe(true);
+      expect.soft(p.radius, `${k} ${c.id} radius`).toBe("16px");
+      expect.soft(p.gap, `${k} ${c.id} gap to the arrow`).toBe("8px");
+      expect.soft(String(p.arrow), `${k} ${c.id} arrow`).toMatch(/^→\|true\|600 15px /);
+      expect.soft(p.emInside, `${k} ${c.id} reason outside the pill`).toBe(false);
+      expect.soft(p.tag, `${k} ${c.id} pressable where the base was`).toBe(b.tag === "BUTTON" ? "BUTTON" : "SPAN");
+      const size = vp.width >= 1520 ? "14px" : vp.width >= 1400 ? "13.5px" : "13px", pad = vp.width >= 1520 ? "14px" : vp.width >= 1400 ? "12px" : "11px";
+      expect.soft(p.font, `${k} ${c.id} font`).toMatch(new RegExp(`^400 ${size.replace(".", "\\.")} `));
+      expect.soft(p.pad, `${k} ${c.id} padding`).toBe(`0px ${pad} 0px ${pad}`);
+      const navy = String(p.cls).includes("t-navy");
+      expect.soft([p.bg, p.color, p.shadow], `${k} ${c.id} tone`).toEqual(navy ? ["rgb(42, 58, 82)", "rgb(251, 247, 240)", "none"] : ["rgb(255, 255, 255)", "rgb(42, 58, 82)", "rgb(195, 203, 214) 0px 0px 0px 1.5px inset"]);
+      if (c.em) {
+        expect.soft(c.em.color, `${k} ${c.id} reason colour`).toBe("rgb(91, 79, 71)");
+        expect.soft(c.em.font, `${k} ${c.id} reason font`).toBe("italic 12.5px");
+        expect.soft(c.em.gap, `${k} ${c.id} reason 4px under the pill`).toBe(4);
+        expect.soft(c.em.oneLine, `${k} ${c.id} reason one line`).toBe(true);
+        expect.soft(c.em.ws, `${k} ${c.id} reason never wraps (an ellipsis instead)`).toBe("nowrap");
+      }
+      rec.con[`${navy ? "navy" : "light"} pill`] = ratio(String(p.color), String(p.bg));
+      if (c.em) rec.con["reason on white"] = ratio(String(c.em.color), "rgb(255, 255, 255)");
+    }
+  }
+  /* full: per pile, the press opens what the base's box opened; the reason opens no journey; the card footer */
+  const V = await open(page, "full", vp);
+  await unfold(page, V);
+  for (const k of PILES) {
+    const row = page.locator(`${V}[data-qc172='row'][data-pile='${k}']`).first();
+    const id = await row.getAttribute("data-id");
+    await row.scrollIntoViewIfNeeded();
+    const press = row.locator(NBASE ? ".qr170-n .qld-nx" : ".qr170-n .qr170-act");
+    await press.click(); await page.waitForTimeout(1500);
+    const o = await opened(page);
+    const card = (await cells(page, V, "[data-qc173='card']"))[0] ?? null;
+    if (card) await page.locator("[data-qc173='card']:visible").first().screenshot({ path: `${NCP}/shots/${NTAG}-card-${k}-${vp.width}.png` }).catch(() => {});
+    const ft = await page.evaluate(() => { const f = [...document.querySelectorAll<HTMLElement>("[data-qc173='card'] .qc173-ft")].find((e) => e.getBoundingClientRect().width > 1); return f ? Math.round(f.getBoundingClientRect().height * 10) / 10 : null; });
+    await shut(page);
+    let reason: unknown = null;
+    if (!NBASE && (await row.locator(".qr170-n em").count())) {
+      await row.locator(".qr170-n em").click(); await page.waitForTimeout(1500);
+      reason = await opened(page); await shut(page);
+    }
+    rec.journeys[k] = { id, opened: o, reason }; rec.footer[k] = { h: ft, pill: card?.pill ?? null, em: card?.em ?? null };
+    if (NBASE) continue;
+    const b = was!.journeys[k] as { id: string; opened: unknown }, bf = was!.footer[k] as { h: number | null };
+    expect.soft(o, `${k} the press opens what the box opened`).toEqual(b.opened);
+    expect.soft((reason as { journey: unknown } | null)?.journey ?? null, `${k} the reason opens no journey`).toBeNull();
+    if (bf.h != null) expect.soft(ft ?? 0, `${k} card footer no taller (base ${bf.h})`).toBeLessThanOrEqual(bf.h + 0.5);
+    const rp = rec.rows.full.find((c) => c.id === id)?.pill;
+    if (card?.pill && rp) for (const f of ["h", "font", "bg", "color", "radius", "pad", "shadow", "gap", "arrow", "ws"]) expect.soft(card.pill[f], `${k} card footer ${f} = the row's`).toBe(rp[f]);
+  }
+  /* keyboard: the pill is reachable from its row, and shows its ring */
+  if (!NBASE) {
+    const row = page.locator(`${V}[data-qc172='row'][data-pile='req']`).first();
+    await row.focus(); let tabs = 0;
+    for (; tabs < 8 && !(await page.evaluate(() => document.activeElement?.classList.contains("qr170-act"))); tabs++) { await page.keyboard.press("Tab"); await page.waitForTimeout(150); }
+    const f = await page.evaluate(() => { const a = document.activeElement as HTMLElement; const c = getComputedStyle(a); return { pill: a.classList.contains("qr170-act"), ring: `${c.outlineWidth} ${c.outlineStyle} ${c.outlineColor} ${c.outlineOffset}` }; });
+    expect.soft(f, "keyboard reaches the pill and rings it").toEqual({ pill: true, ring: "2px solid rgb(42, 58, 82) 2px" });
+    /* the arrow slides 4px on row hover, and not under reduced motion */
+    await page.mouse.move(5, 5); await page.waitForTimeout(300);
+    await row.hover(); await page.waitForTimeout(500);
+    const slide = await row.locator(".qr170-act > span").evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+    await page.emulateMedia({ reducedMotion: "reduce" }); await page.waitForTimeout(200);
+    const still = await row.locator(".qr170-act > span").evaluate((e) => getComputedStyle(e).transitionDuration);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    expect.soft(slide, "arrow slides 4px on hover").toBe(4);
+    expect.soft(still, "no transition under reduced motion").toBe("0s");
+    Object.assign(rec, { keyboard: { ...f, tabs }, slide, still });
+  }
+  /* the Responses page's read-on card (pressable, not a preview) */
+  await page.goto("/queries/responses?" + Date.now());
+  await page.locator("[data-qc173='card']").first().waitFor({ timeout: 20_000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const rs = await cells(page, V, "[data-qc173='card']");
+  const rsH = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-qc173='card'] .qc173-ft")].filter((e) => e.getBoundingClientRect().width > 1).map((e) => Math.round(e.getBoundingClientRect().height * 10) / 10));
+  if (rs.length) await page.locator("[data-qc173='card']:visible").first().screenshot({ path: `${NCP}/shots/${NTAG}-responses-card-${vp.width}.png` }).catch(() => {});
+  rec.footer.responses = { h: rsH, cells: rs };
+  if (!NBASE) {
+    const b = was!.footer.responses as { h: number[] };
+    rsH.forEach((h, i) => expect.soft(h, `responses card ${i} footer no taller (base ${b.h[i]})`).toBeLessThanOrEqual((b.h[i] ?? 0) + 0.5));
+    for (const c of rs) if (c.pill) {
+      expect.soft(c.pill.h, `responses card ${c.id} pill 32`).toBe(32);
+      expect.soft(c.pill.over, `responses card ${c.id} not clipped`).toBeLessThanOrEqual(0);
+      expect.soft(c.pill.emInside, `responses card ${c.id} reason outside`).toBe(false);
+    }
+  }
+  writeFileSync(`${NCP}/ledger/${NTAG}-${vp.width}.json`, JSON.stringify(rec, null, 1));
+  console.log(vp.width, "changed", JSON.stringify(rec.changed), "tones", JSON.stringify(rec.tones), "con", JSON.stringify(rec.con));
 });
