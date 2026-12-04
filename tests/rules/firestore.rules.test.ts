@@ -676,6 +676,41 @@ describe('/users/{userId}/manuscripts', () => {
       await assertFails(updateDoc(msDoc(aliceCtx()), { coverUrl: 'https://example.com/cover.jpg' }));
     });
   });
+
+  /**
+   * Comparable titles v46 — the manuscript's period and setting, which comps are matched against. Closed sets for
+   * the period and the kind of place, a capped string for the country; each cleared by omitting the key.
+   */
+  describe('period and setting (Comparable titles v46)', () => {
+    const msDoc = (ctx: RulesTestContext, id = 'ms-1') =>
+      doc(ctx.firestore(), 'users', ALICE, 'manuscripts', id);
+    const seed = (extra: Record<string, unknown> = {}) =>
+      asAdmin(async (ctx) => {
+        await setDoc(msDoc(ctx), { ...validManuscript(ALICE), ...extra });
+      });
+
+    it('all three ride one update, and each clears by omitting the key', async () => {
+      await seed();
+      const ctx = aliceCtx();
+      await assertSucceeds(updateDoc(msDoc(ctx), { period: 'Contemporary', settingCountry: 'Ireland', settingKind: 'Coastal' }));
+      await assertSucceeds(updateDoc(msDoc(ctx), { period: deleteField(), settingCountry: deleteField(), settingKind: deleteField() }));
+    });
+
+    it('a period or a kind of place outside its set is denied', async () => {
+      await seed();
+      const ctx = aliceCtx();
+      await assertFails(updateDoc(msDoc(ctx), { period: 'Medieval' }));
+      await assertFails(updateDoc(msDoc(ctx), { settingKind: 'Mountain' }));
+    });
+
+    it('a country past 80 characters, or not a string, is denied', async () => {
+      await seed();
+      const ctx = aliceCtx();
+      await assertSucceeds(updateDoc(msDoc(ctx), { settingCountry: 'x'.repeat(80) }));
+      await assertFails(updateDoc(msDoc(ctx), { settingCountry: 'x'.repeat(81) }));
+      await assertFails(updateDoc(msDoc(ctx), { settingCountry: 42 }));
+    });
+  });
 });
 
 // ─── /users/{userId}/versions ────────────────────────────────────────────────

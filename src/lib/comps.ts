@@ -9,7 +9,7 @@
  * parses that at read time so no consumer ever sees the string. The legacy field is never
  * written back.
  */
-import { CompTitle, CompVerification, Manuscript } from "../types";
+import { CompFame, CompShares, CompTitle, CompVerification, Manuscript, SettingKind, StoryPeriod } from "../types";
 
 /**
  * ⚠️ THE ✓ VERIFIED CHIP IS DERIVED FROM EVIDENCE, NEVER FROM A FLAG (baked decision 23). There is
@@ -69,7 +69,38 @@ export function normalizeComp(c: CompTitle): CompTitle {
   if (c.source) out.source = c.source;
   /* validated, not merely present — a malformed record must not survive a write and light the chip */
   if (c.verification && isVerified(c)) out.verification = normalizeVerification(c.verification);
+  /* comps v46: the matching details, each omitted when empty or not one of its closed set */
+  const genre = c.genre?.trim();
+  if (genre) out.genre = genre;
+  const age = c.ageCategory?.trim();
+  if (age) out.ageCategory = age;
+  if (typeof c.wordCount === "number" && Number.isFinite(c.wordCount) && c.wordCount > 0) out.wordCount = Math.round(c.wordCount);
+  if (c.period && STORY_PERIODS.includes(c.period)) out.period = c.period;
+  const country = c.settingCountry?.trim();
+  if (country) out.settingCountry = country;
+  if (c.settingKind && SETTING_KINDS.includes(c.settingKind)) out.settingKind = c.settingKind;
+  if (c.fame && COMP_FAMES.includes(c.fame)) out.fame = c.fame;
+  const shares = normalizeShares(c.shares);
+  if (shares) out.shares = shares;
+  const cover = c.coverUrl?.trim();
+  if (cover) out.coverUrl = cover;
   return out;
+}
+
+/* ══ comps v46: the matching details' closed sets ══════════════════════════════════════════════ */
+
+export const STORY_PERIODS: readonly StoryPeriod[] = ["Contemporary", "Historical", "Future"];
+export const SETTING_KINDS: readonly SettingKind[] = ["Coastal", "City", "Rural", "Island"];
+export const COMP_FAMES: readonly CompFame[] = ["low", "mid", "big"];
+/** The writer's five calls, in the drawer's order, with their headings. */
+export const SHARE_KEYS: readonly (keyof CompShares)[] = ["readership", "premise", "voice", "tone", "themes"];
+
+/** Only the calls that are true, in a fixed order; null when none is (the key is then omitted). */
+export function normalizeShares(s: CompShares | undefined): CompShares | null {
+  if (!s) return null;
+  const out: CompShares = {};
+  for (const k of SHARE_KEYS) if (s[k] === true) out[k] = true;
+  return Object.keys(out).length ? out : null;
 }
 
 /**
@@ -165,6 +196,9 @@ export function withCompRemoved(comps: CompTitle[], index: number): CompTitle[] 
 export type CompDraft = Pick<
   CompTitle,
   "title" | "author" | "publisher" | "year" | "note" | "media" | "matchAxis"
+  /* comps v46: the matching details and the cover. A draft names every one, `undefined` when cleared, so the merge in
+     `withCompEdited` overwrites a stored value the writer emptied (normalizeComp then omits the key). */
+  | "genre" | "ageCategory" | "wordCount" | "period" | "settingCountry" | "settingKind" | "fame" | "shares" | "coverUrl"
 >;
 
 /**

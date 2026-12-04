@@ -27,7 +27,8 @@ import { useScriptAllyDb } from "../../../lib/db";
 import { GenreField } from "./GenreField";
 import { inverseOf, pitchChanged, SAVED, UNDONE, type PitchKey } from "../../../lib/manuscriptV29";
 import { ManuscriptStatus } from "../../../types";
-import type { Manuscript } from "../../../types";
+import type { Manuscript, SettingKind, StoryPeriod } from "../../../types";
+import { SETTING_KINDS, STORY_PERIODS } from "../../../lib/comps";
 import "./msv28.css";
 
 /** The sections the drawer can open on (the guide's four steps, the pitch rows' Edit and "Add one"); v29: "wordCount"
@@ -132,6 +133,8 @@ export const MsEditDrawer: React.FC<{
     /* v28 Part B: Setting is not in the UI any more; its stored value is left as it is */
     series: seriesOn(ms.series),
     status: ms.status, shelvedReason: ms.shelvedReason ?? "",
+    /* Comparable titles v46: what comps are matched against */
+    period: ms.period ?? "", settingCountry: ms.settingCountry ?? "", settingKind: ms.settingKind ?? "",
   });
   /* v28 Part D1: one main genre and up to three more, read from the stored labels/ids */
   const [gx, setGx] = useState<{ main: PickedGenre | null; also: PickedGenre[] }>(() => pickedFromStored(ms.genre, ms.subGenres));
@@ -156,6 +159,8 @@ export const MsEditDrawer: React.FC<{
     const patches = {
       series: seriesPatch(d.series, ms.series),
       elevatorPitch: textPatch(d.elevatorPitch, ms.elevatorPitch), synopsis: textPatch(d.synopsis, ms.synopsis),
+      period: textPatch(d.period, ms.period), settingCountry: textPatch(d.settingCountry, ms.settingCountry),
+      settingKind: textPatch(d.settingKind, ms.settingKind),
     };
     const payload: Record<string, unknown> = {
       title: d.title.trim(), genre: mainG ? storedOf(mainG) : "", subGenres: alsoG.map(storedOf), ageCategory: d.ageCategory.trim(),
@@ -215,6 +220,21 @@ export const MsEditDrawer: React.FC<{
           </div>
           <div className="ms28-fld" data-ms28="age"><span>Age category</span>
             <AgeField value={d.ageCategory} onChange={(ageCategory) => setD({ ...d, ageCategory })} /></div>
+          {/* Comparable titles v46: the two details comps are matched against */}
+          <label className="ms28-fld" data-ms28="period"><span>Period</span>
+            <select id="ms21-f-period" value={d.period} onChange={(e) => setD({ ...d, period: e.target.value as StoryPeriod | "" })}>
+              <option value="">Choose</option>
+              {STORY_PERIODS.map((p) => <option key={p} value={p}>{p}</option>)}
+            </select></label>
+          <div className="ms28-fld" data-ms28="setting"><span id="ms21-l-setting">Setting</span>
+            <div className="ms28-frow ms28-frow--2">
+              <input id="ms21-f-country" aria-label="Country it’s set in" placeholder="Country it’s set in" value={d.settingCountry}
+                onChange={(e) => setD({ ...d, settingCountry: e.target.value })} />
+              <select id="ms21-f-kind" aria-label="Kind of place" value={d.settingKind} onChange={(e) => setD({ ...d, settingKind: e.target.value as SettingKind | "" })}>
+                <option value="">Kind of place</option>
+                {SETTING_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
+              </select>
+            </div></div>
           <div className="ms28-fld"><span id="ms21-f-status">Where it stands</span>
             <div className="ms28-type" role="radiogroup" aria-labelledby="ms21-f-status" data-ms21="status-seg">
               {STATUS_ORDER.map((s) => (

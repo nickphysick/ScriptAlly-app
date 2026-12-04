@@ -29,10 +29,15 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "
 
 describe("A2/B — the drawer's sections and copy", () => {
   const src = readFileSync(join(__dirname, "MsEditDrawer.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  it("the section headings, in order: The book, Logline, Elevator pitch, Synopsis, Series; no Setting", () => {
+  it("the section headings, in order: The book, Logline, Elevator pitch, Synopsis, Series; no free-text Setting", () => {
     const titles = [...src.matchAll(/<Sect n=\{(\d)\} id="[a-zA-Z]+" title="([^"]+)"/g)].map((m) => m[2]);
     expect(titles).toEqual(["The book", "Logline", "Elevator pitch", "Synopsis", "Series"]);
-    expect(src).not.toMatch(/Setting/);
+    /* AMENDED (Comparable titles v46): v28 retired the free-text `setting` field and it stays retired; v46 adds the
+       period and the setting comps are matched against (a country and a kind of place), inside "The book". */
+    expect(src).not.toMatch(/\b(?:d|ms)\.setting\b/);
+    expect(src).toMatch(/data-ms28="period"/);
+    expect(src).toMatch(/data-ms28="setting"/);
+    expect(src).toMatch(/settingCountry: textPatch\(d\.settingCountry, ms\.settingCountry\)/);
   });
   it("the logline and pitch tags and hints are the prompt's", () => {
     expect(LOGLINE_TAG).toBe("one sentence");

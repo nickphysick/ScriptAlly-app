@@ -142,6 +142,11 @@ service cloud.firestore {
         // these two clauses a CREATE carrying either key was accepted with no type check at all.
         && (!data.keys().hasAny(['setting']) || (data.setting is string && data.setting.size() <= 2048))
         && (!data.keys().hasAny(['series']) || (data.series is string && data.series.size() <= 2048))
+        // Comparable titles v46 — what comps are matched against: the period and the kind of place from closed sets,
+        // the country in the writer's own words at a country-name cap. Optional, cleared by omitting the key.
+        && (!data.keys().hasAny(['period']) || data.period in ['Contemporary', 'Historical', 'Future'])
+        && (!data.keys().hasAny(['settingCountry']) || (data.settingCountry is string && data.settingCountry.size() <= 80))
+        && (!data.keys().hasAny(['settingKind']) || data.settingKind in ['Coastal', 'City', 'Rural', 'Island'])
         // Structured comps — a list of maps {title, author?, publisher?, year?, note?, media?,
         // matchAxis?, id?, source?}, plus the retired `inQuery?` (comps v25: the app no
         // longer reads or writes it; a stored value is still ACCEPTED on a write, nothing here rejects
@@ -1129,6 +1134,8 @@ service cloud.firestore {
             // Manuscripts v12 — the hero's setting and series, and nothing else (the ruling was
             // narrow; tests/rules asserts a declared-but-unlisted field like coverUrl stays out).
             'setting', 'series',
+            // Comparable titles v46 — the period and setting comps are matched against
+            'period', 'settingCountry', 'settingKind',
             // Submission packages v26 — the named extras its packages send
             'extras'
           ])

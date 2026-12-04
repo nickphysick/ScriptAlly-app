@@ -331,3 +331,28 @@ describe("compsSearchText", () => {
     expect(compsSearchText(ms)).toBe("A B");
   });
 });
+
+describe("comps v46 — the matching details ride normalizeComp, omitted when empty", () => {
+  it("keeps every filled detail, and drops an empty one or one outside its set", () => {
+    const out = normalizeComp({
+      title: "Salt Road", genre: "crime", ageCategory: "Adult", wordCount: 95000.4, period: "Contemporary",
+      settingCountry: " Ireland ", settingKind: "Coastal", fame: "mid",
+      shares: { readership: true, premise: false, voice: true }, coverUrl: "https://x/c.jpg",
+    });
+    expect(out).toEqual({
+      title: "Salt Road", genre: "crime", ageCategory: "Adult", wordCount: 95000, period: "Contemporary",
+      settingCountry: "Ireland", settingKind: "Coastal", fame: "mid", shares: { readership: true, voice: true }, coverUrl: "https://x/c.jpg",
+    });
+    const bad = normalizeComp({
+      title: "X", genre: " ", wordCount: 0, period: "Medieval" as never, settingKind: "Mountain" as never, fame: "huge" as never,
+      shares: { tone: false }, settingCountry: "", coverUrl: "",
+    });
+    expect(bad).toEqual({ title: "X" });
+  });
+
+  it("an edit that clears a detail removes it (the draft names it undefined, the merge overwrites)", () => {
+    const stored: CompTitle[] = [{ id: "cmp_a", title: "A", genre: "crime", fame: "mid", coverUrl: "https://x/a.jpg" }];
+    const next = withCompEdited(stored, 0, { title: "A", genre: undefined, fame: "big", coverUrl: undefined }).map(normalizeComp);
+    expect(next[0]).toEqual({ id: "cmp_a", title: "A", fame: "big", source: "user" });
+  });
+});

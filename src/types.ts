@@ -241,6 +241,25 @@ export enum ManuscriptStatus {
 export type CompMedia = "book" | "film" | "tv" | "other";
 
 /**
+ * Comparable titles v46 — the matching details. A comp and a manuscript can each carry a period and a setting (a
+ * country in the writer's words and a kind of place); a comp also carries how well known it is and the five things
+ * only the writer can judge. All of it is used for matching only (lib/compMatch.ts) and every field is optional:
+ * a comp stored before v46 simply has none of them, and a field not filled in on either side is never shared.
+ */
+export type StoryPeriod = "Contemporary" | "Historical" | "Future";
+export type SettingKind = "Coastal" | "City" | "Rural" | "Island";
+/** "Few people have heard of it" / "It did well" / "It's a household name" */
+export type CompFame = "low" | "mid" | "big";
+/** The writer's own calls: what the comp shares with the book that no field can tell. Absent reads as false. */
+export interface CompShares {
+  readership?: boolean;
+  premise?: boolean;
+  voice?: boolean;
+  tone?: boolean;
+  themes?: boolean;
+}
+
+/**
  * The catalogue check standing behind a comp's ✓ VERIFIED chip.
  *
  * ⚠️ THERE IS NO `verified` BOOLEAN ANYWHERE, AND ITS ABSENCE IS THE WHOLE MECHANISM. A stored
@@ -302,6 +321,21 @@ export interface CompTitle {
   source?: "user" | "suggested";
   /** The catalogue check behind the ✓ VERIFIED chip. Absent on every manual comp, by design. */
   verification?: CompVerification;
+  /* ── Comparable titles v46: matching details, every one optional and omitted when empty (lib/compMatch.ts) ── */
+  /** A canonical genre id (lib/genres.ts CANONICAL_GENRES). */
+  genre?: string;
+  /** The app's age categories (lib/ageCategories). Books only. */
+  ageCategory?: string;
+  /** About how many words. Books only. */
+  wordCount?: number;
+  period?: StoryPeriod;
+  /** The country it is set in, in the writer's own words. */
+  settingCountry?: string;
+  settingKind?: SettingKind;
+  fame?: CompFame;
+  shares?: CompShares;
+  /** A 240px-wide JPEG thumbnail in Cloud Storage under the writer's own path (lib/compCover.ts). Books only. */
+  coverUrl?: string;
 }
 
 /**
@@ -382,6 +416,14 @@ export interface Manuscript {
   setting?: string;
   /** The series this book belongs to, if any — the same conventions and rules as `setting`. */
   series?: string;
+  /**
+   * Comparable titles v46 — what comps are matched against: the period, the country it is set in (the writer's own
+   * words) and the kind of place. Cleared by OMITTING the key (`deleteField()`), the `setting` convention. In the
+   * manuscript update allowlist since comps v46.
+   */
+  period?: StoryPeriod;
+  settingCountry?: string;
+  settingKind?: SettingKind;
   /**
    * The pitch shelf's two stored pieces, beside the `logline` above. Derived helpers live in
    * src/lib/manuscriptPitch.ts; the shelf's fourth card (Synopsis) stores NOTHING here — it surfaces
