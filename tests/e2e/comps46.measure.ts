@@ -190,6 +190,8 @@ const LOCKS: Lock[] = [
         for (const c of window.__qa('[data-cp="card"]')) {
           const cr = c.getBoundingClientRect();
           for (const e of c.querySelectorAll('button, span, b, em')) {
+            /* v51: the wash is meant to be larger than the card and is clipped by it (decoration, aria-hidden) */
+            if (e.closest('[data-cp="wash"]')) continue;
             const r = e.getBoundingClientRect(); if (!r.width) continue;
             if (r.right > cr.right + 0.5 || r.left < cr.left - 0.5) over.push(c.dataset.key + ':' + (e.dataset.cp || e.className || e.tagName));
           }
