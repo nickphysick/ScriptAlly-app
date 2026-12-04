@@ -21,6 +21,7 @@ import { standWords } from "../../../lib/qc153";
 import { STAGE_COLOURS, bandBackground, stageOf } from "../../../lib/stageColours";
 import { MatTile, PillIcons } from "./QcMatTile";
 import { QcNext172 } from "./QcNext172";
+import { rowAct } from "../../../lib/qc1512";
 import { QcSteps170, replayStep170 } from "./QcSteps170";
 import "./queryListDefault.css";
 import "./qcv173.css";
@@ -55,7 +56,7 @@ export const QcCard173: React.FC<{
         </div>
         <QcSteps170 row={r} nowMs={nowMs} size="card" />
         <div className="qc173-ft" data-qc173="next">
-          <QcNext172 a={next} preview={preview} probe="act" onAct={(mode) => onAct(r.id, mode)} />
+          <QcNext172 a={next} tone={rowAct(r, nowMs)?.tone} preview={preview} probe="act" onAct={(mode) => onAct(r.id, mode)} />
         </div>
       </div>
     </div>

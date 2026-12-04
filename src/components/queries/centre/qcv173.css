@@ -76,7 +76,7 @@
 .qc173 .qr170-steps[data-size="card"] { padding: 18px 10px 14px; }
 /* the foot (ref `.qft`): the next move and its reason */
 .qc173-ft { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: auto; min-height: 86px; padding: 12px; background: #fbf9f6; border-top: 1px solid #efe8de; }
-/* its Next cell is the list's own (QcNext172, queryListDefault.css `.qld-nx`) */
+/* its Next cell is the list's own (QcNext172, queryListDefault.css `.qr170-act`) */
 
 /* on hover the steps replay as the list's do (qcv169.css v172.1): each reached step pops in turn, the line into it
    draws, and the current step rings once; at most 0.6s (`--qr-d`, set by the card, with each step's turn `--k`) */
@@ -90,7 +90,7 @@
 
 /* an example (Nothing back yet): a drawing of the card, with nothing to press and no hover of its own */
 .qc173[data-preview], .qc173[data-preview]:hover { cursor: default; transition: none; transform: none; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.32); }
-.qc173[data-preview] .qld-nx.qld-nx.qld-nx.qld-nx, .qc173[data-preview] .pc3-tile.pc3-tile { cursor: default; }
+.qc173[data-preview] .qr170-act.qr170-act.qr170-act.qr170-act, .qc173[data-preview] .pc3-tile.pc3-tile { cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   .qc173 { transition: none; }
