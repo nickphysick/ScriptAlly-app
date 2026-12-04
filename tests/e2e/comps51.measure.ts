@@ -272,7 +272,7 @@ const LOCKS: Lock[] = [
 
   /* M8 · the Scout is pinned at a window tall enough to hold it, and not pinned at 1366 × 768 */
   { name: "M8", run: async (page, vp, mut) => {
-    if (vp.width < 1160) { check("M8", vp, "under the library below 1160: never pinned", await ev<string>(page, `getComputedStyle(window.__q('[data-cp="side"]')).position`), "static"); return; }
+    if (vp.width < 1160) { await mut(); check("M8", vp, "under the library below 1160: never pinned", await ev<string>(page, `getComputedStyle(window.__q('[data-cp="side"]')).position`), "static"); return; }
     const cases: Vp[] = vp.height === 768 ? [vp] : [{ width: vp.width, height: 1500 }];
     for (const c of cases) {
       await page.setViewportSize(c); await page.waitForTimeout(600);

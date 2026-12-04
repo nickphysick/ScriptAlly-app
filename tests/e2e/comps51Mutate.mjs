@@ -19,6 +19,6 @@ export const MUTATIONS = {
   M6: { js: "(() => { const a = window.__q('[data-cp=\"scout-acts\"]'); a.removeAttribute('aria-hidden'); const s = a.querySelector('.cp51-sw-add'); const b = document.createElement('button'); b.type = 'button'; b.className = s.className; b.textContent = s.textContent; s.replaceWith(b); })()" },
   /* a card's by-line set to one long unbreakable line */
   M7: { css: ".cp46 .cp46-ct-b { white-space: nowrap !important; width: 900px !important; }" },
-  /* the pin read backwards: pinned when it does not fit, left to scroll when it does */
-  M8: { css: ".cp46 .cp46-side[data-pin=\"0\"] { position: sticky !important; } .cp46 .cp46-side[data-pin=\"1\"] { position: static !important; }" },
+  /* the pin read backwards: pinned when it does not fit, left to scroll when it does; and pinned under the library below 1160 */
+  M8: { css: ".cp46 .cp46-side[data-pin=\"0\"] { position: sticky !important; } .cp46 .cp46-side[data-pin=\"1\"] { position: static !important; } @media (max-width: 1160px) { .cp46 .cp46-side { position: sticky !important; } }" },
 };
