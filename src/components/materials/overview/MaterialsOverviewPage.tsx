@@ -38,7 +38,7 @@ import {
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
-import { ArtSlot } from "../../todo/ArtSlot";
+import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
 import { useToast } from "../../toast/ToastProvider";
 import "./materialsOverview.css";
@@ -53,13 +53,13 @@ export const WHY_FIRST = "Nothing's on file yet, and you can log queries without
 /** v2: the page's six steps, top to bottom — five numbered, and the sample (unnumbered, a ring on the line) after the
  *  versions, because a sample is a cut of the version you send. The navigator reads the same list. */
 export const STEPS = [
-  { id: "s1", n: 1, h: "Your manuscript", p: "The book you're querying." },
-  { id: "s2", n: 2, h: "Its versions", p: "Each redraft you send out is a version, so you can see which one does best with agents." },
-  { id: "ss", n: 0, h: "The sample", p: "A sample is a cut from the front of the version you're sending. Each agent asks for a different amount, so you pick it on each query." },
-  { id: "s3", n: 3, h: "What goes with it", p: "Your letter, your synopsis and anything else you send alongside the sample." },
-  { id: "s4", n: 4, h: "Your packages", p: "A package is a version plus the letter, synopsis and extras you send with it, saved under a name. Pick one when you log a query and it's all attached in one go. You don't have to use them." },
-  { id: "s5", n: 5, h: "A query", p: "One version, the sample that agent asked for, and the pieces that went with it." },
-] as const;
+  { id: "s1", n: 1, side: "l", art: "materials-step-manuscript", h: "Your manuscript", p: "The book you're querying." },
+  { id: "s2", n: 2, side: "r", art: "materials-step-versions", h: "Its versions", p: "Each redraft you send out is a version, so you can see which one does best with agents." },
+  { id: "ss", n: 0, side: "l", art: "materials-step-sample", h: "The sample", p: "A sample is a cut from the front of the version you're sending. Each agent asks for a different amount, so you pick it on each query." },
+  { id: "s3", n: 3, side: "r", art: "materials-step-materials", h: "What goes with it", p: "Your letter, your synopsis and anything else you send alongside the sample." },
+  { id: "s4", n: 4, side: "l", art: "materials-step-packages", h: "Your packages", p: "A package is a version plus the letter, synopsis and extras you send with it, saved under a name. Pick one when you log a query and it's all attached in one go. You don't have to use them." },
+  { id: "s5", n: 5, side: "r", art: "materials-step-query", h: "A query", p: "One version, the sample that agent asked for, and the pieces that went with it." },
+] as const satisfies readonly { id: string; n: number; side: "l" | "r"; art: ArtSlotName; h: string; p: string }[];
 export type StepId = (typeof STEPS)[number]["id"];
 const step = (id: StepId) => STEPS.find((x) => x.id === id)!;
 export const FIRST_VERSION_LINE = "The version you're starting with. When you redraft and send that out, add it as a new version.";
@@ -134,20 +134,23 @@ const Trunk: React.FC<{ probe: string }> = ({ probe }) => <div className="mov-tr
 type Ground = "white" | "stone" | "blush" | "navy";
 type Tone = "stone" | "navy" | "pink" | "harb" | "gap";
 
-/** a step: its own rounded panel; the number (or the sample's ring) on its top edge, on the trunk */
-const Panel: React.FC<{ id: StepId; ground: Ground; side: "l" | "r"; inText?: React.ReactNode; children?: React.ReactNode }> =
-  ({ id, ground, side, inText, children }) => {
+/** a step: its own rounded panel; the number (or the sample's ring) on its top edge, on the trunk; a drawing beside
+ *  the heading, on the step's own side (left, right, left, right, left, right down the page) */
+const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; children?: React.ReactNode }> =
+  ({ id, ground, inText, children }) => {
     const s = step(id);
+    const art = <div className="mov-pn-art" data-mov="art"><ArtSlot name={s.art} className="mov-art" /></div>;
+    const text = (
+      <div className="mov-pn-tx">
+        <h3 className="mov-h mov-pn-h">{s.h}</h3>
+        <p className="mov-pn-p">{s.p}</p>
+        {inText}
+      </div>
+    );
     return (
       <section className={`mov-pn is-${ground}`} data-mov={id} data-step={id}>
         {s.n ? <i className="mov-pn-no" aria-hidden="true">{s.n}</i> : <i className="mov-pn-dot" aria-hidden="true" />}
-        <div className={`mov-pn-top is-${side}`}>
-          <div className="mov-pn-tx">
-            <h3 className="mov-h mov-pn-h">{s.h}</h3>
-            <p className="mov-pn-p">{s.p}</p>
-            {inText}
-          </div>
-        </div>
+        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}</> : <>{text}{art}</>}</div>
         {children}
       </section>
     );
@@ -452,13 +455,13 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
 
-          <Panel id="s1" ground="white" side="l">
+          <Panel id="s1" ground="white">
             {msHero}
             <Wire d="M12 0V44" h={44} probe="1-down" />
           </Panel>
           <Trunk probe="1-2" />
 
-          <Panel id="s2" ground="stone" side="r">
+          <Panel id="s2" ground="stone">
             <Row n={vN} probe="2">
               {noVersions ? (
                 <XBox go={go(GO.versions)} tone="gap" probe="version" icon={IC.vers} name="No versions yet"><Tx t="Each redraft you send out is a version." /></XBox>
@@ -467,10 +470,10 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </Panel>
           <Trunk probe="2-s" />
 
-          <Panel id="ss" ground="blush" side="l" inText={sampleBody} />
+          <Panel id="ss" ground="blush" inText={sampleBody} />
           <Trunk probe="s-3" />
 
-          <Panel id="s3" ground="white" side="r">
+          <Panel id="s3" ground="white">
             <Row n={3} probe="3" gather={false} cls="mov-pkgo"
               before={<span className="mov-brk2" aria-hidden="true" data-mov="bracket" />}
               after={<span className="mov-brk2-t" data-mov="bracket-label">{IC.pkg}{PACKAGE_BRACKET}</span>}>
@@ -479,7 +482,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </Panel>
           <Trunk probe="3-4" />
 
-          <Panel id="s4" ground="stone" side="l">
+          <Panel id="s4" ground="stone">
             <Row n={pN} probe="4" narrow={pN === 2}>
               {noPkgs ? (
                 <XBox go={go(GO.packages)} tone="gap" probe="package" icon={IC.pkg} name="No packages yet">
@@ -491,7 +494,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </Panel>
           <Trunk probe="4-5" />
 
-          <Panel id="s5" ground="navy" side="r">{queryEnd}</Panel>
+          <Panel id="s5" ground="navy">{queryEnd}</Panel>
         </div>
       </>)}
     </div>

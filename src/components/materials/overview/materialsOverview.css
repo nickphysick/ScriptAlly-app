@@ -13,6 +13,12 @@
  *    drawn (the phone's Materials tab owns `/materials`).
  */
 .mov {
+  /* v2 · grounds and bands. App values: navy (--sp-anthracite), Harbour (PACKAGE_COLOURS[0], lib/packagesV39), the
+     materials pink (packages' letter and synopsis tint, pk41.css / PackagesPhone MPINK), peach (--rs-peach /
+     --cb2-peach), the page ground (--ws-ground-cool). The ref's own values, where the app has no token: stone ground
+     #e9e2d5 and band #d9cfbd, blush ground #f4d9dd, the white panel's edge #e3dbcf. */
+  --mov-harbour: #1d4b63; --mov-pink: #f7e3e3; --mov-peach: #e7a184;
+  --mov-stone: #e9e2d5; --mov-stone-edge: #dcd3c3; --mov-stone-band: #d9cfbd; --mov-blush-ground: #f4d9dd; --mov-blush-edge: #e6bfc6;
   --mov-ink: var(--sp-ink); --mov-navy: var(--sp-anthracite); --mov-cream: #f4eee5; --mov-paper: #f4f0e8; --mov-card: #fbf9f5;
   --mov-line: #dfd7ca; --mov-line2: #ece5da; --mov-line3: #d8cfc2; --mov-berry: #8f4a5a; --mov-mut: var(--sp-muted); --mov-quiet: var(--sp-quiet);
   --mov-body: #3d332d; --mov-blush: #f8e8ea; --mov-blush-line: #e9cfd3; --mov-wire: #a99d8e;
@@ -122,7 +128,7 @@
 .mov .mov-btn2 { display: inline-flex; align-items: center; height: 40px; margin-top: 16px; padding: 0 18px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 15px/1 var(--sp-serif); color: var(--mov-navy); background: #fff; }
 .mov .mov-card-b:hover .mov-btn2 { background: rgba(42, 58, 82, .06); }
 .mov .mov-start { position: absolute; top: -13px; left: 20px; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: var(--mov-navy); color: var(--mov-cream); font: 600 13.5px/1 var(--sp-serif); }
-.mov .mov-xc.is-first { outline: 3px solid var(--mov-navy); outline-offset: -3px; background: #fff; }
+.mov .mov-xc.t-gap.is-first { outline: 3px solid var(--mov-navy); outline-offset: -3px; background: #fff; }
 .mov .mov-xc .mov-start { z-index: 1; top: -14px; left: 22px; height: 28px; font-size: 14.5px; }
 
 /* the latest query, and Log your first query */
@@ -153,12 +159,16 @@
 /* the number sits on the panel's top edge, on the trunk; the sample's ring likewise */
 .mov .mov-pn-no { position: absolute; top: -36px; left: 50%; margin-left: -36px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--mov-navy); color: var(--mov-cream); font: 400 34px/1 var(--sp-type); font-style: normal; box-shadow: 0 0 0 7px var(--ws-ground-cool); }
 .mov .mov-pn-dot { position: absolute; top: -12px; left: 50%; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ws-ground-cool); box-shadow: inset 0 0 0 4px var(--mov-navy); }
-.mov .mov-pn-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1080px; margin: 0 auto; text-align: left; }
+.mov .mov-pn-top { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1080px; margin: 0 auto; text-align: left; }
+.mov .mov-pn-top.is-r { grid-template-columns: minmax(0, 1fr) 300px; }
+.mov .mov-pn.is-blush .mov-pn-top { grid-template-columns: 320px minmax(0, 1fr); }
 .mov .mov-pn-tx { min-width: 0; }
 .mov .mov-pn-h { font-size: 42px !important; line-height: 1.1 !important; }
 .mov .mov-pn .mov-pn-p { max-width: 640px; margin-top: 14px; font-size: 19px; line-height: 1.5; color: var(--mov-body); }
 /* the trunk: one line straight down, from a panel's bottom edge to the next panel's top edge */
-.mov .mov-trunk { position: relative; width: 3px; height: 76px; margin: 0 auto; background: var(--mov-navy); }
+.mov .mov-trunk { position: relative; width: 3px; height: 76px; margin: 0 auto; background: #d6cec0; }
+/* the navy that fills it (Phase 3 draws it top to bottom; at rest it is full) */
+.mov .mov-trunk::after { content: ""; position: absolute; inset: 0; background: var(--mov-navy); transform-origin: top; }
 
 /* the thin lines inside a panel */
 .mov .mov-xw { display: block; width: 100%; overflow: visible; }
@@ -274,8 +284,65 @@
   .mov .mov-pn { padding-bottom: 40px; }
   .mov .mov-ms { flex-direction: column; align-items: flex-start; }
   .mov .mov-brk2-t { white-space: normal; height: auto; min-height: 44px; padding: 10px 18px; max-width: calc(100% - 36px); }
+  /* the drawing sits above its heading */
+  .mov .mov-pn-top, .mov .mov-pn-top.is-r, .mov .mov-pn.is-blush .mov-pn-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mov .mov-pn-top.is-r .mov-pn-art { order: -1; }
+  .mov .mov-pn-art { max-width: 300px; }
 }
 @media (max-width: 900px) {
   .mov .mov-why { flex-direction: column; align-items: flex-start; }
   .mov .mov-why-art { display: none; }
 }
+
+/* ══ v2 · the finished look (the ref's panels and boxes; colours from the app, see the palette at the top) ══════ */
+/* grounds: white (1), stone (2), blush (the sample), white (3), stone (4), solid navy (5) */
+.mov .mov-pn.is-white { background: #fff; box-shadow: 0 0 0 1px #e3dbcf, 0 26px 44px -34px rgba(28, 19, 15, .45); }
+.mov .mov-pn.is-stone { background: var(--mov-stone); box-shadow: inset 0 0 0 1px var(--mov-stone-edge); }
+.mov .mov-pn.is-blush { background: var(--mov-blush-ground); box-shadow: inset 0 0 0 1px var(--mov-blush-edge); }
+.mov .mov-pn.is-navy { background: var(--mov-navy); color: var(--mov-cream); box-shadow: 0 30px 50px -34px rgba(28, 19, 15, .7); }
+.mov .mov-pn.is-navy .mov-pn-no { background: var(--mov-cream); color: var(--mov-navy); }
+.mov .mov-pn.is-navy .mov-pn .mov-pn-p, .mov .mov-pn.is-navy .mov-pn-p { color: rgba(244, 238, 229, .86); }
+
+/* the drawing slots: ArtSlot's ratio box, drawn as the ref's hatched placeholder on each ground (no label) */
+.mov .mov-pn-art { min-width: 0; }
+.mov .mov-art { margin: 0; width: 100%; }
+.mov .mov-art .art-box { border: 2px dashed #c9bda9; border-radius: 18px; background: repeating-linear-gradient(135deg, #fbf8f2, #fbf8f2 7px, #f4eee3 7px, #f4eee3 14px); }
+.mov .mov-art .art-phk { display: none; }
+.mov .mov-pn.is-stone .mov-art .art-box { border-color: #b9ab93; background: repeating-linear-gradient(135deg, #f2ecdf, #f2ecdf 7px, #ebe3d3 7px, #ebe3d3 14px); }
+.mov .mov-pn.is-blush .mov-art .art-box { border-color: #cf9aa3; background: repeating-linear-gradient(135deg, #f9e9ec, #f9e9ec 7px, #f6e0e4 7px, #f6e0e4 14px); }
+.mov .mov-pn.is-navy .mov-art .art-box { border-color: rgba(244, 238, 229, .5); background: repeating-linear-gradient(135deg, rgba(244, 238, 229, .08), rgba(244, 238, 229, .08) 7px, rgba(244, 238, 229, .03) 7px, rgba(244, 238, 229, .03) 14px); }
+
+/* boxes: a band by kind, a lift on hover */
+.mov .mov-xc { box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 0 18px 30px -20px rgba(28, 19, 15, .5); transition: transform .2s, box-shadow .2s; }
+.mov .mov-xc:not(.t-gap):hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .16), 0 26px 36px -20px rgba(28, 19, 15, .55); }
+.mov .mov-xc.t-gap:hover { transform: translateY(-4px); background: #fff; }
+.mov .t-stone .mov-xc-h { background: var(--mov-stone-band); }
+.mov .t-navy .mov-xc-h { background: var(--mov-navy); color: var(--mov-cream); }
+.mov .t-pink .mov-xc-h { background: var(--mov-pink); }
+.mov .t-pink .mov-xc-i { color: var(--mov-berry); }
+.mov .t-harb .mov-xc-h { background: var(--mov-harbour); color: var(--mov-cream); }
+.mov .t-harb .mov-xc-i { color: var(--mov-harbour); }
+.mov .mov-xc.is-stk.t-harb { box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 7px 7px 0 -1px #f6f1e8, 7px 7px 0 0 #cfc5b7, 14px 14px 0 -1px #f1ebdf, 14px 14px 0 0 #cfc5b7; }
+.mov .mov-lens.mov-pcs > span { background: #f1ece3; }
+
+/* the package outline in Harbour, the packages' colour */
+.mov .mov-brk2 { border-color: var(--mov-harbour); background: rgba(29, 75, 99, .05); }
+.mov .mov-brk2-t { background: var(--mov-harbour); }
+
+/* 1 · the book, as a hero */
+.mov .mov-ms { background: #f6f1e8; box-shadow: inset 0 0 0 1px #e3dbcf; transition: box-shadow .2s; }
+.mov .mov-ms:hover { box-shadow: inset 0 0 0 1px #b9ad9e; }
+.mov .mov-tp3 { box-shadow: inset 0 0 0 1px var(--mov-line3), 10px 10px 0 -1px #fbf9f5, 10px 10px 0 0 var(--mov-line3), 0 26px 30px -18px rgba(28, 19, 15, .55); overflow: visible; }
+.mov .mov-ms .mov-facts span { background: var(--mov-navy); color: var(--mov-cream); }
+
+/* the sample's chips */
+.mov .mov-cut { box-shadow: 0 0 0 1px rgba(125, 63, 77, .16), 0 12px 18px -14px rgba(125, 63, 77, .6); }
+.mov .mov-cuts.is-ex { outline-color: #cf9aa3; }
+.mov .mov-cuts.is-ex .mov-cut { box-shadow: none; }
+.mov .mov-cuts.is-ex .mov-ex-t { box-shadow: inset 0 0 0 1px #cf9aa3; }
+
+/* 5 · the destination: the count large in peach, then the latest query as a card */
+.mov .mov-qend-n { color: var(--mov-peach); }
+.mov .mov-qend-x { color: rgba(244, 238, 229, .86); }
+.mov .mov-qend:focus-visible, .mov .mov-qend-w .mov-btnc:focus-visible { outline-color: var(--mov-cream); outline-offset: 6px; }
+
