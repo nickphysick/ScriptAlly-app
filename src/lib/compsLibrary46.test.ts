@@ -60,3 +60,14 @@ describe("v46 form: the matching details as a draft", () => {
     expect([d.ageCategory, d.wordCount, d.coverUrl]).toEqual([undefined, undefined, undefined]);
   });
 });
+
+describe("v46 covers (lib/compCover)", () => {
+  it("the thumbnail is 240 wide, keeps the picture's shape, and lives under the writer's own folder", async () => {
+    const { COVER_WIDTH, COVER_MAX_BYTES, coverHeight, coverPath, uploadCover, COVER_TOO_BIG } = await import("./compCover");
+    expect([COVER_WIDTH, COVER_MAX_BYTES]).toEqual([240, 102400]);
+    expect(coverHeight(1600, 2400)).toBe(360);
+    expect(coverPath("u1", "cv_x")).toBe("users/u1/compCovers/cv_x.jpg");
+    /* refused before anything is sent: no Firebase is started for an over-size thumbnail */
+    await expect(uploadCover("u1", new Blob([new Uint8Array(COVER_MAX_BYTES + 1)]))).rejects.toThrow(COVER_TOO_BIG);
+  });
+});

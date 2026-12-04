@@ -31,6 +31,17 @@ import { CANONICAL_GENRES, genreDisplay, normaliseStoredGenre } from "../../lib/
 import { AGE_LABELS, normaliseAgeCategory } from "../../lib/ageCategories";
 import { FAME_WORDS, matchComp, type MatchBook } from "../../lib/compMatch";
 import { Verdict46 } from "./comps46/CompCard46";
+import { Cover46 } from "./comps46/marks46";
+import { COVER_LINE, COVER_MAX_BYTES, COVER_NOT_IMAGE, COVER_TOO_BIG, shrinkCover } from "../../lib/compCover";
+
+/**
+ * comps v46 §5: the cover, as the form holds it until Save. "keep" is the comp's own (or none); "new" is a thumbnail
+ * already shrunk in the browser and not yet uploaded; "none" is a cover the writer removed. The page uploads a new one
+ * on Save, and only then: a cancelled drawer uploads nothing.
+ */
+export type CoverPick = { kind: "keep" } | { kind: "new"; blob: Blob; preview: string } | { kind: "none" };
+/** What Save hands the page about the cover: undefined unchanged, null removed, a Blob the new thumbnail. */
+export type CoverChange = Blob | null | undefined;
 import { ready } from "../../lib/compUsage";
 import { CompKind, kindOf } from "../../lib/compsLibrary";
 import { CompExplainer } from "./comps25/CompExplainer";
@@ -147,6 +158,12 @@ export interface CompFormApi {
   tagRef: React.RefObject<HTMLInputElement | null>;
   /** comps v46: the first of the matching details (the genre), focused by "Add details →" */
   detailsRef: React.RefObject<HTMLSelectElement | null>;
+  /** comps v46 §5: the cover as it stands in the form, the URL it shows, and its last problem */
+  cover: CoverPick;
+  coverShown: string | null;
+  coverErr: string | null;
+  pickCover: (file: File) => Promise<void>;
+  removeCover: () => void;
 }
 
 export interface CompFormOptions {
@@ -161,7 +178,7 @@ export interface CompFormOptions {
   existing: { title: string; index: number }[];
   /** the writer has no comps on this manuscript yet: the explainer opens */
   first: boolean;
-  onSave: (draft: CompDraft, o: { again: boolean }) => void;
+  onSave: (draft: CompDraft, o: { again: boolean; cover?: CoverChange }) => void;
   onShowExisting: (index: number) => void;
   /** after "Add and add another": the drawer scrolls its body back to the top */
   onCleared?: () => void;
@@ -177,10 +194,14 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
   const [dupe, setDupe] = useState<{ title: string; index: number } | null>(null);
   const [explain, setExplain] = useState(startsOpen(o));
   const [focusTick, setFocusTick] = useState(0);
+  const [cover, setCover] = useState<CoverPick>({ kind: "keep" });
+  const [coverErr, setCoverErr] = useState<string | null>(null);
   /* the drawer opened on something else: start again. Set during render, so no frame shows the old comp's fields. */
   if (seed !== o.resetKey) {
     setSeed(o.resetKey);
     setF(fieldsOf(o.initial));
+    setCover({ kind: "keep" });
+    setCoverErr(null);
     setYearErr(null);
     setDupe(null);
     setExplain(startsOpen(o));
@@ -209,12 +230,32 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     if ("year" in patch) setYearErr(null);
   }, []);
 
+  /* a new thumbnail's preview is an object URL: let it go when it is replaced or the form moves on */
+  const preview = cover.kind === "new" ? cover.preview : null;
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  const pickCover = async (file: File) => {
+    setCoverErr(null);
+    try {
+      const blob = await shrinkCover(file);
+      if (blob.size > COVER_MAX_BYTES) { setCoverErr(COVER_TOO_BIG); return; }
+      setCover({ kind: "new", blob, preview: URL.createObjectURL(blob) });
+    } catch {
+      setCoverErr(COVER_NOT_IMAGE);
+    }
+  };
+  const removeCover = () => { setCoverErr(null); setCover({ kind: "none" }); };
+  const keptUrl = o.mode === "edit" ? o.initial?.coverUrl ?? null : null;
+  const coverShown = cover.kind === "new" ? cover.preview : cover.kind === "none" ? null : keptUrl;
+  const coverChange: CoverChange = cover.kind === "new" ? cover.blob : cover.kind === "none" && keptUrl ? null : undefined;
+
   const y = f.year.trim();
   const draft: CompTitle = {
     title: f.title, author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined,
     year: /^\d{4}$/.test(y) ? +y : undefined, media: f.media,
     matchAxis: joinTags(f.tags) || undefined, note: f.note.trim() || undefined,
     ...detailsOf(f, o.initial),
+    /* the live line and the head read the cover as it will be */
+    ...(f.media === "book" ? { coverUrl: coverShown ?? undefined } : {}),
   };
 
   const save = (opt: { again?: boolean; force?: boolean } = {}) => {
@@ -232,13 +273,17 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
       title: t, author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined, year: y ? +y : undefined,
       media: f.media, matchAxis: joinTags(tags) || undefined, note: f.note.trim() || undefined,
       ...detailsOf(f, o.mode === "edit" ? o.initial : undefined),
-    }, { again });
+      /* a removed cover leaves the draft with none; a new one is uploaded by the page and its URL put in then */
+      ...(cover.kind === "none" ? { coverUrl: undefined } : {}),
+    }, { again, cover: f.media === "book" ? coverChange : keptUrl ? null : undefined });
     if (again) {
       /* the drawer stays open for the next one: every field empty, the type back on Book, the explainer folded */
       setF(fieldsOf(undefined));
       setYearErr(null);
       setDupe(null);
       setExplain(false);
+      setCover({ kind: "keep" });
+      setCoverErr(null);
       setFocusTick((n) => n + 1);
       o.onCleared?.();
     }
@@ -250,6 +295,7 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     addTag: (raw) => setF((x) => ({ ...x, tags: withTag(x.tags, raw), tagText: "" })),
     removeTag: (i) => setF((x) => ({ ...x, tags: x.tags.filter((_, j) => j !== i) })),
     save, onShowExisting: o.onShowExisting, titleRef, yearRef, noteRef, tagRef, detailsRef,
+    cover, coverShown, coverErr, pickCover, removeCover,
   };
 }
 
@@ -273,6 +319,29 @@ export const DETAILS_HEAD = "Details we match against your manuscript";
 export const WORDS_HINT = "A rough figure is fine. 300 pages is about 90,000 words.";
 export const FAME_HINT = "The best comps did well but aren’t the biggest books around. Agents see those in a lot of letters.";
 const GENRE_CHOICES = [...CANONICAL_GENRES].sort((a, b) => a.label.localeCompare(b.label, "en-GB"));
+
+/** comps v46 §5: the cover field (books only): the thumbnail or the blank panel, "Choose a picture", "Remove it". */
+export const CoverField: React.FC<{ form: CompFormApi }> = ({ form }) => {
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  return (
+    <div className="cf-fld cf-cover" data-cf="cover">
+      <span id="cpv-l-cover">Cover</span>
+      <div className="cf-cvup">
+        <Cover46 url={form.coverShown} kind="book" className="is-form" />
+        <div className="cf-cvx">
+          <span className="cf-cvb">
+            <button type="button" className="cv-ghost" data-cf="cover-choose" aria-describedby="cpv-cover-line" onClick={() => fileRef.current?.click()}>Choose a picture</button>
+            {form.coverShown ? <button type="button" className="cf-cvrm" data-cf="cover-remove" onClick={form.removeCover}>Remove it</button> : null}
+          </span>
+          <input ref={fileRef} type="file" accept="image/*" hidden data-cf="cover-file" aria-labelledby="cpv-l-cover"
+            onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void form.pickCover(file); }} />
+          <small className="cf-hint" id="cpv-cover-line">{COVER_LINE}</small>
+          {form.coverErr ? <p className="cf-err" data-cf="cover-err" role="alert">{form.coverErr}</p> : null}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /** The block under "Why it compares": the live line, then the seven fields (age and words for a book only). */
 export const CompDetailsBlock: React.FC<{ form: CompFormApi; match?: { book: MatchBook; now: number } }> = ({ form, match }) => {
@@ -352,9 +421,7 @@ export const CompFormBody: React.FC<{
   first: boolean;
   /** comps v46: the manuscript the live line matches against (absent: no live line) */
   match?: { book: MatchBook; now: number };
-  /** comps v46: the cover field, drawn under "Why it compares" (books only; the drawer supplies it) */
-  cover?: React.ReactNode;
-}> = ({ form, first, match, cover }) => {
+}> = ({ form, first, match }) => {
   const { f, set, state } = form;
   const copy = FIELD_COPY[f.media];
   const enterSaves = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -470,7 +537,7 @@ export const CompFormBody: React.FC<{
         </label>
       </section>
 
-      {f.media === "book" && cover ? cover : null}
+      {f.media === "book" ? <CoverField form={form} /> : null}
       <CompDetailsBlock form={form} match={match} />
 
     </form>

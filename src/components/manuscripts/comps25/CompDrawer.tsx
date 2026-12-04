@@ -21,7 +21,7 @@ import type { CompTitle } from "../../../types";
 import type { CompDraft } from "../../../lib/comps";
 import type { CompRow } from "../../../lib/compsLibrary";
 import { HalfDrawer } from "../../shell/HalfDrawer";
-import { CompFormBody, CompFormFoot, TypeIcon, useCompForm } from "../CompForm";
+import { CompFormBody, CompFormFoot, TypeIcon, useCompForm, type CoverChange } from "../CompForm";
 import type { MatchBook } from "../../../lib/compMatch";
 import { Close30, Media30 } from "../comps30/marks30";
 
@@ -40,9 +40,10 @@ export const CompDrawer: React.FC<{
   removeBlocked: string | null;
   /** ✕, Escape, Cancel and the dim */
   onClose: () => void;
-  onSave: (draft: CompDraft) => void;
+  /** `cover`: comps v46 §5, the cover's change (undefined unchanged, null removed, a Blob the new thumbnail) */
+  onSave: (draft: CompDraft, o: { cover?: CoverChange }) => void;
   /** `again`: the writer pressed "Add and add another", so the drawer stays open */
-  onAdd: (draft: CompDraft, o: { again: boolean }) => void;
+  onAdd: (draft: CompDraft, o: { again: boolean; cover?: CoverChange }) => void;
   onRemove: () => void;
   onShowExisting: (index: number) => void;
   /** comps v46: the manuscript the form's live line matches against */
@@ -62,7 +63,7 @@ export const CompDrawer: React.FC<{
     focusDetails: state?.mode === "edit" && !!state.focusDetails,
     existing: p.comps.map((x, index) => ({ title: x.title, index })),
     first,
-    onSave: (d, o) => (state?.mode === "edit" ? p.onSave(d) : p.onAdd(d, o)),
+    onSave: (d, o) => (state?.mode === "edit" ? p.onSave(d, { cover: o.cover }) : p.onAdd(d, o)),
     onShowExisting: p.onShowExisting,
     onCleared: () => { if (bodyRef.current) bodyRef.current.scrollTop = 0; },
   });

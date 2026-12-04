@@ -25,6 +25,9 @@
  * ⚠️ SCOPE IS THE SIDEBAR SWITCHER'S, READ EVERY RENDER, never latched in state.
  * ⚠️ THE CURRENT LETTER IS `inUseLetter` (lib/queryLetters), the Letters page's "In use for new queries".
  * ⚠️ "LATER" ON THE LETTER REMINDER LASTS THIS VISIT: it is page state, cleared when the route is left, never stored.
+ * ⚠️ A COVER IS UPLOADED ON SAVE, NEVER BEFORE (lib/compCover): a failed upload saves nothing and says so. A cover the
+ *    writer replaced or removed, or whose comp was removed, is deleted once the save's Undo has gone (`COVER_DELETE_AFTER`,
+ *    past the toast's 6 s); Undo cancels that delete and deletes the new one instead.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -49,6 +52,8 @@ import { escapeDepth } from "../../lib/escapeStack";
 import { useToast } from "../toast/ToastProvider";
 import { useCompsHold } from "../../lib/compsLoadHold";
 import { CompDrawer, DrawerState } from "./comps25/CompDrawer";
+import type { CoverChange } from "./CompForm";
+import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib/compCover";
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { CompsExplainDialog } from "./comps28/CompsExplainDialog";
 import { openerOf, refocus } from "./comps28/refocus";
@@ -68,6 +73,8 @@ import "./comps46/comps46.css";
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 export const COMPS_ROUTE = "/manuscripts/comps";
+/** comps v46 §5: a replaced or removed cover is deleted this long after the save, once its toast's Undo has gone. */
+export const COVER_DELETE_AFTER = 6500;
 
 export const ComparableTitlesPage: React.FC<{
   onNavigate?: (tab: string, subPageName?: string, opts?: { manuscriptId?: string }) => void;
@@ -104,6 +111,9 @@ export const ComparableTitlesPage: React.FC<{
   const findRef = useRef<HTMLInputElement | null>(null);
   const primaryRef = useRef<HTMLButtonElement | null>(null);
   const busyRef = useRef(false);
+  /** comps v46 §5: covers waiting to be deleted (their Undo may still bring them back), and an upload in flight */
+  const coverDeletes = useRef(new Map<string, number>());
+  const uploading = useRef(false);
 
   /* a dev-only review aid, gated HERE on the build mode so production never carries the module */
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -216,9 +226,36 @@ export const ComparableTitlesPage: React.FC<{
 
   const indexOfKey = (key: string): number => compsRef.current.findIndex((c, i) => compKey(c, i) === key);
 
-  /** `again` ("Add and add another") keeps the drawer open on a cleared form; a plain add closes it and opens the comp. */
-  const add = (draft: CompDraft, o: { again: boolean } = { again: false }) => {
-    const [comp] = withCompIds([normalizeComp({ ...draft, source: "user" })]);
+  /* ── covers (comps v46 §5) ── */
+  const deleteCoverLater = (url?: string) => {
+    if (!url || coverDeletes.current.has(url)) return;
+    coverDeletes.current.set(url, window.setTimeout(() => { coverDeletes.current.delete(url); void deleteCover(url); }, COVER_DELETE_AFTER));
+  };
+  const keepCover = (url?: string) => {
+    const t = url ? coverDeletes.current.get(url) : undefined;
+    if (t !== undefined) { window.clearTimeout(t); coverDeletes.current.delete(url!); }
+  };
+  /** The cover a save ends with: the new thumbnail's URL once uploaded, none when removed, else the draft's own.
+   *  `false` when the upload failed (the page has said so, and nothing is saved). */
+  const coverFor = async (draft: CompDraft, change: CoverChange): Promise<string | undefined | false> => {
+    if (change === null) return undefined;
+    if (!(change instanceof Blob)) return draft.coverUrl;
+    try {
+      return await uploadCover(currentUser.id, change);
+    } catch (e) {
+      showToast({ message: e instanceof Error && e.message === COVER_TOO_BIG ? COVER_TOO_BIG : COVER_FAILED });
+      return false;
+    }
+  };
+
+  /** `again` ("Add and add another") keeps the drawer open on a cleared form; a plain add closes it. */
+  const add = async (draft: CompDraft, o: { again: boolean; cover?: CoverChange } = { again: false }) => {
+    if (uploading.current) return;
+    uploading.current = true;
+    let coverUrl: string | undefined | false;
+    try { coverUrl = await coverFor(draft, o.cover); } finally { uploading.current = false; }
+    if (coverUrl === false) return;
+    const [comp] = withCompIds([normalizeComp({ ...draft, coverUrl, source: "user" })]);
     const next = withCompAdded(compsRef.current, comp);
     void commit(next);
     if (!o.again) { setDrawer(null); setShow("all"); setFind(""); }
@@ -226,21 +263,33 @@ export const ComparableTitlesPage: React.FC<{
       message: `Added ${comp.title}.`,
       undo: async () => {
         const at = compsRef.current.findIndex((c) => c.id === comp.id);
-        if (at >= 0) await commit(withCompRemoved(compsRef.current, at));
+        if (at >= 0 && await commit(withCompRemoved(compsRef.current, at)) && coverUrl) void deleteCover(coverUrl);
       },
     });
   };
 
-  const save = (key: string, draft: CompDraft) => {
+  const save = async (key: string, draft: CompDraft, o: { cover?: CoverChange } = {}) => {
+    if (uploading.current) return;
+    uploading.current = true;
+    let coverUrl: string | undefined | false;
+    try { coverUrl = await coverFor(draft, o.cover); } finally { uploading.current = false; }
+    if (coverUrl === false) return;
     const index = indexOfKey(key);
     if (index < 0) return;
     const before = compsRef.current[index];
-    const next = withCompIds(withCompEdited(compsRef.current, index, draft));
+    const next = withCompIds(withCompEdited(compsRef.current, index, { ...draft, coverUrl }));
     void commit(next);
     setDrawer(null);
+    const replaced = before.coverUrl && before.coverUrl !== coverUrl ? before.coverUrl : undefined;
+    deleteCoverLater(replaced);
     showToast({
       message: `Saved ${draft.title}.`,
-      undo: async () => { await commit(compsRef.current.map((c, i) => (i === index ? { ...before, id: next[index].id } : c))); },
+      /* ⚠️ EVERY FIELD COMES BACK: the comp as it was, cover included; a cover uploaded by this save is deleted */
+      undo: async () => {
+        keepCover(replaced);
+        const ok = await commit(compsRef.current.map((c, i) => (i === index ? { ...before, id: next[index].id } : c)));
+        if (ok && coverUrl && coverUrl !== before.coverUrl) void deleteCover(coverUrl);
+      },
     });
   };
 
@@ -250,10 +299,12 @@ export const ComparableTitlesPage: React.FC<{
     const gone = compsRef.current[index];
     setDrawer(null);
     void commit(withCompRemoved(compsRef.current, index));
+    deleteCoverLater(gone.coverUrl);
     showToast({
       message: `Removed ${gone.title}.`,
       /* ⚠️ RESTORED AT ITS ORIGINAL INDEX, never appended: position is the writer's own order */
       undo: async () => {
+        keepCover(gone.coverUrl);
         const back = [...compsRef.current];
         back.splice(Math.min(index, back.length), 0, gone);
         await commit(back);
@@ -457,8 +508,8 @@ export const ComparableTitlesPage: React.FC<{
             state={routeActive ? drawer : null} row={editRow} comps={comps}
             removeBlocked={editRow && editRow.where === "sent" ? "You can’t remove this comp because a letter you’ve sent mentions it." : null}
             onClose={() => setDrawer(null)}
-            onSave={(d) => { if (editRow) save(editRow.key, d); }}
-            onAdd={add}
+            onSave={(d, o) => { if (editRow) void save(editRow.key, d, o); }}
+            onAdd={(d, o) => void add(d, o)}
             onRemove={() => editRow && remove(editRow.key)}
             onShowExisting={(index) => { const c = comps[index]; if (c) { setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
             match={{ book, now }}

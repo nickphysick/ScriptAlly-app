@@ -150,3 +150,54 @@ describe('Storage rules — manuscript attachments', () => {
     );
   });
 });
+
+/** Comparable titles v46 §5: a comp's cover, a JPEG thumbnail of at most 100 KB, the owner's alone. */
+describe('Storage rules — comp covers', () => {
+  const coverPath = (uid: string, name: string) => `users/${uid}/compCovers/${name}.jpg`;
+  const COVER_CAP = 100 * 1024;
+
+  /** MUTATION: none needed — the case that must stay green. */
+  it('allows the owner to upload a JPEG at exactly 100 KB', async () => {
+    await assertSucceeds(upload(asAlice().ref(coverPath(ALICE, 'cv_a')), bytes(COVER_CAP), 'image/jpeg'));
+  });
+
+  /** MUTATION to prove red: raise the cap to `<= 101 * 1024`. */
+  it('denies a cover one byte over 100 KB', async () => {
+    await assertFails(upload(asAlice().ref(coverPath(ALICE, 'cv_b')), bytes(COVER_CAP + 1), 'image/jpeg'));
+  });
+
+  /** MUTATION to prove red: change the type check to `contentType.matches('image/.*')`. */
+  it('denies anything but a JPEG', async () => {
+    await assertFails(upload(asAlice().ref(coverPath(ALICE, 'cv_c')), SMALL, 'image/png'));
+  });
+
+  /** MUTATION to prove red: drop `request.auth.uid == userId` from `create`. */
+  it("denies writing a cover into another user's folder", async () => {
+    await assertFails(upload(asBob().ref(coverPath(ALICE, 'cv_d')), SMALL, 'image/jpeg'));
+  });
+
+  /** MUTATION to prove red: change `read` to `request.auth != null`. */
+  it("denies reading another user's cover", async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await upload(ctx.storage().ref(coverPath(ALICE, 'cv_e')), SMALL, 'image/jpeg');
+    });
+    await assertFails(asBob().ref(coverPath(ALICE, 'cv_e')).getDownloadURL());
+    await assertSucceeds(asAlice().ref(coverPath(ALICE, 'cv_e')).getDownloadURL());
+  });
+
+  /** MUTATION to prove red: replace `create` and `delete` with one `allow write` carrying the size and type checks. */
+  it('allows the owner to delete their cover ("Remove it")', async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await upload(ctx.storage().ref(coverPath(ALICE, 'cv_f')), SMALL, 'image/jpeg');
+    });
+    await assertSucceeds(asAlice().ref(coverPath(ALICE, 'cv_f')).delete());
+  });
+
+  /** MUTATION to prove red: drop `&& resource == null` from `create` (seen red, 4 Dec: the emulator then lets it overwrite). */
+  it('denies overwriting a cover (every cover is a new file)', async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await upload(ctx.storage().ref(coverPath(ALICE, 'cv_g')), SMALL, 'image/jpeg');
+    });
+    await assertFails(upload(asAlice().ref(coverPath(ALICE, 'cv_g')), SMALL, 'image/jpeg'));
+  });
+});
