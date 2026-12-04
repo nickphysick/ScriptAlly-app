@@ -8,8 +8,9 @@ rules_version = '2';
 // ⚠️ NOT THE PROD FILE. Prod deploys `storage.rules` (firebase.json), which also carries manuscript attachments. This
 //    file deliberately does NOT: opening attachment uploads on dev is a separate decision, so they are denied in so
 //    many words below, ahead of the default deny.
-// ⚠️ THE COVERS BLOCK IS A COPY OF storage.rules' COVERS BLOCK, character for character between the two marker lines.
-//    tests/rules/storageDev.rules.test.ts fails if they drift. Change both or neither.
+// ⚠️ THE COVERS BLOCK IS A COPY OF storage.rules' COVERS BLOCK, character for character, from its "Comparable titles
+//    v46 §5" heading to the match's closing brace. tests/rules/storage.rules.test.ts ("DEV file") fails if they drift.
+//    Change both or neither.
 service firebase.storage {
   match /b/{bucket}/o {
 
