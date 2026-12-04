@@ -333,3 +333,33 @@
 /* the toolbar's three menus take the search field's look: 40 high, radius 10, white, a 1px edge. No grey pills. */
 .cp46 .cp46-lbar select { height: 40px; border-radius: 10px; background-color: #fff; box-shadow: inset 0 0 0 1px #d9d1c5; }
 .cp46 .cp46-lbar select:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--c46-btn); }
+
+/* ══ comps v51: the card (the ref's v49 "cards" block with v51's plain cover) ═══════════════════════════════════════
+   ⚠️ THE WASH SITS UNDER THE CONTENT WITHOUT MOVING IT: the card isolates its own stacking, the wash is `z-index: -1`
+      and takes no clicks, so the title's `::after` still covers the whole card and nothing else changes position. */
+.cp46 .cp46-tiles { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.cp46 h3.cp46-gh { margin-bottom: 18px; }
+.cp46 .cp46-ct { isolation: isolate; overflow: hidden; padding: 20px 20px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e8e0d5, 0 1px 2px rgba(28, 19, 15, .04); }
+.cp46 .cp46-ct:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 0 1px #dfd5c7, 0 18px 28px -18px rgba(28, 19, 15, .45); }
+.cp46 .cp46-open::after { border-radius: 14px; }
+.cp46 .cp51-wash { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 170px; overflow: hidden; border-radius: 14px 14px 0 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .55) 45%, transparent 100%); mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .55) 45%, transparent 100%); }
+.cp46 .cp51-wash > span { position: absolute; left: -12%; top: -70px; width: 124%; aspect-ratio: 2 / 3; container-type: size; filter: blur(34px) saturate(1.25); opacity: .3; }
+.cp46 .cp51-wash img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cp46 .cp46-ct-top { gap: 18px; align-items: flex-start; min-height: 126px; }
+.cp46 .cp46-ct-tx { padding-top: 2px; }
+.cp46 .cp46-ct .cp46-open { font: 600 19px/1.22 var(--c46-serif); letter-spacing: -.005em; }
+.cp46 .cp46-ct-b { margin-top: 4px; font-size: 15px; }
+.cp46 .cp46-ct .cp46-pmark { top: 12px; right: 12px; }
+.cp46 .cp46-ct .cp46-m { position: relative; margin-top: 20px; }
+.cp46 .cp51-ct-pp { position: absolute; right: 0; top: 4px; }
+.cp46 .cp51-pips { display: inline-flex; flex: none; gap: 3px; }
+.cp46 .cp51-pips i { width: 13px; height: 5px; border-radius: 3px; background: #e7dfd4; }
+.cp46 .cp51-pips i.is-on { background: var(--c46-navy); }
+.cp46 .cp46-ct .cp46-vd { margin-top: 12px; margin-bottom: 14px; }
+.cp46 .cp46-ct-f { padding-top: 13px; border-top: 1px solid #efe8de; }
+.cp46 .cp46-ct .cp46-fix { display: inline-flex; align-items: center; height: 32px; min-height: 32px; margin: 0 0 14px; padding: 0 14px; border-radius: 999px; background: var(--c46-navy); color: #fff; text-decoration: none; font-size: 14.5px; }
+.cp46 .cp46-ct .cp46-fix:hover { background: #34486a; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .cp46 .cp46-ct:hover { transform: none; } }
+/* the card clips its wash, so the title's focus ring is drawn inside the card's edge, not outside it */
+.cp46 .cp46-ct .cp46-open:focus-visible::after { outline-offset: -2px; }

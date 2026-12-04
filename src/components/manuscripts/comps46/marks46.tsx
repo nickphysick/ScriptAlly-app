@@ -108,3 +108,21 @@ export const Cover46: React.FC<{ url?: string | null; kind: CompKind; title: str
     {url ? <img className="cp46-cv" alt="" src={url} loading="lazy" /> : <Jacket51 title={title} author={author} kind={kind} />}
   </span>
 );
+
+/**
+ * The wash a cover casts over the top of its card: a second, enlarged, heavily blurred copy of the cover. Decoration:
+ * `aria-hidden`, takes no clicks, and sits under the card's content (comps46.css). ⚠️ THE SAME URL AS THE COVER, loaded
+ * lazily, so the picture is not fetched twice.
+ */
+export const Wash51: React.FC<{ url?: string | null; kind: CompKind; title: string; author?: string }> = ({ url, kind, title, author }) => (
+  <span className="cp51-wash" aria-hidden="true" data-cp="wash">
+    <span>{url ? <img alt="" src={url} loading="lazy" /> : <Jacket51 title={title} author={author} kind={kind} />}</span>
+  </span>
+);
+
+/** The share meter: one segment per thing compared, in the compare order, navy when shared. The words already say it. */
+export const Meter51: React.FC<{ items: readonly { k: string; ok: boolean }[] }> = ({ items }) => (
+  <span className="cp51-pips" aria-hidden="true" data-cp="meter">
+    {items.map((i) => <i key={i.k} className={i.ok ? "is-on" : undefined} data-k={i.k} />)}
+  </span>
+);

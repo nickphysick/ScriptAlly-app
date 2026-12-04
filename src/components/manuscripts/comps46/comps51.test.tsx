@@ -6,12 +6,18 @@
  *    colour, and every title gets one of the five.
  * The typed jacket is decoration (aria-hidden) and carries the title, the author (a film's "dir. " dropped) and the
  * kind's icon; a cover with a URL draws the picture and no jacket; the blank white panel is gone.
+ * M3 (unit): the card's meter has `of` segments, `n` filled, in compMatch's order; the wash is first, aria-hidden, and
+ * draws the cover's own URL (lazily) or the jacket.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import type { CompRow } from "../../../lib/compsLibrary";
+import { matchComp } from "../../../lib/compMatch";
+import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
+import { CompCard46 } from "./CompCard46";
 import { CLOTH51, Cover46, Jacket51, clothFor, hsh51, jacketBy } from "./marks46";
 
 const REF = readFileSync(resolve(__dirname, "../../../../design-refs/comps-v51/comparable-titles-v51.html"), "utf8");
@@ -73,5 +79,38 @@ describe("the typed jacket and the cover", () => {
     expect(none).toContain("cp51-jk");
     expect(none).not.toContain("is-none");
     expect(none).not.toContain("<img");
+  });
+});
+
+describe("M3 (unit) · the share meter, and the card's wash", () => {
+  const row = (key: keyof typeof SEEDED, comp = SEEDED[key]): CompRow =>
+    ({ key, index: 0, comp, kind: comp.media === "film" ? "film" : "book", ready: true, where: "none", letters: [], packages: [], queries: [], askedForMore: 0, lastSent: null } as unknown as CompRow);
+  const card = (key: keyof typeof SEEDED, url?: string) => {
+    const r = row(key, url ? { ...SEEDED[key], coverUrl: url } : SEEDED[key]);
+    return renderToStaticMarkup(<CompCard46 row={r} m={matchComp(r.comp, MS46, NOW)} current={false} hideCurrentPill={false}
+      pillsOpen={false} onTogglePills={() => undefined} onOpen={() => undefined} onFix={() => undefined} />);
+  };
+  const meter = (html: string) => {
+    const m = html.match(/<span class="cp51-pips" aria-hidden="true" data-cp="meter">(.*?)<\/span>/);
+    if (!m) throw new Error("no meter on the card");
+    const segs = m[1].match(/<i[^>]*><\/i>/g) ?? [];
+    return { all: segs.length, on: segs.filter((x) => x.includes('class="is-on"')).length, order: segs.map((x) => x.match(/data-k="([^"]+)"/)![1]) };
+  };
+  it("a book: 10 segments, as many filled as it shares, in the compare order", () => {
+    const m = matchComp(SEEDED.tidewater, MS46, NOW);
+    const got = meter(card("tidewater"));
+    expect([got.all, got.on]).toEqual([m.of, m.n]);
+    expect([got.all, got.on]).toEqual([10, 9]);
+    expect(got.order).toEqual(m.items.map((i) => i.k));
+  });
+  it("a film: 8 segments, 6 filled", () => {
+    const got = meter(card("crossing"));
+    expect([got.all, got.on]).toEqual([8, 6]);
+  });
+  it("the wash comes first, is aria-hidden, and draws the cover's own URL lazily (or the jacket)", () => {
+    const withUrl = card("tidewater", "https://example.test/t.jpg");
+    expect(withUrl).toMatch(/^<div class="cp46-ct"[^>]*><span class="cp51-wash" aria-hidden="true" data-cp="wash"><span><img alt="" src="https:\/\/example.test\/t.jpg" loading="lazy"\/>/);
+    expect(withUrl.split('src="https://example.test/t.jpg"').length - 1).toBe(2);
+    expect(card("crossing")).toMatch(/<span class="cp51-wash" aria-hidden="true" data-cp="wash"><span><span class="cp51-jk" aria-hidden="true"/);
   });
 });

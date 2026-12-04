@@ -11,12 +11,17 @@
  * ⚠️ THE PILLS ARE FOLDED AWAY ON LOAD and not in the DOM until "Shares x of y" is clicked (per card); the key row
  *    comes first, then the shares by heading in compMatch's order.
  * ⚠️ EVERY FIGURE IS compMatch's AND THE ROW'S: nothing here counts or decides.
+ *
+ * v51 (design-refs/comps-v51/): a white card with a warm 1px edge; the cover (84 × 126, or the typed jacket) top left;
+ * across the top 170px a wash — an enlarged, heavily blurred copy of the cover (`Wash51`), aria-hidden, under the
+ * content and taking no clicks; the share meter beside "Shares x of y" (`Meter51`, aria-hidden: the words say it);
+ * "Add details →" a small navy button; a solid rule above the usage line.
  */
 import React from "react";
 import type { CompRow } from "../../../lib/compsLibrary";
 import { verdictWords, type CompMatch } from "../../../lib/compMatch";
 import { READY_AT, compRate, shelfWhere } from "../../../lib/compsShelf";
-import { CheckBox46, Chevron46, Cover46, NoBox46, Postmark46, StatusMark46 } from "./marks46";
+import { CheckBox46, Chevron46, Cover46, Meter51, NoBox46, Postmark46, StatusMark46, Wash51 } from "./marks46";
 
 export const CURRENT_PILL = "In your current letter";
 
@@ -47,9 +52,11 @@ export const Pills46: React.FC<{ m: CompMatch }> = ({ m }) => (
   </>
 );
 
-/** "Shares x of y" — a toggle that unfolds the pills, or plain words when it shares nothing. */
-export const Shares46: React.FC<{ m: CompMatch; open: boolean; onToggle: () => void; probe?: string }> = ({ m, open, onToggle, probe = "shares" }) => (
+/** "Shares x of y" — a toggle that unfolds the pills, or plain words when it shares nothing. v51: on a card, the share
+ *  meter sits at the right of the same row (`meter`). */
+export const Shares46: React.FC<{ m: CompMatch; open: boolean; onToggle: () => void; probe?: string; meter?: boolean }> = ({ m, open, onToggle, probe = "shares", meter }) => (
   <span className="cp46-m" data-cp="shares-line">
+    {meter ? <span className="cp51-ct-pp"><Meter51 items={m.items} /></span> : null}
     {m.n ? (
       <button type="button" className="cp46-sht" data-cp={probe} aria-expanded={open} onClick={onToggle}>
         <span>Shares <b data-cp="shares-n">{m.n} of {m.of}</b></span><Chevron46 />
@@ -89,6 +96,7 @@ export const CompCard46: React.FC<{
   const ranked = row.queries.length >= READY_AT;
   return (
     <div className="cp46-ct" data-cp="card" data-key={row.key} data-status={m.status} data-kind={row.kind}>
+      <Wash51 url={c.coverUrl} kind={row.kind} title={c.title} author={c.author} />
       {ranked ? <Postmark46 pct={compRate(row) ?? 0} className="is-card" /> : null}
       <div className="cp46-ct-top">
         <Cover46 url={c.coverUrl} kind={row.kind} title={c.title} author={c.author} />
@@ -98,7 +106,7 @@ export const CompCard46: React.FC<{
           {current && !hideCurrentPill ? <span className="cp46-rowu" data-cp="card-current">{CURRENT_PILL}</span> : null}
         </div>
       </div>
-      <Shares46 m={m} open={pillsOpen} onToggle={onTogglePills} />
+      <Shares46 m={m} open={pillsOpen} onToggle={onTogglePills} meter />
       <Verdict46 m={m} />
       {m.status === "needs" ? <button type="button" className="cp46-go cp46-fix" data-cp="card-fix" onClick={onFix}>Add details →</button> : null}
       <span className="cp46-ct-f" data-cp="card-foot">{footOf(row)}</span>
