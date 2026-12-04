@@ -318,6 +318,8 @@ export const manuscriptActivity = (i: ActivityInput): { rows: ActivityRow[]; tot
       say = describeEvent(
         shape.status, who, (i.ms.title ?? "").trim(), trustedElapsed(sentAt ?? null, t, nowMs),
         String(a.activityType), q?.ifNoResponse === "Mark as no response automatically",
+        /* Query real dates v1: the day count in calendar days, from the same anchor */
+        undefined, undefined, undefined, sentAt ?? null,
       ) ?? ((a.description ?? "").trim() ? [{ t: a.description.trim() }] : null);
       if (!say) continue;
       if (shape.status) glyph = { kind: "status", status: shape.status };

@@ -211,14 +211,22 @@ export const feedPill = (a: Pick<Activity, "activityType" | "resultingStatus"> &
  *
  * ⚠️ AND IT SPEAKS IN THE UNIT THE GAP DESERVES — an hour rounded to zero days and vanished.
  */
-export const elapsedClause = (ms: number | null): string | null => {
+export const elapsedClause = (ms: number | null, fromMs?: number | null): string | null => {
   if (ms === null || !Number.isFinite(ms)) return null;
   if (ms < MIN) return null;                       // the same instant, to a reader
   const n = (v: number, unit: string) => `${v} ${unit}${v === 1 ? "" : "s"}`;
   if (ms < 90 * MIN) return n(Math.round(ms / MIN), "minute");
   /* 24, not 36: at 36 the singular "1 day" was unreachable */
   if (ms < 24 * HOUR) return n(Math.round(ms / HOUR), "hour");
-  return n(Math.round(ms / DAY), "day");
+  /* Query real dates v1 (Nick's ruling): "N days after you queried" counts CALENDAR days, start of day to start of day, as
+     the journeys' `daysSince` does — the raw gap rounded a noon event against a midnight send date up a day (888 vs 887) */
+  return n(typeof fromMs === "number" && Number.isFinite(fromMs) ? calendarDays(fromMs, fromMs + ms) : Math.round(ms / DAY), "day");
+};
+
+/** whole calendar days from one moment's day to another's (local), the journeys' `daysSince` (queryActions/respondStages) */
+export const calendarDays = (fromMs: number, toMs: number): number => {
+  const sod = (t: number) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  return Math.max(0, Math.round((sod(toMs) - sod(fromMs)) / DAY));
 };
 
 /**
@@ -268,6 +276,8 @@ export const describeEvent = (
    * null, every sentence is byte-identical to before.
    */
   on?: string | null,
+  /** Query real dates v1: when the query went out, so the day count is in calendar days. Absent, the raw gap rounds as before. */
+  anchorAt?: number | null,
 ): FeedSeg[] | null => {
   /* Feed wording v1 (one voice): no sentence ends with a full stop, none carries a dash. [X] the person, [T] the
      manuscript; where the record has no title, the sentence is the one that needs none. */
@@ -275,7 +285,7 @@ export const describeEvent = (
   const book: FeedSeg[] = msTitle ? [{ t: msTitle, em: true }] : [];
   const ofT: FeedSeg[] = msTitle ? [{ t: " of " }, ...book] : [];
   const forT: FeedSeg[] = msTitle ? [{ t: " for " }, ...book] : [];
-  const clause = elapsedClause(elapsedMs);
+  const clause = elapsedClause(elapsedMs, anchorAt);
   const D: FeedSeg[] = on ? [{ t: on, when: true }] : [];
   /**
    * ⚠️ THE NUDGE IS BUILT, NEVER READ OFF THE RECORD (Nick, 20 Sep). `logNudge` stores
@@ -587,6 +597,7 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
         typeof a.toldCount === "number" ? a.toldCount : null,
         /* Feed live v1: housekeeping rows never reach here, so never take the clause */
         realDayOn(real, t),
+        anchorAt,
       )
         ?? (() => {
           /* a stored sentence (a reply that moves nothing, an older row): the date at its end */

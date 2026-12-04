@@ -25,8 +25,10 @@ import { stepTime, planRecord, planFix } from "./qc152Write";
 import { sentEntryMove } from "./saveQueryEdits";
 import { buildTimelineRows } from "../components/reading-pane/QueryTimeline";
 import { getActivityTime } from "./queryDerivation";
+import { feedEntries, sayText, elapsedClause, calendarDays } from "./dashFeed";
+import { daysSince } from "./queryActions/respondStages";
 import { sliceBetween } from "../test/sliceBetween";
-import { QueryStatus, type Agent, type Manuscript, type Query } from "../types";
+import { ActivityType, QueryStatus, type Activity, type Agent, type Manuscript, type Query } from "../types";
 
 const at = (y: number, mo: number, d: number, h = 12, m = 0) => new Date(y, mo, d, h, m, 0, 0).getTime();
 const NOW = at(2026, 11, 4, 9, 10);                   // Fri 4 Dec 2026, 09:10 — the moment of logging
@@ -143,5 +145,38 @@ describe("S5 · the Edit Query drawer's send date moves the Queried entry too", 
     expect(block).toContain("sentEntryMove(log, ops, Date.now())");
     expect(block).toContain("batch.update(doc(actCol, mv.id), { createdAt: Timestamp.fromMillis(mv.timeMs) })");
     expect(block).toContain("twinEdits.push({ id: mv.id");
+  });
+});
+describe("4d · the feed counts calendar days, the same as the journeys", () => {
+  const sentIso = "2024-06-30";
+  const nudgeAt = at(2026, 11, 2, 12);       // the composer's noon on Wed 2 Dec
+  const nudge: Activity = {
+    id: "n1", userId: "u", queryId: "q1", manuscriptId: "ms1", activityType: ActivityType.NUDGE_SENT,
+    description: "Nudge sent", date: new Date(nudgeAt).toISOString(), recordedAt: new Date(nudgeAt).toISOString(),
+  } as unknown as Activity;
+
+  it("a nudge on 2 Dec for a query sent 30 Jun 2024 reads 885 days after you queried", () => {
+    const rows = feedEntries({ activities: [nudge], queries: [query(sentIso)], agents: [agent], manuscripts: [ms], now: new Date(NOW), seenAt: null, from: at(2026, 10, 1) });
+    expect(rows.length).toBe(1);
+    expect(sayText(rows[0].say)).toContain("885 days after you queried");
+  });
+
+  it("the feed and the journeys give the same number for the same query and day", () => {
+    const journeys = daysSince(Date.parse(sentIso), nudgeAt);
+    const rows = feedEntries({ activities: [nudge], queries: [query(sentIso)], agents: [agent], manuscripts: [ms], now: new Date(NOW), seenAt: null, from: at(2026, 10, 1) });
+    expect(journeys).toBe(885);
+    expect(sayText(rows[0].say)).toContain(`${journeys} days after you queried`);
+  });
+});
+
+describe("the day branch alone changed: minutes and hours under a day are as they were", () => {
+  it("under a day the anchor changes nothing; from a day up it counts midnights", () => {
+    const from = at(2026, 11, 3, 23, 0);
+    expect(elapsedClause(71 * 60_000, from)).toBe("71 minutes");
+    expect(elapsedClause(5 * 3_600_000, from)).toBe("5 hours");
+    /* 25 hours from 23:00 on 3 Dec is 00:00 on 5 Dec: two calendar days, where the raw gap said one */
+    expect(elapsedClause(25 * 3_600_000, from)).toBe("2 days");
+    expect(elapsedClause(25 * 3_600_000)).toBe("1 day");
+    expect(calendarDays(Date.parse("2024-06-30"), at(2026, 11, 4, 12))).toBe(887);
   });
 });
