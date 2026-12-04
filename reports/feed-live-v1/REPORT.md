@@ -1,6 +1,6 @@
 # Feed live v1 — the Dashboard activity feed shows what the writer did, when they did it
 
-Branch `feed-live-v1`, NOT merged. Dev serves `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1` (f2a7eb2c5), bundle `index-sb54Ekk1.js`.
+Branch `feed-live-v1`, NOT merged. Dev serves `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f` (8ed4dd393 = the fl1 line + the Phase 4 fix), bundle `index-MDxhDtKQ.js`.
 
 ## False premises (named before any fix)
 
@@ -98,7 +98,7 @@ Files: `src/lib/feedAt.ts` (new), `src/lib/useMinuteClock.ts` (new), `src/lib/da
 - `useMinuteClock`: the minute floor, re-read on the activities change, at each minute boundary (+50ms) and on `visibilitychange` → visible. Dash58 uses it where `mountedAt` stood; the `now` prop wins. The phone's Today feed uses its own.
 - **Superseded lock:** `dashEmptyStates.test.tsx` "a backdated send is not listed under Today". Under the baked decision the send sits on the day it was logged; the case now asserts `at` = 29 Oct and `realAt` = 15 Jun.
 - Green: 6a, 6b, 6c, plus midnight rollover ("Today" → "Yesterday" with the clock past midnight, in `dayLabelFor` and `dayHeading`), order, both window bounds, `isNew`, the burst, elapsed and the no-clock card.
-- **Render counts:** dev-only `window.__SA_RENDERS.dash58` / `.feed` (the MODE test is at the call site; the production bundle has 0 matches). By the code: before, the page rendered on prop changes only, and the feed rebuilt only when activities, queries, agents, manuscripts or the window changed. After, the same plus at most one render and one feed rebuild per minute (and one on return to the tab when the minute has moved). A write inside the same minute rebuilds the feed once (activities changed) and does not move `now`. **Not yet measured on the page**; see Phase 4.
+- **Render counts:** dev-only `window.__SA_RENDERS.dash58` / `.feed` (the MODE test is at the call site; the production bundle has 0 matches). By the code: before, the page rendered on prop changes only, and the feed rebuilt only when activities, queries, agents, manuscripts or the window changed. After, the same plus at most one render and one feed rebuild per minute (and one on return to the tab when the minute has moved). A write inside the same minute rebuilds the feed once (activities changed) and does not move `now`. Measured on the page in Phase 4 (below).
 
 ## Phase 3 — the sentence says when it really happened · 4f036bad9
 
@@ -160,21 +160,47 @@ The one red at both ends: `todoNudgeClosePhase6.test.ts` "Analytics reads the de
 - **Rules:** `firebase deploy --only firestore:rules --config firebase.dev.json --project scriptally-dev`, from a clean checkout of f2a7eb2c5. The release `updateTime` moved 2026-12-02T19:34:40Z → **2026-12-03T22:56:16Z** (ruleset c8447301). `rulesProbe.mjs` (new section "Feed live v1"): create with `recordedAt` ACCEPTED, a non-string DENIED, a set that changes it ACCEPTED. Every earlier vintage is still as expected (Controls entry ce1, query letters qlv5).
 - **Hosting:** dev served `index--wZG1vWy.js` (checked inside the deploy command); after the deploy it serves **`index-sb54Ekk1.js`** = the build.
 
-### Phase 4 checks — NOT YET RUN
+### Phase 4 checks (4 Dec, on dev, signed in as the harness writer)
 
-Dev shows the signed-out landing page in the browser pane. Signing in with an account password is the writer's to do, not mine, so the checks below wait for Nick to sign in to scriptally-dev in the pane:
+The Dashboard was left open throughout. Other pages were reached by in-app navigation; every workspace page stays mounted, so the Dashboard was never unmounted. There was one deliberate reload, to load the fix below. Feed rows were read from `[data-df1="feedcol"]`.
 
-1. add an agent from the Dashboard's own button
-2. edit an agent
-3. log a query for today, before noon and after noon (`page.clock` / a page clock shim; there is no repo clock aid)
-4. log a query dated last week
-5. log a nudge dated two days ago
-6. record a response dated three days ago
-7. close a query
-8. import a small sample tracker: today gains the import's one row and no per-query rows
-9. render counts (`__SA_RENDERS`) idle over three minutes, and across one write
+| # | Check | Result |
+|---|---|---|
+| 1 | Add an agent from the Dashboard's own button | ✅ "Today · Friday 4 December" appeared at once: "You added Feedlive Probe to your contact list · 9:08am" |
+| 2 | Edit an agent (agent fit, from the card) | ✅ "You updated Feedlive Probe's agent fit · 9:31am" in Today |
+| 3a | Log a query for today, before noon | ✅ "You sent your query for Murphy's Day Out to Feedlive Probe · 9:09am", top of Today, no date clause |
+| 3b | Log a query for today, after noon (page `Date` shim +5 h; there is no repo clock aid) | ✅ "… to Feedlive Third … · 2:27pm", top of Today. Same-day sends fold into one row, which predates Feed live; Feed live narrowed it to sends that share a real day. So this row also named the 9:09am Feedlive Probe send |
+| 4 | Log a query dated last week (Fri 27 Nov) | ✅ "You sent your query for Murphy's Day Out to Feedlive Second **on Fri 27 Nov** · 9:10am", top of Today |
+| 5 | Log a nudge dated two days ago (Wed 2 Dec), through the Query Centre | ❌ then ✅. First run: the row sat under **Wednesday 2 December with no clock**. Fixed (below); rerun: "You nudged William Tan **on Wed 2 Dec**, 886 days after you queried · 9:23am", top of Today |
+| 6 | Record a response dated three days ago (Tue 1 Dec), from Quick actions | ❌ then ✅. First run: placed at the top of Today, but the card read "Partial asked: **Today**" with no date clause. Fixed (below); rerun: "Harriet Vane-Coe asked for the full manuscript **on Tue 1 Dec** · 9:22am", "Full asked: Tue" |
+| 7 | Close a query (no reply, the Close journey) | ✅ "You closed your query to William Tan for Murphy's Day Out after 888 days without a reply · 9:25am", top of Today |
+| 8 | Import a small sample tracker (2 agents, 2 queries, dated November) | ✅ Today gained exactly one row: "You imported your list: 2 agents and 2 queries for Murphy's Day Out · 9:26am". No row anywhere in the feed names either imported agent |
 
-The logic each check exercises is locked in Vitest: 6a–6d, the stamp sites, the window, the clock and the sentences.
+#### The fix the checks found · e8d21f366 (on dev as 8ed4dd393)
+
+- **The Step 0 census missed a whole write path.** `src/lib/qc152Write.ts` (the Query Centre composer: nudge, told, partial/full/revised sent, every reply) builds its own feed rows. None carried `recordedAt`, so they were placed by `date` alone. `planRecord` now stamps the told row and every other row it appends. `planFix`'s edits spread the stored row, so they never restamp.
+- **`recordResponse.ts` dated the reply's feed row at the moment of logging** (`date: new Date()`). That made `realAt` today, so the clause and the card's "Partial asked" were wrong. The row now carries `eventTime`, the time its own log entry carries, as `qc152Write` and `updateQueryStatus` already did. `recordedAt` still says when it was logged. This changes the stored `date` of new reply rows only; every other reader of that field already receives real-day dates from the other two writers.
+- **The lock is now a scan.** `feedLiveStamp.test.ts` walks `src` for every file naming the `activities` collection. Each must be classed LIVE, via-helper, HISTORIC or no-create, or the test fails. Red before: 3 cases failed against the previous two files. The 25 specs covering both files: 466/466. tsc: 0.
+
+#### Render counts (dev-only `window.__SA_RENDERS`)
+
+| Window | dash58 | feed |
+|---|---|---|
+| Idle, 09:28:02 → 09:31:10 (188 s, three minute boundaries, tab visible) | 117 → 121 (+4) | 30 → 33 (+3) |
+| One write: agent fit (no minute boundary) | 123 → 127 (+4) | 33 → 35 (+2) |
+| One write: a recorded reply (new bundle) | 24 → 27 (+3) | 2 → 4 (+2) |
+| The import (2 agents, 2 queries) | 36 → 104 (+68) | 8 → 25 (+17) |
+
+The feed rebuilds once a minute when idle, as designed. Dash58 rendered one more time than the clock explains over the idle window. That is a snapshot or another timer, not the minute clock; not chased. Before Feed live the idle figure was 0 by construction (no clock); the cost is one feed rebuild per minute.
+
+#### Seen on the way (pre-existing, not Feed live's, not changed)
+
+- **A query logged for an earlier day is dated "today" in its own history.** addQuery's seed log entry is stamped at the moment of logging (false premise 2). The Tracking card shows "You sent … 4 Dec" for a query sent 27 Nov. The event-order clamp also pushes a later reply after that moment: a 1 Dec reply on that query was derived as "Partial requested 4 Dec". That is `recomputeQuery`'s input and the Tracking timeline, both on the do-not-touch list. Check 6 was therefore rerun on a query with a real history (sent 12 Aug). **Owner: Nick to rule; it is the seed's `createdAt`.**
+- **Day counts differ by one between surfaces.** The feed counts `Math.round(ms / DAY)` (`dashFeed.ts`, untouched): "888 days", "886 days". The journeys count calendar days: "887", "885". The card's "Days to reply" (`stageHistory`) said 112 where the preview said 111.
+
+#### Test data
+
+All created on dev in this run and removed through the app: agents Feedlive Probe, Feedlive Second, Feedlive Third, Feedlive Import A, Feedlive Import B, with their queries. Harriet Vane-Coe's reply was undone. William Tan's two test nudges were deleted as steps and its close was undone, so William Tan is as it was. What stays: the feed's narration rows (added, updated, removed, the import). One row, "You added Feedlive Third", carries the shimmed `recordedAt` of 14:27 today, so it sits at the top of Today until then.
 
 ## The prod rules diff (Nick to deploy before this code reaches prod)
 
@@ -196,7 +222,6 @@ Prod's `isValidActivity` already lets an unknown key through on create, so new c
 
 ## Deferred, with owners
 
-- **Phase 4 on dev:** the nine checks above. Owner: Nick to sign in, then this stream.
 - **"passed on Tidewrack on Sat 28 Nov"** reads "on" twice; **"Your full manuscript is with X on Sat 28 Nov"** puts the date after a state, not an act. Both follow the brief's rule ("straight after the main clause and its names"). Rewording either is a new sentence, which the brief rules out. Owner: Nick to rule.
 - **The Versions v7 follow-ups off dev** (false premise 1). Owner: Nick / the Versions v7 stream.
 - `todayCount` has no live caller; the v58 drawer (`Dash58Feed`) is not mounted. Both now follow `feedAt`. Owner: a later clean-up.
