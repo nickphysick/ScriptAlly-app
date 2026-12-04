@@ -27,7 +27,7 @@
  * ⚠️ "LATER" ON THE LETTER REMINDER LASTS THIS VISIT: it is page state, cleared when the route is left, never stored.
  * ⚠️ A COVER IS UPLOADED ON SAVE, NEVER BEFORE (lib/compCover): a failed upload saves nothing and says so. A cover the
  *    writer replaced or removed, or whose comp was removed, is deleted once the save's Undo has gone (`COVER_DELETE_AFTER`,
- *    past the toast's 6 s); Undo cancels that delete and deletes the new one instead.
+ *    past the toast's 6 s, or at once on `pagehide` when the tab closes); Undo cancels that delete and deletes the new one instead.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -204,6 +204,19 @@ export const ComparableTitlesPage: React.FC<{
   useEffect(() => {
     if (!routeActive) setLaterIds((s) => (s.size ? new Set() : s));
   }, [routeActive]);
+
+  /* comps v46 §5: a cover waiting on its Undo is deleted NOW when the tab closes or the page goes away, not left
+     behind with its timer. The Undo dies with the page, so nothing can bring it back. Best effort: the request is sent,
+     and a browser may still cut it off as the tab closes (a failure is logged by `deleteCover`). */
+  useEffect(() => {
+    const waiting = coverDeletes.current;
+    const flush = () => {
+      for (const [url, t] of waiting) { window.clearTimeout(t); void deleteCover(url); }
+      waiting.clear();
+    };
+    window.addEventListener("pagehide", flush);
+    return () => { window.removeEventListener("pagehide", flush); flush(); };
+  }, []);
 
   if (!currentUser) return null;
 

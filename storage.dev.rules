@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// ══ CLOUD STORAGE RULES — DEV ONLY (scriptally-dev, `firebase.dev.json`) ══════════════════════════════════════════
+//
+// Comparable titles v46: dev had no Storage rules release at all, so a comp's cover could not upload there. This file
+// opens exactly ONE path — a writer's own comp covers — and nothing else.
+//
+// ⚠️ NOT THE PROD FILE. Prod deploys `storage.rules` (firebase.json), which also carries manuscript attachments. This
+//    file deliberately does NOT: opening attachment uploads on dev is a separate decision, so they are denied in so
+//    many words below, ahead of the default deny.
+// ⚠️ THE COVERS BLOCK IS A COPY OF storage.rules' COVERS BLOCK, character for character between the two marker lines.
+//    tests/rules/storageDev.rules.test.ts fails if they drift. Change both or neither.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ══ Comparable titles v46 §5 — a comp's cover ════════════════════════════════════════════════════════════════
+    // The thumbnail the browser made (240 px wide, JPEG), and nothing else: the original never leaves the browser.
+    // The owner alone reads, creates and deletes. ⚠️ Under 100 KB, measured by the service (the client refuses the same). ⚠️ NO UPDATE: every
+    // cover is a new file under a random name, so a save's Undo can still point at the old one until it is deleted.
+    // ⚠️ CREATE AND DELETE ARE SEPARATE for the same reason as the attachments above: on a delete `request.resource`
+    //    is null, so a size check on `write` would deny every delete.
+    match /users/{userId}/compCovers/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // ⚠️ `resource == null`: the emulator lets `create` overwrite a file that exists, so "no update" is said here
+      //    in so many words rather than left to the create/update split.
+      allow create: if request.auth != null && request.auth.uid == userId
+        && resource == null
+        && request.resource.size < 100 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ⚠️ MANUSCRIPT ATTACHMENTS ARE NOT OPENED ON DEV BY THIS FILE (a separate decision). Stated, not just inherited.
+    match /users/{userId}/manuscripts/{manuscriptId}/attachments/{fileName} {
+      allow read, write: if false;
+    }
+
+    // ⚠️ DEFAULT DENY: everything else in the bucket.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

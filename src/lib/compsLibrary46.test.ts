@@ -3,6 +3,8 @@
  * details as a draft (CompForm `detailsOf`).
  */
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import type { CompRow } from "./compsLibrary";
 import { matchComp } from "./compMatch";
 import { MS46, SEEDED } from "./compMatch.fixture";
@@ -62,12 +64,21 @@ describe("v46 form: the matching details as a draft", () => {
 });
 
 describe("v46 covers (lib/compCover)", () => {
+  it("a cover waiting on its Undo is deleted at once when the tab closes (pagehide), its timer cleared", () => {
+    const src = readFileSync(resolve(__dirname, "../components/manuscripts/ComparableTitlesPage.tsx"), "utf8");
+    expect(src).toMatch(/addEventListener\("pagehide", flush\)/);
+    expect(src).toMatch(/for \(const \[url, t\] of waiting\) \{ window\.clearTimeout\(t\); void deleteCover\(url\); \}/);
+    /* registered above the signed-out early return, so it is a hook every render reaches */
+    expect(src.indexOf('addEventListener("pagehide"')).toBeLessThan(src.indexOf("if (!currentUser) return null;"));
+  });
   it("the thumbnail is 240 wide, keeps the picture's shape, and lives under the writer's own folder", async () => {
     const { COVER_WIDTH, COVER_MAX_BYTES, coverHeight, coverPath, uploadCover, COVER_TOO_BIG } = await import("./compCover");
     expect([COVER_WIDTH, COVER_MAX_BYTES]).toEqual([240, 102400]);
     expect(coverHeight(1600, 2400)).toBe(360);
     expect(coverPath("u1", "cv_x")).toBe("users/u1/compCovers/cv_x.jpg");
-    /* refused before anything is sent: no Firebase is started for an over-size thumbnail */
-    await expect(uploadCover("u1", new Blob([new Uint8Array(COVER_MAX_BYTES + 1)]))).rejects.toThrow(COVER_TOO_BIG);
+    /* the rules' cap and the client's are the same number */
+    for (const f of ["storage.rules", "storage.dev.rules"]) expect(readFileSync(resolve(__dirname, "../..", f), "utf8")).toContain("request.resource.size < 100 * 1024");
+    /* exactly 100 KB is refused too: storage.rules allows under 100 KB (`size < 100 * 1024`); refused before anything is sent, so no Firebase is started */
+    await expect(uploadCover("u1", new Blob([new Uint8Array(COVER_MAX_BYTES)]))).rejects.toThrow(COVER_TOO_BIG);
   });
 });

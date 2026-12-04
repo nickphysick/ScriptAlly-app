@@ -73,6 +73,6 @@
     ]
   },
   "storage": {
-    "rules": "storage.rules"
+    "rules": "storage.dev.rules"
   }
 }

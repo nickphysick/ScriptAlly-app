@@ -237,7 +237,7 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     setCoverErr(null);
     try {
       const blob = await shrinkCover(file);
-      if (blob.size > COVER_MAX_BYTES) { setCoverErr(COVER_TOO_BIG); return; }
+      if (blob.size >= COVER_MAX_BYTES) { setCoverErr(COVER_TOO_BIG); return; }
       setCover({ kind: "new", blob, preview: URL.createObjectURL(blob) });
     } catch {
       setCoverErr(COVER_NOT_IMAGE);

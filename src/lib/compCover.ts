@@ -65,9 +65,9 @@ export async function shrinkCover(file: Blob): Promise<Blob> {
   }
 }
 
-/** Upload a thumbnail; resolves with its download URL. Refuses anything over 100 KB (storage.rules refuses it too). */
+/** Upload a thumbnail; resolves with its download URL. Refuses 100 KB or more: storage.rules allows UNDER 100 KB only. */
 export async function uploadCover(uid: string, thumb: Blob): Promise<string> {
-  if (thumb.size > COVER_MAX_BYTES) throw new Error(COVER_TOO_BIG);
+  if (thumb.size >= COVER_MAX_BYTES) throw new Error(COVER_TOO_BIG);
   const s = await storageOf();
   const r = s.ref(s.storage, coverPath(uid, randomName()));
   await s.uploadBytes(r, thumb, { contentType: "image/jpeg" });
