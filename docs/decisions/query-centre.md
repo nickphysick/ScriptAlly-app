@@ -5,6 +5,7 @@
 ## Current state
 
 - **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
+- **The List's headings under What's next (Query list headings v1, 4 Dec 2026; branch `query-list-headings-v1`, NOT merged):** Needs action, No action needed and Closed are one top-level look; each pile under Needs action is a Birds-eye line. Section below.
 - **The List's opening state (Query list default v1, 30 Nov 2026; branch `query-list-default-v1`, NOT merged):** Group What's next (the panel's seven piles, Needs action over the first five), Sort Next date ↑; one classifier (`stand172`) for panel, List, Next cell, calm line and slide-out card; view stored at `qh.qc.view.v2`. The words are "Needs action" everywhere. Section below; it supersedes v172.5's rule 2, and v155's quiet panel.
 
 - **Birds-eye on the desktop (Desktop Birds-eye world v1 → v1.4.2, 28 Nov – 2 Dec 2026; branches `desktop-birds-eye-world-v1`, `-v1-1`, `-v1-2`, `-v1-3`, `-v1-4`, `-v1-4-1`, `-v1-4-2`, NOT merged):** v1.4.2: the bar is the desktop's own (`lib/deskBars`) and follows the classifier — the offer in ink, the soft "!", undated gone quiet, bars restarting at each nudge; slim pile lines; "Expect reply by"; the hawk counts the panel's piles. v1.4.1: the bar carries the Next cell's first line, the groups are the panel's piles, every visit opens on 12 weeks. v1.4: a fixed agent column, the List's Next words on the bars, the landing page's hover row and card, opening on about 12 weeks (it supersedes v1.2's names in the bars and v1.3's figure). At 768px and up the List | Birds-eye switch opens `DeskBirds` (the phone's world sized for a desktop) in the list's own slot, filtered by the filter panel; not the v150 timeline (`QcBirds150`, still mounted only on the page's non-desk path). v1.2: no name column (names ride in the bars), only bars open a query, one smooth zoom. v1.3: nothing of a past-date query right of today, a 24px chart margin with fit all reaching every start, 28px edge fades, the bar lifts on hover, a pink dates bar. Sections "Desktop Birds-eye world v1.4", "v1.3", "v1.2" and "v1" below.
@@ -13,6 +14,16 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query list headings v1 — the piles as Birds-eye lines (4 Dec 2026)
+
+Nick's ruling, 4 Dec: "go with birds eye lines". Ref: design-refs/query-list-headings-v1/ (html sha256 cbd203fa…a9d6; only its headings are the spec). Report: reports/query-list-headings-v1/REPORT.md. Branch `query-list-headings-v1`, NOT merged. Group = What's next, desktop, light only; every other grouping is untouched.
+
+1. **Top-level** (`.qld-top`, `.qld-sec.qld-tl`): Needs action, No action needed, Closed. Special Elite 22px, count serif 16px 10px after, padding 20/18/10. After the first item, 14px and a 1px `#e2ddd3` rule across the card; none after the calm line. No action needed's reason at the right edge; Closed's Hide after it.
+2. **Piles** (`.qld-sec.qld-pile`, the five in `ACT172`): 34px on `#faf8f5`, inset `#f0ebe4` hairlines top and bottom, the panel's dot (`SW172[k]`, 8px, aria-hidden, no text), name serif 600 13px capitals .06em `#4a4f5a`, "· N" (the "· " is CSS), reason italic at the right edge. qcv169's group border does not draw in What's next, so piles never double a line. Birds-eye's own 24px/12px lines are unchanged.
+3. **The DOM's text is unchanged**: textContent, data-label, data-count and aria-label read as before (red-before kept in the report's ledger).
+
+Locks: tests/e2e/queryListDefault.measure.ts, the "headings at …" tests (`QLH_BASELINE=1` records the base).
 
 ## Query card v169.1 — countdown, lifted nudge, bare nib, gone quiet (30 Nov 2026)
 
