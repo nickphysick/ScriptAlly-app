@@ -25,3 +25,26 @@ export function importedSentDate(given: string | undefined, opts: ImportedOpt | 
 export function seedsOwnHistory(opts: ImportedOpt | undefined): boolean {
   return !opts?.imported;
 }
+
+/**
+ * QUERY REAL DATES v1 — when a hand-logged query's Queried history entry is dated.
+ *
+ * The send day the writer picked, not the moment they logged it: the log is what the Tracking card, the
+ * derived dates and every clamp read, so a query logged on Fri 4 Dec as sent on Fri 27 Nov must sit on
+ * 27 Nov there. (`recordedAt` still says when it was logged, and that is what places the feed row.)
+ *   · sent today (or no usable day): the moment of logging, as before;
+ *   · an earlier day: local noon of that day — the composer's `stepTime` convention;
+ *   · never later than now.
+ * A date-only string ("2026-11-27") is read as that LOCAL day, never as UTC midnight.
+ */
+export function seedSentAtMs(dateSent: string | undefined, nowMs: number): number {
+  if (!dateSent) return nowMs;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateSent);
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(dateSent);
+  if (!Number.isFinite(d.getTime())) return nowMs;
+  const today = new Date(nowMs);
+  const sameDay = d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate();
+  if (sameDay) return nowMs;
+  d.setHours(12, 0, 0, 0);
+  return Math.min(d.getTime(), nowMs);
+}

@@ -114,7 +114,7 @@ import { TodoWriteError, classifyWriteError } from "./todoWrite";
 import { deriveQueryFields, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
 import { queriesForManuscript, queriesForAgent, activityIdsForQueries, flagIdsForCascade, cascadePlan, chunkArray } from "./cascade";
 import { recomputeQuery as recomputeQueryOnline, subcollectionDocToDerivable, monotonicEventTime } from "./recomputeQuery";
-import { importedSentDate, seedsOwnHistory } from "./addQueryShape";
+import { importedSentDate, seedsOwnHistory, seedSentAtMs } from "./addQueryShape";
 import { buildNudgeWrites, reconcileNudge, NUDGE_NESTED_TYPE, type StoredNudge } from "./logNudge";
 import { writeActivity, type ActivityInput, type ActivityWriteOpts } from "./activityWrite";
 import { recordedNow } from "./recordedAt";
@@ -2629,6 +2629,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       /* Feed live v1: an import seeds nothing here (HISTORIC), so every seed below is the writer's own act — LIVE */
       if (!seedsOwnHistory(opts)) return [];
       const logged = recordedNow();
+      /* Query real dates v1: the Queried entry sits on the picked send day (noon of an earlier day; the logging moment
+         for today), so the log, the Tracking card and every later step's clamp read the real day. `logged` keeps when. */
+      const sentAtMs = seedSentAtMs(newQ.dateSent, nowMs);
       const out: Activity[] = [
         {
           id: "act-" + Math.random().toString(36).substr(2, 9),
@@ -2637,7 +2640,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           manuscriptId: q.manuscriptId,
           activityType: ActivityType.QUERY_SENT,
           description: `Query sent to ${agent?.name || "agent"} at ${agent?.agency || "agency"}`,
-          date: new Date(nowMs).toISOString(),
+          date: new Date(sentAtMs).toISOString(),
           details: opts?.details ?? `Sent via ${q.sendMethod || agent?.submissionMethod || "Email"}`,
           resultingStatus: QueryStatus.QUERIED,
           ...(opts?.eventKey ? { eventKey: opts.eventKey } : {}),

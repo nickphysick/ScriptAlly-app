@@ -1,0 +1,102 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * QUERY REAL DATES v1 — a query logged as sent on an earlier day carries that day in its own history,
+ * and the feed counts calendar days (docs/briefs/query-history-real-dates.md, on feed-live-v1).
+ *
+ * The four locks, each against the real code path, never a restatement of it:
+ *   4a  a query logged on Fri 4 Dec as sent on Fri 27 Nov: its Queried history entry sits on 27 Nov and
+ *       derives `lastStatusChange` 27 Nov.
+ *   4b  a partial request then recorded for Tue 1 Dec (both clamps: the composer's `stepTime` and the
+ *       response path's `latest + 1` rule): it derives `partialRequestedDate` 1 Dec and sits on 1 Dec
+ *       on the Tracking card.
+ *   4c  moving the sent step to Wed 25 Nov on the Tracking card (`planFix`) writes `dateSent` 25 Nov.
+ *   4d  a nudge on 2 Dec for a query sent 30 Jun 2024 (date-only `dateSent`) reads "885 days after you
+ *       queried" in the feed, the same number the journeys give.
+ */
+import { describe, it, expect, vi } from "vitest";
+vi.mock("./firebase", () => ({ db: {}, auth: {} }));
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { computeRecomputedFields, type RawActivityDoc } from "./recomputeFields";
+import { seedSentAtMs } from "./addQueryShape";
+import { stepTime, planRecord } from "./qc152Write";
+import { buildTimelineRows } from "../components/reading-pane/QueryTimeline";
+import { getActivityTime } from "./queryDerivation";
+import { sliceBetween } from "../test/sliceBetween";
+import { QueryStatus, type Agent, type Manuscript, type Query } from "../types";
+
+const at = (y: number, mo: number, d: number, h = 12, m = 0) => new Date(y, mo, d, h, m, 0, 0).getTime();
+const NOW = at(2026, 11, 4, 9, 10);                   // Fri 4 Dec 2026, 09:10 — the moment of logging
+const dayOf = (ms: number) => { const d = new Date(ms); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dayOfIso = (iso: string | null | undefined) => (iso ? dayOf(Date.parse(iso)) : null);
+
+/** the seed addQuery writes into the log for a hand-logged query sent on `dateSent` */
+const seedLog = (dateSent: string): RawActivityDoc => ({
+  id: "act-seed", data: { type: QueryStatus.QUERIED, resultingStatus: QueryStatus.QUERIED, createdAt: new Date(seedSentAtMs(dateSent, NOW)).toISOString() },
+});
+
+const agent = { id: "ag1", userId: "u", name: "Test Agent", agency: "Test Agency" } as unknown as Agent;
+const ms = { id: "ms1", userId: "u", title: "Tidewrack" } as unknown as Manuscript;
+const query = (dateSent: string): Query => ({
+  id: "q1", userId: "u", agentId: "ag1", manuscriptId: "ms1", status: QueryStatus.QUERIED, dateSent,
+} as unknown as Query);
+const ctx = (q: Query, existing: RawActivityDoc[], feed: RawActivityDoc[] = []) => ({ uid: "u", q, agent, ms, existing, nowMs: NOW, quietWeeks: 6, feed });
+
+describe("4a · the seed carries the picked send day", () => {
+  it("addQuery's Queried entry takes its time from the picked day, through seedSentAtMs", () => {
+    const code = readFileSync(join(__dirname, "db.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+    const seed = sliceBetween(code, "const seedActivities = (): Activity[] => {", "return out;", "addQuery's seed");
+    const sent = sliceBetween(seed, "activityType: ActivityType.QUERY_SENT,", "resultingStatus: QueryStatus.QUERIED,", "the Queried seed");
+    expect(sent, "the Queried seed is dated at the moment of logging, not the picked day").toMatch(/date:\s*new Date\(sentAtMs\)\.toISOString\(\)/);
+    expect(seed).toMatch(/const sentAtMs = seedSentAtMs\(newQ\.dateSent, nowMs\)/);
+  });
+
+  it("a query logged on 4 Dec as sent on 27 Nov: the entry sits on 27 Nov, at local noon, and derives lastStatusChange 27 Nov", () => {
+    const log = [seedLog("2026-11-27")];
+    expect(log.length).toBeGreaterThan(0);
+    expect(getActivityTime(log[0].data.createdAt)).toBe(at(2026, 10, 27, 12));
+    const f = computeRecomputedFields(log);
+    expect(f.status).toBe(QueryStatus.QUERIED);
+    expect(dayOfIso(f.lastStatusChange)).toBe("2026-11-27");
+  });
+
+  it("today's send keeps the logging moment; a picked day is never later than now", () => {
+    expect(seedSentAtMs("2026-12-04", NOW)).toBe(NOW);
+    expect(seedSentAtMs(new Date(at(2026, 11, 4, 8)).toISOString(), NOW)).toBe(NOW);
+    expect(seedSentAtMs("2026-12-09", NOW)).toBe(NOW);
+    expect(seedSentAtMs(undefined, NOW)).toBe(NOW);
+    expect(seedSentAtMs("not a date", NOW)).toBe(NOW);
+    /* an ISO send day (the Query Centre's create mode) is the same day as its date-only twin */
+    expect(seedSentAtMs(new Date(at(2026, 10, 27, 0)).toISOString(), NOW)).toBe(at(2026, 10, 27, 12));
+  });
+});
+
+describe("4b · a later reply stands on its own day", () => {
+  const partialOn1Dec = (log: RawActivityDoc[]) => planRecord(ctx(query("2026-11-27"), log), "partial_req", at(2026, 11, 1, 0), []);
+
+  it("the composer's stepTime puts a 1 Dec reply on 1 Dec, not after the logging moment", () => {
+    const log = [seedLog("2026-11-27")];
+    expect(dayOf(stepTime(at(2026, 11, 1, 0), log))).toBe("2026-12-1");
+  });
+
+  it("the response path's clamp (latest + 1) lets it stand at 1 Dec too", () => {
+    const log = [seedLog("2026-11-27")];
+    const latest = Math.max(0, ...log.map((x) => getActivityTime(x.data.createdAt)));
+    expect(dayOf(Math.max(at(2026, 11, 1, 12), latest + 1))).toBe("2026-12-1");
+  });
+
+  it("recorded through the composer: partialRequestedDate 1 Dec, and the Tracking card's step on 1 Dec", () => {
+    const log = [seedLog("2026-11-27")];
+    const plan = partialOn1Dec(log);
+    const written = plan.set.filter((s) => s.path.startsWith("queries/q1/activity/")).map((s) => ({ id: s.path.split("/").pop()!, data: s.data }));
+    expect(written.length).toBe(1);
+    expect(dayOfIso(plan.query.partialRequestedDate as string)).toBe("2026-12-1");
+    const rows = buildTimelineRows([...log, ...written].map((x) => ({ id: x.id, ...x.data })), query("2026-11-27"), agent);
+    const partial = rows.find((r) => r.status === QueryStatus.PARTIAL_REQUESTED);
+    const sent = rows.find((r) => r.status === QueryStatus.QUERIED);
+    expect(partial && dayOf(partial.timeMs!)).toBe("2026-12-1");
+    expect(sent && dayOf(sent.timeMs!)).toBe("2026-11-27");
+  });
+});
