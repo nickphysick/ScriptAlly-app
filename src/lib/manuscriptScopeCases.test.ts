@@ -10,11 +10,17 @@
  */
 import { describe, it, expect } from "vitest";
 import { scopeActivities, scopeQueries, scopeTasks } from "./manuscriptScope";
-import { runStage } from "./oneScreen";
+import { chartEmpty } from "./dashFirstVisit";
+import { closedAt } from "./oneScreen";
+
+/* ⚠️ RE-POINTED (Dashboard clean-up v1.1, Phase 3): these cases asked `runStage`, deleted with the one-screen chart.
+   They now ask what the live chart asks — `chartEmpty`, fed the same active count the page derives — and the
+   dashboard's empty moment, which is zero scoped queries (lib/dashEmpty). */
+const chartOf = (qs: Query[]) =>
+  chartEmpty({ queries: qs, agents: [], activeCount: qs.filter((x) => closedAt(x) === null).length, undatedCount: 0 });
 import { resolveScopedManuscript } from "./shellSidebar";
 import { Activity, Query, Task } from "../types";
 
-const NOW = new Date("2026-08-10T12:00:00Z");
 const q = (id: string, manuscriptId: string, dateSent?: string): Query =>
   ({ id, manuscriptId, dateSent } as Query);
 const act = (id: string, manuscriptId: string): Activity => ({ id, manuscriptId } as Activity);
@@ -33,8 +39,9 @@ describe("⚠️ ONE MANUSCRIPT — scoping must be a no-op", () => {
     expect(scopeTasks(tasks, queries, ids, "m1")).toEqual(tasks);
   });
 
-  it("the scoped stage equals the account stage — no first-run state appears from nowhere", () => {
-    expect(runStage(scopeQueries(queries, "m1"), ms, NOW)).toBe(runStage(queries, ms, NOW));
+  it("the scoped chart equals the account chart — no first-run state appears from nowhere", () => {
+    expect(ms).toHaveLength(1);
+    expect(chartOf(scopeQueries(queries, "m1"))).toEqual(chartOf(queries));
   });
 
   it("the selection resolves to the only book, stored or not", () => {
@@ -48,14 +55,16 @@ describe("⚠️ A NEW MANUSCRIPT WITH NO QUERIES shows a first-run state, not z
   const ms = [{ id: "old", createdDate: "2026-01-01" }, { id: "new", createdDate: "2026-08-01" }];
   const queries = [q("q1", "old", "2026-02-01")];
 
-  it("the scoped stage is pre-line for the new book while the account is settled", () => {
+  it("the new book is at its empty moment while the account has a chart", () => {
     // a zero-filled populated chart would claim a reading that was never taken
-    expect(runStage(scopeQueries(queries, "new"), ms, NOW)).toBe("early-days");
-    expect(runStage(queries, ms, NOW)).toBe("settled");
+    expect(ms).toHaveLength(2);
+    expect(scopeQueries(queries, "new")).toHaveLength(0);
+    expect(chartOf(scopeQueries(queries, "new"))).toBeNull();
+    expect(chartOf(queries)?.kind).toBe("first");
   });
 
-  it("⚠️ the ACCOUNT stage never regresses to day-one — a fourth book is not a fresh start", () => {
-    expect(runStage(queries, ms, NOW)).not.toBe("day-one");
+  it("⚠️ the ACCOUNT never regresses to its empty moment — a fourth book is not a fresh start", () => {
+    expect(scopeQueries(queries, null).length).toBeGreaterThan(0);
   });
 
   it("the new book's scoped sets are genuinely empty", () => {
@@ -65,8 +74,8 @@ describe("⚠️ A NEW MANUSCRIPT WITH NO QUERIES shows a first-run state, not z
 
 describe("⚠️ NO MANUSCRIPTS AT ALL — the day-one state stands", () => {
   it("both stages agree, so nothing extra is needed for this case", () => {
-    expect(runStage([], [], NOW)).toBe("day-one");
-    expect(runStage(scopeQueries([], null), [], NOW)).toBe("day-one");
+    expect(chartOf([])).toBeNull();
+    expect(chartOf(scopeQueries([], null))).toEqual(chartOf([]));
   });
 
   it("a null scope passes everything through untouched", () => {
