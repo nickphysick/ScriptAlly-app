@@ -73,7 +73,7 @@ export function phoneV5Redirect(path: string, search: string, hash: string): str
 export function desktopV5Redirect(path: string, search: string): string | null {
   const p = path.replace(/\/+$/, "") || "/";
   if (p === QUERIES_ALL_PATH) return `/queries${search && search !== "?" ? search : ""}`;
-  if (p === MATERIALS_PATH) return "/dashboard";
+  /* Materials overview v1 (4 Dec): a computer's `/materials` is the Materials overview now, not the dashboard */
   return null;
 }
 

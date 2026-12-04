@@ -49,6 +49,8 @@ const NAMES: ArtSlotName[] = [
   "dash-mentor-pointing",
   // RE-POINTED (Workspace headers v1, 14 Nov): the navy header's drawing on six workspace pages — placeholders, 190 × 142
   "responses-header", "analytics-header", "discover-header", "comps-header", "versions-header", "manuscripts-header",
+  // Materials overview v1 (4 Dec): the Overview's header and banner — placeholders
+  "materials-header", "materials-guide",
 ];
 
 describe("⚠️ ONE component, TEN slots — the briefs are the contract", () => {

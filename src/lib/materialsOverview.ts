@@ -122,14 +122,15 @@ export function nameRun(names: readonly string[], shown = 2): string {
 }
 
 /* ══ the versions row ══════════════════════════════════════════════════════════════════════════════════════
-   Always three slots. One: the middle, in use. Two or three: all, oldest on the left. More than three: the in-use one
+   Always three slots. One: the middle, in use. Two: left and right. Three: all, oldest on the left. More than three: the in-use one
    on the right, the most recently added other in the middle, the rest folded into one stack on the left. */
 export function versionSlots(vs: readonly V2Version[], inUse: string | null, resultFor: (id: string) => Result): [VersionSlot, VersionSlot, VersionSlot] {
   const box = (v: V2Version): VersionBox => ({ kind: "one", id: v.id, name: v.name, line: v.changes[0] ?? "", inUse: v.id === inUse, result: resultFor(v.id) });
   const oldest = [...vs].sort((a, b) => a.num - b.num);
   if (oldest.length === 0) return [null, null, null];
   if (oldest.length === 1) return [null, box(oldest[0]), null];
-  if (oldest.length === 2) return [box(oldest[0]), box(oldest[1]), null];
+  /* two: left and right, the middle slot empty, so the row stays balanced (oldest still on the left) */
+  if (oldest.length === 2) return [box(oldest[0]), null, box(oldest[1])];
   if (oldest.length === 3) return [box(oldest[0]), box(oldest[1]), box(oldest[2])];
   const right = oldest.find((v) => v.id === inUse) ?? oldest[oldest.length - 1];
   const others = oldest.filter((v) => v.id !== right.id);

@@ -45,6 +45,10 @@ describe("versions row — always three slots", () => {
     expect((o.versions.slots[1] as VersionBox).id).toBe("v1");
     expect((o.versions.slots[1] as VersionBox).inUse).toBe(true);
   });
+  it("two versions: left and right, oldest on the left", () => {
+    const o = run({ ms: ms({ bookVersions: [BV(2), BV(1)] }) });
+    expect(o.versions.slots.map((s) => (s ? (s as VersionBox).id : null))).toEqual(["v1", null, "v2"]);
+  });
   it("three versions: all shown, oldest on the left", () => {
     const o = run({ ms: ms({ bookVersions: [BV(2), BV(1), BV(3)], inUseBookVersionId: "v2" }) });
     expect(o.versions.slots.map((s) => (s as VersionBox).id)).toEqual(["v1", "v2", "v3"]);

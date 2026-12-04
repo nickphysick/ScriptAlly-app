@@ -81,7 +81,7 @@ describe("phone v5 addresses (Phase A)", () => {
   it("a computer is kept where it went before v5's two addresses existed", () => {
     expect(desktopV5Redirect("/queries/all", "?view=birds")).toBe("/queries?view=birds");
     expect(desktopV5Redirect("/queries/all", "")).toBe("/queries");
-    expect(desktopV5Redirect("/materials", "")).toBe("/dashboard");
+    expect(desktopV5Redirect("/materials", "")).toBeNull(); // Materials overview v1: the Overview
     for (const p of ["/queries", "/agents", "/todo", "/materials/letters", "/queries/packages", "/manuscripts"]) expect(desktopV5Redirect(p, ""), p).toBeNull();
   });
   it("a session's tab survives storage refusing (the first tab)", () => {
