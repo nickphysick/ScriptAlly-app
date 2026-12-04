@@ -2,7 +2,8 @@
 
 ## Current state
 
-- **Newest: Dashboard clean-up v1.1 (4 Dec; branch `dashboard-cleanup-v1-1`, NOT merged): a lone axis label is right-aligned as the last label (Sent's lone "Today" sits inside the plot); on Between rounds the plateau is measured 8px under the headline; lib/oneScreen keeps only its five live exports.**
+- **Newest: Query real dates v1 (4 Dec; branch `query-real-dates-v1`, NOT merged): "N days after you queried" counts calendar days, the same as the journeys (`calendarDays` in lib/dashFeed, given the query's sent moment); minutes and hours under a day are unchanged. A query logged as sent on an earlier day sits on that day in its own history. Section below.**
+- Before it: **Dashboard clean-up v1.1 (4 Dec; branch `dashboard-cleanup-v1-1`, NOT merged): a lone axis label is right-aligned as the last label (Sent's lone "Today" sits inside the plot); on Between rounds the plateau is measured 8px under the headline; lib/oneScreen keeps only its five live exports.**
 - Before it: **Dashboard clean-up v1 (3 Dec; branch `dashboard-cleanup-v1`, NOT merged): lib/dashPins and lib/dashChart deleted; on Between rounds the "Today" axis label is measured 8px clear of the 0 circle, and the label before it gives way when crowded.**
 - Before it: **Dashboard chart: first point v1.1 (3 Dec; branch `dashboard-chart-first-point-v1-1`, NOT merged): the first point shows while exactly one query has been sent and it is still open, however old; Between rounds says "Your query is closed." for one; every set-up arrow nudges on hover and focus (shared/SetUpGoLabel); OneScreenChart and its styles are deleted.**
 - Before it: **Dashboard chart: first point v1 (3 Dec; branch `dashboard-chart-first-point-v1`, NOT merged): the live Active queries card draws `chartEmpty`'s first point and Between rounds; the band's pill drops under the title when the line can't hold it; one set-up arrow label.** Section below.
@@ -18,6 +19,11 @@
 - The v33/v34/v16/v37 sections are older builds; their notes hold only where v58–v60 kept the part (the chart card).
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Query real dates v1 — the send day in the history, calendar days in the feed (4 Dec; brief docs/briefs/query-history-real-dates.md on feed-live-v1; report reports/query-real-dates-v1/REPORT.md; branch `query-real-dates-v1`, NOT merged)
+- **The feed's day count is calendar days** (Nick's ruling; it overrides Feed live v1's "elapsedClause must not change"). `elapsedClause(ms, fromMs)` counts start of day to start of day when given the anchor, the formula of the journeys' `daysSince`. The minute and hour branches are unchanged; a call with no anchor rounds the raw gap as before. `describeEvent` takes the anchor as its last argument; `feedEntries` and the manuscript shelf pass it. Lock: queryRealDates.test.ts runs the feed and `daysSince` over the same query and day.
+- **Why:** the composer stamps events at local noon and a date-only `dateSent` is midnight, so the raw gap was N + ½ and rounded up (888 against the journeys' 887).
+- **A backdated send's history entry sits on its day** (`seedSentAtMs`, lib/addQueryShape): the logging moment for today, local noon of an earlier day, never later than now. `recordedAt` still places the feed row at the top of Today with its " on Fri 27 Nov" clause. Existing rows were counted, not repaired; they age out of the feed.
 
 ## Dashboard clean-up v1.1 — Sent's lone "Today", Between rounds headline clearance, lib/oneScreen sweep (4 Dec; no ref; report reports/dashboard-cleanup-v1-1/REPORT.md; branch `dashboard-cleanup-v1-1`, NOT merged)
 - **A lone axis label is the LAST label.** Dash2Active's axis decides "last → `translateX(-100%)`" before "first → no transform", so with one week, as in Sent with one query sent this week, the label is right-aligned at its week inside the plot. Locks: DCU11-1 (source) and e2e K3 (rendered).

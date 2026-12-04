@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The send date and the history agree (Query real dates v1, 4 Dec 2026; branch `query-real-dates-v1`, NOT merged):** a query logged as sent on an earlier day has its Queried entry on that day (noon), so the Tracking card, "With the agent since" and a later reply's clamp read the real day. Moving the sent step on the Tracking card (`planFix`) writes `dateSent` at the same noon. Changing the send date through `commitQueryEdits` (the Edit Query drawer, the "Date sent" popover, the phone editor) moves the Queried entry and its feed twin with it (`sentEntryMove`: noon of the new day, never after now or the next entry). `dateSent` is stored: `recomputeQuery` never writes it. Section below.
 - **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
 - **The List's opening state (Query list default v1, 30 Nov 2026; branch `query-list-default-v1`, NOT merged):** Group What's next (the panel's seven piles, Needs action over the first five), Sort Next date ↑; one classifier (`stand172`) for panel, List, Next cell, calm line and slide-out card; view stored at `qh.qc.view.v2`. The words are "Needs action" everywhere. Section below; it supersedes v172.5's rule 2, and v155's quiet panel.
 
@@ -13,6 +14,13 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query real dates v1 — the two send dates kept in step (4 Dec 2026)
+
+Report: reports/query-real-dates-v1/REPORT.md. Branch `query-real-dates-v1`, NOT merged.
+- **Two records hold the send day:** the query's stored `dateSent` (read by First queried, Birds-eye, the chart, Expected back, Analytics) and the log's Queried entry (read by the Tracking card, "With the agent since", the derived dates and every clamp). Every writer that changes one now changes the other: `addQuery` (seed at `seedSentAtMs`), `planFix` (writes `dateSent` when the queried step moves day), `commitQueryEdits` (moves the entry via `sentEntryMove`).
+- **The clamps are unchanged** (`monotonicEventTime`, `stepTime`). A 1 Dec reply was pushed to the logging moment only because the seed sat there.
+- Locks: src/lib/queryRealDates.test.ts (4a–4d and S5).
 
 ## Query card v169.1 — countdown, lifted nudge, bare nib, gone quiet (30 Nov 2026)
 
