@@ -1,0 +1,2392 @@
+{
+  "readings": 317,
+  "fails": [
+    {
+      "lock": "M6",
+      "vp": 1100,
+      "what": "the snackbar's words, as today",
+      "got": false,
+      "want": true
+    }
+  ],
+  "proofs": {
+    "M1": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M2": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M3": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M4": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M5": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M6": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M7": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    },
+    "M8": {
+      "1680x1000": true,
+      "1366x768": true,
+      "1100x900": true
+    }
+  },
+  "log": {
+    "M1@1680x1000": [
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": true
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_807bfad1fe92c5b1472ef65e.jpg?alt=media&token=1d489fe3-5fda-4126-abba-24012e5efca2",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_807bfad1fe92c5b1472ef65e.jpg?alt=media&token=1d489fe3-5fda-4126-abba-24012e5efca2"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_807bfad1fe92c5b1472ef65e.jpg?alt=media&token=1d489fe3-5fda-4126-abba-24012e5efca2"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": false
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_45927f4acbcc335df525c06f.jpg?alt=media&token=d05e61ce-bc94-4aec-b3a5-c8f75b165b21",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_45927f4acbcc335df525c06f.jpg?alt=media&token=d05e61ce-bc94-4aec-b3a5-c8f75b165b21"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_45927f4acbcc335df525c06f.jpg?alt=media&token=d05e61ce-bc94-4aec-b3a5-c8f75b165b21"
+        ],
+        "ok": true
+      }
+    ],
+    "M2@1680x1000": [
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Last Crossing"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "The Tidewater Line"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Salt Road"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Bright Water"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Kestrel Hour"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Blank"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [
+          "cmp_cp46tide",
+          "cmp_cp46last",
+          "cmp_cp46brit",
+          "cmp_cp46blnk",
+          "cmp_cp46salt",
+          "cmp_cp46kest",
+          "cover",
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "M3@1680x1000": [
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 10,
+          "on": 9,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 9,
+          "on": 8,
+          "hidden": "true"
+        },
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      }
+    ],
+    "M4@1680x1000": [
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "…for that card",
+        "got": "Blank",
+        "ok": true
+      },
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "M5@1680x1000": [
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      }
+    ],
+    "M6@1680x1000": [
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 0,
+          "hidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 1,
+          "hidden": false
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "PICTURE",
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "M7@1680x1000": [
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 392,
+        "ok": true
+      },
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [
+          "cmp_cp46tide:card-by",
+          "cmp_cp46tide:scroll",
+          "cmp_cp46last:card-by",
+          "cmp_cp46last:scroll",
+          "cmp_cp46brit:card-by",
+          "cmp_cp46brit:scroll",
+          "cmp_cp46blnk:card-by",
+          "cmp_cp46blnk:scroll",
+          "cmp_cp46salt:card-by",
+          "cmp_cp46salt:scroll",
+          "cmp_cp46kest:card-by",
+          "cmp_cp46kest:scroll"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 392,
+        "ok": true
+      }
+    ],
+    "M8@1680x1500": [
+      {
+        "what": "at 1680×1500 the column fits under the slim header",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "at 1680×1500 it is pinned (data-pin)",
+        "got": "1",
+        "ok": true
+      },
+      {
+        "what": "at 1680×1500, scrolled 700, it stays at its sticky top",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "fits": true,
+          "pin": "1",
+          "top0": 313,
+          "top1": 76,
+          "stickyTop": 76
+        }
+      },
+      {
+        "what": "at 1680×1500 the column fits under the slim header",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "at 1680×1500 it is pinned (data-pin)",
+        "got": "1",
+        "ok": true
+      },
+      {
+        "what": "at 1680×1500, scrolled 700, it stays at its sticky top",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "fits": true,
+          "pin": "1",
+          "top0": 313,
+          "top1": -387,
+          "stickyTop": 76
+        }
+      }
+    ],
+    "M1@1366x768": [
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": true
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_e6ff35d4c68bd06b16009ce0.jpg?alt=media&token=125b24f3-df06-44b2-b0e1-77fc5b615910",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_e6ff35d4c68bd06b16009ce0.jpg?alt=media&token=125b24f3-df06-44b2-b0e1-77fc5b615910"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_e6ff35d4c68bd06b16009ce0.jpg?alt=media&token=125b24f3-df06-44b2-b0e1-77fc5b615910"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": false
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_d6fb21806d9dfc49feae69e5.jpg?alt=media&token=6c99d7b9-b09c-4abf-a33b-1e88714c9f73",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_d6fb21806d9dfc49feae69e5.jpg?alt=media&token=6c99d7b9-b09c-4abf-a33b-1e88714c9f73"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_d6fb21806d9dfc49feae69e5.jpg?alt=media&token=6c99d7b9-b09c-4abf-a33b-1e88714c9f73"
+        ],
+        "ok": true
+      }
+    ],
+    "M2@1366x768": [
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Last Crossing"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "The Tidewater Line"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Salt Road"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Bright Water"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Kestrel Hour"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Blank"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [
+          "cmp_cp46tide",
+          "cmp_cp46last",
+          "cmp_cp46brit",
+          "cmp_cp46blnk",
+          "cmp_cp46salt",
+          "cmp_cp46kest",
+          "cover",
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "M3@1366x768": [
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 10,
+          "on": 9,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 9,
+          "on": 8,
+          "hidden": "true"
+        },
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      }
+    ],
+    "M4@1366x768": [
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "…for that card",
+        "got": "Blank",
+        "ok": true
+      },
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "M5@1366x768": [
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      }
+    ],
+    "M6@1366x768": [
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 0,
+          "hidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 1,
+          "hidden": false
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "PICTURE",
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "M7@1366x768": [
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 392,
+        "ok": true
+      },
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [
+          "cmp_cp46tide:card-by",
+          "cmp_cp46tide:scroll",
+          "cmp_cp46last:card-by",
+          "cmp_cp46last:scroll",
+          "cmp_cp46brit:card-by",
+          "cmp_cp46brit:scroll",
+          "cmp_cp46blnk:card-by",
+          "cmp_cp46blnk:scroll",
+          "cmp_cp46salt:card-by",
+          "cmp_cp46salt:scroll",
+          "cmp_cp46kest:card-by",
+          "cmp_cp46kest:scroll"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 392,
+        "ok": true
+      }
+    ],
+    "M8@1366x768": [
+      {
+        "what": "at 1366×768 the column does not fit under the slim header",
+        "got": false,
+        "ok": true
+      },
+      {
+        "what": "at 1366×768 it is not pinned (data-pin)",
+        "got": "0",
+        "ok": true
+      },
+      {
+        "what": "at 1366×768, scrolled 700, it scrolls with the page",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "fits": false,
+          "pin": "0",
+          "top0": 313,
+          "top1": -387,
+          "stickyTop": 76
+        }
+      },
+      {
+        "what": "at 1366×768 the column does not fit under the slim header",
+        "got": false,
+        "ok": true
+      },
+      {
+        "what": "at 1366×768 it is not pinned (data-pin)",
+        "got": "0",
+        "ok": true
+      },
+      {
+        "what": "at 1366×768, scrolled 700, it scrolls with the page",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "fits": false,
+          "pin": "0",
+          "top0": 313,
+          "top1": 76,
+          "stickyTop": 76
+        }
+      }
+    ],
+    "M1@1100x900": [
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": true
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_8f9933430568d735aa34365b.jpg?alt=media&token=3dc14513-e217-4b3a-bc18-e3365fd4e66a",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_8f9933430568d735aa34365b.jpg?alt=media&token=3dc14513-e217-4b3a-bc18-e3365fd4e66a"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_8f9933430568d735aa34365b.jpg?alt=media&token=3dc14513-e217-4b3a-bc18-e3365fd4e66a"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a cover was uploaded for The Tidewater Line",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a card with a cover: 84 × 126, upright, its picture",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "img"
+        },
+        "ok": false
+      },
+      {
+        "what": "the card's cover is the stored URL",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_a8b3a4e2a1984488c363be75.jpg?alt=media&token=84673d6f-0557-4b03-8cae-27d8eb5563f8",
+        "ok": true
+      },
+      {
+        "what": "a card without a cover: 84 × 126, upright, the typed jacket",
+        "got": {
+          "w": 84,
+          "h": 126,
+          "t": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's example: 120 × 180, upright, the typed jacket",
+        "got": {
+          "w": 120,
+          "h": 180,
+          "t": "none",
+          "it": "none",
+          "draws": "jacket"
+        },
+        "ok": true
+      },
+      {
+        "what": "the podium card: 52 × 78, its picture",
+        "got": [
+          52,
+          78,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_a8b3a4e2a1984488c363be75.jpg?alt=media&token=84673d6f-0557-4b03-8cae-27d8eb5563f8"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the drawer head: 48 × 72, its picture",
+        "got": [
+          48,
+          72,
+          "img",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_a8b3a4e2a1984488c363be75.jpg?alt=media&token=84673d6f-0557-4b03-8cae-27d8eb5563f8"
+        ],
+        "ok": true
+      }
+    ],
+    "M2@1100x900": [
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Last Crossing"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "The Tidewater Line"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": "rgb(213, 223, 233)",
+        "ok": true
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Salt Road"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Bright Water"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Kestrel Hour"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": "rgb(237, 211, 200)",
+        "ok": true
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": [
+          "true",
+          "Blank"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": "rgb(233, 223, 203)",
+        "ok": true
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "The Tidewater Line: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Salt Road: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Bright Water: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Kestrel Hour: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: the typed jacket, aria-hidden, with its title",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "Blank: its cloth is one of the five",
+        "got": null,
+        "ok": false
+      },
+      {
+        "what": "covers were found on the page",
+        "got": 9,
+        "ok": true
+      },
+      {
+        "what": "no blank panel remains anywhere",
+        "got": [
+          "cmp_cp46tide",
+          "cmp_cp46last",
+          "cmp_cp46brit",
+          "cmp_cp46blnk",
+          "cmp_cp46salt",
+          "cmp_cp46kest",
+          "cover",
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no v46 blank-panel class remains",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "M3@1100x900": [
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 10,
+          "on": 9,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      },
+      {
+        "what": "The Tidewater Line: \"Shares 9 of 10\", 10 segments, 9 filled, aria-hidden",
+        "got": {
+          "words": "9 of 10",
+          "all": 9,
+          "on": 8,
+          "hidden": "true"
+        },
+        "ok": false
+      },
+      {
+        "what": "Last Crossing: \"Shares 6 of 8\", 8 segments, 6 filled, aria-hidden",
+        "got": {
+          "words": "6 of 8",
+          "all": 8,
+          "on": 6,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: \"Shares 5 of 10\", 10 segments, 5 filled, aria-hidden",
+        "got": {
+          "words": "5 of 10",
+          "all": 10,
+          "on": 5,
+          "hidden": "true"
+        },
+        "ok": true
+      },
+      {
+        "what": "a shared segment is navy, an unshared one pale",
+        "got": [
+          "rgb(42, 58, 82)",
+          "rgb(231, 223, 212)"
+        ],
+        "ok": true
+      }
+    ],
+    "M4@1100x900": [
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "…for that card",
+        "got": "Blank",
+        "ok": true
+      },
+      {
+        "what": "the card's wash is found, 170 high",
+        "got": 170,
+        "ok": true
+      },
+      {
+        "what": "the point clicked is inside the wash",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the click opens the card's detail drawer",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "M5@1100x900": [
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          32
+        ],
+        "ok": true
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Blank: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Blank: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      },
+      {
+        "what": "Bright Water: \"Add details\" is at least 24 × 24",
+        "got": [
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: it is a navy button, 32 high",
+        "got": [
+          "rgb(42, 58, 82)",
+          18
+        ],
+        "ok": false
+      },
+      {
+        "what": "Bright Water: the edit drawer opens on the genre field, in view",
+        "got": {
+          "id": "cpv-f-genre",
+          "drawer": true,
+          "seen": true
+        },
+        "ok": true
+      }
+    ],
+    "M6@1100x900": [
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 0,
+          "hidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictures: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "found": true,
+          "focusable": 1,
+          "hidden": false
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the accessibility tree has neither picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after Add a comp",
+        "got": [
+          "PICTURE",
+          "scout-btn",
+          "podium-col",
+          "podium-col",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "M7@1100x900": [
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "under",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 948,
+        "ok": true
+      },
+      {
+        "what": "the cards were found",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "nothing in a card or the Scout runs outside it",
+        "got": [
+          "cmp_cp46tide:card-by",
+          "cmp_cp46tide:scroll",
+          "cmp_cp46last:card-by",
+          "cmp_cp46last:scroll",
+          "cmp_cp46brit:card-by",
+          "cmp_cp46brit:scroll",
+          "cmp_cp46blnk:card-by",
+          "cmp_cp46blnk:scroll",
+          "cmp_cp46salt:card-by",
+          "cmp_cp46salt:scroll",
+          "cmp_cp46kest:card-by",
+          "cmp_cp46kest:scroll"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no text outside a jacket is clipped",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page does not scroll sideways",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout's place",
+        "got": "under",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the Scout column's width",
+        "got": 948,
+        "ok": true
+      }
+    ],
+    "M8@1100x900": [
+      {
+        "what": "under the library below 1160: never pinned",
+        "got": "static",
+        "ok": true
+      },
+      {
+        "what": "under the library below 1160: never pinned",
+        "got": "sticky",
+        "ok": false
+      }
+    ]
+  }
+}

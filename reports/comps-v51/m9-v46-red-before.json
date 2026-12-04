@@ -1,0 +1,1321 @@
+{
+  "readings": 122,
+  "fails": [
+    {
+      "lock": "L7",
+      "vp": 1366,
+      "what": "nothing in a card runs outside it at 1680",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    },
+    {
+      "lock": "L7",
+      "vp": 1366,
+      "what": "nothing in a card runs outside it at 1366",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    },
+    {
+      "lock": "L7",
+      "vp": 1366,
+      "what": "nothing in a card runs outside it at 1100",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    },
+    {
+      "lock": "L10",
+      "vp": 1366,
+      "what": "the oldest letter's line",
+      "got": "Query letter v1 went out with 2 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+      "want": "Query letter v1 went out with 3 queries. Tell us which comps it mentioned and they’ll count towards your results."
+    },
+    {
+      "lock": "L7",
+      "vp": 1680,
+      "what": "nothing in a card runs outside it at 1680",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    },
+    {
+      "lock": "L7",
+      "vp": 1680,
+      "what": "nothing in a card runs outside it at 1366",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    },
+    {
+      "lock": "L7",
+      "vp": 1680,
+      "what": "nothing in a card runs outside it at 1100",
+      "got": [
+        "cmp_cp46tide:SPAN",
+        "cmp_cp46tide:jacket",
+        "cmp_cp46tide:cp51-jk-f",
+        "cmp_cp46tide:cp51-jk-a",
+        "cmp_cp46last:SPAN",
+        "cmp_cp46last:jacket",
+        "cmp_cp46last:cp51-jk-f",
+        "cmp_cp46last:cp51-jk-a",
+        "cmp_cp46brit:SPAN",
+        "cmp_cp46brit:jacket",
+        "cmp_cp46brit:cp51-jk-f",
+        "cmp_cp46brit:cp51-jk-a",
+        "cmp_cp46blnk:SPAN",
+        "cmp_cp46blnk:jacket",
+        "cmp_cp46blnk:cp51-jk-f",
+        "cmp_cp46blnk:cp51-jk-a",
+        "cmp_cp46salt:SPAN",
+        "cmp_cp46salt:jacket",
+        "cmp_cp46salt:cp51-jk-f",
+        "cmp_cp46salt:cp51-jk-a",
+        "cmp_cp46kest:SPAN",
+        "cmp_cp46kest:jacket",
+        "cmp_cp46kest:cp51-jk-f",
+        "cmp_cp46kest:cp51-jk-a"
+      ],
+      "want": []
+    }
+  ],
+  "proofs": {},
+  "log": {
+    "L3@1366": [
+      {
+        "what": "the headline",
+        "got": "6 comparable titles",
+        "ok": true
+      },
+      {
+        "what": "the header is the two-track form (no right-hand block)",
+        "got": [
+          true,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "the slim bar shows the headline and Add a comp only",
+        "got": "6 comparable titles | Add a comp",
+        "ok": true
+      },
+      {
+        "what": "the headline is clamp(44px, 3.6vw, 66px) = 49.2",
+        "got": 49.176,
+        "ok": true
+      },
+      {
+        "what": "the header's buttons",
+        "got": [
+          "+ Add a comp",
+          "How it works"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Query Centre's header was found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "top, left and width equal the Query Centre's (144, 112, 1214)",
+        "got": [
+          144,
+          112,
+          1214
+        ],
+        "ok": true
+      }
+    ],
+    "L4@1366": [
+      {
+        "what": "the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "each card's shares, verdict and foot",
+        "got": {
+          "cmp_cp46tide": [
+            "9 of 10",
+            "Recommended",
+            "4 of 11 agents asked for more"
+          ],
+          "cmp_cp46last": [
+            "6 of 8",
+            "Recommended, alongside a book",
+            "In a draft letter"
+          ],
+          "cmp_cp46brit": [
+            "5 of 10",
+            "Needs its genre",
+            "In a draft letter"
+          ],
+          "cmp_cp46blnk": [
+            "0 of 10",
+            "Needs a few details",
+            "Not used yet"
+          ],
+          "cmp_cp46salt": [
+            "7 of 10",
+            "A household name",
+            "1 of 5 agents asked for more"
+          ],
+          "cmp_cp46kest": [
+            "5 of 10",
+            "Came out in 2019",
+            "Not used yet"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "what": "the postmark on the ranked comps only",
+        "got": [
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the current-letter pill on the current letter's comps only",
+        "got": [
+          "cmp_cp46brit",
+          "cmp_cp46last"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Add details → on the comps that need details only",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46brit"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Recommended heading's link",
+        "got": "What makes a comp recommended?",
+        "ok": true
+      },
+      {
+        "what": "the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "Got it closes it",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "L5@1366": [
+      {
+        "what": "no pill is in the page on load",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Tidewater unfolds (aria-expanded)",
+        "got": "true",
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the key row comes first",
+        "got": [
+          "key-pill",
+          "key-pill",
+          "key-pill",
+          "key-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the key pills",
+        "got": [
+          [
+            "Genre",
+            "1"
+          ],
+          [
+            "Age category",
+            "1"
+          ],
+          [
+            "Last five years",
+            "1"
+          ],
+          [
+            "Did well",
+            "1"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the share pills in order",
+        "got": [
+          "Readership",
+          "Premise",
+          "Voice",
+          "Themes",
+          "Setting",
+          "Period",
+          "Length"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a passing key pill is solid navy",
+        "got": "rgb(42, 58, 82)",
+        "ok": true
+      },
+      {
+        "what": "a share pill is white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: “Over five years old” fails",
+        "got": [
+          "Over five years old",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a failing key pill is outlined, not solid",
+        "got": [
+          "rgba(0, 0, 0, 0)",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road: “Household name” fails, outlined",
+        "got": [
+          [
+            "Household name",
+            "0"
+          ],
+          "rgba(0, 0, 0, 0)"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a second click folds them away",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "L6@1366": [
+      {
+        "what": "the drawer's title, score and heading",
+        "got": [
+          "The Tidewater Line",
+          "Shares 9 of 10",
+          "What it shares with Murphy’s Day Out"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the foot: Edit and Add to a letter",
+        "got": [
+          "Edit",
+          "Add to a letter"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tone on: pressed, the drawer and the card say 10 of 10",
+        "got": [
+          "true",
+          "Shares 10 of 10",
+          "10 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored: Tidewater's tone is shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "restored: tone off again, stored as not shared",
+        "got": null,
+        "ok": true
+      },
+      {
+        "what": "the drawer stayed open",
+        "got": 1,
+        "ok": true
+      }
+    ],
+    "L7@1366": [
+      {
+        "what": "nothing in a card runs outside it at 1680",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1680",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1680",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1680",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "nothing in a card runs outside it at 1366",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1366",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1366",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1366",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "nothing in a card runs outside it at 1100",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1100",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1100",
+        "got": "under",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1100",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "L8@1366": [
+      {
+        "what": "no target under 24×24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the card's corners and foot open it; Shares and Add details are their own targets",
+        "got": [
+          "open",
+          "open",
+          "open",
+          "open",
+          "shares",
+          "nofix"
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the card's corners and foot open it; Shares and Add details are their own targets",
+        "got": [
+          "open",
+          "open",
+          "open",
+          "open",
+          "shares",
+          "fix"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a click on the card's foot opens its drawer",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "L9@1366": [
+      {
+        "what": "the picture chosen is at least 3 MB",
+        "got": 6245848,
+        "ok": true
+      },
+      {
+        "what": "stored: Kestrel Hour has a cover under the writer's own folder",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the stored file is a JPEG under 100 KB, 240 wide",
+        "got": [
+          true,
+          "image/jpeg",
+          240,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the thumbnail's bytes",
+        "got": 21215
+      },
+      {
+        "what": "the card shows the cover",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_f9d08b1322d0c7b31e204583.jpg?alt=media&token=9a731be6-fabd-45b5-afaf-1673d6e0b7b8",
+        "ok": true
+      },
+      {
+        "what": "stored: the cover is gone from the comp",
+        "got": null,
+        "ok": true
+      },
+      {
+        "what": "inside the Undo's time the file is still there",
+        "got": 200,
+        "ok": true
+      },
+      {
+        "what": "the file is deleted (404) once the Undo has gone",
+        "got": 404,
+        "ok": true
+      }
+    ],
+    "L10@1366": [
+      {
+        "what": "the oldest letter's line",
+        "got": "Query letter v1 went out with 2 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": false
+      },
+      {
+        "what": "its two actions",
+        "got": [
+          "Choose its comps →",
+          "Later"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Later: the next letter's line",
+        "got": "Opening pages letter went out with 2 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": true
+      },
+      {
+        "what": "Later again: no line",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "after a reload the oldest letter's line is back",
+        "got": "Query letter v1 went out with 3 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "L3@1680": [
+      {
+        "what": "the headline",
+        "got": "6 comparable titles",
+        "ok": true
+      },
+      {
+        "what": "the header is the two-track form (no right-hand block)",
+        "got": [
+          true,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "the slim bar shows the headline and Add a comp only",
+        "got": "6 comparable titles | Add a comp",
+        "ok": true
+      },
+      {
+        "what": "the headline is clamp(44px, 3.6vw, 66px) = 60.5",
+        "got": 60.48,
+        "ok": true
+      },
+      {
+        "what": "the header's buttons",
+        "got": [
+          "+ Add a comp",
+          "How it works"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Query Centre's header was found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "top, left and width equal the Query Centre's (144, 112, 1528)",
+        "got": [
+          144,
+          112,
+          1528
+        ],
+        "ok": true
+      }
+    ],
+    "L4@1680": [
+      {
+        "what": "the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "each card's shares, verdict and foot",
+        "got": {
+          "cmp_cp46tide": [
+            "9 of 10",
+            "Recommended",
+            "4 of 11 agents asked for more"
+          ],
+          "cmp_cp46last": [
+            "6 of 8",
+            "Recommended, alongside a book",
+            "In a draft letter"
+          ],
+          "cmp_cp46brit": [
+            "5 of 10",
+            "Needs its genre",
+            "In a draft letter"
+          ],
+          "cmp_cp46blnk": [
+            "0 of 10",
+            "Needs a few details",
+            "Not used yet"
+          ],
+          "cmp_cp46salt": [
+            "7 of 10",
+            "A household name",
+            "1 of 5 agents asked for more"
+          ],
+          "cmp_cp46kest": [
+            "5 of 10",
+            "Came out in 2019",
+            "Not used yet"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "what": "the postmark on the ranked comps only",
+        "got": [
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the current-letter pill on the current letter's comps only",
+        "got": [
+          "cmp_cp46brit",
+          "cmp_cp46last"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Add details → on the comps that need details only",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46brit"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Recommended heading's link",
+        "got": "What makes a comp recommended?",
+        "ok": true
+      },
+      {
+        "what": "the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "Got it closes it",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "L5@1680": [
+      {
+        "what": "no pill is in the page on load",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Tidewater unfolds (aria-expanded)",
+        "got": "true",
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the key row comes first",
+        "got": [
+          "key-pill",
+          "key-pill",
+          "key-pill",
+          "key-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill",
+          "share-pill"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the key pills",
+        "got": [
+          [
+            "Genre",
+            "1"
+          ],
+          [
+            "Age category",
+            "1"
+          ],
+          [
+            "Last five years",
+            "1"
+          ],
+          [
+            "Did well",
+            "1"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tidewater: the share pills in order",
+        "got": [
+          "Readership",
+          "Premise",
+          "Voice",
+          "Themes",
+          "Setting",
+          "Period",
+          "Length"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a passing key pill is solid navy",
+        "got": "rgb(42, 58, 82)",
+        "ok": true
+      },
+      {
+        "what": "a share pill is white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "Kestrel Hour: “Over five years old” fails",
+        "got": [
+          "Over five years old",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a failing key pill is outlined, not solid",
+        "got": [
+          "rgba(0, 0, 0, 0)",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road: “Household name” fails, outlined",
+        "got": [
+          [
+            "Household name",
+            "0"
+          ],
+          "rgba(0, 0, 0, 0)"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a second click folds them away",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "L6@1680": [
+      {
+        "what": "the drawer's title, score and heading",
+        "got": [
+          "The Tidewater Line",
+          "Shares 9 of 10",
+          "What it shares with Murphy’s Day Out"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the foot: Edit and Add to a letter",
+        "got": [
+          "Edit",
+          "Add to a letter"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Tone on: pressed, the drawer and the card say 10 of 10",
+        "got": [
+          "true",
+          "Shares 10 of 10",
+          "10 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored: Tidewater's tone is shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "restored: tone off again, stored as not shared",
+        "got": null,
+        "ok": true
+      },
+      {
+        "what": "the drawer stayed open",
+        "got": 1,
+        "ok": true
+      }
+    ],
+    "L7@1680": [
+      {
+        "what": "nothing in a card runs outside it at 1680",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1680",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1680",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1680",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "nothing in a card runs outside it at 1366",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1366",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1366",
+        "got": "beside",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1366",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "nothing in a card runs outside it at 1100",
+        "got": [
+          "cmp_cp46tide:SPAN",
+          "cmp_cp46tide:jacket",
+          "cmp_cp46tide:cp51-jk-f",
+          "cmp_cp46tide:cp51-jk-a",
+          "cmp_cp46last:SPAN",
+          "cmp_cp46last:jacket",
+          "cmp_cp46last:cp51-jk-f",
+          "cmp_cp46last:cp51-jk-a",
+          "cmp_cp46brit:SPAN",
+          "cmp_cp46brit:jacket",
+          "cmp_cp46brit:cp51-jk-f",
+          "cmp_cp46brit:cp51-jk-a",
+          "cmp_cp46blnk:SPAN",
+          "cmp_cp46blnk:jacket",
+          "cmp_cp46blnk:cp51-jk-f",
+          "cmp_cp46blnk:cp51-jk-a",
+          "cmp_cp46salt:SPAN",
+          "cmp_cp46salt:jacket",
+          "cmp_cp46salt:cp51-jk-f",
+          "cmp_cp46salt:cp51-jk-a",
+          "cmp_cp46kest:SPAN",
+          "cmp_cp46kest:jacket",
+          "cmp_cp46kest:cp51-jk-f",
+          "cmp_cp46kest:cp51-jk-a"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page does not scroll sideways at 1100",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the Scout at 1100",
+        "got": "under",
+        "ok": true
+      },
+      {
+        "what": "cards in a row are equal height at 1100",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "L8@1680": [
+      {
+        "what": "no target under 24×24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the card's corners and foot open it; Shares and Add details are their own targets",
+        "got": [
+          "open",
+          "open",
+          "open",
+          "open",
+          "shares",
+          "nofix"
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the card's corners and foot open it; Shares and Add details are their own targets",
+        "got": [
+          "open",
+          "open",
+          "open",
+          "open",
+          "shares",
+          "fix"
+        ],
+        "ok": true
+      },
+      {
+        "what": "a click on the card's foot opens its drawer",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "L9@1680": [
+      {
+        "what": "the picture chosen is at least 3 MB",
+        "got": 6245858,
+        "ok": true
+      },
+      {
+        "what": "stored: Kestrel Hour has a cover under the writer's own folder",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the stored file is a JPEG under 100 KB, 240 wide",
+        "got": [
+          true,
+          "image/jpeg",
+          240,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the thumbnail's bytes",
+        "got": 21286
+      },
+      {
+        "what": "the card shows the cover",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_12695910762c61c30f3bdc4e.jpg?alt=media&token=925f47ef-887d-4593-87ea-3dd2a8211044",
+        "ok": true
+      },
+      {
+        "what": "stored: the cover is gone from the comp",
+        "got": null,
+        "ok": true
+      },
+      {
+        "what": "inside the Undo's time the file is still there",
+        "got": 200,
+        "ok": true
+      },
+      {
+        "what": "the file is deleted (404) once the Undo has gone",
+        "got": 404,
+        "ok": true
+      }
+    ],
+    "L10@1680": [
+      {
+        "what": "the oldest letter's line",
+        "got": "Query letter v1 went out with 3 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": true
+      },
+      {
+        "what": "its two actions",
+        "got": [
+          "Choose its comps →",
+          "Later"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Later: the next letter's line",
+        "got": "Opening pages letter went out with 2 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": true
+      },
+      {
+        "what": "Later again: no line",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "after a reload the oldest letter's line is back",
+        "got": "Query letter v1 went out with 3 queries. Tell us which comps it mentioned and they’ll count towards your results.",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker",
+        "got": true,
+        "ok": true
+      }
+    ]
+  }
+}
