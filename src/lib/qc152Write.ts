@@ -29,6 +29,7 @@ import { getActivityTime } from "./queryDerivation";
 import { takeSnapshot, type Snapshot } from "./queryActions/snapshot";
 import { dayIso } from "./queryActions/dates";
 import { UNIT_CFG } from "./agentMaterials";
+import { recordedNow } from "./recordedAt";
 
 const DAY = 86_400_000;
 
@@ -195,7 +196,9 @@ export function planRecord(c: PlanCtx, kind: RecordKind, dayMs: number, material
     const feedRow: DocumentData = { id, userId: c.uid, queryId: q.id, manuscriptId: q.manuscriptId || "", activityType: ActivityType.STATUS_CHANGED,
       description: toldLine(count, agent?.name || agent?.agency), date: iso, details: "", eventKey: TOLD_EVENT, logEntryId: id,
       /* feed wording v1.1: the feed's sentence reads the count it carries, never the description's figure */
-      toldCount: count };
+      toldCount: count,
+      /* Feed live v1: a step the writer adds is logged now (LIVE) — the composer's own write path */
+      ...recordedNow() };
     return { queryId: q.id, set: [{ path: `queries/${q.id}/activity/${id}`, data: sub }, { path: `activities/${id}`, data: feedRow }], del: [], query: {}, update: markTold(q, t.others, tMs) };
   }
   const note = REPLY_KINDS.includes(kind) ? (extra.replyNote ?? "").trim().slice(0, REPLY_NOTE_MAX) : "";
@@ -240,6 +243,8 @@ export function planRecord(c: PlanCtx, kind: RecordKind, dayMs: number, material
   /* v152.2 — the step's own fields ride on both stores (the nested log's allowlist names them) */
   const stepX = Object.fromEntries(Object.entries(extra.step ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== ""));
   if (Object.keys(stepX).length) { sub = { ...sub, ...stepX }; feed = { ...feed, ...stepX }; }
+  /* Feed live v1: a step the writer adds is logged now (LIVE); `planFix`'s edits spread the stored row, so never restamp */
+  feed = { ...feed, ...recordedNow() };
   const plan: WritePlan = { queryId: q.id, set: [{ path: `queries/${q.id}/activity/${id}`, data: sub }, { path: `activities/${id}`, data: feed }], del: [], query };
   return withRecompute(plan, c.existing);
 }
