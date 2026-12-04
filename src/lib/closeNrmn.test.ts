@@ -25,7 +25,7 @@ const row = (pastDays: number, nrmn: boolean, status: QueryStatus = QueryStatus.
 });
 
 describe("v2 — no reply means no: Close it, not a nudge, 14 days past the date", () => {
-  it("the Query Centre's rule: Gone quiet, and Close it leads (not Nudge)", () => {
+  it("the Query Centre's rule: Consider closing, and Close it leads (not Nudge)", () => {
     expect(queryState(row(14, true), c4)).toBe("quiet");
     expect(closeLeads(row(14, true), c4)).toBe(true);
     expect(closeLeads(row(20, true), c4)).toBe(true);
@@ -51,7 +51,7 @@ describe("v2 — no reply means no: Close it, not a nudge, 14 days past the date
     const [no] = stampRows([base], [{ id: "a1", noResponseMeansNo: true }], c4);
     const [all] = stampRows([base], [{ id: "a1", noResponseMeansNo: false }], c4);
     expect([no.qs, no.closeLeads, all.qs, all.closeLeads]).toEqual(["quiet", true, "nudge", false]);
-    expect(nextCell172(no as unknown as QcRow, NOW).value).toBe("Gone quiet");
+    expect(nextCell172(no as unknown as QcRow, NOW).value).toBe("Consider closing");
     expect(nextCell172(no as unknown as QcRow, NOW).line).toMatch(/close it$/);
     expect(nextCell172(all as unknown as QcRow, NOW).value).toBe("Nudge");
   });

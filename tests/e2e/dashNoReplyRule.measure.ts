@@ -10,7 +10,7 @@
  *   R-1  With you: a close is the close task (lead: data-kind "quiet" and Close it ALONE — no "Log a nudge"; a row: "Consider
  *        closing"); a nudge is the nudge (lead: "Log the nudge"; a row: "Nudge")
  *   R-2  To-do: the row is the close task (data-kind "quiet") or the nudge; the close desk offers Close it and no nudge
- *   R-3  the Query Centre's Next box: "Gone quiet" / "Nudge"
+ *   R-3  the Query Centre's Next pill: "Consider closing" / "Nudge"
  *   R-4  the query card's footer: Close it with NO "Nudge" link where the policy closes; the nudge where it does not
  * The phone's query sheet and To-do flow read the same builders (footer1522, wsFlows quietFlow): unit-locked in
  * src/lib/noNudgeWherePolicy.test.ts and src/lib/nudgeCloseOneRule.test.ts.
@@ -173,10 +173,10 @@ for (const vp of SIZES) {
       await page.waitForFunction((qid) => !!document.querySelector(`[data-qc172="row"][data-id="${qid}"]`), id, { timeout: 45_000 }).catch(() => {});
       const nx = await page.evaluate((qid) => {
         const r = [...document.querySelectorAll<HTMLElement>(`[data-qc172="row"][data-id="${qid}"]`)].find((e) => e.getBoundingClientRect().width > 0);
-        const a = r?.querySelector(".qld-nx b, .qr170-wait");
+        const a = r?.querySelector(".qr170-n .qr170-act, .qr170-wait");
         return a ? (a.textContent ?? "").replace("→", "").trim() : null;
       }, id);
-      L.check("R-3", `${where} · Next box`, nx === (want === "close" ? "Gone quiet" : "Nudge"), String(nx));
+      L.check("R-3", `${where} · Next box`, nx === (want === "close" ? "Consider closing" : "Nudge"), String(nx));
       const row = page.locator(`[data-qc172="row"][data-id="${id}"]:visible`).first();
       if (await row.count()) {
         await row.click();

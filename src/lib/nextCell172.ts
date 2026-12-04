@@ -9,7 +9,7 @@
  *   req      Send by 12 Dec        in 3 days / 6 days over    (no date: Send your partial, asked 3 days ago)
  *   nodate   Add a reply date      sent 15 Nov
  *   nudge    Nudge                 2 wks over
- *   close    Gone quiet            9 wks over · nudge or close  ("· close it" where no reply means no)
+ *   close    Consider closing      9 wks over · nudge or close  ("· close it" where no reply means no)
  *   window   Expect reply by 4 Jan (a due reminder: your reminder, 26 Nov)
  *            Reply was due 26 Nov  3 days over             (past its date, inside the 14 days)
  *   closed   Closed                24 Nov
@@ -62,7 +62,7 @@ export function nextCell172(r: QcRow, nowMs: number): NextCell172 {
       const what = x.policyClose ? "close it" : "nudge or close";
       const inStage = r.stageStartMs != null ? days(r.stageStartMs, nowMs) : null;
       const how = over != null ? (over > 0 ? `${span172(over)} over` : "quiet from today") : inStage != null ? `no reply in ${span172(inStage)}` : null;
-      return cell("Gone quiet", how ? `${how} · ${what}` : what, rowAct(r, nowMs)?.mode ?? "close");
+      return cell("Consider closing", how ? `${how} · ${what}` : what, rowAct(r, nowMs)?.mode ?? "close");
     }
     case "window": {
       const rem = r.query ? remindedMs({ ...r, nrmn: false }, nowMs) : null;
