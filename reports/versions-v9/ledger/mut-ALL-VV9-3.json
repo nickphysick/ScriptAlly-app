@@ -1,0 +1,27 @@
+[
+ {
+  "where": "Enter adds the change",
+  "ok": true,
+  "detail": "Cut the prologue again"
+ },
+ {
+  "where": "a three-line paste adds three",
+  "ok": false,
+  "detail": "Cut the prologue again"
+ },
+ {
+  "where": "the hint: \"4 changes so far. Keep typing to add another.\"",
+  "ok": false,
+  "detail": "1 change so far. Keep typing to add another."
+ },
+ {
+  "where": "Backspace in the empty field recalls the last change",
+  "ok": false,
+  "detail": "0 · \"Cut the prologue again\""
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

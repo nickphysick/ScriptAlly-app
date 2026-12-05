@@ -1,0 +1,32 @@
+[
+ {
+  "where": "two section headings (Versions v9 took the columns' away)",
+  "ok": true,
+  "detail": "How your versions connect | When each version went out"
+ },
+ {
+  "where": "\"How your versions connect\" is 32px Special Elite",
+  "ok": true,
+  "detail": "32px \"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "\"When each version went out\" is 32px Special Elite",
+  "ok": true,
+  "detail": "32px \"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "gap 1 ([data-vv8=\"columns-sec\"] → [data-vv8=\"tree-sec\"]) ≥ 80",
+  "ok": false,
+  "detail": "24.0"
+ },
+ {
+  "where": "gap 2 ([data-vv8=\"tree-sec\"] → [data-vv8=\"tl-sec\"]) ≥ 80",
+  "ok": true,
+  "detail": "88.0"
+ },
+ {
+  "where": "gap 3 ([data-vv8=\"tl-sec\"] → [data-vv7=\"shelf\"]) ≥ 80",
+  "ok": true,
+  "detail": "80.0"
+ }
+]

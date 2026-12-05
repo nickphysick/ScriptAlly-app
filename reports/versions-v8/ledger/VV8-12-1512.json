@@ -1,6 +1,6 @@
 [
  {
-  "where": "no title attribute in the card or the columns",
+  "where": "no title attribute in the columns",
   "ok": true,
   "detail": "0"
  },

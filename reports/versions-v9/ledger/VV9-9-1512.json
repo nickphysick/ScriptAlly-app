@@ -1,0 +1,67 @@
+[
+ {
+  "where": "header → the first card → the steps → the example",
+  "ok": true,
+  "detail": "411 < 576 < 800"
+ },
+ {
+  "where": "the card: \"Create your first version\", its line, \"+ New version\"",
+  "ok": true,
+  "detail": "Create your first version Save a new version of your manuscript here. + New version ART · VERSIONS-MAKING-CHANGES"
+ },
+ {
+  "where": "the steps: \"Save a version.\" \"Pick it when you log a query.\" \"See which version lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example heading: \"Tweak it. Send it. See what lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example shows \"The Glass Orchard\", not the writer's title",
+  "ok": true,
+  "detail": "The Salt Road (day one)"
+ },
+ {
+  "where": "three example columns: \"Original\" 1 of 14, \"Wedding first\" 3 of 12, \"Shorter first chapter\" 3 of 9",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example has no count, arrows, tree or timeline",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "inert, hidden from assistive tech, no pointer events",
+  "ok": true,
+  "detail": "{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"colH\":720,\"mask\":\"linear-gradient(rgb(0, 0, 0) 66%, rgba(0, 0, 0, 0) 98%)\"}"
+ },
+ {
+  "where": "columns 720 tall, masked 66% → 98%",
+  "ok": true,
+  "detail": "{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"colH\":720,\"mask\":\"linear-gradient(rgb(0, 0, 0) 66%, rgba(0, 0, 0, 0) 98%)\"}"
+ },
+ {
+  "where": "Tab (60 presses) never lands inside the example",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "clicks: the example's selection unchanged",
+  "ok": true,
+  "detail": "ex-v3"
+ },
+ {
+  "where": "clicks: no panel, no popover, focus not inside",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "clicks: nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

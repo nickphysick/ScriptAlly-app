@@ -1,0 +1,32 @@
+[
+ {
+  "where": "Esc with a name: \"Leave without saving?\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the panel is still open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Keep going keeps the name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the strip has gone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "reopened on a clean draft",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Esc with nothing typed closes it at once",
+  "ok": true,
+  "detail": ""
+ }
+]

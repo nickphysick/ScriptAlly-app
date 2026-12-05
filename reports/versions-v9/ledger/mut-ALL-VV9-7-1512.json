@@ -1,0 +1,137 @@
+[
+ {
+  "where": "no funnel svg anywhere",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "one set of steps per sent version, in the columns and in the tree",
+  "ok": true,
+  "detail": "8 for 4"
+ },
+ {
+  "where": "col Original: rows = fixture (9/1/0)",
+  "ok": true,
+  "detail": "Replied:9 Asked for more:1 Asked for the full:0"
+ },
+ {
+  "where": "col Original: one accessible name",
+  "ok": true,
+  "detail": "Replied 9, asked for more 1, asked for the full 0"
+ },
+ {
+  "where": "col Original: bars within 1px of count ÷ 14 × track",
+  "ok": true,
+  "detail": "0.00,0.00,0.00"
+ },
+ {
+  "where": "col Prologue cut: rows = fixture (8/3/1)",
+  "ok": true,
+  "detail": "Replied:8 Asked for more:3 Asked for the full:1"
+ },
+ {
+  "where": "col Prologue cut: one accessible name",
+  "ok": true,
+  "detail": "Replied 8, asked for more 3, asked for the full 1"
+ },
+ {
+  "where": "col Prologue cut: bars within 1px of count ÷ 12 × track",
+  "ok": false,
+  "detail": "20.26,7.60,2.53"
+ },
+ {
+  "where": "col Fast-paced opening: rows = fixture (4/3/1)",
+  "ok": true,
+  "detail": "Replied:4 Asked for more:3 Asked for the full:1"
+ },
+ {
+  "where": "col Fast-paced opening: one accessible name",
+  "ok": true,
+  "detail": "Replied 4, asked for more 3, asked for the full 1"
+ },
+ {
+  "where": "col Fast-paced opening: bars within 1px of count ÷ 9 × track",
+  "ok": false,
+  "detail": "33.76,25.32,8.44"
+ },
+ {
+  "where": "col World-building first: rows = fixture (5/0/0)",
+  "ok": true,
+  "detail": "Replied:5 Asked for more:0 Asked for the full:0"
+ },
+ {
+  "where": "col World-building first: one accessible name",
+  "ok": true,
+  "detail": "Replied 5, asked for more 0, asked for the full 0"
+ },
+ {
+  "where": "col World-building first: bars within 1px of count ÷ 6 × track",
+  "ok": false,
+  "detail": "101.28,0.00,0.00"
+ },
+ {
+  "where": "card Original: rows = fixture (9/1/0)",
+  "ok": true,
+  "detail": "Replied:9 Asked for more:1 Asked for the full:0"
+ },
+ {
+  "where": "card Original: one accessible name",
+  "ok": true,
+  "detail": "Replied 9, asked for more 1, asked for the full 0"
+ },
+ {
+  "where": "card Original: bars within 1px of count ÷ 14 × track",
+  "ok": true,
+  "detail": "0.01,0.01,0.00"
+ },
+ {
+  "where": "card Prologue cut: rows = fixture (8/3/1)",
+  "ok": true,
+  "detail": "Replied:8 Asked for more:3 Asked for the full:1"
+ },
+ {
+  "where": "card Prologue cut: one accessible name",
+  "ok": true,
+  "detail": "Replied 8, asked for more 3, asked for the full 1"
+ },
+ {
+  "where": "card Prologue cut: bars within 1px of count ÷ 12 × track",
+  "ok": false,
+  "detail": "5.91,2.22,0.74"
+ },
+ {
+  "where": "card Fast-paced opening: rows = fixture (4/3/1)",
+  "ok": true,
+  "detail": "Replied:4 Asked for more:3 Asked for the full:1"
+ },
+ {
+  "where": "card Fast-paced opening: one accessible name",
+  "ok": true,
+  "detail": "Replied 4, asked for more 3, asked for the full 1"
+ },
+ {
+  "where": "card Fast-paced opening: bars within 1px of count ÷ 9 × track",
+  "ok": false,
+  "detail": "37.47,28.10,9.38"
+ },
+ {
+  "where": "card World-building first: rows = fixture (5/0/0)",
+  "ok": true,
+  "detail": "Replied:5 Asked for more:0 Asked for the full:0"
+ },
+ {
+  "where": "card World-building first: one accessible name",
+  "ok": true,
+  "detail": "Replied 5, asked for more 0, asked for the full 0"
+ },
+ {
+  "where": "card World-building first: bars within 1px of count ÷ 6 × track",
+  "ok": false,
+  "detail": "29.53,0.00,0.00"
+ },
+ {
+  "where": "Dual timeline (unsent): \"Not sent yet\" and no rows",
+  "ok": true,
+  "detail": ""
+ }
+]

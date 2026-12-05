@@ -1,0 +1,27 @@
+[
+ {
+  "where": "Enter adds the change",
+  "ok": true,
+  "detail": "Cut the prologue again"
+ },
+ {
+  "where": "a three-line paste adds three",
+  "ok": true,
+  "detail": "Cut the prologue again|Tightened chapter two|Moved the storm|Ended on the ledger"
+ },
+ {
+  "where": "the hint: \"4 changes so far. Keep typing to add another.\"",
+  "ok": true,
+  "detail": "4 changes so far. Keep typing to add another."
+ },
+ {
+  "where": "Backspace in the empty field recalls the last change",
+  "ok": true,
+  "detail": "3 · \"Ended on the ledger\""
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

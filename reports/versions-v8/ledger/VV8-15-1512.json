@@ -1,13 +1,8 @@
 [
  {
-  "where": "three section headings",
+  "where": "two section headings (Versions v9 took the columns' away)",
   "ok": true,
-  "detail": "Your versions, side by side | How your versions connect | When each version went out"
- },
- {
-  "where": "\"Your versions, side by side\" is 32px Special Elite",
-  "ok": true,
-  "detail": "32px \"Special Elite\", \"Courier New\", Courier, monospace"
+  "detail": "How your versions connect | When each version went out"
  },
  {
   "where": "\"How your versions connect\" is 32px Special Elite",
@@ -20,22 +15,17 @@
   "detail": "32px \"Special Elite\", \"Courier New\", Courier, monospace"
  },
  {
-  "where": "gap 1 ([data-vv8=\"composer\"] → [data-vv8=\"columns-sec\"]) ≥ 80",
-  "ok": true,
-  "detail": "88.0"
- },
- {
-  "where": "gap 2 ([data-vv8=\"columns-sec\"] → [data-vv8=\"tree-sec\"]) ≥ 80",
+  "where": "gap 1 ([data-vv8=\"columns-sec\"] → [data-vv8=\"tree-sec\"]) ≥ 80",
   "ok": true,
   "detail": "80.0"
  },
  {
-  "where": "gap 3 ([data-vv8=\"tree-sec\"] → [data-vv8=\"tl-sec\"]) ≥ 80",
+  "where": "gap 2 ([data-vv8=\"tree-sec\"] → [data-vv8=\"tl-sec\"]) ≥ 80",
   "ok": true,
   "detail": "88.0"
  },
  {
-  "where": "gap 4 ([data-vv8=\"tl-sec\"] → [data-vv7=\"shelf\"]) ≥ 80",
+  "where": "gap 3 ([data-vv8=\"tl-sec\"] → [data-vv7=\"shelf\"]) ≥ 80",
   "ok": true,
   "detail": "80.0"
  }

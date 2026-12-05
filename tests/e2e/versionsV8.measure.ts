@@ -5,24 +5,24 @@
  * VV8 — Versions v8's locks on the rendered page (design-refs/versions-v8), at 1512 × 900 and 1280 × 800, over the
  * emulator's harness account with tests/e2e/vv7Emu.mjs's books (v7's fixture, extended for samples; seeded once).
  *
- *   VV8-1  page order: the card, the columns, the tree, the timeline, the shelf; no founding band; no hatched pink
+ *   VV8-1  page order: the columns, the tree, the timeline, the shelf; no founding band; no hatched pink (v9: no card)
  *   VV8-2  three columns in view at both widths; no horizontal page overflow; the in-use column in view on load
  *   VV8-3  every column has the same five rows in the same order; the tiles are one height (±1)
- *   VV8-4  two changes typed with Enter and three pasted lines list five; Backspace in the empty box returns the last
- *   VV8-5  Save with no name / no change shows the inline error and writes nothing
- *   VV8-6  a saved version gets a column, selected and in view, with the cursor in its "Add a change"
- *   VV8-7  the card's typed values survive selecting another column
+ *   VV8-4  RETIRED by Versions v9 → VV9-3 (the panel's Enter, paste and Backspace)
+ *   VV8-5  Save with no name / no change shows the error (v9: in the panel's footer) and writes nothing
+ *   VV8-6  RETIRED by Versions v9 → VV9-4 (save: panel closed, new column selected and in view, postmark, Undo)
+ *   VV8-7  RETIRED by Versions v9 (the panel is modal: no column can be selected while a draft is open)
  *   VV8-8  adding and removing a change each write once; Undo restores; the last change has no remove button
  *   VV8-9  each column's opening-sample counts plus its "No sample recorded" line sum to its sent; every label is
  *          the app's own formatter's; the no-sample line is last and only where a query has none (follow-up, 5 Dec)
  *   VV8-10 each column's "{n} queries" equals its figure's sent and the fixture's; no Withdrawn row
  *   VV8-11 the swap moves a query: figures, samples and lists follow; the late line shows for a later version; Undo
- *   VV8-12 icon buttons show their label on hover and on keyboard focus; no title attribute
- *   VV8-13 both "i" buttons show the ref's text on hover and on keyboard focus
+ *   VV8-12 icon buttons show their label on hover and on keyboard focus; no title attribute in the columns
+ *   VV8-13 both "i" buttons (v9: in the New version panel) show the ref's text on hover and on keyboard focus
  *   VV8-14 the tree and the timeline select the same column; the navy path ends at it; the timeline never scrolls the page
- *   VV8-15 the three section headings compute to 32px; the gaps between sections are at least 80
- *   VV8-16 the notice sits between the section heading and the columns
- *   VV8-17 the card's Name, Started from and change fields are each at least 44px tall (follow-up, 5 Dec)
+ *   VV8-15 the section headings compute to 32px (v9: two, the columns' heading is gone); the gaps between sections ≥ 80
+ *   VV8-16 notice → rail → columns (v9: the notice opens the section; the manuscript card is on the rail)
+ *   VV8-17 RETIRED by Versions v9 → VV9-11 (every panel field at least 44px tall)
  *
  * ⚠️ EXPECTED VALUES COME FROM THE FIXTURE'S OWN ARITHMETIC (`vv7Emu.mjs facts`); labels come from the app's own
  *    formatters (lib/materials `formatQueryMaterial`, lib/qcCardStory `partialAsked`), imported, never restated.
@@ -156,28 +156,28 @@ test.beforeAll(() => {
 
 for (const vp of VPS) {
   test.describe(`VV8 @ ${vp.width}`, () => {
-    test("the page at rest: VV8-1, 2, 3, 9, 10, 12, 13, 15, 16, 17", async ({ page }) => {
+    test("the page at rest: VV8-1, 2, 3, 9, 10, 12, 13, 15, 16", async ({ page }) => {
       await openBook(page, BOOK, vp);
       await shot(page, `01-everyday-${vp.width}`);
-      if (M("VV8-1")) await css(page, ".vv7 .v8-cmp { background: repeating-linear-gradient(135deg, #f4e1d8 0 16px, #eed3c8 16px 32px) !important; }");
+      if (M("VV8-1")) await css(page, ".vv7 .v9-msc { background: repeating-linear-gradient(135deg, #f4e1d8 0 16px, #eed3c8 16px 32px) !important; }");
       if (M("VV8-2")) await css(page, ".vv7 .v8-col { flex-basis: 600px !important; }");
       if (M("VV8-3")) await css(page, `.vv7 .v8-col[data-id="${id(1)}"] .v8-vt { height: 190px !important; }`);
       if (M("VV8-9")) await page.evaluate(() => { const n = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv8="sample-n"]'); if (n) n.textContent = String(Number(n.textContent) + 1); });
       if (M("VV8-10")) await page.evaluate(() => { const q = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv8="qrow"]'); if (q) q.dataset.status = "Withdrawn"; });
       if (M("VV8-12")) await css(page, ".vv7 .v8-ia[data-tip]::after { opacity: 0 !important; }");
-      if (M("VV8-13")) await css(page, ".vv7 .v8-inf[data-tip]::after { display: none !important; }");
+      if (M("VV8-13")) await css(page, ".v7j .v8-inf[data-tip]::after { display: none !important; }");
       if (M("VV8-15")) await css(page, ".vv7 .v8-tsec { margin-top: 24px !important; }");
-      if (M("VV8-17")) await css(page, ".vv7 .v8-cf > input, .vv7 .v8-cf > select { flex: 1 1 0% !important; }");
       if (M("VV8-16")) await page.evaluate(() => { const n = document.querySelector('[data-vv2="page"] [data-vv8="notice"]'), c = document.querySelector('[data-vv2="page"] [data-vv8="cols"]'); if (n && c) c.after(n); });
       await page.waitForTimeout(500);
       const cs = await colsNow(page);
 
       /* VV8-1 — order, no founding band, no hatched pink */
       const L1 = new Ledger(`VV8-1-${vp.width}`);
-      const order = ['[data-vv8="composer"]', '[data-vv8="columns-sec"]', '[data-vv8="tree-sec"]', '[data-vv8="tl-sec"]', '[data-vv7="shelf"]'];
+      const order = ['[data-vv8="columns-sec"]', '[data-vv8="tree-sec"]', '[data-vv8="tl-sec"]', '[data-vv7="shelf"]'];
       const tops = await Promise.all(order.map((s) => rect(page, vis(s))));
       L1.check("every section is on the page", tops.every(Boolean), order.filter((_, i) => !tops[i]).join(" "));
-      L1.check("card → columns → tree → timeline → shelf, top to bottom", tops.every((t, i) => !i || (t && tops[i - 1] && t.top > tops[i - 1]!.bottom - 1)), tops.map((t) => t?.top.toFixed(0)).join(" < "));
+      L1.check("no Making changes card (Versions v9)", (await page.locator(vis('[data-vv8="composer"]')).count()) === 0, "");
+      L1.check("columns → tree → timeline → shelf, top to bottom", tops.every((t, i) => !i || (t && tops[i - 1] && t.top > tops[i - 1]!.bottom - 1)), tops.map((t) => t?.top.toFixed(0)).join(" < "));
       L1.check("no founding band", (await page.locator(vis('[data-vv7="founding"]')).count()) === 0 && !(await page.locator(vis("")).first().innerText()).includes("founding writer"), "");
       const pink = await page.evaluate((rs) => {
         const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
@@ -190,7 +190,7 @@ for (const vp of VPS) {
         });
       }, ROOT);
       L1.check("no hatched pink anywhere on the page", pink.length === 0, pink.slice(0, 4).join(" ") || "none");
-      L1.done(4);
+      L1.done(5);
 
       /* VV8-2 — three in view, no overflow, the in-use column in view */
       const L2 = new Ledger(`VV8-2-${vp.width}`);
@@ -245,27 +245,28 @@ for (const vp of VPS) {
       }
       L10.done(9);
 
-      /* VV8-16 — the notice between the heading and the columns */
+      /* VV8-16 — notice → rail (the manuscript card) → columns (Versions v9: no heading above the notice) */
       const L16 = new Ledger(`VV8-16-${vp.width}`);
-      const hd = await rect(page, vis('[data-vv8="columns-head"]')), nt = await rect(page, vis('[data-vv8="notice"]')), cl = await rect(page, vis('[data-vv8="cols"]'));
+      const sec = await rect(page, vis('[data-vv8="columns-sec"]')), nt = await rect(page, vis('[data-vv8="notice"]')), mc = await rect(page, vis('[data-vv9="ms-card"]')), cl = await rect(page, vis('[data-vv8="cols"]'));
       L16.check("the notice is there", !!nt, "");
-      L16.check("under the heading", !!hd && !!nt && nt.top >= hd.bottom - 1, JSON.stringify({ hd: hd?.bottom, nt: nt?.top }));
+      L16.check("it opens the section", !!sec && !!nt && Math.abs(nt.top - sec.top) <= 1, JSON.stringify({ sec: sec?.top, nt: nt?.top }));
+      L16.check("above the manuscript card", !!nt && !!mc && nt.bottom <= mc.top + 1, JSON.stringify({ nt: nt?.bottom, mc: mc?.top }));
       L16.check("above the columns", !!nt && !!cl && nt.bottom <= cl.top + 1, JSON.stringify({ nt: nt?.bottom, cl: cl?.top }));
-      L16.done(3);
+      L16.done(4);
 
       /* VV8-15 — headings 32, gaps ≥ 80 */
       const L15 = new Ledger(`VV8-15-${vp.width}`);
       const hs = await page.locator(vis('[data-vv8="sec-h"]')).evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText, px: getComputedStyle(e).fontSize, ff: getComputedStyle(e).fontFamily })));
-      L15.check("three section headings", hs.length === 3, hs.map((h) => h.t).join(" | "));
+      L15.check("two section headings (Versions v9 took the columns' away)", hs.length === 2 && !hs.some((h) => /side by side/.test(h.t)), hs.map((h) => h.t).join(" | "));
       for (const h of hs) L15.check(`"${h.t}" is 32px Special Elite`, h.px === "32px" && /special elite/i.test(h.ff), `${h.px} ${h.ff}`);
       const gaps = tops.slice(1).map((t, i) => (t && tops[i] ? t.top - tops[i]!.bottom : -1));
       for (const [i, g] of gaps.entries()) L15.check(`gap ${i + 1} (${order[i]} → ${order[i + 1]}) ≥ 80`, g >= 80, g.toFixed(1));
-      L15.done(8);
+      L15.done(6);
 
       /* VV8-12 — icon labels on hover and keyboard focus; no title attribute */
       const L12 = new Ledger(`VV8-12-${vp.width}`);
-      const titles = await page.evaluate(() => [...document.querySelectorAll('[data-vv2="page"] [data-vv8="composer"] [title], [data-vv2="page"] [data-vv8="columns-sec"] [title]')].length);
-      L12.check("no title attribute in the card or the columns", titles === 0, String(titles));
+      const titles = await page.evaluate(() => [...document.querySelectorAll('[data-vv2="page"] [data-vv8="columns-sec"] [title]')].length);
+      L12.check("no title attribute in the columns", titles === 0, String(titles));
       for (const [probe, vid] of [["ia-use", id(1)], ["ia-edit", id(1)], ["ia-new", id(1)], ["ia-arch", id(1)]] as const) {
         const sel = `${col(vid)} [data-vv8="${probe}"]`;
         await page.locator(sel).first().hover(); await page.waitForTimeout(350);
@@ -279,55 +280,26 @@ for (const vp of VPS) {
       await page.mouse.move(2, 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       L12.done(9);
 
-      /* VV8-13 — the two "i" buttons */
+      /* VV8-13 — the two "i" buttons, in the New version panel (Versions v9) */
       const L13 = new Ledger(`VV8-13-${vp.width}`);
-      await toView(page, vis('[data-vv8="composer"]'));
+      await page.locator(vis('[data-vv2="new"]')).click();
+      await page.locator('[data-vv9="name"]').waitFor({ timeout: 10_000 }); await page.waitForTimeout(600);
       for (const [probe, want] of [["inf-from", TIP_FROM], ["inf-changes", TIP_CHANGES]] as const) {
-        const sel = vis(`[data-vv8="${probe}"]`);
+        const sel = `[data-journey="vv9-new"] [data-vv8="${probe}"]`;
         await page.locator(sel).hover(); await page.waitForTimeout(350);
         const h = await tipShown(page, sel);
         L13.check(`${probe}: hover shows the ref's text`, h.opacity > 0.9 && h.display !== "none" && h.content === want, JSON.stringify(h));
-        if (probe === "inf-from" && vp.width === 1512) await shot(page, "03-started-from-tip-1512");
         await keyFocus(page, sel);
         const f = await tipShown(page, sel);
         L13.check(`${probe}: keyboard focus shows it`, f.opacity > 0.9 && f.display !== "none" && f.content === want, JSON.stringify(f));
       }
-      await page.mouse.move(2, 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.mouse.move(2, 2);
       L13.done(4);
-
-      /* VV8-17 — the card's fields at least 44 tall */
-      const L17 = new Ledger(`VV8-17-${vp.width}`);
-      for (const probe of ["c-name", "c-from", "c-ch"]) {
-        const h = await page.locator(vis(`[data-vv8="${probe}"]`)).evaluate((e) => e.getBoundingClientRect().height).catch(() => -1);
-        L17.check(`${probe} at least 44px tall`, h >= 44 - 0.5, h.toFixed(1));
-      }
-      L17.done(3);
     });
 
-    test("selection: VV8-7, 14", async ({ page }) => {
+    test("selection: VV8-14", async ({ page }) => {
       await openBook(page, BOOK, vp);
-      if (M("VV8-7")) await page.evaluate(() => window.addEventListener("click", (e) => {
-        if (!(e.target as Element | null)?.closest('[data-vv8="tile-sel"]')) return;
-        const i = document.querySelector<HTMLInputElement>('[data-vv2="page"] [data-vv8="c-name"]');
-        if (!i) return;
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(i, "");
-        i.dispatchEvent(new Event("input", { bubbles: true }));
-      }, true));
       if (M("VV8-14")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest('[data-vv7="tl-row"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true));
-
-      /* VV8-7 — typed values survive selecting another column */
-      const L7 = new Ledger(`VV8-7-${vp.width}`);
-      await page.locator(vis('[data-vv8="c-name"]')).fill("Kept draft");
-      await page.locator(vis('[data-vv8="c-ch"]')).fill("Kept change"); await page.keyboard.press("Enter");
-      await page.locator(vis('[data-vv8="c-ch"]')).fill("Half typed");
-      await page.locator(`${col(id(1))} [data-vv8="tile-sel"]`).click(); await page.waitForTimeout(600);
-      await page.locator(`${col(id(0))} [data-vv8="tile-sel"]`).click(); await page.waitForTimeout(600);
-      const kept = { name: await page.locator(vis('[data-vv8="c-name"]')).inputValue(), text: await page.locator(vis('[data-vv8="c-ch"]')).inputValue(), list: await page.locator(vis('[data-vv8="c-item"]')).allInnerTexts() };
-      L7.check("the column selection moved", (await page.locator(`${col(id(0))}[data-selected="true"]`).count()) === 1, "");
-      L7.check("Name kept", kept.name === "Kept draft", kept.name);
-      L7.check("the change list kept", kept.list.join("|") === "Kept change", kept.list.join("|"));
-      L7.check("the half-typed change kept", kept.text === "Half typed", kept.text);
-      L7.done(4);
 
       /* VV8-14 — the tree and the timeline select the same column */
       const L14 = new Ledger(`VV8-14-${vp.width}`);
@@ -363,73 +335,24 @@ for (const vp of VPS) {
 test.describe("VV8 journeys @ 1512", () => {
   const vp = VPS[0];
 
-  test("VV8-4, 5 the Making changes card", async ({ page }) => {
+  test("VV8-5 the panel's errors", async ({ page }) => {
     await openBook(page, BOOK, vp);
-    if (M("VV8-4")) await page.evaluate(() => window.addEventListener("paste", (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, true));
-    if (M("VV8-5")) await css(page, '.vv7 [data-vv8="c-err"] { visibility: hidden !important; }');
+    if (M("VV8-5")) await css(page, '.v7j [data-vv9="err"] { visibility: hidden !important; }');
     const before = emu("ms", BOOK);
-    await toView(page, vis('[data-vv8="composer"]'));
-
+    await page.locator(vis('[data-vv2="new"]')).click();
+    await page.locator('[data-vv9="name"]').waitFor({ timeout: 10_000 }); await page.waitForTimeout(500);
     const L5 = new Ledger("VV8-5");
-    const err = async () => { const e = page.locator(vis('[data-vv8="c-err"]')); return (await e.isVisible().catch(() => false)) && (await e.evaluate((x) => getComputedStyle(x).visibility)) !== "hidden" ? (await e.innerText()).trim() : ""; };
-    await page.locator(vis('[data-vv8="c-save"]')).click(); await page.waitForTimeout(800);
-    L5.check('no name: "Give it a name first."', (await err()) === "Give it a name first.", await err());
+    const err = async () => { const e = page.locator('[data-vv9="err"]'); return (await e.isVisible().catch(() => false)) && (await e.evaluate((x) => getComputedStyle(x).visibility)) !== "hidden" ? (await e.innerText()).trim() : ""; };
+    await page.locator('[data-vv9="save"]').click(); await page.waitForTimeout(800);
+    L5.check('no name: "Give it a name first." in the footer', (await err()) === "Give it a name first.", await err());
+    L5.check("no name: focus moved to Name", await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.vv9 === "name"), "");
     L5.check("no name: nothing written", emu("ms", BOOK) === before, "");
-    await page.locator(vis('[data-vv8="c-name"]')).fill("Nothing changed");
-    await page.locator(vis('[data-vv8="c-save"]')).click(); await page.waitForTimeout(800);
-    L5.check('no change: "Add at least one change."', (await err()) === "Add at least one change.", await err());
+    await page.locator('[data-vv9="name"]').fill("Nothing changed");
+    await page.locator('[data-vv9="save"]').click(); await page.waitForTimeout(800);
+    L5.check('no change: "Add at least one change." in the footer', (await err()) === "Add at least one change.", await err());
+    L5.check("no change: focus moved to the change field", await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.vv9 === "ch"), "");
     L5.check("no change: nothing written", emu("ms", BOOK) === before, "");
-    L5.done(4);
-
-    const L4 = new Ledger("VV8-4");
-    const box = page.locator(vis('[data-vv8="c-ch"]'));
-    await box.fill("Cut the prologue again"); await box.press("Enter");
-    await box.fill("Named the harbour"); await box.press("Enter");
-    await box.focus();
-    await page.evaluate(() => {
-      const i = document.querySelector<HTMLInputElement>('[data-vv2="page"] [data-vv8="c-ch"]')!;
-      const dt = new DataTransfer(); dt.setData("text/plain", "- Tightened chapter two\n• Moved the storm\n3. Ended on the ledger");
-      i.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }));
-    });
-    await page.waitForTimeout(400);
-    const want = ["Cut the prologue again", "Named the harbour", "Tightened chapter two", "Moved the storm", "Ended on the ledger"];
-    const list = await page.locator(vis('[data-vv8="c-item"]')).allInnerTexts();
-    L4.check("five changes listed, bullets and numbers stripped", list.map((s) => s.trim()).join("|") === want.join("|"), list.join("|"));
-    L4.check('the hint: "5 changes so far. Keep typing to add another."', (await page.locator(vis('[data-vv8="c-hint"]')).innerText()).trim() === "5 changes so far. Keep typing to add another.", "");
-    await shot(page, "02-making-changes-1512");
-    await box.focus(); await box.press("Backspace"); await page.waitForTimeout(300);
-    const after = await page.locator(vis('[data-vv8="c-item"]')).allInnerTexts();
-    L4.check("Backspace in the empty box returns the last change to it", after.length === 4 && (await box.inputValue()) === "Ended on the ledger", `${after.length} · "${await box.inputValue()}"`);
-    L4.check("nothing written", emu("ms", BOOK) === before, "");
-    L4.done(4);
-  });
-
-  test("VV8-6 a saved version gets its column", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    if (M("VV8-6")) await page.evaluate(() => document.addEventListener("focusin", (e) => { if ((e.target as Element | null)?.matches?.('[data-vv8="add-in"]')) (e.target as HTMLElement).blur(); }, true));
-    const L = new Ledger("VV8-6");
-    const before = emu("ms", BOOK);
-    await toView(page, vis('[data-vv8="composer"]'));
-    await page.locator(vis('[data-vv8="c-name"]')).fill("Shorter middle");
-    await page.locator(vis('[data-vv8="c-name"]')).press("Enter");
-    await page.locator(vis('[data-vv8="c-ch"]')).fill("Cut chapter nine"); await page.keyboard.press("Enter");
-    await page.keyboard.press("Enter"); // the empty box saves, now it is valid
-    await expect(page.locator(vis('[data-vv8="col"]'))).toHaveCount(live().length + 1, { timeout: 15_000 });
-    await page.waitForTimeout(1600);
-    await shot(page, "04-saved-1512");
-    const ms = JSON.parse(emu("ms", BOOK));
-    const nv = ms.bookVersions.find((x: { name: string }) => x.name === "Shorter middle");
-    L.check("stored, from the version in use, with its change", nv?.parentId === F[BOOK].inUse && nv?.changes?.join() === "Cut chapter nine", JSON.stringify(nv));
-    const c = (await colsNow(page)).find((x) => x.id === nv?.id);
-    L.check("its column is selected", !!c?.sel, JSON.stringify(c && { sel: c.sel }));
-    L.check("its column is in view, sideways and on the page", !!c?.inBox && !!c?.inPage, JSON.stringify(c && { inBox: c.inBox, inPage: c.inPage }));
-    const focus = await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return { probe: a?.dataset.vv8 ?? null, col: a?.closest<HTMLElement>('[data-vv8="col"]')?.dataset.id ?? null }; });
-    L.check('the cursor is in its "Add a change"', focus.probe === "add-in" && focus.col === nv?.id, JSON.stringify(focus));
-    L.check('the toast: "Shorter middle saved."', (await toastText(page)).includes("Shorter middle saved."), await toastText(page));
-    await toastUndo(page);
-    const end = emu("ms", BOOK);
-    L.check("Undo restores the snapshot", end === before, end === before ? "equal" : "differs");
-    L.done(6);
+    L5.done(6);
   });
 
   test("VV8-8 add and remove a change", async ({ page }) => {

@@ -1,0 +1,32 @@
+[
+ {
+  "where": "no name: \"Give it a name first.\" in the footer",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "no name: focus moved to Name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no name: nothing written",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no change: \"Add at least one change.\" in the footer",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "no change: focus moved to the change field",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no change: nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

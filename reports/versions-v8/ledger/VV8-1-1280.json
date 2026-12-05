@@ -5,9 +5,14 @@
   "detail": ""
  },
  {
-  "where": "card → columns → tree → timeline → shelf, top to bottom",
+  "where": "no Making changes card (Versions v9)",
   "ok": true,
-  "detail": "387 < 788 < 1985 < 2859 < 3513"
+  "detail": ""
+ },
+ {
+  "where": "columns → tree → timeline → shelf, top to bottom",
+  "ok": true,
+  "detail": "411 < 1543 < 2417 < 3071"
  },
  {
   "where": "no founding band",

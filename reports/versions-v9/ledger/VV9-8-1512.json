@@ -1,0 +1,37 @@
+[
+ {
+  "where": "every tree card the same height (±1)",
+  "ok": true,
+  "detail": "278.0,278.0,278.0,278.0,278.0"
+ },
+ {
+  "where": "Original: the steps sit inside, above the foot, one line each",
+  "ok": true,
+  "detail": "needs 278 of 278"
+ },
+ {
+  "where": "Prologue cut: the steps sit inside, above the foot, one line each",
+  "ok": true,
+  "detail": "needs 278 of 278"
+ },
+ {
+  "where": "Fast-paced opening: the steps sit inside, above the foot, one line each",
+  "ok": true,
+  "detail": "needs 278 of 278"
+ },
+ {
+  "where": "Dual timeline: the steps sit inside, above the foot, one line each",
+  "ok": true,
+  "detail": "needs 278 of 278"
+ },
+ {
+  "where": "World-building first: the steps sit inside, above the foot, one line each",
+  "ok": true,
+  "detail": "needs 278 of 278"
+ },
+ {
+  "where": "no sideways page scroll",
+  "ok": true,
+  "detail": "{\"sw\":1424,\"cw\":1424,\"doc\":0}"
+ }
+]
