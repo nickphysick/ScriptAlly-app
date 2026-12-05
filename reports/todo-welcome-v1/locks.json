@@ -1814,7 +1814,10 @@
    "drop": null,
    "then": true,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1835,7 +1838,10 @@
    "drop": null,
    "then": true,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1856,7 +1862,10 @@
    "drop": "then",
    "then": false,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1876,7 +1885,10 @@
    "drop": null,
    "then": true,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1897,7 +1909,10 @@
    "drop": "then",
    "then": false,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1917,7 +1932,10 @@
    "drop": "then",
    "then": false,
    "line": true,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1937,7 +1955,10 @@
    "drop": "line",
    "then": false,
    "line": false,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1956,7 +1977,10 @@
    "drop": "line",
    "then": false,
    "line": false,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1975,7 +1999,10 @@
    "drop": "line",
    "then": false,
    "line": false,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -1994,7 +2021,10 @@
    "drop": "line",
    "then": false,
    "line": false,
+   "reason": true,
+   "hasReason": true,
    "groups": true,
+   "always": [],
    "over": 0,
    "wqOver": 0,
    "colOver": 0,
@@ -2010,15 +2040,18 @@
    "sideways": 0
   },
   "1280x620": {
-   "drop": "line",
+   "drop": "reason",
    "then": false,
    "line": false,
+   "reason": false,
+   "hasReason": true,
    "groups": true,
-   "over": 16,
+   "always": [],
+   "over": 0,
    "wqOver": 0,
    "colOver": 0,
-   "cut": 16,
-   "room": -16,
+   "cut": -24,
+   "room": 24,
    "gaps": [
     18,
     22
@@ -2029,18 +2062,20 @@
    "sideways": 0
   },
   "1280x580": {
-   "drop": "line",
+   "drop": "groups",
    "then": false,
    "line": false,
-   "groups": true,
-   "over": 56,
+   "reason": false,
+   "hasReason": true,
+   "groups": false,
+   "always": [],
+   "over": 0,
    "wqOver": 0,
    "colOver": 0,
-   "cut": 56,
-   "room": -56,
+   "cut": -100,
+   "room": 100,
    "gaps": [
-    18,
-    22
+    18
    ],
    "h": 284,
    "w": 578,
@@ -2048,18 +2083,20 @@
    "sideways": 0
   },
   "1280x560": {
-   "drop": "line",
+   "drop": "groups",
    "then": false,
    "line": false,
-   "groups": true,
-   "over": 76,
+   "reason": false,
+   "hasReason": true,
+   "groups": false,
+   "always": [],
+   "over": 0,
    "wqOver": 0,
    "colOver": 0,
-   "cut": 76,
-   "room": -76,
+   "cut": -80,
+   "room": 80,
    "gaps": [
-    18,
-    22
+    18
    ],
    "h": 264,
    "w": 578,
@@ -3439,16 +3476,7 @@
    "rr": 1
   },
   "moved": 0,
-  "wrong": [
-   "line own “Update the bio paragraph” 40: the slip says “”",
-   "line own “Book a one-to-one at the writing festival” 43: the slip says “”",
-   "line own “Zz td51 probe task-zztd51i3mvgv7nze” 46: the slip says “”",
-   "line own “Zz td51 probe task-zztd51i3mvd0hg51” 48: the slip says “”",
-   "line own “Comp idea: the lighthouse keeper one. Check its publication year” 50: the slip says “”",
-   "line own “Read chapters 1–3 aloud” 51: the slip says “”",
-   "line own “Reread the O'Rourke pages before Thursday” 66: the slip says “”",
-   "line own “Chase the Blaine partial” 73: the slip says “”"
-  ]
+  "wrong": []
  },
  "W4.1280": {
   "r": {
@@ -4846,5 +4874,23 @@
    "quiet",
    "send"
   ]
- }
+ },
+ "W3": [
+  {
+   "kind": "partial",
+   "when": "today",
+   "key": "task-partial-seed-query-20",
+   "n0": 13,
+   "n1": 12,
+   "gone": true
+  },
+  {
+   "kind": "full",
+   "when": "yesterday",
+   "key": "task-full-seed-cal-passed865-q",
+   "n0": 13,
+   "n1": 12,
+   "gone": true
+  }
+ ]
 }

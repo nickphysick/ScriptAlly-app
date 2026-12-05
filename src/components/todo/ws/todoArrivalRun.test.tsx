@@ -18,6 +18,7 @@ import {
 } from "../../../lib/todoArrival";
 import { LINE_TICKS, cappedLine, needLine, startWords } from "../../../lib/todoStart3";
 import { byWaited, type WsTask } from "../../../lib/todoWs";
+import { START_DROPS } from "./wsStartFit";
 
 const DAY = 86400000;
 const iso = (d: number) => new Date(Date.now() + d * DAY).toISOString();
@@ -232,5 +233,25 @@ describe("the load outline is in v3's shape", () => {
     expect(h.match(/data-twl="row"/g)).toHaveLength(2);
     expect(h.match(/data-twl="cell"/g)).toHaveLength(4);
     expect(h).not.toMatch(/twa-|>[A-Za-z]/);
+  });
+});
+
+/* To-do welcome v1 (Nick, 5 Dec): nothing is ever clipped and nothing scrolls — what steps aside, in one order, each step
+   keeping the ones before it; the greeting, the count line and First up's glyph, title and Start are never named */
+describe("Where to start: what steps aside when the column is short", () => {
+  const css = readFileSync(join(__dirname, "todoStart3.css"), "utf8");
+  const hides = (sel: string) => START_DROPS.filter((d) => {
+    const rule = [...css.matchAll(/([^{}]+)\{\s*display:\s*none;\s*\}/g)].find((m) => m[1].includes(sel) && m[1].includes("data-tsv-drop"));
+    return !!rule && rule[1].includes(`[data-tsv-drop="${d}"]`);
+  });
+  it("the order is Then, the line, the reason, the groups", () => expect([...START_DROPS]).toEqual(["then", "line", "reason", "groups"]));
+  it("each step hides its own part and keeps every one before it", () => {
+    expect(hides(".tsv-then")).toEqual(["then", "line", "reason", "groups"]);
+    expect(hides(".tsv-line")).toEqual(["line", "reason", "groups"]);
+    expect(hides(".tsv-fu > small")).toEqual(["reason", "groups"]);
+    expect(hides(".tsv-grp")).toEqual(["groups"]);
+  });
+  it("nothing always shown is ever hidden by a step", () => {
+    for (const m of css.matchAll(/([^{}]*data-tsv-drop[^{}]*)\{([^}]*)\}/g)) if (/display:\s*none/.test(m[2])) expect(m[1]).not.toMatch(/tsv-hi|\[data-tsv="(greeting|need|first-title)"\]|tws-go|tsv-fav|tsv-ft|tsv-first\b(?! )/);
   });
 });
