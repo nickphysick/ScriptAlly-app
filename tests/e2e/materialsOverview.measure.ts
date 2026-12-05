@@ -619,6 +619,36 @@ test("MOV-T motion on: each panel starts as its top edge enters and is final wit
   expect(t.filter((x) => !x.atLoad).every((x) => x.ms === null || x.ms > 900), "the planted delay is seen on every panel scrolled in").toBe(true);
 });
 
+/* v3.1 Phase 3 — the tile grid at 900 and 768: how many cells are empty, and whether the tab order (the DOM order of
+   the tiles' buttons) reads in the on-screen order (top, then left). Run as shipped and with `grid-auto-flow: dense`
+   planted, so the report can say what dense would do. */
+function gridProbe() {
+  const ov = [...document.querySelectorAll<HTMLElement>(".mov .mov-ov")].find((e) => e.getBoundingClientRect().width > 0)!;
+  const cols = getComputedStyle(ov).gridTemplateColumns.split(" ").filter(Boolean).length;
+  const tiles = [...ov.children] as HTMLElement[];
+  const name = (e: HTMLElement) => (e.dataset.mov ?? "?").replace(/^tile-/, "").replace(/-wrap$/, "");
+  const spans = tiles.map((t) => Math.round(t.getBoundingClientRect().width / (ov.getBoundingClientRect().width / cols)));
+  const tops = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().top)))].sort((x, y) => x - y);
+  const holes = tops.length * cols - spans.reduce((x, y) => x + y, 0);
+  const reading = [...tiles].sort((x, y) => Math.round(x.getBoundingClientRect().top) - Math.round(y.getBoundingClientRect().top) || x.getBoundingClientRect().left - y.getBoundingClientRect().left).map(name);
+  const tab = [...new Set([...ov.querySelectorAll<HTMLElement>("button")].filter((b) => b.tabIndex >= 0).map((b) => name(b.closest<HTMLElement>(".mov-ov > *")!)))];
+  return { cols, rows: tops.length, holes, reading, tab };
+}
+test("MOV-GRID at 900 and 768: empty tile cells and tab order, as shipped and with dense planted (report)", async ({ page }) => {
+  test.setTimeout(240_000);
+  const lines: string[] = [];
+  for (const [state, msId] of STATES) for (const w of [900, 768]) {
+    await openState(page, msId, { width: w, height: 900 });
+    const g = await page.evaluate(gridProbe);
+    await page.addStyleTag({ content: ".mov .mov-ov { grid-auto-flow: dense !important }" });
+    const d = await page.evaluate(gridProbe);
+    lines.push(`${state} ${w}: shipped ${g.cols} cols × ${g.rows} rows, ${g.holes} empty, reading ${g.reading.join(">")}, tab ${g.tab.join(">")} · dense ${d.rows} rows, ${d.holes} empty, reading ${d.reading.join(">")}, tab order ${d.reading.join() === d.tab.join() ? "matches" : "DOES NOT match"}`);
+    /* as shipped, tab order always reads in screen order */
+    expect(g.tab, `${state} ${w} shipped tab order`).toEqual(g.reading);
+  }
+  console.log("[MOV-GRID]\n  " + lines.join("\n  "));
+});
+
 test("MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px", async ({ page }) => {
   await openState(page, "seed-ms-1", SIZES[1]);
   const nav = page.locator(".mov-jnav").first();
