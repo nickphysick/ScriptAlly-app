@@ -227,9 +227,11 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
 /** motion only when the writer has not asked for less, and the browser can tell us what is in view */
 const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 /** a count: its final number in the markup; sent `mov-count`, it shows 0 at once and runs up from zero after `delay`
- *  (900ms, easing out). Step 5's count waits 500ms for its panel; the tiles' run at once (v3). The listener is a LAYOUT
- *  effect so the page's own layout effect can reach it before the first paint (the tiles never flash their final number). */
-const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 500, className }) => {
+ *  over COUNT_MS, easing out (v3.1: 450ms). Step 5's count starts 120ms after its panel; the tiles' run at once (v3).
+ *  The listener is a LAYOUT effect so the page's own layout effect can reach it before the first paint (the tiles
+ *  never flash their final number). */
+export const COUNT_MS = 450;
+const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 120, className }) => {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState<number | null>(null);
   useLayoutEffect(() => {
@@ -241,7 +243,7 @@ const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({
       setV(0);
       timer = window.setTimeout(() => {
         let t0 = 0;
-        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
+        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / COUNT_MS); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }, delay);
     };
@@ -388,7 +390,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
       if (now) el.classList.add("is-now");
       else el.querySelector("[data-count]")?.dispatchEvent(new CustomEvent("mov-count"));
     };
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -16% 0px" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px", threshold: 0.04 }); /* v3.1: a panel starts as its top edge enters the viewport */
     parts.forEach((p) => io.observe(p));
     const onFocus = (e: FocusEvent) => {
       const pn = (e.target as Element).closest?.(".mov-pn");
