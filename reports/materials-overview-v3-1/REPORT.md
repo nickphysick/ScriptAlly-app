@@ -10,6 +10,13 @@
 4. **"The dev line is …-vv8f (index-Dpbw03jt.js)."** That was true at Step 0. Dev moved to `…-vv8f-vv8h` @ 27589418c (index-CnAFTp6L.js, the Versions heading copy) while this ran, so v3.1 is merged onto that.
 5. **"Remove the other repaint forcers."** On this page there were none besides the drawings' drop shadow. The one other forcer found, `backdrop-filter` on `div.os-tip`, is the dashboard's tooltip (`src/components/dashboard/oneScreen.css`), not this page's, and is left alone.
 
+## Addendum — Nick's rulings (5 Dec, later)
+
+- **Tiles ≤900px:** no reordering. Versions and Packages now span both columns, so the rows are Versions / Query letters / Synopsis + Also sends / Packages.
+  - MOV-GRID on the emulator: 2 columns × 4 rows, 0 empty cells, tab order = screen order, at 900 and 768 in Day one, Everyday and Busy.
+  - A planted single-column Packages leaves 1 empty cell and is caught.
+- **Offline with nothing cached:** the skeleton stays, as built.
+
 ## 2. Line, branch, commits, bundle
 
 - **Dev served at Step 0:** `dev/line-…-mov3-tw11-vv8f` @ 4c4c78915, `index-Dpbw03jt.js`. It contains v3 (1c09e087f); v3's report commit 0c4350417 is docs only and is not in it.

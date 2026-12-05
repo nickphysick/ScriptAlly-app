@@ -619,9 +619,9 @@ test("MOV-T motion on: each panel starts as its top edge enters and is final wit
   expect(t.filter((x) => !x.atLoad).every((x) => x.ms === null || x.ms > 900), "the planted delay is seen on every panel scrolled in").toBe(true);
 });
 
-/* v3.1 Phase 3 — the tile grid at 900 and 768: how many cells are empty, and whether the tab order (the DOM order of
-   the tiles' buttons) reads in the on-screen order (top, then left). Run as shipped and with `grid-auto-flow: dense`
-   planted, so the report can say what dense would do. */
+/* v3.1 Phase 3 (Nick's ruling, 5 Dec) — the tile grid at 900 and 768: Versions and Packages span both columns, so the
+   rows are Versions / Query letters / Synopsis + Also sends / Packages. No empty cell, and the tab order (the DOM order
+   of the tiles' buttons) is the on-screen order (top, then left). */
 function gridProbe() {
   const ov = [...document.querySelectorAll<HTMLElement>(".mov .mov-ov")].find((e) => e.getBoundingClientRect().width > 0)!;
   const cols = getComputedStyle(ov).gridTemplateColumns.split(" ").filter(Boolean).length;
@@ -632,21 +632,27 @@ function gridProbe() {
   const holes = tops.length * cols - spans.reduce((x, y) => x + y, 0);
   const reading = [...tiles].sort((x, y) => Math.round(x.getBoundingClientRect().top) - Math.round(y.getBoundingClientRect().top) || x.getBoundingClientRect().left - y.getBoundingClientRect().left).map(name);
   const tab = [...new Set([...ov.querySelectorAll<HTMLElement>("button")].filter((b) => b.tabIndex >= 0).map((b) => name(b.closest<HTMLElement>(".mov-ov > *")!)))];
-  return { cols, rows: tops.length, holes, reading, tab };
+  const rowsRead = tops.map((t) => tiles.filter((x) => Math.round(x.getBoundingClientRect().top) === t).sort((x, y) => x.getBoundingClientRect().left - y.getBoundingClientRect().left).map(name).join(" ")).join(" | ");
+  return { cols, rows: tops.length, holes, reading, tab, rowsRead };
 }
-test("MOV-GRID at 900 and 768: empty tile cells and tab order, as shipped and with dense planted (report)", async ({ page }) => {
+test("MOV-GRID at 900 and 768: four rows, no empty tile cell, tab order is screen order; a missing span is caught", async ({ page }) => {
   test.setTimeout(240_000);
-  const lines: string[] = [];
+  const ROWS = "versions | letters | synopsis extras | packages";
   for (const [state, msId] of STATES) for (const w of [900, 768]) {
     await openState(page, msId, { width: w, height: 900 });
     const g = await page.evaluate(gridProbe);
-    await page.addStyleTag({ content: ".mov .mov-ov { grid-auto-flow: dense !important }" });
-    const d = await page.evaluate(gridProbe);
-    lines.push(`${state} ${w}: shipped ${g.cols} cols × ${g.rows} rows, ${g.holes} empty, reading ${g.reading.join(">")}, tab ${g.tab.join(">")} · dense ${d.rows} rows, ${d.holes} empty, reading ${d.reading.join(">")}, tab order ${d.reading.join() === d.tab.join() ? "matches" : "DOES NOT match"}`);
-    /* as shipped, tab order always reads in screen order */
-    expect(g.tab, `${state} ${w} shipped tab order`).toEqual(g.reading);
+    console.log(`[MOV-GRID] ${state} ${w}: ${g.cols} cols × ${g.rows} rows, ${g.holes} empty, rows ${g.rowsRead}, reading ${g.reading.join(">")}, tab ${g.tab.join(">")}`);
+    expect(g.cols, `${state} ${w} columns`).toBe(2);
+    expect(g.holes, `${state} ${w} empty cells`).toBe(0);
+    expect(g.rowsRead, `${state} ${w} rows`).toBe(ROWS);
+    expect(g.tab, `${state} ${w} tab order`).toEqual(g.reading);
   }
-  console.log("[MOV-GRID]\n  " + lines.join("\n  "));
+  /* the planted break: Packages back to one column leaves a hole */
+  await openState(page, "seed-ms-1", { width: 900, height: 900 });
+  await page.addStyleTag({ content: '.mov .mov-ov > [data-mov="tile-packages"] { grid-column: auto !important }' });
+  const p = await page.evaluate(gridProbe);
+  console.log(`[MOV-GRID] planted single-column Packages: ${p.holes} empty`);
+  expect(p.holes).toBeGreaterThan(0);
 });
 
 /* v3.1 Phase 4 — data held in loading. Every Firestore listen carrying queries, packages or versions is held 14s from a
