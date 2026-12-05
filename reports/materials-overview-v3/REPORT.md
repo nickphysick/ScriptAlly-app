@@ -38,7 +38,12 @@ Ref: `design-refs/materials-overview-v3.html`, SHA256 `3ce91b89c28a20867f0a7f306
   | `b67ee9903` | Phase 5: stand-in drawings, navigator hidden over the tiles |
   | (measure commit) | the v3 measurements, shots, this report, the decisions section |
 
-- Dev after deploy: see the deploy note at the end of this report.
+- While this ran, dev moved on: it served `index-CZ424p0g.js` from `…-ncp1-tw1-vv8` @ `1f30c26ca` (To-do welcome v1 plus Versions v8, deployed by those sessions). So v3 was merged onto that line as a new branch: `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3` @ `2880f51f4`.
+  - The merge was clean. ArtSlot.tsx carries both sides.
+  - On the merged tree: tsc 0, build clean, the materials, artSlots and versions specs green (105).
+- **Dev now serves `index-CeCA9TYS.js`**, built from a clean detached checkout of the pushed `2880f51f4` (hosting only, scriptally-dev). The served hash was checked before (CZ424p0g) and after.
+- The emulator measurements above ran on `materials-overview-v3` itself, before the merge; they were not re-run on the merged line.
+- Deployed-dev check with a real dev account: pending. The browser pane was signed out of dev, and the sign-in is Nick's.
 
 ## 3. Baseline vs final
 
