@@ -4,6 +4,8 @@
  *
  * VV7 — Versions v7's locks on the rendered page (design-refs/versions-v7), at 1512 × 900 and 1280 × 800, over the
  * emulator's harness account with tests/e2e/vv7Emu.mjs's books (seeded once, before the run).
+ * Versions v8 (5 Dec) retired VV7-9, 13, 17, 18 and the screens test with the open sheet, the New version panel and
+ * the Picker (tests/e2e/RETIRED-versions-v8.md, and the VV8 locks that replace them); VV7-12 and 14 are re-pointed.
  *
  *   VV7-1  Original's card is the top-left card; Prologue cut is on Original's row; World-building first is lower
  *   VV7-2  every card's box has the same height (±1) and no descendant's box extends outside it
@@ -14,18 +16,10 @@
  *   VV7-6  the navy path runs from the open version to Original; selecting another version moves it
  *   VV7-7  funnels share one scale: fewer sent draws a shorter first band than the most-sent, in proportion
  *   VV7-8  no horizontal page overflow; the tree box scrolls only when cards would go under 216
- *   VV7-9  selecting a card shows the open sheet for it and the clicked card stays in view
  *   VV7-10 arrow keys: Left parent, Right first child, Up / Down the nearest card in the row above / below
  *   VV7-11 timeline rows = live versions; marks = that version's sent (Withdrawn left off, as on the card: follow-up, 3 Dec)
  *   VV7-12 Archive then Bring back restores the version, its parent link and its queries; Undo restores the snapshot
- *   VV7-13 New version from this preselects its parent; the saved version becomes the open version
  *   VV7-14 Pick them shows the "saved … after you sent" line only when the version was saved after the queried day
- *   VV7-17 the swap button on an open version's query row changes that query's version: it leaves one version's list and
- *          counts and joins the other's, the "saved … after you sent" line shows for a later version, and Undo puts
- *          both back (ruling 4, 3 Dec)
- *   VV7-18 the open sheet's {n} ("Latest 6 of {n}", "See all {n}", else its row count) equals the card's sent for every
- *          live version: Withdrawn is left out of both (ruling 8, 3 Dec); and each version's timeline marks equal its
- *          card's sent (follow-up, 3 Dec)
  *   H1, H2 (re-pointed from v6): the navy header's edges and top equal the Query Centre's (±1), its height the shared
  *          header's 227 (±1); the slim bar past it
  *
@@ -46,7 +40,7 @@ test.describe.configure({ mode: process.env.VV7_MUTATE ? "default" : "serial" })
 test.setTimeout(300_000);
 const DIR = "reports/versions-v7";
 const MUT = process.env.VV7_MUTATE ?? "";
-const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-7", "VV7-8", "VV7-9", "VV7-10", "VV7-11", "VV7-12", "VV7-13", "VV7-14", "VV7-17", "VV7-18", "H1", "H2"];
+const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-7", "VV7-8", "VV7-10", "VV7-11", "VV7-12", "VV7-14", "H1", "H2"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV7_SHOTS === "1";
@@ -257,7 +251,11 @@ for (const vp of VPS) {
       const a = await ov();
       L8.check("no horizontal overflow in the scroller", a.sw <= a.cw + 1, `${a.sw} vs ${a.cw}`);
       L8.check("none in the document", a.doc <= 1, String(a.doc));
-      L8.check(`cards at least ${CARD_MIN}: the tree box does not scroll`, a.cardW >= CARD_MIN && a.scroll === "false" && a.bsw <= a.bcw + 1, JSON.stringify(a));
+      /* re-pointed for Versions v8: the tree now sits in a padded container, so at 1280 its box is ~22px too narrow
+         for the cards above the minimum. The rule is the tree's own: wider than the minimum → no scroll; held AT the
+         minimum → the box scrolls (and the page still does not) */
+      L8.check(`cards above ${CARD_MIN} do not scroll; held at ${CARD_MIN} the box scrolls`,
+        (a.cardW > CARD_MIN && a.scroll === "false" && a.bsw <= a.bcw + 1) || (a.cardW === CARD_MIN && a.scroll === "true" && a.bsw > a.bcw), JSON.stringify(a));
       /* squeeze the box until the cards would go under the minimum: now, and only now, it scrolls sideways */
       await css(page, '.vv7 [data-vv7="tree-box"] { max-width: 700px; }'); await page.waitForTimeout(600);
       const b = await ov();
@@ -278,11 +276,10 @@ for (const vp of VPS) {
       if (SHOTS && !MUT) { await page.locator(vis('[data-vv7="timeline"]')).scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await shot(page, `01b-timeline-${vp.width}`); }
     });
 
-    test("selection and hover: VV7-5, 6, 9, 10", async ({ page }) => {
+    test("selection and hover: VV7-5, 6, 10", async ({ page }) => {
       await openBook(page, BOOK, vp);
       if (M("VV7-5")) await css(page, ".ql5-pop.v7-hp { display: none !important; }");
       if (M("VV7-6")) await css(page, ".vv7 .v7-ln.on { stroke: #c9c0b2 !important; stroke-width: 2px !important; }");
-      if (M("VV7-9")) await css(page, ".vv7 .v7-sheet--open { margin-top: 3000px !important; }");
       if (M("VV7-10")) await page.evaluate(() => window.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); }, true));
 
       /* VV7-5 — three ways in, each "From {parent} to {name}" and the changes */
@@ -335,24 +332,6 @@ for (const vp of VPS) {
       await pathNow("World-building first selected", id(3));
       L6.done(6);
 
-      /* VV7-9 — the open sheet shows, the clicked card stays */
-      const L9 = new Ledger(`VV7-9-${vp.width}`);
-      await page.locator(hit(id(1))).click(); await page.waitForTimeout(400);
-      await scroller(page, 0);
-      await page.locator(hit(id(3))).click(); await page.waitForTimeout(1200);
-      const g = await page.evaluate(({ rs, c }) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        const sc = r.closest<HTMLElement>(".wpg-scroll")!;
-        const stuck = parseFloat(getComputedStyle(r.closest<HTMLElement>(".wpg")!).getPropertyValue("--wpg-stuck-h")) || 0;
-        const s = sc.getBoundingClientRect(), k = r.querySelector<HTMLElement>(c)!.getBoundingClientRect(), o = r.querySelector<HTMLElement>('[data-vv7="open"]')!.getBoundingClientRect();
-        return { top: s.top + stuck, bottom: Math.min(s.bottom, innerHeight), card: [k.top, k.bottom], open: o.top, name: r.querySelector<HTMLElement>('[data-vv7="open-name"]')?.innerText ?? "" };
-      }, { rs: ROOT, c: `[data-vv7="card"][data-id="${id(3)}"]` });
-      L9.check("the open sheet is World-building first", g.name === byId(id(3)).name, g.name);
-      L9.check("the open sheet's top is on screen", g.open >= g.top - 1 && g.open < g.bottom - 40, JSON.stringify(g));
-      L9.check("the clicked card's top stays in view", g.card[0] >= g.top - 1 && g.card[0] < g.bottom, JSON.stringify(g));
-      L9.done(3);
-      await scroller(page, 0);
-
       /* VV7-10 — arrow keys */
       const L10 = new Ledger(`VV7-10-${vp.width}`);
       await page.locator(hit(id(2))).click(); await page.waitForTimeout(400);
@@ -385,8 +364,9 @@ test.describe("VV7 journeys @ 1512", () => {
     const target = byId(id(3));
     L.check("the fixture: World-building first has queries and a parent", target.sent > 0 && target.parentId === id(0), JSON.stringify(target));
     const before = emu("ms", BOOK);
-    await page.locator(hit(target.id)).click(); await page.waitForTimeout(500);
-    await page.locator(vis('[data-vv7="archive"]')).click(); await page.waitForTimeout(400);
+    /* re-pointed for Versions v8: Archive is the column's icon button (v7's open sheet is retired) */
+    await page.locator(hit(target.id)).click(); await page.waitForTimeout(800);
+    await page.locator(vis(`[data-vv8="col"][data-id="${target.id}"] [data-vv8="ia-arch"]`)).click(); await page.waitForTimeout(400);
     await shot(page, "06-archive-1512");
     await page.locator('[data-ql5="arch-pop"] [data-vv7="arch-go"]').click();
     await expect(page.locator(vis('[data-vv7="card"]'))).toHaveCount(live().length - 1, { timeout: 15_000 });
@@ -419,57 +399,12 @@ test.describe("VV7 journeys @ 1512", () => {
     }
   });
 
-  test("VV7-13 New version from this", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    if (M("VV7-13")) await page.evaluate(() => window.addEventListener("click", (e) => {
-      const t = (e.target as Element | null)?.closest('[data-vv7="new-from"]');
-      if (!t) return;
-      e.stopImmediatePropagation(); e.preventDefault();
-      document.querySelector<HTMLButtonElement>('[data-vv2="page"] [data-wsnh-page="versions"] [data-vv2="new"]')?.click();
-    }, true));
-    const L = new Ledger("VV7-13");
-    const before = emu("ms", BOOK);
-    const from = byId(id(1));
-    await page.locator(hit(from.id)).click(); await page.waitForTimeout(500);
-    await shot(page, "04-open-version-1512");
-    await page.locator(vis('[data-vv7="new-from"]')).click(); await page.waitForTimeout(700);
-    const pressed = await page.locator('[data-vv7j="new"] [data-vv7j="from-chip"][aria-pressed="true"]').evaluateAll((es) => es.map((e) => e.getAttribute("data-id")));
-    L.check(`preselects ${from.name}`, pressed.join() === from.id, pressed.join() || "none");
-    await page.locator('[data-vv7j="name"]').fill("Shorter middle");
-    /* ruling 3: Save with no change says so inline, under the changes field, and no toast */
-    const toasts0 = await page.locator(".sa-toast:visible").count();
-    await page.locator('[data-vv7j="save"]').click(); await page.waitForTimeout(500);
-    const need = page.locator('[data-vv7j="new"] [data-vv7j="need-change"]');
-    const needOk = await need.isVisible().catch(() => false) && (await need.innerText()) === "Add at least one change.";
-    const under = await page.evaluate(() => {
-      const i = document.querySelector<HTMLElement>('[data-vv7j="new"] [data-vv7j="change-in"]'), n = document.querySelector<HTMLElement>('[data-vv7j="new"] [data-vv7j="need-change"]');
-      return !!i && !!n && n.getBoundingClientRect().top >= i.getBoundingClientRect().bottom - 1 && n.getBoundingClientRect().top - i.getBoundingClientRect().bottom < 40;
-    });
-    L.check("Save with no change: \"Add at least one change.\" inline under the changes field, no toast", needOk && under && (await page.locator(".sa-toast:visible").count()) === toasts0, `${needOk} ${under}`);
-    await page.locator('[data-vv7j="change-in"]').fill("Cut chapter nine");
-    await page.locator('[data-vv7j="change-add"]').click();
-    await shot(page, "07-new-version-1512");
-    await page.locator('[data-vv7j="save"]').click();
-    await expect(page.locator(vis('[data-vv7="card"]'))).toHaveCount(live().length + 1, { timeout: 15_000 });
-    await page.waitForTimeout(600);
-    await shot(page, "08-saved-1512");
-    const name = await page.locator(vis('[data-vv7="open-name"]')).innerText();
-    L.check("the saved version is the open version", name === "Shorter middle", name);
-    const ms = JSON.parse(emu("ms", BOOK));
-    const nv = ms.bookVersions.find((x: { name: string }) => x.name === "Shorter middle");
-    L.check(`stored with ${from.name} as its parent`, nv?.parentId === from.id, JSON.stringify(nv));
-    L.check("the version in use did not change (the toggle was off)", ms.inUseBookVersionId === F[BOOK].inUse, String(ms.inUseBookVersionId));
-    await toastUndo(page);
-    const end = emu("ms", BOOK);
-    L.check("Undo restores the snapshot", end === before, end === before ? "equal" : "differs");
-    L.done(6);
-  });
-
   test("VV7-14 Pick them: the late line", async ({ page }) => {
     await openBook(page, BOOK, vp);
     if (M("VV7-14")) await css(page, ".v7j-late { display: none !important; }");
     const L = new Ledger("VV7-14");
-    await page.locator(vis('[data-vv7="pick"]')).click(); await page.waitForTimeout(700);
+    /* re-pointed for Versions v8: "Pick them" is on the v8 notice */
+    await page.locator(vis('[data-vv8="pick"]')).click(); await page.waitForTimeout(700);
     const rows = page.locator('[data-vv7j="pick"] [data-vv7j="row"]');
     const n = await rows.count();
     L.check("one row per query with no version", n === F[BOOK].unrecorded && n > 0, `${n} vs ${F[BOOK].unrecorded}`);
@@ -494,108 +429,4 @@ test.describe("VV7 journeys @ 1512", () => {
     L.done(n + 3);
   });
 
-  test("VV7-17 Change a sent query's version", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    if (M("VV7-17")) await page.evaluate(() => window.addEventListener("click", (e) => {
-      if ((e.target as Element | null)?.closest('[data-vv2="pick-save"]')) { e.stopImmediatePropagation(); e.preventDefault(); }
-    }, true));
-    const L = new Ledger("VV7-17");
-    const from = byId(id(1)), to = byId(id(0)), later = byId(id(4));
-    L.check("the fixture: Prologue cut and Original both have queries", from.sent > 0 && to.sent > 0 && later.saved > from.saved, `${from.sent} ${to.sent}`);
-    const sentOf = async (vid: string) => { const t = await page.locator(`${card(vid)} [data-vv7="card-fig"]`).innerText({ timeout: 15_000 }).catch(() => ""); return Number(/of (\d+) asked/.exec(t)?.[1] ?? 0); };
-    const rowIds = () => page.locator(vis('[data-vv7="open"] [data-vv7="qrow"]')).evaluateAll((es) => es.map((e) => e.getAttribute("data-id")));
-    await page.locator(hit(from.id)).click({ timeout: 30_000 }); await page.waitForTimeout(600);
-    const qid = (await rowIds())[0]!;
-    const q0 = emu("q", qid);
-    const swap = page.locator(vis(`[data-vv7="open"] [data-vv7="qrow"][data-id="${qid}"] [data-vv7="qswap"]`));
-    const label = await swap.getAttribute("aria-label");
-    L.check("the swap button names the agent and is titled \"Change version\"", !!label?.startsWith("Change the version for ") && (await swap.getAttribute("title")) === "Change version", String(label));
-    await swap.click(); await page.waitForTimeout(600);
-    const pk = page.locator('[data-vv2="layer"] [data-vv2="picker"]');
-    L.check("it opens the Picker for that query", await pk.isVisible().catch(() => false), "");
-    const opt = (name: string) => pk.locator(".vp-o", { has: page.locator(`b:text-is("${name}")`) }).first();
-    await opt(later.name).click(); await page.waitForTimeout(300);
-    const lateT = await pk.locator('[data-vv2="late"]').innerText({ timeout: 5_000 }).catch(() => "");
-    L.check(`${later.name} (saved after the query went): the "saved … after you sent" line`, /was saved .* after you sent the query to /.test(lateT), lateT || "no line");
-    await pk.locator('[data-vv2="pick-trigger"]').click(); await page.waitForTimeout(300);
-    await opt(to.name).click(); await page.waitForTimeout(300);
-    L.check(`${to.name} (saved before): no such line`, !(await pk.locator('[data-vv2="late"]').isVisible().catch(() => false)), "");
-    await shot(page, "13-change-version-1512");
-    await page.locator('[data-vv2="pick-save"]').click(); await page.waitForTimeout(1200);
-    /* the toast lives 6 s: every reading before Undo is quick, and nothing navigates */
-    const toastT = await page.locator(".sa-toast:visible").first().innerText({ timeout: 5_000 }).catch(() => "");
-    L.check("a toast with Undo", toastT.includes(`now counts towards ${to.name}.`) && (await page.locator(".sa-toast-undo:visible").count()) > 0, toastT || "no toast");
-    const s1 = await sentOf(from.id), s0 = await sentOf(to.id);
-    L.check(`${from.name}'s card: ${from.sent} → ${from.sent - 1} sent`, s1 === from.sent - 1, String(s1));
-    L.check(`${to.name}'s card: ${to.sent} → ${to.sent + 1} sent`, s0 === to.sent + 1, String(s0));
-    L.check(`it left ${from.name}'s list`, !(await rowIds()).includes(qid), "");
-    const stored = JSON.parse(emu("q", qid));
-    L.check(`stored: the query names ${to.name}`, stored?.bookVersionId === to.id, JSON.stringify(stored));
-    await page.locator(hit(to.id)).click({ timeout: 30_000 }).catch(() => {}); await page.waitForTimeout(400);
-    const inTo = await page.locator(vis(`[data-vv7="open"] [data-vv7="qrow"][data-id="${qid}"]`)).count();
-    const toN = Number(/of (\d+)/.exec(await page.locator(vis('[data-vv7="open"] [data-vv7="latest"]')).innerText({ timeout: 5_000 }).catch(() => ""))?.[1] ?? -1);
-    L.check(`it joined ${to.name}'s list and its {n}`, inTo === 1 && toN === to.sent + 1, `${inTo} row · of ${toN}`);
-    if (await page.locator(".sa-toast-undo:visible").count()) await toastUndo(page);
-    L.check("Undo: both cards back", (await sentOf(from.id)) === from.sent && (await sentOf(to.id)) === to.sent, `${await sentOf(from.id)} · ${await sentOf(to.id)}`);
-    const q1 = emu("q", qid);
-    L.check("Undo: the stored query as before", q1 === q0, `${q1} vs ${q0}`);
-    L.done(13);
-  });
-
-  test("VV7-18 the open sheet's {n} is the card's sent", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    if (M("VV7-18")) await page.evaluate(() => {
-      /* the break: the sheet counts one more than it should (as when Withdrawn was listed) */
-      const bump = () => document.querySelectorAll<HTMLElement>('[data-vv7="latest"], [data-vv7="see-all"]').forEach((e) => {
-        if (e.dataset.bumped === e.textContent) return;
-        e.textContent = (e.textContent ?? "").replace(/(of |See all )(\d+)/, (_m, w: string, n: string) => `${w}${+n + 1}`); e.dataset.bumped = e.textContent;
-      });
-      /* and lists one row fewer (the first row of every sheet hidden), which reds the versions with six or fewer */
-      const hide = () => { const r = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv7="open"] [data-vv7="qrow"]'); if (r && r.style.display !== "none") r.style.display = "none"; };
-      new MutationObserver(() => { bump(); hide(); }).observe(document.body, { subtree: true, childList: true, characterData: true }); bump(); hide();
-    });
-    const L = new Ledger("VV7-18");
-    L.check("the fixture: a version with Withdrawn and more than six sent", live().some((v) => v.withdrawn > 0 && v.sent > 6), "");
-    const cards: Record<string, number> = {};
-    for (const v of live()) {
-      await page.locator(hit(v.id)).click({ timeout: 30_000 }).catch(() => {}); await page.waitForTimeout(600);
-      const fig = await page.locator(`${card(v.id)} [data-vv7="card-fig"]`).innerText({ timeout: 15_000 }).catch(() => "");
-      const cardSent = Number(/of (\d+) asked/.exec(fig)?.[1] ?? 0);
-      const rows = await page.locator(vis('[data-vv7="open"] [data-vv7="qrow"]')).evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length);
-      const latest = await page.locator(vis('[data-vv7="open"] [data-vv7="latest"]')).innerText({ timeout: 5_000 }).catch(() => "");
-      const all = await page.locator(vis('[data-vv7="open"] [data-vv7="see-all"]')).innerText({ timeout: 5_000 }).catch(() => "");
-      const n = latest ? Number(/of (\d+)/.exec(latest)?.[1]) : rows;
-      const allN = all ? Number(/See all (\d+)/.exec(all)?.[1]) : rows;
-      L.check(`${v.name}: card ${cardSent} = fixture ${v.sent}; sheet {n} ${n}, See all ${allN}, rows ${rows}`,
-        cardSent === v.sent && n === cardSent && allN === cardSent && rows === Math.min(6, cardSent), `${latest || "-"} · ${all || "-"} · ${rows} rows`);
-      cards[v.id] = cardSent;
-    }
-    /* follow-up (3 Dec): the timeline counts the same queries — each version's marks equal its card's sent */
-    const marks = await page.evaluate((rs) => {
-      const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0);
-      return Object.fromEntries([...(r?.querySelectorAll<HTMLElement>('[data-vv7="tl-row"]') ?? [])].map((row) => [row.dataset.id!, [...row.querySelectorAll<HTMLElement>('[data-vv7="tl-mark"]')].filter((m) => m.getBoundingClientRect().width > 0).length]));
-    }, ROOT);
-    for (const v of live()) L.check(`${v.name}: timeline marks ${marks[v.id]} = card's sent ${cards[v.id]}`, marks[v.id] === cards[v.id], String(marks[v.id]));
-    L.done(2 * live().length + 1);
-  });
-
-  /* the rest of the ref's screens, for the report (no locks read here) */
-  test("screens 03, 05, 10, 11, 12", async ({ page }) => {
-    test.skip(!SHOTS || !!MUT, "screens only with VV7_SHOTS=1");
-    await openBook(page, BOOK, vp);
-    await page.locator(vis(`[data-vv7="card"][data-in-use="true"] [data-vv7="in-use"]`)).click(); await page.waitForTimeout(500);
-    await shot(page, "03-in-use-popover-1512");
-    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
-    await page.locator(hit(id(2))).click(); await page.waitForTimeout(500);
-    await page.locator(vis('[data-vv7="pen-changes"]')).click(); await page.waitForTimeout(400);
-    await page.locator(vis('[data-vv7="open"]')).scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
-    await shot(page, "05-edit-changes-1512");
-    await openBook(page, "vv7-early", vp);
-    await shot(page, "10-just-started-1512");
-    await openBook(page, "vv7-fresh", vp);
-    await shot(page, "11-day-one-1512");
-    await openBook(page, "vv7-pre", vp);
-    await page.locator(vis('[data-wsnh-page="versions"] [data-vv2="new"]')).click(); await page.waitForTimeout(800);
-    await shot(page, "12-first-save-1512");
-  });
 });

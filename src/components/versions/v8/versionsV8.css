@@ -70,6 +70,8 @@
 .vv7 .v8-cf-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .vv7 .v8-cf-r.is-one { grid-template-columns: minmax(0, 1fr); }
 .vv7 .v8-cf { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* the shared input rule says `flex: 1` (for the add row); in this column flex that would collapse the height to 0 */
+.vv7 .v8-cf > input, .vv7 .v8-cf > select { flex: none; }
 .vv7 .v8-cl { display: flex; align-items: center; gap: 8px; min-height: 20px; font: 600 15px/1.2 var(--sp-serif) !important; color: var(--ql5-ink); }
 .vv7 .v8-cl label { font: inherit; }
 .vv7 .v8-cch { margin: 2px 0 4px 5px; }

@@ -1,0 +1,22 @@
+[
+ {
+  "where": "inf-from: hover shows the ref's text",
+  "ok": false,
+  "detail": "{\"opacity\":1,\"content\":\"The version you made these changes to. Your new version is joined to it on the map further down.\",\"display\":\"none\",\"tip\":\"The version you made these changes to. Your new version is joined to it on the map further down.\"}"
+ },
+ {
+  "where": "inf-from: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":1,\"content\":\"The version you made these changes to. Your new version is joined to it on the map further down.\",\"display\":\"none\",\"tip\":\"The version you made these changes to. Your new version is joined to it on the map further down.\"}"
+ },
+ {
+  "where": "inf-changes: hover shows the ref's text",
+  "ok": false,
+  "detail": "{\"opacity\":1,\"content\":\"Each change is listed on the version, so you can tell your versions apart and see what was different about the ones agents asked to read more of.\",\"display\":\"none\",\"tip\":\"Each change is listed on the version, so you can tell your versions apart and see what was different about the ones agents asked to read more of.\"}"
+ },
+ {
+  "where": "inf-changes: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":1,\"content\":\"Each change is listed on the version, so you can tell your versions apart and see what was different about the ones agents asked to read more of.\",\"display\":\"none\",\"tip\":\"Each change is listed on the version, so you can tell your versions apart and see what was different about the ones agents asked to read more of.\"}"
+ }
+]

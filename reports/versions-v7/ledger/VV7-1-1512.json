@@ -7,7 +7,7 @@
  {
   "where": "Original is the top-left card",
   "ok": true,
-  "detail": "Original at 0,0; bv-0@0,0 bv-1@348,0 bv-2@696,0 bv-4@1044,0 bv-3@348,302"
+  "detail": "Original at 0,0; bv-0@0,0 bv-1@340,0 bv-2@680,0 bv-4@1020,0 bv-3@340,302"
  },
  {
   "where": "Prologue cut is on Original's row",

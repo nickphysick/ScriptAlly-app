@@ -1,0 +1,47 @@
+[
+ {
+  "where": "no title attribute in the card or the columns",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "ia-use: hover shows \"Use for new queries\"",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Use for new queries\",\"display\":\"block\",\"tip\":\"Use for new queries\"}"
+ },
+ {
+  "where": "ia-use: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Use for new queries\",\"display\":\"block\",\"tip\":\"Use for new queries\"}"
+ },
+ {
+  "where": "ia-edit: hover shows \"Edit name and word count\"",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Edit name and word count\",\"display\":\"block\",\"tip\":\"Edit name and word count\"}"
+ },
+ {
+  "where": "ia-edit: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Edit name and word count\",\"display\":\"block\",\"tip\":\"Edit name and word count\"}"
+ },
+ {
+  "where": "ia-new: hover shows \"New version from this\"",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"New version from this\",\"display\":\"block\",\"tip\":\"New version from this\"}"
+ },
+ {
+  "where": "ia-new: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"New version from this\",\"display\":\"block\",\"tip\":\"New version from this\"}"
+ },
+ {
+  "where": "ia-arch: hover shows \"Archive\"",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Archive\",\"display\":\"block\",\"tip\":\"Archive\"}"
+ },
+ {
+  "where": "ia-arch: keyboard focus shows it",
+  "ok": false,
+  "detail": "{\"opacity\":0,\"content\":\"Archive\",\"display\":\"block\",\"tip\":\"Archive\"}"
+ }
+]

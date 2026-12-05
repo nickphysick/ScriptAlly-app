@@ -1,0 +1,22 @@
+[
+ {
+  "where": "every section is on the page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "card → columns → tree → timeline → shelf, top to bottom",
+  "ok": true,
+  "detail": "387 < 788 < 1985 < 2859 < 3513"
+ },
+ {
+  "where": "no founding band",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no hatched pink anywhere on the page",
+  "ok": true,
+  "detail": "none"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "where": "stored, from the version in use, with its change",
+  "ok": true,
+  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-05\",\"id\":\"bv-hbfr5qkpmxacaf1d\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-2\",\"wordCount\":89100}"
+ },
+ {
+  "where": "its column is selected",
+  "ok": true,
+  "detail": "{\"sel\":true}"
+ },
+ {
+  "where": "its column is in view, sideways and on the page",
+  "ok": true,
+  "detail": "{\"inBox\":true,\"inPage\":true}"
+ },
+ {
+  "where": "the cursor is in its \"Add a change\"",
+  "ok": true,
+  "detail": "{\"probe\":\"add-in\",\"col\":\"bv-hbfr5qkpmxacaf1d\"}"
+ },
+ {
+  "where": "the toast: \"Shorter middle saved.\"",
+  "ok": true,
+  "detail": "Shorter middle saved. UNDO ✕"
+ },
+ {
+  "where": "Undo restores the snapshot",
+  "ok": true,
+  "detail": "equal"
+ }
+]

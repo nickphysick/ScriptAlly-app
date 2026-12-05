@@ -10,9 +10,9 @@
   "detail": "0"
  },
  {
-  "where": "cards at least 216: the tree box does not scroll",
+  "where": "cards above 216 do not scroll; held at 216 the box scrolls",
   "ok": true,
-  "detail": "{\"sw\":1192,\"cw\":1192,\"doc\":0,\"scroll\":\"false\",\"cardW\":225,\"bsw\":1128,\"bcw\":1128}"
+  "detail": "{\"sw\":1192,\"cw\":1192,\"doc\":0,\"scroll\":\"true\",\"cardW\":216,\"bsw\":1092,\"bcw\":1070}"
  },
  {
   "where": "squeezed: cards stay at 216 and the box scrolls",
