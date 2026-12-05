@@ -266,15 +266,21 @@ export interface ArtSlotProps {
   /** Cap the rendered width (the Done vignette must read at 260px inside its column). */
   maxWidth?: number;
   className?: string;
+  /** A stand-in drawing shown until the slot's own `src` exists (Materials overview v3). It is decorative (empty
+   *  alt, hidden from assistive tech): it is not the briefed drawing, so the brief's alt would describe something
+   *  that is not there. The moment the brief gains a `src`, that wins and this is ignored — the real art drops in
+   *  with no change at the call site. */
+  standIn?: string;
 }
 
-export const ArtSlot: React.FC<ArtSlotProps> = ({ name, maxWidth, className }) => {
+export const ArtSlot: React.FC<ArtSlotProps> = ({ name, maxWidth, className, standIn }) => {
   const brief = ART_SLOTS[name];
   /* ⚠️ THE DEGRADE PATH. `src` is absent for every slot today, and when one lands a 404 or a
      decode failure flips this — either way the caption renders alone. A broken-image glyph in an
      empty state would be the app looking broken exactly where it is trying to be gracious. */
   const [failed, setFailed] = useState(false);
-  const showArt = !!brief.src && !failed;
+  const src = brief.src ?? standIn;
+  const showArt = !!src && !failed;
   /* ⚠️ THE BOX IS ALWAYS EXPLICIT. `maxWidth` caps the slot; without one the brief's own width is
      the box. Both dimensions are computed here so the rendered element carries real numbers
      rather than inheriting whatever the parent happens to offer. */
@@ -286,6 +292,7 @@ export const ArtSlot: React.FC<ArtSlotProps> = ({ name, maxWidth, className }) =
       className={`art art--${name}${className ? ` ${className}` : ""}`}
       style={maxWidth ? { maxWidth } : undefined}
       data-art={name}
+      data-art-stand-in={!brief.src && standIn ? "" : undefined}
     >
       {/* ⚠️ THE SLOT ALWAYS SIZES ITS OWN OUTPUT (7 Aug fix). The asset used to render at its
           natural size, unbounded, and spilled out of the card behind the page content. A slot
@@ -296,8 +303,9 @@ export const ArtSlot: React.FC<ArtSlotProps> = ({ name, maxWidth, className }) =
       {showArt ? (
         <img
           className="art-img art-real"
-          src={brief.src}
-          alt={brief.alt}
+          src={src}
+          alt={brief.src ? brief.alt : ""}
+          aria-hidden={brief.src ? undefined : true}
           width={boxW}
           height={boxH}
           style={{ width: boxW, height: boxH }}

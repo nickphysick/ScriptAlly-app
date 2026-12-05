@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { renderPage, renderPageSeeded, renderPageSeededWith, setActiveManuscript } from "../../../test/pageSmoke";
 
@@ -15,7 +15,7 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
-import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -164,6 +164,30 @@ describe("materials overview v3 — the summary tiles", () => {
     expect([...html.matchAll(/<i>([A-Za-z ]+)<\/i><b>([^<]+)<\/b>/g)].map((m) => `${m[1]}: ${m[2]}`))
       .toEqual(["Version: First draft", "Sample: First three chapters", "Letter: Hook-first", "Synopsis: One page"]);
     expect(Q5_LABEL.package).toBe("Package");
+  });
+
+  it("the six slots draw their stand-ins, decorative, keeping their names; three mirrored in CSS, three not", () => {
+    const html = seeded();
+    for (const st of STEPS) {
+      const at = html.indexOf(`data-art="${st.art}"`);
+      expect(at, st.id).toBeGreaterThan(-1);
+      const fig = html.slice(html.lastIndexOf("<figure", at), html.indexOf("</figure>", at));
+      expect(fig, st.id).toContain(`src="${STAND_INS[st.id].src}"`);
+      expect(fig, st.id).toContain('alt=""');
+      expect(fig, st.id).toContain('aria-hidden="true"');
+      expect(fig, st.id).toContain("data-art-stand-in");
+      expect(fig.includes(" is-fl"), st.id).toBe(STAND_INS[st.id].fl);
+      expect(fig, st.id).not.toContain("art-box");
+    }
+    expect(STEPS.filter((st) => STAND_INS[st.id].fl).map((st) => st.id)).toEqual(["s2", "s3", "s4"]);
+    for (const st of STEPS) expect(existsSync(fileURLToPath(new URL(`../../../../public${STAND_INS[st.id].src}`, import.meta.url))), st.id).toBe(true);
+  });
+
+  it("the navigator starts hidden: the page opens with the tiles in view", () => {
+    const html = seeded();
+    expect(html).toContain('class="mov is-top" data-mov="page"');
+    const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
+    expect(css).toMatch(/\.mov\.is-top \.mov-jnav \{ opacity: 0; pointer-events: none; \}/);
   });
 
   it("the loading skeleton holds the tile row", () => {

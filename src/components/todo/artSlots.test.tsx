@@ -124,7 +124,14 @@ describe("⚠️ ONE component, TEN slots — the briefs are the contract", () =
     // and when one DOES land, an onError flips it back to the caption rather than the glyph
     const src = readFileSync(join(here, "ArtSlot.tsx"), "utf8");
     expect(src).toContain("onError={() => setFailed(true)}");
-    expect(src).toContain("const showArt = !!brief.src && !failed;");
+    /* Materials overview v3: a caller may pass a `standIn` drawing, which shows only while the brief has no `src`
+       (the brief's own art wins). A failed load still falls back to the caption either way. */
+    expect(src).toContain("const src = brief.src ?? standIn;");
+    expect(src).toContain("const showArt = !!src && !failed;");
+    const stood = renderToStaticMarkup(<ArtSlot name="materials-step-query" standIn="/images/x.png" />);
+    expect(stood).toContain('src="/images/x.png"');
+    expect(stood).toContain('alt=""');
+    expect(renderToStaticMarkup(<ArtSlot name="materials-step-query" />)).not.toContain("<img");
   });
 
   it("the Done vignette can be capped so it reads at 260px inside its column", () => {

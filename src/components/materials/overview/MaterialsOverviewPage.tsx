@@ -57,6 +57,22 @@ export const STEPS = [
   { id: "s5", n: 5, side: "r", art: "materials-step-query", h: "A query", p: "One version, the sample that agent asked for, and the pieces that went with it." },
 ] as const satisfies readonly { id: string; n: number; side: "l" | "r"; art: ArtSlotName; h: string; p: string }[];
 export type StepId = (typeof STEPS)[number]["id"];
+/** v3 · stand-in drawings in the six slots until the commissioned art arrives (each slot keeps its name and its brief
+ *  in ART_SLOTS, so the real drawing still drops in through the brief's `src`). `fl`: mirrored in CSS so the drawing
+ *  faces its heading or content — never a flipped file. Five are the app's own images (identified by eye against the
+ *  ref's embedded copies); closed_queries_on_hover was in neither the repo nor ~/Desktop / ~/Downloads, so it is the
+ *  ref's own embedded copy, saved under public/images. */
+export const STAND_INS: Record<StepId, { src: string; fl: boolean; file: string }> = {
+  s1: { src: "/images/closed_queries_on_hover.webp", fl: false, file: "closed_queries_on_hover.png" },
+  s2: { src: "/images/tier-pro.png", fl: true, file: "Pro_plan.png" },
+  ss: { src: "/images/binocular-hawk.webp", fl: false, file: "the_scout_binoculars.png" },
+  s3: { src: "/images/qa/quill.webp", fl: true, file: "quick_actions.png" },
+  s4: { src: "/images/packages/packages-hero-boxes.png", fl: true, file: "manuscripts_header.png" },
+  s5: { src: "/images/make-querying-simple.png", fl: false, file: "make_querying_simple.png" },
+};
+const StepArt: React.FC<{ id: StepId }> = ({ id }) => (
+  <ArtSlot name={step(id).art} standIn={STAND_INS[id].src} className={`mov-art is-pic${STAND_INS[id].fl ? " is-fl" : ""}`} />
+);
 const step = (id: StepId) => STEPS.find((x) => x.id === id)!;
 export const FIRST_VERSION_LINE = "The version you're starting with. When you redraft and send that out, add it as a new version.";
 export const PACKAGE_BRACKET = "These can be saved together as a package";
@@ -139,7 +155,7 @@ type Tone = "stone" | "navy" | "pink" | "harb" | "gap";
 const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; third?: React.ReactNode; cls?: string; children?: React.ReactNode }> =
   ({ id, ground, inText, third, cls, children }) => {
     const s = step(id);
-    const art = <div className="mov-pn-art" data-mov="art"><ArtSlot name={s.art} className="mov-art" /></div>;
+    const art = <div className="mov-pn-art" data-mov="art"><StepArt id={id} /></div>;
     const text = (
       <div className="mov-pn-tx">
         <h3 className="mov-h mov-pn-h">{s.h}</h3>
@@ -593,7 +609,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
         ) : null}
         {q5Rows.length ? <span className="mov-lq-c" data-mov="latest-rows">{q5Rows}</span> : null}
       </button>
-      <span className="mov-pn-art" data-mov="art"><ArtSlot name={s5.art} className="mov-art" /></span>
+      <span className="mov-pn-art" data-mov="art"><StepArt id="s5" /></span>
     </div>
   ) : null;
   const queryPanel = (
@@ -620,7 +636,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   const tc = tileCounts(o);
 
   return (
-    <div className="mov" data-mov="page" data-mov-state={state}>
+    <div className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state}>
       {loading ? null : <SlimBar c={tc} on={tilesGone} go={go} />}
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}

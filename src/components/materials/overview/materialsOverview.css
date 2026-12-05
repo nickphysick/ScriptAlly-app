@@ -383,6 +383,15 @@
 .mov .mov-pn.is-stone .mov-art .art-box { border-color: #b9ab93; background: repeating-linear-gradient(135deg, #f2ecdf, #f2ecdf 7px, #ebe3d3 7px, #ebe3d3 14px); }
 .mov .mov-pn.is-blush .mov-art .art-box { border-color: #cf9aa3; background: repeating-linear-gradient(135deg, #f9e9ec, #f9e9ec 7px, #f6e0e4 7px, #f6e0e4 14px); }
 .mov .mov-pn.is-navy .mov-art .art-box { border-color: rgba(244, 238, 229, .5); background: repeating-linear-gradient(135deg, rgba(244, 238, 229, .08), rgba(244, 238, 229, .08) 7px, rgba(244, 238, 229, .03) 7px, rgba(244, 238, 229, .03) 14px); }
+/* ══ v3 · stand-in drawings in the slots (the ref's v20/v21) ══ — no frame, hatch or caption; the drawing fills a 250px-tall
+   box (step 1: 210), contained, with the ref's drop shadow. ArtSlot writes the brief's px size inline, so the box size
+   here wins with !important. `.is-fl` mirrors the IMAGE (never the figure, so the slide-in's transform on the wrapper is
+   untouched) — the drawing turns to face its heading or content. */
+.mov .mov-art.is-pic { height: 250px; }
+.mov .mov-pn.is-one .mov-art.is-pic { height: 210px; }
+.mov .mov-art.is-pic .art-real { position: static; display: block; width: 100% !important; height: 100% !important; min-height: 0; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(28, 19, 15, .18)); }
+.mov .mov-art.is-pic.is-fl .art-real { transform: scaleX(-1); }
+@media (max-width: 1400px) { .mov .mov-q5-c .mov-art.is-pic { height: 190px; } }
 
 /* boxes: a band by kind, a lift on hover */
 .mov .mov-xc { box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 0 18px 30px -20px rgba(28, 19, 15, .5); transition: transform .2s, box-shadow .2s; }
@@ -500,7 +509,9 @@
    between the journey's right edge and its own (measured: 1240→1272 at 1280, 1472→1504 at 1512), so a marker at its
    largest (26px × 1.15) never covers the page. Every marker is a 26×26 target; the sample's 14px ring is drawn inside
    its button, never the button itself. Hidden from 1100px down, where the gutter goes. */
-.mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; transition: opacity .2s; }
+/* v3 · the navigator stays out of the way while any of the summary tiles is in view, and fades in once they have scrolled away */
+.mov.is-top .mov-jnav { opacity: 0; pointer-events: none; }
 .mov .mov-jnav button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9ad9e; color: #5b4f47; transition: background-color .2s, box-shadow .2s, transform .2s; }
 .mov .mov-jnav i { font: 400 13px/1 var(--sp-type); font-style: normal; }
 .mov .mov-jnav button.is-ring { background: none; box-shadow: none; }
@@ -515,4 +526,4 @@
    reaches into the navigator's gutter (the number still sits over the top edge — only x is clipped) */
 .mov .mov-jr.is-anim > .mov-pn { overflow-x: clip; }
 @media (max-width: 1100px) { .mov .mov-jnav { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-jnav, .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }
