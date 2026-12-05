@@ -137,9 +137,11 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
     const out: { key: string; days: number; where: string; title: string }[] = [];
     for (const e of root.querySelectorAll<HTMLElement>("[data-twa-dot], [data-tsv-pill]")) { const m = /^(.*), (\d+) days?$/.exec(e.title); if (m) out.push({ key: (e.getAttribute("data-twa-dot") ?? e.getAttribute("data-tsv-pill"))!, days: Number(m[2]), where: e.hasAttribute("data-twa-dot") ? "line" : "pill", title: m[1] }); }
     for (const e of root.querySelectorAll<HTMLElement>("[data-tsv-then]")) { const c = e.querySelector<HTMLElement>('[data-tws="figure"]'); const l = c?.getAttribute("aria-label") ?? ""; const m = /^(\d+) days?\b/.exec(l); if (m && !/left$/.test(l)) out.push({ key: e.getAttribute("data-tsv-then")!, days: Number(m[1]), where: "then", title: e.title }); }
-    const sub = root.querySelector('[data-twa="sub"]')?.textContent ?? "", sm = /(\d+) days ago/.exec(sub);
+    /* RE-POINTED (To-do welcome v1): the second line's count is the reason under First up */
+    const sub = root.querySelector('[data-tsv="reason"]')?.textContent ?? "", sm = /(\d+) days ago/.exec(sub);
     if (sm) out.push({ key: root.querySelector('[data-twa="start"]')!.getAttribute("data-twa-open")!, days: Number(sm[1]), where: "sub", title: sub });
-    const oldest = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")].map((e) => ({ g: e.getAttribute("data-twa-pile")!, text: e.querySelector('[data-tsv="oldest"]')!.textContent ?? "" }));
+    /* RE-POINTED (To-do welcome v1, ruling 5): a cell shows its title only — no "Oldest" left to check against a desk */
+    const oldest = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")].map((e) => ({ g: e.getAttribute("data-twa-pile")!, text: e.textContent ?? "" }));
     const more = root.querySelector('[data-tsv="more"]')?.textContent ?? null;
     return { out, oldest, more };
   });
@@ -190,7 +192,8 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
   expect(desks.size, "tasks whose desk was read").toBeGreaterThan(15);
   for (const k of ["send", "nudge", "quiet", "own"]) expect(kinds[k] ?? 0, `${k}s read`).toBeGreaterThan(0);
   expect(new Set((shown.out as Shown[]).map((s) => s.where)).size, "the second line, Then, the line and the pills").toBe(4);
-  expect(oldest.length, "groups with an oldest").toBeGreaterThanOrEqual(3);
+  expect(oldest.length, "no group shows an oldest any more (To-do welcome v1)").toBe(0);
+  expect(shown.oldest.length, "the cells were read").toBeGreaterThanOrEqual(3);
   /* RE-POINTED (v3.2, Nick 2 Dec): one count everywhere, so the list's figure is the same one (was: some differ) */
   expect.soft(moved, "the list's own figure is the same").toBe(0);
   expect.soft(wrong, "counts that are not the desk's").toEqual([]);
@@ -227,7 +230,8 @@ test("W3 · logging a send takes its task off the list", async ({ page }) => {
 });
 
 /* ── W4 ─────────────────────────────────────────────────────────────────────────────────────────── */
-const PARTS = { bar: ".tws-wh", hawk: '.tjd-ctx > :is(img, [data-twl="hawk"])', button: '.tsv-act > *', then: ".tsv-then", row1: ".tsv-then .tws-ti", groups: ".tsv-grp", line: ".tsv-line", band: ".tsv-line .twn-band", col: ".tws-wcol", card: ".tws-wp" };
+/* RE-POINTED (To-do welcome v1): the greeting block for the headline's picture, First up's Start for the button */
+const PARTS = { bar: ".tws-wh", hello: '.tsv-hi', button: '.tsv-fu > :is(.tws-go, [data-twl="sbtn"])', then: ".tsv-then", row1: ".tsv-then .tws-ti", groups: ".tsv-grp", line: ".tsv-line", band: ".tsv-line .twn-band", col: ".tws-wcol", card: ".tws-wp" };
 const parts = (page: Page) => page.evaluate((P) => {
   const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
   const d = root.querySelector<HTMLElement>('[data-tws="desk-col"]')!, o = d.getBoundingClientRect();

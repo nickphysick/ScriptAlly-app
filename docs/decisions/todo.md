@@ -2,6 +2,22 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do welcome v1, 5 Dec 2026 — branch `todo-welcome-v1`, on dev, NOT merged; report reports/todo-welcome-v1/REPORT.md)
+
+Nick's rulings, 5 Dec ("to-do opens and throws the user in too quickly… help it feel more like a welcome"):
+1. **No query card on Where to start.** The preview card is mounted only while a task is open (not in the DOM, the tab order or the accessibility tree on Where to start).
+2. **The Mentor stands where the card was**, once, with no text beneath him: `/images/todo/mentor.webp`, decorative, in the paper column (`.tws-wp.twm-paper`, so the card's width rules hold for him), centred at about 72% of the column's height on the mock's wash and ground shadow (todoStart3.css `.twm-art`).
+3. **An icon beside the task, not the Mentor**: "First up" carries the first task's own glyph at 38px.
+4. **A greeting, then a plan.** The headline is "{Greeting}, {name}." (Special Elite 32px); under it "{n} things need you today." where n is the header ring's own figure (`needYou(bd)`); at 0 (only your own tasks left) the greeting stands alone. No desk headline on Where to start.
+5. **The groups show their titles only** (glyph, count, title); the "Oldest" line and `groupOldest` are gone.
+6. **The line's heading is "Here’s when each item landed on your list".**
+7. **The list is lifted, keeping its colour** (`--tj-paper` #f4f0e8): the list and the workspace are two raised panels at the same height off the page, 14px of page between them; neither shades the other (the tray's inset shadow is gone).
+8. **The open row still slips across to the workspace**: the row is white to the list's edge, and `WsSlip` carries it across the gap and over the workspace's 1px edge; it runs out over 350ms when the open task changes. No slip with the rail.
+
+Built: `WsStart` (the greeting, the count line, First up `.tsv-fu`, Then, the groups, the line); lib/todoStart3 `startWords` (greeting and reason, split in lib) and `needLine`; lib/todoArrival `hawkHead(...).reason`; ws/wsWelcomeSwap.ts (`leavePaper`/`arrivePaper`: the Mentor settles back as the card comes in from the lower right, and the reverse; nothing under reduced motion); ws/WsSlip.tsx; the panels in todoJourneys.css (the To-do welcome v1 · Phase 3 block); the load outline (`RunOutline`) in the same shape, with bare paper.
+Locks: `tests/e2e/todoWelcome.measure.ts` T1–T8 (1512×982 and 1440×900); todoArrivalRun.test.tsx, todoStart32.test.tsx.
+Under a 720px column (1280 wide) the welcome is 10px tighter so the line still shows at 1280×800 (W4). Below 1280×660 the always-shown parts are cut at the column's foot (V7 holds "nothing cut" only down to 660): open for Nick's ruling.
+
 ## Current state (Dashboard first days v1 — set-up on the To-do list, 2 Dec 2026; branch `dashboard-first-days-v1`, NOT merged; report reports/dashboard-first-days-v1/REPORT.md)
 
 - **The "Setting up" pile (ws/WsSetUp `SetUpPile`) is always the last pile**: derived by `setUpRows`, the Dashboard's own call, and never stored. It has no tick, snooze or delete; the open row takes the navy edge.

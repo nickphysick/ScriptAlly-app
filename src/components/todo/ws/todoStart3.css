@@ -38,6 +38,13 @@
   .tws .tsv-fu > .tsv-ft > em { margin-left: 8px; font: italic 400 15px/1.3 var(--tw-serif); color: var(--sp-quiet); }
   .tws .tsv-fu > small { grid-column: 2; font: 15px/1.35 var(--tw-serif); color: #6b6058; }
   .tws .tsv-fu > .tws-go { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+  /* a narrow column (1280): the title and the reason wrap beside Start, so First up is taller; 10px back from its gaps
+     and padding keeps the line in view at 1280×800, as before (W4) */
+  @container twscol (max-width: 720px) {
+    .tws .tsv .tsv-hi > p { margin-top: 6px; }
+    .tws .tsv-first { margin-top: 18px; }
+    .tws .tsv-fu { padding-block: 12px; }
+  }
   .tws .tsv-fu > .tws-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* "Then": the list's rows, on one line each */
@@ -51,7 +58,7 @@
   .tws .tsv-then .tws-tx > span { min-width: 0; font: italic 15px/1.3 var(--tw-serif); color: var(--sp-quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* the groups: one ruled row in a hairline box, the rail's discs */
-  .tws .tsv-grp { margin-top: 20px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px #e6e0d6; }
+  .tws .tsv-grp { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px #e6e0d6; }
   .tws .tsv-gc { all: unset; box-sizing: border-box; cursor: pointer; min-width: 0; padding: 14px; border-left: 1px solid #e6e0d6; display: flex; flex-direction: column; justify-content: flex-start; container: tsvcell / inline-size; }
   .tws .tsv-gc:first-child { border-left: 0; }
   .tws .tsv-gc:is(:hover, [data-lit]) { background: #faf8f4; box-shadow: inset 0 1px 0 #e6e0d6, inset 0 -1px 0 #e6e0d6; }
@@ -73,7 +80,7 @@
     .tws .tsv-gt > b { font-size: 14px; }
   }
   /* (the cell's own padding cannot answer to its own container: five groups at 1280 leave 118px a cell) */
-  .tws .tsv-grp:has(> :nth-child(5)) > .tsv-gc { padding-inline: 10px; }
+  .tws .tsv-grp:has(> :nth-child(5)) > .tsv-gc { padding-inline: 8px; }
 
   /* the waiting line, on the desks' banded card */
   .tws .twn-tl.tsv-line { margin-top: 22px; padding: 0; box-shadow: inset 0 0 0 1px #e6dfd3; position: relative; }
@@ -105,13 +112,14 @@
   .tws .tsv[data-tsv-drop="line"] .tsv-line { display: none; }
 
   /* the load outline (v3.1), in the same places: bars where the words and the figures will be */
-  .tws .twl-start [data-twl="hl"] { width: min(330px, 100%); height: 30px; border-radius: 7px; margin: 3px 0 14px; }
-  .tws .twl-start [data-twl="hsub"] { width: min(220px, 84%); height: 14px; }
+  .tws .twl-start [data-twl="hl"] { width: min(330px, 100%); height: 30px; border-radius: 7px; margin: 4px 0 18px; }
+  .tws .twl-start [data-twl="hsub"] { width: min(220px, 84%); height: 16px; }
   .tws .twl-start .tsv-first h6 { display: flex; align-items: center; height: 20px; }
   .tws .twl-start .tsv-fu { min-height: 76px; background: #faf8f4; box-shadow: inset 0 0 0 1.5px #ece7de; }
+  @container twscol (max-width: 720px) { .tws .twl-start .tsv-fu { min-height: 118px; } .tws .twl-start [data-twl="hl"] { margin-bottom: 16px; } }
   .tws .twl-start [data-twl="fdisc"] { width: 38px; height: 38px; border-radius: 50%; background: var(--twl-bar); }
   .tws .twl-start [data-twl="ft"] { width: min(260px, 90%); height: 14px; }
-  .tws .twl-start [data-twl="sbtn"] { width: 190px; height: 46px; border-radius: 10px; }
+  .tws .twl-start [data-twl="sbtn"] { width: 196px; height: 40px; border-radius: 10px; }
   .tws .twl-start .tsv-then h6 { display: flex; align-items: center; height: 20px; }
   .tws .twl-start [data-twl="then"] { width: 40px; }
   .tws .twl-start .tsv-then .twl-row { cursor: default; pointer-events: none; }
@@ -120,7 +128,8 @@
   .tws .twl-start .twl-row [data-twl="t1"] { width: 150px; height: 11px; }
   .tws .twl-start .twl-row [data-twl="t2"] { width: 90px; height: 9px; }
   .tws .twl-start .twl-row [data-twl="fig"] { width: 70px; height: 26px; border-radius: 13px; }
-  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; }
+  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; min-height: 79px; }
+  @container twscol (max-width: 720px) { .tws .twl-start .tsv-gc { min-height: 94px; } }
   .tws .twl-start .tsv-gt { flex-wrap: nowrap; }
   .tws .twl-start [data-twl="gn"] { width: 26px; height: 18px; }
   .tws .twl-start [data-twl="lhead"] { width: 210px; height: 12px; }
@@ -145,5 +154,7 @@
   .tws .twm-art::before { content: ""; position: absolute; left: 1.58%; right: 1.58%; top: 12.77%; height: 68.09%; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
     background: #e7dccb; opacity: 0.8; transform: rotate(-9deg); }
   .tws .twm-art::after { content: ""; position: absolute; left: 22.63%; right: 22.63%; bottom: 0.85%; height: 5.53%; border-radius: 50%; background: rgba(42, 58, 82, 0.16); filter: blur(3px); }
-  .tws .twm-art > img { position: relative; z-index: 1; display: block; width: auto; height: 96.17%; max-width: 100%; }
+  /* placed, not flowed: a percentage height in the art's auto grid row resolves to auto, and he stayed at his file's height
+     however short the column (measured: 421px in a 304px column at 1280×560) */
+  .tws .twm-art > img { position: absolute; z-index: 1; left: 50%; bottom: 0; display: block; width: auto; height: 96.17%; transform: translateX(-50%); }
 }

@@ -1,0 +1,4850 @@
+{
+ "T1-1512": {
+  "card": false,
+  "wpCls": "tws-wp twm-paper",
+  "wpText": "",
+  "wp": {
+   "l": 1066.453125,
+   "t": 236.125,
+   "r": 1472,
+   "b": 962.125,
+   "w": 405.546875,
+   "h": 726
+  },
+  "art": {
+   "l": 1090.453125,
+   "t": 378.015625,
+   "r": 1447.984375,
+   "b": 820.234375,
+   "w": 357.53125,
+   "h": 442.21875
+  },
+  "img": {
+   "l": 1143,
+   "t": 394.953125,
+   "r": 1395.4375,
+   "b": 820.234375,
+   "w": 252.4375,
+   "h": 425.28125,
+   "natural": 438
+  },
+  "mentors": 1,
+  "mentorInWp": true,
+  "wpScroll": 0,
+  "greeting": "Morning, harness.",
+  "greetTag": "H2",
+  "greetFont": "\"Special Elite\", \"Courier New\", Courier, monospace | 400 | 32px | 36.8px | -0.32px",
+  "need": "49 things need you today.",
+  "ring": "49",
+  "firstKind": "send",
+  "glyph": true,
+  "glyphW": 38,
+  "firstTitle": "Send Ottoline your full",
+  "reason": "Ottoline asked 961 days ago, so this is the one to start with.",
+  "start": "Start with Ottoline",
+  "startIn": true,
+  "fuBg": "color(srgb 0.951686 0.963765 0.976941)",
+  "fuEdge": "rgb(211, 222, 234) 0px 0px 0px 1.5px inset",
+  "cells": [
+   {
+    "id": "wait",
+    "text": "16Agents are waiting",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "nudge",
+    "text": "11Nudges",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "quiet",
+    "text": "22Gone quiet",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "yours",
+    "text": "8Your tasks",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "house",
+    "text": "52Housekeeping",
+    "cut": false,
+    "pad": "14px 8px"
+   }
+  ],
+  "lineHead": "Here’s when each item landed on your list",
+  "drop": null,
+  "shown": [
+   true,
+   true,
+   true
+  ],
+  "scrolls": [
+   {
+    "c": "tjd tsv",
+    "over": 0
+   },
+   {
+    "c": "tws-wq tsv-wq",
+    "over": 0
+   },
+   {
+    "c": "tws-wp twm-paper",
+    "over": 0
+   }
+  ]
+ },
+ "mentor-1512": {
+  "rendered": "252×425",
+  "file": "260×438",
+  "scale": 0.97,
+  "column": "406×726"
+ },
+ "T1-1440": {
+  "card": false,
+  "wpCls": "tws-wp twm-paper",
+  "wpText": "",
+  "wp": {
+   "l": 1010,
+   "t": 236.125,
+   "r": 1400,
+   "b": 880.125,
+   "w": 390,
+   "h": 644
+  },
+  "art": {
+   "l": 1034,
+   "t": 346.625,
+   "r": 1376,
+   "b": 769.625,
+   "w": 342,
+   "h": 423
+  },
+  "img": {
+   "l": 1084.265625,
+   "t": 362.828125,
+   "r": 1325.734375,
+   "b": 769.625,
+   "w": 241.46875,
+   "h": 406.796875,
+   "natural": 438
+  },
+  "mentors": 1,
+  "mentorInWp": true,
+  "wpScroll": 0,
+  "greeting": "Morning, harness.",
+  "greetTag": "H2",
+  "greetFont": "\"Special Elite\", \"Courier New\", Courier, monospace | 400 | 32px | 36.8px | -0.32px",
+  "need": "49 things need you today.",
+  "ring": "49",
+  "firstKind": "send",
+  "glyph": true,
+  "glyphW": 38,
+  "firstTitle": "Send Ottoline your full",
+  "reason": "Ottoline asked 961 days ago, so this is the one to start with.",
+  "start": "Start with Ottoline",
+  "startIn": true,
+  "fuBg": "color(srgb 0.951686 0.963765 0.976941)",
+  "fuEdge": "rgb(211, 222, 234) 0px 0px 0px 1.5px inset",
+  "cells": [
+   {
+    "id": "wait",
+    "text": "16Agents are waiting",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "nudge",
+    "text": "11Nudges",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "quiet",
+    "text": "22Gone quiet",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "yours",
+    "text": "8Your tasks",
+    "cut": false,
+    "pad": "14px 8px"
+   },
+   {
+    "id": "house",
+    "text": "52Housekeeping",
+    "cut": false,
+    "pad": "14px 8px"
+   }
+  ],
+  "lineHead": "Here’s when each item landed on your list",
+  "drop": "then",
+  "shown": [
+   true,
+   true,
+   true
+  ],
+  "scrolls": [
+   {
+    "c": "tjd tsv",
+    "over": 0
+   },
+   {
+    "c": "tws-wq tsv-wq",
+    "over": 0
+   },
+   {
+    "c": "tws-wp twm-paper",
+    "over": 0
+   }
+  ]
+ },
+ "mentor-1440": {
+  "rendered": "241×407",
+  "file": "260×438",
+  "scale": 0.93,
+  "column": "390×644"
+ },
+ "T4-start-1512": {
+  "gap": 14,
+  "wsBg": "rgba(0, 0, 0, 0)",
+  "wsShadow": "none",
+  "trayShadow": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.3) 0px 8px 20px -8px, rgba(42, 58, 82, 0.14) 0px 2px 5px -2px",
+  "trayBg": "rgb(244, 240, 232)",
+  "trayRadius": "14px",
+  "deskShadow": "rgb(228, 221, 210) 0px 0px 0px 1px, rgba(42, 58, 82, 0.22) 0px 8px 20px -8px",
+  "deskRadius": "14px",
+  "fold": "rail",
+  "onTile": {
+   "bg": "rgb(255, 255, 255)",
+   "sh": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.35) 0px 4px 10px -5px"
+  }
+ },
+ "T3-open-1512": {
+  "card": true,
+  "mentor": 0,
+  "ghost": 0,
+  "title": "Send Ottoline your full",
+  "first": "Send Ottoline your full"
+ },
+ "T4-task-1512": {
+  "gap": 14,
+  "wsBg": "rgba(0, 0, 0, 0)",
+  "wsShadow": "none",
+  "trayShadow": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.3) 0px 8px 20px -8px, rgba(42, 58, 82, 0.14) 0px 2px 5px -2px",
+  "trayBg": "rgb(244, 240, 232)",
+  "trayRadius": "14px",
+  "deskShadow": "rgb(228, 221, 210) 0px 0px 0px 1px, rgba(42, 58, 82, 0.22) 0px 8px 20px -8px",
+  "deskRadius": "14px",
+  "fold": "open",
+  "onTile": null
+ },
+ "T4-start-1440": {
+  "gap": 14,
+  "wsBg": "rgba(0, 0, 0, 0)",
+  "wsShadow": "none",
+  "trayShadow": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.3) 0px 8px 20px -8px, rgba(42, 58, 82, 0.14) 0px 2px 5px -2px",
+  "trayBg": "rgb(244, 240, 232)",
+  "trayRadius": "14px",
+  "deskShadow": "rgb(228, 221, 210) 0px 0px 0px 1px, rgba(42, 58, 82, 0.22) 0px 8px 20px -8px",
+  "deskRadius": "14px",
+  "fold": "rail",
+  "onTile": {
+   "bg": "rgb(255, 255, 255)",
+   "sh": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.35) 0px 4px 10px -5px"
+  }
+ },
+ "T3-open-1440": {
+  "card": true,
+  "mentor": 0,
+  "ghost": 0,
+  "title": "Send Ottoline your full",
+  "first": "Send Ottoline your full"
+ },
+ "T4-task-1440": {
+  "gap": 14,
+  "wsBg": "rgba(0, 0, 0, 0)",
+  "wsShadow": "none",
+  "trayShadow": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.3) 0px 8px 20px -8px, rgba(42, 58, 82, 0.14) 0px 2px 5px -2px",
+  "trayBg": "rgb(244, 240, 232)",
+  "trayRadius": "14px",
+  "deskShadow": "rgb(228, 221, 210) 0px 0px 0px 1px, rgba(42, 58, 82, 0.22) 0px 8px 20px -8px",
+  "deskRadius": "14px",
+  "fold": "rail",
+  "onTile": {
+   "bg": "rgb(255, 255, 255)",
+   "sh": "rgb(224, 215, 201) 0px 0px 0px 1px, rgba(42, 58, 82, 0.35) 0px 4px 10px -5px"
+  }
+ },
+ "T5-1440": {
+  "row": false,
+  "key": null,
+  "rowR": null,
+  "rowT": null,
+  "rowH": null,
+  "slip": null,
+  "deskL": 222,
+  "rowBg": null,
+  "rowShadow": null,
+  "page": null
+ },
+ "T3-back-1440": {
+  "card": false,
+  "mentor": 1,
+  "ghost": 0,
+  "title": null
+ },
+ "T6-1512": {
+  "wait": true,
+  "nudge": true,
+  "quiet": true,
+  "yours": true,
+  "house": true
+ },
+ "T7-1512": [
+  "start",
+  "then",
+  "then",
+  "group",
+  "group",
+  "group",
+  "group",
+  "group",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc"
+ ],
+ "T8-1512": {
+  "need": 6.106027685013821,
+  "reason": 5.618155968004801,
+  "raw": {
+   "need": [
+    "rgb(107, 96, 88)",
+    "rgb(255, 255, 255)"
+   ],
+   "reason": [
+    "rgb(107, 96, 88)",
+    "color(srgb 0.951686 0.963765 0.976941)"
+   ]
+  }
+ },
+ "T6-1440": {
+  "wait": true,
+  "nudge": true,
+  "quiet": true,
+  "yours": true,
+  "house": true
+ },
+ "T7-1440": [
+  "start",
+  "group",
+  "group",
+  "group",
+  "group",
+  "group",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc",
+  "disc"
+ ],
+ "T8-1440": {
+  "need": 6.106027685013821,
+  "reason": 5.618155968004801,
+  "raw": {
+   "need": [
+    "rgb(107, 96, 88)",
+    "rgb(255, 255, 255)"
+   ],
+   "reason": [
+    "rgb(107, 96, 88)",
+    "color(srgb 0.951686 0.963765 0.976941)"
+   ]
+  }
+ },
+ "T5-1512": [
+  {
+   "row": true,
+   "key": "task-full-seed-cal-passed865-q",
+   "rowR": 506.390625,
+   "rowT": 364.125,
+   "rowH": 58,
+   "slip": {
+    "l": 506.390625,
+    "r": 521.390625,
+    "t": 364.125,
+    "h": 58,
+    "bg": "rgb(255, 255, 255)"
+   },
+   "deskL": 520.390625,
+   "rowBg": "rgb(255, 255, 255)",
+   "rowShadow": "rgb(228, 221, 210) 0px 1px 0px 0px inset, rgb(228, 221, 210) 0px -1px 0px 0px inset",
+   "page": "slip"
+  },
+  {
+   "row": true,
+   "key": "task-full-seed-query-9",
+   "rowR": 506.390625,
+   "rowT": 538.125,
+   "rowH": 58,
+   "slip": {
+    "l": 506.390625,
+    "r": 521.390625,
+    "t": 538.125,
+    "h": 58,
+    "bg": "rgb(255, 255, 255)"
+   },
+   "deskL": 520.390625,
+   "rowBg": "rgb(255, 255, 255)",
+   "rowShadow": "rgb(228, 221, 210) 0px 1px 0px 0px inset, rgb(228, 221, 210) 0px -1px 0px 0px inset",
+   "page": "slip"
+  },
+  {
+   "row": true,
+   "key": "task-offer-seed-query-12",
+   "rowR": 506.390625,
+   "rowT": 712.125,
+   "rowH": 58,
+   "slip": {
+    "l": 506.390625,
+    "r": 521.390625,
+    "t": 712.125,
+    "h": 58,
+    "bg": "rgb(255, 255, 255)"
+   },
+   "deskL": 520.390625,
+   "rowBg": "rgb(255, 255, 255)",
+   "rowShadow": "rgb(228, 221, 210) 0px 1px 0px 0px inset, rgb(228, 221, 210) 0px -1px 0px 0px inset",
+   "page": "slip"
+  }
+ ],
+ "T3-back-1512": {
+  "card": false,
+  "mentor": 1,
+  "ghost": 0,
+  "title": null
+ },
+ "V1.1280": {
+  "a": {
+   "start": true,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "none"
+   },
+   "barWords": "Where to start",
+   "barEm": 0,
+   "title": "Where to start",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": null,
+   "headText": null,
+   "size": null,
+   "art": null,
+   "emColour": null,
+   "sub": null,
+   "greeting": "Morning, harness.",
+   "reason": "Ottoline asked 961 days ago, so this is the one to start with.",
+   "mentor": true,
+   "card": false,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": null,
+   "key": null
+  },
+  "b": {
+   "start": false,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "rgb(211, 222, 234) 0px -4px 0px 0px inset"
+   },
+   "barWords": "Send Ottoline your fullOttoline Frayn · Frayn Agency961 days waiting1/109‹›",
+   "barEm": 0,
+   "title": "Send Ottoline your full",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": "Ottoline is waiting for your <em>full</em>.",
+   "headText": "Ottoline is waiting for your full.",
+   "size": 24,
+   "art": "/images/dash/courier.png?v=9c2a4371",
+   "emColour": "rgb(122, 63, 49)",
+   "sub": "Send it yourself, then log it below.",
+   "greeting": null,
+   "reason": null,
+   "mentor": false,
+   "card": true,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": null,
+   "key": null
+  },
+  "today": {
+   "n": 0,
+   "rows": 0
+  }
+ },
+ "V1.1512": {
+  "a": {
+   "start": true,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "none"
+   },
+   "barWords": "Where to start",
+   "barEm": 0,
+   "title": "Where to start",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": null,
+   "headText": null,
+   "size": null,
+   "art": null,
+   "emColour": null,
+   "sub": null,
+   "greeting": "Morning, harness.",
+   "reason": "Ottoline asked 961 days ago, so this is the one to start with.",
+   "mentor": true,
+   "card": false,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": null,
+   "key": null
+  },
+  "b": {
+   "start": false,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "rgb(211, 222, 234) 0px -4px 0px 0px inset"
+   },
+   "barWords": "Send Ottoline your fullOttoline Frayn · Frayn Agency961 days waiting1/109‹›",
+   "barEm": 0,
+   "title": "Send Ottoline your full",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": "Ottoline is waiting for your <em>full</em>.",
+   "headText": "Ottoline is waiting for your full.",
+   "size": 22,
+   "art": "/images/dash/courier.png?v=9c2a4371",
+   "emColour": "rgb(122, 63, 49)",
+   "sub": "Send it yourself, then log it below.",
+   "greeting": null,
+   "reason": null,
+   "mentor": false,
+   "card": true,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": "send",
+   "key": "task-full-seed-cal-passed865-q"
+  },
+  "today": {
+   "n": 0,
+   "rows": 0
+  }
+ },
+ "V1.1920": {
+  "a": {
+   "start": true,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "none"
+   },
+   "barWords": "Where to start",
+   "barEm": 0,
+   "title": "Where to start",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": null,
+   "headText": null,
+   "size": null,
+   "art": null,
+   "emColour": null,
+   "sub": null,
+   "greeting": "Morning, harness.",
+   "reason": "Ottoline asked 961 days ago, so this is the one to start with.",
+   "mentor": true,
+   "card": false,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": null,
+   "key": null
+  },
+  "b": {
+   "start": false,
+   "bar": {
+    "h": 58,
+    "top": 0,
+    "left": 0,
+    "right": 0,
+    "bg": "rgb(42, 58, 82)",
+    "shadow": "rgb(211, 222, 234) 0px -4px 0px 0px inset"
+   },
+   "barWords": "Send Ottoline your fullOttoline Frayn · Frayn Agency961 days waiting1/109‹›",
+   "barEm": 0,
+   "title": "Send Ottoline your full",
+   "titleFont": "20px / 25px \"Special Elite\", \"Courier New\", Courier, monospace",
+   "done": null,
+   "head": "Ottoline is waiting for your <em>full</em>.",
+   "headText": "Ottoline is waiting for your full.",
+   "size": 24,
+   "art": "/images/dash/courier.png?v=9c2a4371",
+   "emColour": "rgb(122, 63, 49)",
+   "sub": "Send it yourself, then log it below.",
+   "greeting": null,
+   "reason": null,
+   "mentor": false,
+   "card": true,
+   "col": {
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(42, 58, 82, 0.26) 14px 0px 26px -16px"
+   },
+   "paper": {
+    "bg": "rgb(244, 240, 232)",
+    "image": "none"
+   },
+   "kind": "send",
+   "key": "task-full-seed-cal-passed865-q"
+  },
+  "today": {
+   "n": 0,
+   "rows": 0
+  }
+ },
+ "V2": {
+  "send": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "Ottoline is waiting for your full.",
+    "Send it yourself, then log it below.",
+    22,
+    "/images/dash/courier.png?v=9c2a4371"
+   ],
+   "cols": 1
+  },
+  "rr": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "Iris is waiting for your revision.",
+    "Send it yourself, then log it below.",
+    22,
+    "/images/dash/courier.png?v=9c2a4371"
+   ],
+   "cols": 1
+  },
+  "nudge": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "Alasdair’s reply is overdue.",
+    "Send a nudge, then log it below.",
+    22,
+    "/images/todo/mentor.webp"
+   ],
+   "cols": 1
+  },
+  "offer": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "Noah has offered to represent you.",
+    "Tell Noah your answer yourself, then log it below.",
+    22,
+    "/images/todo/mentor.webp"
+   ],
+   "cols": 1
+  },
+  "quiet": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "No reply from Rosalind, and no reply means no.",
+    "Close it, or give it longer.",
+    22,
+    "/images/todo/mentor.webp"
+   ],
+   "cols": 1
+  },
+  "own": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    "Chase the Blaine partial.",
+    "Your own task. Tick it off when it’s done.",
+    24,
+    "/images/todo/mentor.webp"
+   ],
+   "cols": 1
+  },
+  "fix": {
+   "a": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "b": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "cols": 1
+  }
+ },
+ "V3": {
+  "cells": [
+   {
+    "id": "wait",
+    "n": "16",
+    "open": "task-full-seed-cal-passed865-q",
+    "disc": "<span aria-hidden=\"true\" style=\"width: 20px; height: 20px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"display: block; color: rgb(28, 19, 15);\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-dasharray=\"6 4\"></circle><circle cx=\"12\" cy=\"12\" r=\"6.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span>",
+    "bg": "rgba(0, 0, 0, 0)",
+    "h": 79,
+    "cut": false
+   },
+   {
+    "id": "nudge",
+    "n": "11",
+    "open": "task-nudge-seed-cal-bang-q",
+    "disc": "<svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#1c130f\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-qc152=\"nudge-mark\"><circle cx=\"10\" cy=\"10\" r=\"7\"></circle><path d=\"M10 6.2v4.6\"></path><circle cx=\"10\" cy=\"13.6\" r=\"1\" fill=\"#1c130f\" stroke=\"none\"></circle></svg>",
+    "bg": "rgba(0, 0, 0, 0)",
+    "h": 79,
+    "cut": false
+   },
+   {
+    "id": "quiet",
+    "n": "22",
+    "open": "task-no-res-close-thin-q-close",
+    "disc": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9a9086\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\" data-tws=\"quiet-mark\"><circle cx=\"12\" cy=\"12\" r=\"8\" stroke-dasharray=\"1.5 2.6\"></circle></svg>",
+    "bg": "rgba(0, 0, 0, 0)",
+    "h": 79,
+    "cut": false
+   },
+   {
+    "id": "yours",
+    "n": "8",
+    "open": "seed-cal-carried",
+    "disc": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8.5l3 3 6-7\"></path></svg>",
+    "bg": "rgba(0, 0, 0, 0)",
+    "h": 79,
+    "cut": false
+   },
+   {
+    "id": "house",
+    "n": "52",
+    "open": "materials-batch",
+    "disc": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#7a7066\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-tws=\"form-mark\"><rect x=\"6\" y=\"4\" width=\"12\" height=\"16\" rx=\"2\"></rect><path d=\"M9 9h6M9 13h6\" stroke-linecap=\"round\"></path></svg>",
+    "bg": "rgba(0, 0, 0, 0)",
+    "h": 79,
+    "cut": false
+   }
+  ],
+  "rail": [
+   {
+    "id": "wait",
+    "n": "16",
+    "open": "task-full-seed-cal-passed865-q",
+    "disc": "<span aria-hidden=\"true\" style=\"width: 20px; height: 20px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"display: block; color: rgb(28, 19, 15);\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-dasharray=\"6 4\"></circle><circle cx=\"12\" cy=\"12\" r=\"6.5\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span>"
+   },
+   {
+    "id": "nudge",
+    "n": "11",
+    "open": "task-nudge-seed-cal-bang-q",
+    "disc": "<svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#1c130f\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-qc152=\"nudge-mark\"><circle cx=\"10\" cy=\"10\" r=\"7\"></circle><path d=\"M10 6.2v4.6\"></path><circle cx=\"10\" cy=\"13.6\" r=\"1\" fill=\"#1c130f\" stroke=\"none\"></circle></svg>"
+   },
+   {
+    "id": "quiet",
+    "n": "22",
+    "open": "task-no-res-close-thin-q-close",
+    "disc": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9a9086\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\" data-tws=\"quiet-mark\"><circle cx=\"12\" cy=\"12\" r=\"8\" stroke-dasharray=\"1.5 2.6\"></circle></svg>"
+   },
+   {
+    "id": "yours",
+    "n": "8",
+    "open": "seed-cal-carried",
+    "disc": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8.5l3 3 6-7\"></path></svg>"
+   },
+   {
+    "id": "house",
+    "n": "52",
+    "open": "materials-batch",
+    "disc": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#7a7066\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-tws=\"form-mark\"><rect x=\"6\" y=\"4\" width=\"12\" height=\"16\" rx=\"2\"></rect><path d=\"M9 9h6M9 13h6\" stroke-linecap=\"round\"></path></svg>"
+   }
+  ],
+  "rows": 1,
+  "radius": "12px",
+  "then": [
+   {
+    "key": "task-rr-seed-query-11",
+    "title": "Send Iris your revision",
+    "text": "Send Iris your revisionKwan & Hall160 days",
+    "disc": true,
+    "chip": "160 days"
+   },
+   {
+    "key": "task-full-seed-pkgq-3",
+    "title": "Send Marcus your full",
+    "text": "Send Marcus your fullReed & Partners149 days",
+    "disc": true,
+    "chip": "149 days"
+   }
+  ],
+  "first": "task-full-seed-cal-passed865-q",
+  "narrow": {
+   "over": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tops": [
+    521
+   ]
+  }
+ },
+ "V4.1512": {
+  "head": "Here’s when each item landed on your list",
+  "headEm": 0,
+  "headStyle": "normal",
+  "band": "rgb(241, 237, 228)",
+  "width": 784.453125,
+  "ticks": [
+   {
+    "w": "Today",
+    "x": 0
+   },
+   {
+    "w": "30 days",
+    "x": 135
+   },
+   {
+    "w": "60 days",
+    "x": 270
+   },
+   {
+    "w": "90 days",
+    "x": 405
+   },
+   {
+    "w": "120 days",
+    "x": 540
+   }
+  ],
+  "axis": 540.453125,
+  "dots": [
+   {
+    "key": "task-nudge-seed-cal-soon-q",
+    "d": 4,
+    "x": 0
+   },
+   {
+    "key": "task-nudge-thin-q-gap-solo",
+    "d": 37,
+    "x": 13.84375
+   },
+   {
+    "key": "task-nudge-seed-query-2",
+    "d": 39,
+    "x": 27.6875
+   },
+   {
+    "key": "cbseed-t3",
+    "d": 40,
+    "x": 41.53125
+   },
+   {
+    "key": "cbseed-t2",
+    "d": 43,
+    "x": 55.375
+   },
+   {
+    "key": "task-nudge-msv12-q-2",
+    "d": 46,
+    "x": 69.21875
+   },
+   {
+    "key": "task-zztd51i3mvgv7nze",
+    "d": 46,
+    "x": 83.0625
+   },
+   {
+    "key": "task-zztd51i3mvd0hg51",
+    "d": 48,
+    "x": 96.921875
+   },
+   {
+    "key": "task-nudge-msv12-q-5",
+    "d": 50,
+    "x": 110.765625
+   },
+   {
+    "key": "task-nudge-thin-q-remind",
+    "d": 50,
+    "x": 124.609375
+   },
+   {
+    "key": "cbseed-n5",
+    "d": 50,
+    "x": 138.453125
+   },
+   {
+    "key": "cbseed-t1",
+    "d": 51,
+    "x": 152.296875
+   },
+   {
+    "key": "task-nudge-cv25-q-11",
+    "d": 62,
+    "x": 166.140625
+   },
+   {
+    "key": "seed-cal-task",
+    "d": 66,
+    "x": 180
+   },
+   {
+    "key": "task-full-cv25-q-09",
+    "d": 72,
+    "x": 193.84375
+   },
+   {
+    "key": "seed-cal-carried",
+    "d": 73,
+    "x": 207.6875
+   },
+   {
+    "key": "task-no-res-close-rj-nudge",
+    "d": 75,
+    "x": 221.53125
+   },
+   {
+    "key": "task-no-res-close-seed-cal-passed20-q",
+    "d": 76,
+    "x": 235.375
+   },
+   {
+    "key": "task-full-msv12-q-4",
+    "d": 77,
+    "x": 249.21875
+   },
+   {
+    "key": "task-full-rj-send",
+    "d": 84,
+    "x": 263.0625
+   },
+   {
+    "key": "task-partial-msv12-q-3",
+    "d": 84,
+    "x": 276.921875
+   },
+   {
+    "key": "task-partial-cv25-q-07",
+    "d": 86,
+    "x": 290.765625
+   },
+   {
+    "key": "task-full-rj-dupe",
+    "d": 87,
+    "x": 304.609375
+   },
+   {
+    "key": "task-partial-cor-move-a",
+    "d": 89,
+    "x": 318.453125
+   },
+   {
+    "key": "task-nudge-msv12-q-1",
+    "d": 91,
+    "x": 332.296875
+   },
+   {
+    "key": "task-partial-cv25-q-06",
+    "d": 94,
+    "x": 346.140625
+   },
+   {
+    "key": "task-nudge-cv25-q-05",
+    "d": 101,
+    "x": 360
+   },
+   {
+    "key": "task-nudge-cv25-q-10",
+    "d": 101,
+    "x": 373.84375
+   },
+   {
+    "key": "task-offer-cv25-q-08",
+    "d": 105,
+    "x": 387.6875
+   },
+   {
+    "key": "task-no-res-close-seed-query-3",
+    "d": 106,
+    "x": 401.53125
+   },
+   {
+    "key": "task-no-res-close-seed-query-5",
+    "d": 106,
+    "x": 415.375
+   },
+   {
+    "key": "task-no-res-close-thin-q-chase",
+    "d": 106,
+    "x": 429.21875
+   },
+   {
+    "key": "task-offer-seed-query-12",
+    "d": 108,
+    "x": 443.0625
+   },
+   {
+    "key": "task-nudge-seed-cal-bang-q",
+    "d": 108,
+    "x": 456.921875
+   },
+   {
+    "key": "task-full-seed-query-9",
+    "d": 108,
+    "x": 470.765625
+   },
+   {
+    "key": "task-partial-seed-query-20",
+    "d": 108,
+    "x": 484.609375
+   },
+   {
+    "key": "task-partial-seed-query-7",
+    "d": 108,
+    "x": 498.453125
+   },
+   {
+    "key": "task-no-res-close-seed-query-22",
+    "d": 108,
+    "x": 512.296875
+   },
+   {
+    "key": "task-no-res-close-seed-cal-near-q",
+    "d": 118,
+    "x": 526.140625
+   },
+   {
+    "key": "task-no-res-close-cor-pair",
+    "d": 119,
+    "x": 540
+   }
+  ],
+  "pills": [
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "d": 961,
+    "text": "Ottoline 961 days",
+    "colour": "rgb(122, 63, 49)",
+    "l": 28.75,
+    "over": -18
+   },
+   {
+    "key": "task-no-res-close-thin-q-close",
+    "d": 476,
+    "text": "Rosalind 476 days",
+    "colour": "rgb(122, 63, 49)",
+    "l": 23.921875,
+    "over": -18
+   }
+  ],
+  "more": "and 15 more",
+  "label": null,
+  "labels": 0,
+  "rust": "#7a3f31",
+  "first": "task-full-seed-cal-passed865-q",
+  "name": "Ottoline",
+  "rows": 57
+ },
+ "V4.label": {
+  "pick": {
+   "key": "task-nudge-seed-cal-bang-q",
+   "title": "Nudge Alasdair"
+  },
+  "first": "task-nudge-seed-cal-bang-q",
+  "label": [
+   "Alasdair 108d"
+  ]
+ },
+ "V4.1920": {
+  "head": "Here’s when each item landed on your list",
+  "headEm": 0,
+  "headStyle": "normal",
+  "band": "rgb(241, 237, 228)",
+  "width": 922,
+  "ticks": [
+   {
+    "w": "Today",
+    "x": 0
+   },
+   {
+    "w": "30 days",
+    "x": 169.5
+   },
+   {
+    "w": "60 days",
+    "x": 339
+   },
+   {
+    "w": "90 days",
+    "x": 508.5
+   },
+   {
+    "w": "120 days",
+    "x": 678
+   }
+  ],
+  "axis": 678,
+  "dots": [
+   {
+    "key": "task-nudge-seed-cal-soon-q",
+    "d": 4,
+    "x": 0
+   },
+   {
+    "key": "task-nudge-thin-q-gap-solo",
+    "d": 37,
+    "x": 17.375
+   },
+   {
+    "key": "task-nudge-seed-query-2",
+    "d": 39,
+    "x": 34.765625
+   },
+   {
+    "key": "cbseed-t3",
+    "d": 40,
+    "x": 52.140625
+   },
+   {
+    "key": "cbseed-t2",
+    "d": 43,
+    "x": 69.53125
+   },
+   {
+    "key": "task-nudge-msv12-q-2",
+    "d": 46,
+    "x": 86.921875
+   },
+   {
+    "key": "task-zztd51i3mvgv7nze",
+    "d": 46,
+    "x": 104.296875
+   },
+   {
+    "key": "task-zztd51i3mvd0hg51",
+    "d": 48,
+    "x": 121.6875
+   },
+   {
+    "key": "task-nudge-msv12-q-5",
+    "d": 50,
+    "x": 139.0625
+   },
+   {
+    "key": "task-nudge-thin-q-remind",
+    "d": 50,
+    "x": 156.453125
+   },
+   {
+    "key": "cbseed-n5",
+    "d": 50,
+    "x": 173.84375
+   },
+   {
+    "key": "cbseed-t1",
+    "d": 51,
+    "x": 191.21875
+   },
+   {
+    "key": "task-nudge-cv25-q-11",
+    "d": 62,
+    "x": 208.609375
+   },
+   {
+    "key": "seed-cal-task",
+    "d": 66,
+    "x": 226
+   },
+   {
+    "key": "task-full-cv25-q-09",
+    "d": 72,
+    "x": 243.375
+   },
+   {
+    "key": "seed-cal-carried",
+    "d": 73,
+    "x": 260.765625
+   },
+   {
+    "key": "task-no-res-close-rj-nudge",
+    "d": 75,
+    "x": 278.140625
+   },
+   {
+    "key": "task-no-res-close-seed-cal-passed20-q",
+    "d": 76,
+    "x": 295.53125
+   },
+   {
+    "key": "task-full-msv12-q-4",
+    "d": 77,
+    "x": 312.921875
+   },
+   {
+    "key": "task-full-rj-send",
+    "d": 84,
+    "x": 330.296875
+   },
+   {
+    "key": "task-partial-msv12-q-3",
+    "d": 84,
+    "x": 347.6875
+   },
+   {
+    "key": "task-partial-cv25-q-07",
+    "d": 86,
+    "x": 365.0625
+   },
+   {
+    "key": "task-full-rj-dupe",
+    "d": 87,
+    "x": 382.453125
+   },
+   {
+    "key": "task-partial-cor-move-a",
+    "d": 89,
+    "x": 399.84375
+   },
+   {
+    "key": "task-nudge-msv12-q-1",
+    "d": 91,
+    "x": 417.21875
+   },
+   {
+    "key": "task-partial-cv25-q-06",
+    "d": 94,
+    "x": 434.609375
+   },
+   {
+    "key": "task-nudge-cv25-q-05",
+    "d": 101,
+    "x": 452
+   },
+   {
+    "key": "task-nudge-cv25-q-10",
+    "d": 101,
+    "x": 469.375
+   },
+   {
+    "key": "task-offer-cv25-q-08",
+    "d": 105,
+    "x": 486.765625
+   },
+   {
+    "key": "task-no-res-close-seed-query-3",
+    "d": 106,
+    "x": 504.140625
+   },
+   {
+    "key": "task-no-res-close-seed-query-5",
+    "d": 106,
+    "x": 521.53125
+   },
+   {
+    "key": "task-no-res-close-thin-q-chase",
+    "d": 106,
+    "x": 538.921875
+   },
+   {
+    "key": "task-offer-seed-query-12",
+    "d": 108,
+    "x": 556.296875
+   },
+   {
+    "key": "task-nudge-seed-cal-bang-q",
+    "d": 108,
+    "x": 573.6875
+   },
+   {
+    "key": "task-full-seed-query-9",
+    "d": 108,
+    "x": 591.0625
+   },
+   {
+    "key": "task-partial-seed-query-20",
+    "d": 108,
+    "x": 608.453125
+   },
+   {
+    "key": "task-partial-seed-query-7",
+    "d": 108,
+    "x": 625.84375
+   },
+   {
+    "key": "task-no-res-close-seed-query-22",
+    "d": 108,
+    "x": 643.21875
+   },
+   {
+    "key": "task-no-res-close-seed-cal-near-q",
+    "d": 118,
+    "x": 660.609375
+   },
+   {
+    "key": "task-no-res-close-cor-pair",
+    "d": 119,
+    "x": 678
+   }
+  ],
+  "pills": [
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "d": 961,
+    "text": "Ottoline 961 days",
+    "colour": "rgb(122, 63, 49)",
+    "l": 28.75,
+    "over": -18
+   },
+   {
+    "key": "task-no-res-close-thin-q-close",
+    "d": 476,
+    "text": "Rosalind 476 days",
+    "colour": "rgb(122, 63, 49)",
+    "l": 23.921875,
+    "over": -18
+   }
+  ],
+  "more": "and 15 more",
+  "label": null,
+  "labels": 0,
+  "rust": "#7a3f31",
+  "first": "task-full-seed-cal-passed865-q",
+  "name": "Ottoline",
+  "rows": 57
+ },
+ "V5.1280": {
+  "start": {
+   "frames": 70,
+   "card": true,
+   "mentor": false,
+   "swap": 22,
+   "paperGhostLeft": false,
+   "ghosts": 14,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc": {
+   "frames": 70,
+   "card": false,
+   "mentor": true,
+   "swap": 29,
+   "paperGhostLeft": false,
+   "ghosts": 13,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "enter": {
+   "frames": 71,
+   "card": true,
+   "mentor": false,
+   "swap": 23,
+   "paperGhostLeft": false,
+   "ghosts": 15,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "back": {
+   "frames": 138,
+   "card": false,
+   "mentor": true,
+   "swap": 58,
+   "paperGhostLeft": false,
+   "ghosts": 26,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "group": {
+   "frames": 210,
+   "card": true,
+   "mentor": false,
+   "swap": 72,
+   "paperGhostLeft": false,
+   "ghosts": 45,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc2": {
+   "frames": 280,
+   "card": false,
+   "mentor": true,
+   "swap": 112,
+   "paperGhostLeft": false,
+   "ghosts": 56,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  }
+ },
+ "V5.1512": {
+  "start": {
+   "frames": 56,
+   "card": true,
+   "mentor": false,
+   "swap": 17,
+   "paperGhostLeft": false,
+   "ghosts": 11,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0.0126953125,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc": {
+   "frames": 63,
+   "card": false,
+   "mentor": true,
+   "swap": 23,
+   "paperGhostLeft": false,
+   "ghosts": 10,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "enter": {
+   "frames": 61,
+   "card": true,
+   "mentor": false,
+   "swap": 15,
+   "paperGhostLeft": false,
+   "ghosts": 10,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "back": {
+   "frames": 128,
+   "card": false,
+   "mentor": true,
+   "swap": 48,
+   "paperGhostLeft": false,
+   "ghosts": 24,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "group": {
+   "frames": 62,
+   "card": true,
+   "mentor": false,
+   "swap": 17,
+   "paperGhostLeft": false,
+   "ghosts": 10,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc2": {
+   "frames": 128,
+   "card": false,
+   "mentor": true,
+   "swap": 50,
+   "paperGhostLeft": false,
+   "ghosts": 24,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  }
+ },
+ "V5.1920": {
+  "start": {
+   "frames": 44,
+   "card": true,
+   "mentor": false,
+   "swap": 11,
+   "paperGhostLeft": false,
+   "ghosts": 7,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc": {
+   "frames": 56,
+   "card": false,
+   "mentor": true,
+   "swap": 18,
+   "paperGhostLeft": false,
+   "ghosts": 9,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "enter": {
+   "frames": 102,
+   "card": true,
+   "mentor": false,
+   "swap": 28,
+   "paperGhostLeft": false,
+   "ghosts": 18,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "back": {
+   "frames": 168,
+   "card": false,
+   "mentor": true,
+   "swap": 54,
+   "paperGhostLeft": false,
+   "ghosts": 30,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  },
+  "group": {
+   "frames": 188,
+   "card": true,
+   "mentor": false,
+   "swap": 44,
+   "paperGhostLeft": false,
+   "ghosts": 24,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": 0,
+   "bars": [
+    "Where to start",
+    "Send Ottoline your full"
+   ],
+   "typing": 1
+  },
+  "esc2": {
+   "frames": 56,
+   "card": false,
+   "mentor": true,
+   "swap": 19,
+   "paperGhostLeft": false,
+   "ghosts": 8,
+   "ghostLeft": false,
+   "both": 0,
+   "settle": null,
+   "bars": [
+    "Send Ottoline your full",
+    "Where to start"
+   ],
+   "typing": 0
+  }
+ },
+ "V5.reduced": {
+  "frames": 68,
+  "card": true,
+  "mentor": false,
+  "swap": 0,
+  "paperGhostLeft": false,
+  "ghosts": 0,
+  "ghostLeft": false,
+  "both": 0,
+  "settle": 0,
+  "bars": [
+   "Where to start",
+   "Send Ottoline your full"
+  ],
+  "typing": 1
+ },
+ "V6": {
+  "start": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "send": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "rr": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "nudge": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "offer": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "quiet": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "batch": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  },
+  "fix": {
+   "bg": "rgb(244, 240, 232)",
+   "image": "none"
+  }
+ },
+ "V7": {
+  "1512x982": {
+   "drop": null,
+   "then": true,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -89,
+   "room": 89,
+   "gaps": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "h": 686,
+   "w": 784,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1920x1080": {
+   "drop": null,
+   "then": true,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -187,
+   "room": 187,
+   "gaps": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "h": 784,
+   "w": 922,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x800": {
+   "drop": "then",
+   "then": false,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -8,
+   "room": 8,
+   "gaps": [
+    18,
+    22,
+    22
+   ],
+   "h": 504,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x1000": {
+   "drop": null,
+   "then": true,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -57,
+   "room": 57,
+   "gaps": [
+    18,
+    22,
+    22,
+    22
+   ],
+   "h": 704,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x900": {
+   "drop": "then",
+   "then": false,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -108,
+   "room": 108,
+   "gaps": [
+    18,
+    22,
+    22
+   ],
+   "h": 604,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x820": {
+   "drop": "then",
+   "then": false,
+   "line": true,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -28,
+   "room": 28,
+   "gaps": [
+    18,
+    22,
+    22
+   ],
+   "h": 524,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x780": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -144,
+   "room": 144,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 484,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x740": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -104,
+   "room": 104,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 444,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x700": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -64,
+   "room": 64,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 404,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x660": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 0,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": -24,
+   "room": 24,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 364,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x620": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 16,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": 16,
+   "room": -16,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 324,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x580": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 56,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": 56,
+   "room": -56,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 284,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  },
+  "1280x560": {
+   "drop": "line",
+   "then": false,
+   "line": false,
+   "groups": true,
+   "over": 76,
+   "wqOver": 0,
+   "colOver": 0,
+   "cut": 76,
+   "room": -76,
+   "gaps": [
+    18,
+    22
+   ],
+   "h": 264,
+   "w": 578,
+   "headLines": 1,
+   "sideways": 0
+  }
+ },
+ "V8.slim": [
+  {
+   "rate": 1,
+   "shown": true,
+   "seen": true,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": true,
+   "seen": true,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": true,
+   "seen": true,
+   "header": true,
+   "off": false
+  },
+  {
+   "rate": 6,
+   "shown": true,
+   "seen": true,
+   "header": true,
+   "off": false
+  },
+  {
+   "mid": -241.0050048828125,
+   "slow": {
+    "shown": true,
+    "seen": true,
+    "header": true,
+    "off": false
+   }
+  }
+ ],
+ "V8.send": {
+  "chips": [
+   {
+    "w": "10",
+    "bg": "rgb(42, 58, 82)",
+    "c": "rgb(255, 255, 255)"
+   }
+  ],
+  "r": {
+   "kids": 4,
+   "over": -12,
+   "cs": "wrap"
+  }
+ },
+ "W1.1280": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "frames": 167,
+  "tops": [
+   72
+  ]
+ },
+ "W1.1280.up": {
+  "scroll": 0,
+  "range": 223,
+  "top": 295,
+  "under": -211,
+  "inWindow": false,
+  "headSeen": true,
+  "slim": false,
+  "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+ },
+ "W1.1512": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "frames": 158,
+  "tops": [
+   72
+  ]
+ },
+ "W1.1512.up": {
+  "scroll": 0,
+  "range": 223,
+  "top": 295,
+  "under": -211,
+  "inWindow": false,
+  "headSeen": true,
+  "slim": false,
+  "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+ },
+ "W1.1920": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "frames": 133,
+  "tops": [
+   72
+  ]
+ },
+ "W1.1920.up": {
+  "scroll": 0,
+  "range": 223,
+  "top": 295,
+  "under": -211,
+  "inWindow": false,
+  "headSeen": true,
+  "slim": false,
+  "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+ },
+ "W1.routes": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  },
+  "c": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": " + Add a task"
+  },
+  "d": {
+   "scroll": 0,
+   "range": 223,
+   "top": 295,
+   "under": -211,
+   "inWindow": false,
+   "headSeen": true,
+   "slim": false,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  }
+ },
+ "W1.back.1512.false": {
+  "ys": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    33,
+    42
+   ],
+   [
+    50,
+    78
+   ],
+   [
+    67,
+    109
+   ],
+   [
+    100,
+    157
+   ],
+   [
+    117,
+    175
+   ],
+   [
+    133,
+    189
+   ],
+   [
+    167,
+    209
+   ],
+   [
+    183,
+    215
+   ],
+   [
+    217,
+    221
+   ],
+   [
+    250,
+    223
+   ],
+   [
+    283,
+    223
+   ],
+   [
+    300,
+    223
+   ],
+   [
+    333,
+    223
+   ],
+   [
+    350,
+    223
+   ],
+   [
+    383,
+    223
+   ],
+   [
+    400,
+    223
+   ],
+   [
+    433,
+    223
+   ],
+   [
+    450,
+    223
+   ],
+   [
+    467,
+    223
+   ],
+   [
+    483,
+    223
+   ],
+   [
+    500,
+    223
+   ],
+   [
+    517,
+    223
+   ],
+   [
+    533,
+    223
+   ],
+   [
+    550,
+    223
+   ],
+   [
+    567,
+    223
+   ],
+   [
+    583,
+    223
+   ],
+   [
+    600,
+    223
+   ],
+   [
+    617,
+    223
+   ],
+   [
+    633,
+    223
+   ],
+   [
+    650,
+    223
+   ],
+   [
+    667,
+    223
+   ],
+   [
+    683,
+    223
+   ],
+   [
+    700,
+    223
+   ],
+   [
+    717,
+    223
+   ],
+   [
+    733,
+    223
+   ],
+   [
+    750,
+    223
+   ],
+   [
+    767,
+    223
+   ],
+   [
+    783,
+    223
+   ],
+   [
+    800,
+    223
+   ],
+   [
+    817,
+    223
+   ],
+   [
+    833,
+    223
+   ],
+   [
+    850,
+    223
+   ],
+   [
+    867,
+    223
+   ],
+   [
+    883,
+    223
+   ],
+   [
+    900,
+    223
+   ],
+   [
+    917,
+    223
+   ]
+  ],
+  "v": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  }
+ },
+ "W1.back.1920.false": {
+  "ys": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    33,
+    42
+   ],
+   [
+    50,
+    78
+   ],
+   [
+    67,
+    109
+   ],
+   [
+    100,
+    157
+   ],
+   [
+    133,
+    189
+   ],
+   [
+    167,
+    209
+   ],
+   [
+    200,
+    219
+   ],
+   [
+    233,
+    222
+   ],
+   [
+    267,
+    223
+   ],
+   [
+    317,
+    223
+   ],
+   [
+    350,
+    223
+   ],
+   [
+    383,
+    223
+   ],
+   [
+    417,
+    223
+   ],
+   [
+    450,
+    223
+   ],
+   [
+    500,
+    223
+   ],
+   [
+    533,
+    223
+   ],
+   [
+    550,
+    223
+   ],
+   [
+    567,
+    223
+   ],
+   [
+    583,
+    223
+   ],
+   [
+    600,
+    223
+   ],
+   [
+    617,
+    223
+   ],
+   [
+    633,
+    223
+   ],
+   [
+    650,
+    223
+   ],
+   [
+    667,
+    223
+   ],
+   [
+    683,
+    223
+   ],
+   [
+    700,
+    223
+   ],
+   [
+    717,
+    223
+   ],
+   [
+    733,
+    223
+   ],
+   [
+    750,
+    223
+   ],
+   [
+    767,
+    223
+   ],
+   [
+    783,
+    223
+   ],
+   [
+    800,
+    223
+   ],
+   [
+    817,
+    223
+   ],
+   [
+    833,
+    223
+   ],
+   [
+    850,
+    223
+   ],
+   [
+    867,
+    223
+   ],
+   [
+    883,
+    223
+   ],
+   [
+    900,
+    223
+   ],
+   [
+    917,
+    223
+   ]
+  ],
+  "v": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  }
+ },
+ "W1.back.1512.true": {
+  "ys": [
+   [
+    0,
+    223
+   ],
+   [
+    0,
+    223
+   ],
+   [
+    17,
+    223
+   ],
+   [
+    33,
+    223
+   ],
+   [
+    50,
+    223
+   ],
+   [
+    67,
+    223
+   ],
+   [
+    83,
+    223
+   ],
+   [
+    100,
+    223
+   ],
+   [
+    117,
+    223
+   ],
+   [
+    133,
+    223
+   ],
+   [
+    150,
+    223
+   ],
+   [
+    167,
+    223
+   ],
+   [
+    183,
+    223
+   ],
+   [
+    200,
+    223
+   ],
+   [
+    217,
+    223
+   ],
+   [
+    233,
+    223
+   ],
+   [
+    250,
+    223
+   ],
+   [
+    267,
+    223
+   ],
+   [
+    283,
+    223
+   ],
+   [
+    300,
+    223
+   ],
+   [
+    317,
+    223
+   ],
+   [
+    333,
+    223
+   ],
+   [
+    350,
+    223
+   ],
+   [
+    367,
+    223
+   ],
+   [
+    383,
+    223
+   ],
+   [
+    400,
+    223
+   ],
+   [
+    417,
+    223
+   ],
+   [
+    433,
+    223
+   ],
+   [
+    450,
+    223
+   ],
+   [
+    467,
+    223
+   ],
+   [
+    483,
+    223
+   ],
+   [
+    500,
+    223
+   ],
+   [
+    517,
+    223
+   ],
+   [
+    533,
+    223
+   ],
+   [
+    550,
+    223
+   ],
+   [
+    567,
+    223
+   ],
+   [
+    583,
+    223
+   ],
+   [
+    600,
+    223
+   ],
+   [
+    617,
+    223
+   ],
+   [
+    633,
+    223
+   ],
+   [
+    650,
+    223
+   ],
+   [
+    667,
+    223
+   ],
+   [
+    683,
+    223
+   ],
+   [
+    700,
+    223
+   ],
+   [
+    717,
+    223
+   ],
+   [
+    733,
+    223
+   ],
+   [
+    750,
+    223
+   ],
+   [
+    767,
+    223
+   ],
+   [
+    783,
+    223
+   ],
+   [
+    800,
+    223
+   ],
+   [
+    817,
+    223
+   ],
+   [
+    833,
+    223
+   ],
+   [
+    850,
+    223
+   ],
+   [
+    867,
+    223
+   ],
+   [
+    883,
+    223
+   ],
+   [
+    900,
+    223
+   ],
+   [
+    917,
+    223
+   ]
+  ],
+  "v": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  }
+ },
+ "W1.back.1920.true": {
+  "ys": [
+   [
+    0,
+    223
+   ],
+   [
+    0,
+    223
+   ],
+   [
+    17,
+    223
+   ],
+   [
+    33,
+    223
+   ],
+   [
+    50,
+    223
+   ],
+   [
+    67,
+    223
+   ],
+   [
+    83,
+    223
+   ],
+   [
+    100,
+    223
+   ],
+   [
+    117,
+    223
+   ],
+   [
+    133,
+    223
+   ],
+   [
+    150,
+    223
+   ],
+   [
+    167,
+    223
+   ],
+   [
+    183,
+    223
+   ],
+   [
+    200,
+    223
+   ],
+   [
+    217,
+    223
+   ],
+   [
+    233,
+    223
+   ],
+   [
+    250,
+    223
+   ],
+   [
+    267,
+    223
+   ],
+   [
+    283,
+    223
+   ],
+   [
+    300,
+    223
+   ],
+   [
+    317,
+    223
+   ],
+   [
+    333,
+    223
+   ],
+   [
+    350,
+    223
+   ],
+   [
+    367,
+    223
+   ],
+   [
+    383,
+    223
+   ],
+   [
+    400,
+    223
+   ],
+   [
+    417,
+    223
+   ],
+   [
+    433,
+    223
+   ],
+   [
+    450,
+    223
+   ],
+   [
+    467,
+    223
+   ],
+   [
+    483,
+    223
+   ],
+   [
+    500,
+    223
+   ],
+   [
+    517,
+    223
+   ],
+   [
+    533,
+    223
+   ],
+   [
+    550,
+    223
+   ],
+   [
+    567,
+    223
+   ],
+   [
+    583,
+    223
+   ],
+   [
+    600,
+    223
+   ],
+   [
+    617,
+    223
+   ],
+   [
+    633,
+    223
+   ],
+   [
+    650,
+    223
+   ],
+   [
+    667,
+    223
+   ],
+   [
+    683,
+    223
+   ],
+   [
+    700,
+    223
+   ],
+   [
+    717,
+    223
+   ],
+   [
+    733,
+    223
+   ],
+   [
+    750,
+    223
+   ],
+   [
+    767,
+    223
+   ],
+   [
+    783,
+    223
+   ],
+   [
+    800,
+    223
+   ],
+   [
+    817,
+    223
+   ],
+   [
+    833,
+    223
+   ],
+   [
+    850,
+    223
+   ],
+   [
+    867,
+    223
+   ],
+   [
+    883,
+    223
+   ],
+   [
+    900,
+    223
+   ]
+  ],
+  "v": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "inWindow": true,
+   "headSeen": false,
+   "slim": true,
+   "slimWords": "109 things to do49 need you31 past expected+ Add a task"
+  }
+ },
+ "W2": {
+  "shown": [
+   {
+    "key": "task-nudge-seed-cal-soon-q",
+    "days": 4,
+    "where": "line",
+    "title": "Nudge Hester"
+   },
+   {
+    "key": "task-nudge-thin-q-gap-solo",
+    "days": 37,
+    "where": "line",
+    "title": "Nudge Devendra"
+   },
+   {
+    "key": "task-nudge-seed-query-2",
+    "days": 39,
+    "where": "line",
+    "title": "Nudge Tom"
+   },
+   {
+    "key": "cbseed-t3",
+    "days": 40,
+    "where": "line",
+    "title": "Update the bio paragraph"
+   },
+   {
+    "key": "cbseed-t2",
+    "days": 43,
+    "where": "line",
+    "title": "Book a one-to-one at the writing festival"
+   },
+   {
+    "key": "task-nudge-msv12-q-2",
+    "days": 46,
+    "where": "line",
+    "title": "Nudge Douglas"
+   },
+   {
+    "key": "task-zztd51i3mvgv7nze",
+    "days": 46,
+    "where": "line",
+    "title": "Zz td51 probe task-zztd51i3mvgv7nze"
+   },
+   {
+    "key": "task-zztd51i3mvd0hg51",
+    "days": 48,
+    "where": "line",
+    "title": "Zz td51 probe task-zztd51i3mvd0hg51"
+   },
+   {
+    "key": "task-nudge-msv12-q-5",
+    "days": 50,
+    "where": "line",
+    "title": "Nudge Sun-hee"
+   },
+   {
+    "key": "task-nudge-thin-q-remind",
+    "days": 50,
+    "where": "line",
+    "title": "Nudge Imogen"
+   },
+   {
+    "key": "cbseed-n5",
+    "days": 50,
+    "where": "line",
+    "title": "Comp idea: the lighthouse keeper one. Check its publication year"
+   },
+   {
+    "key": "cbseed-t1",
+    "days": 51,
+    "where": "line",
+    "title": "Read chapters 1–3 aloud"
+   },
+   {
+    "key": "task-nudge-cv25-q-11",
+    "days": 62,
+    "where": "line",
+    "title": "Nudge Hester"
+   },
+   {
+    "key": "seed-cal-task",
+    "days": 66,
+    "where": "line",
+    "title": "Reread the O'Rourke pages before Thursday"
+   },
+   {
+    "key": "task-full-cv25-q-09",
+    "days": 72,
+    "where": "line",
+    "title": "Send Jonathan your full"
+   },
+   {
+    "key": "seed-cal-carried",
+    "days": 73,
+    "where": "line",
+    "title": "Chase the Blaine partial"
+   },
+   {
+    "key": "task-no-res-close-rj-nudge",
+    "days": 75,
+    "where": "line",
+    "title": "Tamsin’s gone quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-passed20-q",
+    "days": 76,
+    "where": "line",
+    "title": "Cormac’s gone quiet"
+   },
+   {
+    "key": "task-full-msv12-q-4",
+    "days": 77,
+    "where": "line",
+    "title": "Send Theo your full"
+   },
+   {
+    "key": "task-full-rj-send",
+    "days": 84,
+    "where": "line",
+    "title": "Send Imogen your full"
+   },
+   {
+    "key": "task-partial-msv12-q-3",
+    "days": 84,
+    "where": "line",
+    "title": "Send Edda your partial"
+   },
+   {
+    "key": "task-partial-cv25-q-07",
+    "days": 86,
+    "where": "line",
+    "title": "Send Marcus your partial"
+   },
+   {
+    "key": "task-full-rj-dupe",
+    "days": 87,
+    "where": "line",
+    "title": "Send Tobias your full"
+   },
+   {
+    "key": "task-partial-cor-move-a",
+    "days": 89,
+    "where": "line",
+    "title": "Send Marcus your partial"
+   },
+   {
+    "key": "task-nudge-msv12-q-1",
+    "days": 91,
+    "where": "line",
+    "title": "Nudge Mira"
+   },
+   {
+    "key": "task-partial-cv25-q-06",
+    "days": 94,
+    "where": "line",
+    "title": "Send Clara your partial"
+   },
+   {
+    "key": "task-nudge-cv25-q-05",
+    "days": 101,
+    "where": "line",
+    "title": "Nudge Sophie"
+   },
+   {
+    "key": "task-nudge-cv25-q-10",
+    "days": 101,
+    "where": "line",
+    "title": "Nudge Aisha"
+   },
+   {
+    "key": "task-offer-cv25-q-08",
+    "days": 105,
+    "where": "line",
+    "title": "Answer Tom’s offer"
+   },
+   {
+    "key": "task-no-res-close-seed-query-3",
+    "days": 106,
+    "where": "line",
+    "title": "Marcus’ gone quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-5",
+    "days": 106,
+    "where": "line",
+    "title": "Joan’s gone quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-chase",
+    "days": 106,
+    "where": "line",
+    "title": "Tobias’ gone quiet"
+   },
+   {
+    "key": "task-offer-seed-query-12",
+    "days": 108,
+    "where": "line",
+    "title": "Answer Noah’s offer"
+   },
+   {
+    "key": "task-nudge-seed-cal-bang-q",
+    "days": 108,
+    "where": "line",
+    "title": "Nudge Alasdair"
+   },
+   {
+    "key": "task-full-seed-query-9",
+    "days": 108,
+    "where": "line",
+    "title": "Send Ana your full"
+   },
+   {
+    "key": "task-partial-seed-query-20",
+    "days": 108,
+    "where": "line",
+    "title": "Send David your partial"
+   },
+   {
+    "key": "task-partial-seed-query-7",
+    "days": 108,
+    "where": "line",
+    "title": "Send Rachel your partial"
+   },
+   {
+    "key": "task-no-res-close-seed-query-22",
+    "days": 108,
+    "where": "line",
+    "title": "Bea’s gone quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-near-q",
+    "days": 118,
+    "where": "line",
+    "title": "Wren’s gone quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-pair",
+    "days": 119,
+    "where": "line",
+    "title": "Elinor’s gone quiet"
+   },
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "days": 961,
+    "where": "pill",
+    "title": "Send Ottoline your full"
+   },
+   {
+    "key": "task-no-res-close-thin-q-close",
+    "days": 476,
+    "where": "pill",
+    "title": "Rosalind’s gone quiet"
+   },
+   {
+    "key": "task-rr-seed-query-11",
+    "days": 160,
+    "where": "then",
+    "title": "Send Iris your revision"
+   },
+   {
+    "key": "task-full-seed-pkgq-3",
+    "days": 149,
+    "where": "then",
+    "title": "Send Marcus your full"
+   },
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "days": 961,
+    "where": "sub",
+    "title": "Ottoline asked 961 days ago, so this is the one to start with."
+   }
+  ],
+  "oldest": [
+   {
+    "g": "wait",
+    "text": "16Agents are waiting"
+   },
+   {
+    "g": "nudge",
+    "text": "11Nudges"
+   },
+   {
+    "g": "quiet",
+    "text": "22Gone quiet"
+   },
+   {
+    "g": "yours",
+    "text": "8Your tasks"
+   },
+   {
+    "g": "house",
+    "text": "52Housekeeping"
+   }
+  ],
+  "more": "and 15 more",
+  "kinds": {
+   "nudge": 11,
+   "own": 8,
+   "send": 14,
+   "quiet": 9,
+   "offer": 2,
+   "rr": 1
+  },
+  "moved": 0,
+  "wrong": [
+   "line own “Update the bio paragraph” 40: the slip says “”",
+   "line own “Book a one-to-one at the writing festival” 43: the slip says “”",
+   "line own “Zz td51 probe task-zztd51i3mvgv7nze” 46: the slip says “”",
+   "line own “Zz td51 probe task-zztd51i3mvd0hg51” 48: the slip says “”",
+   "line own “Comp idea: the lighthouse keeper one. Check its publication year” 50: the slip says “”",
+   "line own “Read chapters 1–3 aloud” 51: the slip says “”",
+   "line own “Reread the O'Rourke pages before Thursday” 66: the slip says “”",
+   "line own “Chase the Blaine partial” 73: the slip says “”"
+  ]
+ },
+ "W4.1280": {
+  "r": {
+   "gap": 22,
+   "above": null,
+   "spare": 8,
+   "drop": "then",
+   "chips": [
+    "160 days|26px|13px|rgb(244, 240, 232)",
+    "149 days|26px|13px|rgb(244, 240, 232)"
+   ],
+   "cells": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ],
+   "rail": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ]
+  },
+  "loaded": {
+   "bar": [
+    0,
+    0,
+    1018,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    578,
+    66
+   ],
+   "button": [
+    396,
+    229,
+    196,
+    40
+   ],
+   "then": [
+    -222,
+    -178,
+    0,
+    0
+   ],
+   "row1": [
+    -222,
+    -178,
+    0,
+    0
+   ],
+   "groups": [
+    30,
+    329,
+    578,
+    94
+   ],
+   "line": [
+    30,
+    444,
+    578,
+    133
+   ],
+   "band": [
+    30,
+    444,
+    578,
+    41
+   ],
+   "col": [
+    0,
+    58,
+    638,
+    544
+   ],
+   "card": [
+    638,
+    58,
+    380,
+    544
+   ]
+  },
+  "loading": {
+   "bar": [
+    0,
+    0,
+    1018,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    578,
+    66
+   ],
+   "button": [
+    396,
+    229,
+    196,
+    40
+   ],
+   "then": [
+    -222,
+    -178,
+    0,
+    0
+   ],
+   "row1": [
+    -222,
+    -178,
+    0,
+    0
+   ],
+   "groups": [
+    30,
+    330,
+    578,
+    94
+   ],
+   "line": [
+    30,
+    446,
+    578,
+    132
+   ],
+   "band": [
+    30,
+    446,
+    578,
+    40
+   ],
+   "col": [
+    0,
+    58,
+    638,
+    544
+   ],
+   "card": [
+    638,
+    58,
+    380,
+    544
+   ]
+  }
+ },
+ "W4.1512": {
+  "r": {
+   "gap": 22,
+   "above": 22,
+   "spare": 89,
+   "drop": null,
+   "chips": [
+    "160 days|26px|13px|rgb(244, 240, 232)",
+    "149 days|26px|13px|rgb(244, 240, 232)"
+   ],
+   "cells": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ],
+   "rail": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ]
+  },
+  "loaded": {
+   "bar": [
+    0,
+    0,
+    1250,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    784,
+    68
+   ],
+   "button": [
+    602,
+    214,
+    196,
+    40
+   ],
+   "then": [
+    30,
+    294,
+    784,
+    129
+   ],
+   "row1": [
+    30,
+    319,
+    784,
+    52
+   ],
+   "groups": [
+    30,
+    445,
+    784,
+    79
+   ],
+   "line": [
+    30,
+    545,
+    784,
+    133
+   ],
+   "band": [
+    30,
+    545,
+    784,
+    41
+   ],
+   "col": [
+    0,
+    58,
+    844,
+    726
+   ],
+   "card": [
+    844,
+    58,
+    406,
+    726
+   ]
+  },
+  "loading": {
+   "bar": [
+    0,
+    0,
+    1250,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    784,
+    68
+   ],
+   "button": [
+    602,
+    214,
+    196,
+    40
+   ],
+   "then": [
+    30,
+    294,
+    784,
+    128
+   ],
+   "row1": [
+    30,
+    318,
+    784,
+    52
+   ],
+   "groups": [
+    30,
+    444,
+    784,
+    79
+   ],
+   "line": [
+    30,
+    545,
+    784,
+    132
+   ],
+   "band": [
+    30,
+    545,
+    784,
+    40
+   ],
+   "col": [
+    0,
+    58,
+    844,
+    726
+   ],
+   "card": [
+    844,
+    58,
+    406,
+    726
+   ]
+  }
+ },
+ "W4.1920": {
+  "r": {
+   "gap": 22,
+   "above": 22,
+   "spare": 187,
+   "drop": null,
+   "chips": [
+    "160 days|26px|13px|rgb(244, 240, 232)",
+    "149 days|26px|13px|rgb(244, 240, 232)"
+   ],
+   "cells": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ],
+   "rail": [
+    "wait",
+    "nudge",
+    "quiet",
+    "yours",
+    "house"
+   ]
+  },
+  "loaded": {
+   "bar": [
+    0,
+    0,
+    1486,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    922,
+    68
+   ],
+   "button": [
+    740,
+    214,
+    196,
+    40
+   ],
+   "then": [
+    30,
+    294,
+    922,
+    129
+   ],
+   "row1": [
+    30,
+    319,
+    922,
+    52
+   ],
+   "groups": [
+    30,
+    445,
+    922,
+    79
+   ],
+   "line": [
+    30,
+    545,
+    922,
+    133
+   ],
+   "band": [
+    30,
+    545,
+    922,
+    41
+   ],
+   "col": [
+    0,
+    58,
+    982,
+    824
+   ],
+   "card": [
+    982,
+    58,
+    504,
+    824
+   ]
+  },
+  "loading": {
+   "bar": [
+    0,
+    0,
+    1486,
+    58
+   ],
+   "hello": [
+    30,
+    82,
+    922,
+    68
+   ],
+   "button": [
+    740,
+    214,
+    196,
+    40
+   ],
+   "then": [
+    30,
+    294,
+    922,
+    128
+   ],
+   "row1": [
+    30,
+    318,
+    922,
+    52
+   ],
+   "groups": [
+    30,
+    444,
+    922,
+    79
+   ],
+   "line": [
+    30,
+    545,
+    922,
+    132
+   ],
+   "band": [
+    30,
+    545,
+    922,
+    40
+   ],
+   "col": [
+    0,
+    58,
+    982,
+    824
+   ],
+   "card": [
+    982,
+    58,
+    504,
+    824
+   ]
+  }
+ },
+ "X1.1280": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": true,
+   "fold": false
+  },
+  "u": {
+   "scroll": 0,
+   "range": 223,
+   "top": 295,
+   "under": -211,
+   "headSeen": true,
+   "quickFill": true,
+   "slim": false,
+   "fold": false
+  },
+  "t": {
+   "scroll": 0,
+   "range": 0,
+   "top": 12,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": false,
+   "fold": true
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": true,
+   "fold": false
+  }
+ },
+ "X1.1366": {
+  "a": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": true,
+   "fold": false
+  },
+  "u": {
+   "scroll": 0,
+   "range": 223,
+   "top": 295,
+   "under": -211,
+   "headSeen": true,
+   "quickFill": true,
+   "slim": false,
+   "fold": false
+  },
+  "t": {
+   "scroll": 0,
+   "range": 0,
+   "top": 12,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": false,
+   "fold": true
+  },
+  "b": {
+   "scroll": 223,
+   "range": 223,
+   "top": 72,
+   "under": 12,
+   "headSeen": false,
+   "quickFill": false,
+   "slim": true,
+   "fold": false
+  }
+ },
+ "X2": {
+  "start": {
+   "first": "task-full-seed-cal-passed865-q",
+   "line": {
+    "task-nudge-seed-cal-soon-q": 4,
+    "task-nudge-thin-q-gap-solo": 37,
+    "task-nudge-seed-query-2": 39,
+    "cbseed-t3": 40,
+    "cbseed-t2": 43,
+    "task-nudge-msv12-q-2": 46,
+    "task-zztd51i3mvgv7nze": 46,
+    "task-zztd51i3mvd0hg51": 48,
+    "task-nudge-msv12-q-5": 50,
+    "task-nudge-thin-q-remind": 50,
+    "cbseed-n5": 50,
+    "cbseed-t1": 51,
+    "task-nudge-cv25-q-11": 62,
+    "seed-cal-task": 66,
+    "task-full-cv25-q-09": 72,
+    "seed-cal-carried": 73,
+    "task-no-res-close-rj-nudge": 75,
+    "task-no-res-close-seed-cal-passed20-q": 76,
+    "task-full-msv12-q-4": 77,
+    "task-full-rj-send": 84,
+    "task-partial-msv12-q-3": 84,
+    "task-partial-cv25-q-07": 86,
+    "task-full-rj-dupe": 87,
+    "task-partial-cor-move-a": 89,
+    "task-nudge-msv12-q-1": 91,
+    "task-partial-cv25-q-06": 94,
+    "task-nudge-cv25-q-05": 101,
+    "task-nudge-cv25-q-10": 101,
+    "task-offer-cv25-q-08": 105,
+    "task-no-res-close-seed-query-3": 106,
+    "task-no-res-close-seed-query-5": 106,
+    "task-no-res-close-thin-q-chase": 106,
+    "task-offer-seed-query-12": 108,
+    "task-nudge-seed-cal-bang-q": 108,
+    "task-full-seed-query-9": 108,
+    "task-partial-seed-query-20": 108,
+    "task-partial-seed-query-7": 108,
+    "task-no-res-close-seed-query-22": 108,
+    "task-no-res-close-seed-cal-near-q": 118,
+    "task-no-res-close-cor-pair": 119,
+    "task-full-seed-cal-passed865-q": 961,
+    "task-no-res-close-thin-q-close": 476
+   },
+   "then": [
+    {
+     "key": "task-rr-seed-query-11",
+     "label": "160 days waiting"
+    },
+    {
+     "key": "task-full-seed-pkgq-3",
+     "label": "149 days waiting"
+    }
+   ],
+   "oldest": [
+    {
+     "g": "wait",
+     "open": "task-full-seed-cal-passed865-q",
+     "text": "16Agents are waiting"
+    },
+    {
+     "g": "nudge",
+     "open": "task-nudge-seed-cal-bang-q",
+     "text": "11Nudges"
+    },
+    {
+     "g": "quiet",
+     "open": "task-no-res-close-thin-q-close",
+     "text": "22Gone quiet"
+    },
+    {
+     "g": "yours",
+     "open": "seed-cal-carried",
+     "text": "8Your tasks"
+    },
+    {
+     "g": "house",
+     "open": "materials-batch",
+     "text": "52Housekeeping"
+    }
+   ],
+   "more": 15
+  },
+  "rows": [
+   {
+    "key": "task-full-seed-cal-passed865-q",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Ottoline your full",
+    "label": "961 days waiting"
+   },
+   {
+    "key": "task-rr-seed-query-11",
+    "kind": "rr",
+    "group": "wait",
+    "title": "Send Iris your revision",
+    "label": "160 days waiting"
+   },
+   {
+    "key": "task-full-seed-pkgq-3",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your full",
+    "label": "149 days waiting"
+   },
+   {
+    "key": "task-full-seed-query-9",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Ana your full",
+    "label": "108 days waiting"
+   },
+   {
+    "key": "task-partial-seed-query-20",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send David your partial",
+    "label": "108 days waiting"
+   },
+   {
+    "key": "task-partial-seed-query-7",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Rachel your partial",
+    "label": "108 days waiting"
+   },
+   {
+    "key": "task-offer-seed-query-12",
+    "kind": "offer",
+    "group": "wait",
+    "title": "Answer Noah’s offer",
+    "label": "108 days since it came in"
+   },
+   {
+    "key": "task-offer-cv25-q-08",
+    "kind": "offer",
+    "group": "wait",
+    "title": "Answer Tom’s offer",
+    "label": "105 days since it came in"
+   },
+   {
+    "key": "task-partial-cv25-q-06",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Clara your partial",
+    "label": "94 days waiting"
+   },
+   {
+    "key": "task-partial-cor-move-a",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your partial",
+    "label": "89 days waiting"
+   },
+   {
+    "key": "task-full-rj-dupe",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Tobias your full",
+    "label": "87 days waiting"
+   },
+   {
+    "key": "task-partial-cv25-q-07",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Marcus your partial",
+    "label": "86 days waiting"
+   },
+   {
+    "key": "task-full-rj-send",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Imogen your full",
+    "label": "84 days waiting"
+   },
+   {
+    "key": "task-partial-msv12-q-3",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Edda your partial",
+    "label": "84 days waiting"
+   },
+   {
+    "key": "task-full-msv12-q-4",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Theo your full",
+    "label": "77 days waiting"
+   },
+   {
+    "key": "task-full-cv25-q-09",
+    "kind": "send",
+    "group": "wait",
+    "title": "Send Jonathan your full",
+    "label": "72 days waiting"
+   },
+   {
+    "key": "task-nudge-seed-cal-bang-q",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Alasdair",
+    "label": "108 days since you sent it"
+   },
+   {
+    "key": "task-nudge-cv25-q-05",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Sophie",
+    "label": "101 days past expected"
+   },
+   {
+    "key": "task-nudge-cv25-q-10",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Aisha",
+    "label": "101 days past expected"
+   },
+   {
+    "key": "task-nudge-msv12-q-1",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Mira",
+    "label": "91 days since you sent it"
+   },
+   {
+    "key": "task-nudge-cv25-q-11",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Hester",
+    "label": "62 days past expected"
+   },
+   {
+    "key": "task-nudge-thin-q-remind",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Imogen",
+    "label": "50 days past expected"
+   },
+   {
+    "key": "task-nudge-msv12-q-5",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Sun-hee",
+    "label": "50 days past expected"
+   },
+   {
+    "key": "task-nudge-msv12-q-2",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Douglas",
+    "label": "46 days past expected"
+   },
+   {
+    "key": "task-nudge-seed-query-2",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Tom",
+    "label": "39 days past expected"
+   },
+   {
+    "key": "task-nudge-thin-q-gap-solo",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Devendra",
+    "label": "37 days past expected"
+   },
+   {
+    "key": "task-nudge-seed-cal-soon-q",
+    "kind": "nudge",
+    "group": "nudge",
+    "title": "Nudge Hester",
+    "label": "4 days past expected"
+   },
+   {
+    "key": "task-no-res-close-thin-q-close",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "label": "476 days quiet"
+   },
+   {
+    "key": "task-no-res-close-msv12-q-7",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Mira’s gone quiet",
+    "label": "270 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-cohort-3",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Imogen’s gone quiet",
+    "label": "258 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-cohort-4",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Devendra’s gone quiet",
+    "label": "249 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-ms2-a",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Elinor’s gone quiet",
+    "label": "187 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-ms2-b",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tom’s gone quiet",
+    "label": "187 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-undo",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Sam’s gone quiet",
+    "label": "154 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-9",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Ana’s gone quiet",
+    "label": "139 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-23",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rufus’ gone quiet",
+    "label": "136 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-10",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Peter’s gone quiet",
+    "label": "134 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-8",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "David’s gone quiet",
+    "label": "133 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-2",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tom’s gone quiet",
+    "label": "131 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-move-b",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Priya’s gone quiet",
+    "label": "124 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-pkgq-7",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Rachel’s gone quiet",
+    "label": "123 days quiet"
+   },
+   {
+    "key": "task-no-res-close-cor-pair",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Elinor’s gone quiet",
+    "label": "119 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-near-q",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Wren’s gone quiet",
+    "label": "118 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-22",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Bea’s gone quiet",
+    "label": "108 days quiet"
+   },
+   {
+    "key": "task-no-res-close-thin-q-chase",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tobias’ gone quiet",
+    "label": "106 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-5",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Joan’s gone quiet",
+    "label": "106 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-query-3",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Marcus’ gone quiet",
+    "label": "106 days quiet"
+   },
+   {
+    "key": "task-no-res-close-seed-cal-passed20-q",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Cormac’s gone quiet",
+    "label": "76 days quiet"
+   },
+   {
+    "key": "task-no-res-close-rj-nudge",
+    "kind": "quiet",
+    "group": "quiet",
+    "title": "Tamsin’s gone quiet",
+    "label": "75 days quiet"
+   },
+   {
+    "key": "seed-cal-carried",
+    "kind": "own",
+    "group": "yours",
+    "title": "Chase the Blaine partial",
+    "label": "73 days past its date"
+   },
+   {
+    "key": "seed-cal-task",
+    "kind": "own",
+    "group": "yours",
+    "title": "Reread the O'Rourke pages before Thursday",
+    "label": "66 days past its date"
+   },
+   {
+    "key": "cbseed-t1",
+    "kind": "own",
+    "group": "yours",
+    "title": "Read chapters 1–3 aloud",
+    "label": "51 days past its date"
+   },
+   {
+    "key": "cbseed-n5",
+    "kind": "own",
+    "group": "yours",
+    "title": "Comp idea: the lighthouse keeper one. Check its publication year",
+    "label": "50 days past its date"
+   },
+   {
+    "key": "task-zztd51i3mvd0hg51",
+    "kind": "own",
+    "group": "yours",
+    "title": "Zz td51 probe task-zztd51i3mvd0hg51",
+    "label": "48 days past its date"
+   },
+   {
+    "key": "task-zztd51i3mvgv7nze",
+    "kind": "own",
+    "group": "yours",
+    "title": "Zz td51 probe task-zztd51i3mvgv7nze",
+    "label": "46 days past its date"
+   },
+   {
+    "key": "cbseed-t2",
+    "kind": "own",
+    "group": "yours",
+    "title": "Book a one-to-one at the writing festival",
+    "label": "43 days past its date"
+   },
+   {
+    "key": "cbseed-t3",
+    "kind": "own",
+    "group": "yours",
+    "title": "Update the bio paragraph",
+    "label": "40 days past its date"
+   }
+  ],
+  "bar": {
+   "task-full-seed-cal-passed865-q": "961 days waiting",
+   "task-rr-seed-query-11": "160 days waiting",
+   "task-full-seed-pkgq-3": "149 days waiting",
+   "task-full-seed-query-9": "108 days waiting",
+   "task-partial-seed-query-20": "108 days waiting",
+   "task-partial-seed-query-7": "108 days waiting",
+   "task-offer-seed-query-12": "108 days since it came in",
+   "task-offer-cv25-q-08": "105 days since it came in",
+   "task-partial-cv25-q-06": "94 days waiting",
+   "task-partial-cor-move-a": "89 days waiting",
+   "task-full-rj-dupe": "87 days waiting",
+   "task-partial-cv25-q-07": "86 days waiting",
+   "task-full-rj-send": "84 days waiting",
+   "task-partial-msv12-q-3": "84 days waiting",
+   "task-full-msv12-q-4": "77 days waiting",
+   "task-full-cv25-q-09": "72 days waiting",
+   "task-nudge-seed-cal-bang-q": "108 days since you sent it",
+   "task-nudge-cv25-q-05": "101 days past expected",
+   "task-nudge-cv25-q-10": "101 days past expected",
+   "task-nudge-msv12-q-1": "91 days since you sent it",
+   "task-nudge-cv25-q-11": "62 days past expected",
+   "task-nudge-thin-q-remind": "50 days past expected",
+   "task-nudge-msv12-q-5": "50 days past expected",
+   "task-nudge-msv12-q-2": "46 days past expected",
+   "task-nudge-seed-query-2": "39 days past expected",
+   "task-nudge-thin-q-gap-solo": "37 days past expected",
+   "task-nudge-seed-cal-soon-q": "4 days past expected",
+   "task-no-res-close-thin-q-close": "476 days quiet",
+   "task-no-res-close-msv12-q-7": "270 days quiet",
+   "task-no-res-close-thin-q-cohort-3": "258 days quiet",
+   "task-no-res-close-thin-q-cohort-4": "249 days quiet",
+   "task-no-res-close-seed-query-ms2-a": "187 days quiet",
+   "task-no-res-close-seed-query-ms2-b": "187 days quiet",
+   "task-no-res-close-cor-undo": "154 days quiet",
+   "task-no-res-close-seed-pkgq-9": "139 days quiet",
+   "task-no-res-close-seed-query-23": "136 days quiet",
+   "task-no-res-close-seed-pkgq-10": "134 days quiet",
+   "task-no-res-close-seed-query-8": "133 days quiet",
+   "task-no-res-close-seed-pkgq-2": "131 days quiet",
+   "task-no-res-close-cor-move-b": "124 days quiet",
+   "task-no-res-close-seed-pkgq-7": "123 days quiet",
+   "task-no-res-close-cor-pair": "119 days quiet",
+   "task-no-res-close-seed-cal-near-q": "118 days quiet",
+   "task-no-res-close-seed-query-22": "108 days quiet",
+   "task-no-res-close-thin-q-chase": "106 days quiet",
+   "task-no-res-close-seed-query-5": "106 days quiet",
+   "task-no-res-close-seed-query-3": "106 days quiet",
+   "task-no-res-close-seed-cal-passed20-q": "76 days quiet",
+   "task-no-res-close-rj-nudge": "75 days quiet",
+   "seed-cal-carried": "73 days past its date",
+   "seed-cal-task": "66 days past its date",
+   "cbseed-t1": "51 days past its date",
+   "cbseed-n5": "50 days past its date",
+   "task-zztd51i3mvd0hg51": "48 days past its date",
+   "task-zztd51i3mvgv7nze": "46 days past its date",
+   "cbseed-t2": "43 days past its date",
+   "cbseed-t3": "40 days past its date"
+  },
+  "wrong": [],
+  "lost": [],
+  "withCount": 57,
+  "onLine": 57,
+  "disorder": [],
+  "firstGroup": "wait",
+  "firstRow": "task-full-seed-cal-passed865-q",
+  "sinceSent": 2
+ },
+ "X3": {
+  "lines": {
+   "1280": {
+    "head": "Here’s when each item landed on your list",
+    "pills": [
+     {
+      "title": "Send Ottoline your full, 961 days",
+      "in": true
+     },
+     {
+      "title": "Rosalind’s gone quiet, 476 days",
+      "in": true
+     }
+    ],
+    "more": "and 15 more",
+    "dots": []
+   },
+   "1920": {
+    "head": "Here’s when each item landed on your list",
+    "pills": [
+     {
+      "title": "Send Ottoline your full, 961 days",
+      "in": true
+     },
+     {
+      "title": "Rosalind’s gone quiet, 476 days",
+      "in": true
+     }
+    ],
+    "more": "and 15 more",
+    "dots": [
+     4,
+     37,
+     39,
+     40,
+     43,
+     46,
+     46,
+     48,
+     50,
+     50,
+     50,
+     51,
+     62,
+     66,
+     72,
+     73,
+     75,
+     76,
+     77,
+     84,
+     84,
+     86,
+     87,
+     89,
+     91,
+     94,
+     101,
+     101,
+     105,
+     106,
+     106,
+     106,
+     108,
+     108,
+     108,
+     108,
+     108,
+     108,
+     118,
+     119
+    ]
+   }
+  },
+  "over": 17
+ },
+ "X4": {
+  "out": [
+   {
+    "kind": "send",
+    "title": "Send Ottoline your full",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "send",
+    "title": "Send Ottoline your full",
+    "steps": [
+     "[data-tj=\"sent\"]",
+     "[data-tj-when=\"today\"]",
+     "[data-tj=\"reply-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "reply",
+      "stage": "full",
+      "ring": "rgb(159, 179, 200)",
+      "w": 14,
+      "dy": 0,
+      "label": "Reply expected2 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "send",
+    "title": "Send Marcus your full",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "send",
+    "title": "Send Marcus your full",
+    "steps": [
+     "[data-tj=\"sent\"]",
+     "[data-tj-when=\"today\"]",
+     "[data-tj=\"reply-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "reply",
+      "stage": "full",
+      "ring": "rgb(159, 179, 200)",
+      "w": 14,
+      "dy": 0,
+      "label": "Reply expected30 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Sophie",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "due",
+      "stage": "partial",
+      "ring": "rgb(226, 176, 156)",
+      "w": 14,
+      "dy": 0,
+      "label": "12 weeks up26 Aug"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Aisha",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "due",
+      "stage": "full",
+      "ring": "rgb(159, 179, 200)",
+      "w": 14,
+      "dy": 0,
+      "label": "12 weeks up26 Aug"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Hester",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "due",
+      "stage": "partial",
+      "ring": "rgb(226, 176, 156)",
+      "w": 14,
+      "dy": 0,
+      "label": "12 weeks up4 Oct"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "nudge",
+    "title": "Nudge Alasdair",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 2
+   },
+   {
+    "kind": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": "queried",
+      "ring": "rgb(122, 63, 49)",
+      "w": 14,
+      "dy": 0,
+      "label": "6 weeks up27 SepNo reply means no"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "quiet",
+    "title": "Rosalind’s gone quiet",
+    "steps": [
+     "[data-tj=\"what\"] [data-tj-pick=\"wait\"]",
+     "[data-tj=\"longer-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": "queried",
+      "ring": "rgb(122, 63, 49)",
+      "w": 14,
+      "dy": 0,
+      "label": "6 weeks up27 SepNo reply means no"
+     },
+     {
+      "key": "next",
+      "stage": "queried",
+      "ring": "rgb(224, 210, 187)",
+      "w": 14,
+      "dy": 0,
+      "label": "Back on your list2 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "quiet",
+    "title": "Mira’s gone quiet",
+    "steps": [],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": "queried",
+      "ring": "rgb(224, 210, 187)",
+      "w": 14,
+      "dy": 0,
+      "label": "8 weeks up5 May"
+     }
+    ],
+    "empty": [],
+    "n": 3
+   },
+   {
+    "kind": "quiet",
+    "title": "Mira’s gone quiet",
+    "steps": [
+     "[data-tj=\"what\"] [data-tj-pick=\"wait\"]",
+     "[data-tj=\"longer-ok\"]"
+    ],
+    "nodes": [
+     {
+      "key": "up",
+      "stage": "queried",
+      "ring": "rgb(224, 210, 187)",
+      "w": 14,
+      "dy": 0,
+      "label": "8 weeks up5 May"
+     },
+     {
+      "key": "next",
+      "stage": "queried",
+      "ring": "rgb(224, 210, 187)",
+      "w": 14,
+      "dy": 0,
+      "label": "Back on your list2 Jan"
+     }
+    ],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "offer",
+    "title": "Answer Noah’s offer",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 4
+   },
+   {
+    "kind": "offer",
+    "title": "Answer Tom’s offer",
+    "steps": [],
+    "nodes": [],
+    "empty": [],
+    "n": 3
+   }
+  ],
+  "kinds": [
+   "nudge",
+   "quiet",
+   "send"
+  ]
+ }
+}

@@ -94,7 +94,8 @@ test("X2 · one count, and the order it gives", async ({ page }) => {
     const line: Record<string, number> = {};
     for (const e of root.querySelectorAll<HTMLElement>("[data-twa-dot], [data-tsv-pill]")) { const m = /, (\d+) days?$/.exec(e.title); if (m) line[(e.getAttribute("data-twa-dot") ?? e.getAttribute("data-tsv-pill"))!] = Number(m[1]); }
     const then = [...root.querySelectorAll<HTMLElement>("[data-tsv-then]")].map((e) => ({ key: e.getAttribute("data-tsv-then")!, label: e.querySelector('[data-tws="figure"]')?.getAttribute("aria-label") ?? "" }));
-    const oldest = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")].map((e) => ({ g: e.getAttribute("data-twa-pile")!, open: e.getAttribute("data-twa-open")!, text: e.querySelector('[data-tsv="oldest"]')!.textContent ?? "" }));
+    /* RE-POINTED (To-do welcome v1, ruling 5): a cell shows its title only, no "Oldest"; what stays is the door it opens */
+    const oldest = [...root.querySelectorAll<HTMLElement>("[data-twa-pile]")].map((e) => ({ g: e.getAttribute("data-twa-pile")!, open: e.getAttribute("data-twa-open")!, text: e.textContent ?? "" }));
     return { first: root.querySelector('[data-twa="start"]')!.getAttribute("data-twa-open")!, line, then, oldest, more: Number(/\d+/.exec(root.querySelector('[data-tsv="more"]')?.textContent ?? "")?.[0] ?? 0) };
   });
   await press(page, '[data-twr="unfold"]'); await page.waitForTimeout(900);
@@ -138,11 +139,11 @@ test("X2 · one count, and the order it gives", async ({ page }) => {
   expect.soft(onLine, "every task with a count is on the line, or past its end").toBe(withCount);
   expect.soft(disorder, "each group runs longest-waited first").toEqual([]);
   expect.soft(start.first, "the headline's task is the first group's first").toBe(firstRow.key);
-  expect.soft(its?.open, "and is that group's Oldest").toBe(firstRow.key);
-  expect.soft(its?.text ?? "", "whose figure is the row's").toContain(`${counted(firstRow.label)} day`);
+  expect.soft(its?.open, "and is what that group's cell opens").toBe(firstRow.key);
+  for (const o of start.oldest) expect.soft(o.text, `${o.g}: titles only (To-do welcome v1)`).not.toMatch(/Oldest|None of it is urgent/);
   const order = rows.filter((r) => r.group !== "house").map((r) => r.key);
   expect.soft(start.then.map((t) => t.key), "Then: the next two").toEqual(order.slice(1, 3));
-  for (const o of start.oldest.filter((x) => x.g !== "house")) expect.soft(o.open, `${o.g}: its Oldest is its first`).toBe(rows.find((r) => r.group === o.g)?.key);
+  for (const o of start.oldest.filter((x) => x.g !== "house")) expect.soft(o.open, `${o.g}: its cell opens its first`).toBe(rows.find((r) => r.group === o.g)?.key);
 });
 
 /* ── X3 ─────────────────────────────────────────────────────────────────────────────────────────── */
@@ -161,7 +162,7 @@ test("X3 · the waiting line past 120 days, at 1280 and 1920", async ({ page }) 
     await page.screenshot({ path: `${DIR}/shots/x3-line-${w}.png` });
     lines[w] = l;
     if (w === 1920) { await press(page, '[data-twr="unfold"]'); await page.waitForTimeout(900); over = (await listRows(page)).filter((r) => r.group !== "house" && (counted(r.label) ?? 0) > 120).length; }
-    expect.soft(l.head, `${w}`).toBe("How long each has waited");
+    expect.soft(l.head, `${w}`).toBe("Here’s when each item landed on your list");
     expect.soft(l.dots.filter((d) => d > 120), `${w}: none past 120 on the line`).toEqual([]);
     expect.soft(l.pills.every((p) => p.in), `${w}: the pills sit inside the line's card`).toBe(true);
   }
