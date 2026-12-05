@@ -11,7 +11,7 @@
  * ⚠️ EVERY COLUMN HAS THE SAME FIVE ROWS IN THE SAME ORDER (`data-row`): tile · figure · What's different · Samples sent ·
  *    Who it's gone to; the tile is one fixed height in every column; only "Who it's gone to" scrolls, inside a column of
  *    fixed height.
- * ⚠️ EVERY FIGURE IS v2's `versionFacts`: the figure and funnel (one scale, the most-sent live version's), and the list,
+ * ⚠️ EVERY FIGURE IS v2's `versionFacts`: the figure and the three steps (v9; each its own version's share), and the list,
  *    which is the facts' queries WITHOUT Withdrawn (`counts`), so "{n} queries" equals the figure's sent.
  * ⚠️ NOTHING HERE WRITES. Every edit is the page's: one writeVersionChange batch through lib/bookVersions, a toast with
  *    Undo (the snapshot), and the postmark.
@@ -30,7 +30,8 @@ import { columnOrder, columnSub, samplesSent, viewPos } from "../../../lib/versi
 import { chipIcon } from "../../queries/centre/QcBubble152";
 import { I, Postmark, StagePill } from "../../letters/v5/LettersV5";
 import { agentLine, commas, shortDay } from "../v2Bits";
-import { Disc, VFunnel } from "../v7/V7Parts";
+import { Disc } from "../v7/V7Parts";
+import { V9Steps } from "../v9/V9Steps";
 import { ICON, IconBtn, pageTo } from "./V8Parts";
 
 export type EditResult = "ok" | "failed" | VersionRefusal;
@@ -46,7 +47,6 @@ export interface V8ColumnsProps {
   rows: ReadonlyMap<string, AnalyticsRow>;
   agents: Map<string, Agent>;
   sel: string | null;
-  scaleMax: number;
   stamp: { id: string; word: string; n: number } | null;
   reveal: Reveal | null;
   notice: React.ReactNode;
@@ -174,7 +174,7 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
 };
 
 /* ══ one column ══════════════════════════════════════════════════════════════════════════════════════════════════ */
-const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, agents, v, sel, scaleMax, stamp, usePopOpen, archFor, swapFor, onSelect, onUse, onUsePop, onArchiveAsk, onNewFrom, onEdit, onChanges, onOpenQuery, onSwap, onSeeAll }) => {
+const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, agents, v, sel, stamp, usePopOpen, archFor, swapFor, onSelect, onUse, onUsePop, onArchiveAsk, onNewFrom, onEdit, onChanges, onOpenQuery, onSwap, onSeeAll }) => {
   const f = m.facts.get(v.id)!;
   const c = factsCounts(f);
   const use = v.id === m.inUse;
@@ -269,7 +269,7 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
         {/* b) the figure */}
         <div className="v8-vfig" data-vv8="row" data-row="fig">
           <span className="v8-fig" data-vv8="col-fig">{c.sent ? <><b>{c.more}</b> of <b>{c.sent}</b> asked for more</> : "Not sent yet"}</span>
-          {c.sent ? <VFunnel c={c} W={240} H={30} base={scaleMax} gap="#fff" gapW={3} probe="col-funnel" /> : null}
+          {c.sent ? <V9Steps c={c} probe="col-steps" /> : null}
         </div>
 
         {/* c) What's different */}

@@ -34,3 +34,14 @@
 .vv7 .v9-msc > span { min-width: 0; }
 .vv7 .v9-msc b { display: block; font: 400 21px/1.2 var(--sp-type) !important; color: var(--ql5-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vv7 .v9-msc em { display: block; margin-top: 3px; font: 400 15px/1.3 var(--sp-serif) !important; font-style: normal !important; color: #5b4f47; }
+
+/* ── the three steps (the ref's `.stgs`): label 132 · track · number 22; the track 10 high, radius 5, #f1ece3 ── */
+.vv7 .v9-stgs { display: grid; gap: 7px; }
+.vv7 .v9-stg { display: grid; grid-template-columns: 132px minmax(0, 1fr) 22px; align-items: center; gap: 10px; font: 400 15px/1.5 var(--sp-serif) !important; color: #3d332d; }
+.vv7 .v9-stg > span { font: inherit !important; white-space: nowrap; }
+.vv7 .v9-stg > i { display: block; height: 10px; border-radius: 5px; background: #f1ece3; overflow: hidden; }
+.vv7 .v9-stg > i > u { display: block; height: 100%; min-width: 0; border-radius: 5px; text-decoration: none; }
+.vv7 .v9-stg > b { font: 400 16px/1 var(--sp-type) !important; text-align: right; color: var(--ql5-ink); }
+/* in a column: the figure keeps 10 below it; in a tree card: 10 above the steps */
+.vv7 .v8-vfig .v8-fig { margin-bottom: 10px; }
+.vv7 .v7-card .v9-stgs { margin-top: 10px; }

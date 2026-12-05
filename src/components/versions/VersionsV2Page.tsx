@@ -112,8 +112,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const m = useMemo(() => versionsModel(ms, msQueries, packages, materials, rows), [ms, msQueries, packages, materials, rows]);
   const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
   const layout = useMemo(() => layoutOf(m), [m]);
-  /* one funnel scale across every card: the most-sent live version */
-  const scaleMax = useMemo(() => Math.max(1, ...m.live.map((v) => m.facts.get(v.id)?.n ?? 0)), [m]);
   const fresh = m.versions.length === 0;
   /* the manuscript card's line (Versions v9): the in-use version's words, and the day the first query for this
      manuscript went out; either half left out when it isn't known */
@@ -395,7 +393,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && !fresh ? (
                 <>
-                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} scaleMax={scaleMax} stamp={stamp} reveal={reveal} railLine={railLine}
+                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} railLine={railLine}
                     notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
                     usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
                     onSelect={(id) => select(id, false)}
@@ -415,7 +413,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                         line="Each version sits to the right of the one it started from. The darker line runs from Original to the version you have selected." />
                       {/* a card (or a line, or a link) selects it and scrolls the page up to its column; the arrow keys
                           move the selection without scrolling the page */}
-                      <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
+                      <V7Tree m={m} layout={layout} sel={sel} stamp={stamp} usePopOpen={pop?.kind === "use"}
                         onSelect={(id, how) => select(id, how !== "key")}
                         onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
                     </section>

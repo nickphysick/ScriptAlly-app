@@ -125,7 +125,6 @@
 .vv7 .v8-vfig { flex: none; padding: 12px 16px 14px; border-bottom: 1px solid var(--ql5-line2); }
 .vv7 .v8-fig { display: block; margin: 0 0 8px; font-size: 16px; color: var(--ql5-body); }
 .vv7 .v8-fig b { font: 400 26px/1 var(--sp-type) !important; color: var(--ql5-ink); }
-.vv7 .v8-vfig .v7-fun { height: 30px; }
 
 /* c–e) the sections */
 .vv7 .v8-vs2 { flex: none; padding: 14px 16px 6px; }
