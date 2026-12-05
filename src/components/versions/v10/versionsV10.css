@@ -1,0 +1,55 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Versions v10 (design-refs/versions-v10.html) — the wide manuscript card (the ref's `.spine.m-wide` and `.msw`).
+ * Scoped to `.vv7`. Faces and the navy/cream/ink are the app's tokens (`--sp-type`, `--sp-serif`, `--ql5-*`); the
+ * greys and the title page's rules are the ref's values (listed in reports/versions-v10/REPORT.md).
+ * ⚠️ lib/brand.tsx forces h1–h3 and bare spans: every face is stated with !important on a two-class selector.
+ * ⚠️ NO RAIL LINE: each column's connector (versionsV8.css `.v8-col::before`, 44 tall) rises from the column's top to
+ *    this card's bottom edge, and its ring (`::after`, top −50) sits centred on that edge.
+ */
+
+/* ══ the card: one white card across the columns' row (8 in from the scroller, as the columns are) ══ */
+.vv7 .v8-ws { margin-top: 40px; }
+.vv7 .v10-ms {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; margin: 34px 8px 0; padding-right: 26px;
+  border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45);
+}
+.vv7 .v9-exw-in .v10-ms { margin-top: 0; }
+
+/* the title area: one button (the title page, the title and its chips, the two lines) opening Manuscripts */
+.vv7 .v10-msw {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 24px; padding: 22px 0 22px 34px; border: 0; border-radius: 18px 0 0 18px;
+  background: none; color: var(--ql5-ink); text-align: left; cursor: pointer;
+}
+.vv7 .v10-msw:hover .v10-mt > b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+/* the small title page, tilted (the ref's `.mw-tp`) */
+.vv7 .v10-tp {
+  flex: none; display: flex; flex-direction: column; align-items: center; width: 74px; height: 98px; padding: 16px 8px 0; border-radius: 4px;
+  background: #fff; box-shadow: 0 0 0 1px #d8cfc2, 5px 5px 0 -1px #fff, 5px 5px 0 0 #d8cfc2, 0 12px 14px -10px rgba(28, 19, 15, .4); transform: rotate(-2deg);
+  overflow: hidden;
+}
+.vv7 .v10-tp > b { font: 400 9.5px/1.25 var(--sp-type) !important; text-align: center; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vv7 .v10-tp > u { flex: none; display: block; width: 28px; height: 2px; margin-top: 10px; border-radius: 1px; background: #d9ccb6; text-decoration: none; }
+.vv7 .v10-tp > u + u { width: 18px; margin-top: 5px; }
+
+/* the title at heading size, the navy chips under it */
+.vv7 .v10-mt { min-width: 0; }
+.vv7 .v10-mt > b { display: block; font: 400 30px/1.15 var(--sp-type) !important; color: var(--ql5-ink); overflow-wrap: anywhere; }
+.vv7 .v10-ch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vv7 .v10-ch > span { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; background: var(--ql5-navy); color: var(--ql5-cream); font: 400 15px/1 var(--sp-serif) !important; white-space: nowrap; }
+
+/* the two lines on the right */
+.vv7 .v10-mr { flex: none; margin-left: auto; display: flex; flex-direction: column; text-align: right; }
+.vv7 .v10-mr > span { font: 400 16px/1.5 var(--sp-serif) !important; color: #5b4f47; white-space: nowrap; }
+
+/* the pager, after a hairline, inside the card (behaves as v9's: hidden while every column fits) */
+.vv7 .v10-ms .v8-ws-nav { align-self: center; min-height: 56px; padding-left: 28px; border-left: 1px solid #e6dfd3; }
+
+/* 1100 → 768: the two lines drop under the chips, in line with the title (74 page + 24 gap); the pager stays right */
+@media (max-width: 1100px) {
+  .vv7 .v10-msw { flex-wrap: wrap; row-gap: 10px; }
+  .vv7 .v10-mr { flex-basis: 100%; margin-left: 98px; text-align: left; }
+}

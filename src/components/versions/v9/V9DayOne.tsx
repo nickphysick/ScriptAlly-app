@@ -15,6 +15,7 @@ import React from "react";
 import { ArtSlot } from "../../todo/ArtSlot";
 import { V7DayOne } from "../v7/V7Parts";
 import { V8Columns } from "../v8/V8Columns";
+import { msChips } from "../../../lib/versionsV10";
 import { EXAMPLE_IN_USE, EXAMPLE_LINE, exampleModel } from "./versionsExample";
 
 const none = () => {};
@@ -25,7 +26,8 @@ const Example: React.FC = () => {
   const x = exampleModel();
   return (
     <V8Columns ms={x.ms} m={x.m} rows={x.rows} agents={x.agents} sel={EXAMPLE_IN_USE} stamp={null} reveal={null} notice={null}
-      railLine={EXAMPLE_LINE} example usePopOpen={false} archFor={null} swapFor={null}
+      msChips={msChips(x.ms, x.m.live.find((v) => v.id === EXAMPLE_IN_USE)?.wordCount ?? null)} msSide={[EXAMPLE_LINE]} onOpenMs={none}
+      example usePopOpen={false} archFor={null} swapFor={null}
       onSelect={none} onUse={none} onUsePop={none} onArchiveAsk={none} onNewFrom={none} onNew={none}
       onEdit={nothing} onChanges={async () => false} onOpenQuery={none} onSwap={none} onSeeAll={none} />
   );

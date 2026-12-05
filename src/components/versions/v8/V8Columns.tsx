@@ -5,8 +5,10 @@
  * Versions v8 — the columns (design-refs/versions-v8 `wsHtml` / `colHtml`, screens 01, 04–11): the no-version notice,
  * the manuscript rail, and one column per live version in number order, three in view, scrolling sideways with
  * scroll-snap. It replaces v7's open-version sheet. Versions v9 (design-refs/versions-v9) took the section's heading
- * away: the rail opens with the manuscript card (title, "{words} words · querying since {date}") and carries the
- * "1–3 of 5" and previous / next at its far end, the line stopping before them.
+ * away. Versions v10 (design-refs/versions-v10.html) made the rail ONE WIDE WHITE CARD across the columns' row: a small
+ * title page, the title and its chips (one click target, opening Manuscripts), "Querying since …" and the total on the
+ * right, then the "1–3 of 5" and previous / next after a hairline. There is no rail line: each column's connector
+ * rises from the column to the card's bottom edge.
  *
  * ⚠️ EVERY COLUMN HAS THE SAME FIVE ROWS IN THE SAME ORDER (`data-row`): tile · figure · What's different · Samples sent ·
  *    Who it's gone to; the tile is one fixed height in every column; only "Who it's gone to" scrolls, inside a column of
@@ -50,10 +52,15 @@ export interface V8ColumnsProps {
   stamp: { id: string; word: string; n: number } | null;
   reveal: Reveal | null;
   notice: React.ReactNode;
-  /** the line under the manuscript card's title (Versions v9): "{words} words · querying since {date}", either half
-   *  left out when unknown; "" for neither */
-  railLine: string;
-  /** the day-one example (Versions v9): no count and no arrows on the rail */
+  /** the manuscript card's chips (Versions v10, lib/versionsV10 `msChips`): age category, genre, words — unset ones left out */
+  msChips: readonly string[];
+  /** the card's right-hand lines (`msSide`), or "An example manuscript" on day one's example */
+  msSide: readonly string[];
+  /** the title area's one click: open Manuscripts */
+  onOpenMs: () => void;
+  /** false while the page is not the one on show (every workspace page stays mounted): an open "Add a change" closes */
+  active?: boolean;
+  /** the day-one example (Versions v9): no count and no arrows on the card */
   example?: boolean;
   usePopOpen: boolean;
   archFor: string | null;
@@ -89,8 +96,6 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
   const cols = columnOrder(m.live);
   const n = cols.length;
   const boxRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ label: string; over: boolean; atStart: boolean; atEnd: boolean }>({ label: "", over: false, atStart: true, atEnd: true });
 
   const measure = useCallback(() => {
@@ -112,8 +117,6 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
     return () => { c.removeEventListener("scroll", measure); ro?.disconnect(); };
   }, [measure, n]);
 
-  /* the rail line stops before the count and the arrows (the ref's `--navw`) */
-  useLayoutEffect(() => { railRef.current?.style.setProperty("--navw", `${navRef.current?.offsetWidth ?? 0}px`); }, [pos]);
   /* the selected column into view: at once on load, smoothly after */
   const first = useRef(true);
   useLayoutEffect(() => {
@@ -144,13 +147,17 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
   return (
     <section className="v8-ws" data-vv8="columns-sec" aria-labelledby={titleId}>
       {p.notice}
-      <div className="v8-spine v9-rail" ref={railRef} data-vv8="rail">
-        <span className="v9-msc" data-vv9="ms-card">
-          <i aria-hidden="true">{I.book}</i>
-          <span><b id={titleId} data-vv9="ms-title">{ms.title}</b>{p.railLine ? <em data-vv9="ms-line">{p.railLine}</em> : null}</span>
-        </span>
+      <div className="v10-ms" data-vv8="rail" data-vv10="ms-card">
+        <button type="button" className="v10-msw" data-vv9="ms-card" data-vv10="ms-open" onClick={p.onOpenMs}>
+          <span className="v10-tp" aria-hidden="true" data-vv10="ms-page"><b>{ms.title}</b><u /><u /></span>
+          <span className="v10-mt">
+            <b id={titleId} data-vv9="ms-title">{ms.title}</b>
+            {p.msChips.length ? <span className="v10-ch" data-vv10="ms-chips">{p.msChips.map((c) => <span key={c} data-vv10="ms-chip">{c}</span>)}</span> : null}
+          </span>
+          {p.msSide.length ? <span className="v10-mr" data-vv10="ms-side">{p.msSide.map((l) => <span key={l} data-vv10="ms-line">{l}</span>)}</span> : null}
+        </button>
         {p.example ? null : (
-          <div className="v8-ws-nav" ref={navRef} data-vv8="ws-nav" hidden={!pos.over}>
+          <div className="v8-ws-nav" data-vv8="ws-nav" hidden={!pos.over}>
             <span data-vv8="ws-pos">{pos.label}</span>
             <button type="button" aria-label="Earlier versions" data-vv8="ws-prev" disabled={pos.atStart} onClick={() => step(-1)}>{ICON.left}</button>
             <button type="button" aria-label="Later versions" data-vv8="ws-next" disabled={pos.atEnd} onClick={() => step(1)}>{ICON.right}</button>

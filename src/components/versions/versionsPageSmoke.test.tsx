@@ -73,11 +73,14 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(cols.length).toBe(3);
     expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
     expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
-    /* Versions v9: no section heading; the rail opens with the manuscript card. The in-use version (Dual timeline) has
-       no word count, so that half is left out; the first query went on 10 Sep */
+    /* Versions v9: no section heading. Versions v10: the rail is the wide manuscript card — chips for the age category
+       and genre (the in-use version, Dual timeline, has no word count, so that chip is left out), the first query's day
+       (10 Sep) and the columns' counts summed (q3 has no version recorded, so it is in no column) */
     expect(t).not.toContain("Your versions, side by side");
     expect(h).toMatch(/data-vv9="ms-title">Harbour of Glass</);
-    expect(h).toContain('data-vv9="ms-line">querying since 10 Sep<');
+    expect(h.match(/data-vv10="ms-chip">[^<]*</g)).toEqual(['data-vv10="ms-chip">Adult<', 'data-vv10="ms-chip">Thriller<']);
+    expect(h.match(/data-vv10="ms-line">[^<]*</g)).toEqual(['data-vv10="ms-line">Querying since 10 Sep<', 'data-vv10="ms-line">2 queries across 3 versions<']);
+    expect(h).not.toContain('data-vv9="ms-line"');
     expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv9="ms-card"'));
     expect(h.indexOf('data-vv9="ms-card"')).toBeLessThan(h.indexOf('data-vv8="ws-nav"'));
     expect(h.indexOf('data-vv8="ws-nav"')).toBeLessThan(h.indexOf('data-vv8="cols"'));

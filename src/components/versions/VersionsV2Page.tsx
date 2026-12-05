@@ -35,7 +35,8 @@ import {
 } from "../../lib/bookVersions";
 import { buildRows } from "../../lib/analytics";
 import { versionsUnlocked } from "../../lib/entitlements";
-import { VERSION_NOT_SURE, firstSaveMessage, hasGoneOut, laterBy, savedBy, versionsModel } from "../../lib/versionsV2";
+import { VERSION_NOT_SURE, counts, firstSaveMessage, hasGoneOut, laterBy, savedBy, versionsModel } from "../../lib/versionsV2";
+import { msChips, msSide } from "../../lib/versionsV10";
 import { factsCounts } from "../../lib/versionsV6";
 import { versionsTitle } from "../../lib/versionsV7";
 import { openQueryPanel } from "../../lib/queryPanelStore";
@@ -49,7 +50,7 @@ import { PageChecklist } from "../shell/guide/PageChecklist";
 import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
-import { agentLine, commas, sentDay, shortDay, today } from "./v2Bits";
+import { agentLine, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
 import { V7Shelf } from "./v7/V7Parts";
 import { V9DayOne } from "./v9/V9DayOne";
@@ -68,6 +69,7 @@ import "../letters/v5/qlv5j.css";
 import "./v7/versionsV7.css";
 import "./v8/versionsV8.css";
 import "./v9/versionsV9.css";
+import "./v10/versionsV10.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
@@ -114,15 +116,15 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
   const layout = useMemo(() => layoutOf(m), [m]);
   const fresh = m.versions.length === 0;
-  /* the manuscript card's line (Versions v9): the in-use version's words, and the day the first query for this
-     manuscript went out; either half left out when it isn't known */
-  const railLine = useMemo(() => {
-    if (!ms) return "";
+  /* the manuscript card (Versions v10): chips for age category, genre and the in-use version's words; on the right the
+     day the first query for this manuscript went out (left out while nothing has) and the columns' own counts summed */
+  const msCard = useMemo(() => {
+    if (!ms) return { chips: [] as string[], side: [] as string[] };
     const u = m.versions.find((v) => v.id === m.inUse) ?? null;
-    const w = wordsOfVersion(u, ms);
     const first = msQueries.map((q) => sentDay(q)).filter((d): d is string => !!d).sort()[0] ?? null;
-    return [w ? `${commas(w)} words` : "", first ? `querying since ${shortDay(first)}` : ""].filter(Boolean).join(" · ");
-  }, [ms, m, msQueries]);
+    const total = m.live.reduce((s, v) => s + (m.facts.get(v.id)?.all.filter(counts).length ?? 0), 0);
+    return { chips: msChips(ms, wordsOfVersion(u, ms), currentUser?.personalGenres ?? []), side: msSide(first ? shortDay(first) : null, total, m.live.length) };
+  }, [ms, m, msQueries, currentUser]);
 
   const [how, setHow] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -394,7 +396,8 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && !fresh ? (
                 <>
-                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} railLine={railLine}
+                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} msChips={msCard.chips} msSide={msCard.side}
+                    onOpenMs={() => navigate("/manuscripts")} active={active}
                     notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
                     usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
                     onSelect={(id) => select(id, false)}

@@ -91,7 +91,7 @@ let built: ExampleModel | null = null;
 export function exampleModel(): ExampleModel {
   if (built) return built;
   const ms = {
-    id: MS_ID, userId: USER, title: EXAMPLE_TITLE, genre: "", ageCategory: "", wordCount: 96000, logline: "",
+    id: MS_ID, userId: USER, title: EXAMPLE_TITLE, genre: "upmarket-fiction", ageCategory: "Adult", wordCount: 96000, logline: "",
     status: "Querying", statusChangedDate: "2026-05-12", bookVersions: VERSIONS, inUseBookVersionId: EXAMPLE_IN_USE,
   } as unknown as Manuscript;
   const agents: Agent[] = [];
