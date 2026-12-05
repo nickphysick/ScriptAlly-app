@@ -16,7 +16,7 @@
  *   VV7-8  no horizontal page overflow; the tree box scrolls only when cards would go under 216
  *   VV7-9  selecting a card shows the open sheet for it and the clicked card stays in view
  *   VV7-10 arrow keys: Left parent, Right first child, Up / Down the nearest card in the row above / below
- *   VV7-11 timeline rows = live versions; marks = that version's queries (sent + Withdrawn: the timeline lists both)
+ *   VV7-11 timeline rows = live versions; marks = that version's sent (Withdrawn left off, as on the card: follow-up, 3 Dec)
  *   VV7-12 Archive then Bring back restores the version, its parent link and its queries; Undo restores the snapshot
  *   VV7-13 New version from this preselects its parent; the saved version becomes the open version
  *   VV7-14 Pick them shows the "saved … after you sent" line only when the version was saved after the queried day
@@ -24,7 +24,8 @@
  *          counts and joins the other's, the "saved … after you sent" line shows for a later version, and Undo puts
  *          both back (ruling 4, 3 Dec)
  *   VV7-18 the open sheet's {n} ("Latest 6 of {n}", "See all {n}", else its row count) equals the card's sent for every
- *          live version: Withdrawn is left out of both (ruling 8, 3 Dec)
+ *          live version: Withdrawn is left out of both (ruling 8, 3 Dec); and each version's timeline marks equal its
+ *          card's sent (follow-up, 3 Dec)
  *   H1, H2 (re-pointed from v6): the navy header's edges and top equal the Query Centre's (±1), its height the shared
  *          header's 227 (±1); the slim bar past it
  *
@@ -192,7 +193,9 @@ for (const vp of VPS) {
       const top = await slim();
       H2.check("at the top: hidden", top.found && !top.shown, JSON.stringify(top));
       await scroller(page, 700);
-      const down = await slim();
+      /* the bar shows on a scroll observer: under load it can land after the fixed 700ms, so wait up to 5s for it */
+      let down = await slim();
+      for (let t = 0; !down.shown && t < 10; t++) { await page.waitForTimeout(500); down = await slim(); }
       H2.check("past the header: shown", down.shown, JSON.stringify(down));
       H2.check("names the version in use", down.text.includes(byId(F[BOOK].inUse!).name) && /In use/.test(down.text), down.text);
       await scroller(page, 0);
@@ -270,7 +273,7 @@ for (const vp of VPS) {
       }, ROOT);
       L11.check("rows = live versions", tl.length === live().length && live().every((v) => tl.some((t) => t.id === v.id)), tl.map((t) => t.id).join(","));
       L11.check("the fixture has queries to mark", live().reduce((s, v) => s + v.sent, 0) > 20, "");
-      for (const v of live()) { const t = tl.find((x) => x.id === v.id); L11.check(`${v.name}: ${v.sent + v.withdrawn} marks`, t?.marks === v.sent + v.withdrawn, String(t?.marks)); }
+      for (const v of live()) { const t = tl.find((x) => x.id === v.id); L11.check(`${v.name}: ${v.sent} marks`, t?.marks === v.sent, String(t?.marks)); }
       L11.done(7);
       if (SHOTS && !MUT) { await page.locator(vis('[data-vv7="timeline"]')).scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await shot(page, `01b-timeline-${vp.width}`); }
     });
@@ -553,6 +556,7 @@ test.describe("VV7 journeys @ 1512", () => {
     });
     const L = new Ledger("VV7-18");
     L.check("the fixture: a version with Withdrawn and more than six sent", live().some((v) => v.withdrawn > 0 && v.sent > 6), "");
+    const cards: Record<string, number> = {};
     for (const v of live()) {
       await page.locator(hit(v.id)).click({ timeout: 30_000 }).catch(() => {}); await page.waitForTimeout(600);
       const fig = await page.locator(`${card(v.id)} [data-vv7="card-fig"]`).innerText({ timeout: 15_000 }).catch(() => "");
@@ -564,8 +568,15 @@ test.describe("VV7 journeys @ 1512", () => {
       const allN = all ? Number(/See all (\d+)/.exec(all)?.[1]) : rows;
       L.check(`${v.name}: card ${cardSent} = fixture ${v.sent}; sheet {n} ${n}, See all ${allN}, rows ${rows}`,
         cardSent === v.sent && n === cardSent && allN === cardSent && rows === Math.min(6, cardSent), `${latest || "-"} · ${all || "-"} · ${rows} rows`);
+      cards[v.id] = cardSent;
     }
-    L.done(live().length + 1);
+    /* follow-up (3 Dec): the timeline counts the same queries — each version's marks equal its card's sent */
+    const marks = await page.evaluate((rs) => {
+      const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0);
+      return Object.fromEntries([...(r?.querySelectorAll<HTMLElement>('[data-vv7="tl-row"]') ?? [])].map((row) => [row.dataset.id!, [...row.querySelectorAll<HTMLElement>('[data-vv7="tl-mark"]')].filter((m) => m.getBoundingClientRect().width > 0).length]));
+    }, ROOT);
+    for (const v of live()) L.check(`${v.name}: timeline marks ${marks[v.id]} = card's sent ${cards[v.id]}`, marks[v.id] === cards[v.id], String(marks[v.id]));
+    L.done(2 * live().length + 1);
   });
 
   /* the rest of the ref's screens, for the report (no locks read here) */
