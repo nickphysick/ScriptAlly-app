@@ -90,6 +90,7 @@ import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
+import { arrivePaper, leavePaper, type LeftPaper } from "./wsWelcomeSwap";
 import { needLine, startWords } from "../../../lib/todoStart3";
 import { needYou } from "../../../lib/todoHeader54";
 import { deskCount, sendAskMs, startFigure, type DeskCount } from "./wsStartDays";
@@ -380,9 +381,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const firstRef = useRef<string | null>(null);
   firstRef.current = order[0]?.key ?? seq[0]?.key ?? null;
   const leaving = useRef<LeftColumn | null>(null);
+  /* To-do welcome v1 · Phase 2 — crossing between Where to start and a task, the Mentor and the card swap (wsWelcomeSwap.ts) */
+  const paperLeft = useRef<LeftPaper | null>(null);
   const go = useCallback((key: string | null) => {
     const f = firstRef.current;
     if (f && ((key === f && !selRef.current) || (!key && selRef.current === f))) leaving.current = leaveColumn(rootRef.current);
+    if (!!key !== !!selRef.current) paperLeft.current = leavePaper(rootRef.current);
     /* v1.2.2 — at the breakpoint and up, opening a task brings the workspace into view, and (v3.1) so does coming back
        from one; below it the fold (v1.2.1) already does this */
     if (!window.matchMedia?.(TASK_RAIL_QUERY).matches && (key || selRef.current)) placePage(rootRef.current);
@@ -982,6 +986,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* a door on "Where to start" (a pile, a disc, a rail group, Start, »): the task opens as arrival v1 opens it, and its
      row is brought into view again once the list has unfolded (it was measured at the narrow width) */
   useLayoutEffect(() => { const x = leaving.current; leaving.current = null; if (x) arriveColumn(x); }, [selKey]);
+  useLayoutEffect(() => { const x = paperLeft.current; paperLeft.current = null; if (x) arrivePaper(x, rootRef.current); }, [selKey]);
   /* the card column's width with the list open (todoWs57.css), whatever the list is doing now: the card stays put */
   useLayoutEffect(() => {
     const ws = rootRef.current?.querySelector<HTMLElement>('[data-tws="workspace"]');
@@ -1426,8 +1431,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       );
       return null;
     };
-    /* Phase 7: an own task has no preview card and no card column: the desk is one column */
-    const side = own ? null
+    /* Phase 7: an own task has no preview card and no card column: the desk is one column.
+       To-do welcome v1 · Phase 2 (rulings 1 and 2) — while nothing is open the paper column holds the Mentor and nothing
+       else: no card (it is mounted only while a task is open), no words. He is decorative (alt="", aria-hidden). */
+    const side = start ? (
+        <div className="tws-wp twm-paper" data-tws="side" data-twm="paper">
+          <div className="twm-art" data-twm="mentor" aria-hidden="true"><img src={MENTOR} alt="" width={260} height={438} /></div>
+        </div>
+      ) : own ? null
       : (() => { const p = previewFor(); const fut = cardMode === "future" && !!t.query; return p ? (
         <div className="tws-wp" data-tws="side" data-future={fut ? "" : undefined} onMouseMove={clipHover} onMouseLeave={() => setClipPop(null)}>
           {p}

@@ -93,6 +93,15 @@ describe("Where to start renders, populated (smoke)", () => {
     expect(d).not.toContain('data-tws="footer"');
     expect(d).not.toContain("twa-piles");
   });
+  /* To-do welcome v1 · Phase 2 (rulings 1 and 2): the paper column holds the Mentor alone — no card, no words, once */
+  it("the paper column holds the Mentor, decorative, once, and no preview card", () => {
+    const d = desk(populated());
+    const paper = /<div class="tws-wp twm-paper"[^>]*>([\s\S]*?)<\/div><\/div>/.exec(d)!;
+    expect(paper, "the paper column").toBeTruthy();
+    expect(paper[1]).toMatch(/^<div class="twm-art" data-twm="mentor" aria-hidden="true"><img src="\/images\/todo\/mentor.webp" alt="" width="260" height="438"\/>$/);
+    expect(d.match(/mentor\.webp/g), "drawn once on the page's desk").toHaveLength(1);
+    expect(d, "no preview card on Where to start").not.toMatch(/tws-pvslot|data-tws="side" data-future/);
+  });
   it("the hawk never says it will watch or keep an eye out", () => {
     const lib = readFileSync(join(__dirname, "..", "..", "..", "lib", "todoArrival.ts"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
     expect(lib).not.toMatch(/\bwatch|keep an eye|keep track|I'll check|I’ll check/i);

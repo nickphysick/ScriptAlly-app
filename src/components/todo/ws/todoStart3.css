@@ -133,3 +133,17 @@
   .tws .tsv-ghost > * { box-sizing: border-box; }
   .tws .tsv-ghost .twn2-ctx { visibility: hidden; }
 }
+
+/* ── To-do welcome v1 · Phase 2 (design-refs/todo-welcome-v1/, the mock's `.wel` and `.art`) — THE MENTOR ON THE PAPER.
+   While nothing is open the paper column holds him alone, centred both ways at about 72% of the column's height (the
+   mock: 452px in a 624px column), never touching an edge and never scrolling it. Behind him the mock's wash (an oval
+   #e7dccb at 80%, turned -9°); under his feet a soft ground shadow. Every size is the mock's 380×470 art box, in
+   proportion, so he scales with the column. The column's ground stays the paper it is (todoJourneys.css). ── */
+@media (min-width: 768px) {
+  .tws [data-tws="desk"] .tws-wp.twm-paper { display: flex; align-items: center; justify-content: center; padding: 0 24px; overflow: hidden; container: twmpaper / size; }
+  .tws .twm-art { position: relative; flex: none; display: grid; place-items: end center; aspect-ratio: 380 / 470; height: min(72cqh, 100cqw * 470 / 380); }
+  .tws .twm-art::before { content: ""; position: absolute; left: 1.58%; right: 1.58%; top: 12.77%; height: 68.09%; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+    background: #e7dccb; opacity: 0.8; transform: rotate(-9deg); }
+  .tws .twm-art::after { content: ""; position: absolute; left: 22.63%; right: 22.63%; bottom: 0.85%; height: 5.53%; border-radius: 50%; background: rgba(42, 58, 82, 0.16); filter: blur(3px); }
+  .tws .twm-art > img { position: relative; z-index: 1; display: block; width: auto; height: 96.17%; max-width: 100%; }
+}
