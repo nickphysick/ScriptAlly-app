@@ -230,3 +230,30 @@ describe("materials overview v2 — the motion's rules", () => {
     expect(props.filter((x) => !allowed.has(x))).toEqual([]);
   });
 });
+
+/* v3.1 Phase 4: the loading flash. db.tsx's 6s safety net sets `collectionsReady` with every array still empty, so a page
+   gated on it alone drew Day one — step 5's "Example", "No queries yet", "None yet" on every tile — over a real account
+   whose reads were still in flight. The page waits on `materialsReady` (every read it draws from has delivered, never set
+   by the net). Held in that state, none of Day one's words and no 0 count may show: only the skeleton. */
+describe("materials overview v3.1 — data held in loading", () => {
+  it("with the net fired (collectionsReady) but the reads not in, draws the skeleton and none of Day one", () => {
+    setActiveManuscript();
+    const html = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", {
+      collectionsReady: true, materialsReady: false, queries: [], versions: [], packages: [], activities: [],
+    });
+    expect(html).toContain('data-mov="skeleton"');
+    expect(html).toContain('data-mov-state="loading"');
+    for (const s of ["Example", "No queries yet", TILE_NONE, Q5_EX_TITLE, 'data-mov-state="day-one"']) expect(html, s).not.toContain(s);
+    expect(html).not.toMatch(/data-count="0"/);
+    expect(html).not.toMatch(/>0<\/b>/);
+  });
+
+  it("once every read is in and truly empty, Day one draws", () => {
+    setActiveManuscript();
+    const html = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", {
+      collectionsReady: true, materialsReady: true, queries: [], versions: [], packages: [], activities: [],
+    });
+    expect(html).toContain("No queries yet");
+    expect(html).toContain(TILE_NONE);
+  });
+});

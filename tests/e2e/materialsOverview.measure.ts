@@ -45,7 +45,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { openRoute, liftMotionSuppression } from "./measure";
+import { openRoute, liftMotionSuppression, ensureSignedIn } from "./measure";
 
 /* 1440 appended (v3), so SIZES[1] stays the 1280 the navigator test reads */
 const SIZES = [{ width: 1512, height: 982 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }];
@@ -647,6 +647,47 @@ test("MOV-GRID at 900 and 768: empty tile cells and tab order, as shipped and wi
     expect(g.tab, `${state} ${w} shipped tab order`).toEqual(g.reading);
   }
   console.log("[MOV-GRID]\n  " + lines.join("\n  "));
+});
+
+/* v3.1 Phase 4 — data held in loading. Every Firestore listen carrying queries, packages or versions is held 14s from a
+   cold start (a fresh context: no cache), so db's 6s safety net fires with those arrays still empty. Sampled every
+   400ms for 11s from the shell's arrival: the page is the skeleton or its real state, never Day one's words or a 0. */
+test("MOV-HOLD queries, packages and versions held past the 6s net: the skeleton, never Day one", async ({ page }) => {
+  test.setTimeout(120_000);
+  const HOLD = /queries|packages|versions/;
+  let held = 0;
+  await page.route(/(127\.0\.0\.1|localhost):8085/, async (r) => {
+    const body = decodeURIComponent(r.request().postData() || "");
+    if (HOLD.test(body)) { held++; await new Promise((x) => setTimeout(x, 14_000)); }
+    await r.continue().catch(() => {});
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(SIZES[0]);
+  await page.addInitScript((id) => { try { localStorage.setItem("scriptally_active_manuscript_id", id); } catch { /* refused */ } }, "seed-ms-1");
+  await page.goto("/materials");
+  await ensureSignedIn(page);
+  await page.goto("/materials");
+  await page.locator("#ws-sidebar").first().waitFor({ timeout: 60_000 });
+  const t0 = Date.now();
+  const samples: { at: number; state: string; bad: string[] }[] = [];
+  while (Date.now() - t0 < 11_000) {
+    const r = await page.evaluate(() => {
+      const root = [...document.querySelectorAll<HTMLElement>("[data-mov=page]")].find((e) => e.getBoundingClientRect().width > 0);
+      if (!root) return { state: "none", bad: [] as string[] };
+      const t = root.innerText;
+      const bad = ["Example", "No queries yet", "None yet", "What a query remembers"].filter((x) => t.includes(x));
+      if ([...root.querySelectorAll<HTMLElement>("[data-count]")].some((c) => c.textContent === "0")) bad.push("a 0 count");
+      if (root.dataset.movState === "day-one") bad.push("day-one state");
+      return { state: root.dataset.movState ?? "?", bad };
+    });
+    samples.push({ at: Date.now() - t0, ...r });
+    await page.waitForTimeout(400);
+  }
+  const runs = samples.reduce<string[]>((acc, x) => { const k = `${x.state}${x.bad.length ? ` [${x.bad.join(",")}]` : ""}`; if (!acc.length || !acc[acc.length - 1].endsWith(`) ${k}`)) acc.push(`(${x.at}ms) ${k}`); return acc; }, []);
+  console.log(`[MOV-HOLD] ${held} listen request(s) held 14s; from the shell:`, runs.join(" → "));
+  expect(held, "the hold caught the listens").toBeGreaterThan(0);
+  expect(samples.filter((x) => x.at >= 7000 && x.state === "loading").length, "still loading after the 6s net, data held").toBeGreaterThan(0);
+  for (const x of samples) expect(x.bad, `at ${x.at}ms (${x.state})`).toEqual([]);
 });
 
 test("MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px", async ({ page }) => {

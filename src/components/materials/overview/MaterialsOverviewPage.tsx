@@ -351,7 +351,9 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     () => selectMaterialsOverview({ ms, queries: msQueries, materials: versions, packages, agents: agents as Agent[], rows }),
     [ms, msQueries, versions, packages, agents, rows],
   );
-  const loading = !collectionsReady;
+  /* v3.1: `materialsReady` — every read this page draws from has delivered (never set by db's 6s safety net, whose empty
+     arrays drew Day one over a real account mid-load). Both must hold; absent (test contexts), `collectionsReady` alone. */
+  const loading = !collectionsReady || db.materialsReady === false;
   const go = (path: string) => () => navigate(path);
 
   /* the Add menu */
