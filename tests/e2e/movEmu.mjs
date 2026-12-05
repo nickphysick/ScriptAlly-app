@@ -29,7 +29,14 @@ async function remove() {
   let n = 0;
   for (const c of COLLECTIONS) {
     const s = await db.collection(`${U}/${c}`).get();
-    for (const d of s.docs) if (d.id.endsWith(SUF) || d.id.startsWith("busy-")) { await d.ref.delete(); n++; }
+    /* batched (v3): one delete at a time took past the spec's 120s after a long run */
+    const mine = s.docs.filter((d) => d.id.endsWith(SUF) || d.id.startsWith("busy-"));
+    for (let i = 0; i < mine.length; i += 400) {
+      const b = db.batch();
+      for (const d of mine.slice(i, i + 400)) b.delete(d.ref);
+      await b.commit();
+    }
+    n += mine.length;
   }
   return n;
 }

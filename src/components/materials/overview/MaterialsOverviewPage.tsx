@@ -7,8 +7,9 @@
  * together, as one illustrated journey that assembles as the writer scrolls.
  *
  * ⚠️ EVERY FIGURE IS `selectMaterialsOverview` (lib/materialsOverview). This file draws; it derives nothing and writes
- *    nothing to the database. The one thing it remembers is the banner's "Hide this", on this device for this writer.
- * ⚠️ v2 ORDER: banner → heading → 1 Your manuscript → 2 Its versions → The sample → 3 What goes with it → 4 Your
+ *    nothing to the database, and remembers nothing (v3 removed the banner and its "Hide this"; the per-device
+ *    `sa.materialsOverview.whyHidden.<uid>` values it left behind are no longer read or written, and not migrated).
+ * ⚠️ v3 ORDER: the summary tiles → heading → 1 Your manuscript → 2 Its versions → The sample → 3 What goes with it → 4 Your
  *    packages → 5 A query (`STEPS`). The sample is a cut of the version, so it has its own unnumbered step after the
  *    versions, is never inside the package outline, and has no line of its own: ONE TRUNK runs straight down the page.
  * ⚠️ EVERY BOX IS ONE CLICK TARGET, AND NO BUTTON IS INSIDE ANOTHER. The ref nests the Comparable titles box (and the
@@ -21,7 +22,7 @@
  *    every end within 1px of the box it joins and the trunk continuous between panels. Below 1100px the boxes stack and
  *    the thin lines go; the trunk stays.
  */
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeftRight, Book, BookCopy, Check, Send } from "lucide-react";
 import { useScriptAllyDb } from "../../../lib/db";
@@ -34,22 +35,17 @@ import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import {
   compsLine, pickLine, selectMaterialsOverview,
-  type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
+  type LatestQuery, type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
-import { useToast } from "../../toast/ToastProvider";
 import "./materialsOverview.css";
 
 /* ══ words (the ref's, verbatim) ══════════════════════════════════════════════════════════════════════════════ */
 export const MO_TITLE = "Materials";
 export const MO_HEADING = "How everything comes together";
-export const WHY_H = "What an agent sees of your book";
-export const WHY_LEAD = "An agent decides from a letter, a synopsis and a sample of your opening pages.";
-export const WHY_EVERY = (title: string) => `This page keeps yours for ${title} in one place and shows how they fit together, so you always know what went out with each query.`;
-export const WHY_FIRST = "Nothing's on file yet, and you can log queries without any of it. Add things as you go and this page fills in, so you always know what went out with each query.";
 /** v2: the page's six steps, top to bottom — five numbered, and the sample (unnumbered, a ring on the line) after the
  *  versions, because a sample is a cut of the version you send. The navigator reads the same list. */
 export const STEPS = [
@@ -61,9 +57,34 @@ export const STEPS = [
   { id: "s5", n: 5, side: "r", art: "materials-step-query", h: "A query", p: "One version, the sample that agent asked for, and the pieces that went with it." },
 ] as const satisfies readonly { id: string; n: number; side: "l" | "r"; art: ArtSlotName; h: string; p: string }[];
 export type StepId = (typeof STEPS)[number]["id"];
+/** v3 · stand-in drawings in the six slots until the commissioned art arrives (each slot keeps its name and its brief
+ *  in ART_SLOTS, so the real drawing still drops in through the brief's `src`). `fl`: mirrored in CSS so the drawing
+ *  faces its heading or content — never a flipped file. Five are the app's own images (identified by eye against the
+ *  ref's embedded copies); closed_queries_on_hover was in neither the repo nor ~/Desktop / ~/Downloads, so it is the
+ *  ref's own embedded copy, saved under public/images. */
+export const STAND_INS: Record<StepId, { src: string; fl: boolean; file: string }> = {
+  s1: { src: "/images/closed_queries_on_hover.webp", fl: false, file: "closed_queries_on_hover.png" },
+  s2: { src: "/images/tier-pro.png", fl: true, file: "Pro_plan.png" },
+  ss: { src: "/images/binocular-hawk.webp", fl: false, file: "the_scout_binoculars.png" },
+  s3: { src: "/images/qa/quill.webp", fl: true, file: "quick_actions.png" },
+  s4: { src: "/images/packages/packages-hero-boxes.png", fl: true, file: "manuscripts_header.png" },
+  s5: { src: "/images/make-querying-simple.png", fl: false, file: "make_querying_simple.png" },
+};
+const StepArt: React.FC<{ id: StepId }> = ({ id }) => (
+  <ArtSlot name={step(id).art} standIn={STAND_INS[id].src} className={`mov-art is-pic${STAND_INS[id].fl ? " is-fl" : ""}`} />
+);
 const step = (id: StepId) => STEPS.find((x) => x.id === id)!;
 export const FIRST_VERSION_LINE = "The version you're starting with. When you redraft and send that out, add it as a new version.";
 export const PACKAGE_BRACKET = "These can be saved together as a package";
+/** v3 · step 5's card: its title, each row's label (in the selector's order: version, sample, package, letter,
+ *  synopsis), and day one's fixed Example (the ref's words; no Package row) */
+export const Q5_TITLE = "Your latest query";
+export const Q5_EX_TITLE = "What a query remembers";
+type Q5Kind = LatestQuery["chips"][number]["kind"];
+export const Q5_LABEL: Record<Q5Kind, string> = { version: "Version", sample: "Sample", package: "Package", letter: "Letter", synopsis: "Synopsis", extra: "Also sent" };
+export const Q5_EXAMPLE: readonly (readonly ["version" | "sample" | "letter" | "synopsis", string])[] = [
+  ["version", "First draft"], ["sample", "First three chapters"], ["letter", "Hook-first"], ["synopsis", "One page"],
+];
 export const SAMPLE_NONE = "Nothing to set up here. The lengths you send will show up once you log a query.";
 export const ADD_ITEMS = [
   { k: "version", label: "A version" },
@@ -88,11 +109,6 @@ export const GO = {
 const ADD_GO: Record<(typeof ADD_ITEMS)[number]["k"], string> = {
   version: GO.versions, letter: GO.letters, synopsis: GO.synopsis, comp: GO.comps, package: `${PACKAGES_PATH}?new=1`,
 };
-
-/** the banner's "Hide this", remembered on this device for this writer (no Firestore field) */
-export const WHY_HIDDEN_KEY = (uid: string) => `sa.materialsOverview.whyHidden.${uid}`;
-const readHidden = (uid: string) => { try { return localStorage.getItem(WHY_HIDDEN_KEY(uid)) === "1"; } catch { return false; } };
-const writeHidden = (uid: string, on: boolean) => { try { if (on) localStorage.setItem(WHY_HIDDEN_KEY(uid), "1"); else localStorage.removeItem(WHY_HIDDEN_KEY(uid)); } catch { /* private mode */ } };
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
@@ -136,10 +152,10 @@ type Tone = "stone" | "navy" | "pink" | "harb" | "gap";
 
 /** a step: its own rounded panel; the number (or the sample's ring) on its top edge, on the trunk; a drawing beside
  *  the heading, on the step's own side (left, right, left, right, left, right down the page) */
-const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; children?: React.ReactNode }> =
-  ({ id, ground, inText, children }) => {
+const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; third?: React.ReactNode; cls?: string; children?: React.ReactNode }> =
+  ({ id, ground, inText, third, cls, children }) => {
     const s = step(id);
-    const art = <div className="mov-pn-art" data-mov="art"><ArtSlot name={s.art} className="mov-art" /></div>;
+    const art = <div className="mov-pn-art" data-mov="art"><StepArt id={id} /></div>;
     const text = (
       <div className="mov-pn-tx">
         <h3 className="mov-h mov-pn-h">{s.h}</h3>
@@ -148,9 +164,9 @@ const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; ch
       </div>
     );
     return (
-      <section className={`mov-pn is-${ground}`} data-mov={id} data-step={id}>
+      <section className={`mov-pn is-${ground}${cls ? ` ${cls}` : ""}`} data-mov={id} data-step={id}>
         {s.n ? <i className="mov-pn-no" aria-hidden="true">{s.n}</i> : <i className="mov-pn-dot" aria-hidden="true" />}
-        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}</> : <>{text}{art}</>}</div>
+        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}{third}</> : <>{text}{art}{third}</>}</div>
         {children}
       </section>
     );
@@ -210,25 +226,100 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
 
 /** motion only when the writer has not asked for less, and the browser can tell us what is in view */
 const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-/** the query count: its final number in the markup; when its panel plays, it runs up from zero (900ms, easing out) */
-const CountUp: React.FC<{ to: number }> = ({ to }) => {
+/** a count: its final number in the markup; sent `mov-count`, it shows 0 at once and runs up from zero after `delay`
+ *  (900ms, easing out). Step 5's count waits 500ms for its panel; the tiles' run at once (v3). The listener is a LAYOUT
+ *  effect so the page's own layout effect can reach it before the first paint (the tiles never flash their final number). */
+const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 500, className }) => {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState<number | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     let raf = 0, timer = 0;
     const run = () => {
+      cancelAnimationFrame(raf); clearTimeout(timer);
+      setV(0);
       timer = window.setTimeout(() => {
         let t0 = 0;
         const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
-        setV(0); raf = requestAnimationFrame(tick);
-      }, 500);
+        raf = requestAnimationFrame(tick);
+      }, delay);
     };
     el.addEventListener("mov-count", run);
-    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [to]);
-  return <b ref={ref} data-count={to}>{v ?? to}</b>;
+    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); setV(null); };
+  }, [to, delay]);
+  return <b ref={ref} className={className} data-count={to}>{v ?? to}</b>;
+};
+
+/* ══ v3 · the summary tiles: icon, count and name, nothing else ═════════════════════════════════════════════════
+   Five tiles; Query letters is the wide one and holds Comparable titles as an inset (a subset of the letters, never a
+   tile of its own). The slim bar names all six. Every count is the selector's own figure for that page's things. */
+export const TILES = [
+  { k: "versions", n: "Versions", s: "Versions", go: GO.versions },
+  { k: "letters", n: "Query letters", s: "Letters", go: GO.letters },
+  { k: "comps", n: "Comparable titles", s: "Comps", go: GO.comps },
+  { k: "synopsis", n: "Synopsis", s: "Synopsis", go: GO.synopsis },
+  { k: "extras", n: "Also sends", s: "Also sends", go: GO.extras },
+  { k: "packages", n: "Packages", s: "Packages", go: GO.packages },
+] as const;
+export type TileKey = (typeof TILES)[number]["k"];
+export const TILE_NONE = "None yet";
+export const tileCounts = (o: MaterialsOverview): Record<TileKey, number> => ({
+  versions: o.versions.count, letters: o.letters.count, comps: o.comps.count,
+  synopsis: o.synopses.count, extras: o.extras.count, packages: o.packages.count,
+});
+const tileIcon = (k: TileKey, size: number): React.ReactNode => {
+  switch (k) {
+    case "versions": return <ArrowLeftRight aria-hidden="true" />;
+    case "comps": return <BookCopy aria-hidden="true" />;
+    case "packages": return <Book aria-hidden="true" />;
+    case "letters": return <MaterialIcon kind="letter" size={size} />;
+    case "synopsis": return <MaterialIcon kind="synopsis" size={size} />;
+    case "extras": return <MaterialIcon kind="bio" size={size} />;
+    default: { const unhandled: never = k; return unhandled; }
+  }
+};
+const tileOf = (k: TileKey) => TILES.find((t) => t.k === k)!;
+/** a tile's three things: the icon, the count (or "None yet") and the name */
+const TileIn: React.FC<{ k: TileKey; c: number; small?: boolean }> = ({ k, c, small }) => (<>
+  <span className="mov-ot-r">
+    <span className="mov-ot-i">{tileIcon(k, small ? 28 : 44)}</span>
+    {c === 0 ? <span className="mov-ot-zn">{TILE_NONE}</span> : <CountUp to={c} delay={0} className="mov-ot-c" />}
+  </span>
+  <span className="mov-ot-n">{tileOf(k).n}</span>
+</>);
+const Tiles = React.forwardRef<HTMLDivElement, { c: Record<TileKey, number>; go: (path: string) => () => void; nav: (path: string) => void }>(
+  ({ c, go, nav }, ref) => (
+    <div ref={ref} className="mov-ov" data-mov="tiles">
+      {(["versions", "letters", "synopsis", "extras", "packages"] as const).map((k) => k === "letters" ? (
+        <div key={k} className={`mov-ot is-wd${c.letters === 0 ? " is-z" : ""}`} data-mov="tile-letters-wrap"
+          onClick={(e) => { if (!(e.target as Element).closest("button")) nav(GO.letters); }}>
+          <button type="button" className="mov-ot-main" data-mov="tile-letters" onClick={go(GO.letters)}><TileIn k="letters" c={c.letters} /></button>
+          <button type="button" className={`mov-ot-in${c.comps === 0 ? " is-z" : ""}`} data-mov="tile-comps" onClick={go(GO.comps)}><TileIn k="comps" c={c.comps} small /></button>
+        </div>
+      ) : (
+        <button key={k} type="button" className={`mov-ot${c[k] === 0 ? " is-z" : ""}`} data-mov={`tile-${k}`} onClick={go(tileOf(k).go)}><TileIn k={k} c={c[k]} /></button>
+      ))}
+    </div>
+  ));
+Tiles.displayName = "Tiles";
+/** the slim bar: once the tiles have scrolled out of view, the six counts in a dark pill at the top centre */
+const SlimBar: React.FC<{ c: Record<TileKey, number>; on: boolean; go: (path: string) => () => void }> = ({ c, on, go }) => (
+  <div className="mov-sbw">
+    <nav className={`mov-sbar${on ? " is-on" : ""}`} aria-label="What you have on file" aria-hidden={on ? undefined : true} data-mov="slimbar">
+      {TILES.map((t) => (
+        <button key={t.k} type="button" tabIndex={on ? undefined : -1} className={c[t.k] === 0 ? "is-none" : undefined} data-mov={`bar-${t.k}`} onClick={go(t.go)}>
+          {tileIcon(t.k, 16)}<b>{c[t.k]}</b><span>{t.s}</span>
+        </button>
+      ))}
+    </nav>
+  </div>
+);
+/** the nearest ancestor that scrolls (the app's stage), or null for the window */
+const scrollerOf = (el: HTMLElement): HTMLElement | null => {
+  let sc: HTMLElement | null = el.parentElement;
+  while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  return sc;
 };
 
 /** Phase 4 · the step navigator: a fixed column of markers down the right edge — 1, 2, the sample's ring, 3, 4, 5. The
@@ -247,10 +338,9 @@ const JourneyNav: React.FC<{ on: StepId | null; go: (id: StepId) => void }> = ({
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
-  const { manuscripts, versions, packages, queries, agents, activities, collectionsReady, currentUser } = db;
+  const { manuscripts, versions, packages, queries, agents, activities, collectionsReady } = db;
   const location = useLocation();
   const navigate = useNavigate();
-  const { showToast } = useToast();
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
@@ -261,15 +351,6 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   );
   const loading = !collectionsReady;
   const go = (path: string) => () => navigate(path);
-
-  /* the banner */
-  const uid = currentUser?.id ?? "";
-  const [hidden, setHidden] = useState(() => readHidden(uid));
-  useEffect(() => { setHidden(readHidden(uid)); }, [uid]);
-  const hide = () => {
-    writeHidden(uid, true); setHidden(true);
-    showToast({ message: "Hidden for good.", undo: () => { writeHidden(uid, false); setHidden(false); } });
-  };
 
   /* the Add menu */
   const [addOpen, setAddOpen] = useState(false);
@@ -319,6 +400,33 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     return () => { io.disconnect(); box.removeEventListener("focusin", onFocus); box.classList.remove("is-anim"); };
   }, [loading, active]);
 
+  /* ── v3 · the tiles. `tilesGone` is true once the WHOLE tile row has scrolled above the stage's top edge: the slim
+     bar shows only then. Read off the scroll itself (no observer needed), so it holds with no IntersectionObserver. */
+  const tilesRef = useRef<HTMLDivElement>(null);
+  const [tilesGone, setTilesGone] = useState(false);
+  useEffect(() => {
+    const el = tilesRef.current;
+    if (!el || loading || !active) return undefined;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const sc = scrollerOf(el);
+      const top = sc ? sc.getBoundingClientRect().top : 0;
+      setTilesGone(el.getBoundingClientRect().bottom <= top);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    document.addEventListener("scroll", on, { capture: true, passive: true });
+    window.addEventListener("resize", on);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("scroll", on, { capture: true }); window.removeEventListener("resize", on); };
+  }, [loading, active]);
+  /* the tiles' counts run up from zero each time the page is opened (never with reduced motion) */
+  useLayoutEffect(() => {
+    const el = tilesRef.current;
+    if (!el || loading || !active || !motionOn()) return;
+    el.querySelectorAll("[data-count]").forEach((c) => c.dispatchEvent(new CustomEvent("mov-count")));
+  }, [loading, active]);
+
   /* ── Phase 4 · which step is in view: the panel crossing the middle tenth of the viewport */
   const [navOn, setNavOn] = useState<StepId | null>(null);
   useEffect(() => {
@@ -334,8 +442,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   const goStep = (id: StepId) => {
     const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
     if (!pn) return;
-    let sc: HTMLElement | null = pn.parentElement;
-    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const sc = scrollerOf(pn);
     const tf = getComputedStyle(pn).transform;
     const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
     const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
@@ -474,37 +581,63 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     </XBox>
   );
 
-  /* ── 5 · the query: the destination ── */
+  /* ── 5 · the query (v3, ref v21): one row on the navy — on the left the heading, the sentence, the count and the button;
+     on the right one cream card (the latest query, or on day one a faded Example) whose drawing sits inside it,
+     bottom right. The card is one target: its text is a button, and a click anywhere else on it opens the same page,
+     so the drawing's description never joins the button's name. */
   const lq = o.queries.latest;
   const sent = o.queries.sent;
-  const queryEnd = (
-    <div className="mov-qend-w">
-      <button type="button" className="mov-qend" data-mov="query" onClick={go(GO.queries)}>
-        <span className="mov-qend-n" data-mov="query-count">
-          {noQueries ? "No queries yet" : <><CountUp to={sent} /> {sent === 1 ? "query" : "queries"} sent</>}
-        </span>
-        <span className="mov-qend-x">{noQueries ? "When you log one, it remembers the version, the sample and the pieces that went with it." : "Each one remembers what went with it. Your latest:"}</span>
+  const s5 = step("s5");
+  const q5Row = (key: string | number, kind: Q5Kind, icon: React.ReactNode, value: string, i: number) => (
+    <span key={key} className={`mov-q5-r${kind === "sample" ? " s" : ""}`} data-kind={kind} style={{ "--i": i } as React.CSSProperties}>
+      {icon}<i>{Q5_LABEL[kind]}</i><b>{value}</b>
+    </span>
+  );
+  const q5Rows = noQueries
+    ? Q5_EXAMPLE.map(([k, v], i) => q5Row(k, k, k === "sample" ? IC.chap : partIcon(k), v, i))
+    : (lq?.chips ?? []).map((c, i) => q5Row(i, c.kind, c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind), c.name, i));
+  const q5Card = noQueries || lq ? (
+    <div className={`mov-lq mov-q5-c${noQueries ? " is-ex" : ""}`} data-mov={noQueries ? "example" : "latest"}
+      onClick={(e) => { if (!(e.target as Element).closest("button")) navigate(GO.queries); }}>
+      {noQueries ? <span className="mov-ex-t">Example</span> : null}
+      <button type="button" className="mov-q5-m" data-mov="latest-open" onClick={go(GO.queries)}>
+        <span className="mov-q5-t">{noQueries ? Q5_EX_TITLE : Q5_TITLE}</span>
         {noQueries ? (
-          <span className="mov-lq is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
-            <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
-            <span className="mov-lq-c">{[[IC.vers, "First draft"], [IC.chap, "First three chapters"], [IC.letter, "Hook-first"], [IC.syn, "One-page synopsis"]].map(([ic, t], i) => <span key={i} className={i === 1 ? "s" : undefined} style={{ "--i": i } as React.CSSProperties}>{ic}{t}</span>)}</span>
-          </span>
+          <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
         ) : lq ? (
-          <span className="mov-lq" data-mov="latest">
-            <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
-            {lq.chips.length ? <span className="mov-lq-c" data-mov="latest-chips">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined} data-kind={c.kind} style={{ "--i": i } as React.CSSProperties}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
-          </span>
+          <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
         ) : null}
+        {q5Rows.length ? <span className="mov-lq-c" data-mov="latest-rows">{q5Rows}</span> : null}
       </button>
-      {noQueries ? <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button> : null}
+      <span className="mov-pn-art" data-mov="art"><StepArt id="s5" /></span>
     </div>
+  ) : null;
+  const queryPanel = (
+    <section className="mov-pn is-navy is-q5" data-mov="s5" data-step="s5">
+      <i className="mov-pn-no" aria-hidden="true">{s5.n}</i>
+      <div className="mov-q5-g">
+        <div className="mov-pn-tx mov-q5-l">
+          <h3 className="mov-h mov-pn-h">{s5.h}</h3>
+          <p className="mov-pn-p">{s5.p}</p>
+          <p className="mov-qend-n" data-mov="query-count">
+            {noQueries ? "No queries yet" : <><CountUp to={sent} /><span>{sent === 1 ? "query" : "queries"} sent</span></>}
+          </p>
+          {noQueries
+            ? <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button>
+            : <button type="button" className="mov-btnc" data-mov="open-queries" onClick={go(GO.queries)}>Open your queries</button>}
+        </div>
+        {q5Card}
+      </div>
+    </section>
   );
 
   const vN = noVersions ? 1 : vSlots.length;
   const pN = noPkgs ? 1 : pSlots.length;
+  const tc = tileCounts(o);
 
   return (
-    <div className="mov" data-mov="page" data-mov-state={state}>
+    <div className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state}>
+      {loading ? null : <SlimBar c={tc} on={tilesGone} go={go} />}
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
         forLine={ms ? { lead: "for", text: <span data-mov="for" title={ms.title}>{ms.title}</span> } : null}
@@ -527,23 +660,14 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
         bar={null} />
 
       {loading ? <Skeleton /> : (<>
-        {!hidden ? (
-          <div className="mov-why" data-mov="why">
-            <ArtSlot name="materials-guide" className="mov-why-art" />
-            <div className="mov-why-t">
-              <h2 className="mov-h">{WHY_H}</h2>
-              <p>{WHY_LEAD} {nothingYet ? WHY_FIRST : WHY_EVERY(ms?.title ?? "your book")}</p>
-            </div>
-            <button type="button" className="mov-lnk" data-mov="hide" onClick={hide}>Hide this</button>
-          </div>
-        ) : null}
+        <Tiles ref={tilesRef} c={tc} go={go} nav={navigate} />
 
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
           {active ? <JourneyNav on={navOn} go={goStep} /> : null}
 
-          <Panel id="s1" ground="white">
-            {msHero}
+          {/* v3: one row — the drawing, the heading, the manuscript card (`third`, in the top row) */}
+          <Panel id="s1" ground="white" cls="is-one" third={msHero}>
             <Wire d="M12 0V44" h={44} probe="1-down" />
           </Panel>
           <Trunk probe="1-2" />
@@ -581,15 +705,22 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </Panel>
           <Trunk probe="4-5" />
 
-          <Panel id="s5" ground="navy">{queryEnd}</Panel>
+          {queryPanel}
         </div>
       </>)}
     </div>
   );
 };
 
-/** loading: the same panels in skeleton, no spinner */
-const Skeleton: React.FC = () => (
+/** loading: the tile row at its final height (the tiles' own boxes, the count and name held by blank lines), then the
+ *  same panels in skeleton, no spinner */
+const SkTile: React.FC = () => (<><span className="mov-ot-r"><i className="mov-sk mov-sk--ic" /></span><span className="mov-ot-n">&nbsp;</span></>);
+const Skeleton: React.FC = () => (<>
+  <div className="mov-ov is-sk" data-mov="tiles-skeleton" aria-hidden="true">
+    <span className="mov-ot"><SkTile /></span>
+    <span className="mov-ot is-wd"><span className="mov-ot-main"><SkTile /></span><span className="mov-ot-in"><SkTile /></span></span>
+    <span className="mov-ot"><SkTile /></span><span className="mov-ot"><SkTile /></span><span className="mov-ot"><SkTile /></span>
+  </div>
   <div className="mov-jr is-sk" data-mov="skeleton" aria-busy="true" aria-label="Loading your materials">
     <i className="mov-sk mov-sk--h" />
     {([["white", 1], ["stone", 3], ["blush", 0], ["white", 3], ["stone", 2], ["navy", 1]] as const).map(([g, n], r) => (
@@ -602,4 +733,4 @@ const Skeleton: React.FC = () => (
       </React.Fragment>
     ))}
   </div>
-);
+</>);

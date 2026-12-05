@@ -47,14 +47,72 @@
 .mov .mov-pick svg { width: 18px; height: 18px; flex: none; color: var(--mov-berry); }
 .mov .mov-pick b { font: 600 15px/1.2 var(--sp-serif); }
 
-/* ── the banner: what an agent sees ── */
-.mov .mov-why { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; padding: 22px 28px 22px 24px; border-radius: 16px; background: var(--mov-blush); box-shadow: inset 0 0 0 1px #edd3d7; }
-.mov .mov-why-art { flex: none; width: 132px; margin: 0; }
-.mov .mov-why-art .art-box { height: 99px; padding-top: 0 !important; }
-.mov .mov-why-art .art-phk { display: none; }
-.mov .mov-why-t { flex: 1; min-width: 0; }
-.mov .mov-why h2 { font-size: 24px !important; line-height: 1.2 !important; }
-.mov .mov-why p { margin-top: 8px; max-width: 860px; font-size: 17px; line-height: 1.5; color: var(--mov-body); }
+/* ══ v3 · the summary tiles (ref v18 `.ov`/`.ot`): white, a navy top edge, navy icon, ink numerals; nothing on file is
+   dashed and greyed with "None yet". 30px under the header (the ref's gap — this page's header keeps 30, not 48), 40
+   above the heading. Five across; from 1400px three, Query letters spanning two; below 900px two. The ref's values
+   where the app has no token: the grey #a2978a, the inset's cream #f6f1e8 and its edge #e3dbcf. ══ */
+@media (min-width: 768px) {
+  .mov .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 30px; }
+}
+.mov .mov-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
+.mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.mov .mov-ot:hover { transform: translateY(-4px); box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .16), 0 28px 34px -24px rgba(28, 19, 15, .6); }
+.mov .mov-ot:focus-visible, .mov .mov-ot-main:focus-visible, .mov .mov-ot-in:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 3px; }
+.mov .mov-ot-r { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mov .mov-ot-i { flex: none; display: grid; color: var(--mov-navy); }
+.mov .mov-ot-i svg { width: 44px !important; height: 44px !important; stroke-width: 1.35 !important; }
+.mov .mov-ot-c { display: block; font: 400 64px/.8 var(--sp-type); letter-spacing: -.02em; white-space: nowrap; }
+.mov .mov-ot-n { display: block; margin-top: 22px; font: 400 19px/1.15 var(--sp-type); white-space: nowrap; }
+.mov .mov-ot-zn { font: 400 19px/1.1 var(--sp-type); color: #a2978a; text-align: right; white-space: nowrap; }
+/* nothing on file yet: dashed, no navy edge, no shadow, the icon greyed */
+.mov .mov-ot.is-z { background: var(--mov-card); box-shadow: none; outline: 2px dashed #cfc5b7; outline-offset: -2px; }
+.mov .mov-ot.is-z:hover { background: #fff; box-shadow: 0 22px 30px -24px rgba(28, 19, 15, .45); }
+.mov .mov-ot.is-z .mov-ot-i { color: #a2978a; }
+.mov .mov-ot.is-z .mov-ot-n { color: var(--mov-body); }
+/* Query letters: the wide tile, its own target on the left, Comparable titles inset on the right */
+.mov .mov-ot.is-wd { flex-direction: row; padding: 0; cursor: pointer; }
+.mov .mov-ot-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px 0 0 14px; }
+.mov .mov-ot-in { flex: none; display: flex; flex-direction: column; justify-content: space-between; width: 45%; min-width: 0; margin: 18px 14px 14px 0; padding: 14px 16px; border-radius: 10px; background: #f6f1e8; color: var(--mov-ink); box-shadow: inset 0 0 0 1px #e3dbcf; transition: background-color .2s, box-shadow .2s; }
+.mov .mov-ot-in:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
+.mov .mov-ot-in .mov-ot-i svg { width: 28px !important; height: 28px !important; stroke-width: 1.5 !important; }
+.mov .mov-ot-in .mov-ot-c { font-size: 38px; }
+.mov .mov-ot-in .mov-ot-r { min-height: 30px; }
+.mov .mov-ot-in .mov-ot-n { margin-top: 12px; font-size: 15px; }
+.mov .mov-ot-in .mov-ot-zn { font-size: 16px; }
+.mov .mov-ot-in.is-z { background: none; box-shadow: none; outline: 1.5px dashed #cfc5b7; outline-offset: -1.5px; }
+.mov .mov-ot-in.is-z .mov-ot-i { color: #a2978a; }
+.mov .mov-ot-in.is-z:hover { background: #fff; }
+@media (max-width: 1500px) and (min-width: 1401px) {
+  .mov .mov-ot-in .mov-ot-n { font-size: 14px; }
+  .mov .mov-ot-in { padding-left: 12px; padding-right: 12px; }
+  .mov button.mov-ot, .mov .mov-ot-main { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 1400px) { .mov .mov-ov { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mov .mov-ov .is-wd { grid-column: span 2; } }
+@media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* loading: the same boxes, blank */
+.mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+.mov .mov-ov.is-sk .mov-ot-in { box-shadow: none; background: var(--mov-card); }
+.mov .mov-sk--ic { width: 44px; height: 44px; border-radius: 50%; }
+.mov .mov-ot-in .mov-sk--ic { width: 28px; height: 28px; }
+
+/* the slim bar: a dark pill at the top centre of the stage once the tiles are gone (sticky in a zero-height row, so it
+   rides the page's own scroller and centres on the page); a zero dimmed. Below 1320px icon and number only; below
+   900px none. The ref's peach icon is the app's peach. */
+.mov .mov-sbw { position: sticky; top: 12px; z-index: 36; height: 0; display: flex; justify-content: center; pointer-events: none; }
+.mov .mov-sbar { display: flex; gap: 2px; height: 50px; padding: 6px; border-radius: 999px; background: var(--ink-shell); box-shadow: 0 0 0 1px rgba(244, 238, 229, .14), 0 18px 34px -14px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(-18px); visibility: hidden; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s linear .22s; }
+.mov .mov-sbar.is-on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s; }
+.mov .mov-sbar button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 19px; color: rgba(244, 238, 229, .86); font: 400 15px/1 var(--sp-serif); white-space: nowrap; }
+.mov .mov-sbar button:hover { background: rgba(244, 238, 229, .12); color: #fffaf3; }
+.mov .mov-sbar button:focus-visible { outline: 2px solid var(--mov-cream); outline-offset: 2px; }
+.mov .mov-sbar svg { width: 16px !important; height: 16px !important; flex: none; color: var(--mov-peach); }
+.mov .mov-sbar b { font: 400 18px/1 var(--sp-type); color: #fffaf3; }
+.mov .mov-sbar button.is-none { opacity: .55; }
+.mov .mov-sbar button.is-none b { color: rgba(244, 238, 229, .5); }
+@media (max-width: 1320px) { .mov .mov-sbar button span { display: none; } }
+@media (max-width: 900px) { .mov .mov-sbw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in, .mov .mov-sbar { transition: none; } .mov .mov-ot:hover { transform: none; } }
+
+/* links */
 .mov .mov-lnk { flex: none; align-self: flex-start; min-height: 32px; color: var(--mov-navy); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
 .mov .mov-lnk:hover { text-decoration-color: var(--mov-navy); }
 
@@ -131,24 +189,6 @@
 .mov .mov-xc.t-gap.is-first { outline: 3px solid var(--mov-navy); outline-offset: -3px; background: #fff; }
 .mov .mov-xc .mov-start { z-index: 1; top: -14px; left: 22px; height: 28px; font-size: 14.5px; }
 
-/* the latest query, and Log your first query */
-.mov .mov-lq { display: block; width: 100%; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--mov-cream); color: var(--mov-ink); }
-.mov .mov-lq-h { display: flex; align-items: center; gap: 12px; }
-.mov .mov-lq-h b { display: block; font: 400 19px/1.25 var(--sp-type); }
-.mov .mov-lq-h em { display: block; font-style: normal; font-size: 15px; color: var(--mov-mut); }
-.mov .mov-lq-c { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.mov .mov-lq-c span { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; font-size: 15px; color: var(--mov-body); }
-.mov .mov-lq-c span.s { background: var(--mov-blush); }
-.mov .mov-lq-c svg { width: 15px; height: 15px; color: var(--mov-quiet); }
-.mov .mov-lq.is-ex { position: relative; background: rgba(244, 238, 229, .12); color: var(--mov-cream); outline: 1.5px dashed rgba(244, 238, 229, .45); outline-offset: -1.5px; }
-.mov .mov-lq.is-ex .mov-lq-h, .mov .mov-lq.is-ex .mov-lq-c { opacity: .7; }
-.mov .mov-lq.is-ex .mov-lq-h em { color: rgba(244, 238, 229, .8); }
-.mov .mov-lq.is-ex .mov-qi { background: var(--mov-cream); color: var(--mov-navy); }
-.mov .mov-lq.is-ex .mov-lq-c span { background: rgba(244, 238, 229, .14); color: var(--mov-cream); }
-.mov .mov-lq.is-ex .mov-lq-c svg { color: rgba(244, 238, 229, .75); }
-.mov .mov-lq.is-ex .mov-ex-t { background: var(--mov-navy); box-shadow: inset 0 0 0 1px rgba(244, 238, 229, .5); color: var(--mov-cream); }
-.mov .mov-btnc { display: inline-flex; align-items: center; height: 45px; margin-top: 18px; padding: 0 22px; border-radius: 10px; background: var(--mov-cream); color: var(--mov-ink); font: 400 19px/1 var(--sp-serif); }
-.mov .mov-btnc:hover { background: #fffaf2; }
 
 /* ══ v2 · the journey: a panel per step, one trunk between them (layout) ══════════════════════════════════════════ */
 .mov .mov-jr { padding: 8px 0 24px; }
@@ -239,16 +279,49 @@
 .mov .mov-smp-e b { font-weight: 600; }
 .mov .mov-pn .mov-smp-n { margin-top: 16px; font-size: 17px; color: var(--mov-body); }
 
-/* 5 · the query: the destination */
-.mov .mov-qend-w { max-width: 720px; margin: 30px auto 0; text-align: center; }
-.mov .mov-qend { display: block; width: 100%; padding: 0; color: inherit; text-align: center !important; border-radius: 18px; }
-.mov .mov-qend-n { display: block; font: 400 54px/1 var(--sp-type); }
-.mov .mov-qend-n b { font-weight: 400; }
-.mov .mov-qend-x { display: block; margin-top: 12px; font-size: 18px; }
-.mov .mov-qend .mov-lq { margin-top: 22px; padding: 22px 24px; border-radius: 18px; text-align: left; }
-.mov .mov-qend .mov-lq-h b { font-size: 22px; }
-.mov .mov-qend .mov-lq-c span { min-height: 38px; font-size: 16px; padding: 0 14px; }
-.mov .mov-qend-w .mov-btnc { margin-top: 22px; }
+/* 5 · the query (v3, ref v21): one row on the navy. Left: heading, sentence, the count in peach with its words in
+   cream, a cream button. Right: one cream card (title, the agent, a ruled list of what went) with the drawing inside it,
+   bottom right. Day one: the card dashed and its words faded, tagged Example; the drawing is not faded. Columns 5:8;
+   from 1100px down they stack; below 700px the drawing drops under the list. */
+.mov .mov-pn.is-q5 { padding: 74px 56px 60px; }
+.mov .mov-q5-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; align-items: center; max-width: 1180px; margin: 0 auto; text-align: left; }
+.mov .mov-q5-l .mov-pn-p { margin-left: 0; max-width: 420px; }
+.mov .mov-pn.is-q5 .mov-qend-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; margin-top: 30px; font: 400 76px/.9 var(--sp-type); color: var(--mov-cream); }
+.mov .mov-pn.is-q5 .mov-qend-n b { font-weight: 400; color: var(--mov-peach); }
+.mov .mov-pn.is-q5 .mov-qend-n span { font: 400 22px/1.2 var(--sp-type); color: rgba(244, 238, 229, .86); }
+.mov .mov-pn.is-q5 .mov-qend-n:not(:has(b)) { font-size: 40px; line-height: 1.1; }
+.mov .mov-btnc { display: inline-flex; align-items: center; height: 45px; margin-top: 26px; padding: 0 22px; border-radius: 10px; background: var(--mov-cream); color: var(--mov-ink); font: 400 19px/1 var(--sp-serif); transition: background-color .2s; }
+.mov .mov-btnc:hover { background: #fffaf2; }
+.mov .mov-btnc:focus-visible, .mov .mov-q5-m:focus-visible { outline: 3px solid var(--mov-cream); outline-offset: 4px; }
+.mov .mov-q5-c { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; align-items: end; width: 100%; padding: 30px 26px 26px 34px; border-radius: 22px; background: var(--mov-cream); color: var(--mov-ink); text-align: left; cursor: pointer; box-shadow: 0 30px 40px -26px rgba(0, 0, 0, .6); }
+.mov .mov-q5-c { transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
+.mov .mov-q5-c:hover { translate: 0 -4px; }
+.mov .mov-q5-m { display: block; min-width: 0; align-self: stretch; border-radius: 10px; }
+.mov .mov-q5-t { display: block; margin-bottom: 16px; font: 400 21px/1.2 var(--sp-type); }
+.mov .mov-lq-h { display: flex; align-items: center; gap: 12px; }
+.mov .mov-lq-h b { display: block; font: 400 20px/1.25 var(--sp-type); }
+.mov .mov-lq-h em { display: block; font-style: normal; font-size: 15px; color: var(--mov-mut); }
+.mov .mov-q5-c .mov-lq-c { display: block; margin-top: 18px; border-top: 1px solid #dcd2c3; }
+.mov .mov-q5-r { display: grid; grid-template-columns: 20px 92px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #dcd2c3; font-size: 16px; }
+.mov .mov-q5-r svg { width: 17px !important; height: 17px !important; color: var(--mov-navy); }
+.mov .mov-q5-r.s svg { color: var(--mov-berry); }
+.mov .mov-q5-r i { font-style: normal; color: var(--mov-mut); }
+.mov .mov-q5-r b { font: 600 16px/1.25 var(--sp-serif); overflow-wrap: anywhere; }
+.mov .mov-q5-c .mov-pn-art { align-self: end; }
+.mov .mov-q5-c .mov-art { width: 250px; }
+.mov .mov-q5-c.is-ex { background: rgba(244, 238, 229, .94); outline: 2px dashed #b9ab93; outline-offset: -2px; box-shadow: none; }
+.mov .mov-q5-c.is-ex .mov-q5-m > * { opacity: .62; }
+.mov .mov-q5-c.is-ex .mov-ex-t { top: -11px; right: 18px; }
+@media (max-width: 1400px) {
+  .mov .mov-pn.is-q5 { padding-left: 34px; padding-right: 34px; }
+  .mov .mov-q5-g { gap: 36px; }
+  .mov .mov-q5-c { grid-template-columns: minmax(0, 1fr) 190px; }
+  .mov .mov-q5-c .mov-art { width: 190px; }
+  .mov .mov-pn.is-q5 .mov-qend-n { font-size: 60px; }
+}
+@media (max-width: 1100px) { .mov .mov-q5-g { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .mov .mov-q5-c { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-q5-c { transition: none; } .mov .mov-q5-c:hover { translate: none; } }
 
 /* folded boxes: a stack of cards */
 .mov .mov-xc.is-stk { box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 7px 7px 0 -1px #f6f1e8, 7px 7px 0 0 #cfc5b7, 14px 14px 0 -1px #f1ebdf, 14px 14px 0 0 #cfc5b7; }
@@ -292,10 +365,6 @@
   .mov .mov-pn-top.is-r .mov-pn-art { order: -1; }
   .mov .mov-pn-art { max-width: 300px; }
 }
-@media (max-width: 900px) {
-  .mov .mov-why { flex-direction: column; align-items: flex-start; }
-  .mov .mov-why-art { display: none; }
-}
 
 /* ══ v2 · the finished look (the ref's panels and boxes; colours from the app, see the palette at the top) ══════ */
 /* grounds: white (1), stone (2), blush (the sample), white (3), stone (4), solid navy (5) */
@@ -314,6 +383,15 @@
 .mov .mov-pn.is-stone .mov-art .art-box { border-color: #b9ab93; background: repeating-linear-gradient(135deg, #f2ecdf, #f2ecdf 7px, #ebe3d3 7px, #ebe3d3 14px); }
 .mov .mov-pn.is-blush .mov-art .art-box { border-color: #cf9aa3; background: repeating-linear-gradient(135deg, #f9e9ec, #f9e9ec 7px, #f6e0e4 7px, #f6e0e4 14px); }
 .mov .mov-pn.is-navy .mov-art .art-box { border-color: rgba(244, 238, 229, .5); background: repeating-linear-gradient(135deg, rgba(244, 238, 229, .08), rgba(244, 238, 229, .08) 7px, rgba(244, 238, 229, .03) 7px, rgba(244, 238, 229, .03) 14px); }
+/* ══ v3 · stand-in drawings in the slots (the ref's v20/v21) ══ — no frame, hatch or caption; the drawing fills a 250px-tall
+   box (step 1: 210), contained, with the ref's drop shadow. ArtSlot writes the brief's px size inline, so the box size
+   here wins with !important. `.is-fl` mirrors the IMAGE (never the figure, so the slide-in's transform on the wrapper is
+   untouched) — the drawing turns to face its heading or content. */
+.mov .mov-art.is-pic { height: 250px; }
+.mov .mov-pn.is-one .mov-art.is-pic { height: 210px; }
+.mov .mov-art.is-pic .art-real { position: static; display: block; width: 100% !important; height: 100% !important; min-height: 0; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(28, 19, 15, .18)); }
+.mov .mov-art.is-pic.is-fl .art-real { transform: scaleX(-1); }
+@media (max-width: 1400px) { .mov .mov-q5-c .mov-art.is-pic { height: 190px; } }
 
 /* boxes: a band by kind, a lift on hover */
 .mov .mov-xc { box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 0 18px 30px -20px rgba(28, 19, 15, .5); transition: transform .2s, box-shadow .2s; }
@@ -337,6 +415,19 @@
 .mov .mov-ms:hover { box-shadow: inset 0 0 0 1px #b9ad9e; }
 .mov .mov-tp3 { box-shadow: inset 0 0 0 1px var(--mov-line3), 10px 10px 0 -1px #fbf9f5, 10px 10px 0 0 var(--mov-line3), 0 26px 30px -18px rgba(28, 19, 15, .55); overflow: visible; }
 .mov .mov-ms .mov-facts span { background: var(--mov-navy); color: var(--mov-cream); }
+/* v3 · step 1 on one row (ref v19): the drawing, the heading, the manuscript card at the ref's smaller sizes. From
+   1100px down it stacks: drawing, heading, card. */
+.mov .mov-pn.is-one { padding-top: 58px; }
+.mov .mov-pn.is-one .mov-pn-top { grid-template-columns: 250px 270px minmax(0, 1fr); gap: 40px; max-width: none; }
+.mov .mov-pn.is-one .mov-ms { margin: 0; max-width: none; padding: 24px 28px; gap: 28px; }
+.mov .mov-pn.is-one .mov-tp3 { width: 112px; height: 150px; padding: 22px 12px 0; }
+.mov .mov-pn.is-one .mov-tp3 b { font-size: 14px; margin-bottom: 22px; }
+.mov .mov-pn.is-one .mov-ms-n { font-size: 30px; }
+.mov .mov-pn.is-one .mov-ms .mov-facts { margin-top: 12px; }
+.mov .mov-pn.is-one .mov-ms .mov-facts span { min-height: 30px; padding: 0 14px; font-size: 15px; }
+.mov .mov-pn.is-one .mov-ms-q { margin-top: 14px; font-size: 18px; }
+@media (max-width: 1400px) { .mov .mov-pn.is-one .mov-pn-top { grid-template-columns: 200px 230px minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 1100px) { .mov .mov-pn.is-one .mov-pn-top { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
 /* the sample's chips */
 .mov .mov-cut { box-shadow: 0 0 0 1px rgba(125, 63, 77, .16), 0 12px 18px -14px rgba(125, 63, 77, .6); }
@@ -344,17 +435,13 @@
 .mov .mov-cuts.is-ex .mov-cut { box-shadow: none; }
 .mov .mov-cuts.is-ex .mov-ex-t { box-shadow: inset 0 0 0 1px #cf9aa3; }
 
-/* 5 · the destination: the count large in peach, then the latest query as a card */
-.mov .mov-qend-n { color: var(--mov-peach); }
-.mov .mov-qend-x { color: rgba(244, 238, 229, .86); }
-.mov .mov-qend:focus-visible, .mov .mov-qend-w .mov-btnc:focus-visible { outline-color: var(--mov-cream); outline-offset: 6px; }
 
 
 /* ══ v2 · it assembles as you scroll (Phase 3). The ref's durations, delays and easing; only transform, opacity and
    clip-path move, so every element holds its final space from the start. `.is-anim` is set by the page only when
    motion is on and an IntersectionObserver exists; without it everything is in its final state. Each panel and trunk
    gets `.is-in` once, the first time it is in view; `.is-now` (keyboard focus) skips the transitions. Everything in a
-   panel is final within 2.5s of `.is-in` (the last chip: 2.05s delay + .38s). ⚠️ no var() inside @keyframes. ══ */
+   panel is final within 2.5s of `.is-in` (v3's last row: 1.25s + 4 × .15s delay + .38s = 2.23s). ⚠️ no var() inside @keyframes. ══ */
 /* 1 · the trunk above a panel fills from grey to navy, top to bottom */
 .mov .mov-jr.is-anim .mov-trunk::after { transform: scaleY(0); transition: transform .5s ease-in; }
 .mov .mov-jr.is-anim .mov-trunk.is-in::after { transform: none; }
@@ -378,7 +465,7 @@
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-top.is-r .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
 /* 5 · the fan draws downward, the boxes land left to right, then the gathering lines draw */
 .mov .mov-jr.is-anim > .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .35s ease-out .6s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn .mov-ms + .mov-xw { transition-delay: 1.25s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn.is-one > .mov-xw { transition-delay: 1.25s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-xw { clip-path: inset(0 0 0 0); }
 .mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms { opacity: 0; transform: translateY(34px) scale(.97); transition: opacity .45s ease-out, transform .45s cubic-bezier(.2, .8, .2, 1); }
 .mov .mov-jr.is-anim > .mov-pn .mov-ms { transition-delay: .55s; }
@@ -396,18 +483,22 @@
 .mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 0; transition: opacity .4s ease-out 1.3s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2-t { opacity: 1; }
 /* 8 · the query: the count runs up (script), the latest card rises, its chips drop in one by one in their order */
-.mov .mov-jr.is-anim > .mov-pn .mov-qend-n, .mov .mov-jr.is-anim > .mov-pn .mov-qend-x { opacity: 0; transition: opacity .4s ease-out .55s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-qend-n, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-qend-x { opacity: 1; }
+.mov .mov-jr.is-anim > .mov-pn .mov-qend-n { opacity: 0; transition: opacity .4s ease-out .55s; }
+.mov .mov-jr.is-anim > .mov-pn.is-in .mov-qend-n { opacity: 1; }
+/* v3: the button fades in after the count; the card rises (.mov-lq); the drawing slides in at 1.1s; the rows drop in .15s apart */
+.mov .mov-jr.is-anim > .mov-pn .mov-btnc { opacity: 0; transition: opacity .4s ease-out .75s; }
+.mov .mov-jr.is-anim > .mov-pn.is-in .mov-btnc { opacity: 1; }
+.mov .mov-jr.is-anim > .mov-pn.is-q5 .mov-pn-art { transition-delay: 1.1s; }
 .mov .mov-jr.is-anim > .mov-pn .mov-lq { opacity: 0; transform: translateY(24px); transition: opacity .4s ease-out .9s, transform .4s ease-out .9s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq { opacity: 1; transform: none; }
-.mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-22px) scale(.8); transition: opacity .3s ease-out, transform .38s cubic-bezier(.2, .9, .3, 1.35); transition-delay: calc(1.25s + var(--i, 0) * .2s); }
+.mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-22px) scale(.8); transition: opacity .3s ease-out, transform .38s cubic-bezier(.2, .9, .3, 1.35); transition-delay: calc(1.25s + var(--i, 0) * .15s); }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq-c > span { opacity: 1; transform: none; }
 /* keyboard focus: the panel (and everything above it) at once */
-.mov .mov-jr.is-anim > .is-now, .mov .mov-jr.is-anim > .is-now::after, .mov .mov-jr.is-anim > .is-now .mov-pn-no, .mov .mov-jr.is-anim > .is-now .mov-pn-art, .mov .mov-jr.is-anim > .is-now .mov-pn-h, .mov .mov-jr.is-anim > .is-now .mov-pn-p, .mov .mov-jr.is-anim > .is-now .mov-xw, .mov .mov-jr.is-anim > .is-now .mov-xcell, .mov .mov-jr.is-anim > .is-now .mov-ms, .mov .mov-jr.is-anim > .is-now .mov-cut, .mov .mov-jr.is-anim > .is-now .mov-smp-e, .mov .mov-jr.is-anim > .is-now .mov-smp-n, .mov .mov-jr.is-anim > .is-now .mov-brk2, .mov .mov-jr.is-anim > .is-now .mov-brk2-t, .mov .mov-jr.is-anim > .is-now .mov-qend-n, .mov .mov-jr.is-anim > .is-now .mov-qend-x, .mov .mov-jr.is-anim > .is-now .mov-lq, .mov .mov-jr.is-anim > .is-now .mov-lq-c > span { transition: none !important; animation: none !important; }
+.mov .mov-jr.is-anim > .is-now, .mov .mov-jr.is-anim > .is-now::after, .mov .mov-jr.is-anim > .is-now .mov-pn-no, .mov .mov-jr.is-anim > .is-now .mov-pn-art, .mov .mov-jr.is-anim > .is-now .mov-pn-h, .mov .mov-jr.is-anim > .is-now .mov-pn-p, .mov .mov-jr.is-anim > .is-now .mov-xw, .mov .mov-jr.is-anim > .is-now .mov-xcell, .mov .mov-jr.is-anim > .is-now .mov-ms, .mov .mov-jr.is-anim > .is-now .mov-cut, .mov .mov-jr.is-anim > .is-now .mov-smp-e, .mov .mov-jr.is-anim > .is-now .mov-smp-n, .mov .mov-jr.is-anim > .is-now .mov-brk2, .mov .mov-jr.is-anim > .is-now .mov-brk2-t, .mov .mov-jr.is-anim > .is-now .mov-qend-n, .mov .mov-jr.is-anim > .is-now .mov-btnc, .mov .mov-jr.is-anim > .is-now .mov-lq, .mov .mov-jr.is-anim > .is-now .mov-lq-c > span { transition: none !important; animation: none !important; }
 .mov .mov-jr.is-anim > .mov-pn.is-now .mov-pn-no { opacity: 1; }
 /* reduced motion: nothing moves, nothing is hidden (the script never sets .is-anim; this holds if it ever did) */
 @media (prefers-reduced-motion: reduce) {
-  .mov .mov-jr.is-anim > .mov-pn, .mov .mov-jr.is-anim .mov-trunk::after, .mov .mov-jr.is-anim > .mov-pn .mov-pn-no, .mov .mov-jr.is-anim > .mov-pn .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-p, .mov .mov-jr.is-anim > .mov-pn .mov-xw, .mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms, .mov .mov-jr.is-anim > .mov-pn .mov-cut, .mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n, .mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-qend-n, .mov .mov-jr.is-anim > .mov-pn .mov-qend-x, .mov .mov-jr.is-anim > .mov-pn .mov-lq, .mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
+  .mov .mov-jr.is-anim > .mov-pn, .mov .mov-jr.is-anim .mov-trunk::after, .mov .mov-jr.is-anim > .mov-pn .mov-pn-no, .mov .mov-jr.is-anim > .mov-pn .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-p, .mov .mov-jr.is-anim > .mov-pn .mov-xw, .mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms, .mov .mov-jr.is-anim > .mov-pn .mov-cut, .mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n, .mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-qend-n, .mov .mov-jr.is-anim > .mov-pn .mov-btnc, .mov .mov-jr.is-anim > .mov-pn .mov-lq, .mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
   .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 1 !important; transition: none !important; }
   .mov .mov-jr.is-anim > .mov-pn.is-in .mov-cuts.is-ex .mov-cut, .mov .mov-jr.is-anim > .mov-pn .mov-cuts.is-ex .mov-cut { opacity: .6 !important; }
   .mov .mov-xc, .mov .mov-ms { transition: none; }
@@ -418,7 +509,9 @@
    between the journey's right edge and its own (measured: 1240→1272 at 1280, 1472→1504 at 1512), so a marker at its
    largest (26px × 1.15) never covers the page. Every marker is a 26×26 target; the sample's 14px ring is drawn inside
    its button, never the button itself. Hidden from 1100px down, where the gutter goes. */
-.mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; transition: opacity .2s; }
+/* v3 · the navigator stays out of the way while any of the summary tiles is in view, and fades in once they have scrolled away */
+.mov.is-top .mov-jnav { opacity: 0; pointer-events: none; }
 .mov .mov-jnav button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9ad9e; color: #5b4f47; transition: background-color .2s, box-shadow .2s, transform .2s; }
 .mov .mov-jnav i { font: 400 13px/1 var(--sp-type); font-style: normal; }
 .mov .mov-jnav button.is-ring { background: none; box-shadow: none; }
@@ -433,4 +526,4 @@
    reaches into the navigator's gutter (the number still sits over the top edge — only x is clipped) */
 .mov .mov-jr.is-anim > .mov-pn { overflow-x: clip; }
 @media (max-width: 1100px) { .mov .mov-jnav { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-jnav, .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }

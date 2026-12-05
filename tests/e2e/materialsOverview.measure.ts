@@ -27,13 +27,28 @@
  *
  * Then the shell (MOV-N): the rail panel's rows, groups and tallies; the tabs; ⌘K finds "Materials overview".
  *
+ * v3 (ref design-refs/materials-overview-v3.html) adds, at 1512×982, 1280×800 and 1440×900, in all three states:
+ *   MOV-T1 the tile row's top sits the ref's 30px below the header; MOV-T2 tiles in a row share one height;
+ *   MOV-T3 no tile text is clipped, wrapped, out of its tile or overlapping (a planted two-digit count everywhere,
+ *          the "Comparable titles" inset included, stays clean); MOV-T4 the slim bar's figures are the tiles';
+ *   MOV-S1 step 1's drawing, heading and manuscript card share one row, side by side, none overlapping (above 1100px);
+ *   MOV-S5 step 5's rows, its drawing and its values: no overlap (M3's blocks), every value fully inside its row;
+ *   MOV-FL the three mirrored drawings are mirrored and the other three are not;
+ *   MOV-TOP the slim bar is hidden and the navigator at opacity 0 while any of the tile row is in view, both shown
+ *          once it has gone, and the navigator then covers no content at any step;
+ *   MOV-COUNT each tile's count against its destination's figure (the rail tallies; Synopsis and Also sends against
+ *          step 3's boxes — no destination page shows a figure for those two).
+ *   Reduced motion: the still check takes in the tiles, and allows the three mirrors' scaleX(-1) and nothing else new.
+ *
  * Screenshots: set MOV_SHOTS to a folder.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { openRoute, liftMotionSuppression } from "./measure";
 
-const SIZES = [{ width: 1512, height: 982 }, { width: 1280, height: 800 }];
+/* 1440 appended (v3), so SIZES[1] stays the 1280 the navigator test reads */
+const SIZES = [{ width: 1512, height: 982 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }];
+const MIRRORED = ["materials-step-versions", "materials-step-materials", "materials-step-packages"];
 const STATES: [string, string][] = [["day-one", "db60-pre"], ["everyday", "seed-ms-1"], ["busy", "busy-ms"]];
 const SHOTS = process.env.MOV_SHOTS ?? "";
 const emu = (cmd: string): string => execFileSync("node", ["tests/e2e/movEmu.mjs", cmd], { encoding: "utf8", timeout: 120_000 }).trim();
@@ -47,8 +62,6 @@ async function openState(page: Page, msId: string, size: { width: number; height
   await page.addInitScript((id) => {
     try {
       localStorage.setItem("scriptally_active_manuscript_id", id);
-      /* the banner is shown (Hide this is per user): measure the page as a first visit sees it */
-      for (const k of Object.keys(localStorage)) if (k.startsWith("sa.materialsOverview.whyHidden.")) localStorage.removeItem(k);
     } catch { /* storage refused */ }
   }, msId);
   await openRoute(page, "/materials", size);
@@ -151,7 +164,8 @@ function probe(): Reading {
   if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push(`M3 the document scrolls sideways (${document.documentElement.scrollWidth} > ${window.innerWidth})`);
   /* overlap: within a panel, no two of its blocks (boxes, the hero, chips, the latest card, the heading, the drawing,
      the outline's label, the number) cross unless one holds the other */
-  const BLOCKS = ".mov-xc, .mov-ms, .mov-cut, .mov-lq, .mov-pn-tx, .mov-pn-art, .mov-brk2-t, .mov-pn-no, .mov-smp-e, .mov-qend-n, .mov-btnc, .mov-cuts > .mov-lnk";
+  /* v3: step 5's card is the title block (.mov-q5-m), its rows (.mov-q5-r) and the drawing (.mov-pn-art) */
+  const BLOCKS = ".mov-xc, .mov-ms, .mov-cut, .mov-lq, .mov-pn-tx, .mov-pn-art, .mov-brk2-t, .mov-pn-no, .mov-smp-e, .mov-qend-n, .mov-btnc, .mov-cuts > .mov-lnk, .mov-q5-m, .mov-q5-r";
   for (const pn of panels) {
     const bs = [...pn.querySelectorAll(BLOCKS)].filter(vis);
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
@@ -159,6 +173,27 @@ function probe(): Reading {
       const a = R(bs[i]), b = R(bs[j]);
       const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       if (ox > 1 && oy > 1) problems.push(`M3 overlap in ${(pn as HTMLElement).dataset.mov}: ${(bs[i].className as string).toString().split(" ")[0]} × ${(bs[j].className as string).toString().split(" ")[0]} (${fx(ox)}×${fx(oy)})`);
+    }
+  }
+
+  /* S5 — every step 5 value (and its label) is fully visible: not cut, and inside its row */
+  for (const v of root.querySelectorAll<HTMLElement>(".mov-q5-r > i, .mov-q5-r > b, .mov-q5-m .mov-lq-h b, .mov-q5-t")) {
+    if (!vis(v)) continue;
+    const row = R(v.parentElement!), r = R(v);
+    if (v.scrollWidth > v.clientWidth + 1 || v.scrollHeight > v.clientHeight + 1) problems.push(`S5 cut: "${v.textContent}" ${v.scrollWidth}×${v.scrollHeight} in ${v.clientWidth}×${v.clientHeight}`);
+    if (r.left < row.left - 1 || r.right > row.right + 1 || r.top < row.top - 1 || r.bottom > row.bottom + 1) problems.push(`S5 outside its row: "${v.textContent}"`);
+  }
+
+  /* S1 — step 1 is one row above 1100px: the drawing, the heading, the manuscript card, left to right, sharing a row */
+  if (window.innerWidth > 1100) {
+    const s1 = panels.find((p) => p.dataset.mov === "s1");
+    const parts = s1 ? [".mov-pn-art", ".mov-pn-tx", ".mov-ms"].map((q) => s1.querySelector(`.mov-pn-top ${q}`)).map((e) => (e && vis(e) ? R(e) : null)) : [];
+    if (parts.length !== 3 || parts.some((x) => !x)) problems.push("S1 the three parts are not all drawn");
+    else {
+      const [a, t, m] = parts as DOMRect[];
+      if (!(a.right <= t.left + 1 && t.right <= m.left + 1)) problems.push(`S1 not side by side: art ${fx(a.right)} | text ${fx(t.left)}–${fx(t.right)} | card ${fx(m.left)}`);
+      const top = Math.max(a.top, t.top, m.top), bottom = Math.min(a.bottom, t.bottom, m.bottom);
+      if (bottom - top < 20) problems.push(`S1 not one row: the three share ${fx(bottom - top)}px of height`);
     }
   }
 
@@ -172,7 +207,7 @@ function probe(): Reading {
   /* M5 — the step navigator covers nothing (it is hidden below 1100px) */
   const nav = [...root.querySelectorAll(".mov-jnav")].filter(vis).map(R)[0];
   if (nav && window.innerWidth >= 1280) {
-    const content = [...root.querySelectorAll(".mov-pn, .mov-why, .mov-jr-h, .wsnh")].filter(vis).map(R);
+    const content = [...root.querySelectorAll(".mov-pn, .mov-ov, .mov-jr-h, .wsnh")].filter(vis).map(R);
     for (const c of content) {
       const ox = Math.min(c.right, nav.right) - Math.max(c.left, nav.left), oy = Math.min(c.bottom, nav.bottom) - Math.max(c.top, nav.top);
       if (ox > 0 && oy > 0) { problems.push(`M5 the navigator covers content by ${fx(ox)}px`); break; }
@@ -180,6 +215,212 @@ function probe(): Reading {
   }
   return { problems, ends, trunks: trunks.length, targets: clickables.length };
 }
+
+/* ── v3: the tiles ── runs in the page; returns problems plus each tile's count as drawn and the slim bar's figure */
+type TileReading = { problems: string[]; tiles: Record<string, number>; bar: Record<string, number>; gap: number; rows: number };
+function tilesProbe(): TileReading {
+  const problems: string[] = [];
+  const root = [...document.querySelectorAll<HTMLElement>(".mov")].find((e) => e.getBoundingClientRect().width > 0);
+  const out: TileReading = { problems, tiles: {}, bar: {}, gap: NaN, rows: 0 };
+  if (!root) { problems.push("T no visible page"); return out; }
+  const R = (e: Element) => e.getBoundingClientRect();
+  const fx = (n: number) => n.toFixed(2);
+  const ov = root.querySelector<HTMLElement>(".mov-ov:not(.is-sk)");
+  const hd = root.querySelector<HTMLElement>(".wsnh-hd");
+  if (!ov || !hd) { problems.push(`T missing: ${ov ? "" : "tiles "}${hd ? "" : "header"}`); return out; }
+  /* T1 — 30px under the header */
+  out.gap = R(ov).top - R(hd).bottom;
+  if (Math.abs(out.gap - 30) > 1) problems.push(`T1 the tile row sits ${fx(out.gap)}px below the header, not 30`);
+  /* T2 — one height per row */
+  const tiles = [...ov.querySelectorAll<HTMLElement>(":scope > .mov-ot")];
+  if (tiles.length !== 5) problems.push(`T2 ${tiles.length} tiles, not 5`);
+  const rows = new Map<number, DOMRect[]>();
+  for (const t of tiles) { const r = R(t); const k = [...rows.keys()].find((y) => Math.abs(y - r.top) < 2) ?? r.top; rows.set(k, [...(rows.get(k) ?? []), r]); }
+  out.rows = rows.size;
+  for (const [y, rs] of rows) { const hs = rs.map((r) => r.height); if (Math.max(...hs) - Math.min(...hs) > 1) problems.push(`T2 the row at ${fx(y)} has heights ${hs.map(fx).join(", ")}`); }
+  /* T3 — every tile text: one line, not cut, inside its own tile (or inset), and no two of a tile's parts overlap */
+  const leaves = [...ov.querySelectorAll<HTMLElement>(".mov-ot-i, .mov-ot-c, .mov-ot-zn, .mov-ot-n")];
+  for (const e of leaves) {
+    const r = R(e), cs = getComputedStyle(e);
+    const name = `${e.closest("[data-mov]")?.getAttribute("data-mov")} ${e.className.split(" ")[0]}`;
+    if (!e.matches(".mov-ot-i")) {
+      if (e.scrollWidth > e.clientWidth + 1) problems.push(`T3 cut: ${name} "${e.textContent}" ${e.scrollWidth} in ${e.clientWidth}`);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      if (r.height > lh * 1.5) problems.push(`T3 wrapped: ${name} "${e.textContent}" ${fx(r.height)}px tall, line ${fx(lh)}`);
+    }
+    const box = R(e.closest(".mov-ot-in, .mov-ot-main, .mov-ot")!);
+    if (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1) problems.push(`T3 out of its tile: ${name} "${e.textContent}"`);
+  }
+  const parts = [...leaves, ...ov.querySelectorAll<HTMLElement>(".mov-ot-in")];
+  for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+    if (parts[i].contains(parts[j]) || parts[j].contains(parts[i])) continue;
+    const a = R(parts[i]), b = R(parts[j]);
+    const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (ox > 1 && oy > 1) problems.push(`T3 overlap: ${parts[i].closest("[data-mov]")?.getAttribute("data-mov")} ${parts[i].className.split(" ")[0]} × ${parts[j].closest("[data-mov]")?.getAttribute("data-mov")} ${parts[j].className.split(" ")[0]}`);
+  }
+  /* T4 — the counts as drawn, and the slim bar's figures, which must agree */
+  for (const k of ["versions", "letters", "comps", "synopsis", "extras", "packages"]) {
+    const t = root.querySelector(`[data-mov="tile-${k}"]`);
+    const c = t?.querySelector(".mov-ot-c");
+    out.tiles[k] = c ? Number(c.textContent) : t?.querySelector(".mov-ot-zn") ? 0 : NaN;
+    out.bar[k] = Number(root.querySelector(`[data-mov="bar-${k}"] b`)?.textContent);
+    if (out.tiles[k] !== out.bar[k]) problems.push(`T4 ${k}: the tile says ${out.tiles[k]}, the slim bar ${out.bar[k]}`);
+  }
+  return out;
+}
+
+/* the drawings: which are mirrored */
+function mirrors(): { art: string; t: string }[] {
+  const root = [...document.querySelectorAll<HTMLElement>(".mov")].find((e) => e.getBoundingClientRect().width > 0)!;
+  return [...root.querySelectorAll<HTMLElement>(".mov-jr [data-art] .art-real")].map((i) => ({ art: i.closest<HTMLElement>("[data-art]")!.dataset.art!, t: getComputedStyle(i).transform }));
+}
+
+for (const size of SIZES) {
+  for (const [state, msId] of STATES) {
+    test(`MOV-TILE ${state} at ${size.width}×${size.height}: the tiles — the gap, one height, nothing cut, the bar agrees; the drawings' mirrors`, async ({ page }) => {
+      await openState(page, msId, size);
+      const r = await page.evaluate(tilesProbe);
+      console.log(`[MOV-TILE] ${state} ${size.width}: gap ${r.gap.toFixed(2)}, ${r.rows} row(s), counts ${JSON.stringify(r.tiles)}`, r.problems.length ? `\n  ${r.problems.join("\n  ")}` : "· clean");
+      expect(r.problems).toEqual([]);
+      /* a two-digit count in every tile and the inset (a "None yet" made a count) stays clean */
+      await page.evaluate(() => {
+        for (const z of document.querySelectorAll(".mov .mov-ot-zn")) { z.className = "mov-ot-c"; }
+        for (const c of document.querySelectorAll(".mov .mov-ot-c, .mov .mov-sbar b")) c.textContent = "88";
+      });
+      const p88 = (await page.evaluate(tilesProbe)).problems;
+      console.log(`[MOV-TILE] ${state} ${size.width} with 88 everywhere:`, p88.length ? p88.join(" | ") : "clean");
+      expect(p88).toEqual([]);
+      const m = await page.evaluate(mirrors);
+      expect(m.length, "six drawings").toBe(6);
+      for (const x of m) expect(x.t, x.art).toBe(MIRRORED.includes(x.art) ? "matrix(-1, 0, 0, 1, 0, 0)" : "none");
+      if (SHOTS && size.width !== 1280) {
+        await page.reload();
+        await expect(page.locator('.mov [data-mov="s5"]').first()).toBeVisible({ timeout: 30_000 });
+        await page.screenshot({ path: `${SHOTS}/tiles-${state}-${size.width}.png` });
+      }
+    });
+  }
+}
+
+test("MOV-TILE-SELF each tile claim can fail: the gap, a height, a cut name, a wrap, an overlap, a disagreeing bar, a mirror", async ({ page }) => {
+  await openState(page, "seed-ms-1", SIZES[0]);
+  expect((await page.evaluate(tilesProbe)).problems, "clean before the breaks").toEqual([]);
+  const seen = async (css: string, tag: string, js?: string) => {
+    const h = await page.addStyleTag({ content: css });
+    if (js) await page.evaluate(js);
+    const p = (await page.evaluate(tilesProbe)).problems;
+    console.log(`[MOV-TILE-SELF] ${tag}:`, p.slice(0, 2).join(" | "));
+    expect(p.some((x) => x.startsWith(tag)), `the break (${tag}) is seen`).toBe(true);
+    await h.evaluate((n) => (n as Element).remove());
+  };
+  /* not a margin: it would collapse into the header's 30px and leave the gap as it was */
+  await seen(".mov .mov-ov { position: relative; top: 6px }", "T1");
+  await seen('.mov [data-mov="tile-synopsis"] { align-self: start; padding-bottom: 4px }', "T2");
+  await seen('.mov [data-mov="tile-versions"] .mov-ot-n { overflow: hidden; max-width: 30px }', "T3 cut");
+  /* two words, so it wraps rather than overflowing: each fits 90px, together they do not */
+  await seen('.mov [data-mov="tile-letters"] .mov-ot-n { white-space: normal; width: 90px }', "T3 wrapped");
+  await seen('.mov [data-mov="tile-comps"] { margin-left: -200px }', "T3 overlap");
+  await seen("/* no style: the break is the text */", "T4", 'document.querySelector(\'.mov [data-mov="bar-versions"] b\').textContent = "7"');
+  /* re-open, never reload: a reload drops the harness's motion-suppression sheet, and a mirror read mid-transition lies */
+  await openState(page, "seed-ms-1", SIZES[0]);
+  expect((await page.evaluate(tilesProbe)).problems, "clean after the breaks are lifted").toEqual([]);
+  /* a mirror where there should be none, and one taken off — once all six drawings are drawn */
+  await expect.poll(async () => (await page.evaluate(mirrors)).length, { timeout: 10_000 }).toBe(6);
+  const h = await page.addStyleTag({ content: '.mov [data-art="materials-step-sample"] .art-real { transform: scaleX(-1) } .mov [data-art="materials-step-versions"] .art-real { transform: none !important }' });
+  const m = await page.evaluate(mirrors);
+  const wrong = m.filter((x) => (MIRRORED.includes(x.art) ? "matrix(-1, 0, 0, 1, 0, 0)" : "none") !== x.t).map((x) => x.art);
+  console.log("[MOV-TILE-SELF] mirrors wrong:", wrong.join(", "), "· read", JSON.stringify(m));
+  expect(wrong.sort()).toEqual(["materials-step-sample", "materials-step-versions"]);
+  await h.evaluate((n) => (n as Element).remove());
+});
+
+/* MOV-TOP: scroll the stage so 1px of the tile row is still in view — the bar hidden, the navigator at 0; 2px further,
+   both shown; then each step brought in, the navigator covering nothing. Reduced motion, so the states are immediate. */
+async function topState(page: Page, overlap: number) {
+  return page.evaluate(async (px) => {
+    const root = [...document.querySelectorAll<HTMLElement>(".mov")].find((e) => e.getBoundingClientRect().width > 0)!;
+    const st = document.querySelector<HTMLElement>("#app-stage-scroll")!;
+    const ov = root.querySelector<HTMLElement>(".mov-ov")!;
+    st.scrollTop += ov.getBoundingClientRect().bottom - st.getBoundingClientRect().top - px;
+    await new Promise((r) => setTimeout(r, 450));
+    const bar = root.querySelector<HTMLElement>(".mov-sbar")!, nav = root.querySelector<HTMLElement>(".mov-jnav");
+    const bcs = getComputedStyle(bar);
+    return {
+      inView: Math.round(ov.getBoundingClientRect().bottom - st.getBoundingClientRect().top),
+      barShown: bcs.visibility !== "hidden" && bcs.opacity !== "0" && bcs.display !== "none" && bar.classList.contains("is-on"),
+      barOpacity: bcs.opacity,
+      navOpacity: nav ? getComputedStyle(nav).opacity : "absent",
+      navEvents: nav ? getComputedStyle(nav).pointerEvents : "absent",
+    };
+  }, overlap);
+}
+for (const size of [SIZES[0], SIZES[2], SIZES[1]]) {
+  test(`MOV-TOP at ${size.width}: the slim bar and the navigator stay away while the tiles show`, async ({ page }) => {
+    await openState(page, "seed-ms-1", size);
+    const top = await topState(page, 1e6); // clamps to the top: the whole tile row in view
+    expect(top.barShown, "the bar is hidden at the top").toBe(false);
+    expect(top.navOpacity, "the navigator is at 0 at the top").toBe("0");
+    const still = await topState(page, 1);
+    const gone = await topState(page, -1);
+    console.log(`[MOV-TOP] ${size.width}: 1px of tiles in view → ${JSON.stringify(still)} · gone → ${JSON.stringify(gone)}`);
+    expect(still.barShown, "the bar is hidden while 1px of the tiles shows").toBe(false);
+    expect(still.navOpacity, "the navigator is at 0 while 1px of the tiles shows").toBe("0");
+    expect(still.navEvents).toBe("none");
+    expect(gone.barShown, "the bar shows once the tiles have gone").toBe(true);
+    expect(gone.navOpacity, "the navigator shows once the tiles have gone").toBe("1");
+    /* shown, the navigator covers nothing at any step */
+    for (const id of ["s1", "s2", "ss", "s3", "s4", "s5"]) {
+      await page.evaluate((x) => {
+        const pn = [...document.querySelectorAll<HTMLElement>(`.mov-jr > .mov-pn[data-mov="${x}"]`)].find((e) => e.getBoundingClientRect().width > 0)!;
+        const st = document.querySelector<HTMLElement>("#app-stage-scroll")!;
+        st.scrollTop += pn.getBoundingClientRect().top - st.getBoundingClientRect().top - 60;
+      }, id);
+      await page.waitForTimeout(250);
+      const p = (await page.evaluate(probe)).problems.filter((x) => x.startsWith("M5"));
+      expect(p, `M5 at ${id}`).toEqual([]);
+    }
+    if (SHOTS && size.width === 1512) {
+      await topState(page, -1);
+      await page.evaluate(() => { const st = document.querySelector<HTMLElement>("#app-stage-scroll")!; st.scrollTop += 500; });
+      await page.waitForTimeout(450);
+      await page.screenshot({ path: `${SHOTS}/slimbar-1512.png` });
+    }
+  });
+}
+test("MOV-TOP-SELF a bar or navigator shown over the tiles is caught", async ({ page }) => {
+  await openState(page, "seed-ms-1", SIZES[0]);
+  await page.addStyleTag({ content: ".mov .mov-sbar { opacity: 1 !important; visibility: visible !important } .mov.is-top .mov-jnav { opacity: 1 }" });
+  await page.evaluate(() => document.querySelector(".mov .mov-sbar")!.classList.add("is-on"));
+  const s = await topState(page, 1);
+  console.log("[MOV-TOP-SELF]", JSON.stringify(s));
+  expect(s.barShown).toBe(true);
+  expect(s.navOpacity).not.toBe("0");
+});
+
+/* MOV-COUNT: each tile against its destination's figure — the rail panel's tallies for Versions, Query letters,
+   Comparable titles and Packages; Synopsis and Also sends against step 3's boxes (no page shows a figure for them) */
+test("MOV-COUNT every tile's count is its destination's figure, in all three states", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const [state, msId] of STATES) {
+    await openState(page, msId, SIZES[0]);
+    const t = (await page.evaluate(tilesProbe)).tiles;
+    const box = async (k: string) => { const c = page.locator(`.mov [data-mov="${k}"] .mov-xc-c`).first(); return (await c.count()) ? Number(await c.textContent()) : 0; };
+    const row = page.locator('.wsr [data-go="materials"]').first();
+    let rail: Record<string, number> | null = null;
+    if (await row.count()) {
+      await row.hover();
+      const menu = page.locator('.rmenu[data-section="materials"]');
+      await expect(menu).toBeVisible({ timeout: 5000 });
+      rail = await menu.evaluate((m) => Object.fromEntries([...m.children].filter((c) => c.querySelector(".rm-lbl")).map((c) => [c.querySelector(".rm-lbl")!.textContent!.trim(), Number(c.querySelector(".rm-n")?.textContent ?? 0)])));
+      await page.mouse.move(900, 600);
+    }
+    const want: Record<string, number> = rail
+      ? { versions: rail["Versions"], letters: rail["Query letters"], comps: rail["Comparable titles"], packages: rail["Submission packages"], synopsis: await box("synopsis"), extras: await box("extras") }
+      : { synopsis: await box("synopsis"), extras: await box("extras") };
+    console.log(`[MOV-COUNT] ${state}: tiles ${JSON.stringify(t)} · destination ${JSON.stringify(want)}${rail ? "" : " (the rail is pinned: not read)"}`);
+    for (const [k, v] of Object.entries(want)) expect(t[k], `${state} ${k}`).toBe(v);
+  }
+});
 
 for (const size of SIZES) {
   for (const [state, msId] of STATES) {
@@ -212,8 +453,12 @@ test("MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, 
   await seen('.mov [data-mov-trunk="2-s"] { margin-bottom: 6px !important }', "M2");
   await seen('.mov [data-mov="synopsis"] .mov-xc-n { overflow: hidden; white-space: nowrap; max-width: 20px }', "M3 clipped");
   await seen('.mov [data-mov="s3"] .mov-brk2-t { bottom: 120px !important }', "M3 overlap");
-  await seen('.mov [data-mov="hide"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
+  await seen('.mov [data-mov="add"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
   await seen(".mov .mov-jnav { right: 40px !important }", "M5");
+  await seen('.mov .mov-pn.is-one .mov-pn-top { grid-template-columns: 1fr !important }', "S1");
+  await seen('.mov .mov-q5-c .mov-pn-art { margin-left: -220px }', "M3 overlap");
+  /* the agent's name: Everyday's latest query records no materials, so it has no rows to cut */
+  await seen('.mov .mov-q5-m .mov-lq-h b { display: block; overflow: hidden; white-space: nowrap; max-width: 30px }', "S5");
   expect((await page.evaluate(probe)).problems, "clean after the breaks are lifted").toEqual([]);
 });
 
@@ -223,7 +468,8 @@ function still(): string[] {
   const jr = [...document.querySelectorAll<HTMLElement>(".mov-jr")].find((e) => e.getBoundingClientRect().width > 0);
   if (!jr) return ["no journey"];
   const bad: string[] = [];
-  for (const e of jr.querySelectorAll<HTMLElement>(".mov-pn, .mov-pn *, .mov-trunk")) {
+  const ov = [...document.querySelectorAll<HTMLElement>(".mov-ov")].find((e) => e.getBoundingClientRect().width > 0);
+  for (const e of [...jr.querySelectorAll<HTMLElement>(".mov-pn, .mov-pn *, .mov-trunk"), ...(ov ? [ov, ...ov.querySelectorAll<HTMLElement>("*")] : [])]) {
     const r = e.getBoundingClientRect();
     if (!r.width && !r.height) continue;
     const cs = getComputedStyle(e);
@@ -231,7 +477,9 @@ function still(): string[] {
     if (cs.opacity === "0") bad.push(`opacity 0: ${name}`);
     /* an animation's fill can hold `transform: none` as the identity matrix — the same place, so not a displacement */
     const moved = (t: string) => t !== "none" && t !== "matrix(1, 0, 0, 1, 0, 0)";
-    if (moved(cs.transform) && !e.matches(".mov-brk2-t")) bad.push(`transform: ${name} ${cs.transform}`);
+    /* v3: the three mirrored drawings carry scaleX(-1) and nothing else */
+    const mirror = e.matches(".is-fl .art-real") && cs.transform === "matrix(-1, 0, 0, 1, 0, 0)";
+    if (moved(cs.transform) && !e.matches(".mov-brk2-t") && !mirror) bad.push(`transform: ${name} ${cs.transform}`);
     if (e.matches(".mov-trunk") && moved(getComputedStyle(e, "::after").transform)) bad.push(`transform: ${name}::after`);
   }
   return bad;
@@ -243,6 +491,8 @@ test("MOV-RM reduced motion: nothing hidden or moved, without scrolling", async 
     const bad = await page.evaluate(still);
     console.log(`[MOV-RM] ${state}:`, bad.length ? bad.slice(0, 4).join(" | ") : "clean");
     expect(bad, state).toEqual([]);
+    /* the tiles' counts are final at once: no count-up under reduced motion */
+    expect((await page.evaluate(tilesProbe)).problems.filter((x) => x.startsWith("T4")), `${state} counts final`).toEqual([]);
   }
   const h = await page.addStyleTag({ content: '.mov [data-mov="s5"] .mov-lq { opacity: 0 }' });
   expect((await page.evaluate(still)).some((x) => x.startsWith("opacity 0")), "a hidden card is seen").toBe(true);
@@ -281,6 +531,10 @@ test("MOV-T motion on: each panel is final within 3s of arriving; a 3.5s delay i
   for (const [state, msId] of STATES) {
     await openState(page, msId, SIZES[0], true);
     await expect(page.locator(".mov-jr.is-anim").first()).toBeAttached();
+    /* the tiles' count-up lands on the figures within 3s */
+    const t0 = Date.now();
+    await expect.poll(async () => (await page.evaluate(tilesProbe)).problems.filter((x) => x.startsWith("T4")), { timeout: 3000, intervals: [100] }).toEqual([]);
+    console.log(`[MOV-T] ${state}: the tiles' counts final in ≤${Date.now() - t0}ms`);
     const t = await timePanels(page);
     console.log(`[MOV-T] ${state}:`, t.map((x) => `${x.id} ${x.ms}ms${x.zero.length ? ` (at 0: ${x.zero.join(",")})` : ""}`).join(" · "));
     for (const x of t) { expect(x.ms, `${state} ${x.id} final`).not.toBeNull(); expect(x.ms!, `${state} ${x.id}`).toBeLessThanOrEqual(3000); expect(x.zero, `${state} ${x.id}`).toEqual([]); }
@@ -314,6 +568,14 @@ test("MOV-T motion on: each panel is final within 3s of arriving; a 3.5s delay i
 test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ page }) => {
   await openState(page, "seed-ms-1", SIZES[1]);
   const nav = page.locator(".mov-jnav").first();
+  /* v3: at the top, with the tiles in view, the navigator is out of the way — no opacity, no clicks; scroll past them */
+  expect(await nav.evaluate((e) => [getComputedStyle(e).opacity, getComputedStyle(e).pointerEvents].join(" "))).toBe("0 none");
+  await page.evaluate(() => {
+    const st = document.querySelector<HTMLElement>("#app-stage-scroll")!;
+    const ov = [...document.querySelectorAll<HTMLElement>(".mov .mov-ov")].find((e) => e.getBoundingClientRect().width > 0)!;
+    st.scrollTop += ov.getBoundingClientRect().bottom - st.getBoundingClientRect().top + 20;
+  });
+  await expect.poll(() => nav.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
   await expect(nav).toBeVisible();
   expect(await nav.locator("button").evaluateAll((bs) => bs.map((b) => (b as HTMLElement).dataset.to))).toEqual(["s1", "s2", "ss", "s3", "s4", "s5"]);
   const landed = (id: string) => page.evaluate((x) => {
@@ -325,6 +587,13 @@ test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ pa
   await nav.locator('[data-to="s4"]').click();
   await page.waitForTimeout(400);
   expect(await landed("s4"), "s4 lands 60px below the stage top").toBe(60);
+  /* how much of the landed step's number sits under the slim bar (the ref's 60px offset; reported, not judged) */
+  const under = await page.evaluate(() => {
+    const vis = (q: string) => [...document.querySelectorAll<HTMLElement>(q)].find((e) => e.getBoundingClientRect().width > 0)!;
+    const b = vis(".mov .mov-sbar").getBoundingClientRect(), n = vis('.mov-jr > .mov-pn[data-mov="s4"] .mov-pn-no').getBoundingClientRect();
+    return { bar: [Math.round(b.top), Math.round(b.bottom)], number: [Math.round(n.top), Math.round(n.bottom)], overlap: Math.max(0, Math.min(b.bottom, n.bottom) - Math.max(b.top, n.top)) };
+  });
+  console.log("[MOV-NAV] after the jump, the slim bar against step 4's number:", JSON.stringify(under));
   await expect.poll(on).toBe("s4");
   expect(await nav.locator('[data-to="s4"]').getAttribute("aria-current")).toBe("step");
   /* hover names it */

@@ -1,0 +1,70 @@
+[MOV] fixture: wrote 344
+[MOV-TILE] day-one 1512: gap 30.00, 1 row(s), counts {"versions":0,"letters":0,"comps":0,"synopsis":0,"extras":0,"packages":0} · clean
+[MOV-TILE] day-one 1512 with 88 everywhere: clean
+[MOV-TILE] everyday 1512: gap 30.00, 1 row(s), counts {"versions":3,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":3} · clean
+[MOV-TILE] everyday 1512 with 88 everywhere: clean
+[MOV-TILE] busy 1512: gap 30.00, 1 row(s), counts {"versions":7,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":7} · clean
+[MOV-TILE] busy 1512 with 88 everywhere: clean
+[MOV-TILE] day-one 1280: gap 30.00, 2 row(s), counts {"versions":0,"letters":0,"comps":0,"synopsis":0,"extras":0,"packages":0} · clean
+[MOV-TILE] day-one 1280 with 88 everywhere: clean
+[MOV-TILE] everyday 1280: gap 30.00, 2 row(s), counts {"versions":3,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":3} · clean
+[MOV-TILE] everyday 1280 with 88 everywhere: clean
+[MOV-TILE] busy 1280: gap 30.00, 2 row(s), counts {"versions":7,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":7} · clean
+[MOV-TILE] busy 1280 with 88 everywhere: clean
+[MOV-TILE] day-one 1440: gap 30.00, 1 row(s), counts {"versions":0,"letters":0,"comps":0,"synopsis":0,"extras":0,"packages":0} · clean
+[MOV-TILE] day-one 1440 with 88 everywhere: clean
+[MOV-TILE] everyday 1440: gap 30.00, 1 row(s), counts {"versions":3,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":3} · clean
+[MOV-TILE] everyday 1440 with 88 everywhere: clean
+[MOV-TILE] busy 1440: gap 30.00, 1 row(s), counts {"versions":7,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":7} · clean
+[MOV-TILE] busy 1440 with 88 everywhere: clean
+[MOV-TILE-SELF] T1: T1 the tile row sits 36.00px below the header, not 30
+[MOV-TILE-SELF] T2: T2 the row at 401.00 has heights 143.84, 143.84, 125.84, 143.84, 143.84
+[MOV-TILE-SELF] T3 cut: T3 cut: tile-versions mov-ot-n "Versions" 86 in 30
+[MOV-TILE-SELF] T3 wrapped: T3 wrapped: tile-letters mov-ot-n "Query letters" 43.69px tall, line 21.85
+[MOV-TILE-SELF] T3 overlap: T3 overlap: tile-letters mov-ot-c × tile-comps mov-ot-zn | T3 overlap: tile-letters mov-ot-c × tile-comps mov-ot-in
+[MOV-TILE-SELF] T4: T4 versions: the tile says 3, the slim bar 7
+[MOV-TILE-SELF] mirrors wrong: materials-step-versions, materials-step-sample · read [{"art":"materials-step-manuscript","t":"none"},{"art":"materials-step-versions","t":"none"},{"art":"materials-step-sample","t":"matrix(-1, 0, 0, 1, 0, 0)"},{"art":"materials-step-materials","t":"matrix(-1, 0, 0, 1, 0, 0)"},{"art":"materials-step-packages","t":"matrix(-1, 0, 0, 1, 0, 0)"},{"art":"materials-step-query","t":"none"}]
+[MOV-TOP] 1512: 1px of tiles in view → {"inView":1,"barShown":false,"barOpacity":"0","navOpacity":"0","navEvents":"none"} · gone → {"inView":-1,"barShown":true,"barOpacity":"1","navOpacity":"1","navEvents":"auto"}
+[MOV-TOP] 1440: 1px of tiles in view → {"inView":1,"barShown":false,"barOpacity":"0","navOpacity":"0","navEvents":"none"} · gone → {"inView":-1,"barShown":true,"barOpacity":"1","navOpacity":"1","navEvents":"auto"}
+[MOV-TOP] 1280: 1px of tiles in view → {"inView":1,"barShown":false,"barOpacity":"0","navOpacity":"0","navEvents":"none"} · gone → {"inView":-1,"barShown":true,"barOpacity":"1","navOpacity":"1","navEvents":"auto"}
+[MOV-TOP-SELF] {"inView":1,"barShown":true,"barOpacity":"1","navOpacity":"1","navEvents":"none"}
+[MOV-COUNT] day-one: tiles {"versions":0,"letters":0,"comps":0,"synopsis":0,"extras":0,"packages":0} · destination {"versions":0,"letters":0,"comps":0,"packages":0,"synopsis":0,"extras":0}
+[MOV-COUNT] everyday: tiles {"versions":3,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":3} · destination {"versions":3,"letters":3,"comps":0,"packages":3,"synopsis":1,"extras":1}
+[MOV-COUNT] busy: tiles {"versions":7,"letters":3,"comps":0,"synopsis":1,"extras":1,"packages":7} · destination {"versions":7,"letters":3,"comps":0,"packages":7,"synopsis":1,"extras":1}
+[MOV-M] day-one 1512: 16 line ends, 5 trunks, 22 targets · clean
+[MOV-M] everyday 1512: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-M] busy 1512: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-M] day-one 1280: 16 line ends, 5 trunks, 22 targets · clean
+[MOV-M] everyday 1280: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-M] busy 1280: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-M] day-one 1440: 16 line ends, 5 trunks, 22 targets · clean
+[MOV-M] everyday 1440: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-M] busy 1440: 24 line ends, 5 trunks, 26 targets · clean
+[MOV-SELF] M1: M1 2-fan top @795.00 → the panel's centre line: dx 3.00 dy 0.00 | M1 2-fan bottom @371.00 → its box: dx 3.00 dy 0.00
+[MOV-SELF] M2: M2 trunk 2-s ends 6.00px from the panel below
+[MOV-SELF] M3 clipped: M3 clipped: mov-xc-n 115×29 in 20×29
+[MOV-SELF] M3 overlap: M1 3-down top @792.00 → the package label: dx 0.00 dy 120.00 | M3 overlap in s3: mov-xc × mov-brk2-t (388.20×44.00)
+[MOV-SELF] M4: M3 clipped: qc1531-b qc1531-b--n 122×17 in 12×12 | M4 add is 12.00×12.00
+[MOV-SELF] M5: M5 the navigator covers content by 26.00px
+[MOV-SELF] S1: S1 not side by side: art 1428.00 | text 156.00–1428.00 | card 156.00 | S1 not one row: the three share -168.69px of height
+[MOV-SELF] M3 overlap: M3 overlap in s5: mov-q5-m × mov-pn-art (200.00×250.00)
+[MOV-SELF] S5: M3 clipped: B 123×25 in 30×25 | S5 cut: "Elinor Hale" 123×25 in 30×25
+[MOV-RM] day-one: clean
+[MOV-RM] everyday: clean
+[MOV-RM] busy: clean
+[MOV-NOIO] clean
+[MOV-T] day-one: the tiles' counts final in ≤28ms
+[MOV-T] day-one: s1 518ms · s2 1140ms · ss 1705ms · s3 105ms · s4 1654ms · s5 2161ms
+[MOV-T] everyday: the tiles' counts final in ≤2ms
+[MOV-T] everyday: s1 518ms · s2 1134ms · ss 1653ms · s3 154ms · s4 1703ms · s5 1645ms
+[MOV-T] busy: the tiles' counts final in ≤14ms
+[MOV-T] busy: s1 515ms · s2 1186ms · ss 1664ms · s3 104ms · s4 1700ms · s5 1686ms
+[MOV-T] focus in s4: s2 true 1 · ss true 1 · s3 true 1 · s4 true 1
+[MOV-T] motion stripped: clean
+[MOV-T] planted 3.5s: s1 518 · s2 3496 · ss 3974 · s3 53 · s4 3999 · s5 4005
+[MOV-NAV] after the jump, the slim bar against step 4's number: {"bar":[118,168],"number":[130,202],"overlap":37.65625}
+[MOV-NAV] marks, names, click and Enter land at 60px; hidden at 1100
+[MOV-N] tabs [["m-overview",true],["m-ms",false],["m-ver",false],["m-letters",false],["m-comps",false],["q-pkg",false]]
+[MOV-N] rail panel ["Overview","# Your book","Manuscripts 8","Versions 3","# What you send","Query letters 3","Comparable titles 0","Submission packages 3"]
+[MOV-N] ⌘K first: Materials overviewHow your materials come together
+[MOV] restore: removed 344
