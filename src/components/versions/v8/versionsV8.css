@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Versions v8 — the workspace (design-refs/versions-v8): the Making changes card, the columns, the section heads and the
+ * Versions v8 — the workspace (design-refs/versions-v8; v9 moved the Making changes card into a panel): the columns, the section heads and the
  * page's spacing. Scoped to `.vv7` (the page root keeps v7's class; v7's sheet still dresses the tree, the timeline, the
  * disc, the shelf and the journeys). Faces and colours are the app's tokens; `--ql5-*` is v7's restatement.
  *
@@ -11,7 +11,8 @@
  * ⚠️ lib/brand.tsx forces h1–h3 and bare spans: every face is stated with !important on a two-class selector.
  */
 
-/* ── shared: buttons, the add row, the remove cross, the switch ── */
+/* ── shared: buttons, the add row, the remove cross (the cross, the change list, the labels and the "i" also dress the
+   New version panel, `.v7j`, which is portaled outside `.vv7`) ── */
 .vv7 .v8-b1, .vv7 .v8-b2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; white-space: nowrap; height: 44px; border-radius: 10px; font: 600 15px/1 var(--sp-serif) !important; }
 .vv7 .v8-b1 { flex: none; padding: 0 20px; background: var(--ql5-navy); color: #fff; }
 .vv7 .v8-b1:hover { background: #1f2c40; }
@@ -20,68 +21,39 @@
 .vv7 .v8-b2:hover { background: #f4f2ee; }
 .vv7 .v8-b2:disabled { opacity: .45; cursor: default; }
 .vv7 .v8-addrow { display: flex; gap: 8px; }
-.vv7 .v8-addrow input, .vv7 .v8-cf input, .vv7 .v8-cf select {
+.vv7 .v8-addrow input {
   flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff;
   box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .18); font: 400 16px/1 var(--sp-serif) !important; color: var(--ql5-ink); outline: none;
 }
-.vv7 .v8-addrow input:focus, .vv7 .v8-cf input:focus, .vv7 .v8-cf select:focus { box-shadow: inset 0 0 0 2px var(--ql5-navy); }
-.vv7 .v8-addrow input::placeholder, .vv7 .v8-cf input::placeholder { color: #9a8f85; font-style: italic; }
+.vv7 .v8-addrow input:focus { box-shadow: inset 0 0 0 2px var(--ql5-navy); }
+.vv7 .v8-addrow input::placeholder { color: #9a8f85; font-style: italic; }
 .vv7 .v8-addrow input:disabled { background: #f6f3ee; }
-.vv7 .v8-rm { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: #6b6058; opacity: 0; transition: opacity .12s; }
-.vv7 .v8-rm svg { width: 11px; height: 11px; }
-.vv7 li:hover > .v8-rm, .vv7 .v8-rm:focus-visible { opacity: 1; }
-.vv7 .v8-rm:hover { background: rgba(28, 19, 15, .08); }
-.vv7 .v8-tg { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; padding: 0; border: 0; background: none; font: 400 15px/1 var(--sp-serif) !important; color: var(--ql5-body); }
-.vv7 .v8-tg i { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: #cfc5b7; transition: background .15s; }
-.vv7 .v8-tg i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s; }
-.vv7 .v8-tg[aria-pressed="true"] i { background: var(--ql5-navy); }
-.vv7 .v8-tg[aria-pressed="true"] i::after { transform: translateX(16px); }
+.vv7 .v8-rm, .v7j .v8-rm { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: #6b6058; opacity: 0; transition: opacity .12s; }
+.vv7 .v8-rm svg, .v7j .v8-rm svg { width: 11px; height: 11px; }
+.vv7 li:hover > .v8-rm, .vv7 .v8-rm:focus-visible, .v7j li:hover > .v8-rm, .v7j .v8-rm:focus-visible { opacity: 1; }
+.vv7 .v8-rm:hover, .v7j .v8-rm:hover { background: rgba(28, 19, 15, .08); }
 
 /* ── a change list: the hollow beads on the navy thread ── */
-.vv7 .v8-fl-c { position: relative; margin: 0 0 0 5px; padding: 2px 0 2px 20px; border-left: 2px solid #aab0bd; list-style: none; }
-.vv7 .v8-fl-c li { position: relative; display: flex; align-items: flex-start; gap: 6px; min-height: 30px; padding: 3px 0; font-size: 15.5px; line-height: 1.4; color: var(--ql5-body); }
-.vv7 .v8-fl-c li::before { content: ""; position: absolute; left: -26px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ql5-navy); }
-.vv7 .v8-fl-c li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.vv7 .v8-fl-c, .v7j .v8-fl-c { position: relative; margin: 0 0 0 5px; padding: 2px 0 2px 20px; border-left: 2px solid #aab0bd; list-style: none; }
+.vv7 .v8-fl-c li, .v7j .v8-fl-c li { position: relative; display: flex; align-items: flex-start; gap: 6px; min-height: 30px; padding: 3px 0; font-size: 15.5px; line-height: 1.4; color: var(--ql5-body); }
+.vv7 .v8-fl-c li::before, .v7j .v8-fl-c li::before { content: ""; position: absolute; left: -26px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ql5-navy); }
+.vv7 .v8-fl-c li > span, .v7j .v8-fl-c li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* ── labels on hover and focus: the ref's dark label (`[data-tip]`), never a title ── */
-.vv7 [data-tip] { position: relative; }
-.vv7 [data-tip]::after {
+.vv7 [data-tip], .v7j [data-tip] { position: relative; }
+.vv7 [data-tip]::after, .v7j [data-tip]::after {
   content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; z-index: 6; padding: 6px 10px; border-radius: 8px;
   background: #1f2c40; color: #f4eee5; font: 400 13.5px/1.4 var(--sp-serif); white-space: nowrap; opacity: 0; pointer-events: none;
   transition: opacity .12s; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5); text-transform: none; letter-spacing: 0;
 }
-.vv7 [data-tip]:hover::after, .vv7 [data-tip]:focus-visible::after { opacity: 1; }
-.vv7 .v8-inf { position: relative; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: #5b4f47; box-shadow: inset 0 0 0 1.5px #b9ad9e; font: 600 12px/20px var(--sp-serif) !important; text-align: center; cursor: help; }
-.vv7 .v8-inf:hover, .vv7 .v8-inf:focus-visible { background: var(--ql5-navy); color: #fff; box-shadow: none; }
-.vv7 .v8-inf[data-tip]::after { left: -10px; right: auto; width: 300px; white-space: normal; text-align: left; padding: 10px 12px; font-size: 14px; font-weight: 400; }
+.vv7 [data-tip]:hover::after, .vv7 [data-tip]:focus-visible::after, .v7j [data-tip]:hover::after, .v7j [data-tip]:focus-visible::after { opacity: 1; }
+.vv7 .v8-inf, .v7j .v8-inf { position: relative; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: #5b4f47; box-shadow: inset 0 0 0 1.5px #b9ad9e; font: 600 12px/20px var(--sp-serif) !important; text-align: center; cursor: help; }
+.vv7 .v8-inf:hover, .vv7 .v8-inf:focus-visible, .v7j .v8-inf:hover, .v7j .v8-inf:focus-visible { background: var(--ql5-navy); color: #fff; box-shadow: none; }
+.vv7 .v8-inf[data-tip]::after, .v7j .v8-inf[data-tip]::after { left: -10px; right: auto; width: 300px; white-space: normal; text-align: left; padding: 10px 12px; font-size: 14px; font-weight: 400; }
 
 /* ── the illustration slots (ArtSlot) ── */
 .vv7 .v8-art { flex: none; width: 168px; }
 
-/* ══ the Making changes card ══ */
-.vv7 .v8-cmp { margin: 0; padding: 8px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); scroll-margin-top: 96px; }
-.vv7 .v8-cmp-in { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: stretch; border-radius: 13px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--ql5-line); }
-.vv7 .v8-cmp-t { display: flex; flex-direction: column; gap: 8px; padding: 24px 24px 22px; background: #efe9dd; }
-.vv7 .v8-cmp-t .v8-cmp-h { font: 400 26px/1.15 var(--sp-type) !important; color: var(--ql5-ink); letter-spacing: 0; text-transform: none; }
-.vv7 .v8-cmp-t p { font-size: 16px; color: var(--ql5-body); }
-.vv7 .v8-cmp-t .v8-art--cmp { width: 100%; margin-top: auto; padding-top: 12px; }
-.vv7 .v8-cmp-t .v8-cmp-n { margin-top: 8px; padding-top: 14px; border-top: 1px dashed #cfc5b7; font-size: 14.5px; }
-.vv7 .v8-cmp-f { display: grid; gap: 16px; align-content: start; padding: 22px 24px 20px; }
-.vv7 .v8-cf-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-.vv7 .v8-cf-r.is-one { grid-template-columns: minmax(0, 1fr); }
-.vv7 .v8-cf { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-/* the shared input rule says `flex: 1` (for the add row); in this column flex that would collapse the height to 0 */
-.vv7 .v8-cf > input, .vv7 .v8-cf > select { flex: none; }
-.vv7 .v8-cl { display: flex; align-items: center; gap: 8px; min-height: 20px; font: 600 15px/1.2 var(--sp-serif) !important; color: var(--ql5-ink); }
-.vv7 .v8-cl label { font: inherit; }
-.vv7 .v8-cch { margin: 2px 0 4px 5px; }
-.vv7 .v8-cch li { font-size: 16px; }
-.vv7 .v8-cch li > span { flex: 0 1 auto; }
-.vv7 .v8-cch .v8-rm { opacity: .55; }
-.vv7 .v8-cch .v8-rm:hover, .vv7 .v8-cch .v8-rm:focus-visible { opacity: 1; }
-.vv7 .v8-cf-h { font: 400 14px/1.3 var(--sp-serif) !important; color: #5b4f47; }
-.vv7 .v8-cf-u { display: flex; align-items: center; gap: 16px; min-height: 44px; padding-top: 14px; border-top: 1px solid var(--ql5-line2); }
-.vv7 .v8-cf-e { flex: 1; text-align: right; font: 600 15px/1.3 var(--sp-serif) !important; color: #7a3f31; }
 
 /* ══ sections: the head, the gaps (80–88 between sections, the ref's), the tree's container ══ */
 .vv7 .v8-sec { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 8px 18px; }

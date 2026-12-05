@@ -2,8 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * The first save (Versions v2.2 C4; re-pointed by Versions v8 at the Making changes card, design-refs/versions-v8). With
- * queries already out the card says they are counted under Original; with none it says nothing about earlier queries,
+ * The first save (Versions v2.2 C4; re-pointed by Versions v8 at the Making changes card, and by Versions v9 at the New
+ * version panel, design-refs/versions-v9). With queries already out the panel says they are counted under Original; with none it says nothing about earlier queries,
  * and nothing anywhere says "your 0 queries". The toast is v2's `firstSaveMessage`.
  */
 import { describe, it, expect, vi } from "vitest";
@@ -14,7 +14,7 @@ import { QueryStatus } from "../../types";
 import { firstSaveMessage, versionsModel } from "../../lib/versionsV2";
 
 vi.mock("../../lib/firebase", async () => (await import("../../test/pageSmoke")).firebaseMock());
-import { EMPTY_DRAFT, V8Composer } from "./v8/V8Composer";
+import { EMPTY_DRAFT, V9NewVersion } from "./v9/V9NewVersion";
 
 const ms = { id: "m1", userId: "u1", title: "Dead Reckoning", genre: "Thriller", ageCategory: "Adult", wordCount: 70000, logline: "", status: "Querying", statusChangedDate: "2026-09-01" } as unknown as Manuscript;
 const q = (i: number) => ({ id: `q${i}`, userId: "u1", manuscriptId: "m1", agentId: "a1", packageId: "", status: QueryStatus.QUERIED, dateSent: "2026-09-10T00:00:00.000Z" }) as unknown as Query;
@@ -22,12 +22,12 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 const panel = (earlier: number) => {
   const qs = Array.from({ length: earlier }, (_, i) => q(i));
   const m = versionsModel(ms, qs, [], [], new Map());
-  return text(renderToStaticMarkup(<V8Composer m={m} first earlier={m.sentTotal} draft={EMPTY_DRAFT} setDraft={() => {}} err={null} setErr={() => {}}
-    busy={false} onSave={() => {}} nameRef={{ current: null }} chRef={{ current: null }} />));
+  return text(renderToStaticMarkup(<V9NewVersion ms={ms} m={m} earlier={m.sentTotal} draft={EMPTY_DRAFT} setDraft={() => {}} err={null} setErr={() => {}}
+    busy={false} onSave={() => {}} onClose={() => {}} nameRef={{ current: null }} chRef={{ current: null }} />));
 };
 
 describe("C4 — the first save", () => {
-  it("with no earlier queries the card says nothing about them", () => {
+  it("with no earlier queries the panel says nothing about them", () => {
     const t = panel(0);
     /* day one's heading (5 Dec copy change, supersedes the ref's "Making changes?"); the line under it stays */
     expect(t).toContain("Create your first version");
@@ -39,8 +39,10 @@ describe("C4 — the first save", () => {
     /* the first save has no "started from" and no in-use toggle: the first version is in use */
     expect(t).not.toContain("Started from");
     expect(t).not.toContain("Use it for new queries");
+    /* no version to keep a count from */
+    expect(t).toContain("Leave it blank if you don't know it yet.");
   });
-  it("with queries out the card keeps the earlier-queries note and the count", () => {
+  it("with queries out the panel keeps the earlier-queries note and the count", () => {
     const t = panel(4);
     expect(t).toContain("You already have 4 queries out.");
   });

@@ -1,0 +1,23 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Versions v9 (design-refs/versions-v9). The New version panel's own few rules; the panel is the "Which version went?"
+ * shell (`.laq.ql5j.v7j`, portaled to <body>, so never under `.vv7`), dressed by qlv5j.css and versionsV7.css.
+ * ⚠️ lib/brand.tsx forces h1–h3 and bare spans: a face is stated with !important on a two-class selector.
+ */
+
+/* ── the panel: a label with its "i" (the ref's `.jq>.lab`), the add row, the change list, the footer's error ── */
+.v7j .ql5j-lab.v9-lab { display: flex; align-items: center; gap: 10px; }
+.v7j .ql5j-lab.v9-lab label { font: inherit !important; color: inherit; }
+.v7j .v9-addrow { display: flex; gap: 8px; }
+.v7j .v9-addrow input.v7j-in { flex: 1; min-width: 0; }
+.v7j .v9-addrow .ql5-b2 { flex: none; height: 48px; }
+.v7j .v9-cch { margin: 0 0 8px 5px; }
+.v7j .v9-cch li { font-size: 17px; }
+.v7j .v9-cch li > span { flex: 0 1 auto; }
+.v7j .v9-cch .v8-rm { opacity: .55; }
+.v7j .v9-cch .v8-rm:hover, .v7j .v9-cch .v8-rm:focus-visible { opacity: 1; }
+/* the "i" text opens upwards inside the panel (the ref's `.jp .inf[data-tip]::after`) */
+.v7j .v8-inf[data-tip]::after { width: 280px; top: auto; bottom: calc(100% + 8px); }
+.v7j .v9-cf-e { flex: 1; text-align: right; font: 600 15px/1.3 var(--sp-serif) !important; color: #7a3f31; }

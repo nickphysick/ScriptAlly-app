@@ -44,7 +44,7 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("/manuscripts/versions renders (Versions v8)", () => {
-  it("populated: the navy header ({n} versions, of the book), the card, the columns with the notice, the tree, the timeline", () => {
+  it("populated: the navy header ({n} versions, of the book), no card, the columns with the notice, the tree, the timeline", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
@@ -54,10 +54,9 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).toContain('data-vv7="title">3 versions<');
     expect(t).toContain("of Harbour of Glass");
     expect(t).toContain("+ New version");
-    /* the card's heading after day one (5 Dec copy change); the section's name for screen readers stays */
-    expect(h).toContain('data-vv8="cmp-h">Create another<');
-    expect(h).toContain('aria-label="Save a new version"');
-    expect(t).toContain("Save a new version of your manuscript here.");
+    /* Versions v9: the always-on card is gone; a new version starts in the panel, which is closed on load */
+    expect(h).not.toContain('data-vv8="composer"');
+    expect(h).not.toContain('data-vv9="name"');
     expect(t).not.toContain("Making changes?");
     expect(t).not.toContain("Create your first version");
     expect(t).toContain("How it works");
@@ -88,13 +87,13 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).not.toContain("Compare your versions");
     expect(t).not.toContain("versions saved");
   });
-  it("fewer than three versions: the placeholder column is headed Create another, like the card", () => {
+  it("fewer than three versions: the placeholder column is headed Create another, like the panel", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
     const h = render();
     expect(h).toContain('data-state="filled"');
     expect(h).toContain('data-vv8="ghost"');
     expect(h).toMatch(/data-vv8="ghost"[\s\S]*?<b>Create another<\/b>/);
-    expect(h).toContain('data-vv8="cmp-h">Create another<');
+    expect(h).not.toContain('data-vv8="composer"');
     expect(text(h)).not.toContain("Making changes?");
   });
   it("day one, with queries out: the header, the card and the three step cards; no notice, no columns, no tree", () => {
@@ -104,11 +103,9 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     const t = text(h);
     expect(h).toContain('data-vv7="title">No versions yet<');
     expect(h).toContain('data-vv7="day-one"');
-    /* day one's order: the header, the Making changes card in its first-save form, then the three step cards */
-    expect(h.indexOf('data-vv8="composer"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
-    expect(h.indexOf('data-vv8="composer"')).toBeLessThan(h.indexOf('data-vv7="day-one"'));
-    expect(h).toContain('data-first="true"');
-    expect(h).toContain('data-vv8="cmp-h">Create your first version<');
+    /* Versions v9: no card on day one either (the panel opens from the header's "+ New version") */
+    expect(h).not.toContain('data-vv8="composer"');
+    expect(h.indexOf('data-vv7="day-one"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
     expect(t).not.toContain("Create another");
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
