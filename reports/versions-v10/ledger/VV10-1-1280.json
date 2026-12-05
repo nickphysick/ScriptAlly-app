@@ -1,0 +1,32 @@
+[
+ {
+  "where": "five @1280: card left = first column's left (±1)",
+  "ok": true,
+  "detail": "120.0 vs 120.0"
+ },
+ {
+  "where": "five @1280: card right = last visible column's right (±1)",
+  "ok": true,
+  "detail": "1232.0 vs 1232.0"
+ },
+ {
+  "where": "two @1280: card left = first column's left (±1)",
+  "ok": true,
+  "detail": "120.0 vs 120.0"
+ },
+ {
+  "where": "two @1280: card right = last visible column's right (±1)",
+  "ok": true,
+  "detail": "1232.0 vs 1232.0"
+ },
+ {
+  "where": "day one @1280: card left = first column's left (±1)",
+  "ok": true,
+  "detail": "129.0 vs 129.0"
+ },
+ {
+  "where": "day one @1280: card right = last visible column's right (±1)",
+  "ok": true,
+  "detail": "1223.0 vs 1223.0"
+ }
+]

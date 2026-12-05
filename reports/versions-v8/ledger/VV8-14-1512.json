@@ -12,7 +12,7 @@
  {
   "where": "tree: the page scrolled up to the column",
   "ok": true,
-  "detail": "1431 → 453"
+  "detail": "1858 → 573"
  },
  {
   "where": "tree: the navy path ends at Dual timeline",
@@ -32,7 +32,7 @@
  {
   "where": "timeline: the page did not scroll",
   "ok": true,
-  "detail": "2151 → 2151"
+  "detail": "2639 → 2639"
  },
  {
   "where": "timeline: the navy path ends at Prologue cut",

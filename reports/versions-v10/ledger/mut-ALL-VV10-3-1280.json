@@ -1,0 +1,52 @@
+[
+ {
+  "where": "five @1280 vv7-ms-bv-0: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "five @1280 vv7-ms-bv-1: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "five @1280 vv7-ms-bv-2: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "five @1280 vv7-ms-bv-3: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "five @1280 vv7-ms-bv-4: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "two @1280 vv7-early-bv-0: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "two @1280 vv7-early-bv-1: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "day one @1280 ex-v1: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "day one @1280 ex-v2: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ },
+ {
+  "where": "day one @1280 ex-v3: one frame — no inner card edge",
+  "ok": false,
+  "detail": "rgb(223, 215, 202) 0px 0px 0px 1px inset · v8-vin"
+ }
+]

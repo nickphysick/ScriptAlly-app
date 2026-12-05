@@ -1,0 +1,52 @@
+[
+ {
+  "where": "five @1440 vv7-ms-bv-0: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "day one @1440 ex-v1: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "day one @1440 ex-v2: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ },
+ {
+  "where": "day one @1440 ex-v3: one frame — no inner card edge",
+  "ok": true,
+  "detail": "none · "
+ }
+]

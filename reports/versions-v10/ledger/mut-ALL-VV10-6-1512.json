@@ -1,0 +1,27 @@
+[
+ {
+  "where": "five @1512 vv7-ms-bv-0: five rows whole in the list (14 queries)",
+  "ok": false,
+  "detail": "5th bottom 1422.8 ≤ list bottom 1136.3"
+ },
+ {
+  "where": "five @1512 vv7-ms-bv-1: five rows whole in the list (12 queries)",
+  "ok": false,
+  "detail": "5th bottom 1522.2 ≤ list bottom 1445.7"
+ },
+ {
+  "where": "five @1512 vv7-ms-bv-2: five rows whole in the list (9 queries)",
+  "ok": false,
+  "detail": "5th bottom 1576.2 ≤ list bottom 1499.7"
+ },
+ {
+  "where": "five @1512 vv7-ms-bv-3: five rows whole in the list (6 queries)",
+  "ok": false,
+  "detail": "5th bottom 1444.0 ≤ list bottom 1367.5"
+ },
+ {
+  "where": "two @1512 vv7-early-bv-0: five rows whole in the list (8 queries)",
+  "ok": false,
+  "detail": "5th bottom 1422.8 ≤ list bottom 1136.3"
+ }
+]

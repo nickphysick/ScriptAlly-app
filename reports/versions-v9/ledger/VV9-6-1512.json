@@ -15,14 +15,19 @@
   "detail": "The Salt Ledger"
  },
  {
-  "where": "its line ends with the first query's day",
+  "where": "its first line is the first query's day",
   "ok": true,
-  "detail": "89,100 words · querying since 1 Mar"
+  "detail": "Querying since 1 Mar / 41 queries across 5 versions"
  },
  {
-  "where": "the count and arrows are on the rail's row",
+  "where": "its second line is the total across the five versions",
   "ok": true,
-  "detail": "{\"first\":\"ms-card\",\"title\":\"The Salt Ledger\",\"line\":\"89,100 words · querying since 1 Mar\",\"nav\":true,\"navMid\":531,\"railTop\":509,\"railBottom\":553,\"navLeft\":1293.53125,\"lineRight\":1294,\"pos\":\"1–3 of 5\"}"
+  "detail": "41 queries across 5 versions"
+ },
+ {
+  "where": "the count and arrows are on the card's row",
+  "ok": true,
+  "detail": "{\"first\":\"ms-card\",\"title\":\"The Salt Ledger\",\"lines\":[\"Querying since 1 Mar\",\"41 queries across 5 versions\"],\"nav\":true,\"navMid\":580,\"railTop\":509,\"railBottom\":651,\"after\":\"none\",\"pos\":\"1–3 of 5\"}"
  },
  {
   "where": "the count reads \"1–3 of 5\" or similar",
@@ -30,8 +35,8 @@
   "detail": "1–3 of 5"
  },
  {
-  "where": "the rail line stops before the count",
+  "where": "no rail line",
   "ok": true,
-  "detail": "1294.0 ≤ 1293.5"
+  "detail": "none"
  }
 ]

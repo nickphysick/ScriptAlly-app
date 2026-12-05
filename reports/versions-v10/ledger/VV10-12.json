@@ -1,0 +1,77 @@
+[
+ {
+  "where": "chips: age category, genre, the in-use version's words",
+  "ok": true,
+  "detail": "Adult|Thriller|89,100 words"
+ },
+ {
+  "where": "first line \"Querying since {d Mon}\"",
+  "ok": true,
+  "detail": "Querying since 1 Mar"
+ },
+ {
+  "where": "second line \"41 queries across 5 versions\"",
+  "ok": true,
+  "detail": "41 queries across 5 versions"
+ },
+ {
+  "where": "the pager shows with five, in the card",
+  "ok": true,
+  "detail": "1–3 of 5"
+ },
+ {
+  "where": "no rail line",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pager scrolls the columns and leaves the page where it is",
+  "ok": true,
+  "detail": "0 → 455"
+ },
+ {
+  "where": "the title underlines on hover",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a click opens Manuscripts",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts"
+ },
+ {
+  "where": "two versions: the pager is hidden",
+  "ok": true,
+  "detail": "{\"present\":true,\"shown\":false,\"b\":{\"l\":0,\"r\":0,\"t\":0,\"b\":0,\"w\":0,\"h\":0}}"
+ },
+ {
+  "where": "two versions: \"… across 2 versions\"",
+  "ok": true,
+  "detail": "Querying since 1 Mar / 11 queries across 2 versions"
+ },
+ {
+  "where": "day one: the example's chips",
+  "ok": true,
+  "detail": "Adult|Upmarket fiction|91,600 words"
+ },
+ {
+  "where": "day one: \"An example manuscript\", no pager",
+  "ok": true,
+  "detail": "An example manuscript"
+ },
+ {
+  "where": "1024: the lines sit under the chips",
+  "ok": true,
+  "detail": "{\"side\":{\"l\":252,\"r\":836.53125,\"t\":639,\"b\":687,\"w\":584.53125,\"h\":48},\"chips\":{\"l\":252,\"r\":536.34375,\"t\":588.25,\"b\":618.25,\"w\":284.34375,\"h\":30}}"
+ },
+ {
+  "where": "1024: the lines start in line with the title (±1)",
+  "ok": true,
+  "detail": "252.0 vs 252.0"
+ },
+ {
+  "where": "1024: the pager stays on the right",
+  "ok": true,
+  "detail": "{\"present\":true,\"shown\":true,\"b\":{\"l\":766.53125,\"r\":950,\"t\":581,\"b\":637,\"w\":183.46875,\"h\":56}}"
+ }
+]

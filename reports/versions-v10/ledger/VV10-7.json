@@ -1,0 +1,42 @@
+[
+ {
+  "where": "the three changes are 60 characters each",
+  "ok": true,
+  "detail": "60,60,60"
+ },
+ {
+  "where": "slip 1: wraps (2 lines)",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "slip 1: inside its slip and the column, nothing overflowing",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "slip 2: wraps (2 lines)",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "slip 2: inside its slip and the column, nothing overflowing",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "slip 3: wraps (2 lines)",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "slip 3: inside its slip and the column, nothing overflowing",
+  "ok": true,
+  "detail": "{\"inCol\":true,\"inSlip\":true,\"noOverflow\":true,\"lines\":2}"
+ },
+ {
+  "where": "the run leaves the version's changes as it found them",
+  "ok": true,
+  "detail": "Cut the prologue|Opened on chapter one"
+ }
+]

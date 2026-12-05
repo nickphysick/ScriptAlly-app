@@ -13,8 +13,10 @@
  *   VV8-6  RETIRED by Versions v9 → VV9-4 (save: panel closed, new column selected and in view, postmark, Undo)
  *   VV8-7  RETIRED by Versions v9 (the panel is modal: no column can be selected while a draft is open)
  *   VV8-8  adding and removing a change each write once; Undo restores; the last change has no remove button
+ *          (v10: the field opens from "+ Add a change" first)
  *   VV8-9  each column's opening-sample counts plus its "No sample recorded" line sum to its sent; every label is
  *          the app's own formatter's; the no-sample line is last and only where a query has none (follow-up, 5 Dec)
+ *          (v10: three rows show, the rest behind "and n more"; every reading opens them first, as VV8-11's does)
  *   VV8-10 each column's "{n} queries" equals its figure's sent and the fixture's; no Withdrawn row
  *   VV8-11 the swap moves a query: figures, samples and lists follow; the late line shows for a later version; Undo
  *   VV8-12 icon buttons show their label on hover and on keyboard focus; no title attribute in the columns
@@ -106,7 +108,13 @@ const toView = (page: Page, sel: string) => page.locator(sel).first().evaluate((
 
 /** Every live column: its id, whether it sits wholly inside the columns' box and the viewport, its rows, figures. */
 type ColBox = { id: string; inBox: boolean; inPage: boolean; sel: boolean; rows: string[]; tileH: number; fig: string; whoN: string; qrows: string[]; qstat: string[]; samples: { label: string; n: number }[] };
-const colsNow = (page: Page): Promise<ColBox[]> => page.evaluate((rs) => {
+/* Versions v10: a column shows three sample rows and "and n more"; every reading here opens the rest first */
+const openMore = async (page: Page) => {
+  const n = await page.evaluate(() => { const bs = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv10="sm-more"]')]; bs.forEach((b) => b.click()); return bs.length; });
+  if (n) await page.waitForTimeout(300);
+};
+const colsNow = async (page: Page): Promise<ColBox[]> => { await openMore(page); return colsRead(page); };
+const colsRead = (page: Page): Promise<ColBox[]> => page.evaluate((rs) => {
   const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
   const box = r.querySelector<HTMLElement>('[data-vv8="cols"]')!.getBoundingClientRect();
   const sc = r.closest<HTMLElement>(".wpg-scroll")!.getBoundingClientRect();
@@ -368,6 +376,7 @@ test.describe("VV8 journeys @ 1512", () => {
     const others = (s: string) => JSON.stringify({ ...JSON.parse(s), bookVersions: JSON.parse(s).bookVersions.map((x: { id: string; changes?: string[] }) => (x.id === one.id ? { ...x, changes: null } : x)) });
     await toView(page, col(one.id));
     L.check(`${one.name}: its only change has no remove button`, (await page.locator(`${col(one.id)} [data-vv8="change-rm"]`).count()) === 0, "");
+    await page.locator(`${col(one.id)} [data-vv10="add-open"]`).click(); /* Versions v10: the field opens on request */
     await page.locator(`${col(one.id)} [data-vv8="add-in"]`).fill("Tightened the ending");
     await page.locator(`${col(one.id)} [data-vv8="add"]`).click(); await page.waitForTimeout(1500);
     const added = emu("ms", BOOK);

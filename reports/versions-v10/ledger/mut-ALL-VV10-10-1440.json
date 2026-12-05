@@ -1,0 +1,12 @@
+[
+ {
+  "where": "five @1440: nothing clickable under 24×24",
+  "ok": false,
+  "detail": "qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0"
+ },
+ {
+  "where": "two @1440: nothing clickable under 24×24",
+  "ok": false,
+  "detail": "qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0 | qswap 20.0×20.0"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "where": "five @1280: every column the same height (±1)",
+  "ok": true,
+  "detail": "1186.4, 1186.4, 1186.4, 1186.4, 1186.4"
+ },
+ {
+  "where": "two @1280: every column the same height (±1)",
+  "ok": true,
+  "detail": "1108.7, 1108.7, 1108.7"
+ },
+ {
+  "where": "day one @1280: every column the same height (±1)",
+  "ok": true,
+  "detail": "720.0, 720.0, 720.0"
+ },
+ {
+  "where": "day one @1280: the example's columns are 720 tall",
+  "ok": true,
+  "detail": "720.0, 720.0, 720.0"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "where": "closed at rest: no field, the link instead",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"+ Add a change\" opens the field with the cursor in it",
+  "ok": true,
+  "detail": "{\"vv8\":\"add-in\",\"vv10\":null,\"col\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "add 1: the new slip appears, last",
+  "ok": true,
+  "detail": "Rewrote the opening so the harbour fire starts on page 1 now"
+ },
+ {
+  "where": "add 1: the field is still open with the cursor in it",
+  "ok": true,
+  "detail": "{\"vv8\":\"add-in\",\"vv10\":null,\"col\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "add 2: the new slip appears, last",
+  "ok": true,
+  "detail": "Gave the second narrator a clearer voice in early chapters.."
+ },
+ {
+  "where": "add 2: the field is still open with the cursor in it",
+  "ok": true,
+  "detail": "{\"vv8\":\"add-in\",\"vv10\":null,\"col\":\"vv7-ms-bv-1\"}"
+ },
+ {
+  "where": "add 3: the new slip appears, last",
+  "ok": true,
+  "detail": "Cut the old wedding flashback, put it into chapter four now."
+ },
+ {
+  "where": "add 3: the field is still open with the cursor in it",
+  "ok": true,
+  "detail": "{\"vv8\":\"add-in\",\"vv10\":null,\"col\":\"vv7-ms-bv-1\"}"
+ }
+]

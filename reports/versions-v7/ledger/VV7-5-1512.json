@@ -22,7 +22,7 @@
  {
   "where": "the line is there",
   "ok": true,
-  "detail": "{\"x\":791,\"y\":393}"
+  "detail": "{\"x\":791,\"y\":393.6875}"
  },
  {
   "where": "hover the line: \"From Prologue cut to Fast-paced opening\"",

@@ -1,0 +1,27 @@
+[
+ {
+  "where": "Tab reaches every control in Prologue cut's column (35)",
+  "ok": true,
+  "detail": "35: tile-sel,ia-use,ia-edit,ia-new,ia-arch,from,change-rm,change-rm,add-open,sm-more,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,qopen,qswap,see-all"
+ },
+ {
+  "where": "in document order",
+  "ok": true,
+  "detail": "2,8,11,15,21,48,53,59,62,90,97,108,115,125,132,143,150,160,167,178,185,196,203,214,221,232,239,250,257,268,275,286,293,304,310"
+ },
+ {
+  "where": "and reading order (down the column; left to right along a row)",
+  "ok": true,
+  "detail": "tile-sel@719 ia-use@781 ia-edit@781 ia-new@781 ia-arch@781 from@1028 change-rm@1075 change-rm@1129 add-open@1176 sm-more@1376 qopen@1472 qswap@1490 qopen@1537 qswap@1555 qopen@1603 qswap@1621 qopen@1668 qswap@1686 qopen@1734 qswap@1752 qopen@1799 qswap@1817 qopen@1865 qswap@1883 qopen@1930 qswap@1948 qopen@1996 qswap@2014 qopen@2061 qswap@2079 qopen@2127 qswap@2145 qopen@2192 qswap@2210 see-all@2267"
+ },
+ {
+  "where": "the query list is a Tab stop",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the query list scrolls by keyboard",
+  "ok": true,
+  "detail": "focused true, scrollTop 445"
+ }
+]

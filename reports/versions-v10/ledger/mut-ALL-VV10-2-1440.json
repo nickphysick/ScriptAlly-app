@@ -1,0 +1,222 @@
+[
+ {
+  "where": "five @1440 vv7-ms-bv-0: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-0: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-0: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-0: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: selected, navy",
+  "ok": false,
+  "detail": "rgb(201, 192, 178) / rgb(42, 58, 82)"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: selected, navy",
+  "ok": false,
+  "detail": "rgb(201, 192, 178) / rgb(42, 58, 82)"
+ },
+ {
+  "where": "two @1440 ghost: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "362.0 vs 362.0"
+ },
+ {
+  "where": "two @1440 ghost: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "392.0 vs 406.0"
+ },
+ {
+  "where": "two @1440 ghost: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "362.0"
+ },
+ {
+  "where": "two @1440 ghost: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "day one @1440 ex-v1: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "373.7 vs 373.7"
+ },
+ {
+  "where": "day one @1440 ex-v1: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "403.7 vs 417.7"
+ },
+ {
+  "where": "day one @1440 ex-v1: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "373.7"
+ },
+ {
+  "where": "day one @1440 ex-v1: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "day one @1440 ex-v2: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "373.7 vs 373.7"
+ },
+ {
+  "where": "day one @1440 ex-v2: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "403.7 vs 417.7"
+ },
+ {
+  "where": "day one @1440 ex-v2: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "373.7"
+ },
+ {
+  "where": "day one @1440 ex-v2: not selected, not navy",
+  "ok": true,
+  "detail": "rgb(201, 192, 178) / rgb(245, 245, 243)"
+ },
+ {
+  "where": "day one @1440 ex-v3: connector starts at the card's bottom edge (±1)",
+  "ok": true,
+  "detail": "373.7 vs 373.7"
+ },
+ {
+  "where": "day one @1440 ex-v3: connector ends at the column's top edge (±1)",
+  "ok": false,
+  "detail": "403.7 vs 417.7"
+ },
+ {
+  "where": "day one @1440 ex-v3: its ring sits on the card's edge (±1)",
+  "ok": true,
+  "detail": "373.7"
+ },
+ {
+  "where": "day one @1440 ex-v3: selected, navy",
+  "ok": false,
+  "detail": "rgb(201, 192, 178) / rgb(42, 58, 82)"
+ }
+]

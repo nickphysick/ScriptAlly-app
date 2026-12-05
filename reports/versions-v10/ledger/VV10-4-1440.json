@@ -1,0 +1,262 @@
+[
+ {
+  "where": "five @1440 vv7-ms-bv-0: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Original\"},{\"clip\":false,\"t\":\"92,000 words · 12 May\",\"r\":295.5625}]"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-0: words and date clear of the buttons",
+  "ok": true,
+  "detail": "295.6 ≤ 436.7"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-0: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Prologue cut\"},{\"clip\":false,\"t\":\"89,500 words · 3 Jul\",\"r\":707.703125}]"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: words and date clear of the buttons",
+  "ok": true,
+  "detail": "707.7 ≤ 791.3"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-1: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Fast-paced opening\"},{\"clip\":false,\"t\":\"89,100 words · 2 Oct\",\"r\":1143.015625}]"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: words and date clear of the buttons",
+  "ok": true,
+  "detail": "1143.0 ≤ 1191.0"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-2: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"World-building first\"},{\"clip\":false,\"t\":\"93,200 words · 20 Jul\",\"r\":1576.875}]"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: words and date clear of the buttons",
+  "ok": true,
+  "detail": "1576.9 ≤ 1652.6"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-3: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Dual timeline\"},{\"clip\":false,\"t\":\"90,400 words · 14 Nov\",\"r\":2016.546875}]"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: words and date clear of the buttons",
+  "ok": true,
+  "detail": "2016.5 ≤ 2083.3"
+ },
+ {
+  "where": "five @1440 vv7-ms-bv-4: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"The Salt Ledger\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"Adult\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"Thriller\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"89,100 words\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"Querying since 1 Mar\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"41 queries across 5 versions\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card \"1–3 of 5\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "five @1440 card: the lines clear of the title and chips",
+  "ok": true,
+  "detail": "{\"side\":{\"l\":949.140625,\"r\":1154.53125,\"t\":267,\"b\":315,\"w\":205.390625,\"h\":48},\"chips\":{\"l\":252,\"r\":536.34375,\"t\":299.25,\"b\":329.25,\"w\":284.34375,\"h\":30}}"
+ },
+ {
+  "where": "five @1440 card: the lines clear of the pager",
+  "ok": true,
+  "detail": "1154.5 ≤ 1182.5"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Original\"},{\"clip\":false,\"t\":\"92,000 words · 20 Sep\",\"r\":290.65625}]"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: words and date clear of the buttons",
+  "ok": true,
+  "detail": "290.7 ≤ 436.7"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-0: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Prologue cut\"},{\"clip\":false,\"t\":\"89,500 words · 4 Nov\",\"r\":716.71875}]"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: words and date clear of the buttons",
+  "ok": true,
+  "detail": "716.7 ≤ 760.4"
+ },
+ {
+  "where": "two @1440 vv7-early-bv-1: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"The Salt Road\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"Adult\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"Thriller\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"89,500 words\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"Querying since 1 Mar\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card \"11 queries across 2 versions\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1440 card: the lines clear of the title and chips",
+  "ok": true,
+  "detail": "{\"side\":{\"l\":1160.609375,\"r\":1366,\"t\":267,\"b\":315,\"w\":205.390625,\"h\":48},\"chips\":{\"l\":252,\"r\":536.34375,\"t\":299.25,\"b\":329.25,\"w\":284.34375,\"h\":30}}"
+ },
+ {
+  "where": "day one @1440 ex-v1: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Original\"},{\"clip\":false,\"t\":\"96,000 words · 12 May\",\"r\":324.5625}]"
+ },
+ {
+  "where": "day one @1440 ex-v1: words and date clear of the buttons",
+  "ok": true,
+  "detail": "324.6 ≤ 446.3"
+ },
+ {
+  "where": "day one @1440 ex-v1: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 ex-v2: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Wedding first\"},{\"clip\":false,\"t\":\"94,200 words · 3 Jul\",\"r\":717.375}]"
+ },
+ {
+  "where": "day one @1440 ex-v2: words and date clear of the buttons",
+  "ok": true,
+  "detail": "717.4 ≤ 781.7"
+ },
+ {
+  "where": "day one @1440 ex-v2: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 ex-v3: name, words and date whole",
+  "ok": true,
+  "detail": "[{\"clip\":false,\"t\":\"Shorter first chapter\"},{\"clip\":false,\"t\":\"91,600 words · 2 Oct\",\"r\":1133.359375}]"
+ },
+ {
+  "where": "day one @1440 ex-v3: words and date clear of the buttons",
+  "ok": true,
+  "detail": "1133.4 ≤ 1162.1"
+ },
+ {
+  "where": "day one @1440 ex-v3: every text inside the column, none clipped",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card \"The Glass Orchard\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card \"Adult\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card \"Upmarket fiction\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card \"91,600 words\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card \"An example manuscript\": whole",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one @1440 card: the lines clear of the title and chips",
+  "ok": true,
+  "detail": "{\"side\":{\"l\":1159.03125,\"r\":1337,\"t\":290.6875,\"b\":314.6875,\"w\":177.96875,\"h\":24},\"chips\":{\"l\":281,\"r\":630,\"t\":310.9375,\"b\":340.9375,\"w\":349,\"h\":30}}"
+ }
+]

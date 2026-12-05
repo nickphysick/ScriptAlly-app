@@ -1,0 +1,12 @@
+[
+ {
+  "where": "five @1280: nothing clickable under 24×24",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "two @1280: nothing clickable under 24×24",
+  "ok": true,
+  "detail": ""
+ }
+]

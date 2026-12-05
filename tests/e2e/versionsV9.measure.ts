@@ -12,7 +12,9 @@
  *          cursor is in its "Add a change"; the toast's Undo removes the version
  *   VV9-5  Esc with a name shows "Leave without saving?"; Keep going keeps the name; Esc with nothing typed closes
  *   VV9-6  no "Your versions, side by side"; the manuscript card is first on the rail and shows the title; the count
- *          is on the rail's row, and the rail line stops before it
+ *          is on the rail's row. Versions v10: the rail IS the wide card — its title area is the first child, its lines
+ *          read "Querying since …" and "{n} queries across 5 versions", the count is inside the card, and there is no
+ *          rail line (the v9 "line stops before the count" reading is retired with the line)
  *   VV9-7  the step rows equal the fixture's figures; each bar is within 1px of count ÷ sent × track; no funnel svg
  *   VV9-8  every tree card is one height and holds its steps above its foot; no sideways page scroll (1512, 1280)
  *   VV9-9  day one: the first card, the steps, the example heading; the example holds "The Glass Orchard" and not the
@@ -143,19 +145,19 @@ for (const vp of VPS) {
         const rb = r.getBoundingClientRect();
         const nav = r.querySelector<HTMLElement>('[data-vv8="ws-nav"]');
         const nb = nav?.getBoundingClientRect();
-        const after = getComputedStyle(r, "::after");
         return { first: kids[0]?.dataset.vv9 ?? kids[0]?.tagName ?? "", title: r.querySelector<HTMLElement>('[data-vv9="ms-title"]')?.innerText ?? "",
-          line: r.querySelector<HTMLElement>('[data-vv9="ms-line"]')?.innerText ?? "",
-          nav: !!nav && !nav.hidden, navMid: nb ? (nb.top + nb.bottom) / 2 : -1, railTop: rb.top, railBottom: rb.bottom, navLeft: nb?.left ?? -1,
-          lineRight: rb.right - parseFloat(after.right || "0"), pos: r.querySelector<HTMLElement>('[data-vv8="ws-pos"]')?.innerText ?? "" };
+          lines: [...r.querySelectorAll<HTMLElement>('[data-vv10="ms-line"]')].map((e) => e.innerText),
+          nav: !!nav && !nav.hidden, navMid: nb ? (nb.top + nb.bottom) / 2 : -1, railTop: rb.top, railBottom: rb.bottom,
+          after: getComputedStyle(r, "::after").content, pos: r.querySelector<HTMLElement>('[data-vv8="ws-pos"]')?.innerText ?? "" };
       });
       const book = JSON.parse(emu("ms", BOOK)).title as string;
       L6.check("the manuscript card is the rail's first child", rail.first === "ms-card", rail.first);
       L6.check(`it shows the title "${book}"`, rail.title === book, rail.title);
-      L6.check("its line ends with the first query's day", /querying since \d{1,2} [A-Z][a-z]{2}$/.test(rail.line), rail.line);
-      L6.check("the count and arrows are on the rail's row", rail.nav && rail.navMid > rail.railTop && rail.navMid < rail.railBottom, JSON.stringify(rail));
+      L6.check("its first line is the first query's day", /^Querying since \d{1,2} [A-Z][a-z]{2}$/.test(rail.lines[0] ?? ""), rail.lines.join(" / "));
+      L6.check("its second line is the total across the five versions", rail.lines[1] === `${live().reduce((s, v) => s + v.sent, 0)} queries across 5 versions`, rail.lines[1] ?? "");
+      L6.check("the count and arrows are on the card's row", rail.nav && rail.navMid > rail.railTop && rail.navMid < rail.railBottom, JSON.stringify(rail));
       L6.check(`the count reads "1–3 of 5" or similar`, /^\d+(–\d+)? of 5$/.test(rail.pos), rail.pos);
-      L6.check("the rail line stops before the count", rail.lineRight <= rail.navLeft + 1, `${rail.lineRight.toFixed(1)} ≤ ${rail.navLeft.toFixed(1)}`);
+      L6.check("no rail line", rail.after === "none", rail.after);
       L6.done(7);
 
       /* VV9-7 — the steps */
@@ -400,7 +402,7 @@ for (const vp of VPS) {
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await toView(page, vis('[data-vv9="example-in"]'));
       await shot(page, `09b-day-one-example-${vp.width}`);
-      for (const s of ['[data-vv8="tile-sel"]', '[data-vv8="ia-new"]', '[data-vv8="add-in"]', '[data-vv8="qrow"]']) {
+      for (const s of ['[data-vv8="tile-sel"]', '[data-vv8="ia-new"]', '[data-vv10="add-open"]', '[data-vv8="qrow"]']) {
         const r = await rect(page, vis(`[data-vv9="example-in"] ${s}`));
         if (r) await page.mouse.click((r.left + r.right) / 2, (r.top + r.bottom) / 2);
         await page.waitForTimeout(300);

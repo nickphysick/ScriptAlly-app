@@ -12,11 +12,11 @@
  {
   "where": "above the manuscript card",
   "ok": true,
-  "detail": "{\"nt\":475,\"mc\":490}"
+  "detail": "{\"nt\":475,\"mc\":509}"
  },
  {
   "where": "above the columns",
   "ok": true,
-  "detail": "{\"nt\":475,\"cl\":531}"
+  "detail": "{\"nt\":475,\"cl\":651}"
  }
 ]

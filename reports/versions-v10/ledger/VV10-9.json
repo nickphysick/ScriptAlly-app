@@ -1,0 +1,52 @@
+[
+ {
+  "where": "Original: three rows before \"and 2 more\"",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "Original: \"and 2 more\" showed 2 more",
+  "ok": true,
+  "detail": "5 rows"
+ },
+ {
+  "where": "Original: opening rows + \"No sample recorded\" add up to its sent (14)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 3 chapters\",\"n\":4},{\"label\":\"First 10 pages\",\"n\":4},{\"label\":\"First 5,000 words\",\"n\":4},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"No sample recorded\",\"n\":2}]"
+ },
+ {
+  "where": "Prologue cut: three rows before \"and 3 more\"",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "Prologue cut: \"and 3 more\" showed 3 more",
+  "ok": true,
+  "detail": "6 rows"
+ },
+ {
+  "where": "Prologue cut: opening rows + \"No sample recorded\" add up to its sent (12)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":4},{\"label\":\"First 3 chapters\",\"n\":4},{\"label\":\"First 10 pages\",\"n\":3},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1},{\"label\":\"No sample recorded\",\"n\":1}]"
+ },
+ {
+  "where": "Fast-paced opening: three rows before \"and 3 more\"",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "Fast-paced opening: \"and 3 more\" showed 3 more",
+  "ok": true,
+  "detail": "6 rows"
+ },
+ {
+  "where": "Fast-paced opening: opening rows + \"No sample recorded\" add up to its sent (9)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 10 pages\",\"n\":3},{\"label\":\"First 3 chapters\",\"n\":2},{\"label\":\"First 5,000 words\",\"n\":2},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1},{\"label\":\"No sample recorded\",\"n\":2}]"
+ },
+ {
+  "where": "World-building first: three rows or fewer, all on show",
+  "ok": true,
+  "detail": ""
+ }
+]
