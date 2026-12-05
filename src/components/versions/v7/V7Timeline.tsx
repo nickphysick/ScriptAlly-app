@@ -28,7 +28,8 @@ const KEY: readonly [QueryStatus, string][] = [
   [QueryStatus.REJECTED, "Passed"], [QueryStatus.QUERIED, "No reply yet"],
 ];
 
-export const V7Timeline: React.FC<{ m: VersionsModel; sel: string | null; today: string; onSelect: (id: string) => void }> = ({ m, sel, today, onSelect }) => {
+/** `head` (Versions v8): the section head drawn in place of the small heading. */
+export const V7Timeline: React.FC<{ m: VersionsModel; sel: string | null; today: string; onSelect: (id: string) => void; head?: React.ReactNode }> = ({ m, sel, today, onSelect, head }) => {
   const rows = [...m.live].sort((a, b) => (a.createdDate < b.createdDate ? -1 : a.createdDate > b.createdDate ? 1 : a.num - b.num));
   if (!rows.length) return null;
   /* every counted query on the book: each version's (archived too) and the ones with no version recorded; Withdrawn is
@@ -38,7 +39,7 @@ export const V7Timeline: React.FC<{ m: VersionsModel; sel: string | null; today:
   const pct = (day: string) => timelinePct(day, start, today);
   return (
     <section className="v7-tl" aria-label="When each version went out" data-vv7="timeline">
-      <h3 className="ql5-h v7-tl-t">When each version went out</h3>
+      {head ?? <h3 className="ql5-h v7-tl-t">When each version went out</h3>}
       <div className="v7-tl-g">
         <div className="v7-tl-ax" aria-hidden="true">
           <span />

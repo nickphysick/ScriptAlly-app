@@ -2,18 +2,20 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ VERSIONS v7 — /manuscripts/versions, the family tree (desktop) ═══════════════════════════════════════════════
+ * ══ VERSIONS v8 — /manuscripts/versions, the workspace (desktop) ═══════════════════════════════════════════════
  *
- * Design authority: design-refs/versions-v7/versions-v7.html (structure, order, copy, spacing and interactions). It is
- * NOT authority for parts the app already has: the navy header and slim bar are WorkspaceNavyHeader; the founding band,
- * StatusDot, toast, the Query letters v5 journey panel, popover and postmark are the app's own (letters/v5, imported).
+ * Design authority: design-refs/versions-v8/versions-v8.html (structure, order, copy, spacing and interactions). It is
+ * NOT authority for parts the app already has: the navy header and slim bar are WorkspaceNavyHeader; StatusDot, the
+ * version disc, toast, postmark and popover are the app's own (letters/v5, imported); the tree and the timeline are
+ * v7's (V7Tree, V7Timeline), the bands funnel v7's, the material icons the app's.
  * The data layer is v2's, unchanged: every figure is lib/versionsV2, every write lib/bookVersions + ONE
- * db.writeVersionChange batch; the tree's geometry, words and timeline maths are lib/versionsV7.
+ * db.writeVersionChange batch; the tree's geometry and words are lib/versionsV7, the columns' lib/versionsV8.
  *
- * The page, top to bottom: the navy header ("{n} versions", "of {title}", + New version · How it works) → the founding
- * writer band → the notice for queries with no version recorded → the tree (no heading, no sheet) → the open version, on
- * its sheet → "When each version went out", on its sheet → the Archived shelf. With no versions: the header, the band
- * and the three step cards. Pro (and founding writers); Free sees v2's lock, as built.
+ * The page, top to bottom: the navy header ("{n} versions", "of {title}", + New version · How it works) → the Making
+ * changes card → "Your versions, side by side" (heading, the notice, the rail, one column per live version) → "How
+ * your versions connect" (the tree, in its container) → "When each version went out" (the timeline, on its sheet) →
+ * the Archived shelf. No founding band. With no versions: the header, the card in its first-save form and the three
+ * step cards. Pro (and founding writers); Free sees v2's lock, as built.
  *
  * ⚠️ THE ROUTE STAYS /manuscripts/versions, AND THIS FILE KEEPS ITS NAME — App.tsx and every route register import it.
  * ⚠️ EVERY UNDO IS THE SNAPSHOT TAKEN BEFORE ITS WRITE (absent stays absent).
@@ -49,10 +51,10 @@ import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
-import { V7DayOne, V7Founding, V7Shelf } from "./v7/V7Parts";
+import { V7DayOne, V7Shelf } from "./v7/V7Parts";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
-import { V8Notice, scrollerOf } from "./v8/V8Parts";
+import { SectionHead, V8Notice, scrollerOf } from "./v8/V8Parts";
 import { V7Timeline } from "./v7/V7Timeline";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V8Composer, fromOf, type ComposerDraft, type ComposerErr } from "./v8/V8Composer";
@@ -103,8 +105,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
   const locked = reviewFree() || !versionsUnlocked(db.entitlement);
-  /* the band says "You have full access as a founding writer": only true of a founding writer, so only they see it */
-  const founding = db.entitlement?.basis === "founding";
 
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
   const rows = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
@@ -156,11 +156,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const targetFor = useCallback((k: VersionsGuideKey) => {
     const page = document.querySelector<HTMLElement>('[data-vv2="page"]');
     const q = (s: string) => page?.querySelector<HTMLElement>(s) ?? null;
-    const cards = [...(page?.querySelectorAll<HTMLElement>('[data-vv7="card"]') ?? [])];
+    /* the columns (Versions v8): edit is the selected column's add box, use a column's "Use for new queries", check
+       the first column that has gone out */
+    const cols = [...(page?.querySelectorAll<HTMLElement>('[data-vv8="col"]') ?? [])];
     const el = k === "add" ? q('[data-wsnh-page="versions"] [data-vv2="new"]')
-      : k === "edit" ? q('[data-vv7="pen-changes"]') ?? q('[data-vv7="pen-name"]')
-        : k === "use" ? q('[data-vv7="use"]') ?? q('[data-vv7="in-use"]')
-          : cards.find((c) => !c.querySelector('[data-vv7="card-fig"]')?.textContent?.startsWith("Not sent")) ?? cards[0] ?? null;
+      : k === "edit" ? q('[data-vv8="col"][data-selected="true"] [data-vv8="add-in"]') ?? q('[data-vv8="add-in"]')
+        : k === "use" ? q('[data-vv8="ia-use"]') ?? q('[data-vv8="in-use"]')
+          : cols.find((c) => !c.querySelector('[data-vv8="col-fig"]')?.textContent?.startsWith("Not sent")) ?? cols[0] ?? null;
     return { el, text: VERSIONS_STEP_TEXT[k] };
   }, []);
 
@@ -381,7 +383,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             ) : null}
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
-              {founding && !locked ? <V7Founding /> : null}
 
               {ms && collectionsReady ? (
                 <V8Composer m={m} first={fresh} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
@@ -406,12 +407,23 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                     onOpenQuery={(q) => openQueryPanel(q.id, "other")}
                     onSwap={(q, from, anchor) => { if (!locked) togglePop({ kind: "swap", q, from, anchor }, swapQ?.q.id === q.id); }}
                     onSeeAll={(v, qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${v.name}`))} />
-                  <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
-                    onSelect={(id, how) => select(id, how !== "key")}
-                    onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
-                  <div className="v7-sheet v7-sheet--tl">
-                    <V7Timeline m={m} sel={sel} today={today()} onSelect={(id) => select(id, false)} />
-                  </div>
+                  {m.live.length > 1 ? (<>
+                    <section className="v8-tsec" data-vv8="tree-sec" aria-label="How your versions connect">
+                      <SectionHead title="How your versions connect" probe="tree-head" art="versions-connect"
+                        line="Each version sits to the right of the one it started from. The darker line runs from Original to the version you have selected." />
+                      {/* a card (or a line, or a link) selects it and scrolls the page up to its column; the arrow keys
+                          move the selection without scrolling the page */}
+                      <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
+                        onSelect={(id, how) => select(id, how !== "key")}
+                        onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
+                    </section>
+                    <div className="v7-sheet v7-sheet--tl v8-tl" data-vv8="tl-sec">
+                      {/* a row selects it and brings its column into view sideways, never scrolling the page */}
+                      <V7Timeline m={m} sel={sel} today={today()} onSelect={(id) => select(id, false)}
+                        head={<SectionHead title="When each version went out" probe="tl-head" art="versions-went-out"
+                          line="Every query, on the day you sent it, in a row for the version that went with it." />} />
+                    </div>
+                  </>) : null}
                   {shelf.length ? <V7Shelf items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
                 </>
               ) : null}

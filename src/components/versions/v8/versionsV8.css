@@ -200,3 +200,17 @@
 /* the swap popover's options (QlPop, portalled): "saved … after you sent it" under the name */
 .ql5-pop .v8-mv span { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; }
 .ql5-pop .v8-mv em { font-style: normal; font-weight: 400; font-size: 13.5px; color: var(--sp-quiet); }
+
+/* ══ the page's rhythm (the ref's v8.4 "room between sections"): 80–88 between sections ══ */
+.vv7 .v8-ws { margin-top: 88px; }
+.vv7 .v8-ws > .v8-sec { margin: 0 8px 20px; }
+.vv7 .v7-dayone { margin-top: 28px; }
+/* "How your versions connect": the tree in a container — a 1px border, radius 20, a faint white fill */
+.vv7 .v8-tsec { margin-top: 80px; padding: 28px 28px 18px; border: 1px solid #d8cfc2; border-radius: 20px; background: rgba(255, 255, 255, .4); }
+.vv7 .v8-tsec > .v8-sec { margin: 0 0 12px; }
+/* "When each version went out": the timeline's sheet, its head inside */
+.vv7 .v7-sheet.v8-tl { margin-top: 88px; }
+.vv7 .v8-tl .v7-tl { padding: 28px 28px 18px; }
+.vv7 .v8-tl .v7-tl > .v8-sec { margin: 0 0 8px; }
+.vv7 .v8-tl .v7-tl-g { margin-top: 14px; }
+.vv7 .v7-shelf { margin-top: 80px; }

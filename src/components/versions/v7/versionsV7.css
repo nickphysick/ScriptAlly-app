@@ -30,22 +30,10 @@
 .vv7 .v7-lockwrap { position: relative; padding-bottom: 72px; }
 .vv7[data-tier="free"] .v7-under { filter: blur(2.5px) grayscale(.2); opacity: .42; pointer-events: none; user-select: none; }
 .vv7 .v7-lockhost { position: static; }
-.vv7 .v7-notice { margin: 0 0 28px; }
 .vv7 .v7-sheet { margin-top: 40px; padding: var(--sp-rc-pad, 8px); background: #fff; border-radius: var(--sp-rc-r, 20px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); scroll-margin-top: 96px; }
 .vv7 .v7-sheet > .ql5-open, .vv7 .v7-sheet > .v7-tl { margin: 0; border-radius: var(--sp-rc-in-r, 13px); box-shadow: inset 0 0 0 1px var(--ql5-line); }
 .vv7 .v7-shelf { margin-top: 40px; }
 
-/* ── the founding writer band (v6's, unchanged; versions/v6/versionsV6.css's rules re-scoped) ── */
-.vv7 .v7-fb { margin: 0 0 40px; padding: 7px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(28, 19, 15, .08), 0 22px 40px -22px rgba(28, 19, 15, .32); }
-.vv7 .v7-fb-in { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 10px 6px 8px; border-radius: 16px; background: repeating-linear-gradient(135deg, #f4e1d8 0 16px, #eed3c8 16px 32px); }
-.vv7 .v7-fb-egg { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px #c9958a; }
-.vv7 .v7-fb-egg img { width: 26px; height: auto; }
-.vv7 .v7-fb .v7-fb-t { flex: none; font: 400 19px/1 var(--sp-type) !important; }
-.vv7 .v7-fb-in > i { flex: none; width: 1px; height: 28px; background: rgba(28, 19, 15, .25); }
-.vv7 .v7-fb-in > p { flex: 1; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 400 15px/1.4 var(--sp-serif); color: var(--sp-muted); }
-.vv7 .v7-fb-in > p b { font-weight: 600; color: var(--ql5-ink); }
-.vv7 .v7-fb-go { flex: none; height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: var(--ql5-ink); box-shadow: inset 0 0 0 1px #e2c8bc; font: 600 15px/1 var(--sp-serif); white-space: nowrap; }
-@media (max-width: 1100px) { .vv7 .v7-fb-in > p { white-space: normal; } }
 
 /* ── the version disc ── */
 .vv7 .v7-vn, .v7j .v7-vn { flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ql5-navy); box-shadow: inset 0 0 0 1px #d8cfc2; font: 400 20px/1 var(--sp-type) !important; padding-top: 2px; }
