@@ -883,7 +883,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
             const arr: Manuscript[] = [];
             snap.forEach(d => arr.push(d.data() as Manuscript));
             setManuscripts(arr);
-            if (snapshotIsLoaded(snap)) { mLoaded = true; matLoaded(1); markCollectionsLoaded(); setManuscriptsRead("ok"); }
+            if (snapshotIsLoaded(snap)) { mLoaded = true; markCollectionsLoaded(); setManuscriptsRead("ok"); }
+            if (snapshotIsLoaded(snap)) matLoaded(1); /* v3.1: materialsReady */
           }, (error) => {
             mLoaded = true; matLoaded(1); markCollectionsLoaded(); // don't hang the loading state on a read error
             setManuscriptsRead("failed");
@@ -940,7 +941,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
             const arr: Agent[] = [];
             snap.forEach(d => arr.push(d.data() as Agent));
             setAgents(arr);
-            if (snapshotIsLoaded(snap)) { aLoaded = true; matLoaded(2); markCollectionsLoaded(); setAgentsRead("ok"); }
+            if (snapshotIsLoaded(snap)) { aLoaded = true; markCollectionsLoaded(); setAgentsRead("ok"); }
+            if (snapshotIsLoaded(snap)) matLoaded(2); /* v3.1: materialsReady */
           }, (error) => {
             aLoaded = true; matLoaded(2); markCollectionsLoaded();
             setAgentsRead("failed");
@@ -960,7 +962,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
             const arr: Query[] = [];
             snap.forEach(d => arr.push(d.data() as Query));
             setQueries(arr);
-            if (snapshotIsLoaded(snap)) { qLoaded = true; matLoaded(4); markCollectionsLoaded(); setQueriesRead("ok"); }
+            if (snapshotIsLoaded(snap)) { qLoaded = true; markCollectionsLoaded(); setQueriesRead("ok"); }
+            if (snapshotIsLoaded(snap)) matLoaded(4); /* v3.1: materialsReady */
           }, (error) => {
             qLoaded = true; matLoaded(4); markCollectionsLoaded();
             setQueriesRead("failed");
