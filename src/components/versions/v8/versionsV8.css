@@ -77,9 +77,6 @@
 .vv7 .v8-ws-nav svg { width: 16px; height: 16px; }
 .vv7 .v8-spine { position: relative; z-index: 2; height: 44px; margin: 0 8px; pointer-events: none; }
 .vv7 .v8-spine::after { content: ""; position: absolute; left: 20px; right: 0; top: 21px; height: 2px; border-radius: 1px; background: #c9c0b2; }
-.vv7 .v8-bk { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; height: 40px; margin-top: 2px; max-width: 200px; padding: 0 16px 0 12px; border-radius: 20px; background: var(--ql5-navy); color: var(--ql5-cream); }
-.vv7 .v8-bk svg { flex: none; width: 18px; height: 18px; }
-.vv7 .v8-bk b { font: 400 16px/1 var(--sp-type) !important; padding-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vv7 .v8-cols { position: relative; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; margin: -22px 0 0; padding: 44px 8px 28px; }
 .vv7 .v8-col { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 340px; height: 860px; scroll-snap-align: start; display: flex; padding: 8px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45); transition: box-shadow .2s; }
 .vv7 .v8-col::before { content: ""; position: absolute; left: 50%; top: -44px; width: 2px; height: 44px; margin-left: -1px; background: #c9c0b2; }
@@ -176,8 +173,6 @@
 .ql5-pop .v8-mv em { font-style: normal; font-weight: 400; font-size: 13.5px; color: var(--sp-quiet); }
 
 /* ══ the page's rhythm (the ref's v8.4 "room between sections"): 80–88 between sections ══ */
-.vv7 .v8-ws { margin-top: 88px; }
-.vv7 .v8-ws > .v8-sec { margin: 0 8px 20px; }
 .vv7 .v7-dayone { margin-top: 28px; }
 /* "How your versions connect": the tree in a container — a 1px border, radius 20, a faint white fill */
 .vv7 .v8-tsec { margin-top: 80px; padding: 28px 28px 18px; border: 1px solid #d8cfc2; border-radius: 20px; background: rgba(255, 255, 255, .4); }

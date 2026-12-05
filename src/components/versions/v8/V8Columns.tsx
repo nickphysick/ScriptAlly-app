@@ -2,9 +2,11 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Versions v8 — "Your versions, side by side" (design-refs/versions-v8 `wsHtml` / `colHtml`, screens 01, 04–11): the
- * heading with its "1–3 of 5" and previous / next, the no-version notice, the manuscript rail, and one column per live
- * version in number order, three in view, scrolling sideways with scroll-snap. It replaces v7's open-version sheet.
+ * Versions v8 — the columns (design-refs/versions-v8 `wsHtml` / `colHtml`, screens 01, 04–11): the no-version notice,
+ * the manuscript rail, and one column per live version in number order, three in view, scrolling sideways with
+ * scroll-snap. It replaces v7's open-version sheet. Versions v9 (design-refs/versions-v9) took the section's heading
+ * away: the rail opens with the manuscript card (title, "{words} words · querying since {date}") and carries the
+ * "1–3 of 5" and previous / next at its far end, the line stopping before them.
  *
  * ⚠️ EVERY COLUMN HAS THE SAME FIVE ROWS IN THE SAME ORDER (`data-row`): tile · figure · What's different · Samples sent ·
  *    Who it's gone to; the tile is one fixed height in every column; only "Who it's gone to" scrolls, inside a column of
@@ -17,7 +19,7 @@
  * ⚠️ THE SIDEWAYS SCROLL IS THE COLUMNS' OWN (`.v8-cols`), so it survives every re-render: the element is never
  *    re-keyed. On load and on every change of selection the selected column is scrolled into view, sideways only.
  */
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { Agent, Manuscript, Query } from "../../../types";
 import type { AnalyticsRow } from "../../../lib/analytics";
 import { MAX_CHANGES, MAX_CHANGE_LEN, MAX_VERSION_NAME, type EditVersionInput, type V2Version, type VersionRefusal } from "../../../lib/bookVersions";
@@ -29,7 +31,7 @@ import { chipIcon } from "../../queries/centre/QcBubble152";
 import { I, Postmark, StagePill } from "../../letters/v5/LettersV5";
 import { agentLine, commas, shortDay } from "../v2Bits";
 import { Disc, VFunnel } from "../v7/V7Parts";
-import { ICON, IconBtn, SectionHead, pageTo } from "./V8Parts";
+import { ICON, IconBtn, pageTo } from "./V8Parts";
 
 export type EditResult = "ok" | "failed" | VersionRefusal;
 /** A request to bring a column into view: sideways always; `page` also scrolls the page to it; `focus` its add box. */
@@ -48,6 +50,11 @@ export interface V8ColumnsProps {
   stamp: { id: string; word: string; n: number } | null;
   reveal: Reveal | null;
   notice: React.ReactNode;
+  /** the line under the manuscript card's title (Versions v9): "{words} words · querying since {date}", either half
+   *  left out when unknown; "" for neither */
+  railLine: string;
+  /** the day-one example (Versions v9): no count and no arrows on the rail */
+  example?: boolean;
   usePopOpen: boolean;
   archFor: string | null;
   swapFor: string | null;
@@ -78,9 +85,12 @@ function colInto(box: HTMLElement, id: string, smooth: boolean) {
 
 export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
   const { ms, m, sel, reveal } = p;
+  const titleId = useId();
   const cols = columnOrder(m.live);
   const n = cols.length;
   const boxRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ label: string; over: boolean; atStart: boolean; atEnd: boolean }>({ label: "", over: false, atStart: true, atEnd: true });
 
   const measure = useCallback(() => {
@@ -102,6 +112,8 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
     return () => { c.removeEventListener("scroll", measure); ro?.disconnect(); };
   }, [measure, n]);
 
+  /* the rail line stops before the count and the arrows (the ref's `--navw`) */
+  useLayoutEffect(() => { railRef.current?.style.setProperty("--navw", `${navRef.current?.offsetWidth ?? 0}px`); }, [pos]);
   /* the selected column into view: at once on load, smoothly after */
   const first = useRef(true);
   useLayoutEffect(() => {
@@ -130,17 +142,21 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
   };
 
   return (
-    <section className="v8-ws" data-vv8="columns-sec" aria-label="Your versions, side by side">
-      <SectionHead title="Your versions, side by side" probe="columns-head"
-        line={`One manuscript, ${plural(n, "version", "versions")}. Each column shows what you changed and who it went to.`}>
-        <div className="v8-ws-nav" data-vv8="ws-nav" hidden={!pos.over}>
-          <span data-vv8="ws-pos">{pos.label}</span>
-          <button type="button" aria-label="Earlier versions" data-vv8="ws-prev" disabled={pos.atStart} onClick={() => step(-1)}>{ICON.left}</button>
-          <button type="button" aria-label="Later versions" data-vv8="ws-next" disabled={pos.atEnd} onClick={() => step(1)}>{ICON.right}</button>
-        </div>
-      </SectionHead>
+    <section className="v8-ws" data-vv8="columns-sec" aria-labelledby={titleId}>
       {p.notice}
-      <div className="v8-spine" data-vv8="rail"><span className="v8-bk" data-vv8="rail-chip">{I.book}<b>{ms.title}</b></span></div>
+      <div className="v8-spine v9-rail" ref={railRef} data-vv8="rail">
+        <span className="v9-msc" data-vv9="ms-card">
+          <i aria-hidden="true">{I.book}</i>
+          <span><b id={titleId} data-vv9="ms-title">{ms.title}</b>{p.railLine ? <em data-vv9="ms-line">{p.railLine}</em> : null}</span>
+        </span>
+        {p.example ? null : (
+          <div className="v8-ws-nav" ref={navRef} data-vv8="ws-nav" hidden={!pos.over}>
+            <span data-vv8="ws-pos">{pos.label}</span>
+            <button type="button" aria-label="Earlier versions" data-vv8="ws-prev" disabled={pos.atStart} onClick={() => step(-1)}>{ICON.left}</button>
+            <button type="button" aria-label="Later versions" data-vv8="ws-next" disabled={pos.atEnd} onClick={() => step(1)}>{ICON.right}</button>
+          </div>
+        )}
+      </div>
       <div className="v8-cols" ref={boxRef} data-vv8="cols">
         {cols.map((v) => <V8Column key={v.id} {...p} v={v} />)}
         {n < 3 ? (

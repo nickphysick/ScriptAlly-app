@@ -49,7 +49,7 @@ import { PageChecklist } from "../shell/guide/PageChecklist";
 import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
-import { agentLine, sentDay, today } from "./v2Bits";
+import { agentLine, commas, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
 import { V7DayOne, V7Shelf } from "./v7/V7Parts";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
@@ -115,6 +115,15 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   /* one funnel scale across every card: the most-sent live version */
   const scaleMax = useMemo(() => Math.max(1, ...m.live.map((v) => m.facts.get(v.id)?.n ?? 0)), [m]);
   const fresh = m.versions.length === 0;
+  /* the manuscript card's line (Versions v9): the in-use version's words, and the day the first query for this
+     manuscript went out; either half left out when it isn't known */
+  const railLine = useMemo(() => {
+    if (!ms) return "";
+    const u = m.versions.find((v) => v.id === m.inUse) ?? null;
+    const w = wordsOfVersion(u, ms);
+    const first = msQueries.map((q) => sentDay(q)).filter((d): d is string => !!d).sort()[0] ?? null;
+    return [w ? `${commas(w)} words` : "", first ? `querying since ${shortDay(first)}` : ""].filter(Boolean).join(" · ");
+  }, [ms, m, msQueries]);
 
   const [how, setHow] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -386,7 +395,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && !fresh ? (
                 <>
-                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} scaleMax={scaleMax} stamp={stamp} reveal={reveal}
+                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} scaleMax={scaleMax} stamp={stamp} reveal={reveal} railLine={railLine}
                     notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
                     usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
                     onSelect={(id) => select(id, false)}

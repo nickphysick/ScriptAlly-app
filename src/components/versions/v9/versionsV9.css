@@ -21,3 +21,16 @@
 /* the "i" text opens upwards inside the panel (the ref's `.jp .inf[data-tip]::after`) */
 .v7j .v8-inf[data-tip]::after { width: 280px; top: auto; bottom: calc(100% + 8px); }
 .v7j .v9-cf-e { flex: 1; text-align: right; font: 600 15px/1.3 var(--sp-serif) !important; color: #7a3f31; }
+
+/* ── the rail's opening (the ref's `.spine.nav.card` and `.msc`): the manuscript card at its start, the count and the
+   arrows at its far end; the line runs from under the card and stops before the count (`--navw`, measured) ── */
+.vv7 .v8-ws { margin-top: 40px; }
+.vv7 .v8-spine.v9-rail { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 34px; pointer-events: auto; }
+.vv7 .v8-spine.v9-rail::after { left: 60px; right: var(--navw, 0px); }
+.vv7 .v9-rail .v8-ws-nav { position: relative; z-index: 1; padding-left: 16px; }
+.vv7 .v9-msc { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 14px; min-width: 0; margin-top: -14px; padding: 10px 22px 10px 10px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 10px 20px -14px rgba(28, 19, 15, .45); }
+.vv7 .v9-msc > i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 11px; background: var(--ql5-navy); color: var(--ql5-cream); }
+.vv7 .v9-msc > i svg { width: 22px; height: 22px; }
+.vv7 .v9-msc > span { min-width: 0; }
+.vv7 .v9-msc b { display: block; font: 400 21px/1.2 var(--sp-type) !important; color: var(--ql5-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vv7 .v9-msc em { display: block; margin-top: 3px; font: 400 15px/1.3 var(--sp-serif) !important; font-style: normal !important; color: #5b4f47; }

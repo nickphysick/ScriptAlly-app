@@ -73,7 +73,14 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(cols.length).toBe(3);
     expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
     expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
-    expect(t).toContain("Your versions, side by side");
+    /* Versions v9: no section heading; the rail opens with the manuscript card. The in-use version (Dual timeline) has
+       no word count, so that half is left out; the first query went on 10 Sep */
+    expect(t).not.toContain("Your versions, side by side");
+    expect(h).toMatch(/data-vv9="ms-title">Harbour of Glass</);
+    expect(h).toContain('data-vv9="ms-line">querying since 10 Sep<');
+    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv9="ms-card"'));
+    expect(h.indexOf('data-vv9="ms-card"')).toBeLessThan(h.indexOf('data-vv8="ws-nav"'));
+    expect(h.indexOf('data-vv8="ws-nav"')).toBeLessThan(h.indexOf('data-vv8="cols"'));
     expect(t).toContain("What's different");
     expect(t).toContain("Samples sent");
     expect(t).toContain("Who it's gone to");
