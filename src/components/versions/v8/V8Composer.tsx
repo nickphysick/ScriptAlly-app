@@ -3,8 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Versions v8 — the Making changes card (design-refs/versions-v8 `composer`, screens 02–04, 12–13): a white framed card,
- * the sand panel on the left ("Making changes?", its line, the Scribe's slot), the form on the right (Name and Started
+ * the sand panel on the left (its heading, its line, the Scribe's slot), the form on the right (Name and Started
  * from side by side; What did you change?; the switch, the inline error and "Save version", the page's one filled button).
+ * Its heading (5 Dec copy change, superseding the ref's "Making changes?"): "Create another", or "Create your first
+ * version" on day one; the line under it and the section's aria-label ("Save a new version") are unchanged.
  * It replaces v7's slide-in New version panel: every door that opened it now brings this card into view.
  *
  * ⚠️ THE DRAFT LIVES ON THE PAGE (`draft` / `setDraft`), never in here, so typed values survive any re-render of the page
@@ -91,7 +93,7 @@ export const V8Composer: React.FC<V8ComposerProps> = ({ m, first, earlier, draft
     <section className="v8-cmp" id="v8-cmp" aria-label="Save a new version" data-vv8="composer" data-first={first ? "true" : undefined}>
       <div className="v8-cmp-in">
         <div className="v8-cmp-t" data-vv8="cmp-panel">
-          <h2 className="v8-cmp-h" data-vv8="cmp-h">Making changes?</h2>
+          <h2 className="v8-cmp-h" data-vv8="cmp-h">{first ? "Create your first version" : "Create another"}</h2>
           <p>Save a new version of your manuscript here.</p>
           <ArtSlot name="versions-making-changes" className="v8-art v8-art--cmp" />
           {first && earlier ? (

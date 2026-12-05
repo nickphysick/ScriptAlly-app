@@ -1,8 +1,9 @@
 # Versions v8 — the workspace (desktop) — report
 
-Branch `versions-v8` (tip after this report: see `git log`; code complete at efcd81e16). Dev line
-`dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8` @ 1f30c26ca
-(pushed). **Dev serves `index-CZ424p0g.js`** (hosting only, 5 Dec). Nothing merged to main; prod untouched.
+Branch `versions-v8` (tip after this report: see `git log`; code complete at efcd81e16, follow-ups at 2b7473ad5).
+Dev line `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3-tw11-vv8f`
+@ 4c4c78915 (pushed). **Dev serves `index-Dpbw03jt.js`** (hosting only, 5 Dec, after the follow-ups). The first deploy
+was `index-CZ424p0g.js` on `…-tw1-vv8` @ 1f30c26ca. Nothing merged to main; prod untouched.
 
 ## False premises (named before any fix)
 
@@ -87,8 +88,8 @@ Full table: `tests/e2e/RETIRED-versions-v8.md`.
 - **Re-pointed:**
   - VV7-12: Archive is the column's icon button.
   - VV7-14: Pick them is on the v8 notice.
-  - VV7-8's first check: inside the padded tree container, the 1280 tree box is about 22px too narrow for cards above
-    216. The tree holds them at 216 and scrolls sideways (its own rule); the page still doesn't overflow.
+  - VV7-8's first check was briefly re-pointed to allow a 22px sideways scroll at 1280. Follow-up 1 restored it: no
+    tree scroll at 1280 or 1512.
 - **Kept unchanged:** VV7-1–7, 10, 11, H1 and H2. All are green.
 
 ## Deleted components
@@ -106,14 +107,14 @@ Each was grepped for a remaining user before it went.
 
 In `reports/versions-v8/shots/`: every ref screen at 1512 (`01-everyday` … `13-day-one`) and `01-everyday-1280`.
 They caught one bug the locks didn't: the card's Name and Started from rendered a few pixels tall (the shared input
-rule's `flex: 1` in a column flex). It is fixed in P5 and the shots are re-taken. There is no lock on field heights.
+rule's `flex: 1` in a column flex). It is fixed in P5 and the shots are re-taken. VV8-17 now locks the field heights (follow-up 3).
 
 ## For Nick
 
 - **Data gaps:** none stored.
   - Samples are read from what each query already holds.
-  - A query logged without a sample item simply isn't counted under an opening sample. So on real accounts a column's
-    opening samples can sum to less than its sent (the fixture gives every query one).
+  - A query logged without a sample item is counted on a last line, "No sample recorded" (follow-up 2), so a
+    column's lines always sum to its sent.
 - **Copy that differs from the ref, or the ref left open:**
   - The tile edit's empty-name error reuses the card's "Give it a name first." (v7's pencil said "Give it a name.").
   - The tile edit's failures use v2's words ("You already have a version called this." / "That didn't save. Check your
@@ -121,7 +122,27 @@ rule's `flex: 1` in a column flex). It is fixed in P5 and the shots are re-taken
   - The ghost column's "Making changes?" is set at 26px to match the card (the ref's ghost is 20).
 - **Behaviour carried from the ref:** "How your versions connect" and "When each version went out" show only when
   more than one version is live.
-- **Your call:** at 1280 the tree now scrolls sideways by about 22px inside its container (see VV7-8). Trimming the
-  container's side padding at that width would remove it. The ref's own tree is clipped at 1512, so I left it.
 - **Art:** the three slots (`versions-making-changes`, `versions-connect`, `versions-went-out`) are placeholders until
   the Scribe, hawk and Courier art lands.
+
+## Follow-ups (5 Dec, after the first deploy)
+
+Commit 2b7473ad5 on `versions-v8`. Each lock was proved red before its fix; the readings are in
+`reports/versions-v8/ledger/` and `reports/versions-v7/ledger/`.
+
+| # | What | Red | Green |
+|---|---|---|---|
+| 1 | Tree container side padding 16 below 1320 wide (28 above). V7Tree already lays out against the box's inner width, so the box gains 24px: 1070 → 1094 at 1280, enough for four columns over 216. VV7-8's first check is strict again: card ≥ 216, `data-scroll="false"`, scrollWidth ≤ clientWidth + 1 | VV7-8 at 1280: 4/5 (box 1070, scroll true). 1512 was already green, and nothing is clipped there with the fixture's four generations | 5/5 · 5/5 |
+| 2 | Samples sent: when some of a version's queries record no opening sample, a last line "No sample recorded" with that count, in the same row style (an empty icon square, same tint). The fixture now gives every 7th query a Query Letter only. VV8-9 asserts opening lines + this line = sent, the line is last, and the fixture has at least one such version; VV8-11's samples check uses the same sum | VV8-9: 16/22 · 16/22; VV8-11 red on the sums; unit 2 failed | 22/22 · 22/22; unit 19/19 |
+| 3 | VV8-17: the Making changes card's Name, Started from and change fields are each at least 44px tall at both widths. Break: the shared `flex: 1` back on the card's fields | 1/3 · 1/3 (Name and Started from 24px) | 3/3 · 3/3 (44.0 each) |
+
+**False premise, named:** "Re-merge onto the line dev serves" named a line that moved twice during this work. At the
+start dev served `…-tw1-vv8-mov3` @ 2880f51f4 (`index-CeCA9TYS.js`, Materials overview v3). I merged there
+(`…-mov3-vv8f` @ 8abbbdc78, pushed, every lock green). But the guarded deploy found `index-Cce5H1lq.js`: To-do welcome v1
+had deployed `…-mov3-tw11` @ 40587a622 meanwhile. The guard stopped the deploy. `…-mov3-vv8f` was never deployed and
+is stale; it can be deleted.
+
+**On the line dev now serves** (`…-mov3-tw11-vv8f`; merge 5b4cb75a7, readings 4c4c78915): tsc 0, build 0, Vitest only
+the baseline's failure (14473 passed). Every VV8 and VV7 lock: 15 passed, with the screens test skipped
+(`VV8_SHOTS` unset), and all 55 ledgers the run writes are green. Deployed from a clean checkout of 4c4c78915, guarded
+on `index-Cce5H1lq.js`. **Dev serves `index-Dpbw03jt.js`.**

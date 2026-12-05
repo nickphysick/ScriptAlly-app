@@ -29,7 +29,11 @@ const panel = (earlier: number) => {
 describe("C4 — the first save", () => {
   it("with no earlier queries the card says nothing about them", () => {
     const t = panel(0);
-    expect(t).toContain("Making changes?");
+    /* day one's heading (5 Dec copy change, supersedes the ref's "Making changes?"); the line under it stays */
+    expect(t).toContain("Create your first version");
+    expect(t).not.toContain("Create another");
+    expect(t).not.toContain("Making changes?");
+    expect(t).toContain("Save a new version of your manuscript here.");
     expect(t).not.toMatch(/0 quer/);
     expect(t).not.toContain("You already have");
     /* the first save has no "started from" and no in-use toggle: the first version is in use */
