@@ -1,0 +1,22 @@
+[
+ {
+  "where": "no name: \"Give it a name first.\"",
+  "ok": true,
+  "detail": "Give it a name first."
+ },
+ {
+  "where": "no name: nothing written",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no change: \"Add at least one change.\"",
+  "ok": true,
+  "detail": "Add at least one change."
+ },
+ {
+  "where": "no change: nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

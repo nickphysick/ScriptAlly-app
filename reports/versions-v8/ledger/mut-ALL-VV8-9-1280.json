@@ -1,0 +1,87 @@
+[
+ {
+  "where": "Original: opening samples sum to sent (14)",
+  "ok": false,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":6},{\"label\":\"First 3 chapters\",\"n\":5},{\"label\":\"First 10 pages\",\"n\":4},{\"label\":\"First 50 pages\",\"n\":1}]"
+ },
+ {
+  "where": "Original: each opening label and count is the fixture's, named by formatQueryMaterial",
+  "ok": false,
+  "detail": "{\"chapters:3\":5,\"words:5000\":5,\"pages:10\":4} vs [{\"label\":\"First 5,000 words\",\"n\":6},{\"label\":\"First 3 chapters\",\"n\":5},{\"label\":\"First 10 pages\",\"n\":4}]"
+ },
+ {
+  "where": "Original: \"First 50 pages\" 1, \"Full manuscript\" 0",
+  "ok": true,
+  "detail": "1, 0"
+ },
+ {
+  "where": "Original: most-sent first",
+  "ok": true,
+  "detail": "[6,5,4,1]"
+ },
+ {
+  "where": "Prologue cut: opening samples sum to sent (12)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":4},{\"label\":\"First 3 chapters\",\"n\":4},{\"label\":\"First 10 pages\",\"n\":4},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1}]"
+ },
+ {
+  "where": "Prologue cut: each opening label and count is the fixture's, named by formatQueryMaterial",
+  "ok": true,
+  "detail": "{\"pages:10\":4,\"chapters:3\":4,\"words:5000\":4} vs [{\"label\":\"First 5,000 words\",\"n\":4},{\"label\":\"First 3 chapters\",\"n\":4},{\"label\":\"First 10 pages\",\"n\":4}]"
+ },
+ {
+  "where": "Prologue cut: \"First 50 pages\" 1, \"Full manuscript\" 1",
+  "ok": true,
+  "detail": "1, 1"
+ },
+ {
+  "where": "Prologue cut: most-sent first",
+  "ok": true,
+  "detail": "[4,4,4,1,1]"
+ },
+ {
+  "where": "Fast-paced opening: opening samples sum to sent (9)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":3},{\"label\":\"First 3 chapters\",\"n\":3},{\"label\":\"First 10 pages\",\"n\":3},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1}]"
+ },
+ {
+  "where": "Fast-paced opening: each opening label and count is the fixture's, named by formatQueryMaterial",
+  "ok": true,
+  "detail": "{\"pages:10\":3,\"chapters:3\":3,\"words:5000\":3} vs [{\"label\":\"First 5,000 words\",\"n\":3},{\"label\":\"First 3 chapters\",\"n\":3},{\"label\":\"First 10 pages\",\"n\":3}]"
+ },
+ {
+  "where": "Fast-paced opening: \"First 50 pages\" 1, \"Full manuscript\" 1",
+  "ok": true,
+  "detail": "1, 1"
+ },
+ {
+  "where": "Fast-paced opening: most-sent first",
+  "ok": true,
+  "detail": "[3,3,3,1,1]"
+ },
+ {
+  "where": "World-building first: opening samples sum to sent (6)",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":2},{\"label\":\"First 3 chapters\",\"n\":2},{\"label\":\"First 10 pages\",\"n\":2}]"
+ },
+ {
+  "where": "World-building first: each opening label and count is the fixture's, named by formatQueryMaterial",
+  "ok": true,
+  "detail": "{\"pages:10\":2,\"chapters:3\":2,\"words:5000\":2} vs [{\"label\":\"First 5,000 words\",\"n\":2},{\"label\":\"First 3 chapters\",\"n\":2},{\"label\":\"First 10 pages\",\"n\":2}]"
+ },
+ {
+  "where": "World-building first: \"First 50 pages\" 0, \"Full manuscript\" 0",
+  "ok": true,
+  "detail": "0, 0"
+ },
+ {
+  "where": "World-building first: most-sent first",
+  "ok": true,
+  "detail": "[2,2,2]"
+ },
+ {
+  "where": "Dual timeline: \"None yet.\"",
+  "ok": true,
+  "detail": "[]"
+ }
+]

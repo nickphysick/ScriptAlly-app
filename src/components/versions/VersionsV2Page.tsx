@@ -2,18 +2,20 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ VERSIONS v7 — /manuscripts/versions, the family tree (desktop) ═══════════════════════════════════════════════
+ * ══ VERSIONS v8 — /manuscripts/versions, the workspace (desktop) ═══════════════════════════════════════════════
  *
- * Design authority: design-refs/versions-v7/versions-v7.html (structure, order, copy, spacing and interactions). It is
- * NOT authority for parts the app already has: the navy header and slim bar are WorkspaceNavyHeader; the founding band,
- * StatusDot, toast, the Query letters v5 journey panel, popover and postmark are the app's own (letters/v5, imported).
+ * Design authority: design-refs/versions-v8/versions-v8.html (structure, order, copy, spacing and interactions). It is
+ * NOT authority for parts the app already has: the navy header and slim bar are WorkspaceNavyHeader; StatusDot, the
+ * version disc, toast, postmark and popover are the app's own (letters/v5, imported); the tree and the timeline are
+ * v7's (V7Tree, V7Timeline), the bands funnel v7's, the material icons the app's.
  * The data layer is v2's, unchanged: every figure is lib/versionsV2, every write lib/bookVersions + ONE
- * db.writeVersionChange batch; the tree's geometry, words and timeline maths are lib/versionsV7.
+ * db.writeVersionChange batch; the tree's geometry and words are lib/versionsV7, the columns' lib/versionsV8.
  *
- * The page, top to bottom: the navy header ("{n} versions", "of {title}", + New version · How it works) → the founding
- * writer band → the notice for queries with no version recorded → the tree (no heading, no sheet) → the open version, on
- * its sheet → "When each version went out", on its sheet → the Archived shelf. With no versions: the header, the band
- * and the three step cards. Pro (and founding writers); Free sees v2's lock, as built.
+ * The page, top to bottom: the navy header ("{n} versions", "of {title}", + New version · How it works) → the Making
+ * changes card → "Your versions, side by side" (heading, the notice, the rail, one column per live version) → "How
+ * your versions connect" (the tree, in its container) → "When each version went out" (the timeline, on its sheet) →
+ * the Archived shelf. No founding band. With no versions: the header, the card in its first-save form and the three
+ * step cards. Pro (and founding writers); Free sees v2's lock, as built.
  *
  * ⚠️ THE ROUTE STAYS /manuscripts/versions, AND THIS FILE KEEPS ITS NAME — App.tsx and every route register import it.
  * ⚠️ EVERY UNDO IS THE SNAPSHOT TAKEN BEFORE ITS WRITE (absent stays absent).
@@ -21,19 +23,19 @@
  *    Only the lock card's host carries it, so v2's lock card keeps its look.
  * ⚠️ NO WRITING ADVICE ANYWHERE. The page reports figures.
  */
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../lib/db";
 import { useToast } from "../toast/ToastProvider";
 import type { Agent, Query } from "../../types";
 import { scopedManuscript } from "../../lib/manuscriptSummary";
 import {
-  archiveVersion, bringBackVersion, editVersion, newBookVersionId, saveNewVersion, setInUse, versionSnapshot,
+  archiveVersion, bringBackVersion, editVersion, nameProblem, newBookVersionId, saveNewVersion, setInUse, versionSnapshot,
   type EditVersionInput, type VersionFields,
 } from "../../lib/bookVersions";
 import { buildRows } from "../../lib/analytics";
 import { versionsUnlocked } from "../../lib/entitlements";
-import { VERSION_NOT_SURE, firstSaveMessage, hasGoneOut, versionsModel } from "../../lib/versionsV2";
+import { VERSION_NOT_SURE, firstSaveMessage, hasGoneOut, laterBy, savedBy, versionsModel } from "../../lib/versionsV2";
 import { factsCounts } from "../../lib/versionsV6";
 import { versionsTitle } from "../../lib/versionsV7";
 import { openQueryPanel } from "../../lib/queryPanelStore";
@@ -47,19 +49,23 @@ import { PageChecklist } from "../shell/guide/PageChecklist";
 import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
-import { agentLine, today } from "./v2Bits";
-import { Explainer, Layer, ModalShell, Picker } from "./V2Overlays";
-import { V7DayOne, V7Founding, V7Notice, V7Shelf } from "./v7/V7Parts";
+import { agentLine, sentDay, today } from "./v2Bits";
+import { Explainer, Layer, ModalShell } from "./V2Overlays";
+import { V7DayOne, V7Shelf } from "./v7/V7Parts";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
-import { V7Open, type EditResult } from "./v7/V7Open";
+import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
+import { SectionHead, V8Notice, scrollerOf } from "./v8/V8Parts";
 import { V7Timeline } from "./v7/V7Timeline";
-import { NewVersionPanel, PickThemPanel, type NewVersionInput } from "./v7/V7Journeys";
+import { PickThemPanel } from "./v7/V7Journeys";
+import { EMPTY_DRAFT, V8Composer, fromOf, type ComposerDraft, type ComposerErr } from "./v8/V8Composer";
 import { keepInUse } from "../../lib/versionsV7";
+import { addChanges } from "../../lib/versionsV8";
 import "./versionsV2.css";
 import "./versionsV2.app.css";
 import "../letters/v5/qlv5.css";
 import "../letters/v5/qlv5j.css";
 import "./v7/versionsV7.css";
+import "./v8/versionsV8.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
@@ -73,17 +79,9 @@ const reviewFree = (): boolean => {
   try { return sessionStorage.getItem("sa.dev.versionsFree") === "1"; } catch { return false; }
 };
 
-type Pop = { kind: "use" | "arch"; anchor: HTMLElement } | null;
-type Journey = { kind: "new"; from: string | null; n: number } | { kind: "pick"; n: number } | null;
+type Pop = { kind: "use"; anchor: HTMLElement } | { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
+type Journey = { kind: "pick"; n: number } | null;
 type Stamp = { id: string; word: string; n: number } | null;
-
-/** The page scroller and the slim bar's published height (`--wpg-stuck-h`). */
-const scrollerOf = (el: HTMLElement | null): { sc: HTMLElement | null; stuck: number } => {
-  const sc = el?.closest<HTMLElement>(".wpg-scroll") ?? null;
-  const wpg = el?.closest<HTMLElement>(".wpg") ?? null;
-  const stuck = wpg ? parseFloat(getComputedStyle(wpg).getPropertyValue("--wpg-stuck-h")) || 0 : 0;
-  return { sc, stuck };
-};
 
 /**
  * Query letters v5's QlPop opens BELOW its anchor and never flips (letters/v5 is import-only here). It follows the page
@@ -107,8 +105,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
   const locked = reviewFree() || !versionsUnlocked(db.entitlement);
-  /* the band says "You have full access as a founding writer": only true of a founding writer, so only they see it */
-  const founding = db.entitlement?.basis === "founding";
 
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
   const rows = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
@@ -120,46 +116,31 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const fresh = m.versions.length === 0;
 
   const [how, setHow] = useState(false);
-  /** the query whose version is being changed (the open sheet's swap button; ruling 4, 3 Dec) */
-  const [moving, setMoving] = useState<Query | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [pop, setPop] = useState<Pop>(null);
   const [journey, setJourney] = useState<Journey>(null);
   const [stamp, setStamp] = useState<Stamp>(null);
-  const [stampKey, setStampKey] = useState<string | null>(null);
   const [freshShelf, setFreshShelf] = useState<ReadonlySet<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
-  const reveal = useRef<{ id: string } | null>(null);
+  /** bring a column into view (sideways; `page` also scrolls the page to it; `focus` its add box) */
+  const [reveal, setReveal] = useState<Reveal | null>(null);
+  const revealN = useRef(0);
+  const revealOn = (id: string, page: boolean, focus: boolean) => setReveal({ id, page, focus, n: ++revealN.current });
+  /* ── the Making changes card: its draft lives here, so typed values survive every re-render until saved ── */
+  const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
+  const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
+  const [cErr, setCErr] = useState<ComposerErr>(null);
+  const [cBusy, setCBusy] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const chRef = useRef<HTMLInputElement>(null);
   const jn = useRef(0);
 
   /* the page opens on the version in use; a pick holds until it stops being live (an Undo of its save, an archive) */
   const sel = picked && m.live.some((v) => v.id === picked) ? picked : m.inUse && m.live.some((v) => v.id === m.inUse) ? m.inUse : m.live[0]?.id ?? null;
-  const selV = sel ? m.versions.find((v) => v.id === sel) ?? null : null;
-  useEffect(() => { setPop(null); }, [sel]);
+  useEffect(() => { setPop((p) => (p?.kind === "swap" ? p : null)); }, [sel]);
   useEffect(() => { if (!stamp) return; const t = window.setTimeout(() => setStamp(null), 2400); return () => window.clearTimeout(t); }, [stamp]);
-  useEffect(() => { if (!stampKey) return; const t = window.setTimeout(() => setStampKey(null), 2400); return () => window.clearTimeout(t); }, [stampKey]);
   useEffect(() => { if (!freshShelf.size) return; const t = window.setTimeout(() => setFreshShelf(new Set()), 2400); return () => window.clearTimeout(t); }, [freshShelf]);
   const stampOn = (id: string, word: string) => setStamp((s) => ({ id, word, n: (s?.n ?? 0) + 1 }));
-
-  /* ── selection: scroll just enough to show the top of the open sheet, never losing the clicked card ── */
-  useLayoutEffect(() => {
-    const r = reveal.current;
-    if (!r || r.id !== sel) return;
-    reveal.current = null;
-    const root = rootRef.current;
-    const open = root?.querySelector<HTMLElement>('[data-vv7="open"]');
-    const card = root?.querySelector<HTMLElement>(`[data-vv7="card"][data-id="${CSS.escape(r.id)}"]`);
-    const { sc, stuck } = scrollerOf(root ?? null);
-    if (!open || !card || !sc) return;
-    const box = sc.getBoundingClientRect();
-    const top = box.top + stuck + 12;
-    const bottom = Math.min(box.bottom, window.innerHeight);
-    const want = open.getBoundingClientRect().top + 140 - bottom;
-    if (want <= 0) return;
-    const room = card.getBoundingClientRect().top - top;
-    const by = Math.min(want, Math.max(0, room));
-    if (by > 0) sc.scrollBy({ top: by, behavior: "smooth" });
-  }, [sel]);
 
   /* ── the guide ── */
   const guide = versionsGuideOf(currentUser);
@@ -175,11 +156,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const targetFor = useCallback((k: VersionsGuideKey) => {
     const page = document.querySelector<HTMLElement>('[data-vv2="page"]');
     const q = (s: string) => page?.querySelector<HTMLElement>(s) ?? null;
-    const cards = [...(page?.querySelectorAll<HTMLElement>('[data-vv7="card"]') ?? [])];
+    /* the columns (Versions v8): edit is the selected column's add box, use a column's "Use for new queries", check
+       the first column that has gone out */
+    const cols = [...(page?.querySelectorAll<HTMLElement>('[data-vv8="col"]') ?? [])];
     const el = k === "add" ? q('[data-wsnh-page="versions"] [data-vv2="new"]')
-      : k === "edit" ? q('[data-vv7="pen-changes"]') ?? q('[data-vv7="pen-name"]')
-        : k === "use" ? q('[data-vv7="use"]') ?? q('[data-vv7="in-use"]')
-          : cards.find((c) => !c.querySelector('[data-vv7="card-fig"]')?.textContent?.startsWith("Not sent")) ?? cards[0] ?? null;
+      : k === "edit" ? q('[data-vv8="col"][data-selected="true"] [data-vv8="add-in"]') ?? q('[data-vv8="add-in"]')
+        : k === "use" ? q('[data-vv8="ia-use"]') ?? q('[data-vv8="in-use"]')
+          : cols.find((c) => !c.querySelector('[data-vv8="col-fig"]')?.textContent?.startsWith("Not sent")) ?? cols[0] ?? null;
     return { el, text: VERSIONS_STEP_TEXT[k] };
   }, []);
 
@@ -198,38 +181,54 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     return before;
   }, [ms, locked, writeVersionChange, showToast]);
 
-  const onEdit = async (input: EditVersionInput): Promise<EditResult> => {
-    if (!ms || !selV || locked) return "failed";
-    const fields = editVersion(ms, selV.id, input, hasGoneOut(m, selV.id));
+  /** A tile's in-place edit (name and word count) and a column's change add / remove: one editVersion batch each. */
+  const editOne = async (id: string, input: EditVersionInput, message: string): Promise<EditResult> => {
+    if (!ms || locked) return "failed";
+    const fields = editVersion(ms, id, input, hasGoneOut(m, id));
     if (typeof fields === "string") return fields;
     const before = versionSnapshot(ms);
     const ok = await writeVersionChange(ms.id, fields);
-    if (!ok) return "failed";
+    if (!ok) { if (input.changes !== undefined) showToast({ message: "That didn't save. Check your connection and try again.", replaces: CHANNEL }); return "failed"; }
     tick("edit");
-    setStampKey(`${input.name !== undefined ? "name" : input.changes !== undefined ? "changes" : "words"}:${selV.id}`);
-    showToast({ message: "Saved.", replaces: CHANNEL, undo: undoTo(before), undoneMessage: "Undone." });
+    stampOn(id, "Saved");
+    showToast({ message, replaces: CHANNEL, undo: undoTo(before), undoneMessage: "Undone." });
     return "ok";
   };
+  const onEdit = (id: string, input: EditVersionInput) => editOne(id, input, "Saved.");
+  const onChanges = async (id: string, next: string[], kind: "added" | "removed") =>
+    (await editOne(id, { changes: next }, kind === "added" ? "Change added." : "Change removed.")) === "ok";
 
-  const onSaveNew = async (s: NewVersionInput): Promise<boolean> => {
-    if (!ms || locked) return false;
+  /** "Save version": the card's draft → one saveNewVersion batch, the switch applied with v7's keepInUse. */
+  const onSaveNew = async () => {
+    if (!ms || locked || cBusy) return;
     const first = m.versions.length === 0;
+    const nm = draft.name.trim();
+    if (!nm) { setCErr("name"); nameRef.current?.focus(); return; }
+    if (nameProblem(nm, m.versions) === "taken") { setCErr("dupe"); nameRef.current?.focus(); return; }
+    const changes = draft.text.trim() ? addChanges(draft.list, [draft.text]) : draft.list;
+    if (!changes.length) { setCErr("change"); chRef.current?.focus(); return; }
+    const parentId = first ? null : fromOf(m, draft);
+    const parent = parentId ? m.versions.find((v) => v.id === parentId) ?? null : null;
+    const wordCount = !parent ? null : parent.original ? (ms.wordCount > 0 ? ms.wordCount : null) : parent.wordCount;
+    const use = first || draft.use;
     const id = newBookVersionId();
     const earlier = m.sentTotal;
     const was = m.inUse;
-    const made = saveNewVersion(ms, { name: s.name, changes: s.changes, wordCount: s.wordCount, parentId: s.parentId }, today(), { version: id, original: newBookVersionId() });
-    const before = await write(typeof made === "string" ? made : keepInUse(made, s.use, was));
-    if (!before) return false;
-    setJourney(null);
+    const made = saveNewVersion(ms, { name: nm, changes, wordCount, parentId }, today(), { version: id, original: newBookVersionId() });
+    setCBusy(true);
+    let before: VersionFields | null = null;
+    try { before = await write(typeof made === "string" ? made : keepInUse(made, use, was)); } finally { setCBusy(false); }
+    if (!before) { setCErr("failed"); return; }
+    setDraftState(EMPTY_DRAFT);
+    setCErr(null);
     setPicked(id);
-    reveal.current = { id };
+    revealOn(id, true, true);
     tick("add");
     stampOn(id, "Saved");
     showToast({
-      message: first ? firstSaveMessage(s.name, earlier) : `${s.name} saved.`,
+      message: first ? firstSaveMessage(nm, earlier) : `${nm} saved.`,
       replaces: CHANNEL, undo: undoTo(before), undoneMessage: "Undone.",
     });
-    return true;
   };
 
   const onUse = async (id: string) => {
@@ -291,7 +290,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     const after = entries.map(([qid, vid]) => ({ id: qid, bookVersionId: vid ?? VERSION_NOT_SURE }));
     const ok = await writeVersionChange(ms.id, null, { queries: after });
     if (!ok) { showToast({ message: "That didn't save. Check your connection and try again.", replaces: CHANNEL }); return; }
-    setMoving(null);
+    setPop(null);
     const who = agentLine(q, agentById).name;
     const to = entries[0]?.[1] ? m.versions.find((v) => v.id === entries[0][1]) : null;
     showToast({
@@ -300,18 +299,35 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     });
   };
 
-  /** Open a version. From a card, a link or a line the page scrolls just enough to show the open sheet. */
-  const select = (id: string, scroll: boolean) => {
+  /** Select a version: its column comes into view sideways; `page` also scrolls the page to the column. */
+  const select = (id: string, page: boolean) => {
     if (locked) return;
     setPicked(id);
     if ((m.facts.get(id)?.n ?? 0) > 0) tick("check");
-    reveal.current = scroll ? { id } : null;
+    revealOn(id, page, false);
   };
-  const openNew = (from: string | null) => { if (!locked && ms) { setPop(null); setJourney({ kind: "new", from, n: ++jn.current }); } };
+  /** Every door that opened v7's New version panel: bring the Making changes card into view and focus Name. */
+  const openNew = (from: string | null) => {
+    if (locked || !ms) return;
+    setPop(null);
+    if (from) setDraft((d) => ({ ...d, from }));
+    const card = rootRef.current?.querySelector<HTMLElement>('[data-vv8="composer"]');
+    const { sc, stuck } = scrollerOf(card ?? null);
+    if (card && sc) {
+      const box = sc.getBoundingClientRect();
+      const r = card.getBoundingClientRect();
+      if (r.top < box.top + stuck + 16 || r.bottom > Math.min(box.bottom, window.innerHeight)) sc.scrollBy({ top: r.top - box.top - stuck - 24, behavior: "smooth" });
+    }
+    nameRef.current?.focus({ preventScroll: true });
+  };
   const openPick = () => { if (!locked && m.unrecorded.length) { setPop(null); setJourney({ kind: "pick", n: ++jn.current }); } };
 
   const attrs = { "data-page": "v", "data-tier": locked ? "free" : "pro", "data-ms": fresh ? "fresh" : "full" };
   const state = !collectionsReady ? "loading" : locked ? "locked" : fresh ? (msQueries.length ? "pre" : "fresh") : "filled";
+  const archV = pop?.kind === "arch" ? m.versions.find((v) => v.id === pop.id) ?? null : null;
+  const swapQ = pop?.kind === "swap" ? pop : null;
+  const swapFrom = swapQ ? m.versions.find((v) => v.id === swapQ.from) ?? null : null;
+  const togglePop = (next: NonNullable<Pop>, same: boolean) => { if (same) { setPop(null); return; } roomFor(next.anchor); setPop(next); };
   const inUseV = !fresh ? m.versions.find((v) => v.id === m.inUse) ?? null : null;
   const un = m.unrecorded.length;
   const shelf = m.archived.map((v) => { const c = factsCounts(m.facts.get(v.id)!); return { v, more: c.more, sent: c.sent }; });
@@ -367,33 +383,47 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             ) : null}
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
-              {founding && !locked ? <V7Founding /> : null}
+
+              {ms && collectionsReady ? (
+                <V8Composer m={m} first={fresh} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
+                  err={cErr} setErr={setCErr} busy={cBusy} onSave={() => void onSaveNew()} nameRef={nameRef} chRef={chRef} />
+              ) : null}
 
               {ms && collectionsReady && fresh ? <V7DayOne /> : null}
 
               {ms && !fresh ? (
                 <>
-                  {un ? <V7Notice n={un} onPick={openPick} /> : null}
-                  <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
-                    onSelect={(id, how) => select(id, how !== "key")}
-                    onUsePop={(anchor) => { if (pop?.kind !== "use") roomFor(anchor); setPop((p) => (p?.kind === "use" ? null : { kind: "use", anchor })); }} />
-                  {selV ? (
-                    <div className="v7-sheet v7-sheet--open">
-                      <V7Open ms={ms} m={m} v={selV} agents={agentById} stampKey={stampKey}
-                        onEdit={onEdit}
-                        onUse={() => void onUse(selV.id)}
-                        onArchiveAsk={(anchor) => { if (pop?.kind !== "arch") roomFor(anchor); setPop((p) => (p?.kind === "arch" ? null : { kind: "arch", anchor })); }}
-                        archOpen={pop?.kind === "arch"}
-                        onNewFrom={() => openNew(selV.id)}
-                        onOpen={(id) => select(id, true)}
-                        onOpenQuery={(q) => openQueryPanel(q.id, "other")}
-                        onChangeVersion={(q) => { if (!locked) { setPop(null); setMoving(q); } }}
-                        onSeeAll={(qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${selV.name}`))} />
+                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} scaleMax={scaleMax} stamp={stamp} reveal={reveal}
+                    notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
+                    usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
+                    onSelect={(id) => select(id, false)}
+                    onUse={(id) => void onUse(id)}
+                    onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")}
+                    onArchiveAsk={(id, anchor) => togglePop({ kind: "arch", id, anchor }, pop?.kind === "arch" && pop.id === id)}
+                    onNewFrom={(id) => openNew(id)}
+                    onNew={() => openNew(null)}
+                    onEdit={onEdit}
+                    onChanges={onChanges}
+                    onOpenQuery={(q) => openQueryPanel(q.id, "other")}
+                    onSwap={(q, from, anchor) => { if (!locked) togglePop({ kind: "swap", q, from, anchor }, swapQ?.q.id === q.id); }}
+                    onSeeAll={(v, qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${v.name}`))} />
+                  {m.live.length > 1 ? (<>
+                    <section className="v8-tsec" data-vv8="tree-sec" aria-label="How your versions connect">
+                      <SectionHead title="How your versions connect" probe="tree-head" art="versions-connect"
+                        line="Each version sits to the right of the one it started from. The darker line runs from Original to the version you have selected." />
+                      {/* a card (or a line, or a link) selects it and scrolls the page up to its column; the arrow keys
+                          move the selection without scrolling the page */}
+                      <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
+                        onSelect={(id, how) => select(id, how !== "key")}
+                        onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
+                    </section>
+                    <div className="v7-sheet v7-sheet--tl v8-tl" data-vv8="tl-sec">
+                      {/* a row selects it and brings its column into view sideways, never scrolling the page */}
+                      <V7Timeline m={m} sel={sel} today={today()} onSelect={(id) => select(id, false)}
+                        head={<SectionHead title="When each version went out" probe="tl-head" art="versions-went-out"
+                          line="Every query, on the day you sent it, in a row for the version that went with it." />} />
                     </div>
-                  ) : null}
-                  <div className="v7-sheet v7-sheet--tl">
-                    <V7Timeline m={m} sel={sel} today={today()} onSelect={(id) => select(id, false)} />
-                  </div>
+                  </>) : null}
                   {shelf.length ? <V7Shelf items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
                 </>
               ) : null}
@@ -410,21 +440,30 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             <small>Queries already sent don't change.</small>
           </QlPop>
         ) : null}
-        {pop?.kind === "arch" && selV ? (
-          <QlPop anchor={pop.anchor} label={`Archive ${selV.name}`} data="arch-pop" onClose={() => setPop(null)}>
-            <p><b>Archive {selV.name}?</b> You won't be able to pick it for new queries. Queries already sent with it don't change, and you can bring it back.</p>
+        {pop?.kind === "arch" && archV ? (
+          <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>
+            <p><b>Archive {archV.name}?</b> You won't be able to pick it for new queries. Queries already sent with it don't change, and you can bring it back.</p>
             <div className="v7-pop-row">
               <button type="button" className="sp-btn sp-btn--line ql5-b2" data-vv7="arch-keep" onClick={() => setPop(null)}>Keep it</button>
-              <button type="button" className="sp-btn sp-btn--fill" data-vv7="arch-go" onClick={() => void onArchive(selV.id)}>Archive</button>
+              <button type="button" className="sp-btn sp-btn--fill" data-vv7="arch-go" onClick={() => void onArchive(archV.id)}>Archive</button>
             </div>
           </QlPop>
         ) : null}
+        {swapQ && swapFrom ? (() => {
+          const sd = sentDay(swapQ.q);
+          return (
+            <QlPop anchor={swapQ.anchor} label={`Which version went to ${agentLine(swapQ.q, agentById).name}`} data="swap-pop" onClose={() => setPop(null)}>
+              <p>Which version went to <b>{agentLine(swapQ.q, agentById).name}</b>? It's counted under {swapFrom.name} now.</p>
+              {[...m.live].sort((a, b) => a.num - b.num).filter((v) => v.id !== swapFrom.id).map((v) => (
+                <button key={v.id} type="button" className="ql5-opt v8-mv" data-vv8="swap-opt" data-id={v.id}
+                  onClick={() => void onMoved(new Map([[swapQ.q.id, v.id]]), swapQ.q)}>
+                  {I.swap}<span>{v.name}{!savedBy(v, sd) && sd ? <em> saved {laterBy(v.createdDate, sd)} after you sent it</em> : null}</span>
+                </button>
+              ))}
+            </QlPop>
+          );
+        })() : null}
 
-        {journey?.kind === "new" && ms ? (
-          <JourneyPanel label="A new version" data="vv7-new">
-            <NewVersionPanel key={journey.n} ms={ms} m={m} from={journey.from} onSave={onSaveNew} onClose={() => setJourney(null)} />
-          </JourneyPanel>
-        ) : null}
         {journey?.kind === "pick" ? (
           <JourneyPanel label="Which version went?" data="vv7-pick">
             <PickThemPanel key={journey.n} m={m} agents={agentById} onSave={onPicked} onClose={() => setJourney(null)} />
@@ -432,9 +471,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
         ) : null}
 
         <Layer attrs={attrs}>
-          <ModalShell open={!!moving} kind="p" onClose={() => setMoving(null)} vv="picker" k={moving?.id}>
-            {moving ? <Picker q={moving} m={m} agents={agentById} onClose={() => setMoving(null)} onSave={(p) => void onMoved(p, moving)} /> : null}
-          </ModalShell>
           <ModalShell open={how} kind="m" onClose={() => setHow(false)} vv="how">
             <Explainer onClose={() => setHow(false)} onNew={() => { setHow(false); openNew(null); }} />
           </ModalShell>

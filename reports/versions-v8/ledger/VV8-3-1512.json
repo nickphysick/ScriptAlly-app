@@ -1,0 +1,32 @@
+[
+ {
+  "where": "Original: tile · fig · diff · samples · who",
+  "ok": true,
+  "detail": "tile,fig,diff,samples,who"
+ },
+ {
+  "where": "Prologue cut: tile · fig · diff · samples · who",
+  "ok": true,
+  "detail": "tile,fig,diff,samples,who"
+ },
+ {
+  "where": "Fast-paced opening: tile · fig · diff · samples · who",
+  "ok": true,
+  "detail": "tile,fig,diff,samples,who"
+ },
+ {
+  "where": "World-building first: tile · fig · diff · samples · who",
+  "ok": true,
+  "detail": "tile,fig,diff,samples,who"
+ },
+ {
+  "where": "Dual timeline: tile · fig · diff · samples · who",
+  "ok": true,
+  "detail": "tile,fig,diff,samples,who"
+ },
+ {
+  "where": "every tile the same height (±1)",
+  "ok": true,
+  "detail": "152.0, 152.0, 152.0, 152.0, 152.0"
+ }
+]

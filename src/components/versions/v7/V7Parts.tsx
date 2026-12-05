@@ -8,13 +8,11 @@
  *   · the bands funnel is lib/versionsV6's `funnelGeometry`, filled with the three stage BAND colours of Plumage colours
  *     v3 read from lib/stageColours (Queried, Partial, Full), not restated here.
  * Page-local parts COPIED beside this page, each naming its source:
- *   · V7Founding ← versions/v6/V6Parts `V6Founding` (unchanged copy and behaviour; v6's file is deleted by this pass).
- *   · V7Notice   ← letters/v5 `UnpickedBand` (its look; the words are this page's).
  *   · V7Shelf    ← letters/v5 `RetiredShelf` (its look; the words are this page's).
  *   · V7DayOne   ← letters/v5 `DayOne`'s three step cards (the words are this page's).
+ * Versions v8 (5 Dec) deleted V7Founding (this page has no founding band now) and V7Notice (→ v8/V8Parts `V8Notice`).
  */
 import React from "react";
-import { openFeedback } from "../../../lib/feedbackStore";
 import { funnelGeometry, type FunnelCounts } from "../../../lib/versionsV6";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
 import type { V2Version } from "../../../lib/bookVersions";
@@ -46,27 +44,6 @@ export const VFunnel: React.FC<{ c: FunnelCounts; W: number; H: number; base?: n
     </svg>
   );
 };
-
-/** The founding writer band — v6's, unchanged (copy, button and the FeedbackDock it opens). */
-export const V7Founding: React.FC = () => (
-  <aside className="v7-fb" aria-label="Founding writer note" data-vv7="founding">
-    <div className="v7-fb-in">
-      <span className="v7-fb-egg" aria-hidden="true"><img src="/images/founding/founding-fledgling.png" alt="" /></span>
-      <span className="v7-fb-t">Founding writer</span>
-      <i aria-hidden="true" />
-      <p><b>Versions is a QueryHawk Pro feature.</b> You have full access as a founding writer. Use it and let us know what you think.</p>
-      <button type="button" className="v7-fb-go" data-vv7="founding-ask" onClick={() => openFeedback()}>Tell us what you think</button>
-    </div>
-  </aside>
-);
-
-/** Queries with no version recorded (the Query letters band). Hidden by the page when there are none. */
-export const V7Notice: React.FC<{ n: number; onPick: () => void }> = ({ n, onPick }) => (
-  <div className="ql5-band v7-notice" data-vv7="notice">
-    <p><b>{n === 1 ? "1 query has" : `${n} queries have`} no version recorded.</b> Say which version each one went with, so it counts.</p>
-    <button type="button" className="sp-btn sp-btn--line ql5-b2" data-vv7="pick" onClick={onPick}>Pick them</button>
-  </div>
-);
 
 /** The Archived shelf (the Query letters retired shelf). */
 export const V7Shelf: React.FC<{ items: readonly { v: V2Version; more: number; sent: number }[]; fresh?: ReadonlySet<string>; onBack: (id: string) => void }> = ({ items, fresh, onBack }) => (

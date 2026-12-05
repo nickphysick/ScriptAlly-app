@@ -1,0 +1,22 @@
+[
+ {
+  "where": "five changes listed, bullets and numbers stripped",
+  "ok": false,
+  "detail": "Cut the prologue again|Named the harbour"
+ },
+ {
+  "where": "the hint: \"5 changes so far. Keep typing to add another.\"",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "Backspace in the empty box returns the last change to it",
+  "ok": false,
+  "detail": "1 · \"Named the harbour\""
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

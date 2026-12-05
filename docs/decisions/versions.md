@@ -1,6 +1,64 @@
 # Versions — `/manuscripts/versions`
 
-## Current state (Versions v7, the family tree, 2 Dec 2026, rulings applied 3 Dec, branch `versions-v7`, desktop)
+## Current state (Versions v8, the workspace, 5 Dec 2026, branch `versions-v8`, desktop)
+
+Built to `design-refs/versions-v8/versions-v8.html` (screens 01–13; enrolled in `design-refs/.refhashes.json`). The ref
+is the oracle for structure, order, copy, spacing and interactions, NOT for parts the app already has: the navy header,
+StatusDot, version disc, toast, postmark, popover (letters/v5 `QlPop`), v7's tree and timeline, the bands funnel and the
+material icons are the app's. v8 changes layout, not data: every figure is still `lib/versionsV2`, every write
+`lib/bookVersions` + one `db.writeVersionChange` batch, Undo the snapshot before it. Page:
+`src/components/versions/VersionsV2Page.tsx` (name, route and the `.vv7` root kept); parts in
+`src/components/versions/v8/` (`V8Composer`, `V8Columns`, `V8Parts`, `versionsV8.css`); pure helpers in
+`lib/versionsV8.ts` (the change list, paste, column order and words, "1–3 of 5", Samples sent). Locks:
+`tests/e2e/versionsV8.measure.ts` (VV8-1…16; emulator, fixture `tests/e2e/vv7Emu.mjs`), the surviving VV7 locks
+(1–8, 10, 11, 12 and 14 re-pointed, H1, H2), `versionsPageSmoke.test.tsx`, `firstSave.test.tsx`,
+`lib/versionsV8.test.ts`. Retired: `tests/e2e/RETIRED-versions-v8.md`.
+
+Top to bottom: header (unchanged; "+ New version" brings the card into view and puts the cursor in Name) → the Making
+changes card → "Your versions, side by side" (heading and line, "1–3 of 5" with previous / next only when columns
+overflow, the notice, the manuscript rail, one column per live version) → "How your versions connect" (the tree in a
+bordered container) → "When each version went out" (the timeline on its sheet) → the Archived shelf. No founding band
+on this page and no hatched pink anywhere on it. Section gaps 80–88. The tree and timeline show only with more than one
+live version (the ref). Day one: "No versions yet", the card in its first-save form, the three step cards. Free: v2's
+lock, as built.
+
+## Baked decisions (Versions v8, 5 Dec 2026)
+
+1. The Making changes card: a sand (#efe9dd) panel ("Making changes?" 26, its line, the Scribe's art slot) and the form:
+   Name and Started from (default the version in use) side by side; "What did you change?" as a list. Enter adds a
+   change; a multi-line paste adds one per line with bullets and list numbers stripped; Backspace in the empty box
+   pulls the last change back to edit; Enter in Name moves to the changes; Enter in the empty changes box saves when
+   valid. At most 8 changes of 80 characters. Errors are inline ("Give it a name first." / "Add at least one
+   change."), never a toast, and write nothing. The draft lives on the page, so it survives every re-render.
+2. Save: `saveNewVersion` + v7's `keepInUse`; the new column is selected, brought into view (sideways and on the
+   page), stamped SAVED, and the cursor goes to its "Add a change". Toast "{name} saved." with Undo
+   (`firstSaveMessage` on the first save). First save: no Started from, no switch, the note in the panel.
+3. Columns: one per live version in number order, three in view (min 340, scroll-snap), height 860; only "Who it's
+   gone to" scrolls. Every column has the same five rows: tile (one fixed height), figure + funnel (one scale), What's
+   different, Samples sent, Who it's gone to. Fewer than three versions adds the dashed "Making changes?" ghost. The
+   sideways scroll is the columns' own element, never re-keyed, so it survives every re-render; selection brings the
+   selected column into view sideways only.
+4. The tile: disc, name, "The same manuscript, {n} changes on from {parent}" / "{title} as you first sent it",
+   "{words} words · {d Mon}", icon buttons (Use for new queries or the In use pill and its popover; Edit name and word
+   count, not Original; New version from this; Archive, not Original and not in use). Labels show on hover and keyboard
+   focus from `data-tip`, never a `title`. In-place edit: Enter or the tick saves, Escape (the escape stack) cancels.
+5. What's different: each change has a remove button except the last one; "Add a change" + Add. Each is one
+   `editVersion` batch, toast "Change added." / "Change removed." with Undo, postmark SAVED.
+6. Samples sent (`lib/versionsV8` `samplesSent`): the opening sample each counted query went with (named by
+   `formatQueryMaterial`, drawn by `materialIconKind`), a partial sent after a request (Partial Sent on the activity
+   log, named by `partialAsked`), the full manuscript sent (`fullSentMs`); most-sent first; "None yet." when unsent.
+   Withdrawn left out, as everywhere on the page.
+7. Who it's gone to: newest first, Withdrawn left out, so "{n} queries" is the figure's sent. A row opens the query
+   card; the swap button beside it opens a popover ("Which version went to {agent}? It's counted under {name} now.")
+   listing the other live versions with "saved {laterBy} after you sent it" where it was; picking one is one batch,
+   toast "{agent} now counts towards {name}." with Undo. It replaces v7's Picker dialog.
+8. The tree: in its container with its heading and line; a card, line or link selects and scrolls the page up to the
+   column; arrow keys select without scrolling the page. The timeline: a row selects and brings the column into view
+   sideways only.
+9. Section headings are Special Elite 32 (an agreed exception for this page). Art slots: `versions-making-changes`,
+   `versions-connect`, `versions-went-out` (placeholders until the art lands).
+
+## Versions v7 state (the family tree, 2 Dec 2026, rulings applied 3 Dec; superseded by v8 on 5 Dec)
 
 Built to `design-refs/versions-v7/versions-v7.html` (screens 01–12; enrolled in `design-refs/.refhashes.json`). The ref
 is the oracle for structure, order, copy, spacing and interactions, NOT for parts the app already has: the navy header,
@@ -49,16 +107,18 @@ Archived shelf. Day one: the three step cards (no play button). Free: v2's lock 
    queries. Queries already sent don't change.", "{name} archived. Its results stay.", "{name} is back with your
    versions.", "{k} queries placed. {n} still to pick." Postmarks: Saved, In use, Back.
 10. The open sheet lists, counts ("Latest 6 of {n}") and links ("See all {n} in the Query Centre") the version's
-    queries WITHOUT Withdrawn (v2's `counts`), so {n} equals the card's sent (ruling 8, VV7-18). The timeline still
-    marks Withdrawn queries. See all opens the Query Centre on those ids (`queriesForIds`).
+    queries WITHOUT Withdrawn (v2's `counts`), so {n} equals the card's sent (ruling 8, VV7-18). The timeline leaves
+    Withdrawn off too, marks and axis (follow-up, 3 Dec), so each version's marks equal its card's sent (VV7-11,
+    VV7-18). See all opens the Query Centre on those ids (`queriesForIds`).
 11. No new stored fields; `src/types.ts` and `firestore.rules` unchanged.
 12. A sent query's version can be changed (ruling 4, 3 Dec): each row of the open sheet's "Queries sent with this
     version" has a swap button at its right end (aria-label "Change the version for {agent}", title "Change version")
-    that opens v2's `Picker` in change mode (V2Overlays; the assign mode stays deleted, Pick them replaced it). It
+    that opens v2's `Picker` in change mode (V2Overlays; the assign mode stays deleted, Pick them replaced it; no
+    "Now counted under …" line under its heading — follow-up, 3 Dec). It
     writes v2's path — one `writeVersionChange(ms, null, { queries })` batch, "Not sure yet" = `VERSION_NOT_SURE` — with
     the "saved … after you sent" warning; toast "{agent} now counts towards {name}." with Undo. The rest of the row still
     opens the query card. Original's note ends "You can change the version on any query." (VV7-17)
-13. The timeline axis starts at the month of whichever is earlier: the first query sent on the book or the first
+13. The timeline axis starts at the month of whichever is earlier: the first counted query sent on the book or the first
     version saved (`axisFrom`, ruling 10). The disc is the app's (Original = bookmark, the rest their num; ruling 1);
     the first-save toast is `firstSaveMessage` (ruling 9); the guide's Add tip is the toggle's (ruling 6); the header
     art is still a placeholder (ruling 11).

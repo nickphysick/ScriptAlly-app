@@ -1,0 +1,47 @@
+[
+ {
+  "where": "World-building first: its only change has no remove button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "add: stored once, at the end",
+  "ok": true,
+  "detail": "Added a passage of world-building before chapter one|Tightened the ending"
+ },
+ {
+  "where": "add: nothing else changed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "add: the toast \"Change added.\"",
+  "ok": true,
+  "detail": "Change added. UNDO ✕"
+ },
+ {
+  "where": "now each change has a remove button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "remove: stored once (the first change gone)",
+  "ok": true,
+  "detail": "Tightened the ending"
+ },
+ {
+  "where": "remove: the toast \"Change removed.\"",
+  "ok": true,
+  "detail": "Change removed. UNDO ✕"
+ },
+ {
+  "where": "Undo of the remove restores the snapshot before it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the run leaves the changes as it found them",
+  "ok": true,
+  "detail": "Added a passage of world-building before chapter one"
+ }
+]

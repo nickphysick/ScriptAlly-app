@@ -1,0 +1,67 @@
+[
+ {
+  "where": "the query is stamped with the version in use",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-q-34\",\"bookVersionId\":\"vv7-ms-bv-2\"}"
+ },
+ {
+  "where": "the popover: \"Which version went to …? It's counted under Fast-paced opening now.\"",
+  "ok": true,
+  "detail": "Which version went to Joel Ferrer? It's counted under Fast-paced opening now. Original Prologue cut World-building first"
+ },
+ {
+  "where": "every other live version is offered",
+  "ok": true,
+  "detail": "vv7-ms-bv-0,vv7-ms-bv-1,vv7-ms-bv-3,vv7-ms-bv-4"
+ },
+ {
+  "where": "\"saved … after you sent it\" on Dual timeline only",
+  "ok": true,
+  "detail": "[{\"id\":\"vv7-ms-bv-4\",\"late\":true,\"t\":\"Dual timeline\\nsaved 5 weeks after you sent it\"}]"
+ },
+ {
+  "where": "stored under Prologue cut",
+  "ok": false,
+  "detail": "{\"id\":\"vv7-q-34\",\"bookVersionId\":\"vv7-ms-bv-2\"}"
+ },
+ {
+  "where": "the toast: \"… now counts towards Prologue cut.\"",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "Fast-paced opening: figure, count and list follow (9)",
+  "ok": false,
+  "detail": "3 of 9 asked for more · 9 queries · 9"
+ },
+ {
+  "where": "Fast-paced opening: opening samples sum to 9",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":3},{\"label\":\"First 3 chapters\",\"n\":3},{\"label\":\"First 10 pages\",\"n\":3},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1}]"
+ },
+ {
+  "where": "Prologue cut: figure, count and list follow (12)",
+  "ok": false,
+  "detail": "3 of 12 asked for more · 12 queries · 12"
+ },
+ {
+  "where": "Prologue cut: opening samples sum to 12",
+  "ok": true,
+  "detail": "[{\"label\":\"First 5,000 words\",\"n\":4},{\"label\":\"First 3 chapters\",\"n\":4},{\"label\":\"First 10 pages\",\"n\":4},{\"label\":\"First 50 pages\",\"n\":1},{\"label\":\"Full manuscript\",\"n\":1}]"
+ },
+ {
+  "where": "the row is now in Prologue cut's list",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "Undo puts the query back",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-q-34\",\"bookVersionId\":\"vv7-ms-bv-2\"}"
+ },
+ {
+  "where": "and both versions' figures",
+  "ok": true,
+  "detail": ""
+ }
+]

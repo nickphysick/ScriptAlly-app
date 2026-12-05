@@ -1,0 +1,47 @@
+[
+ {
+  "where": "tree: Dual timeline's column is selected",
+  "ok": true,
+  "detail": "vv7-ms-bv-4"
+ },
+ {
+  "where": "tree: its column is in view (sideways and on the page)",
+  "ok": true,
+  "detail": "{\"inBox\":true,\"inPage\":true}"
+ },
+ {
+  "where": "tree: the page scrolled up to the column",
+  "ok": true,
+  "detail": "1899 → 921"
+ },
+ {
+  "where": "tree: the navy path ends at Dual timeline",
+  "ok": true,
+  "detail": "vv7-ms-bv-1,vv7-ms-bv-2,vv7-ms-bv-4 vs vv7-ms-bv-1,vv7-ms-bv-2,vv7-ms-bv-4"
+ },
+ {
+  "where": "timeline: Prologue cut's column is selected",
+  "ok": false,
+  "detail": "vv7-ms-bv-4"
+ },
+ {
+  "where": "timeline: its column is in view sideways",
+  "ok": false,
+  "detail": "false"
+ },
+ {
+  "where": "timeline: the page did not scroll",
+  "ok": true,
+  "detail": "2619 → 2619"
+ },
+ {
+  "where": "timeline: the navy path ends at Prologue cut",
+  "ok": false,
+  "detail": "vv7-ms-bv-1,vv7-ms-bv-2,vv7-ms-bv-4"
+ },
+ {
+  "where": "the timeline marks the same version",
+  "ok": false,
+  "detail": "vv7-ms-bv-4"
+ }
+]

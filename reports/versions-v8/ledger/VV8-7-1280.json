@@ -1,0 +1,22 @@
+[
+ {
+  "where": "the column selection moved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Name kept",
+  "ok": true,
+  "detail": "Kept draft"
+ },
+ {
+  "where": "the change list kept",
+  "ok": true,
+  "detail": "Kept change"
+ },
+ {
+  "where": "the half-typed change kept",
+  "ok": true,
+  "detail": "Half typed"
+ }
+]

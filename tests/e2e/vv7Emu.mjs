@@ -83,13 +83,20 @@ async function wipe() {
 
 const day = (base, k) => new Date(Date.parse(`${base}T12:00:00Z`) + k * 864e5).toISOString().slice(0, 10);
 let qn = 0;
+/* Versions v8 (VV8-9): the sample each query went with — every query has one, alternating 10 pages / 3 chapters /
+   5,000 words by query number, so a column's opening-sample counts sum to its sent */
+const OPENING = [{ type: "pages", quantity: 10 }, { type: "chapters", quantity: 3 }, { type: "words", quantity: 5000 }];
 async function query(book, stamp, sent, steps, status) {
   const id = `vv7-q-${qn++}`;
+  const open = OPENING[qn % OPENING.length];
+  const partialSent = steps.some((s) => s[0] === "Partial Sent");
   const ag = qn % NAMES.length;
   const at = (st) => steps.find((s) => s[0] === st)?.[1];
   await U(`queries/${id}`).set({
     id, userId: uid, manuscriptId: book, agentId: `vv7-ag-${ag}`, packageId: "", status, dateSent: noon(sent), personalisationNotes: "", sendMethod: "Email",
     ...(stamp ? { bookVersionId: stamp } : {}),
+    materialsWanted: [{ material: "Query Letter" }, { material: "Sample Pages", ...open }],
+    ...(partialSent ? { materialsRequestedType: "pages", materialsRequestedQuantity: 50 } : {}),
     ...(at("Partial Requested") ? { partialRequestedDate: noon(at("Partial Requested")) } : {}),
     ...(at("Full Requested") ? { fullRequestedDate: noon(at("Full Requested")) } : {}),
     ...(at("Rejected") ? { rejectedDate: noon(at("Rejected")) } : {}),
@@ -125,8 +132,12 @@ async function seed() {
         /* Original's queries go out BEFORE it was saved and carry no stamp (counted by date); the rest are stamped */
         const s = v.n ? day(v.saved, k + 1) : day("2026-03-01", k * 3);
         const r = day(s, 12 + (k % 5) * 4);
-        const steps = k < full ? [["Partial Requested", r], ["Full Requested", day(r, 9)]] : k < more ? [["Partial Requested", r]] : k < rep ? [["Rejected", r]] : [];
-        const status = k < full ? "Full Requested" : k < more ? "Partial Requested" : k < rep ? "Rejected" : k % 2 ? "No Response" : "Queried";
+        /* Versions v8 (VV8-9): the first one asked for more sends the partial (and, when the full was asked for, the
+           full too), so "Samples sent" lists a partial and the full manuscript after a request */
+        const sends = k === 0;
+        const steps = k < full ? [["Partial Requested", r], ...(sends ? [["Partial Sent", day(r, 3)]] : []), ["Full Requested", day(r, 9)], ...(sends ? [["Full Sent", day(r, 12)]] : [])]
+          : k < more ? [["Partial Requested", r], ...(sends ? [["Partial Sent", day(r, 3)]] : [])] : k < rep ? [["Rejected", r]] : [];
+        const status = k < more || k < full ? steps[steps.length - 1][0] : k < rep ? "Rejected" : k % 2 ? "No Response" : "Queried";
         await query(book, v.n ? vid(v.n) : null, s, steps, status);
       }
     }
@@ -167,7 +178,11 @@ async function facts() {
           saved: v.createdDate, changes: v.changes ?? [],
           sent: mine.length, replied: mine.filter((q) => hist(q).some((s) => s && s !== "Queried" && s !== "No Response" && s !== "Withdrawn")).length,
           more: asked.length, full: asked.filter((q) => hist(q).some((s) => FULL.has(s))).length,
-          withdrawn: qsAll.filter((q) => q.manuscriptId === book && q.status === "Withdrawn" && of(q) === v.id).length };
+          withdrawn: qsAll.filter((q) => q.manuscriptId === book && q.status === "Withdrawn" && of(q) === v.id).length,
+          /* Versions v8: the opening samples by type:quantity, and the sends after a request, from the raw documents */
+          opening: mine.reduce((o, q) => { const it = (q.materialsWanted ?? []).find((x) => x.material === "Sample Pages"); if (it) { const k = `${it.type}:${it.quantity}`; o[k] = (o[k] ?? 0) + 1; } return o; }, {}),
+          partialSent: mine.filter((q) => hist(q).includes("Partial Sent")).length,
+          fullSent: mine.filter((q) => hist(q).includes("Full Sent")).length };
       }),
     };
   }

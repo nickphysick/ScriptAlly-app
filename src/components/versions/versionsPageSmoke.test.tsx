@@ -43,8 +43,8 @@ const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/manus
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 afterEach(() => { vi.restoreAllMocks(); });
 
-describe("/manuscripts/versions renders (Versions v7)", () => {
-  it("populated: the navy header ({n} versions, of the book), the band, the notice, the tree, the open version on the in-use version, the timeline", () => {
+describe("/manuscripts/versions renders (Versions v8)", () => {
+  it("populated: the navy header ({n} versions, of the book), the card, the columns with the notice, the tree, the timeline", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
@@ -55,32 +55,48 @@ describe("/manuscripts/versions renders (Versions v7)", () => {
     expect(t).toContain("of Harbour of Glass");
     expect(t).toContain("+ New version");
     expect(t).toContain("How it works");
-    /* the founding writer band (a founding entitlement) and the notice */
-    expect(t).toContain("Versions is a QueryHawk Pro feature.");
-    expect(t).toContain("Tell us what you think");
+    /* Versions v8: no founding band on this page, even for a founding writer; the notice */
+    expect(t).not.toContain("Versions is a QueryHawk Pro feature.");
+    expect(h).not.toContain('data-vv7="founding"');
     expect(t).toContain("1 query has no version recorded.");
     expect(t).toContain("Pick them");
     /* the tree: one card per live version, the in-use card open */
     const cards = h.match(/data-vv7="card" data-id="[^"]+"/g) ?? [];
     expect(cards.length).toBe(3);
-    expect(h).toContain('data-vv7="open-name">Dual timeline<');
-    expect(t).toContain("Where you started");
+    /* the columns: one per live version, the five rows in each, the in-use version's tile navy */
+    const cols = h.match(/data-vv8="col" data-id="[^"]+"/g) ?? [];
+    expect(cols.length).toBe(3);
+    expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
+    expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
+    expect(t).toContain("Your versions, side by side");
+    expect(t).toContain("What's different");
+    expect(t).toContain("Samples sent");
+    expect(t).toContain("Who it's gone to");
+    expect(h).toMatch(/data-vv8="col-name">Dual timeline</);
+    expect(h).toContain('data-vv8="notice"');
+    expect(h).not.toContain('data-vv7="open"');
+    expect(t).toContain("How your versions connect");
     expect(t).toContain("When each version went out");
     /* the retired surfaces are gone: v6's map, list and comparison */
     expect(h).not.toContain("data-vv6");
     expect(t).not.toContain("Compare your versions");
     expect(t).not.toContain("versions saved");
   });
-  it("day one, with queries out: the header, the band and the three step cards; no notice, no tree", () => {
+  it("day one, with queries out: the header, the card and the three step cards; no notice, no columns, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
     const h = render();
     expect(h).toContain('data-state="pre"');
     const t = text(h);
     expect(h).toContain('data-vv7="title">No versions yet<');
     expect(h).toContain('data-vv7="day-one"');
+    /* day one's order: the header, the Making changes card in its first-save form, then the three step cards */
+    expect(h.indexOf('data-vv8="composer"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
+    expect(h.indexOf('data-vv8="composer"')).toBeLessThan(h.indexOf('data-vv7="day-one"'));
+    expect(h).toContain('data-first="true"');
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
-    expect(h).not.toContain('data-vv7="notice"');
+    expect(h).not.toContain('data-vv8="notice"');
+    expect(h).not.toContain('data-vv8="col"');
     expect(h).not.toContain('data-vv7="tree"');
   });
   it("day one, nothing sent: the same step cards", () => {
