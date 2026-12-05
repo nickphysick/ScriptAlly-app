@@ -48,9 +48,9 @@ describe("materials overview v2 — the structure", () => {
   const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
   const at = (html: string, id: string) => html.indexOf(`data-mov="${id}"`);
 
-  it("draws the steps in the ref's order: 1, 2, the sample, 3, 4, 5", () => {
+  it("draws the tiles, then the steps in the ref's order: 1, 2, the sample, 3, 4, 5", () => {
     const html = seeded();
-    const ids = ["why", "s1", "s2", "ss", "s3", "s4", "s5"];
+    const ids = ["tiles", "s1", "s2", "ss", "s3", "s4", "s5"];
     const pos = ids.map((id) => at(html, id));
     expect(pos.every((x) => x >= 0), JSON.stringify(Object.fromEntries(ids.map((id, i) => [id, pos[i]])))).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);

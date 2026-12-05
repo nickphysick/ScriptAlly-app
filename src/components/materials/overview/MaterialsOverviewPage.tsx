@@ -7,8 +7,9 @@
  * together, as one illustrated journey that assembles as the writer scrolls.
  *
  * ⚠️ EVERY FIGURE IS `selectMaterialsOverview` (lib/materialsOverview). This file draws; it derives nothing and writes
- *    nothing to the database. The one thing it remembers is the banner's "Hide this", on this device for this writer.
- * ⚠️ v2 ORDER: banner → heading → 1 Your manuscript → 2 Its versions → The sample → 3 What goes with it → 4 Your
+ *    nothing to the database, and remembers nothing (v3 removed the banner and its "Hide this"; the per-device
+ *    `sa.materialsOverview.whyHidden.<uid>` values it left behind are no longer read or written, and not migrated).
+ * ⚠️ v3 ORDER: the summary tiles → heading → 1 Your manuscript → 2 Its versions → The sample → 3 What goes with it → 4 Your
  *    packages → 5 A query (`STEPS`). The sample is a cut of the version, so it has its own unnumbered step after the
  *    versions, is never inside the package outline, and has no line of its own: ONE TRUNK runs straight down the page.
  * ⚠️ EVERY BOX IS ONE CLICK TARGET, AND NO BUTTON IS INSIDE ANOTHER. The ref nests the Comparable titles box (and the
@@ -40,16 +41,11 @@ import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
-import { useToast } from "../../toast/ToastProvider";
 import "./materialsOverview.css";
 
 /* ══ words (the ref's, verbatim) ══════════════════════════════════════════════════════════════════════════════ */
 export const MO_TITLE = "Materials";
 export const MO_HEADING = "How everything comes together";
-export const WHY_H = "What an agent sees of your book";
-export const WHY_LEAD = "An agent decides from a letter, a synopsis and a sample of your opening pages.";
-export const WHY_EVERY = (title: string) => `This page keeps yours for ${title} in one place and shows how they fit together, so you always know what went out with each query.`;
-export const WHY_FIRST = "Nothing's on file yet, and you can log queries without any of it. Add things as you go and this page fills in, so you always know what went out with each query.";
 /** v2: the page's six steps, top to bottom — five numbered, and the sample (unnumbered, a ring on the line) after the
  *  versions, because a sample is a cut of the version you send. The navigator reads the same list. */
 export const STEPS = [
@@ -88,11 +84,6 @@ export const GO = {
 const ADD_GO: Record<(typeof ADD_ITEMS)[number]["k"], string> = {
   version: GO.versions, letter: GO.letters, synopsis: GO.synopsis, comp: GO.comps, package: `${PACKAGES_PATH}?new=1`,
 };
-
-/** the banner's "Hide this", remembered on this device for this writer (no Firestore field) */
-export const WHY_HIDDEN_KEY = (uid: string) => `sa.materialsOverview.whyHidden.${uid}`;
-const readHidden = (uid: string) => { try { return localStorage.getItem(WHY_HIDDEN_KEY(uid)) === "1"; } catch { return false; } };
-const writeHidden = (uid: string, on: boolean) => { try { if (on) localStorage.setItem(WHY_HIDDEN_KEY(uid), "1"); else localStorage.removeItem(WHY_HIDDEN_KEY(uid)); } catch { /* private mode */ } };
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
@@ -322,10 +313,9 @@ const JourneyNav: React.FC<{ on: StepId | null; go: (id: StepId) => void }> = ({
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
-  const { manuscripts, versions, packages, queries, agents, activities, collectionsReady, currentUser } = db;
+  const { manuscripts, versions, packages, queries, agents, activities, collectionsReady } = db;
   const location = useLocation();
   const navigate = useNavigate();
-  const { showToast } = useToast();
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
@@ -336,15 +326,6 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   );
   const loading = !collectionsReady;
   const go = (path: string) => () => navigate(path);
-
-  /* the banner */
-  const uid = currentUser?.id ?? "";
-  const [hidden, setHidden] = useState(() => readHidden(uid));
-  useEffect(() => { setHidden(readHidden(uid)); }, [uid]);
-  const hide = () => {
-    writeHidden(uid, true); setHidden(true);
-    showToast({ message: "Hidden for good.", undo: () => { writeHidden(uid, false); setHidden(false); } });
-  };
 
   /* the Add menu */
   const [addOpen, setAddOpen] = useState(false);
@@ -631,16 +612,6 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
 
       {loading ? <Skeleton /> : (<>
         <Tiles ref={tilesRef} c={tc} go={go} nav={navigate} />
-        {!hidden ? (
-          <div className="mov-why" data-mov="why">
-            <ArtSlot name="materials-guide" className="mov-why-art" />
-            <div className="mov-why-t">
-              <h2 className="mov-h">{WHY_H}</h2>
-              <p>{WHY_LEAD} {nothingYet ? WHY_FIRST : WHY_EVERY(ms?.title ?? "your book")}</p>
-            </div>
-            <button type="button" className="mov-lnk" data-mov="hide" onClick={hide}>Hide this</button>
-          </div>
-        ) : null}
 
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>

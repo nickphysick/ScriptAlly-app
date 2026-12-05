@@ -112,14 +112,7 @@
 @media (max-width: 900px) { .mov .mov-sbw { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in, .mov .mov-sbar { transition: none; } .mov .mov-ot:hover { transform: none; } }
 
-/* ── the banner: what an agent sees ── */
-.mov .mov-why { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; padding: 22px 28px 22px 24px; border-radius: 16px; background: var(--mov-blush); box-shadow: inset 0 0 0 1px #edd3d7; }
-.mov .mov-why-art { flex: none; width: 132px; margin: 0; }
-.mov .mov-why-art .art-box { height: 99px; padding-top: 0 !important; }
-.mov .mov-why-art .art-phk { display: none; }
-.mov .mov-why-t { flex: 1; min-width: 0; }
-.mov .mov-why h2 { font-size: 24px !important; line-height: 1.2 !important; }
-.mov .mov-why p { margin-top: 8px; max-width: 860px; font-size: 17px; line-height: 1.5; color: var(--mov-body); }
+/* links */
 .mov .mov-lnk { flex: none; align-self: flex-start; min-height: 32px; color: var(--mov-navy); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
 .mov .mov-lnk:hover { text-decoration-color: var(--mov-navy); }
 
@@ -356,10 +349,6 @@
   .mov .mov-pn-top, .mov .mov-pn-top.is-r, .mov .mov-pn.is-blush .mov-pn-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .mov .mov-pn-top.is-r .mov-pn-art { order: -1; }
   .mov .mov-pn-art { max-width: 300px; }
-}
-@media (max-width: 900px) {
-  .mov .mov-why { flex-direction: column; align-items: flex-start; }
-  .mov .mov-why-art { display: none; }
 }
 
 /* ══ v2 · the finished look (the ref's panels and boxes; colours from the app, see the palette at the top) ══════ */

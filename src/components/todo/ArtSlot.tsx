@@ -44,8 +44,8 @@ export type ArtSlotName =
   /* Workspace headers v1 (14 Nov): the navy header's drawing on six more workspace pages (the Corkboard reuses
      "corkboard-header") — placeholders until the cut-outs arrive */
   | "responses-header" | "analytics-header" | "discover-header" | "comps-header" | "versions-header" | "manuscripts-header"
-  /* Materials overview v1 (4 Dec): the Overview's navy header and its blush "What an agent sees" banner — placeholders */
-  | "materials-header" | "materials-guide"
+  /* Materials overview v1 (4 Dec): the Overview's navy header — a placeholder (v3 removed the banner and its slot) */
+  | "materials-header"
   /* Materials overview v2 (4 Dec): a drawing beside every step's heading, alternating left and right — placeholders */
   | "materials-step-manuscript" | "materials-step-versions" | "materials-step-sample"
   | "materials-step-materials" | "materials-step-packages" | "materials-step-query";
@@ -206,11 +206,6 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
     caption: "The Materials overview header — a hawk laying out a letter, a synopsis and pages, cut out, for the navy panel.",
     w: 190, h: 142,
     alt: "A hawk laying out a query letter, a synopsis and a sample of pages",
-  },
-  "materials-guide": {
-    caption: "The Materials overview banner — an agent's desk with a letter, a synopsis and opening pages, on blush.",
-    w: 132, h: 99,
-    alt: "An agent's desk with a query letter, a synopsis and opening pages",
   },
   /* Materials overview v2: the six step drawings (design-refs/materials-overview-v2.html, its `.artx` boxes: 300 × 225,
      the sample's 320 × 240). The briefs are the build prompt's, verbatim. */

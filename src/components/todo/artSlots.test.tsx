@@ -49,8 +49,8 @@ const NAMES: ArtSlotName[] = [
   "dash-mentor-pointing",
   // RE-POINTED (Workspace headers v1, 14 Nov): the navy header's drawing on six workspace pages — placeholders, 190 × 142
   "responses-header", "analytics-header", "discover-header", "comps-header", "versions-header", "manuscripts-header",
-  // Materials overview v1 (4 Dec): the Overview's header and banner — placeholders
-  "materials-header", "materials-guide",
+  // Materials overview v1 (4 Dec): the Overview's header — a placeholder (v3 removed the banner's slot)
+  "materials-header",
   // Materials overview v2 (4 Dec): a drawing beside each of the page's six steps — placeholders
   "materials-step-manuscript", "materials-step-versions", "materials-step-sample",
   "materials-step-materials", "materials-step-packages", "materials-step-query",

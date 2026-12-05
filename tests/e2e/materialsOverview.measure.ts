@@ -47,8 +47,6 @@ async function openState(page: Page, msId: string, size: { width: number; height
   await page.addInitScript((id) => {
     try {
       localStorage.setItem("scriptally_active_manuscript_id", id);
-      /* the banner is shown (Hide this is per user): measure the page as a first visit sees it */
-      for (const k of Object.keys(localStorage)) if (k.startsWith("sa.materialsOverview.whyHidden.")) localStorage.removeItem(k);
     } catch { /* storage refused */ }
   }, msId);
   await openRoute(page, "/materials", size);
@@ -172,7 +170,7 @@ function probe(): Reading {
   /* M5 — the step navigator covers nothing (it is hidden below 1100px) */
   const nav = [...root.querySelectorAll(".mov-jnav")].filter(vis).map(R)[0];
   if (nav && window.innerWidth >= 1280) {
-    const content = [...root.querySelectorAll(".mov-pn, .mov-why, .mov-jr-h, .wsnh")].filter(vis).map(R);
+    const content = [...root.querySelectorAll(".mov-pn, .mov-ov, .mov-jr-h, .wsnh")].filter(vis).map(R);
     for (const c of content) {
       const ox = Math.min(c.right, nav.right) - Math.max(c.left, nav.left), oy = Math.min(c.bottom, nav.bottom) - Math.max(c.top, nav.top);
       if (ox > 0 && oy > 0) { problems.push(`M5 the navigator covers content by ${fx(ox)}px`); break; }
@@ -212,7 +210,7 @@ test("MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, 
   await seen('.mov [data-mov-trunk="2-s"] { margin-bottom: 6px !important }', "M2");
   await seen('.mov [data-mov="synopsis"] .mov-xc-n { overflow: hidden; white-space: nowrap; max-width: 20px }', "M3 clipped");
   await seen('.mov [data-mov="s3"] .mov-brk2-t { bottom: 120px !important }', "M3 overlap");
-  await seen('.mov [data-mov="hide"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
+  await seen('.mov [data-mov="add"] { display: inline-block; width: 12px !important; height: 12px !important; padding: 0 !important; overflow: hidden }', "M4");
   await seen(".mov .mov-jnav { right: 40px !important }", "M5");
   expect((await page.evaluate(probe)).problems, "clean after the breaks are lifted").toEqual([]);
 });
