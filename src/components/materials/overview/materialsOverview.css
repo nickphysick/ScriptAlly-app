@@ -389,7 +389,7 @@
    untouched) — the drawing turns to face its heading or content. */
 .mov .mov-art.is-pic { height: 250px; }
 .mov .mov-pn.is-one .mov-art.is-pic { height: 210px; }
-.mov .mov-art.is-pic .art-real { position: static; display: block; width: 100% !important; height: 100% !important; min-height: 0; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(28, 19, 15, .18)); }
+.mov .mov-art.is-pic .art-real { position: static; display: block; width: 100% !important; height: 100% !important; min-height: 0; object-fit: contain; }
 .mov .mov-art.is-pic.is-fl .art-real { transform: scaleX(-1); }
 @media (max-width: 1400px) { .mov .mov-q5-c .mov-art.is-pic { height: 190px; } }
 
@@ -437,61 +437,64 @@
 
 
 
-/* ══ v2 · it assembles as you scroll (Phase 3). The ref's durations, delays and easing; only transform, opacity and
+/* ══ it assembles as you scroll — v3.1's quick timings (ref design-refs/materials-overview-v3-1.html, its "v22 · quick
+   scroll animation" block): each panel is one short, overlapping move, not a queue. Only transform, opacity and
    clip-path move, so every element holds its final space from the start. `.is-anim` is set by the page only when
    motion is on and an IntersectionObserver exists; without it everything is in its final state. Each panel and trunk
-   gets `.is-in` once, the first time it is in view; `.is-now` (keyboard focus) skips the transitions. Everything in a
-   panel is final within 2.5s of `.is-in` (v3's last row: 1.25s + 4 × .15s delay + .38s = 2.23s). ⚠️ no var() inside @keyframes. ══ */
+   gets `.is-in` once, as its top edge enters the viewport; `.is-now` (keyboard focus) skips the transitions. Easing is
+   ease-out throughout, no overshoot except the number stamp. Everything in a panel is final within 0.9s of `.is-in`
+   (the latest: step 5's fifth row, .28s + 4 × .05s + .2s = .68s; the gathering lines and the outline, .46s + .22s).
+   ⚠️ no var() inside @keyframes. ══ */
 /* 1 · the trunk above a panel fills from grey to navy, top to bottom */
-.mov .mov-jr.is-anim .mov-trunk::after { transform: scaleY(0); transition: transform .5s ease-in; }
+.mov .mov-jr.is-anim .mov-trunk::after { transform: scaleY(0); transition: transform .22s ease-out; }
 .mov .mov-jr.is-anim .mov-trunk.is-in::after { transform: none; }
 /* 2 · the panel rises and fades in */
-.mov .mov-jr.is-anim > .mov-pn { opacity: 0; transform: translateY(36px); transition: opacity .45s ease-out, transform .45s ease-out; }
+.mov .mov-jr.is-anim > .mov-pn { opacity: 0; transform: translateY(18px); transition: opacity .26s ease-out, transform .26s ease-out; }
 .mov .mov-jr.is-anim > .mov-pn.is-in { opacity: 1; transform: none; }
-/* 3 · its number is stamped on — the app's postmark stamp (Query letters' `ql5-post`: scale 1.6 to 1, .26s, the same
-   overshoot curve), landing square */
+/* 3 · its number is stamped on — the app's postmark stamp (Query letters' `ql5-post`: scale 1.6 to 1), .24s from .06s,
+   landing square; the one overshoot on the page */
 .mov .mov-jr.is-anim > .mov-pn .mov-pn-no { opacity: 0; }
 /* ⚠️ the played state is opacity 1 in its own right, not only by the animation's fill: `is-now` (focus) sets animation
    none, and a number whose final state lived in the fill stayed invisible (measured, MOV-T) */
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-no { opacity: 1; animation: mov-stamp .26s cubic-bezier(.2, .9, .3, 1.3) .25s both; }
+.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-no { opacity: 1; animation: mov-stamp .24s cubic-bezier(.2, .9, .3, 1.2) .06s both; }
 @keyframes mov-stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 1; transform: none; } }
 /* 4 · the drawing slides in from its own side; the heading and sentence rise beside it */
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-art { opacity: 0; transform: translateX(-46px) rotate(-2deg); transition: opacity .5s ease-out .3s, transform .5s ease-out .3s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-top.is-r .mov-pn-art { transform: translateX(46px) rotate(2deg); }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { opacity: 0; transform: translateY(14px); transition: opacity .4s ease-out .35s, transform .4s ease-out .35s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { transition-delay: .45s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-pn-art { opacity: 0; transform: translateX(-22px); transition: opacity .3s ease-out .06s, transform .3s ease-out .06s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-pn-top.is-r .mov-pn-art { transform: translateX(22px); }
+.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { opacity: 0; transform: translateY(8px); transition: opacity .24s ease-out .06s, transform .24s ease-out .06s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { transition-delay: .1s; }
 /* ⚠️ the right-hand start (.is-r, one class more) must be matched here too, or a right-hand drawing stays 46px out
-   for good (measured, MOV-T motion stripped) */
+   for good (measured, MOV-T motion stripped). No tilt (v3.1). */
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-top.is-r .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
-/* 5 · the fan draws downward, the boxes land left to right, then the gathering lines draw */
-.mov .mov-jr.is-anim > .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .35s ease-out .6s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn.is-one > .mov-xw { transition-delay: 1.25s; }
+/* 5 · the fan draws downward, the boxes rise left to right, then the gathering lines (and step 1's line) draw */
+.mov .mov-jr.is-anim > .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .2s ease-out .14s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn.is-one > .mov-xw { transition-delay: .46s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-xw { clip-path: inset(0 0 0 0); }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms { opacity: 0; transform: translateY(34px) scale(.97); transition: opacity .45s ease-out, transform .45s cubic-bezier(.2, .8, .2, 1); }
-.mov .mov-jr.is-anim > .mov-pn .mov-ms { transition-delay: .55s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(1) { transition-delay: .8s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(2) { transition-delay: .92s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(3) { transition-delay: 1.04s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms { opacity: 0; transform: translateY(14px); transition: opacity .26s ease-out, transform .26s ease-out; }
+.mov .mov-jr.is-anim > .mov-pn .mov-ms { transition-delay: .12s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(1) { transition-delay: .2s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(2) { transition-delay: .26s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(3) { transition-delay: .32s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-xcell, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-ms { opacity: 1; transform: none; }
 /* 6 · the sample's lengths slide out one at a time */
-.mov .mov-jr.is-anim > .mov-pn .mov-cut { opacity: 0; transform: translateX(-30px) rotate(-3deg); transition: opacity .35s ease-out, transform .4s cubic-bezier(.2, .8, .2, 1.2); transition-delay: calc(.7s + var(--i, 0) * .15s); }
+.mov .mov-jr.is-anim > .mov-pn .mov-cut { opacity: 0; transform: translateX(-12px); transition: opacity .22s ease-out, transform .22s ease-out; transition-delay: calc(.18s + var(--i, 0) * .06s); }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-cut { opacity: 1; transform: none; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-cuts.is-ex .mov-cut { opacity: .6; }
-.mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n { opacity: 0; transition: opacity .4s ease-out 1.2s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n { opacity: 0; transition: opacity .22s ease-out .38s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-smp-n { opacity: 1; }
 /* 7 · the package outline and its label fade in after the three boxes have landed */
-.mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 0; transition: opacity .4s ease-out 1.3s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 0; transition: opacity .22s ease-out .46s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2-t { opacity: 1; }
 /* 8 · the query: the count runs up (script), the latest card rises, its chips drop in one by one in their order */
-.mov .mov-jr.is-anim > .mov-pn .mov-qend-n { opacity: 0; transition: opacity .4s ease-out .55s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-qend-n { opacity: 0; transition: opacity .24s ease-out .1s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-qend-n { opacity: 1; }
-/* v3: the button fades in after the count; the card rises (.mov-lq); the drawing slides in at 1.1s; the rows drop in .15s apart */
-.mov .mov-jr.is-anim > .mov-pn .mov-btnc { opacity: 0; transition: opacity .4s ease-out .75s; }
+/* the button fades in just after the count; the card rises (.mov-lq); the drawing slides in from .22s; the rows appear .05s apart */
+.mov .mov-jr.is-anim > .mov-pn .mov-btnc { opacity: 0; transition: opacity .24s ease-out .16s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-btnc { opacity: 1; }
-.mov .mov-jr.is-anim > .mov-pn.is-q5 .mov-pn-art { transition-delay: 1.1s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-lq { opacity: 0; transform: translateY(24px); transition: opacity .4s ease-out .9s, transform .4s ease-out .9s; }
+.mov .mov-jr.is-anim > .mov-pn.is-q5 .mov-pn-art { transition-delay: .22s; }
+.mov .mov-jr.is-anim > .mov-pn .mov-lq { opacity: 0; transform: translateY(14px); transition: opacity .28s ease-out .14s, transform .28s ease-out .14s; }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq { opacity: 1; transform: none; }
-.mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-22px) scale(.8); transition: opacity .3s ease-out, transform .38s cubic-bezier(.2, .9, .3, 1.35); transition-delay: calc(1.25s + var(--i, 0) * .15s); }
+.mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease-out, transform .2s ease-out; transition-delay: calc(.28s + var(--i, 0) * .05s); }
 .mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq-c > span { opacity: 1; transform: none; }
 /* keyboard focus: the panel (and everything above it) at once */
 .mov .mov-jr.is-anim > .is-now, .mov .mov-jr.is-anim > .is-now::after, .mov .mov-jr.is-anim > .is-now .mov-pn-no, .mov .mov-jr.is-anim > .is-now .mov-pn-art, .mov .mov-jr.is-anim > .is-now .mov-pn-h, .mov .mov-jr.is-anim > .is-now .mov-pn-p, .mov .mov-jr.is-anim > .is-now .mov-xw, .mov .mov-jr.is-anim > .is-now .mov-xcell, .mov .mov-jr.is-anim > .is-now .mov-ms, .mov .mov-jr.is-anim > .is-now .mov-cut, .mov .mov-jr.is-anim > .is-now .mov-smp-e, .mov .mov-jr.is-anim > .is-now .mov-smp-n, .mov .mov-jr.is-anim > .is-now .mov-brk2, .mov .mov-jr.is-anim > .is-now .mov-brk2-t, .mov .mov-jr.is-anim > .is-now .mov-qend-n, .mov .mov-jr.is-anim > .is-now .mov-btnc, .mov .mov-jr.is-anim > .is-now .mov-lq, .mov .mov-jr.is-anim > .is-now .mov-lq-c > span { transition: none !important; animation: none !important; }

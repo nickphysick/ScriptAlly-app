@@ -301,6 +301,12 @@ interface DbContextType {
   retryReads?: () => void;
   /** ADDITIVE (Query Centre v11): the global activity feed has delivered — or failed, or the net fired. */
   activitiesReady: boolean;
+  /** ADDITIVE (Materials overview v3.1): every read the Materials overview is drawn from — manuscripts, agents,
+   *  queries, versions, packages and the activity feed — has delivered a loaded snapshot, or errored. Unlike
+   *  `collectionsReady`, the 6s safety net never sets it: the net's empty arrays drew Day one ("Example", "No queries
+   *  yet", "None yet") over a real account whose reads were still in flight. Optional so test contexts need not carry
+   *  it: absent, a page reads `collectionsReady`. */
+  materialsReady?: boolean;
   manuscripts: Manuscript[];
   versions: ManuscriptVersion[];
   packages: SubmissionPackage[];
@@ -693,6 +699,11 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
    * a first snapshot — or errored, or the same 6s safety net fired: it can never hold a page for ever.
    */
   const [activitiesReady, setActivitiesReady] = useState<boolean>(false);
+  /* Materials overview v3.1 — one bit per read the overview draws from, set by a loaded snapshot or an error and never
+     by the safety net; `materialsReady` is all six. Bits: manuscripts 1, agents 2, queries 4, versions 8, packages 16,
+     activities 32. */
+  const [materialsReads, setMaterialsReads] = useState<number>(0);
+  const matLoaded = (bit: number) => setMaterialsReads((x) => x | bit);
   /** Cleared with the listeners — see `readinessNet` below. */
   const readinessNetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [activities, setActivities] = useState<Activity[]>([]);
@@ -742,6 +753,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         setQueriesRead("ok"); setManuscriptsRead("ok");
         resubQueriesRef.current = null; resubManuscriptsRef.current = null;
         setActivitiesReady(false);
+        setMaterialsReads(0);
         if (readinessNetRef.current) { clearTimeout(readinessNetRef.current); readinessNetRef.current = null; }
         try { localStorage.removeItem("scriptally_was_authed"); } catch {}
 
@@ -770,6 +782,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       // tell "still loading" from "genuinely empty" (kills the empty-state flicker on boot).
       setCollectionsReady(false);
       setActivitiesReady(false);
+      setMaterialsReads(0);
       setUserTasksReady(false); setTaskFlagsReady(false); setTasksReady(false); setTasksReadFailed(false);
       let mLoaded = false, aLoaded = false, qLoaded = false;
       const markCollectionsLoaded = () => {
@@ -865,14 +878,14 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         const subManuscripts = () => {
           unsubManuscripts();
           const forced = import.meta.env.MODE !== "production" ? forcedReadFault("manuscripts") : null;
-          if (forced) { unsubManuscripts = () => {}; setManuscripts([]); mLoaded = true; markCollectionsLoaded(); setManuscriptsRead(forced.mutate ? "ok" : "failed"); return; }
+          if (forced) { unsubManuscripts = () => {}; setManuscripts([]); mLoaded = true; matLoaded(1); markCollectionsLoaded(); setManuscriptsRead(forced.mutate ? "ok" : "failed"); return; }
           unsubManuscripts = onSnapshot(collection(db, "users", uid, "manuscripts"), (snap) => {
             const arr: Manuscript[] = [];
             snap.forEach(d => arr.push(d.data() as Manuscript));
             setManuscripts(arr);
-            if (snapshotIsLoaded(snap)) { mLoaded = true; markCollectionsLoaded(); setManuscriptsRead("ok"); }
+            if (snapshotIsLoaded(snap)) { mLoaded = true; matLoaded(1); markCollectionsLoaded(); setManuscriptsRead("ok"); }
           }, (error) => {
-            mLoaded = true; markCollectionsLoaded(); // don't hang the loading state on a read error
+            mLoaded = true; matLoaded(1); markCollectionsLoaded(); // don't hang the loading state on a read error
             setManuscriptsRead("failed");
             handleFirestoreError(error, OperationType.GET, `users/${uid}/manuscripts`);
           });
@@ -886,7 +899,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           const arr: ManuscriptVersion[] = [];
           snap.forEach(d => arr.push(d.data() as ManuscriptVersion));
           setVersions(arr);
+          if (snapshotIsLoaded(snap)) matLoaded(8);
         }, (error) => {
+          matLoaded(8);
           handleFirestoreError(error, OperationType.GET, `users/${uid}/versions`);
         });
 
@@ -909,7 +924,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           const arr: SubmissionPackage[] = [];
           snap.forEach(d => arr.push(d.data() as SubmissionPackage));
           setPackages(arr);
+          if (snapshotIsLoaded(snap)) matLoaded(16);
         }, (error) => {
+          matLoaded(16);
           handleFirestoreError(error, OperationType.GET, `users/${uid}/packages`);
         });
 
@@ -918,14 +935,14 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         const subAgents = () => {
           unsubAgents();
           const forced = import.meta.env.MODE !== "production" ? forcedReadFault("agents") : null;
-          if (forced) { unsubAgents = () => {}; setAgents([]); aLoaded = true; markCollectionsLoaded(); setAgentsRead(forced.mutate ? "ok" : "failed"); return; }
+          if (forced) { unsubAgents = () => {}; setAgents([]); aLoaded = true; matLoaded(2); markCollectionsLoaded(); setAgentsRead(forced.mutate ? "ok" : "failed"); return; }
           unsubAgents = onSnapshot(collection(db, "users", uid, "agents"), (snap) => {
             const arr: Agent[] = [];
             snap.forEach(d => arr.push(d.data() as Agent));
             setAgents(arr);
-            if (snapshotIsLoaded(snap)) { aLoaded = true; markCollectionsLoaded(); setAgentsRead("ok"); }
+            if (snapshotIsLoaded(snap)) { aLoaded = true; matLoaded(2); markCollectionsLoaded(); setAgentsRead("ok"); }
           }, (error) => {
-            aLoaded = true; markCollectionsLoaded();
+            aLoaded = true; matLoaded(2); markCollectionsLoaded();
             setAgentsRead("failed");
             handleFirestoreError(error, OperationType.GET, `users/${uid}/agents`);
           });
@@ -938,14 +955,14 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         const subQueries = () => {
           unsubQueries();
           const forced = import.meta.env.MODE !== "production" ? forcedReadFault("queries") : null;
-          if (forced) { unsubQueries = () => {}; setQueries([]); qLoaded = true; markCollectionsLoaded(); setQueriesRead(forced.mutate ? "ok" : "failed"); return; }
+          if (forced) { unsubQueries = () => {}; setQueries([]); qLoaded = true; matLoaded(4); markCollectionsLoaded(); setQueriesRead(forced.mutate ? "ok" : "failed"); return; }
           unsubQueries = onSnapshot(collection(db, "users", uid, "queries"), (snap) => {
             const arr: Query[] = [];
             snap.forEach(d => arr.push(d.data() as Query));
             setQueries(arr);
-            if (snapshotIsLoaded(snap)) { qLoaded = true; markCollectionsLoaded(); setQueriesRead("ok"); }
+            if (snapshotIsLoaded(snap)) { qLoaded = true; matLoaded(4); markCollectionsLoaded(); setQueriesRead("ok"); }
           }, (error) => {
-            qLoaded = true; markCollectionsLoaded();
+            qLoaded = true; matLoaded(4); markCollectionsLoaded();
             setQueriesRead("failed");
             handleFirestoreError(error, OperationType.GET, `users/${uid}/queries`);
           });
@@ -983,9 +1000,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
             return actDoc;
           });
           setActivities(migratedArr);
-          if (snapshotIsLoaded(snap)) setActivitiesReady(true);
+          if (snapshotIsLoaded(snap)) { setActivitiesReady(true); matLoaded(32); }
         }, (error) => {
-          setActivitiesReady(true); /* a feed that failed must not hold the page; the stages read as undated */
+          setActivitiesReady(true); matLoaded(32); /* a feed that failed must not hold the page; the stages read as undated */
           handleFirestoreError(error, OperationType.GET, `users/${uid}/activities`);
         });
 
@@ -1044,6 +1061,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         console.error("Bootstrapping/authentication loading failures:", err);
         setAuthReady(true);          // never strand the app on the boot splash
         setCollectionsReady(true);   // …or on the loading skeleton
+        setMaterialsReads(63);
         setActivitiesReady(true);
       }
     });
@@ -4223,6 +4241,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         manuscriptsRead,
         retryReads,
         activitiesReady,
+        materialsReady: materialsReads === 63,
         manuscripts,
         versions,
         packages,

@@ -227,9 +227,11 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
 /** motion only when the writer has not asked for less, and the browser can tell us what is in view */
 const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 /** a count: its final number in the markup; sent `mov-count`, it shows 0 at once and runs up from zero after `delay`
- *  (900ms, easing out). Step 5's count waits 500ms for its panel; the tiles' run at once (v3). The listener is a LAYOUT
- *  effect so the page's own layout effect can reach it before the first paint (the tiles never flash their final number). */
-const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 500, className }) => {
+ *  over COUNT_MS, easing out (v3.1: 450ms). Step 5's count starts 120ms after its panel; the tiles' run at once (v3).
+ *  The listener is a LAYOUT effect so the page's own layout effect can reach it before the first paint (the tiles
+ *  never flash their final number). */
+export const COUNT_MS = 450;
+const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 120, className }) => {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState<number | null>(null);
   useLayoutEffect(() => {
@@ -241,7 +243,7 @@ const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({
       setV(0);
       timer = window.setTimeout(() => {
         let t0 = 0;
-        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
+        const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / COUNT_MS); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }, delay);
     };
@@ -349,7 +351,9 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     () => selectMaterialsOverview({ ms, queries: msQueries, materials: versions, packages, agents: agents as Agent[], rows }),
     [ms, msQueries, versions, packages, agents, rows],
   );
-  const loading = !collectionsReady;
+  /* v3.1: `materialsReady` — every read this page draws from has delivered (never set by db's 6s safety net, whose empty
+     arrays drew Day one over a real account mid-load). Both must hold; absent (test contexts), `collectionsReady` alone. */
+  const loading = !collectionsReady || db.materialsReady === false;
   const go = (path: string) => () => navigate(path);
 
   /* the Add menu */
@@ -388,7 +392,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
       if (now) el.classList.add("is-now");
       else el.querySelector("[data-count]")?.dispatchEvent(new CustomEvent("mov-count"));
     };
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -16% 0px" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { rootMargin: "0px", threshold: 0.04 }); /* v3.1: a panel starts as its top edge enters the viewport */
     parts.forEach((p) => io.observe(p));
     const onFocus = (e: FocusEvent) => {
       const pn = (e.target as Element).closest?.(".mov-pn");
@@ -436,16 +440,28 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     box.querySelectorAll(":scope > .mov-pn").forEach((p) => io.observe(p));
     return () => io.disconnect();
   }, [loading, active]);
-  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (translateY 36px), and scrollIntoView
-     aims at the transformed box — the step then lands 36px too high once it plays. Aim at the laid-out box instead
-     (the transform's y taken back off), 60px below the scroller's top so the stamped number sits clear of its edge. */
+  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (a translateY), and scrollIntoView
+     aims at the transformed box — the step then lands too high once it plays. Aim at the laid-out box instead (the
+     transform's y taken back off).
+     v3.1: what must clear the slim bar is the step's number circle, which sits above the panel's top edge. So the jump
+     aims the circle's top at the bar's height plus its top gap, measured from the rendered bar (the sticky row's `top`
+     and the bar's own height), with that same gap again below it. Below 900px there is no bar: no bar offset, just the
+     gap. The circle's offset is read from layout (offsetTop), never from its rect, which is mid-stamp. */
   const goStep = (id: StepId) => {
     const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
     if (!pn) return;
     const sc = scrollerOf(pn);
     const tf = getComputedStyle(pn).transform;
     const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
-    const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
+    const no = pn.querySelector<HTMLElement>(".mov-pn-no, .mov-pn-dot");
+    let noTop = 0;
+    for (let e: HTMLElement | null = no; e && e !== pn; e = e.offsetParent as HTMLElement | null) noTop += e.offsetTop;
+    const sbw = pn.closest(".mov")?.querySelector<HTMLElement>(".mov-sbw");
+    const bar = sbw?.querySelector<HTMLElement>(".mov-sbar");
+    const gap = sbw ? parseFloat(getComputedStyle(sbw).top) || 0 : 0;
+    const barShown = !!sbw && !!bar && getComputedStyle(sbw).display !== "none";
+    const clear = (barShown ? gap + bar!.offsetHeight : 0) + gap;
+    const top = pn.getBoundingClientRect().top - ty + noTop - (sc ? sc.getBoundingClientRect().top : 0) - clear;
     (sc ?? window).scrollBy({ top, behavior: motionOn() ? "smooth" : "auto" });
   };
 
