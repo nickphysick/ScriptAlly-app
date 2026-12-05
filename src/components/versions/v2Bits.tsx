@@ -28,9 +28,6 @@ export const DocMark = () => (
     <path d="M5 2.5h7l3 3v12H5z" /><path d="M8 9h5M8 12h5" />
   </svg>
 );
-export const Chevron = () => (
-  <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" /></svg>
-);
 
 /** The version's disc content: Original's book, otherwise its number. */
 export const Num: React.FC<{ v: Pick<V2Version, "original" | "num"> | null }> = ({ v }) => (v?.original ? <BookMark /> : <>{v ? v.num : ""}</>);
@@ -41,8 +38,6 @@ export const versionLabel = (v: V2Version): string => (v.original ? "Original ma
 const parts = (day: string | null) => { const m = day ? /^(\d{4})-(\d{2})-(\d{2})/.exec(day) : null; return m ? { y: +m[1], mo: +m[2], d: +m[3] } : null; };
 /** "2 Sep" */
 export const shortDay = (day: string | null): string => { const p = parts(day); return p ? `${p.d} ${MONTHS_SHORT[p.mo - 1]}` : ""; };
-/** "2 Sep 2026" */
-export const longDay = (day: string | null): string => { const p = parts(day); return p ? `${p.d} ${MONTHS_SHORT[p.mo - 1]} ${p.y}` : ""; };
 export const sentDay = (q: Pick<Query, "dateSent">): string | null => dayOfStored(q.dateSent);
 export const msDay = (ms: number | null): string | null => (ms == null ? null : new Date(ms).toISOString().slice(0, 10));
 export const today = (): string => {

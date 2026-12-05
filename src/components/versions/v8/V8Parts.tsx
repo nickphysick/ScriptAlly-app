@@ -14,6 +14,36 @@
 import React from "react";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 
+/** The ref's two icons the app's `I` set lacks: "New version from this" (a branch) and Archive (a box). */
+export const ICON = {
+  branch: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 12h3c4 0 3-6 7-6M10 12c4 0 3 6 7 6" /><circle cx="5" cy="12" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="19" cy="18" r="2" /></svg>,
+  box: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1" /><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4" /></svg>,
+  left: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>,
+  right: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>,
+};
+
+/** The page scroller and the slim bar's published height (`--wpg-stuck-h`). */
+export const scrollerOf = (el: Element | null): { sc: HTMLElement | null; stuck: number } => {
+  const sc = el?.closest<HTMLElement>(".wpg-scroll") ?? null;
+  const wpg = el?.closest<HTMLElement>(".wpg") ?? null;
+  const stuck = wpg ? parseFloat(getComputedStyle(wpg).getPropertyValue("--wpg-stuck-h")) || 0 : 0;
+  return { sc, stuck };
+};
+
+/** Scroll the page (never sideways) just enough to show `el` under the slim bar; `top` puts its top there instead. */
+export function pageTo(el: Element | null, how: "show" | "top", smooth = true) {
+  const { sc, stuck } = scrollerOf(el);
+  if (!el || !sc) return;
+  const box = sc.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const topLine = box.top + stuck + 16;
+  const bottom = Math.min(box.bottom, window.innerHeight) - 16;
+  let by = 0;
+  if (how === "top" || r.top < topLine) by = r.top - topLine;
+  else if (r.bottom > bottom) by = Math.min(r.bottom - bottom, r.top - topLine);
+  if (Math.abs(by) > 1) sc.scrollBy({ top: by, behavior: smooth ? "smooth" : "auto" });
+}
+
 export const Info: React.FC<{ tip: string; label: string; probe: string }> = ({ tip, label, probe }) => (
   <button type="button" className="v8-inf" data-tip={tip} aria-label={`${label}: ${tip}`} data-vv8={probe}>i</button>
 );

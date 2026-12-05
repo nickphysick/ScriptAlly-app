@@ -63,8 +63,18 @@ describe("/manuscripts/versions renders (Versions v7)", () => {
     /* the tree: one card per live version, the in-use card open */
     const cards = h.match(/data-vv7="card" data-id="[^"]+"/g) ?? [];
     expect(cards.length).toBe(3);
-    expect(h).toContain('data-vv7="open-name">Dual timeline<');
-    expect(t).toContain("Where you started");
+    /* the columns: one per live version, the five rows in each, the in-use version's tile navy */
+    const cols = h.match(/data-vv8="col" data-id="[^"]+"/g) ?? [];
+    expect(cols.length).toBe(3);
+    expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
+    expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
+    expect(t).toContain("Your versions, side by side");
+    expect(t).toContain("What's different");
+    expect(t).toContain("Samples sent");
+    expect(t).toContain("Who it's gone to");
+    expect(h).toMatch(/data-vv8="col-name">Dual timeline</);
+    expect(h).toContain('data-vv8="notice"');
+    expect(h).not.toContain('data-vv7="open"');
     expect(t).toContain("When each version went out");
     /* the retired surfaces are gone: v6's map, list and comparison */
     expect(h).not.toContain("data-vv6");
@@ -80,7 +90,8 @@ describe("/manuscripts/versions renders (Versions v7)", () => {
     expect(h).toContain('data-vv7="day-one"');
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
-    expect(h).not.toContain('data-vv7="notice"');
+    expect(h).not.toContain('data-vv8="notice"');
+    expect(h).not.toContain('data-vv8="col"');
     expect(h).not.toContain('data-vv7="tree"');
   });
   it("day one, nothing sent: the same step cards", () => {
