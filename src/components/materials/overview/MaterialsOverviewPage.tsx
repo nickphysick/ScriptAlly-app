@@ -21,7 +21,7 @@
  *    every end within 1px of the box it joins and the trunk continuous between panels. Below 1100px the boxes stack and
  *    the thin lines go; the trunk stays.
  */
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeftRight, Book, BookCopy, Check, Send } from "lucide-react";
 import { useScriptAllyDb } from "../../../lib/db";
@@ -210,25 +210,100 @@ const Row: React.FC<{ n: number; probe: string; gather?: boolean; narrow?: boole
 
 /** motion only when the writer has not asked for less, and the browser can tell us what is in view */
 const motionOn = () => typeof IntersectionObserver !== "undefined" && !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-/** the query count: its final number in the markup; when its panel plays, it runs up from zero (900ms, easing out) */
-const CountUp: React.FC<{ to: number }> = ({ to }) => {
+/** a count: its final number in the markup; sent `mov-count`, it shows 0 at once and runs up from zero after `delay`
+ *  (900ms, easing out). Step 5's count waits 500ms for its panel; the tiles' run at once (v3). The listener is a LAYOUT
+ *  effect so the page's own layout effect can reach it before the first paint (the tiles never flash their final number). */
+const CountUp: React.FC<{ to: number; delay?: number; className?: string }> = ({ to, delay = 500, className }) => {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState<number | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     let raf = 0, timer = 0;
     const run = () => {
+      cancelAnimationFrame(raf); clearTimeout(timer);
+      setV(0);
       timer = window.setTimeout(() => {
         let t0 = 0;
         const tick = (t: number) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 900); setV(k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))) : null); if (k < 1) raf = requestAnimationFrame(tick); };
-        setV(0); raf = requestAnimationFrame(tick);
-      }, 500);
+        raf = requestAnimationFrame(tick);
+      }, delay);
     };
     el.addEventListener("mov-count", run);
-    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [to]);
-  return <b ref={ref} data-count={to}>{v ?? to}</b>;
+    return () => { el.removeEventListener("mov-count", run); cancelAnimationFrame(raf); clearTimeout(timer); setV(null); };
+  }, [to, delay]);
+  return <b ref={ref} className={className} data-count={to}>{v ?? to}</b>;
+};
+
+/* ══ v3 · the summary tiles: icon, count and name, nothing else ═════════════════════════════════════════════════
+   Five tiles; Query letters is the wide one and holds Comparable titles as an inset (a subset of the letters, never a
+   tile of its own). The slim bar names all six. Every count is the selector's own figure for that page's things. */
+export const TILES = [
+  { k: "versions", n: "Versions", s: "Versions", go: GO.versions },
+  { k: "letters", n: "Query letters", s: "Letters", go: GO.letters },
+  { k: "comps", n: "Comparable titles", s: "Comps", go: GO.comps },
+  { k: "synopsis", n: "Synopsis", s: "Synopsis", go: GO.synopsis },
+  { k: "extras", n: "Also sends", s: "Also sends", go: GO.extras },
+  { k: "packages", n: "Packages", s: "Packages", go: GO.packages },
+] as const;
+export type TileKey = (typeof TILES)[number]["k"];
+export const TILE_NONE = "None yet";
+export const tileCounts = (o: MaterialsOverview): Record<TileKey, number> => ({
+  versions: o.versions.count, letters: o.letters.count, comps: o.comps.count,
+  synopsis: o.synopses.count, extras: o.extras.count, packages: o.packages.count,
+});
+const tileIcon = (k: TileKey, size: number): React.ReactNode => {
+  switch (k) {
+    case "versions": return <ArrowLeftRight aria-hidden="true" />;
+    case "comps": return <BookCopy aria-hidden="true" />;
+    case "packages": return <Book aria-hidden="true" />;
+    case "letters": return <MaterialIcon kind="letter" size={size} />;
+    case "synopsis": return <MaterialIcon kind="synopsis" size={size} />;
+    case "extras": return <MaterialIcon kind="bio" size={size} />;
+    default: { const unhandled: never = k; return unhandled; }
+  }
+};
+const tileOf = (k: TileKey) => TILES.find((t) => t.k === k)!;
+/** a tile's three things: the icon, the count (or "None yet") and the name */
+const TileIn: React.FC<{ k: TileKey; c: number; small?: boolean }> = ({ k, c, small }) => (<>
+  <span className="mov-ot-r">
+    <span className="mov-ot-i">{tileIcon(k, small ? 28 : 44)}</span>
+    {c === 0 ? <span className="mov-ot-zn">{TILE_NONE}</span> : <CountUp to={c} delay={0} className="mov-ot-c" />}
+  </span>
+  <span className="mov-ot-n">{tileOf(k).n}</span>
+</>);
+const Tiles = React.forwardRef<HTMLDivElement, { c: Record<TileKey, number>; go: (path: string) => () => void; nav: (path: string) => void }>(
+  ({ c, go, nav }, ref) => (
+    <div ref={ref} className="mov-ov" data-mov="tiles">
+      {(["versions", "letters", "synopsis", "extras", "packages"] as const).map((k) => k === "letters" ? (
+        <div key={k} className={`mov-ot is-wd${c.letters === 0 ? " is-z" : ""}`} data-mov="tile-letters-wrap"
+          onClick={(e) => { if (!(e.target as Element).closest("button")) nav(GO.letters); }}>
+          <button type="button" className="mov-ot-main" data-mov="tile-letters" onClick={go(GO.letters)}><TileIn k="letters" c={c.letters} /></button>
+          <button type="button" className={`mov-ot-in${c.comps === 0 ? " is-z" : ""}`} data-mov="tile-comps" onClick={go(GO.comps)}><TileIn k="comps" c={c.comps} small /></button>
+        </div>
+      ) : (
+        <button key={k} type="button" className={`mov-ot${c[k] === 0 ? " is-z" : ""}`} data-mov={`tile-${k}`} onClick={go(tileOf(k).go)}><TileIn k={k} c={c[k]} /></button>
+      ))}
+    </div>
+  ));
+Tiles.displayName = "Tiles";
+/** the slim bar: once the tiles have scrolled out of view, the six counts in a dark pill at the top centre */
+const SlimBar: React.FC<{ c: Record<TileKey, number>; on: boolean; go: (path: string) => () => void }> = ({ c, on, go }) => (
+  <div className="mov-sbw">
+    <nav className={`mov-sbar${on ? " is-on" : ""}`} aria-label="What you have on file" aria-hidden={on ? undefined : true} data-mov="slimbar">
+      {TILES.map((t) => (
+        <button key={t.k} type="button" tabIndex={on ? undefined : -1} className={c[t.k] === 0 ? "is-none" : undefined} data-mov={`bar-${t.k}`} onClick={go(t.go)}>
+          {tileIcon(t.k, 16)}<b>{c[t.k]}</b><span>{t.s}</span>
+        </button>
+      ))}
+    </nav>
+  </div>
+);
+/** the nearest ancestor that scrolls (the app's stage), or null for the window */
+const scrollerOf = (el: HTMLElement): HTMLElement | null => {
+  let sc: HTMLElement | null = el.parentElement;
+  while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  return sc;
 };
 
 /** Phase 4 · the step navigator: a fixed column of markers down the right edge — 1, 2, the sample's ring, 3, 4, 5. The
@@ -319,6 +394,33 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     return () => { io.disconnect(); box.removeEventListener("focusin", onFocus); box.classList.remove("is-anim"); };
   }, [loading, active]);
 
+  /* ── v3 · the tiles. `tilesGone` is true once the WHOLE tile row has scrolled above the stage's top edge: the slim
+     bar shows only then. Read off the scroll itself (no observer needed), so it holds with no IntersectionObserver. */
+  const tilesRef = useRef<HTMLDivElement>(null);
+  const [tilesGone, setTilesGone] = useState(false);
+  useEffect(() => {
+    const el = tilesRef.current;
+    if (!el || loading || !active) return undefined;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const sc = scrollerOf(el);
+      const top = sc ? sc.getBoundingClientRect().top : 0;
+      setTilesGone(el.getBoundingClientRect().bottom <= top);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    document.addEventListener("scroll", on, { capture: true, passive: true });
+    window.addEventListener("resize", on);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("scroll", on, { capture: true }); window.removeEventListener("resize", on); };
+  }, [loading, active]);
+  /* the tiles' counts run up from zero each time the page is opened (never with reduced motion) */
+  useLayoutEffect(() => {
+    const el = tilesRef.current;
+    if (!el || loading || !active || !motionOn()) return;
+    el.querySelectorAll("[data-count]").forEach((c) => c.dispatchEvent(new CustomEvent("mov-count")));
+  }, [loading, active]);
+
   /* ── Phase 4 · which step is in view: the panel crossing the middle tenth of the viewport */
   const [navOn, setNavOn] = useState<StepId | null>(null);
   useEffect(() => {
@@ -334,8 +436,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   const goStep = (id: StepId) => {
     const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
     if (!pn) return;
-    let sc: HTMLElement | null = pn.parentElement;
-    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const sc = scrollerOf(pn);
     const tf = getComputedStyle(pn).transform;
     const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
     const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
@@ -502,9 +603,11 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
 
   const vN = noVersions ? 1 : vSlots.length;
   const pN = noPkgs ? 1 : pSlots.length;
+  const tc = tileCounts(o);
 
   return (
     <div className="mov" data-mov="page" data-mov-state={state}>
+      {loading ? null : <SlimBar c={tc} on={tilesGone} go={go} />}
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
         forLine={ms ? { lead: "for", text: <span data-mov="for" title={ms.title}>{ms.title}</span> } : null}
@@ -527,6 +630,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
         bar={null} />
 
       {loading ? <Skeleton /> : (<>
+        <Tiles ref={tilesRef} c={tc} go={go} nav={navigate} />
         {!hidden ? (
           <div className="mov-why" data-mov="why">
             <ArtSlot name="materials-guide" className="mov-why-art" />
@@ -588,8 +692,15 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
   );
 };
 
-/** loading: the same panels in skeleton, no spinner */
-const Skeleton: React.FC = () => (
+/** loading: the tile row at its final height (the tiles' own boxes, the count and name held by blank lines), then the
+ *  same panels in skeleton, no spinner */
+const SkTile: React.FC = () => (<><span className="mov-ot-r"><i className="mov-sk mov-sk--ic" /></span><span className="mov-ot-n">&nbsp;</span></>);
+const Skeleton: React.FC = () => (<>
+  <div className="mov-ov is-sk" data-mov="tiles-skeleton" aria-hidden="true">
+    <span className="mov-ot"><SkTile /></span>
+    <span className="mov-ot is-wd"><span className="mov-ot-main"><SkTile /></span><span className="mov-ot-in"><SkTile /></span></span>
+    <span className="mov-ot"><SkTile /></span><span className="mov-ot"><SkTile /></span><span className="mov-ot"><SkTile /></span>
+  </div>
   <div className="mov-jr is-sk" data-mov="skeleton" aria-busy="true" aria-label="Loading your materials">
     <i className="mov-sk mov-sk--h" />
     {([["white", 1], ["stone", 3], ["blush", 0], ["white", 3], ["stone", 2], ["navy", 1]] as const).map(([g, n], r) => (
@@ -602,4 +713,4 @@ const Skeleton: React.FC = () => (
       </React.Fragment>
     ))}
   </div>
-);
+</>);

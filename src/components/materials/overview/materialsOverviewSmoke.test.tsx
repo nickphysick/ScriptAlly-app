@@ -15,7 +15,7 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
-import { MaterialsOverviewPage, MO_HEADING, STEPS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -89,6 +89,51 @@ describe("materials overview v2 — the structure", () => {
     expect(legsOf(3)).toEqual([4, 12, 20]);
     expect(fanD([4, 12, 20])).toBe("M12 0V20M4 20H20M4 20V44M12 20V44M20 20V44");
     expect(mergeD([6, 18])).toBe("M6 0V24M18 0V24M6 24H18M12 24V44");
+  });
+});
+
+/* v3 Phase 1 (design-refs/materials-overview-v3.html): the summary tiles under the header, and the slim bar */
+describe("materials overview v3 — the summary tiles", () => {
+  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  const tilesOf = (html: string) => { const a = html.indexOf('data-mov="tiles"'); return html.slice(a, html.indexOf('data-mov="card"', a)); };
+
+  it("five tiles in the ref's order, Comparable titles inside Query letters, before the heading", () => {
+    const html = seeded();
+    const t = tilesOf(html);
+    const order = [...t.matchAll(/data-mov="tile-([a-z]+)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
+    const wrap = t.slice(t.indexOf('data-mov="tile-letters-wrap"'), t.indexOf('data-mov="tile-synopsis"'));
+    expect(wrap).toContain('data-mov="tile-comps"');
+    expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf(MO_HEADING));
+    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopsis", "Also sends", "Packages"]);
+  });
+
+  it("a tile is its icon, its count and its name, and nothing else", () => {
+    const t = tilesOf(seeded());
+    for (const w of ["In use", "to pick", "Open", "mov-flag", "mov-use"]) expect(t, w).not.toContain(w);
+    expect(t.match(/class="mov-ot-i"/g)?.length).toBe(6);
+    expect(t.match(/class="mov-ot-n"/g)?.length).toBe(6);
+    expect((t.match(/class="mov-ot-c"/g)?.length ?? 0) + (t.match(new RegExp(TILE_NONE, "g"))?.length ?? 0)).toBe(6);
+  });
+
+  it("an empty shelf: every count is None yet, and every tile is dashed", () => {
+    const t = tilesOf(renderPage(<MaterialsOverviewPage />, "/materials"));
+    expect(t.match(new RegExp(TILE_NONE, "g"))?.length).toBe(6);
+    expect(t).not.toContain('class="mov-ot-c"');
+    expect(t.match(/is-z/g)?.length).toBe(6);
+  });
+
+  it("the slim bar names all six with short names, and is off until the tiles have gone", () => {
+    const html = seeded();
+    const a = html.indexOf('data-mov="slimbar"');
+    const bar = html.slice(a, html.indexOf("</nav>", a));
+    expect([...bar.matchAll(/data-mov="bar-([a-z]+)"/g)].map((m) => m[1])).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
+    expect([...bar.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Versions", "Letters", "Comps", "Synopsis", "Also sends", "Packages"]);
+    expect(html.slice(html.lastIndexOf("<nav", a), a)).not.toContain("is-on");
+  });
+
+  it("the loading skeleton holds the tile row", () => {
+    expect(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: false })).toContain('data-mov="tiles-skeleton"');
   });
 });
 

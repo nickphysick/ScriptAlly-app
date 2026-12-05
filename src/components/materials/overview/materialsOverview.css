@@ -47,6 +47,71 @@
 .mov .mov-pick svg { width: 18px; height: 18px; flex: none; color: var(--mov-berry); }
 .mov .mov-pick b { font: 600 15px/1.2 var(--sp-serif); }
 
+/* ══ v3 · the summary tiles (ref v18 `.ov`/`.ot`): white, a navy top edge, navy icon, ink numerals; nothing on file is
+   dashed and greyed with "None yet". 30px under the header (the ref's gap — this page's header keeps 30, not 48), 40
+   above the heading. Five across; from 1400px three, Query letters spanning two; below 900px two. The ref's values
+   where the app has no token: the grey #a2978a, the inset's cream #f6f1e8 and its edge #e3dbcf. ══ */
+@media (min-width: 768px) {
+  .mov .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 30px; }
+}
+.mov .mov-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
+.mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.mov .mov-ot:hover { transform: translateY(-4px); box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .16), 0 28px 34px -24px rgba(28, 19, 15, .6); }
+.mov .mov-ot:focus-visible, .mov .mov-ot-main:focus-visible, .mov .mov-ot-in:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 3px; }
+.mov .mov-ot-r { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mov .mov-ot-i { flex: none; display: grid; color: var(--mov-navy); }
+.mov .mov-ot-i svg { width: 44px !important; height: 44px !important; stroke-width: 1.35 !important; }
+.mov .mov-ot-c { display: block; font: 400 64px/.8 var(--sp-type); letter-spacing: -.02em; white-space: nowrap; }
+.mov .mov-ot-n { display: block; margin-top: 22px; font: 400 19px/1.15 var(--sp-type); white-space: nowrap; }
+.mov .mov-ot-zn { font: 400 19px/1.1 var(--sp-type); color: #a2978a; text-align: right; white-space: nowrap; }
+/* nothing on file yet: dashed, no navy edge, no shadow, the icon greyed */
+.mov .mov-ot.is-z { background: var(--mov-card); box-shadow: none; outline: 2px dashed #cfc5b7; outline-offset: -2px; }
+.mov .mov-ot.is-z:hover { background: #fff; box-shadow: 0 22px 30px -24px rgba(28, 19, 15, .45); }
+.mov .mov-ot.is-z .mov-ot-i { color: #a2978a; }
+.mov .mov-ot.is-z .mov-ot-n { color: var(--mov-body); }
+/* Query letters: the wide tile, its own target on the left, Comparable titles inset on the right */
+.mov .mov-ot.is-wd { flex-direction: row; padding: 0; cursor: pointer; }
+.mov .mov-ot-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px 0 0 14px; }
+.mov .mov-ot-in { flex: none; display: flex; flex-direction: column; justify-content: space-between; width: 45%; min-width: 0; margin: 18px 14px 14px 0; padding: 14px 16px; border-radius: 10px; background: #f6f1e8; color: var(--mov-ink); box-shadow: inset 0 0 0 1px #e3dbcf; transition: background-color .2s, box-shadow .2s; }
+.mov .mov-ot-in:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
+.mov .mov-ot-in .mov-ot-i svg { width: 28px !important; height: 28px !important; stroke-width: 1.5 !important; }
+.mov .mov-ot-in .mov-ot-c { font-size: 38px; }
+.mov .mov-ot-in .mov-ot-r { min-height: 30px; }
+.mov .mov-ot-in .mov-ot-n { margin-top: 12px; font-size: 15px; }
+.mov .mov-ot-in .mov-ot-zn { font-size: 16px; }
+.mov .mov-ot-in.is-z { background: none; box-shadow: none; outline: 1.5px dashed #cfc5b7; outline-offset: -1.5px; }
+.mov .mov-ot-in.is-z .mov-ot-i { color: #a2978a; }
+.mov .mov-ot-in.is-z:hover { background: #fff; }
+@media (max-width: 1500px) and (min-width: 1401px) {
+  .mov .mov-ot-in .mov-ot-n { font-size: 14px; }
+  .mov .mov-ot-in { padding-left: 12px; padding-right: 12px; }
+  .mov button.mov-ot, .mov .mov-ot-main { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 1400px) { .mov .mov-ov { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mov .mov-ov .is-wd { grid-column: span 2; } }
+@media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* loading: the same boxes, blank */
+.mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+.mov .mov-ov.is-sk .mov-ot-in { box-shadow: none; background: var(--mov-card); }
+.mov .mov-sk--ic { width: 44px; height: 44px; border-radius: 50%; }
+.mov .mov-ot-in .mov-sk--ic { width: 28px; height: 28px; }
+
+/* the slim bar: a dark pill at the top centre of the stage once the tiles are gone (sticky in a zero-height row, so it
+   rides the page's own scroller and centres on the page); a zero dimmed. Below 1320px icon and number only; below
+   900px none. The ref's peach icon is the app's peach. */
+.mov .mov-sbw { position: sticky; top: 12px; z-index: 36; height: 0; display: flex; justify-content: center; pointer-events: none; }
+.mov .mov-sbar { display: flex; gap: 2px; height: 50px; padding: 6px; border-radius: 999px; background: var(--ink-shell); box-shadow: 0 0 0 1px rgba(244, 238, 229, .14), 0 18px 34px -14px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(-18px); visibility: hidden; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s linear .22s; }
+.mov .mov-sbar.is-on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s; }
+.mov .mov-sbar button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 19px; color: rgba(244, 238, 229, .86); font: 400 15px/1 var(--sp-serif); white-space: nowrap; }
+.mov .mov-sbar button:hover { background: rgba(244, 238, 229, .12); color: #fffaf3; }
+.mov .mov-sbar button:focus-visible { outline: 2px solid var(--mov-cream); outline-offset: 2px; }
+.mov .mov-sbar svg { width: 16px !important; height: 16px !important; flex: none; color: var(--mov-peach); }
+.mov .mov-sbar b { font: 400 18px/1 var(--sp-type); color: #fffaf3; }
+.mov .mov-sbar button.is-none { opacity: .55; }
+.mov .mov-sbar button.is-none b { color: rgba(244, 238, 229, .5); }
+@media (max-width: 1320px) { .mov .mov-sbar button span { display: none; } }
+@media (max-width: 900px) { .mov .mov-sbw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in, .mov .mov-sbar { transition: none; } .mov .mov-ot:hover { transform: none; } }
+
 /* ── the banner: what an agent sees ── */
 .mov .mov-why { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; padding: 22px 28px 22px 24px; border-radius: 16px; background: var(--mov-blush); box-shadow: inset 0 0 0 1px #edd3d7; }
 .mov .mov-why-art { flex: none; width: 132px; margin: 0; }
