@@ -1,0 +1,17 @@
+[
+ {
+  "where": "the notice is there",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "under the heading",
+  "ok": true,
+  "detail": "{\"hd\":836.03125,\"nt\":856.03125}"
+ },
+ {
+  "where": "above the columns",
+  "ok": true,
+  "detail": "{\"nt\":920.03125,\"cl\":960.03125}"
+ }
+]

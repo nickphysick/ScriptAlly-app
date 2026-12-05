@@ -10,7 +10,7 @@
   "detail": "0"
  },
  {
-  "where": "cards above 216 do not scroll; held at 216 the box scrolls",
+  "where": "cards at least 216: the tree box does not scroll and clips nothing",
   "ok": true,
   "detail": "{\"sw\":1424,\"cw\":1424,\"doc\":0,\"scroll\":\"false\",\"cardW\":268,\"bsw\":1302,\"bcw\":1302}"
  },

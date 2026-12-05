@@ -71,6 +71,9 @@ export function viewPos(inView: readonly number[], total: number): string {
 
 export interface SampleRow { label: string; icon: MaterialIconKind | "full" | null; n: number }
 
+/** The last line for counted queries that record no opening sample (Versions v8 follow-up, 5 Dec). */
+export const NO_SAMPLE = "No sample recorded";
+
 /** The sample item that went with a query, or null (the same test as lib/sentSample `sampleOfMaterials`). */
 const openingItem = (q: Pick<Query, "materialsWanted">): string | QueryMaterial | null => {
   for (const it of (q.materialsWanted ?? []) as (string | QueryMaterial)[]) if (isSampleItem(it) && sampleOfItem(it)) return it;
@@ -79,7 +82,8 @@ const openingItem = (q: Pick<Query, "materialsWanted">): string | QueryMaterial 
 
 /**
  * One row per sample label, most-sent first (ties keep the order first met): the sample each counted query went with,
- * then a partial and the full manuscript sent after a request.
+ * then a partial and the full manuscript sent after a request. Counted queries that record no opening sample are one
+ * last line, "No sample recorded" (no icon), so the opening lines plus it equal the version's sent.
  */
 export function samplesSent(queries: readonly Query[], rows: ReadonlyMap<string, AnalyticsRow>): SampleRow[] {
   const out = new Map<string, SampleRow>();
@@ -87,10 +91,12 @@ export function samplesSent(queries: readonly Query[], rows: ReadonlyMap<string,
     const r = out.get(label);
     if (r) r.n++; else out.set(label, { label, icon, n: 1 });
   };
+  let none = 0;
   for (const q of queries) {
     if (!counts(q)) continue;
     const it = openingItem(q);
     if (it) bump(formatQueryMaterial(it), materialIconKind(it));
+    else none++;
     const row = rows.get(q.id);
     if (row?.stageMs?.[QueryStatus.PARTIAL_SENT] != null) {
       const kind = materialIconKind({ material: SAMPLE_MATERIAL, type: q.materialsRequestedType, quantity: q.materialsRequestedQuantity } as QueryMaterial);
@@ -98,5 +104,6 @@ export function samplesSent(queries: readonly Query[], rows: ReadonlyMap<string,
     }
     if (row?.fullSentMs != null) bump("Full manuscript", "full");
   }
-  return [...out.values()].map((r, i) => ({ r, i })).sort((a, b) => b.r.n - a.r.n || a.i - b.i).map((x) => x.r);
+  const ranked = [...out.values()].map((r, i) => ({ r, i })).sort((a, b) => b.r.n - a.r.n || a.i - b.i).map((x) => x.r);
+  return none ? [...ranked, { label: NO_SAMPLE, icon: null, n: none }] : ranked;
 }

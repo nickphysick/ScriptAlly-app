@@ -95,7 +95,8 @@ async function query(book, stamp, sent, steps, status) {
   await U(`queries/${id}`).set({
     id, userId: uid, manuscriptId: book, agentId: `vv7-ag-${ag}`, packageId: "", status, dateSent: noon(sent), personalisationNotes: "", sendMethod: "Email",
     ...(stamp ? { bookVersionId: stamp } : {}),
-    materialsWanted: [{ material: "Query Letter" }, { material: "Sample Pages", ...open }],
+    /* Versions v8 follow-up: every seventh query has no sample recorded ("No sample recorded") */
+    materialsWanted: qn % 7 === 0 ? [{ material: "Query Letter" }] : [{ material: "Query Letter" }, { material: "Sample Pages", ...open }],
     ...(partialSent ? { materialsRequestedType: "pages", materialsRequestedQuantity: 50 } : {}),
     ...(at("Partial Requested") ? { partialRequestedDate: noon(at("Partial Requested")) } : {}),
     ...(at("Full Requested") ? { fullRequestedDate: noon(at("Full Requested")) } : {}),
@@ -181,6 +182,7 @@ async function facts() {
           withdrawn: qsAll.filter((q) => q.manuscriptId === book && q.status === "Withdrawn" && of(q) === v.id).length,
           /* Versions v8: the opening samples by type:quantity, and the sends after a request, from the raw documents */
           opening: mine.reduce((o, q) => { const it = (q.materialsWanted ?? []).find((x) => x.material === "Sample Pages"); if (it) { const k = `${it.type}:${it.quantity}`; o[k] = (o[k] ?? 0) + 1; } return o; }, {}),
+          noSample: mine.filter((q) => !(q.materialsWanted ?? []).some((x) => x.material === "Sample Pages")).length,
           partialSent: mine.filter((q) => hist(q).includes("Partial Sent")).length,
           fullSent: mine.filter((q) => hist(q).includes("Full Sent")).length };
       }),

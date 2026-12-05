@@ -28,7 +28,7 @@ lock, as built.
    Name and Started from (default the version in use) side by side; "What did you change?" as a list. Enter adds a
    change; a multi-line paste adds one per line with bullets and list numbers stripped; Backspace in the empty box
    pulls the last change back to edit; Enter in Name moves to the changes; Enter in the empty changes box saves when
-   valid. At most 8 changes of 80 characters. Errors are inline ("Give it a name first." / "Add at least one
+   valid. At most 8 changes of 80 characters. Name, Started from and the change box are each at least 44 tall (VV8-17). Errors are inline ("Give it a name first." / "Add at least one
    change."), never a toast, and write nothing. The draft lives on the page, so it survives every re-render.
 2. Save: `saveNewVersion` + v7's `keepInUse`; the new column is selected, brought into view (sideways and on the
    page), stamped SAVED, and the cursor goes to its "Add a change". Toast "{name} saved." with Undo
@@ -47,12 +47,14 @@ lock, as built.
 6. Samples sent (`lib/versionsV8` `samplesSent`): the opening sample each counted query went with (named by
    `formatQueryMaterial`, drawn by `materialIconKind`), a partial sent after a request (Partial Sent on the activity
    log, named by `partialAsked`), the full manuscript sent (`fullSentMs`); most-sent first; "None yet." when unsent.
-   Withdrawn left out, as everywhere on the page.
+   Counted queries that record no opening sample are one last line, "No sample recorded" (same row, no icon), so the
+   opening lines plus it equal the version's sent (follow-up, 5 Dec; VV8-9). Withdrawn left out, as everywhere.
 7. Who it's gone to: newest first, Withdrawn left out, so "{n} queries" is the figure's sent. A row opens the query
    card; the swap button beside it opens a popover ("Which version went to {agent}? It's counted under {name} now.")
    listing the other live versions with "saved {laterBy} after you sent it" where it was; picking one is one batch,
    toast "{agent} now counts towards {name}." with Undo. It replaces v7's Picker dialog.
-8. The tree: in its container with its heading and line; a card, line or link selects and scrolls the page up to the
+8. The tree: in its container with its heading and line (side padding 28, 16 below 1320 wide, so the four
+   generations fit at 1280 without sideways scroll — the tree lays out against the container's inner width; VV7-8); a card, line or link selects and scrolls the page up to the
    column; arrow keys select without scrolling the page. The timeline: a row selects and brings the column into view
    sideways only.
 9. Section headings are Special Elite 32 (an agreed exception for this page). Art slots: `versions-making-changes`,
