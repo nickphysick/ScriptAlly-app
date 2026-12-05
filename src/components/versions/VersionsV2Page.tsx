@@ -51,7 +51,8 @@ import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, commas, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
-import { V7DayOne, V7Shelf } from "./v7/V7Parts";
+import { V7Shelf } from "./v7/V7Parts";
+import { V9DayOne } from "./v9/V9DayOne";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
 import { SectionHead, V8Notice, scrollerOf } from "./v8/V8Parts";
@@ -389,7 +390,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
-              {ms && collectionsReady && fresh ? <V7DayOne /> : null}
+              {ms && collectionsReady && fresh ? <V9DayOne onNew={() => openNew(null)} disabled={locked} /> : null}
 
               {ms && !fresh ? (
                 <>

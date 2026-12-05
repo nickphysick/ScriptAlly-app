@@ -172,7 +172,6 @@
 .ql5-pop .v8-mv em { font-style: normal; font-weight: 400; font-size: 13.5px; color: var(--sp-quiet); }
 
 /* ══ the page's rhythm (the ref's v8.4 "room between sections"): 80–88 between sections ══ */
-.vv7 .v7-dayone { margin-top: 28px; }
 /* "How your versions connect": the tree in a container — a 1px border, radius 20, a faint white fill */
 .vv7 .v8-tsec { margin-top: 80px; padding: 28px 28px 18px; border: 1px solid #d8cfc2; border-radius: 20px; background: rgba(255, 255, 255, .4); }
 .vv7 .v8-tsec > .v8-sec { margin: 0 0 12px; }

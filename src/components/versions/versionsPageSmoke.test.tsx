@@ -103,22 +103,37 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).not.toContain('data-vv8="composer"');
     expect(text(h)).not.toContain("Making changes?");
   });
-  it("day one, with queries out: the header, the card and the three step cards; no notice, no columns, no tree", () => {
+  it("day one, with queries out: the header, the first card, the three step cards, the example; no notice, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
     const h = render();
     expect(h).toContain('data-state="pre"');
     const t = text(h);
     expect(h).toContain('data-vv7="title">No versions yet<');
     expect(h).toContain('data-vv7="day-one"');
-    /* Versions v9: no card on day one either (the panel opens from the header's "+ New version") */
+    /* Versions v9: no composer card; the order is header → the first card → the three steps → the example */
     expect(h).not.toContain('data-vv8="composer"');
-    expect(h.indexOf('data-vv7="day-one"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
+    expect(h.indexOf('data-vv9="first-card"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
+    expect(h.indexOf('data-vv7="day-one"')).toBeGreaterThan(h.indexOf('data-vv9="first-card"'));
+    expect(h.indexOf('data-vv9="example"')).toBeGreaterThan(h.indexOf('data-vv7="day-one"'));
+    expect(t).toContain("Create your first version");
+    expect(t).toContain("Save a new version of your manuscript here.");
+    expect(h).toMatch(/data-vv9="first-new"[^>]*>\+ New version</);
+    expect(t).toContain("Tweak it. Send it. See what lands.");
     expect(t).not.toContain("Create another");
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
     expect(h).not.toContain('data-vv8="notice"');
-    expect(h).not.toContain('data-vv8="col"');
     expect(h).not.toContain('data-vv7="tree"');
+    expect(h).not.toContain('data-vv7="timeline"');
+    /* the example: inert and hidden, the fixed manuscript, never the writer's; its columns are the only columns */
+    const ex = h.slice(h.indexOf('data-vv9="example-in"'));
+    expect(h).toMatch(/inert="" aria-hidden="true" data-vv9="example-in"/);
+    expect(ex).toContain("The Glass Orchard");
+    expect(ex).toContain("An example manuscript");
+    expect(ex).not.toContain("Harbour of Glass");
+    expect(ex).not.toContain('data-vv8="ws-nav"');
+    expect((h.match(/data-vv8="col" data-id/g) ?? []).length).toBe(3);
+    expect(h.indexOf('data-vv8="col"')).toBeGreaterThan(h.indexOf('data-vv9="example-in"'));
   });
   it("day one, nothing sent: the same step cards", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [] };
