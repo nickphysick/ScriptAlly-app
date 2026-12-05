@@ -91,9 +91,19 @@ describe("samplesSent", () => {
     const qs = [Q("a", ch3), Q("b", p50), Q("c", ch3)];
     expect(pick(samplesSent(qs, new Map()))).toEqual([["First 3 chapters", 2], ["First 50 pages", 1]]);
   });
-  it("leaves out a query that records no sample, and Withdrawn", () => {
-    const qs = [Q("a", ch3), Q("b", []), Q("c", ch3, { status: QueryStatus.WITHDRAWN })];
-    expect(pick(samplesSent(qs, new Map()))).toEqual([["First 3 chapters", 1]]);
+  it("counts a query that records no sample on a last \"No sample recorded\" line; Withdrawn is left out", () => {
+    const qs = [Q("a", ch3), Q("b", []), Q("c", ch3, { status: QueryStatus.WITHDRAWN }), Q("d", undefined)];
+    expect(pick(samplesSent(qs, new Map()))).toEqual([["First 3 chapters", 1], ["No sample recorded", 2]]);
+  });
+  it("keeps \"No sample recorded\" last even when it is the most, with no icon; opening lines plus it equal sent", () => {
+    const qs = [Q("a", ch3), Q("b", []), Q("c", []), Q("d", [{ material: "Synopsis" }] as unknown as Query["materialsWanted"])];
+    const out = samplesSent(qs, new Map());
+    expect(pick(out)).toEqual([["First 3 chapters", 1], ["No sample recorded", 3]]);
+    expect(out[out.length - 1].icon).toBeNull();
+    expect(out.reduce((s, r) => s + r.n, 0)).toBe(qs.length);
+  });
+  it("has no \"No sample recorded\" line when every query records one", () => {
+    expect(pick(samplesSent([Q("a", ch3), Q("b", p50)], new Map())).map((r) => r[0])).not.toContain("No sample recorded");
   });
   it("counts a partial sent after a request by what was asked, and the full manuscript", () => {
     const qs = [

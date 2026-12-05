@@ -13,7 +13,8 @@
  *   VV8-6  a saved version gets a column, selected and in view, with the cursor in its "Add a change"
  *   VV8-7  the card's typed values survive selecting another column
  *   VV8-8  adding and removing a change each write once; Undo restores; the last change has no remove button
- *   VV8-9  each column's opening-sample counts sum to its sent; every label is the app's own formatter's
+ *   VV8-9  each column's opening-sample counts plus its "No sample recorded" line sum to its sent; every label is
+ *          the app's own formatter's; the no-sample line is last and only where a query has none (follow-up, 5 Dec)
  *   VV8-10 each column's "{n} queries" equals its figure's sent and the fixture's; no Withdrawn row
  *   VV8-11 the swap moves a query: figures, samples and lists follow; the late line shows for a later version; Undo
  *   VV8-12 icon buttons show their label on hover and on keyboard focus; no title attribute
@@ -21,6 +22,7 @@
  *   VV8-14 the tree and the timeline select the same column; the navy path ends at it; the timeline never scrolls the page
  *   VV8-15 the three section headings compute to 32px; the gaps between sections are at least 80
  *   VV8-16 the notice sits between the section heading and the columns
+ *   VV8-17 the card's Name, Started from and change fields are each at least 44px tall (follow-up, 5 Dec)
  *
  * ⚠️ EXPECTED VALUES COME FROM THE FIXTURE'S OWN ARITHMETIC (`vv7Emu.mjs facts`); labels come from the app's own
  *    formatters (lib/materials `formatQueryMaterial`, lib/qcCardStory `partialAsked`), imported, never restated.
@@ -40,7 +42,7 @@ test.describe.configure({ mode: process.env.VV8_MUTATE ? "default" : "serial" })
 test.setTimeout(300_000);
 const DIR = "reports/versions-v8";
 const MUT = process.env.VV8_MUTATE ?? "";
-const LOCKS = Array.from({ length: 16 }, (_, i) => `VV8-${i + 1}`);
+const LOCKS = Array.from({ length: 17 }, (_, i) => `VV8-${i + 1}`);
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV8_SHOTS === "1";
@@ -50,7 +52,7 @@ const TIP_FROM = "The version you made these changes to. Your new version is joi
 const TIP_CHANGES = "Each change is listed on the version, so you can tell your versions apart and see what was different about the ones agents asked to read more of.";
 const ROWS = ["tile", "fig", "diff", "samples", "who"];
 const emu = (...a: string[]): string => execFileSync("node", ["tests/e2e/vv7Emu.mjs", ...a], { encoding: "utf8" }).trim().split("\n").pop()!;
-type FV = { id: string; num: number; name: string; original: boolean; archived: boolean; parentId: string | null; saved: string; changes: string[]; sent: number; more: number; full: number; withdrawn: number; opening: Record<string, number>; partialSent: number; fullSent: number };
+type FV = { id: string; num: number; name: string; original: boolean; archived: boolean; parentId: string | null; saved: string; changes: string[]; sent: number; more: number; full: number; withdrawn: number; opening: Record<string, number>; noSample: number; partialSent: number; fullSent: number };
 type Facts = Record<string, { inUse: string | null; unrecorded: number; versions: FV[] }>;
 let F: Facts;
 const BOOK = "vv7-ms";
@@ -138,6 +140,8 @@ async function keyFocus(page: Page, sel: string) {
 }
 const openingLabel = (k: string) => { const [type, q] = k.split(":"); return formatQueryMaterial({ material: "Sample Pages", type: type as "pages", quantity: Number(q) }); };
 const PARTIAL = partialAsked({ materialsRequestedType: "pages", materialsRequestedQuantity: 50 });
+const NO_SAMPLE = "No sample recorded"; // restated ON PURPOSE (the brief's words)
+const noSampleN = (c: { samples: { label: string; n: number }[] } | undefined) => c?.samples.find((s) => s.label === NO_SAMPLE)?.n ?? 0;
 
 test.beforeAll(() => {
   console.log(emu("seed"));
@@ -147,11 +151,12 @@ test.beforeAll(() => {
   expect(live().filter((v) => v.withdrawn > 0).length, "fixture: Withdrawn queries on live versions").toBeGreaterThan(0);
   expect(live().filter((v) => v.partialSent > 0 && v.fullSent > 0).length, "fixture: a version with a partial and a full sent").toBeGreaterThan(0);
   expect(live().filter((v) => v.changes.length === 1).length, "fixture: a version with one change").toBeGreaterThan(0);
+  expect(live().filter((v) => v.noSample > 0).length, "fixture: a version with a query that has no sample recorded").toBeGreaterThan(0);
 });
 
 for (const vp of VPS) {
   test.describe(`VV8 @ ${vp.width}`, () => {
-    test("the page at rest: VV8-1, 2, 3, 9, 10, 12, 13, 15, 16", async ({ page }) => {
+    test("the page at rest: VV8-1, 2, 3, 9, 10, 12, 13, 15, 16, 17", async ({ page }) => {
       await openBook(page, BOOK, vp);
       await shot(page, `01-everyday-${vp.width}`);
       if (M("VV8-1")) await css(page, ".vv7 .v8-cmp { background: repeating-linear-gradient(135deg, #f4e1d8 0 16px, #eed3c8 16px 32px) !important; }");
@@ -162,6 +167,7 @@ for (const vp of VPS) {
       if (M("VV8-12")) await css(page, ".vv7 .v8-ia[data-tip]::after { opacity: 0 !important; }");
       if (M("VV8-13")) await css(page, ".vv7 .v8-inf[data-tip]::after { display: none !important; }");
       if (M("VV8-15")) await css(page, ".vv7 .v8-tsec { margin-top: 24px !important; }");
+      if (M("VV8-17")) await css(page, ".vv7 .v8-cf > input, .vv7 .v8-cf > select { flex: 1 1 0% !important; }");
       if (M("VV8-16")) await page.evaluate(() => { const n = document.querySelector('[data-vv2="page"] [data-vv8="notice"]'), c = document.querySelector('[data-vv2="page"] [data-vv8="cols"]'); if (n && c) c.after(n); });
       await page.waitForTimeout(500);
       const cs = await colsNow(page);
@@ -214,13 +220,18 @@ for (const vp of VPS) {
         const keys = Object.keys(v.opening);
         const opening = (c?.samples ?? []).filter((s) => keys.some((k) => openingLabel(k) === s.label));
         if (!v.sent) { L9.check(`${v.name}: "None yet."`, (await page.locator(`${col(v.id)} [data-vv8="samples-none"]`).innerText().catch(() => "")) === "None yet." && !c?.samples.length, JSON.stringify(c?.samples)); continue; }
-        L9.check(`${v.name}: opening samples sum to sent (${v.sent})`, opening.reduce((s, x) => s + x.n, 0) === v.sent, JSON.stringify(c?.samples));
+        const ns = noSampleN(c);
+        L9.check(`${v.name}: opening samples + "${NO_SAMPLE}" sum to sent (${v.sent})`, opening.reduce((s, x) => s + x.n, 0) + ns === v.sent, JSON.stringify(c?.samples));
+        L9.check(`${v.name}: "${NO_SAMPLE}" ${v.noSample}${v.noSample ? ", the last line" : ", no line"}`,
+          v.noSample ? ns === v.noSample && c?.samples[c.samples.length - 1]?.label === NO_SAMPLE : !c?.samples.some((s) => s.label === NO_SAMPLE), JSON.stringify(c?.samples));
         L9.check(`${v.name}: each opening label and count is the fixture's, named by formatQueryMaterial`, keys.length > 0 && keys.every((k) => opening.find((s) => s.label === openingLabel(k))?.n === v.opening[k]), `${JSON.stringify(v.opening)} vs ${JSON.stringify(opening)}`);
         const ps = c?.samples.find((s) => s.label === PARTIAL)?.n ?? 0, fs = c?.samples.find((s) => s.label === "Full manuscript")?.n ?? 0;
         L9.check(`${v.name}: "${PARTIAL}" ${v.partialSent}, "Full manuscript" ${v.fullSent}`, ps === v.partialSent && fs === v.fullSent, `${ps}, ${fs}`);
-        L9.check(`${v.name}: most-sent first`, (c?.samples ?? []).every((s, i, a) => !i || a[i - 1].n >= s.n), JSON.stringify(c?.samples.map((s) => s.n)));
+        const ranked = (c?.samples ?? []).filter((s) => s.label !== NO_SAMPLE);
+        L9.check(`${v.name}: most-sent first (the no-sample line aside)`, ranked.every((s, i, a) => !i || a[i - 1].n >= s.n), JSON.stringify(ranked.map((s) => s.n)));
       }
-      L9.done(13);
+      L9.check("the fixture has a version with no sample recorded", live().some((v) => v.noSample > 0), "");
+      L9.done(18);
 
       /* VV8-10 — who's count is the figure's sent; no Withdrawn row */
       const L10 = new Ledger(`VV8-10-${vp.width}`);
@@ -283,6 +294,14 @@ for (const vp of VPS) {
       }
       await page.mouse.move(2, 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       L13.done(4);
+
+      /* VV8-17 — the card's fields at least 44 tall */
+      const L17 = new Ledger(`VV8-17-${vp.width}`);
+      for (const probe of ["c-name", "c-from", "c-ch"]) {
+        const h = await page.locator(vis(`[data-vv8="${probe}"]`)).evaluate((e) => e.getBoundingClientRect().height).catch(() => -1);
+        L17.check(`${probe} at least 44px tall`, h >= 44 - 0.5, h.toFixed(1));
+      }
+      L17.done(3);
     });
 
     test("selection: VV8-7, 14", async ({ page }) => {
@@ -474,7 +493,7 @@ test.describe("VV8 journeys @ 1512", () => {
     for (const v of [from, to]) {
       const f = byId(v.id, F2), c = cs.find((x) => x.id === v.id)!;
       L.check(`${v.name}: figure, count and list follow (${f.sent})`, f.sent === v.sent + (v.id === to.id ? 1 : -1) && c.fig.endsWith(`of ${f.sent} asked for more`) && c.whoN === `${f.sent} queries` && c.qrows.length === f.sent, `${c.fig} · ${c.whoN} · ${c.qrows.length}`);
-      L.check(`${v.name}: opening samples sum to ${f.sent}`, c.samples.filter((s) => !/^First \d+ pages$|Full manuscript/.test(s.label) || Object.keys(f.opening).some((k) => openingLabel(k) === s.label)).filter((s) => Object.keys(f.opening).some((k) => openingLabel(k) === s.label)).reduce((s, x) => s + x.n, 0) === f.sent, JSON.stringify(c.samples));
+      L.check(`${v.name}: opening samples + "${NO_SAMPLE}" sum to ${f.sent}`, c.samples.filter((s) => Object.keys(f.opening).some((k) => openingLabel(k) === s.label)).reduce((s, x) => s + x.n, 0) + noSampleN(c) === f.sent, JSON.stringify(c.samples));
     }
     L.check(`the row is now in ${to.name}'s list`, cs.find((x) => x.id === to.id)!.qrows.includes(qid) && !cs.find((x) => x.id === from.id)!.qrows.includes(qid), "");
     await toastUndo(page);

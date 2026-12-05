@@ -251,11 +251,9 @@ for (const vp of VPS) {
       const a = await ov();
       L8.check("no horizontal overflow in the scroller", a.sw <= a.cw + 1, `${a.sw} vs ${a.cw}`);
       L8.check("none in the document", a.doc <= 1, String(a.doc));
-      /* re-pointed for Versions v8: the tree now sits in a padded container, so at 1280 its box is ~22px too narrow
-         for the cards above the minimum. The rule is the tree's own: wider than the minimum → no scroll; held AT the
-         minimum → the box scrolls (and the page still does not) */
-      L8.check(`cards above ${CARD_MIN} do not scroll; held at ${CARD_MIN} the box scrolls`,
-        (a.cardW > CARD_MIN && a.scroll === "false" && a.bsw <= a.bcw + 1) || (a.cardW === CARD_MIN && a.scroll === "true" && a.bsw > a.bcw), JSON.stringify(a));
+      /* Versions v8 follow-up (5 Dec): inside v8's tree container (side padding 16 below 1320) the fixture's four
+         generations fit at 1280 and 1512 with cards of at least the minimum: no sideways scroll, nothing clipped */
+      L8.check(`cards at least ${CARD_MIN}: the tree box does not scroll and clips nothing`, a.cardW >= CARD_MIN && a.scroll === "false" && a.bsw <= a.bcw + 1, JSON.stringify(a));
       /* squeeze the box until the cards would go under the minimum: now, and only now, it scrolls sideways */
       await css(page, '.vv7 [data-vv7="tree-box"] { max-width: 700px; }'); await page.waitForTimeout(600);
       const b = await ov();

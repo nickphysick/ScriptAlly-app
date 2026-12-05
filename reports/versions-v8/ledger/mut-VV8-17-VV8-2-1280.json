@@ -1,0 +1,22 @@
+[
+ {
+  "where": "one column per live version",
+  "ok": true,
+  "detail": "5 vs 5"
+ },
+ {
+  "where": "three columns wholly in view",
+  "ok": true,
+  "detail": "bv-0:true bv-1:true bv-2:true bv-3:false bv-4:false"
+ },
+ {
+  "where": "no horizontal overflow in the page",
+  "ok": true,
+  "detail": "{\"sw\":1192,\"cw\":1192,\"doc\":0}"
+ },
+ {
+  "where": "the in-use column is selected and in view on load",
+  "ok": true,
+  "detail": "{\"sel\":true,\"inBox\":true}"
+ }
+]

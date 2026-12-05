@@ -1,0 +1,52 @@
+[
+ {
+  "where": "the fixture has Withdrawn queries to leave out",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Original: \"14 queries\" = figure's sent = rows",
+  "ok": true,
+  "detail": "14 queries · 1 of 14 asked for more · 14 rows"
+ },
+ {
+  "where": "Original: no Withdrawn row",
+  "ok": true,
+  "detail": "No Response,Queried,No Response,Queried,No Response,Rejected,Rejected,Rejected,Rejected,Rejected,Rejected,Rejected,Rejected,Partial Sent"
+ },
+ {
+  "where": "Prologue cut: \"12 queries\" = figure's sent = rows",
+  "ok": true,
+  "detail": "12 queries · 3 of 12 asked for more · 12 rows"
+ },
+ {
+  "where": "Prologue cut: no Withdrawn row",
+  "ok": true,
+  "detail": "No Response,Queried,No Response,Queried,Rejected,Rejected,Rejected,Rejected,Rejected,Partial Requested,Partial Requested,Full Sent"
+ },
+ {
+  "where": "Fast-paced opening: \"9 queries\" = figure's sent = rows",
+  "ok": true,
+  "detail": "9 queries · 3 of 9 asked for more · 9 rows"
+ },
+ {
+  "where": "Fast-paced opening: no Withdrawn row",
+  "ok": true,
+  "detail": "Queried,No Response,Queried,No Response,Queried,Rejected,Partial Requested,Partial Requested,Full Sent"
+ },
+ {
+  "where": "World-building first: \"6 queries\" = figure's sent = rows",
+  "ok": true,
+  "detail": "6 queries · 0 of 6 asked for more · 6 rows"
+ },
+ {
+  "where": "World-building first: no Withdrawn row",
+  "ok": true,
+  "detail": "No Response,Rejected,Rejected,Rejected,Rejected,Rejected"
+ },
+ {
+  "where": "Dual timeline: not sent, no rows",
+  "ok": true,
+  "detail": "Not sent yet"
+ }
+]
