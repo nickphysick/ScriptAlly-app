@@ -132,6 +132,17 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(html.slice(html.lastIndexOf("<nav", a), a)).not.toContain("is-on");
   });
 
+  it("step 1 is one row: the drawing, the heading, then the manuscript card, all in the panel's top row", () => {
+    const html = seeded();
+    const s1 = html.slice(html.indexOf('data-mov="s1"'), html.indexOf('data-mov="s2"'));
+    expect(html).toContain(`class="mov-pn is-white is-one" data-mov="s1"`);
+    const top = s1.slice(s1.indexOf("mov-pn-top"), s1.indexOf('data-mov-wire="1-down"'));
+    const at = (x: string) => top.indexOf(x);
+    expect(at('data-mov="art"')).toBeGreaterThan(-1);
+    expect(at('data-mov="art"')).toBeLessThan(at("Your manuscript"));
+    expect(at("Your manuscript")).toBeLessThan(at('data-mov="manuscript"'));
+  });
+
   it("the loading skeleton holds the tile row", () => {
     expect(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: false })).toContain('data-mov="tiles-skeleton"');
   });

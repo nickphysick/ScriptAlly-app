@@ -127,8 +127,8 @@ type Tone = "stone" | "navy" | "pink" | "harb" | "gap";
 
 /** a step: its own rounded panel; the number (or the sample's ring) on its top edge, on the trunk; a drawing beside
  *  the heading, on the step's own side (left, right, left, right, left, right down the page) */
-const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; children?: React.ReactNode }> =
-  ({ id, ground, inText, children }) => {
+const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; third?: React.ReactNode; cls?: string; children?: React.ReactNode }> =
+  ({ id, ground, inText, third, cls, children }) => {
     const s = step(id);
     const art = <div className="mov-pn-art" data-mov="art"><ArtSlot name={s.art} className="mov-art" /></div>;
     const text = (
@@ -139,9 +139,9 @@ const Panel: React.FC<{ id: StepId; ground: Ground; inText?: React.ReactNode; ch
       </div>
     );
     return (
-      <section className={`mov-pn is-${ground}`} data-mov={id} data-step={id}>
+      <section className={`mov-pn is-${ground}${cls ? ` ${cls}` : ""}`} data-mov={id} data-step={id}>
         {s.n ? <i className="mov-pn-no" aria-hidden="true">{s.n}</i> : <i className="mov-pn-dot" aria-hidden="true" />}
-        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}</> : <>{text}{art}</>}</div>
+        <div className={`mov-pn-top is-${s.side}`}>{s.side === "l" ? <>{art}{text}{third}</> : <>{text}{art}{third}</>}</div>
         {children}
       </section>
     );
@@ -617,8 +617,8 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
           {active ? <JourneyNav on={navOn} go={goStep} /> : null}
 
-          <Panel id="s1" ground="white">
-            {msHero}
+          {/* v3: one row — the drawing, the heading, the manuscript card (`third`, in the top row) */}
+          <Panel id="s1" ground="white" cls="is-one" third={msHero}>
             <Wire d="M12 0V44" h={44} probe="1-down" />
           </Panel>
           <Trunk probe="1-2" />
