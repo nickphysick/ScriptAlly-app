@@ -1,0 +1,27 @@
+[
+ {
+  "where": "every section is on the page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no Making changes card (Versions v9)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "columns → tree → timeline → shelf, top to bottom",
+  "ok": true,
+  "detail": "411 < 1453 < 2327 < 2981"
+ },
+ {
+  "where": "no founding band",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no hatched pink anywhere on the page",
+  "ok": false,
+  "detail": "span.v9-msc"
+ }
+]

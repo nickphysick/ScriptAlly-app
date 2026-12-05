@@ -6,10 +6,10 @@
  * no sheet. The layout is lib/versionsV7's `treeLayout`; every figure is lib/versionsV2's `versionFacts`.
  *
  * ⚠️ EVERY CARD HAS THE SAME FOUR ROWS AND THE SAME HEIGHT (TREE_CARD_H), and nothing sits outside its box: the band
- *    (disc + name, two lines at most), "{more} of {sent} asked for more" / "Not sent yet", the bands funnel with its four
- *    counts, and the footer ("{n} changes" / "Where you started"; the In use pill on the version in use). The card never
+ *    (disc + name, two lines at most), "{more} of {sent} asked for more" / "Not sent yet", v9's three steps (none when
+ *    nothing is sent), and the footer ("{n} changes" / "Where you started"; the In use pill on the version in use). The card never
  *    shows the changes themselves, the saved date or the word count: those are the hover popover's and the sheet's.
- * ⚠️ EVERY FUNNEL IS DRAWN TO ONE SCALE: the most-sent live version's sent (`scaleMax`, the page's).
+ * ⚠️ EACH CARD'S STEPS ARE ITS OWN VERSION'S SHARES (Versions v9 removed the shared funnel scale).
  * ⚠️ THE CARD'S SELECT BUTTON LIES OVER THE CARD; the changes link and the In use pill are buttons above it, never inside
  *    it (as Query letters v5's card: no nested interactive content).
  * ⚠️ CARD WIDTH = min(276, share of the box), never under 216; below that the TREE BOX scrolls sideways, never the page.
@@ -23,7 +23,8 @@ import type { VersionsModel } from "../../../lib/versionsV2";
 import { factsCounts } from "../../../lib/versionsV6";
 import { TREE_GAP, cardWidth, changesWord, connectorPath, pathToRoot, treeLayout, treeMove, type TreeLayout } from "../../../lib/versionsV7";
 import { I, Postmark } from "../../letters/v5/LettersV5";
-import { Disc, VFunnel } from "./V7Parts";
+import { Disc } from "./V7Parts";
+import { V9Steps } from "../v9/V9Steps";
 
 /** Every card's height, and the gap between rows. */
 export const TREE_CARD_H = 278;
@@ -38,7 +39,6 @@ export interface V7TreeProps {
   m: VersionsModel;
   layout: TreeLayout;
   sel: string | null;
-  scaleMax: number;
   stamp: { id: string; word: string; n: number } | null;
   usePopOpen: boolean;
   onSelect: (id: string, how: "card" | "key" | "link" | "line") => void;
@@ -66,7 +66,7 @@ const ChangesPop: React.FC<{ anchor: HTMLElement; from: string; to: string; chan
   );
 };
 
-export const V7Tree: React.FC<V7TreeProps> = ({ m, layout: t, sel, scaleMax, stamp, usePopOpen, onSelect, onUsePop }) => {
+export const V7Tree: React.FC<V7TreeProps> = ({ m, layout: t, sel, stamp, usePopOpen, onSelect, onUsePop }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const [avail, setAvail] = useState(1336);
   useLayoutEffect(() => {
@@ -168,12 +168,7 @@ export const V7Tree: React.FC<V7TreeProps> = ({ m, layout: t, sel, scaleMax, sta
               </span>
               <span className="v7-body">
                 <span className="v7-fig" data-vv7="card-fig">{c.sent ? <><b>{c.more}</b> of <b>{c.sent}</b> asked for more</> : "Not sent yet"}</span>
-                <span className={`v7-face${c.sent ? "" : " is-ghost"}`}>
-                  <VFunnel c={c} W={240} H={40} base={scaleMax} gap="#fff" gapW={3} ghost={!c.sent} probe="card-funnel" />
-                  <span className="v7-fz" data-vv7="card-counts">
-                    <span><b>{c.sent}</b>sent</span><span><b>{c.replied}</b>replied</span><span><b>{c.more}</b>more</span><span><b>{c.full}</b>full</span>
-                  </span>
-                </span>
+                {c.sent ? <V9Steps c={c} probe="card-steps" /> : null}
                 <span className="v7-foot" data-vv7="card-foot">
                   {root
                     ? <span data-vv7="where">Where you started</span>

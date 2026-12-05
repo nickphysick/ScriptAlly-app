@@ -1488,7 +1488,22 @@
     "design-refs/versions-v8/screens/10-archive-1512.png": "c91dc1772c4c5aaa4baaffaaf20aee77aa1a9a63b1953d56d18d5968021bce9c",
     "design-refs/versions-v8/screens/11-scrolled-1512.png": "6ab1f5a1da7f6c026a860ebc12c0cbf744b66b5007cc2e529662d6774879d570",
     "design-refs/versions-v8/screens/12-just-started-1512.png": "e9c998bb79c3f3bb6c0a7baeda4b451d6d6475056cf46bf28d8b6a2ad1a4a7b4",
-    "design-refs/versions-v8/screens/13-day-one-1512.png": "1bb8c6726f8bf406be3943d73eb636c97a835e853c4b27a675967ffc95d35516"
+    "design-refs/versions-v8/screens/13-day-one-1512.png": "1bb8c6726f8bf406be3943d73eb636c97a835e853c4b27a675967ffc95d35516",
+    "design-refs/versions-v9/versions-v9.html": "3bf8b8de1e4ee339e4d3ff3f14bc690c897fee894306be71615c83743086b65a",
+    "design-refs/versions-v9/screens/01-everyday-1280.png": "e6107f87ee2e58eed82650ddda681eeb078af1f3fa0703cce676c7fc155c3123",
+    "design-refs/versions-v9/screens/01-everyday-1512.png": "8fe9d21ce3880b1a953673ff065225d1976a7634cf2e8340fbf961bf93d000d0",
+    "design-refs/versions-v9/screens/02-manuscript-card-and-steps-1512.png": "7eb8d271c892d66f486a2cfd810dd04d577a5fb32d8850ad499b445f502e56c8",
+    "design-refs/versions-v9/screens/03-scrolled-1512.png": "e824f4ee3898488ec6bdb735d5784eb896d8239da70dd6b1c243399683c4839c",
+    "design-refs/versions-v9/screens/04-tree-steps-1512.png": "d3aaa801737a1bf032537f7f2fbd5a146d18f0c0c70db56895d403c94b7b9b86",
+    "design-refs/versions-v9/screens/05-panel-empty-1512.png": "4e54506aacfa9da8e01b694455edb4c24687661ce0edf860734ab57663486cce",
+    "design-refs/versions-v9/screens/06-panel-changes-and-tip-1512.png": "9cdfa47e8688dc2f7b296268dd96e30f7ad49536d89dfa1328e876fd772e166b",
+    "design-refs/versions-v9/screens/07-panel-leave-1512.png": "45854d52634e92bd03408e3a47401711b30a35c96e32adb5d0e7f224f3e08a4c",
+    "design-refs/versions-v9/screens/08-saved-1512.png": "f629c02c94656ad74f762755017fa3cd32e18ed578b7e03332dac38b38f46423",
+    "design-refs/versions-v9/screens/09-day-one-1280.png": "84427f243e06e37dabb4a5ea23591a6e656fed9ef31b2c9afe11a454ea78d661",
+    "design-refs/versions-v9/screens/09-day-one-1512.png": "5e926a0ea8d5bcb2b3dcd0b6df664eed0ae07aaf7cfbf246e122751fda3d4740",
+    "design-refs/versions-v9/screens/10-day-one-panel-1512.png": "82f02fd9df9012c71620a2159d431a45112bd52ea083bfdb280c165d2437762a",
+    "design-refs/versions-v9/screens/11-just-started-1512.png": "a2767b38022c5f2665f881ae9b92f56c1440ffb5a92b83bd53a7ccb991f4471d",
+    "design-refs/versions-v9/screens/12-new-from-this-1512.png": "3b2271d55f28e5624c9588feec0215c0ed5f9c82614d6eb291a11433db5ccd22"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

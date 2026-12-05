@@ -1,0 +1,47 @@
+[
+ {
+  "where": "day one shows the example",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the panel: \"Create your first version\"",
+  "ok": true,
+  "detail": "Create your first version Save a new version of your manuscript here. ×"
+ },
+ {
+  "where": "no Started from and no switch on the first save",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the earlier-queries note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "saved: Original and the new version",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example is gone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "so is the first card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Undo restores the manuscript",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "and day one with its example",
+  "ok": true,
+  "detail": ""
+ }
+]

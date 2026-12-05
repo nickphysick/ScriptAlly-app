@@ -49,15 +49,16 @@ import { PageChecklist } from "../shell/guide/PageChecklist";
 import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
-import { agentLine, sentDay, today } from "./v2Bits";
+import { agentLine, commas, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
-import { V7DayOne, V7Shelf } from "./v7/V7Parts";
+import { V7Shelf } from "./v7/V7Parts";
+import { V9DayOne } from "./v9/V9DayOne";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
 import { SectionHead, V8Notice, scrollerOf } from "./v8/V8Parts";
 import { V7Timeline } from "./v7/V7Timeline";
 import { PickThemPanel } from "./v7/V7Journeys";
-import { EMPTY_DRAFT, V8Composer, fromOf, type ComposerDraft, type ComposerErr } from "./v8/V8Composer";
+import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
 import { addChanges } from "../../lib/versionsV8";
 import "./versionsV2.css";
@@ -66,6 +67,7 @@ import "../letters/v5/qlv5.css";
 import "../letters/v5/qlv5j.css";
 import "./v7/versionsV7.css";
 import "./v8/versionsV8.css";
+import "./v9/versionsV9.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
@@ -80,7 +82,7 @@ const reviewFree = (): boolean => {
 };
 
 type Pop = { kind: "use"; anchor: HTMLElement } | { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
-type Journey = { kind: "pick"; n: number } | null;
+type Journey = { kind: "pick"; n: number } | { kind: "new"; n: number } | null;
 type Stamp = { id: string; word: string; n: number } | null;
 
 /**
@@ -111,9 +113,16 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const m = useMemo(() => versionsModel(ms, msQueries, packages, materials, rows), [ms, msQueries, packages, materials, rows]);
   const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
   const layout = useMemo(() => layoutOf(m), [m]);
-  /* one funnel scale across every card: the most-sent live version */
-  const scaleMax = useMemo(() => Math.max(1, ...m.live.map((v) => m.facts.get(v.id)?.n ?? 0)), [m]);
   const fresh = m.versions.length === 0;
+  /* the manuscript card's line (Versions v9): the in-use version's words, and the day the first query for this
+     manuscript went out; either half left out when it isn't known */
+  const railLine = useMemo(() => {
+    if (!ms) return "";
+    const u = m.versions.find((v) => v.id === m.inUse) ?? null;
+    const w = wordsOfVersion(u, ms);
+    const first = msQueries.map((q) => sentDay(q)).filter((d): d is string => !!d).sort()[0] ?? null;
+    return [w ? `${commas(w)} words` : "", first ? `querying since ${shortDay(first)}` : ""].filter(Boolean).join(" · ");
+  }, [ms, m, msQueries]);
 
   const [how, setHow] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -126,7 +135,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const revealN = useRef(0);
   const revealOn = (id: string, page: boolean, focus: boolean) => setReveal({ id, page, focus, n: ++revealN.current });
-  /* ── the Making changes card: its draft lives here, so typed values survive every re-render until saved ── */
+  /* ── the New version panel: its draft lives here (the panel only draws it); cleared on every open and on a save ── */
   const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
   const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
   const [cErr, setCErr] = useState<ComposerErr>(null);
@@ -198,7 +207,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const onChanges = async (id: string, next: string[], kind: "added" | "removed") =>
     (await editOne(id, { changes: next }, kind === "added" ? "Change added." : "Change removed.")) === "ok";
 
-  /** "Save version": the card's draft → one saveNewVersion batch, the switch applied with v7's keepInUse. */
+  /** "Save version": the panel's draft → one saveNewVersion batch, the switch applied with v7's keepInUse. */
   const onSaveNew = async () => {
     if (!ms || locked || cBusy) return;
     const first = m.versions.length === 0;
@@ -209,7 +218,8 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     if (!changes.length) { setCErr("change"); chRef.current?.focus(); return; }
     const parentId = first ? null : fromOf(m, draft);
     const parent = parentId ? m.versions.find((v) => v.id === parentId) ?? null : null;
-    const wordCount = !parent ? null : parent.original ? (ms.wordCount > 0 ? ms.wordCount : null) : parent.wordCount;
+    /* the typed count, else the Started-from version's (the hint says which) */
+    const wordCount = typedWords(draft.words) ?? wordsOfVersion(parent, ms);
     const use = first || draft.use;
     const id = newBookVersionId();
     const earlier = m.sentTotal;
@@ -221,6 +231,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     if (!before) { setCErr("failed"); return; }
     setDraftState(EMPTY_DRAFT);
     setCErr(null);
+    setJourney(null);
     setPicked(id);
     revealOn(id, true, true);
     tick("add");
@@ -306,19 +317,14 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     if ((m.facts.get(id)?.n ?? 0) > 0) tick("check");
     revealOn(id, page, false);
   };
-  /** Every door that opened v7's New version panel: bring the Making changes card into view and focus Name. */
+  /** The four doors (the header, a tile's "New version from this", the ghost column, the day-one card): the panel,
+   *  opened on a clean draft, Started from preset to `from` when given. Focus lands in Name (the drawer's first field). */
   const openNew = (from: string | null) => {
     if (locked || !ms) return;
     setPop(null);
-    if (from) setDraft((d) => ({ ...d, from }));
-    const card = rootRef.current?.querySelector<HTMLElement>('[data-vv8="composer"]');
-    const { sc, stuck } = scrollerOf(card ?? null);
-    if (card && sc) {
-      const box = sc.getBoundingClientRect();
-      const r = card.getBoundingClientRect();
-      if (r.top < box.top + stuck + 16 || r.bottom > Math.min(box.bottom, window.innerHeight)) sc.scrollBy({ top: r.top - box.top - stuck - 24, behavior: "smooth" });
-    }
-    nameRef.current?.focus({ preventScroll: true });
+    setDraftState({ ...EMPTY_DRAFT, from });
+    setCErr(null);
+    setJourney({ kind: "new", n: ++jn.current });
   };
   const openPick = () => { if (!locked && m.unrecorded.length) { setPop(null); setJourney({ kind: "pick", n: ++jn.current }); } };
 
@@ -384,16 +390,11 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
-              {ms && collectionsReady ? (
-                <V8Composer m={m} first={fresh} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
-                  err={cErr} setErr={setCErr} busy={cBusy} onSave={() => void onSaveNew()} nameRef={nameRef} chRef={chRef} />
-              ) : null}
-
-              {ms && collectionsReady && fresh ? <V7DayOne /> : null}
+              {ms && collectionsReady && fresh ? <V9DayOne onNew={() => openNew(null)} disabled={locked} /> : null}
 
               {ms && !fresh ? (
                 <>
-                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} scaleMax={scaleMax} stamp={stamp} reveal={reveal}
+                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} railLine={railLine}
                     notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
                     usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
                     onSelect={(id) => select(id, false)}
@@ -413,7 +414,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                         line="Each version sits to the right of the one it started from. The darker line runs from Original to the version you have selected." />
                       {/* a card (or a line, or a link) selects it and scrolls the page up to its column; the arrow keys
                           move the selection without scrolling the page */}
-                      <V7Tree m={m} layout={layout} sel={sel} scaleMax={scaleMax} stamp={stamp} usePopOpen={pop?.kind === "use"}
+                      <V7Tree m={m} layout={layout} sel={sel} stamp={stamp} usePopOpen={pop?.kind === "use"}
                         onSelect={(id, how) => select(id, how !== "key")}
                         onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
                     </section>
@@ -464,6 +465,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
           );
         })() : null}
 
+        {journey?.kind === "new" && ms ? (
+          <JourneyPanel label={fresh ? "Create your first version" : "Create another"} data="vv9-new">
+            <V9NewVersion key={journey.n} ms={ms} m={m} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
+              err={cErr} setErr={setCErr} busy={cBusy} onSave={() => void onSaveNew()} nameRef={nameRef} chRef={chRef}
+              onClose={() => { setJourney(null); setDraftState(EMPTY_DRAFT); setCErr(null); }} />
+          </JourneyPanel>
+        ) : null}
         {journey?.kind === "pick" ? (
           <JourneyPanel label="Which version went?" data="vv7-pick">
             <PickThemPanel key={journey.n} m={m} agents={agentById} onSave={onPicked} onClose={() => setJourney(null)} />

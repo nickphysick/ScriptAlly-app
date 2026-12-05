@@ -14,7 +14,6 @@
  *   VV7-5  hovering the link, hovering the line and focusing the link each open "From {parent} to {name}" and the
  *          changes; leaving closes it; Escape closes it
  *   VV7-6  the navy path runs from the open version to Original; selecting another version moves it
- *   VV7-7  funnels share one scale: fewer sent draws a shorter first band than the most-sent, in proportion
  *   VV7-8  no horizontal page overflow; the tree box scrolls only when cards would go under 216
  *   VV7-10 arrow keys: Left parent, Right first child, Up / Down the nearest card in the row above / below
  *   VV7-11 timeline rows = live versions; marks = that version's sent (Withdrawn left off, as on the card: follow-up, 3 Dec)
@@ -40,7 +39,7 @@ test.describe.configure({ mode: process.env.VV7_MUTATE ? "default" : "serial" })
 test.setTimeout(300_000);
 const DIR = "reports/versions-v7";
 const MUT = process.env.VV7_MUTATE ?? "";
-const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-7", "VV7-8", "VV7-10", "VV7-11", "VV7-12", "VV7-14", "H1", "H2"];
+const LOCKS = ["VV7-1", "VV7-2", "VV7-3", "VV7-4", "VV7-5", "VV7-6", "VV7-8", "VV7-10", "VV7-11", "VV7-12", "VV7-14", "H1", "H2"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV7_SHOTS === "1";
@@ -139,7 +138,7 @@ test.beforeAll(() => {
 
 for (const vp of VPS) {
   test.describe(`VV7 @ ${vp.width}`, () => {
-    test("the tree at rest: VV7-1, 2, 3, 4, 7, 8, 11 · H1, H2", async ({ page }) => {
+    test("the tree at rest: VV7-1, 2, 3, 4, 8, 11 · H1, H2", async ({ page }) => {
       const head = (root: string) => page.evaluate((rs) => {
         const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0);
         const hd = r?.querySelector<HTMLElement>("header.qc1531-hd");
@@ -162,7 +161,6 @@ for (const vp of VPS) {
       if (M("VV7-2")) await css(page, `.vv7 .v7-card[data-id="${id(2)}"] { height: 320px !important; } .vv7 .v7-card[data-id="${id(1)}"] .v7-foot { transform: translateY(90px); }`);
       if (M("VV7-3")) await page.evaluate((t) => { const f = document.querySelector('[data-vv2="page"] [data-vv7="card-fig"]'); if (f) f.append(` · ${t}`); }, byId(id(1)).changes[0]);
       if (M("VV7-4")) await page.evaluate(() => { const p = document.querySelector('[data-vv2="page"] [data-vv7="in-use"]'); const o = document.querySelector('[data-vv2="page"] [data-vv7="card"]:not([data-in-use]) [data-vv7="card-foot"]'); if (p && o) o.append(p.cloneNode(true)); });
-      if (M("VV7-7")) await css(page, `.vv7 .v7-card[data-id="${id(3)}"] .v7-fun { transform: scaleY(2.4); }`);
       if (M("VV7-8")) await css(page, ".vv7 .v7-sheet--tl { width: 2400px; }");
       if (M("VV7-11")) await css(page, `.vv7 [data-vv7="tl-row"][data-id="${id(0)}"] [data-vv7="tl-mark"]:nth-of-type(odd) { display: none !important; }`);
       await page.waitForTimeout(500);
@@ -227,18 +225,6 @@ for (const vp of VPS) {
       L4.check('Original: "Where you started"', (await foot(id(0))).includes("Where you started"), await foot(id(0)));
       L4.check("the In use pill only on the in-use card", cs.filter((c) => c.pills > 0).map((c) => c.id).join() === F[BOOK].inUse, cs.map((c) => `${c.id}:${c.pills}`).join(" "));
       L4.done(4);
-
-      const L7 = new Ledger(`VV7-7-${vp.width}`);
-      const band = (vid: string) => page.locator(`${card(vid)} [data-vv7="card-funnel"] path[data-piece="0"]`).first().evaluate((p) => p.getBoundingClientRect().height).catch(() => -1);
-      const most = live().reduce((a, b) => (b.sent > a.sent ? b : a));
-      const fewer = byId(id(3));
-      L7.check("the fixture: a version with fewer sent", fewer.sent > 0 && fewer.sent < most.sent, `${fewer.sent} vs ${most.sent}`);
-      const hm = await band(most.id), hf = await band(fewer.id);
-      L7.check(`${fewer.name}'s first band shorter than ${most.name}'s`, hf > 0 && hf < hm, `${hf.toFixed(1)} vs ${hm.toFixed(1)}`);
-      L7.check("in proportion to sent (±0.08)", hm > 0 && Math.abs(hf / hm - fewer.sent / most.sent) <= 0.08, `${(hf / hm).toFixed(3)} vs ${(fewer.sent / most.sent).toFixed(3)}`);
-      const bases = await page.locator(vis('[data-vv7="card-funnel"]')).evaluateAll((es) => es.map((e) => e.getAttribute("data-base")));
-      L7.check("one base across every sent card", new Set(bases.filter((b) => b !== "0")).size === 1, bases.join(","));
-      L7.done(4);
 
       const L8 = new Ledger(`VV7-8-${vp.width}`);
       const ov = () => page.evaluate((rs) => {

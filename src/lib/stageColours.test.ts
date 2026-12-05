@@ -343,9 +343,10 @@ describe("rim and rimHi, one pair per stage", () => {
 
 describe("Plumage colours v1 · Phase 4 · the To-do desk and Versions", () => {
   const read = (f: string) => readFileSync(f, "utf8");
-  it("the To-do desk takes the status band where it knows the status; Versions' funnel takes the bands", () => {
+  it("the To-do desk takes the status band where it knows the status; Versions' steps take the bands", () => {
     expect(read("src/components/todo/ws/TodoWorkspace.tsx")).toContain("stageVars(stage, t.query?.status)");
-    /* Versions v7 (2 Dec) deleted v6's sheet: the tree's funnel takes the three stage BANDS from this table in code */
-    expect(read("src/components/versions/v7/V7Parts.tsx")).toContain("[STAGE_COLOURS.queried.band, STAGE_COLOURS.partial.band, STAGE_COLOURS.full.band]");
+    /* Versions v9 replaced the funnel with three steps: "Asked for more" and "Asked for the full" take the partial and
+       full stage BANDS from this table in code (Replied is the brief's own #d9ccb6) */
+    expect(read("src/components/versions/v9/V9Steps.tsx")).toContain('["#d9ccb6", STAGE_COLOURS.partial.band, STAGE_COLOURS.full.band]');
   });
 });

@@ -1,0 +1,22 @@
+[
+ {
+  "where": "the notice is there",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "it opens the section",
+  "ok": false,
+  "detail": "{\"sec\":411,\"nt\":1365}"
+ },
+ {
+  "where": "above the manuscript card",
+  "ok": false,
+  "detail": "{\"nt\":1429,\"mc\":392}"
+ },
+ {
+  "where": "above the columns",
+  "ok": false,
+  "detail": "{\"nt\":1429,\"cl\":433}"
+ }
+]

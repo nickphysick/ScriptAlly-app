@@ -44,7 +44,7 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("/manuscripts/versions renders (Versions v8)", () => {
-  it("populated: the navy header ({n} versions, of the book), the card, the columns with the notice, the tree, the timeline", () => {
+  it("populated: the navy header ({n} versions, of the book), no card, the columns with the notice, the tree, the timeline", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
@@ -54,10 +54,9 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).toContain('data-vv7="title">3 versions<');
     expect(t).toContain("of Harbour of Glass");
     expect(t).toContain("+ New version");
-    /* the card's heading after day one (5 Dec copy change); the section's name for screen readers stays */
-    expect(h).toContain('data-vv8="cmp-h">Create another<');
-    expect(h).toContain('aria-label="Save a new version"');
-    expect(t).toContain("Save a new version of your manuscript here.");
+    /* Versions v9: the always-on card is gone; a new version starts in the panel, which is closed on load */
+    expect(h).not.toContain('data-vv8="composer"');
+    expect(h).not.toContain('data-vv9="name"');
     expect(t).not.toContain("Making changes?");
     expect(t).not.toContain("Create your first version");
     expect(t).toContain("How it works");
@@ -74,7 +73,14 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(cols.length).toBe(3);
     expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
     expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
-    expect(t).toContain("Your versions, side by side");
+    /* Versions v9: no section heading; the rail opens with the manuscript card. The in-use version (Dual timeline) has
+       no word count, so that half is left out; the first query went on 10 Sep */
+    expect(t).not.toContain("Your versions, side by side");
+    expect(h).toMatch(/data-vv9="ms-title">Harbour of Glass</);
+    expect(h).toContain('data-vv9="ms-line">querying since 10 Sep<');
+    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv9="ms-card"'));
+    expect(h.indexOf('data-vv9="ms-card"')).toBeLessThan(h.indexOf('data-vv8="ws-nav"'));
+    expect(h.indexOf('data-vv8="ws-nav"')).toBeLessThan(h.indexOf('data-vv8="cols"'));
     expect(t).toContain("What's different");
     expect(t).toContain("Samples sent");
     expect(t).toContain("Who it's gone to");
@@ -88,33 +94,46 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).not.toContain("Compare your versions");
     expect(t).not.toContain("versions saved");
   });
-  it("fewer than three versions: the placeholder column is headed Create another, like the card", () => {
+  it("fewer than three versions: the placeholder column is headed Create another, like the panel", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
     const h = render();
     expect(h).toContain('data-state="filled"');
     expect(h).toContain('data-vv8="ghost"');
     expect(h).toMatch(/data-vv8="ghost"[\s\S]*?<b>Create another<\/b>/);
-    expect(h).toContain('data-vv8="cmp-h">Create another<');
+    expect(h).not.toContain('data-vv8="composer"');
     expect(text(h)).not.toContain("Making changes?");
   });
-  it("day one, with queries out: the header, the card and the three step cards; no notice, no columns, no tree", () => {
+  it("day one, with queries out: the header, the first card, the three step cards, the example; no notice, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
     const h = render();
     expect(h).toContain('data-state="pre"');
     const t = text(h);
     expect(h).toContain('data-vv7="title">No versions yet<');
     expect(h).toContain('data-vv7="day-one"');
-    /* day one's order: the header, the Making changes card in its first-save form, then the three step cards */
-    expect(h.indexOf('data-vv8="composer"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
-    expect(h.indexOf('data-vv8="composer"')).toBeLessThan(h.indexOf('data-vv7="day-one"'));
-    expect(h).toContain('data-first="true"');
-    expect(h).toContain('data-vv8="cmp-h">Create your first version<');
+    /* Versions v9: no composer card; the order is header → the first card → the three steps → the example */
+    expect(h).not.toContain('data-vv8="composer"');
+    expect(h.indexOf('data-vv9="first-card"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
+    expect(h.indexOf('data-vv7="day-one"')).toBeGreaterThan(h.indexOf('data-vv9="first-card"'));
+    expect(h.indexOf('data-vv9="example"')).toBeGreaterThan(h.indexOf('data-vv7="day-one"'));
+    expect(t).toContain("Create your first version");
+    expect(t).toContain("Save a new version of your manuscript here.");
+    expect(h).toMatch(/data-vv9="first-new"[^>]*>\+ New version</);
+    expect(t).toContain("Tweak it. Send it. See what lands.");
     expect(t).not.toContain("Create another");
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
     expect(h).not.toContain('data-vv8="notice"');
-    expect(h).not.toContain('data-vv8="col"');
     expect(h).not.toContain('data-vv7="tree"');
+    expect(h).not.toContain('data-vv7="timeline"');
+    /* the example: inert and hidden, the fixed manuscript, never the writer's; its columns are the only columns */
+    const ex = h.slice(h.indexOf('data-vv9="example-in"'));
+    expect(h).toMatch(/inert="" aria-hidden="true" data-vv9="example-in"/);
+    expect(ex).toContain("The Glass Orchard");
+    expect(ex).toContain("An example manuscript");
+    expect(ex).not.toContain("Harbour of Glass");
+    expect(ex).not.toContain('data-vv8="ws-nav"');
+    expect((h.match(/data-vv8="col" data-id/g) ?? []).length).toBe(3);
+    expect(h.indexOf('data-vv8="col"')).toBeGreaterThan(h.indexOf('data-vv9="example-in"'));
   });
   it("day one, nothing sent: the same step cards", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [] };

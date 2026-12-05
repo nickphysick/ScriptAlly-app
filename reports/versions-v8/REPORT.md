@@ -1,9 +1,10 @@
 # Versions v8 — the workspace (desktop) — report
 
-Branch `versions-v8` (tip after this report: see `git log`; code complete at efcd81e16, follow-ups at 2b7473ad5).
-Dev line `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3-tw11-vv8f`
-@ 4c4c78915 (pushed). **Dev serves `index-Dpbw03jt.js`** (hosting only, 5 Dec, after the follow-ups). The first deploy
-was `index-CZ424p0g.js` on `…-tw1-vv8` @ 1f30c26ca. Nothing merged to main; prod untouched.
+Branch `versions-v8` (tip after this report: see `git log`; code complete at efcd81e16, follow-ups at 2b7473ad5,
+heading copy at e84fa3638).
+Dev line `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3-tw11-vv8f-vv8h`
+@ 27589418c (pushed). **Dev serves `index-CnAFTp6L.js`** (hosting only, 5 Dec, after the heading copy change). Earlier
+deploys: `index-CZ424p0g.js` (`…-tw1-vv8` @ 1f30c26ca), then `index-Dpbw03jt.js` (`…-tw11-vv8f` @ 4c4c78915). Nothing merged to main; prod untouched.
 
 ## False premises (named before any fix)
 
@@ -140,9 +141,29 @@ Commit 2b7473ad5 on `versions-v8`. Each lock was proved red before its fix; the 
 start dev served `…-tw1-vv8-mov3` @ 2880f51f4 (`index-CeCA9TYS.js`, Materials overview v3). I merged there
 (`…-mov3-vv8f` @ 8abbbdc78, pushed, every lock green). But the guarded deploy found `index-Cce5H1lq.js`: To-do welcome v1
 had deployed `…-mov3-tw11` @ 40587a622 meanwhile. The guard stopped the deploy. `…-mov3-vv8f` was never deployed and
-is stale; it can be deleted.
+is stale. It is now deleted, locally and on origin.
 
 **On the line dev now serves** (`…-mov3-tw11-vv8f`; merge 5b4cb75a7, readings 4c4c78915): tsc 0, build 0, Vitest only
 the baseline's failure (14473 passed). Every VV8 and VV7 lock: 15 passed, with the screens test skipped
 (`VV8_SHOTS` unset), and all 55 ledgers the run writes are green. Deployed from a clean checkout of 4c4c78915, guarded
 on `index-Cce5H1lq.js`. **Dev serves `index-Dpbw03jt.js`.**
+
+## Heading copy change (5 Dec)
+
+Commit e84fa3638 on `versions-v8`. It supersedes the heading in design-refs/versions-v8; the frozen ref is not edited.
+
+- The Making changes card's heading "Making changes?" is now "Create another". On day one (no versions yet, the
+  card's first-save form) it reads "Create your first version".
+- The dashed placeholder column (fewer than three versions) is headed "Create another".
+- The line under the card's heading ("Save a new version of your manuscript here.") is unchanged, and so is the
+  section's aria-label ("Save a new version"). The art slot's internal name (`versions-making-changes`) is never shown
+  to the writer, so it stays.
+- **Tests:** no e2e lock read the old heading. `firstSave.test.tsx` did and is re-pointed. `versionsPageSmoke.test.tsx`
+  now asserts all three headings, with a new fewer-than-three case for the placeholder column. Red first: 4 failed;
+  green 8/8.
+
+**On the line dev now serves** (`…-tw11-vv8f-vv8h`; merge 194e20cdc, readings and shots 27589418c): tsc 0, build 0,
+the Versions unit tests 27/27. Every VV8 and VV7 lock: 16 passed, screenshot test included, and all 55 ledgers the run
+writes are green. The shots are re-taken: 12 shows "Create another", 13 shows "Create your first version". The built
+bundle carries the new heading and no "Making changes?". Deployed from a clean checkout of 27589418c, guarded on
+`index-Dpbw03jt.js`. **Dev serves `index-CnAFTp6L.js`.** The stale `…-mov3-vv8f` branch (8abbbdc78) is deleted.

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Versions v7 — the page's Pick them journey (design-refs/versions-v7 `pickThem`, screen 09; v8 retired the New version
- * panel for the Making changes card, v8/V8Composer) in Query
+ * panel for the Making changes card; v9 brought it back as v9/V9NewVersion, which shares this file's Shell) in Query
  * letters v5's journey panel: `JourneyPanel` (imported) around a COPY of letters/v5/LetterJourneys' page-local `Shell`
  * and `useLeave` (the hawk head, the two-line heading, the "Leave without saving?" strip and its shake). They are not
  * exported there, and letters/ is not edited, so they are copied here unchanged but for their data attribute.
@@ -22,7 +22,7 @@ import { agentLine, shortDay } from "../v2Bits";
 import { Disc } from "./V7Parts";
 
 /* ══ the journey shell — COPIED from letters/v5/LetterJourneys.tsx (`Shell`, `useLeave`) ═══════════════════════════ */
-const Shell: React.FC<{
+export const Shell: React.FC<{
   h1: string; h2: string; data: string; leaveAsk: boolean; onX: () => void; onKeep: () => void; onLeave: () => void;
   shakeRef: React.RefObject<HTMLDivElement | null>; foot: React.ReactNode; children: React.ReactNode;
 }> = (p) => (
@@ -47,7 +47,7 @@ const Shell: React.FC<{
   </div>
 );
 
-function useLeave(dirty: boolean, onClose: () => void) {
+export function useLeave(dirty: boolean, onClose: () => void) {
   const [ask, setAsk] = useState(false);
   const shakeRef = useRef<HTMLDivElement>(null);
   const shake = () => {

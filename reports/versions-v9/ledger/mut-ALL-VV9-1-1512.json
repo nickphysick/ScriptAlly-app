@@ -1,0 +1,37 @@
+[
+ {
+  "where": "everyday: no Making changes card",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "no panel open at rest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"+ New version\" opens the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "focus lands in Name",
+  "ok": true,
+  "detail": "{\"vv9\":\"name\",\"vv8\":null,\"col\":null,\"inEx\":false,\"inPanel\":true}"
+ },
+ {
+  "where": "the heading: \"Create another\" / \"Save a new version of your manuscript here.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "vv7-early: no Making changes card",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "vv7-pre: no Making changes card",
+  "ok": false,
+  "detail": ""
+ }
+]

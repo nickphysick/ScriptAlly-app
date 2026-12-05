@@ -65,11 +65,6 @@
 .vv7 .v7-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px 16px 10px; }
 .vv7 .v7-fig { display: block; height: 32px; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15.5px; color: var(--ql5-mut); }
 .vv7 .v7-fig b { font: 400 30px/32px var(--sp-type) !important; color: var(--ql5-ink); }
-.vv7 .v7-face { display: block; margin-top: 10px; }
-.vv7 .v7-face.is-ghost { opacity: .38; filter: grayscale(1); }
-.vv7 .v7-fun { display: block; width: 100%; height: 40px; overflow: visible; }
-.vv7 .v7-fz { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4px; text-align: center; font-size: 13px; line-height: 1.2; color: var(--ql5-quiet); }
-.vv7 .v7-fz b { display: block; font: 400 18px/1.15 var(--sp-type) !important; color: var(--ql5-ink); }
 .vv7 .v7-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding-top: 8px; border-top: 1px dashed #e3dbcf; font-size: 14.5px; color: var(--ql5-mut); white-space: nowrap; }
 .vv7 .v7-chl, .vv7 .v7-use { position: relative; z-index: 2; }
 .vv7 .v7-chl { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ql5-navy); font: 600 14.5px/1.3 var(--sp-serif) !important; text-decoration: underline; text-decoration-color: rgba(42, 58, 82, .4); text-underline-offset: 3px; }

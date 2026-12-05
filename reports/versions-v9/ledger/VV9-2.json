@@ -1,0 +1,27 @@
+[
+ {
+  "where": "the fixture: the version is not the one in use",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Started from: Prologue cut pressed, and only it",
+  "ok": true,
+  "detail": "vv7-ms-bv-1"
+ },
+ {
+  "where": "one chip per live version",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "focus in Name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Esc with nothing typed closes it",
+  "ok": true,
+  "detail": ""
+ }
+]

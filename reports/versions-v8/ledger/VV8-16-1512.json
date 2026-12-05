@@ -5,13 +5,18 @@
   "detail": ""
  },
  {
-  "where": "under the heading",
+  "where": "it opens the section",
   "ok": true,
-  "detail": "{\"hd\":848.984375,\"nt\":868.984375}"
+  "detail": "{\"sec\":411,\"nt\":411}"
+ },
+ {
+  "where": "above the manuscript card",
+  "ok": true,
+  "detail": "{\"nt\":475,\"mc\":490}"
  },
  {
   "where": "above the columns",
   "ok": true,
-  "detail": "{\"nt\":932.984375,\"cl\":972.984375}"
+  "detail": "{\"nt\":475,\"cl\":531}"
  }
 ]
