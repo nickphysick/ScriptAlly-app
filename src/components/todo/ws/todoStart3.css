@@ -21,16 +21,28 @@
   .tws .tws-wq.tsv-wq > .tsv { max-width: none; }
   .tws .tjd.tsv { height: 100%; gap: 0; overflow: hidden; }
   .tws .tsv > * { flex: none; }
-  /* the desk's headline, larger */
-  .tws .tsv .tjd-ctx img { width: 56px; }
-  .tws .tsv .tjd-ctx h2 { margin: 0; font-size: 30px !important; }
-  .tws .tsv .tjd-ctx p { margin-top: 4px; font-size: 17px; }
-  .tws .tsv-act { margin: 20px 0 0 72px; }
-  .tws .tsv-act .tws-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* To-do welcome v1 — the greeting is the headline (no picture beside it), then "{n} things need you today." ⚠️ brand.tsx
+     forces h2's face with !important: two classes and !important here */
+  .tws .tsv .tsv-hi > h2 { margin: 0; font: normal 400 32px/1.15 var(--tw-type) !important; letter-spacing: -0.01em !important; color: var(--tw-ink); }
+  .tws .tsv .tsv-hi > p { margin: 8px 0 0; font: 17px/1.35 var(--tw-serif); color: #6b6058; }
+
+  /* "First up": the first task as one row on its stage colour (the desk's, `stageVars`: --tws58-band), its own glyph at
+     38px, the title and the agency, the reason under it, and Start */
+  .tws .tsv-first { margin-top: 22px; }
+  .tws .tsv-fu { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 14px 16px 14px 14px; border-radius: 12px;
+    background: color-mix(in srgb, var(--tws58-band, #e6dfd3) 28%, #fff); box-shadow: inset 0 0 0 1.5px var(--tws58-band, #e6dfd3); }
+  .tws .tsv-fu > .tws-av.tsv-fav { width: 38px; height: 38px; margin: 0; flex: none; grid-row: 1 / span 2; }
+  .tws .tsv-fu > .tws-av.tsv-fav svg { width: 21px; height: 21px; }
+  .tws .tsv-fu > .tws-av.tsv-fav[data-k="own"] svg { width: 17px; height: 17px; }
+  .tws .tsv-fu > .tsv-ft { grid-column: 2; min-width: 0; font: 600 19px/1.3 var(--tw-serif); color: var(--tw-ink); }
+  .tws .tsv-fu > .tsv-ft > em { margin-left: 8px; font: italic 400 15px/1.3 var(--tw-serif); color: var(--sp-quiet); }
+  .tws .tsv-fu > small { grid-column: 2; font: 15px/1.35 var(--tw-serif); color: #6b6058; }
+  .tws .tsv-fu > .tws-go { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+  .tws .tsv-fu > .tws-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* "Then": the list's rows, on one line each */
-  .tws .tsv-then { margin-top: 26px; }
-  .tws .tsv-then h6 { margin: 0 0 4px; font: 600 15.5px var(--tw-serif) !important; color: var(--sp-quiet) !important; letter-spacing: 0; text-transform: none; }
+  .tws .tsv-then { margin-top: 22px; }
+  .tws .tsv-first h6, .tws .tsv-then h6 { margin: 0 0 4px; font: 600 15.5px var(--tw-serif) !important; color: var(--sp-quiet) !important; letter-spacing: 0; text-transform: none; }
   .tws .tsv-then .tws-ti { margin: 0; min-height: 52px; padding: 8px 6px; border-radius: 0; border-top: 1px solid #e6e0d6; background: none; box-shadow: none; }
   .tws .tsv-then .tws-ti::before { display: none !important; }
   .tws .tsv-then .tws-ti:hover { background: #faf8f4; box-shadow: none; }
@@ -39,8 +51,8 @@
   .tws .tsv-then .tws-tx > span { min-width: 0; font: italic 15px/1.3 var(--tw-serif); color: var(--sp-quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* the groups: one ruled row in a hairline box, the rail's discs */
-  .tws .tsv-grp { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px #e6e0d6; }
-  .tws .tsv-gc { all: unset; box-sizing: border-box; cursor: pointer; min-width: 0; padding: 12px 14px; border-left: 1px solid #e6e0d6; display: flex; flex-direction: column; justify-content: flex-start; container: tsvcell / inline-size; }
+  .tws .tsv-grp { margin-top: 20px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px #e6e0d6; }
+  .tws .tsv-gc { all: unset; box-sizing: border-box; cursor: pointer; min-width: 0; padding: 14px; border-left: 1px solid #e6e0d6; display: flex; flex-direction: column; justify-content: flex-start; container: tsvcell / inline-size; }
   .tws .tsv-gc:first-child { border-left: 0; }
   .tws .tsv-gc:is(:hover, [data-lit]) { background: #faf8f4; box-shadow: inset 0 1px 0 #e6e0d6, inset 0 -1px 0 #e6e0d6; }
   .tws .tsv-gc:focus-visible { outline: 2px solid var(--tw-navy); outline-offset: -3px; border-radius: 12px; }
@@ -50,19 +62,15 @@
   .tws .tsv-gt .tws-av.twa-av[data-k="own"] svg { width: 12px; height: 12px; }
   .tws .tsv-gn { font: 400 22px/1 var(--tw-type); color: var(--tw-ink); }
   .tws .tsv-gt > b { min-width: 0; font: 600 15.5px/1.2 var(--tw-serif); color: var(--tw-ink); }
-  .tws .tsv-gc small { display: block; margin-top: 5px; font: 14px/1.3 var(--tw-serif); color: var(--sp-quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tws .tsv-gc small b { font: inherit; font-weight: 600; color: var(--tw-ink); }
   .tws .tsv-gc[data-quiet] :is(.tsv-gn, .tsv-gt > b) { color: var(--sp-quiet); }
   /* five groups, or a narrow column: the name under its disc and count, so it is never cut */
   @container tsvcell (max-width: 190px) {
     .tws .tsv-gt { flex-wrap: wrap; row-gap: 6px; }
     .tws .tsv-gt > b { flex: 1 0 100%; }
-    .tws .tsv-gc small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   }
 
   @container tsvcell (max-width: 108px) {
     .tws .tsv-gt > b { font-size: 14px; }
-    .tws .tsv-gc small { font-size: 13.5px; -webkit-line-clamp: 3; }
   }
   /* (the cell's own padding cannot answer to its own container: five groups at 1280 leave 118px a cell) */
   .tws .tsv-grp:has(> :nth-child(5)) > .tsv-gc { padding-inline: 10px; }
@@ -97,12 +105,13 @@
   .tws .tsv[data-tsv-drop="line"] .tsv-line { display: none; }
 
   /* the load outline (v3.1), in the same places: bars where the words and the figures will be */
-  .tws .twl-start .tsv-wq .tjd-ctx { align-items: center; }
-  .tws .twl-start .tjd-ctx [data-twl="hawk"] { width: 56px; height: 94px; border-radius: 8px; }
-  .tws .twl-start [data-twl="hl"] { width: min(430px, 100%); height: 26px; border-radius: 7px; margin-bottom: 12px; }
-  .tws .twl-start [data-twl="hsub"] { width: min(330px, 84%); height: 14px; }
-  .tws .twl-start .tjd-ctx > div { flex: 1; min-width: 0; }
-  .tws .twl-start [data-twl="sbtn"] { width: 190px; height: 40px; border-radius: 10px; }
+  .tws .twl-start [data-twl="hl"] { width: min(330px, 100%); height: 30px; border-radius: 7px; margin: 3px 0 14px; }
+  .tws .twl-start [data-twl="hsub"] { width: min(220px, 84%); height: 14px; }
+  .tws .twl-start .tsv-first h6 { display: flex; align-items: center; height: 20px; }
+  .tws .twl-start .tsv-fu { min-height: 76px; background: #faf8f4; box-shadow: inset 0 0 0 1.5px #ece7de; }
+  .tws .twl-start [data-twl="fdisc"] { width: 38px; height: 38px; border-radius: 50%; background: var(--twl-bar); }
+  .tws .twl-start [data-twl="ft"] { width: min(260px, 90%); height: 14px; }
+  .tws .twl-start [data-twl="sbtn"] { width: 190px; height: 46px; border-radius: 10px; }
   .tws .twl-start .tsv-then h6 { display: flex; align-items: center; height: 20px; }
   .tws .twl-start [data-twl="then"] { width: 40px; }
   .tws .twl-start .tsv-then .twl-row { cursor: default; pointer-events: none; }
@@ -111,11 +120,9 @@
   .tws .twl-start .twl-row [data-twl="t1"] { width: 150px; height: 11px; }
   .tws .twl-start .twl-row [data-twl="t2"] { width: 90px; height: 9px; }
   .tws .twl-start .twl-row [data-twl="fig"] { width: 70px; height: 26px; border-radius: 13px; }
-  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; min-height: 116px; }
-  @container twscol (max-width: 720px) { .tws .twl-start .tsv-gc { min-height: 147px; } }
+  .tws .twl-start .tsv-gc { cursor: default; pointer-events: none; }
   .tws .twl-start .tsv-gt { flex-wrap: nowrap; }
   .tws .twl-start [data-twl="gn"] { width: 26px; height: 18px; }
-  .tws .twl-start [data-twl="gs"] { width: 70%; height: 9px; margin: 12px 0 6px; }
   .tws .twl-start [data-twl="lhead"] { width: 210px; height: 12px; }
   .tws .twl-start .tsv-axis { background: var(--twl-bar); }
   /* the card is white on the paper, as the card is */

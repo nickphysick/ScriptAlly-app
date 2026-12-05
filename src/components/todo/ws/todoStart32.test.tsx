@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { QueryStatus, type Query, type Agent } from "../../../types";
 import { byWaited, wsSections, type WsTask } from "../../../lib/todoWs";
-import { cappedLine, groupOldest } from "../../../lib/todoStart3";
+import { cappedLine } from "../../../lib/todoStart3";
 import { deskCount, offerCameMs, startFigure, type DeskDayFacts } from "./wsStartDays";
 import { DeskTimeline, nodeStage, type TlShape } from "./WsDeskParts";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
@@ -56,7 +56,6 @@ describe("the order follows the count: longest-waited first in each group", () =
     const days = D({ a: 4, b: 145, c: null, d: 30 });
     const s = wsSections([T("a", { group: "wait", kind: "send", dueDays: -200 }), T("b", { group: "wait", kind: "send" }), T("c", { group: "wait", kind: "send" }), T("d", { group: "wait", kind: "send" })], "category", days);
     expect(s.find((x) => x.id === "wait")?.tasks.map((t) => t.key)).toEqual(["b", "d", "a", "c"]);
-    expect(groupOldest("wait", s.find((x) => x.id === "wait")!.tasks, days)?.who).toBe("b");
     expect([...s[0].tasks].sort(byWaited(days))).toEqual(s[0].tasks);
   });
 });
@@ -69,8 +68,9 @@ describe("the waiting line: every task past 120 days is pinned past its end", ()
     expect(r.more).toBe(2);
     expect(r.on.map((p) => p.task.key)).toEqual(["a"]);
   });
+  /* RE-POINTED (To-do welcome v1, ruling 6) */
   it("the heading", () => {
-    expect(readFileSync("src/components/todo/ws/WsStart.tsx", "utf8")).toContain(">How long each has waited</h5>");
+    expect(readFileSync("src/components/todo/ws/WsStart.tsx", "utf8")).toContain(">Here’s when each item landed on your list</h5>");
   });
 });
 

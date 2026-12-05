@@ -2,49 +2,39 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * To-do Where to start v3 (design-refs/todo-start-v3/) — the pure half: the sub-line, the groups' row and the waiting
- * line capped at 120 days. The population is lib/todoArrival's; every day count is handed in (`daysOf`: the task's own
+ * To-do Where to start v3 (design-refs/todo-start-v3/) — the pure half: the greeting and the reason (To-do welcome v1), and
+ * the waiting line capped at 120 days. The population is lib/todoArrival's; every day count is handed in (`daysOf`: the task's own
  * desk's, ws/wsStartDays, v3.1), never counted here.
  */
 import { agentFirst, greetingFor, hawkHead, runPiles, type LinePoint } from "./todoArrival";
-import { type WsGroupId, type WsTask } from "./todoWs";
+import { type WsTask } from "./todoWs";
 
 /** a task's one day count, or null where it has none */
 export type DaysOf = (t: WsTask) => number | null;
-const dayWords = (n: number): string => `${n} ${n === 1 ? "day" : "days"}`;
 
-/* ── the second line ─────────────────────────────────────────────────────────────────────────────── */
+/* ── the greeting and the reason (To-do welcome v1) ─────────────────────────────────────────────────── */
 
+export interface StartWords { greeting: string; reason: string | null }
 /**
- * "{Greeting}, {name}. {First} asked {n} days ago, so this is the one to start with." for a request for pages; for every
- * other task, the line Where to start already had (`hawkHead`). ⚠️ That line speaks of the list's first group and its first task
- * ("…so start with Marcus", "Nothing from agents needs you today"), so it is said only where that task IS the first: a
- * list narrowed or grouped another way can open on any other, and then the greeting stands alone.
+ * Where to start's words, in two: the greeting ("{Greeting}, {name}." or "{Greeting}.") is the headline; the reason sits
+ * under the first task. For a request for pages: "{First} asked {n} days ago, so this is the one to start with."; for every
+ * other task, the reason Where to start already gave (`hawkHead`'s, without its greeting). ⚠️ That reason speaks of the
+ * list's first group and its first task ("…so start with Marcus", "Nothing from agents needs you today"), so it is given
+ * only where that task IS the first: a list narrowed or grouped another way can open on any other, and then there is none.
  */
-export function startSub(first: WsTask, sections: readonly { id: string; tasks: WsTask[] }[], userFirst: string, now: Date, daysOf: DaysOf): string {
-  const hi = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
+export function startWords(first: WsTask, sections: readonly { id: string; tasks: WsTask[] }[], userFirst: string, now: Date, daysOf: DaysOf): StartWords {
+  const greeting = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
   const who = agentFirst(first);
   const n = daysOf(first);
   if (who && n != null && (first.kind === "send" || first.kind === "rr")) {
-    return `${hi} ${who} asked ${n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`}, so this is the one to start with.`;
+    return { greeting, reason: `${who} asked ${n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`}, so this is the one to start with.` };
   }
   const piles = runPiles(sections);
-  return piles[0]?.tasks[0]?.key === first.key ? hawkHead(piles, userFirst, now, daysOf).sub : hi;
+  return { greeting, reason: piles[0]?.tasks[0]?.key === first.key ? hawkHead(piles, userFirst, now, daysOf).reason : null };
 }
 
-/* ── the groups' row ─────────────────────────────────────────────────────────────────────────────── */
-
-export interface GroupOldest { who: string; days: string | null }
-/**
- * the group's oldest: who (an own task, its words) and how long, as its desk counts it; null for Housekeeping. v3.2: the
- * group's first task in the list's order (`byWaited`, longest-waited first), so "Oldest", the list and Where to start agree.
- */
-export function groupOldest(id: WsGroupId, tasks: readonly WsTask[], daysOf: DaysOf): GroupOldest | null {
-  if (id === "house" || !tasks.length) return null;
-  const t = tasks[0];
-  const d = daysOf(t);
-  return { who: agentFirst(t) ?? t.title, days: d == null || t.kind === "own" && d === 0 ? null : d === 0 ? "today" : dayWords(d) };
-}
+/** the line under the greeting: "{n} things need you today." (n: the header ring's figure, `needYou`); none at 0 */
+export const needLine = (n: number): string | null => (n <= 0 ? null : n === 1 ? "1 thing needs you today." : `${n} things need you today.`);
 
 /* ── the waiting line ────────────────────────────────────────────────────────────────────────────── */
 

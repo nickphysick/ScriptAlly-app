@@ -115,8 +115,9 @@ const CardOutline: React.FC = () => (
 
 /**
  * Where to start while its tasks arrive (no task asked for), in v3's shape (To-do Where to start v3.1): the navy bar at
- * once; then the headline block, the button, two rows, the groups' row and the line in the white column, and the card on
- * the paper. On Where to start's own classes (todoStart3.css), so each part is where the loaded one will be. Still.
+ * once; then the greeting and its count line, "First up" and its row, two rows, the groups' row and the line in the white
+ * column (To-do welcome v1). The paper column stays bare: the Mentor arrives with the page, and no card is drawn there
+ * until a task is open. On Where to start's own classes (todoStart3.css), so each part is where the loaded one will be. Still.
  */
 export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => {
   const fitRef = useRef<HTMLDivElement>(null);
@@ -134,14 +135,14 @@ export const RunOutline: React.FC<{ on: boolean }> = ({ on }) => {
     <div className="tws-wbody">
       <div className="tws-wcol">
         <div className="tws-wq tsv-wq twl-in"><div className="tjd tsv" ref={fitRef}>
-          <div className="twn2-ctx tjd-ctx"><Bar k="hawk" /><div><Bar k="hl" block /><Bar k="hsub" block /></div></div>
-          <div className="tsv-act"><Bar k="sbtn" block /></div>
+          <div className="tsv-hi"><Bar k="hl" block /><Bar k="hsub" block /></div>
+          <div className="tsv-first"><h6><Bar k="then" /></h6><div className="tsv-fu" data-twl="first"><span className="twl-cdisc" data-twl="fdisc" /><Bar k="ft" /><Bar k="sbtn" /></div></div>
           <div className="tsv-then"><h6><Bar k="then" /></h6><Row /><Row /></div>
-          <div className="tsv-grp">{[0, 1, 2, 3].map((i) => <div key={i} className="tsv-gc" data-twl="cell"><span className="tsv-gt"><span className="twl-cdisc" /><Bar k="gn" /></span><Bar k="gs" /></div>)}</div>
+          <div className="tsv-grp">{[0, 1, 2, 3].map((i) => <div key={i} className="tsv-gc" data-twl="cell"><span className="tsv-gt"><span className="twl-cdisc" /><Bar k="gn" /></span></div>)}</div>
           <div className="twn-tl tsv-line"><h5 className="twn-band"><Bar k="lhead" /></h5><div className="tsv-track"><span className="tsv-axis" style={{ left: 30, right: 30 }} /></div></div>
         </div></div>
       </div>
-      <div className="tws-wp twl-in"><CardOutline /></div>
+      <div className="tws-wp twl-in" data-twm="paper" />
     </div>
   </div>
   );

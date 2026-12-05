@@ -80,21 +80,22 @@ import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
 import { OFFER_SPEC, type OfferState } from "../../queries/centre/cjOffer";
 import type { CJSpec } from "../../queries/centre/QcCardJourney";
 import { restoreSnapshot } from "../../../lib/queryActions/snapshot";
-import { NOUN, deadlineOf, expectOf, offerHold, WsOfferDesk, WsSendDesk, offerHead, sendHead, offerDraft, offerLeft, offerReady, offerWords, sendSuccess, sendDraft, sendLeft, sendReady, type OfferUi, type SendUi } from "./WsJourneyDesks";
+import { NOUN, deadlineOf, expectOf, offerHold, WsOfferDesk, WsSendDesk, offerDraft, offerLeft, offerReady, offerWords, sendSuccess, sendDraft, sendLeft, sendReady, type OfferUi, type SendUi } from "./WsJourneyDesks";
 import { WsSigned } from "./WsSigned";
 import { DeskExits, DeskHead, EXIT_ICON, type DeskExit } from "./WsDeskParts";
 import { monthLong } from "../../../lib/queryActions/logStages";
-import { WsCloseDesk, closeHead, closeSuccess, closeLeft, closeReady, closeVerb, type CloseAnswers } from "./WsCloseDesk";
+import { WsCloseDesk, closeSuccess, closeLeft, closeReady, closeVerb, type CloseAnswers } from "./WsCloseDesk";
 import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
 import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
-import { startSub } from "../../../lib/todoStart3";
+import { needLine, startWords } from "../../../lib/todoStart3";
+import { needYou } from "../../../lib/todoHeader54";
 import { deskCount, sendAskMs, startFigure, type DeskCount } from "./wsStartDays";
 import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
-import { SaveNext, SendThem, WsAsksDesk, asksHead, fillHead } from "./WsHouseDesks";
+import { SaveNext, SendThem, WsAsksDesk } from "./WsHouseDesks";
 import { asksDone, blankHouse, fillDone, houseAny, houseToAgent, type HouseAnswer } from "../../../lib/todoHouse";
 import { commitCardSave } from "../../../lib/agentCardSave";
 import { hrefFor } from "../../../lib/quickAdd";
@@ -104,7 +105,7 @@ import "./todoStart3.css";
 import { WsRail } from "./WsRail";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
-import { WsNudgeDesk, nudgeHead } from "./WsNudgeDesk";
+import { WsNudgeDesk } from "./WsNudgeDesk";
 import "./todoArrival.css";
 import "./todoNudgeDesk.css";
 import "./todoStart.css";
@@ -1270,12 +1271,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* the questions column */
     let main: React.ReactNode;
     if (start) {
-      /* Where to start v3: the headline is the task's own desk's, word for word (each desk's own `…Head`) */
-      const head: { art?: string; head: React.ReactNode } = own ? { head: OWN_HEAD } : t.kind === "batch" ? fillHead(t.first) : askT ? asksHead(askT.first)
-        : flow && nd ? nudgeHead(t.first) : jSend && jCtx ? sendHead(jCtx.first, jSend.k) : cAns ? closeHead(t.first, quietFacts(t)) : jOffer && jCtx ? offerHead(jCtx.first)
-        : { head: mentorLine(t, t.kind === "quiet" || t.kind === "nudge" ? quietFacts(t) : undefined) };
+      /* To-do welcome v1: a greeting and a plan; no desk headline. The count is the header ring's own (`needYou(bd)`) */
       const at = order.findIndex((x) => x.key === t.key);
-      main = <WsStart daysOf={daysOf} all={all} sections={catSections} first={t} head={head} sub={startSub(t, catSections, userFirst, new Date(now), daysOf)}
+      const words = startWords(t, catSections, userFirst, new Date(now), daysOf);
+      main = <WsStart daysOf={daysOf} all={all} sections={catSections} first={t} greeting={words.greeting} need={needLine(needYou(bd))} reason={words.reason}
+        stage={stageVars(deskStage, t.query?.status) as React.CSSProperties | undefined}
         then={order.slice(at + 1, at + 3).map((x) => row(x, openFromStart))} glyph={avatar} onOpen={openFromStart} lit={litNow} onLight={setRunLight} />;
     } else if (own) {
       /* To-do journeys v1 · Phase 7 — YOUR OWN TASK: one column, the headline, and the task as a paper slip (WsOwnTask's

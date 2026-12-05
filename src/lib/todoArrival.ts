@@ -132,16 +132,18 @@ const TEN = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eig
 /** a count as a headline starts it: a word up to ten, the numeral above */
 export const headNumber = (n: number): string => TEN[n] ?? String(n);
 
-export interface HawkHead { head: string; sub: string }
+export interface HawkHead { head: string; sub: string; reason: string | null }
 /**
  * The first pile's headline and sub-line. "{Greeting}, {first name}." opens the sub-line (no name: "{Greeting}.").
  * "…so start with {First}" is said only where Start opens that agent's task (the pile's first task, which is the tray's
- * first in the default grouping).
+ * first in the default grouping). To-do welcome v1: `reason` is the sub-line without its greeting (null where the
+ * greeting stands alone), so Where to start can say the greeting once, as its headline.
  */
 export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date, daysOf: (t: WsTask) => number | null = (t) => lineDays(t, now.getTime())): HawkHead {
   const hi = `${greetingFor(now)}${userFirst ? `, ${userFirst}` : ""}.`;
+  const say = (head: string, reason: string | null): HawkHead => ({ head, reason, sub: reason ? `${hi} ${reason}` : hi });
   const p = piles[0];
-  if (!p || !p.tasks.length) return { head: "Nothing urgent today.", sub: hi };
+  if (!p || !p.tasks.length) return say("Nothing urgent today.", null);
   const n = p.tasks.length, N = headNumber(n);
   const lead = p.tasks[0];
   switch (p.id) {
@@ -150,20 +152,18 @@ export function hawkHead(piles: readonly Pile[], userFirst: string, now: Date, d
       const days = daysOf(lead);
       const pages = p.tasks.every(forPages);
       const head = pages ? `${N} ${s(n, "agent is", "agents are")} waiting for pages.` : `${N} ${s(n, "agent is", "agents are")} waiting on you.`;
-      const asked = days != null && forPages(lead) ? `${cap(who)} asked ${ago(days)}, so start with ${who}.` : `Start with ${who}.`;
-      return { head, sub: `${hi} ${asked}` };
+      return say(head, days != null && forPages(lead) ? `${cap(who)} asked ${ago(days)}, so start with ${who}.` : `Start with ${who}.`);
     }
     case "nudge": {
       const longest = [...p.tasks].sort((a, b) => (daysOf(b) ?? -1) - (daysOf(a) ?? -1))[0];
       const who = longest ? agentFirst(longest) : null;
       const head = `${N} ${s(n, "reply is", "replies are")} overdue.`;
-      if (!who) return { head, sub: hi };
-      return { head, sub: `${hi} ${who}’s is the oldest${longest === lead ? `, so start with ${who}` : ""}.` };
+      return say(head, who ? `${who}’s is the oldest${longest === lead ? `, so start with ${who}` : ""}.` : null);
     }
-    case "quiet": return { head: `${N} ${s(n, "query has", "queries have")} gone quiet.`, sub: `${hi} Each one needs a decision from you: a nudge, or closing it.` };
-    case "yours": return { head: `${N} of your own tasks to do.`, sub: `${hi} Nothing from agents needs you today.` };
-    case "house": return { head: "Nothing urgent today.", sub: `${hi} ${headNumber(n)} ${s(n, "record", "records")} to tidy when you have time.` };
-    case "rest": return { head: `${N} ${s(n, "task", "tasks")} on your list.`, sub: hi };
+    case "quiet": return say(`${N} ${s(n, "query has", "queries have")} gone quiet.`, "Each one needs a decision from you: a nudge, or closing it.");
+    case "yours": return say(`${N} of your own tasks to do.`, "Nothing from agents needs you today.");
+    case "house": return say("Nothing urgent today.", `${headNumber(n)} ${s(n, "record", "records")} to tidy when you have time.`);
+    case "rest": return say(`${N} ${s(n, "task", "tasks")} on your list.`, null);
     default: { const unhandled: never = p.id; return unhandled; }
   }
 }

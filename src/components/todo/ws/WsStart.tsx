@@ -2,22 +2,24 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * To-do Where to start v3 (design-refs/todo-start-v3/) — "WHERE TO START", THE LEFT COLUMN. The desk while no task is open
- * and something needs the writer is the first task's own desk one step earlier: the workspace draws the frame (the navy
- * bar, this white column, the paper column with the task's own card) and this draws what the column holds:
- *   · the first task's desk headline (`DeskHead`, the same words the desk writes), larger, its one sub-line, and Start;
+ * To-do Where to start v3 (design-refs/todo-start-v3/) — "WHERE TO START", THE LEFT COLUMN. The workspace draws the frame
+ * (the navy bar, this white column, the paper column) and this draws what the column holds.
+ * To-do welcome v1 (design-refs/todo-welcome-v1/, Nick's rulings 5 Dec) — a welcome, then a plan:
+ *   · the greeting as the headline ("{Greeting}, {name}."), no picture beside it;
+ *   · "{n} things need you today." (n: the header ring's own figure, `needYou`; none at 0: the greeting stands alone);
+ *   · "First up": the first task as one row — its own glyph (ruling 3's icon), its title and agency, the reason under it,
+ *     and Start — on its stage colour (the desk's, `stageVars`);
  *   · "Then": the next two tasks, the list's own rows;
- *   · one ruled row of the rail's groups;
- *   · the waiting line, on the desks' banded timeline card, capped at 120 days.
+ *   · one ruled row of the rail's groups: glyph, count and title only (ruling 5);
+ *   · the line: "Here’s when each item landed on your list", capped at 120 days.
  * v3.1: every day count is the task's own desk's.
  * It never scrolls: where the column is too short, "Then" steps aside first, then the line. Every word and shape is
  * computed in lib/todoStart3 and lib/todoArrival. Hovering a group or a disc lights its group in the rail (`onLight`).
  */
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { agentFirst, linePoints, startLabel, spreadDiscs, DISC_SPREAD_PX, type LinePoint } from "../../../lib/todoArrival";
-import { LINE_CAP, LINE_TICKS, cappedLine, groupOldest, type DaysOf } from "../../../lib/todoStart3";
+import { LINE_CAP, LINE_TICKS, cappedLine, type DaysOf } from "../../../lib/todoStart3";
 import type { WsTask } from "../../../lib/todoWs";
-import { DeskHead } from "./WsDeskParts";
 import { railGroups } from "./WsRail";
 import { fitStart } from "./wsStartFit";
 
@@ -35,10 +37,16 @@ export interface StartProps {
   all: readonly WsTask[];
   /** the category sections the rail draws (wsSections(all, "category")) */
   sections: readonly { id: string; tasks: WsTask[] }[];
-  /** the first task in the list's order (Start opens it), and the desk's own headline for it */
+  /** the first task in the list's order (Start opens it) */
   first: WsTask;
-  head: { art?: string; head: React.ReactNode };
-  sub: string;
+  /** "{Greeting}, {name}." — the headline */
+  greeting: string;
+  /** "{n} things need you today." (lib/todoStart3 `needLine`), null at 0 */
+  need: string | null;
+  /** why the first task is first, without the greeting (lib/todoStart3 `startWords`), or null */
+  reason: string | null;
+  /** the first task's stage colours, as the desk wears them (`stageVars`); undefined where it has no stage */
+  stage?: React.CSSProperties;
   /** the next two, drawn by the list's own row */
   then: React.ReactNode[];
   /** the row's own glyph, as the list draws it, with `cls` added to its `.tws-av` */
@@ -50,7 +58,7 @@ export interface StartProps {
 
 const dayTitle = (p: LinePoint) => `${p.task.title}, ${p.days} ${p.days === 1 ? "day" : "days"}`;
 
-export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, head, sub, then, glyph, onOpen, lit, onLight }) => {
+export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, greeting, need, reason, stage, then, glyph, onOpen, lit, onLight }) => {
   const { on, pills, more } = cappedLine(linePoints(all, daysOf));
   /* the line's own width and the pills', measured (never the viewport's) */
   const rootRef = useRef<HTMLDivElement>(null), lineRef = useRef<HTMLDivElement>(null), pastRef = useRef<HTMLDivElement>(null);
@@ -69,7 +77,7 @@ export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, he
     if (line) ro.observe(line);
     void document.fonts?.ready.then(fit);
     return () => ro.disconnect();
-  }, [first.key, then.length, on.length, pills.length, more, sub]);
+  }, [first.key, then.length, on.length, pills.length, more, need, reason]);
   const right = m.past ? m.past + PILL_CLEAR + 24 : PAD;
   const xOf = (d: number) => PAD + (d / LINE_CAP) * Math.max(0, m.w - PAD - right);
   const placed = m.w > 0 ? spreadDiscs(on.map((p) => ({ ...p, x: xOf(p.days) })), DISC_SPREAD_PX, PAD, Math.max(PAD, m.w - right)) : [];
@@ -82,21 +90,31 @@ export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, he
 
   return (
     <div className="tjd tsv" data-twa="run" data-tsv="start" ref={rootRef}>
-      <DeskHead art={head.art} head={head.head} sub={<span data-twa="sub">{sub}</span>} />
-      <div className="tsv-act"><button type="button" className="tws-go" data-twa="start" data-twa-open={first.key} onClick={() => onOpen(first.key)}>{startLabel(first)} {ARROW}</button></div>
+      <div className="tsv-hi" data-tsv="hello">
+        <h2 data-tsv="greeting">{greeting}</h2>
+        {need ? <p data-tsv="need">{need}</p> : null}
+      </div>
+
+      <div className="tsv-first" data-tsv="first">
+        <h6>First up</h6>
+        <div className="tsv-fu" data-tsv="first-row" data-kind={first.kind} style={stage}>
+          {glyph(first, "tsv-fav")}
+          <b className="tsv-ft" data-tsv="first-title">{first.title}<em>{first.kind === "own" ? "Your task" : first.agency || first.agentName || ""}</em></b>
+          {reason ? <small data-tsv="reason">{reason}</small> : null}
+          <button type="button" className="tws-go" data-twa="start" data-twa-open={first.key} onClick={() => onOpen(first.key)}>{startLabel(first)} {ARROW}</button>
+        </div>
+      </div>
 
       {then.length ? <div className="tsv-then" data-tsv="then"><h6>Then</h6>{then}</div> : null}
 
       <div className="tsv-grp" data-tsv="groups">
         {railGroups(sections).map((g) => {
-          const o = groupOldest(g.id, g.tasks, daysOf);
           const light = () => onLight({ src: "pile", id: g.id, keys: new Set(g.tasks.map((t) => t.key)) });
           return (
             <button key={g.id} type="button" className="tsv-gc" data-twa-pile={g.id} data-twa-open={g.tasks[0].key} data-quiet={g.id === "house" ? "" : undefined}
               data-lit={lit?.src === "pile" && lit.id === g.id ? "" : undefined}
               onClick={() => onOpen(g.tasks[0].key)} onMouseEnter={light} onMouseLeave={off} onFocus={light} onBlur={off}>
               <span className="tsv-gt">{glyph(g.tasks[0], "twa-av")}<span className="tsv-gn" data-twa="count">{g.tasks.length}</span><b>{g.name}</b></span>
-              <small data-tsv="oldest">{o ? <>Oldest: <b>{o.who}</b>{o.days ? `, ${o.days}` : ""}</> : "None of it is urgent"}</small>
             </button>
           );
         })}
@@ -104,7 +122,7 @@ export const WsStart: React.FC<StartProps> = ({ daysOf, all, sections, first, he
 
       {on.length || pills.length ? (
         <div className="twn-tl tsv-line" data-twa="line">
-          <h5 className="twn-band" data-tsv="line-head">How long each has waited</h5>
+          <h5 className="twn-band" data-tsv="line-head">Here’s when each item landed on your list</h5>
           <div className="tsv-track" ref={lineRef} data-tsv="track" style={{ "--tsv-d": `${disc}px` } as React.CSSProperties}>
             <span className="tsv-axis" aria-hidden="true" style={{ left: PAD, right }} />
             {m.w > 0 ? LINE_TICKS.map((d) => <span key={d} className="tsv-tick" data-tsv="tick" style={{ left: xOf(d) }} aria-hidden="true">{d === 0 ? "Today" : `${d} days`}</span>) : null}
