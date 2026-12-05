@@ -54,6 +54,12 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).toContain('data-vv7="title">3 versions<');
     expect(t).toContain("of Harbour of Glass");
     expect(t).toContain("+ New version");
+    /* the card's heading after day one (5 Dec copy change); the section's name for screen readers stays */
+    expect(h).toContain('data-vv8="cmp-h">Create another<');
+    expect(h).toContain('aria-label="Save a new version"');
+    expect(t).toContain("Save a new version of your manuscript here.");
+    expect(t).not.toContain("Making changes?");
+    expect(t).not.toContain("Create your first version");
     expect(t).toContain("How it works");
     /* Versions v8: no founding band on this page, even for a founding writer; the notice */
     expect(t).not.toContain("Versions is a QueryHawk Pro feature.");
@@ -82,6 +88,15 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).not.toContain("Compare your versions");
     expect(t).not.toContain("versions saved");
   });
+  it("fewer than three versions: the placeholder column is headed Create another, like the card", () => {
+    state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
+    const h = render();
+    expect(h).toContain('data-state="filled"');
+    expect(h).toContain('data-vv8="ghost"');
+    expect(h).toMatch(/data-vv8="ghost"[\s\S]*?<b>Create another<\/b>/);
+    expect(h).toContain('data-vv8="cmp-h">Create another<');
+    expect(text(h)).not.toContain("Making changes?");
+  });
   it("day one, with queries out: the header, the card and the three step cards; no notice, no columns, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
     const h = render();
@@ -93,6 +108,8 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h.indexOf('data-vv8="composer"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
     expect(h.indexOf('data-vv8="composer"')).toBeLessThan(h.indexOf('data-vv7="day-one"'));
     expect(h).toContain('data-first="true"');
+    expect(h).toContain('data-vv8="cmp-h">Create your first version<');
+    expect(t).not.toContain("Create another");
     expect(t).toContain("Pick it when you log a query.");
     expect(t).not.toContain("Watch how it works");
     expect(h).not.toContain('data-vv8="notice"');

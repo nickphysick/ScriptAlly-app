@@ -24,7 +24,7 @@ lock, as built.
 
 ## Baked decisions (Versions v8, 5 Dec 2026)
 
-1. The Making changes card: a sand (#efe9dd) panel ("Making changes?" 26, its line, the Scribe's art slot) and the form:
+1. The Making changes card: a sand (#efe9dd) panel (its heading at 26 — "Create another", or "Create your first version" on day one (5 Dec copy change; supersedes the ref's "Making changes?"; the section's aria-label stays "Save a new version") — its line, the Scribe's art slot) and the form:
    Name and Started from (default the version in use) side by side; "What did you change?" as a list. Enter adds a
    change; a multi-line paste adds one per line with bullets and list numbers stripped; Backspace in the empty box
    pulls the last change back to edit; Enter in Name moves to the changes; Enter in the empty changes box saves when
@@ -35,7 +35,7 @@ lock, as built.
    (`firstSaveMessage` on the first save). First save: no Started from, no switch, the note in the panel.
 3. Columns: one per live version in number order, three in view (min 340, scroll-snap), height 860; only "Who it's
    gone to" scrolls. Every column has the same five rows: tile (one fixed height), figure + funnel (one scale), What's
-   different, Samples sent, Who it's gone to. Fewer than three versions adds the dashed "Making changes?" ghost. The
+   different, Samples sent, Who it's gone to. Fewer than three versions adds the dashed ghost column, headed "Create another". The
    sideways scroll is the columns' own element, never re-keyed, so it survives every re-render; selection brings the
    selected column into view sideways only.
 4. The tile: disc, name, "The same manuscript, {n} changes on from {parent}" / "{title} as you first sent it",

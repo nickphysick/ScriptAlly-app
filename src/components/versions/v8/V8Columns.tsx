@@ -146,7 +146,7 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
         {n < 3 ? (
           <section className="v8-col is-ghost" data-vv8="ghost">
             <div className="v8-vin">
-              <b>Making changes?</b>
+              <b>Create another</b>
               <span>Each version gets its own column here.</span>
               <button type="button" className="v8-b2" data-vv8="ghost-new" onClick={p.onNew}>+ New version</button>
             </div>
