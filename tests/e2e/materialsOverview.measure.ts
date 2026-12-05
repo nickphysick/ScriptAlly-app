@@ -690,6 +690,16 @@ test("MOV-HOLD queries, packages and versions held past the 6s net: the skeleton
   for (const x of samples) expect(x.bad, `at ${x.at}ms (${x.state})`).toEqual([]);
 });
 
+/* v3.1: the drawings carry no filter (the drop shadow was the costliest thing to paint), with motion on and off */
+test("MOV-FILTER no drawing has a filter", async ({ page }) => {
+  for (const motion of [false, true]) {
+    await openState(page, "seed-ms-1", SIZES[0], motion);
+    const f = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".mov .mov-pn-art, .mov .mov-pn-art *")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => getComputedStyle(e).filter).filter((x) => x && x !== "none"));
+    console.log(`[MOV-FILTER] motion ${motion ? "on" : "off"}:`, f.length ? f.join(" | ") : "no filter on any drawing");
+    expect(f).toEqual([]);
+  }
+});
+
 test("MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px", async ({ page }) => {
   await openState(page, "seed-ms-1", SIZES[1]);
   const nav = page.locator(".mov-jnav").first();
