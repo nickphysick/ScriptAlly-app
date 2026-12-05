@@ -104,6 +104,7 @@ import { bookOf } from "../../../lib/queryActions/sample";
 import "./todoHouse.css";
 import "./todoStart3.css";
 import { WsRail } from "./WsRail";
+import { WsSlip } from "./WsSlip";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
 import { WsNudgeDesk } from "./WsNudgeDesk";
@@ -1667,6 +1668,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             ) : (
             fullTray(false)
             )}
+            {/* To-do welcome v1 · Phase 3: with the list open as a column, the open row's slip crosses the gap to the workspace */}
+            {fold === "open" && sel ? <WsSlip key={sel.key} openKey={sel.key} /> : null}
             {/* v1.2 · Phase 4: below the breakpoint, the full list over the desk, anchored to the workspace's left edge at its
                 normal width; the desk dimmed behind it; a click outside folds it back */}
             {deskRail && listOver ? <><div className="tj-scrim" data-tj="scrim" aria-hidden="true" onClick={closeOver} />{fullTray(true)}</> : null}

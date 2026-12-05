@@ -60,10 +60,10 @@
 
 /* ── Phase 2 · list, desk and card as one flow ── */
 @media (min-width: 768px) {
-  /* stepped depth: the list on a slightly darker paper with a soft inner shadow along its right edge; no hairlines
-     between the three columns */
+  /* stepped depth: the list on a slightly darker paper; no hairlines between the three columns. To-do welcome v1 ·
+     Phase 3: no inner shadow along its right edge any more — the list is its own raised panel (below) */
   .tws { --tj-paper: #f4f0e8; }
-  .tws .tws-tray:not([data-slim]) { background: var(--tj-paper); border-right: 0; box-shadow: inset -14px 0 18px -16px rgba(42, 58, 82, 0.26); }
+  .tws .tws-tray:not([data-slim]) { background: var(--tj-paper); border-right: 0; }
   .tws .tws-tray .tws-tl { overflow-x: hidden; padding-right: var(--tj-lpr, 11px); }
   .tws .tjl-tray .tws-ti:hover:not([aria-current="true"]) { background: #faf7f2; }
 
@@ -71,6 +71,11 @@
      a 4px navy edge on its left, and opens straight into the desk's white */
   .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover {
     z-index: 1; width: calc(100% + var(--tj-lpr, 11px)); margin-right: calc(0px - var(--tj-lpr, 11px)); padding-right: calc(12px + var(--tj-lpr, 11px)); }
+  /* To-do welcome v1 · Phase 3 — the slip: the open row is the workspace's white with a #e4ddd2 hairline above and below,
+     no shadow of its own; it runs out over 350ms when the open task changes, and the gap is crossed by `WsSlip` */
+  .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover { box-shadow: inset 0 1px 0 #e4ddd2, inset 0 -1px 0 #e4ddd2; }
+  .tws .tws-ws:not([data-rail]):not([data-slim]) > .tws-tray .tjl-tray .tws-ti[aria-current="true"] { animation: tjl-slip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes tjl-slip { from { width: 100%; margin-right: 0; } }
 
   /* the desk with a task open sits flush against the list: no inset, no separate card look */
   .tws .tws-desk:has(> [data-tws="desk"]) { padding: 0; background: #fff; }
@@ -462,4 +467,29 @@
 }
 @media (min-width: 768px) and (max-width: 1458.98px) and (prefers-reduced-motion: reduce) {
   .tws .tws-ws, .tws > .qc151.tws56-hdw, .tws[data-tj-fold] > .qc151.tws56-hdw { transition: none; }
+}
+
+/* ── To-do welcome v1 · Phase 3 (design-refs/todo-welcome-v1/, the mock's `#rail`, `#main`, `.ti.cur`; Nick 5 Dec: "lifted
+   from the desk but not lifted above the task workspace") — THE LIST AND THE WORKSPACE ARE TWO PANELS AT THE SAME HEIGHT
+   OFF THE PAGE, with 14px of page between them. Neither shades the other: the tray's inner shadow is gone (above), and
+   the workspace throws none onto it; the workspace's own shadow from its white column onto its paper column stays.
+   The tray keeps its colour (`--tj-paper`). Opening and folding the list, and the widths at which it folds, are as built. ── */
+@media (min-width: 768px) {
+  .tws .tws-ws.tws-ws { background: transparent; border-radius: 0; overflow: visible; box-shadow: none; column-gap: 14px; }
+  .tws .tws-ws > .tws-tray { border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px #e0d7c9, 0 8px 20px -8px rgba(42, 58, 82, 0.30), 0 2px 5px -2px rgba(42, 58, 82, 0.14); }
+  .tws .tws-ws > .tws-desk { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -8px rgba(42, 58, 82, 0.22); }
+  .tws .tws-ws > .tj-scrim { border-radius: 14px; }
+  /* the folded list's current tile (Start, or the open task's group): white, on its own small lift */
+  .tws .twr-b[data-on] { background: #fff; box-shadow: 0 0 0 1px #e0d7c9, 0 4px 10px -5px rgba(42, 58, 82, 0.35); }
+
+  /* the slip across the gap (WsSlip): the open row's white, from the row's end to the workspace's edge and over its 1px
+     edge, so the two read as one surface; a hairline above and below, no shadow; it runs out with the row */
+  .tws .tws-ws > .twm-slip { position: absolute; z-index: 4; pointer-events: none; background: #fff; box-shadow: inset 0 1px 0 #e4ddd2, inset 0 -1px 0 #e4ddd2;
+    transform-origin: 0 50%; animation: twm-slip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .tws .tws-ws > .twm-slip[hidden] { display: none; }
+  @keyframes twm-slip { from { transform: scaleX(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tws .tws-ws > .twm-slip, .tws .tws-ws > .tws-tray .tjl-tray .tws-ti[aria-current="true"] { animation: none; }
 }
