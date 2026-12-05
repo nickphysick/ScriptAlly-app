@@ -438,16 +438,28 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     box.querySelectorAll(":scope > .mov-pn").forEach((p) => io.observe(p));
     return () => io.disconnect();
   }, [loading, active]);
-  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (translateY 36px), and scrollIntoView
-     aims at the transformed box — the step then lands 36px too high once it plays. Aim at the laid-out box instead
-     (the transform's y taken back off), 60px below the scroller's top so the stamped number sits clear of its edge. */
+  /* ⚠️ NOT scrollIntoView: a panel that has not played yet still carries its rise (a translateY), and scrollIntoView
+     aims at the transformed box — the step then lands too high once it plays. Aim at the laid-out box instead (the
+     transform's y taken back off).
+     v3.1: what must clear the slim bar is the step's number circle, which sits above the panel's top edge. So the jump
+     aims the circle's top at the bar's height plus its top gap, measured from the rendered bar (the sticky row's `top`
+     and the bar's own height), with that same gap again below it. Below 900px there is no bar: no bar offset, just the
+     gap. The circle's offset is read from layout (offsetTop), never from its rect, which is mid-stamp. */
   const goStep = (id: StepId) => {
     const pn = jrRef.current?.querySelector<HTMLElement>(`:scope > .mov-pn[data-mov="${id}"]`);
     if (!pn) return;
     const sc = scrollerOf(pn);
     const tf = getComputedStyle(pn).transform;
     const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
-    const top = pn.getBoundingClientRect().top - ty - (sc ? sc.getBoundingClientRect().top : 0) - 60;
+    const no = pn.querySelector<HTMLElement>(".mov-pn-no, .mov-pn-dot");
+    let noTop = 0;
+    for (let e: HTMLElement | null = no; e && e !== pn; e = e.offsetParent as HTMLElement | null) noTop += e.offsetTop;
+    const sbw = pn.closest(".mov")?.querySelector<HTMLElement>(".mov-sbw");
+    const bar = sbw?.querySelector<HTMLElement>(".mov-sbar");
+    const gap = sbw ? parseFloat(getComputedStyle(sbw).top) || 0 : 0;
+    const barShown = !!sbw && !!bar && getComputedStyle(sbw).display !== "none";
+    const clear = (barShown ? gap + bar!.offsetHeight : 0) + gap;
+    const top = pn.getBoundingClientRect().top - ty + noTop - (sc ? sc.getBoundingClientRect().top : 0) - clear;
     (sc ?? window).scrollBy({ top, behavior: motionOn() ? "smooth" : "auto" });
   };
 

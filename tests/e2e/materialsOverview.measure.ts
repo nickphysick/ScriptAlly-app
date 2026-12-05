@@ -619,7 +619,7 @@ test("MOV-T motion on: each panel starts as its top edge enters and is final wit
   expect(t.filter((x) => !x.atLoad).every((x) => x.ms === null || x.ms > 900), "the planted delay is seen on every panel scrolled in").toBe(true);
 });
 
-test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ page }) => {
+test("MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px", async ({ page }) => {
   await openState(page, "seed-ms-1", SIZES[1]);
   const nav = page.locator(".mov-jnav").first();
   /* v3: at the top, with the tiles in view, the navigator is out of the way — no opacity, no clicks; scroll past them */
@@ -632,22 +632,37 @@ test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ pa
   await expect.poll(() => nav.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
   await expect(nav).toBeVisible();
   expect(await nav.locator("button").evaluateAll((bs) => bs.map((b) => (b as HTMLElement).dataset.to))).toEqual(["s1", "s2", "ss", "s3", "s4", "s5"]);
-  const landed = (id: string) => page.evaluate((x) => {
-    const pn = [...document.querySelectorAll<HTMLElement>(`.mov-jr > .mov-pn[data-mov="${x}"]`)].find((e) => e.getBoundingClientRect().width > 0)!;
-    return Math.round(pn.getBoundingClientRect().top - document.querySelector("#app-stage-scroll")!.getBoundingClientRect().top);
+  /* v3.1: after a jump the step's whole number circle is in view and clear of the slim bar — the circle's top sits the
+     bar's top gap + height + the gap again (74px) below the stage top, unless the page cannot scroll that far */
+  const circle = (id: string) => page.evaluate((x) => {
+    const vis = (q: string) => [...document.querySelectorAll<HTMLElement>(q)].find((e) => e.getBoundingClientRect().width > 0);
+    const st = document.querySelector<HTMLElement>("#app-stage-scroll")!;
+    const n = vis(`.mov-jr > .mov-pn[data-mov="${x}"] .mov-pn-no, .mov-jr > .mov-pn[data-mov="${x}"] .mov-pn-dot`)!.getBoundingClientRect();
+    const bar = vis(".mov .mov-sbar.is-on")?.getBoundingClientRect();
+    const sTop = st.getBoundingClientRect().top, sBot = Math.min(innerHeight, st.getBoundingClientRect().bottom);
+    const atEnd = st.scrollTop + st.clientHeight >= st.scrollHeight - 1;
+    return { top: Math.round(n.top - sTop), bottom: Math.round(n.bottom - sTop), stageH: Math.round(sBot - sTop), barBottom: bar ? Math.round(bar.bottom - sTop) : null, atEnd };
   }, id);
+  const settled = async () => { let last = -1; for (let i = 0; i < 40; i++) { const t = await page.evaluate(() => document.querySelector<HTMLElement>("#app-stage-scroll")!.scrollTop); if (t === last) return; last = t; await page.waitForTimeout(80); } };
+  const jumpCheck = async (id: string, tag: string) => {
+    await settled();
+    const c = await circle(id);
+    console.log(`[MOV-NAV] ${tag} → ${id}: circle ${c.top}–${c.bottom}px below the stage top, bar ${c.barBottom === null ? "hidden" : `ends ${c.barBottom}px`}${c.atEnd ? " (page at its end)" : ""}`);
+    expect(c.top, `${tag} ${id}: circle top in view`).toBeGreaterThanOrEqual(0);
+    expect(c.bottom, `${tag} ${id}: circle bottom in view`).toBeLessThanOrEqual(c.stageH);
+    if (c.barBottom !== null) expect(c.top, `${tag} ${id}: circle clear of the bar`).toBeGreaterThanOrEqual(c.barBottom);
+    if (!c.atEnd) expect(c.top, `${tag} ${id}: circle lands 74px down`).toBe(74);
+    return c;
+  };
   const on = () => nav.locator("button.on").getAttribute("data-to");
-  /* click */
+  /* click each step, at 1512 and then 1280 */
+  for (const sz of [SIZES[0], SIZES[1]]) {
+    await page.setViewportSize(sz);
+    for (const id of ["s1", "s2", "ss", "s3", "s4", "s5"]) { await nav.locator(`[data-to="${id}"]`).click(); await jumpCheck(id, `click ${sz.width}`); }
+  }
+  await page.setViewportSize(SIZES[1]);
   await nav.locator('[data-to="s4"]').click();
-  await page.waitForTimeout(400);
-  expect(await landed("s4"), "s4 lands 60px below the stage top").toBe(60);
-  /* how much of the landed step's number sits under the slim bar (the ref's 60px offset; reported, not judged) */
-  const under = await page.evaluate(() => {
-    const vis = (q: string) => [...document.querySelectorAll<HTMLElement>(q)].find((e) => e.getBoundingClientRect().width > 0)!;
-    const b = vis(".mov .mov-sbar").getBoundingClientRect(), n = vis('.mov-jr > .mov-pn[data-mov="s4"] .mov-pn-no').getBoundingClientRect();
-    return { bar: [Math.round(b.top), Math.round(b.bottom)], number: [Math.round(n.top), Math.round(n.bottom)], overlap: Math.max(0, Math.min(b.bottom, n.bottom) - Math.max(b.top, n.top)) };
-  });
-  console.log("[MOV-NAV] after the jump, the slim bar against step 4's number:", JSON.stringify(under));
+  await settled();
   await expect.poll(on).toBe("s4");
   expect(await nav.locator('[data-to="s4"]').getAttribute("aria-current")).toBe("step");
   /* hover names it */
@@ -660,13 +675,12 @@ test("MOV-NAV the navigator: marks, names, scrolls; gone at 1100px", async ({ pa
   await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
   await expect.poll(() => nav.locator('[data-to="s2"] span').evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
   await page.keyboard.press("Enter");
-  await page.waitForTimeout(400);
-  expect(await landed("s2")).toBe(60);
+  await jumpCheck("s2", "Enter 1280");
   await expect.poll(on).toBe("s2");
   /* gone at 1100 */
   await page.setViewportSize({ width: 1100, height: 800 });
   await expect(nav).toBeHidden();
-  console.log("[MOV-NAV] marks, names, click and Enter land at 60px; hidden at 1100");
+  console.log("[MOV-NAV] marks, names; click and Enter land each circle clear of the bar at 1512 and 1280; hidden at 1100");
 });
 
 /* frame sequences for the report (only with MOV_SHOTS): one panel (Its versions) and the query panel, each scrolled in
