@@ -28,7 +28,7 @@ import { useToast } from "../toast/ToastProvider";
 import type { Agent, Query } from "../../types";
 import { scopedManuscript } from "../../lib/manuscriptSummary";
 import {
-  archiveVersion, bringBackVersion, editVersion, newBookVersionId, saveNewVersion, setInUse, versionSnapshot,
+  archiveVersion, bringBackVersion, editVersion, nameProblem, newBookVersionId, saveNewVersion, setInUse, versionSnapshot,
   type EditVersionInput, type VersionFields,
 } from "../../lib/bookVersions";
 import { buildRows } from "../../lib/analytics";
@@ -53,13 +53,16 @@ import { V7DayOne, V7Founding, V7Notice, V7Shelf } from "./v7/V7Parts";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V7Open, type EditResult } from "./v7/V7Open";
 import { V7Timeline } from "./v7/V7Timeline";
-import { NewVersionPanel, PickThemPanel, type NewVersionInput } from "./v7/V7Journeys";
+import { PickThemPanel } from "./v7/V7Journeys";
+import { EMPTY_DRAFT, V8Composer, fromOf, type ComposerDraft, type ComposerErr } from "./v8/V8Composer";
 import { keepInUse } from "../../lib/versionsV7";
+import { addChanges } from "../../lib/versionsV8";
 import "./versionsV2.css";
 import "./versionsV2.app.css";
 import "../letters/v5/qlv5.css";
 import "../letters/v5/qlv5j.css";
 import "./v7/versionsV7.css";
+import "./v8/versionsV8.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
@@ -74,7 +77,7 @@ const reviewFree = (): boolean => {
 };
 
 type Pop = { kind: "use" | "arch"; anchor: HTMLElement } | null;
-type Journey = { kind: "new"; from: string | null; n: number } | { kind: "pick"; n: number } | null;
+type Journey = { kind: "pick"; n: number } | null;
 type Stamp = { id: string; word: string; n: number } | null;
 
 /** The page scroller and the slim bar's published height (`--wpg-stuck-h`). */
@@ -130,6 +133,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [freshShelf, setFreshShelf] = useState<ReadonlySet<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
   const reveal = useRef<{ id: string } | null>(null);
+  /* ── the Making changes card: its draft lives here, so typed values survive every re-render until saved ── */
+  const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
+  const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
+  const [cErr, setCErr] = useState<ComposerErr>(null);
+  const [cBusy, setCBusy] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const chRef = useRef<HTMLInputElement>(null);
   const jn = useRef(0);
 
   /* the page opens on the version in use; a pick holds until it stops being live (an Undo of its save, an archive) */
@@ -211,25 +221,37 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     return "ok";
   };
 
-  const onSaveNew = async (s: NewVersionInput): Promise<boolean> => {
-    if (!ms || locked) return false;
+  /** "Save version": the card's draft → one saveNewVersion batch, the switch applied with v7's keepInUse. */
+  const onSaveNew = async () => {
+    if (!ms || locked || cBusy) return;
     const first = m.versions.length === 0;
+    const nm = draft.name.trim();
+    if (!nm) { setCErr("name"); nameRef.current?.focus(); return; }
+    if (nameProblem(nm, m.versions) === "taken") { setCErr("dupe"); nameRef.current?.focus(); return; }
+    const changes = draft.text.trim() ? addChanges(draft.list, [draft.text]) : draft.list;
+    if (!changes.length) { setCErr("change"); chRef.current?.focus(); return; }
+    const parentId = first ? null : fromOf(m, draft);
+    const parent = parentId ? m.versions.find((v) => v.id === parentId) ?? null : null;
+    const wordCount = !parent ? null : parent.original ? (ms.wordCount > 0 ? ms.wordCount : null) : parent.wordCount;
+    const use = first || draft.use;
     const id = newBookVersionId();
     const earlier = m.sentTotal;
     const was = m.inUse;
-    const made = saveNewVersion(ms, { name: s.name, changes: s.changes, wordCount: s.wordCount, parentId: s.parentId }, today(), { version: id, original: newBookVersionId() });
-    const before = await write(typeof made === "string" ? made : keepInUse(made, s.use, was));
-    if (!before) return false;
-    setJourney(null);
+    const made = saveNewVersion(ms, { name: nm, changes, wordCount, parentId }, today(), { version: id, original: newBookVersionId() });
+    setCBusy(true);
+    let before: VersionFields | null = null;
+    try { before = await write(typeof made === "string" ? made : keepInUse(made, use, was)); } finally { setCBusy(false); }
+    if (!before) { setCErr("failed"); return; }
+    setDraftState(EMPTY_DRAFT);
+    setCErr(null);
     setPicked(id);
     reveal.current = { id };
     tick("add");
     stampOn(id, "Saved");
     showToast({
-      message: first ? firstSaveMessage(s.name, earlier) : `${s.name} saved.`,
+      message: first ? firstSaveMessage(nm, earlier) : `${nm} saved.`,
       replaces: CHANNEL, undo: undoTo(before), undoneMessage: "Undone.",
     });
-    return true;
   };
 
   const onUse = async (id: string) => {
@@ -307,7 +329,20 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     if ((m.facts.get(id)?.n ?? 0) > 0) tick("check");
     reveal.current = scroll ? { id } : null;
   };
-  const openNew = (from: string | null) => { if (!locked && ms) { setPop(null); setJourney({ kind: "new", from, n: ++jn.current }); } };
+  /** Every door that opened v7's New version panel: bring the Making changes card into view and focus Name. */
+  const openNew = (from: string | null) => {
+    if (locked || !ms) return;
+    setPop(null);
+    if (from) setDraft((d) => ({ ...d, from }));
+    const card = rootRef.current?.querySelector<HTMLElement>('[data-vv8="composer"]');
+    const { sc, stuck } = scrollerOf(card ?? null);
+    if (card && sc) {
+      const box = sc.getBoundingClientRect();
+      const r = card.getBoundingClientRect();
+      if (r.top < box.top + stuck + 16 || r.bottom > Math.min(box.bottom, window.innerHeight)) sc.scrollBy({ top: r.top - box.top - stuck - 24, behavior: "smooth" });
+    }
+    nameRef.current?.focus({ preventScroll: true });
+  };
   const openPick = () => { if (!locked && m.unrecorded.length) { setPop(null); setJourney({ kind: "pick", n: ++jn.current }); } };
 
   const attrs = { "data-page": "v", "data-tier": locked ? "free" : "pro", "data-ms": fresh ? "fresh" : "full" };
@@ -369,6 +404,11 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
               {founding && !locked ? <V7Founding /> : null}
 
+              {ms && collectionsReady ? (
+                <V8Composer m={m} first={fresh} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
+                  err={cErr} setErr={setCErr} busy={cBusy} onSave={() => void onSaveNew()} nameRef={nameRef} chRef={chRef} />
+              ) : null}
+
               {ms && collectionsReady && fresh ? <V7DayOne /> : null}
 
               {ms && !fresh ? (
@@ -420,11 +460,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
           </QlPop>
         ) : null}
 
-        {journey?.kind === "new" && ms ? (
-          <JourneyPanel label="A new version" data="vv7-new">
-            <NewVersionPanel key={journey.n} ms={ms} m={m} from={journey.from} onSave={onSaveNew} onClose={() => setJourney(null)} />
-          </JourneyPanel>
-        ) : null}
         {journey?.kind === "pick" ? (
           <JourneyPanel label="Which version went?" data="vv7-pick">
             <PickThemPanel key={journey.n} m={m} agents={agentById} onSave={onPicked} onClose={() => setJourney(null)} />
