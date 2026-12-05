@@ -399,6 +399,7 @@ for (const vp of VPS) {
       /* clicks change nothing and write nothing */
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await toView(page, vis('[data-vv9="example-in"]'));
+      await shot(page, `09b-day-one-example-${vp.width}`);
       for (const s of ['[data-vv8="tile-sel"]', '[data-vv8="ia-new"]', '[data-vv8="add-in"]', '[data-vv8="qrow"]']) {
         const r = await rect(page, vis(`[data-vv9="example-in"] ${s}`));
         if (r) await page.mouse.click((r.left + r.right) / 2, (r.top + r.bottom) / 2);
