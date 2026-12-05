@@ -78,3 +78,8 @@
   .vv7 .v8-vt-a { gap: 4px; }
   .vv7 .v8-vt .v8-vt-n { font-size: 22px !important; }
 }
+
+/* day one's example at 1319 and under: the frame's sides come in to 8 (the tree's container comes in too, versionsV8.css
+   `.v8-tsec`) and its three columns always fit the row, so none scrolls aside and the in-use header never truncates */
+.vv7 .v9-exw-in .v8-col { min-width: 0; }
+@media (max-width: 1319px) { .vv7 .v9-exw { padding-left: 8px; padding-right: 8px; } }
