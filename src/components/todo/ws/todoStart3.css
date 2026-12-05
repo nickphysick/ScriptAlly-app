@@ -107,9 +107,12 @@
   .tws .tsv-pill i { color: var(--sp-rust); }
   .tws .tsv-more { padding-right: 12px; font: 14px/1.2 var(--tw-serif); color: var(--sp-quiet); }
 
-  /* too short: "Then" first, then the line. v3.1: the line follows the groups at the column's gap; spare room is below it */
-  .tws .tsv:is([data-tsv-drop="then"], [data-tsv-drop="line"]) .tsv-then { display: none; }
-  .tws .tsv[data-tsv-drop="line"] .tsv-line { display: none; }
+  /* too short: "Then" first, then the line. v3.1: the line follows the groups at the column's gap; spare room is below it.
+     To-do welcome v1: then First up's reason, then the groups row; each step keeps the ones before (wsStartFit.ts) */
+  .tws .tsv:is([data-tsv-drop="then"], [data-tsv-drop="line"], [data-tsv-drop="reason"], [data-tsv-drop="groups"]) .tsv-then { display: none; }
+  .tws .tsv:is([data-tsv-drop="line"], [data-tsv-drop="reason"], [data-tsv-drop="groups"]) .tsv-line { display: none; }
+  .tws .tsv:is([data-tsv-drop="reason"], [data-tsv-drop="groups"]) .tsv-fu > small { display: none; }
+  .tws .tsv[data-tsv-drop="groups"] .tsv-grp { display: none; }
 
   /* the load outline (v3.1), in the same places: bars where the words and the figures will be */
   .tws .twl-start [data-twl="hl"] { width: min(330px, 100%); height: 30px; border-radius: 7px; margin: 4px 0 18px; }
@@ -117,6 +120,8 @@
   .tws .twl-start .tsv-first h6 { display: flex; align-items: center; height: 20px; }
   .tws .twl-start .tsv-fu { min-height: 76px; background: #faf8f4; box-shadow: inset 0 0 0 1.5px #ece7de; }
   @container twscol (max-width: 720px) { .tws .twl-start .tsv-fu { min-height: 118px; } .tws .twl-start [data-twl="hl"] { margin-bottom: 16px; } }
+  /* the outline has no reason line to set aside: once the loaded one would, its row is the reason-less row's height */
+  .tws .twl-start .tsv:is([data-tsv-drop="reason"], [data-tsv-drop="groups"]) .tsv-fu.tsv-fu { min-height: 76px; }
   .tws .twl-start [data-twl="fdisc"] { width: 38px; height: 38px; border-radius: 50%; background: var(--twl-bar); }
   .tws .twl-start [data-twl="ft"] { width: min(260px, 90%); height: 14px; }
   .tws .twl-start [data-twl="sbtn"] { width: 196px; height: 40px; border-radius: 10px; }

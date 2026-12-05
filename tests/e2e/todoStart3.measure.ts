@@ -343,26 +343,42 @@ const fit = (page: Page) => page.evaluate(() => {
   const last = [...run.children].filter((e) => e.getBoundingClientRect().height > 0), b = last[last.length - 1].getBoundingClientRect().bottom;
   const h2 = run.querySelector("h2")!;
   const gaps = last.slice(1).map((e, i) => Math.round(e.getBoundingClientRect().top - last[i].getBoundingClientRect().bottom));
-  return { drop: run.getAttribute("data-tsv-drop"), then: seen('[data-tsv="then"]'), line: seen('[data-twa="line"]'), groups: seen('[data-tsv="groups"]'), over: run.scrollHeight - run.clientHeight, wqOver: wq.scrollHeight - wq.clientHeight, colOver: wp ? wp.scrollHeight - wp.clientHeight : 0,
+  const always = ['[data-tsv="greeting"]', '[data-tsv="need"]', '[data-tsv="first-row"] .tws-av', '[data-tsv="first-title"]', '[data-twa="start"]'].filter((s) => !seen(s));
+  return { drop: run.getAttribute("data-tsv-drop"), then: seen('[data-tsv="then"]'), line: seen('[data-twa="line"]'), reason: seen('[data-tsv="reason"]'), hasReason: !!run.querySelector('[data-tsv="reason"]'), groups: seen('[data-tsv="groups"]'), always, over: run.scrollHeight - run.clientHeight, wqOver: wq.scrollHeight - wq.clientHeight, colOver: wp ? wp.scrollHeight - wp.clientHeight : 0,
     cut: Math.round(b - run.getBoundingClientRect().bottom), room: Math.round(run.clientHeight - (b - run.getBoundingClientRect().top)), gaps, h: run.clientHeight, w: run.clientWidth, headLines: Math.round(h2.getBoundingClientRect().height / parseFloat(getComputedStyle(h2).lineHeight)), sideways: run.scrollWidth - run.clientWidth };
 });
+/* what has stepped aside at each height on the harness (To-do welcome v1, measured 5 Dec): at 1280 wide, First up's title
+   and reason wrap beside Start, so "Then" goes first even at 800 */
+const SHORT_ASIDE: Record<string, string | null> = {
+  "1512x982": null, "1920x1080": null, "1280x1000": null,
+  "1280x900": "then", "1280x820": "then", "1280x800": "then",
+  "1280x780": "line", "1280x740": "line", "1280x700": "line", "1280x660": "line",
+  "1280x620": "reason",
+  "1280x580": "groups", "1280x560": "groups",
+};
 if (want("V7")) test("V7 · the fit, and what steps aside", async ({ page }) => {
   const out: Record<string, Awaited<ReturnType<typeof fit>>> = {};
   for (const vp of [S1512, S1920, S1280]) { await open(page, vp); out[`${vp.width}x${vp.height}`] = await fit(page); }
   for (const h of [1000, 900, 820, 780, 740, 700, 660, 620, 580, 560]) { await page.setViewportSize({ width: 1280, height: h }); await page.waitForTimeout(500); out[`1280x${h}`] = await fit(page); }
   readings.V7 = out;
   for (const k of ["1512x982", "1920x1080"]) expect.soft([out[k].drop, out[k].then, out[k].line], `${k}: everything shows`).toEqual([null, true, true]);
-  /* RE-POINTED (To-do welcome v1): the greeting, the count line, First up and the groups always show (the brief), and at
-     1280 wide they alone need ~350px of column: below 1280×660 they are cut at the column's foot (never scrolled). Nothing
-     cut is held down to 660; below it, nothing scrolls. Put to Nick in reports/todo-welcome-v1/REPORT.md. */
+  /* To-do welcome v1 (Nick, 5 Dec): nothing is ever cut and nothing scrolls, at every height down to 1280×560. Below the
+     height where everything fits, what steps aside goes in one order — "Then", the line, First up's reason, the groups row —
+     each keeping the ones before; the greeting, the count line and First up's glyph, title and Start always show. */
+  const ORDER = ["then", "line", "reason", "groups"] as const;
+  /* what has stepped aside at each height, read on the harness's data (the list, the first task and its reason) */
+  const ASIDE = SHORT_ASIDE;
   for (const [k, f] of Object.entries(out)) {
-    const short = /^1280x(\d+)$/.exec(k) && Number(k.split("x")[1]) < 660;
-    expect.soft([f.over <= 0 || !!short, f.wqOver <= 0, f.colOver <= 0, f.cut <= 0 || !!short, f.sideways <= 0], `${k}: nothing scrolls, nothing cut (${JSON.stringify(f)})`).toEqual([true, true, true, true, true]);
-    expect.soft(f.groups, `${k}: the groups stay`).toBe(true);
-    if (!f.then && f.line) expect.soft(f.drop).toBe("then");
-    expect.soft(f.then && !f.line, `${k}: the line never goes before Then`).toBe(false);
+    expect.soft([f.over <= 0, f.wqOver <= 0, f.colOver <= 0, f.cut <= 0, f.sideways <= 0], `${k}: nothing scrolls, nothing cut (${JSON.stringify(f)})`).toEqual([true, true, true, true, true]);
+    expect.soft(f.always, `${k}: the greeting, the count line, First up's glyph, title and Start always show`).toEqual([]);
+    const n = f.drop ? ORDER.indexOf(f.drop as (typeof ORDER)[number]) + 1 : 0;
+    expect.soft(n > 0 || f.drop === null, `${k}: a named step (${f.drop})`).toBe(true);
+    /* each step keeps the ones before it, and nothing else is gone */
+    expect.soft([f.then, f.line, f.hasReason ? f.reason : n < 3, f.groups], `${k}: ${f.drop ?? "nothing"} has stepped aside, in order`).toEqual(ORDER.map((_, i) => i >= n));
+    if (k in ASIDE) expect.soft(f.drop, `${k}: what has stepped aside`).toBe(ASIDE[k]);
   }
-  expect(new Set(Object.values(out).map((f) => f.drop)).size, "both steps seen").toBe(3);
+  expect(Object.keys(ASIDE).every((k) => k in out), "every named height was read").toBe(true);
+  expect(new Set(Object.values(out).map((f) => f.drop)).size, "every step seen").toBe(5);
   /* and at the base: with "Then" back it would not have fitted */
   await page.setViewportSize({ width: 1280, height: 1000 }); await page.waitForTimeout(500);
   expect.soft((await fit(page)).drop, "it comes back as the room does").toBe(out["1280x1000"].drop);

@@ -87,12 +87,23 @@ Every heavy run went through `npm run e2e:emu` (the emulator guard and the test 
   - **W2** ("every count on Where to start is its own desk's") reads `slip-meta`, which exists only in `WsOwnTask`; since desks v1 your own tasks open on `WsOwnDesk`, so the read finds nothing. Not this branch.
   - **W3** ("logging a send takes its task off the list") waits for `data-tj="reply-ok"`, which does not exist anywhere on `c0701d69c`. Not this branch.
 
-### Two locks moved at 1280 — a question for Nick
+### At 1280: what steps aside (Nick's ruling, 5 Dec)
 
-The brief says the greeting, the count line, First up and the groups always show. At 1280 wide the column is 578px, so First up's title and reason wrap beside Start and the row is ~118px tall; those four parts alone then need ~350px.
+Nick ruled: don't accept the cut, don't loosen the check. `fitStart` (ws/wsStartFit.ts, `START_DROPS`) now steps aside in one order: "Then", then the line, then First up's reason line, then the groups row, each keeping the ones before it (todoStart3.css). The greeting, the count line and First up's glyph, title and Start always show. Nothing is cut and nothing scrolls at any height down to 1280×560.
 
-- **W4 at 1280×800 (the line beside the groups).** With First up taller, `fitStart` dropped the line at 1280×800. I took 10px back at that width only (`@container twscol (max-width: 720px)`: count line 6px under the greeting, First up 18px under it, the row's padding 12px), and the line shows again at 1280×800, as it did before. W4 is green unchanged.
-- **V7 (nothing cut, at every height).** At 1280×620, ×580 and ×560 the always-shown parts are cut at the column's foot by 16, 56 and 76px (never scrolled; nothing goes sideways). Down to 1280×660 nothing is cut. The lock now holds "nothing cut" down to 660 and "nothing scrolls" everywhere, and says why. **To rule:** accept the cut below 660 at 1280, or let First up's reason (or the groups) step aside there too.
+V7 holds "nothing cut, nothing scrolls" at every height again, checks that the always-shown parts show, and names what has stepped aside at each height (measured on the harness):
+
+| height at 1280 | stepped aside | room left |
+|---|---|---|
+| 1000 | nothing | 57px |
+| 900, 820, 800 | Then | 108, 28, 8px |
+| 780, 740, 700, 660 | Then, the line | 144, 104, 64, 24px |
+| 620 | Then, the line, the reason | 24px |
+| 580, 560 | Then, the line, the reason, the groups | 100, 80px |
+
+At 1512×982 and 1920×1080 nothing steps aside. A unit lock (todoArrivalRun.test.tsx) holds the order and that each step's CSS hides its own part and keeps every one before. The load outline has no reason line, so once the loaded page would set the reason aside, the outline's First up row takes the reason-less row's height (76px).
+
+The 10px taken back under a 720px column (so the line still shows at 1280×800; W4 green unchanged) stays.
 
 ## Chosen here (the brief did not decide)
 
@@ -103,7 +114,7 @@ The brief says the greeting, the count line, First up and the groups always show
 - **The First up glyph's icon is 21px** inside the 38px disc (the disc is the list's own).
 - **The count line is 8px under the greeting.** The mock gives no gap; it draws about that.
 - **Five group cells take 8px at the sides** (dev had 10px; `.tsv-grp:has(> :nth-child(5))`). Top and bottom are 14px, and four cells are 14px all round. The 14px gap narrows the column by 14px, so at 1280 "Housekeeping" ran 1px past its cell at 10px (V3).
-- **At 1280 (the column under 720px) the welcome is 10px tighter**: see "Two locks moved" above.
+- **At 1280 (the column under 720px) the welcome is 10px tighter**, so the line still shows at 1280×800.
 - **The groups row stays 22px under "Then"** (dev's value, which W4 locks as the line's own gap), not the mock's 20px.
 - **The load outline** (`RunOutline`) takes the welcome's shape: greeting bars, a First up row, no card, bare paper.
 - **The card starts at opacity .3**, as the mock's `cardin`.
@@ -117,5 +128,4 @@ None of the mocked-not-ruled items: the First up row, the greeting's type, the M
 ## Left
 
 - Two reds outside this round showed up in a wider Vitest run (`src/components/todo/ws src/lib`) than the baseline's. `src/lib/domain.test.ts` timed out at 5s under load. `src/lib/todoNudgeClosePhase6.test.ts` ("Analytics reads the derived tasks…") is a source read of QueryAnalytics.tsx, ToDoPage.tsx, PhoneTaskScreen.tsx and db.tsx, none of which this branch changes (`git diff --name-only c0701d69c`). So it is red on the base line too.
-- V7 below 1280×660 (see Gates).
 - At 1920 the Mentor would draw larger than the file (see the size table).

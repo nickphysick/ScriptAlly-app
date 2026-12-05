@@ -16,7 +16,8 @@ Nick's rulings, 5 Dec ("to-do opens and throws the user in too quickly… help i
 
 Built: `WsStart` (the greeting, the count line, First up `.tsv-fu`, Then, the groups, the line); lib/todoStart3 `startWords` (greeting and reason, split in lib) and `needLine`; lib/todoArrival `hawkHead(...).reason`; ws/wsWelcomeSwap.ts (`leavePaper`/`arrivePaper`: the Mentor settles back as the card comes in from the lower right, and the reverse; nothing under reduced motion); ws/WsSlip.tsx; the panels in todoJourneys.css (the To-do welcome v1 · Phase 3 block); the load outline (`RunOutline`) in the same shape, with bare paper.
 Locks: `tests/e2e/todoWelcome.measure.ts` T1–T8 (1512×982 and 1440×900); todoArrivalRun.test.tsx, todoStart32.test.tsx.
-Under a 720px column (1280 wide) the welcome is 10px tighter so the line still shows at 1280×800 (W4). Below 1280×660 the always-shown parts are cut at the column's foot (V7 holds "nothing cut" only down to 660): open for Nick's ruling.
+Under a 720px column (1280 wide) the welcome is 10px tighter so the line still shows at 1280×800 (W4).
+**Nothing is ever clipped and nothing scrolls** (Nick, 5 Dec): when the column is short, `fitStart` sets aside "Then", then the line, then First up's reason, then the groups row (`START_DROPS`, ws/wsStartFit.ts), each keeping the ones before. The greeting, the count line and First up's glyph, title and Start always show. V7 names what has stepped aside at each height down to 1280×560.
 
 ## Current state (Dashboard first days v1 — set-up on the To-do list, 2 Dec 2026; branch `dashboard-first-days-v1`, NOT merged; report reports/dashboard-first-days-v1/REPORT.md)
 
