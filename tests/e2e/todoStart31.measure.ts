@@ -148,11 +148,11 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
   /* every task's desk, read: what its timeline says */
   await press(page, '[data-twr="unfold"]'); await page.waitForTimeout(800);
   const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[data-tws-row]")].filter((e) => e.offsetParent).map((e) => ({ key: e.getAttribute("data-tws-row")!, kind: e.getAttribute("data-kind")!, title: e.title, list: e.querySelector('[data-tws="figure"]')?.getAttribute("aria-label") ?? "", group: e.closest("[data-tjl]")?.getAttribute("data-tjl") ?? "" })));
-  type Desk = { note: string; labs: Record<string, string>; slip: string };
+  type Desk = { note: string; labs: Record<string, string> };
   const read = async (key: string): Promise<Desk> => {
     await press(page, `[data-tws-row="${key}"]`); await page.waitForTimeout(260);
     return page.evaluate(() => { const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().height > 0)!;
-      return { note: root.querySelector('[data-tws="desk"] [data-twn-lab="note"]')?.textContent ?? "", slip: root.querySelector('[data-tj="slip-meta"]')?.textContent ?? "",
+      return { note: root.querySelector('[data-tws="desk"] [data-twn-lab="note"]')?.textContent ?? "",
         labs: Object.fromEntries([...root.querySelectorAll('[data-tws="desk"] [data-twn-lab]')].map((e) => [e.getAttribute("data-twn-lab")!, e.textContent ?? ""])) }; });
   };
   /** does the desk's timeline say `n` days? (a date on it carries no year, so a date is checked as the day `n` days back) */
@@ -164,7 +164,9 @@ test("W2 · every count on Where to start is its own desk's", async ({ page }) =
       case "nudge": return d.labs.due ? lab("due", "weeks up") : lab("start", "sent");
       case "offer": return lab("offer", "offered");
       case "quiet": return d.labs.nudged ? lab("nudged", "nudged") : lab("queried", "queried");
-      case "own": return new RegExp(`Was due \\w{3} ${dayBack(n)}$`).test(d.slip) ? null : `the slip says “${d.slip}”`;
+      /* RE-POINTED (To-do welcome v1): since To-do desks v1 an own task opens on WsOwnDesk (no slip): its count is days past
+         "You wanted it by" (wsStartDays `deskCount`), and that point on its timeline is the date n days back */
+      case "own": return lab("due", "wanted by");
       default: return "no timeline";
     }
   };
@@ -212,7 +214,12 @@ test("W3 · logging a send takes its task off the list", async ({ page }) => {
     try {
     const n0 = await page.locator(`${PG} [data-tws-row][data-kind="send"]`).count();
     await press(page, `[data-tws-row="${key}"]`); await page.waitForTimeout(900);
-    for (const s of ['[data-tj="sent"]', `[data-tj-when="${when}"]`, '[data-tj="reply-ok"]']) { expect(await press(page, s), s).toBe(true); await page.waitForTimeout(500); }
+    for (const s of ['[data-tj="sent"]', `[data-tj-when="${when}"]`]) { expect(await press(page, s), s).toBe(true); await page.waitForTimeout(500); }
+    /* RE-POINTED (To-do welcome v1): since To-do desks v1.1 (ruling 1) a saved reply time arrives answered and folded, with
+       no "That’s right" to press; only an agent with none saved asks for it */
+    const reply = page.locator(`${PG} [data-tj-step="reply"]`);
+    if (await reply.getAttribute("data-st") !== "done") { expect(await press(page, '[data-tj="reply-ok"]'), "reply-ok").toBe(true); await page.waitForTimeout(500); }
+    await expect(reply, "the reply step is answered").toHaveAttribute("data-st", "done");
     await page.locator(`${PG} [data-tws="primary"]`).click();
     await expect(page.locator(`${PG} [data-tj="success"]`)).toBeVisible({ timeout: 20_000 });
     await page.mouse.move(900, 500); await page.mouse.move(905, 505); await page.waitForTimeout(700);

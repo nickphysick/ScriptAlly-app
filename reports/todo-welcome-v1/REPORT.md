@@ -83,9 +83,9 @@ Every heavy run went through `npm run e2e:emu` (the emulator guard and the test 
 - **tsc** (`NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit`): 0 errors.
 - **build** (`npx vite build`): green; the chunk-size note the only match for error/warning.
 - **Vitest** `src/components/todo/ws`: 172 tests green (170 at baseline, plus the Mentor and `needLine` cases).
-- **e2e**, the touched specs (`todoWelcome`, `todoStart3`, `todoStart31`, `todoStart32`): all green except two that are red on the base line, proven by source:
-  - **W2** ("every count on Where to start is its own desk's") reads `slip-meta`, which exists only in `WsOwnTask`; since desks v1 your own tasks open on `WsOwnDesk`, so the read finds nothing. Not this branch.
-  - **W3** ("logging a send takes its task off the list") waits for `data-tj="reply-ok"`, which does not exist anywhere on `c0701d69c`. Not this branch.
+- **e2e**, the touched specs (`todoWelcome`, `todoStart3`, `todoStart31`, `todoStart32`): all green on the branch. W2 and W3 first failed here; I had called them base reds, which is no reason to leave them red. Both were stale locks (their own expectations, not this build), now fixed:
+  - **W2** ("every count on Where to start is its own desk's") checks each day count Where to start shows against the timeline on that task's own desk. For your own tasks it read `[data-tj="slip-meta"]` ("Was due …"), which only `WsOwnTask` draws; since To-do desks v1 your own tasks open on `WsOwnDesk`, so it read "" for all 8 own tasks. It now reads the own desk's "You wanted it by" point (`data-twn-lab="due"`), the date the count runs from (`deskCount`: days past its date). Green: 45 tasks read across six kinds, nothing wrong.
+  - **W3** ("logging a send takes its task off the list") logs a partial and a full send and checks the task leaves the list and the query's status. It pressed `[data-tj="reply-ok"]` ("That’s right" on the reply step). Since To-do desks v1.1 (ruling 1) a saved reply time arrives answered and folded, so the button is not drawn. It now presses it only when the reply step is not already answered, and asserts the step is answered before Log it. Green: both sends logged, the list down 13 → 12 each time, the status right, the query put back.
 
 ### At 1280: what steps aside (Nick's ruling, 5 Dec)
 
