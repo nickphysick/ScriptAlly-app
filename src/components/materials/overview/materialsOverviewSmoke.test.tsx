@@ -15,7 +15,7 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
-import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -141,6 +141,29 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(at('data-mov="art"')).toBeGreaterThan(-1);
     expect(at('data-mov="art"')).toBeLessThan(at("Your manuscript"));
     expect(at("Your manuscript")).toBeLessThan(at('data-mov="manuscript"'));
+  });
+
+  it("step 5 is one row: the heading, the count and Open your queries on the left; the latest query's card, drawing inside", () => {
+    const html = seeded();
+    const s5 = html.slice(html.indexOf('data-mov="s5"'));
+    const at = (x: string) => s5.indexOf(x);
+    for (const x of ["A query", 'data-mov="query-count"', "Open your queries", Q5_TITLE]) expect(at(x), x).toBeGreaterThan(-1);
+    expect(at("Open your queries")).toBeLessThan(at('data-mov="latest"'));
+    const card = s5.slice(at('data-mov="latest"'));
+    expect(card.indexOf('data-mov="latest-open"')).toBeLessThan(card.indexOf('data-mov="art"'));
+    expect(s5).not.toContain("mov-qend-x");
+  });
+
+  it("step 5 on day one: No queries yet, Log your first query, and the faded Example with no Package row", () => {
+    const s5 = (h: string) => h.slice(h.indexOf('data-mov="s5"'));
+    const html = s5(renderPage(<MaterialsOverviewPage />, "/materials"));
+    expect(html).toContain("No queries yet");
+    expect(html).toContain("Log your first query");
+    expect(html).toContain(Q5_EX_TITLE);
+    expect(html).toContain("mov-q5-c is-ex");
+    expect([...html.matchAll(/<i>([A-Za-z ]+)<\/i><b>([^<]+)<\/b>/g)].map((m) => `${m[1]}: ${m[2]}`))
+      .toEqual(["Version: First draft", "Sample: First three chapters", "Letter: Hook-first", "Synopsis: One page"]);
+    expect(Q5_LABEL.package).toBe("Package");
   });
 
   it("the loading skeleton holds the tile row", () => {

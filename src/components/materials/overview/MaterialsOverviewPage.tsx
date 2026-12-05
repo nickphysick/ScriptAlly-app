@@ -35,7 +35,7 @@ import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import {
   compsLine, pickLine, selectMaterialsOverview,
-  type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
+  type LatestQuery, type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
@@ -60,6 +60,15 @@ export type StepId = (typeof STEPS)[number]["id"];
 const step = (id: StepId) => STEPS.find((x) => x.id === id)!;
 export const FIRST_VERSION_LINE = "The version you're starting with. When you redraft and send that out, add it as a new version.";
 export const PACKAGE_BRACKET = "These can be saved together as a package";
+/** v3 · step 5's card: its title, each row's label (in the selector's order: version, sample, package, letter,
+ *  synopsis), and day one's fixed Example (the ref's words; no Package row) */
+export const Q5_TITLE = "Your latest query";
+export const Q5_EX_TITLE = "What a query remembers";
+type Q5Kind = LatestQuery["chips"][number]["kind"];
+export const Q5_LABEL: Record<Q5Kind, string> = { version: "Version", sample: "Sample", package: "Package", letter: "Letter", synopsis: "Synopsis", extra: "Also sent" };
+export const Q5_EXAMPLE: readonly (readonly ["version" | "sample" | "letter" | "synopsis", string])[] = [
+  ["version", "First draft"], ["sample", "First three chapters"], ["letter", "Hook-first"], ["synopsis", "One page"],
+];
 export const SAMPLE_NONE = "Nothing to set up here. The lengths you send will show up once you log a query.";
 export const ADD_ITEMS = [
   { k: "version", label: "A version" },
@@ -556,30 +565,54 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     </XBox>
   );
 
-  /* ── 5 · the query: the destination ── */
+  /* ── 5 · the query (v3, ref v21): one row on the navy — on the left the heading, the sentence, the count and the button;
+     on the right one cream card (the latest query, or on day one a faded Example) whose drawing sits inside it,
+     bottom right. The card is one target: its text is a button, and a click anywhere else on it opens the same page,
+     so the drawing's description never joins the button's name. */
   const lq = o.queries.latest;
   const sent = o.queries.sent;
-  const queryEnd = (
-    <div className="mov-qend-w">
-      <button type="button" className="mov-qend" data-mov="query" onClick={go(GO.queries)}>
-        <span className="mov-qend-n" data-mov="query-count">
-          {noQueries ? "No queries yet" : <><CountUp to={sent} /> {sent === 1 ? "query" : "queries"} sent</>}
-        </span>
-        <span className="mov-qend-x">{noQueries ? "When you log one, it remembers the version, the sample and the pieces that went with it." : "Each one remembers what went with it. Your latest:"}</span>
+  const s5 = step("s5");
+  const q5Row = (key: string | number, kind: Q5Kind, icon: React.ReactNode, value: string, i: number) => (
+    <span key={key} className={`mov-q5-r${kind === "sample" ? " s" : ""}`} data-kind={kind} style={{ "--i": i } as React.CSSProperties}>
+      {icon}<i>{Q5_LABEL[kind]}</i><b>{value}</b>
+    </span>
+  );
+  const q5Rows = noQueries
+    ? Q5_EXAMPLE.map(([k, v], i) => q5Row(k, k, k === "sample" ? IC.chap : partIcon(k), v, i))
+    : (lq?.chips ?? []).map((c, i) => q5Row(i, c.kind, c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind), c.name, i));
+  const q5Card = noQueries || lq ? (
+    <div className={`mov-lq mov-q5-c${noQueries ? " is-ex" : ""}`} data-mov={noQueries ? "example" : "latest"}
+      onClick={(e) => { if (!(e.target as Element).closest("button")) navigate(GO.queries); }}>
+      {noQueries ? <span className="mov-ex-t">Example</span> : null}
+      <button type="button" className="mov-q5-m" data-mov="latest-open" onClick={go(GO.queries)}>
+        <span className="mov-q5-t">{noQueries ? Q5_EX_TITLE : Q5_TITLE}</span>
         {noQueries ? (
-          <span className="mov-lq is-ex" data-mov="example"><span className="mov-ex-t">Example</span>
-            <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
-            <span className="mov-lq-c">{[[IC.vers, "First draft"], [IC.chap, "First three chapters"], [IC.letter, "Hook-first"], [IC.syn, "One-page synopsis"]].map(([ic, t], i) => <span key={i} className={i === 1 ? "s" : undefined} style={{ "--i": i } as React.CSSProperties}>{ic}{t}</span>)}</span>
-          </span>
+          <span className="mov-lq-h"><span className="mov-qi">MO</span><span><b>Marcus Okafor</b><em>Bell &amp; Okafor</em></span></span>
         ) : lq ? (
-          <span className="mov-lq" data-mov="latest">
-            <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
-            {lq.chips.length ? <span className="mov-lq-c" data-mov="latest-chips">{lq.chips.map((c, i) => <span key={i} className={c.kind === "sample" ? "s" : undefined} data-kind={c.kind} style={{ "--i": i } as React.CSSProperties}>{c.kind === "sample" ? unitIcon(c.unit) : partIcon(c.kind)}{c.name}</span>)}</span> : null}
-          </span>
+          <span className="mov-lq-h"><span className="mov-qi">{lq.initials}</span><span><b>{lq.agent}</b><em>{[lq.agency, lq.day ? `queried ${dayMonth(`${lq.day}T12:00:00`)}` : ""].filter(Boolean).join(" · ")}</em></span></span>
         ) : null}
+        {q5Rows.length ? <span className="mov-lq-c" data-mov="latest-rows">{q5Rows}</span> : null}
       </button>
-      {noQueries ? <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button> : null}
+      <span className="mov-pn-art" data-mov="art"><ArtSlot name={s5.art} className="mov-art" /></span>
     </div>
+  ) : null;
+  const queryPanel = (
+    <section className="mov-pn is-navy is-q5" data-mov="s5" data-step="s5">
+      <i className="mov-pn-no" aria-hidden="true">{s5.n}</i>
+      <div className="mov-q5-g">
+        <div className="mov-pn-tx mov-q5-l">
+          <h3 className="mov-h mov-pn-h">{s5.h}</h3>
+          <p className="mov-pn-p">{s5.p}</p>
+          <p className="mov-qend-n" data-mov="query-count">
+            {noQueries ? "No queries yet" : <><CountUp to={sent} /><span>{sent === 1 ? "query" : "queries"} sent</span></>}
+          </p>
+          {noQueries
+            ? <button type="button" className="mov-btnc" data-mov="log-first" onClick={() => openQueryDrawer({ mode: "log", ...(ms ? { manuscriptId: ms.id } : {}) })}>Log your first query</button>
+            : <button type="button" className="mov-btnc" data-mov="open-queries" onClick={go(GO.queries)}>Open your queries</button>}
+        </div>
+        {q5Card}
+      </div>
+    </section>
   );
 
   const vN = noVersions ? 1 : vSlots.length;
@@ -656,7 +689,7 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
           </Panel>
           <Trunk probe="4-5" />
 
-          <Panel id="s5" ground="navy">{queryEnd}</Panel>
+          {queryPanel}
         </div>
       </>)}
     </div>
