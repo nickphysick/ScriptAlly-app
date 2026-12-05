@@ -28,7 +28,7 @@ import { MAX_CHANGES, MAX_CHANGE_LEN, MAX_VERSION_NAME, type EditVersionInput, t
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { counts, type VersionsModel } from "../../../lib/versionsV2";
 import { factsCounts } from "../../../lib/versionsV6";
-import { columnOrder, columnSub, samplesSent, viewPos } from "../../../lib/versionsV8";
+import { columnOrder, samplesSent, viewPos } from "../../../lib/versionsV8";
 import { chipIcon } from "../../queries/centre/QcBubble152";
 import { I, Postmark, StagePill } from "../../letters/v5/LettersV5";
 import { agentLine, commas, shortDay } from "../v2Bits";
@@ -40,6 +40,8 @@ export type EditResult = "ok" | "failed" | VersionRefusal;
 /** A request to bring a column into view: sideways always; `page` also scrolls the page to it; `focus` its add box. */
 export interface Reveal { id: string; page: boolean; focus: boolean; n: number }
 
+/** Versions v10: how many sample rows show before "and n more" */
+const SAMPLES_SHOWN = 3;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const wordsOf = (v: V2Version, ms: Manuscript): number | null => (v.original ? (ms.wordCount > 0 ? ms.wordCount : null) : v.wordCount);
 
@@ -125,7 +127,9 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
     colInto(c, sel, !first.current);
     first.current = false;
   }, [sel, n]);
-  /* a reveal: sideways, then the page, then the add box (the cursor never scrolls anything itself) */
+  /* a reveal: sideways, then the page, then the add box (the cursor never scrolls anything itself). Versions v10: the
+     add box is closed until asked for, so a focused reveal (after a save) asks that column to open it */
+  const [addFor, setAddFor] = useState<{ id: string; n: number } | null>(null);
   const done = useRef(0);
   useEffect(() => {
     const c = boxRef.current;
@@ -135,7 +139,7 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
     done.current = reveal.n;
     colInto(c, reveal.id, true);
     if (reveal.page) pageTo(col, "show");
-    if (reveal.focus) col.querySelector<HTMLInputElement>('[data-vv8="add-in"]')?.focus({ preventScroll: true });
+    if (reveal.focus) setAddFor({ id: reveal.id, n: reveal.n });
   });
 
   const step = (dir: 1 | -1) => {
@@ -165,7 +169,7 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
         )}
       </div>
       <div className="v8-cols" ref={boxRef} data-vv8="cols">
-        {cols.map((v) => <V8Column key={v.id} {...p} v={v} />)}
+        {cols.map((v) => <V8Column key={v.id} {...p} v={v} addReq={addFor?.id === v.id ? addFor.n : 0} />)}
         {n < 3 ? (
           <section className="v8-col is-ghost" data-vv8="ghost">
             <div className="v8-vin">
@@ -181,7 +185,7 @@ export const V8Columns: React.FC<V8ColumnsProps> = (p) => {
 };
 
 /* ══ one column ══════════════════════════════════════════════════════════════════════════════════════════════════ */
-const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, agents, v, sel, stamp, usePopOpen, archFor, swapFor, onSelect, onUse, onUsePop, onArchiveAsk, onNewFrom, onEdit, onChanges, onOpenQuery, onSwap, onSeeAll }) => {
+const V8Column: React.FC<V8ColumnsProps & { v: V2Version; addReq: number }> = ({ ms, m, rows, agents, v, sel, stamp, usePopOpen, archFor, swapFor, active = true, addReq, onSelect, onUse, onUsePop, onArchiveAsk, onNewFrom, onEdit, onChanges, onOpenQuery, onSwap, onSeeAll }) => {
   const f = m.facts.get(v.id)!;
   const c = factsCounts(f);
   const use = v.id === m.inUse;
@@ -192,6 +196,11 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
   /* Withdrawn left out (v2's `counts`), so the list's {n} is the figure's sent; f.all is newest first */
   const listed = f.all.filter(counts);
   const samples = samplesSent(listed, rows);
+  /* Versions v10: the three most-sent on show ("No sample recorded" counts as a row), the rest behind "and n more" */
+  const [smOpen, setSmOpen] = useState(false);
+  const smList = useRef<HTMLUListElement>(null);
+  const openMore = () => { setSmOpen(true); requestAnimationFrame(() => smList.current?.focus({ preventScroll: true })); };
+  const shownSamples = smOpen ? samples : samples.slice(0, SAMPLES_SHOWN);
 
   /* ── the tile's in-place edit: name and word count ── */
   const [editing, setEditing] = useState(false);
@@ -220,6 +229,12 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
   /* ── What's different: add / remove, one write each ── */
   const [add, setAdd] = useState("");
   const addIn = useRef<HTMLInputElement>(null);
+  /* Versions v10: the field is closed until "+ Add a change" (or a save's reveal) opens it; it stays open after an add,
+     so several go in a row, and closes when the page is left */
+  const [addOpen, setAddOpen] = useState(false);
+  const openAdd = () => { setAddOpen(true); requestAnimationFrame(() => addIn.current?.focus({ preventScroll: true })); };
+  useEffect(() => { if (addReq) openAdd(); }, [addReq]);
+  useEffect(() => { if (!active) { setAddOpen(false); setAdd(""); } }, [active]);
   const addChange = async () => {
     const t = add.trim().slice(0, MAX_CHANGE_LEN);
     if (!t) { addIn.current?.focus(); return; }
@@ -248,7 +263,6 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
             <button type="button" className="v8-vt-m" data-vv8="tile-sel" aria-pressed={selected} onClick={() => onSelect(v.id)}>
               <Disc v={v} />
               <span className="v8-vt-n" data-vv8="col-name">{v.name}</span>
-              <span className="v8-vt-s" data-vv8="col-sub">{columnSub(v, parent?.name ?? null, ms.title)}</span>
             </button>
           )}
           {editing ? (
@@ -289,20 +303,20 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
           {v.original ? (
             <p className="v8-vnone" data-vv8="original-note">This is the manuscript before any changes. Every other version starts from it.</p>
           ) : (<>
-            <ul className="v8-fl-c" data-vv8="changes">
+            <ol className="v10-slips" data-vv8="changes">
               {v.changes.map((x, i) => (
-                <li key={`${i}-${x}`} data-vv8="change"><span>{x}</span>
+                <li key={`${i}-${x}`} data-vv8="change"><i aria-hidden="true">{i + 1}</i><span>{x}</span>
                   {v.changes.length > 1 ? <button type="button" className="v8-rm" data-tip="Remove" aria-label={`Remove ${x}`} data-vv8="change-rm"
                     onClick={() => void onChanges(v.id, v.changes.filter((_, k) => k !== i), "removed")}>{I.x}</button> : null}
                 </li>
               ))}
-            </ul>
-            <div className="v8-addrow">
+            </ol>
+            {addOpen ? <div className="v8-addrow" data-vv10="add-row">
               <input ref={addIn} value={add} placeholder="Add a change" autoComplete="off" maxLength={MAX_CHANGE_LEN} aria-label={`Add a change to ${v.name}`} data-vv8="add-in"
                 disabled={v.changes.length >= MAX_CHANGES}
                 onChange={(e) => setAdd(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); void addChange(); } }} />
               <button type="button" className="v8-b2" data-vv8="add" disabled={v.changes.length >= MAX_CHANGES} onClick={() => void addChange()}>Add</button>
-            </div>
+            </div> : <button type="button" className="v8-lnk v10-addl" data-vv10="add-open" disabled={v.changes.length >= MAX_CHANGES} onClick={openAdd}>+ Add a change</button>}
           </>)}
         </div>
 
@@ -310,9 +324,13 @@ const V8Column: React.FC<V8ColumnsProps & { v: V2Version }> = ({ ms, m, rows, ag
         <div className="v8-vs2 is-s" data-vv8="row" data-row="samples">
           <div className="v8-vh"><h3 className="v8-h3">Samples sent</h3></div>
           {samples.length ? (
-            <ul className="v8-sml" data-vv8="samples">
-              {samples.map((s) => <li key={s.label} data-vv8="sample"><i aria-hidden="true">{chipIcon(s.icon, 15)}</i><span data-vv8="sample-label">{s.label}</span><b data-vv8="sample-n">{s.n}</b></li>)}
-            </ul>
+            <>
+              <ul className="v8-sml" ref={smList} tabIndex={-1} aria-label={`Samples sent with ${v.name}`} data-vv8="samples">
+                {shownSamples.map((s) => <li key={s.label} data-vv8="sample"><i aria-hidden="true">{chipIcon(s.icon, 17)}</i><span data-vv8="sample-label">{s.label}</span><b data-vv8="sample-n">{s.n}</b></li>)}
+              </ul>
+              {!smOpen && samples.length > SAMPLES_SHOWN
+                ? <button type="button" className="v8-lnk v10-smore" data-vv10="sm-more" onClick={openMore}>and {samples.length - SAMPLES_SHOWN} more</button> : null}
+            </>
           ) : <p className="v8-vnone" data-vv8="samples-none">None yet.</p>}
         </div>
 

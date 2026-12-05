@@ -55,11 +55,6 @@ export function addChanges(list: readonly string[], incoming: readonly string[])
 /** One column per live version, in number order (Original is 0). */
 export const columnOrder = <T extends { num: number }>(vs: readonly T[]): T[] => [...vs].sort((a, b) => a.num - b.num);
 
-/** The tile's line: "The same manuscript, {n} changes on from {parent}" / "{title} as you first sent it". */
-export function columnSub(v: { original: boolean; changes: readonly string[] }, parentName: string | null, title: string): string {
-  return v.original || !parentName ? `${title} as you first sent it` : `The same manuscript, ${plural(v.changes.length, "change", "changes")} on from ${parentName}`;
-}
-
 /** "1–3 of 5" from the 1-based positions of the columns in view. */
 export function viewPos(inView: readonly number[], total: number): string {
   if (!inView.length) return "";

@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { QueryStatus, type Query } from "../types";
 import type { AnalyticsRow } from "./analytics";
 import {
-  CHANGES_HINT, addChanges, changesHint, columnOrder, columnSub, pastedChanges, samplesSent, viewPos, type SampleRow,
+  CHANGES_HINT, addChanges, changesHint, columnOrder, pastedChanges, samplesSent, viewPos, type SampleRow,
 } from "./versionsV8";
 
 describe("pastedChanges", () => {
@@ -56,16 +56,6 @@ describe("columnOrder", () => {
   it("orders live versions by number, Original first", () => {
     const vs = [{ id: "c", num: 4 }, { id: "a", num: 0 }, { id: "b", num: 2 }];
     expect(columnOrder(vs).map((v) => v.id)).toEqual(["a", "b", "c"]);
-  });
-});
-
-describe("columnSub", () => {
-  it("says what a version changed and from which", () => {
-    expect(columnSub({ original: false, changes: ["a", "b"] }, "Original", "The Salt Road")).toBe("The same manuscript, 2 changes on from Original");
-    expect(columnSub({ original: false, changes: ["a"] }, "Prologue cut", "The Salt Road")).toBe("The same manuscript, 1 change on from Prologue cut");
-  });
-  it("names the book for Original", () => {
-    expect(columnSub({ original: true, changes: [] }, null, "The Salt Road")).toBe("The Salt Road as you first sent it");
   });
 });
 

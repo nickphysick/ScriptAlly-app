@@ -30,7 +30,8 @@
 .vv7 .v9-stg > i > u { display: block; height: 100%; min-width: 0; border-radius: 5px; text-decoration: none; }
 .vv7 .v9-stg > b { font: 400 16px/1 var(--sp-type) !important; text-align: right; color: var(--ql5-ink); }
 /* in a column: the figure keeps 10 below it; in a tree card: 10 above the steps */
-.vv7 .v8-vfig .v8-fig { margin-bottom: 10px; }
+.vv7 .v8-vfig .v8-fig { margin-bottom: 14px; }
+.vv7 .v8-vfig .v9-stgs { gap: 11px; }
 .vv7 .v7-card .v9-stgs { margin-top: 10px; }
 
 /* ── day one (the ref's `.first1`, `.empty1`, `.exw`): the card under the header, the steps 20 under it, the example

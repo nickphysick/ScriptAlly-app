@@ -53,3 +53,28 @@
   .vv7 .v10-msw { flex-wrap: wrap; row-gap: 10px; }
   .vv7 .v10-mr { flex-basis: 100%; margin-left: 98px; text-align: left; }
 }
+
+/* ══ Phase 2 — the roomier columns (the ref's `body[data-col="room"]` and `body[data-wd="slips"]`; the frame, the
+   padding and the list's 336 are in versionsV8.css's column rules, edited in place) ══ */
+
+/* What's different: each change on its own cream slip, numbered in a small navy disc, in the typewriter face */
+.vv7 .v10-slips { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.vv7 .v10-slips > li {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 10px 8px 12px; border-radius: 10px;
+  background: #f6f1e8; box-shadow: inset 0 0 0 1px #e9e1d4; color: var(--ql5-ink);
+}
+.vv7 .v10-slips > li > i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding-top: 1px; border-radius: 50%; background: var(--ql5-navy); color: var(--ql5-cream); font: 400 14px/1 var(--sp-type) !important; font-style: normal; }
+.vv7 .v10-slips > li > span { flex: 1; min-width: 0; font: 400 15.5px/1.35 var(--sp-type) !important; overflow-wrap: anywhere; }
+
+/* "+ Add a change" and "and n more": text links that open in place */
+.vv7 .v10-addl { display: inline-block; margin: 12px 0 0; font-size: 15px !important; min-height: 28px; }
+.vv7 .v10-addl:disabled { opacity: .45; cursor: default; text-decoration: none; }
+.vv7 .v10-smore { display: inline-block; margin: 8px 0 0; font-size: 15px !important; min-height: 28px; }
+
+/* 1400 and under: the ref's tighter header so the words and date never truncate beside the buttons */
+@media (max-width: 1400px) {
+  .vv7 .v8-vt { padding: 22px 18px 16px 20px; }
+  .vv7 .v8-vt-f { gap: 6px; font-size: 14px; }
+  .vv7 .v8-vt-a { gap: 4px; }
+  .vv7 .v8-vt .v8-vt-n { font-size: 22px !important; }
+}

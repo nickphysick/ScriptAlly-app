@@ -33,11 +33,11 @@
 .vv7 li:hover > .v8-rm, .vv7 .v8-rm:focus-visible, .v7j li:hover > .v8-rm, .v7j .v8-rm:focus-visible { opacity: 1; }
 .vv7 .v8-rm:hover, .v7j .v8-rm:hover { background: rgba(28, 19, 15, .08); }
 
-/* ── a change list: the hollow beads on the navy thread ── */
-.vv7 .v8-fl-c, .v7j .v8-fl-c { position: relative; margin: 0 0 0 5px; padding: 2px 0 2px 20px; border-left: 2px solid #aab0bd; list-style: none; }
-.vv7 .v8-fl-c li, .v7j .v8-fl-c li { position: relative; display: flex; align-items: flex-start; gap: 6px; min-height: 30px; padding: 3px 0; font-size: 15.5px; line-height: 1.4; color: var(--ql5-body); }
-.vv7 .v8-fl-c li::before, .v7j .v8-fl-c li::before { content: ""; position: absolute; left: -26px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ql5-navy); }
-.vv7 .v8-fl-c li > span, .v7j .v8-fl-c li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* ── a change list: the hollow beads on the navy thread (the New version panel's; Versions v10's columns use slips) ── */
+.v7j .v8-fl-c { position: relative; margin: 0 0 0 5px; padding: 2px 0 2px 20px; border-left: 2px solid #aab0bd; list-style: none; }
+.v7j .v8-fl-c li { position: relative; display: flex; align-items: flex-start; gap: 6px; min-height: 30px; padding: 3px 0; font-size: 15.5px; line-height: 1.4; color: var(--ql5-body); }
+.v7j .v8-fl-c li::before { content: ""; position: absolute; left: -26px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ql5-navy); }
+.v7j .v8-fl-c li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* ── labels on hover and focus: the ref's dark label (`[data-tip]`), never a title ── */
 .vv7 [data-tip], .v7j [data-tip] { position: relative; }
@@ -77,25 +77,23 @@
 .vv7 .v8-ws-nav svg { width: 16px; height: 16px; }
 /* Versions v10: the rail is the wide manuscript card (versionsV10.css); the columns start right under it, 44 below */
 .vv7 .v8-cols { position: relative; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; margin: 0; padding: 44px 8px 28px; }
-.vv7 .v8-col { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 340px; height: 860px; scroll-snap-align: start; display: flex; padding: 8px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45); transition: box-shadow .2s; }
+/* Versions v10: one frame (no inner card), radius 18, as tall as the tallest column's content (the row stretches) */
+.vv7 .v8-col { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 340px; scroll-snap-align: start; display: flex; padding: 0; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45); transition: box-shadow .2s; }
 .vv7 .v8-col::before { content: ""; position: absolute; left: 50%; top: -44px; width: 2px; height: 44px; margin-left: -1px; background: #c9c0b2; }
 .vv7 .v8-col::after { content: ""; position: absolute; left: 50%; top: -50px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #f5f5f3; box-shadow: inset 0 0 0 2px #c9c0b2; }
 .vv7 .v8-col.is-sel { box-shadow: 0 0 0 2px var(--ql5-navy), 0 20px 34px -22px rgba(42, 58, 82, .55); }
 .vv7 .v8-col.is-sel::before { background: var(--ql5-navy); }
 .vv7 .v8-col.is-sel::after { background: var(--ql5-navy); box-shadow: inset 0 0 0 2px var(--ql5-navy); }
-.vv7 .v8-vin { flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 13px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--ql5-line); }
+.vv7 .v8-vin { flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; }
 
-/* a) the tile: one fixed height in every column */
-.vv7 .v8-vt { position: relative; flex: none; height: 152px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 14px 12px 16px; background: #efe9dd; color: var(--ql5-ink); }
+/* a) the tile: the number, the name, then words · date and the buttons (Versions v10: no sub line, 24 in) */
+.vv7 .v8-vt { position: relative; flex: none; display: flex; flex-direction: column; padding: 24px 24px 18px; background: #efe9dd; color: var(--ql5-ink); }
 .vv7 .v8-vt.use { background: var(--ql5-navy); color: var(--ql5-cream); }
-.vv7 .v8-vt-m { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; width: 100%; min-height: 80px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
-.vv7 .v8-vt-m .v7-vn { grid-row: 1 / 3; }
+.vv7 .v8-vt-m { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: center; align-content: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
 .vv7 .v8-vt.use .v7-vn { background: var(--ql5-cream); box-shadow: none; }
-.vv7 .v8-vt .v8-vt-n { font: 400 22px/1.2 var(--sp-type) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vv7 .v8-vt .v8-vt-s { font: 400 14px/1.3 var(--sp-serif) !important; color: #5b4f47; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vv7 .v8-vt.use .v8-vt-s { color: rgba(244, 238, 229, .82); }
+.vv7 .v8-vt .v8-vt-n { font: 400 24px/1.2 var(--sp-type) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vv7 .v8-vt-m.is-edit { cursor: default; }
-.vv7 .v8-nm-ed { grid-row: 1 / 3; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vv7 .v8-nm-ed { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .vv7 .v8-nm-ed input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px var(--ql5-navy); font: 400 19px/1 var(--sp-type) !important; color: var(--ql5-ink); outline: none; }
 .vv7 .v8-tc { display: flex; gap: 6px; }
 .vv7 .v8-tc button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; }
@@ -103,7 +101,7 @@
 .vv7 .v8-tc .no { background: #fff; color: var(--ql5-navy); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .35); }
 .vv7 .v8-vt.use .v8-tc .ok { background: var(--ql5-cream); color: var(--ql5-navy); }
 .vv7 .v8-tc svg { width: 15px; height: 15px; }
-.vv7 .v8-vt-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; font-size: 14px; color: #5b4f47; }
+.vv7 .v8-vt-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; margin-top: 18px; font-size: 15px; color: #5b4f47; }
 .vv7 .v8-vt.use .v8-vt-f { color: rgba(244, 238, 229, .82); }
 .vv7 .v8-vt-f > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vv7 .v8-vt-a { display: flex; align-items: center; gap: 6px; flex: none; }
@@ -121,34 +119,36 @@
 .vv7 .v8-vt .v8-post { position: absolute; top: 10px; right: 12px; }
 
 /* b) the figure */
-.vv7 .v8-vfig { flex: none; padding: 12px 16px 14px; border-bottom: 1px solid var(--ql5-line2); }
+.vv7 .v8-vfig { flex: none; padding: 22px 24px; }
 .vv7 .v8-fig { display: block; margin: 0 0 8px; font-size: 16px; color: var(--ql5-body); }
 .vv7 .v8-fig b { font: 400 26px/1 var(--sp-type) !important; color: var(--ql5-ink); }
 
-/* c–e) the sections */
-.vv7 .v8-vs2 { flex: none; padding: 14px 16px 6px; }
-.vv7 .v8-vs2.is-s { border-top: 1px solid var(--ql5-line2); padding-bottom: 10px; }
-.vv7 .v8-vs2.is-q { flex: 1; min-height: 150px; display: flex; flex-direction: column; padding-bottom: 0; border-top: 1px solid var(--ql5-line2); }
-.vv7 .v8-vh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+/* c–e) the sections, each under a hairline (Versions v10: 22 above, 24 at the sides, 12 under the heading). Who it's
+   gone to takes what is left of the column; its list keeps room for five rows (336) before it scrolls inside */
+.vv7 .v8-vs2 { flex: none; padding: 22px 24px 20px; border-top: 1px solid var(--ql5-line2); }
+.vv7 .v8-vs2.is-q { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
+.vv7 .v8-vh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .vv7 .v8-vs2.is-q .v8-vh { margin-bottom: 2px; }
 .vv7 .v8-vh .v8-h3 { font: 400 18px/1.2 var(--sp-type) !important; color: var(--ql5-ink); letter-spacing: 0; text-transform: none; }
 .vv7 .v8-vh > span { font-size: 14px; color: #5b4f47; }
 .vv7 .v8-lnk { padding: 0; border: 0; background: none; color: var(--ql5-navy); font: 400 14px/1.3 var(--sp-serif) !important; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); cursor: pointer; }
 .vv7 .v8-lnk:hover { text-decoration-color: var(--ql5-navy); }
-.vv7 .v8-col .v8-addrow { margin: 8px 0; }
+.vv7 .v8-col .v8-addrow { margin: 10px 0 0; }
 .vv7 .v8-col .v8-addrow input { height: 40px; font-size: 15px !important; }
 .vv7 .v8-col .v8-addrow .v8-b2 { height: 40px; padding: 0 14px; }
-.vv7 .v8-vnone { font-size: 15px; line-height: 1.45; color: #5b4f47; padding-bottom: 8px; }
-.vv7 .v8-sml { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vv7 .v8-vnone { font-size: 15px; line-height: 1.45; color: #5b4f47; }
+.vv7 .v8-sml { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vv7 .v8-sml:focus { outline: none; }
 .vv7 .v8-sml li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ql5-body); }
-.vv7 .v8-sml i { flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: #f5e2da; color: #7a3f31; }
-.vv7 .v8-sml i svg { width: 15px; height: 15px; }
+/* Versions v10: plain rows, the icon without its pink tile */
+.vv7 .v8-sml i { flex: none; display: grid; place-items: center; color: #8a5a4c; }
+.vv7 .v8-sml i svg { width: 17px; height: 17px; }
 .vv7 .v8-sml span { flex: 1; }
 .vv7 .v8-sml b { font: 400 17px/1 var(--sp-type) !important; color: var(--ql5-ink); }
-.vv7 .v8-vq { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 14px; }
+.vv7 .v8-vq { flex: 1 1 0; height: 0; min-height: 336px; overflow-y: auto; margin: 0 -24px; padding: 0 24px 16px; }
 .vv7 .v8-qw { display: flex; align-items: center; gap: 4px; border-top: 1px solid #f0eae0; }
 .vv7 .v8-qw:first-child { border-top: 0; }
-.vv7 .v8-qr { flex: 1; min-width: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 8px 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
+.vv7 .v8-qr { flex: 1; min-width: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 12px 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
 .vv7 .v8-qi { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ql5-navy); color: var(--ql5-cream); font: 500 11px/1 var(--sp-mono, ui-monospace, monospace) !important; }
 .vv7 .v8-qn { min-width: 0; }
 .vv7 .v8-qn b { display: block; font: 400 15px/1.3 var(--sp-type) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
