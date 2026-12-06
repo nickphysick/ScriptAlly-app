@@ -153,3 +153,59 @@ None of these changed on the line after `query-letters-v5`:
 - `tsc` (6 GB heap): exit 0, 0 errors.
 - `vite build`: exit 0, no error or warning lines.
 - `vitest run`: `Test Files  1 failed | 1046 passed (1047)` · `Tests  1 failed | 14551 passed | 3 skipped (14555)`. The one red is the inherited `todoNudgeClosePhase6`.
+
+## 9. On dev
+
+- **The line:** `dev/line-…-vv9-vv10-qlv6` at d2a28dc86, a fast-forward of the line dev served (`…-vv9-vv10` at 8a2d3f555, `index-l4L9r_o_.js`; the only commit after that bundle's source is the Versions v10 report). Also pushed as `query-letters-v6`. Nothing is merged to `main`.
+- **Hosting:** built from a clean checkout of the pushed tip (`npm run build:dev`, no error or warning lines) and deployed with `--config firebase.dev.json --project scriptally-dev`, behind a guard that dev still served `index-l4L9r_o_.js`. **Dev now serves `index-IBXIaRtB.js`.**
+- **Firestore rules (dev only):** the release `cloud.firestore` now points at ruleset `d1ae42c5-…`, `updateTime` 2026-12-06T17:44:02.962Z. `tests/e2e/rulesProbe.mjs` gained a v6 block. On dev: `includes` and `letterFile` + `letterFileAt` updates ACCEPTED; `includes` over 24, `includes` not a list, `letterFile` over 256 and `letterFileAt` not a string DENIED; the letter restored. (The probe's one warning is the known one: dev Storage is not set up.)
+- **Checked on dev** with the harness login (`ALLOW_LIVE_FIRESTORE=1`, read-only locks only): QL6-2/3 and QL6-3b at 1440x900 and 1288x660, QL6-4, QL6-5 at 1440, QL6-6 at 1288 and the side-by-side shots. 9 passed, with the same fitted heights as the emulator (461 and 514). Screenshots: `reports/query-letters-v6/shots-dev/`.
+
+## 10. Baseline against final
+
+| Gate | Baseline (8a2d3f555) | Final (d2a28dc86) |
+|---|---|---|
+| tsc (6 GB heap) | exit 0, 0 errors | exit 0, 0 errors |
+| vite build | exit 0, chunk-size note only | exit 0, no error or warning lines |
+| vitest | 1 failed, 14484 passed, 3 skipped (1043 files) | 1 failed, 14551 passed, 3 skipped (1047 files) |
+
+The one red both times is the inherited `todoNudgeClosePhase6.test.ts`.
+
+## 11. Commits
+
+| Commit | What |
+|---|---|
+| e4dc5be07 | Phase 1: includes list and letter file (types, dev rules, helpers, the ref, the report's top) |
+| 8f7df0477 | Phase 2: letter list and desk (11 v5 components deleted, listed in §6) |
+| a1b3772ed | Phase 3: results bar and queries table (`attachedLine` replaced by `attachedOfLine`) |
+| d2a28dc86 | Phase 4: fit to screen, locks and measures (`queryLettersV5.measure.ts` retired) |
+| this one | the report's close, the probe's v6 block, the dev screenshots |
+
+## 12. The comps rule (ruling 6)
+
+The page reads comps v25's rule as it stands: `letterFixed` (comps recorded **and** the letter gone out). A fixed letter shows its comps as chips without crosses and "Comps are fixed once a letter has gone out." in place of the add chip. `updateVersion` still refuses the change, so the rule holds even if the page were wrong. A letter that has gone out with **no** comps recorded is not fixed: the add chip stays, so the writer can say which comps it named. Measured on cv25-ms's "Query letter v2" (QL6-9).
+
+## 13. The group mapping (ruling 1)
+
+| Group | A query is in it when… |
+|---|---|
+| Asked for the full | its history reached a full request or an offer (`reachedFull` or `reachedOffer`), whatever its status now |
+| Asked for a partial | it reached a request (`reachedRequest`) but not a full one |
+| Waiting to hear | no request, and still open (`courtOf` ≠ closed) |
+| Closed with no request | no request, and closed |
+
+Full + partial is exactly "asked for more" on every harness letter (locked). The table still shows each query's current status pill, and its default order is still current status, furthest along first.
+
+## 14. What prod is owed
+
+Nothing here has gone to prod. Before this page can ship:
+- **The Firestore rules:** the three `isValidVersion` clauses and the three allowlist keys (`includes`, `letterFile`, `letterFileAt`). Without them every v6 write on prod is denied silently. Prod rules deploys are Nick's (`npm run deploy:rules`).
+- **v5's `sentLetterFile` rules**, if v5's never went to prod.
+- **The code** itself, through `main` and `release/live-1`.
+
+## 15. Questions for Nick
+
+1. **At 1440x900 the table body is about 94px tall** (one and a half rows). The room rule gives the workspace 461px there, because the header takes the top 305px. Should the fit use the one-window rule (here 754px, the header scrolled away) whenever the room rule leaves the table body under, say, three rows?
+2. **Recording the first comps on a sent letter cannot be undone from the page**: one pick makes the letter fixed, and there is no toast or Undo. Should the first pick on a sent letter get a toast with Undo (a new string), or a confirm?
+3. **Below 400px of results column the table head goes**, as the ref does, and with it the sort. At 1100 wide that is the case. Is losing the sort there right, or should the head stay as a one-line sort control?
+4. **The ref's "How it works" header button and its header layout** are not built (ruling 2 kept the header). Is "How it works" wanted at all on this page?

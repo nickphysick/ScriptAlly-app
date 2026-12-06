@@ -934,4 +934,25 @@ console.log("\nQuery letters v5 — the sent letter's file name:");
   try { await updateDoc(qref, { sentLetterFile: typeof before.sentLetterFile === "string" ? before.sentLetterFile : deleteField() }); console.log("  · restored"); } catch (e) { console.log(`  ⚠️  could not restore: ${e.message}`); }
 }
 
+/* ── Query letters v6 (6 Dec) — what a letter includes, and its own copy kept by name ─────────────────────────────── */
+console.log("\nQuery letters v6 — includes, letterFile, letterFileAt:");
+{
+  const lref = doc(db, "users", uid, "versions", "seed-mat-ql1");
+  const before = (await getDoc(lref)).data() ?? {};
+  await attempt("letter includes (UPDATE)", "qlv6 P1", () => updateDoc(lref, { includes: ["Opens with the hook", "Short bio"] }));
+  await attempt("includes over 24…", "qlv6 P1 (expect DENIED)", () => updateDoc(lref, { includes: Array.from({ length: 25 }, (_, i) => `p${i}`) }));
+  await attempt("includes not a list…", "qlv6 P1 (expect DENIED)", () => updateDoc(lref, { includes: "Opens with the hook" }));
+  await attempt("letter letterFile + letterFileAt (UPDATE)", "qlv6 P1", () => updateDoc(lref, { letterFile: "Probe_letter.pdf", letterFileAt: new Date().toISOString() }));
+  await attempt("letterFile over 256…", "qlv6 P1 (expect DENIED)", () => updateDoc(lref, { letterFile: "x".repeat(257) }));
+  await attempt("letterFileAt not a string…", "qlv6 P1 (expect DENIED)", () => updateDoc(lref, { letterFileAt: 12 }));
+  try {
+    await updateDoc(lref, {
+      includes: Array.isArray(before.includes) ? before.includes : deleteField(),
+      letterFile: typeof before.letterFile === "string" ? before.letterFile : deleteField(),
+      letterFileAt: typeof before.letterFileAt === "string" ? before.letterFileAt : deleteField(),
+    });
+    console.log("  · restored");
+  } catch (e) { console.log(`  ⚠️  could not restore: ${e.message}`); }
+}
+
 process.exit(0);
