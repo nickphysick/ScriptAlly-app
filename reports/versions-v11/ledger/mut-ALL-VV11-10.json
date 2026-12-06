@@ -1,0 +1,47 @@
+[
+ {
+  "where": "the columns run from the earliest live version's saved month to this month",
+  "ok": true,
+  "detail": "[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"]"
+ },
+ {
+  "where": "days 1, 3, 8 and 20 make two batches, 3 and 1",
+  "ok": true,
+  "detail": "[3,1]"
+ },
+ {
+  "where": "their dates: \"2–9 Jun\" and \"21 Jun\"",
+  "ok": true,
+  "detail": "[\"3 sent 2–9 Jun 1 asked for more\",\"1 sent 21 Jun\"]"
+ },
+ {
+  "where": "two queries exactly 7 days apart are two batches",
+  "ok": false,
+  "detail": "[2]"
+ },
+ {
+  "where": "each block sits in the month of its first query",
+  "ok": true,
+  "detail": "[[\"2026-06-02\",\"24317\"],[\"2026-06-21\",\"24317\"],[\"2026-08-03\",\"24319\"]]"
+ },
+ {
+  "where": "\"1 asked for more\" on the batches with one, no tag at zero",
+  "ok": false,
+  "detail": "[\"1 asked for more\",null,\"1 asked for more\"]"
+ },
+ {
+  "where": "\"4 queries in 2 batches\", \"2 queries in 2 batches\"",
+  "ok": true,
+  "detail": "[\"4 queries in 2 batches\",\"2 queries in 2 batches\"]"
+ },
+ {
+  "where": "\"Saved {date}\" in each saved month; months before it tinted",
+  "ok": true,
+  "detail": "[{\"at\":\"24317\",\"pre\":[]},{\"at\":\"24319\",\"pre\":[\"24317\",\"24318\"]}]"
+ },
+ {
+  "where": "vv7-ms: an earlier batch's month opens the columns (Original's March queries)",
+  "ok": true,
+  "detail": "24314 vs 24314"
+ }
+]

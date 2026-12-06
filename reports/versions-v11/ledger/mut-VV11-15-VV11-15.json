@@ -1,0 +1,32 @@
+[
+ {
+  "where": "the card shows; no header How it works while it does",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "closed: gone, \"How it works\" in the header",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "remembered under Versions' own key",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "it stays closed after a reload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Query letters' key is untouched",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "Query letters' explainer is as it was (not showing for this book)",
+  "ok": true,
+  "detail": "0 vs 0"
+ }
+]

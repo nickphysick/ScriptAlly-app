@@ -1,0 +1,37 @@
+[
+ {
+  "where": "the save wrote Original and the new version (the first save's two)",
+  "ok": true,
+  "detail": "[\"Original\",\"Shorter opening\"]"
+ },
+ {
+  "where": "day one is gone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a tile per version, the new one selected and open",
+  "ok": true,
+  "detail": "[\"bv-wqupffvjmxch7p7t\",\"bv-s702ee7emxch7p7t\"]"
+ },
+ {
+  "where": "one live version: one tile",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no \"{n} versions\" header row",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no \"When they went\" section",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "restored: vv7-pre has no versions again",
+  "ok": true,
+  "detail": ""
+ }
+]

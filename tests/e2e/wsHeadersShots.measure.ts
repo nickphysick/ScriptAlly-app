@@ -21,7 +21,7 @@ const PAGES: { key: string; route: string; root: string; ms?: string; init?: str
   { key: "analytics", route: "/queries/analytics", root: "[data-a17='page']", ms: "cv25-ms" },
   { key: "discover", route: "/agents/discover", root: "[data-dv1='page']", ms: "cv25-ms", init: "live" },
   { key: "comps", route: "/manuscripts/comps", root: "[data-cpv='page']", ms: "cv25-ms" },
-  { key: "versions", route: "/manuscripts/versions", root: "[data-vv2='page']", ms: "msv12-ms" },
+  /* versions: RETIRED (Versions v11, 6 Dec) — no navy header; Query letters' header instead (VV11-1) */
   { key: "manuscripts", route: "/manuscripts", root: "[data-msv12='page']", ms: "cv25-ms" },
   { key: "corkboard", route: "/todo/corkboard", root: "[data-cb2='page']" },
 ];

@@ -1,0 +1,32 @@
+[
+ {
+  "where": "a real tablist",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"The changes\" selected on load",
+  "ok": true,
+  "detail": "changes"
+ },
+ {
+  "where": "\"Results\" chosen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "another version (Original): \"Results\" still selected",
+  "ok": true,
+  "detail": "results"
+ },
+ {
+  "where": "ArrowLeft moves to (and selects) The changes",
+  "ok": true,
+  "detail": "changes"
+ },
+ {
+  "where": "ArrowRight moves back to Results",
+  "ok": true,
+  "detail": "results"
+ }
+]

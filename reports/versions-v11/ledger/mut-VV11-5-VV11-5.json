@@ -1,0 +1,32 @@
+[
+ {
+  "where": "Prologue cut not in use: \"Use for new queries\" in its bar, no pill",
+  "ok": true,
+  "detail": "{\"tiles\":[\"vv7-ms-bv-2\"],\"bar\":false,\"use\":true}"
+ },
+ {
+  "where": "the pill moves to its tile, only",
+  "ok": false,
+  "detail": "[\"vv7-ms-bv-2\"]"
+ },
+ {
+  "where": "and to its bar",
+  "ok": true,
+  "detail": "{\"tiles\":[\"vv7-ms-bv-2\"],\"bar\":true,\"use\":false}"
+ },
+ {
+  "where": "the existing toast",
+  "ok": true,
+  "detail": "Prologue cut is now in use for new queries. Queries already sent don't change.\nUNDO\n✕"
+ },
+ {
+  "where": "the write: in use is now this version",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Undo moves it back",
+  "ok": true,
+  "detail": "[\"vv7-ms-bv-2\"]"
+ }
+]

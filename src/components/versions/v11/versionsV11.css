@@ -25,6 +25,13 @@
 .vv11 .v11-lh { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
 .vv11 .v11-lh b { font: 400 20px/1.2 var(--sp-type) !important; font-weight: 400; color: var(--sp-ink); }
 .vv11 .v11-lnk { min-height: 44px; font-size: 15px; }
+/* the head and its toggle each stay on one line (the reference's 01-everyday-1280); the column is 260px ≤1400 */
+.vv11 .v11-lh b, .vv11 .v11-lh .v11-lnk { white-space: nowrap; }
+@media (max-width: 1400px) {
+  .vv11 .v11-lh { gap: 8px; padding: 0 2px; }
+  .vv11 .v11-lh b { font-size: 17px !important; }
+  .vv11 .v11-lh .v11-lnk { font-size: 14px; }
+}
 /* a tile's number in its disc (the disc is Query letters' `.ql6-li`; `.on` is navy) */
 .vv11 .v11-no { padding-top: 2px; font: 400 20px/1 var(--sp-type) !important; }
 /* selected: white with a navy ring and a navy disc (the brief), never Query letters' navy row or its pointer */

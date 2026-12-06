@@ -111,15 +111,8 @@ const PAGES: Record<string, PageDef> = {
     oldColumn: "[data-cp='notice'], [data-cp='grid'] { margin-inline: 24px !important; }", init: scope(MS), emptyInit: scope(MS_EMPTY), ready: "[data-cp='shelf']",
     titleSize: (w) => Math.min(66, Math.max(44, w * 0.036)),
   },
-  versions: {
-    /* Versions v7 (2 Dec): the title is "{n} versions"; the first block is the band, the notice or the tree */
-    /* Harbour of Glass (msv12-ms): the harness book with versions on file (Murphy's Day Out has none in the model) */
-    /* RE-POINTED (Versions v6, 17 Nov): the ref titles the page "Versions" (no figure in the headline), and its first
-       section — the founding band, else the notice, else the desk — sits 16 under the header (VV6 S1), not 48 */
-    route: "/manuscripts/versions", root: "[data-vv2='page']", first: "[data-vv7='founding'], [data-vv7='notice'], [data-vv7='tree']", old: "[data-vv2='title']",
-    head: /^(\d+ versions?|No versions yet)$/, empty: "[data-vv7='day-one']", gone: ["[data-vv2='title']", "#vCnt", "[data-vv2='list-sec']", "[data-vv2='tree']"], gap: 16,
-    oldColumn: "[data-vv2='under'] { margin-inline: 48px !important; }", init: scope("msv12-ms"), emptyInit: scope(MS_EMPTY), ready: "[data-vv7='tree']",
-  },
+  /* RETIRED (Versions v11, 6 Dec): Versions no longer draws the navy workspace header — it has Query letters' header
+     (MaterialsPageHeader), locked by VV11-1 against Query letters' edges. Its block-T entry is retired too. */
   /* RE-POINTED (Manuscripts v29, 18 Nov): the book container and the page foot are gone; the first section is the desk
      (the pitch · Details and Your manuscripts), 24 under the header as the v29 ref sets it (its `.head` margin), not 48.
      The header's own box, title and bar are untouched (MSV29 L1 holds them against the line before the pack). */
@@ -528,7 +521,7 @@ const T_PAGES: { key: string; route: string; root: string; ms: string; face?: st
   { key: "analytics", route: "/queries/analytics", root: "[data-a17='page']", ms: MS },
   { key: "discover", route: "/agents/discover", root: "[data-dv1='page']", ms: MS, face: "live" },
   { key: "comps", route: "/manuscripts/comps", root: "[data-cpv='page']", ms: MS },
-  { key: "versions", route: "/manuscripts/versions", root: "[data-vv2='page']", ms: "msv12-ms" },
+  /* versions: RETIRED (Versions v11, 6 Dec) — no header.qc1531-hd now; Query letters' header instead (VV11-1) */
   { key: "manuscripts", route: "/manuscripts", root: "[data-msv12='page']", ms: MS },
   { key: "corkboard", route: "/todo/corkboard", root: "[data-cb2='page']", ms: MS },
 ];

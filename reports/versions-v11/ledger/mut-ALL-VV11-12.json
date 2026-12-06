@@ -1,0 +1,42 @@
+[
+ {
+  "where": "no Archive on Original",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no Archive on the version in use",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "archiving World-building first removes its tile",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "and its batches row",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "and adds its strip under \"Archived\", with its figure",
+  "ok": true,
+  "detail": "World-building first\n0 of 6 asked for more\nBring back"
+ },
+ {
+  "where": "\"Bring back\" puts the tile and its row back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "its strip leaves",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the archived flags are as they were",
+  "ok": true,
+  "detail": "vv7-ms-bv-0:false,vv7-ms-bv-1:false,vv7-ms-bv-2:false,vv7-ms-bv-3:false,vv7-ms-bv-4:false,vv7-ms-bv-5:true"
+ }
+]

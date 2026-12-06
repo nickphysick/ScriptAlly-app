@@ -21,7 +21,7 @@
 import React from "react";
 import { factsCounts } from "../../../lib/versionsV6";
 import { batchesOf, displayNumbers, monthColumns, plainOrder, treeOrder } from "../../../lib/versionsV11";
-import { EXAMPLE_IN_USE, exampleModel } from "../v9/versionsExample";
+import { EXAMPLE_IN_USE, EXAMPLE_TITLE, exampleModel } from "../v9/versionsExample";
 import { V11List } from "./V11List";
 import { V11Open } from "./V11Open";
 import { V11Batches, type BatchRow } from "./V11Batches";
@@ -79,7 +79,8 @@ export const V11DayOne: React.FC<{ onNew: () => void; onHow: () => void; disable
     <button type="button" className="v11-lp-b v11-lp-b--p" data-vv11={probe} disabled={disabled} onClick={onNew}>+ Create your first version</button>
   );
   return (
-    <div className="v11-lp" data-vv11="day-one">
+    /* data-example: the pictures' manuscript (no picture draws a book title; VV11-13 reads it here) */
+    <div className="v11-lp" data-vv11="day-one" data-example={EXAMPLE_TITLE}>
       <section className="v11-lp-hero" aria-labelledby="vv11-lp-h">
         <div className="v11-lp-t">
           <h1 id="vv11-lp-h">Find which<br />version lands.</h1>

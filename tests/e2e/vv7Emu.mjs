@@ -5,6 +5,7 @@
  *   node tests/e2e/vv7Emu.mjs facts       what the page should show, worked out HERE from the raw documents
  *   node tests/e2e/vv7Emu.mjs ms [id]     one manuscript document, keys sorted (Undo's exact check)
  *   node tests/e2e/vv7Emu.mjs q <id>      one query's id and bookVersionId (VV7-17's Undo check)
+ *   node tests/e2e/vv7Emu.mjs reset vv7-pre   vv7-pre's manuscript back as seeded (VV11-14 restores its first save)
  *   node tests/e2e/vv7Emu.mjs founding on|off   the harness account's founding flag (users/{uid}/private/entitlement),
  *                                         which the founding writer band reads; the server writes it in real life
  *
@@ -17,6 +18,7 @@
  *   · vv7-early  "just started" (screen 10 only): Original 8 sent (5/1) and Prologue cut IN USE with 3 sent (1/1).
  *   · vv7-fresh  "day one": no versions, no queries.
  *   · vv7-pre    "first save" (screen 12 only): no versions, 6 queries already out.
+ *   · vv7-gap    Versions v11's batches (VV11-10): queries 2, 5 and 12 days apart, and two exactly 7 days apart.
  *
  * ⚠️ EVERY e2e:emu RUN IMPORTS THE COMMITTED SNAPSHOT AND EXPORTS NOTHING, so a seed lasts as long as this run's
  *    emulators and cannot leave residue for the next one.
@@ -39,7 +41,7 @@ const U = (p) => db.doc(`users/${uid}/${p}`);
 const noon = (day) => `${day}T12:00:00.000Z`;
 const sortKeys = (o) => Array.isArray(o) ? o.map(sortKeys) : o && typeof o === "object" && !(o instanceof Timestamp) ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o;
 
-export const MS = "vv7-ms", EARLY = "vv7-early", FRESH = "vv7-fresh", PRE = "vv7-pre";
+export const MS = "vv7-ms", EARLY = "vv7-early", FRESH = "vv7-fresh", PRE = "vv7-pre", GAP = "vv7-gap";
 const NAMES = [["Odile Fenn", "Fenn Literary"], ["Barnaby Cole", "Cole & Pike"], ["Ruth Amari", "Amari Agency"], ["Theo Lansing", "Lansing House"],
   ["Mina Sato", "Sato Literary"], ["Ewan Price", "Price & Holt"], ["Clara Voss", "Voss Books"], ["Idris Lake", "Lake Associates"],
   ["Frieda Moss", "Moss Literary"], ["Gil Hartley", "Hartley Agency"], ["Hana Ito", "Ito & Grey"], ["Joel Ferrer", "Ferrer Lit"]];
@@ -63,6 +65,17 @@ const BOOKS = {
     versions: [
       { n: 0, name: "Original", parent: null, saved: "2026-09-20", q: [8, 5, 1, 0] },
       { n: 1, name: "Prologue cut", parent: 0, saved: "2026-11-04", q: [3, 1, 1, 0], changes: ["Cut the prologue", "Opened on chapter one"], words: 89500, use: true },
+    ],
+    unrecorded: 0,
+  },
+  /* Versions v11 (VV11-10): batches by month. Original's four queries go out on days 1, 3, 8 and 20 after its save
+     (two batches, 3 and 1; the first asked for more once); Shorter opening's two go out exactly 7 days apart (two
+     batches of 1 — a 7-day rule would make one). Every query is stamped (`days` given), none counted by date. */
+  [GAP]: {
+    title: "The Salt Marsh",
+    versions: [
+      { n: 0, name: "Original", parent: null, saved: "2026-06-01", q: [4, 2, 1, 0], days: ["2026-06-02", "2026-06-04", "2026-06-09", "2026-06-21"] },
+      { n: 1, name: "Shorter opening", parent: 0, saved: "2026-08-01", q: [2, 1, 1, 0], days: ["2026-08-03", "2026-08-10"], changes: ["Cut the first scene"], words: 88000, use: true },
     ],
     unrecorded: 0,
   },
@@ -112,6 +125,10 @@ async function query(book, stamp, sent, steps, status) {
   }
 }
 
+/** vv7-pre's manuscript as seeded: no versions (also `reset`, after VV11-14's first save) */
+const preDoc = () => U(`manuscripts/${PRE}`).set({ id: PRE, userId: uid, title: "The Salt Road (day one)", genre: "Thriller", ageCategory: "Adult", wordCount: 92000, logline: "A road, a ledger, a tide.",
+  comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
+
 async function seed() {
   const wiped = await wipe();
   for (let i = 0; i < NAMES.length; i++) {
@@ -131,7 +148,7 @@ async function seed() {
       const [sent, rep, more, full] = v.q;
       for (let k = 0; k < sent; k++) {
         /* Original's queries go out BEFORE it was saved and carry no stamp (counted by date); the rest are stamped */
-        const s = v.n ? day(v.saved, k + 1) : day("2026-03-01", k * 3);
+        const s = v.days ? v.days[k] : v.n ? day(v.saved, k + 1) : day("2026-03-01", k * 3);
         const r = day(s, 12 + (k % 5) * 4);
         /* Versions v8 (VV8-9): the first one asked for more sends the partial (and, when the full was asked for, the
            full too), so "Samples sent" lists a partial and the full manuscript after a request */
@@ -139,20 +156,19 @@ async function seed() {
         const steps = k < full ? [["Partial Requested", r], ...(sends ? [["Partial Sent", day(r, 3)]] : []), ["Full Requested", day(r, 9)], ...(sends ? [["Full Sent", day(r, 12)]] : [])]
           : k < more ? [["Partial Requested", r], ...(sends ? [["Partial Sent", day(r, 3)]] : [])] : k < rep ? [["Rejected", r]] : [];
         const status = k < more || k < full ? steps[steps.length - 1][0] : k < rep ? "Rejected" : k % 2 ? "No Response" : "Queried";
-        await query(book, v.n ? vid(v.n) : null, s, steps, status);
+        await query(book, v.n || v.days ? vid(v.n) : null, s, steps, status);
       }
     }
     for (let k = 0; k < b.unrecorded; k++) await query(book, null, day("2026-08-10", k * 6), [], "Queried");
   }
   await U(`manuscripts/${FRESH}`).set({ id: FRESH, userId: uid, title: "Dead Reckoning", genre: "Thriller", ageCategory: "Adult", wordCount: 70000, logline: "A navigator's last chart.",
     comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
-  await U(`manuscripts/${PRE}`).set({ id: PRE, userId: uid, title: "The Salt Road (day one)", genre: "Thriller", ageCategory: "Adult", wordCount: 92000, logline: "A road, a ledger, a tide.",
-    comps: [], status: "Querying", statusChangedDate: noon("2026-09-01") });
+  await preDoc();
   for (let k = 0; k < 6; k++) await query(PRE, null, day("2026-09-21", k * 9), [], "Queried");
   /* Withdrawn (ruling 8, 3 Dec): one each on Original and Prologue cut, the two with more than six sent, so the open
      sheet's "Latest 6 of {n}" has one to leave out. Written LAST so every earlier query keeps its id and agent. */
   for (const [vn, d] of [[0, "2026-04-10"], [1, "2026-07-21"]]) await query(MS, `${MS}-bv-${vn}`, d, [["Withdrawn", day(d, 5)]], "Withdrawn");
-  console.log(`seeded vv7 (${uid}) — wiped ${wiped}, wrote 4 books, ${NAMES.length} agents, ${qn} queries`);
+  console.log(`seeded vv7 (${uid}) — wiped ${wiped}, wrote 5 books, ${NAMES.length} agents, ${qn} queries`);
 }
 
 /** Per book: each version's sent / replied / asked for more / asked for the full, from the raw documents. */
@@ -163,7 +179,7 @@ async function facts() {
   const MORE = new Set(["Partial Requested", "Partial Sent", "Full Requested", "Full Sent", "Revise & Resubmit", "Resubmitted", "Offer", "Signed"]);
   const FULL = new Set(["Full Requested", "Full Sent", "Offer", "Signed"]);
   const hist = (q) => [q.status, ...feed.filter((a) => a.queryId === q.id).map((a) => a.resultingStatus)];
-  for (const book of [MS, EARLY, FRESH, PRE]) {
+  for (const book of [MS, EARLY, FRESH, PRE, GAP]) {
     const ms = (await U(`manuscripts/${book}`).get()).data();
     const vs = ms.bookVersions ?? [];
     const orig = vs.find((v) => v.original);
@@ -194,6 +210,7 @@ async function facts() {
 const cmd = process.argv[2];
 if (cmd === "seed") await seed();
 else if (cmd === "facts") await facts();
+else if (cmd === "reset" && process.argv[3] === PRE) { await preDoc(); console.log(`reset ${PRE}`); }
 else if (cmd === "ms") console.log(JSON.stringify(sortKeys((await U(`manuscripts/${process.argv[3] ?? MS}`).get()).data() ?? null)));
 else if (cmd === "q") { const d = (await U(`queries/${process.argv[3]}`).get()).data(); console.log(JSON.stringify(d ? { id: d.id, bookVersionId: d.bookVersionId ?? null } : null)); }
 else if (cmd === "founding") { await U("private/entitlement").set({ founding: process.argv[3] !== "off" }, { merge: true }); console.log(`founding ${process.argv[3] !== "off"}`); }

@@ -5,6 +5,8 @@
  * VV8 — Versions v8's locks on the rendered page (design-refs/versions-v8), at 1512 × 900 and 1280 × 800, over the
  * emulator's harness account with tests/e2e/vv7Emu.mjs's books (v7's fixture, extended for samples; seeded once).
  *
+ *   ⚠️ Versions v11 (6 Dec): VV8-1, 2, 3, 8, 9, 10, 12, 14, 15 and 16 are RETIRED (tests/e2e/RETIRED-versions-v9-v10.md);
+ *      VV8-11 is RE-POINTED at the open version (its query rows, figure and samples); VV8-5 and VV8-13 are unchanged.
  *   VV8-1  page order: the columns, the tree, the timeline, the shelf; no founding band; no hatched pink (v9: no card)
  *   VV8-2  three columns in view at both widths; no horizontal page overflow; the in-use column in view on load
  *   VV8-3  every column has the same five rows in the same order; the tiles are one height (±1)
@@ -79,7 +81,24 @@ class Ledger {
 const css = (page: Page, rule: string) => page.addStyleTag({ content: rule });
 const ROOT = '[data-vv2="page"]';
 const vis = (s: string) => `${ROOT}:visible ${s}`;
-const col = (vid: string) => vis(`[data-vv8="col"][data-id="${vid}"]`);
+/* Versions v11: a version's "column" is its open card (select its tile first) */
+const col = (vid: string) => vis(`[data-vv11="open"][data-id="${vid}"]`);
+const pickTile = async (page: Page, vid: string) => { await page.locator(vis(`[data-vv11="tile"][data-id="${vid}"]`)).click(); await page.waitForTimeout(400); };
+const tabTo = async (page: Page, t: "changes" | "results") => { await page.locator(vis(`[data-vv11="open"] [data-vv11="tab"][data-t="${t}"]`)).click(); await page.waitForTimeout(300); };
+const openResults = async (page: Page, vid: string) => { await pickTile(page, vid); await tabTo(page, "results"); };
+/** One version's figure, query rows and samples, read through the open card (VV8-11's figures follow the swap). */
+const openRead = async (page: Page, vid: string) => {
+  await pickTile(page, vid); await tabTo(page, "changes");
+  const n = await page.evaluate(() => { const bs = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv11="open"] [data-vv10="sm-more"]')]; bs.forEach((b) => b.click()); return bs.length; });
+  if (n) await page.waitForTimeout(300);
+  const samples = await page.locator(`${col(vid)} [data-vv8="sample"]`).evaluateAll((xs) => xs.map((x) => ({ label: (x.querySelector('[data-vv8="sample-label"]') as HTMLElement).innerText, n: Number((x.querySelector('[data-vv8="sample-n"]') as HTMLElement).innerText) })));
+  await tabTo(page, "results");
+  const fig = (await page.locator(`${col(vid)} [data-vv8="col-fig"]`).innerText()).replace(/\s+/g, " ");
+  const qrows = await page.locator(`${col(vid)} [data-vv8="qrow"]`).evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.id!));
+  const all = /See all (\d+) in the Query Centre/.exec(await page.locator(`${col(vid)} [data-vv8="see-all"]`).innerText().catch(() => ""))?.[1];
+  /* "{n} queries": v8's count line is gone; "See all {n} in the Query Centre" carries the same n */
+  return { id: vid, fig, whoN: all ? `${all} queries` : "", qrows, samples };
+};
 const hit = (vid: string) => vis(`[data-vv7="card-hit"][data-id="${vid}"]`);
 const toastUndo = async (page: Page) => { const u = page.locator(".sa-toast-undo:visible").first(); if (!(await u.waitFor({ timeout: 10_000 }).then(() => true, () => false))) return false; await u.click(); await page.waitForTimeout(1500); return true; };
 const toastText = async (page: Page) => (await page.locator(".sa-toast:visible").last().innerText({ timeout: 3000 }).catch(() => "")).replace(/\s+/g, " ");
@@ -90,11 +109,8 @@ async function openBook(page: Page, book: string, vp: { width: number; height: n
   await page.goto("/manuscripts/versions");
   await page.locator(`${ROOT}:visible:not([data-state="loading"])`).first().waitFor({ timeout: 60_000 });
   const lv = F[book].versions.filter((v) => !v.archived);
-  if (lv.length) {
-    await expect(page.locator(vis('[data-vv8="col"]'))).toHaveCount(lv.length, { timeout: 30_000 });
-    const top = [...lv].sort((a, b) => b.sent - a.sent)[0];
-    await expect(page.locator(`${col(top.id)} [data-vv8="col-fig"]`)).toContainText(`${top.more} of ${top.sent}`, { timeout: 30_000 });
-  }
+  /* Versions v11: the list's tiles (the columns are gone) */
+  if (lv.length) await expect(page.locator(vis('[data-vv11="tile"]'))).toHaveCount(lv.length, { timeout: 30_000 });
   await page.evaluate(async () => { await document.fonts.ready; });
   await page.waitForTimeout(800);
 }
@@ -164,133 +180,14 @@ test.beforeAll(() => {
 
 for (const vp of VPS) {
   test.describe(`VV8 @ ${vp.width}`, () => {
-    test("the page at rest: VV8-1, 2, 3, 9, 10, 12, 13, 15, 16", async ({ page }) => {
+    /* Versions v11 (6 Dec): the at-rest locks VV8-1, 2, 3, 9, 10, 12, 15 and 16 and the selection lock VV8-14 are RETIRED with
+       what they measured (the columns, the tree, the timeline, the rail, the section heads) — tests/e2e/RETIRED-versions-v9-v10.md.
+       VV8-13 (the panel's "i" buttons) is kept, on its own. */
+    test("VV8-13 the panel's two \"i\" buttons", async ({ page }) => {
       await openBook(page, BOOK, vp);
-      await shot(page, `01-everyday-${vp.width}`);
-      if (M("VV8-1")) await css(page, ".vv7 .v9-msc { background: repeating-linear-gradient(135deg, #f4e1d8 0 16px, #eed3c8 16px 32px) !important; }");
-      if (M("VV8-2")) await css(page, ".vv7 .v8-col { flex-basis: 600px !important; }");
-      if (M("VV8-3")) await css(page, `.vv7 .v8-col[data-id="${id(1)}"] .v8-vt { height: 190px !important; }`);
-      if (M("VV8-9")) await page.evaluate(() => { const n = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv8="sample-n"]'); if (n) n.textContent = String(Number(n.textContent) + 1); });
-      if (M("VV8-10")) await page.evaluate(() => { const q = document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv8="qrow"]'); if (q) q.dataset.status = "Withdrawn"; });
-      if (M("VV8-12")) await css(page, ".vv7 .v8-ia[data-tip]::after { opacity: 0 !important; }");
       if (M("VV8-13")) await css(page, ".v7j .v8-inf[data-tip]::after { display: none !important; }");
-      if (M("VV8-15")) await css(page, ".vv7 .v8-tsec { margin-top: 24px !important; }");
-      if (M("VV8-16")) await page.evaluate(() => { const n = document.querySelector('[data-vv2="page"] [data-vv8="notice"]'), c = document.querySelector('[data-vv2="page"] [data-vv8="cols"]'); if (n && c) c.after(n); });
-      await page.waitForTimeout(500);
-      const cs = await colsNow(page);
-
-      /* VV8-1 — order, no founding band, no hatched pink */
-      const L1 = new Ledger(`VV8-1-${vp.width}`);
-      const order = ['[data-vv8="columns-sec"]', '[data-vv8="tree-sec"]', '[data-vv8="tl-sec"]', '[data-vv7="shelf"]'];
-      const tops = await Promise.all(order.map((s) => rect(page, vis(s))));
-      L1.check("every section is on the page", tops.every(Boolean), order.filter((_, i) => !tops[i]).join(" "));
-      L1.check("no Making changes card (Versions v9)", (await page.locator(vis('[data-vv8="composer"]')).count()) === 0, "");
-      L1.check("columns → tree → timeline → shelf, top to bottom", tops.every((t, i) => !i || (t && tops[i - 1] && t.top > tops[i - 1]!.bottom - 1)), tops.map((t) => t?.top.toFixed(0)).join(" < "));
-      L1.check("no founding band", (await page.locator(vis('[data-vv7="founding"]')).count()) === 0 && !(await page.locator(vis("")).first().innerText()).includes("founding writer"), "");
-      const pink = await page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        const els = [r, ...r.querySelectorAll<HTMLElement>("*"), ...document.querySelectorAll<HTMLElement>('[data-vv2="layer"] *')];
-        return els.flatMap((e) => {
-          const bg = getComputedStyle(e).backgroundImage;
-          if (!/repeating-linear-gradient/.test(bg)) return [];
-          const warm = [...bg.matchAll(/rgba?\((\d+), (\d+), (\d+)/g)].some((m) => +m[1] - +m[3] >= 15 && +m[1] - +m[2] >= 8);
-          return warm ? [`${e.tagName.toLowerCase()}.${(e.getAttribute("class") ?? "").split(" ")[0]}`] : [];
-        });
-      }, ROOT);
-      L1.check("no hatched pink anywhere on the page", pink.length === 0, pink.slice(0, 4).join(" ") || "none");
-      L1.done(5);
-
-      /* VV8-2 — three in view, no overflow, the in-use column in view */
-      const L2 = new Ledger(`VV8-2-${vp.width}`);
-      L2.check("one column per live version", cs.length === live().length, `${cs.length} vs ${live().length}`);
-      L2.check("three columns wholly in view", cs.filter((c) => c.inBox).length === 3, cs.map((c) => `${c.id.slice(-4)}:${c.inBox}`).join(" "));
-      const ov = await page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        const sc = r.closest<HTMLElement>(".wpg-scroll")!;
-        return { sw: sc.scrollWidth, cw: sc.clientWidth, doc: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-      }, ROOT);
-      L2.check("no horizontal overflow in the page", ov.sw <= ov.cw + 1 && ov.doc <= 1, JSON.stringify(ov));
-      const use = cs.find((c) => c.id === F[BOOK].inUse);
-      L2.check("the in-use column is selected and in view on load", !!use && use.sel && use.inBox, JSON.stringify(use && { sel: use.sel, inBox: use.inBox }));
-      L2.done(4);
-
-      /* VV8-3 — five rows, one tile height */
-      const L3 = new Ledger(`VV8-3-${vp.width}`);
-      for (const c of cs) L3.check(`${byId(c.id).name}: ${ROWS.join(" · ")}`, c.rows.join() === ROWS.join(), c.rows.join());
-      const h0 = cs[0]?.tileH ?? 0;
-      L3.check("every tile the same height (±1)", cs.length > 1 && cs.every((c) => Math.abs(c.tileH - h0) <= 1), cs.map((c) => c.tileH.toFixed(1)).join(", "));
-      L3.done(6);
-
-      /* VV8-9 — Samples sent */
-      const L9 = new Ledger(`VV8-9-${vp.width}`);
-      for (const v of live()) {
-        const c = cs.find((x) => x.id === v.id);
-        const keys = Object.keys(v.opening);
-        const opening = (c?.samples ?? []).filter((s) => keys.some((k) => openingLabel(k) === s.label));
-        if (!v.sent) { L9.check(`${v.name}: "None yet."`, (await page.locator(`${col(v.id)} [data-vv8="samples-none"]`).innerText().catch(() => "")) === "None yet." && !c?.samples.length, JSON.stringify(c?.samples)); continue; }
-        const ns = noSampleN(c);
-        L9.check(`${v.name}: opening samples + "${NO_SAMPLE}" sum to sent (${v.sent})`, opening.reduce((s, x) => s + x.n, 0) + ns === v.sent, JSON.stringify(c?.samples));
-        L9.check(`${v.name}: "${NO_SAMPLE}" ${v.noSample}${v.noSample ? ", the last line" : ", no line"}`,
-          v.noSample ? ns === v.noSample && c?.samples[c.samples.length - 1]?.label === NO_SAMPLE : !c?.samples.some((s) => s.label === NO_SAMPLE), JSON.stringify(c?.samples));
-        L9.check(`${v.name}: each opening label and count is the fixture's, named by formatQueryMaterial`, keys.length > 0 && keys.every((k) => opening.find((s) => s.label === openingLabel(k))?.n === v.opening[k]), `${JSON.stringify(v.opening)} vs ${JSON.stringify(opening)}`);
-        const ps = c?.samples.find((s) => s.label === PARTIAL)?.n ?? 0, fs = c?.samples.find((s) => s.label === "Full manuscript")?.n ?? 0;
-        L9.check(`${v.name}: "${PARTIAL}" ${v.partialSent}, "Full manuscript" ${v.fullSent}`, ps === v.partialSent && fs === v.fullSent, `${ps}, ${fs}`);
-        const ranked = (c?.samples ?? []).filter((s) => s.label !== NO_SAMPLE);
-        L9.check(`${v.name}: most-sent first (the no-sample line aside)`, ranked.every((s, i, a) => !i || a[i - 1].n >= s.n), JSON.stringify(ranked.map((s) => s.n)));
-      }
-      L9.check("the fixture has a version with no sample recorded", live().some((v) => v.noSample > 0), "");
-      L9.done(18);
-
-      /* VV8-10 — who's count is the figure's sent; no Withdrawn row */
-      const L10 = new Ledger(`VV8-10-${vp.width}`);
-      L10.check("the fixture has Withdrawn queries to leave out", live().some((v) => v.withdrawn > 0), "");
-      for (const v of live()) {
-        const c = cs.find((x) => x.id === v.id)!;
-        if (!v.sent) { L10.check(`${v.name}: not sent, no rows`, c.qrows.length === 0 && c.fig === "Not sent yet", c.fig); continue; }
-        const figSent = Number(/of (\d+) asked/.exec(c.fig)?.[1] ?? -1);
-        L10.check(`${v.name}: "${v.sent} queries" = figure's sent = rows`, c.whoN === `${v.sent} queries` && figSent === v.sent && c.qrows.length === v.sent, `${c.whoN} · ${c.fig} · ${c.qrows.length} rows`);
-        L10.check(`${v.name}: no Withdrawn row`, !c.qstat.includes("Withdrawn"), c.qstat.join(","));
-      }
-      L10.done(9);
-
-      /* VV8-16 — notice → rail (the manuscript card) → columns (Versions v9: no heading above the notice) */
-      const L16 = new Ledger(`VV8-16-${vp.width}`);
-      const sec = await rect(page, vis('[data-vv8="columns-sec"]')), nt = await rect(page, vis('[data-vv8="notice"]')), mc = await rect(page, vis('[data-vv9="ms-card"]')), cl = await rect(page, vis('[data-vv8="cols"]'));
-      L16.check("the notice is there", !!nt, "");
-      L16.check("it opens the section", !!sec && !!nt && Math.abs(nt.top - sec.top) <= 1, JSON.stringify({ sec: sec?.top, nt: nt?.top }));
-      L16.check("above the manuscript card", !!nt && !!mc && nt.bottom <= mc.top + 1, JSON.stringify({ nt: nt?.bottom, mc: mc?.top }));
-      L16.check("above the columns", !!nt && !!cl && nt.bottom <= cl.top + 1, JSON.stringify({ nt: nt?.bottom, cl: cl?.top }));
-      L16.done(4);
-
-      /* VV8-15 — headings 32, gaps ≥ 80 */
-      const L15 = new Ledger(`VV8-15-${vp.width}`);
-      const hs = await page.locator(vis('[data-vv8="sec-h"]')).evaluateAll((es) => es.map((e) => ({ t: (e as HTMLElement).innerText, px: getComputedStyle(e).fontSize, ff: getComputedStyle(e).fontFamily })));
-      L15.check("two section headings (Versions v9 took the columns' away)", hs.length === 2 && !hs.some((h) => /side by side/.test(h.t)), hs.map((h) => h.t).join(" | "));
-      for (const h of hs) L15.check(`"${h.t}" is 32px Special Elite`, h.px === "32px" && /special elite/i.test(h.ff), `${h.px} ${h.ff}`);
-      const gaps = tops.slice(1).map((t, i) => (t && tops[i] ? t.top - tops[i]!.bottom : -1));
-      for (const [i, g] of gaps.entries()) L15.check(`gap ${i + 1} (${order[i]} → ${order[i + 1]}) ≥ 80`, g >= 80, g.toFixed(1));
-      L15.done(6);
-
-      /* VV8-12 — icon labels on hover and keyboard focus; no title attribute */
-      const L12 = new Ledger(`VV8-12-${vp.width}`);
-      const titles = await page.evaluate(() => [...document.querySelectorAll('[data-vv2="page"] [data-vv8="columns-sec"] [title]')].length);
-      L12.check("no title attribute in the columns", titles === 0, String(titles));
-      for (const [probe, vid] of [["ia-use", id(1)], ["ia-edit", id(1)], ["ia-new", id(1)], ["ia-arch", id(1)]] as const) {
-        const sel = `${col(vid)} [data-vv8="${probe}"]`;
-        await page.locator(sel).first().hover(); await page.waitForTimeout(350);
-        const h = await tipShown(page, sel);
-        L12.check(`${probe}: hover shows "${h.tip}"`, h.opacity > 0.9 && h.content === h.tip && h.tip.length > 0, JSON.stringify(h));
-        await keyFocus(page, sel);
-        const f = await tipShown(page, sel);
-        L12.check(`${probe}: keyboard focus shows it`, f.opacity > 0.9 && f.content === f.tip, JSON.stringify(f));
-      }
-      if (vp.width === 1512) { await page.locator(`${col(id(1))} [data-vv8="ia-new"]`).hover(); await page.waitForTimeout(350); await shot(page, "05-icon-label-1512"); }
-      await page.mouse.move(2, 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-      L12.done(9);
-
-      /* VV8-13 — the two "i" buttons, in the New version panel (Versions v9) */
       const L13 = new Ledger(`VV8-13-${vp.width}`);
-      await page.locator(vis('[data-vv2="new"]')).click();
+      await page.locator(vis('[data-vv2="header"] [data-mph="new"]')).click();
       await page.locator('[data-vv9="name"]').waitFor({ timeout: 10_000 }); await page.waitForTimeout(600);
       for (const [probe, want] of [["inf-from", TIP_FROM], ["inf-changes", TIP_CHANGES]] as const) {
         const sel = `[data-journey="vv9-new"] [data-vv8="${probe}"]`;
@@ -304,38 +201,6 @@ for (const vp of VPS) {
       await page.mouse.move(2, 2);
       L13.done(4);
     });
-
-    test("selection: VV8-14", async ({ page }) => {
-      await openBook(page, BOOK, vp);
-      if (M("VV8-14")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest('[data-vv7="tl-row"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true));
-
-      /* VV8-14 — the tree and the timeline select the same column */
-      const L14 = new Ledger(`VV8-14-${vp.width}`);
-      const pathOf = (vid: string): string[] => { const out: string[] = []; for (let v = byId(vid); v.parentId; v = byId(v.parentId)) out.push(v.id); return out.sort(); };
-      const navy = () => page.locator(vis('[data-vv7="line"][data-on="true"]')).evaluateAll((es) => es.map((e) => (e as HTMLElement).dataset.id!).sort());
-      await toView(page, vis('[data-vv8="tree-sec"]'));
-      const st0 = await scrollTop(page);
-      await page.locator(hit(id(4))).click(); await page.waitForTimeout(1400);
-      let c = await colsNow(page);
-      const t4 = c.find((x) => x.id === id(4));
-      L14.check("tree: Dual timeline's column is selected", t4?.sel && c.filter((x) => x.sel).length === 1, c.filter((x) => x.sel).map((x) => x.id).join());
-      L14.check("tree: its column is in view (sideways and on the page)", !!t4?.inBox && !!t4?.inPage, JSON.stringify(t4 && { inBox: t4.inBox, inPage: t4.inPage }));
-      L14.check("tree: the page scrolled up to the column", (await scrollTop(page)) < st0, `${st0} → ${await scrollTop(page)}`);
-      L14.check("tree: the navy path ends at Dual timeline", (await navy()).join() === pathOf(id(4)).join(), `${(await navy()).join()} vs ${pathOf(id(4)).join()}`);
-      if (vp.width === 1512) await shot(page, "11-scrolled-1512");
-      await toView(page, vis('[data-vv8="tl-sec"]'));
-      const st1 = await scrollTop(page);
-      await page.locator(vis(`[data-vv7="tl-row"][data-id="${id(1)}"]`)).click(); await page.waitForTimeout(1400);
-      c = await colsNow(page);
-      const t1 = c.find((x) => x.id === id(1));
-      L14.check("timeline: Prologue cut's column is selected", t1?.sel && c.filter((x) => x.sel).length === 1, c.filter((x) => x.sel).map((x) => x.id).join());
-      L14.check("timeline: its column is in view sideways", !!t1?.inBox, String(t1?.inBox));
-      L14.check("timeline: the page did not scroll", Math.abs((await scrollTop(page)) - st1) <= 1, `${st1} → ${await scrollTop(page)}`);
-      L14.check("timeline: the navy path ends at Prologue cut", (await navy()).join() === pathOf(id(1)).join(), (await navy()).join());
-      const tlSel = await page.locator(vis('[data-vv7="tl-row"][aria-pressed="true"]')).evaluateAll((es) => es.map((e) => (e as HTMLElement).dataset.id));
-      L14.check("the timeline marks the same version", tlSel.join() === id(1), tlSel.join());
-      L14.done(9);
-    });
   });
 }
 
@@ -347,7 +212,7 @@ test.describe("VV8 journeys @ 1512", () => {
     await openBook(page, BOOK, vp);
     if (M("VV8-5")) await css(page, '.v7j [data-vv9="err"] { visibility: hidden !important; }');
     const before = emu("ms", BOOK);
-    await page.locator(vis('[data-vv2="new"]')).click();
+    await page.locator(vis('[data-vv2="header"] [data-mph="new"]')).click();
     await page.locator('[data-vv9="name"]').waitFor({ timeout: 10_000 }); await page.waitForTimeout(500);
     const L5 = new Ledger("VV8-5");
     const err = async () => { const e = page.locator('[data-vv9="err"]'); return (await e.isVisible().catch(() => false)) && (await e.evaluate((x) => getComputedStyle(x).visibility)) !== "hidden" ? (await e.innerText()).trim() : ""; };
@@ -363,49 +228,15 @@ test.describe("VV8 journeys @ 1512", () => {
     L5.done(6);
   });
 
-  test("VV8-8 add and remove a change", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    const one = live().find((v) => v.changes.length === 1 && !v.original)!;
-    if (M("VV8-8")) await page.evaluate((vid) => {
-      const li = document.querySelector(`[data-vv2="page"] [data-vv8="col"][data-id="${vid}"] [data-vv8="change"]`);
-      if (li) { const b = document.createElement("button"); b.setAttribute("data-vv8", "change-rm"); b.textContent = "x"; li.append(b); }
-    }, one.id);
-    const L = new Ledger("VV8-8");
-    const before = emu("ms", BOOK);
-    const changesOf = (s: string) => JSON.parse(s).bookVersions.find((x: { id: string }) => x.id === one.id)?.changes as string[];
-    const others = (s: string) => JSON.stringify({ ...JSON.parse(s), bookVersions: JSON.parse(s).bookVersions.map((x: { id: string; changes?: string[] }) => (x.id === one.id ? { ...x, changes: null } : x)) });
-    await toView(page, col(one.id));
-    L.check(`${one.name}: its only change has no remove button`, (await page.locator(`${col(one.id)} [data-vv8="change-rm"]`).count()) === 0, "");
-    await page.locator(`${col(one.id)} [data-vv10="add-open"]`).click(); /* Versions v10: the field opens on request */
-    await page.locator(`${col(one.id)} [data-vv8="add-in"]`).fill("Tightened the ending");
-    await page.locator(`${col(one.id)} [data-vv8="add"]`).click(); await page.waitForTimeout(1500);
-    const added = emu("ms", BOOK);
-    L.check("add: stored once, at the end", changesOf(added)?.join("|") === [...one.changes, "Tightened the ending"].join("|"), changesOf(added)?.join("|"));
-    L.check("add: nothing else changed", others(added) === others(before), "");
-    L.check('add: the toast "Change added."', (await toastText(page)).includes("Change added."), await toastText(page));
-    await shot(page, "07-change-added-1512");
-    L.check("now each change has a remove button", (await page.locator(`${col(one.id)} [data-vv8="change-rm"]`).count()) === 2, "");
-    await page.locator(`${col(one.id)} [data-vv8="change"]`).first().hover();
-    await page.locator(`${col(one.id)} [data-vv8="change-rm"]`).first().click(); await page.waitForTimeout(1500);
-    const removed = emu("ms", BOOK);
-    L.check("remove: stored once (the first change gone)", changesOf(removed)?.join("|") === "Tightened the ending", changesOf(removed)?.join("|"));
-    L.check('remove: the toast "Change removed."', (await toastText(page)).includes("Change removed."), await toastText(page));
-    await toastUndo(page);
-    L.check("Undo of the remove restores the snapshot before it", emu("ms", BOOK) === added, "");
-    /* put it back: remove the added change, then check the run leaves the manuscript as it found it */
-    await page.locator(`${col(one.id)} [data-vv8="change"]`).last().hover();
-    await page.locator(`${col(one.id)} [data-vv8="change-rm"]`).last().click(); await page.waitForTimeout(1500);
-    const end = emu("ms", BOOK);
-    L.check("the run leaves the changes as it found them", changesOf(end)?.join("|") === one.changes.join("|"), changesOf(end)?.join("|"));
-    L.done(9);
-  });
+  /* Versions v11: VV8-8 (a column's add and remove) is RETIRED → VV11-7 (the open version's "Add a change"). */
 
   test("VV8-11 change a sent query's version", async ({ page }) => {
     await openBook(page, BOOK, vp);
     if (M("VV8-11")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest('[data-vv8="swap-opt"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true));
     const L = new Ledger("VV8-11");
     const from = byId(F[BOOK].inUse!), to = byId(id(1)), later = byId(id(4));
-    await toView(page, col(from.id));
+    /* Versions v11: the query rows are in the open version's Results */
+    await openResults(page, from.id);
     const qid = (await page.locator(`${col(from.id)} [data-vv8="qrow"]`).first().getAttribute("data-id"))!;
     const q0 = emu("q", qid);
     L.check("the query is stamped with the version in use", JSON.parse(q0).bookVersionId === from.id, q0);
@@ -421,7 +252,7 @@ test.describe("VV8 journeys @ 1512", () => {
     const F2: Facts = JSON.parse(emu("facts"));
     L.check(`stored under ${to.name}`, JSON.parse(emu("q", qid)).bookVersionId === to.id, emu("q", qid));
     L.check("the toast: \"… now counts towards Prologue cut.\"", (await toastText(page)).includes(`now counts towards ${to.name}.`), await toastText(page));
-    const cs = await colsNow(page);
+    const cs = [await openRead(page, from.id), await openRead(page, to.id)];
     for (const v of [from, to]) {
       const f = byId(v.id, F2), c = cs.find((x) => x.id === v.id)!;
       L.check(`${v.name}: figure, count and list follow (${f.sent})`, f.sent === v.sent + (v.id === to.id ? 1 : -1) && c.fig.endsWith(`of ${f.sent} asked for more`) && c.whoN === `${f.sent} queries` && c.qrows.length === f.sent, `${c.fig} · ${c.whoN} · ${c.qrows.length}`);
@@ -436,20 +267,4 @@ test.describe("VV8 journeys @ 1512", () => {
     L.done(12);
   });
 
-  test("screens 06, 09, 10, 12, 13", async ({ page }) => {
-    test.skip(!SHOTS || !!MUT, "screenshots only");
-    await openBook(page, BOOK, vp);
-    await toView(page, col(id(1)));
-    await page.locator(`${col(id(1))} [data-vv8="ia-edit"]`).click(); await page.waitForTimeout(500);
-    await shot(page, "06-edit-name-words-1512");
-    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
-    await page.locator(`${col(F[BOOK].inUse!)} [data-vv8="in-use"]`).click(); await page.waitForTimeout(500);
-    await shot(page, "09-in-use-1512");
-    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
-    await page.locator(`${col(id(3))} [data-vv8="ia-arch"]`).click(); await page.waitForTimeout(500);
-    await shot(page, "10-archive-1512");
-    await page.keyboard.press("Escape");
-    await openBook(page, "vv7-early", vp); await shot(page, "12-just-started-1512");
-    await openBook(page, "vv7-pre", vp); await shot(page, "13-day-one-1512");
-  });
 });
