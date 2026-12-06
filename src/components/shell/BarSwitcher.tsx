@@ -70,17 +70,17 @@ export function switcherFacts(msQueries: readonly Pick<Query, "dateSent">[]): st
 }
 
 /**
- * The manuscript's tile (sidebar layout v1, the "With a label" pick): a cream title-page tile with the book's initials
- * and a 1px rule near its foot — 30px on the rail, 36px in the full sidebar. Initials always: an uploaded cover is not
- * drawn here. The initials are `railTile`'s (articles skipped, two words); a title with none shows its first letter.
+ * The manuscript's tile (manuscript foot v1): the app's navy with the book's initials in the typewriter face, 36px on the
+ * rail and in the full sidebar alike (manuscriptTile.css). Initials always: an uploaded cover is not drawn here. The
+ * initials are `railTile`'s (articles skipped, two words); a title with none shows its first letter.
  */
 export function tileInitials(title: string | null | undefined): string {
   const t = railTile(title);
   if (t.kind === "initials") return t.text;
   return (title ?? "").trim().charAt(0).toUpperCase();
 }
-export const MsTile: React.FC<{ title: string | null; size: "rail" | "side"; add?: boolean }> = ({ title, size, add = false }) => (
-  <span className={`sbl-mstile sbl-mstile--${size}${add ? " sbl-mstile--add" : ""}`} data-ms="tile" aria-hidden="true">
+export const MsTile: React.FC<{ title: string | null; add?: boolean }> = ({ title, add = false }) => (
+  <span className={`sbl-mstile${add ? " sbl-mstile--add" : ""}`} data-ms="tile" aria-hidden="true">
     <span className="sbl-mstile-t">{add ? "+" : tileInitials(title)}</span>
   </span>
 );
@@ -326,7 +326,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
       return (
         <div className="ws-ms ws-ms--rail" data-shell="switcher" data-placement={placement} ref={rootRef}>
           <button ref={emptyRef} type="button" className="wsr-msb" aria-label="Add a manuscript" {...peekProps} onClick={() => { peekNow(false); onAdd(); }}>
-            <MsTile title={null} size="rail" add />
+            <MsTile title={null} add />
             <span className="wsr-lbl">Manuscript</span>
           </button>
           {peekPanel("Add your manuscript", null)}
@@ -410,8 +410,8 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
   );
   const menuNode = side && typeof document !== "undefined" ? createPortal(menu, document.body) : menu;
 
-  /* ══ SIDEBAR LAYOUT v1: on the rail the book is a cream title-page tile with its initials, labelled "Manuscript", in
-     the foot's first slot. Its click opens the same menu as the full sidebar's row (upwards, beside the rail); hovering
+  /* ══ MANUSCRIPT FOOT v1: on the rail the book is the navy initials tile, labelled "Manuscript", in the foot's manuscript
+     slot. Its click opens the same menu as the full sidebar's row (upwards, beside the rail); hovering
      it shows the panel. The full title is the accessible name. */
   if (rail) {
     return (
@@ -428,7 +428,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
           onClick={() => { peekNow(false); if (open) close(true); else openMenu(); }}
           onKeyDown={onSpineKey}
         >
-          <MsTile title={active.title} size="rail" />
+          <MsTile title={active.title} />
           <span className="wsr-lbl">Manuscript</span>
         </button>
         {peekPanel(active.title, standing)}
@@ -453,7 +453,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
       >
         {/* sidebar rail v1: the full sidebar's picker wears the rail's initials tile */}
         {/* sidebar layout v1: the full sidebar's row wears the rail's tile, at 36px */}
-        {side ? <MsTile title={active.title} size="side" /> : <Cover ms={active} size="tile" titlePage={side} />}
+        {side ? <MsTile title={active.title} /> : <Cover ms={active} size="tile" titlePage={side} />}
         <span className="ws-ms-tx">
           <b className="ws-ms-t">{active.title}</b>
           {standing.status && (

@@ -1,53 +1,50 @@
 /*
- * Sidebar layout v1 (28 Nov; ref design-refs/sidebar-layout-v1/, the "With a label" pick) — the manuscript's tile, which
- * replaces manuscript spine v1's cloth spine and its label. Geometry is the ref's; the surface, ink and faces are the
- * app's: the tile is the full sidebar's existing initials tile (`--ink-cream` ground, anthracite initials, the serif).
+ * Manuscript foot v1 (6 Dec; ref design-refs/manuscript-foot-v1/, its `.ini`) — the manuscript's tile, which replaces
+ * sidebar layout v1's cream title-page tile. The same tile, the same size, on the rail and in the full sidebar's row:
  *
- *   rail   30×30, radius 7; initials serif 700 11.5px, nudged up 2px; a 1px rule at 35% ink, 8px in from each side
- *          and 5px off the foot; "Manuscript" under it in the rail labels' type. Hover: a 1.5px ring in the rail's
- *          own ink, then cream at 45%.
- *   side   36×36, radius 8, in the full sidebar's 52px foot row, centred on the icon axis; the title in Special Elite
- *          14 on the label edge (68px), the status line under it at 12.5, the up-down chevron at the right.
+ *   36×36, radius 9, the app's navy (`--ink-band`), a 1px inset cream ring at 16%; the initials (`tileInitials`) in the
+ *   typewriter face, 15px, cream, nudged 3px down onto the face's optical centre. No rule near the foot.
+ *   Hover, keyboard focus and menu-open lift the ring to cream 50%. "Manuscript" stays under it on the rail.
+ *   The pop-up wears it at 46px in its band and 34px on another book's row (`--band`, `--row`, BarSwitcher's menu).
  *
  * Desktop only — neither sidebar layer exists under 768px.
  */
 @media (min-width: 768px) {
   .sbl-mstile {
     position: relative; flex: none; box-sizing: border-box; display: grid; place-items: center;
-    background: var(--ink-cream); color: var(--sp-anthracite, #2a3a52);
-    font-family: var(--sp-serif); font-weight: 700; letter-spacing: 0.02em; line-height: 1;
-    box-shadow: inset 0 0 0 1px rgba(42, 58, 82, 0.08);
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--ink-band); color: var(--ink-cream);
+    font: 400 15px/1 var(--sp-type); letter-spacing: 0;
+    box-shadow: inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.16);
     transition: box-shadow 0.14s ease;
   }
-  .sbl-mstile-t { position: relative; top: -2px; font: inherit; color: inherit; }
-  .sbl-mstile::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 5px; height: 1px; background: rgba(42, 58, 82, 0.35); }
-  .sbl-mstile--rail { width: 30px; height: 30px; border-radius: 7px; font-size: 11.5px; }
-  .sbl-mstile--side { width: 36px; height: 36px; border-radius: 8px; font-size: 13px; }
-  .sbl-mstile--add { font-weight: 400; font-size: 16px; }
-  .sbl-mstile--add::after { content: none; }
+  .sbl-mstile-t { padding-top: 3px; font: inherit; color: inherit; }
+  .sbl-mstile--add .sbl-mstile-t { padding-top: 0; font: 400 18px/1 var(--sp-serif); }
 
-  /* ── the rail: the tile and its label, in the foot's 52px slot ── */
+  /* ── the rail: the tile and its label, centred in the foot's 54px slot ── */
   .wsr .wsr-msb {
     margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
   .wsr .wsr-msb .wsr-lbl { color: rgba(var(--ink-cream-rgb), 0.58); }
   .wsr .wsr-msb:hover .wsr-lbl, .wsr .ws-ms--rail.is-open .wsr-lbl { color: rgba(var(--ink-cream-rgb), 0.9); }
-  .wsr .wsr-msb:hover .sbl-mstile, .wsr .wsr-msb:focus-visible .sbl-mstile, .wsr .ws-ms--rail.is-open .sbl-mstile {
-    box-shadow: 0 0 0 1.5px var(--ink-shell), 0 0 0 3px rgba(var(--ink-cream-rgb), 0.45);
+  .wsr .wsr-msb:hover .sbl-mstile, .wsr .wsr-msb:focus-visible .sbl-mstile, .wsr .ws-ms--rail.is-open .sbl-mstile,
+  .ws-ms--side .ws-ms-btn:hover .sbl-mstile, .ws-ms--side .ws-ms-btn:focus-visible .sbl-mstile, .ws-ms--side.is-open .sbl-mstile {
+    box-shadow: inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.5);
   }
   .wsr .wsr-msb:focus-visible { outline: none; }
 
-  /* ── the full sidebar: the 52px foot row ── */
+  /* ── the full sidebar: the 54px foot row (the ref's `.sms`) — the tile on the icon axis (12 + 10 + 18 = 40), the title
+     in the typewriter at 14.5, the standing line, the up/down chevrons; hover and menu-open take the hover ground ── */
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side { margin: 0; width: 100%; }
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn {
-    height: 54px; padding: 0 8px 0 10px; gap: 10px; border-radius: 10px;
-    background: transparent; box-shadow: none;
+    height: 54px; padding: 0 9px 0 10px; gap: 10px; border-radius: 8px;
+    background: transparent; box-shadow: none; color: var(--ink-cream-92);
   }
-  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn:hover { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: none; }
-  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side.is-open .ws-ms-btn { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: inset 0 0 0 1.5px rgba(var(--ink-cream-rgb), 0.42); }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn:hover,
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side.is-open .ws-ms-btn { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: none; }
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-tx { gap: 2px; }
-  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-t { font: 400 14px/1.2 var(--sp-type); }
+  .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-t { font: 400 14.5px/1.2 var(--sp-type); padding-top: 2px; }
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-m {
     font: 400 12.5px/1.35 var(--sp-serif); letter-spacing: 0; text-transform: none; color: var(--ink-cream-66);
   }

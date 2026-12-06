@@ -341,7 +341,8 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       expect(probs).toEqual([]);
     });
 
-    test(`SBL1-C1 ${name}: no spine; the tile is 30 on the rail and 36 expanded, and both open the manuscript menu`, async ({ page }) => {
+    /* manuscript foot v1 (6 Dec): the tile is 36 in both states now (MF-B1 holds its look) */
+    test(`SBL1-C1 ${name}: no spine; the tile is 36 on the rail and expanded, and both open the manuscript menu`, async ({ page }) => {
       await open(page, "/dashboard", vp);
       const probs: string[] = [];
       if (await page.locator(".ms-spine").count()) probs.push(`${await page.locator(".ms-spine").count()} spine node(s) render`);
@@ -350,7 +351,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         const layer = st === "rail" ? ".wsr" : ".ws-pin";
         const tile = page.locator(`${layer} [data-ms="tile"]`);
         const tb = (await tile.count()) ? await tile.first().boundingBox({ timeout: 3000 }).catch(() => null) : null;
-        const want = st === "rail" ? 30 : 36;
+        const want = 36;
         console.log(`[SBL1-C1] ${name} ${st} tile`, JSON.stringify(tb));
         if (!tb || off(tb.width, want) || off(tb.height, want)) probs.push(`${st}: tile ${tb ? `${tb.width}×${tb.height}` : "missing"}, want ${want}`);
         if (st === "rail") {

@@ -192,3 +192,79 @@ test.describe("manuscript foot v1 — Phase A, the foot", () => {
     }
   });
 });
+
+/* ── Phase B — the manuscript tile ──────────────────────────────────────────────────────────────────────────────── */
+const NAVY = "rgb(42, 58, 82)";
+const CREAM = "rgb(244, 238, 229)";
+/** the ring at rest (cream 16%) and lifted (cream 50%), as `getComputedStyle` writes them */
+const RING_REST = "rgba(244, 238, 229, 0.16) 0px 0px 0px 1px inset";
+const RING_LIFT = "rgba(244, 238, 229, 0.5) 0px 0px 0px 1px inset";
+const TILE_MUTATIONS: Record<string, string> = {
+  /* the cream fill restored */
+  B1: ".sbl-mstile { background: var(--ink-cream) !important; color: var(--sp-anthracite) !important; }",
+  /* the ring left at rest on hover */
+  B2: ".wsr .wsr-msb:hover .sbl-mstile, .ws-ms--side .ws-ms-btn:hover .sbl-mstile { box-shadow: inset 0 0 0 1px rgba(244, 238, 229, 0.16) !important; }",
+};
+
+interface TileStyle { w: number; h: number; bg: string; color: string; ring: string; radius: string; family: string; size: string; after: string; text: string }
+function readTile(page: Page, layer: string): Promise<TileStyle | null> {
+  return page.evaluate((layer) => {
+    const t = document.querySelector<HTMLElement>(`${layer} [data-sbl="ms"] [data-ms="tile"]`);
+    if (!t) return null;
+    const cs = getComputedStyle(t), r = t.getBoundingClientRect();
+    const glyph = t.querySelector<HTMLElement>(".sbl-mstile-t") ?? t;
+    const g = getComputedStyle(glyph);
+    return { w: r.width, h: r.height, bg: cs.backgroundColor, color: g.color, ring: cs.boxShadow, radius: cs.borderTopLeftRadius,
+      family: g.fontFamily, size: g.fontSize, after: getComputedStyle(t, "::after").content, text: (t.textContent ?? "").trim() };
+  }, layer);
+}
+
+test.describe("manuscript foot v1 — Phase B, the tile", () => {
+  for (const [name, vp] of SIZES) {
+    test(`MF-B1 ${name}: the tile is 36, navy, a cream ring at 16%, cream typewriter initials at 15px, no rule, in both states`, async ({ page }) => {
+      await sidebarMode(page);
+      await openRoute(page, "/dashboard", vp);
+      if (mutating("B1")) await page.addStyleTag({ content: TILE_MUTATIONS.B1 });
+      await park(page);
+      const probs: string[] = [];
+      for (const st of ["rail", "expanded"] as const) {
+        if (st === "expanded") await expand(page);
+        const t = await readTile(page, st === "rail" ? ".wsr" : ".ws-pin");
+        console.log(`[MF-B1] ${name} ${st}`, JSON.stringify(t));
+        if (!t) { probs.push(`${st}: no tile`); continue; }
+        if (!t.text) probs.push(`${st}: the tile has no initials`);
+        if (off(t.w, 36) || off(t.h, 36)) probs.push(`${st}: ${t.w}×${t.h}, want 36`);
+        if (t.radius !== "9px") probs.push(`${st}: radius ${t.radius}`);
+        if (t.bg !== NAVY) probs.push(`${st}: fill ${t.bg}`);
+        if (t.color !== CREAM) probs.push(`${st}: initials ${t.color}`);
+        if (t.ring !== RING_REST) probs.push(`${st}: ring ${t.ring}`);
+        if (!/Special Elite/.test(t.family)) probs.push(`${st}: face ${t.family}`);
+        if (t.size !== "15px") probs.push(`${st}: size ${t.size}`);
+        if (t.after !== "none" && t.after !== "normal") probs.push(`${st}: ::after draws ${t.after}`);
+      }
+      expect(probs).toEqual([]);
+    });
+
+    test(`MF-B2 ${name}: hover lifts the ring to cream 50%; the rail's label still reads Manuscript`, async ({ page }) => {
+      await sidebarMode(page);
+      await openRoute(page, "/dashboard", vp);
+      if (mutating("B2")) await page.addStyleTag({ content: TILE_MUTATIONS.B2 });
+      await park(page);
+      const probs: string[] = [];
+      for (const st of ["rail", "expanded"] as const) {
+        if (st === "expanded") { await park(page); await expand(page); }
+        const layer = st === "rail" ? ".wsr" : ".ws-pin";
+        await page.locator(`${layer} [data-sbl="ms"] button`).first().hover();
+        await page.waitForTimeout(250);
+        const t = await readTile(page, layer);
+        console.log(`[MF-B2] ${name} ${st} hover ring`, t?.ring);
+        if (t?.ring !== RING_LIFT) probs.push(`${st}: hover ring ${t?.ring}`);
+        if (st === "rail") {
+          const lbl = await page.locator('.wsr [data-sbl="ms"] .wsr-lbl').textContent();
+          if (lbl !== "Manuscript") probs.push(`rail: label ${lbl}`);
+        }
+      }
+      expect(probs).toEqual([]);
+    });
+  }
+});
