@@ -2,6 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
+ * RETIRED (Query letters v7, 6 Dec): every test here is skipped. v7 retired v6's two-column desk, its fit rule (which
+ * sized the workspace to the room under the header and contained the wheel) and the navy header these locks measured;
+ * the page's locks are tests/e2e/queryLettersV7.measure.ts. Kept for the record of what v6 measured.
+ *
  * Query letters v6 (6 Dec) — the list and the desk. Measured on the BUILT bundle (e2e:emu) at 1920x1080, 1440x900,
  * 1288x660, 1100x760 and 900x700. Ref: design-refs/query-letters-v6. Fixture: the committed harness snapshot, unchanged:
  *   seed-ms-1 ("The Smoke Test")  Hook-first, Comps-forward (33 queries, gone out), Voice-led live; one retired.
@@ -25,6 +29,8 @@ import { test, expect, type Page } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { openRoute } from "./measure";
+
+test.skip(true, "RETIRED by Query letters v7 — see tests/e2e/queryLettersV7.measure.ts");
 
 const SIZES = [
   { width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1288, height: 660 }, { width: 1100, height: 760 }, { width: 900, height: 700 },

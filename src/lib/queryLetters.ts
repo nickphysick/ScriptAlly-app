@@ -289,3 +289,21 @@ export function sortQueries<Q extends Pick<Query, "id" | "status" | "dateSent">>
 
 /** The queries heading's line (the ref's): how many of the letter's queries have the sent file attached. */
 export const attachedOfLine = (attached: number, sent: number): string => `${attached} of ${sent} have the letter you sent attached`;
+
+/* ── v7: the plain Materials header's line and the no-letter notice ── */
+/**
+ * The line under "Query letters" (v7). `n` counts the letters on the list (not retired ones); `m` counts those out with
+ * queries — at least one sent query credited to them, as the page counts "sent" (`letterFacts().sent`). The title is the
+ * manuscript's, as plain text.
+ */
+export function lettersHeaderLine(n: number, m: number, title: string): string {
+  if (n === 1) return `Managing 1 letter for ${title}, ${m > 0 ? "out with queries" : "not out with queries yet"}`;
+  return `Managing ${n} different letters for ${title}, ${m > 0 ? `${m} of them out with queries` : "none of them out with queries yet"}`;
+}
+
+/** The blush notice for sent queries with no letter recorded (shown only above zero); `lead` is set in bold. */
+export function noLetterNotice(count: number): { lead: string; rest: string; line: string; button: string } {
+  const lead = count === 1 ? "1 query has no letter recorded." : `${count} queries have no letter recorded.`;
+  const rest = count === 1 ? "Say which letter it went with, so it counts." : "Say which letter each one went with, so it counts.";
+  return { lead, rest, line: `${lead} ${rest}`, button: count === 1 ? "Pick it" : "Pick them" };
+}

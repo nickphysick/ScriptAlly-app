@@ -2,8 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Smoke — `/materials/letters` (Query letters v6: the list and the desk; v5's letters you track, not write). Every
- * state renders with its own chrome: three in play (with the no-letter note and the retired letters), only ever one
+ * Smoke — `/materials/letters` (Query letters v7: the plain Materials header, the explainer card, the notice, the list
+ * and the open letter built from the Dashboard's parts; v5's letters you track, not write). Every
+ * state renders with its own chrome: three in play (with the notice and the retired letters), only ever one
  * letter, day one, and loading. Its own fixture (pageSmoke's seed has no letters). Kept to claims about words and structure:
  * a smoke that pins appearance becomes the next false red.
  */
@@ -21,7 +22,7 @@ vi.mock("../../lib/db", () => ({
 vi.mock("../../lib/firebase", async () => (await import("../../test/pageSmoke")).firebaseMock());
 vi.mock("../toast/ToastProvider", async () => (await import("../../test/pageSmoke")).toastMock());
 
-import { QueryLettersPage, NO_LETTERS_TITLE } from "./QueryLettersPage";
+import { QueryLettersPage, QUERY_LETTERS_TITLE } from "./QueryLettersPage";
 import { WORKSPACE_PATHS } from "../../marketing/routeTiers";
 import { WORKSPACE_SHELL_PATHS } from "../../lib/shellForRoute";
 
@@ -64,29 +65,31 @@ describe("/materials/letters renders the v6 page", () => {
     ],
   });
 
-  it("three in play: the header as built, the list in page order, the note, the desk", () => {
+  it("three in play: the plain header, the card, the notice, the list in page order, the open letter", () => {
     state.data = many();
     const h = render();
     const t = text(h);
-    expect(h).toMatch(/<div class="qc151 qc153 qlp-hdw"><header class="qc1531-hd qlp-hd"/);
-    expect(t).toContain("3 query letters");
-    expect(t).toContain("for Harbour of Glass");
-    expect(t).toContain("+ New letter");
+    expect(h).toMatch(/<header class="mph" data-mph="header" data-ql="header"/);
+    expect(h).not.toContain("qc1531-hd");
+    expect(t).toContain("Query letters Managing 3 different letters for Harbour of Glass, 1 of them out with queries + New letter");
+    expect(t).toContain("Tried more than one letter? Keep them all here.");
     expect(h).toContain('data-ql5-state="many"');
     expect(rowsOf(h)).toEqual(["l2", "l3", "l1"]);
     expect(h).toMatch(/data-ql6="row" data-id="l2" aria-pressed="true"/);
     expect(t).toContain("1 of 2 asked for more");
     expect(t).toContain("Not sent yet");
-    expect(t).toContain("1 query has no letter recorded.");
-    expect(t).toContain("Pick their letters");
+    expect(t).toContain("1 query has no letter recorded. Say which letter it went with, so it counts. Pick it");
+    expect(h).toMatch(/data-ql6="tray"[\s\S]*data-ql6="new-row"/);
     expect(t).toContain("1 retired letter");
-    expect(h).toMatch(/data-ql6="desk" data-id="l2"/);
+    expect(h).toMatch(/data-ql6="desk" data-ql7="desk" data-id="l2"/);
     expect(t).toContain("In use for new queries");
     expect(t).toContain("What it includes");
     expect(t).toContain("Opens on Murphy walking out.");
     expect(t).toContain("Comps it mentions");
     expect(t).toContain("Elizabeth Is Missing");
-    expect(t).toContain("The letter itself");
+    expect(h).toMatch(/data-ql7="desk" data-id="l2" data-tab="letter"/);
+    expect(t).toContain("The letter Results");
+    expect(t).toContain("Attachments");
     expect(t).toContain("Attach a copy of this letter Word or PDF, so it\u2019s here when you need it");
   });
 
@@ -124,23 +127,25 @@ describe("/materials/letters renders the v6 page", () => {
     expect(t).not.toMatch(/Copy the text|Show what changed|Paste|New version|Edit the letter/);
   });
 
-  it("only ever one letter: the list and the desk, no note", () => {
+  it("only ever one letter: the list and the desk, no notice", () => {
     state.data = { ...many(), manuscripts: [MS()], versions: [L("s1", "Query letter", "2026-03-01T10:00:00.000Z")], queries: [Q("q1", QueryStatus.QUERIED, { sentVersions: ["s1"] })] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-ql5-state="one"');
-    expect(t).toContain("1 query letter");
+    expect(t).toContain("Managing 1 letter for Harbour of Glass, out with queries");
     expect(rowsOf(h)).toEqual(["s1"]);
-    expect(h).toMatch(/data-ql6="desk" data-id="s1"/);
+    expect(h).toMatch(/data-ql6="desk" data-ql7="desk" data-id="s1"/);
     expect(t).not.toContain("no letter recorded");
   });
 
-  it("day one: the list's New letter row and How it works, word for word", () => {
+  it("day one: the plain title, the list's plus and How it works, word for word; no card, no line", () => {
     state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-ql5-state="day-one"');
-    expect(t).toContain(NO_LETTERS_TITLE);
+    expect(t).toContain(QUERY_LETTERS_TITLE);
+    expect(h).not.toContain('data-mph="line"');
+    expect(h).not.toContain('data-mex="card"');
     expect(h).toContain('data-ql6="new-row"');
     expect(t).toContain("How it works");
     expect(t).toContain(`Name your letter. Call it by how it's structured, like "Hook-first", and say in a line what makes it that.`);
