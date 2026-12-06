@@ -59,6 +59,7 @@ import { HeroV7, QueriesBand } from "./v7/ResultsV7";
 import "./v5/qlv5.css";
 import "./v6/qlv6.css";
 import "./v7/qlv7.css";
+import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
@@ -483,7 +484,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   } as React.CSSProperties;
 
   return (
-    <div ref={pageRef} className="ql5p ql5s ql6p ql7p" style={bands} data-ql="page" data-ql5-state={loading ? "loading" : n === 0 ? "day-one" : n === 1 ? "one" : "many"}>
+    <div ref={pageRef} className={`ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-ql="page" data-ql5-state={loading ? "loading" : n === 0 ? "day-one" : n === 1 ? "one" : "many"}>
       <MaterialsPageHeader
         title={QUERY_LETTERS_TITLE}
         line={line}

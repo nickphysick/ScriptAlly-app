@@ -1,0 +1,18 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Query letters v7.1 (6 Dec; design-refs/query-letters-v7-1 `.col`) — THE WIDER SIDE MARGINS, a switch a Materials page
+ * turns on by adding `MATERIALS_MARGINS` (materialsMargins.ts) to its root. Off by default: no other page changes.
+ *
+ * At 768px and up the space from each edge of the sheet to the page's content is clamp(24px, 7.5vw, 96px): 96 at 1280
+ * wide and up, easing to 24 on narrow windows. It replaces the root's side padding only; the page keeps its own maximum
+ * content width (Query letters: --work-max less two --work-gutter, 1596), so on very wide windows the content stays
+ * centred and the margins are never less than the rule. Below 768 the phone page keeps its own padding.
+ *
+ * ⚠️ The class is doubled on purpose: a page root sets its padding with one class (`.ql5p { padding: 0 var(--work-gutter) }`),
+ *    and this must win whichever stylesheet loads first.
+ */
+@media (min-width: 768px) {
+  .mat-margins.mat-margins { padding-left: clamp(24px, 7.5vw, 96px); padding-right: clamp(24px, 7.5vw, 96px); }
+}
