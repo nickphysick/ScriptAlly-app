@@ -51,12 +51,12 @@ import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
-import { V7Shelf } from "./v7/V7Parts";
 import { V9DayOne } from "./v9/V9DayOne";
 import { pageTo, scrollerOf } from "./v8/V8Parts";
 import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
 import { V11Batches, type BatchRow } from "./v11/V11Batches";
+import { V11Archived } from "./v11/V11Archived";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
@@ -441,7 +441,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                     <V11Batches rows={batchRows} months={months} inUse={m.inUse} sel={sel}
                       onRow={(id) => select(id, false)} onBlock={(id) => { setTab("results"); select(id, true); }} />
                   ) : null}
-                  {shelf.length ? <V7Shelf items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
+                  {shelf.length ? <V11Archived items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
                 </>
               ) : null}
             </div>

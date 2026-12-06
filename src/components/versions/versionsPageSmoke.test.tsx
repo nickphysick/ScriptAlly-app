@@ -113,6 +113,22 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).not.toContain('data-vv8="ghost"');
     expect(h).toContain('data-vv11="batches-sec"');
   });
+  it("Archived: the heading, its line, a dashed strip per archived version with its figure and Bring back", () => {
+    const A = { ...V1, archived: true, archivedDate: "2026-10-01" };
+    state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, A, V2], { inUseBookVersionId: "bv-2" })],
+      queries: [Q("q1", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-1" })] };
+    const h = render();
+    const t = text(h);
+    expect(h).toContain('data-vv11="archived-sec"');
+    expect(h).not.toContain('data-vv7="shelf"');
+    expect(t).toContain("Archived Versions you've stopped sending. Their results stay.");
+    expect(h).toMatch(/data-vv11="archived" data-id="bv-1"/);
+    expect(h).toMatch(/data-vv11="back"[^>]*>Bring back</);
+    /* the archived version leaves the list and the batches */
+    expect(h).not.toMatch(/data-vv11="tile" data-id="bv-1"/);
+    expect(h).not.toMatch(/data-vv11="batch-row"[^>]*data-id="bv-1"/);
+    expect(h.indexOf('data-vv11="batches-sec"')).toBeLessThan(h.indexOf('data-vv11="archived-sec"'));
+  });
   it("day one, with queries out: the header, the first card, the three step cards, the example; no notice, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
     const h = render();

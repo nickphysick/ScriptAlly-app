@@ -32,7 +32,6 @@
 .vv7 .v7-lockhost { position: static; }
 .vv7 .v7-sheet { margin-top: 40px; padding: var(--sp-rc-pad, 8px); background: #fff; border-radius: var(--sp-rc-r, 20px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); scroll-margin-top: 96px; }
 .vv7 .v7-sheet > .ql5-open { margin: 0; border-radius: var(--sp-rc-in-r, 13px); box-shadow: inset 0 0 0 1px var(--ql5-line); }
-.vv7 .v7-shelf { margin-top: 40px; }
 
 
 /* ── the version disc ── */

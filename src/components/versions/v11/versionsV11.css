@@ -148,3 +148,17 @@
   .vv11 .v11-bg-c { padding: 8px 5px; }
   .vv11 .v11-bg-h > span { padding-left: 10px; }
 }
+
+/* ══ Archived (V11Archived; the ref's `.shelf` / `.ret`): Query letters' retired shelf, its strips full width ══════ */
+.vv11 .v11-shelf { margin: 84px 2px 0; padding-top: 0; border-top: 0; }
+.vv11 .v11-shelf-h { display: block; margin: 0 0 18px; }
+.vv11 .v11-shelf-h .ql5-shelf-t { font-size: 30px !important; line-height: 1.1 !important; }
+.vv11 .v11-shelf-h span { display: block; margin-top: 7px; font-size: 16.5px; color: #5b4f47; }
+.vv11 .v11-ret { display: grid; gap: 10px; }
+.vv11 .v11-rt {
+  display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 8px 12px 8px 22px; border-radius: 14px;
+  background: rgba(255, 255, 255, .6); box-shadow: none; outline: 1.5px dashed #cfc5b7; outline-offset: -1px;
+  font-size: 15.5px; color: #5b4f47;
+}
+.vv11 .v11-rt.is-fresh { outline-color: var(--ql5-rust); }
+.vv11 .v11-rt .ql5-lnk { margin-left: auto; min-height: 44px; padding: 0 10px; font-size: 15px; }
