@@ -36,7 +36,6 @@ import {
 import { buildRows } from "../../lib/analytics";
 import { versionsUnlocked } from "../../lib/entitlements";
 import { VERSION_NOT_SURE, counts, firstSaveMessage, hasGoneOut, laterBy, savedBy, versionsModel } from "../../lib/versionsV2";
-import { msChips, msSide } from "../../lib/versionsV10";
 import { factsCounts } from "../../lib/versionsV6";
 import { openQueryPanel } from "../../lib/queryPanelStore";
 import { queriesForIds } from "../../lib/queriesFilterParam";
@@ -50,7 +49,7 @@ import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
 import { ExplainerCard } from "../materials/ExplainerCard";
 import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
 import { STAGE_COLOURS } from "../../lib/stageColours";
-import { V11, versionsLine } from "../../lib/versionsV11";
+import { V11, displayNumbers, mostAskedForMore, plainOrder, treeOrder, versionsLine } from "../../lib/versionsV11";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
@@ -58,8 +57,9 @@ import { Explainer, Layer, ModalShell } from "./V2Overlays";
 import { V7Shelf } from "./v7/V7Parts";
 import { V9DayOne } from "./v9/V9DayOne";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
-import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
-import { SectionHead, scrollerOf } from "./v8/V8Parts";
+import { SectionHead, pageTo, scrollerOf } from "./v8/V8Parts";
+import { V11List } from "./v11/V11List";
+import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
 import { V7Timeline } from "./v7/V7Timeline";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
@@ -124,15 +124,16 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
   const layout = useMemo(() => layoutOf(m), [m]);
   const fresh = m.versions.length === 0;
-  /* the manuscript card (Versions v10): chips for age category, genre and the in-use version's words; on the right the
-     day the first query for this manuscript went out (left out while nothing has) and the columns' own counts summed */
-  const msCard = useMemo(() => {
-    if (!ms) return { chips: [] as string[], side: [] as string[] };
-    const u = m.versions.find((v) => v.id === m.inUse) ?? null;
-    const first = msQueries.map((q) => sentDay(q)).filter((d): d is string => !!d).sort()[0] ?? null;
-    const total = m.live.reduce((s, v) => s + (m.facts.get(v.id)?.all.filter(counts).length ?? 0), 0);
-    return { chips: msChips(ms, wordsOfVersion(u, ms), currentUser?.personalGenres ?? []), side: msSide(first ? shortDay(first) : null, total, m.live.length) };
-  }, [ms, m, msQueries, currentUser]);
+  /* Versions v11: the list (number order, or the tree), each version's number and figure, the one "Most asked for more" */
+  const [connect, setConnect] = useState(false);
+  const nums = useMemo(() => displayNumbers(m.versions), [m.versions]);
+  const listRows = useMemo(() => (connect ? treeOrder(m.live, m.versions) : plainOrder(m.live)), [connect, m.live, m.versions]);
+  const tileCounts = useMemo(() => new Map(m.versions.map((v) => { const c = factsCounts(m.facts.get(v.id)!); return [v.id, { more: c.more, sent: c.sent }]; })), [m]);
+  const most = useMemo(() => mostAskedForMore(m.live.map((v) => ({ id: v.id, ...tileCounts.get(v.id)! }))), [m.live, tileCounts]);
+  /** the open version's tab: kept when another version is selected */
+  const [tab, setTab] = useState<OpenTab>("changes");
+  const [focusAdd, setFocusAdd] = useState(0);
+  const dkRef = useRef<HTMLDivElement>(null);
 
   const [how, setHow] = useState(false);
   /* the explainer card (Query letters' ExplainerCard): closed once, remembered for this writer on this device */
@@ -146,10 +147,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [stamp, setStamp] = useState<Stamp>(null);
   const [freshShelf, setFreshShelf] = useState<ReadonlySet<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
-  /** bring a column into view (sideways; `page` also scrolls the page to it; `focus` its add box) */
-  const [reveal, setReveal] = useState<Reveal | null>(null);
-  const revealN = useRef(0);
-  const revealOn = (id: string, page: boolean, focus: boolean) => setReveal({ id, page, focus, n: ++revealN.current });
   /* ── the New version panel: its draft lives here (the panel only draws it); cleared on every open and on a save ── */
   const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
   const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
@@ -180,13 +177,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const targetFor = useCallback((k: VersionsGuideKey) => {
     const page = document.querySelector<HTMLElement>('[data-vv2="page"]');
     const q = (s: string) => page?.querySelector<HTMLElement>(s) ?? null;
-    /* the columns (Versions v8): edit is the selected column's add box, use a column's "Use for new queries", check
-       the first column that has gone out */
-    const cols = [...(page?.querySelectorAll<HTMLElement>('[data-vv8="col"]') ?? [])];
+    /* Versions v11: edit is the open version's add box, use its "Use for new queries" (else the in-use tile), check
+       the first tile that has gone out */
+    const tiles = [...(page?.querySelectorAll<HTMLElement>('[data-vv11="tile"]') ?? [])];
     const el = k === "add" ? q('[data-vv2="header"] [data-mph="new"]')
-      : k === "edit" ? q('[data-vv8="col"][data-selected="true"] [data-vv8="add-in"]') ?? q('[data-vv8="add-in"]')
-        : k === "use" ? q('[data-vv8="ia-use"]') ?? q('[data-vv8="in-use"]')
-          : cols.find((c) => !c.querySelector('[data-vv8="col-fig"]')?.textContent?.startsWith("Not sent")) ?? cols[0] ?? null;
+      : k === "edit" ? q('[data-vv11="open"] [data-vv8="add-in"]')
+        : k === "use" ? q('[data-vv11="use"]') ?? q('[data-vv11="tile"][aria-pressed="true"]')
+          : tiles.find((c) => !c.querySelector('[data-vv11="tile-line"]')?.textContent?.startsWith("Not sent")) ?? tiles[0] ?? null;
     return { el, text: VERSIONS_STEP_TEXT[k] };
   }, []);
 
@@ -248,7 +245,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     setCErr(null);
     setJourney(null);
     setPicked(id);
-    revealOn(id, true, true);
+    setFocusAdd((n) => n + 1);
     tick("add");
     stampOn(id, "Saved");
     showToast({
@@ -325,12 +322,12 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     });
   };
 
-  /** Select a version: its column comes into view sideways; `page` also scrolls the page to the column. */
+  /** Select a version (no write). `page` also brings the list and the open version into view. */
   const select = (id: string, page: boolean) => {
     if (locked) return;
     setPicked(id);
     if ((m.facts.get(id)?.n ?? 0) > 0) tick("check");
-    revealOn(id, page, false);
+    if (page) requestAnimationFrame(() => pageTo(dkRef.current, "top"));
   };
   /** The four doors (the header, a tile's "New version from this", the ghost column, the day-one card): the panel,
    *  opened on a clean draft, Started from preset to `from` when given. Focus lands in Name (the drawer's first field). */
@@ -350,6 +347,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const swapFrom = swapQ ? m.versions.find((v) => v.id === swapQ.from) ?? null : null;
   const togglePop = (next: NonNullable<Pop>, same: boolean) => { if (same) { setPop(null); return; } roomFor(next.anchor); setPop(next); };
   const inUseV = !fresh ? m.versions.find((v) => v.id === m.inUse) ?? null : null;
+  const selV = sel ? m.live.find((v) => v.id === sel) ?? null : null;
   const un = m.unrecorded.length;
   /* the box bands' colours, read as Query letters reads them (the Dashboard's stage colours) */
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
@@ -415,21 +413,26 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && !fresh ? (
                 <>
-                  <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} msChips={msCard.chips} msSide={msCard.side}
-                    onOpenMs={() => navigate("/manuscripts")} active={active}
-                    notice={null}
-                    usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
-                    onSelect={(id) => select(id, false)}
-                    onUse={(id) => void onUse(id)}
-                    onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")}
-                    onArchiveAsk={(id, anchor) => togglePop({ kind: "arch", id, anchor }, pop?.kind === "arch" && pop.id === id)}
-                    onNewFrom={(id) => openNew(id)}
-                    onNew={() => openNew(null)}
-                    onEdit={onEdit}
-                    onChanges={onChanges}
-                    onOpenQuery={(q) => openQueryPanel(q.id, "other")}
-                    onSwap={(q, from, anchor) => { if (!locked) togglePop({ kind: "swap", q, from, anchor }, swapQ?.q.id === q.id); }}
-                    onSeeAll={(v, qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${v.name}`))} />
+                  {selV ? (
+                    <div ref={dkRef} className="ql6-dk v11-dk" data-vv11="workspace">
+                      <V11List rows={listRows} nums={nums} counts={tileCounts} inUse={m.inUse} sel={sel} connect={connect}
+                        onConnect={() => setConnect((c) => !c)} onSelect={(id) => select(id, false)} onNew={() => openNew(null)} />
+                      <V11Open key={selV.id} ms={ms} v={selV} n={nums.get(selV.id) ?? 0} f={m.facts.get(selV.id)!}
+                        parent={selV.parentId ? m.versions.find((x) => x.id === selV.parentId) ?? null : null}
+                        rows={rows} agents={agentById} inUse={selV.id === m.inUse} multi={m.live.length > 1} most={most === selV.id}
+                        tab={tab} onTab={setTab} focusAdd={focusAdd}
+                        stamp={stamp && stamp.id === selV.id ? stamp : null}
+                        archOpen={pop?.kind === "arch" && pop.id === selV.id} swapFor={swapQ?.q.id ?? null}
+                        onUse={() => void onUse(selV.id)}
+                        onEdit={(input) => onEdit(selV.id, input)}
+                        onNewFrom={() => openNew(selV.id)}
+                        onArchiveAsk={(anchor) => togglePop({ kind: "arch", id: selV.id, anchor }, pop?.kind === "arch" && pop.id === selV.id)}
+                        onChanges={(next, kind) => onChanges(selV.id, next, kind)}
+                        onOpenQuery={(q) => openQueryPanel(q.id, "other")}
+                        onSwap={(q, anchor) => { if (!locked) togglePop({ kind: "swap", q, from: selV.id, anchor }, swapQ?.q.id === q.id); }}
+                        onSeeAll={(qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${selV.name}`))} />
+                    </div>
+                  ) : null}
                   {m.live.length > 1 ? (<>
                     <section className="v8-tsec" data-vv8="tree-sec" aria-label="How your versions connect">
                       <SectionHead title="How your versions connect" probe="tree-head" art="versions-connect"

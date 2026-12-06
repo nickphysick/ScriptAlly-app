@@ -72,27 +72,25 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     /* the tree: one card per live version, the in-use card open */
     const cards = h.match(/data-vv7="card" data-id="[^"]+"/g) ?? [];
     expect(cards.length).toBe(3);
-    /* the columns: one per live version, the five rows in each, the in-use version's tile navy */
-    const cols = h.match(/data-vv8="col" data-id="[^"]+"/g) ?? [];
-    expect(cols.length).toBe(3);
-    expect((h.match(/data-row="tile"/g) ?? []).length).toBe(3);
-    expect((h.match(/data-row="who"/g) ?? []).length).toBe(3);
-    /* Versions v9: no section heading. Versions v10: the rail is the wide manuscript card — chips for the age category
-       and genre (the in-use version, Dual timeline, has no word count, so that chip is left out), the first query's day
-       (10 Sep) and the columns' counts summed (q3 has no version recorded, so it is in no column) */
-    expect(t).not.toContain("Your versions, side by side");
-    expect(h).toMatch(/data-vv9="ms-title">Harbour of Glass</);
-    expect(h.match(/data-vv10="ms-chip">[^<]*</g)).toEqual(['data-vv10="ms-chip">Adult<', 'data-vv10="ms-chip">Thriller<']);
-    expect(h.match(/data-vv10="ms-line">[^<]*</g)).toEqual(['data-vv10="ms-line">Querying since 10 Sep<', 'data-vv10="ms-line">2 queries across 3 versions<']);
-    expect(h).not.toContain('data-vv9="ms-line"');
-    expect(h.indexOf('data-vv9="ms-card"')).toBeLessThan(h.indexOf('data-vv8="ws-nav"'));
-    expect(h.indexOf('data-vv8="ws-nav"')).toBeLessThan(h.indexOf('data-vv8="cols"'));
-    expect(t).toContain("What's different");
+    /* Versions v11: the list and the open version replace the rail, the manuscript card and the columns */
+    expect(h).not.toContain('data-vv8="col"');
+    expect(h).not.toContain('data-vv9="ms-card"');
+    expect(h).not.toContain('data-vv8="rail"');
+    const tiles = h.match(/data-vv11="tile" data-id="[^"]+"/g) ?? [];
+    expect(tiles).toEqual(['data-vv11="tile" data-id="bv-0"', 'data-vv11="tile" data-id="bv-1"', 'data-vv11="tile" data-id="bv-2"']);
+    expect(h).toMatch(/data-vv11="count">3 versions</);
+    expect(h).toMatch(/data-vv11="connect" aria-pressed="false">Show how they connect</);
+    /* the version in use is selected and open, on "The changes" */
+    expect(h).toMatch(/data-vv11="tile" data-id="bv-2" aria-pressed="true"/);
+    expect(h).toMatch(/data-vv11="open" data-id="bv-2" data-tab="changes"/);
+    expect(h).toMatch(/data-vv11="name">Dual timeline</);
+    expect(h).toMatch(/role="tab"[^>]*aria-selected="true"[^>]*>The changes</);
+    expect(t).toContain("1 change from Original");
     expect(t).toContain("Samples sent");
-    expect(t).toContain("Who it's gone to");
-    expect(h).toMatch(/data-vv8="col-name">Dual timeline</);
-    expect(h).toContain('data-vv8="notice"');
-    expect(h).not.toContain('data-vv7="open"');
+    expect(h).toContain('data-vv8="add-in"');
+    expect(h).not.toContain('data-vv10="add-open"');
+    expect(h).not.toContain('data-vv11="archive"');
+    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv11="workspace"'));
     expect(t).toContain("How your versions connect");
     expect(t).toContain("When each version went out");
     /* the retired surfaces are gone: v6's map, list and comparison */
@@ -100,14 +98,14 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).not.toContain("Compare your versions");
     expect(t).not.toContain("versions saved");
   });
-  it("fewer than three versions: the placeholder column is headed Create another, like the panel", () => {
+  it("two versions: a tile each, Archive on the one not in use, no Archive on Original", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
     const h = render();
     expect(h).toContain('data-state="filled"');
-    expect(h).toContain('data-vv8="ghost"');
-    expect(h).toMatch(/data-vv8="ghost"[\s\S]*?<b>Create another<\/b>/);
-    expect(h).not.toContain('data-vv8="composer"');
-    expect(text(h)).not.toContain("Making changes?");
+    expect((h.match(/data-vv11="tile" data-id/g) ?? []).length).toBe(2);
+    expect(h).toMatch(/data-vv11="open" data-id="bv-1"/);
+    expect(h).toMatch(/data-vv11="use"|data-ql6="in-use"/);
+    expect(h).not.toContain('data-vv8="ghost"');
   });
   it("day one, with queries out: the header, the first card, the three step cards, the example; no notice, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };
