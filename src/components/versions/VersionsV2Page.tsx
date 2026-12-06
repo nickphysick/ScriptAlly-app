@@ -23,6 +23,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../lib/db";
+import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { useToast } from "../toast/ToastProvider";
 import type { Agent, Query } from "../../types";
 import { scopedManuscript } from "../../lib/manuscriptSummary";
@@ -361,7 +362,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
   return (
     <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">
-      <div ref={rootRef} className="vv7 vv11 ql5p ql5s ql6p ql7p" style={bands} data-vv2="page" data-state={state} {...attrs}>
+      <div ref={rootRef} className={`vv7 vv11 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
         {ms && collectionsReady ? (
           <PageChecklist page="Versions" items={VERSIONS_CHECKLIST} done={doneMap} seen={guide.seen} hidden={guide.hidden}
             active={active && !locked} ready={collectionsReady} targetFor={targetFor} art={SCROLLS} disabled={disabled}
