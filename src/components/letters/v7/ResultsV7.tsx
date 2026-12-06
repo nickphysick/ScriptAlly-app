@@ -1,0 +1,71 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Query letters v7, Phase 3 — the "Results" tab (design-refs/query-letters-v7: `right()` as the v15 look renders it):
+ * the hero card, then the sand band, then v6's queries table (DeskResults' `QueriesTable`).
+ *
+ *   - The hero card is the pale card inside the Dashboard's "With you" (`Dash2Next`'s lead, `.d2-nup.nu-lead`): the full
+ *     stage's tint (STAGE_COLOURS.full.tint), the Dashboard's radius. Its big typewriter line is "{m} of {n} asked for
+ *     more." with the app's early-days line under it (`earlyDaysLine`); beside it the bar and the four counts.
+ *   - The four counts are laid out as the Dashboard header's stat row (`Dash2Band`'s `.d3-marks`): the real StatusDot
+ *     (`MARK_STATUS`, lib/dash3 — full and partial draw the request, waiting the query, closed the closed mark), the
+ *     number in typewriter, the label in lower case.
+ *   - The sand band is "Expected back"'s band (STAGE_COLOURS.queried.band).
+ *
+ * ⚠️ THE FOUR GROUPS ARE HOW FAR EACH QUERY GOT (Nick, 6 Dec; `resultGroups`), so full + partial is "asked for more".
+ * ⚠️ NOTHING HERE WRITES.
+ */
+import React from "react";
+import { StatusDot } from "../../StatusDot";
+import { MARK_STATUS } from "../../../lib/dash3";
+import { RESULT_GROUPS, RESULT_LABEL, attachedOfLine, earlyDaysLine, resultBarLabel, type ResultGroup } from "../../../lib/queryLetters";
+import { NOT_SENT_LINE } from "../v6/DeskResults";
+
+/** which status mark each group draws: the request for full and partial, the query for waiting, closed for closed */
+export const GROUP_MARK = {
+  full: MARK_STATUS.full,
+  partial: MARK_STATUS.partial,
+  waiting: MARK_STATUS.queried,
+  closed: MARK_STATUS.closed,
+} as const satisfies Record<ResultGroup, string>;
+
+export const HeroV7: React.FC<{ sent: number; more: number; groups: Record<ResultGroup, number> }> = ({ sent, more, groups: g }) => {
+  if (!sent) {
+    return (
+      <div className="ql7-unsent" data-ql6="results" data-sent="0">
+        <p className="ql6-fig" data-ql6="fig">Not sent yet</p><span className="ql6-early" data-ql6="not-sent">{NOT_SENT_LINE}</span>
+      </div>
+    );
+  }
+  const early = earlyDaysLine(sent);
+  return (
+    <div className="ql7-hero" data-ql6="results" data-ql7="hero" data-sent={sent} data-more={more}>
+      <div className="ql7-hero-l">
+        <p className="ql7-stmt" data-ql7="stmt"><b>{more}</b> of <b>{sent}</b> asked for more.</p>
+        {early ? <span className="ql6-early" data-ql6="early">{early}</span> : null}
+      </div>
+      <div className="ql7-hero-r">
+        <div className="ql7-sbar" role="img" aria-label={resultBarLabel(g)} data-ql6="bar">
+          {RESULT_GROUPS.map((k) => (g[k] ? <i key={k} className={`ql7-k-${k}`} style={{ flex: g[k] }} data-ql6="bar-part" data-k={k} data-n={g[k]} /> : null))}
+        </div>
+        <ul className="ql7-srow" data-ql7="srow">
+          {RESULT_GROUPS.map((k) => (
+            <li key={k} data-ql7="stat" data-k={k} data-n={g[k]}>
+              <StatusDot status={GROUP_MARK[k]} overrideSize={20} tone="inherit" decorative />
+              <b>{g[k]}</b><small>{RESULT_LABEL[k].toLowerCase()}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+/** "Queries it's gone with", and how many have the letter you sent attached */
+export const QueriesBand: React.FC<{ sent: number; attached: number }> = ({ sent, attached }) => (
+  <div className="ql7-qband" data-ql7="qband">
+    <h3 className="ql6-h">Queries it&rsquo;s gone with</h3>
+    {sent ? <span data-ql6="attached-line">{attachedOfLine(attached, sent)}</span> : null}
+  </div>
+);
