@@ -11,7 +11,7 @@ import { ComponentType, QueryStatus } from "../types";
 import type { ManuscriptVersion, Query, SubmissionPackage } from "../types";
 import type { AnalyticsRow } from "./analytics";
 import {
-  EARLY_DAYS_BELOW, attachedLine, earlierUnrecorded, earlyDaysLine, letterFacts, letterMarks, resolveLetters, unpickedQueries,
+  EARLY_DAYS_BELOW, earlierUnrecorded, earlyDaysLine, letterFacts, letterMarks, resolveLetters, unpickedQueries,
 } from "./queryLetters";
 
 const L = (id: string, created: string, x: Partial<ManuscriptVersion> = {}) =>
@@ -85,16 +85,4 @@ describe("letterMarks — one per counted query: asked for more, then passed, th
   it("as many as the letter's sent figure", () => expect(marks.length).toBe(f.sent));
 });
 
-describe("attachedLine — the ref's grammar", () => {
-  it("some of the shown rows", () => {
-    expect(attachedLine(2, 5, 5)).toBe("2 of 5 have the letter you sent attached");
-    expect(attachedLine(1, 4, 4)).toBe("1 of 4 has the letter you sent attached");
-    expect(attachedLine(2, 6, 24)).toBe("2 of these 6 have the letter you sent attached");
-  });
-  it("all of them", () => {
-    expect(attachedLine(3, 3, 3)).toBe("All 3 have the letter you sent attached");
-    expect(attachedLine(6, 6, 9)).toBe("All these 6 have the letter you sent attached");
-    expect(attachedLine(1, 1, 1)).toBe("It has the letter you sent attached");
-  });
-  it("none shown, nothing to say", () => expect(attachedLine(0, 0, 0)).toBe(""));
-});
+/* Query letters v6 (6 Dec) retired attachedLine with the open letter; the desk's line is attachedOfLine (queryLettersV6.test.ts). */

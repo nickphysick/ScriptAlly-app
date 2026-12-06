@@ -37,9 +37,10 @@ import { manuscriptComps, normalizeComp } from "../../lib/comps";
 import { compKey, letterFixed, withCompIds } from "../../lib/compUsage";
 import { dayMonth } from "../../lib/dates";
 import {
-  earlierUnrecorded, firstLetterNote, includesWrite, inUseLetter, isLiveLetter, letterFacts, letterFileWrite, letterIncludes,
-  lettersFor, lettersTitle, pageOrder, resolveLetters, unpickedQueries, type LetterFacts,
+  cleanIncludes, earlierUnrecorded, firstLetterNote, includesWrite, inUseLetter, isLiveLetter, letterFacts, letterFileWrite, letterIncludes,
+  lettersFor, lettersTitle, pageOrder, resolveLetters, resultGroups, sortQueries, unpickedQueries, type LetterFacts, type SortKey,
 } from "../../lib/queryLetters";
+import { openQueryPanel } from "../../lib/queryPanelStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
 import { agentPrimary } from "../../lib/agentDisplay";
 import { OpenHeader } from "../shell/OpenHeader";
@@ -48,6 +49,7 @@ import { JourneyPanel, NewLetterPanel, PickPanel, QlPop, type NewLetterInput } f
 import {
   CompsBlock, DeskHead, IncludesBlock, LetterFileBlock, LetterRow, LetterTray, WorkspaceSkeleton, type RenameState, type RowData,
 } from "./v6/LettersV6";
+import { QueriesTable, ResultsBlock } from "./v6/DeskResults";
 /* the Query Centre's navy header, reused: `shell/OpenHeader` in a `.qc151.qc153` wrapper, dressed by its own sheets */
 import "../queries/centre/qcv1531.css";
 import "../queries/centre/qcv1534.css";
@@ -116,6 +118,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const pageRef = useRef<HTMLDivElement>(null);
   const dkRef = useRef<HTMLDivElement>(null);
   const dlRef = useRef<HTMLDivElement>(null);
+  const qsRef = useRef<HTMLDivElement>(null);
   usePortHeight(pageRef, active);
 
   /* ── page state ── */
@@ -127,6 +130,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const [draft, setDraft] = useState("");
   const [compPop, setCompPop] = useState(false);
   const [rename, setRename] = useState<RenameState | null>(null);
+  /* the table's order: Status, furthest along first, by default; the same column again reverses it */
+  const [sort, setSort] = useState<{ k: SortKey; d: 1 | -1 }>({ k: "status", d: 1 });
   const partRef = useRef<HTMLInputElement>(null);
   const penRef = useRef<HTMLButtonElement>(null);
   const compPopRef = useRef<HTMLDivElement>(null);
@@ -144,7 +149,12 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   useEffect(() => {
     setAdding(false); setDraft(""); setCompPop(false); setRename(null);
     if (dlRef.current) dlRef.current.scrollTop = 0;
+    if (qsRef.current) qsRef.current.scrollTop = 0;
   }, [sel]);
+  /* a changed sort starts the table at the top; attaching (or anything else) keeps its place */
+  const sortKey = `${sort.k}:${sort.d}`;
+  useEffect(() => { if (qsRef.current) qsRef.current.scrollTop = 0; }, [sortKey]);
+  const onSort = (k: SortKey) => setSort((s) => (s.k === k ? { k, d: s.d > 0 ? -1 : 1 } : { k, d: 1 }));
 
   const toast = (message: string, undo?: () => Promise<void>) => showToast({ message, replaces: QL_TOAST, ...(undo ? { undo, undoneMessage: "Undone." } : {}) });
   const openJourney = (kind: Journey["kind"]) => {
@@ -309,7 +319,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     const v: Record<string, unknown> = {
       manuscriptId: ms.id, componentType: ComponentType.QUERY_LETTER, versionName: inp.name.slice(0, 256), fileAttached: false, contentType: "ref",
     };
-    if (inp.notes) v.notes = inp.notes.slice(0, 2000);
+    const includes = cleanIncludes(inp.includes);
+    if (includes.length) v.includes = includes;
     if (compIds.length) v.compIds = compIds;
     const id = await addVersion(v as Parameters<typeof addVersion>[0]);
     if (!id) { toast(SAVE_FAILED); return null; }
@@ -375,6 +386,10 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   /* ── render ── */
   const loading = !collectionsReady;
   const title = loading ? " " : n === 0 ? NO_LETTERS_TITLE : lettersTitle(n);
+  const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
+  const selFacts = selLetter ? facts.get(selLetter.id) ?? null : null;
+  const selRows = selFacts ? sortQueries(selFacts.qs, sort.k, sort.d, (q) => agentPrimary(agentById.get(q.agentId))) : [];
+  const selGroups = selFacts ? resultGroups(selFacts, rows) : { full: 0, partial: 0, waiting: 0, closed: 0 };
 
   const desk = selLetter ? (
     <section className="ql6-desk" data-ql6="desk" data-id={selLetter.id} aria-label={selLetter.versionName}>
@@ -394,7 +409,13 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
           <LetterFileBlock file={selLetter.letterFile?.trim() || null} at={selLetter.letterFileAt ? dayMonth(selLetter.letterFileAt) : null}
             onAttach={attachLetterFile} onRemove={() => void removeLetterFile()} />
         </div>
-        <div className="ql6-dr" data-ql6="desk-right" />
+        <div className="ql6-dr" data-ql6="desk-right">
+          <ResultsBlock sent={selFacts?.sent ?? 0} more={selFacts?.more ?? 0} groups={selGroups} />
+          <QueriesTable rows={selRows} sent={selFacts?.sent ?? 0} agents={agentById} sort={sort} bodyRef={qsRef}
+            fileOf={(q) => q.sentLetterFile?.trim() || null} attPopFor={pop?.kind === "att" ? pop.q.id : null}
+            onSort={onSort} onOpenQuery={(q) => openQueryPanel(q.id, "other")} onAttach={attach}
+            onAttPop={(q, anchor) => setPop((p) => (p?.kind === "att" && p.q.id === q.id ? null : { kind: "att", q, anchor }))} />
+        </div>
       </div>
     </section>
   ) : null;

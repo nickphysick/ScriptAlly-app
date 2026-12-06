@@ -33,8 +33,10 @@ describe("New letter: the reference's heading, fields and footer", () => {
     const t = text(nl(false));
     expect(t).toContain("A new letter. How's this one structured?");
     expect(t).toContain("What do you call it?");
-    expect(t).toContain("How it's structured");
-    expect(t).toContain("A line or two is plenty. You'll still tailor each letter to its agent.");
+    /* v6: the free text became an ordered list (`includes`) */
+    expect(t).toContain("What does it include?");
+    expect(t).toContain("List the parts in the order they appear. You can change this later.");
+    expect(t).not.toContain("How it's structured");
     expect(t).toContain("Comps it names");
     expect(t).toContain("Elizabeth Is Missing");
     expect(t).toContain("From your comparable titles.");

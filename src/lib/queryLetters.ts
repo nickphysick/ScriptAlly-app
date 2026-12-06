@@ -16,6 +16,7 @@
  * (`direct` is what locks), because the text it went with was never recorded here.
  */
 import { ComponentType, QueryStatus } from "../types";
+import { courtOf } from "./qcSummary";
 import type { Manuscript, ManuscriptVersion, Query, SubmissionPackage } from "../types";
 import type { AnalyticsRow } from "./analytics";
 import { traceLetter } from "./compUsage";
@@ -174,16 +175,6 @@ export function letterMarks(f: Pick<LetterFacts, "qs">, rows: Map<string, Analyt
   return f.qs.map((q) => ({ q, kind: kindOf(q) })).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
 
-/** The open letter's count line (the v5 ref's grammar): of the rows SHOWN, how many have the sent file attached. "these"
- *  only when the letter went out with more queries than are shown. */
-export function attachedLine(kept: number, shown: number, sent: number): string {
-  if (!shown) return "";
-  const these = sent > shown ? "these " : "";
-  const lead = kept === shown
-    ? (shown === 1 ? "It has" : `All ${these}${shown} have`)
-    : `${kept} of ${these}${shown} ${kept === 1 ? "has" : "have"}`;
-  return `${lead} the letter you sent attached`;
-}
 
 /* ── Query letters v6 (5 Dec): the list and the desk. Pure readers and write shapes; nothing above changed. ── */
 
@@ -221,3 +212,80 @@ export function includesWrite(next: readonly string[]): { includes: string[] } {
 export function letterFileWrite(name: string, at: Date): { letterFile: string; letterFileAt: string } {
   return { letterFile: name.trim().slice(0, LETTER_FILE_MAX), letterFileAt: at.toISOString() };
 }
+
+/* ── the results block's four groups: by how far each query GOT, never by its current status (Nick, 6 Dec) ── */
+export type ResultGroup = "full" | "partial" | "waiting" | "closed";
+export const RESULT_GROUPS: readonly ResultGroup[] = ["full", "partial", "waiting", "closed"];
+export const RESULT_LABEL: Record<ResultGroup, string> = {
+  full: "Asked for the full",
+  partial: "Asked for a partial",
+  waiting: "Waiting to hear",
+  closed: "Closed with no request",
+};
+
+/**
+ * One group per counted query (`facts.qs`), by the furthest rung it reached (`AnalyticsRow`, which reads the history):
+ *  - full    — reached a full request or an offer (`reachedFull`, which includes `reachedOffer`);
+ *  - partial — reached a request (`reachedRequest`) and no further;
+ *  - waiting — no request yet and still open: the agent's court or the writer's (`courtOf` is not "closed"), so gone quiet
+ *              and nudge due are here;
+ *  - closed  — no request ever, and closed (rejected, no response, withdrawn).
+ * So full + partial is EXACTLY `isMore` (`reachedRequest`), the "asked for more" figure, for every query.
+ */
+export function resultGroupOf(q: Pick<Query, "id" | "status">, rows: Map<string, AnalyticsRow>): ResultGroup {
+  const r = rows.get(q.id);
+  if (r?.reachedFull || r?.reachedOffer) return "full";
+  if (r?.reachedRequest) return "partial";
+  return courtOf(q.status as QueryStatus) === "closed" ? "closed" : "waiting";
+}
+
+export function resultGroups(f: Pick<LetterFacts, "qs">, rows: Map<string, AnalyticsRow>): Record<ResultGroup, number> {
+  const out: Record<ResultGroup, number> = { full: 0, partial: 0, waiting: 0, closed: 0 };
+  for (const q of f.qs) out[resultGroupOf(q, rows)] += 1;
+  return out;
+}
+
+/** The bar's label: the four names and their counts. */
+export function resultBarLabel(g: Record<ResultGroup, number>): string {
+  return RESULT_GROUPS.map((k) => `${RESULT_LABEL[k]}: ${g[k]}`).join(", ");
+}
+
+/** A share of all sent, whole per cent. */
+export const pctOf = (n: number, sent: number): number => (sent ? Math.round((100 * n) / sent) : 0);
+
+/* ── the queries table's order ── */
+export type SortKey = "agent" | "status" | "sent";
+/** Furthest along first: offer and signed, then the full rungs, the partial rungs, queried, then closed. */
+const STATUS_RANK: Record<QueryStatus, number> = {
+  [QueryStatus.SIGNED]: 0,
+  [QueryStatus.OFFER]: 1,
+  [QueryStatus.RESUBMITTED]: 2,
+  [QueryStatus.REVISE_RESUBMIT]: 3,
+  [QueryStatus.FULL_SENT]: 4,
+  [QueryStatus.FULL_REQUESTED]: 5,
+  [QueryStatus.PARTIAL_SENT]: 6,
+  [QueryStatus.PARTIAL_REQUESTED]: 7,
+  [QueryStatus.QUERIED]: 8,
+  [QueryStatus.NO_RESPONSE]: 9,
+  [QueryStatus.REJECTED]: 10,
+  [QueryStatus.WITHDRAWN]: 11,
+};
+export const statusRank = (s: string): number => STATUS_RANK[s as QueryStatus] ?? 12;
+
+/**
+ * The table's rows in order. `dir` 1 is the column's natural order (Status: furthest along first; Agent: A to Z; Sent:
+ * newest first); -1 reverses it. Ties go newest sent first, then by id, so the order is total.
+ */
+export function sortQueries<Q extends Pick<Query, "id" | "status" | "dateSent">>(qs: readonly Q[], key: SortKey, dir: 1 | -1, nameOf: (q: Q) => string): Q[] {
+  const day = (q: Q) => dayOfStored(q.dateSent) ?? "";
+  const newest = (a: Q, b: Q) => day(b).localeCompare(day(a)) || a.id.localeCompare(b.id);
+  const cmp = (a: Q, b: Q): number => {
+    if (key === "agent") return nameOf(a).localeCompare(nameOf(b), "en-GB", { sensitivity: "base" });
+    if (key === "sent") return day(b).localeCompare(day(a));
+    return statusRank(a.status) - statusRank(b.status);
+  };
+  return [...qs].sort((a, b) => (cmp(a, b) * dir) || newest(a, b));
+}
+
+/** The queries heading's line (the ref's): how many of the letter's queries have the sent file attached. */
+export const attachedOfLine = (attached: number, sent: number): string => `${attached} of ${sent} have the letter you sent attached`;

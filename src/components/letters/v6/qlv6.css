@@ -148,3 +148,78 @@
 /* loading */
 .ql6p .ql6-vr.is-sk { min-height: 70px; }
 .ql6p .ql6-sk { display: block; width: 60%; height: 14px; border-radius: 7px; background: #ece6dc; }
+
+/* ── the right-hand side: the results block (the ref's v10 `.st.pg`, `.sbar`, `.lg`) ── */
+.ql6p .ql6-st { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--ql6-line3); }
+.ql6p .ql6-fig { font-size: 17px; color: var(--ql6-mut); }
+.ql6p .ql6-fig b { font: 400 38px/1 var(--sp-type); color: var(--ql6-ink); }
+.ql6p .ql6-early { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ql6-quiet); }
+.ql6p .ql6-pg-h { display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.ql6p .ql6-pg-h .ql6-early { margin: 0; }
+/* one bar in four parts, in proportion: a navy ladder, not the status colours */
+.ql6p .ql6-sbar { display: flex; gap: 3px; height: 14px; margin-top: 14px; }
+.ql6p .ql6-sbar i { min-width: 6px; border-radius: 4px; }
+.ql6p .ql6-sbar i:first-child { border-radius: 7px 4px 4px 7px; }
+.ql6p .ql6-sbar i:last-child { border-radius: 4px 7px 7px 4px; }
+.ql6p .ql6-sbar i:only-child { border-radius: 7px; }
+.ql6p .ql6-k-full { background: #2a3a52; }
+.ql6p .ql6-k-partial { background: #8493aa; }
+.ql6p .ql6-k-waiting { background: #f1ece3; box-shadow: inset 0 0 0 1px #d8cfc2; }
+.ql6p .ql6-k-closed { background: #cfc9bf; }
+.ql6p .ql6-lg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; margin-top: 14px; }
+.ql6p .ql6-lg > div { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 8px; min-width: 0; }
+.ql6p .ql6-lg i { width: 10px; height: 10px; border-radius: 3px; align-self: center; }
+.ql6p .ql6-lg b { font: 400 24px/1 var(--sp-type); }
+.ql6p .ql6-lg em { font-style: normal; font-size: 14px; color: var(--ql6-quiet); }
+.ql6p .ql6-lg span { grid-column: 1 / -1; margin-top: 3px; font-size: 14.5px; color: var(--ql6-mut); }
+
+/* ── "Queries it's gone with": the table (the ref's `.qrow`, `.th`) ── */
+.ql6p .ql6-dr .ql6-pn-t { font-size: 20px !important; }
+.ql6p .ql6-dr .ql6-ph { margin-bottom: 6px; }
+.ql6p .ql6-qrow { display: grid; grid-template-columns: 38px minmax(0, 1fr) 170px 64px 210px; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--ql6-line3); }
+.ql6p .ql6-qs .ql6-qrow { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 10px; transition: background-color .12s; }
+.ql6p .ql6-qs .ql6-qrow:first-child { border-top: 0; }
+.ql6p .ql6-qs .ql6-qrow:hover { background: var(--ql6-paper); }
+.ql6p .ql6-qrow .ql5-qi { font-size: 12px; }
+.ql6p .ql6-qn { min-width: 0; padding: 0; border: 0; background: none; text-align: left; color: var(--ql6-ink); }
+.ql6p .ql6-qn b { display: block; font: 400 16.5px/1.3 var(--sp-type); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ql6p .ql6-qn em { display: block; font-style: normal; font-size: 14.5px; color: var(--ql6-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ql6p .ql6-qn:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ql6p .ql6-qst { min-width: 0; display: flex; }
+.ql6p .ql6-qd { font-size: 14.5px; color: var(--ql6-mut); white-space: nowrap; }
+.ql6p .ql6-qa2 { justify-self: end; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 14.5px; color: var(--ql6-body); }
+.ql6p button.ql6-qa2.has { padding: 0; border: 0; background: none; text-align: left; }
+.ql6p button.ql6-qa2.has:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ql6p .ql6-qa2 svg { flex: none; width: 14px; height: 14px; color: var(--ql6-quiet); }
+.ql6p .ql6-qa2 span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ql6p .ql6-qa3 { display: none; }
+.ql6p .ql6-ia.ql6-qa3.on { background: var(--ql6-navy); color: #fff; box-shadow: none; }
+/* the table's column headings on a navy rule; Agent, Status and Sent sort */
+.ql6p .ql6-qrow.ql6-th { flex: none; margin: 0 -10px; padding: 6px 10px 8px; border-top: 0; border-bottom: 1.5px solid var(--ql6-navy); font: 600 14px/1.2 var(--sp-serif); color: var(--ql6-body); }
+.ql6p .ql6-th .ql6-c12 { grid-column: 1 / 3; }
+.ql6p .ql6-th-b { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 0; border: 0; background: none; font: inherit; color: inherit; }
+.ql6p .ql6-th-b:hover { color: var(--ql6-navy); text-decoration: underline; text-underline-offset: 3px; }
+.ql6p .ql6-ar { display: grid; place-items: center; width: 14px; height: 14px; opacity: 0; transition: transform .15s; }
+.ql6p .ql6-ar svg { width: 12px; height: 12px; }
+.ql6p .ql6-ar.on, .ql6p .ql6-th-b:hover .ql6-ar { opacity: 1; }
+.ql6p .ql6-ar.up { transform: rotate(180deg); }
+.ql6p .ql6-thl { color: var(--ql6-body); }
+.ql6p .ql6-th .ql6-qa3 { display: none !important; }
+/* the right-hand side at 660 or narrower: one line per row, a round paperclip button; no Sent, no "Letter you sent" */
+@container ql6dr (max-width: 660px) {
+  .ql6p .ql6-qrow { grid-template-columns: 38px minmax(0, 1fr) 170px 34px; gap: 12px; }
+  .ql6p .ql6-qd, .ql6p .ql6-qa2 { display: none; }
+  .ql6p .ql6-qa3 { display: grid; }
+  .ql6p .ql6-thl { display: none; }
+  .ql6p .ql6-th .ql6-qa3 { display: block !important; }
+  .ql6p .ql6-lg { gap: 8px 12px; }
+  /* the paperclip's label or file name, on hover and focus, opens to the left inside the table */
+  .ql6p .ql6-qa3[data-tip]::after { top: 50%; right: calc(100% + 8px); transform: translateY(-50%); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+}
+@container ql6dr (max-width: 430px) { .ql6p .ql6-lg { grid-template-columns: 1fr 1fr; } }
+
+/* ── the New letter panel's "What does it include?" (the ref's `.jq` list field; the panel itself is v5's) ── */
+.ql6p.ql6j-inc .ql6j-hint { margin: -2px 0 10px; }
+.ql6p.ql6j-inc .ql6-addrow { margin-top: 6px; }
+.ql6p.ql6j-inc .ql6-addrow input, .ql6p.ql6j-inc .ql6-addrow .ql6-b2 { height: 46px; }
+.ql6p.ql6j-inc .ql6-parts .ql6-rm { opacity: .6; }

@@ -108,7 +108,8 @@ function useLeave(dirty: boolean, onClose: () => void) {
 
 /* ══ New letter ═══════════════════════════════════════════════════════════════════════════════════════════════════ */
 export interface CompOption { key: string; title: string }
-export interface NewLetterInput { name: string; notes: string; compKeys: string[]; use: boolean }
+/** Query letters v6: `includes` (what the letter includes, in order) replaces v5's `notes` ("How it's structured"). */
+export interface NewLetterInput { name: string; includes: string[]; compKeys: string[]; use: boolean }
 export const NewLetterPanel: React.FC<{
   /** the manuscript has no live letter: this one is in use automatically, so the toggle is hidden */
   first: boolean;
@@ -127,7 +128,9 @@ export const NewLetterPanel: React.FC<{
   onDone: (id: string) => void;
 }> = (p) => {
   const [name, setName] = useState("");
-  const [notes, setNotes] = useState("");
+  const [parts, setParts] = useState<string[]>([]);
+  const [part, setPart] = useState("");
+  const partRef = useRef<HTMLInputElement>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [use, setUse] = useState(false);
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
@@ -137,7 +140,9 @@ export const NewLetterPanel: React.FC<{
   const trimmed = name.trim();
   const dupe = !!trimmed && p.names.some((n) => n.trim().toLowerCase() === trimmed.toLowerCase());
   const canSave = !!trimmed && !dupe && !busy;
-  const dirty = !saved && (!!name || !!notes.trim() || picked.length > 0 || use);
+  const dirty = !saved && (!!name || parts.length > 0 || !!part.trim() || picked.length > 0 || use);
+  const addPart = () => { const v = part.trim(); if (!v) return; setParts((ps) => [...ps, v]); setPart(""); partRef.current?.focus(); };
+  const removePart = (i: number) => { setParts((ps) => ps.filter((_, j) => j !== i)); partRef.current?.focus(); };
   const { ask, setAsk, tryClose, shakeRef } = useLeave(dirty, p.onClose);
   useEscapeLayer(true, () => { if (ask) setAsk(false); else if (saved) p.onDone(saved.id); else tryClose(); }, ESC_LEVEL.drawer);
 
@@ -145,7 +150,9 @@ export const NewLetterPanel: React.FC<{
     if (!canSave) return;
     setBusy(true);
     try {
-      const id = await p.onSave({ name: trimmed, notes: notes.trim(), compKeys: picked, use: p.first || use });
+      /* anything typed but not yet added is added on Save */
+      const pending = part.trim();
+      const id = await p.onSave({ name: trimmed, includes: pending ? [...parts, pending] : parts, compKeys: picked, use: p.first || use });
       if (id) { setSaved({ id, name: trimmed }); setAsk(false); }
     } finally { setBusy(false); }
   };
@@ -187,10 +194,24 @@ export const NewLetterPanel: React.FC<{
           onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); void save(); } }} />
         {dupe ? <div className="ql5j-err" id="ql5j-name-err" data-ql5j="dupe">You already have a letter called {trimmed}.</div> : null}
       </div>
-      <div className="ql5j-q">
-        <label htmlFor="ql5j-desc" className="ql5j-lab">How it's structured</label>
-        <textarea id="ql5j-desc" data-ql5j="desc" maxLength={2000} placeholder="e.g. Opens on the moment the story turns. Comps in the second paragraph." value={notes} onChange={(e) => setNotes(e.target.value)} />
-        <div className="ql5j-hint">A line or two is plenty. You'll still tailor each letter to its agent.</div>
+      <div className="ql5j-q ql6p ql6j-inc" data-ql6j="includes">
+        <label htmlFor="ql6j-part" className="ql5j-lab">What does it include?</label>
+        <div className="ql5j-hint ql6j-hint">List the parts in the order they appear. You can change this later.</div>
+        {parts.length ? (
+          <ol className="ql6-parts" data-ql6j="parts">
+            {parts.map((it, i) => (
+              <li key={`${i}:${it}`} data-ql6j="part"><span>{it}</span>
+                <button type="button" className="ql6-rm" data-ql6j="part-rm" aria-label={`Remove ${it}`} onClick={() => removePart(i)}>{I.x}</button>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        <div className="ql6-addrow">
+          <input id="ql6j-part" ref={partRef} type="text" data-ql6j="part-input" placeholder="e.g. Opens with the hook" maxLength={2000} value={part}
+            onChange={(e) => setPart(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); addPart(); } }} />
+          <button type="button" className="sp-btn sp-btn--line ql6-b2" data-ql6j="part-add" onClick={addPart}>Add</button>
+        </div>
       </div>
       <div className="ql5j-q">
         <span className="ql5j-lab">Comps it names</span>
