@@ -2,10 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Query letters v6, Phase 3 — locks on the desk's right-hand side (static markup and the stylesheet; the rendered widths
- * are measured in tests/e2e/queryLettersV6.measure.ts): the results figure, the four-part bar and its legend, the queries
- * table (sorting, the attached line, the narrow one-line rows) and its empty state, and the New letter panel's list field.
- * Successor to qlv5Attach.test.tsx's OpenLetter cases.
+ * Query letters v6, Phase 3 — locks on the queries table (sorting, the attached line, the narrow one-line rows) and its
+ * empty state, and the New letter panel's list field. v7 retired the results block (its hero card is locked in
+ * v7/qlv7Results.test.tsx) and keeps the table head at 400 and under (qlv7.css). Rendered: tests/e2e/queryLettersV7.measure.ts.
  */
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
@@ -15,52 +14,13 @@ import { QueryStatus, type Agent, type Query } from "../../../types";
 
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 
-import { NOT_SENT_LINE, NO_QUERIES, QueriesTable, ResultsBlock, type TableProps } from "./DeskResults";
+import { NO_QUERIES, QueriesTable, type TableProps } from "./DeskResults";
 import { NewLetterPanel } from "../v5/LetterJourneys";
 
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
 const noop = () => undefined;
 const css = readFileSync("src/components/letters/v6/qlv6.css", "utf8");
 const rule = (sel: string) => { const i = css.indexOf(`${sel} {`); expect(i, sel).toBeGreaterThan(-1); return css.slice(i, css.indexOf("}", i)); };
-
-describe("the results block", () => {
-  const h = renderToStaticMarkup(<ResultsBlock sent={33} more={15} groups={{ full: 9, partial: 6, waiting: 10, closed: 8 }} />);
-  it("the figure: more of sent asked for more", () => expect(text(h)).toContain("15 of 33 asked for more"));
-  it("the bar: four parts in ladder order, each as wide as its count, named for a screen reader", () => {
-    const parts = [...h.matchAll(/data-ql6="bar-part" data-k="(\w+)" data-n="(\d+)"/g)].map((m) => `${m[1]}:${m[2]}`);
-    expect(parts).toEqual(["full:9", "partial:6", "waiting:10", "closed:8"]);
-    expect(h).toContain('role="img" aria-label="Asked for the full: 9, Asked for a partial: 6, Waiting to hear: 10, Closed with no request: 8"');
-    expect(h).toMatch(/class="ql6-k-full" style="flex:9"/);
-  });
-  it("the legend: count, share and name for each group", () => {
-    const t = text(h);
-    expect(t).toContain("9 27% Asked for the full");
-    expect(t).toContain("6 18% Asked for a partial");
-    expect(t).toContain("10 30% Waiting to hear");
-    expect(t).toContain("8 24% Closed with no request");
-  });
-  it("the bar is a navy ladder, not the status colours", () => {
-    expect(rule(".ql6p .ql6-k-full")).toMatch(/#2a3a52/);
-    expect(rule(".ql6p .ql6-k-partial")).toMatch(/#8493aa/);
-    expect(rule(".ql6p .ql6-k-waiting")).toMatch(/#f1ece3/);
-    expect(rule(".ql6p .ql6-k-closed")).toMatch(/#cfc9bf/);
-  });
-  it("an empty group draws no part, but keeps its legend line", () => {
-    const g = renderToStaticMarkup(<ResultsBlock sent={4} more={0} groups={{ full: 0, partial: 0, waiting: 4, closed: 0 }} />);
-    expect((g.match(/data-ql6="bar-part"/g) ?? []).length).toBe(1);
-    expect((g.match(/data-ql6="legend-item"/g) ?? []).length).toBe(4);
-  });
-  it("early days below 10 sent, at the app's wording", () => {
-    const g = renderToStaticMarkup(<ResultsBlock sent={4} more={1} groups={{ full: 0, partial: 1, waiting: 3, closed: 0 }} />);
-    expect(g).toContain('data-ql6="early"');
-    expect(h).not.toContain('data-ql6="early"');
-  });
-  it("not sent: the plain line, no bar", () => {
-    const g = renderToStaticMarkup(<ResultsBlock sent={0} more={0} groups={{ full: 0, partial: 0, waiting: 0, closed: 0 }} />);
-    expect(text(g)).toContain(`Not sent yet ${NOT_SENT_LINE}`);
-    expect(g).not.toContain('data-ql6="bar"');
-  });
-});
 
 const A = (id: string, name: string, agency: string) => ({ id, userId: "u", name, agency }) as unknown as Agent;
 const Q = (id: string, agentId: string, status: QueryStatus, dateSent: string) => ({ id, manuscriptId: "m1", userId: "u", agentId, status, dateSent }) as Query;
@@ -98,6 +58,12 @@ describe("the queries table", () => {
     expect(r2).toContain("+ Attach the letter you sent");
     expect(r2).toContain('data-tip="Attach the letter you sent"');
   });
+  it("headless (v7): the sand band carries the heading, the table starts at its head", () => {
+    const h = table({ headless: true });
+    expect(text(h)).not.toContain("Queries it’s gone with");
+    expect(h).not.toContain('data-ql6="attached-line"');
+    expect(h).toContain('data-ql6="thead"');
+  });
   it("no queries yet: the empty line, no head", () => {
     const h = table({ rows: [], sent: 0 });
     expect(text(h)).toContain(NO_QUERIES);
@@ -115,13 +81,13 @@ describe("the queries table", () => {
 });
 
 describe("what the screenshots caught (6 Dec): three rules that lost on weight", () => {
-  it("400 and under: the status under the name, the clip over both lines, no table head", () => {
+  it("400 and under: the status under the name, the clip over both lines; the head stays (v7)", () => {
     const i = css.indexOf("@container ql6dr (max-width: 400px)");
     expect(i).toBeGreaterThan(-1);
     const block = css.slice(i, css.indexOf("\n}", i));
     expect(block).toContain(".ql6p .ql6-qrow { grid-template-columns: 38px minmax(0, 1fr) 34px; }");
     expect(block).toContain(".ql6p .ql6-qrow > .ql6-qst { grid-column: 2; grid-row: 2;");
-    expect(block).toContain(".ql6p .ql6-qrow.ql6-th { display: none; }");
+    expect(css).not.toMatch(/ql6-th \{ display: none; \}/);
   });
   it("hover never whitens the selected row", () => {
     expect(css).toContain('.ql6p button.ql6-vr:not([aria-pressed="true"]):hover {');

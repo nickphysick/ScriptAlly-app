@@ -37,7 +37,8 @@ const PAGES: { route: string; col: string; blocks: string[] }[] = [
   { route: "/manuscripts/versions", col: ".vv2 .mc", blocks: [".vv2 .mc"] },
   /* RE-POINTED (Query letters v5, 2 Dec): `.qlp > .qlp-head` had matched nothing since v2.4's header; the page's root is .ql5p */
   /* RE-POINTED (Query letters v6, 6 Dec): v5's frame is gone; the block under the header is the workspace, .ql6-dk */
-  { route: "/materials/letters", col: ".ql5p > .qlp-hdw", blocks: [".ql5p > .qlp-hdw", ".ql5p > .ql6-dk"] },
+  /* RE-POINTED (Query letters v7, 6 Dec): the navy header left this page; the column is the plain Materials header, .mph */
+  { route: "/materials/letters", col: ".ql5p > .mph", blocks: [".ql5p > .mph", ".ql5p > .ql6-dk"] },
   { route: "/manuscripts/comps", col: ".cp30", blocks: [] } /* comps v30 renders .cp30 (re-pointed, workspace width v2) */,
   { route: "/todo", col: ".tws", blocks: [".tws-hd", ".tws-ws"] },
   /* RE-POINTED (Workspace headers v1, 14 Nov): at ≥768px the page header is the shared navy header (`.cb2 .wsnh`), not `.cb2-hd` */

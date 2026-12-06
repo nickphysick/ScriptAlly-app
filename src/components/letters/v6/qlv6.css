@@ -44,11 +44,6 @@
 .ql6p .ql6-vr[aria-pressed="true"] .ql6-use { background: var(--ql6-cream); color: var(--ql6-ink); }
 .ql6p .ql6-vr[aria-pressed="true"]:focus-visible { outline-color: #c9836f; }
 @media (max-width: 1099px) { .ql6p .ql6-vr[aria-pressed="true"]::after { display: none; } }
-.ql6p .ql6-vr.ql6-new { display: flex; justify-content: center; align-items: center; min-height: 50px; background: rgba(255, 255, 255, .4); box-shadow: none; outline: 1.5px dashed #cfc5b7; outline-offset: -1.5px; font: 600 15px/1 var(--sp-serif); color: var(--ql6-navy); }
-.ql6p .ql6-vr.ql6-new:hover { background: #fff; box-shadow: none; }
-.ql6p .ql6-tnote { margin-top: 8px; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--ql6-line); font-size: 15px; color: var(--ql6-body); }
-.ql6p .ql6-tnote b { font-weight: 600; }
-.ql6p .ql6-tnote .ql6-lnk { display: block; }
 .ql6p .ql6-tret { padding: 2px 4px 0; }
 .ql6p .ql6-tret > .ql6-lnk { color: var(--ql6-mut); }
 .ql6p .ql6-rt { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px var(--ql6-line); font-size: 14.5px; color: var(--ql6-mut); }
@@ -79,30 +74,18 @@
 .ql6p .ql6-b2 { flex: none; background: #fff; padding: 0 14px; }
 
 /* ── the desk ── */
-.ql6p .ql6-desk { min-width: 0; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); container: ql6desk / inline-size; }
-.ql6p .ql6-dh { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 84px; padding: 16px 24px; border-bottom: 1px solid var(--ql6-line2); background: #fff; border-radius: 20px 20px 0 0; }
-.ql6p .ql6-dh .ql6-dh-n { min-width: 0; font: 400 30px/1.2 var(--sp-type) !important; overflow-wrap: anywhere; }
-.ql6p .ql6-sp { flex: 1; }
 /* the inline rename: the name becomes a field in the same face and size */
 .ql6p .ql6-rn { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .ql6p .ql6-rn-in { flex: 1 1 220px; min-width: 0; height: 46px; padding: 0 12px; margin-left: -12px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px var(--ql6-navy); color: var(--ql6-ink); outline: none; }
 .ql6p .ql6-rn-in[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #7a3f31; }
-.ql6p .ql6-ia.ql6-ok { background: var(--ql6-navy); color: #fff; box-shadow: none; }
 .ql6p .ql6-rn-err { flex-basis: 100%; font: 600 15px/1.3 var(--sp-serif); color: #7a3f31; }
 
-.ql6p .ql6-dg { display: grid; grid-template-columns: 360px minmax(0, 1fr); }
-.ql6p .ql6-dl { display: grid; gap: 28px; align-content: start; min-width: 0; padding: 22px 22px 24px; background: var(--ql6-paper); border-right: 1px solid var(--ql6-line2); border-radius: 0 0 0 20px; }
-.ql6p .ql6-dr { min-width: 0; padding: 22px 26px 22px; container: ql6dr / inline-size; }
-@container ql6desk (max-width: 900px) { .ql6p .ql6-dg { grid-template-columns: 300px minmax(0, 1fr); } }
-@container ql6desk (max-width: 660px) { .ql6p .ql6-dg { grid-template-columns: minmax(0, 1fr); } .ql6p .ql6-dl { border-right: 0; border-bottom: 1px solid var(--ql6-line2); border-radius: 0; } }
 
 /* the blocks */
 .ql6p .ql6-pn { position: relative; min-width: 0; }
 .ql6p .ql6-pn-t { font-size: 21px !important; line-height: 1.2 !important; min-width: 0; }
 .ql6p .ql6-ph { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .ql6p .ql6-ph > span { font-size: 15px; color: var(--ql6-mut); }
-.ql6p .ql6-dl .ql6-ph { flex-wrap: nowrap; }
-.ql6p .ql6-dl .ql6-ph > span { flex: none; }
 .ql6p .ql6-none { font-size: 15.5px; line-height: 1.45; color: var(--ql6-mut); }
 .ql6p .ql6-pn > .ql6-lnk { margin-top: 8px; }
 
@@ -154,33 +137,12 @@
 .ql6p .ql6-vr.is-sk { min-height: 70px; }
 .ql6p .ql6-sk { display: block; width: 60%; height: 14px; border-radius: 7px; background: #ece6dc; }
 
-/* ── the right-hand side: the results block (the ref's v10 `.st.pg`, `.sbar`, `.lg`) ── */
-.ql6p .ql6-st { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--ql6-line3); }
 .ql6p .ql6-fig { font-size: 17px; color: var(--ql6-mut); }
 .ql6p .ql6-fig b { font: 400 38px/1 var(--sp-type); color: var(--ql6-ink); }
 .ql6p .ql6-early { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ql6-quiet); }
-.ql6p .ql6-pg-h { display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
-.ql6p .ql6-pg-h .ql6-early { margin: 0; }
 /* one bar in four parts, in proportion: a navy ladder, not the status colours */
-.ql6p .ql6-sbar { display: flex; gap: 3px; height: 14px; margin-top: 14px; }
-.ql6p .ql6-sbar i { min-width: 6px; border-radius: 4px; }
-.ql6p .ql6-sbar i:first-child { border-radius: 7px 4px 4px 7px; }
-.ql6p .ql6-sbar i:last-child { border-radius: 4px 7px 7px 4px; }
-.ql6p .ql6-sbar i:only-child { border-radius: 7px; }
-.ql6p .ql6-k-full { background: #2a3a52; }
-.ql6p .ql6-k-partial { background: #8493aa; }
-.ql6p .ql6-k-waiting { background: #f1ece3; box-shadow: inset 0 0 0 1px #d8cfc2; }
-.ql6p .ql6-k-closed { background: #cfc9bf; }
-.ql6p .ql6-lg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; margin-top: 14px; }
-.ql6p .ql6-lg > div { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 8px; min-width: 0; }
-.ql6p .ql6-lg i { width: 10px; height: 10px; border-radius: 3px; align-self: center; }
-.ql6p .ql6-lg b { font: 400 24px/1 var(--sp-type); }
-.ql6p .ql6-lg em { font-style: normal; font-size: 14px; color: var(--ql6-quiet); }
-.ql6p .ql6-lg span { grid-column: 1 / -1; margin-top: 3px; font-size: 14.5px; color: var(--ql6-mut); }
 
 /* ── "Queries it's gone with": the table (the ref's `.qrow`, `.th`) ── */
-.ql6p .ql6-dr .ql6-pn-t { font-size: 20px !important; }
-.ql6p .ql6-dr .ql6-ph { margin-bottom: 6px; }
 .ql6p .ql6-qrow { display: grid; grid-template-columns: 38px minmax(0, 1fr) 170px 64px 210px; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--ql6-line3); }
 .ql6p .ql6-qs .ql6-qrow { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 10px; transition: background-color .12s; }
 .ql6p .ql6-qs .ql6-qrow:first-child { border-top: 0; }
@@ -217,19 +179,16 @@
   .ql6p .ql6-qa3 { display: grid; }
   .ql6p .ql6-thl { display: none; }
   .ql6p .ql6-th .ql6-qa3 { display: block !important; }
-  .ql6p .ql6-lg { gap: 8px 12px; }
   /* the paperclip's label or file name, on hover and focus, opens to the left inside the table */
   .ql6p .ql6-qa3[data-tip]::after { top: 50%; right: calc(100% + 8px); transform: translateY(-50%); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 }
-@container ql6dr (max-width: 430px) { .ql6p .ql6-lg { grid-template-columns: 1fr 1fr; } }
-/* 400 and under (the ref's `@container dr (max-width:400px)`): the status goes under the name, the clip spans both lines,
-   and the table's head goes (at 1100 wide the results column is ~366px, and the name had shrunk to one letter) */
+/* 400 and under (the ref's `@container dr (max-width:400px)`): the status goes under the name and the clip spans both
+   lines (at 1100 wide the results column is ~366px). v7: the table head stays (qlv7.css). */
 @container ql6dr (max-width: 400px) {
   .ql6p .ql6-qrow { grid-template-columns: 38px minmax(0, 1fr) 34px; }
   .ql6p .ql6-qrow > .ql6-qst { grid-column: 2; grid-row: 2; margin-top: -8px; }
   .ql6p .ql6-qrow > .ql6-qa3 { grid-column: 3; grid-row: 1 / 3; }
   .ql6p .ql6-qrow > :first-child { grid-row: 1 / 3; }
-  .ql6p .ql6-qrow.ql6-th { display: none; }
 }
 
 /* ── the New letter panel's "What does it include?" (the ref's `.jq` list field; the panel itself is v5's) ── */
@@ -237,25 +196,3 @@
 .ql6p.ql6j-inc .ql6-addrow { margin-top: 6px; }
 .ql6p.ql6j-inc .ql6-addrow input, .ql6p.ql6j-inc .ql6-addrow .ql6-b2 { height: 46px; }
 .ql6p.ql6j-inc .ql6-parts .ql6-rm { opacity: .6; }
-
-/* ── Phase 4: fitted to the screen (the ref's `.dk.fit`; deskFit.ts sets `.fit` and --dkh at 1100px and up) ──
-   The list, the desk's left column and the table body each scroll on their own; the desk's header, the results and the
-   table's head stay put. */
-.ql6p .ql6-dk.fit { height: var(--dkh); align-items: stretch; }
-.ql6p .ql6-dk.fit .ql6-tray { overflow-y: auto; overscroll-behavior: contain; margin: -4px -16px -4px -4px; padding: 4px 16px 4px 4px; }
-.ql6p .ql6-dk.fit .ql6-desk { display: flex; flex-direction: column; min-height: 0; }
-.ql6p .ql6-dk.fit .ql6-dh { flex: none; }
-.ql6p .ql6-dk.fit .ql6-dg { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-.ql6p .ql6-dk.fit .ql6-dl { overflow-y: auto; overscroll-behavior: contain; }
-.ql6p .ql6-dk.fit .ql6-dr { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
-.ql6p .ql6-dk.fit .ql6-dr > .ql6-st { flex: none; }
-.ql6p .ql6-dk.fit .ql6-dr > .ql6-pn { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.ql6p .ql6-dk.fit .ql6-dr > .ql6-pn > .ql6-ph, .ql6p .ql6-dk.fit .ql6-dr > .ql6-pn > .ql6-th { flex: none; }
-.ql6p .ql6-dk.fit .ql6-dr .ql6-qs { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -14px; padding: 0 14px 14px 0; }
-/* a desk too narrow for two columns stacks them, so the two halves scroll as one */
-@container ql6desk (max-width: 660px) {
-  .ql6p .ql6-dk.fit .ql6-dg { grid-template-rows: none; overflow-y: auto; overscroll-behavior: contain; }
-  .ql6p .ql6-dk.fit .ql6-dl { overflow-y: visible; }
-  .ql6p .ql6-dk.fit .ql6-dr { display: block; padding-bottom: 22px; }
-  .ql6p .ql6-dk.fit .ql6-dr .ql6-qs { overflow-y: visible; margin-right: 0; padding-right: 0; }
-}

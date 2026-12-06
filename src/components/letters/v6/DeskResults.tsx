@@ -2,8 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Query letters v6, Phase 3 — the desk's right-hand side (design-refs/query-letters-v6: `right()`, `thead()`, `qrow()`):
- * the results block, then "Queries it's gone with" as a table.
+ * Query letters v6, Phase 3 — "Queries it's gone with" as a table (design-refs/query-letters-v6: `thead()`, `qrow()`).
+ * v7 shows it on the open letter's "Results" tab under the hero card and the sand band (v7/ResultsV7), `headless`: the
+ * band carries its heading. v6's results block (`ResultsBlock`) is retired; the hero card replaces it.
  *
  * ⚠️ THE FOUR GROUPS ARE HOW FAR EACH QUERY GOT (Nick, 6 Dec), never its current status: `resultGroups` in lib/queryLetters,
  *    so "Asked for the full" plus "Asked for a partial" is exactly the "asked for more" figure above them. The bar is a
@@ -15,42 +16,12 @@ import type { Agent, Query } from "../../../types";
 import { agentPrimary, agentSecondary } from "../../../lib/agentDisplay";
 import { dayMonth } from "../../../lib/dates";
 import { dayOfStored } from "../../../lib/versionsV2";
-import { RESULT_GROUPS, RESULT_LABEL, attachedOfLine, earlyDaysLine, pctOf, resultBarLabel, type ResultGroup, type SortKey } from "../../../lib/queryLetters";
+import { attachedOfLine, type SortKey } from "../../../lib/queryLetters";
 import { AgentDisc, StagePill } from "../v5/LettersV5";
 import { I6 } from "./LettersV6";
 
 export const NOT_SENT_LINE = "Once queries go out with this letter, you’ll see here how many got a reply and how many asked for more.";
 export const NO_QUERIES = "No queries yet. When you log a query and pick this letter, it’ll be listed here with its status.";
-
-/* ══ the results block ════════════════════════════════════════════════════════════════════════════════════════════ */
-export const ResultsBlock: React.FC<{ sent: number; more: number; groups: Record<ResultGroup, number> }> = ({ sent, more, groups: g }) => {
-  if (!sent) {
-    return (
-      <div className="ql6-st" data-ql6="results" data-sent="0">
-        <div><p className="ql6-fig" data-ql6="fig">Not sent yet</p><span className="ql6-early" data-ql6="not-sent">{NOT_SENT_LINE}</span></div>
-      </div>
-    );
-  }
-  const early = earlyDaysLine(sent);
-  return (
-    <div className="ql6-st" data-ql6="results" data-sent={sent} data-more={more}>
-      <div className="ql6-pg-h">
-        <p className="ql6-fig" data-ql6="fig"><b>{more}</b> of <b>{sent}</b> asked for more</p>
-        {early ? <span className="ql6-early" data-ql6="early">{early}</span> : null}
-      </div>
-      <div className="ql6-sbar" role="img" aria-label={resultBarLabel(g)} data-ql6="bar">
-        {RESULT_GROUPS.map((k) => (g[k] ? <i key={k} className={`ql6-k-${k}`} style={{ flex: g[k] }} data-ql6="bar-part" data-k={k} data-n={g[k]} /> : null))}
-      </div>
-      <div className="ql6-lg" data-ql6="legend">
-        {RESULT_GROUPS.map((k) => (
-          <div key={k} data-ql6="legend-item" data-k={k} data-n={g[k]}>
-            <i className={`ql6-k-${k}`} /><b>{g[k]}</b><em>{pctOf(g[k], sent)}%</em><span>{RESULT_LABEL[k]}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
 
 /* ══ the queries table ════════════════════════════════════════════════════════════════════════════════════════════ */
 export interface TableProps {
@@ -66,6 +37,8 @@ export interface TableProps {
   onOpenQuery: (q: Query) => void;
   onAttach: (q: Query) => void;
   onAttPop: (q: Query, anchor: HTMLElement) => void;
+  /** v7: the sand band above carries the heading and the attached line */
+  headless?: boolean;
 }
 const COLS: { k: SortKey; label: string; cls: string }[] = [
   { k: "agent", label: "Agent", cls: "ql6-c12" },
@@ -76,10 +49,12 @@ export const QueriesTable: React.FC<TableProps> = (p) => {
   const attached = p.rows.filter((q) => !!p.fileOf(q)).length;
   return (
     <div className="ql6-pn ql6-qpn" data-ql6="queries">
-      <div className="ql6-ph">
-        <h3 className="ql6-h ql6-pn-t">Queries it&rsquo;s gone with</h3>
-        {p.sent ? <span data-ql6="attached-line">{attachedOfLine(attached, p.sent)}</span> : null}
-      </div>
+      {p.headless ? null : (
+        <div className="ql6-ph">
+          <h3 className="ql6-h ql6-pn-t">Queries it&rsquo;s gone with</h3>
+          {p.sent ? <span data-ql6="attached-line">{attachedOfLine(attached, p.sent)}</span> : null}
+        </div>
+      )}
       {!p.sent ? <p className="ql6-none" data-ql6="no-queries">{NO_QUERIES}</p> : (<>
         <div className="ql6-qrow ql6-th" data-ql6="thead">
           {COLS.map((c) => {

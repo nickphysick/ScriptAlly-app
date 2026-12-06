@@ -1,0 +1,180 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Query letters v7 (6 Dec; design-refs/query-letters-v7) — over v6's sheet (qlv6.css, still loaded for the list, the
+ * blocks and the table). Ported from the ref's v6.1 and v15 sections as they finally render: the notice, the plus, the
+ * banded letter card built from the Dashboard's parts, the three small banded cards, the Results tab. The ref's leftover
+ * rules that style nothing (.tile, .cols, .seg, .shf, .bk, .cline, .hf, .tb, .dtop, .dtabs, .shp, .blk, .lgr, .lbar,
+ * .hres, .trf, the [data-vis] looks, .b-blue, .b-sand) are not ported.
+ * ⚠️ Everything here is under `.ql7p` (the page root carries `.ql5p.ql5s.ql6p.ql7p`).
+ */
+
+/* ── Phase 1: the notice for queries with no letter (a solid blush band, never hatched) ── */
+.ql7p .ql7-nq {
+  display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 16px;
+  padding: 12px 14px 12px 22px; border-radius: 12px; background: #f6e5dc; box-shadow: inset 0 0 0 1px #e6c9ba;
+  font-size: 17px; color: #3d332d;
+}
+.ql7p .ql7-nq p { flex: 1; min-width: 260px; margin: 0; }
+.ql7p .ql7-nq b { font-weight: 600; color: var(--sp-ink); }
+.ql7p .ql7-b2 {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border: 0;
+  border-radius: 10px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite);
+  font: 600 15px/1 var(--sp-serif); white-space: nowrap;
+}
+.ql7p .ql7-b2:hover { background: #f1f3f6; }
+/* the ref's sheet sets the header 28px below the stage's top (`.sheet` padding-top); the app's stage starts the page flush */
+.ql7p > .mph { margin-top: 28px; }
+/* the workspace sits 32px under whatever is above it (the ref's `.dk{margin-top:32px}`) */
+.ql7p .ql6-dk { margin-top: 32px; }
+
+/* the list's plus: a round 48px navy button centred under the list (the ref's `.plus`) */
+.ql7p .ql6-plus {
+  position: relative; justify-self: center; width: 48px; height: 48px; margin-top: 6px; padding: 0; border: 0;
+  border-radius: 50%; display: grid; place-items: center; background: var(--sp-anthracite); color: #fff;
+  box-shadow: 0 10px 18px -10px rgba(42, 58, 82, .7); transition: transform .15s, background-color .15s;
+}
+.ql7p .ql6-plus svg { width: 22px; height: 22px; }
+.ql7p .ql6-plus:hover { background: #1f2c40; transform: scale(1.06); }
+.ql7p .ql6-plus[data-tip]::after { right: auto; left: 50%; transform: translateX(-50%); }
+
+/* the band colours are the Dashboard's, read from lib/stageColours by the page (`--ql7-blue` "With you" at the full
+   stage, `--ql7-sand` "Expected back", `--ql7-hero` the "With you" lead card's tint); these fallbacks equal them */
+.ql7p { --ql7-blue: #d3deea; --ql7-sand: #efe6d6; --ql7-hero: #eff3f7; --ql7-cream: #fffaf3; }
+
+/* ── Phase 2: the open letter — the Dashboard card's frame (`.sp-rc` › `.sp-rc-in`, primitives.css) ── */
+.ql7p .ql7-desk { min-width: 0; container: ql7desk / inline-size; }
+.ql7p .ql7-in { display: flex; flex-direction: column; min-width: 0; }
+
+/* the navy band, as the chart card's (dash2Frame.css `.d2-tone--navy`, dash2Active.css `.d22-chart .os-band`) */
+.ql7p .ql7-band {
+  flex: none; display: flex; align-items: center; gap: 12px 14px; flex-wrap: wrap; box-sizing: border-box;
+  min-height: 60px; padding: 12px 18px; background: var(--sp-anthracite); color: var(--ql7-cream);
+}
+.ql7p .ql7-band .ql6-li { background: #f4eee5; color: var(--sp-anthracite); box-shadow: none; }
+.ql7p .ql7-band .ql7-name { min-width: 0; margin: 0; font: 400 26px/1.2 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--ql7-cream) !important; overflow-wrap: anywhere; }
+.ql7p .ql7-band .ql6-use { background: #f4eee5; color: var(--sp-ink); }
+.ql7p .ql7-band .ql6-use svg { color: #7a3f31; }
+.ql7p .ql7-sp { flex: 1; }
+.ql7p .ql7-b1 {
+  flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border: 0; border-radius: 10px;
+  background: none; color: var(--ql7-cream); box-shadow: inset 0 0 0 1.5px rgba(244, 238, 229, .7); font: 600 15px/1 var(--sp-serif); white-space: nowrap;
+}
+.ql7p .ql7-b1:hover { background: rgba(244, 238, 229, .1); }
+.ql7p .ql7-ia {
+  position: relative; flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: none; color: var(--ql7-cream); box-shadow: inset 0 0 0 1.5px rgba(244, 238, 229, .45); transition: background-color .15s, color .15s;
+}
+.ql7p .ql7-ia svg { width: 15px; height: 15px; }
+.ql7p .ql7-ia:hover { background: #f4eee5; color: var(--sp-anthracite); }
+.ql7p .ql7-ia.ql7-ok { background: #f4eee5; color: var(--sp-anthracite); box-shadow: none; }
+.ql7p .ql7-band :focus-visible { outline-color: #e8bdb4; }
+/* rename, restyled for the navy band: a cream field in the same face and size */
+.ql7p .ql7-band .ql6-rn-in { background: #fffaf3; color: var(--sp-ink) !important; box-shadow: inset 0 0 0 2px #f4eee5; }
+.ql7p .ql7-band .ql6-rn-in[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #e8a08a; }
+.ql7p .ql7-rn-err { flex-basis: 100%; font: 600 15px/1.3 var(--sp-serif); color: #f0b9a8; }
+
+/* the segmented control: the chart card's (dash2Active.css `.d22-tog`, values copied — it is markup, not a component) */
+.ql7p .ql7-tog { display: inline-flex; flex-wrap: nowrap; padding: 3px; border-radius: var(--sp-vsw-r); background: rgba(255, 255, 255, .1); }
+.ql7p .ql7-tog button {
+  height: var(--sp-vsw-opt-h); padding: 0 18px; border: 0; border-radius: var(--sp-vsw-opt-r); background: transparent;
+  font: 600 13.5px/1 var(--sp-serif); color: rgba(255, 250, 243, .75); white-space: nowrap;
+}
+.ql7p .ql7-tog button[aria-selected="true"] { background: #fffaf3; color: #1c130f; }
+.ql7p .ql7-tog button:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
+
+/* ── "The letter": three small banded cards in a row (the ref's `.dsh .dab`) ── */
+.ql7p .ql7-dab {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px;
+  padding: 20px 22px 24px; align-items: start; align-content: start; min-width: 0;
+}
+@container ql7desk (max-width: 860px) {
+  .ql7p .ql7-dab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ql7p .ql7-dab > .ql6-pn:first-child { grid-column: 1 / -1; }
+}
+.ql7p .ql7-dab > .ql6-pn { border-radius: var(--sp-rc-in-r); overflow: hidden; background: #fff; border: var(--sp-rc-edge); padding-bottom: 18px; }
+.ql7p .ql7-dab > .ql6-pn > :not(.ql6-ph):not(.ql6-pop) { margin-left: 18px; margin-right: 18px; }
+.ql7p .ql7-dab > .ql6-pn > .ql6-ph { flex-wrap: nowrap; align-items: center; min-height: 54px; margin: 0 0 14px; padding: 10px 18px; background: var(--ql7-sand); }
+.ql7p .ql7-dab > .ql6-pn:first-child > .ql6-ph { background: var(--ql7-blue); }
+.ql7p .ql7-dab .ql6-pn-t { font-size: 20px !important; }
+.ql7p .ql7-dab .ql6-ph > span { flex: none; font: 600 15px/1 var(--sp-serif); color: #3d332d; }
+.ql7p .ql7-dab > .ql6-pn.ql6-cps { overflow: visible; }
+.ql7p .ql7-dab > .ql6-pn.ql6-cps > .ql6-ph { border-radius: calc(var(--sp-rc-in-r) - 1px) calc(var(--sp-rc-in-r) - 1px) 0 0; }
+.ql7p .ql7-dab .ql6-pop { left: 18px; }
+.ql7p .ql7-dab .ql6-lf { width: auto; }
+
+/* the sent letter's one save: the library as a multi-select with ticks (the ref's `.tk`) */
+.ql7p .ql7-multi { width: min(320px, calc(100% - 36px)); }
+.ql7p .ql7-multi button[role="checkbox"] .ql7-tt { min-width: 0; }
+.ql7p .ql7-tk { flex: none; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px #b9ad9e; color: transparent; }
+.ql7p .ql7-multi .ql7-tk svg { width: 12px; height: 12px; color: #fff; opacity: 0; }
+.ql7p .ql7-tk.on { background: var(--sp-anthracite); box-shadow: none; }
+.ql7p .ql7-multi .ql7-tk.on svg { opacity: 1; } /* the list's own icon colour (`.ql6-pop button svg`) would paint the tick on an empty box */
+.ql7p .ql7-multi .ql7-once { padding: 10px 10px 8px; margin: 4px 0 0; border-top: 1px solid #ece5da; font-size: 14.5px; line-height: 1.4; color: #5b4f47; }
+.ql7p .ql7-multi-f { display: flex; justify-content: flex-end; padding: 0 6px 4px; }
+.ql7p .ql7-multi .ql7-save {
+  display: inline-flex; align-items: center; justify-content: center; width: auto; height: 40px; padding: 0 20px; border: 0;
+  border-radius: 10px; background: var(--sp-anthracite); color: #fff; font: 600 15px/1 var(--sp-serif); white-space: nowrap;
+}
+.ql7p .ql7-multi .ql7-save:hover { background: #1f2c40; }
+.ql7p .ql7-multi .ql7-save:disabled { opacity: .45; cursor: default; }
+
+/* ── Phase 3: "Results" ── */
+.ql7p .ql7-res { display: flex; flex-direction: column; min-width: 0; container: ql6dr / inline-size; }
+/* the hero card: the "With you" lead card (nextUp.css `.d2-nup.nu-lead`: the stage tint, radius 12px) */
+.ql7p .ql7-hero {
+  flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 44px; align-items: center;
+  margin: 20px 22px; padding: 22px 26px; border-radius: 12px; background: var(--ql7-hero);
+}
+.ql7p .ql7-stmt { margin: 0; font: 400 30px/1.15 var(--sp-type); color: var(--sp-ink); white-space: nowrap; }
+.ql7p .ql7-stmt b { font-weight: 400; font-size: 44px; }
+.ql7p .ql7-hero .ql6-early { margin-top: 6px; }
+.ql7p .ql7-sbar { display: flex; gap: 3px; height: 14px; }
+.ql7p .ql7-sbar i { min-width: 6px; border-radius: 4px; }
+.ql7p .ql7-sbar i:first-child { border-radius: 7px 4px 4px 7px; }
+.ql7p .ql7-sbar i:last-child { border-radius: 4px 7px 7px 4px; }
+.ql7p .ql7-sbar i:only-child { border-radius: 7px; }
+.ql7p .ql7-k-full { background: #2a3a52; }
+.ql7p .ql7-k-partial { background: #8493aa; }
+.ql7p .ql7-k-waiting { background: #fff; box-shadow: inset 0 0 0 1px #c3cfdd; }
+.ql7p .ql7-k-closed { background: #c5ccd6; }
+/* the ref's `.srow` grid (one column on the pale card unless it has room for two at 200px each); the Dashboard header's sizes */
+.ql7p .ql7-srow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 22px; }
+.ql7p .ql7-srow li { display: inline-flex; align-items: center; gap: 8px; color: var(--sp-ink); white-space: nowrap; }
+.ql7p .ql7-srow b { font: 400 22px/1 var(--sp-type); color: var(--sp-ink); }
+.ql7p .ql7-srow small { font: 400 14px/1.2 var(--sp-serif); color: #3d4a5f; }
+@container ql6dr (max-width: 760px) {
+  .ql7p .ql7-hero { grid-template-columns: minmax(0, 1fr); }
+  .ql7p .ql7-stmt { white-space: normal; }
+}
+.ql7p .ql7-unsent { flex: none; margin: 20px 22px; padding: 4px 4px 0; }
+/* the sand band: "Expected back"'s band */
+.ql7p .ql7-qband {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap;
+  box-sizing: border-box; min-height: 60px; padding: 12px 26px; background: var(--ql7-sand);
+}
+.ql7p .ql7-qband h3 { font-size: 23px !important; line-height: 1.2 !important; }
+.ql7p .ql7-qband span { font: 600 15px/1.3 var(--sp-serif); color: #3d332d; }
+.ql7p .ql7-qpad { display: flex; flex-direction: column; min-width: 0; padding: 12px 26px 0; }
+.ql7p .ql7-qpad .ql6-none { padding-bottom: 22px; }
+/* the table head never goes: at 400 and narrower it is "Agent" at the left and "Status" at the right, both sortable */
+@container ql6dr (max-width: 400px) {
+  .ql7p .ql6-qrow.ql6-th { display: flex; justify-content: space-between; align-items: center; }
+  .ql7p .ql6-qrow.ql6-th > .ql6-qd, .ql7p .ql6-qrow.ql6-th > .ql6-thl, .ql7p .ql6-qrow.ql6-th > .ql6-qa3 { display: none !important; }
+}
+
+/* ── Phase 4: one window tall at 1100 and up (workspaceSize.ts sets `.ql7-sized` and --dkh) ──
+   Three areas scroll with the wheel when their content is taller than their box: the list, the body of "The letter",
+   and the table body. Nothing else does. ⚠️ NO `overscroll-behavior: contain`: at an inner area's end the wheel carries
+   on scrolling the page (v6's `contain` was half of the clipping). */
+.ql7p .ql6-dk.ql7-sized { height: var(--dkh); align-items: stretch; }
+.ql7p .ql7-sized .ql6-tray { min-height: 0; overflow-y: auto; margin: -4px -16px -4px -4px; padding: 4px 16px 4px 4px; }
+.ql7p .ql7-sized .ql7-desk { display: flex; flex-direction: column; min-height: 0; }
+.ql7p .ql7-sized .ql7-in { flex: 1; min-height: 0; }
+.ql7p .ql7-sized .ql7-dab { flex: 1; min-height: 0; overflow-y: auto; }
+.ql7p .ql7-sized .ql7-res { flex: 1; min-height: 0; }
+.ql7p .ql7-sized .ql7-qpad { flex: 1; min-height: 0; }
+.ql7p .ql7-sized .ql7-qpad > .ql6-pn { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ql7p .ql7-sized .ql7-qpad .ql6-th { flex: none; }
+.ql7p .ql7-sized .ql7-qpad .ql6-qs { flex: 1; min-height: 0; overflow-y: auto; margin-right: -14px; padding: 0 14px 14px 0; }
