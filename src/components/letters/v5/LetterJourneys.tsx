@@ -255,7 +255,7 @@ export const PickPanel: React.FC<{
         </>}>
         <div className="ql5j-done" data-ql5j="done-screen">
           <h3 className="ql5j-h">Counted</h3>
-          <p>{done.left ? `${done.left} ${done.left === 1 ? "query is" : "queries are"} still without a letter. You can pick them later from the band.` : "Every query now has its letter."}</p>
+          <p>{done.left ? `${done.left} ${done.left === 1 ? "query is" : "queries are"} still without a letter. You can pick them later from the list.` : "Every query now has its letter."}</p>
           <div className="ql5j-tally" data-ql5j="tally">{done.tally.map(([name, c]) => <div key={name}><b>{name}</b><span>+{c}</span></div>)}</div>
         </div>
       </Shell>

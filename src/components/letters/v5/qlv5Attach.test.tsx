@@ -7,15 +7,10 @@
  * (`updateQuery`) with an Undo, the chooser's file kinds, the popover's words, and the open letter's rows and count line.
  */
 import { describe, it, expect, vi } from "vitest";
-import React from "react";
 import { readFileSync } from "node:fs";
-import { renderToStaticMarkup } from "react-dom/server";
-import { ComponentType, QueryStatus, type ManuscriptVersion, type Query } from "../../../types";
 
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 
-import { OpenLetter } from "./LettersV5";
-import { letterFacts, resolveLetters } from "../../../lib/queryLetters";
 
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").trim();
 const rules = readFileSync("firestore.rules", "utf8");
@@ -52,24 +47,5 @@ describe("one writer, with an Undo; no upload", () => {
   });
 });
 
-describe("the open letter's rows: the chip, or the way to attach one", () => {
-  const L = { id: "l1", manuscriptId: "m1", userId: "u", componentType: ComponentType.QUERY_LETTER, versionName: "Hook-first", fileAttached: false, createdDate: "2026-01-01" } as ManuscriptVersion;
-  const Q = (id: string, d: string, file?: string) => ({ id, manuscriptId: "m1", userId: "u", agentId: "a1", status: QueryStatus.QUERIED, dateSent: d, sentVersions: ["l1"], ...(file ? { sentLetterFile: file } : {}) }) as Query;
-  const render = (qs: Query[]) => {
-    const f = letterFacts(L, qs, resolveLetters("m1", qs, [L], []), new Map());
-    return renderToStaticMarkup(<OpenLetter letter={L} facts={f} agents={[{ id: "a1", userId: "u", name: "Clara Whitcombe", agency: "Hale & Rowe" } as never]} named={[]}
-      inUse solo={false} fileOf={(q) => q.sentLetterFile ?? null} structured={null} compsSection={null} />);
-  };
-  it("a kept file shows its name; a row without one offers to attach", () => {
-    const h = render([Q("q1", "2026-02-01", "Whitcombe_query.pdf"), Q("q2", "2026-02-02")]);
-    expect(h).toMatch(/data-ql5="file"[^>]*>.*Whitcombe_query\.pdf/);
-    expect(text(h)).toContain("+ Attach the letter you sent");
-    expect(text(h)).toContain("1 of 2 has the letter you sent attached");
-  });
-  it("six rows at most, then See all", () => {
-    const qs = Array.from({ length: 8 }, (_, i) => Q(`q${i}`, `2026-02-0${i + 1}`, i < 2 ? `f${i}.docx` : undefined));
-    const t = text(render(qs));
-    expect((render(qs).match(/data-ql5="row"/g) ?? []).length).toBe(6);
-    expect(t).toContain("See all 8 in the Query Centre");
-  });
-});
+/* Query letters v6 (6 Dec) retired "the open letter's rows" with the open letter itself. The rows are now the desk's
+   queries table (../v6/qlv6Results.test.tsx). */

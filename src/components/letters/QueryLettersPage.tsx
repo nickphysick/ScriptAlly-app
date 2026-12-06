@@ -2,28 +2,31 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * QueryLettersPage — `/materials/letters`, Query letters v5 (2 Dec; design-refs/query-letters-v5): LETTERS YOU TRACK, NOT
- * WRITE. Each letter is a way of structuring a query letter ("Hook-first"); every letter a writer sends is tailored to its
- * agent, and every query that used the structure counts towards it. The page shows which letter is landing.
+ * QueryLettersPage — `/materials/letters`. Query letters v6 (5–6 Dec; design-refs/query-letters-v6): THE LIST AND THE
+ * DESK. Letters you track, not write (v5): each letter is a way of structuring a query letter, and every query that used
+ * it counts towards it.
  *
- * The Query Centre's navy header (`shell/OpenHeader` in `.qc151.qc153`), then one framed workspace whose layout follows
- * the data: no live letters → "How it works"; one → "Your query letter"; two or more → "Which letter is landing".
+ * The navy page header is exactly v5's (`shell/OpenHeader` in `.qc151.qc153`; the ref's header is not ported). Under it
+ * is one workspace: the letter list on the left (`LetterTray`), one letter open on a single surface on the right (the
+ * desk: `DeskHead`, then a warm paper left column and the results on the right). v5's row of cards, the open letter
+ * beneath it, "Which letter is landing", the full-width band and the foot-of-page retired shelf are gone from this page.
  * Desktop only: below 768px App.tsx sends the route to Materials on the phone.
  *
  * ⚠️ EVERY FIGURE IS `lib/queryLetters`. "In use" is `inUseLetter`; a query's letter is `resolveLetters`; sent and
- *    asked-for-more are `letterFacts`; the band is `unpickedQueries`. Nothing on this page derives them a second way.
+ *    asked-for-more are `letterFacts`; the no-letter note is `unpickedQueries`; what a letter includes is `letterIncludes`.
  * ⚠️ NO LETTER TEXT IS READ OR WRITTEN. A stored `contentDraft` stays in the database, untouched and unshown.
  * ⚠️ IT WRITES ONLY THROUGH THE EXISTING WRITERS, and every write has an Undo (no confirm dialogs):
- *    - which letter is in use: `updateManuscriptQuiet({ inUseLetterId })` (the open letter's button, the In use pill);
- *    - a new letter: `addVersion` (contentType "ref", `notes`, `compIds`, no text), Undo `deleteVersion`;
- *    - retire / bring back: `archiveVersion` / `restoreVersion` (status Retired / Active);
- *    - how it's structured: `updateVersion({ notes })`; the comps it names: `updateVersion({ compIds })`, the writer the
- *      Comparable titles picker uses (comp ids minted first through `updateManuscriptQuiet({ comps })`, as it does);
- *    - a picked letter: `updateQuery({ sentVersions: [letterId] })`, the field the edit journey's correction writes;
- *    - the letter a query went with, as a file: `updateQuery({ sentLetterFile })`, its NAME only (no upload).
+ *    - which letter is in use: `updateManuscriptQuiet({ inUseLetterId })`;
+ *    - a new letter: `addVersion` (contentType "ref", `includes`, `compIds`, no text), Undo `deleteVersion`;
+ *    - retire / bring back: `archiveVersion` / `restoreVersion`; the name: `updateVersion({ versionName })`;
+ *    - what it includes: `updateVersion(includesWrite(…))` — `includes` only, the old `notes` is never touched;
+ *    - the comps it mentions: `updateVersion({ compIds })`, which refuses a letter that has gone out (`letterFixed`);
+ *    - the letter itself: `updateVersion(letterFileWrite(…))`, its NAME and day only (no upload);
+ *    - a picked letter: `updateQuery({ sentVersions: [letterId] })`;
+ *    - the letter a query went with, as a file: `updateQuery({ sentLetterFile })`, its NAME only.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { deleteField } from "firebase/firestore";
 import { useScriptAllyDb } from "../../lib/db";
 import { useToast } from "../toast/ToastProvider";
@@ -31,41 +34,37 @@ import { ComponentType, type Agent, type ManuscriptVersion, type Query } from ".
 import { scopedManuscript } from "../../lib/manuscriptSummary";
 import { buildRows } from "../../lib/analytics";
 import { manuscriptComps, normalizeComp } from "../../lib/comps";
-import { compKey, withCompIds } from "../../lib/compUsage";
+import { compKey, letterFixed, withCompIds } from "../../lib/compUsage";
+import { dayMonth } from "../../lib/dates";
 import {
-  earlierUnrecorded, firstLetterNote, inUseLetter, isLiveLetter, letterFacts, lettersFor, lettersTitle, pageOrder, resolveLetters,
-  unpickedQueries, type LetterFacts,
+  earlierUnrecorded, firstLetterNote, includesWrite, inUseLetter, isLiveLetter, letterFacts, letterFileWrite, letterIncludes,
+  lettersFor, lettersTitle, pageOrder, resolveLetters, unpickedQueries, type LetterFacts,
 } from "../../lib/queryLetters";
-import { openQueryPanel } from "../../lib/queryPanelStore";
-import { queriesForIds } from "../../lib/queriesFilterParam";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
 import { agentPrimary } from "../../lib/agentDisplay";
 import { OpenHeader } from "../shell/OpenHeader";
-import {
-  CompChips, DayOne, Ghost, I, KvEdit, KvRest, LetterCard, LettersSkeleton, OpenLetter, RetiredShelf, TryAnother, UnpickedBand,
-} from "./v5/LettersV5";
+import { DayOne, I } from "./v5/LettersV5";
 import { JourneyPanel, NewLetterPanel, PickPanel, QlPop, type NewLetterInput } from "./v5/LetterJourneys";
+import {
+  CompsBlock, DeskHead, IncludesBlock, LetterFileBlock, LetterRow, LetterTray, WorkspaceSkeleton, type RenameState, type RowData,
+} from "./v6/LettersV6";
 /* the Query Centre's navy header, reused: `shell/OpenHeader` in a `.qc151.qc153` wrapper, dressed by its own sheets */
 import "../queries/centre/qcv1531.css";
 import "../queries/centre/qcv1534.css";
 import "../queries/centre/qcv154.css";
 import "../queries/centre/qcv156.css";
 import "./v5/qlv5.css";
+import "./v6/qlv6.css";
 
 /** The navy header's drawing: the hawk at the writing desk (v2's; swap the file and bump `?v=` to change it). */
 export const QL_HEADER_ART = "/images/letters/query-letters-header.webp?v=ebdfd65b";
 export const QUERY_LETTERS_TITLE = "Query letters";
 export const NO_LETTERS_TITLE = "No query letters yet";
-export const LANDING_SUB = "Every letter you send is tailored to its agent, so no two are identical. Each one here is a way of structuring them, and every query that used it counts towards it.";
 export const SAVE_FAILED = "That didn't save. Check your connection and try again.";
 /** the page's toasts ride one channel, so a new one replaces the last and opening a journey clears it */
 export const QL_TOAST = "qlv5";
-/** how long a freshly changed row, chip or shelf item keeps its rust outline */
-export const FRESH_MS = 4000;
-/** a sent letter whose comps are recorded keeps them (comps v25's rule, enforced by `updateVersion`): the page's words */
-/** the file kinds "+ Attach the letter you sent" offers (kept by name only) */
+/** the file kinds the attach choosers offer (kept by name only) */
 export const LETTER_FILE_ACCEPT = ".doc,.docx,.pdf,.txt,.rtf,.odt,.pages";
-export const COMPS_FIXED = "These comps went out with your queries, so they're fixed. If you're naming different comps now, add a new letter.";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
@@ -85,9 +84,8 @@ function usePortHeight(el: React.RefObject<HTMLDivElement | null>, active: boole
   }, [el, active]);
 }
 
-type Pop = { kind: "use"; anchor: HTMLElement } | { kind: "att"; q: Query; anchor: HTMLElement };
+type Pop = { kind: "att"; q: Query; anchor: HTMLElement };
 type Journey = { kind: "new"; n: number } | { kind: "pick"; n: number };
-type Pen = "desc" | "comps";
 
 export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const db = useScriptAllyDb();
@@ -97,7 +95,6 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   } = db;
   const { showToast, clearToasts } = useToast();
   const location = useLocation();
-  const navigate = useNavigate();
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
 
@@ -114,20 +111,26 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const comps = useMemo(() => (ms ? manuscriptComps(ms) : []), [ms]);
   const namedOf = useCallback((ids: readonly string[] | undefined) => (ids ?? []).map((id) => comps.find((c) => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c), [comps]);
   const byId = useCallback((id: string | null | undefined): ManuscriptVersion | null => (id ? versions.find((v) => v.id === id) ?? null : null), [versions]);
+  const rowOf = useCallback((l: ManuscriptVersion): RowData => { const f = facts.get(l.id); return { letter: l, sent: f?.sent ?? 0, more: f?.more ?? 0 }; }, [facts]);
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const dkRef = useRef<HTMLDivElement>(null);
+  const dlRef = useRef<HTMLDivElement>(null);
   usePortHeight(pageRef, active);
 
   /* ── page state ── */
   const [selId, setSelId] = useState<string | null>(null);
   const [pop, setPop] = useState<Pop | null>(null);
   const [journey, setJourney] = useState<Journey | null>(null);
-  const [pen, setPen] = useState<{ k: Pen; desc: string; comps: string[]; err: string | null } | null>(null);
-  const [penBusy, setPenBusy] = useState(false);
-  const penRef = useRef<HTMLDivElement>(null);
-  const [stamp, setStamp] = useState<{ key: string; word: string; n: number } | null>(null);
-  const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
-  const freshT = useRef<number | null>(null);
+  const [showRet, setShowRet] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [compPop, setCompPop] = useState(false);
+  const [rename, setRename] = useState<RenameState | null>(null);
+  const partRef = useRef<HTMLInputElement>(null);
+  const penRef = useRef<HTMLButtonElement>(null);
+  const compPopRef = useRef<HTMLDivElement>(null);
+  const compAddRef = useRef<HTMLButtonElement>(null);
   const firstNotes = useRef(new Map<string, number>());
   const journeyN = useRef(0);
 
@@ -136,61 +139,93 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const sel = selId && liveIds.has(selId) ? selId : use?.id ?? ordered[0]?.id ?? null;
   const selLetter = live.find((v) => v.id === sel) ?? null;
   const n = live.length;
-  const multi = n > 1;
 
-  /* ── feedback: the postmark, the rust outline, the toast ── */
-  useEffect(() => { if (!stamp) return undefined; const t = window.setTimeout(() => setStamp(null), 1900); return () => window.clearTimeout(t); }, [stamp]);
-  const stampOn = (key: string, word: string) => setStamp((s) => ({ key, word, n: (s?.n ?? 0) + 1 }));
-  const markFresh = (ids: readonly string[]) => {
-    setFresh(new Set(ids));
-    if (freshT.current) window.clearTimeout(freshT.current);
-    freshT.current = window.setTimeout(() => setFresh(new Set()), FRESH_MS);
-  };
-  useEffect(() => () => { if (freshT.current) window.clearTimeout(freshT.current); }, []);
+  /* a new letter on the desk: nothing half-done carries over, and its left column starts at the top */
+  useEffect(() => {
+    setAdding(false); setDraft(""); setCompPop(false); setRename(null);
+    if (dlRef.current) dlRef.current.scrollTop = 0;
+  }, [sel]);
+
   const toast = (message: string, undo?: () => Promise<void>) => showToast({ message, replaces: QL_TOAST, ...(undo ? { undo, undoneMessage: "Undone." } : {}) });
   const openJourney = (kind: Journey["kind"]) => {
-    setPop(null);
+    setPop(null); setCompPop(false);
     clearToasts?.(QL_TOAST);
     setJourney({ kind, n: ++journeyN.current });
   };
+  const select = (id: string) => { setSelId(id); };
 
-  /* ── which letter is in use: two doors, one writer ── */
+  /* ── which letter is in use ── */
   const useFor = async (id: string) => {
-    setPop(null);
     if (!ms || id === use?.id) return;
     const before = ms.inUseLetterId;
-    /* the page answers at once (selection and postmark); the write's ack can take a moment */
     setSelId(id);
-    stampOn(`use:${id}`, "In use");
     await updateManuscriptQuiet(ms.id, { inUseLetterId: id });
     toast(`New queries now go out with ${byId(id)?.versionName ?? "this letter"}.`, async () => {
       await updateManuscriptQuiet(ms.id, { inUseLetterId: before ?? (deleteField() as unknown as string) });
     });
   };
 
-  /* ── retire and bring back ── */
+  /* ── retire and bring back: retiring folds the retired letters open, so the letter can be seen going there ── */
   const retire = async (id: string) => {
     const l = byId(id);
     if (!l || id === use?.id) return; /* a letter in use cannot be retired */
-    setPen(null);
     setSelId(null);
-    markFresh([id]);
+    setShowRet(true);
     await archiveVersion(id);
-    toast(`${l.versionName} is retired. Its results stay.`, async () => { await restoreVersion(id); });
+    toast(`${l.versionName} retired. You can bring it back at any time.`, async () => { await restoreVersion(id); });
   };
   const bringBack = async (id: string) => {
     const l = byId(id);
     if (!l) return;
     setSelId(id);
-    setPen(null);
-    stampOn(`back:${id}`, "Back");
     await restoreVersion(id);
-    requestAnimationFrame(() => pageRef.current?.querySelector(`[data-ql5="card"][data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
     toast(`${l.versionName} is back.`, async () => { await archiveVersion(id); });
   };
 
+  /* ── rename: the name becomes a field; Enter or the tick saves, Escape or the cross cancels, focus goes back to the pencil ── */
+  const renameEnd = () => { setRename(null); requestAnimationFrame(() => penRef.current?.focus()); };
+  const renameSave = async () => {
+    if (!rename || !selLetter) return;
+    const next = rename.value.trim();
+    if (!next) { setRename({ ...rename, err: "Give the letter a name." }); return; }
+    if (next === selLetter.versionName) { renameEnd(); return; }
+    if (letters.some((l) => l.id !== selLetter.id && l.versionName.trim().toLowerCase() === next.toLowerCase())) {
+      setRename({ ...rename, err: `You already have a letter called ${next}.` });
+      return;
+    }
+    const l = selLetter;
+    const before = l.versionName;
+    const err = await updateVersion(l.id, { versionName: next.slice(0, 256) });
+    if (err) { setRename({ ...rename, err }); return; }
+    renameEnd();
+    toast(`Renamed to ${next}.`, async () => { await updateVersion(l.id, { versionName: before }, { restoring: true }); });
+  };
+  useEscapeLayer(!!rename && active && !journey, renameEnd, ESC_LEVEL.page);
+
+  /* ── what it includes ── */
+  const includes = selLetter ? letterIncludes(selLetter) : [];
+  const addPart = async () => {
+    if (!selLetter) return;
+    const v = draft.trim();
+    if (!v) { setAdding(false); return; }
+    const err = await updateVersion(selLetter.id, includesWrite([...includes, v]));
+    if (err) { toast(SAVE_FAILED); return; }
+    setDraft("");
+    requestAnimationFrame(() => partRef.current?.focus());
+  };
+  const removePart = async (i: number) => {
+    if (!selLetter) return;
+    const l = selLetter;
+    const had = Array.isArray(l.includes) ? [...l.includes] : null;
+    const err = await updateVersion(l.id, includesWrite(includes.filter((_, j) => j !== i)));
+    if (err) { toast(SAVE_FAILED); return; }
+    toast(`Removed from ${l.versionName}.`, async () => { await updateVersion(l.id, { includes: had ?? deleteField() }, { restoring: true }); });
+  };
+  useEffect(() => { if (adding) requestAnimationFrame(() => partRef.current?.focus()); }, [adding]);
+  useEscapeLayer(adding && active && !journey, () => { setAdding(false); setDraft(""); }, ESC_LEVEL.page);
+
   /* ── comps: a key per library comp; ids are minted on first write, as the Comparable titles picker does ── */
-  const compOptions = useMemo(() => comps.map((c, i) => ({ key: compKey(c, i), title: c.title })), [comps]);
+  const compOptions = useMemo(() => comps.map((c, i) => ({ key: compKey(c, i), title: c.title, media: c.media })), [comps]);
   const idsForKeys = async (keys: readonly string[]): Promise<string[]> => {
     if (!ms) return [];
     const at = keys.map((k) => comps.findIndex((c, i) => compKey(c, i) === k)).filter((i) => i >= 0);
@@ -201,45 +236,68 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     }
     return at.map((i) => withIds[i].id!).filter(Boolean);
   };
-
-  /* ── the pencils: one section open at a time; opening another nudges the open one ── */
-  const openPen = (k: Pen) => {
+  const selNamed = selLetter ? namedOf(selLetter.compIds) : [];
+  /* comps v25's rule, read and kept as it is: a letter that has gone out with its comps recorded keeps them */
+  const selFixed = selLetter ? letterFixed(selLetter, queries as Query[], versions, packages) : false;
+  const restOptions = compOptions.filter((o) => {
+    const c = comps.find((x, i) => compKey(x, i) === o.key);
+    return !(c?.id && (selLetter?.compIds ?? []).includes(c.id));
+  });
+  const pickComp = async (key: string) => {
     if (!selLetter) return;
-    if (pen && pen.k !== k) {
-      penRef.current?.animate?.([{ transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "none" }], { duration: 260 });
-      return;
-    }
-    const keys = (selLetter.compIds ?? []).map((id) => { const i = comps.findIndex((c) => c.id === id); return i >= 0 ? compKey(comps[i], i) : null; }).filter((x): x is string => !!x);
-    setPen({ k, desc: selLetter.notes ?? "", comps: keys, err: null });
-  };
-  useEffect(() => { setPen(null); }, [sel]);
-  const penOk = async () => {
-    if (!pen || !selLetter || penBusy) return;
     const l = selLetter;
-    setPenBusy(true);
-    try {
-      if (pen.k === "desc") {
-        const next = pen.desc.trim();
-        const had = l.notes;
-        if (next === (had ?? "").trim()) { setPen(null); return; }
-        const err = await updateVersion(l.id, { notes: next ? next.slice(0, 2000) : deleteField() });
-        if (err) { setPen({ ...pen, err }); return; }
-        setPen(null);
-        stampOn(`kv:desc:${l.id}`, "Saved");
-        toast(`Saved how ${l.versionName} is structured.`, async () => { await updateVersion(l.id, { notes: had ?? deleteField() }, { restoring: true }); });
-      } else {
-        const had = Array.isArray(l.compIds) ? [...l.compIds] : null;
-        const ids = await idsForKeys(pen.comps);
-        if (had && had.length === ids.length && had.every((x, i) => x === ids[i])) { setPen(null); return; }
-        const err = await updateVersion(l.id, { compIds: ids });
-        if (err) { setPen({ ...pen, err: COMPS_FIXED }); return; }
-        setPen(null);
-        stampOn(`kv:comps:${l.id}`, "Saved");
-        toast(`Saved the comps ${l.versionName} names.`, async () => { await updateVersion(l.id, { compIds: had ?? deleteField() }, { restoring: true }); });
-      }
-    } finally { setPenBusy(false); }
+    setCompPop(false);
+    const had = Array.isArray(l.compIds) ? [...l.compIds] : null;
+    const [id] = await idsForKeys([key]);
+    if (!id) return;
+    const err = await updateVersion(l.id, { compIds: [...(had ?? []).filter((x) => x !== id), id] });
+    if (err) { toast(err); return; }
+    requestAnimationFrame(() => compAddRef.current?.focus());
   };
-  useEscapeLayer(!!pen && active && !journey && !pop, () => setPen(null), ESC_LEVEL.page);
+  const removeComp = async (id: string) => {
+    if (!selLetter) return;
+    const l = selLetter;
+    const had = Array.isArray(l.compIds) ? [...l.compIds] : null;
+    const title = comps.find((c) => c.id === id)?.title ?? "That comp";
+    const err = await updateVersion(l.id, { compIds: (had ?? []).filter((x) => x !== id) });
+    if (err) { toast(err); return; }
+    toast(`${title} removed from ${l.versionName}.`, async () => { await updateVersion(l.id, { compIds: had ?? deleteField() }, { restoring: true }); });
+  };
+  useEscapeLayer(compPop && active && !journey, () => { setCompPop(false); compAddRef.current?.focus(); }, ESC_LEVEL.page);
+  useEffect(() => {
+    if (!compPop) return undefined;
+    const down = (e: MouseEvent) => {
+      const t = e.target as Node;
+      if (compPopRef.current?.contains(t) || compAddRef.current?.contains(t)) return;
+      setCompPop(false);
+    };
+    document.addEventListener("mousedown", down, true);
+    return () => document.removeEventListener("mousedown", down, true);
+  }, [compPop]);
+
+  /* ── the letter itself: one copy kept on the letter, by name only, with the day it was attached ── */
+  const lfRef = useRef<HTMLInputElement>(null);
+  const lfFor = useRef<ManuscriptVersion | null>(null);
+  const attachLetterFile = () => { if (!selLetter) return; lfFor.current = selLetter; if (lfRef.current) { lfRef.current.value = ""; lfRef.current.click(); } };
+  const onLetterFile = async (file: File | undefined) => {
+    const l = lfFor.current;
+    lfFor.current = null;
+    if (!file || !l) return;
+    const before = { letterFile: l.letterFile, letterFileAt: l.letterFileAt };
+    const err = await updateVersion(l.id, letterFileWrite(file.name, new Date()));
+    if (err) { toast(SAVE_FAILED); return; }
+    toast(before.letterFile ? "Letter file replaced." : `Letter attached to ${l.versionName}.`, async () => {
+      await updateVersion(l.id, { letterFile: before.letterFile ?? deleteField(), letterFileAt: before.letterFileAt ?? deleteField() }, { restoring: true });
+    });
+  };
+  const removeLetterFile = async () => {
+    if (!selLetter?.letterFile) return;
+    const l = selLetter;
+    const had = { letterFile: l.letterFile, letterFileAt: l.letterFileAt };
+    const err = await updateVersion(l.id, { letterFile: deleteField(), letterFileAt: deleteField() });
+    if (err) { toast(SAVE_FAILED); return; }
+    toast(`${had.letterFile} removed.`, async () => { await updateVersion(l.id, { letterFile: had.letterFile, letterFileAt: had.letterFileAt ?? deleteField() }, { restoring: true }); });
+  };
 
   /* ── New letter ── */
   const created = useRef(new Map<string, { before: string | undefined; setUse: boolean }>());
@@ -284,13 +342,11 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     }
     await Promise.all(writes);
     picked.current = prior;
-    markFresh([...prior.keys()]);
     return prior.size > 0;
   };
   const undoPicks = async () => {
     await Promise.all([...picked.current].map(([qid, was]) => updateQuery(qid, { sentVersions: was ?? (deleteField() as unknown as string[]) })));
     picked.current = new Map();
-    setFresh(new Set());
     toast("Undone.");
   };
 
@@ -305,7 +361,6 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     if (!file || !q) return;
     const name = file.name.slice(0, 256);
     const before = q.sentLetterFile;
-    markFresh([q.id]);
     await updateQuery(q.id, { sentLetterFile: name });
     toast(`Noted: ${firstOf(q)} got ${name}.`, async () => { await updateQuery(q.id, { sentLetterFile: before ?? (deleteField() as unknown as string) }); });
   };
@@ -321,63 +376,31 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const loading = !collectionsReady;
   const title = loading ? " " : n === 0 ? NO_LETTERS_TITLE : lettersTitle(n);
 
-  const card = (l: ManuscriptVersion, still = false) => (
-    <LetterCard key={l.id} letter={l} facts={facts.get(l.id) ?? letterFacts(l, msQueries, resolved, rows)} rows={rows} comps={namedOf(l.compIds).length}
-      inUse={l.id === use?.id} selected={!still && l.id === sel} multi={multi} still={still}
-      fresh={!still && fresh.has(l.id)}
-      stamp={!still && stamp && (stamp.key === `use:${l.id}` || stamp.key === `back:${l.id}`) ? stamp.word : null}
-      popOpen={pop?.kind === "use"}
-      onSelect={() => setSelId(l.id)} onUsePop={(anchor) => setPop((p) => (p?.kind === "use" ? null : { kind: "use", anchor }))} />
-  );
-
-  const descSection = selLetter ? (pen?.k === "desc" ? (
-    <KvEdit ref={penRef} k="desc" title="How it's structured" err={pen.err} busy={penBusy} onOk={() => void penOk()} onNo={() => setPen(null)}>
-      <textarea aria-label="How it's structured" data-ql5="kv-text" autoFocus maxLength={2000} value={pen.desc}
-        onFocus={(e) => e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length)}
-        onChange={(e) => setPen({ ...pen, desc: e.target.value, err: null })} />
-    </KvEdit>
-  ) : (
-    <KvRest k="desc" title="How it's structured" label="Edit how it's structured" stamp={stamp?.key === `kv:desc:${selLetter.id}`} onPen={() => openPen("desc")}>
-      {selLetter.notes?.trim() ? <p data-ql5="desc">{selLetter.notes.trim()}</p> : <Ghost />}
-    </KvRest>
-  )) : null;
-  const compsSection = selLetter ? (pen?.k === "comps" ? (
-    <KvEdit ref={penRef} k="comps" title="Comps it names" err={pen.err} busy={penBusy} onOk={() => void penOk()} onNo={() => setPen(null)}>
-      {compOptions.length ? (
-        <div className="ql5-cpick" data-ql5="kv-comps">
-          {compOptions.map((c) => (
-            <button key={c.key} type="button" className="ql5-cp" aria-pressed={pen.comps.includes(c.key)} data-ql5="kv-comp"
-              onClick={() => setPen({ ...pen, err: null, comps: pen.comps.includes(c.key) ? pen.comps.filter((x) => x !== c.key) : [...pen.comps, c.key] })}>{I.book}{c.title}</button>
-          ))}
+  const desk = selLetter ? (
+    <section className="ql6-desk" data-ql6="desk" data-id={selLetter.id} aria-label={selLetter.versionName}>
+      <DeskHead letter={selLetter} inUse={selLetter.id === use?.id} rename={rename} penRef={penRef}
+        onUse={() => void useFor(selLetter.id)}
+        onRenameStart={() => setRename({ value: selLetter.versionName, err: null })}
+        onRenameChange={(value) => setRename({ value, err: null })}
+        onRenameSave={() => void renameSave()} onRenameCancel={renameEnd}
+        onRetire={() => void retire(selLetter.id)} />
+      <div className="ql6-dg">
+        <div ref={dlRef} className="ql6-dl" data-ql6="desk-left">
+          <IncludesBlock items={includes} adding={adding} draft={draft} inputRef={partRef}
+            onDraft={setDraft} onStartAdd={() => setAdding(true)} onAdd={() => void addPart()} onCloseAdd={() => { setAdding(false); setDraft(""); }}
+            onRemove={(i) => void removePart(i)} />
+          <CompsBlock named={selNamed} fixed={selFixed} options={restOptions} popOpen={compPop} popRef={compPopRef} addRef={compAddRef}
+            onTogglePop={() => setCompPop((o) => !o)} onPick={(k) => void pickComp(k)} onRemove={(id) => void removeComp(id)} />
+          <LetterFileBlock file={selLetter.letterFile?.trim() || null} at={selLetter.letterFileAt ? dayMonth(selLetter.letterFileAt) : null}
+            onAttach={attachLetterFile} onRemove={() => void removeLetterFile()} />
         </div>
-      ) : <p className="ql5-quiet">Your comparable titles will show here once you add some.</p>}
-    </KvEdit>
-  ) : (
-    <KvRest k="comps" title="Comps it names" label="Edit the comps it names" stamp={stamp?.key === `kv:comps:${selLetter.id}`} onPen={() => openPen("comps")}>
-      <CompChips named={namedOf(selLetter.compIds)} />
-    </KvRest>
-  )) : null;
-
-  const open = selLetter ? (
-    <OpenLetter letter={selLetter} facts={facts.get(selLetter.id)!} agents={agents as Agent[]} named={namedOf(selLetter.compIds)}
-      inUse={selLetter.id === use?.id} solo={n === 1}
-      onUse={() => void useFor(selLetter.id)} onRetire={() => void retire(selLetter.id)}
-      onOpenQuery={(q) => openQueryPanel(q.id, "other")}
-      fileOf={(q) => q.sentLetterFile?.trim() || null} freshRows={fresh} attPopFor={pop?.kind === "att" ? pop.q.id : null}
-      onAttach={attach} onAttPop={(q, anchor) => setPop((p) => (p?.kind === "att" && p.q.id === q.id ? null : { kind: "att", q, anchor }))}
-      onSeeAll={() => navigate(queriesForIds(facts.get(selLetter.id)!.qs.map((q) => q.id), `Sent with ${selLetter.versionName}`))}
-      structured={descSection} compsSection={compsSection}
-    />
+        <div className="ql6-dr" data-ql6="desk-right" />
+      </div>
+    </section>
   ) : null;
 
-  const shelf = retired.length
-    ? <RetiredShelf letters={retired.map((r) => ({ letter: r, facts: facts.get(r.id)! }))} fresh={fresh} onBack={(id) => void bringBack(id)} />
-    : null;
-  const band = n && unpicked.length ? <UnpickedBand n={unpicked.length} onPick={() => openJourney("pick")} /> : null;
-  const others = live.filter((l) => l.id !== use?.id);
-
   return (
-    <div ref={pageRef} className="ql5p ql5s" data-ql="page" data-ql5-state={loading ? "loading" : n === 0 ? "day-one" : n === 1 ? "one" : "many"}>
+    <div ref={pageRef} className="ql5p ql5s ql6p" data-ql="page" data-ql5-state={loading ? "loading" : n === 0 ? "day-one" : n === 1 ? "one" : "many"}>
       <div className="qc151 qc153 qlp-hdw">
         <OpenHeader
           className="qlp-hd"
@@ -391,33 +414,14 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
         />
       </div>
 
-      {loading ? <LettersSkeleton /> : (
-        <div className="ql5-frame" data-ql5="frame">
-          <div className="ql5-fin">
-            {n === 0 ? (<><DayOne />{shelf}</>) : n === 1 ? (<>
-              {band}
-              <div className="ql5-sec"><h2 className="ql5-h ql5-sec-t">Your query letter</h2></div>
-              <div className="ql5-cards" data-ql5="cards">{card(live[0])}<TryAnother onNew={() => openJourney("new")} /></div>
-              {open}
-              {shelf}
-            </>) : (<>
-              {band}
-              <div className="ql5-sec"><div><h2 className="ql5-h ql5-sec-t">Which letter is landing</h2><p data-ql5="sub">{LANDING_SUB}</p></div></div>
-              <div className="ql5-cards" data-ql5="cards">{ordered.map((l) => card(l))}</div>
-              {open}
-              {shelf}
-            </>)}
-          </div>
+      {loading ? <WorkspaceSkeleton /> : (
+        <div ref={dkRef} className="ql6-dk" data-ql6="workspace">
+          <LetterTray rows={ordered.map(rowOf)} inUseId={use?.id ?? null} selId={sel} onSelect={select} onNew={() => openJourney("new")}
+            unpicked={n ? unpicked.length : 0} onPick={() => openJourney("pick")}
+            retired={retired.map(rowOf)} showRetired={showRet} onToggleRetired={() => setShowRet((s) => !s)} onBack={(id) => void bringBack(id)} />
+          {desk ?? <div className="ql6-day1" data-ql6="day-one"><DayOne /></div>}
         </div>
       )}
-
-      {pop?.kind === "use" && use ? (
-        <QlPop anchor={pop.anchor} label="Which letter new queries use" data="use-pop" onClose={() => setPop(null)}>
-          <p>New queries go out with <b>{use.versionName}</b>.</p>
-          {others.map((l) => <button key={l.id} type="button" className="ql5-opt" data-ql5="switch" data-id={l.id} onClick={() => void useFor(l.id)}>{I.swap}Switch to {l.versionName}</button>)}
-          <small>When you log a query this one is picked for you. You can still choose another each time.</small>
-        </QlPop>
-      ) : null}
 
       {pop?.kind === "att" && pop.q.sentLetterFile ? (
         <QlPop anchor={pop.anchor} label="The letter you sent" data="att-pop" onClose={() => setPop(null)}>
@@ -428,20 +432,18 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
         </QlPop>
       ) : null}
       <input ref={fileRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql5="file-input" onChange={(e) => void onFile(e.target.files?.[0])} />
+      <input ref={lfRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql6="lf-input" onChange={(e) => void onLetterFile(e.target.files?.[0])} />
 
       {journey?.kind === "new" ? (
         <JourneyPanel label="A new letter" data="new">
           <NewLetterPanel key={journey.n} first={n === 0} names={letters.map((l) => l.versionName)} comps={compOptions}
             onSave={saveNew} onUndo={undoNew}
-            renderCard={(id) => { const l = byId(id); return l ? card(l, true) : null; }}
+            renderCard={(id) => { const l = byId(id); return l ? <div className="ql6p"><LetterRow row={rowOf(l)} inUse={created.current.get(id)?.setUse ?? false} selected={false} still /></div> : null; }}
             firstNote={(id) => { const c = firstNotes.current.get(id); return c ? firstLetterNote(c) : null; }}
             inUseAfter={(id) => created.current.get(id)?.setUse ?? false}
             onAgain={() => openJourney("new")}
             onClose={() => setJourney(null)}
-            onDone={(id) => {
-              setJourney(null); setSelId(id);
-              requestAnimationFrame(() => pageRef.current?.querySelector('[data-ql5="open"]')?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
-            }} />
+            onDone={(id) => { setJourney(null); setSelId(id); }} />
         </JourneyPanel>
       ) : journey?.kind === "pick" ? (
         <JourneyPanel label="Pick the letters" data="pick">

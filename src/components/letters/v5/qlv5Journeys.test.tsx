@@ -16,8 +16,6 @@ import { ComponentType, QueryStatus, type ManuscriptVersion, type Query } from "
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 
 import { NewLetterPanel, PickPanel } from "./LetterJourneys";
-import { LetterCard } from "./LettersV5";
-import { letterFacts } from "../../../lib/queryLetters";
 
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
 const L = (id: string, name: string, x: Partial<ManuscriptVersion> = {}) =>
@@ -72,44 +70,14 @@ describe("Pick them: one row per unpicked query, the live letters as chips", () 
   it("Save is disabled at 0", () => expect(h).toMatch(/data-ql5j="save" disabled="">Save</));
 });
 
-describe("the card: the In use pill is its own button, not inside the card's", () => {
-  const l = L("l1", "Hook-first");
-  const f = letterFacts(l, [], new Map(), new Map());
-  const card = (multi: boolean) => renderToStaticMarkup(<LetterCard letter={l} facts={f} rows={new Map()} comps={0} inUse selected multi={multi} />);
-  it("two or more letters: the select button closes before the pill button opens", () => {
-    const h = card(true);
-    const hit = h.indexOf('data-ql5="card-select"');
-    const pill = h.indexOf('data-ql5="in-use"');
-    expect(hit).toBeGreaterThan(-1);
-    expect(pill).toBeGreaterThan(hit);
-    expect(h.slice(hit, pill)).toContain("</button>");
-    expect(h).toMatch(/<button type="button" class="ql5-ap-u is-live" data-ql5="in-use" aria-haspopup="dialog"/);
-  });
-  it("one letter: the pill is not interactive and the card does not select", () => {
-    const h = card(false);
-    expect(h).not.toContain('data-ql5="card-select"');
-    expect(h).toMatch(/<span class="ql5-ap-u" data-ql5="in-use">/);
-  });
-});
-
-describe("navy means in use and nothing else (the stylesheet)", () => {
-  const css = readFileSync("src/components/letters/v5/qlv5.css", "utf8");
-  const rule = (sel: string) => { const i = css.indexOf(`${sel} {`); expect(i, sel).toBeGreaterThan(-1); return css.slice(i, css.indexOf("}", i)); };
-  it("the open letter's bar is white", () => expect(rule(".ql5s .ql5-ob")).toMatch(/background: #fff;/));
-  it("the selected card lifts with a white pointer and no navy outline", () => {
-    expect(rule(".ql5s .ql5-ap.is-sel")).not.toMatch(/anthracite|navy|outline/);
-    expect(rule(".ql5s .ql5-ap.is-sel::after")).toMatch(/border-top-color: #fff;/);
-  });
-  it("only the in-use band is navy among the card's parts", () => {
-    expect(rule(".ql5s .ql5-ap.use .ql5-ap-h")).toMatch(/var\(--ql5-navy\)/);
-    expect(rule(".ql5s .ql5-ap-h")).not.toMatch(/navy|anthracite/);
-  });
-});
+/* Query letters v6 (6 Dec) retired "the card: the In use pill is its own button" and "navy means in use and nothing else":
+   the card row is gone, and v6's list makes navy mean SELECTED (the pill means in use). Their successors are
+   ../v6/qlv6Desk.test.tsx ("the list: navy means selected, the pill means in use"). */
 
 describe("every write goes through an existing writer, with an Undo", () => {
   const page = readFileSync("src/components/letters/QueryLettersPage.tsx", "utf8");
   const journeys = readFileSync("src/components/letters/v5/LetterJourneys.tsx", "utf8");
-  const parts = readFileSync("src/components/letters/v5/LettersV5.tsx", "utf8");
+  const parts = readFileSync("src/components/letters/v6/LettersV6.tsx", "utf8");
   it("no direct Firestore calls and no confirm dialogs", () => {
     for (const s of [page, journeys, parts]) {
       expect(s).not.toMatch(/\b(updateDoc|setDoc|addDoc|deleteDoc|writeBatch)\(/);
@@ -123,17 +91,24 @@ describe("every write goes through an existing writer, with an Undo", () => {
     expect(page).toMatch(/updateManuscriptQuiet\(ms\.id, \{ inUseLetterId: id \}\)/);
     expect(page).toMatch(/await archiveVersion\(id\)/);
     expect(page).toMatch(/await restoreVersion\(id\)/);
-    expect(page).toMatch(/updateVersion\(l\.id, \{ notes:/);
-    expect(page).toMatch(/updateVersion\(l\.id, \{ compIds: ids \}\)/);
+    expect(page).toMatch(/updateVersion\(selLetter\.id, includesWrite\(\[\.\.\.includes, v\]\)\)/);
+    expect(page).toMatch(/updateVersion\(l\.id, \{ compIds: \(had \?\? \[\]\)\.filter\(\(x\) => x !== id\) \}\)/);
+    expect(page).toMatch(/updateVersion\(l\.id, letterFileWrite\(file\.name, new Date\(\)\)\)/);
+    expect(page).toMatch(/updateVersion\(l\.id, \{ versionName: next\.slice\(0, 256\) \}\)/);
     expect(page).toMatch(/updateQuery\(qid, \{ sentVersions: \[lid\] \}\)/);
     expect(page).toMatch(/contentType: "ref"/);
+    /* the old "How it's structured" text is never written from this page */
+    expect(page).not.toMatch(/\{ notes:/);
   });
   it("the toasts, word for word", () => {
     expect(page).toContain("`New queries now go out with ${byId(id)?.versionName ?? \"this letter\"}.`");
-    expect(page).toContain("`${l.versionName} is retired. Its results stay.`");
+    expect(page).toContain("`${l.versionName} retired. You can bring it back at any time.`");
     expect(page).toContain("`${l.versionName} is back.`");
-    /* ruling 1 (2 Dec): a sent letter's recorded comps stay fixed, and the pencil says what to do instead */
-    expect(page).toContain(`COMPS_FIXED = "These comps went out with your queries, so they're fixed. If you're naming different comps now, add a new letter."`);
+    expect(page).toContain("`Removed from ${l.versionName}.`");
+    expect(page).toContain("`${title} removed from ${l.versionName}.`");
+    expect(page).toContain('before.letterFile ? "Letter file replaced." : `Letter attached to ${l.versionName}.`');
+    expect(page).toContain("`${had.letterFile} removed.`");
+    expect(page).toContain("`Renamed to ${next}.`");
   });
   it("a letter in use cannot be retired", () => expect(page).toMatch(/if \(!l \|\| id === use\?\.id\) return;/));
 });

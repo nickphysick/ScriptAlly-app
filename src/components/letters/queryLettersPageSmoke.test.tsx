@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Smoke — `/materials/letters` (Query letters v5: letters you track, not write). Every "Start from" state of the
- * reference renders with its own chrome: three in play (with the band and the retired shelf), only ever one letter,
- * day one, and loading. Its own fixture (pageSmoke's seed has no letters). Kept to claims about words and structure:
+ * Smoke — `/materials/letters` (Query letters v6: the list and the desk; v5's letters you track, not write). Every
+ * state renders with its own chrome: three in play (with the no-letter note and the retired letters), only ever one
+ * letter, day one, and loading. Its own fixture (pageSmoke's seed has no letters). Kept to claims about words and structure:
  * a smoke that pins appearance becomes the next false red.
  */
 import { describe, it, expect, vi } from "vitest";
@@ -46,9 +46,9 @@ export const base = (plan: UserPlan = UserPlan.PRO) => ({
 const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/materials/letters"]}><QueryLettersPage /></MemoryRouter>);
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-const cards = (h: string) => (h.match(/data-ql5="card" data-id="([^"]+)"/g) ?? []).map((c) => c.match(/data-id="([^"]+)"/)![1]);
+const rowsOf = (h: string) => (h.match(/data-ql6="row" data-id="([^"]+)"/g) ?? []).map((c) => c.match(/data-id="([^"]+)"/)![1]);
 
-describe("/materials/letters renders the v5 page", () => {
+describe("/materials/letters renders the v6 page", () => {
   const many = () => ({
     ...base(), manuscripts: [MS({ inUseLetterId: "l2", comps: [{ id: "c1", title: "Elizabeth Is Missing", author: "Emma Healey", year: 2014, publisher: "Viking" }] })],
     versions: [
@@ -64,7 +64,7 @@ describe("/materials/letters renders the v5 page", () => {
     ],
   });
 
-  it("three in play: the header, the band, the section, the cards in page order and the open letter", () => {
+  it("three in play: the header as built, the list in page order, the note, the desk", () => {
     state.data = many();
     const h = render();
     const t = text(h);
@@ -72,41 +72,49 @@ describe("/materials/letters renders the v5 page", () => {
     expect(t).toContain("3 query letters");
     expect(t).toContain("for Harbour of Glass");
     expect(t).toContain("+ New letter");
-    expect(t).not.toContain("Upload a file");
     expect(h).toContain('data-ql5-state="many"');
-    expect(t).toContain("1 query doesn't have a letter picked. Say which letter each one went with, so it counts.");
-    expect(t).toContain("Pick them");
-    expect(t).toContain("Which letter is landing");
-    expect(t).toContain("Every letter you send is tailored to its agent, so no two are identical. Each one here is a way of structuring them, and every query that used it counts towards it.");
-    expect(cards(h)).toEqual(["l2", "l3", "l1"]);
-    expect(h).toMatch(/data-ql5="card" data-id="l2" data-selected="true" data-in-use="true"/);
+    expect(rowsOf(h)).toEqual(["l2", "l3", "l1"]);
+    expect(h).toMatch(/data-ql6="row" data-id="l2" aria-pressed="true"/);
     expect(t).toContain("1 of 2 asked for more");
-    expect(t).toContain("Early days: only 2 sent so far");
     expect(t).toContain("Not sent yet");
-    expect(t).toContain("1 comp named");
+    expect(t).toContain("1 query has no letter recorded.");
+    expect(t).toContain("Pick their letters");
+    expect(t).toContain("1 retired letter");
+    expect(h).toMatch(/data-ql6="desk" data-id="l2"/);
     expect(t).toContain("In use for new queries");
-    expect(t).toContain("Queries sent with this letter");
-    expect(t).toContain("How it's structured");
-    expect(t).toContain("Comps it names");
+    expect(t).toContain("What it includes");
+    expect(t).toContain("Opens on Murphy walking out.");
+    expect(t).toContain("Comps it mentions");
     expect(t).toContain("Elizabeth Is Missing");
+    expect(t).toContain("The letter itself");
+    expect(t).toContain("Attach a copy of this letter Word or PDF, so it\u2019s here when you need it");
   });
 
-  it("the in-use letter is the open one: no Use or Retire on its bar", () => {
+  it("v5's layout is gone: no cards, no open letter, no landing heading, no band, no shelf", () => {
     state.data = many();
     const h = render();
-    expect(h).toMatch(/data-ql5="open" data-id="l2"/);
-    expect(h).not.toContain('data-ql5="use"');
-    expect(h).not.toContain('data-ql5="retire"');
+    const t = text(h);
+    expect(h).not.toMatch(/data-ql5="(card|open|band|shelf|try-another)"/);
+    expect(t).not.toContain("Which letter is landing");
+    expect(t).not.toContain("have a letter picked");
+    expect(t).not.toContain("Letters you've stopped sending");
   });
 
-  it("the retired shelf, only while there is a retired letter", () => {
+  it("the in-use letter is the open one: no Use or Retire in its header, Rename is there", () => {
     state.data = many();
-    const t = text(render());
-    expect(t).toContain("Retired Letters you've stopped sending. Their results stay.");
-    expect(t).toContain("Old letter");
-    expect(t).toContain("Bring back");
+    const h = render();
+    expect(h).not.toContain('data-ql6="use"');
+    expect(h).not.toContain('data-ql6="retire"');
+    expect(h).toContain('data-ql6="rename-pen"');
+  });
+
+  it("the retired letters stay folded until asked for", () => {
+    state.data = many();
+    const h = render();
+    expect(h).toMatch(/data-ql6="retired-toggle" aria-expanded="false"/);
+    expect(text(h)).not.toContain("Old letter");
     state.data = { ...many(), versions: many().versions.filter((v) => v.id !== "l0") };
-    expect(text(render())).not.toContain("Letters you've stopped sending");
+    expect(render()).not.toContain('data-ql6="retired"');
   });
 
   it("no letter text is shown, and nothing offers to write one", () => {
@@ -116,27 +124,24 @@ describe("/materials/letters renders the v5 page", () => {
     expect(t).not.toMatch(/Copy the text|Show what changed|Paste|New version|Edit the letter/);
   });
 
-  it("only ever one letter: its own section, the dashed panel, no bar buttons, no In use pill on the open letter", () => {
+  it("only ever one letter: the list and the desk, no note", () => {
     state.data = { ...many(), manuscripts: [MS()], versions: [L("s1", "Query letter", "2026-03-01T10:00:00.000Z")], queries: [Q("q1", QueryStatus.QUERIED, { sentVersions: ["s1"] })] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-ql5-state="one"');
     expect(t).toContain("1 query letter");
-    expect(t).toContain("Your query letter");
-    expect(t).toContain("Trying a different letter? Add one with a different structure, pick it on your next queries, and see which gets more requests.");
-    expect(t).not.toContain("In use for new queries");
-    expect(h).not.toContain('data-ql5="use"');
-    expect(h).not.toContain('data-ql5="retire"');
-    expect(t).not.toContain("have a letter picked");
+    expect(rowsOf(h)).toEqual(["s1"]);
+    expect(h).toMatch(/data-ql6="desk" data-id="s1"/);
+    expect(t).not.toContain("no letter recorded");
   });
 
-  it("day one: How it works, the three steps and the closing line, word for word", () => {
+  it("day one: the list's New letter row and How it works, word for word", () => {
     state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-ql5-state="day-one"');
     expect(t).toContain(NO_LETTERS_TITLE);
-    expect(t).toContain("+ New letter");
+    expect(h).toContain('data-ql6="new-row"');
     expect(t).toContain("How it works");
     expect(t).toContain(`Name your letter. Call it by how it's structured, like "Hook-first", and say in a line what makes it that.`);
     expect(t).toContain("Pick it when you log a query. You'll tailor it for each agent, and that's fine: it still counts as the same letter. Attach the one you sent if you like.");
@@ -144,15 +149,15 @@ describe("/materials/letters renders the v5 page", () => {
     expect(t).toContain("You write your letters wherever you already write. QueryHawk keeps track of which one went where.");
   });
 
-  it("day one with queries out: no band (there is no letter to pick yet)", () => {
+  it("day one with queries out: no note (there is no letter to pick yet)", () => {
     state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [Q("q1", QueryStatus.QUERIED)] };
-    expect(text(render())).not.toContain("have a letter picked");
+    expect(text(render())).not.toContain("no letter recorded");
   });
 
   it("loading: the skeleton, no spinner, no buttons", () => {
     state.data = { ...many(), collectionsReady: false };
     const h = render();
-    expect(h).toContain('data-ql5="skeleton"');
+    expect(h).toContain('data-ql6="skeleton"');
     expect(h).not.toContain('data-ql="new"');
     expect(h).not.toMatch(/spinner|animate-spin/);
   });
