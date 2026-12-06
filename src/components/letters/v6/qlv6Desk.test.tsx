@@ -98,7 +98,7 @@ describe("the desk's header", () => {
     expect(text(h)).toContain("Give the letter a name.");
     const page = readFileSync("src/components/letters/QueryLettersPage.tsx", "utf8");
     expect(page).toContain('if (!next) { setRename({ ...rename, err: "Give the letter a name." }); return; }');
-    expect(page).toContain("requestAnimationFrame(() => penRef.current?.focus())");
+    expect(page).toContain("useEffect(() => { if (!rename && penBack.current) { penBack.current = false; penRef.current?.focus(); } }, [rename]);");
   });
 });
 

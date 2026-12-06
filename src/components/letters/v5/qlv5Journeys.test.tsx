@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Query letters v5, Phase C — locks on the journeys and the writes. This repo's tests read source and static markup (no
- * DOM), so the interactive behaviour is measured on the built page (tests/e2e/queryLettersV5.measure.ts); these hold
+ * DOM), so the interactive behaviour is measured on the built page (tests/e2e/queryLettersV6.measure.ts); these hold
  * what markup and source can: the journeys' words and fields, the In use pill outside the card's button, navy kept to
  * "in use", and every write going through an existing writer with an Undo.
  */

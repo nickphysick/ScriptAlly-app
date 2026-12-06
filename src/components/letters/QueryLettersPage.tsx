@@ -57,6 +57,7 @@ import "../queries/centre/qcv154.css";
 import "../queries/centre/qcv156.css";
 import "./v5/qlv5.css";
 import "./v6/qlv6.css";
+import { revealDesk, useDeskFit } from "./v6/deskFit";
 
 /** The navy header's drawing: the hawk at the writing desk (v2's; swap the file and bump `?v=` to change it). */
 export const QL_HEADER_ART = "/images/letters/query-letters-header.webp?v=ebdfd65b";
@@ -162,7 +163,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     clearToasts?.(QL_TOAST);
     setJourney({ kind, n: ++journeyN.current });
   };
-  const select = (id: string) => { setSelId(id); };
+  /* choosing a letter brings the fitted workspace into view (the ref's reveal()) */
+  const select = (id: string) => { setSelId(id); requestAnimationFrame(() => revealDesk(dkRef.current)); };
 
   /* ── which letter is in use ── */
   const useFor = async (id: string) => {
@@ -193,7 +195,11 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   };
 
   /* ── rename: the name becomes a field; Enter or the tick saves, Escape or the cross cancels, focus goes back to the pencil ── */
-  const renameEnd = () => { setRename(null); requestAnimationFrame(() => penRef.current?.focus()); };
+  /* ⚠️ focus goes back to the pencil AFTER the render that brings it back: the pencil is not there while the name is a
+     field, and after the awaited save a requestAnimationFrame could run before React committed (QL6-J4, 6 Dec) */
+  const penBack = useRef(false);
+  const renameEnd = () => { penBack.current = true; setRename(null); };
+  useEffect(() => { if (!rename && penBack.current) { penBack.current = false; penRef.current?.focus(); } }, [rename]);
   const renameSave = async () => {
     if (!rename || !selLetter) return;
     const next = rename.value.trim();
@@ -391,6 +397,9 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const selRows = selFacts ? sortQueries(selFacts.qs, sort.k, sort.d, (q) => agentPrimary(agentById.get(q.agentId))) : [];
   const selGroups = selFacts ? resultGroups(selFacts, rows) : { full: 0, partial: 0, waiting: 0, closed: 0 };
 
+  /* fitted to the screen at 1100px and up, once there is a letter on the desk (deskFit.ts) */
+  const fitH = useDeskFit(dkRef, active && !loading && !!selLetter);
+
   const desk = selLetter ? (
     <section className="ql6-desk" data-ql6="desk" data-id={selLetter.id} aria-label={selLetter.versionName}>
       <DeskHead letter={selLetter} inUse={selLetter.id === use?.id} rename={rename} penRef={penRef}
@@ -436,7 +445,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
       </div>
 
       {loading ? <WorkspaceSkeleton /> : (
-        <div ref={dkRef} className="ql6-dk" data-ql6="workspace">
+        <div ref={dkRef} className={`ql6-dk${fitH ? " fit" : ""}`} data-ql6="workspace" data-fit={fitH ?? undefined}
+          style={fitH ? ({ "--dkh": `${fitH}px` } as React.CSSProperties) : undefined}>
           <LetterTray rows={ordered.map(rowOf)} inUseId={use?.id ?? null} selId={sel} onSelect={select} onNew={() => openJourney("new")}
             unpicked={n ? unpicked.length : 0} onPick={() => openJourney("pick")}
             retired={retired.map(rowOf)} showRetired={showRet} onToggleRetired={() => setShowRet((s) => !s)} onBack={(id) => void bringBack(id)} />

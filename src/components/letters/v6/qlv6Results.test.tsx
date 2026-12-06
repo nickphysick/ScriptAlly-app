@@ -114,6 +114,22 @@ describe("the queries table", () => {
   });
 });
 
+describe("what the screenshots caught (6 Dec): three rules that lost on weight", () => {
+  it("400 and under: the status under the name, the clip over both lines, no table head", () => {
+    const i = css.indexOf("@container ql6dr (max-width: 400px)");
+    expect(i).toBeGreaterThan(-1);
+    const block = css.slice(i, css.indexOf("\n}", i));
+    expect(block).toContain(".ql6p .ql6-qrow { grid-template-columns: 38px minmax(0, 1fr) 34px; }");
+    expect(block).toContain(".ql6p .ql6-qrow > .ql6-qst { grid-column: 2; grid-row: 2;");
+    expect(block).toContain(".ql6p .ql6-qrow.ql6-th { display: none; }");
+  });
+  it("hover never whitens the selected row", () => {
+    expect(css).toContain('.ql6p button.ql6-vr:not([aria-pressed="true"]):hover {');
+    expect(css).not.toMatch(/\.ql6p button\.ql6-vr:hover \{/);
+  });
+  it("the filled button's words are white, over qlv5's `color: inherit`", () => expect(rule(".ql6p .sp-btn--fill")).toMatch(/color: #fff/));
+});
+
 describe("the New letter panel: what does it include?", () => {
   const h = renderToStaticMarkup(
     <NewLetterPanel first={false} names={[]} comps={[]} onSave={async () => null} onUndo={async () => undefined} renderCard={() => null}

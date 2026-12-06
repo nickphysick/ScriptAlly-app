@@ -28,7 +28,9 @@
 /* the list */
 .ql6p .ql6-tray { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .ql6p .ql6-vr { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; align-items: center; width: 100%; padding: 13px 16px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px var(--ql6-line); text-align: left; color: var(--ql6-ink); transition: background-color .15s, box-shadow .15s; }
-.ql6p button.ql6-vr:hover { background: #fff; box-shadow: inset 0 0 0 1px #b9ad9e; }
+/* ⚠️ never the selected row: `button.ql6-vr:hover` outweighs `[aria-pressed]`, and the row just clicked is the one under
+   the pointer, so without the :not() it went white with cream words (QL6-5, 6 Dec) */
+.ql6p button.ql6-vr:not([aria-pressed="true"]):hover { background: #fff; box-shadow: inset 0 0 0 1px #b9ad9e; }
 .ql6p .ql6-vr > .ql6-li { grid-row: 1 / 3; }
 .ql6p .ql6-vr-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font: 400 19px/1.25 var(--sp-type); }
 .ql6p .ql6-vr-n > span:first-child { overflow-wrap: anywhere; }
@@ -71,6 +73,9 @@
 .ql6p li:hover > .ql6-rm, .ql6p .ql6-rm:focus-visible { opacity: 1; }
 .ql6p .ql6-rm:hover { background: rgba(28, 19, 15, .08); }
 .ql6p .ql6-b1 { flex: none; }
+/* ⚠️ qlv5.css's `.ql5p :where(button) { color: inherit }` weighs the same as primitives' `.sp-btn--fill` and loads later,
+   so the filled button's words went navy on navy (QL6-5, 6 Dec) */
+.ql6p .sp-btn--fill { color: #fff; }
 .ql6p .ql6-b2 { flex: none; background: #fff; padding: 0 14px; }
 
 /* ── the desk ── */
@@ -217,9 +222,40 @@
   .ql6p .ql6-qa3[data-tip]::after { top: 50%; right: calc(100% + 8px); transform: translateY(-50%); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 }
 @container ql6dr (max-width: 430px) { .ql6p .ql6-lg { grid-template-columns: 1fr 1fr; } }
+/* 400 and under (the ref's `@container dr (max-width:400px)`): the status goes under the name, the clip spans both lines,
+   and the table's head goes (at 1100 wide the results column is ~366px, and the name had shrunk to one letter) */
+@container ql6dr (max-width: 400px) {
+  .ql6p .ql6-qrow { grid-template-columns: 38px minmax(0, 1fr) 34px; }
+  .ql6p .ql6-qrow > .ql6-qst { grid-column: 2; grid-row: 2; margin-top: -8px; }
+  .ql6p .ql6-qrow > .ql6-qa3 { grid-column: 3; grid-row: 1 / 3; }
+  .ql6p .ql6-qrow > :first-child { grid-row: 1 / 3; }
+  .ql6p .ql6-qrow.ql6-th { display: none; }
+}
 
 /* ── the New letter panel's "What does it include?" (the ref's `.jq` list field; the panel itself is v5's) ── */
 .ql6p.ql6j-inc .ql6j-hint { margin: -2px 0 10px; }
 .ql6p.ql6j-inc .ql6-addrow { margin-top: 6px; }
 .ql6p.ql6j-inc .ql6-addrow input, .ql6p.ql6j-inc .ql6-addrow .ql6-b2 { height: 46px; }
 .ql6p.ql6j-inc .ql6-parts .ql6-rm { opacity: .6; }
+
+/* ── Phase 4: fitted to the screen (the ref's `.dk.fit`; deskFit.ts sets `.fit` and --dkh at 1100px and up) ──
+   The list, the desk's left column and the table body each scroll on their own; the desk's header, the results and the
+   table's head stay put. */
+.ql6p .ql6-dk.fit { height: var(--dkh); align-items: stretch; }
+.ql6p .ql6-dk.fit .ql6-tray { overflow-y: auto; overscroll-behavior: contain; margin: -4px -16px -4px -4px; padding: 4px 16px 4px 4px; }
+.ql6p .ql6-dk.fit .ql6-desk { display: flex; flex-direction: column; min-height: 0; }
+.ql6p .ql6-dk.fit .ql6-dh { flex: none; }
+.ql6p .ql6-dk.fit .ql6-dg { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.ql6p .ql6-dk.fit .ql6-dl { overflow-y: auto; overscroll-behavior: contain; }
+.ql6p .ql6-dk.fit .ql6-dr { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+.ql6p .ql6-dk.fit .ql6-dr > .ql6-st { flex: none; }
+.ql6p .ql6-dk.fit .ql6-dr > .ql6-pn { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ql6p .ql6-dk.fit .ql6-dr > .ql6-pn > .ql6-ph, .ql6p .ql6-dk.fit .ql6-dr > .ql6-pn > .ql6-th { flex: none; }
+.ql6p .ql6-dk.fit .ql6-dr .ql6-qs { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -14px; padding: 0 14px 14px 0; }
+/* a desk too narrow for two columns stacks them, so the two halves scroll as one */
+@container ql6desk (max-width: 660px) {
+  .ql6p .ql6-dk.fit .ql6-dg { grid-template-rows: none; overflow-y: auto; overscroll-behavior: contain; }
+  .ql6p .ql6-dk.fit .ql6-dl { overflow-y: visible; }
+  .ql6p .ql6-dk.fit .ql6-dr { display: block; padding-bottom: 22px; }
+  .ql6p .ql6-dk.fit .ql6-dr .ql6-qs { overflow-y: visible; margin-right: 0; padding-right: 0; }
+}

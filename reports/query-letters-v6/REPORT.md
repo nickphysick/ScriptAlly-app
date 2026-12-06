@@ -93,3 +93,63 @@ None of these changed on the line after `query-letters-v5`:
     - Against the new rules: 18 passed.
     - Against the old rules (`SA_RULES_FILE`): 11 failed. These are all 5 allowed updates and all 6 wrong-typed creates, which the old rules let through unchecked.
     - The 6 wrong-typed updates and the unlisted-field case pass on both. The allowlist already refused them.
+
+## 6. Phase 2: the list and the desk (8f7df0477)
+
+- **New:** `src/components/letters/v6/LettersV6.tsx` (the list, the desk header with its inline rename, what it includes, comps as chips, the letter itself, the skeleton) and `v6/qlv6.css` (the ref's rules under `.ql6p`).
+- **`QueryLettersPage.tsx`** is rewritten round one workspace: the list on the left, the desk on the right. The header is unchanged (ruling 2). Day one shows v5's `DayOne` in the desk's place.
+- **Deleted from `v5/LettersV5.tsx`:** `LetterCard`, `OpenLetter`, `KvRest`, `KvEdit`, `CompChips`, `UnpickedBand`, `RetiredShelf`, `TryAnother`, `LettersSkeleton`, `LetterDisc`, `Ghost`. Kept: `I`, `Postmark`, `fillOf`, `StagePill`, `AgentDisc`, `DayOne`.
+- **Kept on purpose:** `v5/qlv5.css`. The Versions page imports it and uses its `ql5-*` classes, and Versions is on the do-not-touch list.
+- **Rename** (ruling 3): v5 had none, so it is built inline. Enter or the tick saves, Escape or the cross cancels, an empty name is refused with "Give the letter a name.", a duplicate is refused, and focus returns to the pencil. "Renamed to X." has Undo.
+- **Locks:** `v6/qlv6Desk.test.tsx` (22; its red-before run turned 4 red). `queryLettersPageSmoke.test.tsx` is rewritten for v6 (11).
+
+## 7. Phase 3: the results bar and the queries table (a1b3772ed)
+
+- **`v6/DeskResults.tsx`:** "N of M asked for more", early days below 10 at the app's wording (ruling 4), the four-part bar with its aria-label, and the legend. Then "Queries it’s gone with" as a table: Agent, Status and Sent sort (default status, furthest along first; the same column again reverses), each query's current status pill, the letter you sent or "+ Attach the letter you sent", and the empty state.
+- **The groups** (ruling 1) go by how far each query got: `resultGroupOf` reads `reachedFull`/`reachedOffer`, then `reachedRequest`, then open against closed. Full plus partial equals "asked for more" on every harness letter. Comps-forward: 12 / 5 / 10 / 6 = 33 sent, 17 asked for more. seed-query-14 and cor-closed (both rejected after a request) are in the population.
+- **The New letter panel** asks "What does it include?" as an ordered list and saves `includes`. It no longer writes `notes`.
+- **Locks:** `v6/qlv6Results.test.tsx` (15; 4 red with the aria-label, the attached line, the narrow rule and the field reverted). The Phase 3 cases in `lib/queryLettersV6.test.ts` (24 in all; 4 red when grouping by current status, including "Comps-forward: expected 15 to be 17").
+
+## 8. Phase 4: fit to screen, locks and measures
+
+### What changed
+- **`v6/deskFit.ts`:** `fitHeight` is the room rule (the port less the workspace's top less 20, if at least 460; else the port less the slim bar less 32; never under 440; nothing below 1100 wide). `useDeskFit` measures from the page's scroller and re-measures on resize, header resize and fonts. `revealDesk` brings the workspace's top up under the slim bar when a letter is chosen and it is not wholly in view.
+- **The fit CSS:** one height from `--dkh`. The list, the desk's left column and the table body each scroll; the desk header, the results and the table head stay put. A desk too narrow for two columns stacks them and scrolls as one.
+
+### What the measure caught, and the fixes
+1. **The fit never switched on.** `scrollerOf` looks for `.wpg-scroll`, and the Materials pages scroll in the stage (`#app-stage-scroll`). `portOf` now falls back to the nearest ancestor that scrolls.
+2. **The row you click turned white with cream words.** `button.ql6-vr:hover` outweighed `[aria-pressed="true"]`, and the row just clicked is the one under the pointer. Hover now skips the selected row.
+3. **"Use for new queries" was navy on navy.** qlv5.css's `.ql5p :where(button) { color: inherit }` weighs the same as `.sp-btn--fill` and loads later. `.ql6p .sp-btn--fill` is now white.
+4. **At 1100 the agent's name shrank to one letter.** The results column is about 366px there, and the ref's ≤400px rule (status under the name, the clip over both lines, no table head) had not been ported. It is now.
+5. **After a rename saved with Enter, focus did not return to the pencil.** The `requestAnimationFrame` could fire before React rendered the pencil back. It now refocuses in an effect after the render.
+
+### Measures (`tests/e2e/queryLettersV6.measure.ts`, through `npm run e2e:emu`, one worker)
+26 passed, 1 skipped (the baseline recorder). The red proof (`QL6_BREAK=all`) turned 15 red.
+
+| Lock | What it asserts | Population | Red proof |
+|---|---|---|---|
+| QL6-1 | the header box (x, y, w, h, title, button) within 1px of the v5 baseline at 1920 and 1440 | 8 numbers × 2 sizes, recorded on 8a2d3f555 | `header` break: red |
+| QL6-2/3 | no sideways overflow at all five sizes; fitted at 1100 and up by the rule (1920: 641, 1440: 461, 1288x660: 514, 1100x760: 614); stacked below 1100 | 97 elements per size | `overflow`, `fit`: red at all five |
+| QL6-3b | Comps-forward's table body scrolls inside itself and its head does not move | 33 rows, scroll height 2065 | `fit`: red at all four |
+| QL6-4 | choosing a letter at 1288x660 scrolls its top to 16px under the slim bar, its bottom in view | the workspace's bottom was at 925 in a 660 window before | stays green under the CSS breaks; its red-before is the unit lock that `select` calls `revealDesk` |
+| QL6-5 | the selected row navy with a navy pointer, the desk header white; a clicked, hovered row still navy; the filled button's words white | 1440, 1100 | `navy`, `hover`, `ink`: red |
+| QL6-6 | each bar part as wide as its count (±1px), the counts summing to sent, full + partial = more | 4 parts at 1920 and 1288 | `bar`: red |
+| QL6-7 | the default order is by status; Agent A–Z then Z–A; Sent | 33 rows | logic: `sortQueries` unit cases |
+| QL6-8 | at a results column of 660 or less: Sent hidden, the clip shown; 400 or less: no table head; the name at least 150px everywhere | 33 rows × 5 sizes (4 narrow, 1 wide) | `narrow`, `squeeze`: red |
+| QL6-9 | a sent letter's comps as chips without crosses, and "Comps are fixed once a letter has gone out." | cv25-ms "Query letter v2": 9 sent, 2 comps | logic: `letterFixed`, unit-locked in Phase 2 |
+| QL6-J1 | the letter itself: attach, replace and Undo, remove and Undo | Comps-forward | — |
+| QL6-J2…J6 | New letter with the list field and its Undo; what it includes, remove and Undo; rename inline; retire opens the fold, Bring back; attach the letter you sent from the table, remove and Undo | seed-ms-1 | — |
+| QL6-P | the phone page at 390 pixel-identical to the v5 baseline | 329,160 pixels, 0 differ | — |
+
+`tests/e2e/queryLettersV5.measure.ts` is retired; `tests/e2e/RETIRED-by-query-letters-v6.md` names each test's successor. `tests/e2e/pageWidth.measure.ts` is re-pointed from `.ql5-frame` to `.ql6-dk`.
+
+### Unit locks
+`v6/qlv6Fit.test.ts` (12; 3 red with the floor at 400, the room test dropped and the left column unscrolled). `v6/qlv6Results.test.tsx` gains three cases for fixes 2–4.
+
+### Screenshots
+`reports/query-letters-v6/shots/`: the page at every size, Comps-forward, the reveal, the sorted table, the narrow tables, the letter file, the New letter panel, renaming, the retired fold, the attached popover, the fixed comps, the phone. `00-ref-left-app-right-*.png` set the ref beside the page at 1440x900 and 1288x660. The baseline's header boxes and phone screenshot are in `reports/query-letters-v6/baseline/`.
+
+### Gates at Phase 4
+- `tsc` (6 GB heap): exit 0, 0 errors.
+- `vite build`: exit 0, no error or warning lines.
+- `vitest run`: `Test Files  1 failed | 1046 passed (1047)` · `Tests  1 failed | 14551 passed | 3 skipped (14555)`. The one red is the inherited `todoNudgeClosePhase6`.
