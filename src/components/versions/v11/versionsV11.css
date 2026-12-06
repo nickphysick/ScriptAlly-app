@@ -1,0 +1,21 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Versions v11 (6 Dec; design-refs/versions-v11) — the page is built from Query letters' parts (the root `.ql5p.ql6p.ql7p`
+ * classes, MaterialsPageHeader, ExplainerCard, the `.ql7-nq` band, the `.ql6-vr` tile, the `.ql7-desk` card and its
+ * `.ql7-band`, `.ql7-tog`, `.ql7-ia`, the `.ql7-dab > .ql6-pn` boxes). This sheet holds ONLY where Versions differs, and
+ * every rule is under `.vv11`, so Query letters' own rendering cannot change.
+ *
+ * Where Versions differs, and why:
+ *   - every control at least 44px tall (VV11-16; Query letters' bar icons and tabs are 34px, its small buttons 40px);
+ *   - the selected tile is white with a navy ring and a navy disc (the brief: "navy fill with a cream numeral on the
+ *     selected tile"); Query letters' selected row is navy;
+ *   - the boxes stack in one column and every heading band is the blue one (the reference's boxes are all blue);
+ *   - the list's tree guides, the batches by month card and the archived strips are the reference's (`.qv-g`, `.bg-*`).
+ * Colours, radii and shadows are Query letters' or the reference's stated values; nothing new.
+ */
+
+/* ── the shell: header, explainer card, warning band ── */
+.vv11 .mex .mex-x { top: 8px; right: 8px; width: 44px; height: 44px; }
+.vv11 .ql7-b2 { height: 44px; }

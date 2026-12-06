@@ -38,7 +38,6 @@ import { versionsUnlocked } from "../../lib/entitlements";
 import { VERSION_NOT_SURE, counts, firstSaveMessage, hasGoneOut, laterBy, savedBy, versionsModel } from "../../lib/versionsV2";
 import { msChips, msSide } from "../../lib/versionsV10";
 import { factsCounts } from "../../lib/versionsV6";
-import { versionsTitle } from "../../lib/versionsV7";
 import { openQueryPanel } from "../../lib/queryPanelStore";
 import { queriesForIds } from "../../lib/queriesFilterParam";
 import {
@@ -47,7 +46,11 @@ import {
 } from "../../lib/pageChecklist";
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
 import { PageChecklist } from "../shell/guide/PageChecklist";
-import { WorkspaceNavyHeader } from "../shell/WorkspaceNavyHeader";
+import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
+import { ExplainerCard } from "../materials/ExplainerCard";
+import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
+import { STAGE_COLOURS } from "../../lib/stageColours";
+import { V11, versionsLine } from "../../lib/versionsV11";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
@@ -56,7 +59,7 @@ import { V7Shelf } from "./v7/V7Parts";
 import { V9DayOne } from "./v9/V9DayOne";
 import { V7Tree, layoutOf } from "./v7/V7Tree";
 import { V8Columns, type EditResult, type Reveal } from "./v8/V8Columns";
-import { SectionHead, V8Notice, scrollerOf } from "./v8/V8Parts";
+import { SectionHead, scrollerOf } from "./v8/V8Parts";
 import { V7Timeline } from "./v7/V7Timeline";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
@@ -66,14 +69,19 @@ import "./versionsV2.css";
 import "./versionsV2.app.css";
 import "../letters/v5/qlv5.css";
 import "../letters/v5/qlv5j.css";
+import "../letters/v6/qlv6.css";
+import "../letters/v7/qlv7.css";
 import "./v7/versionsV7.css";
 import "./v8/versionsV8.css";
 import "./v9/versionsV9.css";
 import "./v10/versionsV10.css";
+import "./v11/versionsV11.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
 const CHANNEL = "vv7";
+/** the explainer card's own key (lib/explainerCard: `sa.explainer.versions.{uid}`), apart from Query letters' */
+export const EXPLAINER_CARD = "versions";
 
 /* ⚠️ A REVIEW AID FOR THE FREE STATE, DEV BUILDS ONLY (as v1): with founding access on, no account is locked, so the
    lock is reachable on dev through `sessionStorage["sa.dev.versionsFree"] = "1"`. MODE is statically replaced, so a
@@ -127,6 +135,11 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   }, [ms, m, msQueries, currentUser]);
 
   const [how, setHow] = useState(false);
+  /* the explainer card (Query letters' ExplainerCard): closed once, remembered for this writer on this device */
+  const uid = currentUser?.id ?? null;
+  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD, uid));
+  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD, uid)); }, [uid]);
+  const closeCard = () => { closeExplainer(EXPLAINER_CARD, uid); setCardClosed(true); };
   const [picked, setPicked] = useState<string | null>(null);
   const [pop, setPop] = useState<Pop>(null);
   const [journey, setJourney] = useState<Journey>(null);
@@ -170,7 +183,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     /* the columns (Versions v8): edit is the selected column's add box, use a column's "Use for new queries", check
        the first column that has gone out */
     const cols = [...(page?.querySelectorAll<HTMLElement>('[data-vv8="col"]') ?? [])];
-    const el = k === "add" ? q('[data-wsnh-page="versions"] [data-vv2="new"]')
+    const el = k === "add" ? q('[data-vv2="header"] [data-mph="new"]')
       : k === "edit" ? q('[data-vv8="col"][data-selected="true"] [data-vv8="add-in"]') ?? q('[data-vv8="add-in"]')
         : k === "use" ? q('[data-vv8="ia-use"]') ?? q('[data-vv8="in-use"]')
           : cols.find((c) => !c.querySelector('[data-vv8="col-fig"]')?.textContent?.startsWith("Not sent")) ?? cols[0] ?? null;
@@ -338,11 +351,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const togglePop = (next: NonNullable<Pop>, same: boolean) => { if (same) { setPop(null); return; } roomFor(next.anchor); setPop(next); };
   const inUseV = !fresh ? m.versions.find((v) => v.id === m.inUse) ?? null : null;
   const un = m.unrecorded.length;
+  /* the box bands' colours, read as Query letters reads them (the Dashboard's stage colours) */
+  const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
   const shelf = m.archived.map((v) => { const c = factsCounts(m.facts.get(v.id)!); return { v, more: c.more, sent: c.sent }; });
 
   return (
     <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">
-      <div ref={rootRef} className="vv7 ql5s" data-vv2="page" data-state={state} {...attrs}>
+      <div ref={rootRef} className="vv7 vv11 ql5p ql5s ql6p ql7p" style={bands} data-vv2="page" data-state={state} {...attrs}>
         {ms && collectionsReady ? (
           <PageChecklist page="Versions" items={VERSIONS_CHECKLIST} done={doneMap} seen={guide.seen} hidden={guide.hidden}
             active={active && !locked} ready={collectionsReady} targetFor={targetFor} art={SCROLLS} disabled={disabled}
@@ -351,19 +366,23 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             onUnhide={() => { void updateUserPaths(VERSIONS_GUIDE_UNHIDE_PATH); }}
             quiet={how || !!journey} empty={fresh} />
         ) : null}
-        <div className="ms25">
-          <WorkspaceNavyHeader page="versions" art="versions-header" loading={!collectionsReady}
-            title={<span data-vv7="title">{versionsTitle(m.live.length)}</span>}
-            forLine={ms ? { lead: "of", text: ms.title } : null}
-            actions={<>
-              <button type="button" className="qc1531-b qc1531-b--n" data-vv2="new" disabled={!ms || locked} onClick={() => openNew(null)}>+ New version</button>
-              <button type="button" className="qc1531-b qc1531-b--g" data-vv2="how" onClick={() => setHow(true)}>How it works</button>
-            </>}
-            bar={ms ? {
-              title: "Versions",
-              aside: inUseV ? <><em>In use</em><b data-vv7="slim-inuse">{inUseV.name}</b></> : null,
-              button: { label: "+ New version", onClick: () => openNew(null), disabled: locked },
-            } : null} />
+        {/* Versions v11: the Query letters header, explainer card and warning band — not on day one */}
+        {!collectionsReady || (ms && !fresh) || locked ? (
+          <MaterialsPageHeader title={V11.title} line={ms && collectionsReady && !fresh ? versionsLine(m.live.length, ms.title) : null}
+            attrs={{ "data-vv2": "header" }}
+            primary={ms && collectionsReady && !locked ? { label: V11.newVersion, onClick: () => openNew(null), probe: "new" } : null}
+            secondary={collectionsReady && (cardClosed || locked) ? { label: V11.how, onClick: () => setHow(true), probe: "how" } : null} />
+        ) : null}
+        {ms && collectionsReady && !fresh && !locked && !cardClosed ? (
+          <ExplainerCard label="What versions are for" heading={V11.explainerHeading} line={V11.explainerLine}
+            art={{ src: SCROLLS }} onHow={() => setHow(true)} onClose={closeCard} />
+        ) : null}
+        {ms && collectionsReady && !fresh && !locked && un ? (
+          <div className="ql7-nq" data-vv8="notice" data-n={un}>
+            <p><b>{un === 1 ? "1 query has" : `${un} queries have`} no version recorded.</b> Say which version each one went with, so it counts.</p>
+            <button type="button" className="ql7-b2" data-vv8="pick" onClick={openPick}>Pick them</button>
+          </div>
+        ) : null}
 
           <div className="v7-lockwrap">
             {locked ? (
@@ -398,7 +417,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                 <>
                   <V8Columns ms={ms} m={m} rows={rows} agents={agentById} sel={sel} stamp={stamp} reveal={reveal} msChips={msCard.chips} msSide={msCard.side}
                     onOpenMs={() => navigate("/manuscripts")} active={active}
-                    notice={un ? <V8Notice n={un} onPick={openPick} /> : null}
+                    notice={null}
                     usePopOpen={pop?.kind === "use"} archFor={pop?.kind === "arch" ? pop.id : null} swapFor={swapQ?.q.id ?? null}
                     onSelect={(id) => select(id, false)}
                     onUse={(id) => void onUse(id)}
@@ -433,7 +452,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
               ) : null}
             </div>
           </div>
-        </div>
 
         {pop?.kind === "use" && inUseV ? (
           <QlPop anchor={pop.anchor} label="Which version new queries use" data="use-pop" onClose={() => setPop(null)}>

@@ -50,10 +50,14 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     const h = render();
     const t = text(h);
     expect(h).toContain('data-state="filled"');
-    expect(h).toContain('data-wsnh-page="versions"');
-    expect(h).toContain('data-vv7="title">3 versions<');
-    expect(t).toContain("of Harbour of Glass");
-    expect(t).toContain("+ New version");
+    /* Versions v11: Query letters' header, explainer card and warning band */
+    expect(h).not.toContain('data-wsnh-page="versions"');
+    expect(h).toMatch(/data-mph="title"[^>]*>Versions</);
+    expect(h).toMatch(/data-mph="line">3 versions of Harbour of Glass</);
+    expect(h).toMatch(/data-mph="new">\+ New version</);
+    expect(t).toContain("Changed your manuscript? Save it as a version.");
+    expect(h).not.toContain('data-mph="how"');
+    expect(h.indexOf('class="mex"')).toBeLessThan(h.indexOf('data-vv8="notice"'));
     /* Versions v9: the always-on card is gone; a new version starts in the panel, which is closed on load */
     expect(h).not.toContain('data-vv8="composer"');
     expect(h).not.toContain('data-vv9="name"');
@@ -81,7 +85,6 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h.match(/data-vv10="ms-chip">[^<]*</g)).toEqual(['data-vv10="ms-chip">Adult<', 'data-vv10="ms-chip">Thriller<']);
     expect(h.match(/data-vv10="ms-line">[^<]*</g)).toEqual(['data-vv10="ms-line">Querying since 10 Sep<', 'data-vv10="ms-line">2 queries across 3 versions<']);
     expect(h).not.toContain('data-vv9="ms-line"');
-    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv9="ms-card"'));
     expect(h.indexOf('data-vv9="ms-card"')).toBeLessThan(h.indexOf('data-vv8="ws-nav"'));
     expect(h.indexOf('data-vv8="ws-nav"')).toBeLessThan(h.indexOf('data-vv8="cols"'));
     expect(t).toContain("What's different");
@@ -111,11 +114,10 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     const h = render();
     expect(h).toContain('data-state="pre"');
     const t = text(h);
-    expect(h).toContain('data-vv7="title">No versions yet<');
+    expect(h).not.toContain('data-mph="header"');
     expect(h).toContain('data-vv7="day-one"');
     /* Versions v9: no composer card; the order is header → the first card → the three steps → the example */
     expect(h).not.toContain('data-vv8="composer"');
-    expect(h.indexOf('data-vv9="first-card"')).toBeGreaterThan(h.indexOf('data-vv7="title"'));
     expect(h.indexOf('data-vv7="day-one"')).toBeGreaterThan(h.indexOf('data-vv9="first-card"'));
     expect(h.indexOf('data-vv9="example"')).toBeGreaterThan(h.indexOf('data-vv7="day-one"'));
     expect(t).toContain("Create your first version");
