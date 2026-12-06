@@ -51,12 +51,12 @@ import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
-import { V9DayOne } from "./v9/V9DayOne";
 import { pageTo, scrollerOf } from "./v8/V8Parts";
 import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
 import { V11Batches, type BatchRow } from "./v11/V11Batches";
 import { V11Archived } from "./v11/V11Archived";
+import { V11DayOne } from "./v11/V11DayOne";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
@@ -181,10 +181,12 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   }, [doneMap, m]);
   const targetFor = useCallback((k: VersionsGuideKey) => {
     const page = document.querySelector<HTMLElement>('[data-vv2="page"]');
-    const q = (s: string) => page?.querySelector<HTMLElement>(s) ?? null;
+    /* never inside a day-one picture (the real parts, drawing the example) */
+    const live = (el: HTMLElement) => !el.closest('[data-vv11="picture"]');
+    const q = (s: string) => [...(page?.querySelectorAll<HTMLElement>(s) ?? [])].find(live) ?? null;
     /* Versions v11: edit is the open version's add box, use its "Use for new queries" (else the in-use tile), check
        the first tile that has gone out */
-    const tiles = [...(page?.querySelectorAll<HTMLElement>('[data-vv11="tile"]') ?? [])];
+    const tiles = [...(page?.querySelectorAll<HTMLElement>('[data-vv11="tile"]') ?? [])].filter(live);
     const el = k === "add" ? q('[data-vv2="header"] [data-mph="new"]')
       : k === "edit" ? q('[data-vv11="open"] [data-vv8="add-in"]')
         : k === "use" ? q('[data-vv11="use"]') ?? q('[data-vv11="tile"][aria-pressed="true"]')
@@ -413,7 +415,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
-              {ms && collectionsReady && fresh ? <V9DayOne onNew={() => openNew(null)} disabled={locked} /> : null}
+              {ms && collectionsReady && fresh ? <V11DayOne onNew={() => openNew(null)} onHow={() => setHow(true)} disabled={locked} /> : null}
 
               {ms && !fresh ? (
                 <>

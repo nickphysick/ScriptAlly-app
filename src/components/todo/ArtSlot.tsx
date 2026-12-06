@@ -50,7 +50,7 @@ export type ArtSlotName =
   | "materials-step-manuscript" | "materials-step-versions" | "materials-step-sample"
   | "materials-step-materials" | "materials-step-packages" | "materials-step-query"
   /* Versions v8 (5 Dec): the Making changes card and the two sections under the columns — placeholders */
-  | "versions-making-changes" | "versions-batches";
+  | "versions-batches";
 
 interface SlotBrief {
   /** The illustrator's brief, one line — rendered as the placeholder's own caption. */
@@ -240,12 +240,6 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
     caption: "The Courier lifting off with the envelope in its talons",
     w: 300, h: 225,
     alt: "The Courier hawk lifting off with an envelope in its talons",
-  },
-  /* Versions v8 (5 Dec, design-refs/versions-v8): placeholders until the drawings arrive */
-  "versions-making-changes": {
-    caption: "The Scribe at a writing desk",
-    w: 232, h: 120,
-    alt: "The Scribe hawk at a writing desk",
   },
   /* Versions v11 (6 Dec, design-refs/versions-v11): "When they went and where they're at" — a placeholder */
   "versions-batches": {

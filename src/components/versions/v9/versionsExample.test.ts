@@ -5,6 +5,7 @@
  * Versions v9 — the day-one example runs through the app's own model and comes out as the brief says.
  */
 import { describe, it, expect, vi } from "vitest";
+import { batchRange, batchesOf } from "../../../lib/versionsV11";
 import { readFileSync } from "node:fs";
 
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
@@ -26,6 +27,15 @@ describe("Versions v9 — the example's fixed data", () => {
     expect(c.map((x) => x.replied)).toEqual([9, 8, 4]);
     expect(c.map((x) => x.full)).toEqual([0, 1, 1]);
     expect(m.unrecorded.length).toBe(0);
+  });
+  it("Versions v11: the batches are the reference's", () => {
+    const { m, rows } = exampleModel();
+    const b = m.live.map((v) => batchesOf(m.facts.get(v.id)!.qs, rows).map((x) => `${x.n} sent ${batchRange(x.first, x.last)}${x.more ? `, ${x.more} asked` : ""}`));
+    expect(b).toEqual([
+      ["1 sent 13 May", "10 sent 28 May – 2 Jun, 1 asked", "3 sent 11–15 Jun"],
+      ["9 sent 6–10 Jul, 1 asked", "3 sent 12–16 Aug, 2 asked"],
+      ["3 sent 3–9 Oct, 2 asked", "6 sent 28 Oct – 2 Nov, 1 asked"],
+    ]);
   });
   it("never reads the writer's data or Firestore", () => {
     /* the code, not its header (which names what it never does) */

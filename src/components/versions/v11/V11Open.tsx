@@ -6,7 +6,7 @@
  * letters' open-letter card (`.ql7-desk.sp-rc` › `.ql7-in.sp-rc-in`, the navy `.ql7-band`, the `.ql7-tog` tabs, the
  * round `.ql7-ia` buttons with their `data-tip`s, the `.ql7-dab > .ql6-pn` boxes with the blue heading band).
  *
- * Everything in the boxes is MOVED from Versions v8–v10's column (V8Columns, deleted in the same commit): the same
+ * Everything in the boxes is MOVED from Versions v8–v10's column (V8Columns, deleted with v9's day one): the same
  * data (`versionFacts` via `factsCounts`, `samplesSent`), the same handlers, the same toasts (the page's). What changed
  * is where it sits, and that "Add a change" is always open and takes a pasted list (one change per line, as the New
  * version panel does with `pastedChanges`).
