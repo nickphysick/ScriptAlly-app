@@ -1504,7 +1504,9 @@
     "design-refs/versions-v9/screens/10-day-one-panel-1512.png": "82f02fd9df9012c71620a2159d431a45112bd52ea083bfdb280c165d2437762a",
     "design-refs/versions-v9/screens/11-just-started-1512.png": "a2767b38022c5f2665f881ae9b92f56c1440ffb5a92b83bd53a7ccb991f4471d",
     "design-refs/versions-v9/screens/12-new-from-this-1512.png": "3b2271d55f28e5624c9588feec0215c0ed5f9c82614d6eb291a11433db5ccd22",
-    "design-refs/versions-v10.html": "3e3628cfab3d069a72c9cb759caa27976d86cb5cd3d972190bb1551b7893bb29"
+    "design-refs/versions-v10.html": "3e3628cfab3d069a72c9cb759caa27976d86cb5cd3d972190bb1551b7893bb29",
+    "design-refs/query-letters-v6/query-letters-v6.html": "9be0fc1efebea7b9ed5720bb0457901c4a4b4c88036721191f5c1938a333aa65",
+    "design-refs/query-letters-v6/SHA256.txt": "784219a0955e80e42ac3483393d5ecb93d361a49e4dbf8dc4826f029ebfd319c"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

@@ -184,3 +184,40 @@ export function attachedLine(kept: number, shown: number, sent: number): string 
     : `${kept} of ${these}${shown} ${kept === 1 ? "has" : "have"}`;
   return `${lead} the letter you sent attached`;
 }
+
+/* ── Query letters v6 (5 Dec): the list and the desk. Pure readers and write shapes; nothing above changed. ── */
+
+/** At most this many items in a letter's `includes` (firestore.rules caps the list at 24). */
+export const MAX_INCLUDES = 24;
+/** Each item's length, the client's (the rules cannot iterate a list). The old `notes` cap, so a fallback item fits. */
+export const INCLUDE_MAX_LEN = 2000;
+/** A letter file's name, as `Query.sentLetterFile` (firestore.rules: at most 256). */
+export const LETTER_FILE_MAX = 256;
+
+/**
+ * What the letter includes, as the page shows it: the stored `includes` list; else, for a letter written before v6, its old
+ * "How it's structured" text (`notes`) as the single first item; else nothing. `notes` is never written or deleted here.
+ */
+export function letterIncludes(v: Pick<ManuscriptVersion, "includes" | "notes">): string[] {
+  if (Array.isArray(v.includes)) return v.includes.filter((s): s is string => typeof s === "string" && s.trim().length > 0);
+  const old = typeof v.notes === "string" ? v.notes.trim() : "";
+  return old ? [old] : [];
+}
+
+/** Clean a list for writing: trimmed, no empties, each item capped, at most MAX_INCLUDES. */
+export function cleanIncludes(items: readonly string[]): string[] {
+  return items.map((s) => s.trim()).filter(Boolean).map((s) => s.slice(0, INCLUDE_MAX_LEN)).slice(0, MAX_INCLUDES);
+}
+
+/**
+ * The one write for a changed list: `{ includes }` and nothing else. The first edit of a letter that only had `notes`
+ * writes the list (the fallback item included, as shown) and leaves `notes` where it was.
+ */
+export function includesWrite(next: readonly string[]): { includes: string[] } {
+  return { includes: cleanIncludes(next) };
+}
+
+/** The write for attaching (or replacing) the letter's own copy: its NAME only, and the day it was attached. */
+export function letterFileWrite(name: string, at: Date): { letterFile: string; letterFileAt: string } {
+  return { letterFile: name.trim().slice(0, LETTER_FILE_MAX), letterFileAt: at.toISOString() };
+}

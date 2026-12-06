@@ -549,6 +549,16 @@ export interface ManuscriptVersion {
    * ABSENT means "not recorded". `[]` means "recorded: mentions none". At most 12 (firestore.rules).
    */
   compIds?: string[];
+  /**
+   * Query letters v6 (5 Dec): what goes into the letter, in order ("Opens with the hook", "Short bio to close"). Absent means
+   * not recorded, and the page shows the old `notes` ("How it's structured") as its one item until the first edit writes
+   * this list. `notes` is never deleted. At most 24 items (firestore.rules); the client caps each at 2,000 characters.
+   */
+  includes?: string[];
+  /** Query letters v6: a copy of the letter kept on the letter, BY NAME ONLY (at most 256), as `Query.sentLetterFile` is. */
+  letterFile?: string;
+  /** Query letters v6: when `letterFile` was attached (ISO). */
+  letterFileAt?: string;
   contentDraft?: string; // the pasted/typed text body (reused as the v1 "Paste" content for text mode)
   // Authoring fields (redesign). `contentType` selects the mode: 'text' uses contentDraft, 'link' uses
   // contentLink; 'file' is reserved (v1 renders Attach-file as a disabled "coming soon" — no Storage).

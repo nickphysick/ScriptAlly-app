@@ -271,7 +271,13 @@ service cloud.firestore {
       // Query letters v1 (6 Nov): the letter this one was written from, and what changed (1–8 short lines; each line's
       // length is the client's, as Versions' changes are). Both optional, letters only by the client.
       && (!data.keys().hasAny(['parentId']) || (data.parentId is string && data.parentId.size() <= 128))
-      && (!data.keys().hasAny(['changes']) || (data.changes is list && data.changes.size() <= 8));
+      && (!data.keys().hasAny(['changes']) || (data.changes is list && data.changes.size() <= 8))
+      // Query letters v6 (5 Dec): what the letter includes, in order (a list, at most 24; each item's length is the
+      // client's, as `changes` is), and a copy of the letter kept BY NAME ONLY (at most 256, as Query.sentLetterFile)
+      // with the day it was attached. All three optional; absent = not recorded.
+      && (!data.keys().hasAny(['includes']) || (data.includes is list && data.includes.size() <= 24))
+      && (!data.keys().hasAny(['letterFile']) || (data.letterFile is string && data.letterFile.size() <= 256))
+      && (!data.keys().hasAny(['letterFileAt']) || (data.letterFileAt is string && data.letterFileAt.size() <= 64));
     }
 
     function isValidPackage(data, userId) {
@@ -1160,7 +1166,7 @@ service cloud.firestore {
           // be perfectly validated above and still be undeployable, because isValidVersion runs on
           // every write while hasOnly runs only on updates. Archiving IS an update and nothing else,
           // so leaving it out here would deny every archive silently while the validator said yes.
-          incoming().diff(existing()).affectedKeys().hasOnly(['versionName', 'fileAttached', 'fileName', 'contentDraft', 'notes', 'contentType', 'contentLink', 'wordCount', 'status', 'bookVersionId', 'compIds', 'changes'])
+          incoming().diff(existing()).affectedKeys().hasOnly(['versionName', 'fileAttached', 'fileName', 'contentDraft', 'notes', 'contentType', 'contentLink', 'wordCount', 'status', 'bookVersionId', 'compIds', 'changes', 'includes', 'letterFile', 'letterFileAt'])
         );
       }
 
