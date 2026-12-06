@@ -1088,11 +1088,18 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             onExit={leaveSettings}
             plan={planColumn(entitlement)}
           />
-          {/* ══ SIDEBAR LAYOUT v1 — THE FOOT, the rail's three slots at the rail's heights: a hairline the row's width,
-              12px, the manuscript (52), Feedback (58), the account (48), 14px off the bottom. The founding-member card
-              and the collapsed icon form are retired: Feedback is the outlined Give feedback button with its BETA tag,
-              at every window height. "See your notes" left with the card; Your notes stays in the account menu. ══ */}
+          {/* ══ MANUSCRIPT FOOT v1 — THE FOOT, the rail's slots at the rail's heights, in the visual order (so the tab
+              order matches): Feedback (46), 16, a hairline the row's width, 16, the manuscript (54), 8, the account (48),
+              8 off the bottom. Feedback is the outlined Give feedback button with its BETA tag, at every window height;
+              Your notes stays in the account menu. ══ */}
           <div className="ws-sfoot" data-sbl="foot">
+          {onOpenFeedback && (
+            <div className="ws-sslot ws-sslot--fb ws-fbk" data-sbl="fb" data-shell="feedback">
+              <button ref={fbAnchor} type="button" className="ws-fbb" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
+                {FEEDBACK_ICON}<span className="ws-fbb-l">Give feedback</span><em>BETA</em>
+              </button>
+            </div>
+          )}
           <div className="ws-srule" data-sbl="rule" aria-hidden="true" />
           <div className="ws-sslot ws-sslot--ms" data-sbl="ms">
             <BarSwitcher
@@ -1106,13 +1113,6 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
               onOpenActive={() => { if (activeMs) onNavigatePath(manuscriptViewHref(activeMs.id)); }}
             />
           </div>
-          {onOpenFeedback && (
-            <div className="ws-sslot ws-sslot--fb ws-fbk" data-sbl="fb" data-shell="feedback">
-              <button ref={fbAnchor} type="button" className="ws-fbb" data-probe="feedback" onClick={onOpenFeedback} aria-expanded={feedbackOpen}>
-                {FEEDBACK_ICON}<span className="ws-fbb-l">Give feedback</span><em>BETA</em>
-              </button>
-            </div>
-          )}
 
           <div className="ws-sslot ws-sslot--me ws-pfoot" data-sbl="me">
             {/* v3: the hairline is the user row's own `border-top` now — one element drawing its own

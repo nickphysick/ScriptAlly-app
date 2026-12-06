@@ -119,28 +119,31 @@
     box-shadow: 0 0 0 2px var(--ink-shell);
   }
 
-  /* ── the foot (sidebar layout v1): a 32px hairline on the axis, 12px, then three slots — manuscript 52, Feedback 58,
-     account 48 — and 14px under them. The full sidebar's foot has the same slots at the same heights. ── */
-  .wsr-footer { flex: none; margin-top: auto; padding: 0 0 14px; display: flex; flex-direction: column; align-items: center; }
-  .wsr-rule { flex: none; width: 32px; height: 1px; margin-bottom: 12px; background: rgba(var(--ink-cream-rgb), 0.14); }
-  .wsr-slot { flex: none; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
-  .wsr-slot--ms { height: 52px; }
-  .wsr-slot--fb { height: 58px; }
-  .wsr-slot--me { height: 48px; align-items: center; }
+  /* ── the foot (manuscript foot v1, ref design-refs/manuscript-foot-v1/): Feedback 46, 16, a 32px hairline on the
+     axis, 16, the manuscript 54, 8, the account 48, and 8 under it. The full sidebar's foot has the same slots at the
+     same heights, so nothing in it moves when the sidebar opens. Every control is centred in its slot. ── */
+  .wsr-footer { flex: none; margin-top: auto; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center; }
+  .wsr-rule { flex: none; width: 32px; height: 1px; margin: 16px 0; background: rgba(var(--ink-cream-rgb), 0.14); }
+  .wsr-slot { flex: none; width: 100%; display: flex; justify-content: center; align-items: center; }
+  .wsr-slot--fb { height: 46px; }
+  .wsr-slot--ms { height: 54px; }
+  .wsr-slot--me { height: 48px; margin-top: 8px; }
+  /* ⚠️ THE FEEDBACK ICON BOX IS THE REF'S 32×30 (it was 42×34): the 46px slot holds a 30px box, 4px and the 11.5px
+     label (45.5); the old box (50.5 with its label) overflowed it. Colour, ring and behaviour are unchanged. */
   .wsr .wsr-fb {
-    flex: none; margin: 3px 0 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    flex: none; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
     border: 0; background: transparent; cursor: pointer; padding: 0;
   }
   .wsr-fbi {
-    position: relative; width: 42px; height: 34px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--ink-terra);
+    position: relative; width: 32px; height: 30px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--ink-terra);
     color: var(--ink-terra); display: grid; place-items: center; transition: background-color 0.14s ease;
   }
   .wsr-fb:hover .wsr-fbi { background: rgba(var(--ink-terra-rgb), 0.1); }
-  .wsr-fbi svg { width: 17px; height: 17px; }
+  .wsr-fbi svg { width: 16px; height: 16px; }
   .wsr-fbi i { position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-terra); box-shadow: 0 0 0 2px var(--ink-shell); }
   .wsr-t { font: 600 11.5px/1 var(--sp-serif); color: var(--ink-terra); }
   .wsr .wsr-av {
-    width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center;
+    width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center;
     background: rgba(var(--ink-cream-rgb), 0.1); color: var(--ink-cream);
     font: 600 12px/1 "Inter", system-ui, sans-serif; cursor: pointer;
   }
@@ -224,14 +227,15 @@
      take the serif. */
   .ws-panel .set-plank, .ws-panel .set-plannote, .ws-panel .set-planlink, .ws-panel .set-planlink span,
   .ws-panel .ws-pldot { font-family: var(--sp-serif); }
-  /* ── THE FOOT (sidebar layout v1): the rail's slots at the rail's heights, so nothing in it moves when the sidebar
-     opens. The hairline runs the row's width; the Feedback button's icon and the avatar sit on the icon axis. ── */
-  .ws-panel .ws-pin .ws-sfoot { flex: none; margin-top: auto; padding-bottom: 14px; display: flex; flex-direction: column; }
-  .ws-panel .ws-pin .ws-srule { flex: none; height: 1px; margin-bottom: 12px; background: rgba(var(--ink-cream-rgb), 0.14); }
+  /* ── THE FOOT (manuscript foot v1): the rail's slots at the rail's heights — Feedback 46, 16, the hairline, 16, the
+     manuscript 54, 8, the account 48, 8 — so nothing in it moves when the sidebar opens. The hairline runs the row's
+     width; the Feedback button's icon and the avatar sit on the icon axis. ── */
+  .ws-panel .ws-pin .ws-sfoot { flex: none; margin-top: auto; padding-bottom: 8px; display: flex; flex-direction: column; }
+  .ws-panel .ws-pin .ws-srule { flex: none; height: 1px; margin: 16px 0; background: rgba(var(--ink-cream-rgb), 0.14); }
   .ws-panel .ws-pin .ws-sslot { flex: none; box-sizing: border-box; width: 100%; min-width: 0; }
-  .ws-panel .ws-pin .ws-sslot--ms { height: 52px; }
-  .ws-panel .ws-pin .ws-sslot--fb { height: 58px; display: flex; align-items: center; margin: 0; padding: 0; }
-  .ws-panel .ws-pin .ws-sslot--me { height: 48px; margin: 0; }
+  .ws-panel .ws-pin .ws-sslot--fb { height: 46px; display: flex; align-items: center; margin: 0; padding: 0; }
+  .ws-panel .ws-pin .ws-sslot--ms { height: 54px; }
+  .ws-panel .ws-pin .ws-sslot--me { height: 48px; margin: 8px 0 0; }
   /* Give feedback: the outlined button with its BETA tag, 40px, at every window height; its 16px icon centred on the
      axis (12 + 20 + 8 = 40) */
   .ws-panel .ws-pin .ws-fbb { display: flex; height: 40px; padding: 0 12px 0 20px; gap: 12px; }

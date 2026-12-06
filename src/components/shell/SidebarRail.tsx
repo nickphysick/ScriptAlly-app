@@ -186,12 +186,10 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
           );
         })}
       </nav>
-      {/* ══ SIDEBAR LAYOUT v1 — THE FOOT, the same three slots in both states (the full sidebar's is WorkspaceShell's):
-          a hairline, then the manuscript (52), Feedback (58) and the account (48), 14px off the bottom. It comes after
-          both navs in the DOM, so the tab order is the visual order. SBL1-A5/B1 measure it. */}
+      {/* ══ MANUSCRIPT FOOT v1 — THE FOOT, the same slots in both states (the full sidebar's is WorkspaceShell's):
+          Feedback (46), 16, a hairline, 16, the manuscript (54), 8, the account (48), 8 off the bottom. It comes after
+          both navs in the DOM, in the visual order, so the tab order is the visual order. MF-A1/A2/A3 measure it. */}
       <div className="wsr-footer" data-sbl="foot">
-        <div className="wsr-rule" data-sbl="rule" aria-hidden="true" />
-        <div className="wsr-slot wsr-slot--ms" data-sbl="ms">{switcher}</div>
         {onFeedback && (
           <div className="wsr-slot wsr-slot--fb" data-sbl="fb">
             <button ref={feedbackRef} type="button" className="wsr-fb" data-probe="feedback-rail" onClick={onFeedback} aria-expanded={feedbackOpen} aria-label="Give feedback" {...tip("Give feedback")}>
@@ -200,6 +198,8 @@ export const SidebarRailView: React.FC<SidebarRailProps & { rm: RailMenuApi }> =
             </button>
           </div>
         )}
+        <div className="wsr-rule" data-sbl="rule" aria-hidden="true" />
+        <div className="wsr-slot wsr-slot--ms" data-sbl="ms">{switcher}</div>
         <div className="wsr-slot wsr-slot--me wsr-foot" data-sbl="me">
           <button type="button" className="wsr-av" aria-haspopup="menu" aria-label="Account" onClick={(e) => onAccount?.(e.currentTarget)} {...tip(who || "Account", planLabel)}>
             {initials}

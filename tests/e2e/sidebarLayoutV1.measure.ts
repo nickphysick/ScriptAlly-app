@@ -300,7 +300,8 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       expect(probs).toEqual([]);
     });
 
-    test(`SBL1-B1 ${name}: both states read nav, hairline, manuscript, Feedback, account — nothing of the manuscript above the nav`, async ({ page }) => {
+    /* manuscript foot v1 (6 Dec) rewrote this lock's order: Feedback, hairline, manuscript, account (MF-A1 holds the foot's own order) */
+    test(`SBL1-B1 ${name}: both states read nav, Feedback, hairline, manuscript, account — nothing of the manuscript above the nav`, async ({ page }) => {
       await open(page, "/dashboard", vp);
       const probs: string[] = [];
       for (const st of ["rail", "expanded"]) {
@@ -308,7 +309,7 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
         const L = await readLayer(page);
         console.log(`[SBL1-B1] ${name} ${st}`, JSON.stringify(L.order), "msAboveNav", L.msAboveNav);
         const names = L.order.map((o) => o.name);
-        if (names.join(",") !== "nav,rule,ms,fb,me") probs.push(`${st}: DOM order ${names.join(",")}`);
+        if (names.join(",") !== "nav,fb,rule,ms,me") probs.push(`${st}: DOM order ${names.join(",")}`);
         const tops = L.order.map((o) => o.top);
         if (tops.some((t, i) => i > 0 && t < tops[i - 1])) probs.push(`${st}: visual order ${L.order.map((o) => `${o.name}@${o.top.toFixed(0)}`).join(",")}`);
         if (L.msAboveNav) probs.push(`${st}: a manuscript control sits above the nav`);
@@ -322,7 +323,8 @@ test.describe("sidebar layout v1 — SBL1 locks", () => {
       for (const st of ["rail", "expanded"]) {
         if (st === "expanded") await expand(page);
         const L = await readLayer(page);
-        const footTop = L.rule?.t ?? L.ms?.t ?? 0;
+        /* manuscript foot v1: Feedback is the foot's first slot now */
+        const footTop = Math.min(...[L.fb?.t, L.rule?.t, L.ms?.t].filter((t): t is number => t !== undefined));
         const lastRow = L.navRows[L.navRows.length - 1];
         console.log(`[SBL1-B2] ${name} ${st}`, JSON.stringify({ clip: L.navClip, footTop, lastRow, fade: L.fadeShown, rows: L.navRows.length }));
         if (!L.rule) probs.push(`${st}: no hairline`);

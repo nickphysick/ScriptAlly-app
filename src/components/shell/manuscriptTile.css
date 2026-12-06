@@ -28,7 +28,7 @@
 
   /* ── the rail: the tile and its label, in the foot's 52px slot ── */
   .wsr .wsr-msb {
-    margin: 3px 0 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+    margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
   .wsr .wsr-msb .wsr-lbl { color: rgba(var(--ink-cream-rgb), 0.58); }
@@ -41,7 +41,7 @@
   /* ── the full sidebar: the 52px foot row ── */
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side { margin: 0; width: 100%; }
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn {
-    height: 52px; padding: 0 8px 0 10px; gap: 10px; border-radius: 10px;
+    height: 54px; padding: 0 8px 0 10px; gap: 10px; border-radius: 10px;
     background: transparent; box-shadow: none;
   }
   .ws-panel .ws-pin .ws-sslot--ms .ws-ms--side .ws-ms-btn:hover { background: rgba(var(--ink-cream-rgb), 0.06); box-shadow: none; }
