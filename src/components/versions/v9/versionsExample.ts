@@ -2,8 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Versions v9 — the day-one example's fixed data (design-refs/versions-v9, the "Tweak it. Send it. See what lands."
- * panel). Three versions of "The Glass Orchard" and their 35 queries, copied from the ref's own seeded generator (its
+ * Versions v9 → v11 — the day-one pictures' fixed data (first drawn for design-refs/versions-v9's example panel; v11's
+ * day one draws its list, open version and batches from it). Three versions of "The Glass Orchard" and their 35 queries, copied from the ref's own seeded generator (its
  * `PRESET.every()`, run once, then renamed and re-counted as the ref's day-one block does).
  *
  * ⚠️ NEVER THE WRITER'S DATA AND NEVER FIRESTORE. Everything here is a constant; `exampleModel()` builds a manuscript,
@@ -11,6 +11,9 @@
  *    the example's columns are drawn by the real model (Original 1 of 14, Wedding first 3 of 12, Shorter first
  *    chapter 3 of 9; locked in versionsExample.test.ts).
  * ⚠️ FIXED CLOCK: `buildRows` is given the example's own "now" (EXAMPLE_NOW), never Date.now().
+ * Versions v11 (6 Dec) re-dated the sent days to the v11 reference's batches (design-refs/versions-v11, the day-one
+ * "See what lands." picture): Original 13 May · 28 May – 2 Jun · 11–15 Jun; Wedding first 6–10 Jul · 12–16 Aug;
+ * Shorter first chapter 3–9 Oct · 28 Oct – 2 Nov. Agents, stages, replies and counts are unchanged.
  */
 import { ActivityType, QueryStatus, type Activity, type Agent, type BookVersion, type Manuscript, type Query, type QueryMaterial } from "../../../types";
 import { buildRows, type AnalyticsRow } from "../../../lib/analytics";
@@ -44,41 +47,41 @@ const SAMPLES: Record<string, Pick<QueryMaterial, "type" | "quantity">> = {
  *  days to the reply (null: none yet), the sample, then (ps a partial of 100 pages sent · fs the full sent)] */
 type Row = [1 | 2 | 3, string, string, "c" | "pr" | "fr" | "q", string, number | null, string, "ps" | "fs" | null];
 const QUERIES: Row[] = [
-  [1, "Harriet Ward", "Greenway Literary", "c", "2026-05-15", 38, "First three chapters", null],
-  [1, "Tom Hale", "Harbour Lane Literary", "c", "2026-06-01", 28, "First three chapters", null],
-  [1, "Priya Lindqvist", "Whitlock & Rowe", "c", "2026-06-02", 32, "First three chapters", null],
-  [1, "Ellis Quill", "Stone & Abbey", "c", "2026-06-02", 36, "First three chapters", null],
-  [1, "Naomi Coyle", "Tideway Literary", "c", "2026-06-03", 36, "First 50 pages", null],
-  [1, "Ben Jessop", "The Orchard Agency", "c", "2026-06-05", 41, "First 10 pages", null],
-  [1, "Ruth Rudd", "Mercer & Quill", "pr", "2026-06-05", 36, "First three chapters", "ps"],
-  [1, "Isla Nair", "Calder Agency", "c", "2026-06-05", 39, "First 50 pages", null],
-  [1, "Dan Sinclair", "Finch Row", "q", "2026-06-12", null, "First three chapters", null],
-  [1, "Maya Whitcombe", "Tidewater Agency", "q", "2026-06-13", null, "First 50 pages", null],
-  [1, "Joss Mercer", "Farrow Agency", "q", "2026-06-14", null, "First 5 pages", null],
-  [1, "Carys Briar", "Hale & Rowe", "c", "2026-06-15", 27, "First 10 pages", null],
-  [1, "Owen Ingram", "Northbank Agency", "q", "2026-06-20", null, "First three chapters", null],
-  [1, "Leah Penhale", "Lowe & Marsh", "q", "2026-06-26", null, "First three chapters", null],
-  [2, "Kit Ashby", "Ward & Finch", "c", "2026-07-18", 21, "First 50 pages", null],
-  [2, "Marcus Whitlock", "North Quay Agency", "c", "2026-07-19", 28, "First three chapters", null],
-  [2, "Freya Dalgleish", "Bowen Books", "c", "2026-07-20", 28, "First 5 pages", null],
-  [2, "Clara Kapoor", "Bell & Okafor", "c", "2026-07-29", 19, "First 50 pages", null],
-  [2, "Rosa Abbott", "Fenwick Marsh", "pr", "2026-08-04", 17, "First three chapters", null],
-  [2, "Imogen Holt", "Vale & Hart", "q", "2026-08-04", null, "First 50 pages", null],
-  [2, "Tobias Orrin", "Greenway Literary", "q", "2026-08-09", null, "First three chapters", null],
-  [2, "Hattie Lowe", "Harbour Lane Literary", "q", "2026-08-11", null, "First 50 pages", null],
-  [2, "Gwen Grant", "Whitlock & Rowe", "c", "2026-08-16", 23, "First three chapters", null],
-  [2, "Dev Farrow", "Stone & Abbey", "fr", "2026-08-19", 23, "First three chapters", "fs"],
-  [2, "Anna Harlow", "Tideway Literary", "pr", "2026-09-04", 23, "First three chapters", "ps"],
-  [2, "Luca Yardley", "The Orchard Agency", "q", "2026-09-14", null, "First three chapters", null],
-  [3, "Nell Garrow", "Mercer & Quill", "fr", "2026-10-04", 28, "First three chapters", null],
-  [3, "Rhys Noakes", "Calder Agency", "c", "2026-10-28", 14, "First 5 pages", null],
-  [3, "Tess Venn", "Finch Row", "pr", "2026-10-31", 20, "First three chapters", "ps"],
-  [3, "Hugo Pemberton", "Tidewater Agency", "q", "2026-11-01", null, "First three chapters", null],
-  [3, "Mina Stone", "Farrow Agency", "pr", "2026-11-05", 26, "First three chapters", null],
-  [3, "Seth Oyelaran", "Hale & Rowe", "q", "2026-11-08", null, "First 5 pages", null],
-  [3, "Orla Vane", "Northbank Agency", "q", "2026-11-13", null, "First 10 pages", null],
-  [3, "Jude Fenn", "Lowe & Marsh", "q", "2026-11-20", null, "First 5 pages", null],
-  [3, "Bea Maddox", "Ward & Finch", "q", "2026-11-21", null, "First three chapters", null],
+  [1, "Harriet Ward", "Greenway Literary", "c", "2026-05-13", 38, "First three chapters", null],
+  [1, "Tom Hale", "Harbour Lane Literary", "c", "2026-05-28", 28, "First three chapters", null],
+  [1, "Priya Lindqvist", "Whitlock & Rowe", "c", "2026-05-29", 32, "First three chapters", null],
+  [1, "Ellis Quill", "Stone & Abbey", "c", "2026-05-29", 36, "First three chapters", null],
+  [1, "Naomi Coyle", "Tideway Literary", "c", "2026-05-30", 36, "First 50 pages", null],
+  [1, "Ben Jessop", "The Orchard Agency", "c", "2026-05-31", 41, "First 10 pages", null],
+  [1, "Ruth Rudd", "Mercer & Quill", "pr", "2026-05-31", 36, "First three chapters", "ps"],
+  [1, "Isla Nair", "Calder Agency", "c", "2026-06-01", 39, "First 50 pages", null],
+  [1, "Dan Sinclair", "Finch Row", "q", "2026-06-01", null, "First three chapters", null],
+  [1, "Maya Whitcombe", "Tidewater Agency", "q", "2026-06-02", null, "First 50 pages", null],
+  [1, "Joss Mercer", "Farrow Agency", "q", "2026-06-02", null, "First 5 pages", null],
+  [1, "Carys Briar", "Hale & Rowe", "c", "2026-06-11", 27, "First 10 pages", null],
+  [1, "Owen Ingram", "Northbank Agency", "q", "2026-06-13", null, "First three chapters", null],
+  [1, "Leah Penhale", "Lowe & Marsh", "q", "2026-06-15", null, "First three chapters", null],
+  [2, "Kit Ashby", "Ward & Finch", "c", "2026-07-06", 21, "First 50 pages", null],
+  [2, "Marcus Whitlock", "North Quay Agency", "c", "2026-07-06", 28, "First three chapters", null],
+  [2, "Freya Dalgleish", "Bowen Books", "c", "2026-07-07", 28, "First 5 pages", null],
+  [2, "Clara Kapoor", "Bell & Okafor", "c", "2026-07-07", 19, "First 50 pages", null],
+  [2, "Rosa Abbott", "Fenwick Marsh", "pr", "2026-07-08", 17, "First three chapters", null],
+  [2, "Imogen Holt", "Vale & Hart", "q", "2026-07-08", null, "First 50 pages", null],
+  [2, "Tobias Orrin", "Greenway Literary", "q", "2026-07-09", null, "First three chapters", null],
+  [2, "Hattie Lowe", "Harbour Lane Literary", "q", "2026-07-10", null, "First 50 pages", null],
+  [2, "Gwen Grant", "Whitlock & Rowe", "c", "2026-07-10", 23, "First three chapters", null],
+  [2, "Dev Farrow", "Stone & Abbey", "fr", "2026-08-12", 23, "First three chapters", "fs"],
+  [2, "Anna Harlow", "Tideway Literary", "pr", "2026-08-14", 23, "First three chapters", "ps"],
+  [2, "Luca Yardley", "The Orchard Agency", "q", "2026-08-16", null, "First three chapters", null],
+  [3, "Nell Garrow", "Mercer & Quill", "fr", "2026-10-03", 28, "First three chapters", null],
+  [3, "Rhys Noakes", "Calder Agency", "c", "2026-10-06", 14, "First 5 pages", null],
+  [3, "Tess Venn", "Finch Row", "pr", "2026-10-09", 20, "First three chapters", "ps"],
+  [3, "Hugo Pemberton", "Tidewater Agency", "q", "2026-10-28", null, "First three chapters", null],
+  [3, "Mina Stone", "Farrow Agency", "pr", "2026-10-29", 26, "First three chapters", null],
+  [3, "Seth Oyelaran", "Hale & Rowe", "q", "2026-10-30", null, "First 5 pages", null],
+  [3, "Orla Vane", "Northbank Agency", "q", "2026-10-31", null, "First 10 pages", null],
+  [3, "Jude Fenn", "Lowe & Marsh", "q", "2026-11-01", null, "First 5 pages", null],
+  [3, "Bea Maddox", "Ward & Finch", "q", "2026-11-02", null, "First three chapters", null],
 ];
 
 const dayMs = (day: string, plus = 0) => Date.parse(`${day}T12:00:00Z`) + plus * 864e5;

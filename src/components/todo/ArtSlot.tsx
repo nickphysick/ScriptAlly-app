@@ -50,7 +50,7 @@ export type ArtSlotName =
   | "materials-step-manuscript" | "materials-step-versions" | "materials-step-sample"
   | "materials-step-materials" | "materials-step-packages" | "materials-step-query"
   /* Versions v8 (5 Dec): the Making changes card and the two sections under the columns — placeholders */
-  | "versions-making-changes" | "versions-connect" | "versions-went-out";
+  | "versions-batches";
 
 interface SlotBrief {
   /** The illustrator's brief, one line — rendered as the placeholder's own caption. */
@@ -241,21 +241,11 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
     w: 300, h: 225,
     alt: "The Courier hawk lifting off with an envelope in its talons",
   },
-  /* Versions v8 (5 Dec, design-refs/versions-v8): placeholders until the drawings arrive */
-  "versions-making-changes": {
-    caption: "The Scribe at a writing desk",
-    w: 232, h: 120,
-    alt: "The Scribe hawk at a writing desk",
-  },
-  "versions-connect": {
-    caption: "A hawk perched on a branching tree",
+  /* Versions v11 (6 Dec, design-refs/versions-v11): "When they went and where they're at" — a placeholder */
+  "versions-batches": {
+    caption: "the Courier with a mailbag",
     w: 168, h: 112,
-    alt: "A hawk perched on a branching tree",
-  },
-  "versions-went-out": {
-    caption: "The Courier setting off with a satchel",
-    w: 168, h: 112,
-    alt: "The Courier hawk setting off with a satchel",
+    alt: "The Courier hawk with a mailbag",
   },
   "versions-header": {
     caption: "The Versions header — the Scribe writing in his book, cut out, for the navy panel.",

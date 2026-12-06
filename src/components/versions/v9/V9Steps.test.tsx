@@ -34,7 +34,7 @@ describe("Versions v9 — the three steps", () => {
     expect(STAGE_COLOURS.full.band.toLowerCase()).toBe("#b9c9da");
   });
   it("the funnel and its shared scale are gone", () => {
-    for (const f of ["src/components/versions/v7/V7Parts.tsx", "src/components/versions/v7/V7Tree.tsx", "src/components/versions/v8/V8Columns.tsx", "src/components/versions/VersionsV2Page.tsx"]) {
+    for (const f of ["src/components/versions/v7/V7Parts.tsx", "src/components/versions/VersionsV2Page.tsx"]) {
       const s = readFileSync(f, "utf8");
       /* the code, not the comments (V7Parts' header records the deletion by name) */
       const code = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");

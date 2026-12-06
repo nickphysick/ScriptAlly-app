@@ -2,7 +2,7 @@
  {
   "where": "stored, from the version in use, with its change",
   "ok": true,
-  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-05\",\"id\":\"bv-bwb4hgqemxaqasdd\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-2\",\"wordCount\":89100}"
+  "detail": "{\"changes\":[\"Cut chapter nine\"],\"createdDate\":\"2026-12-06\",\"id\":\"bv-afwkbjdxmxchbtwl\",\"kind\":\"revision\",\"name\":\"Shorter middle\",\"num\":6,\"parentId\":\"vv7-ms-bv-2\",\"wordCount\":89100}"
  },
  {
   "where": "the panel closed",
@@ -10,24 +10,24 @@
   "detail": ""
  },
  {
-  "where": "its column is selected",
+  "where": "its tile is selected, and it is open",
   "ok": true,
-  "detail": "{\"sel\":true,\"inBox\":true,\"inPage\":true,\"post\":true,\"postText\":\"Saved\\n5 DEC\"}"
+  "detail": "{\"sel\":true,\"inBox\":true,\"inPage\":true,\"post\":true,\"postText\":\"Saved\\n6 DEC\"}"
  },
  {
-  "where": "its column is in the viewport, sideways and on the page",
+  "where": "the open version is in the viewport",
   "ok": true,
-  "detail": "{\"sel\":true,\"inBox\":true,\"inPage\":true,\"post\":true,\"postText\":\"Saved\\n5 DEC\"}"
+  "detail": "{\"sel\":true,\"inBox\":true,\"inPage\":true,\"post\":true,\"postText\":\"Saved\\n6 DEC\"}"
  },
  {
   "where": "the SAVED postmark is on it",
   "ok": true,
-  "detail": "Saved\n5 DEC"
+  "detail": "Saved\n6 DEC"
  },
  {
   "where": "the cursor is in its \"Add a change\"",
   "ok": true,
-  "detail": "{\"vv9\":null,\"vv8\":\"add-in\",\"col\":\"bv-bwb4hgqemxaqasdd\",\"inEx\":false,\"inPanel\":false}"
+  "detail": "{\"vv9\":null,\"vv8\":\"add-in\",\"col\":\"bv-afwkbjdxmxchbtwl\",\"inEx\":false,\"inPanel\":false}"
  },
  {
   "where": "the toast: \"Shorter middle saved.\"",
@@ -40,7 +40,7 @@
   "detail": "equal"
  },
  {
-  "where": "and its column",
+  "where": "and its tile",
   "ok": true,
   "detail": ""
  }

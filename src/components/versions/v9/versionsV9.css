@@ -32,19 +32,4 @@
 /* in a column: the figure keeps 10 below it; in a tree card: 10 above the steps */
 .vv7 .v8-vfig .v8-fig { margin-bottom: 14px; }
 .vv7 .v8-vfig .v9-stgs { gap: 11px; }
-.vv7 .v7-card .v9-stgs { margin-top: 10px; }
 
-/* ── day one (the ref's `.first1`, `.empty1`, `.exw`): the card under the header, the steps 20 under it, the example
-   84 under them ── */
-.vv7 .v9-first { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 28px 32px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45); }
-.vv7 .v9-first > div:first-child { flex: 1; min-width: 0; }
-.vv7 .v9-first .v9-first-h { font: 400 32px/1.15 var(--sp-type) !important; color: var(--ql5-ink); letter-spacing: 0; text-transform: none; }
-.vv7 .v9-first p { margin-top: 6px; font-size: 17px; color: #5b4f47; }
-.vv7 .v9-first .v8-b1 { height: 48px; padding: 0 24px; }
-.vv7 .v7-dayone { margin-top: 20px; }
-.vv7 .v9-exw { position: relative; margin-top: 84px; padding: 30px 28px 0; border: 1px solid #d8cfc2; border-radius: 20px; background: rgba(255, 255, 255, .4); overflow: hidden; }
-.vv7 .v9-exw > .v8-sec { margin: 0 8px 26px; }
-.vv7 .v9-exw-in { padding-top: 20px; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(#000 66%, transparent 98%); mask-image: linear-gradient(#000 66%, transparent 98%); }
-.vv7 .v9-exw-in .v8-ws { margin-top: 0; }
-.vv7 .v9-exw-in .v8-cols { overflow: hidden; padding-bottom: 0; }
-.vv7 .v9-exw-in .v8-col { height: 720px; }

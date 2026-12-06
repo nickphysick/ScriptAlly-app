@@ -1,0 +1,87 @@
+[
+ {
+  "where": "vv7-ms · Original: \"1 of 14 asked for more\"",
+  "ok": true,
+  "detail": "1 of 14 asked for more"
+ },
+ {
+  "where": "vv7-ms · Original: the steps are 9, 1, 0",
+  "ok": true,
+  "detail": "[9,1,0]"
+ },
+ {
+  "where": "vv7-ms · Prologue cut: \"3 of 12 asked for more\"",
+  "ok": true,
+  "detail": "3 of 12 asked for more"
+ },
+ {
+  "where": "vv7-ms · Prologue cut: the steps are 8, 3, 1",
+  "ok": true,
+  "detail": "[8,3,1]"
+ },
+ {
+  "where": "vv7-ms · Fast-paced opening: \"3 of 9 asked for more\"",
+  "ok": true,
+  "detail": "3 of 9 asked for more"
+ },
+ {
+  "where": "vv7-ms · Fast-paced opening: the steps are 4, 3, 1",
+  "ok": true,
+  "detail": "[4,3,1]"
+ },
+ {
+  "where": "vv7-ms · World-building first: \"0 of 6 asked for more\"",
+  "ok": true,
+  "detail": "0 of 6 asked for more"
+ },
+ {
+  "where": "vv7-ms · World-building first: the steps are 5, 0, 0",
+  "ok": true,
+  "detail": "[5,0,0]"
+ },
+ {
+  "where": "vv7-ms · Dual timeline: \"Not sent yet\" only, no steps",
+  "ok": true,
+  "detail": "Not sent yet · 0"
+ },
+ {
+  "where": "vv7-early · Original: \"1 of 8 asked for more\"",
+  "ok": true,
+  "detail": "1 of 8 asked for more"
+ },
+ {
+  "where": "vv7-early · Original: the steps are 5, 1, 0",
+  "ok": true,
+  "detail": "[5,1,0]"
+ },
+ {
+  "where": "vv7-early · Prologue cut: \"1 of 3 asked for more\"",
+  "ok": true,
+  "detail": "1 of 3 asked for more"
+ },
+ {
+  "where": "vv7-early · Prologue cut: the steps are 1, 1, 0",
+  "ok": true,
+  "detail": "[1,1,0]"
+ },
+ {
+  "where": "vv7-gap · Original: \"1 of 4 asked for more\"",
+  "ok": true,
+  "detail": "1 of 4 asked for more"
+ },
+ {
+  "where": "vv7-gap · Original: the steps are 2, 1, 0",
+  "ok": true,
+  "detail": "[2,1,0]"
+ },
+ {
+  "where": "vv7-gap · Shorter opening: \"1 of 2 asked for more\"",
+  "ok": true,
+  "detail": "1 of 2 asked for more"
+ },
+ {
+  "where": "vv7-gap · Shorter opening: the steps are 1, 1, 0",
+  "ok": true,
+  "detail": "[1,1,0]"
+ }
+]

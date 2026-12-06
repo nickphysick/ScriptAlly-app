@@ -13,7 +13,7 @@
  * ⚠️ lib/brand.tsx names bare spans as the sans and forces h1–h3 with !important: every face here is stated with
  *    !important on a two-class selector, and inheritance is handed back once with `:where`.
  */
-.vv7, .v7j, .v7-hp {
+.vv7, .v7j {
   --ql5-ink: var(--sp-ink); --ql5-navy: var(--sp-anthracite); --ql5-cream: #f4eee5; --ql5-paper: #f4f0e8;
   --ql5-line: #dfd7ca; --ql5-line2: #ece5da; --ql5-berry: #8f4a5a; --ql5-mut: var(--sp-muted); --ql5-quiet: var(--sp-quiet);
   --ql5-body: #3d332d; --ql5-rust: var(--sp-rust); --ql5-rose: #c98a96;
@@ -31,8 +31,7 @@
 .vv7[data-tier="free"] .v7-under { filter: blur(2.5px) grayscale(.2); opacity: .42; pointer-events: none; user-select: none; }
 .vv7 .v7-lockhost { position: static; }
 .vv7 .v7-sheet { margin-top: 40px; padding: var(--sp-rc-pad, 8px); background: #fff; border-radius: var(--sp-rc-r, 20px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); scroll-margin-top: 96px; }
-.vv7 .v7-sheet > .ql5-open, .vv7 .v7-sheet > .v7-tl { margin: 0; border-radius: var(--sp-rc-in-r, 13px); box-shadow: inset 0 0 0 1px var(--ql5-line); }
-.vv7 .v7-shelf { margin-top: 40px; }
+.vv7 .v7-sheet > .ql5-open { margin: 0; border-radius: var(--sp-rc-in-r, 13px); box-shadow: inset 0 0 0 1px var(--ql5-line); }
 
 
 /* ── the version disc ── */
@@ -44,75 +43,11 @@
 .vv7 .v7-vn--xs, .v7j .v7-vn--xs { width: 24px; height: 24px; font-size: 13px !important; padding-top: 1px; background: #efe9dd; box-shadow: none; }
 .vv7 .v7-vn.on { background: var(--ql5-navy); color: var(--ql5-cream); box-shadow: none; }
 
-/* ── the family tree ── */
-.vv7 .v7-trw { overflow-x: auto; overflow-y: hidden; padding: 20px 6px 12px; }
-.vv7 .v7-tree { position: relative; }
-.vv7 .v7-lines { position: absolute; inset: 0; overflow: visible; fill: none; pointer-events: none; }
-.vv7 .v7-ln { stroke: #c9c0b2; stroke-width: 2; stroke-linecap: round; }
-.vv7 .v7-ln.on { stroke: var(--ql5-navy); stroke-width: 3; }
-.vv7 .v7-ln.hov { stroke: var(--ql5-navy); stroke-width: 4; }
-.vv7 .v7-hit { stroke: transparent; stroke-width: 24; pointer-events: stroke; cursor: pointer; }
-.vv7 .v7-card { position: absolute; display: flex; flex-direction: column; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--ql5-line), 0 4px 16px rgba(42, 58, 82, .06); transition: box-shadow .2s, transform .2s; }
-.vv7 .v7-card:has(> .v7-card-hit:hover) { box-shadow: inset 0 0 0 1px #b9ad9e, 0 8px 20px rgba(42, 58, 82, .1); }
-/* selected: a lift and a ring, no pointer arrow */
-.vv7 .v7-card.is-sel { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #cfc5b7, 0 0 0 3px rgba(42, 58, 82, .16), 0 16px 30px -14px rgba(42, 58, 82, .38); }
-.vv7 .v7-card-hit { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: inherit; background: none; }
-.vv7 .v7-card-hit:focus-visible { outline-offset: 3px; }
-.vv7 .v7-band { flex: none; display: flex; align-items: center; gap: 12px; height: 76px; padding: 10px 14px 8px 16px; background: #efe9dd; border-radius: 16px 16px 0 0; }
-.vv7 .v7-card.use .v7-band { background: var(--ql5-navy); color: var(--ql5-cream); }
-.vv7 .v7-card.use .v7-vn { background: var(--ql5-cream); box-shadow: none; }
-.vv7 .v7-card .v7-name { min-width: 0; max-height: 48px; font: 400 20px/24px var(--sp-type) !important; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vv7 .v7-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px 16px 10px; }
-.vv7 .v7-fig { display: block; height: 32px; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15.5px; color: var(--ql5-mut); }
-.vv7 .v7-fig b { font: 400 30px/32px var(--sp-type) !important; color: var(--ql5-ink); }
-.vv7 .v7-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding-top: 8px; border-top: 1px dashed #e3dbcf; font-size: 14.5px; color: var(--ql5-mut); white-space: nowrap; }
-.vv7 .v7-chl, .vv7 .v7-use { position: relative; z-index: 2; }
-.vv7 .v7-chl { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ql5-navy); font: 600 14.5px/1.3 var(--sp-serif) !important; text-decoration: underline; text-decoration-color: rgba(42, 58, 82, .4); text-underline-offset: 3px; }
-.vv7 .v7-chl:hover, .vv7 .v7-chl:focus-visible { text-decoration-color: var(--ql5-navy); }
+/* ── v7's family tree and timeline: deleted with V7Tree and V7Timeline (Versions v11, 6 Dec) ── */
 .vv7 .v7-use { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--ql5-navy); color: var(--ql5-cream); font: 600 14px/1 var(--sp-serif) !important; white-space: nowrap; }
 .vv7 .v7-use svg { width: 12px; height: 12px; }
 .vv7 .v7-use .ql5-chev { width: 10px; height: 10px; margin-left: 2px; }
 .vv7 .v7-use.is-live:hover { box-shadow: 0 0 0 2px rgba(42, 58, 82, .25); }
-
-/* what changed, on hover (QlPop's look at the ref's 320) */
-.ql5-pop.v7-hp { width: 320px; padding: 14px 16px 12px; pointer-events: none; }
-.ql5-pop.v7-hp p { margin-bottom: 8px; }
-.v7-fl-c { position: relative; margin: 0 0 0 27px; padding: 10px 0 10px 24px; border-left: 2px solid #aab0bd; list-style: none; }
-.v7-fl-c li { position: relative; padding: 3px 0; font-size: 15.5px; line-height: 1.4; color: var(--ql5-body); }
-.v7-fl-c li::before { content: ""; position: absolute; left: -30px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ql5-navy); }
-.v7-fl-c .none { font-style: italic; color: var(--ql5-quiet); }
-.v7-hp .v7-fl-c { margin: 0 0 0 5px; padding: 2px 0 2px 20px; }
-.v7-hp .v7-fl-c li::before { left: -26px; }
-
-/* ── "When each version went out" ── */
-.vv7 .v7-tl { padding: 18px 22px 14px; background: #fff; }
-.vv7 .v7-tl .v7-tl-t { font-size: 20px !important; line-height: 1.2 !important; }
-.vv7 .v7-tl-g { margin-top: 10px; }
-.vv7 .v7-tl-ax, .vv7 .v7-tl-r { display: grid; grid-template-columns: 236px minmax(0, 1fr) 12px; align-items: center; }
-.vv7 .v7-tl-ax { height: 26px; font-size: 14px; color: var(--ql5-quiet); }
-.vv7 .v7-tl-ax > div { position: relative; height: 100%; }
-.vv7 .v7-tl-ax > div span { position: absolute; top: 4px; padding-left: 6px; white-space: nowrap; }
-.vv7 .v7-tl-ax > div .today { right: -18px; padding: 0; color: var(--sp-rust); font-weight: 600; }
-.vv7 .v7-tl-r { width: 100%; min-height: 62px; padding: 0; border: 0; border-top: 1px solid var(--ql5-line2); background: none; text-align: left; }
-.vv7 .v7-tl-r:hover { background: #faf7f1; }
-.vv7 .v7-tl-r[aria-pressed="true"] { background: #f6f1e9; }
-.vv7 .v7-tl-n { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 8px; min-width: 0; }
-.vv7 .v7-tl-n b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15.5px/1.25 var(--sp-serif); }
-.vv7 .v7-tl-tk { position: relative; height: 62px; border-right: 1.5px solid var(--sp-rust); }
-.vv7 .v7-tl-tk .mo { position: absolute; top: 0; bottom: 0; width: 1px; background: #f0eae0; }
-.vv7 .v7-tl-tk .sp { position: absolute; top: 22px; height: 18px; border-radius: 9px; background: #efe9dd; }
-.vv7 .v7-tl-tk .sv { position: absolute; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ql5-navy); }
-.vv7 .v7-tl-tk .sv::before { content: ""; position: absolute; left: -4px; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--ql5-navy); }
-.vv7 .v7-tl-tk .ql5-mk.v7-tl-mk { position: absolute; width: 18px; height: 18px; margin-left: -9px; }
-.vv7 .v7-tl-tk .ns { position: absolute; top: 20px; padding-left: 14px; font-size: 14px; color: var(--ql5-quiet); white-space: nowrap; }
-.vv7 .v7-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--ql5-line2); font-size: 14px; color: var(--ql5-mut); }
-.vv7 .v7-key > span { display: inline-flex; align-items: center; gap: 6px; }
-.vv7 .v7-key .ql5-mk { width: 22px; height: 22px; }
-.vv7 .v7-key .svk { display: inline-block; position: relative; width: 10px; height: 18px; }
-.vv7 .v7-key .svk::before { content: ""; position: absolute; left: 4px; top: 2px; bottom: 0; width: 2px; background: var(--ql5-navy); }
-.vv7 .v7-key .svk::after { content: ""; position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ql5-navy); }
-.vv7 .v7-key .spk { display: inline-block; width: 26px; height: 12px; border-radius: 6px; background: #efe9dd; }
-
 /* ── the journeys (Query letters' panel; the ref's `.jq` inputs, `.pulled`, `.pkw`) ── */
 .v7j :where(p) { margin: 0; }
 .v7j input.v7j-in { display: block; width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 10px; outline: none; background: #fff; box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .18); font: 400 17px/1 var(--sp-serif); color: var(--sp-ink); }
@@ -127,12 +62,6 @@
 .v7j .ql5-cp.v7j-cp[aria-pressed="true"] .v7-vn { background: var(--ql5-cream); color: var(--ql5-navy); }
 .v7j .v7j-late { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--sp-muted); }
 
-@media (max-width: 1319.98px) {
-  .vv7 .v7-tl-ax, .vv7 .v7-tl-r { grid-template-columns: 200px minmax(0, 1fr) 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vv7 .v7-card { transition: none; }
-}
 
 /* the Archive popover's two buttons (ref `.pop .row2`); the popover is portalled to <body>, so not under .vv7 */
 .ql5-pop .v7-pop-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }

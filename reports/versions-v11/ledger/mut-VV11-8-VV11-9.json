@@ -1,0 +1,62 @@
+[
+ {
+  "where": "vv7-ms · Original: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-ms · Prologue cut: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-ms · Fast-paced opening: carries \"Most asked for more\"",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "vv7-ms · World-building first: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-ms · Dual timeline: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-ms: no tile carries the tag",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "vv7-early · Original: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-early · Prologue cut: carries \"Most asked for more\"",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "vv7-early: no tile carries the tag",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "vv7-gap · Original: does not carry \"Most asked for more\"",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "vv7-gap · Shorter opening: carries \"Most asked for more\"",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "vv7-gap: no tile carries the tag",
+  "ok": true,
+  "detail": ""
+ }
+]

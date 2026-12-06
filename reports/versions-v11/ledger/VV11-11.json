@@ -1,0 +1,22 @@
+[
+ {
+  "where": "starts on The changes, another version open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the block selects Original",
+  "ok": true,
+  "detail": "vv7-ms-bv-0"
+ },
+ {
+  "where": "and shows \"Results\"",
+  "ok": true,
+  "detail": "results"
+ },
+ {
+  "where": "the open version is brought into view",
+  "ok": true,
+  "detail": "{\"top\":122,\"h\":982}"
+ }
+]

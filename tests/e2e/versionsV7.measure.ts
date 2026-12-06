@@ -7,6 +7,8 @@
  * Versions v8 (5 Dec) retired VV7-9, 13, 17, 18 and the screens test with the open sheet, the New version panel and
  * the Picker (tests/e2e/RETIRED-versions-v8.md, and the VV8 locks that replace them); VV7-12 and 14 are re-pointed.
  *
+ *   ⚠️ Versions v11 (6 Dec): only VV7-14 runs (unchanged); every other lock here is RETIRED
+ *      (tests/e2e/RETIRED-versions-v9-v10.md).
  *   VV7-1  Original's card is the top-left card; Prologue cut is on Original's row; World-building first is lower
  *   VV7-2  every card's box has the same height (±1) and no descendant's box extends outside it
  *   VV7-3  no card contains any text of any version's changes
@@ -80,12 +82,8 @@ async function openBook(page: Page, book: string, vp: { width: number; height: n
   await page.goto("/manuscripts/versions");
   await page.locator(`${ROOT}:visible:not([data-state="loading"])`).first().waitFor({ timeout: 60_000 });
   const n = F[book].versions.filter((v) => !v.archived).length;
-  if (n) {
-    await expect(page.locator(vis('[data-vv7="card"]'))).toHaveCount(n, { timeout: 30_000 });
-    /* the facts land after the page: wait for the most-sent card's figure to say what the fixture holds */
-    const top = F[book].versions.filter((v) => !v.archived).sort((a, b) => b.sent - a.sent)[0];
-    await expect(page.locator(`${card(top.id)} [data-vv7="card-fig"]`)).toContainText(`${top.more} of ${top.sent}`, { timeout: 30_000 });
-  }
+  /* Versions v11: the list's tiles (the tree's cards are gone) */
+  if (n) await expect(page.locator(vis('[data-vv11="tile"]'))).toHaveCount(n, { timeout: 30_000 });
   await page.evaluate(async () => { await document.fonts.ready; });
   await page.waitForTimeout(800);
 }
@@ -136,253 +134,12 @@ test.beforeAll(() => {
   expect(live().filter((v) => v.withdrawn > 0 && v.sent > 6).length, "fixture: Withdrawn on a version with more than six sent").toBeGreaterThan(0);
 });
 
-for (const vp of VPS) {
-  test.describe(`VV7 @ ${vp.width}`, () => {
-    test("the tree at rest: VV7-1, 2, 3, 4, 8, 11 · H1, H2", async ({ page }) => {
-      const head = (root: string) => page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0);
-        const hd = r?.querySelector<HTMLElement>("header.qc1531-hd");
-        const sc = r?.closest<HTMLElement>(".wpg-scroll");
-        if (!hd || !sc) return null;
-        const b = hd.getBoundingClientRect(), s = sc.getBoundingClientRect();
-        return { left: b.left, right: b.right, height: b.height, top: b.top - s.top };
-      }, root);
-      await openRoute(page, "/queries", vp);
-      await page.locator("[data-qc151='page']:visible header.qc1531-hd").first().waitFor({ timeout: 60_000 });
-      await page.evaluate(async () => { await document.fonts.ready; }); await page.waitForTimeout(800);
-      const qc = await head("[data-qc151='page']");
-      await openBook(page, BOOK, vp);
-      await shot(page, `01-tree-${vp.width}`);
-      if (SHOTS && !MUT) { await tall(page, vp); await shot(page, `01-tree-full-${vp.width}`, true); await page.setViewportSize(vp); await page.waitForTimeout(600); }
-
-      if (M("H1")) await css(page, ".vv7 .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd.wsnh-hd { margin-top: 50px !important; }");
-      if (M("H2")) await css(page, ".vv7 .qc156-slim { display: none !important; }");
-      if (M("VV7-1")) await css(page, `.vv7 .v7-card[data-id="${id(0)}"] { left: 380px !important; }`);
-      if (M("VV7-2")) await css(page, `.vv7 .v7-card[data-id="${id(2)}"] { height: 320px !important; } .vv7 .v7-card[data-id="${id(1)}"] .v7-foot { transform: translateY(90px); }`);
-      if (M("VV7-3")) await page.evaluate((t) => { const f = document.querySelector('[data-vv2="page"] [data-vv7="card-fig"]'); if (f) f.append(` · ${t}`); }, byId(id(1)).changes[0]);
-      if (M("VV7-4")) await page.evaluate(() => { const p = document.querySelector('[data-vv2="page"] [data-vv7="in-use"]'); const o = document.querySelector('[data-vv2="page"] [data-vv7="card"]:not([data-in-use]) [data-vv7="card-foot"]'); if (p && o) o.append(p.cloneNode(true)); });
-      if (M("VV7-8")) await css(page, ".vv7 .v7-sheet--tl { width: 2400px; }");
-      if (M("VV7-11")) await css(page, `.vv7 [data-vv7="tl-row"][data-id="${id(0)}"] [data-vv7="tl-mark"]:nth-of-type(odd) { display: none !important; }`);
-      await page.waitForTimeout(500);
-
-      const H1 = new Ledger(`H1-${vp.width}`);
-      const vv = await head(ROOT);
-      H1.check("both headers found", qc && vv, JSON.stringify({ qc, vv }));
-      if (qc && vv) for (const k of ["left", "right", "top"] as const) H1.check(k, Math.abs(qc[k] - vv[k]) <= 1, `QC ${qc[k].toFixed(1)} · Versions ${vv[k].toFixed(1)}`);
-      /* re-pointed from v6's H1: the HEIGHT is the shared header's (WorkspaceNavyHeader: 227 with no right block). The
-         Query Centre's grows at 1280 with its own right block (242.7 read 2 Dec), so it is not the oracle for height. */
-      if (vv) H1.check("height = the shared header's 227", Math.abs(vv.height - 227) <= 1, `Versions ${vv.height.toFixed(1)} (QC ${qc?.height.toFixed(1)})`);
-      H1.done(5);
-
-      const H2 = new Ledger(`H2-${vp.width}`);
-      const slim = () => page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        const s = r.closest(".wpg")?.querySelector<HTMLElement>(".qc156-slim") ?? r.querySelector<HTMLElement>(".qc156-slim");
-        if (!s) return { found: false, shown: false, text: "" };
-        const b = s.getBoundingClientRect(), cs = getComputedStyle(s);
-        return { found: true, shown: s.hasAttribute("data-shown") && b.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity) > 0.5, text: s.innerText.replace(/\s+/g, " ") };
-      }, ROOT);
-      const top = await slim();
-      H2.check("at the top: hidden", top.found && !top.shown, JSON.stringify(top));
-      await scroller(page, 700);
-      /* the bar shows on a scroll observer: under load it can land after the fixed 700ms, so wait up to 5s for it */
-      let down = await slim();
-      for (let t = 0; !down.shown && t < 10; t++) { await page.waitForTimeout(500); down = await slim(); }
-      H2.check("past the header: shown", down.shown, JSON.stringify(down));
-      H2.check("names the version in use", down.text.includes(byId(F[BOOK].inUse!).name) && /In use/.test(down.text), down.text);
-      await scroller(page, 0);
-      H2.done(3);
-
-      const cs = await cards(page);
-      const at = (vid: string) => cs.find((c) => c.id === vid);
-      const L1 = new Ledger(`VV7-1-${vp.width}`);
-      L1.check("one card per live version", cs.length === live().length && live().every((v) => at(v.id)), `${cs.length} cards, ${live().length} live`);
-      const o = at(id(0)), pc = at(id(1)), wb = at(id(3));
-      /* layout positions (offsetLeft / offsetTop): the selected card's lift is a transform and must not move its row */
-      L1.check("Original is the top-left card", o && cs.every((c) => o.oy <= c.oy && o.ox <= c.ox), o ? `Original at ${o.ox},${o.oy}; ${cs.map((c) => `${c.id.slice(-4)}@${c.ox},${c.oy}`).join(" ")}` : "no Original");
-      L1.check("Prologue cut is on Original's row", o && pc && pc.oy === o.oy && pc.ox > o.ox, pc && o ? `${pc.oy} vs ${o.oy}` : "missing");
-      L1.check("World-building first is on a lower row", o && wb && wb.oy >= o.oy + o.h, wb && o ? `${wb.oy} vs ${o.oy} + ${o.h.toFixed(0)}` : "missing");
-      L1.done(4);
-
-      const L2 = new Ledger(`VV7-2-${vp.width}`);
-      L2.check("cards found", cs.length >= 5, String(cs.length));
-      const h0 = cs[0]?.h ?? 0;
-      L2.check("every card the same height (±1)", cs.every((c) => Math.abs(c.h - h0) <= 1), cs.map((c) => c.h.toFixed(1)).join(", "));
-      for (const c of cs) L2.check(`nothing outside ${byId(c.id)?.name}`, c.out.length === 0, c.out.slice(0, 3).join("; ") || "contained");
-      L2.done(7);
-
-      const L3 = new Ledger(`VV7-3-${vp.width}`);
-      const allChanges = F[BOOK].versions.flatMap((v) => v.changes);
-      L3.check("the fixture has changes to look for", allChanges.length >= 6, String(allChanges.length));
-      for (const c of cs) { const hits = allChanges.filter((t) => c.text.includes(t)); L3.check(`no changes text in ${byId(c.id)?.name}`, hits.length === 0, hits.join(" | ") || "none"); }
-      L3.done(6);
-
-      const L4 = new Ledger(`VV7-4-${vp.width}`);
-      const foot = (vid: string) => page.locator(`${card(vid)} [data-vv7="card-foot"]`).innerText();
-      const n1 = byId(id(1)).changes.length;
-      L4.check("the fixture: Prologue cut has 2 changes", n1 === 2, String(n1));
-      L4.check('Prologue cut: "2 changes"', (await page.locator(`${card(id(1))} [data-vv7="changes"]`).innerText()).trim() === "2 changes", await foot(id(1)));
-      L4.check('Original: "Where you started"', (await foot(id(0))).includes("Where you started"), await foot(id(0)));
-      L4.check("the In use pill only on the in-use card", cs.filter((c) => c.pills > 0).map((c) => c.id).join() === F[BOOK].inUse, cs.map((c) => `${c.id}:${c.pills}`).join(" "));
-      L4.done(4);
-
-      const L8 = new Ledger(`VV7-8-${vp.width}`);
-      const ov = () => page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        const sc = r.closest<HTMLElement>(".wpg-scroll")!;
-        const box = r.querySelector<HTMLElement>('[data-vv7="tree-box"]')!;
-        return { sw: sc.scrollWidth, cw: sc.clientWidth, doc: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          scroll: box.dataset.scroll, cardW: Number(box.dataset.cardW), bsw: box.scrollWidth, bcw: box.clientWidth };
-      }, ROOT);
-      const a = await ov();
-      L8.check("no horizontal overflow in the scroller", a.sw <= a.cw + 1, `${a.sw} vs ${a.cw}`);
-      L8.check("none in the document", a.doc <= 1, String(a.doc));
-      /* Versions v8 follow-up (5 Dec): inside v8's tree container (side padding 16 below 1320) the fixture's four
-         generations fit at 1280 and 1512 with cards of at least the minimum: no sideways scroll, nothing clipped */
-      L8.check(`cards at least ${CARD_MIN}: the tree box does not scroll and clips nothing`, a.cardW >= CARD_MIN && a.scroll === "false" && a.bsw <= a.bcw + 1, JSON.stringify(a));
-      /* squeeze the box until the cards would go under the minimum: now, and only now, it scrolls sideways */
-      await css(page, '.vv7 [data-vv7="tree-box"] { max-width: 700px; }'); await page.waitForTimeout(600);
-      const b = await ov();
-      L8.check(`squeezed: cards stay at ${CARD_MIN} and the box scrolls`, b.cardW === CARD_MIN && b.scroll === "true" && b.bsw > b.bcw, JSON.stringify(b));
-      L8.check("squeezed: still no page overflow", b.sw <= b.cw + 1 && b.doc <= 1, JSON.stringify(b));
-      await page.evaluate(() => { const s = [...document.querySelectorAll("style")].find((x) => x.textContent?.includes("max-width: 700px")); s?.remove(); }); await page.waitForTimeout(600);
-      L8.done(5);
-
-      const L11 = new Ledger(`VV7-11-${vp.width}`);
-      const tl = await page.evaluate((rs) => {
-        const r = [...document.querySelectorAll<HTMLElement>(rs)].find((e) => e.getBoundingClientRect().width > 0)!;
-        return [...r.querySelectorAll<HTMLElement>('[data-vv7="tl-row"]')].map((row) => ({ id: row.dataset.id!, marks: [...row.querySelectorAll<HTMLElement>('[data-vv7="tl-mark"]')].filter((m) => m.getBoundingClientRect().width > 0).length }));
-      }, ROOT);
-      L11.check("rows = live versions", tl.length === live().length && live().every((v) => tl.some((t) => t.id === v.id)), tl.map((t) => t.id).join(","));
-      L11.check("the fixture has queries to mark", live().reduce((s, v) => s + v.sent, 0) > 20, "");
-      for (const v of live()) { const t = tl.find((x) => x.id === v.id); L11.check(`${v.name}: ${v.sent} marks`, t?.marks === v.sent, String(t?.marks)); }
-      L11.done(7);
-      if (SHOTS && !MUT) { await page.locator(vis('[data-vv7="timeline"]')).scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await shot(page, `01b-timeline-${vp.width}`); }
-    });
-
-    test("selection and hover: VV7-5, 6, 10", async ({ page }) => {
-      await openBook(page, BOOK, vp);
-      if (M("VV7-5")) await css(page, ".ql5-pop.v7-hp { display: none !important; }");
-      if (M("VV7-6")) await css(page, ".vv7 .v7-ln.on { stroke: #c9c0b2 !important; stroke-width: 2px !important; }");
-      if (M("VV7-10")) await page.evaluate(() => window.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); }, true));
-
-      /* VV7-5 — three ways in, each "From {parent} to {name}" and the changes */
-      const L5 = new Ledger(`VV7-5-${vp.width}`);
-      const v = byId(id(2)), parent = byId(v.parentId!);
-      L5.check("the fixture: Fast-paced opening has changes", v.changes.length >= 2, String(v.changes.length));
-      const pop = page.locator('[data-vv7="changes-pop"]');
-      const read = async (how: string) => {
-        const shown = await pop.isVisible().catch(() => false);
-        const t = shown ? (await pop.innerText()).replace(/\s+/g, " ") : "";
-        L5.check(`${how}: "From ${parent.name} to ${v.name}"`, shown && t.includes(`From ${parent.name} to ${v.name}`), t || "no popover");
-        L5.check(`${how}: every change`, shown && v.changes.every((c) => t.includes(c)), t || "no popover");
-      };
-      const away = async () => { await page.mouse.move(4, 4); await page.waitForTimeout(500); };
-      await page.locator(vis(`[data-vv7="changes"][data-id="${v.id}"]`)).hover(); await page.waitForTimeout(400);
-      await read("hover the link");
-      await shot(page, `02-changes-on-hover-${vp.width}`);
-      await away();
-      L5.check("leaving closes it", !(await pop.isVisible().catch(() => false)), "");
-      const pt = await page.evaluate((s) => {
-        const p = document.querySelector<SVGPathElement>(s);
-        if (!p) return null;
-        const l = p.getTotalLength(), q = p.getPointAtLength(l / 2), m = p.getScreenCTM()!;
-        return { x: m.a * q.x + m.c * q.y + m.e, y: m.b * q.x + m.d * q.y + m.f };
-      }, `${ROOT} [data-vv7="line-hit"][data-id="${v.id}"]`);
-      L5.check("the line is there", !!pt, JSON.stringify(pt));
-      if (pt) { await page.mouse.move(pt.x, pt.y); await page.waitForTimeout(400); await read("hover the line"); }
-      await away();
-      await page.locator(vis(`[data-vv7="changes"][data-id="${v.id}"]`)).focus(); await page.waitForTimeout(400);
-      await read("focus the link");
-      await page.keyboard.press("Escape"); await page.waitForTimeout(400);
-      L5.check("Escape closes it", !(await pop.isVisible().catch(() => false)), "");
-      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-      L5.done(10);
-
-      /* VV7-6 — the navy path follows the open version */
-      const L6 = new Ledger(`VV7-6-${vp.width}`);
-      const grey = "rgb(201, 192, 178)";
-      const pathNow = async (label: string, vid: string) => {
-        const ls = await onLines(page);
-        const want = pathOf(vid);
-        const on = ls.filter((l) => l.on).map((l) => l.id).sort();
-        L6.check(`${label}: the navy lines are ${byId(vid).name}'s path to Original`, want.length > 0 && on.join() === want.join(), `${on.join()} vs ${want.join()}`);
-        L6.check(`${label}: drawn navy at 3`, ls.filter((l) => l.on).every((l) => l.stroke !== grey && Math.abs(l.width - 3) < 0.5) && ls.filter((l) => !l.on).every((l) => l.stroke === grey), ls.map((l) => `${l.id}:${l.stroke}/${l.width}`).join(" "));
-      };
-      await pathNow("on arrival", F[BOOK].inUse!);
-      await page.locator(hit(id(4))).click(); await page.waitForTimeout(700);
-      await pathNow("Dual timeline selected", id(4));
-      await page.locator(hit(id(3))).click(); await page.waitForTimeout(700);
-      await pathNow("World-building first selected", id(3));
-      L6.done(6);
-
-      /* VV7-10 — arrow keys */
-      const L10 = new Ledger(`VV7-10-${vp.width}`);
-      await page.locator(hit(id(2))).click(); await page.waitForTimeout(400);
-      await page.locator(hit(id(2))).focus();
-      const step = async (key: string, want: number, why: string) => {
-        await page.keyboard.press(key); await page.waitForTimeout(350);
-        const s = await page.evaluate((rs) => ({ sel: document.querySelector<HTMLElement>(`${rs} [data-vv7="card"][data-selected="true"]`)?.dataset.id ?? null, focus: (document.activeElement as HTMLElement | null)?.dataset.id ?? null }),
-          `${ROOT}:not([data-state="loading"])`);
-        L10.check(`${key} → ${byId(id(want)).name} (${why})`, s.sel === id(want) && s.focus === id(want), JSON.stringify(s));
-      };
-      await step("ArrowLeft", 1, "parent");
-      await step("ArrowRight", 2, "first child");
-      await step("ArrowLeft", 1, "parent");
-      await step("ArrowDown", 3, "nearest in the row below");
-      await step("ArrowUp", 1, "nearest in the row above");
-      await step("ArrowLeft", 0, "parent");
-      await step("ArrowLeft", 0, "Original has none: stays");
-      L10.done(7);
-    });
-  });
-}
+/* Versions v11 (6 Dec): the tree and timeline locks (VV7-1, 2, 3, 4, 5, 6, 8, 10, 11, H1, H2) are RETIRED with what they
+   measured; VV7-12 (Archive → Bring back) is RETIRED → VV11-12. See tests/e2e/RETIRED-versions-v9-v10.md. */
 
 /* ── the journeys: writes, each undone in the same test; at 1512 only ── */
 test.describe("VV7 journeys @ 1512", () => {
   const vp = VPS[0];
-  test("VV7-12 Archive → Bring back → Undo", async ({ page }) => {
-    await openBook(page, BOOK, vp);
-    if (M("VV7-12")) await css(page, '.vv7 [data-vv7="back"] { display: none !important; }');
-    const L = new Ledger("VV7-12");
-    const target = byId(id(3));
-    L.check("the fixture: World-building first has queries and a parent", target.sent > 0 && target.parentId === id(0), JSON.stringify(target));
-    const before = emu("ms", BOOK);
-    /* re-pointed for Versions v8: Archive is the column's icon button (v7's open sheet is retired) */
-    await page.locator(hit(target.id)).click(); await page.waitForTimeout(800);
-    await page.locator(vis(`[data-vv8="col"][data-id="${target.id}"] [data-vv8="ia-arch"]`)).click(); await page.waitForTimeout(400);
-    await shot(page, "06-archive-1512");
-    await page.locator('[data-ql5="arch-pop"] [data-vv7="arch-go"]').click();
-    await expect(page.locator(vis('[data-vv7="card"]'))).toHaveCount(live().length - 1, { timeout: 15_000 });
-    const archived = emu("ms", BOOK);
-    L.check("archived in the stored manuscript", JSON.parse(archived).bookVersions.find((x: { id: string }) => x.id === target.id)?.archived === true, "");
-    L.check("on the Archived shelf", await page.locator(vis(`[data-vv7="archived"][data-id="${target.id}"]`)).isVisible(), "");
-    const back = await tryClick(page, vis(`[data-vv7="archived"][data-id="${target.id}"] [data-vv7="back"]`));
-    L.check("Bring back is there", back, "");
-    await page.waitForTimeout(1500);
-    const restored = emu("ms", BOOK);
-    L.check("Bring back: the stored manuscript is as before (the version, its parent link)", restored === before, restored === before ? "equal" : `${restored.slice(0, 160)} ≠ ${before.slice(0, 160)}`);
-    L.check("its card is back", await page.locator(card(target.id)).isVisible().catch(() => false), "");
-    const f2 = JSON.parse(emu("facts"))[BOOK].versions.find((x: FV) => x.id === target.id);
-    L.check("its queries are back with it", f2?.sent === target.sent && f2?.more === target.more, JSON.stringify(f2));
-    if (back) {
-      await toastUndo(page);
-      const undone = emu("ms", BOOK);
-      L.check("Undo of Bring back restores the snapshot before it (archived)", undone === archived, undone === archived ? "equal" : "differs");
-      /* restore: bring it back again and leave it */
-      await tryClick(page, vis(`[data-vv7="archived"][data-id="${target.id}"] [data-vv7="back"]`)); await page.waitForTimeout(1500);
-    }
-    const end = emu("ms", BOOK);
-    L.check("the run leaves the manuscript as it found it", end === before, end === before ? "equal" : "differs");
-    L.done(9);
-    /* under VV7-12's break Bring back was hidden: lift the break and put the version back, so later tests see the fixture */
-    if (end !== before) {
-      await page.evaluate(() => document.querySelectorAll("style").forEach((x) => { if (x.textContent?.includes('[data-vv7="back"]')) x.remove(); }));
-      await tryClick(page, vis(`[data-vv7="archived"][data-id="${target.id}"] [data-vv7="back"]`)); await page.waitForTimeout(1500);
-      console.log(`VV7-12 restore: ${emu("ms", BOOK) === before ? "restored" : "NOT restored"}`);
-    }
-  });
-
   test("VV7-14 Pick them: the late line", async ({ page }) => {
     await openBook(page, BOOK, vp);
     if (M("VV7-14")) await css(page, ".v7j-late { display: none !important; }");

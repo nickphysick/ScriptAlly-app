@@ -1,0 +1,42 @@
+[
+ {
+  "where": "\"Add a change\" visible without pressing anything",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "heading: \"2 changes from …\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "add/paste/remove 1: no field to use",
+  "ok": false,
+  "detail": "the field is hidden"
+ },
+ {
+  "where": "add/paste/remove 2: no field to use",
+  "ok": false,
+  "detail": "the field is hidden"
+ },
+ {
+  "where": "add/paste/remove 3: no field to use",
+  "ok": false,
+  "detail": "the field is hidden"
+ },
+ {
+  "where": "the run leaves the version's changes as it found them",
+  "ok": true,
+  "detail": "Cut the prologue|Opened on chapter one"
+ },
+ {
+  "where": "Original: \"Where you started\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Original: the note, no field",
+  "ok": true,
+  "detail": ""
+ }
+]

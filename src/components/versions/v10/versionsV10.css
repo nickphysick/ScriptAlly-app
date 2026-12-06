@@ -16,7 +16,6 @@
   position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; margin: 34px 8px 0; padding-right: 26px;
   border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 18px 30px -24px rgba(28, 19, 15, .45);
 }
-.vv7 .v9-exw-in .v10-ms { margin-top: 0; }
 
 /* the title area: one button (the title page, the title and its chips, the two lines) opening Manuscripts */
 .vv7 .v10-msw {
@@ -78,8 +77,3 @@
   .vv7 .v8-vt-a { gap: 4px; }
   .vv7 .v8-vt .v8-vt-n { font-size: 22px !important; }
 }
-
-/* day one's example at 1319 and under: the frame's sides come in to 8 (the tree's container comes in too, versionsV8.css
-   `.v8-tsec`) and its three columns always fit the row, so none scrolls aside and the in-use header never truncates */
-.vv7 .v9-exw-in .v8-col { min-width: 0; }
-@media (max-width: 1319px) { .vv7 .v9-exw { padding-left: 8px; padding-right: 8px; } }
