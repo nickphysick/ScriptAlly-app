@@ -1,0 +1,28 @@
+/*
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * THE MENU FRAME (manuscript foot v1, 6 Dec) — the journeys' frame, shared: a white rim (7px), radius 20, the inner
+ * card at radius 14 with the `#d9c8ba` hairline, 344 wide; its rows, the arrow that shows on hover, and the "coming
+ * soon" row. Moved here unchanged from quickActions.css (Add an agent v2, ref design-refs/add-agent-v2, `.mn*`), so
+ * the Quick actions menu and the manuscript pop-up wear ONE frame (`.mn` / `.mn-in`) rather than two copies of it.
+ * Each menu keeps its own positioning and transform origin in its own sheet (quickActions.css `.qa-menu`,
+ * manuscriptMenu.css `.msm`). MF-C1 measures both against each other.
+ */
+.mn { box-sizing: border-box; width: 344px; padding: 7px; border-radius: 20px; background: #fff; box-shadow: 0 30px 60px -28px rgba(28, 19, 15, .55), 0 0 0 1px rgba(28, 19, 15, .08); opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none; visibility: hidden; transition: opacity .16s ease-out, transform .2s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .2s; }
+.mn.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .16s ease-out, transform .2s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.mn .mn-in { border-radius: 14px; box-shadow: inset 0 0 0 1px #d9c8ba; padding: 6px; }
+.mn .mn-r { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border-radius: 10px; }
+.mn .mn-r:hover, .mn .mn-r:focus-visible { background: #f6f3ee; }
+.mn .mn-r:focus-visible { box-shadow: inset 0 0 0 1.5px #2a3a52; }
+.mn .mn-t { flex: 1 1 auto; min-width: 0; }
+.mn .mn-t b { display: block; font: 400 17.5px/1.25 var(--sp-type); color: #1c130f; }
+.mn .mn-t span { display: block; font: 400 14px/1.35 var(--sp-serif); color: #6f645b; }
+.mn .mn-a { flex: none; color: #b3a89b; opacity: 0; transform: translateX(-4px); transition: .15s ease; }
+.mn .mn-r:hover .mn-a, .mn .mn-r:focus-visible .mn-a { opacity: 1; transform: none; color: #2a3a52; }
+.mn .mn-soon { display: flex; align-items: center; gap: 12px; margin: 6px 4px 0; padding: 10px 6px 6px; border-top: 1px dashed rgba(28, 19, 15, .18); font: 400 15px var(--sp-serif); color: #8a8076; }
+.mn .mn-soon i { margin-left: auto; font: italic 400 14px var(--sp-serif); color: #9a8f84; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mn, .mn.is-open, .mn .mn-a { transition: none; }
+}

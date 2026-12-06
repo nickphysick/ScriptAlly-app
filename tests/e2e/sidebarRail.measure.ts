@@ -369,7 +369,7 @@ test.describe("sidebar rail v1 — Phase 3, RAIL · FLOAT · PINNED", () => {
     const dialogs = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[role="dialog"]')]
       .filter((d) => d.offsetWidth > 0 && d.offsetHeight > 0).map((d) => d.className.toString().slice(0, 60)));
     console.log("[SR3.4] visible dialogs with the manuscript menu open:", JSON.stringify(dialogs), "mode", await mode(page));
-    await menu.locator(".ws-ms-hint").click();
+    await menu.locator('[data-ms="band"]').click(); // manuscript foot v1: the keys line left; the band is the card's non-item
     await page.waitForTimeout(300);
     expect(await mode(page), "a click inside the manuscript menu").toBe("float");
     console.log("[SR3.4] page pick, page click, Escape and ⌘K each closed FLOAT; the manuscript menu did not");

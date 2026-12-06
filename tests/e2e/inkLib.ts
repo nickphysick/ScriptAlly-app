@@ -74,8 +74,8 @@ const DOM_MUTATIONS: Record<string, string> = {
   /* "Give feedback" put back in the bar */
   "ink9-feedback": `(() => { const b = document.querySelector('.ws-pagebar .ws-bright'); if (!b) return;
     const x = document.createElement('button'); x.className = 'ws-fb'; x.textContent = 'Give feedback'; b.insertBefore(x, b.lastElementChild); })()`,
-  /* the old book-tile cover in place of the title page */
-  "ink10-tile": `(() => { document.querySelectorAll('#ws-sidebar .ws-tp').forEach((e) => { e.className = 'ws-ms-cov ws-ms-cov--tile'; e.setAttribute('data-cover', 'tile'); e.innerHTML = ''; }); })()`,
+  /* manuscript foot v1: the cream tile back in place of the navy one */
+  "ink10-tile": `(() => { document.querySelectorAll('#ws-sidebar [data-ms="tile"]').forEach((e) => { e.style.background = '#f4eee5'; }); })()`,
   /* the empty state rendered outside the card (its modifier taken away) */
   "hc5-outside": `(() => { document.querySelectorAll('[data-qcv-empty] [data-probe="page-header"]').forEach((e) => e.classList.remove('ph--card')); })()`,
   /* the card removed, leaving only the bar's (absent) route */

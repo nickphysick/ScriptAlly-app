@@ -23,16 +23,15 @@ const KEY = "scriptally_active_manuscript_id";
 const STATUSES = Object.values(ManuscriptStatus) as string[];
 const TILE = '[data-shell="switcher"] > button';
 
+/* manuscript foot v1 (6 Dec): the sidebar's menu is the book card (`.ws-ms-menu--port`, one per sidebar layer). Focus on
+   open lands on the first row a person can choose — the first other book — and the active book is the band, not a row. */
 async function menuOpen(page: Page) {
-  return page.evaluate(() => {
-    const m = document.querySelector<HTMLElement>(".ws-ms-menu");
-    return !!m && getComputedStyle(m).visibility === "visible";
-  });
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".ws-ms-menu--port")].some((m) => getComputedStyle(m).visibility === "visible"));
 }
 const focused = (page: Page) => page.evaluate(() => {
   const a = document.activeElement as HTMLElement | null;
-  return { cls: a?.className?.toString() ?? "", checked: a?.getAttribute("aria-checked") ?? null, text: a?.textContent?.trim().slice(0, 40) ?? "",
-    isTile: !!a?.matches('[data-shell="switcher"] > button'), inMenu: !!a?.closest(".ws-ms-menu") };
+  return { cls: a?.className?.toString() ?? "", ms: a?.getAttribute("data-ms") ?? null, text: a?.textContent?.trim().slice(0, 40) ?? "",
+    isTile: !!a?.matches('[data-shell="switcher"] > button'), inMenu: !!a?.closest(".ws-ms-menu--port") };
 });
 
 for (const vp of SIZES) {
@@ -110,14 +109,14 @@ test("S4 · the keys", async ({ page }) => {
       await page.keyboard.press(key === " " ? "Space" : key);
       await page.waitForTimeout(150);
       const f = await focused(page);
-      L.check(`S4 · ${key === " " ? "Space" : key} opens, with focus on the active book`, ctx, (await menuOpen(page)) && f.checked === "true", JSON.stringify(f));
+      L.check(`S4 · ${key === " " ? "Space" : key} opens, with focus on the first book to switch to`, ctx, (await menuOpen(page)) && f.ms === "other", JSON.stringify(f));
       await page.keyboard.press("Escape");
       await page.waitForTimeout(150);
       const g = await focused(page);
       L.check(`S4 · Escape closes and returns focus to the tile (after ${key === " " ? "Space" : key})`, ctx, !(await menuOpen(page)) && g.isTile, JSON.stringify(g));
     }
     await tile.focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(150);
-    const n = await page.locator('.ws-ms-menu [role="menuitemradio"], .ws-ms-menu [role="menuitem"]').count();
+    const n = await page.locator('.ws-ms-menu--port[data-open="true"] [role="menuitem"]').count();
     await page.keyboard.press("Home"); const first = await focused(page);
     await page.keyboard.press("ArrowUp"); const wrapUp = await focused(page);
     await page.keyboard.press("End"); const last = await focused(page);
@@ -142,7 +141,7 @@ test("S5 · M opens the menu from the page, and nowhere it should not", async ({
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.keyboard.press("m"); await page.waitForTimeout(150);
     const f = await focused(page);
-    L.check("S5 · M from the page opens it, focus on the active book", ctx, (await menuOpen(page)) && f.checked === "true", JSON.stringify(f));
+    L.check("S5 · M from the page opens it, focus on the first book to switch to", ctx, (await menuOpen(page)) && f.ms === "other", JSON.stringify(f));
     await page.keyboard.press("Escape"); await page.waitForTimeout(100);
     /* an input: the page's own find field */
     const find = page.locator('.aglist input, [data-clv="find"] input, input[placeholder*="Find"]').filter({ visible: true }).first();
@@ -171,7 +170,7 @@ test("S5 · M opens the menu from the page, and nowhere it should not", async ({
   expect(L.failures().map((f) => `${f.lock} · ${f.size} — ${f.detail}`)).toEqual([]);
 });
 
-test("S6 · switching: the key, the toast and the entrance; the active book is only a close", async ({ page }) => {
+test("S6 · switching: the key, the toast and the entrance; the active book's band is not a choice", async ({ page }) => {
   const L = new Ledger("sw-switch");
   const ctx = { route: "/queries", size: "1440", state: "switch" };
   await openApp(page, "/queries", { width: 1440, height: 900 });
@@ -188,8 +187,8 @@ test("S6 · switching: the key, the toast and the entrance; the active book is o
     const toastText = () => page.evaluate(() => [...document.querySelectorAll(".sa-toast")].map((t) => t.textContent ?? "").join(" | "));
 
     await page.locator(TILE).first().click(); await page.waitForTimeout(200);
-    const target = page.locator(".ws-ms-it").filter({ hasNot: page.locator(".ws-ms-ck") }).first();
-    const targetTitle = (await target.locator(".ws-ms-t").textContent()) ?? "";
+    const target = page.locator('.ws-ms-menu--port[data-open="true"] [data-ms="other"]').first();
+    const targetTitle = (await target.locator(".mn-t b").textContent()) ?? "";
     await arm();
     await target.click();
     await page.waitForTimeout(400);
@@ -202,10 +201,11 @@ test("S6 · switching: the key, the toast and the entrance; the active book is o
     await page.waitForTimeout(6500); // let that toast expire
     await page.locator(TILE).first().click(); await page.waitForTimeout(200);
     await arm();
-    await page.locator('.ws-ms-it[aria-checked="true"]').click();
+    /* manuscript foot v1: the active book is the card's band — clicking it chooses nothing (the menu stays, no toast) */
+    await page.locator('.ws-ms-menu--port[data-open="true"] [data-ms="band"]').click();
     await page.waitForTimeout(600);
     const n2 = await replays();
-    L.check("S6 · picking the active book closes the menu, with no toast", ctx, !(await menuOpen(page)) && !(await toastText()).includes("Now showing"), await toastText());
+    L.check("S6 · clicking the active book's band keeps the menu, with no toast", ctx, (await menuOpen(page)) && !(await toastText()).includes("Now showing"), await toastText());
     L.check("S6 · …and no entrance", ctx, n2 === 0, `${n2}`);
   } finally {
     await page.evaluate(([k, v]) => { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); }, [KEY, original] as const);
@@ -224,7 +224,7 @@ test("S8 · motion: stated durations, instant under reduced motion", async ({ br
     await liftMotionSuppression(page);
     const r = await page.evaluate(() => {
       const d = (sel: string) => getComputedStyle(document.querySelector(sel)!).transitionDuration;
-      return { menu: d(".ws-ms-menu"), chev: d(".ws-ms-chev") };
+      return { menu: d(".ws-ms-menu--port"), chev: d(".ws-ms-chev") };
     });
     const c = { route: "/queries", size: "1440", state: reducedMotion };
     if (reducedMotion === "reduce") {
@@ -232,7 +232,8 @@ test("S8 · motion: stated durations, instant under reduced motion", async ({ br
       L.check("S8 · reduce: the menu's transitions are instant", c, instant(r.menu), r.menu);
       L.check("S8 · reduce: the chevron's turn is instant", c, instant(r.chev), r.chev);
     } else {
-      L.check("S8 · no preference: the menu fades 0.16s and drops 0.18s", c, /^0\.16s, 0\.18s/.test(r.menu), r.menu);
+      /* manuscript foot v1: the book card wears the Quick actions frame's motion (menuFrame.css): fade .16s, drop .2s */
+      L.check("S8 · no preference: the menu fades 0.16s and drops 0.2s", c, /^0\.16s, 0\.2s/.test(r.menu), r.menu);
       /* ⚠️ RETARGETED (ink shell v1): in the sidebar the chevron is an up/down mark and does not turn (the
          reference draws it still); what survives is that it is not instant — it fades with the labels. */
       L.check("S8 · no preference: the chevron is not instant", c, r.chev.split(",").some((x) => parseFloat(x) > 0), r.chev);

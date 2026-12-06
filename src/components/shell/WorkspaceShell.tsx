@@ -877,6 +877,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
             switcher={
               <BarSwitcher
                 placement="rail"
+                author={name}
                 manuscripts={manuscripts}
                 queries={queries}
                 activeId={activeMs?.id ?? null}
@@ -1104,6 +1105,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
           <div className="ws-sslot ws-sslot--ms" data-sbl="ms">
             <BarSwitcher
               placement="side"
+              author={name}
               collapsed={false}
               manuscripts={manuscripts}
               queries={queries}

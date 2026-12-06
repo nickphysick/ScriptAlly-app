@@ -24,6 +24,7 @@ import { moveInMenu, menuRows } from "../../lib/menuKeys";
 import { AnchoredPortal, useAnchoredPopover } from "./useAnchoredPopover";
 import { claimTopbar, onTopbarClaim, releaseTopbar } from "../../lib/popoverLayer";
 import { ESC_LEVEL, useEscapeLayer } from "../../lib/escapeStack";
+import "./menuFrame.css";
 import "./quickActions.css";
 
 type Navigate = (tab: string, sub?: string) => void;

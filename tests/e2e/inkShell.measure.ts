@@ -152,13 +152,15 @@ test.describe("ink shell", () => {
   });
 
   /* ── INK10 · selector ─────────────────────────────────────────────────────────────────────────── */
-  test("INK10 · the selector is in the sidebar with the cover or the title page; menu, M, shelved, Now showing", async ({ page }) => {
+  /* manuscript foot v1 (6 Dec) rewrote INK10: the selector wears the navy initials tile and opens the book card (MF-B1 and
+     MF-C* hold their detail); a switch is a "Switch to" row */
+  test("INK10 · the selector is in the sidebar with the navy tile; the book card, M, Switch, Now showing", async ({ page }) => {
     await inkOpen(page, "/queries", 1440, { scope: "ink10" });
     const btn = page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn");
     await expect(btn).toBeVisible();
     expect(await page.locator(".ws-pagebar [data-shell='switcher']").count(), "a switcher in the bar").toBe(0);
-    const cover = await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn [data-cover]").getAttribute("data-cover");
-    expect(["img", "title-page"], `cover is ${cover}`).toContain(cover);
+    const tileBg = await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn [data-ms='tile']").evaluate((e) => getComputedStyle(e).backgroundColor);
+    expect(tileBg, "the tile is the app's navy").toBe("rgb(42, 58, 82)");
     await btn.click();
     const menu = page.locator(".ws-ms-menu--port[data-open='true']");
     await expect(menu).toBeVisible();
@@ -169,15 +171,13 @@ test.describe("ink shell", () => {
     await page.locator("body").click({ position: { x: 900, y: 500 } }).catch(() => {});
     await page.keyboard.press("m");
     await expect(page.locator(".ws-ms-menu--port[data-open='true']"), "M opens the menu").toBeVisible();
-    const books = page.locator(".ws-ms-menu--port [role='menuitemradio']");
+    await expect(page.locator(".ws-ms-menu--port[data-open='true'] [data-ms='band']"), "the active book's band").toBeVisible();
+    const books = page.locator(".ws-ms-menu--port[data-open='true'] [data-ms='other']");
     const n = await books.count();
-    expect(n, "books in the menu").toBeGreaterThan(0);
-    if (n > 1) {
+    if (n > 0) {
       const original = await page.evaluate(() => localStorage.getItem("scriptally_active_manuscript_id"));
-      const other = books.locator(":scope:not([aria-checked='true'])").first();
-      await page.locator(".ws-ms-menu--port [role='menuitemradio'][aria-checked='false']").first().click();
+      await books.first().click();
       await expect(page.locator(".sa-toast").filter({ hasText: /Now showing/ })).toBeVisible();
-      void other;
       if (original) await page.evaluate((o) => localStorage.setItem("scriptally_active_manuscript_id", o), original);
     } else {
       await page.keyboard.press("Escape");
@@ -385,7 +385,7 @@ test.describe("ink shell", () => {
       await inkOpen(page, "/queries", 1440, { collapsed, scope: "ink18" });
       const original = await page.evaluate(() => localStorage.getItem("scriptally_active_manuscript_id"));
       await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn").click();
-      const others = page.locator(".ws-ms-menu--port [role='menuitemradio'][aria-checked='false']");
+      const others = page.locator(".ws-ms-menu--port[data-open='true'] [data-ms='other']"); // manuscript foot v1: the "Switch" rows
       test.skip((await others.count()) === 0, "the account holds one manuscript — no switch to fire the toast");
       await others.first().click();
       const toast = page.locator(".sa-toasts");

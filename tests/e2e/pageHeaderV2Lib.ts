@@ -137,8 +137,9 @@ export async function switchAndCompare(page: Page, L: Ledger, route: string) {
   const before = await visiblePageText(page);
   const btn = page.locator('[data-shell="switcher"] > button').first();
   await btn.click();
-  const target = page.locator(".ws-ms-it").filter({ hasNot: page.locator(".ws-ms-ck") }).first();
-  const targetTitle = ((await target.locator(".ws-ms-t").textContent()) ?? "").trim();
+  /* manuscript foot v1: another book is a "Switch" row in the book card */
+  const target = page.locator('.ws-ms-menu--port[data-open="true"] [data-ms="other"]').first();
+  const targetTitle = ((await target.locator(".mn-t b").textContent()) ?? "").trim();
   await target.click();
   await page.waitForTimeout(1200);
   const after = await visiblePageText(page);

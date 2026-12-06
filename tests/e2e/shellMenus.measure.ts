@@ -153,7 +153,8 @@ test.describe("shell menus · the language", () => {
          its geometry is MS1's and quickActions.measure.ts' */
       ["help", () => openHelp(page), '[data-shell="help-menu"]'],
       ["account", async () => { await page.locator(".ws-uacct").click(); await page.waitForTimeout(350); }, '[data-shell="account-menu"]'],
-      ["selector", async () => { await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn").click(); await page.waitForTimeout(350); }, '.ws-ms-menu--port[data-open="true"]'],
+      /* manuscript foot v1 (6 Dec) — the manuscript selector's menu left the house menu language for the Quick actions frame
+         (the book card): its frame, place, rows and type are manuscriptFootV1.measure.ts' MF-C1..C7 */
       ["more", async () => { await page.locator(".ws-ftmore").click(); await page.waitForTimeout(250); }, '[data-shell="tab-more-menu"]'],
     ];
     for (const [name, open, sel] of menus) {
@@ -239,7 +240,7 @@ test.describe("shell menus · the language", () => {
         }
         const ctl = {
           capture: "[data-shell=quick]", help: '[data-shell="help"]',
-          selector: "#ws-sidebar [data-shell='switcher'] .ws-ms-btn", more: ".ws-ftmore",
+          more: ".ws-ftmore",
         }[name]!;
         const c = (await vis(page, ctl))!;
         expect(near(m.y, c.b + 8), `${w} ${name}: top ${m.y} vs control foot + 8 ${c.b + 8}`).toBe(true);
@@ -251,15 +252,17 @@ test.describe("shell menus · the language", () => {
   });
 
   /* ── MS4 · soon ───────────────────────────────────────────────────────────────────────────────── */
-  test("MS4 · every Add a manuscript entry is aria-disabled, tagged SOON, inert, and skipped by the arrow keys", async ({ page }) => {
+  test("MS4 · every Add a manuscript entry is aria-disabled, marked soon, inert, and skipped by the arrow keys", async ({ page }) => {
     await inkOpen(page, "/queries", 1440, { scope: "ms4" });
     const before = page.url();
-    const check = async (where: string, row: string, menu: string, open: () => Promise<void>) => {
+    /* `tag`: the mark that says why. Search's is its 12px SOON tag (.sv1-soon); the book card's (manuscript foot v1) is the
+       Quick actions soon row's italic "coming soon" */
+    const check = async (where: string, row: string, menu: string, open: () => Promise<void>, tag: [string, string] = [".sa-soon, .sv1-soon", "SOON"]) => {
       await open();
       expect(await page.locator(row).count(), `${where}: the entry exists`).toBe(1);
       expect(await page.locator(row).getAttribute("aria-disabled"), `${where}: aria-disabled`).toBe("true");
-      /* search v1's SOON is its own 12px tag (.sv1-soon); the menus keep .sa-soon */
-      expect(await page.locator(`${row} .sa-soon, ${row} .sv1-soon`).innerText(), `${where}: the SOON tag`).toBe("SOON");
+      const marks = tag[0].split(",").map((t) => `${row} ${t.trim()}`).join(", ");
+      expect(await page.locator(marks).innerText(), `${where}: the soon mark`).toBe(tag[1]);
       /* the arrow keys walk every row twice round and never land on it */
       await page.locator(`${menu} [role="menuitem"], ${menu} [role="menuitemradio"], ${menu} [role="option"]`).first().focus().catch(() => {});
       let landed = false;
@@ -276,9 +279,9 @@ test.describe("shell menus · the language", () => {
     };
     /* Add an agent v2 — Quick actions shows Add a manuscript as plain text, "coming soon" in italics, no SOON tag and no
        row at all (screen 01): quickActions.measure.ts QA4 holds it */
-    await check("selector menu", '.ws-ms-menu--port [data-ms="add"]', ".ws-ms-menu--port", async () => {
+    await check("selector menu", '.ws-ms-menu--port[data-open="true"] [data-ms="add"]', '.ws-ms-menu--port[data-open="true"]', async () => {
       await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn").click(); await page.waitForTimeout(350);
-    });
+    }, ["i", "coming soon"]);
     await check("search", '.sp-pal--ink .sv1-row--soon', ".sp-pal--ink", async () => {
       await openSearch(page); await page.keyboard.type("add a manuscript"); await page.waitForTimeout(300);
     });

@@ -74,11 +74,12 @@ test("§4.5 · the switcher", async ({ page }) => {
   await switchAndCompare(page, L, "/manuscripts/comps");
   await openApp(page, "/manuscripts/comps", { width: 1440, height: 900 });
   const btn = page.locator('[data-shell="switcher"] > button').first();
-  const menu = page.locator(".ws-ms-menu");
+  /* manuscript foot v1 (6 Dec): the menu is the book card — the active book is its band, every other book a Switch row */
+  const menu = page.locator('.ws-ms-menu--port[data-open="true"]');
   await btn.click();
   L.check("§4.5 · a click opens the menu", ctx, await menu.isVisible(), "");
-  const n = await page.locator(".ws-ms-it").count();
-  L.check("§4.5 · one row per manuscript, and more than one to choose", ctx, n > 1, `${n} rows`);
+  const n = await menu.locator('[data-ms="other"]').count();
+  L.check("§4.5 · one row per manuscript, and more than one to choose", ctx, n >= 1 && (await menu.locator('[data-ms="band"]').count()) === 1, `band + ${n} rows`);
   /* an outside press on something inert — the bar's spacer (the page name is `pointer-events: none` at rest
      since the quiet bar); a press on the page could open a row */
   await pressBarGap(page);
@@ -89,9 +90,11 @@ test("§4.5 · the switcher", async ({ page }) => {
   await page.waitForTimeout(150);
   L.check("§4.5 · Escape closes it", ctx, !(await menu.isVisible()), "");
   await btn.click();
-  await page.locator(".ws-ms-add").click();
-  const opened = await page.getByRole("heading", { name: "Add manuscript" }).first().waitFor({ state: "visible", timeout: 5000 }).then(() => true).catch(() => false);
-  L.check("§4.5 · + Add a manuscript opens the add flow", ctx, opened, "");
+  /* ⚠️ ADD_MANUSCRIPT_SOON (the beta's one manuscript): the entry has been "coming soon", not a door, since shell follow-up
+     2; manuscript foot v1 draws it as the Quick actions soon row. MS4 holds that it is inert. */
+  const add = menu.locator('[data-ms="add"]');
+  L.check("§4.5 · Add a manuscript is shown, coming soon and not a menu item", ctx,
+    (await add.getAttribute("aria-disabled")) === "true" && (await add.getAttribute("role")) === null && /coming soon/.test((await add.textContent()) ?? ""), (await add.textContent()) ?? "");
   L.write();
   expect(L.rows.length).toBe(8);
   expect(L.failures().map((f) => `${f.lock} — ${f.detail}`)).toEqual([]);

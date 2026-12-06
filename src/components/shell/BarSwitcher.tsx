@@ -21,16 +21,28 @@
  * ⚠️ DISMISSAL IS A `pointerdown` CAPTURE AT THE DOCUMENT plus Escape (which returns focus to the tile)
  * and Tab (which does not trap). `M` opens the menu from anywhere except an editable field or an open
  * modal; its key comes from the shortcuts registry, like every other binding's.
+ *
+ * MANUSCRIPT FOOT v1 (6 Dec; ref design-refs/manuscript-foot-v1/): THE SIDEBAR'S MENU (`"rail"`, `"side"`) IS THE BOOK
+ * CARD, in the Quick actions frame (menuFrame.css `.mn`, shared, not forked): a navy band with the active book (its tile,
+ * title, "by {name}", `switcherMeta` and "Querying since"), three numbers as headings — queries (`switcherFacts`'
+ * count), active (`liveCount`, the Dashboard's "{n} active queries", over the same `scopeQueries`), with you
+ * (`switcherStanding`) — or "No queries yet"; a "Switch" row per other book (shelved last); Open this manuscript; Add a
+ * manuscript. The capitals headings, the row covers, the tick, the SOON tag and the keys line left this menu; the
+ * `"bar"` placement (no mount uses it) keeps its own menu as it was.
  */
 import { menuRows } from "../../lib/menuKeys";
 import "./shellMenus.css";
 import "./manuscriptTile.css";
+import "./menuFrame.css";
+import "./manuscriptMenu.css";
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Manuscript, Query } from "../../types";
 import { isWithYou } from "../../lib/qcSummary";
 import { isClosedStatus } from "../../lib/qcStages";
 import { isShelvedPresentation } from "../../lib/manuscriptPage";
+import { scopeQueries } from "../../lib/manuscriptScope";
+import { liveCount } from "../../lib/dashBreakdown";
 import { switcherStanding } from "../../lib/manuscriptStanding";
 import { queryingSince } from "../../lib/manuscriptSummary";
 import { dayMonth } from "../../lib/dates";
@@ -50,10 +62,10 @@ export function switcherMeta(ms: { genre?: string; wordCount?: number }): string
 }
 
 /**
- * ⚠️ ADDING A SECOND MANUSCRIPT IS SWITCHED OFF IN THE BETA. The rail tile's hover panel (sidebar layout v1) reads this
- * and ends with "Add a manuscript · coming soon" while it is true. The menu's "Add a manuscript" row is the same
- * condition but is drawn disabled and tagged SOON unconditionally today: switching adding on means flipping this
- * AND enabling that row, in one change.
+ * ⚠️ ADDING A SECOND MANUSCRIPT IS SWITCHED OFF IN THE BETA. The rail tile's hover panel (sidebar layout v1) and the
+ * sidebar's book card (manuscript foot v1) read this: while it is true both end with "Add a manuscript · coming soon",
+ * which is not a menu item; when false the card's row is a normal row calling `onAdd`. (The unused `"bar"` menu still
+ * draws its row disabled and tagged SOON unconditionally.)
  */
 export const ADD_MANUSCRIPT_SOON = true;
 
@@ -79,8 +91,8 @@ export function tileInitials(title: string | null | undefined): string {
   if (t.kind === "initials") return t.text;
   return (title ?? "").trim().charAt(0).toUpperCase();
 }
-export const MsTile: React.FC<{ title: string | null; add?: boolean }> = ({ title, add = false }) => (
-  <span className={`sbl-mstile${add ? " sbl-mstile--add" : ""}`} data-ms="tile" aria-hidden="true">
+export const MsTile: React.FC<{ title: string | null; add?: boolean; size?: "band" | "row" }> = ({ title, add = false, size }) => (
+  <span className={`sbl-mstile${size ? ` sbl-mstile--${size}` : ""}${add ? " sbl-mstile--add" : ""}`} data-ms="tile" aria-hidden="true">
     <span className="sbl-mstile-t">{add ? "+" : tileInitials(title)}</span>
   </span>
 );
@@ -92,23 +104,11 @@ export const MS_PANEL_CLOSE_MS = 220;
 export const MS_PANEL_GAP = 4;
 export const MS_PANEL_DROP = 6;
 
-/**
- * The title-page cover (ink shell v1): a typed title page with a terracotta paperclip, drawn entirely in
- * CSS — no art asset. It is what a manuscript without `coverUrl` shows in the sidebar's selector.
- */
-export const TitlePageCover: React.FC<{ size: "tile" | "row" }> = ({ size }) => (
-  <span className={`ws-ms-cov ws-ms-cov--${size} ws-tp`} data-cover="title-page" aria-hidden="true">
-    <i className="ws-tp-t1" /><i className="ws-tp-t2" /><i className="ws-tp-by" /><i className="ws-tp-clip" />
-  </span>
-);
-
-/** The book: `coverUrl` when set; otherwise the title-page cover in the sidebar, and a tile in the
- *  manuscript's object colour (`--o-ms`) anywhere else. */
-const Cover: React.FC<{ ms: Manuscript; size: "tile" | "row"; titlePage?: boolean }> = ({ ms, size, titlePage }) =>
+/** The book, in the unused `"bar"` menu: `coverUrl` when set, otherwise a tile in the manuscript's object colour
+ *  (`--o-ms`). (The sidebar's title-page cover left with manuscript foot v1.) */
+const Cover: React.FC<{ ms: Manuscript; size: "tile" | "row" }> = ({ ms, size }) =>
   ms.coverUrl ? (
     <img className={`ws-ms-cov ws-ms-cov--${size} ws-ms-cov--img`} data-cover="img" src={ms.coverUrl} alt="" aria-hidden="true" />
-  ) : titlePage ? (
-    <TitlePageCover size={size} />
   ) : (
     <span className={`ws-ms-cov ws-ms-cov--${size}`} data-cover="tile" aria-hidden="true" />
   );
@@ -118,6 +118,15 @@ const Tick: React.FC = () => (
     <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
   </span>
 );
+
+/* the book card's row icons (the ref's #i-book, #i-plus, #i-right) */
+const BOOK_ICON = <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4.5h10.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z" /><path d="M5 18a2 2 0 0 1 2-2h10.5" /></svg>;
+const PLUS_ICON = <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>;
+const ARROW_ICON = <svg className="mn-a" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
+
+/** The menu's left edge from the sidebar's edge, and how far its foot sits below the manuscript slot's foot. */
+export const MS_MENU_GAP = 8;
+export const MS_MENU_DROP = 6;
 
 export interface BarSwitcherProps {
   manuscripts: Manuscript[];
@@ -136,9 +145,11 @@ export interface BarSwitcherProps {
   placement?: "bar" | "side" | "rail";
   /** The sidebar is collapsed: the tile shows its cover only, and the menu opens to its right. */
   collapsed?: boolean;
+  /** The book card's "by {name}" — the account's name, the Dashboard band's source (`currentUser.name`); omitted when empty. */
+  author?: string | null;
 }
 
-export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries = [], activeId, onPick, onAdd, onOpenActive, placement = "bar", collapsed = false }) => {
+export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries = [], activeId, onPick, onAdd, onOpenActive, placement = "bar", collapsed = false, author = null }) => {
   /* the rail's tile is the side switcher's menu and data with its own button (sidebar layout v1) */
   const rail = placement === "rail";
   const side = placement === "side" || rail;
@@ -207,12 +218,13 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
     if (returnFocus) btnRef.current?.focus({ preventScroll: true });
   }, []);
 
-  /* focus lands on the active book when the menu opens */
+  /* focus on open: the bar's menu lands on the active book; the sidebar's book card on the first row a person can choose
+     (the first other book, otherwise Open this manuscript) — the band is not a menu item */
   useEffect(() => {
     if (!open) return;
-    const t = menuRef.current?.querySelector<HTMLElement>('[aria-checked="true"]') ?? items()[0];
+    const t = (side ? null : menuRef.current?.querySelector<HTMLElement>('[aria-checked="true"]')) ?? items()[0];
     t?.focus({ preventScroll: true });
-  }, [open]);
+  }, [open, side]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -224,26 +236,22 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
     return () => document.removeEventListener("pointerdown", onDown, true);
   }, [open]);
 
+  /* manuscript foot v1: beside the sidebar, 8px from its edge (the rail's or the full sidebar's), its foot 6px below the
+     manuscript slot's foot, growing upwards, never closer than 8px to the window's top — in both states */
   useLayoutEffect(() => {
     if (!side || !open) return undefined;
     const place = () => {
-      const r = btnRef.current?.getBoundingClientRect();
+      const slot = rootRef.current?.closest<HTMLElement>("[data-sbl='ms']") ?? btnRef.current;
+      const edge = rootRef.current?.closest<HTMLElement>(".ws-panel")?.getBoundingClientRect().right;
+      const r = slot?.getBoundingClientRect();
       if (!r) return;
-      /* manuscript spine v1: on the rail the menu stands on the spine's foot and grows upwards, 10px right
-         of the spine's button, and never closer than 8px to the window's top */
-      if (rail) {
-        const h = menuRef.current?.offsetHeight ?? 0;
-        setAt({ left: r.right + 10, top: Math.max(8, r.bottom - h) });
-        return;
-      }
-      /* sidebar layout v1: the row sits in the foot, so the menu opens UPWARDS from it, inside the window */
       const h = menuRef.current?.offsetHeight ?? 0;
-      setAt(collapsed ? { left: r.right + 10, top: r.top } : { left: r.left, top: Math.max(8, r.top - 8 - h) });
+      setAt({ left: (edge ?? r.right) + MS_MENU_GAP, top: Math.max(8, r.bottom + MS_MENU_DROP - h) });
     };
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [side, open, collapsed, rail]);
+  }, [side, open, collapsed, rail, activeId, manuscripts.length]);
 
   /* the state flips between expanded and collapsed: whatever was open belongs to the other shape */
   useEffect(() => { setOpen(false); }, [collapsed]);
@@ -343,8 +351,10 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
     );
   }
 
-  const byMs = (id: string) => queries.filter((q) => q.manuscriptId === id);
-  const standing = switcherStanding(active, byMs(active.id));
+  /* one scope for every fact: the Dashboard's own (`scopeQueries`), so "active" here is its "{n} active queries" */
+  const byMs = (id: string) => scopeQueries(queries, id);
+  const activeQueries = byMs(active.id);
+  const standing = switcherStanding(active, activeQueries);
   const pick = (m: Manuscript) => {
     if (m.id === active.id) { close(true); return; }
     close(true);
@@ -366,7 +376,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
         className={`ws-ms-it${on ? " on" : ""}${isShelvedPresentation(m) ? " ws-ms-it--shelved" : ""}`}
         onClick={() => pick(m)}
       >
-        <Cover ms={m} size="row" titlePage={side} />
+        <Cover ms={m} size="row" />
         <span className="ws-ms-tx">
           <b className="ws-ms-t">{m.title}</b>
           {meta && <span className="ws-ms-rm" data-ms="meta">{meta}</span>}
@@ -377,19 +387,84 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
     );
   };
 
-  const menu = (
+  /* ══ MANUSCRIPT FOOT v1 — THE BOOK CARD (the sidebar's menu, both states) ══ */
+  const n = activeQueries.length;
+  const since = queryingSince(activeQueries);
+  const meta = switcherMeta(active);
+  const byline = (author ?? "").trim();
+  /* shelved books last, as before; the active book is the band, never a row */
+  const others = [...current, ...shelved].filter((m) => m.id !== active.id);
+  const card = (
       <div
-        className={`ws-ms-menu${side ? " ws-ms-menu--port sa-pop" : ""}`}
+        className={`mn msm ws-ms-menu--port${open ? " is-open" : ""}${others.length ? " msm--others" : ""}`}
+        role="menu" aria-label="Your manuscripts" ref={menuRef} onKeyDown={onMenuKey}
+        data-shell="ms-menu" data-open={open ? "true" : "false"}
+        style={at ? { left: at.left, top: at.top } : undefined}
+      >
+        <div className="mn-in">
+          <div className="msm-band" data-ms="band">
+            <div className="msm-top">
+              <MsTile title={active.title} size="band" />
+              <div className="msm-w">
+                <b className="msm-t" data-ms="title">{active.title}</b>
+                {byline && <i className="msm-by" data-ms="by">by {byline}</i>}
+              </div>
+            </div>
+            <div className="msm-line">
+              <span className="msm-meta" data-ms="meta">{meta}</span>
+              {since && <span className="msm-since" data-ms="since">Querying since {dayMonth(since)}</span>}
+            </div>
+          </div>
+          {n === 0 ? (
+            <p className="msm-none" data-ms="none">No queries yet</p>
+          ) : (
+            <div className="msm-nums" data-ms="numbers">
+              <div data-ms="n-queries"><b>{n}</b><span>{n === 1 ? "query" : "queries"}</span></div>
+              <div data-ms="n-active"><b>{liveCount(activeQueries)}</b><span>active</span></div>
+              <div data-ms="n-withyou"><b>{standing.withYou ?? 0}</b><span>with you</span></div>
+            </div>
+          )}
+          {others.map((m) => {
+            const sub = [switcherMeta(m), isShelvedPresentation(m) ? "Shelved" : ""].filter(Boolean).join(" · ");
+            return (
+              <button
+                type="button" role="menuitem" key={m.id} className="mn-r msm-other" data-ms="other" data-id={m.id}
+                aria-label={`Switch to ${m.title}`} onClick={() => pick(m)}
+              >
+                <MsTile title={m.title} size="row" />
+                <span className="mn-t"><b>{m.title}</b>{sub && <span data-ms="sub">{sub}</span>}</span>
+                <span className="msm-sw" aria-hidden="true">Switch</span>
+              </button>
+            );
+          })}
+          <div className="msm-rule" aria-hidden="true" />
+          <button type="button" role="menuitem" className="mn-r msm-go" data-ms="open" onClick={() => { close(false); onOpenActive(); }}>
+            {BOOK_ICON}Open this manuscript{ARROW_ICON}
+          </button>
+          {ADD_MANUSCRIPT_SOON ? (
+            <div className="mn-soon" data-ms="add" aria-disabled="true">{PLUS_ICON}Add a manuscript<i>coming soon</i></div>
+          ) : (
+            <button type="button" role="menuitem" className="mn-r msm-go" data-ms="add" onClick={() => { close(false); onAdd(); }}>
+              {PLUS_ICON}Add a manuscript{ARROW_ICON}
+            </button>
+          )}
+        </div>
+      </div>
+  );
+
+  /* the unused `"bar"` placement's menu, as it was */
+  const menu = side ? card : (
+      <div
+        className="ws-ms-menu"
         role="menu" aria-label="Your manuscripts" ref={menuRef} onKeyDown={onMenuKey}
         data-open={open ? "true" : "false"}
-        style={side && at ? { left: at.left, top: at.top } : undefined}
       >
-        <p className={`ws-ms-h${side ? " sa-peb" : ""}`}>YOUR MANUSCRIPTS</p>
+        <p className="ws-ms-h">YOUR MANUSCRIPTS</p>
         {current.map(row)}
-        {shelved.length > 0 && <p className={`ws-ms-h ws-ms-h--shelved${side ? " sa-peb" : ""}`} data-ms="shelved-h">SHELVED</p>}
+        {shelved.length > 0 && <p className="ws-ms-h ws-ms-h--shelved" data-ms="shelved-h">SHELVED</p>}
         {shelved.map(row)}
-        <div className={`ws-ms-sep${side ? " sa-hr" : ""}`} />
-        <button type="button" role="menuitem" className={`ws-ms-act${side ? " sa-mi" : ""}`} data-ms="open" onClick={() => { close(false); onOpenActive(); }}>
+        <div className="ws-ms-sep" />
+        <button type="button" role="menuitem" className="ws-ms-act" data-ms="open" onClick={() => { close(false); onOpenActive(); }}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M5 4.5h10.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z" /><path d="M5 18a2 2 0 0 1 2-2h10.5" /></svg>
           Open this manuscript
         </button>
@@ -397,7 +472,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
             no navigation, never an arrow-key stop, a SOON tag saying why. (The zero-manuscript tile
             above keeps its add: a writer with no manuscript must still be able to make the one.) */}
         <button
-          type="button" role="menuitem" className={`ws-ms-act ws-ms-add${side ? " sa-mi" : ""}`} data-ms="add"
+          type="button" role="menuitem" className="ws-ms-act ws-ms-add" data-ms="add"
           aria-disabled="true" tabIndex={-1}
           onClick={(e) => e.preventDefault()}
         >
@@ -453,7 +528,7 @@ export const BarSwitcher: React.FC<BarSwitcherProps> = ({ manuscripts, queries =
       >
         {/* sidebar rail v1: the full sidebar's picker wears the rail's initials tile */}
         {/* sidebar layout v1: the full sidebar's row wears the rail's tile, at 36px */}
-        {side ? <MsTile title={active.title} /> : <Cover ms={active} size="tile" titlePage={side} />}
+        {side ? <MsTile title={active.title} /> : <Cover ms={active} size="tile" />}
         <span className="ws-ms-tx">
           <b className="ws-ms-t">{active.title}</b>
           {standing.status && (

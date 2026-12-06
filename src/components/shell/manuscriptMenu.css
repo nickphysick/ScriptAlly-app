@@ -1,0 +1,66 @@
+/*
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Manuscript foot v1 (6 Dec; ref design-refs/manuscript-foot-v1/, its "pop-up v5" block) — the sidebar's manuscript
+ * menu as a book card. The frame, rows and soon row are menuFrame.css's `.mn` (the Quick actions frame, shared); this
+ * sheet holds only what is the card's own. Ref literals are the app's tokens where one exists (`--ink-band` for the
+ * navy, `--ink-cream-rgb`, `--ink-terra`, `--sp-type`, `--sp-serif`).
+ *
+ * ⚠️ EVERY TEXT ELEMENT STATES ITS FACE. brand.tsx names a face on every bare `span`; a class rule beats it.
+ * ⚠️ NO UPPERCASE MONO here (MF-C7): the card's labels are the serif in sentence case.
+ *
+ * Desktop only: the menu belongs to the sidebar, which exists at 768px and up.
+ */
+@media (min-width: 768px) {
+  /* its place is BarSwitcher's (beside the sidebar, growing upwards); fixed and above the page via `.ws-ms-menu--port` */
+  .msm.mn { transform-origin: 0 100%; color: #1c130f; }
+  .msm .mn-in { padding: 0; overflow: hidden; }
+  /* ⚠️ a <button> does not stretch at `width: auto` (the ref's override): the row is the card's width less its margins */
+  .msm .mn-in > .mn-r { width: calc(100% - 12px); margin-left: 6px; margin-right: 6px; }
+  .msm .mn-in > .mn-r:last-child { margin-bottom: 6px; }
+  .msm .mn-in > .mn-soon { margin: 6px 10px; padding: 10px 6px 6px; }
+  .msm .mn-soon svg { flex: none; width: 17px; height: 17px; margin: 0 1px; }
+
+  /* ── the band: the active book on the app's navy ── */
+  .msm-band { background: var(--ink-band); color: var(--ink-cream); padding: 18px 18px 0; }
+  .msm-top { display: flex; align-items: center; gap: 14px; }
+  .msm-w { min-width: 0; }
+  .msm-t { display: block; font: 400 21px/1.2 var(--sp-type); color: var(--ink-cream); overflow-wrap: anywhere; }
+  .msm-by { display: block; margin-top: 2px; font: italic 400 14.5px/1.3 var(--sp-serif); color: rgba(var(--ink-cream-rgb), 0.76); }
+  /* the ref keeps the line on one line; a long genre and word count would be cut there, so "Querying since" wraps under
+     it instead (right-aligned), and nothing is ever cut */
+  .msm-line {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 16px; padding: 11px 0 12px;
+    border-top: 1px solid rgba(var(--ink-cream-rgb), 0.14);
+    font: 400 14px/1.3 var(--sp-serif); color: rgba(var(--ink-cream-rgb), 0.76); white-space: nowrap;
+  }
+  .msm-line span { font: inherit; }
+  .msm-line .msm-since { margin-left: auto; color: var(--ink-terra); }
+
+  /* ── the three numbers, as headings; or the one line ── */
+  .msm-nums { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 6px 12px; }
+  .msm-nums > div { text-align: center; }
+  .msm-nums > div + div { box-shadow: -1px 0 0 rgba(28, 19, 15, 0.1); }
+  .msm-nums b { display: block; padding-top: 4px; font: 400 27px/1 var(--sp-type); color: #1c130f; }
+  .msm-nums span { display: block; margin-top: 4px; font: 400 13.5px/1.2 var(--sp-serif); color: #6f645b; }
+  .msm-none { margin: 0; padding: 16px 18px 14px; font: 400 15px/1.4 var(--sp-serif); color: #6f645b; }
+  .msm--others .msm-nums, .msm--others .msm-none { box-shadow: 0 1px 0 rgba(28, 19, 15, 0.1); margin-bottom: 6px; }
+
+  /* ── the tile, in the band (46) and on another book's row (34) ── */
+  .sbl-mstile--band {
+    width: 46px; height: 46px; border-radius: 11px; font-size: 18px;
+    background: rgba(var(--ink-cream-rgb), 0.1); box-shadow: inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.24);
+  }
+  .sbl-mstile--row { width: 34px; height: 34px; border-radius: 8px; font-size: 13.5px; }
+
+  /* ── the other books, "Switch" at the right ── */
+  .msm .mn-t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msm-sw { flex: none; font: 600 13.5px/1 var(--sp-serif); color: #9a8f84; }
+  .msm-other:hover .msm-sw, .msm-other:focus-visible .msm-sw { color: var(--ink-band); }
+
+  .msm-rule { height: 1px; margin: 6px 0; background: rgba(28, 19, 15, 0.1); }
+  .msm-go { font: 400 15.5px/1.25 var(--sp-serif); color: #1c130f; }
+  .msm-go > svg:first-child { flex: none; width: 17px; height: 17px; margin: 0 1px; color: #6f645b; }
+  .msm-go .mn-a { margin-left: auto; width: 16px; height: 16px; }
+}

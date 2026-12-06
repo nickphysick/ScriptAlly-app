@@ -450,22 +450,15 @@
   .ws-ms--side .ws-ms-m em { font-style: normal; color: var(--ink-terra); }
   .ws-ms--side .ws-ms-chev { color: var(--ink-cream-42); transform: none; transition: opacity 0.16s ease; }
   .ws-ms--side.is-open .ws-ms-chev { transform: none; }
-  .ws-ms--side .ws-ms-cov--tile { width: 30px; height: 40px; }
-  .ws-ms--side .ws-ms-cov--img { border-radius: 3px; box-shadow: 0 2px 4px rgba(var(--ink-shell-rgb), 0.5); }
 
-  /* the portalled menu is paper, opening under the tile (or beside it, collapsed) */
+  /* the portalled menu: fixed, above the page. Its frame and its open state are menuFrame.css's `.mn` (manuscript foot
+     v1: the book card wears the Quick actions frame); its place is BarSwitcher's. */
   .ws-ms-menu--port {
     position: fixed;
     top: 0;
     left: 0;
     right: auto;
     z-index: 86;
-    transform-origin: top left;
-    box-shadow: 0 14px 34px rgba(var(--ink-shell-rgb), 0.3);
-  }
-  .ws-ms-menu--port[data-open="true"] {
-    opacity: 1; transform: none; visibility: visible; pointer-events: auto;
-    transition: opacity 0.16s ease, transform 0.18s var(--ink-ease), visibility 0s;
   }
 
   /* ── the nav ── */
@@ -738,48 +731,6 @@
 @media (min-width: 768px) and (max-height: 966px) {
   .ws-fbc { display: none; }
   .ws-fbb { display: flex; }
-}
-
-@media (min-width: 768px) {
-  /* ── the title-page cover: a typed title page with a terracotta paperclip, all CSS, no asset ──
-     ⚠️ It may render inside the portalled menu (outside `.ws-app`), so it is not scoped to the panel. */
-  .ws-tp {
-    position: relative;
-    flex: none;
-    box-sizing: border-box;
-    border-radius: 2px;
-    background: var(--ink-tp-paper);
-    box-shadow: 0 1px 3px rgba(var(--ink-shell-rgb), 0.55);
-    overflow: hidden;
-  }
-  .ws-tp.ws-ms-cov--tile { width: 30px; height: 40px; }
-  .ws-tp.ws-ms-cov--row { width: 28px; height: 38px; }
-  .ws-tp::after { content: none; }
-  /* the typed rule along the head of the page */
-  .ws-tp::before {
-    content: "";
-    position: absolute;
-    left: 4px;
-    right: 4px;
-    top: 4px;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, rgba(var(--ink-shell-rgb), 0.35) 0 2px, transparent 2px 3px);
-  }
-  .ws-tp i { position: absolute; display: block; border-radius: 1px; }
-  .ws-tp-t1, .ws-tp-t2 { height: 2px; background: var(--ink-on-light); }
-  .ws-tp-t1 { left: 7px; right: 7px; top: 15px; }
-  .ws-tp-t2 { left: 10px; right: 10px; top: 19px; }
-  .ws-tp-by { left: 11px; right: 11px; top: 25px; height: 1.5px; background: rgba(var(--ink-shell-rgb), 0.4); }
-  .ws-tp .ws-tp-clip {
-    top: -3px;
-    right: 6px;
-    width: 4px;
-    height: 11px;
-    box-sizing: border-box;
-    border: 1.4px solid var(--ink-tp-clip);
-    border-radius: 3px;
-    background: transparent;
-  }
 }
 
 @media (min-width: 768px) {

@@ -50,7 +50,7 @@ test("ink shell shots — a toast", async ({ page }) => {
     await openRoute(page, "/queries", { width: w, height: 900 });
     const original = await page.evaluate(() => localStorage.getItem("scriptally_active_manuscript_id"));
     await page.locator("#ws-sidebar [data-shell='switcher'] .ws-ms-btn").click();
-    const other = page.locator(".ws-ms-menu--port [role='menuitemradio'][aria-checked='false']").first();
+    const other = page.locator(".ws-ms-menu--port[data-open='true'] [data-ms='other']").first(); // manuscript foot v1: the "Switch" rows
     if (await other.count()) {
       await other.click();
       await page.locator(".sa-toast").waitFor();
