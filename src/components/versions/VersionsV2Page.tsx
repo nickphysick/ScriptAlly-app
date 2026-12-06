@@ -2,20 +2,17 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ VERSIONS v8 — /manuscripts/versions, the workspace (desktop) ═══════════════════════════════════════════════
+ * ══ VERSIONS v11 — /manuscripts/versions, the workspace (desktop) ══════════════════════════════════════════════
  *
- * Design authority: design-refs/versions-v8/versions-v8.html (structure, order, copy, spacing and interactions). It is
- * NOT authority for parts the app already has: the navy header and slim bar are WorkspaceNavyHeader; StatusDot, the
- * version disc, toast, postmark and popover are the app's own (letters/v5, imported); the tree and the timeline are
- * v7's (V7Tree, V7Timeline), the bands funnel v7's, the material icons the app's.
- * The data layer is v2's, unchanged: every figure is lib/versionsV2, every write lib/bookVersions + ONE
- * db.writeVersionChange batch; the tree's geometry and words are lib/versionsV7, the columns' lib/versionsV8.
+ * Design authority: design-refs/versions-v11/versions-v11.html, laid out as the live Query letters page (the live page
+ * wins where the two differ on a shared part). Query letters' parts are reused, never restyled for it: the header
+ * (MaterialsPageHeader), the explainer (ExplainerCard), the warning band (`.ql7-nq`), the tiles (`.ql6-vr`), the open
+ * card (`.ql7-desk`, its navy band and boxes). The data layer is v2's, unchanged: every figure is lib/versionsV2, every
+ * write lib/bookVersions + ONE db.writeVersionChange batch; the list, the "most" tag and the batches are lib/versionsV11.
  *
- * The page, top to bottom: the navy header ("{n} versions", "of {title}", + New version · How it works) → the Making
- * changes card → "Your versions, side by side" (heading, the notice, the rail, one column per live version) → "How
- * your versions connect" (the tree, in its container) → "When each version went out" (the timeline, on its sheet) →
- * the Archived shelf. No founding band. With no versions: the header, the card in its first-save form and the three
- * step cards. Pro (and founding writers); Free sees v2's lock, as built.
+ * The page, top to bottom: the header → the explainer → the warning band → the list and the open version (V11List,
+ * V11Open) → "When they went and where they're at" (V11Batches, two or more versions) → Archived. With no versions:
+ * the day one only. Pro (and founding writers); Free sees v2's lock, as built.
  *
  * ⚠️ THE ROUTE STAYS /manuscripts/versions, AND THIS FILE KEEPS ITS NAME — App.tsx and every route register import it.
  * ⚠️ EVERY UNDO IS THE SNAPSHOT TAKEN BEFORE ITS WRITE (absent stays absent).
@@ -49,18 +46,17 @@ import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
 import { ExplainerCard } from "../materials/ExplainerCard";
 import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
 import { STAGE_COLOURS } from "../../lib/stageColours";
-import { V11, displayNumbers, mostAskedForMore, plainOrder, treeOrder, versionsLine } from "../../lib/versionsV11";
+import { V11, batchesOf, displayNumbers, firstMonthDay, monthColumns, mostAskedForMore, plainOrder, treeOrder, versionsLine } from "../../lib/versionsV11";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
 import { Explainer, Layer, ModalShell } from "./V2Overlays";
 import { V7Shelf } from "./v7/V7Parts";
 import { V9DayOne } from "./v9/V9DayOne";
-import { V7Tree, layoutOf } from "./v7/V7Tree";
-import { SectionHead, pageTo, scrollerOf } from "./v8/V8Parts";
+import { pageTo, scrollerOf } from "./v8/V8Parts";
 import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
-import { V7Timeline } from "./v7/V7Timeline";
+import { V11Batches, type BatchRow } from "./v11/V11Batches";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
@@ -91,7 +87,7 @@ const reviewFree = (): boolean => {
   try { return sessionStorage.getItem("sa.dev.versionsFree") === "1"; } catch { return false; }
 };
 
-type Pop = { kind: "use"; anchor: HTMLElement } | { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
+type Pop = { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
 type Journey = { kind: "pick"; n: number } | { kind: "new"; n: number } | null;
 type Stamp = { id: string; word: string; n: number } | null;
 
@@ -122,13 +118,22 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const rows = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
   const m = useMemo(() => versionsModel(ms, msQueries, packages, materials, rows), [ms, msQueries, packages, materials, rows]);
   const agentById = useMemo(() => new Map((agents as Agent[]).map((a) => [a.id, a])), [agents]);
-  const layout = useMemo(() => layoutOf(m), [m]);
   const fresh = m.versions.length === 0;
   /* Versions v11: the list (number order, or the tree), each version's number and figure, the one "Most asked for more" */
   const [connect, setConnect] = useState(false);
   const nums = useMemo(() => displayNumbers(m.versions), [m.versions]);
   const listRows = useMemo(() => (connect ? treeOrder(m.live, m.versions) : plainOrder(m.live)), [connect, m.live, m.versions]);
   const tileCounts = useMemo(() => new Map(m.versions.map((v) => { const c = factsCounts(m.facts.get(v.id)!); return [v.id, { more: c.more, sent: c.sent }]; })), [m]);
+  /* "When they went and where they're at": each live version's batches, in number order; the months run from the
+     earliest live version's saved month (or an earlier batch's) to this month */
+  const batchRows = useMemo<BatchRow[]>(() => [...m.live].sort((a, b) => a.num - b.num).map((v) => {
+    const f = m.facts.get(v.id)!;
+    return { v, n: nums.get(v.id) ?? 0, sent: factsCounts(f).sent, batches: batchesOf(f.qs, rows) };
+  }), [m, nums, rows]);
+  const months = useMemo(() => {
+    const t = today();
+    return monthColumns(firstMonthDay(m.live.map((v) => v.createdDate.slice(0, 10)), batchRows.flatMap((r) => r.batches.map((b) => b.first)), t), t);
+  }, [m.live, batchRows]);
   const most = useMemo(() => mostAskedForMore(m.live.map((v) => ({ id: v.id, ...tileCounts.get(v.id)! }))), [m.live, tileCounts]);
   /** the open version's tab: kept when another version is selected */
   const [tab, setTab] = useState<OpenTab>("changes");
@@ -346,7 +351,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const swapQ = pop?.kind === "swap" ? pop : null;
   const swapFrom = swapQ ? m.versions.find((v) => v.id === swapQ.from) ?? null : null;
   const togglePop = (next: NonNullable<Pop>, same: boolean) => { if (same) { setPop(null); return; } roomFor(next.anchor); setPop(next); };
-  const inUseV = !fresh ? m.versions.find((v) => v.id === m.inUse) ?? null : null;
   const selV = sel ? m.live.find((v) => v.id === sel) ?? null : null;
   const un = m.unrecorded.length;
   /* the box bands' colours, read as Query letters reads them (the Dashboard's stage colours) */
@@ -433,38 +437,16 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                         onSeeAll={(qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${selV.name}`))} />
                     </div>
                   ) : null}
-                  {m.live.length > 1 ? (<>
-                    <section className="v8-tsec" data-vv8="tree-sec" aria-label="How your versions connect">
-                      <SectionHead title="How your versions connect" probe="tree-head" art="versions-connect"
-                        line="Each version sits to the right of the one it started from. The darker line runs from Original to the version you have selected." />
-                      {/* a card (or a line, or a link) selects it and scrolls the page up to its column; the arrow keys
-                          move the selection without scrolling the page */}
-                      <V7Tree m={m} layout={layout} sel={sel} stamp={stamp} usePopOpen={pop?.kind === "use"}
-                        onSelect={(id, how) => select(id, how !== "key")}
-                        onUsePop={(anchor) => togglePop({ kind: "use", anchor }, pop?.kind === "use")} />
-                    </section>
-                    <div className="v7-sheet v7-sheet--tl v8-tl" data-vv8="tl-sec">
-                      {/* a row selects it and brings its column into view sideways, never scrolling the page */}
-                      <V7Timeline m={m} sel={sel} today={today()} onSelect={(id) => select(id, false)}
-                        head={<SectionHead title="When each version went out" probe="tl-head" art="versions-went-out"
-                          line="Every query, on the day you sent it, in a row for the version that went with it." />} />
-                    </div>
-                  </>) : null}
+                  {m.live.length > 1 ? (
+                    <V11Batches rows={batchRows} months={months} inUse={m.inUse} sel={sel}
+                      onRow={(id) => select(id, false)} onBlock={(id) => { setTab("results"); select(id, true); }} />
+                  ) : null}
                   {shelf.length ? <V7Shelf items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
                 </>
               ) : null}
             </div>
           </div>
 
-        {pop?.kind === "use" && inUseV ? (
-          <QlPop anchor={pop.anchor} label="Which version new queries use" data="use-pop" onClose={() => setPop(null)}>
-            <p>New queries use <b>{inUseV.name}</b>.</p>
-            {m.live.filter((v) => v.id !== m.inUse).map((v) => (
-              <button key={v.id} type="button" className="ql5-opt" data-vv7="use-opt" data-id={v.id} onClick={() => void onUse(v.id)}>{I.swap}Use {v.name} instead</button>
-            ))}
-            <small>Queries already sent don't change.</small>
-          </QlPop>
-        ) : null}
         {pop?.kind === "arch" && archV ? (
           <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>
             <p><b>Archive {archV.name}?</b> You won't be able to pick it for new queries. Queries already sent with it don't change, and you can bring it back.</p>

@@ -44,7 +44,7 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("/manuscripts/versions renders (Versions v8)", () => {
-  it("populated: the navy header ({n} versions, of the book), no card, the columns with the notice, the tree, the timeline", () => {
+  it("populated: Query letters' header, the notice, the list and the open version, the batches", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
@@ -69,9 +69,6 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).not.toContain('data-vv7="founding"');
     expect(t).toContain("1 query has no version recorded.");
     expect(t).toContain("Pick them");
-    /* the tree: one card per live version, the in-use card open */
-    const cards = h.match(/data-vv7="card" data-id="[^"]+"/g) ?? [];
-    expect(cards.length).toBe(3);
     /* Versions v11: the list and the open version replace the rail, the manuscript card and the columns */
     expect(h).not.toContain('data-vv8="col"');
     expect(h).not.toContain('data-vv9="ms-card"');
@@ -91,8 +88,16 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).not.toContain('data-vv10="add-open"');
     expect(h).not.toContain('data-vv11="archive"');
     expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv11="workspace"'));
-    expect(t).toContain("How your versions connect");
-    expect(t).toContain("When each version went out");
+    /* Versions v11: the batches by month replace the tree and the timeline; one row per live version */
+    expect(t).not.toContain("How your versions connect");
+    expect(t).not.toContain("When each version went out");
+    expect(h).not.toContain('data-vv7="card"');
+    expect(h).not.toContain('data-vv8="tree-sec"');
+    expect(h).not.toContain('data-vv8="tl-sec"');
+    expect(t).toContain("When they went and where they're at");
+    expect(t).toContain("Each batch of queries you sent, and the version that went with it.");
+    expect((h.match(/data-vv11="batch-row"/g) ?? []).length).toBe(3);
+    expect(h.indexOf('data-vv11="workspace"')).toBeLessThan(h.indexOf('data-vv11="batches-sec"'));
     /* the retired surfaces are gone: v6's map, list and comparison */
     expect(h).not.toContain("data-vv6");
     expect(t).not.toContain("Compare your versions");
@@ -106,6 +111,7 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).toMatch(/data-vv11="open" data-id="bv-1"/);
     expect(h).toMatch(/data-vv11="use"|data-ql6="in-use"/);
     expect(h).not.toContain('data-vv8="ghost"');
+    expect(h).toContain('data-vv11="batches-sec"');
   });
   it("day one, with queries out: the header, the first card, the three step cards, the example; no notice, no tree", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED), Q("q2", QueryStatus.REJECTED)] };

@@ -54,8 +54,10 @@ const NAMES: ArtSlotName[] = [
   // Materials overview v2 (4 Dec): a drawing beside each of the page's six steps — placeholders
   "materials-step-manuscript", "materials-step-versions", "materials-step-sample",
   "materials-step-materials", "materials-step-packages", "materials-step-query",
-  // Versions v8 (5 Dec): the Making changes card, "How your versions connect", "When each version went out" — placeholders
-  "versions-making-changes", "versions-connect", "versions-went-out",
+  // Versions v8 (5 Dec): the Making changes card — a placeholder
+  "versions-making-changes",
+  // Versions v11 (6 Dec): "When they went and where they're at" — a placeholder (v8's two section slots retired)
+  "versions-batches",
 ];
 
 describe("⚠️ ONE component, TEN slots — the briefs are the contract", () => {
