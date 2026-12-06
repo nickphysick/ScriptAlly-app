@@ -195,8 +195,9 @@ test.describe("QL7-R reach", () => {
           expect(s1.st, line).toBeGreaterThanOrEqual(s1.sh - s1.ch - 1); /* and the wheel reaches the page's end */
           expect(s1.dkBottom, line).toBeLessThanOrEqual(s1.portBottom + 0.5); /* where the workspace's foot is in view */
           if (!fits) expect(s1.sh, line).toBeGreaterThan(s1.ch);
-          /* QL7-H: at 1100 and up the workspace is at least 640 and on Results the body shows four full rows */
-          if (size.width >= 1100) {
+          /* QL7-H: at 1100 and up, on Results, the workspace is at least 640 and the body shows four full rows.
+             RE-SCOPED (Query letters v7.1, 6 Dec): "The letter" is its natural height now (queryLettersV71.measure.ts) */
+          if (size.width >= 1100 && tab === "results") {
             expect(s1.dkH, line).toBeGreaterThanOrEqual(640 - 0.5);
             if (rows) { expect(rows.n, line).toBeGreaterThanOrEqual(24); expect(rows.ch, line).toBeGreaterThanOrEqual(4 * rows.rowH - 0.5); }
           }

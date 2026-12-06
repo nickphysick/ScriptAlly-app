@@ -55,12 +55,12 @@ import { JourneyPanel, NewLetterPanel, PickPanel, QlPop, type NewLetterInput } f
 import { IncludesBlock, LetterRow, LetterTray, WorkspaceSkeleton, type RenameState, type RowData } from "./v6/LettersV6";
 import { QueriesTable } from "./v6/DeskResults";
 import { CompsBlockV7, LetterBand, LetterFileBlockV7, type LetterTab } from "./v7/LettersV7";
-import { HeroV7, QueriesBand } from "./v7/ResultsV7";
+import { HeroV7, QueriesBand, ResultsLineV7 } from "./v7/ResultsV7";
 import "./v5/qlv5.css";
 import "./v6/qlv6.css";
 import "./v7/qlv7.css";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
-import { revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
+import { holdInPlace, revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
 /** The explainer card's words (v7, final) */
@@ -438,14 +438,21 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
   const noLetter = n ? unpicked.length : 0;
   const notice = noLetter > 0 ? noLetterNotice(noLetter) : null;
 
-  /* one window tall at 1100px and up, once there is a letter open (workspaceSize.ts); the four-rows floor on Results */
-  const sizeH = useWorkspaceSize(dkRef, qsRef, active && !loading && !!selLetter, `${sel ?? ""}:${tab}:${selRows.length}`);
+  /* Results only (v7.1): one window tall at 1100px and up, the four-rows floor (workspaceSize.ts). "The letter" is its
+     natural height: the card stretches to the list beside it (`.ql7-nat`), and the list does not scroll inside itself. */
+  const sizeH = useWorkspaceSize(dkRef, qsRef, active && !loading && !!selLetter && tab === "results", `${sel ?? ""}:${tab}:${selRows.length}`);
+  /* switching tabs changes the card's height under the navy band; the band stays where it is on screen */
+  const switchTab = (t: LetterTab) => {
+    if (t === tab) return;
+    holdInPlace(dkRef.current?.querySelector('[data-ql7="band"]') ?? null);
+    setTab(t);
+  };
 
   const desk = selLetter ? (
     <section className="ql7-desk sp-rc" data-ql6="desk" data-ql7="desk" data-id={selLetter.id} data-tab={tab} aria-label={selLetter.versionName}>
       <div className="ql7-in sp-rc-in">
         <LetterBand name={selLetter.versionName} inUse={selLetter.id === use?.id} tab={tab} rename={rename} penRef={penRef}
-          onTab={setTab}
+          onTab={switchTab}
           onUse={() => void useFor(selLetter.id)}
           onRenameStart={() => setRename({ value: selLetter.versionName, err: null })}
           onRenameChange={(value) => setRename({ value, err: null })}
@@ -462,6 +469,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
               onTick={tick} onSaveTicked={() => void saveTicked()} onRemove={(id) => void removeComp(id)} />
             <LetterFileBlockV7 file={selLetter.letterFile?.trim() || null} at={selLetter.letterFileAt ? dayMonth(selLetter.letterFileAt) : null}
               onAttach={attachLetterFile} onRemove={() => void removeLetterFile()} />
+            <ResultsLineV7 sent={selFacts?.sent ?? 0} more={selFacts?.more ?? 0} groups={selGroups} onSee={() => switchTab("results")} />
           </div>
         ) : (
           <div className="ql7-res" data-ql7="results-tab" role="tabpanel" aria-label="Results">
@@ -504,7 +512,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
       ) : null}
 
       {loading ? <WorkspaceSkeleton /> : (
-        <div ref={dkRef} className={`ql6-dk${sizeH ? " ql7-sized" : ""}`} data-ql6="workspace" data-size={sizeH ?? undefined}
+        <div ref={dkRef} className={`ql6-dk${sizeH ? " ql7-sized" : selLetter && tab === "letter" ? " ql7-nat" : ""}`} data-ql6="workspace" data-size={sizeH ?? undefined}
           style={sizeH ? ({ "--dkh": `${sizeH}px` } as React.CSSProperties) : undefined}>
           <LetterTray rows={ordered.map(rowOf)} inUseId={use?.id ?? null} selId={sel} onSelect={select} onNew={() => openJourney("new")}
             retired={retired.map(rowOf)} showRetired={showRet} onToggleRetired={() => setShowRet((s) => !s)} onBack={(id) => void bringBack(id)} />
