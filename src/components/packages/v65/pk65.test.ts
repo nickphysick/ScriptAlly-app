@@ -79,7 +79,8 @@ const LOCKS: Lock[] = [
       expect(rule(c, ".pk65 .mex.pk65-exh .mex-in")).toContain("flex-wrap: wrap");
       expect(c).not.toMatch(/\.mex-[hp][^{]*\{[^}]*text-overflow: ellipsis/);
     },
-    plant: (s) => s.replace(".pk65 .mex.pk65-exh .mex-t > .mex-p { font-size: 17.5px; white-space: nowrap; }", ".pk65 .mex.pk65-exh .mex-t > .mex-p { font-size: 17.5px; }"),
+    /* v66: the line is 15.5px with a 4px top margin (re-pointed; the check itself is unchanged) */
+    plant: (s) => s.replace(".pk65 .mex.pk65-exh .mex-t > .mex-p { margin-top: 4px; font-size: 15.5px; white-space: nowrap; }", ".pk65 .mex.pk65-exh .mex-t > .mex-p { margin-top: 4px; font-size: 15.5px; }"),
   },
   {
     name: "M3: only the list is sticky (and the back button on How it works); it scrolls itself inside the port",

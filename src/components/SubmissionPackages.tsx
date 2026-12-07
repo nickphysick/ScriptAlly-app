@@ -10,6 +10,8 @@
  *   Day one (no package at all): the landing page (Pk65Landing mode="day-one"); no card, list or chart.
  *   How it works, once there are packages: the same landing page in place of the workspace at `?how=1`
  *   (Pk65Landing mode="how"); Back, Escape and the browser's Back return, restoring scroll and focus.
+ * v66 (7 Dec; ref design-refs/submission-packages-v66/): the hawk stands outside the card on its left, flipped to face the
+ *   words (HAWK_STANDING_FULL, `mirrored`: pk65.css places it), and the page takes the simpler type scale. Look only.
  * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and PK65_MARGINS (clamp(24px, 12.5vw, 160px)).
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
@@ -27,7 +29,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { WorkspacePageGrid } from "./shell/WorkspacePageGrid";
 import { usePk26Model } from "./packages/v26/usePk26Model";
 import { libTabFromParam } from "../lib/packagesV38";
-import { HAWK_STANDING } from "../lib/packagesV43";
+import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { STAGE_COLOURS } from "../lib/stageColours";
 import { PK65_MARGINS } from "./packages/v65/pk65Margins";
 import { ExplainerCard } from "./materials/ExplainerCard";
@@ -267,7 +269,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
         {!dayOne && msPkgs.length ? (
           <div className="pk65-ws" data-pk65="workspace" hidden={how}>
             {/* the explainer card is the header: never closed here, its own two buttons, no count line */}
-            <ExplainerCard className="pk65-exh" label={CARD_LABEL} heading={CARD_HEADING} line={CARD_LINE} art={{ src: HAWK_STANDING }}
+            <ExplainerCard className="pk65-exh" label={CARD_LABEL} heading={CARD_HEADING} line={CARD_LINE} art={{ src: HAWK_STANDING_FULL, mirrored: true }}
               aside={<>
                 <button type="button" className="pk65-mb is-o" data-pk65="how" onClick={openHow}>{HOW_BUTTON}</button>
                 <button type="button" className="pk65-mb is-p" data-pk65="new" data-mph="new" onClick={() => setDrawer({ m: "new" })}>{NEW_BUTTON}</button>

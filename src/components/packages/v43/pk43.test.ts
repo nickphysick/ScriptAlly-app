@@ -37,8 +37,12 @@ describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", ()
     expect(existsSync(resolve(SRC, "components/packages/v43/Pk43Header.tsx"))).toBe(false);
     expect(existsSync(resolve(SRC, "components/packages/v62/Pk62Header.tsx"))).toBe(false);
     expect(page).not.toMatch(/OpenHeader|qc151|pk43-hdw/);
-    expect(page).toMatch(/art=\{\{ src: HAWK_STANDING \}\}/);
-    expect(readFileSync(resolve(SRC, "lib/packagesV43.ts"), "utf8")).toContain('HAWK_STANDING = "/images/packages/packages-hawk-standing.png"');
+    /* v66: the card draws the full standing hawk (feet and whole shadow), flipped to face the words; HAWK_STANDING's own
+       file and path are unchanged for every other reader */
+    expect(page).toMatch(/art=\{\{ src: HAWK_STANDING_FULL, mirrored: true \}\}/);
+    const v43 = readFileSync(resolve(SRC, "lib/packagesV43.ts"), "utf8");
+    expect(v43).toContain('HAWK_STANDING = "/images/packages/packages-hawk-standing.png"');
+    expect(v43).toContain('HAWK_STANDING_FULL = "/images/packages/packages-hawk-standing-full.png"');
   });
 });
 
