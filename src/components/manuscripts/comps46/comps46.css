@@ -26,41 +26,16 @@
 .cp46 .cp46-rc-in { border: var(--sp-rc-edge); border-radius: var(--sp-rc-in-r); overflow: hidden; background: #fff; height: 100%; }
 
 /* ══ buttons and links (the app's outline and filled action buttons; the ref's underlined link) ══════════════════ */
-:is(.cp46, .cp46-layer) .cp46-go { padding: 0; border: 0; background: none; font: 600 15px/1.3 var(--c46-serif); color: var(--c46-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; min-height: 28px; text-align: left; cursor: pointer; }
-:is(.cp46, .cp46-layer) .cp46-go:hover { color: var(--c46-btn); }
-:is(.cp46, .cp46-layer) .cp46-go:disabled { opacity: .5; cursor: default; }
 :is(.cp46, .cp46-layer) .cp46-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--sp-btn-h); padding: var(--sp-btn-pad); border-radius: var(--sp-btn-r); font: var(--sp-btn-font) !important; background: transparent; color: var(--sp-anthracite); box-shadow: var(--sp-btn-ring); border: 0; white-space: nowrap; cursor: pointer; }
 :is(.cp46, .cp46-layer) .cp46-btn:hover { background: var(--sp-btn-line-hov); }
 :is(.cp46, .cp46-layer) .cp46-btn.is-pri { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
 :is(.cp46, .cp46-layer) .cp46-btn.is-pri:hover { background: var(--sp-navy-hover); }
 :is(.cp46, .cp46-layer) .cp46-btn.is-wide { width: 100%; }
 .cp46 :focus-visible, .cp46-layer :focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-:is(.cp46, .cp46-layer) .cp46-pill { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: #fff; color: var(--c46-rose); font: 600 13px/1 var(--c46-serif); white-space: nowrap; }
-:is(.cp46, .cp46-layer) .cp46-pill.is-small { height: 22px; padding: 0 9px; font-size: 12.5px; }
 
-/* ══ the library and the Scout's column ════════════════════════════════════════════════════════════════════════ */
-.cp46 .cp46-lib { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 40px; align-items: start; scroll-margin-top: 76px; }
-.cp46 .cp46-main { display: grid; gap: 24px; min-width: 0; }
-
-/* the banner: room for the illustration, then the purpose */
+/* ══ the slot behind a step's drawing (day one) ══ */
 .cp46 .cp46-slot { border-radius: 8px; background: repeating-linear-gradient(135deg, #fdfbf7, #fdfbf7 6px, #faf6ef 6px, #faf6ef 12px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
 
-/* the toolbar */
-
-/* the letter reminder: one quiet line between the toolbar and the cards */
-
-/* the groups and the grid of cards */
-
-/* a card: the Next up row stood upright; the title's hit area covers it */
-
-/* "Shares x of y", the pills, the verdict */
-:is(.cp46, .cp46-layer) .cp46-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-:is(.cp46, .cp46-layer) .cp46-chip { display: inline-flex; align-items: center; min-height: 27px; padding: 3px 11px 3px 8px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #ddd5c9; font: 600 13px/1.25 var(--c46-serif); color: var(--c46-ink); }
-:is(.cp46, .cp46-layer) .cp46-chip .cp46-ck { flex: none; width: 13px; height: 13px; margin-right: 6px; color: var(--c46-navy); }
-:is(.cp46, .cp46-layer) .cp46-chip.is-key { background: var(--c46-navy); box-shadow: none; color: #fffaf3; --ckc: #2a3a52; }
-:is(.cp46, .cp46-layer) .cp46-chip.is-key .cp46-ck { color: #fffaf3; }
-:is(.cp46, .cp46-layer) .cp46-chip.is-key.is-no { background: none; box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .3); font-weight: 400; color: var(--sp-muted); }
-:is(.cp46, .cp46-layer) .cp46-chip.is-key.is-no .cp46-ck { color: rgba(28, 19, 15, .55); }
 :is(.cp46, .cp46-layer) .cp46-vd { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 12px; font: 400 14.5px/1.3 var(--c46-serif); color: var(--sp-muted); text-align: left; }
 :is(.cp46, .cp46-layer) .cp46-vd svg { flex: none; width: 17px; height: 17px; }
 :is(.cp46, .cp46-layer) .cp46-vd.is-rec { font-weight: 600; color: var(--c46-ink); }
@@ -78,56 +53,6 @@
 :is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-a { position: absolute; left: 1.3em; right: 1.3em; top: calc(52% + .9em); text-align: center; font: 400 .7em/1.2 var(--sp-type); letter-spacing: .02em; opacity: .8; overflow-wrap: anywhere; }
 :is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-k { position: absolute; left: 50%; bottom: 1.25em; width: 2.3em; height: 2.3em; margin-left: -1.15em; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 .5px rgba(46, 38, 34, .5); }
 :is(.cp46, .cp46-layer, .cv-layer.cf) .cp51-jk-k svg { width: 1.25em; height: 1.25em; stroke-width: 1.6; }
-
-/* the postmark (the podium's; a ranked card's is smaller) */
-:is(.cp46, .cp46-layer) .cp46-pmark { position: absolute; top: -18px; right: -14px; width: 96px; height: 96px; transform: rotate(9deg); color: var(--c46-navy); }
-:is(.cp46, .cp46-layer) .cp46-pmark svg { display: block; width: 100%; height: 100%; }
-:is(.cp46, .cp46-layer) .cp46-pmark text { font-family: var(--c46-type); fill: currentColor; }
-
-/* ══ the Scout, coming soon ══════════════════════════════════════════════════════════════════════════════════════ */
-.cp46 .cp46-side { position: sticky; top: 76px; display: grid; gap: 20px; min-width: 0; }
-.cp46 .cp46-scout > .cp46-rc-in { background: radial-gradient(120% 420px at 100% 0, #f4ddd3 0%, #fbf0ea 46%, #fff 100%); }
-.cp46 .cp46-sch { position: relative; min-height: 118px; padding: 28px 132px 0 24px; }
-.cp46 .cp46-sch h2.cp46-scth { margin: 0; white-space: nowrap; font: 400 28px/1.1 var(--c46-type) !important; color: var(--c46-ink) !important; }
-.cp46 .cp46-sch .cp46-pill { margin-top: 12px; }
-.cp46 .cp46-perch { position: absolute; top: 10px; right: 8px; width: 118px; height: auto; filter: drop-shadow(0 8px 10px rgba(28, 19, 15, .2)); }
-.cp46 .cp46-sd { padding: 10px 24px 24px; }
-.cp46 .cp46-sd-l { margin: 0 0 14px; font: 400 16px/1.5 var(--c46-serif); color: #4a2f29; }
-
-/* ══ the podium, below the library (ported from v32) ═════════════════════════════════════════════════════════════ */
-.cp46 .cp46-res { margin-top: 96px; }
-.cp46 .cp46-pod { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.cp46 .cp46-podc { display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; background: none; text-align: left; min-width: 0; color: var(--c46-ink); font: inherit; cursor: pointer; }
-.cp46 .cp46-pcard { position: relative; display: block; margin: 0 26px -10px; padding: 24px 26px 36px; border-radius: 14px 14px 4px 4px; background: #fff; box-shadow: 0 0 0 1px var(--c46-frame), 0 14px 26px -14px rgba(28, 19, 15, .35); transition: transform .18s ease-out, box-shadow .18s ease-out; }
-.cp46 .cp46-podc:nth-child(1) .cp46-pcard { transform: rotate(1.6deg); }
-.cp46 .cp46-podc:nth-child(2) .cp46-pcard { transform: rotate(-1.2deg); }
-.cp46 .cp46-podc:nth-child(3) .cp46-pcard { transform: rotate(-2deg); }
-.cp46 button.cp46-podc:hover .cp46-pcard, .cp46 button.cp46-podc:focus-visible .cp46-pcard { transform: translateY(-6px) rotate(0); box-shadow: 0 0 0 1px #d9d1c5, 0 22px 30px -16px rgba(28, 19, 15, .4); }
-.cp46 button.cp46-podc:focus-visible { outline: 0; }
-.cp46 button.cp46-podc:focus-visible .cp46-pcard { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.cp46 .cp46-pcard > .cp46-cvi { width: 52px; height: 78px; margin: 0 0 12px; }
-.cp46 .cp46-pcard b { display: block; padding-right: 76px; font: 600 21px/1.25 var(--c46-serif); overflow-wrap: anywhere; }
-.cp46 .cp46-pcard > span:not(.cp46-cvi):not(.cp46-pmark) { display: block; margin-top: 2px; font: 400 15px/1.4 var(--c46-serif); color: var(--sp-quiet); }
-.cp46 .cp46-pcard > span.cp46-pres { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #d9d1c5; font-size: 16px; color: var(--c46-ink); }
-.cp46 .cp46-pcard > span.cp46-podv { margin-top: 10px; color: var(--c46-ink); }
-.cp46 .cp46-podv .cp46-vd { margin: 0; font-size: 15px; }
-.cp46 .cp46-pstep { position: relative; z-index: 1; display: grid; place-items: center; height: 76px; border-radius: 10px 10px 0 0; background: #eae7e2; color: var(--sp-quiet); font: 400 64px/1 var(--c46-type); }
-.cp46 .is-p1 .cp46-pstep { height: 168px; background: var(--c46-navy); color: #fffaf3; font-size: 96px; box-shadow: 0 -10px 24px -14px rgba(27, 36, 51, .5); }
-.cp46 .is-p2 .cp46-pstep { height: 112px; background: #f2e6d8; color: var(--sp-muted); }
-.cp46 .is-p3 .cp46-pstep { height: 76px; }
-.cp46 .cp46-pstep small { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 600 13.5px/1 var(--c46-serif); opacity: .85; }
-.cp46 .cp46-podc.is-off { cursor: default; }
-.cp46 .cp46-podc.is-off .cp46-pcard { background: none; box-shadow: inset 0 0 0 1.5px #d2cabd; transform: none; color: var(--sp-quiet); padding: 22px; font: 400 15px/1.45 var(--c46-serif); }
-.cp46 .cp46-podc.is-off .cp46-pstep { background: repeating-linear-gradient(135deg, #f0ece5, #f0ece5 6px, #e6e1d8 6px, #e6e1d8 12px); color: rgba(28, 19, 15, .35); box-shadow: none; }
-.cp46 .cp46-pod.is-bare { max-width: 640px; }
-.cp46 .cp46-pod.is-bare .is-p1 .cp46-pstep { height: 120px; font-size: 64px; }
-.cp46 .cp46-pod.is-bare .is-p2 .cp46-pstep { height: 84px; font-size: 48px; }
-.cp46 .cp46-pod.is-bare .is-p3 .cp46-pstep { height: 58px; font-size: 40px; }
-.cp46 .cp46-plinth { max-width: 1080px; margin: 0 auto; padding: 22px 24px 18px; border-radius: 4px 4px 14px 14px; background: var(--c46-navy); color: #fffaf3; text-align: center; box-shadow: 0 18px 28px -18px rgba(27, 36, 51, .55); }
-.cp46 .cp46-plinth h2.cp46-plh { margin: 0; font: 400 44px/1.1 var(--c46-type) !important; color: #fffaf3 !important; }
-.cp46 .cp46-plinth-s { margin: 22px auto 0; max-width: 620px; text-align: center; font: 400 var(--sp-body-size)/1.5 var(--c46-serif); color: var(--sp-quiet); }
-.cp46 .cp46-res.is-bare .cp46-plinth { max-width: 640px; }
-.cp46 .cp46-res.is-bare .cp46-plinth h2.cp46-plh { font-size: 32px !important; }
 
 /* the app's own footer, 96 under the last card */
 .cp46 > .af { margin-top: 96px; }
@@ -159,27 +84,9 @@
 .cp46-layer .cp46-pop-f { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
 .cp46-layer .cp46-pop-f em { font: italic 400 14px/1.4 var(--c46-serif); color: rgba(28, 19, 15, .62); }
 
-/* ══ the ref's breakpoints: 1380, 1160, 900 ═════════════════════════════════════════════════════════════════════ */
-@media (max-width: 1380px) {
-  .cp46 .cp46-lib { gap: 28px; }
-  .cp46 .cp46-pcard { margin-inline: 12px; }
-  .cp46 .cp46-sch { padding-right: 112px; }
-  .cp46 .cp46-perch { width: 104px; }
-  .cp46 .cp46-sch h2.cp46-scth { font-size: 25px !important; }
-}
+/* ══ day one's steps stack below 1160 ══ */
 @media (max-width: 1160px) {
-  .cp46 .cp46-lib { grid-template-columns: minmax(0, 1fr); }
-  .cp46 .cp46-side { position: static; }
-  .cp46 .cp46-pod { padding: 0; }
-  .cp46 .cp46-pcard { margin: 0 8px -10px; padding: 16px 16px 26px; }
-  .cp46 .cp46-pcard b { font-size: 18px; padding-right: 0; }
-  .cp46 .cp46-pcard > .cp46-cvi { margin-top: 48px; }
-  .cp46 .cp46-pmark { width: 80px; height: 80px; top: -14px; right: -6px; }
   .cp46 .cp46-steps { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cp46 .cp46-pcard { transition: none; }
-  .cp46 button.cp46-podc:hover .cp46-pcard, .cp46 button.cp46-podc:focus-visible .cp46-pcard { transform: none; }
 }
 
 /* ══ the comp drawer's form gains the details we match on (CompForm `CompDetailsBlock`; portalled, `.cv-layer.cf`) ══ */
@@ -206,55 +113,3 @@
 .cv-layer.cf .cf-cvb { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .cv-layer.cf .cf-cvrm { min-height: 28px; padding: 0; border: 0; background: none; font: 600 15px/1.3 var(--sp-serif); color: #1c130f; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; }
 .cv-layer.cf .cf-cvx .cf-hint { display: block; margin-top: 10px; }
-
-/* ══ comps v51 (design-refs/comps-v51/comparable-titles-v51.html) ═══════════════════════════════════════════════════
-   A look-and-layout pass on v46; the ref's later blocks win where two rules disagree. Where the app has a token it is
-   read; the ref's literal is used where the app has none (reported in reports/comps-v51/REPORT.md). */
-
-/* the toolbar's three menus take the search field's look: 40 high, radius 10, white, a 1px edge. No grey pills. */
-
-/* ══ comps v51: the card (the ref's v49 "cards" block with v51's plain cover) ═══════════════════════════════════════
-   ⚠️ THE WASH SITS UNDER THE CONTENT WITHOUT MOVING IT: the card isolates its own stacking, the wash is `z-index: -1`
-      and takes no clicks, so the title's `::after` still covers the whole card and nothing else changes position. */
-.cp46 .cp51-wash { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 170px; overflow: hidden; border-radius: 14px 14px 0 0; pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .55) 45%, transparent 100%); mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .55) 45%, transparent 100%); }
-.cp46 .cp51-wash > span { position: absolute; left: -12%; top: -70px; width: 124%; aspect-ratio: 2 / 3; container-type: size; filter: blur(34px) saturate(1.25); opacity: .3; }
-.cp46 .cp51-wash img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cp46 .cp51-pips { display: inline-flex; flex: none; gap: 3px; }
-.cp46 .cp51-pips i { width: 13px; height: 5px; border-radius: 3px; background: #e7dfd4; }
-.cp46 .cp51-pips i.is-on { background: var(--c46-navy); }
-/* the card clips its wash, so the title's focus ring is drawn inside the card's edge, not outside it */
-
-/* ══ comps v51: the Scout — a preview of one find (the ref's `body.sc-tall` and `.spv` blocks, v51's plain cover) ══
-   ⚠️ 392 WIDE FROM 1200 UP, 348 BELOW, UNDER THE LIBRARY BELOW 1160 (the 1160 rule above).
-   ⚠️ IT NEVER SCROLLS INSIDE ITSELF. It is pinned only while the whole of it fits in the window under the slim header
-      (`data-pin`, measured by CompsDesk46's `useScoutPin`); taller than that, it scrolls with the page. */
-.cp46 .cp46-side[data-pin="0"] { position: static; }
-.cp46 .cp46-scout > .cp46-rc-in { max-height: none; overflow: hidden; }
-.cp46 .cp46-sd-l { margin-bottom: 18px; }
-.cp46 .cp51-spv { position: relative; isolation: isolate; padding: 22px 22px 20px; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px #ecdcd2, 0 22px 30px -24px rgba(74, 47, 41, .55); }
-.cp46 .cp51-spv > .cp51-wash { height: 210px; border-radius: 16px 16px 0 0; }
-.cp46 .cp51-spv > .cp51-wash > span { opacity: .5; }
-.cp46 .cp51-spv-ex { position: absolute; top: 14px; right: 14px; height: 24px; background: #fff; box-shadow: 0 0 0 1px #ecdcd2; }
-.cp46 .cp51-spv-fan { display: flex; justify-content: center; align-items: flex-end; height: 184px; margin: 10px 0 22px; }
-.cp46 .cp46-cvi.is-scout { width: 120px; height: 180px; }
-.cp46 .cp51-spv-t { display: block; text-align: center; font: 600 21px/1.2 var(--c46-serif); color: var(--c46-ink); overflow-wrap: anywhere; }
-.cp46 .cp51-spv-by { display: block; margin-top: 4px; text-align: center; font: 400 15px/1.35 var(--c46-serif); font-style: normal; color: #685c54; }
-.cp46 .cp51-spv-s { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #f1e6df; font: 400 15px/1.3 var(--c46-serif); color: #4d443d; }
-.cp46 .cp51-spv-s b { font-weight: 600; color: var(--c46-ink); }
-.cp46 .cp51-spv-chips { margin-top: 12px; }
-.cp46 .cp51-spv-chips .cp46-chip { background: #fdf7f3; box-shadow: inset 0 0 0 1px #ecdcd2; }
-.cp46 .cp51-spv-act { display: flex; align-items: center; gap: 18px; margin-top: 18px; pointer-events: none; user-select: none; }
-.cp46 .cp51-sw-add { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; background: var(--c46-navy); color: #fff; font: 600 15px/1 var(--c46-serif); }
-.cp46 .cp51-sw-no { font: 600 15px/1.3 var(--c46-serif); color: var(--c46-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-.cp46 .cp51-sf { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
-.cp46 .cp51-sf li { display: flex; align-items: center; gap: 12px; font: 400 15.5px/1.35 var(--c46-serif); color: #3d312c; }
-.cp46 .cp51-sf-i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--c46-navy); box-shadow: 0 0 0 1px #ecdcd2; }
-.cp46 .cp51-sf-i svg { width: 17px; height: 17px; }
-.cp46 .cp46-sd > .cp46-btn { margin-top: 22px; height: 44px; }
-@media (max-width: 1199.98px) {
-  .cp46 .cp46-lib { grid-template-columns: minmax(0, 1fr) 348px; }
-}
-@media (max-width: 1160px) {
-  .cp46 .cp46-lib { grid-template-columns: minmax(0, 1fr); }
-}

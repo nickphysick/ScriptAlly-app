@@ -5,7 +5,9 @@
  * N4 (unit): a card's ring reads the same x and y as its "Shares x of y" line, for a book (of 10) and a film (of 8); a
  *    comp with an uploaded photo shows the photo and no icon; one without shows its kind's icon. The whole card is one
  *    button, and none of v46/v51's card parts (cover, jacket, wash, meter, postmark, pills, "Add details") is drawn.
- * The header line, the notice's words.
+ * The header line, the notice's words. The podium's places and words (podiumOf's; plain cards, first place navy).
+ * N7 (unit): the Scout's one real button is “Tell me when it’s ready”; “Add to my list”, “Query now”, the arrows and
+ *    “1 of 5” are inside aria-hidden wrappers and nothing in them is focusable.
  */
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,6 +18,9 @@ import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
 import { compsLine57, noticeLead57, NOTICE_REST57 } from "./compsCopy57";
+import { podiumOf } from "../../../lib/compsShelf";
+import { CompsPodium57, PODIUM_NONE57, PODIUM_SUB57 } from "./CompsPodium57";
+import { CompsScout57, SCOUT_FIND57 } from "./CompsScout57";
 
 const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
   const comp = url ? { ...SEEDED[key], coverUrl: url } : SEEDED[key];
@@ -104,5 +109,54 @@ describe("the header line and the notice", () => {
   it("the notice's words", () => {
     expect(`${noticeLead57("First go", 5)} ${NOTICE_REST57}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned, so they count.");
     expect(noticeLead57("First go", 1)).toBe("First go went out with 1 query and no comps recorded.");
+  });
+});
+
+describe("the podium: plain cards, podiumOf's places", () => {
+  const ranked = (key: keyof typeof SEEDED, asked: number, of: number): CompRow =>
+    ({ ...row(key), queries: Array.from({ length: of }, (_, i) => ({ id: `${key}-${i}` })), askedForMore: asked } as unknown as CompRow);
+  it("nothing ranked: the heading and the “Nothing to rank yet” line, no cards", () => {
+    const html = renderToStaticMarkup(<CompsPodium57 places={[]} onOpen={() => undefined} />);
+    expect(html).toContain(">The podium</h2>");
+    expect(html).toContain(`>${PODIUM_NONE57}</p>`);
+    expect(html).not.toContain('data-cp="podium-col"');
+  });
+  it("three cards in podiumOf's order, the percentage and “x of y asked for more”; first place is navy", () => {
+    const places = podiumOf([ranked("tidewater", 2, 5), ranked("crossing", 4, 5), ranked("bright", 1, 5)]);
+    const html = renderToStaticMarkup(<CompsPodium57 places={places} onOpen={() => undefined} />);
+    const cols = [...html.matchAll(/<button type="button" class="([^"]+)" data-cp="podium-col" data-key="([^"]+)" data-place="(\d)"/g)];
+    expect(cols.map((c) => [c[2], c[3], c[1]])).toEqual([["crossing", "1", "cp57-pc is-first"], ["tidewater", "2", "cp57-pc"], ["bright", "3", "cp57-pc"]]);
+    expect([...html.matchAll(/data-cp="podium-pct">(\d+)%</g)].map((m) => +m[1])).toEqual(places.map((p) => p.pct));
+    expect(html).toContain('data-cp="podium-res">4 of 5 asked for more<');
+    expect(html).toContain(`>${PODIUM_SUB57}</p>`);
+    expect(html).not.toMatch(/postmark|cp46-pstep|cp46-plinth|rotate/);
+  });
+});
+
+describe("N7 (unit) · the Scout: one real button, the rest are pictures", () => {
+  const html = renderToStaticMarkup(<CompsScout57 asked={false} onTell={() => undefined} />);
+  it("“Tell me when it’s ready” is the only button; nothing else can take focus", () => {
+    expect([...html.matchAll(/<button[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(["Tell me when it’s ready"]);
+    expect(html.replace(/^<link [^>]*>/, "")).not.toMatch(/<a |href=|tabindex|<input|<select/);
+    expect(renderToStaticMarkup(<CompsScout57 asked onTell={() => undefined} />)).toContain('aria-pressed="true">We’ll let you know</button>');
+  });
+  it("“Add to my list”, “Query now”, the arrows and “1 of 5” sit inside aria-hidden wrappers", () => {
+    const acts = html.match(/<span class="cp57-fd-pics" aria-hidden="true" data-cp="scout-acts">(.*?)<\/span><i /);
+    expect(acts?.[1]).toContain("Add to my list");
+    expect(acts?.[1]).toContain("Query now");
+    expect(html).toMatch(/<span class="cp57-nav" aria-hidden="true" data-cp="scout-nav"><svg[^]*?<\/svg><b>1 of 5<\/b><svg/);
+  });
+  it("the fixed example, the four strip lines, the details and the reason, word for word", () => {
+    expect(html).toContain(">Harbour Lights Out</b>");
+    expect(html).toContain(">Tess Cavanagh · 2025</em>");
+    expect(html).toContain('aria-label="Shares 9 of 10" data-cp="scout-ring"');
+    expect([...html.matchAll(/<li><svg[^]*?<\/svg><span>([^<]+)<\/span><\/li>/g)].map((m) => m[1])).toEqual([
+      "Looks through the last five years", "Verifies every title is real", "Checks each one against your manuscript", "You choose what joins your library"]);
+    expect([...html.matchAll(/<em>([^<]+)<\/em><b>([^<]+)<\/b>/g)].map((m) => `${m[1]}: ${m[2]}`)).toEqual([
+      "Genre: Literary fiction", "Age category: Adult", "Came out: 2025", "How it did: Did well"]);
+    expect(html).toContain(`<b>Why it matches</b><p>${SCOUT_FIND57.why}</p>`);
+    expect(html).toContain(">Example only</i>");
+    expect(html).toContain(">Coming soon</span>");
+    expect(html).not.toMatch(/\bAI\b/);
   });
 });

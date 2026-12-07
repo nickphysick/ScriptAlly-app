@@ -60,9 +60,9 @@ import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsDesk46 } from "./comps46/CompsDesk46";
+import { CompsScout57 } from "./comps57/CompsScout57";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
-import { CompsPodium46 } from "./comps46/CompsPodium46";
+import { CompsPodium57 } from "./comps57/CompsPodium57";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
 import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
@@ -491,11 +491,6 @@ export const ComparableTitlesPage: React.FC<{
   };
   const letterById = new Map(letters.map((l) => [l.id, l]));
   const detailLetters: PanelLetter57[] = detailRow ? detailRow.letters.map((l) => ({ id: l.id, name: l.name, inUse: l.id === nowLetter?.id })) : [];
-  const sentIn = (key: string): string => {
-    const r = rows.find((x) => x.key === key);
-    const s = r ? r.letters.filter((l) => l.sent) : [];
-    return s.length === 1 ? `Sent in ${s[0].name}` : `Sent in ${s.length} letters`;
-  };
   /* v57 header: "N comparable titles for <title>, M of them out with queries"; M is the comps named by a letter with
      at least one sent query */
   const outWithQueries = rows.filter((r) => r.letters.some((l) => l.sent)).length;
@@ -526,17 +521,15 @@ export const ComparableTitlesPage: React.FC<{
         {empty ? <CompsFirst46 /> : null}
         {listed ? (
           <>
-            <CompsDesk46 book={book} now={now} scoutAsked={scoutAsked} onScout={toggleScout}
-              library={(
-                <CompsLibrary57
-                  items={items} groups={groups} shownCount={shownItems.length}
-                  show={show} group={group} sort={sort} find={find} findRef={findRef}
-                  onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
-                  onClear={() => { setShow("all"); setFind(""); }}
-                  onOpen={openDetail}
-                />
-              )} />
-            <CompsPodium46 places={places} matchOf={(k) => matchByKey.get(k) ?? null} sentIn={sentIn} onOpen={openDetail} />
+            <CompsLibrary57
+              items={items} groups={groups} shownCount={shownItems.length}
+              show={show} group={group} sort={sort} find={find} findRef={findRef}
+              onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
+              onClear={() => { setShow("all"); setFind(""); }}
+              onOpen={openDetail}
+            />
+            <CompsPodium57 places={places} onOpen={openDetail} />
+            <CompsScout57 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
         {empty || listed ? <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}

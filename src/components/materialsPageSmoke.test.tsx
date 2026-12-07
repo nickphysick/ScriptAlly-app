@@ -203,6 +203,9 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
     expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
     expect(html, "the podium did not render").toContain("The podium");
+    /* comps v57 Phase 4: the Scout is one banded card at the foot, after the podium; the side column is gone */
+    expect(html, "the Scout is not the banded card after the podium").toMatch(/data-cp="podium-sec"[\s\S]*data-cp="scout-band"/);
+    expect(html, "the v46 side column is still on the page").not.toMatch(/cp46-side|cp46-podc|cp46-pmark/);
     expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");
     expect(html, "v32's Comp-pendium is still on the page").not.toContain("The Comp-pendium");
     expect(html, "v30's letter cards are still on the page").not.toContain("Which letter named which comps");

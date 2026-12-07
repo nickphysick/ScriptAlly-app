@@ -8,17 +8,14 @@
  * kind's icon; a cover with a URL draws the picture and no jacket; the blank white panel is gone.
  * M3 (unit) is RETIRED with comps v57 Phase 2: the card's meter and wash were removed (design-refs/comps-v57/); the card's
  * shares are its ring now (comps57/comps57.test.tsx, N4).
- * M6 (unit): the Scout's two pictures of buttons are aria-hidden spans, never buttons; the example (no cover image) shows
- * the typed jacket; the five pills are the first five shared, by heading; the three lines; one real button.
+ * M6 (unit) is RETIRED with comps v57 Phase 4: the Scout's side column was removed; the Scout is one banded card at the
+ * foot of the page now, and its pictures-of-buttons lock moved with it (comps57/comps57.test.tsx, N7).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { matchComp } from "../../../lib/compMatch";
-import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
-import { CompsDesk46, SCOUT_EXAMPLE } from "./CompsDesk46";
 import { CLOTH51, Cover46, Jacket51, clothFor, hsh51, jacketBy } from "./marks46";
 
 const REF = readFileSync(resolve(__dirname, "../../../../design-refs/comps-v51/comparable-titles-v51.html"), "utf8");
@@ -80,35 +77,5 @@ describe("the typed jacket and the cover", () => {
     expect(none).toContain("cp51-jk");
     expect(none).not.toContain("is-none");
     expect(none).not.toContain("<img");
-  });
-});
-
-describe("M6 (unit) · the Scout's preview of one find", () => {
-  const noop = () => undefined;
-  const html = renderToStaticMarkup(<CompsDesk46 library={null} book={MS46} now={NOW} scoutAsked={false} onScout={noop} />);
-  const scout = html.slice(html.indexOf('data-cp="scout"'));
-  const ex = matchComp(SCOUT_EXAMPLE, MS46, NOW);
-  it("the example has no cover image, so it shows the typed jacket, 120 × 180, under a wash", () => {
-    expect(SCOUT_EXAMPLE.coverUrl).toBeUndefined();
-    expect(scout).toContain('class="cp46-cvi is-jk is-scout"');
-    expect(scout).toMatch(/data-cp="scout-example"><span class="cp51-wash" aria-hidden="true"/);
-  });
-  it("its words, its meter and the first five things it shares, by heading", () => {
-    expect(scout).toContain(">Harbour Lights Out</b>");
-    expect(scout).toContain(">Tess Cavanagh · 2025</em>");
-    expect(scout).toContain(`Shares <b data-cp="shares-n">${ex.n} of ${ex.of}</b>`);
-    const pills = [...scout.matchAll(/data-cp="scout-pill" data-k="[^"]+">.*?<\/svg>([^<]+)<\/span>/g)].map((m) => m[1]);
-    expect(pills).toEqual(ex.items.filter((i) => i.ok).slice(0, 5).map((i) => i.label));
-    expect(pills).toHaveLength(5);
-  });
-  it("“Add to my library” and “Not for me” are pictures: aria-hidden spans, never buttons, never focusable", () => {
-    const acts = scout.match(/<div class="cp51-spv-act" aria-hidden="true" data-cp="scout-acts">(.*?)<\/div>/);
-    expect(acts?.[1]).toBe('<span class="cp51-sw-add">Add to my library</span><span class="cp51-sw-no">Not for me</span>');
-    expect(acts![1]).not.toMatch(/<button|<a |tabindex|href=/);
-  });
-  it("the three lines, then “Tell me when it’s ready”, the only button in the Scout's body", () => {
-    const facts = [...scout.matchAll(/<li><span class="cp51-sf-i" aria-hidden="true">.*?<\/span><span>([^<]+)<\/span><\/li>/g)].map((m) => m[1]);
-    expect(facts).toEqual(["Looks through books, films and TV from the last five years", "Checks every find against your manuscript", "You choose what joins your library"]);
-    expect([...scout.matchAll(/<button[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(["Tell me when it’s ready"]);
   });
 });
