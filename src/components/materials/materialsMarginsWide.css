@@ -1,0 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Versions v12 (7 Dec) — MATERIALS_MARGINS_WIDE (materialsMargins.ts): Comparable titles v61's 160px margins
+ * (comps57.css, clamp(24px, 12.4vw, 160px) from each edge of the sheet at 768 and up: 160 from about 1290 wide, 158.7
+ * at 1280, 136.4 at 1100) as a switch a page turns on with BOTH classes on its root. Its own file, so the first switch's
+ * sheet keeps exactly its one rule (qlv71.test.tsx reads it).
+ *
+ * ⚠️ Three classes, so it beats `.mat-margins.mat-margins` whichever stylesheet loads first.
+ */
+@media (min-width: 768px) {
+  .mat-margins.mat-margins.mat-margins-wide { padding-left: clamp(24px, 12.4vw, 160px); padding-right: clamp(24px, 12.4vw, 160px); }
+}

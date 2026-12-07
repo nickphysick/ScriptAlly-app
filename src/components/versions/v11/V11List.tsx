@@ -15,7 +15,7 @@
  */
 import React from "react";
 import type { V2Version } from "../../../lib/bookVersions";
-import { V11, askedFor, plural, type ListRow } from "../../../lib/versionsV11";
+import { askedFor, type ListRow } from "../../../lib/versionsV11";
 import { I6, UsePill } from "../../letters/v6/LettersV6";
 
 export interface V11ListProps {
@@ -26,10 +26,9 @@ export interface V11ListProps {
   inUse: string | null;
   sel: string | null;
   connect: boolean;
-  onConnect?: () => void;
   onSelect?: (id: string) => void;
   onNew?: () => void;
-  /** day one's pictures: no header row, no "+ New version" */
+  /** day one's pictures: no "+ New version" */
   picture?: boolean;
 }
 
@@ -48,14 +47,6 @@ export const V11Tile: React.FC<{ v: V2Version; n: number; more: number; sent: nu
 
 export const V11List: React.FC<V11ListProps> = (p) => (
   <div className="v11-list" data-vv11="list" data-order={p.connect ? "tree" : "plain"}>
-    {!p.picture && p.rows.length > 1 ? (
-      <div className="v11-lh" data-vv11="list-head">
-        <b data-vv11="count">{plural(p.rows.length, "version", "versions")}</b>
-        <button type="button" className="ql6-lnk v11-lnk" data-vv11="connect" aria-pressed={p.connect} onClick={p.onConnect}>
-          {p.connect ? V11.plain : V11.connect}
-        </button>
-      </div>
-    ) : null}
     <div className="ql6-tray v11-tray" role="group" aria-label="Your versions">
       {p.rows.map(({ v, depth, gut }) => {
         const c = p.counts.get(v.id) ?? { more: 0, sent: 0 };

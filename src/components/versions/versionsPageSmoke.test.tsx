@@ -44,21 +44,25 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("/manuscripts/versions renders (Versions v8)", () => {
-  it("populated: Query letters' header, the notice, the list and the open version, the batches", () => {
+  it("populated (Versions v12): no page header, the explainer card leads, the notice, Your versions, the list and the open version, the batches", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-state="filled"');
-    /* Versions v11: Query letters' header, explainer card and warning band */
     expect(h).not.toContain('data-wsnh-page="versions"');
-    expect(h).toMatch(/data-mph="title"[^>]*>Versions</);
-    expect(h).toMatch(/data-mph="line">3 versions of Harbour of Glass</);
-    expect(h).toMatch(/data-mph="new">\+ New version</);
-    expect(t).toContain("Changed your manuscript? Save it as a version.");
-    expect(h).not.toContain('data-mph="how"');
-    expect(h.indexOf('class="mex"')).toBeLessThan(h.indexOf('data-vv8="notice"'));
-    /* Versions v9: the always-on card is gone; a new version starts in the panel, which is closed on load */
+    /* no page header: no visible title, no count line, no header buttons; one visually hidden h1 */
+    expect(h).not.toContain('data-mph="header"');
+    expect(h).not.toContain('data-mph="title"');
+    expect(h).not.toContain('data-mph="line"');
+    expect((h.match(/<h1[\s>]/g) ?? []).length).toBe(1);
+    expect(h).toMatch(/<h1 class="v12-sr" data-vv12="h1">Versions<\/h1>/);
+    /* the card: v12's words, How it works then + New version, no close */
+    expect(t).toContain("Save each change to your manuscript as a version");
+    expect(t).toContain("Then pick it when you log a query and see which ones agents ask to read more of");
+    expect(h).toMatch(/data-vv12="how"[^>]*>How it works<\/button><button[^>]*data-mph="new" data-vv12="new"[^>]*>\+ New version</);
+    expect(h).not.toContain('data-mex="close"');
+    expect(h.indexOf('data-mex="card"')).toBeLessThan(h.indexOf('data-vv8="notice"'));
     expect(h).not.toContain('data-vv8="composer"');
     expect(h).not.toContain('data-vv9="name"');
     expect(t).not.toContain("Making changes?");
@@ -75,7 +79,12 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(h).not.toContain('data-vv8="rail"');
     const tiles = h.match(/data-vv11="tile" data-id="[^"]+"/g) ?? [];
     expect(tiles).toEqual(['data-vv11="tile" data-id="bv-0"', 'data-vv11="tile" data-id="bv-1"', 'data-vv11="tile" data-id="bv-2"']);
-    expect(h).toMatch(/data-vv11="count">3 versions</);
+    expect(t).toContain("Your versions");
+    expect(h).toMatch(/data-vv11="count">3 live</);
+    expect(h).not.toContain('data-vv12="archived-link"');
+    expect(h).not.toContain('data-vv11="list-head"');
+    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv12="yours"'));
+    expect(h.indexOf('data-vv12="yours"')).toBeLessThan(h.indexOf('data-vv11="workspace"'));
     expect(h).toMatch(/data-vv11="connect" aria-pressed="false">Show how they connect</);
     /* the version in use is selected and open, on "The changes" */
     expect(h).toMatch(/data-vv11="tile" data-id="bv-2" aria-pressed="true"/);
@@ -124,6 +133,8 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).toContain("Archived Versions you've stopped sending. Their results stay.");
     expect(h).toMatch(/data-vv11="archived" data-id="bv-1"/);
     expect(h).toMatch(/data-vv11="back"[^>]*>Bring back</);
+    /* Versions v12: "{m} archived" beside "{n} live" */
+    expect(h).toMatch(/data-vv12="archived-link"[^>]*>1 archived</);
     /* the archived version leaves the list and the batches */
     expect(h).not.toMatch(/data-vv11="tile" data-id="bv-1"/);
     expect(h).not.toMatch(/data-vv11="batch-row"[^>]*data-id="bv-1"/);
