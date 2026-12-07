@@ -29,8 +29,6 @@ export interface V11ListProps {
   connect: boolean;
   onSelect?: (id: string) => void;
   onNew?: () => void;
-  /** day one's pictures: no "+ New version" */
-  picture?: boolean;
 }
 
 /** a version's numbered disc: blush; `.on` navy with a cream numeral (Query letters' `.ql6-li`, `.on`) */
@@ -60,11 +58,9 @@ export const V11List: React.FC<V11ListProps> = (p) => (
           </div>
         );
       })}
-      {p.picture ? null : (
-        <button type="button" className="v11-add" data-vv11="new" aria-label="+ New version" onClick={p.onNew}>
-          <span className="v11-add-i" aria-hidden="true">{I6.plus}</span><span>New version</span>
-        </button>
-      )}
+      <button type="button" className="v11-add" data-vv11="new" aria-label="+ New version" onClick={p.onNew}>
+        <span className="v11-add-i" aria-hidden="true">{I6.plus}</span><span>New version</span>
+      </button>
     </div>
   </div>
 );

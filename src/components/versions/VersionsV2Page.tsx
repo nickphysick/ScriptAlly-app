@@ -57,7 +57,8 @@ import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
 import { V11Batches, type BatchRow } from "./v11/V11Batches";
 import { V11Archived } from "./v11/V11Archived";
-import { V11DayOne } from "./v11/V11DayOne";
+import { V12Landing } from "./v12/V12Landing";
+import { useHowItWorks } from "../materials/useHowItWorks";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
@@ -143,6 +144,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [focusAdd, setFocusAdd] = useState(0);
   const dkRef = useRef<HTMLDivElement>(null);
 
+  /* the Free lock card's "How it works" keeps v2's modal (the workspace under the lock is inert) */
   const [how, setHow] = useState(false);
   /* Versions v12: the explainer card is always shown (it has no close). v11's stored "closed" flag is cleared, never read. */
   const uid = currentUser?.id ?? null;
@@ -154,6 +156,21 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [stamp, setStamp] = useState<Stamp>(null);
   const [freshShelf, setFreshShelf] = useState<ReadonlySet<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
+  /* Versions v12: "How it works" is the landing page swapped in for the workspace (materials/useHowItWorks: `?how=1`,
+     one history entry, Escape / Back / the pill return with the scroll position and focus on the card's button) */
+  const howBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  const hw = useHowItWorks({
+    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && !fresh && !locked,
+    scroller: () => rootRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null, howRef: howBtn, backRef: backBtn,
+  });
+  /** a version saved from "How it works": once the workspace is back, bring it (and the new version) into view */
+  const toWorkspace = useRef(false);
+  useEffect(() => {
+    if (hw.open || !toWorkspace.current) return;
+    toWorkspace.current = false;
+    requestAnimationFrame(() => pageTo(dkRef.current, "top"));
+  }, [hw.open]);
   /* ── the New version panel: its draft lives here (the panel only draws it); cleared on every open and on a save ── */
   const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
   const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
@@ -254,6 +271,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     setCErr(null);
     setJourney(null);
     setPicked(id);
+    if (hw.open) { toWorkspace.current = true; hw.close("none"); }
     setFocusAdd((n) => n + 1);
     tick("add");
     stampOn(id, "Saved");
@@ -370,23 +388,23 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             onSeen={() => { if (!guide.seen) void updateUserPaths(VERSIONS_GUIDE_SEEN_PATH); }}
             onHide={() => { void updateUserPaths(VERSIONS_GUIDE_HIDDEN_PATH); }}
             onUnhide={() => { void updateUserPaths(VERSIONS_GUIDE_UNHIDE_PATH); }}
-            quiet={how || !!journey} empty={fresh} />
+            quiet={how || hw.open || !!journey} empty={fresh} />
         ) : null}
         {/* Versions v12: no page header — the folder tab names the page; one visually hidden h1 for assistive tech */}
         <h1 className="v12-sr" data-vv12="h1">{V12.title}</h1>
         {/* the explainer card leads (Comparable titles v61's opt-in ExplainerCard: buttons under the line, no close).
             `data-vv2="header"` / `data-mph="new"`: the probes the guide and the older locks press for "+ New version" */}
-        {ms && collectionsReady && !fresh && !locked ? (
+        {ms && collectionsReady && !fresh && !locked && !hw.open ? (
           <div className="v12-lead" data-vv2="header">
             <ExplainerCard label="What versions are for" heading={V12.explainerHeading} line={V12.explainerLine}
               art={{ src: SCROLLS }} onClose={null} className="v12-mex"
               actions={<>
-                <button type="button" className="v12-b v12-b--o" data-vv12="how" onClick={() => setHow(true)}>{V12.how}</button>
+                <button ref={howBtn} type="button" className="v12-b v12-b--o" data-vv12="how" onClick={hw.show}>{V12.how}</button>
                 <button type="button" className="v12-b v12-b--p" data-mph="new" data-vv12="new" onClick={() => openNew(null)}>{V12.newVersion}</button>
               </>} />
           </div>
         ) : null}
-        {ms && collectionsReady && !fresh && !locked && un ? (
+        {ms && collectionsReady && !fresh && !locked && !hw.open && un ? (
           <div className="ql7-nq v12-nq" data-vv8="notice" data-n={un}>
             <p><b>{un === 1 ? "1 query has" : `${un} queries have`} no version recorded.</b> Say which version each one went with, so it counts.</p>
             <button type="button" className="ql7-b2" data-vv8="pick" onClick={openPick}>Pick them</button>
@@ -420,9 +438,10 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
-              {ms && collectionsReady && fresh ? <V11DayOne onNew={() => openNew(null)} onHow={() => setHow(true)} disabled={locked} /> : null}
+              {ms && collectionsReady && fresh ? <V12Landing mode="day-one" onNew={() => openNew(null)} disabled={locked} /> : null}
+              {ms && !fresh && hw.open ? <V12Landing mode="how" onNew={() => openNew(null)} onBack={() => hw.close()} backRef={backBtn} /> : null}
 
-              {ms && !fresh ? (
+              {ms && !fresh && !hw.open ? (
                 <>
                   {/* "Your versions": on the page, not in a container; "{n} live", the archived link, the tree toggle */}
                   <div className="v12-yv" data-vv12="yours">
