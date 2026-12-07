@@ -1,0 +1,47 @@
+[
+ {
+  "where": "with versions: ?how=1 opens How it works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "day one: ?how=1 ignored (the day-one page)",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "day one: no way back pill",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "\"+ New version\" opens the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the save wrote the new version",
+  "ok": true,
+  "detail": "[\"Original\",\"Prologue cut\",\"Tighter middle\"]"
+ },
+ {
+  "where": "How it works closed; no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "the workspace shows the new version selected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "…in view",
+  "ok": true,
+  "detail": "{\"ws\":122.484375,\"sc\":[106,974]}"
+ },
+ {
+  "where": "restored: Undo removed it",
+  "ok": true,
+  "detail": "[\"Original\",\"Prologue cut\"]"
+ }
+]

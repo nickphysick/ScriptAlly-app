@@ -1,5 +1,6 @@
 /**
- * Comparable titles v61 — P3's subject: Query letters and Versions, shot the same way before (Step 0) and after the
+ * Comparable titles v61 — P3's subject: Query letters (and Versions, until Versions v12 rebuilt its page on purpose and
+ * retired that half — VV12-13 holds the other Materials pages still instead), shot the same way before (Step 0) and after the
  * build, so "must not move by a pixel" is a pixel comparison and not a reading of the code.
  *
  * Each page is shot at the top of its scroller and at the foot, at the four widths, on the v46 fixture's manuscript,
@@ -17,7 +18,6 @@ import { openRoute } from "./measure";
 export const SHOT_SIZES = [1680, 1440, 1288, 1100].map((width) => ({ width, height: 900 }));
 export const SHOT_PAGES = [
   { name: "letters", route: "/materials/letters", root: '[data-ql="page"]' },
-  { name: "versions", route: "/manuscripts/versions", root: '[data-vv2="page"]' },
 ] as const;
 
 export async function prepShots(page: Page) {

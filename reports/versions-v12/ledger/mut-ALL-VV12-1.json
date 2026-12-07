@@ -1,0 +1,42 @@
+[
+ {
+  "where": "with versions: exactly one h1",
+  "ok": false,
+  "detail": "[\"Versions\",\"Versions\"]"
+ },
+ {
+  "where": "with versions: it says \"Versions\"",
+  "ok": true,
+  "detail": "[\"Versions\",\"Versions\"]"
+ },
+ {
+  "where": "with versions: it is visually hidden",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "with versions: no visible page header",
+  "ok": false,
+  "detail": "2"
+ },
+ {
+  "where": "day one: exactly one h1",
+  "ok": false,
+  "detail": "[\"Versions\",\"Versions\"]"
+ },
+ {
+  "where": "day one: it says \"Versions\"",
+  "ok": true,
+  "detail": "[\"Versions\",\"Versions\"]"
+ },
+ {
+  "where": "day one: it is visually hidden",
+  "ok": false,
+  "detail": "1"
+ },
+ {
+  "where": "day one: no visible page header",
+  "ok": false,
+  "detail": "2"
+ }
+]

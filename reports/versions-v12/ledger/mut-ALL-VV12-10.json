@@ -1,0 +1,142 @@
+[
+ {
+  "where": "the pill: opening shows How it works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "the pill: at the top, focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: no workspace, card or \"How it works\" button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: the workspace is back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: the same version, tab and list mode",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: the same scroll position",
+  "ok": false,
+  "detail": "0 vs 500"
+ },
+ {
+  "where": "the pill: focus on \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "Escape: opening shows How it works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "Escape: at the top, focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: no workspace, card or \"How it works\" button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: the workspace is back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: the same version, tab and list mode",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: the same scroll position",
+  "ok": false,
+  "detail": "0 vs 500"
+ },
+ {
+  "where": "Escape: focus on \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "browser Back: opening shows How it works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "browser Back: at the top, focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: no workspace, card or \"How it works\" button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: the workspace is back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: the same version, tab and list mode",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: the same scroll position",
+  "ok": false,
+  "detail": "0 vs 500"
+ },
+ {
+  "where": "browser Back: focus on \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

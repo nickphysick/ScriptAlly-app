@@ -1,0 +1,52 @@
+[
+ {
+  "where": "The changes: none under 36px tall (31 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "The changes: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "Results: none under 36px tall (44 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "Results: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "editing the name and word count: none under 36px tall (56 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "editing the name and word count: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "How it works: none under 36px tall (3 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "How it works: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "day one: none under 36px tall (3 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "day one: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ }
+]

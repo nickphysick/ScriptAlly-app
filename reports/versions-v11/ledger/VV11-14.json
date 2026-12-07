@@ -12,10 +12,10 @@
  {
   "where": "a tile per version, the new one selected and open",
   "ok": true,
-  "detail": "[\"bv-mcxn4fvbmxd5yf8f\",\"bv-udoh0vfjmxd5yf8e\"]"
+  "detail": "[\"bv-26obmrplmxdspgn8\",\"bv-dd3lhrd0mxdspgn8\"]"
  },
  {
-  "where": "the \"2 versions\" header row shows",
+  "where": "\"Your versions\" shows \"2 live\"",
   "ok": true,
   "detail": ""
  },
@@ -30,7 +30,7 @@
   "detail": ""
  },
  {
-  "where": "no \"{n} versions\" header row",
+  "where": "\"Your versions\" shows \"1 live\"",
   "ok": true,
   "detail": ""
  },
