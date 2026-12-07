@@ -18,8 +18,8 @@ const page = readFileSync(resolve(SRC, "components/SubmissionPackages.tsx"), "ut
 describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", () => {
   it("finds the population it reads", () => {
     expect(files.filter((f) => f.endsWith(".css")).length).toBeGreaterThan(100);
-    /* v62 (18 Nov): the header is v62's, on the same shared OpenHeader */
-    expect(page).toContain("<Pk62Header");
+    /* v63 (7 Dec): the header is the plain Materials header; the Archivist stands in the explainer card */
+    expect(page).toContain("<MaterialsPageHeader");
   });
   it("Pk41Hawk no longer resolves, and nothing imports it", async () => {
     expect(existsSync(resolve(SRC, "components/packages/v41/Pk41Hawk.tsx"))).toBe(false);
@@ -31,13 +31,12 @@ describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", ()
     const perch = files.filter((f) => f.endsWith(".css") && /\.p41-perch\b/.test(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
     expect(perch).toEqual([]);
   });
-  it("v41's header is gone with it: the page renders the shared OpenHeader through Pk62Header (v43's, re-pointed)", () => {
+  it("v41's, v43's and v62's headers are gone: the page draws the plain Materials header, the hawk in the explainer card (v63)", () => {
     expect(existsSync(resolve(SRC, "components/packages/v41/Pk41Header.tsx"))).toBe(false);
     expect(existsSync(resolve(SRC, "components/packages/v43/Pk43Header.tsx"))).toBe(false);
-    const hd = readFileSync(resolve(SRC, "components/packages/v62/Pk62Header.tsx"), "utf8");
-    expect(hd).toMatch(/import \{ OpenHeader \} from "\.\.\/\.\.\/shell\/OpenHeader"/);
-    expect(hd).toContain('className="qc151 qc153 pk43-hdw"');
-    expect(hd).toMatch(/src=\{HAWK_STANDING\}/);
+    expect(existsSync(resolve(SRC, "components/packages/v62/Pk62Header.tsx"))).toBe(false);
+    expect(page).not.toMatch(/OpenHeader|qc151|pk43-hdw/);
+    expect(page).toMatch(/art=\{\{ src: HAWK_STANDING \}\}/);
     expect(readFileSync(resolve(SRC, "lib/packagesV43.ts"), "utf8")).toContain('HAWK_STANDING = "/images/packages/packages-hawk-standing.png"');
   });
 });
@@ -100,10 +99,13 @@ describe("PK43 P8 (source) — Change offers only packages that can go out; the 
     expect(isFinished(pkg({ bookVersionId: "v", queryLetterVersionId: "l", firstSentAt: "2026-02-01" } as Partial<SubmissionPackage>))).toBe(true);
   });
   it("Change and the band's button call the one writer", () => {
-    expect(page).toContain("const options = useMemo(() => live.filter(isFinished), [live]);");
+    /* v63: no Change picker in a header; the band's "Use for new queries" is the one door */
+    expect(page).not.toContain("const options = useMemo(");
     expect(page).toContain("if (await act.useForNew(p))");
-    const open = readFileSync(resolve(SRC, "components/packages/v62/Pk62Open.tsx"), "utf8");
-    expect(open).toContain("onClick={() => void act.useForNew(p)}>Use for new queries</button>");
+    /* v63: the band's button goes through the page's onChoose, which calls the one writer */
+    const open = readFileSync(resolve(SRC, "components/packages/v63/Pk63Open.tsx"), "utf8");
+    expect(open).toContain('onClick={() => props.onUse(p)}>Use for new queries</button>');
+    expect(page).toContain("onUse={(p) => void onChoose(p)}");
     expect(readFileSync(resolve(SRC, "components/packages/v62/usePk62Actions.ts"), "utf8")).toContain("!canMakeActive(p, active?.id) || !isFinished(p)");
   });
 });
@@ -123,11 +125,8 @@ describe("PK43 P5 (source) — the bar is the Query Centre's; qcv156.css §3 nam
     /* RE-POINTED (Workspace headers v1, at the merge): the shared navy header's `.wsnh` follows `.pk43` in the lists */
     expect(s3.replace(/, \.pk43(?=[,)])/g, "")).not.toContain("pk43");
   });
-  it("the page mounts the shared SlimBar through Pk62Slim (v43's, re-pointed), a direct child of the page root", () => {
-    const slim = readFileSync(resolve(SRC, "components/packages/v62/Pk62Header.tsx"), "utf8");
-    expect(slim).toMatch(/import \{ SlimBar \} from "\.\.\/\.\.\/shell\/SlimBar"/);
-    expect(page.indexOf("<Pk62Slim")).toBeGreaterThan(page.indexOf('data-pk62="page"'));
-    expect(page.indexOf("<Pk62Slim")).toBeLessThan(page.indexOf("<Pk62Header"));
+  it("v63: the page mounts no collapsed bar (the plain Materials header has none)", () => {
+    expect(page).not.toMatch(/SlimBar|Pk62Slim/);
   });
 });
 

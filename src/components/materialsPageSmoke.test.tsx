@@ -230,20 +230,19 @@ describe("/queries/packages renders", () => {
     expect(() => renderPage(<SubmissionPackages />, "/queries/packages")).not.toThrow();
   });
 
-  /* v62 (18 Nov; re-pointed from v43's day one): a manuscript with no package at all is DAY ONE — the navy header with
-     "No packages yet", "+ Make your first package" and How it works, the founding writer's first-visit note, and one
-     framed card holding the storyboard. No list, no open package, no table. */
-  it("a manuscript with no package is day one: the header, the note, and the storyboard card", () => {
+  /* v63 (7 Dec; re-pointed from v62's day one): a manuscript with no package at all is DAY ONE — the plain Materials
+     header ("Submission packages", "No packages yet for {manuscript}", "+ Make your first package"), no explainer card,
+     and v62's framed card holding the storyboard. No navy header, no note, no Pro tag, no list, no open package. */
+  it("a manuscript with no package is day one: the plain header and the storyboard card", () => {
     setActiveManuscript();
     const html = renderPageSeeded(<SubmissionPackages />, "/queries/packages");
     expect(html).toContain('data-pk62-state="day-one"');
-    expect(html).toContain('data-pk62="title" tabindex="-1">No packages yet</h1>');
+    expect(html).toContain('data-mph="title" tabindex="-1">Submission packages</h1>');
+    expect(html).toContain('data-mph="line">No packages yet for The Smoke Test</p>');
     expect(html).toContain(">+ Make your first package</button>");
-    expect(html).toContain('data-pk62="how"');
-    expect(html).not.toContain('data-pk62="going-out"');
-    expect(html).toContain('data-pk62="note"');
-    expect(html).toContain("<b>Packages is a Pro page.</b> It’s free for you as a founding writer.");
-    expect(html).not.toContain('data-pk62="pro-tag"');
+    expect(html).not.toContain('data-mph="how"');
+    expect(html).not.toContain('data-mex="card"');
+    for (const gone of ['data-pk62="going-out"', 'data-pk62="note"', 'data-pk62="pro-tag"', "Packages is a Pro page.", "qc1531-hd", "data-own-header"]) expect(html).not.toContain(gone);
     expect(html).toContain('data-pk62="day-one"');
     expect(html).toContain('data-pk62="storyboard"');
     expect(html).toContain("“Can you write, and is it for me?”");
@@ -251,37 +250,54 @@ describe("/queries/packages renders", () => {
     for (const gone of ['data-pk62="list"', 'data-pk62="open"', 'data-pk62="table"', "Founding writer perk", "Tell us what you think"]) expect(html).not.toContain(gone);
   });
 
-  it("populated, nothing sent: the list, the open package with what it needs, and the table of dashes", () => {
+  it("populated, nothing sent: the tiles, the open package on What’s in it, what it needs", () => {
     setActiveManuscript();
     const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", { versions: [LETTER], packages: [PACKAGE] });
     expect(html).toContain('data-pk62-state="nothing-sent"');
-    expect(html).toContain('data-pk62="title" tabindex="-1">1 package</h1>');
-    expect(html).toContain("<em>for</em> The Smoke Test");
+    expect(html).toContain('data-mph="title" tabindex="-1">Submission packages</h1>');
+    expect(html).toContain('data-mph="line">1 package for The Smoke Test, not out with queries yet</p>');
     expect(html).toContain(">+ New package</button>");
-    /* the header's right block shows only a package that can go out — this one has no version */
-    expect(html).not.toContain('data-pk62="going-out"');
+    /* the explainer card (open by default), with How it works; the header has no How it works while it shows */
+    expect(html).toContain('data-mex="heading">Send the same things together? Save them as a package.</h2>');
+    expect(html).toContain('data-mex="how"');
+    expect(html).not.toContain('data-mph="how"');
+    for (const gone of ['data-pk62="note"', 'data-pk62="pro-tag"', "qc1531-hd", "data-own-header"]) expect(html).not.toContain(gone);
+    /* v63: the list is Query letters' tiles; the open package is Query letters v7's card on "What's in it" */
     expect(html).toContain('data-pk62="list"');
     expect(html).toContain('data-pk62-row="pk1"');
-    expect(html).toContain("Hook-first · no sample yet");
-    expect(html).toContain("Needs a manuscript version");
+    expect(html).toContain('data-pk63="tile-line">Needs a manuscript version</span>');
     expect(html.indexOf('data-pk62="list"')).toBeLessThan(html.indexOf('data-pk62="open"'));
-    expect(html).toContain("No note yet. Who is this package for?");
-    expect(html).toContain(">Always sent</h4>");
-    expect(html).toContain(">Only if an agent asks</h4>");
-    expect(html).toContain(">Not chosen yet</b>");
-    expect(html).toContain("Names two comps");
-    expect(html).toContain('data-pk62="foot">A package needs a letter and a sample before it can go out.</p>');
-    /* the seeded agent is already queried for this book, so the preview addresses "An agent (example)" */
-    expect(html).toContain("An agent <em>(example)</em>");
-    expect(html).toContain("<p>Dear agent,</p>");
-    expect(html).not.toContain('data-pk62="back"');
-    expect(html).toContain("Nothing sent yet");
-    expect(html).toContain('data-pk62-tr="pk1"');
-    expect(html).not.toContain('data-pk62="totals"');
+    expect(html).toContain('data-pk63="name" id="pk63-name-pk1">Standard UK</h2>');
+    expect(html).toContain('data-tab="in"');
+    expect(html).toContain('aria-selected="true" tabindex="0" data-pk63="seg-b" data-t="in">What’s in it</button>');
+    expect(html).toContain(">Always sent</h3>");
+    expect(html).toContain(">Only if an agent asks</h3>");
+    expect(html).toContain(">Where it came from</h3>");
+    /* no version yet: the dashed "Choose a version"; the letter is there with its Change link */
+    expect(html).toContain('data-pk63="choose-ver"');
+    expect(html).toContain('data-pk63="piece-name">Hook-first</b>');
+    expect(html).toContain(">Change</button>");
+    expect(html).toContain("Nothing extra yet. Add a synopsis or anything else an agent might ask for.");
+    expect(html).toContain("Made from scratch on 3 Jan.");
+    expect(html).toContain("Nothing’s gone out with it yet, so you can still change what’s in it.");
+    expect(html).toContain('data-pk63="rln-stmt">Not ready to send yet</p>');
+    /* not drawn in this design: the preview, the note, What came back */
+    for (const gone of ['data-pk62="paper"', "What an agent receives", "No note yet. Who is this package for?", 'data-pk62="back"', 'data-pk62="going-out"']) expect(html).not.toContain(gone);
+    /* v63 Phase 3: the chart, nothing sent — the band says so, no Sort by, every column a dashed stub */
+    expect(html).toContain('data-pk62="table"');
+    expect(html).toContain('<h2 id="pk63-sbs-h" class="pk63-sbs-h">All your packages, side by side</h2>');
+    expect(html).toContain('data-pk63="chart-line">No queries have gone out with a package yet</span>');
+    expect(html).not.toContain('data-pk63="sort"');
+    expect(html).toContain('data-pk63="col" data-id="pk1"');
+    expect(html).toContain('data-pk63="col-none">Needs a manuscript version</span>');
+    expect(html).toContain('data-pk63="stub"');
+    expect(html).not.toContain('data-pk63="chart-seg"');
+    expect(html).toContain("Hook-first · no sample chosen yet");
+    for (const gone of ["k62-allp", "data-pk62-tr", 'data-pk62="totals"', "lgd"]) expect(html).not.toContain(gone);
     expect(html).not.toMatch(/\d%/);
   });
 
-  it("populated, sent: In use, As it went, What came back with StatusDot rows, and the totals line", () => {
+  it("populated, sent: asked of sent on the tile and the results line, Open links, the lock line", () => {
     setActiveManuscript();
     const SENT = { ...PACKAGE, bookVersionId: "bv1", firstSentAt: "2026-01-10T00:00:00.000Z" };
     const Q = (id: string, status: string) => ({ id, userId: "u1", manuscriptId: "m1", agentId: "a1", packageId: "pk1", status, dateSent: "2026-01-10T00:00:00.000Z", personalisationNotes: "", sendMethod: "Email", responseDeadline: "2026-03-07T00:00:00.000Z", materialsWanted: [] });
@@ -290,19 +306,28 @@ describe("/queries/packages renders", () => {
       queries: [Q("q1", "Partial Requested"), Q("q2", "Rejected"), Q("q3", "Queried")],
     });
     expect(html).toContain('data-pk62-state="sent"');
+    expect(html).toContain('data-mph="line">1 package for The Smoke Test, out with queries</p>');
+    /* the tile's line is asked of sent */
+    expect(html).toContain('data-pk63="tile-line">1 of 3 asked for more</span>');
+    /* gone out: Open, not Change; the lock line with the copy link; read-only chips */
     expect(html).toContain('data-pk62="lock-line"');
-    expect(html).toContain("Sent, so it can’t be changed. Make a copy to try something different.");
-    expect(html).toContain("<small>As it went</small>");
-    expect(html).not.toContain('data-pk62="foot"');
-    expect(html).toContain('data-pk62="back"');
-    expect(html).toContain('data-pk62="cells"');
-    expect(html).toContain('data-pk62-rule="1"');
-    expect(html).toContain("2 of 3 have replied. Wait for 2 more before you change anything.");
-    expect(html).toContain("3 agents, 1 still to reply");
-    expect(html).toContain(">Partial requested<");
-    expect(html).toContain(">Passed<");
-    expect(html).toContain("See these in Queries →");
-    expect(html).toContain('data-pk62="totals">3 queries have gone out with a package. 2 agents have replied and 1 asked to read more.</p>');
+    expect(html).toContain("It’s gone out, so what’s in it stays as it was sent.");
+    expect(html).toContain("Make a copy to try something different");
+    expect(html).toContain(">Open</button>");
+    expect(html).not.toContain(">Change</button>");
+    expect(html).toContain("Nothing extra. This package is the letter and the sample.");
+    /* the results line under the cards: asked of sent and Query letters' bar */
+    expect(html).toContain('data-pk63="rln-stmt"><b>1</b> of <b>3</b> asked for more</p>');
+    expect(html).toContain('data-pk63="rln-bar"');
+    /* v63 Phase 3: the chart — the band, Sort by (Most sent pressed), one stacked column in the stage colours, no legend */
+    expect(html).toContain('data-pk63="chart-line">3 queries sent with a package, 1 asked for more</span>');
+    expect(html).toContain('data-pk63="sort"');
+    expect(html).toContain('aria-pressed="true" data-k="sent">Most sent</button>');
+    expect(html).toContain('data-pk63="col-fig"><b>1</b> of <b>3</b> asked for more</span>');
+    expect(html).toContain('data-pk63="leader"');
+    expect(html).toMatch(/data-g="partial"[^>]*data-tip="Asked for a partial: 1 of 3\n[^"]+"/);
+    expect(html).toContain("--sg-bg:#e8c0af;--sg-edge:#e2b09c;--sg-ink:#1c130f");
+    expect(html).not.toContain('data-pk63="stub"');
     expect(html).not.toMatch(/\d%/);
   });
 });
