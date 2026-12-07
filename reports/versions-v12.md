@@ -228,6 +228,19 @@ and green on the build (ledgers `reports/versions-v12/ledger/VV12-*.json`).
   `versionsV7` (VV7-14), `versionsV8`, `versionsV9` green.
 - No test, eval or script that spends API money was run.
 
+## 7. Dev deploy (dev only; main and prod untouched)
+
+- Dev line: `dev/line-…-pk64-cv57-cv61-pk65-vv12` @ `f325981f8` — `versions-v12` (`0a3c59cec`) merged with `--no-ff`
+  onto `…-cv61-pk65` @ `3ad10bb73`, the line dev was serving (premise 11). Gated on the merged tree: tsc clean; Vitest
+  versions, materials and packages 11 files / 136 tests passed.
+- Built from a clean scratch checkout of the pushed line tip (`npm run build:dev`), deployed with
+  `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`, behind a served-hash guard
+  (dev had to be serving `index-Bi0ZG1jT.js`, or stop).
+- **Dev now serves `index-C4sJSdSp.js`**, the bundle built (checked after the release). The served `AppRoot-BczQ9dN4.js`
+  carries "Back to your versions".
+- Hosting only: no rules, functions or Firestore changes (`src/types.ts` and `firestore.rules` untouched). `main`
+  untouched; nothing deployed to prod; nothing merged to `main`.
+
 ## 8. Not done, and questions for Nick
 
 Not done (out of scope or not mine): phone layouts (untouched, as briefed); Comparable titles adopting the shared
