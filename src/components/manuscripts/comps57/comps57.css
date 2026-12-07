@@ -1,0 +1,18 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Comparable titles v57 (7 Dec; design-refs/comps-v57/comparable-titles-v57.html) — the page in the Materials style of
+ * Query letters v7.1 and Versions v11. The root carries `.cp57` beside Query letters' `.ql5p.ql5s.ql6p.ql7p`, so the
+ * ground, the watermark, the header, the explainer, the notice and the v7 parts are theirs; this sheet holds only what
+ * this page adds. The slide-in panel is portalled: its rules hang off `.cp57-layer`.
+ *
+ * ⚠️ FACES AND THE NAVY ARE THE APP'S (--sp-type, --sp-serif, --sp-anthracite, --sp-ink); greys and edges are the ref's
+ *    where the app has no token.
+ * ⚠️ NO GREEN, NO SMALL UPPERCASE LABELS, NO HATCHING. Book, film and TV are told apart by icon, never by colour.
+ */
+
+/* ── the explainer's drawing runs off the card's left and bottom edges, as it is drawn (the ref's v56 block) ──
+   Page-scoped: ExplainerCard itself is unchanged, and Query letters' and Versions' drawings stay where they are. */
+.cp57 > .mex { overflow: hidden; }
+.cp57 > .mex > .mex-img { width: 176px; height: 176px; margin: -12px 4px -22px -24px; align-self: flex-end; object-fit: contain; object-position: left bottom; }

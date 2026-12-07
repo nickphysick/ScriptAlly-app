@@ -24,7 +24,10 @@
  *
  * ⚠️ SCOPE IS THE SIDEBAR SWITCHER'S, READ EVERY RENDER, never latched in state.
  * ⚠️ THE CURRENT LETTER IS `inUseLetter` (lib/queryLetters), the Letters page's "In use for new queries".
- * ⚠️ "LATER" ON THE LETTER REMINDER LASTS THIS VISIT: it is page state, cleared when the route is left, never stored.
+ *
+ * v57 (7 Dec; design-refs/comps-v57/comparable-titles-v57.html), in the Materials style of Query letters v7.1 and
+ * Versions v11: the plain Materials header (no navy header, no slim bar), the Materials margins, the explainer card, the
+ * solid blush notice for a sent letter with no comps recorded (one at a time, oldest first, no "Later").
  * ⚠️ A COVER IS UPLOADED ON SAVE, NEVER BEFORE (lib/compCover): a failed upload saves nothing and says so. A cover the
  *    writer replaced or removed, or whose comp was removed, is deleted once the save's Undo has gone (`COVER_DELETE_AFTER`,
  *    past the toast's 6 s, or at once on `pagehide` when the tab closes); Undo cancels that delete and deletes the new one instead.
@@ -55,11 +58,9 @@ import { CompDrawer, DrawerState } from "./comps25/CompDrawer";
 import type { CoverChange } from "./CompForm";
 import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib/compCover";
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
-import { CompsExplainDialog } from "./comps28/CompsExplainDialog";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsTop46, type TopState46 } from "./comps46/CompsTop46";
-import { CompsDesk46, type DeskNotice } from "./comps46/CompsDesk46";
+import { CompsDesk46 } from "./comps46/CompsDesk46";
 import { CompsPodium46 } from "./comps46/CompsPodium46";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompDetail46, type DetailLetter } from "./comps46/CompDetail46";
@@ -69,6 +70,19 @@ import "./comps25/compsV25.css";
 import "./comps28/comps28.css";
 import "./comps30/comps30.css";
 import "./comps46/comps46.css";
+import "./comps57/comps57.css";
+import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
+import { ExplainerCard } from "../materials/ExplainerCard";
+import { MATERIALS_MARGINS } from "../materials/materialsMargins";
+import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
+import { STAGE_COLOURS } from "../../lib/stageColours";
+import "../letters/v5/qlv5.css";
+import "../letters/v6/qlv6.css";
+import "../letters/v7/qlv7.css";
+import {
+  ADD_COMP57, ADD_FIRST57, FULL_LINE57, COMPS_TITLE57, EXPLAINER_ART57, EXPLAINER_CARD57, EXPLAINER_HEADING57, EXPLAINER_LABEL57,
+  EXPLAINER_LINE57, NOTICE_BUTTON57, NOTICE_REST57, compsEmptyLine57, compsLine57, noticeLead57,
+} from "./comps57/compsCopy57";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -95,21 +109,16 @@ export const ComparableTitlesPage: React.FC<{
   const [detailKey, setDetailKey] = useState<string | null>(null);
   /** v46: "What makes a comp recommended?" */
   const [why, setWhy] = useState(false);
-  /** v46: letters whose reminder was put off with "Later", for this visit only */
-  const [laterIds, setLaterIds] = useState<ReadonlySet<string>>(() => new Set());
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   /** the "How it works" pop-up, from the header */
   const [how, setHow] = useState(false);
-  /** comps v28: the "What makes a good comp?" pop-up, from the empty header */
-  const [explain, setExplain] = useState(false);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
   const seq = useRef(0);
   const compsRef = useRef<CompTitle[]>([]);
   const pageRef = useRef<HTMLDivElement | null>(null);
   const findRef = useRef<HTMLInputElement | null>(null);
-  const primaryRef = useRef<HTMLButtonElement | null>(null);
   const busyRef = useRef(false);
   /** comps v46 §5: covers waiting to be deleted (their Undo may still bring them back), and an upload in flight */
   const coverDeletes = useRef(new Map<string, number>());
@@ -118,6 +127,12 @@ export const ComparableTitlesPage: React.FC<{
   /* a dev-only review aid, gated HERE on the build mode so production never carries the module */
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const held = import.meta.env.MODE !== "production" ? useCompsHold() : false;
+
+  /* v57: the explainer card, closed once and remembered for this writer on this device (lib/explainerCard, as Query
+     letters and Versions: `sa.explainer.comps.{uid}`) */
+  const uid = currentUser?.id ?? null;
+  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD57, uid));
+  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD57, uid)); }, [uid]);
 
   const selectedMsId = typeof window === "undefined" ? null : localStorage.getItem(ACTIVE_MS_KEY);
   const ordered = [...manuscripts].sort((a, b) => Number(isShelvedPresentation(a)) - Number(isShelvedPresentation(b)));
@@ -153,11 +168,9 @@ export const ComparableTitlesPage: React.FC<{
   const matchByKey = useMemo(() => new Map<string, CompMatch>(items.map((i) => [i.row.key, i.m])), [items]);
   const shownItems = useMemo(() => sort46(filter46(items, show, find), sort), [items, show, find, sort]);
   const groups = useMemo(() => groups46(shownItems, group, sort), [shownItems, group, sort]);
-  /* v46: one sent letter at a time, oldest first, skipping those put off this visit */
-  const notice: DeskNotice | null = useMemo(() => {
-    const u = (model?.unrecorded ?? []).find((l) => !laterIds.has(l.letterId));
-    return u ? { letterId: u.letterId, name: u.name, queries: u.queries } : null;
-  }, [model, laterIds]);
+  /* v57: one sent letter at a time, oldest first (`unrecordedLetters` is oldest first); it goes once its comps are
+     recorded. No "Later". */
+  const notice = model?.unrecorded[0] ?? null;
   const places = useMemo(() => podiumOf(rows), [rows]);
   const detailRow = detailKey ? rows.find((r) => r.key === detailKey) ?? null : null;
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
@@ -170,7 +183,7 @@ export const ComparableTitlesPage: React.FC<{
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || how || explain || !!detailRow || why;
+  const anyLayer = !!drawer || !!picker || how || !!detailRow || why;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -199,11 +212,6 @@ export const ComparableTitlesPage: React.FC<{
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
-
-  /* "Later" lasts this visit: leaving the page brings the reminder back next time */
-  useEffect(() => {
-    if (!routeActive) setLaterIds((s) => (s.size ? new Set() : s));
-  }, [routeActive]);
 
   /* comps v46 §5: a cover waiting on its Undo is deleted NOW when the tab closes or the page goes away, not left
      behind with its timer. The Undo dies with the page, so nothing can bring it back. Best effort: the request is sent,
@@ -453,15 +461,6 @@ export const ComparableTitlesPage: React.FC<{
     const on = c.shares?.[k] === true;
     void commit(compsRef.current.map((x, i) => (i === at ? { ...x, shares: { ...x.shares, [k]: !on } } : x)));
   };
-  /** v46 §6: "Later" puts this letter's reminder off for this visit; the next one (if any) shows */
-  const later = (letterId: string) => {
-    const name = model?.unrecorded.find((l) => l.letterId === letterId)?.name ?? "this letter";
-    setLaterIds((s) => new Set(s).add(letterId));
-    showToast({
-      message: `Okay. You can set ${name}’s comps from the Letters page whenever you like.`,
-      undo: () => setLaterIds((s) => { const n = new Set(s); n.delete(letterId); return n; }),
-    });
-  };
   /* v30 §D, kept: one leaf, read back from the user document, so it survives a reload */
   const scoutAsked = !!currentUser.notifyPrefs?.comps;
   const toggleScout = () => {
@@ -486,28 +485,44 @@ export const ComparableTitlesPage: React.FC<{
     const s = r ? r.letters.filter((l) => l.sent) : [];
     return s.length === 1 ? `Sent in ${s[0].name}` : `Sent in ${s.length} letters`;
   };
-  const top: TopState46 = loading ? { kind: "loading" }
-    : !activeMs ? { kind: "nobook" }
-      : isEmpty ? { kind: "empty", book: activeMs.title }
-        : { kind: "listed", book: activeMs.title, total: comps.length, full };
+  /* v57 header: "N comparable titles for <title>, M of them out with queries"; M is the comps named by a letter with
+     at least one sent query */
+  const outWithQueries = rows.filter((r) => r.letters.some((l) => l.sent)).length;
+  const headLine = !activeMs || loading ? null : isEmpty ? compsEmptyLine57(activeMs.title) : compsLine57(comps.length, outWithQueries, activeMs.title);
+  const closeCard = () => { closeExplainer(EXPLAINER_CARD57, uid); setCardClosed(true); };
+  /* the Dashboard's band colours, as Query letters and Versions pass them (lib/stageColours) */
+  const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
   return (
-    <WorkspacePageGrid scrollLabel="Comparable titles" masthead={null}>
-      <div className="cpv-page cp30 cp46" data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        <CompsTop46 state={top} addRef={primaryRef}
-          onAdd={activeMs ? openAdd : () => undefined} onHow={() => setHow(true)} onExplain={() => setExplain(true)} />
+    <WorkspacePageGrid className="cp57-wpg" scrollLabel="Comparable titles" masthead={null}>
+      {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
+          its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
+      <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
+        <MaterialsPageHeader title={COMPS_TITLE57} line={headLine} attrs={{ "data-cp": "header" }}
+          primary={loading || !activeMs ? null : isEmpty
+            ? { label: ADD_FIRST57, onClick: openAdd, probe: "add" }
+            : { label: ADD_COMP57, onClick: () => (full ? showToast({ message: FULL_LINE57 }) : openAdd()), probe: "add" }} />
+        {listed && !cardClosed ? (
+          <ExplainerCard label={EXPLAINER_LABEL57} heading={EXPLAINER_HEADING57} line={EXPLAINER_LINE57}
+            art={{ src: EXPLAINER_ART57 }} onHow={() => setHow(true)} onClose={closeCard} />
+        ) : null}
+        {listed && notice ? (
+          <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+            <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
+            <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+          </div>
+        ) : null}
         {empty ? <CompsFirst46 /> : null}
         {listed ? (
           <>
             <CompsDesk46
               items={items} groups={groups} shownCount={shownItems.length}
               show={show} group={group} sort={sort} find={find} findRef={findRef}
-              notice={notice} openPills={openPills} canAdd={!full} book={book} now={now} scoutAsked={scoutAsked}
+              openPills={openPills} canAdd={!full} book={book} now={now} scoutAsked={scoutAsked}
               onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
               onClear={() => { setShow("all"); setFind(""); }}
               onTogglePills={togglePills} onOpen={openDetail} onFix={(k) => openEdit(k, "details")}
-              onWhy={() => setWhy(true)} onAdd={openAdd}
-              onChooseComps={(id) => openPicker(id)} onLater={later} onScout={toggleScout}
+              onWhy={() => setWhy(true)} onAdd={openAdd} onScout={toggleScout}
             />
             <CompsPodium46 places={places} matchOf={(k) => matchByKey.get(k) ?? null} sentIn={sentIn} onOpen={openDetail} />
           </>
@@ -548,7 +563,6 @@ export const ComparableTitlesPage: React.FC<{
           <CompsHowPop30 open={routeActive && how && listed} onClose={() => setHow(false)} />
         </>
       )}
-      <CompsExplainDialog open={routeActive && explain} onClose={() => setExplain(false)} />
     </WorkspacePageGrid>
   );
 };

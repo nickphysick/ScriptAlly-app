@@ -121,9 +121,9 @@ describe("M3 (unit) · the share meter, and the card's wash", () => {
 describe("M6 (unit) · the Scout's preview of one find", () => {
   const noop = () => undefined;
   const html = renderToStaticMarkup(<CompsDesk46 items={[]} groups={[]} shownCount={0} show={"all" as never} group={"rec" as never} sort={"own" as never}
-    find="" findRef={null} notice={null} openPills={new Set()} canAdd book={MS46} now={NOW} scoutAsked={false}
+    find="" findRef={null} openPills={new Set()} canAdd book={MS46} now={NOW} scoutAsked={false}
     onShow={noop} onGroup={noop} onSort={noop} onFind={noop} onClear={noop} onTogglePills={noop} onOpen={noop} onFix={noop}
-    onWhy={noop} onAdd={noop} onChooseComps={noop} onLater={noop} onScout={noop} />);
+    onWhy={noop} onAdd={noop} onScout={noop} />);
   const scout = html.slice(html.indexOf('data-cp="scout"'));
   const ex = matchComp(SCOUT_EXAMPLE, MS46, NOW);
   it("the example has no cover image, so it shows the typed jacket, 120 × 180, under a wash", () => {

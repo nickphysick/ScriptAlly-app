@@ -21,13 +21,6 @@
   --c46-oat: #f5f1eb; --c46-hair: #ebe4da; --c46-frame: #e9e3d9; --c46-quiet: #685c54;
 }
 
-/* ══ the header: this page's headline size only (no right-hand block — the header lays out in two tracks) ═════════ */
-@media (min-width: 768px) {
-  .cp46 .qc151.qc153.wsnh.cp46-hdr > .qc1531-hd.wsnh-hd.wsnh-hd h1.qc1531-t { font-size: clamp(44px, 3.6vw, 66px) !important; }
-  .cp46 .qc151.qc153.wsnh.cp46-hdr > .qc1531-hd .qc1531-for span { text-overflow: clip; overflow: visible; white-space: normal; max-width: none; flex: 0 1 auto; }
-  .cp46 .qc151.qc153.wsnh.cp46-hdr > .qc156-slim .qc156-st b { text-overflow: clip; }
-}
-
 /* ══ the framed card (primitives.css `.sp-rc` › `.sp-rc-in`) ═════════════════════════════════════════════════════ */
 .cp46 .cp46-rc { padding: var(--sp-rc-pad); border-radius: var(--sp-rc-r); background: #fff; box-shadow: var(--sp-rc-sh); min-width: 0; }
 .cp46 .cp46-rc-in { border: var(--sp-rc-edge); border-radius: var(--sp-rc-in-r); overflow: hidden; background: #fff; height: 100%; }
@@ -52,12 +45,7 @@
 .cp46 .cp46-main { display: grid; gap: 24px; min-width: 0; }
 
 /* the banner: room for the illustration, then the purpose */
-.cp46 .cp46-pban > .cp46-rc-in { display: flex; align-items: center; gap: 32px; padding: 20px 32px 20px 20px; background: #eae7e2; }
 .cp46 .cp46-slot { border-radius: 8px; background: repeating-linear-gradient(135deg, #fdfbf7, #fdfbf7 6px, #faf6ef 6px, #faf6ef 12px); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
-.cp46 .cp46-pban-art { flex: none; width: 300px; height: 156px; }
-.cp46 .cp46-pban-tx { min-width: 0; }
-.cp46 .cp46-pban-tx h2.cp46-pbanh { margin: 0; font: 400 26px/1.2 var(--c46-type) !important; color: var(--c46-ink) !important; }
-.cp46 .cp46-pban-tx p { margin: 10px 0 0; max-width: 640px; font: 400 16.5px/1.5 var(--c46-serif); color: var(--sp-muted); }
 
 /* the toolbar */
 .cp46 .cp46-lbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 28px; border-bottom: 1px solid var(--c46-hair); border-radius: 12px 12px 0 0; }
@@ -71,13 +59,6 @@
 .cp46 .cp46-lbar-c { margin-left: auto; font: 400 15px/1.3 var(--c46-serif); color: var(--c46-quiet); white-space: nowrap; }
 
 /* the letter reminder: one quiet line between the toolbar and the cards */
-.cp46 .cp46-nline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 28px; border-bottom: 1px solid var(--c46-hair); background: #fbf6f1; }
-.cp46 .cp46-nline .cp46-rdisc { width: 34px; height: 34px; background: #fff; box-shadow: 0 0 0 1px #eadfd6; color: #6b3d33; }
-.cp46 .cp46-nline .cp46-rdisc svg { width: 16px; height: 16px; }
-.cp46 .cp46-nline p { flex: 1 1 320px; margin: 0; font: 400 15.5px/1.45 var(--c46-serif); color: var(--sp-muted); }
-.cp46 .cp46-nline p b { font-weight: 600; color: var(--c46-ink); }
-.cp46 .cp46-nlx { min-height: 32px; min-width: 24px; padding: 0 8px; border: 0; border-radius: 8px; background: none; font: 400 15px/1 var(--c46-serif); color: var(--c46-quiet); cursor: pointer; }
-.cp46 .cp46-nlx:hover { background: rgba(28, 19, 15, .06); color: var(--c46-ink); }
 
 /* the groups and the grid of cards */
 .cp46 .cp46-lbody { padding: 4px 28px 30px; }
@@ -262,8 +243,6 @@
 /* ══ the ref's breakpoints: 1380, 1160, 900 ═════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1380px) {
   .cp46 .cp46-lib { gap: 28px; }
-  .cp46 .cp46-pban-art { width: 220px; height: 130px; }
-  .cp46 .cp46-pban > .cp46-rc-in { gap: 24px; }
   .cp46 .cp46-pcard { margin-inline: 12px; }
   .cp46 .cp46-sch { padding-right: 112px; }
   .cp46 .cp46-perch { width: 104px; }
@@ -278,10 +257,6 @@
   .cp46 .cp46-pcard > .cp46-cvi { margin-top: 48px; }
   .cp46 .cp46-pmark { width: 80px; height: 80px; top: -14px; right: -6px; }
   .cp46 .cp46-steps { grid-template-columns: 1fr; }
-}
-@media (max-width: 900px) {
-  .cp46 .cp46-pban > .cp46-rc-in { flex-direction: column; align-items: flex-start; }
-  .cp46 .cp46-pban-art { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cp46 .cp46-pcard, .cp46 .cp46-ct, :is(.cp46, .cp46-layer) .cp46-sht svg { transition: none; }
@@ -318,9 +293,6 @@
    A look-and-layout pass on v46; the ref's later blocks win where two rules disagree. Where the app has a token it is
    read; the ref's literal is used where the app has none (reported in reports/comps-v51/REPORT.md). */
 
-/* the banner: the blush ground (a left-to-right fade) and a darker brown paragraph; the illustration's room unchanged */
-.cp46 .cp46-pban > .cp46-rc-in { background: linear-gradient(100deg, #f6dcd3, #f9e8e1 70%, #fbf1ec); }
-.cp46 .cp46-pban-tx p { color: #4d3f38; }
 /* the toolbar's three menus take the search field's look: 40 high, radius 10, white, a 1px edge. No grey pills. */
 .cp46 .cp46-lbar select { height: 40px; border-radius: 10px; background-color: #fff; box-shadow: inset 0 0 0 1px #d9d1c5; }
 .cp46 .cp46-lbar select:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--c46-btn); }
