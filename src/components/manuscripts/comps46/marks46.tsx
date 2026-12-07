@@ -25,14 +25,6 @@ export const Ic46: React.FC<{ n: IconName; size?: number }> = ({ n, size }) => (
     width={size} height={size} data-icon={n}>{P[n]}</svg>
 );
 
-export const Find46 = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.2 3.2" /></svg>
-);
-
-export const Chevron46 = () => (
-  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-
 /** a check that passes: a navy disc with a white tick */
 export const Tick46 = () => (
   <svg viewBox="0 0 18 18" aria-hidden="true" data-mark="tick"><circle cx="9" cy="9" r="9" fill="#2a3a52" /><path d="m5 9.3 2.7 2.7L13 6.5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -47,30 +39,10 @@ export const Dots46 = () => (
 );
 export const StatusMark46: React.FC<{ status: MatchStatus }> = ({ status }) => (status === "rec" ? <Tick46 /> : status === "needs" ? <Dots46 /> : <Bar46 />);
 
-/** the pill's tick box (the key row's is white on navy, the share pills' navy on white: `--ckc` is the tick) */
-export const CheckBox46 = () => (
-  <svg className="cp46-ck" viewBox="0 0 14 14" aria-hidden="true"><rect width="14" height="14" rx="3.5" fill="currentColor" /><path d="m3.5 7.3 2.3 2.3 4.7-5.1" fill="none" stroke="var(--ckc,#fff)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-/** a key check that fails, in the key row: an outlined box with a dash */
-export const NoBox46 = () => (
-  <svg className="cp46-ck is-no" viewBox="0 0 14 14" aria-hidden="true"><rect x=".8" y=".8" width="12.4" height="12.4" rx="3" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M4.2 7h5.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-);
-
-/** The navy postmark with the asked-for-more percentage (the podium's and, smaller, a ranked card's). */
-export const Postmark46: React.FC<{ pct: number; className?: string }> = ({ pct, className }) => (
-  <span className={`cp46-pmark${className ? ` ${className}` : ""}`} aria-hidden="true" data-cp="postmark">
-    <svg viewBox="0 0 96 96">
-      <circle cx="48" cy="48" r="45" fill="#fff" stroke="currentColor" strokeWidth="2.6" />
-      <circle cx="48" cy="48" r="38.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 3.4" />
-      <text x="48" y="59" textAnchor="middle" fontSize="33">{pct}%</text>
-    </svg>
-  </span>
-);
-
-/* ══ comps v51 (design-refs/comps-v51/comparable-titles-v51.html): proper covers, the typed jacket, the wash, the meter ══
+/* ══ comps v51 (design-refs/comps-v51/comparable-titles-v51.html): proper covers, the typed jacket ══
  * ⚠️ A COVER IS UPRIGHT AND FLAT, as a book site shows it: no tilt, no spine shading, no sheen (the ref's v51 block,
- *    `body.cs-plain`). Its size is the place's (card 84 × 126, the Scout's example 120 × 180, the drawer head 48 × 72,
- *    the podium 52 × 78, the add/edit drawer's preview unchanged at 64 × 96), set in comps46.css.
+ *    `body.cs-plain`). Since v57 the only place a cover shows is the add/edit drawer's
+ *    preview (64 × 96, comps46.css); the page's cards, panel and podium show the photo or an icon disc (comps57/marks57).
  * ⚠️ A COMP WITH NO COVER SHOWS THE TYPED JACKET (the ref's `jacket()`, its `c.art == null` branch): a cloth colour
  *    picked from `CLOTH51` by `hsh51` of the title, a thin inset frame, the title in the typewriter face, a short rule,
  *    the author, the kind's icon in a ring. Its type is sized from the cover's width (`100cqw / 12`). It is decoration:
@@ -106,23 +78,5 @@ export const Jacket51: React.FC<{ title: string; author?: string; kind: CompKind
 export const Cover46: React.FC<{ url?: string | null; kind: CompKind; title: string; author?: string; className?: string }> = ({ url, kind, title, author, className }) => (
   <span className={`cp46-cvi${url ? "" : " is-jk"}${className ? ` ${className}` : ""}`} data-cp="cover" data-has={url ? "1" : "0"}>
     {url ? <img className="cp46-cv" alt="" src={url} loading="lazy" /> : <Jacket51 title={title} author={author} kind={kind} />}
-  </span>
-);
-
-/**
- * The wash a cover casts over the top of its card: a second, enlarged, heavily blurred copy of the cover. Decoration:
- * `aria-hidden`, takes no clicks, and sits under the card's content (comps46.css). ⚠️ THE SAME URL AS THE COVER, loaded
- * lazily, so the picture is not fetched twice.
- */
-export const Wash51: React.FC<{ url?: string | null; kind: CompKind; title: string; author?: string }> = ({ url, kind, title, author }) => (
-  <span className="cp51-wash" aria-hidden="true" data-cp="wash">
-    <span>{url ? <img alt="" src={url} loading="lazy" /> : <Jacket51 title={title} author={author} kind={kind} />}</span>
-  </span>
-);
-
-/** The share meter: one segment per thing compared, in the compare order, navy when shared. The words already say it. */
-export const Meter51: React.FC<{ items: readonly { k: string; ok: boolean }[] }> = ({ items }) => (
-  <span className="cp51-pips" aria-hidden="true" data-cp="meter">
-    {items.map((i) => <i key={i.k} className={i.ok ? "is-on" : undefined} data-k={i.k} />)}
   </span>
 );

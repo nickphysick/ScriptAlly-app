@@ -185,17 +185,16 @@ describe("/manuscripts/comps renders", () => {
     /* RE-POINTED (comps v32, 17 Nov): the headline is "{n} comparable titles"; the shelf is a card of Next up rows with
        the open comp beside it, then the podium and the Comp-pendium, closed by the Scout strip. v30's paper cards, letter
        cards and standalone Scout section are retired (tests/e2e/RETIRED-comps-v32.md). */
-    expect(html, "the navy header did not render").toContain('data-wsnh-page="comps"');
-    expect(html, "the headline did not count the comps").toContain(">1 comparable title</h1>");
-    expect(html, "the title card is still on the page").not.toContain('data-cp="top"');
-    expect(html, "the header's paragraph is still on the page").not.toContain('data-cp="lead"');
-    expect(html, "How it works is not in the header").toMatch(/data-cp="how"[^>]*>How it works</);
+    /* RE-POINTED (comps v57, 7 Dec): the plain Materials header (no navy header): "Comparable titles", the line
+       "1 comparable title for <manuscript>", one button; under it the explainer card. The v46 banner is gone. */
+    expect(html, "the navy header is still on the page").not.toContain('data-wsnh-page="comps"');
+    expect(html, "the Materials header did not render").toMatch(/data-mph="title"[^>]*>Comparable titles</);
+    expect(html, "the header's line did not count the comps").toMatch(/data-mph="line"[^>]*>1 comparable title for /);
+    expect(html, "the header's one button").toMatch(/data-mph="add"[^>]*>\+ Add a comp</);
+    expect(html, "the explainer card did not render").toContain("Position your book in the market");
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
-    /* RE-POINTED (comps v46, 4 Dec): the banner, the library card (toolbar, grouped cards, each with its match), the
-       Scout's "Coming soon" column, then the podium. v32's shelf, open comp and Comp-pendium are retired
-       (tests/e2e/RETIRED-comps-v46.md). */
-    expect(html, "the header has a right-hand block").toContain("wsnh-hd--two");
-    expect(html, "the banner did not render").toContain("Every title like yours, in one place");
+    expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
+    /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon", the podium. */
     expect(html, "the toolbar did not render").toMatch(/data-cp="toolbar"[\s\S]*data-cp="show"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"/);
     expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
     expect(html, "the card's match did not run").toMatch(/data-cp="shares-n"[^>]*>\d+ of (8|10)</);
@@ -204,6 +203,9 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
     expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
     expect(html, "the podium did not render").toContain("The podium");
+    /* comps v57 Phase 4: the Scout is one banded card at the foot, after the podium; the side column is gone */
+    expect(html, "the Scout is not the banded card after the podium").toMatch(/data-cp="podium-sec"[\s\S]*data-cp="scout-band"/);
+    expect(html, "the v46 side column is still on the page").not.toMatch(/cp46-side|cp46-podc|cp46-pmark/);
     expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");
     expect(html, "v32's Comp-pendium is still on the page").not.toContain("The Comp-pendium");
     expect(html, "v30's letter cards are still on the page").not.toContain("Which letter named which comps");

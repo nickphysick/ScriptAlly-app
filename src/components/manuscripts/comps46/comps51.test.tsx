@@ -6,21 +6,16 @@
  *    colour, and every title gets one of the five.
  * The typed jacket is decoration (aria-hidden) and carries the title, the author (a film's "dir. " dropped) and the
  * kind's icon; a cover with a URL draws the picture and no jacket; the blank white panel is gone.
- * M3 (unit): the card's meter has `of` segments, `n` filled, in compMatch's order; the wash is first, aria-hidden, and
- * draws the cover's own URL (lazily) or the jacket.
- * M6 (unit): the Scout's two pictures of buttons are aria-hidden spans, never buttons; the example (no cover image) shows
- * the typed jacket; the five pills are the first five shared, by heading; the three lines; one real button.
+ * M3 (unit) is RETIRED with comps v57 Phase 2: the card's meter and wash were removed (design-refs/comps-v57/); the card's
+ * shares are its ring now (comps57/comps57.test.tsx, N4).
+ * M6 (unit) is RETIRED with comps v57 Phase 4: the Scout's side column was removed; the Scout is one banded card at the
+ * foot of the page now, and its pictures-of-buttons lock moved with it (comps57/comps57.test.tsx, N7).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { CompRow } from "../../../lib/compsLibrary";
-import { matchComp } from "../../../lib/compMatch";
-import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
-import { CompCard46 } from "./CompCard46";
-import { CompsDesk46, SCOUT_EXAMPLE } from "./CompsDesk46";
 import { CLOTH51, Cover46, Jacket51, clothFor, hsh51, jacketBy } from "./marks46";
 
 const REF = readFileSync(resolve(__dirname, "../../../../design-refs/comps-v51/comparable-titles-v51.html"), "utf8");
@@ -82,71 +77,5 @@ describe("the typed jacket and the cover", () => {
     expect(none).toContain("cp51-jk");
     expect(none).not.toContain("is-none");
     expect(none).not.toContain("<img");
-  });
-});
-
-describe("M3 (unit) · the share meter, and the card's wash", () => {
-  const row = (key: keyof typeof SEEDED, comp = SEEDED[key]): CompRow =>
-    ({ key, index: 0, comp, kind: comp.media === "film" ? "film" : "book", ready: true, where: "none", letters: [], packages: [], queries: [], askedForMore: 0, lastSent: null } as unknown as CompRow);
-  const card = (key: keyof typeof SEEDED, url?: string) => {
-    const r = row(key, url ? { ...SEEDED[key], coverUrl: url } : SEEDED[key]);
-    return renderToStaticMarkup(<CompCard46 row={r} m={matchComp(r.comp, MS46, NOW)} current={false} hideCurrentPill={false}
-      pillsOpen={false} onTogglePills={() => undefined} onOpen={() => undefined} onFix={() => undefined} />);
-  };
-  const meter = (html: string) => {
-    const m = html.match(/<span class="cp51-pips" aria-hidden="true" data-cp="meter">(.*?)<\/span>/);
-    if (!m) throw new Error("no meter on the card");
-    const segs = m[1].match(/<i[^>]*><\/i>/g) ?? [];
-    return { all: segs.length, on: segs.filter((x) => x.includes('class="is-on"')).length, order: segs.map((x) => x.match(/data-k="([^"]+)"/)![1]) };
-  };
-  it("a book: 10 segments, as many filled as it shares, in the compare order", () => {
-    const m = matchComp(SEEDED.tidewater, MS46, NOW);
-    const got = meter(card("tidewater"));
-    expect([got.all, got.on]).toEqual([m.of, m.n]);
-    expect([got.all, got.on]).toEqual([10, 9]);
-    expect(got.order).toEqual(m.items.map((i) => i.k));
-  });
-  it("a film: 8 segments, 6 filled", () => {
-    const got = meter(card("crossing"));
-    expect([got.all, got.on]).toEqual([8, 6]);
-  });
-  it("the wash comes first, is aria-hidden, and draws the cover's own URL lazily (or the jacket)", () => {
-    const withUrl = card("tidewater", "https://example.test/t.jpg");
-    expect(withUrl).toMatch(/^<div class="cp46-ct"[^>]*><span class="cp51-wash" aria-hidden="true" data-cp="wash"><span><img alt="" src="https:\/\/example.test\/t.jpg" loading="lazy"\/>/);
-    expect(withUrl.split('src="https://example.test/t.jpg"').length - 1).toBe(2);
-    expect(card("crossing")).toMatch(/<span class="cp51-wash" aria-hidden="true" data-cp="wash"><span><span class="cp51-jk" aria-hidden="true"/);
-  });
-});
-
-describe("M6 (unit) · the Scout's preview of one find", () => {
-  const noop = () => undefined;
-  const html = renderToStaticMarkup(<CompsDesk46 items={[]} groups={[]} shownCount={0} show={"all" as never} group={"rec" as never} sort={"own" as never}
-    find="" findRef={null} notice={null} openPills={new Set()} canAdd book={MS46} now={NOW} scoutAsked={false}
-    onShow={noop} onGroup={noop} onSort={noop} onFind={noop} onClear={noop} onTogglePills={noop} onOpen={noop} onFix={noop}
-    onWhy={noop} onAdd={noop} onChooseComps={noop} onLater={noop} onScout={noop} />);
-  const scout = html.slice(html.indexOf('data-cp="scout"'));
-  const ex = matchComp(SCOUT_EXAMPLE, MS46, NOW);
-  it("the example has no cover image, so it shows the typed jacket, 120 × 180, under a wash", () => {
-    expect(SCOUT_EXAMPLE.coverUrl).toBeUndefined();
-    expect(scout).toContain('class="cp46-cvi is-jk is-scout"');
-    expect(scout).toMatch(/data-cp="scout-example"><span class="cp51-wash" aria-hidden="true"/);
-  });
-  it("its words, its meter and the first five things it shares, by heading", () => {
-    expect(scout).toContain(">Harbour Lights Out</b>");
-    expect(scout).toContain(">Tess Cavanagh · 2025</em>");
-    expect(scout).toContain(`Shares <b data-cp="shares-n">${ex.n} of ${ex.of}</b>`);
-    const pills = [...scout.matchAll(/data-cp="scout-pill" data-k="[^"]+">.*?<\/svg>([^<]+)<\/span>/g)].map((m) => m[1]);
-    expect(pills).toEqual(ex.items.filter((i) => i.ok).slice(0, 5).map((i) => i.label));
-    expect(pills).toHaveLength(5);
-  });
-  it("“Add to my library” and “Not for me” are pictures: aria-hidden spans, never buttons, never focusable", () => {
-    const acts = scout.match(/<div class="cp51-spv-act" aria-hidden="true" data-cp="scout-acts">(.*?)<\/div>/);
-    expect(acts?.[1]).toBe('<span class="cp51-sw-add">Add to my library</span><span class="cp51-sw-no">Not for me</span>');
-    expect(acts![1]).not.toMatch(/<button|<a |tabindex|href=/);
-  });
-  it("the three lines, then “Tell me when it’s ready”, the only button in the Scout's body", () => {
-    const facts = [...scout.matchAll(/<li><span class="cp51-sf-i" aria-hidden="true">.*?<\/span><span>([^<]+)<\/span><\/li>/g)].map((m) => m[1]);
-    expect(facts).toEqual(["Looks through books, films and TV from the last five years", "Checks every find against your manuscript", "You choose what joins your library"]);
-    expect([...scout.matchAll(/<button[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(["Tell me when it’s ready"]);
   });
 });

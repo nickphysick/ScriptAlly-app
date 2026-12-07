@@ -1,0 +1,924 @@
+{
+  "readings": 112,
+  "fails": [],
+  "proofs": {
+    "N5": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N7": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "N5@1680": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "BODY"
+        ],
+        "ok": false
+      }
+    ],
+    "N7@1680": [
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 0,
+          "hidden": true,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          false,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 1,
+          "hidden": false,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          true,
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "N5@1440": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "BODY"
+        ],
+        "ok": false
+      }
+    ],
+    "N7@1440": [
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 0,
+          "hidden": true,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          false,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 1,
+          "hidden": false,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          true,
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "N5@1288": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "BODY"
+        ],
+        "ok": false
+      }
+    ],
+    "N7@1288": [
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 0,
+          "hidden": true,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          false,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 1,
+          "hidden": false,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          true,
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ],
+    "N5@1100": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "BODY"
+        ],
+        "ok": false
+      }
+    ],
+    "N7@1100": [
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 0,
+          "hidden": true,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          false,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden",
+        "got": {
+          "focusable": 1,
+          "hidden": false,
+          "nav": 2,
+          "navHidden": true
+        },
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree has no pictured button and no “1 of 5”",
+        "got": [
+          true,
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "…and has the real button",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the podium",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never a picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”",
+        "got": [
+          "true",
+          "We’ll let you know"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the snackbar's words, as today",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      }
+    ]
+  }
+}
