@@ -5,7 +5,7 @@
  * Submission packages v63 — the page's new words (lib/packagesV63).
  */
 import { describe, expect, it } from "vitest";
-import { askedOfSent, packagesHeaderLine, retiredLink, tileLine, CHART_SORTS, axisStep, chartBandLine, chartContents, chartOrder, ifAskedLine, segmentTip } from "./packagesV63";
+import { askedOfSent, packagesHeaderLine, tileLine, CHART_SORTS, axisStep, chartBandLine, chartContents, chartOrder, ifAskedLine, segmentTip } from "./packagesV63";
 
 describe("v63 header line", () => {
   it("says how many live packages there are and how many are out with queries", () => {
@@ -17,7 +17,7 @@ describe("v63 header line", () => {
   });
 });
 
-describe("v63 tile line and retired link", () => {
+describe("v63 tile line", () => {
   const done = { queryLetterVersionId: "l", bookVersionId: "v" };
   it("not finished says what it needs (v62's words); finished and unsent says ready; sent is asked of sent", () => {
     expect(tileLine({ queryLetterVersionId: "", bookVersionId: "v" }, 0, 0)).toBe("Needs a query letter");
@@ -27,8 +27,6 @@ describe("v63 tile line and retired link", () => {
     expect(askedOfSent(0, 3)).toBe("0 of 3 asked for more");
   });
   it("counts retired packages in words", () => {
-    expect(retiredLink(1)).toBe("1 retired package");
-    expect(retiredLink(3)).toBe("3 retired packages");
   });
 });
 

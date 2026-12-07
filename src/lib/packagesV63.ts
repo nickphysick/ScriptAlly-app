@@ -43,8 +43,6 @@ export function tileLine(p: Pieces, sent: number, asked: number): string {
   return askedOfSent(asked, sent);
 }
 
-/** "{n} retired package(s)" */
-export const retiredLink = (n: number): string => `${n} retired package${n === 1 ? "" : "s"}`;
 
 /* ══ the open package: "What's in it" ══ */
 /** "A", "A and B", "A, B and C" */

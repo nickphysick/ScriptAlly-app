@@ -13,7 +13,7 @@
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
  *
  * ⚠️ /manuscripts/packages REDIRECTS HERE with its query string (lib/packagesRoute), so every deep link still works:
- *    `?pkg={id}` opens that package (a retired one shows the retired list), `?tab=builder` and `?new=1` open New package
+ *    `?pkg={id}` opens that package (v64: a retired one switches the toolbar to Retired), `?tab=builder` and `?new=1` open New package
  *    (`&version={id}` puts that version in the package it makes), `?tab=tracking` scrolls to the table, and
  *    `?tab=let|syn|ver` opens that piece's list on the open package when it has not been sent.
  * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. v63 draws no founding writer's note and no Pro tag; the
@@ -40,6 +40,8 @@ import { usePk62 } from "./packages/v62/usePk62";
 import { usePk62Actions } from "./packages/v62/usePk62Actions";
 import type { StepKey } from "./packages/v62/Pk62Pieces";
 import { Pk63List } from "./packages/v63/Pk63List";
+import { Pk64Toolbar } from "./packages/v64/Pk64Toolbar";
+import { listOrder, type ListOrder, type ListView } from "../lib/packagesV64";
 import { Pk63Open, type PkTab } from "./packages/v63/Pk63Open";
 import { openQueryPanel } from "../lib/queryPanelStore";
 import { displayNumbers } from "../lib/versionsV11";
@@ -66,6 +68,7 @@ import "./letters/v7/qlv7.css";
 import "./packages/v43/pk43.css";
 import "./packages/v62/pk62.css";
 import "./packages/v63/pk63.css";
+import "./packages/v64/pk64.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -83,7 +86,9 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const closeCard = () => { closeExplainer(EXPLAINER_CARD, uid); setCardClosed(true); };
 
   const [curId, setCurId] = useState<string | null>(null);
-  const [showRetired, setShowRetired] = useState(false);
+  /* v64: the toolbar — Live / Retired and the list's order (page state, not remembered) */
+  const [view, setView] = useState<ListView>("live");
+  const [order, setOrder] = useState<ListOrder>("use");
   const [drawer, setDrawer] = useState<DrawerView | null>(null);
   const [mat, setMat] = useState<MatView | null>(null);
   const [how, setHow] = useState(false);
@@ -101,12 +106,14 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   const retired = useMemo(() => msPkgs.filter((p) => p.status === "Retired"), [msPkgs]);
   const going = active && live.some((p) => p.id === active.id) ? active : null;
-  /* the open package: the one chosen (a retired one only while the retired list shows), else the one going out, else the first */
-  const current = useMemo<SubmissionPackage | null>(() => {
-    const chosen = msPkgs.find((p) => p.id === curId) ?? null;
-    if (chosen && (chosen.status !== "Retired" || showRetired)) return chosen;
-    return going ?? live[0] ?? (showRetired ? retired[0] ?? null : null);
-  }, [msPkgs, curId, showRetired, going, live, retired]);
+  /* v64: the list the toolbar shows, in its order */
+  const listed = useMemo(
+    () => listOrder(view === "ret" ? retired : live, order, going?.id ?? null, (p) => d.info(p).counts),
+    [view, retired, live, order, going, d]);
+  /* the open package: the one chosen while it is in the list showing, else that list's first (v64: the brief's
+     "switching to a tab whose list does not contain the open package opens the first package in that list") */
+  const current = useMemo<SubmissionPackage | null>(
+    () => listed.find((p) => p.id === curId) ?? listed[0] ?? null, [listed, curId]);
   const ci = current ? d.info(current) : null;
   /* the chart: every live package, then every retired one that went out */
   const chartPkgs = useMemo(() => [...live, ...retired.filter((p) => d.info(p).counts.sent > 0)], [live, retired, d]);
@@ -114,7 +121,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
   useEffect(() => {
-    if (lastMs.current && lastMs.current !== msId) { setCurId(null); setDrawer(null); setMat(null); setShowRetired(false); setFirstStep(null); setTab("in"); }
+    if (lastMs.current && lastMs.current !== msId) { setCurId(null); setDrawer(null); setMat(null); setView("live"); setOrder("use"); setFirstStep(null); setTab("in"); }
     lastMs.current = msId;
   }, [msId]);
 
@@ -136,7 +143,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     });
   };
   const open = (p: SubmissionPackage) => {
-    if (p.status === "Retired") setShowRetired(true);
+    setView(p.status === "Retired" ? "ret" : "live");
     if (p.id !== current?.id) setFirstStep(null);
     setCurId(p.id);
   };
@@ -176,10 +183,13 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const goComps = () => navigate("/manuscripts/comps");
   const onChoose = async (p: SubmissionPackage) => { if (await act.useForNew(p)) { setCurId(p.id); setStamp(true); } };
   const onRetire = async (p: SubmissionPackage) => { await act.retire(p); };
+  /* v64: Bring back (model.restorePkg; its toast's Undo retires it again) — back to Live with the package open */
+  const onBringBack = async (p: SubmissionPackage) => { await model.restorePkg(p); setView("live"); setCurId(p.id); setFirstStep(null); };
+  const onView = (v: ListView) => { if (v === view) return; setView(v); setCurId(null); setFirstStep(null); };
   const goPiece = (k: "let" | "ver") => navigate(k === "ver" ? "/manuscripts/versions" : "/materials/letters");
   const onCopy = async (p: SubmissionPackage) => {
     const id = await act.copy(p);
-    if (id) { setShowRetired(false); setCurId(id); setFirstStep(null); toDesk(null); }
+    if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(null); }
   };
   const onCreate = async (x: { name: string; note: string; icon: SubmissionPackage["icon"] & string }) => {
     const id = await act.create(x);
@@ -218,9 +228,9 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
         ) : null}
         {dayOne ? <Pk62DayOne /> : msPkgs.length ? (
           <>
+            <Pk64Toolbar live={live.length} retired={retired.length} view={view} order={order} onView={onView} onOrder={setOrder} />
             <div className="ql6-dk ql7-nat pk63-dk" data-pk62="desk">
-              <Pk63List d={d} live={live} retired={retired} showRetired={showRetired} openId={current?.id ?? null} stamp={stamp}
-                onShowRetired={(on) => { setShowRetired(on); if (!on && current?.status === "Retired") setCurId(null); }}
+              <Pk63List d={d} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
                 onOpen={(p) => open(p)} onNew={() => setDrawer({ m: "new" })} />
               <div className="pk63-work" data-pk62="work">
                 <span className="k62-sr" aria-live="polite">{said}</span>
@@ -230,7 +240,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
                     numOf={(id) => versionNums.get(id) ?? null}
                     wordsOf={(id) => versionsAll.find((v) => v.id === id)?.wordCount ?? null}
                     agents={agentById}
-                    onTab={setTab} onUse={(p) => void onChoose(p)}
+                    onTab={setTab} onUse={(p) => void onChoose(p)} onBringBack={(p) => void onBringBack(p)}
                     onEdit={(p) => setDrawer({ m: "edit", id: p.id })} onCopy={(p) => void onCopy(p)} onRetire={(p) => void onRetire(p)}
                     onNewPiece={onNewPiece} onOpenMaterial={(k, id) => setMat({ m: "mat", kind: k, id })}
                     onGo={goPiece} onOpenQuery={(q) => openQueryPanel(q.id, "other")} />

@@ -17,10 +17,6 @@
    as tall as its content (the page scrolls; nothing is fitted to the window) ── */
 .pk63 .pk63-work { display: flex; flex-direction: column; min-width: 0; }
 .pk63 .pk63-work > .ql7-desk { flex: 1; }
-/* the retired rows: Query letters' `.ql6-rt`, as buttons that open the package read-only (v62's retired list) */
-.pk63 button.pk63-rt { width: 100%; border: 0; text-align: left; cursor: pointer; }
-.pk63 button.pk63-rt:hover { background: #fff; }
-.pk63 button.pk63-rt[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
 /* the In use pill lands with v62's stamp (`.pk63-stamp` for 600ms after "Use for new queries") */
 .pk63 .pk63-stamp { display: inline-flex; animation: pk63-stamp .45s ease-out; }
 @keyframes pk63-stamp { from { transform: scale(1.25); opacity: 0; } to { transform: scale(1); opacity: 1; } }
