@@ -130,13 +130,20 @@
 
 /* ══ Phase 3 · the header card, "Your packages", the list — the reference's "v72", "v74", "v76", "v77", "v78", "v79" ══ */
 /* the explainer card as the header: white, raised, the words on one line each, the buttons beside them or beneath */
+/* v66 (design-refs/submission-packages-v66 "v88"): the hawk breaks out of the card. It stands 26px in from the card's left
+   edge, 174px tall, its bottom 3px above the card's bottom so its whole ground shadow sits inside the card; the stack of
+   boxes rises above the card's top. The card does not clip it. The words start 24px to its right (26 + 132 + 24 = 182). */
+.pk65 .pk65-ws { container: pk66ws / inline-size; }
 .pk65 .mex.pk65-exh {
-  display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 24px; margin: 28px 0 0; padding: 24px 28px 24px 24px; border-radius: 18px;
+  position: relative; overflow: visible; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 24px; min-height: 104px;
+  margin: 66px 0 0; padding: 20px 28px 20px 182px; border-radius: 18px;
   background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .07), 0 18px 32px -24px rgba(28, 19, 15, .5);
 }
-.pk65 .mex.pk65-exh .mex-img { flex: none; width: 132px; height: 132px; margin: -10px 0 -10px -4px; }
-/* the words and the buttons share one row at 1512 even with a classic (8px) scrollbar: the reference fits them with 0px to
-   spare (544 + 32 + 332 = 908 of 908), so the gap is 24 and each button's sides 18 (the reference's 32 and 22) — 16px slack */
+/* decorative (alt=""); flipped by ExplainerCard's `.is-mirrored` (transform: scaleX(-1)), never by a flipped file */
+.pk65 .mex.pk65-exh .mex-img {
+  position: absolute; left: 26px; bottom: 3px; z-index: 2; width: auto; height: 174px; margin: 0;
+  pointer-events: none; user-select: none;
+}
 .pk65 .mex.pk65-exh .mex-in { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; }
 .pk65 .mex.pk65-exh .mex-t { flex: 0 0 auto; min-width: auto; max-width: 100%; }
 .pk65 .mex.pk65-exh .mex-t > .mex-h { font-size: 25px !important; white-space: nowrap; }
@@ -145,6 +152,15 @@
 @media (max-width: 1100px) {
   .pk65 .mex.pk65-exh .mex-t { flex: 1 1 auto; }
   .pk65 .mex.pk65-exh .mex-t > .mex-h, .pk65 .mex.pk65-exh .mex-t > .mex-p { white-space: normal; }
+}
+/* (after the base rules: a container query adds no specificity) the space above the card keeps the top of the drawing 16px or more below the top of the sheet: 66px while the buttons
+   sit beside the words (a 104px card: 73px of the hawk above it), 30px once they drop beneath (a taller card, less above).
+   The reference switches at 1400; here the switch is the card's own width (1000px, the reference's card at 1400), and
+   below it the buttons are made to drop, so the 30px never meets a short card. Above it they fit with room to spare
+   (pk66.measure N2); if a font ever made them drop there, the card would only have more room above it, never less. */
+@container pk66ws (max-width: 1000px) {
+  .pk65 .mex.pk65-exh { margin-top: 30px; }
+  .pk65 .mex.pk65-exh .mex-b { flex-basis: 100%; }
 }
 .pk65 .pk65-mb {
   display: inline-flex; align-items: center; justify-content: center; height: 45px; padding: 0 18px; border: 0; border-radius: 10px;
