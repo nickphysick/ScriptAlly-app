@@ -1,0 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Submission packages v65 (7 Dec; design-refs/submission-packages-v65, "v74 · 160 margins") — THIS PAGE'S SIDE MARGINS.
+ * From 768px up the space from each edge of the sheet to the page's content is clamp(24px, 12.5vw, 160px): 160 at 1280
+ * wide and up, easing below (P1, not yet ruled). Packages alone: MATERIALS_MARGINS (96) and its rule are untouched.
+ *
+ * ⚠️ The class is doubled for the same reason as materialsMargins.css: a page root sets its padding with one class
+ *    (`.ql5p { padding: 0 var(--work-gutter) }`), and this must win whichever stylesheet loads first.
+ */
+@media (min-width: 768px) {
+  .pk65-margins.pk65-margins { padding-left: clamp(24px, 12.5vw, 160px); padding-right: clamp(24px, 12.5vw, 160px); }
+}
