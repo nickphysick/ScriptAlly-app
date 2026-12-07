@@ -19,12 +19,6 @@
   container: sheet / inline-size;
 }
 
-/* ── the portal layer takes no space: it only holds the fixed drawer, dims and dialogs ── */
-body > .vv2[data-vv2="layer"] {
-  position: static;
-  height: 0;
-}
-
 /* ── a StatusDot stands where the ref drew its own svg.sdot: it is a span holding the svg, so it sits inline as the
    ref's svg did (the ref's `.sdot` rules size an svg; the span carries the same size inline from StatusDot) ── */
 .vv2 .sdot {

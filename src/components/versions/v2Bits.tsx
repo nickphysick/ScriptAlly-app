@@ -15,9 +15,6 @@ import { STAGE_NAME } from "../../lib/qcSummary";
 import { agentPrimary, agentSecondary } from "../../lib/agentDisplay";
 import { StatusDot } from "../StatusDot";
 
-export const XMark = () => (
-  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" /></svg>
-);
 export const BookMark = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
     <path d="M3 4.5c2.5-1 5-1 7 .5v11c-2-1.5-4.5-1.5-7-.5z" /><path d="M17 4.5c-2.5-1-5-1-7 .5v11c2-1.5 4.5-1.5 7-.5z" />
