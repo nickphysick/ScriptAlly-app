@@ -16,7 +16,6 @@ export const ADD_FIRST57 = "+ Add your first comp";
 /** "+ Add a comp" with the library full (the header's button cannot be disabled; v46's was). */
 export const FULL_LINE57 = `You’ve reached the most comps a manuscript can hold. Remove one to add another.`;
 
-export const compsEmptyLine57 = (book: string): string => `No comparable titles yet for ${book}`;
 
 /* the explainer card's memory key (lib/explainerCard: `sa.explainer.comps.<uid>`), unchanged since v57 */
 export const EXPLAINER_CARD57 = "comps";

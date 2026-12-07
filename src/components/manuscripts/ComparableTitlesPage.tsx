@@ -89,7 +89,7 @@ import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
 import {
   ADD_COMP57, ADD_FIRST57, FULL_LINE57, COMPS_TITLE57, EXPLAINER_ART57, EXPLAINER_CARD57, NOTICE_BUTTON57, NOTICE_REST57,
-  compsEmptyLine57, noticeLead57, HIDE_CARD61, HOW61, OPEN_HEADING61, OPEN_LABEL61, OPEN_LINE61, REOPEN61, compsLine61,
+  noticeLead57, HIDE_CARD61, HOW61, OPEN_HEADING61, OPEN_LABEL61, OPEN_LINE61, REOPEN61, compsLine61,
 } from "./comps57/compsCopy57";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
@@ -497,7 +497,6 @@ export const ComparableTitlesPage: React.FC<{
   /* v57 header: "N comparable titles for <title>, M of them out with queries"; M is the comps named by a letter with
      at least one sent query */
   const outWithQueries = rows.filter((r) => r.letters.some((l) => l.sent)).length;
-  const headLine = !activeMs || loading ? null : isEmpty ? compsEmptyLine57(activeMs.title) : null;
   /* v61: closing the card or opening it again moves focus to what took its place (the link, or the card's "Hide this") */
   const cardFocus = useRef<"link" | "card" | null>(null);
   const closeCard = () => { closeExplainer(EXPLAINER_CARD57, uid); cardFocus.current = "link"; setCardClosed(true); };
@@ -523,11 +522,20 @@ export const ComparableTitlesPage: React.FC<{
       {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
           its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
       <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        {/* v61: no page header once there is a comp; the opening card leads */}
-        {listed ? null : (
-          <MaterialsPageHeader title={COMPS_TITLE57} line={headLine} attrs={{ "data-cp": "header" }}
-            primary={loading || !activeMs || !isEmpty ? null : { label: ADD_FIRST57, onClick: openAdd, probe: "add" }} />
-        )}
+        {/* v61: no page header on day one or once there is a comp: the opening card leads. Only a writer with no
+            manuscript at all still gets the plain header's title (there is nothing to open a card about). */}
+        {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
+        {/* day one: the same card, one filled "+ Add your first comp", "How it works", and no close */}
+        {empty ? (
+          <ExplainerCard className="cp61-hero" label={OPEN_LABEL61} heading={OPEN_HEADING61} line={OPEN_LINE61}
+            art={{ src: EXPLAINER_ART57 }} onClose={null}
+            actions={(
+              <>
+                <button type="button" className="cp61-b is-p" data-cp="add" onClick={openAdd}>{ADD_FIRST57}</button>
+                <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
+              </>
+            )} />
+        ) : null}
         {listed && !cardClosed ? (
           <ExplainerCard className="cp61-hero" label={OPEN_LABEL61} heading={OPEN_HEADING61} line={OPEN_LINE61}
             art={{ src: EXPLAINER_ART57 }} actions={addButtons} closeLabel={HIDE_CARD61} onClose={closeCard} />
@@ -603,7 +611,7 @@ export const ComparableTitlesPage: React.FC<{
             onNewVersion={(letterId) => void newVersion(letterId)}
             onOpenPackages={() => { setPicker(null); onNavigate?.("manuscripts", "Submission packages"); }}
           />
-          <CompsHowPop30 open={routeActive && how && listed} onClose={() => setHow(false)} />
+          <CompsHowPop30 open={routeActive && how && (listed || empty)} onClose={() => setHow(false)} />
         </>
       )}
     </WorkspacePageGrid>

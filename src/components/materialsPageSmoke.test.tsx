@@ -157,6 +157,20 @@ describe("/manuscripts/comps renders", () => {
     expect(() => renderPageSeeded(page(), "/manuscripts/comps")).not.toThrow();
   });
 
+  /* v61 day one (a manuscript with no comps): no page header; the opening card with one filled "+ Add your first comp",
+     "How it works" and no close; under it v46's steps; no notice, toolbar, grid or Scout. */
+  it("day one: the opening card, no header and no close, then the steps and nothing else", () => {
+    setActiveManuscript();
+    const html = renderPageSeededWith(page(), "/manuscripts/comps", { manuscripts: [{ ...SEED_MANUSCRIPT, comps: [] }] });
+    expect(html, "the page is not on day one").toContain('data-state="empty"');
+    expect(html, "the page header is still on day one").not.toContain('data-mph="header"');
+    expect(html, "the opening card did not lead").toMatch(/data-cp="page"[^>]*><section class="mex cp61-hero" data-mex="card"/);
+    expect(html, "day one's buttons").toMatch(/data-mex="actions"><button[^>]*class="cp61-b is-p" data-cp="add"[^>]*>\+ Add your first comp<\/button><button[^>]*class="cp61-b is-o" data-cp="how"[^>]*>How it works</);
+    expect(html, "day one's card can be closed").not.toContain('data-mex="close"');
+    expect(html, "the steps are not under the card").toMatch(/data-mex="card"[\s\S]*data-cp="how-steps"/);
+    for (const gone of ["notice", "toolbar", "tiles", "scout", "slim"]) expect(html, `day one shows ${gone}`).not.toContain(`data-cp="${gone}"`);
+  });
+
   it("…and that render is scoped to the active manuscript, not the empty branch", () => {
     setActiveManuscript();
     const html = renderPageSeeded(page(), "/manuscripts/comps");
