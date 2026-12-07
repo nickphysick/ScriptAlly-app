@@ -169,3 +169,17 @@
 .vv11.vv12 .v11-ed .v8-tc button { width: 36px; height: 36px; }
 .vv11.vv12 .v11-ed .v8-wed input { height: 40px; }
 .vv11.vv12.ql5p .v11-ed .v8-nm-ed input { height: 40px; font: 600 17px/1 var(--sp-serif) !important; }
+
+/* ══ Phase 5 — the list stays in view (decision 3) ═══════════════════════════════════════════════════════════════
+   Sticky at the stuck bar's height + 16px (`--wpg-stuck-h`, published by WorkspacePageGrid; 0px on Versions today). Taller
+   than the window, it scrolls inside: the window's height is the grid's published `--wpg-port-h`, never 100vh less a
+   constant. 4px of padding (and −4px of margin) so the selected tile's 2px outline is not clipped by the scrolling box.
+   Nothing else on the page is sticky. One column below 1100px, where nothing sticks. Lock: VV12-8. */
+@media (min-width: 1100px) {
+  .vv11.vv12 .v11-dk { align-items: start; }
+  .vv11.vv12 .v11-dk > .v11-list {
+    position: sticky; top: calc(var(--wpg-stuck-h, 0px) + 16px); align-self: start; z-index: 2;
+    max-height: calc(var(--wpg-port-h, 100vh) - var(--wpg-stuck-h, 0px) - 32px); overflow-y: auto; overscroll-behavior: contain;
+    margin: -4px; padding: 4px; scrollbar-width: thin; scrollbar-color: rgba(28, 19, 15, .25) transparent;
+  }
+}
