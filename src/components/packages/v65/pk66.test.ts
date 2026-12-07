@@ -180,6 +180,9 @@ const LOCKS: Lock[] = [
       expect(rule(c, ".pk65 .pk65-dt .ql6-lf-i")).toContain("width: 32px; height: 32px");
       expect(rule(c, ".pk65 .pk65-dt > b")).toContain("17px/1.25");
       expect(rule(c, ".pk65 .pk65-dt.is-opt")).toContain("1.5px dashed");
+      /* the copied-from line (no fixture package was copied, so held here, not measured) and the lock line */
+      expect(rule(c, ".pk65 .pk65-cfrom")).toContain("font-size: 14.5px");
+      expect(rule(c, ".pk65 .pk65-lk")).toContain("font-size: 14.5px");
     },
     plant: (s) => s.replace("gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fff;", "gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fbf9f5;"),
   },
