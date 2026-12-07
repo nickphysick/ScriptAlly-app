@@ -103,4 +103,6 @@ Also for Nick:
 - `comps-v61` is not merged to main. Nick, as with the rest of the dev line.
 
 ## Dev
-See the memory and wrap-up for the deployed bundle (dev line `dev/line-…-pk64-cv57-cv61`; https://scriptally-dev.web.app).
+https://scriptally-dev.web.app serves `index-gbcCroOv.js` (checked against the build), built from a clean checkout of
+`dev/line-…-qlv9-pk64-cv57-cv61` @ 42eaa6189 (a fast-forward of the …-cv57 line to `comps-v61`). Hosting only; no rules or
+functions changed. Nothing went to prod.
