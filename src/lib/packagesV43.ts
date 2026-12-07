@@ -13,6 +13,9 @@
 export const packagesTitle = (n: number) => (n === 1 ? "1 package" : `${n} packages`);
 export const DAY_ONE_TITLE = "No packages yet";
 export const HAWK_STANDING = "/images/packages/packages-hawk-standing.png";
+/** Submission packages v66: the same drawing with its feet and its whole ground shadow (the header card's hawk, which stands
+ *  outside the card; design-refs/submission-packages-v66). HAWK_STANDING stays for every other reader. */
+export const HAWK_STANDING_FULL = "/images/packages/packages-hawk-standing-full.png";
 
 /* ══ the list (Phase 2) ══ */
 export const LIST_TITLE = "Your packages";
