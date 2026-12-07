@@ -38,9 +38,10 @@ describe("v42 G · How it works", () => {
   });
   it("none of v41's five-step guide remains on the page", () => {
     const page = strip(readFileSync("src/components/SubmissionPackages.tsx", "utf8"));
-    /* v62 (18 Nov): the page's How it works is v62's storyboard (Pk62How). This pop-up is kept, unmounted, at the
-       brief's word ("do not delete whatever How it works opens today"). */
-    expect(page).toContain("<Pk62How");
+    /* v62 (18 Nov): the page's How it works was v62's storyboard (Pk62How). v65 (7 Dec): it is the landing page at
+       ?how=1 (Pk65Landing); Pk62How is deleted. This pop-up is kept, unmounted, at v62's brief's word. */
+    expect(page).toContain("<Pk65Landing");
+    expect(page).not.toContain("<Pk62How");
     expect(page).not.toContain("<Pk42HowItWorks");
     expect(page).not.toContain("Pk41HowItWorks");
     const gfx = readFileSync("src/components/packages/v42/Pk42HowItWorks.tsx", "utf8") + readFileSync("src/lib/packagesV42.ts", "utf8");

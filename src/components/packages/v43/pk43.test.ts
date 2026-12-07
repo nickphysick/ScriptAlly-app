@@ -18,8 +18,9 @@ const page = readFileSync(resolve(SRC, "components/SubmissionPackages.tsx"), "ut
 describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", () => {
   it("finds the population it reads", () => {
     expect(files.filter((f) => f.endsWith(".css")).length).toBeGreaterThan(100);
-    /* v63 (7 Dec): the header is the plain Materials header; the Archivist stands in the explainer card */
-    expect(page).toContain("<MaterialsPageHeader");
+    /* v65 (7 Dec): no page header; the explainer card is the header, and the Archivist stands in it */
+    expect(page).not.toContain("<MaterialsPageHeader");
+    expect(page).toContain("<ExplainerCard ");
   });
   it("Pk41Hawk no longer resolves, and nothing imports it", async () => {
     expect(existsSync(resolve(SRC, "components/packages/v41/Pk41Hawk.tsx"))).toBe(false);
@@ -103,7 +104,8 @@ describe("PK43 P8 (source) — Change offers only packages that can go out; the 
     expect(page).not.toContain("const options = useMemo(");
     expect(page).toContain("if (await act.useForNew(p))");
     /* v63: the band's button goes through the page's onChoose, which calls the one writer */
-    const open = readFileSync(resolve(SRC, "components/packages/v63/Pk63Open.tsx"), "utf8");
+    /* v65: the open package is Pk65Open (one view); the header's button is the same door */
+    const open = readFileSync(resolve(SRC, "components/packages/v65/Pk65Open.tsx"), "utf8");
     expect(open).toContain('onClick={() => props.onUse(p)}>Use for new queries</button>');
     expect(page).toContain("onUse={(p) => void onChoose(p)}");
     expect(readFileSync(resolve(SRC, "components/packages/v62/usePk62Actions.ts"), "utf8")).toContain("!canMakeActive(p, active?.id) || !isFinished(p)");

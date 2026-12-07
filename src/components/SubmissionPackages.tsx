@@ -2,21 +2,23 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ Submission packages v63 (7 Dec; ref design-refs/submission-packages-v63/) ════════════════════════════════════════
- * The page on the Query letters / Versions parts. Top to bottom:
- *   the plain Materials header (MaterialsPageHeader) · the explainer card (ExplainerCard, closed per writer per device,
- *   as Query letters' is) · the desk, 32px under it: the list (Pk63List, Query letters' tiles) beside the open package
- *   (Pk63Open, Query letters v7's card: "What's in it" / "Results") · "All your packages, side by side" (Pk63Chart, a stacked column chart).
- *   Day one (no package at all): the plain header, no explainer card, and v62's day-one card (Pk62DayOne).
- * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and MATERIALS_MARGINS, as Versions' does.
+ * ══ Submission packages v65 (7 Dec; ref design-refs/submission-packages-v65/) ════════════════════════════════════════
+ * No page header: a visually hidden h1, then the explainer card IS the header (ExplainerCard with `aside`: How it
+ *   works, + New package; no close cross — the stored dismissal key is left unread). Then "Your packages" with its
+ *   "{n} live" / "{n} retired" links (always In use first) · the desk: the sticky list (Pk65List, three slots with
+ *   ghosts) beside the open package as one view (Pk65Open) · "All your packages, side by side" (Pk63Chart).
+ *   Day one (no package at all): the landing page (Pk65Landing mode="day-one"); no card, list or chart.
+ *   How it works, once there are packages: the same landing page in place of the workspace at `?how=1`
+ *   (Pk65Landing mode="how"); Back, Escape and the browser's Back return, restoring scroll and focus.
+ * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and PK65_MARGINS (clamp(24px, 12.5vw, 160px)).
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
  *
  * ⚠️ /manuscripts/packages REDIRECTS HERE with its query string (lib/packagesRoute), so every deep link still works:
- *    `?pkg={id}` opens that package (v64: a retired one switches the toolbar to Retired), `?tab=builder` and `?new=1` open New package
+ *    `?pkg={id}` opens that package (a retired one switches the list to Retired), `?tab=builder` and `?new=1` open New package
  *    (`&version={id}` puts that version in the package it makes), `?tab=tracking` scrolls to the table, and
  *    `?tab=let|syn|ver` opens that piece's list on the open package when it has not been sent.
- * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. v63 draws no founding writer's note and no Pro tag; the
+ * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. v65 draws no founding writer's note and no Pro tag; the
  *    note's stored flag (todoPrefs.packages.foundingNoteHidden) and lib/packagesV41's code path are left for other readers.
  * ⚠️ EVERY WORKSPACE PAGE STAYS MOUNTED: every Escape layer and overlay here is gated on `routeActive`.
  */
@@ -24,31 +26,27 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { useLocation, useNavigate } from "react-router-dom";
 import { WorkspacePageGrid } from "./shell/WorkspacePageGrid";
 import { usePk26Model } from "./packages/v26/usePk26Model";
-import { useScriptAllyDb } from "../lib/db";
 import { libTabFromParam } from "../lib/packagesV38";
-import { FIRST_BUTTON, NEW_BUTTON } from "../lib/packagesV62";
-import { EXPLAINER_CARD, EXPLAINER_HEADING, EXPLAINER_LINE, PAGE_TITLE, packagesHeaderLine } from "../lib/packagesV63";
 import { HAWK_STANDING } from "../lib/packagesV43";
-import { closeExplainer, explainerClosed } from "../lib/explainerCard";
 import { STAGE_COLOURS } from "../lib/stageColours";
-import { MATERIALS_MARGINS } from "./materials/materialsMargins";
-import { MaterialsPageHeader } from "./materials/MaterialsPageHeader";
+import { PK65_MARGINS } from "./packages/v65/pk65Margins";
 import { ExplainerCard } from "./materials/ExplainerCard";
 import type { SubmissionPackage } from "../types";
 import { Pk26Drawer, type DrawerView as MatView } from "./packages/v26/Pk26Drawer";
 import { usePk62 } from "./packages/v62/usePk62";
 import { usePk62Actions } from "./packages/v62/usePk62Actions";
 import type { StepKey } from "./packages/v62/Pk62Pieces";
-import { Pk63List } from "./packages/v63/Pk63List";
-import { Pk64Toolbar } from "./packages/v64/Pk64Toolbar";
-import { listOrder, type ListOrder, type ListView } from "../lib/packagesV64";
-import { Pk63Open, type PkTab } from "./packages/v63/Pk63Open";
+import { Pk65List } from "./packages/v65/Pk65List";
+import { listOrder, type ListView } from "../lib/packagesV64";
+import { Pk65Open } from "./packages/v65/Pk65Open";
 import { openQueryPanel } from "../lib/queryPanelStore";
 import { displayNumbers } from "../lib/versionsV11";
 import { readVersions } from "../lib/bookVersions";
 import type { Agent } from "../types";
 import { Pk63Chart } from "./packages/v63/Pk63Chart";
-import { Pk62DayOne, Pk62How } from "./packages/v62/Pk62Story";
+import { Pk65Landing } from "./packages/v65/Pk65Landing";
+import { CARD_HEADING, CARD_LABEL, CARD_LINE, HOW_BUTTON, NEW_BUTTON, PAGE_H1, YOURS_HEADING, howOn, liveLink, retiredLink, withHow } from "../lib/packagesV65";
+import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
 import "./packages/v26/pk40.generated.css";
@@ -68,7 +66,7 @@ import "./letters/v7/qlv7.css";
 import "./packages/v43/pk43.css";
 import "./packages/v62/pk62.css";
 import "./packages/v63/pk63.css";
-import "./packages/v64/pk64.css";
+import "./packages/v65/pk65.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -78,27 +76,19 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const location = useLocation();
   const navigate = useNavigate();
 
-  /* v63 — the explainer card, closed per writer per device (lib/explainerCard), as Query letters' */
-  const { currentUser } = useScriptAllyDb();
-  const uid = currentUser?.id ?? null;
-  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD, uid));
-  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD, uid)); }, [uid]);
-  const closeCard = () => { closeExplainer(EXPLAINER_CARD, uid); setCardClosed(true); };
+  /* v65: the explainer card is the page's header and never closes here. Its stored dismissal (lib/explainerCard, key
+     "packages") is left where it is, unread. */
 
   const [curId, setCurId] = useState<string | null>(null);
-  /* v64: the toolbar — Live / Retired and the list's order (page state, not remembered) */
+  /* v65: "{n} live" / "{n} retired" under "Your packages" (page state, not remembered); the list is always "In use first" */
   const [view, setView] = useState<ListView>("live");
-  const [order, setOrder] = useState<ListOrder>("use");
   const [drawer, setDrawer] = useState<DrawerView | null>(null);
   const [mat, setMat] = useState<MatView | null>(null);
-  const [how, setHow] = useState(false);
   /** the list a package opens with: after New package, its version list; from a deep link, that piece's */
   const [firstStep, setFirstStep] = useState<{ id: string | null; step: StepKey } | null>(null);
   /** a version from Versions' "Add to a package" (`?new=1&version=`), put into the package New package makes */
   const [withVersion, setWithVersion] = useState<string | null>(null);
   const [stamp, setStamp] = useState(false);
-  /* v63: the open package's tab — opens on "What's in it", kept when another package is opened */
-  const [tab, setTab] = useState<PkTab>("in");
   const versionsAll = useMemo(() => readVersions(activeMs), [activeMs]);
   const versionNums = useMemo(() => displayNumbers(versionsAll), [versionsAll]);
   const agentById = useMemo(() => new Map((model.agents as Agent[]).map((a) => [a.id, a])), [model.agents]);
@@ -108,8 +98,8 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const going = active && live.some((p) => p.id === active.id) ? active : null;
   /* v64: the list the toolbar shows, in its order */
   const listed = useMemo(
-    () => listOrder(view === "ret" ? retired : live, order, going?.id ?? null, (p) => d.info(p).counts),
-    [view, retired, live, order, going, d]);
+    () => listOrder(view === "ret" ? retired : live, going?.id ?? null),
+    [view, retired, live, going]);
   /* the open package: the one chosen while it is in the list showing, else that list's first (v64: the brief's
      "switching to a tab whose list does not contain the open package opens the first package in that list") */
   const current = useMemo<SubmissionPackage | null>(
@@ -121,7 +111,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
   useEffect(() => {
-    if (lastMs.current && lastMs.current !== msId) { setCurId(null); setDrawer(null); setMat(null); setView("live"); setOrder("use"); setFirstStep(null); setTab("in"); }
+    if (lastMs.current && lastMs.current !== msId) { setCurId(null); setDrawer(null); setMat(null); setView("live"); setFirstStep(null); }
     lastMs.current = msId;
   }, [msId]);
 
@@ -142,6 +132,27 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (focusRow) rootRef.current?.querySelector<HTMLElement>(`[data-pk62-row="${focusRow}"]`)?.focus({ preventScroll: true });
     });
   };
+  /* ── v65 · How it works is a page (`?how=1`), shown in place of the workspace, which stays mounted underneath ── */
+  /* the page's scroller: the nearest ancestor that really scrolls. ⚠️ Not `.wpg-scroll` by class (nor portOf, which
+     returns it when it exists): on this route it does not scroll — the stage above it does — so a position saved there is
+     always 0 (measured, pk65.measure M8). */
+  const scroller = (): HTMLElement | null => {
+    let p = rootRef.current?.parentElement ?? null;
+    while (p && !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p = p.parentElement;
+    return p;
+  };
+  const howAsked = howOn(location.search);
+  /** where the workspace was when How it works opened, and whether this page pushed the address (so Back can pop it) */
+  const howFrom = useRef<{ y: number; pushed: boolean } | null>(null);
+  const backRef = useRef<HTMLButtonElement | null>(null);
+  const openHow = () => {
+    howFrom.current = { y: scroller()?.scrollTop ?? 0, pushed: true };
+    navigate({ search: withHow(location.search, true) });
+  };
+  const leaveHow = () => {
+    if (howFrom.current?.pushed) navigate(-1);
+    else navigate({ search: withHow(location.search, false) }, { replace: true });
+  };
   const open = (p: SubmissionPackage) => {
     setView(p.status === "Retired" ? "ret" : "live");
     if (p.id !== current?.id) setFirstStep(null);
@@ -150,8 +161,13 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   /* ── deep links, read on every arrival ── */
   const [pending, setPending] = useState<{ pkg?: string; track?: boolean; step?: StepKey } | null>(null);
+  /* v65: opening or leaving How it works changes the address too; that is not an arrival, so the deep links are not re-read */
+  const lastHow = useRef(howAsked);
   useEffect(() => {
     if (!routeActive) return;
+    const toggled = lastHow.current !== howAsked;
+    lastHow.current = howAsked;
+    if (toggled) return;
     const q = new URLSearchParams(location.search);
     const t = q.get("tab");
     if (t === "builder" || q.get("new") === "1") { setDrawer({ m: "new" }); setWithVersion(q.get("version")); }
@@ -170,14 +186,16 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (pending.step) setFirstStep({ id: p.id, step: pending.step });
       toDesk(null);
     } else if (pending.step && current) setFirstStep({ id: current.id, step: pending.step });
-    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes) */
+    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes).
+       v65: and wait for every collection — the open package's queries table sits above the chart in one view, and it
+       fills in after the packages, so a scroll taken earlier lands ~450px short (measured, pk63.measure PK63-C). */
     if (pending.track) {
       const chart = part("table");
-      if (!chart) return;
-      chart.scrollIntoView({ block: "start" });
+      if (!chart || !collectionsReady) return;
+      requestAnimationFrame(() => chart.scrollIntoView({ block: "start" }));
     }
     setPending(null);
-  }, [pending, msPkgs]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pending, msPkgs, collectionsReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goQueries = (ids: string[]) => navigate({ pathname: "/queries", search: ids.length ? `?ids=${encodeURIComponent(ids.join(","))}` : "" });
   const goComps = () => navigate("/manuscripts/comps");
@@ -209,38 +227,70 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   /* §5.7 · DAY ONE: the manuscript has no package at all (only once every collection has answered) */
   const dayOne = !!activeMs && collectionsReady && msPkgs.length === 0;
-  const out = live.filter((p) => d.info(p).counts.sent > 0).length;
-  const line = activeMs && collectionsReady ? packagesHeaderLine(live.length, out, activeMs.title) : null;
-  const showCard = !dayOne && collectionsReady && msPkgs.length > 0 && !cardClosed;
+  /* the last retired package brought back: the list goes back to live */
+  useEffect(() => { if (view === "ret" && !retired.length) setView("live"); }, [view, retired.length]);
+  /* v65 · How it works shows once there are packages; on a manuscript with none, `?how=1` is just day one */
+  const how = howAsked && !dayOne && collectionsReady && msPkgs.length > 0;
+  const wasHow = useRef(false);
+  useLayoutEffect(() => {
+    if (!routeActive || how === wasHow.current) return;
+    wasHow.current = how;
+    const sc = scroller();
+    if (how) {
+      /* arriving: from the top, focus on the way back (a shared link has no workspace position to return to) */
+      if (!howFrom.current) howFrom.current = { y: 0, pushed: false };
+      if (sc) sc.scrollTop = 0;
+      backRef.current?.focus({ preventScroll: true });
+    } else {
+      /* returning: the workspace as it was (the open package is page state, kept), focus on "How it works" */
+      const y = howFrom.current?.y ?? 0;
+      howFrom.current = null;
+      if (sc) sc.scrollTop = y;
+      rootRef.current?.querySelector<HTMLElement>('[data-pk65="how"], [data-mex="how"], [data-mph="how"]')?.focus({ preventScroll: true });
+    }
+  }, [how, routeActive]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* Escape leaves it last, after any drawer or picker (the escape stack orders them) */
+  useEscapeLayer(routeActive && how, leaveHow, ESC_LEVEL.pageMode);
+  const newFromHow = () => { leaveHow(); setDrawer({ m: "new" }); };
+
   /* the box bands' colours, read as Query letters reads them (the Dashboard's stage colours) */
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
   return (
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Submission packages" masthead={null}>
-      <div ref={rootRef} className={`pk43 pk62 pk63 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
+      <div ref={rootRef} className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
         data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
-        <MaterialsPageHeader title={PAGE_TITLE} line={line} attrs={{ "data-pk62": "header" }}
-          primary={collectionsReady ? { label: msPkgs.length ? NEW_BUTTON : FIRST_BUTTON, onClick: () => setDrawer({ m: "new" }), probe: "new" } : null}
-          secondary={!dayOne && msPkgs.length && cardClosed ? { label: "How it works", onClick: () => setHow(true), probe: "how" } : null} />
-        {showCard ? (
-          <ExplainerCard label="What packages are for" heading={EXPLAINER_HEADING} line={EXPLAINER_LINE}
-            art={{ src: HAWK_STANDING }} onHow={() => setHow(true)} onClose={closeCard} />
-        ) : null}
-        {dayOne ? <Pk62DayOne /> : msPkgs.length ? (
-          <>
-            <Pk64Toolbar live={live.length} retired={retired.length} view={view} order={order} onView={onView} onOrder={setOrder} />
-            <div className="ql6-dk ql7-nat pk63-dk" data-pk62="desk">
-              <Pk63List d={d} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
+        {/* P2: no page header; the page keeps a visually hidden h1 (on day one and How it works the hero's is the h1) */}
+        {dayOne || how ? null : <h1 className="pk65-sr" data-pk65="h1">{PAGE_H1}</h1>}
+        {dayOne ? <Pk65Landing mode="day-one" onNew={() => setDrawer({ m: "new" })} /> : null}
+        {how ? <Pk65Landing mode="how" onNew={newFromHow} onBack={leaveHow} backRef={backRef} /> : null}
+        {!dayOne && msPkgs.length ? (
+          <div className="pk65-ws" data-pk65="workspace" hidden={how}>
+            {/* the explainer card is the header: never closed here, its own two buttons, no count line */}
+            <ExplainerCard className="pk65-exh" label={CARD_LABEL} heading={CARD_HEADING} line={CARD_LINE} art={{ src: HAWK_STANDING }}
+              aside={<>
+                <button type="button" className="pk65-mb is-o" data-pk65="how" onClick={openHow}>{HOW_BUTTON}</button>
+                <button type="button" className="pk65-mb is-p" data-pk65="new" data-mph="new" onClick={() => setDrawer({ m: "new" })}>{NEW_BUTTON}</button>
+              </>} />
+            <div className="pk65-yp" data-pk65="yours">
+              <h2>{YOURS_HEADING}</h2>
+              <p>
+                <button type="button" aria-pressed={view === "live"} data-pk65="view" data-k="live" onClick={() => onView("live")}>{liveLink(live.length)}</button>
+                {retired.length ? <button type="button" aria-pressed={view === "ret"} data-pk65="view" data-k="ret" onClick={() => onView("ret")}>{retiredLink(retired.length)}</button> : null}
+              </p>
+            </div>
+            <div className="pk65-dk" data-pk62="desk">
+              <Pk65List d={d} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
                 onOpen={(p) => open(p)} onNew={() => setDrawer({ m: "new" })} />
-              <div className="pk63-work" data-pk62="work">
+              <div className="pk65-work" data-pk62="work">
                 <span className="k62-sr" aria-live="polite">{said}</span>
                 {ci ? (
-                  <Pk63Open model={model} d={d} act={act} i={ci} tab={tab} onScreen={routeActive}
+                  <Pk65Open model={model} d={d} act={act} i={ci} onScreen={routeActive && !how}
                     firstStep={firstStep && (firstStep.id === ci.p.id) ? firstStep.step : null}
                     numOf={(id) => versionNums.get(id) ?? null}
                     wordsOf={(id) => versionsAll.find((v) => v.id === id)?.wordCount ?? null}
                     agents={agentById}
-                    onTab={setTab} onUse={(p) => void onChoose(p)} onBringBack={(p) => void onBringBack(p)}
+                    onUse={(p) => void onChoose(p)} onBringBack={(p) => void onBringBack(p)}
                     onEdit={(p) => setDrawer({ m: "edit", id: p.id })} onCopy={(p) => void onCopy(p)} onRetire={(p) => void onRetire(p)}
                     onNewPiece={onNewPiece} onOpenMaterial={(k, id) => setMat({ m: "mat", kind: k, id })}
                     onGo={goPiece} onOpenQuery={(q) => openQueryPanel(q.id, "other")} />
@@ -248,13 +298,12 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
               </div>
             </div>
             <Pk63Chart d={d} model={model} pkgs={chartPkgs} onOpen={(p) => { open(p); toDesk(p.id); }} />
-          </>
+          </div>
         ) : null}
       </div>
       <Pk26Drawer model={model} view={routeActive ? mat : null} go={setMat} onSeeQueries={goQueries} onOpenComps={goComps} />
       <Pk62Drawer view={routeActive ? drawer : null} pkgOf={(id) => msPkgs.find((p) => p.id === id) ?? null} infoOf={d.info} onClose={() => setDrawer(null)}
         onCreate={onCreate} onSave={act.save} onDelete={(p) => act.remove(p, d.info(p).sent)} onRetire={act.retire} />
-      <Pk62How open={routeActive && how} onClose={() => setHow(false)} />
     </WorkspacePageGrid>
   );
 };
