@@ -140,3 +140,175 @@ Exists: `public/images/versions/versions-scrolls-hawk.webp` (see premise 7).
 `V8Notice`: no caller outside the Versions page. `scrollerOf` (`V8Parts.tsx`) is imported by
 `letters/v7/workspaceSize.ts:19` — it stays. `Disc` is used by the panels (`V7Journeys`, `V9NewVersion`) — it stays.
 `V9Steps` is used by the column and the tree today and moves to the open version.
+
+---
+
+# The report
+
+## 1. False premises
+
+The 14 in Step 0 above, plus five found while building:
+
+15. **"After the first save, one tile."** The first save writes two versions: the Original (the manuscript as it
+    was) and the new one, so the list shows two tiles. VV11-14 locks the state the brief describes, a book with one
+    live version: no header row, no batches section, one tile. It makes that state by setting the Original in use and
+    archiving the other.
+16. **"The Glass Orchard" is drawn by no picture.** The day-one pictures show versions, not the book's title. VV11-13
+    asserts the example is the one named through the day one's `data-example` attribute, which is set from
+    `EXAMPLE_TITLE`.
+17. **Batch columns start at the earliest version's saved month.** That only holds when no query predates its version's
+    save. On the fixture book the Original's queries went out in March and it was saved in May, so the columns start
+    at the earlier batch's month (March). The months before a version's save are tinted, as the reference tints them.
+18. **Archived strips.** The reference's strip for an unsent version says "Not sent". The page uses the reference's
+    words (V11 copy), not "Not sent yet".
+19. **The hawk.** It already existed (premise 7); no asset was added.
+
+## 2. Changes by phase
+
+| Phase | Commit | What |
+|---|---|---|
+| 1 | `8edc54576` | The pack in `design-refs/versions-v11` (17/17 hashes), enrolled in `.refhashes.json`; Step 0 |
+| 2 | `d24f2d74d` | The page shell is Query letters': root classes, `MaterialsPageHeader`, `ExplainerCard` (own key), `.ql7-nq` band |
+| 3 | `3532a2fb2` | The list (`V11List`) and the open version (`V11Open`); the rail, manuscript card and columns leave |
+| 4 | `4c9753233` | Batches by month (`V11Batches`); the tree section and timeline deleted |
+| 5 | `d38516907` | Archived (`V11Archived`); `V7Shelf` deleted |
+| 6 | `aaafe2dfb` | The new day one (`V11DayOne`); v9's day one, `V8Columns`, `lib/versionsV10` deleted |
+| 7 | `fae634250` | The locks VV11-1…16, the retired list, screenshots; the list head kept on one line at 1280 |
+| dev line | `6af38994e` | Versions takes `MATERIALS_MARGINS` (only on the dev line; see section 7) |
+
+**Query letters parts reused as they are:** `MaterialsPageHeader`; `ExplainerCard` and `lib/explainerCard`; `UsePill`;
+the `I6` icons; the root classes `.ql5p.ql5s.ql6p.ql7p` with `STAGE_COLOURS`; the warning band `.ql7-nq` / `.ql7-b2`;
+the two-column grid `.ql6-dk`; the tray and tile `.ql6-tray` / `.ql6-vr` / `.ql6-li` / `.ql6-vr-n` / `.ql6-vr-s`; the
+card `.ql7-desk.sp-rc` / `.ql7-in`; the band `.ql7-band` / `.ql7-name` / `.ql7-b1` / `.ql7-ia` with `data-tip` tooltips;
+the tabs `.ql7-tog`; the boxed sections `.ql7-dab > .ql6-pn` / `.ql6-ph` / `.ql6-h`; the links `.ql6-lnk` / `.ql5-lnk`;
+v5's retired shelf `.ql5-shelf` / `.ql5-rt` for the Archived strips.
+
+**Lifted, not shared** (the Query letters component draws a letter, or lacks what the brief needs): the tile markup
+(a numeral in the disc instead of a letter icon); the band (`LetterBand` takes letter props, so Versions composes the
+same classes); the tabs (`LetterSeg` has no arrow keys, so Versions uses the same markup with its own keyboard
+handling). Versions' overrides live under `.vv11` in `versionsV11.css`: the selected tile, 44px controls, the single
+column of boxes. Query letters' files are unchanged on this branch (`git diff 0fa14ed6e -- src/components/letters
+tests/e2e/queryLetters*` is empty).
+
+## 3. Locks
+
+`tests/e2e/versionsV11.measure.ts`. Each lock was run red under its own named mutation (`VV11_MUTATE=<id>`; the
+mutation is injected into the page, `src/` untouched), then green. The red counts come from the ledgers
+`reports/versions-v11/ledger/mut-*.json`; the green from the final run.
+
+| Lock | Mutation | Red (first failing check) | Green |
+|---|---|---|---|
+| VV11-1 edges, no sideways scroll | the old 56px padding | 4/6: 1512 edges 136/1448 vs 112/1472 | 6/6 |
+| VV11-2 no rail, card, columns, tree, timeline | render a column | 9/10: `[data-vv8="col"]` present | 10/10 |
+| VV11-3 tiles; in-use selected; no write | select the first version | 3/5: selected ≠ in use | 5/5 |
+| VV11-4 connect toggle, reload resets | persist it | 5/6: still pressed after reload | 6/6 |
+| VV11-5 Use for new queries moves the pill | update the bar only | 5/6: pill left on the old tile | 6/6 |
+| VV11-6 tabs kept, arrow keys | reset the tab on selection | 5/6: Results lost on the next version | 6/6 |
+| VV11-7 add, paste three, remove; field visible | hide the field | 4/8: field not visible | 8/8 |
+| VV11-8 Results = versionFacts | show another version's facts | 12/17: Prologue cut shows 1 of 14 | 17/17 |
+| VV11-9 the "most" rule | ties by lowest number | 6/12: tag on the wrong version, three books | 12/12 |
+| VV11-10 batches (days 1/3/8/20 → 3 and 1) | a 7-day rule | 7/9: two blocks merged | 9/9 |
+| VV11-11 a block selects, Results, scrolls | skip the tab switch | 3/4: stays on The changes | 4/4 |
+| VV11-12 Archive rules; archive and Bring back | Archive on the version in use | 7/8: Archive present | 8/8 |
+| VV11-13 day one | remove `inert` | 12/13: Tab landed in a picture 23 of 30 times | 13/13 |
+| VV11-14 after the first save | show the section with one version | 6/7: the section is there | 7/7 |
+| VV11-15 the explainer's own key | share one key | 5/6: Query letters' key set | 6/6 |
+| VV11-16 everything ≥ 44px | 32px icon buttons | 1/4: edit and new-from 32px | 4/4 |
+
+VV11-8, 9 and 15 were proved on their own runs. The first versions of VV11-5, 8 and 9's mutations rewrote nodes React
+owns and crashed the page; they now hide the node and add a copy, and each is red for the reason it names.
+
+**Retired and re-pointed** (full table: `tests/e2e/RETIRED-versions-v9-v10.md`):
+- Retired: H1, H2, VV7-1, 2, 3, 4, 5, 6, 8, 10, 11, 12; VV8-1, 2, 3, 8, 9, 10, 12, 14, 15, 16; VV9-1, 6, 7, 8, 9,
+  10; VV10-1 to 12 (`versionsV10.measure.ts` deleted); the `versions` entries in `wsHeaders.measure.ts` and
+  `wsHeadersShots.measure.ts`.
+- Re-pointed: VV8-11 (the open version), VV9-2 (the bar's "New version from this"), VV9-4 (the new tile selected and
+  open), each file's `openBook`, the VV9 header door.
+- Kept unchanged: VV7-14, VV8-5, VV8-13, VV9-3, VV9-5, VV9-11. All green: VV7-14 7/7, VV8-13 4/4 at both widths,
+  VV8-5 6/6, VV8-11 13/13, VV9-2 5/5, VV9-3 5/5, VV9-4 9/9, VV9-5 6/6, VV9-11 3/3.
+
+## 4. Screenshots and differences from the reference
+
+`reports/versions-v11/shots/` has 13 screens at 1512 and 1280. `reports/versions-v11/beside/` sets each one beside the
+reference's screen, and the everyday screens beside Query letters too. These were taken on `versions-v11`; on the dev
+line Versions also has the v7.1 margins (section 7).
+
+Differences:
+- **The navy band is one row.** Query letters' band has the name, In use, the tabs and the icon buttons on one line.
+  The reference puts the tabs and icons on a second row under the name. (Question 1.)
+- **Typeface.** The page title, tile names and box headings use Query letters' bold typewriter face. The reference
+  draws a lighter monospace. This follows Query letters.
+- **The list column** is Query letters' 300px (260px at 1400 and below), narrower than the reference's. At 1280 the head
+  "5 versions" and "Show how they connect" wrapped; Phase 7 keeps each on one line (17px and 14px below 1400).
+- **Batches** has its section heading and the `versions-batches` art slot above the card. The slot has no art yet, so
+  it shows the shared `ArtSlot` placeholder: a cream hatch (`#fdfbf7` / `#faf6ef`), not the hatched pink, and not a new
+  container. The fixture's queries differ from the reference's, so the blocks differ; the columns start at March on
+  that book (premise 17).
+- **Day one pictures** are the real components, zoomed (.56 / .62, or .45 / .5 at 1320 and below), so they are a
+  little smaller than the reference's drawings.
+- **Seen, not caused:** in the top bar the "Versions guide" chip overlaps the "Packages" tab at 1512 and 1280. That is
+  the shell, which this branch does not touch.
+
+## 5. Deletions, and what was kept
+
+Deleted: `v7/V7Tree.tsx`, `v7/V7Timeline.tsx`, `v8/V8Columns.tsx`, `v9/V9DayOne.tsx`, `lib/versionsV10.ts` and its
+test, `V7Shelf` and `V7DayOne` (from `v7/V7Parts.tsx`), `V8Notice` (from `v8/V8Parts.tsx`), the use popover, the art
+slots `versions-connect`, `versions-went-out` and `versions-making-changes`, the tree, timeline, shelf and day-one CSS
+in `versionsV7/8/9.css`, and `tests/e2e/versionsV10.measure.ts`.
+
+Kept, because something else uses it:
+- `SectionHead`: used by `V11Batches`.
+- `scrollerOf` in `v8/V8Parts.tsx`: imported by `letters/v7/workspaceSize.ts`.
+- `Disc`: used by the panels `V7Journeys` and `V9NewVersion`.
+- `V9Steps`: now drawn in the open version's Results.
+- `pastedChanges` in `versionsV8.ts`: now also used by the open version's add field.
+- The figures in `lib/versionsV2.ts` and the behaviour of `lib/bookVersions.ts`: unchanged.
+
+## 6. Vitest and measure results
+
+- `tsc --noEmit`: clean. `vite build`: no errors or warnings.
+- Vitest: 14,574 passed, 1 failed, 3 skipped (1,049 files). The failure is the known
+  `todoNudgeClosePhase6.test.ts > Phase 6 > Analytics reads the derived tasks before any stance…`, which is not ours.
+- `versionsV11.measure.ts`: 16 locks green, 13 tests passed, 1 skipped (the screenshots test without `VV11_SHOTS`).
+  Green on `versions-v11` and again on the dev line.
+- The older Versions suites (v7, v8, v9): 10 tests passed.
+- Query letters: `queryLettersV6` + `queryLettersV7` 24 passed, 0 failed (35 skipped by their own gates);
+  `queryLettersV71` on the dev line 14 passed, 0 failed (10 skipped by their own gates, including QL71-M2, which
+  needs `QL71_BASE`).
+
+## 7. Dev bundle and line
+
+- **Branch** `versions-v11` (Phases 1–7, `fae634250`, and this report). Pushed, not merged.
+- **Dev line** `dev/line-…-vv10-qlv6-msf1-qlv7-qlv71-vv11` at `6af38994e`, pushed. It is the Query letters v7.1 line
+  (`10085aee6`, which dev was serving as `index-CAhGJh7x.js`) with `versions-v11` merged (`5ba2bb482`, no conflicts)
+  and one commit on top: `6af38994e`, Versions takes `MATERIALS_MARGINS`. Without that commit Versions sat 64px wider
+  each side than Query letters on this line (112 vs 176 at 1512 and 1280) and VV11-1 was red. It is question 2.
+- On the line, before the deploy: `tsc` clean; VV11-1…16 all green; `queryLettersV71` 14 passed; Query letters v6/v7
+  24 passed; VV7-14, VV8-5/11/13 green; VV9-2/3/4/5/11 green. The first VV9 run lost its fixture seed to an emulator
+  `2 UNKNOWN` error before any check ran; the rerun was green.
+- **Dev hosting:** built from a clean checkout of the pushed tip `6af38994e`, deployed to scriptally-dev. Dev serves
+  `index-aQO6camF.js`, which matches the build. The served `AppRoot-DBf4e-Uy.js` carries "When they went and where
+  they're at" and `mat-margins`. Hosting only: no rules or functions.
+- **Main and prod untouched:** no `versions-v11` commit is on `main` or `origin/main`. `release/live-1` was not touched
+  (`1558cc7cf`) and nothing was deployed to prod.
+
+## 8. Not done, and questions for Nick
+
+Not done:
+- Phone layouts (out of scope by the brief).
+- The art for the `versions-batches` slot ("the Courier with a mailbag"): the slot is registered and shows the
+  placeholder.
+- Signing in to the deployed dev page as the pane account: the locks ran against the emulator build.
+
+Questions:
+1. The band: keep Query letters' single row (name, In use, tabs and icons on one line), or put the tabs and icons on a
+   second row under the name as in the reference?
+2. Versions on the dev line takes Query letters v7.1's wider margins (`MATERIALS_MARGINS`), so VV11-1 holds there. That
+   commit sits only on the dev line, not on `versions-v11`. Keep it, and should it move onto `versions-v11`?
+3. QL71-M2's `versions` case (`QL71_BASE` only) compares Versions against its pre-v7.1 screenshot, so any Versions
+   redesign fails it. Retire that case, or re-point it at v11's look? It was left untouched, as the brief requires.
+4. Should the batch columns start at the earliest version's saved month (dropping batches sent before any save), or
+   at the earliest batch, as now (premise 17)?
+5. The first save makes two tiles (Original plus the new version). Is that what you want, or should the Original stay
+   out of the list until it has been sent?
+6. Should the selected tile keep the brief's white tile with a navy ring (as now), or take Query letters' navy row?
