@@ -185,7 +185,7 @@ export const V11Open: React.FC<V11OpenProps> = (p) => {
           <NumDisc n={p.n} />
           <span className="v11-bn">
             <h2 className="ql7-name" data-vv11="name">{v.name}</h2>
-            <span className="v11-meta" data-vv11="meta">{words ? `${commas(words)} words · ` : ""}saved {shortDay(v.createdDate)}</span>
+            <span className="v11-meta" data-vv11="meta">{words ? `${commas(words)} words · saved ${shortDay(v.createdDate)}` : `Saved ${shortDay(v.createdDate)}`}</span>
           </span>
           {p.tweak ? null : (<>
             {p.inUse ? <UsePill /> : <button type="button" className="ql7-b1" data-vv11="use" onClick={p.onUse}>{V11.use}</button>}
