@@ -197,7 +197,7 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the card's close is not “Hide this”").toMatch(/data-mex="close" aria-label="Hide this"/);
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
     expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
-    /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon", the podium. */
+    /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon". */
     expect(html, "the toolbar did not render").toMatch(/data-cp="toolbar"[\s\S]*data-cp="show"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"/);
     expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
     /* v61: the smoke comp has no details yet, so its card's match says so (the dashed ring) rather than "Shares x of y" */
@@ -207,9 +207,10 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
     expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
-    expect(html, "the podium did not render").toContain("The podium");
-    /* comps v57 Phase 4: the Scout is one banded card at the foot, after the podium; the side column is gone */
-    expect(html, "the Scout is not the banded card after the podium").toMatch(/data-cp="podium-sec"[\s\S]*data-cp="scout-band"/);
+    /* RE-POINTED (comps v61, 7 Dec): no podium; the Scout is one slim row after the library, its example shut */
+    expect(html, "the podium is still on the page").not.toMatch(/The podium|data-cp="podium/);
+    expect(html, "the Scout is not the slim row after the library").toMatch(/data-cp="library"[\s\S]*data-cp="scout"[^>]*><div class="cp61-sr" data-cp="scout-row">/);
+    expect(html, "the Scout's example is open on arrival").not.toContain('data-cp="scout-x"');
     expect(html, "the v46 side column is still on the page").not.toMatch(/cp46-side|cp46-podc|cp46-pmark/);
     expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");
     expect(html, "v32's Comp-pendium is still on the page").not.toContain("The Comp-pendium");

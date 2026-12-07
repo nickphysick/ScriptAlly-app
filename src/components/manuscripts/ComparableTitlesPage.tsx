@@ -31,6 +31,11 @@
  * ⚠️ A COVER IS UPLOADED ON SAVE, NEVER BEFORE (lib/compCover): a failed upload saves nothing and says so. A cover the
  *    writer replaced or removed, or whose comp was removed, is deleted once the save's Undo has gone (`COVER_DELETE_AFTER`,
  *    past the toast's 6 s, or at once on `pagehide` when the tab closes); Undo cancels that delete and deletes the new one instead.
+ *
+ * v61 (7 Dec; design-refs/comps-v61/comparable-titles-v61.html), tighter: no page header once there is a comp (the
+ * opening card leads, with "+ Add a comp" and "How it works"; closed, one slim row), 160 margins, smaller type and solid
+ * white cards, the typewriter face only on the opening heading and "The Scout"; no podium (v57's CompsPodium57 is
+ * deleted; "Best response" sorting stays); the Scout is one slim row with its example behind a link (comps57/CompsScout61).
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -46,7 +51,7 @@ import { currentYear } from "../../lib/compsPage";
 import { SAVE_FAILED, runWrite } from "../../lib/compsWrite";
 import { MAX_LETTER_COMPS, compKey, compsInLetter, usageModel, withCompIds } from "../../lib/compUsage";
 import { buildRows } from "../../lib/compsLibrary";
-import { andList, podiumOf } from "../../lib/compsShelf";
+import { andList } from "../../lib/compsShelf";
 import { matchComp, type CompMatch, type MatchBook } from "../../lib/compMatch";
 import { filter46, groups46, sort46, type Group46, type Item46, type Show46, type Sort46 } from "../../lib/compsLibrary46";
 import { inUseLetter } from "../../lib/queryLetters";
@@ -60,9 +65,8 @@ import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsScout57 } from "./comps57/CompsScout57";
+import { CompsScout61 } from "./comps57/CompsScout61";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
-import { CompsPodium57 } from "./comps57/CompsPodium57";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
 import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
@@ -176,7 +180,6 @@ export const ComparableTitlesPage: React.FC<{
   /* v57: one sent letter at a time, oldest first (`unrecordedLetters` is oldest first); it goes once its comps are
      recorded. No "Later". */
   const notice = model?.unrecorded[0] ?? null;
-  const places = useMemo(() => podiumOf(rows), [rows]);
   const detailRow = detailKey ? rows.find((r) => r.key === detailKey) ?? null : null;
   /* v57 Phase 3: the open comp's results — each query it has gone with, grouped by how far it got as Query letters
      groups a letter's (`resultGroupOf` over the analytics rows, which read the history), furthest first, then by date */
@@ -554,8 +557,7 @@ export const ComparableTitlesPage: React.FC<{
               onOpen={openDetail}
               onAdd={full ? null : openAdd}
             />
-            <CompsPodium57 places={places} onOpen={openDetail} />
-            <CompsScout57 asked={scoutAsked} onTell={toggleScout} />
+            <CompsScout61 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
         {empty || listed ? <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
