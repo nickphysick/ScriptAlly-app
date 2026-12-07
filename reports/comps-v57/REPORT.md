@@ -141,4 +141,15 @@ drawer (`CompForm`, not touched): `Cover46`, `Jacket51`, `clothFor` and their un
 
 ## 8. Dev deploy
 
-See the closing section, added after the deploy.
+- **Dev moved twice during this build.** Cut from …-qlv72-vv111 (`index-DAhzt4X7.js`); by the end dev served
+  `index-ClTsCa5E.js`, matched by rebuilding `dev/line-…-qlv9-pk64` (Submission packages v64 over Query letters v9,
+  deployed by another session while I checked: the served hash changed from `index-C2nmk81E.js`, the …-qlv9 line's,
+  between two reads).
+- `comps-v57` merged cleanly onto that line as **`dev/line-…-vv111-pk63-qlv9-pk64-cv57` @ 2e8fde30b** (pushed).
+  On the merged tree: `tsc` 0; comps, letters and smoke specs 40 files / 576 tests green; **the N1–N11 suite green
+  again (260 readings, 0 red)**, so N1 holds against Query letters v9 as well.
+- Deployed from a clean scratch checkout of the pushed tip, guarded on dev still serving `index-ClTsCa5E.js`:
+  `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`. **Dev now serves
+  `index-BXI2dLIA.js`**, the hash of the build. https://scriptally-dev.web.app — hosting only; no rules or functions
+  changed. Nothing was deployed to prod.
+- The next dev deploy builds on the …-pk64-cv57 line.
