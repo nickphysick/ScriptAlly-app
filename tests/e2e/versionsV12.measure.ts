@@ -19,7 +19,7 @@
  *           arrow keys; Results kept across versions
  *   VV12-7  no box heading has a fill of its own
  *   VV12-8  the list stays in view (sticky under the stuck bar) and scrolls inside when taller than the window;
- *           nothing else sticks
+ *           nothing else sticks. Read at 773px (v12.1 ruling: the fixture's row runs out before 900px)
  *   VV12-9  day one: its copy, The Glass Orchard (never the writer's title), the pictures' fixed text, no Tab stop or
  *           click in a picture, "How it works" scrolls to "Tweak it.", both create buttons open the panel
  *   VV12-10 How it works and back (the pill, Escape, browser Back): the same version, tab, list mode, scroll position,
@@ -27,6 +27,8 @@
  *   VV12-11 `?how=1` opens it on load with versions, is ignored on day one; a version saved from it comes back selected
  *   VV12-12 every button, tab and field at least 36px tall; icon buttons at least 36px square
  *   VV12-13 Query letters, Comparable titles and Submission packages at 1512 are pixel-identical to the base line's
+ *   VV12-14 (v12.1) Free: the lock card's "How it works" opens the landing page with no create button and no closing
+ *           band; the pill, Escape and browser Back return to the lock card; `?how=1` too; nothing written
  *
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV12_MUTATE=<lock>[,<lock>…]` applies those locks' named breaks IN THE PAGE (a style or a script injected by the test;
@@ -47,7 +49,7 @@ test.describe.configure({ mode: process.env.VV12_MUTATE ? "default" : "serial" }
 test.setTimeout(420_000);
 const DIR = "reports/versions-v12";
 const MUT = process.env.VV12_MUTATE ?? "";
-const LOCKS = Array.from({ length: 13 }, (_, i) => `VV12-${i + 1}`);
+const LOCKS = Array.from({ length: 14 }, (_, i) => `VV12-${i + 1}`);
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV12_SHOTS === "1";
@@ -343,25 +345,26 @@ test("VV12-7 no box heading has a fill of its own", async ({ page }) => {
 });
 
 /* ── VV12-8 the list stays in view ── */
-test("VV12-8 the list sticks under the stuck bar; scrolls inside when tall; nothing else sticks", async ({ page }) => {
+test("VV12-8 at 773px the list sticks under the stuck bar; scrolls inside when tall; nothing else sticks", async ({ page }) => {
   const L = new Ledger("VV12-8");
   await openBook(page, BOOK, W1512);
   if (M("VV12-8")) await css(page, ".vv11.vv12 .v11-dk > .v12-open { position: sticky !important; top: 16px !important; align-self: start !important; }");
   /* the open version at its tallest in this fixture: Original (the most queries sent), Results. The list can only stick
-     while its row (the list beside the open version) is on screen, so the reading needs a row taller than 900px. */
+     while its row (the list beside the open version) is on screen, so the reading needs a row that reaches 773px. */
   const orig = live().find((v) => v.original)!;
   await page.locator(tile(orig.id)).click(); await page.waitForTimeout(300);
   await page.locator(vis('[data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(400);
   const row = await box(page, vis('[data-vv11="workspace"]'));
   console.log("[VV12-8] the workspace row", JSON.stringify(row));
-  /* ⚠️ the brief reads at 900px; this fixture's row (808px) runs out before that, after which no sticky list can stay in
-     view (it never leaves its row). So the reading is at 900px or the deepest scroll the row allows, whichever is less,
-     and it must still be past the explainer and the open version's header (checked below). Report: premise. */
+  /* ⚠️ READ AT 773px (Versions v12.1 ruling: "773px is enough"; the v12 brief said 900px, but this fixture's row runs
+     out at 773px and no sticky list stays in view past its row). The test data stays as it is. At 773px all three hold:
+     the first tile fully in view below the stuck bar, the explainer out of view, the open version's header gone. */
   const s0 = await scroller(page);
   const listH = (await box(page, vis('[data-vv11="list"]'))).height;
   const deepest = Math.floor(row.bottom - s0.top + s0.y - listH - 16 - s0.stuck - 8);
-  const Y = Math.min(900, deepest);
-  console.log("[VV12-8] reading at", Y, "of 900 (deepest the row allows:", deepest, ")");
+  const Y = 773;
+  console.log("[VV12-8] reading at", Y, "(deepest the row allows:", deepest, ")");
+  L.check("the fixture's row reaches 773px", deepest >= Y, String(deepest));
   await scrollTo(page, Y);
   const sc = await scroller(page);
   const t1 = await box(page, vis('[data-vv11="tile"]'));
@@ -396,7 +399,7 @@ test("VV12-8 the list sticks under the stuck bar; scrolls inside when tall; noth
   await toView(page, vis('[data-vv11="archived-sec"]'), "center");
   const a = await box(page, vis('[data-vv11="archived-sec"]'));
   L.check("the page still reaches Archived", a.top < s2.bottom && a.bottom > s2.top, JSON.stringify(a));
-  L.done(9);
+  L.done(10);
 });
 
 /* ── VV12-9 day one ── */
@@ -595,4 +598,61 @@ test("VV12-13 Query letters, Comparable titles and Packages unchanged at 1512", 
     L.check(`${o.name}: the sheet pixel-identical to the base line's at 1512`, a.width === b.width && a.height === b.height && diff === 0, `${diff} pixels differ (${a.width}×${a.height} vs ${b.width}×${b.height})`);
   }
   L.done(3);
+});
+
+/* ── VV12-14 (v12.1) the Free plan's "How it works" ── */
+test("VV12-14 Free: How it works opens the landing page; no create button, no closing band; back to the lock card; nothing written", async ({ page }) => {
+  const L = new Ledger("VV12-14");
+  /* the dev review aid (VersionsV2Page `reviewFree`): this emulator build is not a production build */
+  await page.addInitScript(() => sessionStorage.setItem("sa.dev.versionsFree", "1"));
+  /* the break: a create button rendered for Free (as the landing would if it ignored `canCreate`) */
+  if (M("VV12-14")) await page.addInitScript(() => { document.addEventListener("DOMContentLoaded", () => new MutationObserver(() => {
+    const l = document.querySelector('[data-vv2="page"] [data-vv12="landing"][data-mode="how"]');
+    if (l && !l.querySelector('[data-vv12="lp-new"]')) l.querySelector(".v12-lp-t")?.insertAdjacentHTML("beforeend", '<div class="v12-lp-a"><button type="button" class="v12-lp-b v12-lp-b--p" data-vv12="lp-new">+ New version</button></div>');
+  }).observe(document.body, { childList: true, subtree: true })); });
+  const before = emu("ms", BOOK);
+  await openBook(page, BOOK, W1512);
+  const LOCK = vis('[data-vv2="lock"]');
+  L.check("the page is locked", (await page.locator(`${ROOT}:visible`).first().getAttribute("data-state")) === "locked", "");
+  L.check("the lock card shows", await page.locator(LOCK).isVisible(), "");
+  const ways = ["the pill", "Escape", "browser Back"] as const;
+  for (const way of ways) {
+    await page.locator(vis('[data-vv12="lock-how"]')).click();
+    await page.waitForTimeout(900);
+    const land = vis('[data-vv12="landing"][data-mode="how"]');
+    L.check(`${way}: the lock card's "How it works" opens the landing page`, (await page.locator(land).count()) === 1, "");
+    L.check(`${way}: ?how=1 in the address`, urlHow(page) === "1", page.url());
+    L.check(`${way}: the lock card is out of view`, !(await page.locator(LOCK).isVisible()), "");
+    L.check(`${way}: focus on the pill`, await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-vv12") === "back"), "");
+    const info = await page.locator(land).evaluate((l) => ({
+      buttons: [...l.querySelectorAll<HTMLElement>("button")].map((b) => b.getAttribute("data-vv12") ?? b.textContent ?? ""),
+      text: l.textContent ?? "",
+      end: l.querySelectorAll(".v12-lp-end").length,
+      sections: ["lp-tweak"].every((k) => !!l.querySelector(`[data-vv12="${k}"]`)) && l.querySelectorAll("section").length,
+      pics: l.querySelectorAll('[data-vv12="picture"]').length,
+    }));
+    L.check(`${way}: the only button is the pill (no "+ New version" / "+ Create your first version")`, JSON.stringify(info.buttons) === '["back"]' && !/\+ (New version|Create your first version)/.test(info.text), JSON.stringify(info.buttons));
+    L.check(`${way}: no closing band`, info.end === 0 && !info.text.includes("Got a tweak in mind?"), String(info.end));
+    L.check(`${way}: the opening and three sections, four pictures`, info.sections === 4 && info.pics === 4, JSON.stringify({ s: info.sections, p: info.pics }));
+    await scrollTo(page, 1200);
+    if (way === "the pill") await page.locator(vis('[data-vv12="back"]')).click();
+    else if (way === "Escape") await page.keyboard.press("Escape");
+    else await page.goBack();
+    await page.waitForTimeout(900);
+    L.check(`${way}: back to the lock card`, (await page.locator(LOCK).isVisible()) && (await page.locator(land).count()) === 0, "");
+    L.check(`${way}: focus on the lock card's "How it works"`, await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-vv12") === "lock-how"), "");
+    L.check(`${way}: no ?how=1`, urlHow(page) === null, page.url());
+    L.check(`${way}: no new-version panel`, (await page.locator('[data-journey="vv9-new"]').count()) === 0, "");
+  }
+  /* ?how=1 on load opens it on the Free plan too, still with no create button */
+  await openBook(page, BOOK, W1512, "?how=1");
+  L.check("?how=1 on load: the landing page, no create button", (await page.locator(vis('[data-vv12="landing"][data-mode="how"]')).count()) === 1
+    && (await page.locator(vis('[data-vv12="lp-new"], [data-vv12="lp-end-new"]')).count()) === 0, "");
+  /* day one on the Free plan: the lock card's "How it works" opens the same landing page */
+  await openBook(page, PRE, W1512);
+  await page.locator(vis('[data-vv12="lock-how"]')).click(); await page.waitForTimeout(900);
+  L.check("day one, Free: How it works opens the landing page, no create button", (await page.locator(vis('[data-vv12="landing"][data-mode="how"]')).count()) === 1
+    && (await page.locator(vis('[data-vv12="lp-new"], [data-vv12="lp-end-new"]')).count()) === 0, "");
+  L.check("nothing written", emu("ms", BOOK) === before, "");
+  L.done(38);
 });

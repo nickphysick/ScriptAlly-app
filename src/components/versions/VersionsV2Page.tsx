@@ -51,7 +51,6 @@ import { V11, batchesOf, displayNumbers, firstMonthDay, monthColumns, mostAskedF
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
-import { Explainer, Layer, ModalShell } from "./V2Overlays";
 import { pageTo, scrollerOf } from "./v8/V8Parts";
 import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
@@ -144,8 +143,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [focusAdd, setFocusAdd] = useState(0);
   const dkRef = useRef<HTMLDivElement>(null);
 
-  /* the Free lock card's "How it works" keeps v2's modal (the workspace under the lock is inert) */
-  const [how, setHow] = useState(false);
   /* Versions v12: the explainer card is always shown (it has no close). v11's stored "closed" flag is cleared, never read. */
   const uid = currentUser?.id ?? null;
   useEffect(() => { if (uid) { try { localStorage.removeItem(`sa.explainer.${EXPLAINER_CARD}.${uid}`); } catch { /* storage off: nothing to clear */ } } }, [uid]);
@@ -161,7 +158,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const howBtn = useRef<HTMLButtonElement>(null);
   const backBtn = useRef<HTMLButtonElement>(null);
   const hw = useHowItWorks({
-    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && !fresh && !locked,
+    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && (locked || !fresh),
     scroller: () => rootRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null, howRef: howBtn, backRef: backBtn,
   });
   /** a version saved from "How it works": once the workspace is back, bring it (and the new version) into view */
@@ -388,7 +385,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             onSeen={() => { if (!guide.seen) void updateUserPaths(VERSIONS_GUIDE_SEEN_PATH); }}
             onHide={() => { void updateUserPaths(VERSIONS_GUIDE_HIDDEN_PATH); }}
             onUnhide={() => { void updateUserPaths(VERSIONS_GUIDE_UNHIDE_PATH); }}
-            quiet={how || hw.open || !!journey} empty={fresh} />
+            quiet={hw.open || !!journey} empty={fresh} />
         ) : null}
         {/* Versions v12: no page header — the folder tab names the page; one visually hidden h1 for assistive tech */}
         <h1 className="v12-sr" data-vv12="h1">{V12.title}</h1>
@@ -411,6 +408,12 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
           </div>
         ) : null}
 
+          {/* Versions v12.1: on the Free plan the lock card's "How it works" swaps this landing page in for the lock
+              card and its inert workspace, which are NOT RENDERED meanwhile (day one's disabled create buttons and its
+              closing band would otherwise sit hidden in the page) — no create button, no closing band; the pill returns
+              to the lock card, where focus goes back to "How it works" (howBtn is that button while locked). VV12-14. */}
+          {locked && ms && hw.open ? <V12Landing mode="how" canCreate={false} onNew={() => {}} onBack={() => hw.close()} backRef={backBtn} /> : null}
+          {locked && hw.open ? null : (
           <div className="v7-lockwrap">
             {locked ? (
               <div className="vv2 v7-lockhost" data-tier="free">
@@ -428,7 +431,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                     </div>
                     <div className="ft">
                       <button type="button" className="p1" data-vv2="plans" onClick={() => navigate("/plans")}>See plans</button>
-                      <button type="button" className="p2" onClick={() => setHow(true)}>How it works</button>
+                      <button ref={howBtn} type="button" className="p2" data-vv12="lock-how" onClick={hw.show}>How it works</button>
                       <small>Plans run only while you’re querying.</small>
                     </div>
                   </div>
@@ -439,7 +442,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
               {ms && collectionsReady && fresh ? <V12Landing mode="day-one" onNew={() => openNew(null)} disabled={locked} /> : null}
-              {ms && !fresh && hw.open ? <V12Landing mode="how" onNew={() => openNew(null)} onBack={() => hw.close()} backRef={backBtn} /> : null}
+              {ms && !fresh && !locked && hw.open ? <V12Landing mode="how" onNew={() => openNew(null)} onBack={() => hw.close()} backRef={backBtn} /> : null}
 
               {ms && !fresh && !hw.open ? (
                 <>
@@ -486,6 +489,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
               ) : null}
             </div>
           </div>
+          )}
 
         {pop?.kind === "arch" && archV ? (
           <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>
@@ -524,11 +528,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
           </JourneyPanel>
         ) : null}
 
-        <Layer attrs={attrs}>
-          <ModalShell open={how} kind="m" onClose={() => setHow(false)} vv="how">
-            <Explainer onClose={() => setHow(false)} onNew={() => { setHow(false); openNew(null); }} />
-          </ModalShell>
-        </Layer>
       </div>
     </WorkspacePageGrid>
   );

@@ -39,7 +39,7 @@ const base = (plan: UserPlan) => ({
   authReady: true, collectionsReady: true, versions: [], communityAgents: [], journalEntries: [], notes: [], dismissedTasks: [], taskFlags: [], tasks: [], userTasks: [], packages: [],
   agents: [{ id: "a1", userId: "u1", name: "Ada Reader", agency: "Reader & Co", genres: [] }], activities: [],
 });
-const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/manuscripts/versions"]}><VersionsV2Page onNavigate={() => {}} /></MemoryRouter>);
+const render = (at = "/manuscripts/versions") => renderToStaticMarkup(<MemoryRouter initialEntries={[at]}><VersionsV2Page onNavigate={() => {}} /></MemoryRouter>);
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 afterEach(() => { vi.restoreAllMocks(); });
 
@@ -193,5 +193,37 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(text(h)).toContain("Find out which opening gets agents reading on.");
     expect(h).toMatch(/class="v7-under" inert=""/);
     expect(h).not.toContain('data-vv7="founding"');
+    /* Versions v12.1: the lock card's "How it works" opens the landing page; the old pop-up is gone */
+    expect(h).toMatch(/data-vv12="lock-how"[^>]*>How it works</);
+    expect(h).not.toContain('data-vv2="layer"');
+    expect(h).not.toContain('data-vv12="landing"');
+  });
+  it("locked, How it works (Versions v12.1): the landing page in place of the lock card, no create button, no closing band", () => {
+    vi.spyOn(ent, "versionsUnlocked").mockReturnValue(false);
+    state.data = { ...base(UserPlan.FREE), manuscripts: [MS([O, V1])], queries: [Q("q1", QueryStatus.QUERIED)] };
+    const h = render("/manuscripts/versions?how=1");
+    const t = text(h);
+    expect(h).toMatch(/data-vv12="landing" data-mode="how"/);
+    expect(h).toMatch(/data-vv12="back"/);
+    ["Tweak it.", "Save it.", "See what lands."].forEach((x) => expect(t).toContain(x));
+    expect(h).not.toContain('data-vv12="lp-new"');
+    expect(h).not.toContain('data-vv12="lp-end-new"');
+    expect(h).not.toContain("v12-lp-end");
+    expect(t).not.toContain("Got a tweak in mind? Save it as a version.");
+    expect(t).not.toContain("+ New version");
+    expect(t).not.toContain("+ Create your first version");
+    /* the lock card and its inert workspace are not rendered while the landing shows */
+    expect(h).not.toContain("v7-lockwrap");
+    expect(h).not.toContain('data-vv2="lock"');
+  });
+  it("locked day one, How it works (Versions v12.1): no create button or closing band anywhere in the page", () => {
+    vi.spyOn(ent, "versionsUnlocked").mockReturnValue(false);
+    state.data = { ...base(UserPlan.FREE), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED)] };
+    const h = render("/manuscripts/versions?how=1");
+    expect(h).toMatch(/data-vv12="landing" data-mode="how"/);
+    expect(h).not.toContain('data-mode="day-one"');
+    expect(h).not.toContain('data-vv12="lp-new"');
+    expect(h).not.toContain('data-vv12="lp-end-new"');
+    expect(h).not.toContain("v12-lp-end");
   });
 });

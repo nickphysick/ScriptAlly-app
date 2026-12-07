@@ -8,8 +8,10 @@
  *   · "How it works" (one or more versions): swapped in where the workspace was (materials/useHowItWorks). A white
  *     "Back to your versions" pill stays at the top left as the page scrolls; the main button is "+ New version";
  *     there is no "How it works" button.
- * It replaces Versions v11's day one (V11DayOne, deleted) and v2's "How it works" modal on this page (the Free lock card
- * still opens that modal: its workspace is inert under the lock).
+ * It replaces Versions v11's day one (V11DayOne, deleted) and v2's "How it works" modal (V2Overlays, deleted in v12.1).
+ *   · on the Free plan (v12.1, `canCreate={false}`): the lock card's "How it works" opens this page in "how" mode with
+ *     no create button anywhere and NO closing band (its headline asks for the button); the pill returns to the lock
+ *     card. No new copy and no upgrade button here: the lock card keeps its own (VV12-14).
  *
  *   the opening      "Find which / version lands.", the paragraph, the buttons; picture A (three openings)
  *   Tweak it.        picture B (chapters changed)
@@ -121,9 +123,11 @@ export interface V12LandingProps {
   onBack?: () => void;
   backRef?: React.Ref<HTMLButtonElement>;
   disabled?: boolean;
+  /** false on the Free plan: no "+ New version" / "+ Create your first version" anywhere, and no closing band */
+  canCreate?: boolean;
 }
 
-export const V12Landing: React.FC<V12LandingProps> = ({ mode, onNew, onBack, backRef, disabled }) => {
+export const V12Landing: React.FC<V12LandingProps> = ({ mode, onNew, onBack, backRef, disabled, canCreate = true }) => {
   const how = mode === "how";
   const tweakRef = React.useRef<HTMLElement>(null);
   const label = how ? V12.newVersion : V12.firstVersion;
@@ -145,10 +149,12 @@ export const V12Landing: React.FC<V12LandingProps> = ({ mode, onNew, onBack, bac
         <div className="v12-lp-t">
           <h2 id="vv12-lp-h" className="v12-lp-h1" data-vv12="lp-head">{V12.lpHead[0]}<br />{V12.lpHead[1]}</h2>
           <p>{V12.lpPara}</p>
-          <div className="v12-lp-a">
-            {cta("lp-new")}
-            {how ? null : <button type="button" className="v12-lp-b v12-lp-b--o" data-vv12="lp-how" onClick={toTweak}>{V12.how}</button>}
-          </div>
+          {canCreate || !how ? (
+            <div className="v12-lp-a">
+              {canCreate ? cta("lp-new") : null}
+              {how ? null : <button type="button" className="v12-lp-b v12-lp-b--o" data-vv12="lp-how" onClick={toTweak}>{V12.how}</button>}
+            </div>
+          ) : null}
         </div>
         <Picture probe="openings"><Openings /></Picture>
       </section>
@@ -173,10 +179,12 @@ export const V12Landing: React.FC<V12LandingProps> = ({ mode, onNew, onBack, bac
         </div>
         <Picture probe="batches"><Batches /></Picture>
       </section>
-      <section className="v12-lp-end" aria-labelledby="vv12-lp-end">
-        <h2 id="vv12-lp-end" className="v12-lp-h2">{V12.lpEnd}</h2>
-        {cta("lp-end-new")}
-      </section>
+      {canCreate ? (
+        <section className="v12-lp-end" aria-labelledby="vv12-lp-end">
+          <h2 id="vv12-lp-end" className="v12-lp-h2">{V12.lpEnd}</h2>
+          {cta("lp-end-new")}
+        </section>
+      ) : null}
     </div>
   );
 };
