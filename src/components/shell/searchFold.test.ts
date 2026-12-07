@@ -2,13 +2,14 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Shell tabs v2 Phase 3 and v2.1 Phase 1 — when space runs short, search folds first, then the guide pill, and only then
+ * Shell tabs v2 Phase 3 and v2.1 Phase 1 (re-pointed by Versions v11.1 fix C: the pill drops its label, then hides) — when
+ * space runs short, search folds first, then the guide pill, and only then
  * may a tab lose its name (`planWithFolds`); the widths the fit reasons with are the CSS's own. The measured halves are
  * ST2-C2 (tests/e2e/shellTabsV2.measure.ts) and ST2.1-F1…F4 (tests/e2e/shellTabsV21.measure.ts).
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { planWithFolds, SEARCH_W, SEARCH_FOLD_W, PILL_FOLD_W } from "./FolderTab";
+import { planWithFolds, SEARCH_W, SEARCH_FOLD_W } from "./FolderTab";
 
 const css = readFileSync("src/components/shell/inkShell.css", "utf8");
 const rule = (sel: RegExp) => css.match(sel)?.[1] ?? "";
@@ -30,6 +31,10 @@ describe("planWithFolds — search folds first, then the pill, and only then a t
   it("falls back to icons from the right only once both have folded", () => {
     expect(planWithFolds(rest, icon, 2, 140, 58, [300, 430, 560])).toEqual({ modes: ["full", "full", "cur", "full", "ic"], level: 2 });
   });
+  it("hides the pill third, when its ring and count alone still leave a tab short (Versions v11.1 fix C)", () => {
+    expect(planWithFolds(rest, icon, 2, 140, 58, [400, 530, 560, 608])).toEqual({ modes: whole, level: 3 });
+    expect(planWithFolds(rest, icon, 2, 140, 58, [300, 430, 500, 560])).toEqual({ modes: ["full", "full", "cur", "full", "ic"], level: 3 });
+  });
   it("with no pill in the bar there is no second fold", () => {
     expect(planWithFolds(rest, icon, 2, 140, 58, [430, 560])).toEqual({ modes: ["full", "full", "cur", "full", "ic"], level: 1 });
   });
@@ -48,9 +53,9 @@ describe("the widths the fit reasons with are the stylesheet's", () => {
   it("folded, the field keeps nothing but its icon", () => {
     expect(css).toMatch(/\.ws-pagebar \.ws-sfield\[data-fold\] \.ws-sfield-l,\s*\.ws-pagebar \.ws-sfield\[data-fold\] \.ws-sfield-k \{ display: none; \}/);
   });
-  it("the folded guide pill is 38px, square, with nothing but its ring", () => {
-    const pill = css.match(/\.ws-pagebar \.ws-pageslot\[data-fold\] \.pck-pill \{([^}]*)\}/)?.[1] ?? "";
-    expect(pill).toMatch(new RegExp(`width: ${PILL_FOLD_W}px; height: ${PILL_FOLD_W}px;`));
-    expect(css).toMatch(/\.ws-pagebar \.ws-pageslot\[data-fold\] \.pck-pill \.pck-pt,\s*\.ws-pagebar \.ws-pageslot\[data-fold\] \.pck-pill \.pck-pn \{ display: none; \}/);
+  it("folded, the guide pill keeps its ring and count; its label and, at level 3, the pill are laid out but unseen (Versions v11.1 fix C)", () => {
+    expect(css).toMatch(/\.ws-pagebar \.ws-pageslot\[data-fold\] \.pck-pill \.pck-pt,\s*\.ws-pagebar \.ws-pageslot\[data-fold="hide"\] \.pck-pill \{ position: absolute; visibility: hidden; pointer-events: none; \}/);
+    expect(css).not.toMatch(/\.ws-pageslot\[data-fold\][^{]*\.pck-pn[^{]*\{[^}]*display: none/);
+    expect(css).not.toMatch(/\.ws-pageslot\[data-fold\] \.pck-pill \{[^}]*width: 38px/);
   });
 });

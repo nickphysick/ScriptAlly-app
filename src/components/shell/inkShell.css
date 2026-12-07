@@ -34,10 +34,18 @@
      reports/shell-tabs-v2/REPORT.md), so the tab reads the token that ground starts from — by what is rendered, as above:
        · the Dashboard and Goals (`.d58.d2`, dash2.css) and Packages (`.pk39-wpg`, pk41.css) — a gradient from #fbf9f5,
          which is `--ws-sheet`;
-       · Query letters (`.qlp`, queryLetters.css) — `--ws-ground-cool`.
-     ST2-B4 sweeps every route and fails on a new page that paints a ground the tab does not read. */
-  .ws-app:has(:is(.d58.d2, .pk39-wpg):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-sheet); }
-  .ws-app:has(.qlp:not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
+       · Query letters (`.qlp`, queryLetters.css) — `--ws-ground-cool`;
+       · Versions (`.vv11`: its root borrows Query letters' `.ql5p`, which paints `--ws-ground-cool` from the bar down)
+         and the Materials overview (`.mov`, materialsOverview.css) — `--ws-ground-cool` (Versions v11.1 fix A, 7 Dec:
+         neither was listed, so their tabs kept `--ws-page` over a cool sheet). NOT `.ql5p` itself: Query letters' own
+         page starts below a strip of the window's `--ws-page`, so its tab is right as it is.
+     ST2-B4 sweeps every route and fails on a new page that paints a ground the tab does not read; VV11-17 holds the
+     six Materials tabs. */
+  /* Packages paints that gradient only while its scroller holds `.p41` (pk41.css `.pk39-wpg > .wpg-scroll:has(> .p41)`);
+     v62's page (`.pk62`) paints none, so the window's `--ws-page` is under the tab and the tab takes it (Versions v11.1
+     fix A: the rule named `.pk39-wpg` alone and drew a #fbf9f5 tab over the #f2eee8 sheet). */
+  .ws-app:has(:is(.d58.d2, .pk39-wpg > .wpg-scroll > .p41):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-sheet); }
+  .ws-app:has(:is(.qlp, .vv11, .mov):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
 
   .ws-app { background: var(--ink-shell); }
   /* ⚠️ THE FRAME PAINTS ITS GROUND INLINE (`--shell-chrome`, AppShell), and an inline style beats any
@@ -256,17 +264,14 @@
   .ws-pagebar .ws-sfield[data-fold] { width: 38px; padding: 0; gap: 0; justify-content: center; }
   .ws-pagebar .ws-sfield[data-fold] .ws-sfield-l,
   .ws-pagebar .ws-sfield[data-fold] .ws-sfield-k { display: none; }
-  /* SHELL TABS v2.1 · the guide pill folds second (`planWithFolds` level 2; the shell sets `data-fold` on the page slot):
-     a 38px square in the folded search's style — its ring and fill, radius 10 — with only the progress ring left; the
-     words go to its tooltip, its accessible name is unchanged, and it opens the same guide */
-  .ws-pagebar .ws-pageslot[data-fold] .pck-pill {
-    width: 38px; height: 38px; padding: 0; gap: 0; justify-content: center; border-radius: 10px;
-    background: rgba(var(--ink-cream-rgb), 0.07); box-shadow: inset 0 0 0 1px rgba(var(--ink-cream-rgb), 0.11);
-  }
-  .ws-pagebar .ws-pageslot[data-fold] .pck-pill:hover,
-  .ws-pagebar .ws-pageslot[data-fold] .pck-pill.open { background: rgba(var(--ink-cream-rgb), 0.11); }
+  /* SHELL TABS v2.1, VERSIONS v11.1 fix C · the guide pill folds second (`planWithFolds` level 2; the shell sets
+     `data-fold` on the page slot): it drops its label and keeps its ring and "{n} of {N}"; the words go to its tooltip,
+     its accessible name is unchanged, and it opens the same guide. Level 3 (`data-fold="hide"`) hides it.
+     ⚠️ LAID OUT, NOT REMOVED: the folded label and the hidden pill are `position: absolute; visibility: hidden`, so the
+     fit can still read their widths (FolderTab `fit`); invisible, so neither is seen, clicked or reached by Tab. */
+  .ws-pagebar .ws-pageslot[data-fold] { position: relative; }
   .ws-pagebar .ws-pageslot[data-fold] .pck-pill .pck-pt,
-  .ws-pagebar .ws-pageslot[data-fold] .pck-pill .pck-pn { display: none; }
+  .ws-pagebar .ws-pageslot[data-fold="hide"] .pck-pill { position: absolute; visibility: hidden; pointer-events: none; }
   .ws-sfield svg { flex: none; display: block; }
   .ws-sfield-l { font-family: inherit; flex: 1; text-align: left; }
   .ws-sfield-k {

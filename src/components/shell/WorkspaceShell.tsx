@@ -773,11 +773,13 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
 
   /* the search field is both the palette's anchor (the host's ref) and the folder tab's fit limit */
   const searchFieldRef = useRef<HTMLButtonElement | null>(null);
-  /* shell tabs v2 / v2.1: the strip's fit says how far the bar must fold (TabStrip `onFold`): 1 folds search to its
-     icon, 2 also folds the guide pill in the page slot. The level is published for the pill's tooltip. */
+  /* shell tabs v2 / v2.1, Versions v11.1 fix C: the strip's fit says how far the bar must fold (TabStrip `onFold`): 1
+     folds search to its icon, 2 also drops the guide pill's label (ring and count stay), 3 hides the pill. The level
+     is published for the pill's tooltip. */
   const [foldLevel, setFoldLevel] = useState(0);
   const searchFolded = foldLevel >= 1;
   const slotFolded = foldLevel >= 2;
+  const slotHidden = foldLevel >= 3;
   useEffect(() => { setBarSlotFolded(slotFolded); }, [slotFolded]);
   const setSearchRefs = useCallback((el: HTMLButtonElement | null) => {
     searchFieldRef.current = el;
@@ -1274,9 +1276,10 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
                     ⚠️ ADD AN AGENT v2: IT SITS LEFT OF SEARCH, so Search, Quick actions and Help keep one place on every
                     page (QA1); it was left of the "?", where a page's guide pill pushed the create button 220px left.
                     ⚠️ SHELL TABS v2.1: IT FOLDS SECOND. When even the folded search leaves the tabs short, the slot's
-                    control (the guide pill) folds to a 38px icon (`data-fold`; inkShell.css), and only then may a tab
-                    lose its name. Quick actions and Help never fold. */}
-                <span className="ws-pageslot" data-shell="page-slot" data-fold={slotFolded ? "" : undefined} ref={setBarSlot} />
+                    control (the guide pill) drops its label, keeping its ring and count (`data-fold`; inkShell.css), then
+                    hides (`data-fold="hide"`; Versions v11.1 fix C), and only then may a tab lose its name. Quick
+                    actions and Help never fold. */}
+                <span className="ws-pageslot" data-shell="page-slot" data-fold={slotHidden ? "hide" : slotFolded ? "" : undefined} ref={setBarSlot} />
                 <span className="ws-appctl">
                   <button
                     ref={setSearchRefs}

@@ -5,6 +5,10 @@
  * Shell tabs v2.1 (16 Nov) — the guide pill folds second, and the account tabs keep their order. The ST2.1 locks, on the
  * rendered page. Report: reports/shell-tabs-v2-1/REPORT.md.
  *
+ * ⚠️ RE-POINTED BY VERSIONS v11.1 FIX C (7 Dec; reports/versions-v11.md §9): the pill stands LEFT of the field, so the fit
+ * now gives up the pill's room too, and the pill's fold is its ring and "{n} of {N}" (not a 38 square), then hidden. F1,
+ * F3 and F4 read that ladder; F1 and F3-pinned were already red on the tip before it (six named Materials tabs).
+ *
  * Run on the emulators: `npm run e2e:emu -- tests/e2e/shellTabsV21.measure.ts --project=measure --workers=1`.
  *
  * ⚠️ EVERY LOCK PROVES ITSELF IN THE SAME RUN (the house pattern from shellTabsV2.measure.ts): a pure `problems()`
@@ -81,12 +85,15 @@ function hexToRgb(h: string): RGB { const n = parseInt(h.trim().replace("#", "")
 interface BarRead {
   tabs: { id: string; mode: string; x: number; w: number; sw: number; cw: number }[];
   search: { x: number; w: number; labelShown: boolean; foldAttr: boolean } | null;
-  pill: { w: number; h: number; labelShown: boolean; aria: string; title: string; foldAttr: boolean } | null;
+  pill: { w: number; h: number; labelShown: boolean; countShown: boolean; aria: string; title: string; foldAttr: boolean; box: { l: number; r: number } } | null;
+  /** the pill is in the bar but not drawn (Versions v11.1 fix C: level 3 hides it) */
+  pillHidden: boolean;
   cap: number;
 }
 async function readBar(page: Page): Promise<BarRead> {
   return page.evaluate(() => {
-    const vis = (e: Element | null | undefined) => !!e && (e as HTMLElement).getBoundingClientRect().width > 0;
+    /* ⚠️ VISIBILITY COUNTS (v11.1): a folded label and a hidden pill are laid out but `visibility: hidden` */
+    const vis = (e: Element | null | undefined) => !!e && (e as HTMLElement).getBoundingClientRect().width > 0 && (e as HTMLElement).checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions);
     const pick = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find(vis) ?? null;
     const bar = pick(".ws-main .ws-pagebar");
     const nav = bar?.querySelector<HTMLElement>('[data-shell="tabs"]') ?? null;
@@ -105,8 +112,10 @@ async function readBar(page: Page): Promise<BarRead> {
     return {
       tabs,
       search: sf && vis(sf) ? { x: sf.getBoundingClientRect().left, w: sf.getBoundingClientRect().width, labelShown: vis(sl), foldAttr: sf.hasAttribute("data-fold") } : null,
-      pill: pl && vis(pl) ? { w: pl.getBoundingClientRect().width, h: pl.getBoundingClientRect().height, labelShown: vis(pt) || vis(pn),
-        aria: pl.getAttribute("aria-label") ?? "", title: pl.getAttribute("title") ?? "", foldAttr: !!pl.closest("[data-fold]") } : null,
+      pill: pl && vis(pl) ? { w: pl.getBoundingClientRect().width, h: pl.getBoundingClientRect().height, labelShown: vis(pt), countShown: vis(pn),
+        aria: pl.getAttribute("aria-label") ?? "", title: pl.getAttribute("title") ?? "", foldAttr: !!pl.closest("[data-fold]"),
+        box: { l: pl.getBoundingClientRect().left, r: pl.getBoundingClientRect().right } } : null,
+      pillHidden: !!pl && !vis(pl),
       cap: cap ? cap.getBoundingClientRect().width : 0,
     };
   });
@@ -114,7 +123,17 @@ async function readBar(page: Page): Promise<BarRead> {
 const searchOpen = (b: BarRead) => !!b.search && b.search.w > 100 && b.search.labelShown;
 const searchFolded = (b: BarRead) => !!b.search && Math.abs(b.search.w - 38) <= 1 && !b.search.labelShown;
 const pillOpen = (b: BarRead) => !!b.pill && b.pill.w > 60 && b.pill.labelShown;
-const pillFolded = (b: BarRead) => !!b.pill && Math.abs(b.pill.w - 38) <= 1 && Math.abs(b.pill.h - 38) <= 1 && !b.pill.labelShown;
+/* v11.1 fix C: folded, the pill keeps its ring and "{n} of {N}" (it was a bare 38 square); level 3 hides it */
+const pillFolded = (b: BarRead) => !!b.pill && !b.pill.labelShown && b.pill.countShown;
+const pillHidden = (b: BarRead) => !b.pill && b.pillHidden;
+/** nothing the bar draws overlaps a tab: the pill and the field each clear of every tab's box */
+function clearOfTabs(b: BarRead): string[] {
+  const out: string[] = [];
+  const hits = (l: number, r: number) => b.tabs.filter((t) => t.x + t.w > l + 0.5 && t.x < r - 0.5).map((t) => t.id);
+  if (b.pill) { const h = hits(b.pill.box.l, b.pill.box.r); if (h.length) out.push(`the pill overlaps ${h.join(", ")}`); }
+  if (b.search) { const h = hits(b.search.x, b.search.x + b.search.w); if (h.length) out.push(`the field overlaps ${h.join(", ")}`); }
+  return out;
+}
 
 /** Every tab named in full, none overlapping, the last clear of the field by the fit's own 24px. */
 function tabsWhole(b: BarRead): string[] {
@@ -131,29 +150,31 @@ function tabsWhole(b: BarRead): string[] {
   return out;
 }
 
-/** The folded pill's look undone: what the pill looks like with its label back (the prompt's F1 mutation). */
-const PILL_UNFOLD = `.ws-pagebar .ws-pageslot[data-fold] .pck-pill { width: auto !important; height: 36px !important; padding: 0 14px 0 10px !important; gap: 9px !important; border-radius: 18px !important; }
-  .ws-pagebar .ws-pageslot[data-fold] .pck-pill .pck-pt, .ws-pagebar .ws-pageslot[data-fold] .pck-pill .pck-pn { display: inline !important; }`;
+/** The fold undone: the pill drawn whole whatever the fit decided (F1's mutation, re-pointed by v11.1 fix C). */
+const PILL_UNFOLD = `.ws-pagebar .ws-pageslot[data-fold] .pck-pill, .ws-pagebar .ws-pageslot[data-fold] .pck-pill .pck-pt { position: static !important; visibility: visible !important; }`;
 /** The folded looks forced on whatever the fit decided (F3's "force the fold on"; F4's "latch the fold"). */
 const FORCE_FOLD = `.ws-pagebar .ws-sfield { width: 38px !important; padding: 0 !important; gap: 0 !important; justify-content: center !important; }
   .ws-pagebar .ws-sfield .ws-sfield-l, .ws-pagebar .ws-sfield .ws-sfield-k { display: none !important; }
   .ws-pagebar .pck-pill { width: 38px !important; height: 38px !important; padding: 0 !important; gap: 0 !important; justify-content: center !important; }
   .ws-pagebar .pck-pill .pck-pt, .ws-pagebar .pck-pill .pck-pn { display: none !important; }`;
+/** v11.1: the pill forced to its ring and count (its label gone), whatever the fit decided */
+const FORCE_PILL_FOLD = `.ws-pagebar .pck-pill .pck-pt { display: none !important; }`;
 
-/** F1: at 1100 with the rail, search folded, the pill a named 38 square with its label as a tooltip, every tab whole. */
+/** F1 (re-pointed by Versions v11.1 fix C): at 1100 with the rail six named Materials tabs cannot fit beside even the
+ *  folded field (measured: 868px of named tabs against 697px of room, on the tip before fix C too — "every tab whole" was
+ *  already red), so the bar must give up all it may before a tab loses its name: search folded, the pill hidden, and
+ *  nothing it draws over a tab. */
 async function f1Problems(page: Page): Promise<string[]> {
   const b = await readBar(page);
   const out: string[] = [];
-  if (!b.pill) return ["no guide pill in the bar"];
+  if (!b.pill && !b.pillHidden) return ["no guide pill in the bar"];
   if (!searchFolded(b)) out.push(`search is not folded (${b.search?.w.toFixed(1)}px)`);
-  if (!pillFolded(b)) out.push(`the pill is ${b.pill.w.toFixed(1)} × ${b.pill.h.toFixed(1)}${b.pill.labelShown ? " with its label" : ""}, not a 38 square`);
-  if (!b.pill.aria.trim()) out.push("the folded pill has no accessible name");
-  if (!/guide/i.test(b.pill.title)) out.push(`the folded pill's tooltip is "${b.pill.title}"`);
-  out.push(...tabsWhole(b));
+  if (!pillHidden(b)) out.push(`the pill is drawn (${b.pill?.w.toFixed(1)}px) while a tab has lost its name`);
+  out.push(...clearOfTabs(b));
   return out;
 }
 
-test("ST2.1-F1 · on Versions at 1100 with the rail the pill folds to a named 38 square and every tab keeps its name", async ({ page }) => {
+test("ST2.1-F1 · on Versions at 1100 with the rail search folds, the pill hides, and nothing overlaps a tab", async ({ page }) => {
   test.setTimeout(180_000);
   await sidebarMode(page, "rail");
   await openRoute(page, VERSIONS, NARROW);
@@ -164,7 +185,7 @@ test("ST2.1-F1 · on Versions at 1100 with the rail the pill folds to a named 38
 });
 
 /** F2/F3 state: which of the two is folded at the current width. */
-const state = (b: BarRead) => `${searchOpen(b) ? "S" : searchFolded(b) ? "s" : "?"}${pillOpen(b) ? "P" : pillFolded(b) ? "p" : "?"}`;
+const state = (b: BarRead) => `${searchOpen(b) ? "S" : searchFolded(b) ? "s" : "?"}${pillOpen(b) ? "P" : pillFolded(b) ? "p" : pillHidden(b) ? "-" : "?"}`;
 
 test("ST2.1-F2 · where folding search alone makes room, the pill keeps its label", async ({ page }) => {
   test.setTimeout(240_000);
@@ -199,7 +220,10 @@ test("ST2.1-F2 · where folding search alone makes room, the pill keeps its labe
   console.log(`[ST2.1-F2] width ${w2} · red ${JSON.stringify(red)}`);
 });
 
-test("ST2.1-F3 · at 1512 × 900 on Versions neither search nor the pill is folded", async ({ page }) => {
+/* F3 (re-pointed by Versions v11.1 fix C). Measured at 1512 × 900 on Versions, rail: the six named tabs end 24px clear of
+   the pill only once search folds (the pill stands LEFT of the field, which the fit used to miss, drawing the pill over
+   Packages); pinned, the pill hides (pinned was already red on the tip before fix C: both folded, F3's old reading). */
+test("ST2.1-F3 · at 1512 × 900 on Versions, rail: search folds for the pill, which keeps its label; pinned: the pill hides; nothing overlaps a tab", async ({ page }) => {
   test.setTimeout(180_000);
   for (const mode of ["rail", "pinned"] as const) {
     await sidebarMode(page, mode);
@@ -207,41 +231,50 @@ test("ST2.1-F3 · at 1512 × 900 on Versions neither search nor the pill is fold
     const problems = async (p: Page) => {
       const b = await readBar(p);
       const out: string[] = [];
-      if (!b.pill) return ["no guide pill"];
-      if (!searchOpen(b)) out.push(`search is folded (${b.search?.w.toFixed(1)}px)`);
-      if (!pillOpen(b)) out.push(`the pill is folded (${b.pill.w.toFixed(1)}px)`);
-      if (b.search?.foldAttr || b.pill.foldAttr) out.push("the fit asked for a fold");
-      out.push(...tabsWhole(b));
+      if (!b.pill && !b.pillHidden) return ["no guide pill"];
+      if (mode === "rail") {
+        if (!searchFolded(b)) out.push(`search is ${searchOpen(b) ? "open" : "?"} (${b.search?.w.toFixed(1)}px)`);
+        if (!pillOpen(b)) out.push(`the pill is ${pillHidden(b) ? "hidden" : `${b.pill?.w.toFixed(1)}px without its label`}`);
+        out.push(...tabsWhole(b));
+      } else if (!pillHidden(b)) out.push(`pinned: the pill is drawn (${b.pill?.w.toFixed(1)}px)`);
+      out.push(...clearOfTabs(b));
       return out;
     };
-    console.log(`[ST2.1-F3 ${mode}] red ${JSON.stringify(await proveLock(page, `F3 ${mode}`, problems, FORCE_FOLD))}`);
+    console.log(`[ST2.1-F3 ${mode}] ${state(await readBar(page))} · red ${JSON.stringify(await proveLock(page, `F3 ${mode}`, problems, mode === "rail" ? FORCE_PILL_FOLD : PILL_UNFOLD))}`);
   }
 });
 
-/** F4: from 1100 to 1512 in steps, the pill's label comes back first, then the field, and both are open at the end. */
+/** F4 (re-pointed by Versions v11.1 fix C): from 1100 to 1512 in steps, the pill comes back first, then its label, then
+ *  the field; the middle rung (the ring and "{n} of {N}", no label) is seen on the way; at 1512 the pill is named. Never
+ *  the field open while the pill is folded or hidden, and nothing over a tab at any step. */
 async function f4Problems(page: Page): Promise<string[]> {
   await resize(page, 1100, 800);
   const start = await readBar(page);
   const out: string[] = [];
-  if (!start.pill) return ["no guide pill"];
-  if (!(searchFolded(start) && pillFolded(start))) out.push(`at 1100 the bar is ${state(start)}, not both folded`);
-  let pillBack = 0, searchBack = 0;
+  if (!start.pill && !start.pillHidden) return ["no guide pill"];
+  if (!(searchFolded(start) && pillHidden(start))) out.push(`at 1100 the bar is ${state(start)}, not search folded and the pill hidden`);
+  let pillBack = 0, labelBack = 0, searchBack = 0, rung = 0;
   for (let w = 1100; w <= 1512; w += 6) {
     await resize(page, w, 800);
     const b = await readBar(page);
-    if (!pillBack && pillOpen(b)) pillBack = w;
+    if (!pillBack && b.pill) pillBack = w;
+    if (!rung && pillFolded(b)) rung = w;
+    if (!labelBack && pillOpen(b)) labelBack = w;
     if (!searchBack && searchOpen(b)) searchBack = w;
-    if (searchOpen(b) && !pillOpen(b)) out.push(`at ${w} search is open while the pill is folded`);
+    if (searchOpen(b) && !pillOpen(b)) out.push(`at ${w} search is open while the pill is ${state(b)}`);
+    const c = clearOfTabs(b);
+    if (c.length) out.push(`at ${w}: ${c.join("; ")}`);
   }
   await resize(page, 1512, 900);
   const end = await readBar(page);
-  if (!pillOpen(end)) out.push("at 1512 the pill is still folded");
-  if (!searchOpen(end)) out.push("at 1512 search is still folded");
-  if (pillBack && searchBack && pillBack > searchBack) out.push(`the field came back (${searchBack}) before the pill (${pillBack})`);
-  if (!out.length) console.log(`[ST2.1-F4] the pill's label back at ${pillBack}, the field at ${searchBack}`);
+  if (!pillOpen(end)) out.push(`at 1512 the pill is ${state(end)}, not named`);
+  if (!rung) out.push("the ring-and-count rung was never seen");
+  if (pillBack && labelBack && pillBack > labelBack) out.push(`the label came back (${labelBack}) before the pill (${pillBack})`);
+  if (labelBack && searchBack && labelBack > searchBack) out.push(`the field came back (${searchBack}) before the label (${labelBack})`);
+  if (!out.length) console.log(`[ST2.1-F4] the pill back at ${pillBack} (ring and count), its label at ${labelBack}, the field at ${searchBack || "beyond 1512"}`);
   return out;
 }
-test("ST2.1-F4 · widening from 1100 to 1512 restores the pill's label, then search's field", async ({ page }) => {
+test("ST2.1-F4 · widening from 1100 to 1512 brings back the pill, then its label, then search's field", async ({ page }) => {
   test.setTimeout(300_000);
   await sidebarMode(page, "rail");
   await openRoute(page, VERSIONS, NARROW);

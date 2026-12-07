@@ -269,17 +269,14 @@ const STRIP_GAP = 2;
 export const SEARCH_W = 168;
 export const SEARCH_FOLD_W = 38;
 
-/** The guide pill folded to its icon (drawn in inkShell.css `.ws-pageslot[data-fold] .pck-pill`;
- *  `searchFold.test.ts` holds the two equal). */
-export const PILL_FOLD_W = 38;
-
 /**
- * Shell tabs v2 Phase 3, v2.1 Phase 1 — WHEN SPACE RUNS SHORT THE BAR GIVES UP ROOM IN ORDER: search folds to its icon,
- * then the guide pill folds to its icon, and only then may a tab lose its name. `rooms[k]` is the room the strip would
+ * Shell tabs v2 Phase 3, v2.1 Phase 1, Versions v11.1 fix C — WHEN SPACE RUNS SHORT THE BAR GIVES UP ROOM IN ORDER:
+ * search folds to its icon, then the guide pill drops its label (its ring and count stay), then the pill hides, and only
+ * then may a tab lose its name. `rooms[k]` is the room the strip would
  * have with the first k controls folded (rooms[0]: nothing folded). The level is the first k at which every tab keeps
  * its name; if none does, the last level, planned with the old order of retreat (icons, then "+N"). Pure, so it is
- * unit-tested; `TabStrip` feeds it measured widths. Unfolding is the same reading as the window widens, so the pill's
- * label comes back before the field's.
+ * unit-tested; `TabStrip` feeds it measured widths. Unfolding is the same reading as the window widens, so the pill
+ * comes back, then its label, then the field.
  */
 export function planWithFolds(rest: number[], icon: number[], current: number, cur: number, more: number, rooms: number[]): { modes: StripMode[]; level: number } {
   for (let k = 0; k < rooms.length - 1; k++) {
@@ -319,7 +316,7 @@ export interface TabStripProps {
   limitRef: React.RefObject<HTMLElement | null>;
   /** The workspace bar only: `limitRef` is the search field, which may fold to its icon to keep the tabs named, and
    *  after it the guide pill in the bar's page slot. The strip reports the fold level it needs (0 none, 1 search,
-   *  2 search and the pill); the bar draws it. */
+   *  2 search and the pill's label, 3 the pill hidden too); the bar draws it. */
   onFold?: (level: number) => void;
 }
 
@@ -343,8 +340,6 @@ export const TabStrip: React.FC<TabStripProps> = ({ tabs, current, onGo, limitRe
   const moreRef = useRef<HTMLSpanElement>(null);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
   const moreMenuRef = useRef<HTMLSpanElement>(null);
-  /* the guide pill's slot width when open, and which pill it was measured from */
-  const pillOpenRef = useRef<{ el: Element; w: number } | null>(null);
 
   const fit = useCallback(() => {
     const strip = stripRef.current;
@@ -366,24 +361,36 @@ export const TabStrip: React.FC<TabStripProps> = ({ tabs, current, onGo, limitRe
     let next: StripMode[];
     if (onFold && limBox && lim) {
       /* ⚠️ THE FIELD'S RIGHT EDGE IS FIXED BY WHAT STANDS TO ITS RIGHT, so every room is read from it and never from its
-         left, which is where the fold itself moves it. The guide pill stands to its right: folding the pill moves the
-         field's right edge right by the width the pill gives up, so the rooms are read as if the pill were open
-         (`rightOpen`) or folded (`rightFolded`), whichever it is now. */
+         left, which is where the fold itself moves it.
+         ⚠️ THE GUIDE PILL STANDS TO THE FIELD'S LEFT (the page slot moved left of Search in Add an agent v2), between the
+         last tab and the field, so every room also gives up the slot's width in that level's state (Versions v11.1
+         fix C, 7 Dec: the fit used to read the slot as if it stood right of the field, gave the tabs its room, and the
+         pill was drawn over the Packages tab at 1512). The ladder: the field folds (1); the pill drops its label and
+         keeps its ring and count (2); the pill hides (3); only then may a tab lose its name.
+         The pill's widths are read off the pill itself in whatever state it is in: a folded label and a hidden pill
+         are laid out but invisible (`position: absolute; visibility: hidden`, inkShell.css), so both stay measurable. */
       const right = limBox.right - b.left;
       const slot = lim.closest<HTMLElement>(".ws-bright")?.querySelector<HTMLElement>('[data-shell="page-slot"]') ?? null;
       const pill = slot?.firstElementChild as HTMLElement | null | undefined;
-      const slotW = slot ? slot.getBoundingClientRect().width : 0;
-      const pillW = pill ? pill.getBoundingClientRect().width : 0;
-      const slotFolded = !!slot?.hasAttribute("data-fold");
-      /* the open pill's slot width, kept from the last time it was seen open (folded, its words are not laid out) */
-      if (pillOpenRef.current && pillOpenRef.current.el !== pill) pillOpenRef.current = null;
-      if (pill && !slotFolded && slotW > 0) pillOpenRef.current = { el: pill, w: slotW };
-      const openW = slotFolded ? (pillOpenRef.current?.w ?? slotW) : slotW;
-      const foldedW = slotFolded ? slotW : slotW - pillW + PILL_FOLD_W;
-      const rightOpen = right + (slotW - openW);
-      const rightFolded = right + (slotW - foldedW);
-      const rooms = [rightOpen - SEARCH_W - LIMIT_GAP - left, rightOpen - SEARCH_FOLD_W - LIMIT_GAP - left];
-      if (pill && slotW > 0) rooms.push(rightFolded - SEARCH_FOLD_W - LIMIT_GAP - left);
+      const sBox = slot && pill ? slot.getBoundingClientRect() : null;
+      /* between the slot's right and the field's left (0 today: the slot's control carries its own margin) */
+      const between = sBox && sBox.width > 0 ? Math.max(0, limBox.left - sBox.right) : 0;
+      let slotW: [number, number, number] = [0, 0, 0];
+      if (pill) {
+        const ps = getComputedStyle(pill);
+        const label = pill.querySelector<HTMLElement>(".pck-pt");
+        const labelW = label ? label.getBoundingClientRect().width : 0;
+        const gap = parseFloat(ps.columnGap) || 0;
+        const margin = (parseFloat(ps.marginLeft) || 0) + (parseFloat(ps.marginRight) || 0);
+        const labelIn = !!label && labelW > 0 && getComputedStyle(label).position !== "absolute";
+        const bare = pill.getBoundingClientRect().width - (labelIn ? labelW + gap : 0) + margin;
+        /* a control that is not the guide pill neither drops a label nor hides */
+        const hides = pill.matches(".pck-pill");
+        slotW = [bare + (labelW > 0 ? labelW + gap : 0), bare, hides ? 0 : bare];
+      }
+      const room = (field: number, slotPart: number) => right - field - (slotPart > 0 ? between + slotPart : 0) - LIMIT_GAP - left;
+      const rooms = [room(SEARCH_W, slotW[0]), room(SEARCH_FOLD_W, slotW[0])];
+      if (pill) rooms.push(room(SEARCH_FOLD_W, slotW[1]), room(SEARCH_FOLD_W, slotW[2]));
       const plan = planWithFolds(rest, icon, curIdx, cur, more, rooms);
       next = plan.modes;
       onFold(plan.level);
