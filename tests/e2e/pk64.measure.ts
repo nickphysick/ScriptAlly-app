@@ -206,7 +206,19 @@ for (const ms of [EVERYDAY, SECOND, "msv12-ms"]) for (const v of variants("order
    in use), and each is first in Newest or Most successful. So the pairs are split across fixtures: seed-ms-1 separates
    Newest from Most successful (and In use first from Most successful); msv12-ms with msv12-pkg-2 in use separates In use
    first from both. packagesV64.test's fixture has all three differ. */
+/* the manuscript's stored activePackageId, read straight from the emulator (the page's cache can show an Undo the
+   database never received: a run once went on with msv12-pkg-2 still in use) */
+const EMU = "http://127.0.0.1:8085/v1/projects/demo-scriptally/databases/(default)/documents";
+const UID = (harness as unknown as { uid: string }).uid;
+async function storedActive(ms: string): Promise<string> {
+  const r = await fetch(`${EMU}/users/${UID}/manuscripts/${ms}`, { headers: { Authorization: "Bearer owner" }, signal: AbortSignal.timeout(10_000) });
+  const j = (await r.json()) as { fields?: { activePackageId?: { stringValue?: string } } };
+  return j.fields?.activePackageId?.stringValue ?? "";
+}
 async function useThenUndo<T>(page: Page, id: string, body: () => Promise<T>): Promise<T> {
+  const ms = await page.evaluate(() => localStorage.getItem("scriptally_active_manuscript_id")) ?? "";
+  const was = await storedActive(ms);
+  expect(was, "nothing of this test's is in use before it starts").not.toBe(id);
   await vis(page, `[data-pk62="list"] [data-pk62-row="${id}"]`).first().click();
   await vis(page, '[data-pk62="open"] [data-pk62="use"]').first().click();
   await expect(vis(page, `[data-pk62="list"] [data-pk62-row="${id}"] [data-pk63="disc"][data-on="true"]`).first()).toBeVisible({ timeout: 3000 });
@@ -219,6 +231,8 @@ async function useThenUndo<T>(page: Page, id: string, body: () => Promise<T>): P
     await page.locator(".sa-toast-undo:visible").last().click({ timeout: 3000 });
   }
   await expect(vis(page, '[data-pk62="list"] [data-pk63="disc"][data-on="true"]')).toHaveCount(0, { timeout: 4000 });
+  /* and the database has it back, before the test (and its page) ends */
+  await expect.poll(() => storedActive(ms), { timeout: 10_000, message: "the Undo reached the database" }).toBe(was);
   return out!;
 }
 for (const v of variants("order")) test(`PK64-O the three orders with a package in use (msv12-ms)${tag(v)}`, async ({ page }) => {
