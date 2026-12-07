@@ -37,15 +37,16 @@
        · Query letters (`.qlp`, queryLetters.css) — `--ws-ground-cool`;
        · Versions (`.vv11`: its root borrows Query letters' `.ql5p`, which paints `--ws-ground-cool` from the bar down)
          and the Materials overview (`.mov`, materialsOverview.css) — `--ws-ground-cool` (Versions v11.1 fix A, 7 Dec:
-         neither was listed, so their tabs kept `--ws-page` over a cool sheet). NOT `.ql5p` itself: Query letters' own
-         page starts below a strip of the window's `--ws-page`, so its tab is right as it is.
+         neither was listed, so their tabs kept `--ws-page` over a cool sheet);
+       · Query letters' v5–v7 root (`.ql5p`): from Query letters v7.2 its root holds the header's margin
+         (`.ql5p.ql7p { display: flow-root }` at 768 and up, qlv7.css), so its cool page starts at the tab bar too.
      ST2-B4 sweeps every route and fails on a new page that paints a ground the tab does not read; VV11-17 holds the
      six Materials tabs. */
   /* Packages paints that gradient only while its scroller holds `.p41` (pk41.css `.pk39-wpg > .wpg-scroll:has(> .p41)`);
      v62's page (`.pk62`) paints none, so the window's `--ws-page` is under the tab and the tab takes it (Versions v11.1
      fix A: the rule named `.pk39-wpg` alone and drew a #fbf9f5 tab over the #f2eee8 sheet). */
   .ws-app:has(:is(.d58.d2, .pk39-wpg > .wpg-scroll > .p41):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-sheet); }
-  .ws-app:has(:is(.qlp, .vv11, .mov):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
+  .ws-app:has(:is(.qlp, .ql5p, .vv11, .mov):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
 
   .ws-app { background: var(--ink-shell); }
   /* ⚠️ THE FRAME PAINTS ITS GROUND INLINE (`--shell-chrome`, AppShell), and an inline style beats any

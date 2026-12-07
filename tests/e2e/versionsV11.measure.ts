@@ -46,7 +46,7 @@ test.describe.configure({ mode: process.env.VV11_MUTATE ? "default" : "serial" }
 test.setTimeout(420_000);
 const DIR = "reports/versions-v11";
 const MUT = process.env.VV11_MUTATE ?? "";
-const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`), "VV11-3s", "VV11-10a", "VV11-10b", "VV11-14b"];
+const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`), "VV11-3s", "VV11-10a", "VV11-10b", "VV11-14b", "VV11-17q"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV11_SHOTS === "1";
@@ -653,6 +653,8 @@ test("VV11-17 the active tab is the colour of the sheet under it", async ({ page
   for (const vp of VPS) {
     await eachMaterialsTab(page, vp.width, vp.height, "rail", async (id) => {
       if (M("VV11-17")) await css(page, ".ws-app:has(.vv11:not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-page) !important; }");
+      /* Query letters v7.2's page starts at the tab bar; without `.ql5p` in the cool rule its tab kept --ws-page */
+      if (M("VV11-17q")) await css(page, '.ws-app:has([data-ql="page"]:not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-page) !important; }');
       await page.waitForTimeout(200);
       const g = await page.evaluate(() => {
         const cur = [...document.querySelectorAll<HTMLElement>('.ws-main [data-shell="tabs"] .is-cur')].find((e) => e.getBoundingClientRect().width > 0)!;
