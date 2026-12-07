@@ -1,0 +1,192 @@
+[
+ {
+  "where": "the page is locked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the lock card shows",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: the lock card's \"How it works\" opens the landing page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "the pill: the lock card is out of view",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: the only button is the pill (no \"+ New version\" / \"+ Create your first version\")",
+  "ok": false,
+  "detail": "[\"back\",\"lp-new\"]"
+ },
+ {
+  "where": "the pill: no closing band",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "the pill: the opening and three sections, four pictures",
+  "ok": true,
+  "detail": "{\"s\":4,\"p\":4}"
+ },
+ {
+  "where": "the pill: back to the lock card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: focus on the lock card's \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the pill: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "the pill: no new-version panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: the lock card's \"How it works\" opens the landing page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "Escape: the lock card is out of view",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: the only button is the pill (no \"+ New version\" / \"+ Create your first version\")",
+  "ok": false,
+  "detail": "[\"back\",\"lp-new\"]"
+ },
+ {
+  "where": "Escape: no closing band",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "Escape: the opening and three sections, four pictures",
+  "ok": true,
+  "detail": "{\"s\":4,\"p\":4}"
+ },
+ {
+  "where": "Escape: back to the lock card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: focus on the lock card's \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Escape: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "Escape: no new-version panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: the lock card's \"How it works\" opens the landing page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: ?how=1 in the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions?how=1"
+ },
+ {
+  "where": "browser Back: the lock card is out of view",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: focus on the pill",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: the only button is the pill (no \"+ New version\" / \"+ Create your first version\")",
+  "ok": false,
+  "detail": "[\"back\",\"lp-new\"]"
+ },
+ {
+  "where": "browser Back: no closing band",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "browser Back: the opening and three sections, four pictures",
+  "ok": true,
+  "detail": "{\"s\":4,\"p\":4}"
+ },
+ {
+  "where": "browser Back: back to the lock card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: focus on the lock card's \"How it works\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "browser Back: no ?how=1",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "browser Back: no new-version panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "?how=1 on load: the landing page, no create button",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "day one, Free: How it works opens the landing page, no create button",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

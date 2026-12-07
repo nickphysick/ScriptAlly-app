@@ -255,3 +255,143 @@ signed-in look at the deployed dev page by a person (the measurements ran on the
    (page-agnostic). Should one of them become the shared part in a later pass?
 4. **VV12-8 reads at the deepest scroll the fixture allows (773px), not 900px** (premise 10). Fine, or should the
    fixture grow a longer open version so the lock reads at 900?
+
+---
+
+# Versions v12.1 — rulings on the four questions (7 Dec)
+
+Branch `versions-v12`; code tip `58d0f080b`, then this report's commit. Dev only; nothing merged to `main`; nothing deployed to prod.
+
+## What changed
+
+| Commit | What |
+|---|---|
+| `2d76b9ece` | **Ruling 2.** On the Free plan, the lock card's "How it works" opens the landing page. The old pop-up is deleted. |
+| `d13fbc903` | **Rulings 2 and 4.** New lock VV12-14. VV12-8 now says and reads 773px. `LOCKS` covers 14. |
+| `58d0f080b` | **Ruling 2, a fix found by VV12-14's first run.** While the Free landing page is open, the lock wrap is not rendered at all (it was only `hidden`). |
+| (this commit) | This report and the ledgers. |
+
+### 1. Selected tile — kept (no code)
+
+Versions keeps the white tile with the 2px navy outline and the navy disc, as the v12 reference shows. This supersedes the v11.1 navy-row ruling **for Versions only**. Query letters is untouched and keeps its navy row.
+
+**The two pages now differ here on purpose.**
+
+### 2. Free plan — "How it works" opens the landing page
+
+**The hook.** `useHowItWorks` is now `allowed` when `ms && collectionsReady && (locked || !fresh)`. Free writers therefore get the same in-place swap as everyone else: `?how=1` as one history entry, the "Back to your versions" pill, Escape, browser Back, scroll restored and focus restored. This also works on Free day one.
+
+**The lock card.**
+- Its "How it works" (`data-vv12="lock-how"`) carries the page's `howBtn` ref, so focus returns to it on the way out.
+- Its words and its "See plans" button are unchanged.
+- No new copy and no upgrade button were added to the landing page. The pill keeps its existing words.
+
+**While the Free landing page is open:**
+- `V12Landing` renders with `canCreate={false}`. This is a new prop, true by default.
+- There is no "+ New version" or "+ Create your first version" button anywhere, so the hero's button row is not rendered.
+- The sand closing band (`section.v12-lp-end`) is not rendered at all.
+- The four sections and the four pictures are unchanged.
+- The lock wrap (the lock card and the inert workspace under it) is not rendered, and comes back on the way out. The first version only hid it. That left day one's disabled create buttons and its closing band hidden in the page, which VV12-14 caught (below).
+
+**The old pop-up is deleted.** It was only opened from here; I grepped `src`, `tests`, `scripts` and `public` for every name, and the only other hits were the RETIRED-*.md notes. Removed:
+- `src/components/versions/V2Overlays.tsx` (`Layer`, `ModalShell`, `Explainer`)
+- `v2Bits`' `XMark`
+- `public/images/versions/explainer-hawk.webp`
+- Its CSS in `versionsV2.css`: `.cx-lnk`, `.cx-x`, `.cx-explain`, `.cx-mdim`, `.cx-modal`
+- The portal-layer rule in `versionsV2.app.css`
+
+**Smoke tests.** `versionsPageSmoke` now asserts the lock card's "How it works" and that there is no layer. Two new cases render Free with `?how=1` (with versions, and on day one) and find no create button, no closing band and no lock wrap.
+
+### 3. Two landing pages — nothing done (as ruled)
+
+For the later shared-shell prompt, the Versions shell is **`src/components/materials/useHowItWorks.ts`**. It is page-agnostic.
+
+**Exports:**
+- `HOW_PARAM = "how"`
+- `wantsHow(pathname, search, path)`
+- `useHowItWorks(o)`
+
+**Its options (`o`):**
+- `path: string` — the page's route, e.g. `"/manuscripts/versions"`.
+- `active: boolean` — the page is the visible one. Every workspace page stays mounted.
+- `allowed: boolean` — when false, `?how=1` is ignored.
+- `scroller: () => HTMLElement | null` — the element whose `scrollTop` is saved and restored (`.wpg-scroll`).
+- `howRef: RefObject<HTMLElement | null>` — focus returns here on the way out.
+- `backRef: RefObject<HTMLElement | null>` — the pill; focus goes here on the way in.
+
+**It returns `{ open, show, close(mode?: "restore" | "none") }`:**
+- `show` pushes `?how=1` as one history entry.
+- `close` goes `navigate(-1)` if the hook pushed that entry, otherwise it replaces the URL.
+- Escape is one `useEscapeLayer` at `ESC_LEVEL.page`.
+- A layout effect scrolls to the top and focuses the pill on open. On close it restores `scrollTop` and focuses `howRef`, unless the mode is `"none"` (a save from How it works).
+
+The page's own content is `src/components/versions/v12/V12Landing.tsx`. Its props are `mode`, `onNew`, `onBack`, `backRef`, `disabled` and `canCreate`. Headlines, paragraphs and pictures are this page's own.
+
+### 4. Sticky-list lock — 773px
+
+- The test data is unchanged.
+- VV12-8's title, header line and comment now say 773px, and the lock reads at exactly 773px. A premise check fails if the fixture's row ever stops reaching 773px.
+- All three things are still asserted at that position:
+  - the first list tile is fully in view below the stuck bar (16px under it);
+  - the explainer card has scrolled out of view;
+  - the open version's header has scrolled away.
+
+## VV12-14 — red, then green
+
+The lock: with the dev Free switch on (`sessionStorage["sa.dev.versionsFree"]="1"`; the emulator build is not production), on vv7-ms:
+1. The lock card's "How it works" opens the landing page in how mode, with `?how=1` and focus on the pill.
+2. The lock card is out of view.
+3. The page's only button is the pill: no "+ New version" or "+ Create your first version" text.
+4. There is no closing band.
+5. The four sections and four pictures are present.
+6. The pill, Escape and browser Back each return to the lock card, with focus on its "How it works" and no `?how=1`.
+7. No new-version panel opens.
+
+It also checks that `?how=1` on load and Free day one (vv7-pre) open the same page with no create button, and that nothing is written (`vv7Emu ms` is unchanged).
+
+| Run | Result |
+|---|---|
+| Its first run on the real code (`d13fbc903`) | **37/38, red.** On Free day one, the hidden lock wrap still held day one's create buttons. Fixed in `58d0f080b`. |
+| Under its break, `VV12_MUTATE=VV12-14`: a "+ New version" button rendered into the Free landing page | **33/38, red.** The pill, Escape and browser Back each read `["back","lp-new"]`, and the `?how=1` and day-one readings are red too. |
+| On the tip | **38/38 green.** |
+
+## All VV12 locks re-run on the branch tip (`58d0f080b`), emulator build
+
+| Lock | Result |
+|---|---|
+| VV12-1 | 8/8 |
+| VV12-2 | 9/9 |
+| VV12-3 | 7/7 |
+| VV12-4 | 7/7 |
+| VV12-5 | 14/14 |
+| VV12-6 | 9/9 |
+| VV12-7 | 8/8 |
+| VV12-8 | 10/10 (at 773px) |
+| VV12-9 | 41/41 |
+| VV12-10 | 28/28 |
+| VV12-11 | 9/9 |
+| VV12-12 | 10/10 |
+| VV12-13 | 3/3 |
+| VV12-14 | 38/38 |
+
+**VV12-13 needed a second run.** In the full run it read 0/3: exactly 24 pixels differed on each of the three pages, all in the same place. That place is the shell's ⌘K search badge (the "K" glyph, x 1251–1256, y 69–77), not any of the pages, and nothing in this pass touches the shell. Serial mode then skipped VV12-14.
+- Re-run of VV12-13 and VV12-14 alone: **3/3 and 38/38**.
+- Pages differing only in a shell glyph between runs is a known risk for this lock. The sheet crop starts at y 42, which still includes the top bar.
+
+**Under breaks:** VV12-8 is red under its own (9/10: the open version also sticks), and VV12-14 as above.
+
+**Unit tests and typecheck:**
+- `versionsPageSmoke`: 8/8. Versions unit specs plus `V9Steps`, `phoneV5` and `pageWidth`: green.
+- tsc clean on the branch tip.
+- On the merged dev line: tsc clean; Vitest for versions, materials and packages 12 files / 165 tests passed.
+
+No test, eval or script that spends API money was run.
+
+## Dev deploy (dev only)
+
+- Dev was serving `index-K3Cm51Ft.js`, from `dev/line-…-pk65-vv12-pk66` @ `fd75484c6` (Packages v66, over Versions v12).
+- `versions-v12` @ `58d0f080b` was merged `--no-ff` onto that line as **``dev/line-…-cv61-pk65-vv12-pk66-vv121``** @ `64adad1dc`, then pushed. The report merge followed.
+- I built from a clean scratch checkout of the pushed tip (`npm run build:dev`). I deployed with `firebase deploy --only hosting --config firebase.dev.json --project scriptally-dev`, behind a served-hash guard: dev had to be serving `index-K3Cm51Ft.js`, or the deploy would stop.
+- **Dev now serves ``index-D4unyG1t.js``**, the bundle that was built.
+
+**`main` and prod are untouched.** Nothing was merged to `main`. Nothing was deployed to prod. No rules, functions or Firestore changes; `src/types.ts` and `firestore.rules` are untouched.
