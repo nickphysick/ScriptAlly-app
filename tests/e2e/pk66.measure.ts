@@ -8,7 +8,7 @@
  *   npm run e2e:emu -- tests/e2e/pk66.measure.ts --project=measure --workers=1
  *
  * Fixture: the committed harness snapshot, unchanged.
- *   seed-ms-1      several packages: four live (seed-pkg-1 has a 57-character name), seed-pkg-2 retired
+ *   seed-ms-1      several packages: three live (seed-pkg-1 has a 57-character name), seed-pkg-2 retired
  *   cv25-ms-empty  day one: no package at all
  *   ⚠️ No manuscript has exactly one package. "One package" is seed-ms-1's Retired view: one tile in the list, one
  *      package open (the brief's sample "One package"; the report says so). No package is in use on the harness, so the
