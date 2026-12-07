@@ -61,6 +61,7 @@ import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
 import { CompsDesk46 } from "./comps46/CompsDesk46";
+import { CompsLibrary57 } from "./comps57/CompsLibrary57";
 import { CompsPodium46 } from "./comps46/CompsPodium46";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompDetail46, type DetailLetter } from "./comps46/CompDetail46";
@@ -103,8 +104,6 @@ export const ComparableTitlesPage: React.FC<{
   const [group, setGroup] = useState<Group46>("rec");
   const [sort, setSort] = useState<Sort46>("own");
   const [find, setFind] = useState("");
-  /** v46: the cards whose pills are unfolded (folded away on load) */
-  const [openPills, setOpenPills] = useState<ReadonlySet<string>>(() => new Set());
   /** v46: the comp open in the detail drawer */
   const [detailKey, setDetailKey] = useState<string | null>(null);
   /** v46: "What makes a comp recommended?" */
@@ -448,11 +447,6 @@ export const ComparableTitlesPage: React.FC<{
     setDetailKey(null);
     setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
   };
-  const togglePills = (key: string) => setOpenPills((s) => {
-    const n = new Set(s);
-    if (!n.delete(key)) n.add(key);
-    return n;
-  });
   /** v46 §4: a "only you can say" toggle in the detail drawer is a write, at once; the score follows */
   const toggleShare = (key: string, k: keyof CompShares) => {
     const at = indexOfKey(key);
@@ -515,15 +509,16 @@ export const ComparableTitlesPage: React.FC<{
         {empty ? <CompsFirst46 /> : null}
         {listed ? (
           <>
-            <CompsDesk46
-              items={items} groups={groups} shownCount={shownItems.length}
-              show={show} group={group} sort={sort} find={find} findRef={findRef}
-              openPills={openPills} canAdd={!full} book={book} now={now} scoutAsked={scoutAsked}
-              onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
-              onClear={() => { setShow("all"); setFind(""); }}
-              onTogglePills={togglePills} onOpen={openDetail} onFix={(k) => openEdit(k, "details")}
-              onWhy={() => setWhy(true)} onAdd={openAdd} onScout={toggleScout}
-            />
+            <CompsDesk46 book={book} now={now} scoutAsked={scoutAsked} onScout={toggleScout}
+              library={(
+                <CompsLibrary57
+                  items={items} groups={groups} shownCount={shownItems.length}
+                  show={show} group={group} sort={sort} find={find} findRef={findRef}
+                  onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
+                  onClear={() => { setShow("all"); setFind(""); }}
+                  onOpen={openDetail}
+                />
+              )} />
             <CompsPodium46 places={places} matchOf={(k) => matchByKey.get(k) ?? null} sentIn={sentIn} onOpen={openDetail} />
           </>
         ) : null}

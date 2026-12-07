@@ -25,14 +25,6 @@ export const Ic46: React.FC<{ n: IconName; size?: number }> = ({ n, size }) => (
     width={size} height={size} data-icon={n}>{P[n]}</svg>
 );
 
-export const Find46 = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.2 3.2" /></svg>
-);
-
-export const Chevron46 = () => (
-  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-
 /** a check that passes: a navy disc with a white tick */
 export const Tick46 = () => (
   <svg viewBox="0 0 18 18" aria-hidden="true" data-mark="tick"><circle cx="9" cy="9" r="9" fill="#2a3a52" /><path d="m5 9.3 2.7 2.7L13 6.5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -47,13 +39,9 @@ export const Dots46 = () => (
 );
 export const StatusMark46: React.FC<{ status: MatchStatus }> = ({ status }) => (status === "rec" ? <Tick46 /> : status === "needs" ? <Dots46 /> : <Bar46 />);
 
-/** the pill's tick box (the key row's is white on navy, the share pills' navy on white: `--ckc` is the tick) */
+/** the pill's tick box (the Scout's pills until v57 Phase 4; `--ckc` is the tick) */
 export const CheckBox46 = () => (
   <svg className="cp46-ck" viewBox="0 0 14 14" aria-hidden="true"><rect width="14" height="14" rx="3.5" fill="currentColor" /><path d="m3.5 7.3 2.3 2.3 4.7-5.1" fill="none" stroke="var(--ckc,#fff)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-/** a key check that fails, in the key row: an outlined box with a dash */
-export const NoBox46 = () => (
-  <svg className="cp46-ck is-no" viewBox="0 0 14 14" aria-hidden="true"><rect x=".8" y=".8" width="12.4" height="12.4" rx="3" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M4.2 7h5.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
 );
 
 /** The navy postmark with the asked-for-more percentage (the podium's and, smaller, a ranked card's). */
