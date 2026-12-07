@@ -72,10 +72,12 @@ describe("the materials band replaces the rail's register (D1)", () => {
      picked in the open package's own lists (Pk62Open's Options), mounted once per row; none of the retired surfaces
      is back; and a put-away material keeps its way back — the lists offer the put-away ones on request, and Open
      opens their drawer, which offers "Bring it back". */
+  /* ⚠️ RETARGETED ONTO PACKAGES v63 (7 Dec): v62's lists (Options) moved unchanged to v62/Pk62Pieces and are opened
+     from v63's open package (Pk63Open): its "Change" links and its "+ Add". */
   it("⚠️ the pieces are picked in the open package's lists — and none of the retired surfaces", () => {
     const d = decls(page);
-    expect(d.match(/<Pk62Open\b/g) ?? [], "the open package is mounted exactly once").toHaveLength(1);
-    const open = decls(read("../components/packages/v62/Pk62Open.tsx"));
+    expect(d.match(/<Pk63Open\b/g) ?? [], "the open package is mounted exactly once").toHaveLength(1);
+    const open = decls(read("../components/packages/v63/Pk63Open.tsx"));
     for (const k of ["let", "ver", "syn"]) expect(open, `the ${k} list`).toContain(`<Options k="${k}"`);
     for (const gone of ["Pk26Builder", "Pk393Builder", "MaterialsSheet", "PkgMaterials", "PageRail", "MaterialsBand", "BuilderRail", "PackagesBand", "TrackingBand", "FootnoteBand"]) {
       expect(d, `${gone} is back on the page`).not.toMatch(new RegExp(`<${gone}\\b`));
@@ -86,10 +88,10 @@ describe("the materials band replaces the rail's register (D1)", () => {
     const d = decls(read("../components/packages/v62/usePk62.ts"));
     expect(d).toContain("lettersAll.filter((m) => m.retired)");
     expect(d).toContain("synopsesAll.filter((m) => m.retired)");
-    const open = decls(read("../components/packages/v62/Pk62Open.tsx"));
-    expect(open).toContain("<small>Put away</small>");
-    expect(open).toContain('onOpenAway={(id) => onOpenMaterial("let", id)}');
-    expect(open).toContain('onOpenAway={(id) => onOpenMaterial("syn", id)}');
+    expect(decls(read("../components/packages/v62/Pk62Pieces.tsx"))).toContain("<small>Put away</small>");
+    const open = decls(read("../components/packages/v63/Pk63Open.tsx"));
+    expect(open).toContain('onOpenAway={(id) => props.onOpenMaterial("let", id)}');
+    expect(open).toContain('onOpenAway={(id) => props.onOpenMaterial("syn", id)}');
     expect(decls(page)).toContain('onOpenMaterial={(k, id) => setMat({ m: "mat", kind: k, id })}');
     const drawer = decls(read("../components/packages/v26/Pk26Drawer.tsx"));
     expect(drawer).toMatch(/data-pk26=\{m\.retired \? "restore" : "put-away"\}/);
@@ -110,8 +112,8 @@ describe("every entry point names its type (D3)", () => {
      form is keyed on the material it edits (or on the kind it adds), so a second letter is a fresh mount. */
   it("every + Add names its kind, and the drawer's form is keyed on it", () => {
     /* v62 RETARGET: each list's create link names its kind */
-    const open = decls(read("../components/packages/v62/Pk62Open.tsx"));
-    for (const k of ["let", "ver", "syn"]) expect(open).toContain(`onNew={() => onNewPiece("${k}")}`);
+    const open = decls(read("../components/packages/v63/Pk63Open.tsx"));
+    for (const k of ["let", "ver", "syn"]) expect(open).toContain(`onNew={() => props.onNewPiece("${k}")}`);
     expect(decls(page)).toContain('setMat(k === "ver" ? { m: "newver", parentId: null } : { m: "newmat", kind: k })');
     expect(decls(read("../components/packages/v26/Pk26Drawer.tsx"))).toContain("key={view.m === \"mat\" ? view.id : `new-${view.kind}`}");
   });

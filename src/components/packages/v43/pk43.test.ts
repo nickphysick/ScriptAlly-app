@@ -102,8 +102,10 @@ describe("PK43 P8 (source) — Change offers only packages that can go out; the 
     /* v63: no Change picker in a header; the band's "Use for new queries" is the one door */
     expect(page).not.toContain("const options = useMemo(");
     expect(page).toContain("if (await act.useForNew(p))");
-    const open = readFileSync(resolve(SRC, "components/packages/v62/Pk62Open.tsx"), "utf8");
-    expect(open).toContain("onClick={() => void act.useForNew(p)}>Use for new queries</button>");
+    /* v63: the band's button goes through the page's onChoose, which calls the one writer */
+    const open = readFileSync(resolve(SRC, "components/packages/v63/Pk63Open.tsx"), "utf8");
+    expect(open).toContain('onClick={() => props.onUse(p)}>Use for new queries</button>');
+    expect(page).toContain("onUse={(p) => void onChoose(p)}");
     expect(readFileSync(resolve(SRC, "components/packages/v62/usePk62Actions.ts"), "utf8")).toContain("!canMakeActive(p, active?.id) || !isFinished(p)");
   });
 });

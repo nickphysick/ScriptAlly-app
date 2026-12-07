@@ -45,3 +45,42 @@ export function tileLine(p: Pieces, sent: number, asked: number): string {
 
 /** "{n} retired package(s)" */
 export const retiredLink = (n: number): string => `${n} retired package${n === 1 ? "" : "s"}`;
+
+/* ══ the open package: "What's in it" ══ */
+/** "A", "A and B", "A, B and C" */
+export const andList = (xs: readonly string[]): string =>
+  xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
+/** "Mentions {comps}", or null when the letter names none (the line is left out). */
+export const mentionsLine = (comps: readonly string[]): string | null => (comps.length ? `Mentions ${andList(comps)}` : null);
+
+/** "Version {n} · {words} words", the words left out when the version has no count. */
+export const versionLine = (n: number | null, words: number | null): string =>
+  [n ? `Version ${n}` : "", words && words > 0 ? `${words.toLocaleString("en-GB")} words` : ""].filter(Boolean).join(" · ");
+
+export const NOTHING_EXTRA_SENT = "Nothing extra. This package is the letter and the sample.";
+export const NOTHING_EXTRA_YET = "Nothing extra yet. Add a synopsis or anything else an agent might ask for.";
+export const NO_LETTER = "Choose a query letter";
+export const NO_LETTER_LINE = "It can’t go out without one";
+
+/** "Copied from {name}, where {asked} of {sent} asked for more. Then you changed:" — the tail only when the parent went out. */
+export function copiedFromLine(name: string, asked: number, sent: number, changed: boolean): string {
+  const where = sent ? `, where ${askedOfSent(asked, sent)}` : "";
+  return `Copied from ${name}${where}. ${changed ? "Then you changed:" : "Nothing changed yet."}`;
+}
+/** "Made from scratch on {date}." — "Made from scratch." when there is no date. */
+export const scratchLine = (date: string): string => (date ? `Made from scratch on ${date}.` : "Made from scratch.");
+
+export const LOCK_SENT = "It’s gone out, so what’s in it stays as it was sent.";
+export const LOCK_COPY = "Make a copy to try something different";
+export const LOCK_OPEN = "Nothing’s gone out with it yet, so you can still change what’s in it.";
+
+/* ══ the open package: "Results" ══ */
+export const NOT_SENT = "Not sent yet";
+export const NOT_READY = "Not ready to send yet";
+export const NOT_SENT_HINT = "Pick this package when you log a query. This is where you’ll see how many replied and how many asked for more.";
+export const NOT_READY_HINT = "Choose a query letter for it first. Then pick it when you log a query, and its replies will show here.";
+
+/** "{n} agents, {k} still to reply" or "…, all replied" */
+export const goneWithLine = (sent: number, waiting: number): string =>
+  `${sent} ${sent === 1 ? "agent" : "agents"}, ${waiting ? `${waiting} still to reply` : "all replied"}`;

@@ -42,6 +42,7 @@ const BREAKS: Record<string, string> = {
   top: ".pk63 > .mph { margin-top: 40px !important; }",
   strip: "@media (min-width: 768px) { .pk63.ql5p.ql7p { display: block !important; } }",
   percent: ".pk63 .mph-l::after { content: ' 50%'; }",
+  deep: "", /* PK63_BREAK=deep drops the query string: every deep link must then fail */
 };
 const keys = BREAK === "all" ? Object.keys(BREAKS) : BREAK.split(",").filter(Boolean);
 const broken = (...k: string[]) => keys.filter((x) => k.includes(x)).map((x) => BREAKS[x]).join("\n");
@@ -183,3 +184,102 @@ for (const [state, ms] of [["everyday", EVERYDAY], ["nothing sent", UNSENT]] as 
   });
 }
 
+
+/* ══ D — every v62 deep link lands where it did ══ */
+const openId = (page: Page) => page.evaluate((root) => {
+  const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
+  return {
+    open: el.querySelector('[data-pk62="open"]')?.getAttribute("data-pk62-id") ?? null,
+    pressed: [...el.querySelectorAll('[data-pk62-row][aria-pressed="true"]')].map((x) => x.getAttribute("data-pk62-row")),
+    retiredShown: el.querySelectorAll('[data-pk63="retired-row"]').length,
+    retiredPill: el.querySelectorAll('[data-pk62="retired-pill"]').length,
+    drawer: document.querySelectorAll('[data-pk62="drawer"]').length,
+    drawerTitle: document.querySelector("#k62-hdrT")?.textContent ?? null,
+    opts: [...el.querySelectorAll("[data-pk62-opts]")].map((x) => x.getAttribute("data-pk62-opts")),
+  };
+}, ROOT);
+const DEEP: { name: string; ms: string; search: string; want: (r: Awaited<ReturnType<typeof openId>>) => void }[] = [
+  { name: "?pkg= opens that package", ms: EVERYDAY, search: "?pkg=seed-pkg-3", want: (r) => { expect(r.open).toBe("seed-pkg-3"); expect(r.pressed).toEqual(["seed-pkg-3"]); } },
+  { name: "?pkg= a retired one shows the retired list, read-only", ms: EVERYDAY, search: "?pkg=seed-pkg-2", want: (r) => { expect(r.open).toBe("seed-pkg-2"); expect(r.retiredShown).toBeGreaterThan(0); expect(r.retiredPill).toBe(1); } },
+  { name: "?tab=builder opens New package", ms: EVERYDAY, search: "?tab=builder", want: (r) => { expect(r.drawer).toBe(1); expect(r.drawerTitle).toBe("New package"); } },
+  { name: "?new=1 opens New package", ms: EVERYDAY, search: "?new=1", want: (r) => { expect(r.drawer).toBe(1); expect(r.drawerTitle).toBe("New package"); } },
+  { name: "?new=1&version= opens New package", ms: EVERYDAY, search: "?new=1&version=nope", want: (r) => { expect(r.drawer).toBe(1); } },
+  { name: "?pkg=&tab=let opens the letter list on an unsent package", ms: UNSENT, search: "?pkg=cv25-pkg-std&tab=let", want: (r) => { expect(r.open).toBe("cv25-pkg-std"); expect(r.opts).toEqual(["let"]); } },
+  { name: "?pkg=&tab=ver opens the version list", ms: UNSENT, search: "?pkg=cv25-pkg-std&tab=ver", want: (r) => { expect(r.opts).toEqual(["ver"]); } },
+  { name: "?pkg=&tab=syn opens the synopsis list", ms: UNSENT, search: "?pkg=cv25-pkg-std&tab=syn", want: (r) => { expect(r.opts).toEqual(["syn"]); } },
+];
+for (const c of DEEP) {
+  test(`PK63-D ${c.name}`, async ({ page }) => {
+    await open(page, `${ROUTE}${keys.includes("deep") ? "" : c.search}`, c.ms, { width: 1512, height: 900 });
+    await page.waitForTimeout(600);
+    const r = await openId(page);
+    console.log(`[PK63-D ${c.name}]`, JSON.stringify(r));
+    c.want(r);
+  });
+}
+
+/* ══ F — How it works and New package keep v62's focus behaviour (ported from pk62.measure P5/P6) ══ */
+test("PK63-F How it works from the explainer card: focus in, Tab trapped, Escape out, focus back", async ({ page }) => {
+  await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 });
+  await page.locator(`${ROOT} [data-mex="how"]`).locator("visible=true").first().click();
+  const dialog = page.locator("[data-pk62='how'][role='dialog']");
+  await expect(dialog).toBeVisible();
+  const focusOk = await page.evaluate(() => document.activeElement?.getAttribute("data-pk62"));
+  for (let n = 0; n < 4; n++) await page.keyboard.press("Tab");
+  const inside = await page.evaluate(() => !!document.activeElement?.closest("[data-pk62='how']"));
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-mex"));
+  console.log("[PK63-F how]", JSON.stringify({ focusOk, inside, back }));
+  expect(focusOk).toBe("how-ok");
+  expect(inside).toBe(true);
+  expect(back).toBe("how");
+});
+test("PK63-F New package from the header: the drawer, Escape, focus back", async ({ page }) => {
+  await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 });
+  await page.locator(`${ROOT} [data-mph="new"]`).locator("visible=true").first().click();
+  const drawer = page.locator("[data-pk62='drawer']");
+  await expect(drawer).toBeVisible();
+  const focus = await page.evaluate(() => document.activeElement?.getAttribute("data-pk62"));
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-mph"));
+  console.log("[PK63-F new]", JSON.stringify({ focus, back }));
+  expect(focus).toBe("d-name");
+  expect(back).toBe("new");
+});
+
+/* ══ S — nothing scrolls sideways (ported from pk62.measure P8). ⚠️ Below 768 the app shows the phone page
+   (PackagesRoute → PackagesPhone), not this one: the desktop page's narrowest real width is 768. ══ */
+const sideways = (page: Page) => page.evaluate(() => {
+  const sc = document.querySelector<HTMLElement>(".wpg-scroll");
+  return { doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, scroller: sc ? sc.scrollWidth - sc.clientWidth : null };
+});
+for (const w of [1280, 1100, 900, 768]) {
+  test(`PK63-S nothing scrolls sideways at ${w}`, async ({ page }) => {
+    await open(page, ROUTE, EVERYDAY, { width: 1280, height: 900 });
+    if (w < 1280) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.reload();
+      await expect(page.locator(ROOT).locator("visible=true").first()).toBeVisible({ timeout: 30_000 });
+      await page.waitForTimeout(1500);
+    }
+    const s1 = await sideways(page);
+    const results = page.locator(`${ROOT} [data-pk63="seg-b"][data-t="results"]`).locator("visible=true");
+    if (await results.count()) { await results.first().click(); await page.waitForTimeout(400); }
+    const s2 = await sideways(page);
+    const stacked = await page.evaluate((root) => {
+      const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
+      const l = el.querySelector('[data-pk62="list"]')!.getBoundingClientRect(), o = el.querySelector('[data-pk62="open"]')!.getBoundingClientRect();
+      return { listAbove: l.bottom <= o.top + 1, side: l.right <= o.left + 1 };
+    }, ROOT);
+    console.log(`[PK63-S ${w}]`, JSON.stringify({ s1, s2, stacked }));
+    for (const s of [s1, s2]) {
+      expect(s.doc, `the document at ${w}`).toBeLessThanOrEqual(0);
+      if (s.scroller != null) expect(s.scroller, `the page scroller at ${w}`).toBeLessThanOrEqual(0);
+    }
+    /* Query letters' workspace: side by side at 1100 and up, the list above the open package below */
+    expect(w >= 1100 ? stacked.side : stacked.listAbove, `the list and the open package at ${w}`).toBe(true);
+    await shot(page, `s-${w}`);
+  });
+}
