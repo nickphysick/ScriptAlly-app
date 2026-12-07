@@ -188,10 +188,13 @@ describe("/manuscripts/comps renders", () => {
     /* RE-POINTED (comps v57, 7 Dec): the plain Materials header (no navy header): "Comparable titles", the line
        "1 comparable title for <manuscript>", one button; under it the explainer card. The v46 banner is gone. */
     expect(html, "the navy header is still on the page").not.toContain('data-wsnh-page="comps"');
-    expect(html, "the Materials header did not render").toMatch(/data-mph="title"[^>]*>Comparable titles</);
-    expect(html, "the header's line did not count the comps").toMatch(/data-mph="line"[^>]*>1 comparable title for /);
-    expect(html, "the header's one button").toMatch(/data-mph="add"[^>]*>\+ Add a comp</);
-    expect(html, "the explainer card did not render").toContain("Position your book in the market");
+    /* RE-POINTED (comps v61, 7 Dec): no page header once there is a comp; the opening card leads, its two buttons under
+       its words ("+ Add a comp" filled, "How it works" outlined) and "Hide this" at its corner. */
+    expect(html, "the page header is still on a page with comps").not.toContain('data-mph="header"');
+    expect(html, "the opening card did not render first").toMatch(/data-cp="page"[^>]*><section class="mex cp61-hero" data-mex="card"/);
+    expect(html, "the opening card's heading").toContain(">Comparable titles help position your book in the market</h2>");
+    expect(html, "the card's buttons").toMatch(/data-mex="actions"><button[^>]*class="cp61-b is-p" data-cp="add"[^>]*>\+ Add a comp<\/button><button[^>]*class="cp61-b is-o" data-cp="how"[^>]*>How it works</);
+    expect(html, "the card's close is not “Hide this”").toMatch(/data-mex="close" aria-label="Hide this"/);
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
     expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
     /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon", the podium. */

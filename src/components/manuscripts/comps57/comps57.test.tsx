@@ -17,7 +17,7 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
-import { compsLine57, noticeLead57, NOTICE_REST57 } from "./compsCopy57";
+import { compsLine61, noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
 import { podiumOf } from "../../../lib/compsShelf";
 import { CompsPodium57, PODIUM_NONE57, PODIUM_SUB57 } from "./CompsPodium57";
 import { CompsScout57, SCOUT_FIND57 } from "./CompsScout57";
@@ -100,11 +100,16 @@ describe("the card is one button, with none of v46/v51's parts", () => {
   });
 });
 
-describe("the header line and the notice", () => {
-  it("N comps, M of them out with queries; none out; one comp", () => {
-    expect(compsLine57(12, 4, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out, 4 of them out with queries");
-    expect(compsLine57(12, 0, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out");
-    expect(compsLine57(1, 0, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
+describe("v61: the slim row's line, the opening card's words, and the notice", () => {
+  it("N comps, M of them out with queries; none out: no clause; one comp: no clause, out or not", () => {
+    expect(compsLine61(12, 4, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out, 4 of them out with queries");
+    expect(compsLine61(12, 0, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out");
+    expect(compsLine61(1, 0, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
+    expect(compsLine61(1, 1, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
+  });
+  it("the opening card's words, exactly as the brief gives them", () => {
+    expect(OPEN_HEADING61).toBe("Comparable titles help position your book in the market");
+    expect(OPEN_LINE61).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
   });
   it("the notice's words", () => {
     expect(`${noticeLead57("First go", 5)} ${NOTICE_REST57}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned, so they count.");

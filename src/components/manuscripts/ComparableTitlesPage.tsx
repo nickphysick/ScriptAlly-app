@@ -78,14 +78,14 @@ import "./comps57/comps57.css";
 import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
 import { ExplainerCard } from "../materials/ExplainerCard";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
-import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
+import { closeExplainer, explainerClosed, openExplainer } from "../../lib/explainerCard";
 import { STAGE_COLOURS } from "../../lib/stageColours";
 import "../letters/v5/qlv5.css";
 import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
 import {
-  ADD_COMP57, ADD_FIRST57, FULL_LINE57, COMPS_TITLE57, EXPLAINER_ART57, EXPLAINER_CARD57, EXPLAINER_HEADING57, EXPLAINER_LABEL57,
-  EXPLAINER_LINE57, NOTICE_BUTTON57, NOTICE_REST57, compsEmptyLine57, compsLine57, noticeLead57,
+  ADD_COMP57, ADD_FIRST57, FULL_LINE57, COMPS_TITLE57, EXPLAINER_ART57, EXPLAINER_CARD57, NOTICE_BUTTON57, NOTICE_REST57,
+  compsEmptyLine57, noticeLead57, HIDE_CARD61, HOW61, OPEN_HEADING61, OPEN_LABEL61, OPEN_LINE61, REOPEN61, compsLine61,
 } from "./comps57/compsCopy57";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
@@ -494,8 +494,24 @@ export const ComparableTitlesPage: React.FC<{
   /* v57 header: "N comparable titles for <title>, M of them out with queries"; M is the comps named by a letter with
      at least one sent query */
   const outWithQueries = rows.filter((r) => r.letters.some((l) => l.sent)).length;
-  const headLine = !activeMs || loading ? null : isEmpty ? compsEmptyLine57(activeMs.title) : compsLine57(comps.length, outWithQueries, activeMs.title);
-  const closeCard = () => { closeExplainer(EXPLAINER_CARD57, uid); setCardClosed(true); };
+  const headLine = !activeMs || loading ? null : isEmpty ? compsEmptyLine57(activeMs.title) : null;
+  /* v61: closing the card or opening it again moves focus to what took its place (the link, or the card's "Hide this") */
+  const cardFocus = useRef<"link" | "card" | null>(null);
+  const closeCard = () => { closeExplainer(EXPLAINER_CARD57, uid); cardFocus.current = "link"; setCardClosed(true); };
+  const reopenCard = () => { openExplainer(EXPLAINER_CARD57, uid); cardFocus.current = "card"; setCardClosed(false); };
+  useEffect(() => {
+    const to = cardFocus.current; cardFocus.current = null;
+    if (!to) return;
+    pageRef.current?.querySelector<HTMLElement>(to === "link" ? '[data-cp="reopen"]' : '[data-mex="close"]')?.focus();
+  }, [cardClosed]);
+  /* v61: "+ Add a comp" keeps v57's ceiling: at 100 it says so instead of opening the drawer */
+  const addComp = () => (full ? showToast({ message: FULL_LINE57 }) : openAdd());
+  const addButtons = (
+    <>
+      <button type="button" className="cp61-b is-p" data-cp="add" onClick={addComp}>{ADD_COMP57}</button>
+      <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
+    </>
+  );
   /* the Dashboard's band colours, as Query letters and Versions pass them (lib/stageColours) */
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
@@ -504,13 +520,22 @@ export const ComparableTitlesPage: React.FC<{
       {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
           its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
       <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        <MaterialsPageHeader title={COMPS_TITLE57} line={headLine} attrs={{ "data-cp": "header" }}
-          primary={loading || !activeMs ? null : isEmpty
-            ? { label: ADD_FIRST57, onClick: openAdd, probe: "add" }
-            : { label: ADD_COMP57, onClick: () => (full ? showToast({ message: FULL_LINE57 }) : openAdd()), probe: "add" }} />
+        {/* v61: no page header once there is a comp; the opening card leads */}
+        {listed ? null : (
+          <MaterialsPageHeader title={COMPS_TITLE57} line={headLine} attrs={{ "data-cp": "header" }}
+            primary={loading || !activeMs || !isEmpty ? null : { label: ADD_FIRST57, onClick: openAdd, probe: "add" }} />
+        )}
         {listed && !cardClosed ? (
-          <ExplainerCard label={EXPLAINER_LABEL57} heading={EXPLAINER_HEADING57} line={EXPLAINER_LINE57}
-            art={{ src: EXPLAINER_ART57 }} onHow={() => setHow(true)} onClose={closeCard} />
+          <ExplainerCard className="cp61-hero" label={OPEN_LABEL61} heading={OPEN_HEADING61} line={OPEN_LINE61}
+            art={{ src: EXPLAINER_ART57 }} actions={addButtons} closeLabel={HIDE_CARD61} onClose={closeCard} />
+        ) : null}
+        {listed && cardClosed ? (
+          <div className="cp61-exs" data-cp="slim">
+            <p data-cp="count">{activeMs ? compsLine61(comps.length, outWithQueries, activeMs.title) : null}</p>
+            <button type="button" className="cp61-lnk" data-cp="reopen" onClick={reopenCard}>{REOPEN61}</button>
+            <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
+            <button type="button" className="cp61-b is-p" data-cp="add" onClick={addComp}>{ADD_COMP57}</button>
+          </div>
         ) : null}
         {listed && notice ? (
           <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
