@@ -1,5 +1,10 @@
 [
  {
+  "where": "the fixture's row reaches 773px",
+  "ok": true,
+  "detail": "773"
+ },
+ {
   "where": "after 773px the first tile is fully in view, below the stuck bar",
   "ok": true,
   "detail": "{\"tile\":[126,194],\"bar\":106,\"bottom\":974}"
