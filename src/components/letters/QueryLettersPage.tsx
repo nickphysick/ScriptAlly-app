@@ -13,6 +13,9 @@
  * (`v7/ResultsV7` and v6's table). At 1100px and up the workspace is one window tall (`v7/workspaceSize`).
  * Desktop only: below 768px App.tsx sends the route to Materials on the phone.
  *
+ * Query letters v9 (design-refs/query-letters-v9): the result bars in the stage colours (v7/ResultsV7 `ResultSeg`), and
+ * "How your letters compare" under the workspace (`v9/CompareV9`, lib/queryLettersV9) with two or more live letters.
+ *
  * ⚠️ EVERY FIGURE IS `lib/queryLetters`. "In use" is `inUseLetter`; a query's letter is `resolveLetters`; sent and
  *    asked-for-more are `letterFacts`; the notice is `unpickedQueries`; what a letter includes is `letterIncludes`; the
  *    header's line is `lettersHeaderLine`.
@@ -56,6 +59,8 @@ import { IncludesBlock, LetterRow, LetterTray, WorkspaceSkeleton, type RenameSta
 import { QueriesTable } from "./v6/DeskResults";
 import { CompsBlockV7, LetterBand, LetterFileBlockV7, type LetterTab } from "./v7/LettersV7";
 import { HeroV7, QueriesBand, ResultsLineV7 } from "./v7/ResultsV7";
+import { CompareV9, type CompareColumn } from "./v9/CompareV9";
+import { compareOrder, showCompare } from "../../lib/queryLettersV9";
 import "./v5/qlv5.css";
 import "./v6/qlv6.css";
 import "./v7/qlv7.css";
@@ -448,6 +453,21 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     setTab(t);
   };
 
+  /* v9: "How your letters compare" — the live letters only, in its own fixed order (never the list's) */
+  const compareCols = useMemo((): CompareColumn[] => {
+    if (!showCompare(live)) return [];
+    return compareOrder(ordered.map((l, at) => {
+      const f = facts.get(l.id);
+      return {
+        id: l.id, name: l.versionName, sent: f?.sent ?? 0, more: f?.more ?? 0, at, inUse: l.id === use?.id,
+        groups: f ? resultGroups(f, rows) : { full: 0, partial: 0, waiting: 0, closed: 0 },
+        includes: letterIncludes(l), comps: namedOf(l.compIds),
+      };
+    }));
+  }, [live, ordered, facts, rows, use, namedOf]);
+  /* a column's name: that letter on "The letter" tab, the workspace's top brought into view */
+  const openFromCompare = (id: string) => { setTab("letter"); select(id); };
+
   const desk = selLetter ? (
     <section className="ql7-desk sp-rc" data-ql6="desk" data-ql7="desk" data-id={selLetter.id} data-tab={tab} aria-label={selLetter.versionName}>
       <div className="ql7-in sp-rc-in">
@@ -519,6 +539,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
           {desk ?? <div className="ql6-day1" data-ql6="day-one"><DayOne /></div>}
         </div>
       )}
+      {!loading && compareCols.length ? <CompareV9 cols={compareCols} active={active} onOpen={openFromCompare} /> : null}
       {pop?.kind === "att" && pop.q.sentLetterFile ? (
         <QlPop anchor={pop.anchor} label="The letter you sent" data="att-pop" onClose={() => setPop(null)}>
           <p><b>{pop.q.sentLetterFile}</b><br />The letter {firstOf(pop.q)} got.</p>

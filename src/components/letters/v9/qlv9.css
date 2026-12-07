@@ -1,0 +1,66 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Query letters v9, Phase 2 — "How your letters compare" (design-refs/query-letters-v9: `.cmp`, `.cc-l`, `.ccl`, as the
+ * last rules in the ref's sheet leave them). The frame and inner panel are primitives.css `.sp-rc` › `.sp-rc-in`, the
+ * open letter's; the band is the blue-grey "With you" band (`--ql7-blue`, lib/stageColours, set on the page root).
+ * Every rule is under `.ql7p` (this page's root) and `.ql9-*`, so nothing else on the app changes.
+ */
+.ql7p .ql9-cmp { margin-top: 32px; container: ql9cmp / inline-size; }
+.ql7p .ql9-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap;
+  box-sizing: border-box; min-height: 60px; padding: 12px 18px 12px 26px; background: var(--ql7-blue);
+}
+.ql7p .ql9-band h3 { font-size: 23px !important; line-height: 1.2 !important; }
+.ql7p .ql9-lead { padding: 20px 26px 4px; font-size: 17px; line-height: 1.45; color: #3d332d; }
+.ql7p .ql9-lead b { font-weight: 600; color: var(--sp-ink); }
+
+/* the arrows and the count: only rendered when there are more letters than fit */
+.ql7p .ql9-nav { display: flex; align-items: center; gap: 8px; }
+.ql7p .ql9-nav > span { margin-right: 6px; font: 600 15px/1 var(--sp-serif); color: #3d4a5f; white-space: nowrap; }
+.ql7p .ql9-go {
+  width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite);
+}
+.ql7p .ql9-go:disabled { opacity: .35; cursor: default; }
+.ql7p .ql9-go:not(:disabled):hover { background: var(--sp-anthracite); color: #f4eee5; }
+
+/* the strip: one column per letter, as many at once as the card's width allows, snapping to column edges, no scrollbar */
+.ql7p .ql9-strip {
+  --per: 4;
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / min(var(--per), var(--n)));
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 0 12px; padding: 14px 0 18px;
+}
+.ql7p .ql9-strip::-webkit-scrollbar { display: none; }
+@container ql9cmp (max-width: 879.98px) { .ql7p .ql9-strip { --per: 3; } }
+@container ql9cmp (max-width: 639.98px) { .ql7p .ql9-strip { --per: 2; } }
+@container ql9cmp (max-width: 419.98px) { .ql7p .ql9-strip { --per: 1; } }
+.ql7p .ql9-col { min-width: 0; padding: 8px 16px; border-left: 1px solid #ece5da; scroll-snap-align: start; }
+.ql7p .ql9-col:first-child { border-left: 0; }
+
+/* the name: the disc, the name in typewriter, "In use" beside it */
+.ql7p .ql9-name { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.ql7p .ql9-name .ql6-li { width: 40px; height: 40px; }
+.ql7p .ql9-name-w { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.ql7p .ql9-name-t { font: 400 19px/1.25 var(--sp-type); color: var(--sp-ink); overflow-wrap: anywhere; }
+.ql7p .ql9-name:hover .ql9-name-t { text-decoration: underline; text-underline-offset: 4px; }
+.ql7p .ql9-name .ql6-use { height: 24px; padding: 0 10px; font-size: 13px; }
+
+/* "{m} of {n} asked for more" and the slim bar; no box round them */
+.ql7p .ql9-res { display: grid; gap: 10px; margin: 14px 0 4px; }
+.ql7p .ql9-fig { font-size: 16px; color: #3d4a5f; white-space: nowrap; }
+.ql7p .ql9-fig b { font: 400 28px/1 var(--sp-type); color: var(--sp-ink); }
+.ql7p .ql9-res .ql7-sbar { height: 12px; }
+.ql7p .ql9-res .ql7-sbar i:first-child { border-radius: 6px 4px 4px 6px; }
+.ql7p .ql9-res .ql7-sbar i:last-child { border-radius: 4px 6px 6px 4px; }
+.ql7p .ql9-res .ql7-sbar i:only-child { border-radius: 6px; }
+.ql7p .ql9-unsent { height: 2px; margin: 5px 0; border-radius: 7px; background: repeating-linear-gradient(90deg, #e4dccf 0 6px, transparent 6px 12px); }
+
+/* "What it includes" and "Comps it mentions", read-only */
+/* three classes: the page's heading reset (`.ql5p :is(h1, h2, h3, h4, p):not(…)`, qlv5.css) would otherwise zero the margin */
+.ql7p .ql9-col .ql9-h4 { margin: 18px 0 6px; font: 400 17px/1.2 var(--sp-type); color: var(--sp-ink); }
+.ql7p .ql9-col .ql6-parts li { min-height: 32px; padding: 4px 0; font-size: 15.5px; gap: 10px; }
+.ql7p .ql9-col .ql6-none { font-size: 15.5px; }
+.ql7p .ql9-col .ql9-ch { min-height: 34px; padding-right: 12px; font-size: 15px; }
