@@ -10,7 +10,8 @@
  *
  * ⚠️ THE TOGGLE IS NOT SAVED: it starts off on every visit (VV11-4). The page owns it in plain state.
  * ⚠️ NOTHING HERE WRITES. Selecting a tile only selects it (VV11-3).
- * ⚠️ NAVY ON A TILE'S DISC MEANS SELECTED; THE PILL MEANS IN USE.
+ * ⚠️ THE TILE TAKES QUERY LETTERS' ROW EXACTLY (v11.1 ruling 6): selected = the navy row and its pointer; the navy disc
+ *    (`.on`) and the pill mean in use, as on Query letters.
  */
 import React from "react";
 import type { V2Version } from "../../../lib/bookVersions";
@@ -32,14 +33,14 @@ export interface V11ListProps {
   picture?: boolean;
 }
 
-/** a version's numbered disc: blush, navy with a cream numeral when selected (Query letters' `.ql6-li`, `.on`) */
+/** a version's numbered disc: blush; `.on` navy with a cream numeral (Query letters' `.ql6-li`, `.on`) */
 export const NumDisc: React.FC<{ n: number; on?: boolean }> = ({ n, on }) => (
   <span className={`ql6-li v11-no${on ? " on" : ""}`} aria-hidden="true" data-vv11="disc">{n}</span>
 );
 
 export const V11Tile: React.FC<{ v: V2Version; n: number; more: number; sent: number; inUse: boolean; selected: boolean; onSelect?: () => void }> = ({ v, n, more, sent, inUse, selected, onSelect }) => (
   <button type="button" className="ql6-vr v11-vr" data-vv11="tile" data-id={v.id} aria-pressed={selected} onClick={onSelect}>
-    <NumDisc n={n} on={selected} />
+    <NumDisc n={n} on={inUse} />
     <span className="ql6-vr-n"><span data-vv11="tile-name">{v.name}</span>{inUse ? <UsePill /> : null}</span>
     <span className="ql6-vr-s" data-vv11="tile-line">{askedFor(more, sent)}</span>
   </button>

@@ -34,13 +34,7 @@
 }
 /* a tile's number in its disc (the disc is Query letters' `.ql6-li`; `.on` is navy) */
 .vv11 .v11-no { padding-top: 2px; font: 400 20px/1 var(--sp-type) !important; }
-/* selected: white with a navy ring and a navy disc (the brief), never Query letters' navy row or its pointer */
-.vv11.ql6p .ql6-vr[aria-pressed="true"] { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 2px var(--sp-anthracite), 0 16px 28px -18px rgba(42, 58, 82, .55); }
-.vv11.ql6p .ql6-vr[aria-pressed="true"]::after { display: none; }
-.vv11.ql6p .ql6-vr[aria-pressed="true"] .ql6-vr-s { color: var(--ql6-mut); }
-.vv11.ql6p .ql6-vr[aria-pressed="true"] .ql6-li.on { background: var(--sp-anthracite); color: #f4eee5; box-shadow: none; }
-.vv11.ql6p .ql6-vr[aria-pressed="true"] .ql6-use { background: var(--sp-anthracite); color: #f4eee5; }
-.vv11.ql6p .ql6-vr[aria-pressed="true"]:focus-visible { outline-color: var(--sp-anthracite); }
+/* selected: Query letters' selected row exactly (qlv6.css `.ql6p .ql6-vr[aria-pressed="true"]`) — no override here (v11.1 ruling 6) */
 /* the tree: the reference's guide cells, 30px each, a 2px #b7ad9f line dropping from the parent and turning into the tile */
 .vv11 .v11-row { display: flex; align-items: stretch; min-width: 0; }
 .vv11 .v11-row > .ql6-vr { flex: 1; min-width: 0; }
