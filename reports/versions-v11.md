@@ -312,3 +312,154 @@ Questions:
 5. The first save makes two tiles (Original plus the new version). Is that what you want, or should the Original stay
    out of the list until it has been sent?
 6. Should the selected tile keep the brief's white tile with a navy ring (as now), or take Query letters' navy row?
+
+## 9. Versions v11.1 — follow-ups and rulings (7 Dec)
+
+Branch `versions-v11` and the new dev line
+`dev/line-…-qlv71-vv11-qlv72-vv111` both point at `526fcdd1a` (the report commit after this section is added to both).
+Dev serves **`index-DAhzt4X7.js`** (built from a clean checkout of `526fcdd1a`; the served hash matches the build, and
+the served chunks carry `data-fold="hide"`, "Saved ", `.vv11,.mov` and `.pk39-wpg>.wpg-scroll>.p41`). **main and prod
+are untouched**: no commit on `main`, `release/live-1` still `1558cc7cf`, no prod deploy, no rules deploy.
+
+### 9.1 False premises
+
+1. **"Move the wider-margins commit onto `versions-v11`" — the switch it uses does not exist there.** `MATERIALS_MARGINS`
+   lives in Query letters v7.1 (`materialsMargins.ts`), which the branch did not have. A cherry-pick would not compile,
+   so the dev line tip (`6af38994e`: v7.1's three commits and the margins commit) was merged into the branch.
+2. **Dev had moved on.** While v11.1 was being built, dev was redeployed from the Query letters v7.2 line
+   (`…-vv11-qlv72`, `index-DycXWhFz.js`). To keep ruling 2's agreement, that line was merged into the branch too, and the
+   new dev line is the branch tip. v7.2 starts Query letters' cool page at the tab bar, which made fix A cover Query
+   letters as well (premise 5).
+3. **Ruling 4 is already how it is built.** `firstMonthDay` takes the earliest of the live save months and the batch
+   months. Only VV11-10 changed. The fixture had no case where the save month is strictly earlier: vv7-gap's Original
+   was saved 1 June with its first query on 2 June, the same month. It is now saved on 28 May; its query dates are
+   unchanged.
+4. **No lock asserted the white tile with a navy ring** (ruling 6). VV11-3 gains a check instead: every paint of the
+   selected tile equals Query letters' selected row, read in the same run. Taking Query letters' style exactly also
+   meant taking its disc rule: the navy disc (`.on`) now marks the version **in use**, as it marks the letter in use;
+   v11 had it mark the selected tile.
+5. **Fix A: "which element is wrong on Versions" — it is the tab, and Versions is not the only one.** Step 0, on the
+   dev line, the active tab's fill against what is painted directly under it (`reports/versions-v11/recon-v11-1.json`,
+   six widths; `recon-v11-1-col.json`):
+
+   | Tab | Tab fill | Sheet under it | Equal? |
+   |---|---|---|---|
+   | Overview | #f2eee8 (`--ws-page`) | #f5f5f3 (`.mov`'s own ground) | no |
+   | Manuscripts | #f2eee8 | #f2eee8 (the window) | yes |
+   | Versions | #f2eee8 | #f5f5f3 (`.ql5p`'s ground, from the bar down) | **no** |
+   | Query letters | #f2eee8 | #f2eee8 for 28px (the window), then #f5f5f3 | yes, by the strip |
+   | Comparable titles | #f2eee8 | #f2eee8 | yes |
+   | Packages | **#fbf9f5** (`--ws-sheet`) | #f2eee8 (the window) | **no** |
+
+   **The cause** is the shell's list of pages that paint their own ground (`inkShell.css`, shell tabs v2). The tab takes
+   `--ws-page` unless the page is on that list:
+   - Versions v11 borrows Query letters' `.ql5p` root, which paints `--ws-ground-cool`, and Versions is not on the list.
+     The list still names Query letters' retired `.qlp`. Query letters itself escaped only because its page began 28px
+     down the sheet.
+   - Overview (`.mov`) was never on the list.
+   - Packages is on it as `.pk39-wpg`, but its gradient paints only while its scroller holds the old `.p41` layout. v62's
+     page doesn't, so the tab was whiter than the sheet.
+6. **Fix C: the chip's overlap is the fit's arithmetic, not a fixed width alone.** The chip's slot moved to the left of
+   Search in Add an agent v2. The tab fit (`FolderTab` `fit`) still read it as standing to the right of the field, so it
+   gave the tabs the chip's room. Step 0, where the chip overlapped a tab on the dev line (rail; only Manuscripts and
+   Versions have a guide chip):
+
+   | Width | Manuscripts | Versions |
+   |---|---|---|
+   | 1512 | Packages by 93px | Packages by 67px |
+   | 1440 | Comparable titles 46, Packages 117 | Comparable titles 20, Packages 117 |
+   | 1366 | none (chip narrower: 79px) | Packages by 83px |
+   | 1280 | Packages by 56px | Comparable titles 50, Packages 117 |
+   | 1200 | Packages by 15px (folded 38px square) | Packages by 15px (folded) |
+   | 1100 | none | none |
+
+   Overview, Query letters, Comparable titles and Packages have no chip.
+7. **The shell's own fold locks were already partly red on the dev tip, before fix C.** ST2.1-F1 cannot hold at 1100:
+   six named Materials tabs need 868px against 697px of room even with no chip. ST2.1-F3 was red with the sidebar
+   pinned. Re-pointing them (9.3) was forced by fix C, but they were not green to begin with.
+
+### 9.2 Rulings and fixes, with commits
+
+| Item | What changed | Commit |
+|---|---|---|
+| Ruling 1: one-row navy bar | Unchanged. The bar is `flex-wrap`, so it wraps only when its content cannot fit (in the 1280 shots the open card is too narrow and its tabs go to a second row; at 1512 it is one row). | — |
+| Ruling 2: margins on the branch | The dev line tip merged into `versions-v11` (premise 1); later the v7.2 line too (premise 2). VV11-1 6/6 on the branch and on the new line. | `135870f5c`, `10bce00b3` |
+| Ruling 3: QL71-M2's Versions case | Re-pointed, not retired: a committed baseline of Versions v11 with the wider margins (`tests/e2e/fixtures/ql71-versions-v11`: edges and shots at 1920, 1440 and 1288), read on every run instead of only with `QL71_BASE`. `QL71_VBASE_WRITE=1` re-takes it. | `50fc46312` |
+| Ruling 4: first column | No code change (premise 3); VV11-10 asserts one case each way, and the vv7-gap fixture save moved to 28 May. | `50fc46312` |
+| Ruling 5: first save | VV11-14 now expects two tiles, the "2 versions" header row and "When they went". | `50fc46312` |
+| Ruling 6: selected tile | v11's white-tile override deleted; Query letters' selected row paints it; disc `.on` = in use (premise 4). | `230fdbbcd` |
+| Fix A: tab colour | `.vv11` and `.mov` join the cool rule. The Packages rule now names `.pk39-wpg > .wpg-scroll > .p41` (the painted ground). Once v7.2 landed, `.ql5p` joined the cool rule as well. | `330f5c00c`, `5fc77b587` |
+| Fix B: "Saved {date}" | No word count: "Saved {date}". With one: "{words} words · saved {date}". | `ac838542e` |
+| Fix C: the chip | The fit gives up the slot's width in each fold state. The ladder is: Search folds, the chip drops its label (ring and "{n} of {N}" stay), the chip hides, and only then may a tab lose its name. The folded label and the hidden chip are `position: absolute; visibility: hidden`, so the fit can still read their widths. `PILL_FOLD_W` and the 38px square are deleted. | `330f5c00c` |
+| Screenshots | 1512 and 1280, re-taken on `5fc77b587` (the dev line's code). | `526fcdd1a` |
+
+Where the chip now sits (VV11-19's readings):
+- **Rail:** at 1512 the chip is named, and Search folds to make room for it. At 1280 and 1100 it is hidden.
+- **Pinned:** hidden at all three widths.
+- **Widening from 1100 (ST2.1-F4):** the chip comes back as its ring and count at 1364, its label returns at 1478,
+  and Search stays folded through 1512.
+
+### 9.3 Locks, red then green
+
+The red counts are from ledgers under `reports/versions-v11/ledger/`: the `mut-v11-1-*` files and
+`mut-VV11-17q-VV11-17.json`. Every mutation is injected into the page; `src/` is untouched.
+
+| Lock | Mutation | Red | Green |
+|---|---|---|---|
+| VV11-3 (+ruling 6, key `VV11-3s`) | v11's white tile and no pointer, put back | 8/11: tile, pointer, name paint differ from Query letters' | 11/11 |
+| VV11-10 (ruling 4, `VV11-10a`, `VV11-10b`) | (a) drop the save month's column; (b) drop the two batch-only months | 8/10: (a) opens on June, not May; (b) opens on May, not March | 10/10 |
+| VV11-14 (ruling 5, `VV11-14`; `VV11-14b` keeps v11's break) | hide the header row and the section after the first save | 6/9: header row, "When they went" (and 14b's one-version check) | 9/9 |
+| VV11-17 (fix A) | Versions' tab back to `--ws-page` (today's colour) | 22/24: Versions at 1512 and 1280 | 24/24 |
+| VV11-17 (`VV11-17q`, after v7.2) | Query letters' tab back to `--ws-page` | 22/24: Query letters at 1512 and 1280 | 24/24 |
+| VV11-18 (fix B) | lower-case "saved" | 2/4: "saved 7 Dec" | 4/4 |
+| VV11-19 (fix C) | the chip forced visible at its fixed 192px | 27/37: overlaps Packages, Comparable titles, Query letters, Versions | 37/37 |
+| QL71-M2 versions (ruling 3) | `QL71_BREAK=margins` (no wider margins) | 3/3 widths red: 32px against the baseline's 96px | 3/3, 0 px difference |
+| ST2.1-F1 (re-pointed: Search folded, chip hidden, nothing over a tab, at 1100) | the chip drawn whole | red: drawn 191.9px, overlaps three tabs | green |
+| ST2.1-F3 (re-pointed: rail named with Search folded; pinned hidden) | rail: label forced off; pinned: drawn whole | red both modes | green |
+| ST2.1-F4 (re-pointed: the chip comes back, then its label, then Search) | both folds forced | red: at 1512 not named; the rung never seen | green |
+
+Also changed: `searchFold.test.ts` reads the new fold CSS and a level-3 case.
+
+### 9.4 Results
+
+Each of these runs is on the branch, through the slot.
+- **VV11:** all 19 locks green. On the merged code (v7.2 in) they were green again: 15 passed, 1 skipped (the screens).
+- **Kept Versions locks:** VV7/VV8/VV9 10 passed. In the first combined run their seed hit the emulator's transient
+  `2 UNKNOWN` write error; the rerun was clean.
+- **Query letters:** QL7, QL7.1 (with the re-pointed Versions case) and QL7.2 S/E/T all passed. QL6 is retired for
+  the whole file (by Query letters v7), so it always skips. That was true in v11 too: v11's "v6/v7: 24 passed" was v7's
+  tests. QL72-O and QL72-P need `QL72_BASE`, which is not committed, so they were not run.
+- **Shell:**
+  - ST2.1: 8 passed.
+  - ST2-B4 (one fill under the bar on every route): green.
+  - SNV3: all passed.
+  - 12 older shell checks are red on surfaces this work does not touch. I did not re-run them on the tip, so the
+    following are readings of their errors:
+    - S6 on /plans, /help and /dashboard.
+    - C1 reads "0 tabs" on one-page places.
+    - ST2-B1…B5's proof that its mutation turns red on Letters and the Dashboard (Letters' tab colour is not changed
+      by v11.1).
+    - C2 at 1100 on Query letters: six named tabs cannot fit there, and that page has no chip.
+    - The shellV2 S1–S4, B1 and B2/B3 preconditions find their bands and banners absent.
+- **Typecheck and build:** `tsc` clean; build clean (the chunk-size note only).
+- **Vitest:** 14,583 passed, 1 failed: the known `todoNudgeClosePhase6`, which is not ours.
+
+### 9.5 Screenshots (dev line code, 1512 and 1280)
+
+`reports/versions-v11/shots/` (re-taken on `5fc77b587`; `526fcdd1a` adds only the shots):
+- `everyday-*`, `workspace-*`, `results-*`, `connect-*`, `batches-*`, `archived-*`, `two-*`
+- `day-one-*` and its four picture shots
+- `query-letters-*`, for beside Query letters
+
+They show the wider margins, the selected tile as Query letters' navy row, the Versions tab in the sheet's colour, and
+the chip clear of the tabs. The Query letters v7.1 baseline shots of Versions (`tests/e2e/fixtures/ql71-versions-v11`)
+are at 1920, 1440 and 1288. At 1440 the chip shows as its ring and "1 of 4".
+
+### 9.6 Not done
+
+- Fix A changed the tab colour on three Materials tabs beyond Versions: Overview and Query letters are now cool, and
+  Packages is now `--ws-page`. VV11-17 requires that, but it is a visible change on pages outside Versions.
+- Fix C hides the guide chip at 1280 and below (rail) and at 1512 and below (pinned). Six named tabs leave no room for
+  it there, so those pages have no way into the guide at those widths.
+- The 12 older shell reds above were not re-run on the dev tip, so "pre-existing" is a reading of their errors, not a
+  measurement.
