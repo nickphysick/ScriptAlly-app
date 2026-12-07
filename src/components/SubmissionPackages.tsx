@@ -47,7 +47,6 @@ import { Pk63Chart } from "./packages/v63/Pk63Chart";
 import { Pk65Landing } from "./packages/v65/Pk65Landing";
 import { CARD_HEADING, CARD_LABEL, CARD_LINE, HOW_BUTTON, NEW_BUTTON, PAGE_H1, YOURS_HEADING, howOn, liveLink, retiredLink, withHow } from "../lib/packagesV65";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
-import { portOf } from "./letters/v7/workspaceSize";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
 import "./packages/v26/pk40.generated.css";
@@ -134,8 +133,14 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     });
   };
   /* ── v65 · How it works is a page (`?how=1`), shown in place of the workspace, which stays mounted underneath ── */
-  /* the page's scroller, measured (the grid's `.wpg-scroll`, or the stage that scrolls the Materials pages) */
-  const scroller = () => (rootRef.current ? portOf(rootRef.current).port : null);
+  /* the page's scroller: the nearest ancestor that really scrolls. ⚠️ Not `.wpg-scroll` by class (nor portOf, which
+     returns it when it exists): on this route it does not scroll — the stage above it does — so a position saved there is
+     always 0 (measured, pk65.measure M8). */
+  const scroller = (): HTMLElement | null => {
+    let p = rootRef.current?.parentElement ?? null;
+    while (p && !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p = p.parentElement;
+    return p;
+  };
   const howAsked = howOn(location.search);
   /** where the workspace was when How it works opened, and whether this page pushed the address (so Back can pop it) */
   const howFrom = useRef<{ y: number; pushed: boolean } | null>(null);
@@ -181,14 +186,16 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (pending.step) setFirstStep({ id: p.id, step: pending.step });
       toDesk(null);
     } else if (pending.step && current) setFirstStep({ id: current.id, step: pending.step });
-    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes) */
+    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes).
+       v65: and wait for every collection — the open package's queries table sits above the chart in one view, and it
+       fills in after the packages, so a scroll taken earlier lands ~450px short (measured, pk63.measure PK63-C). */
     if (pending.track) {
       const chart = part("table");
-      if (!chart) return;
-      chart.scrollIntoView({ block: "start" });
+      if (!chart || !collectionsReady) return;
+      requestAnimationFrame(() => chart.scrollIntoView({ block: "start" }));
     }
     setPending(null);
-  }, [pending, msPkgs]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pending, msPkgs, collectionsReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goQueries = (ids: string[]) => navigate({ pathname: "/queries", search: ids.length ? `?ids=${encodeURIComponent(ids.join(","))}` : "" });
   const goComps = () => navigate("/manuscripts/comps");

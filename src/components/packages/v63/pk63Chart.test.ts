@@ -43,7 +43,9 @@ describe("v63 chart", () => {
     expect(page).toContain("<Pk63Chart ");
     expect(src).toContain('data-pk62="table"');
     expect(page).toContain('const chart = part("table");');
-    expect(page).toContain("chart.scrollIntoView({ block: \"start\" });");
+    /* v65: the scroll waits for every collection (the open package's queries table above the chart fills in after the packages) */
+    expect(page).toContain("if (!chart || !collectionsReady) return;");
+    expect(page).toContain('requestAnimationFrame(() => chart.scrollIntoView({ block: "start" }));');
   });
   it("the chart: every live package, then every retired one that went out", () => {
     expect(page).toContain("[...live, ...retired.filter((p) => d.info(p).counts.sent > 0)]");

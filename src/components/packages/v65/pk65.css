@@ -70,7 +70,8 @@
 .pk65 .pk65-fb { display: flex; gap: 2px; height: 30px; border-radius: 8px; overflow: hidden; }
 .pk65 .pk65-fb i { display: grid; place-items: center; min-width: 26px; font: 600 14px/1 var(--sp-serif); font-style: normal; color: var(--sp-ink); }
 /* the hero: the package in use, another behind it */
-.pk65 .pk65-f1 { position: relative; max-width: 500px; margin: 0 auto; padding: 26px 0 0; }
+/* ⚠️ the card behind overhangs by 28px (10 at ≤1300): the picture is capped so the overhang stays inside its frame (M7) */
+.pk65 .pk65-f1 { position: relative; max-width: min(500px, calc(100% - 56px)); margin: 0 auto; padding: 26px 0 0; }
 .pk65 .pk65-f1-back {
   position: absolute; top: 0; right: -28px; left: 60px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; align-content: start;
   gap: 12px; height: 120px; padding: 14px 18px; border-radius: 20px; background: #fbf9f5; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08);
@@ -96,7 +97,8 @@
 .pk65 .pk65-f2-p b { margin-top: 8px; font: 400 22px/1.2 var(--sp-type); color: var(--sp-ink); text-wrap: balance; }
 .pk65 .pk65-f2-p em { font-style: normal; font-size: 15px; color: #6b6058; }
 /* "Attach it." */
-.pk65 .pk65-f3 { display: grid; gap: 12px; max-width: 520px; margin: 0 auto; }
+/* ⚠️ the new row reaches 14px past each side: the picture is capped so it stays inside its frame (M7) */
+.pk65 .pk65-f3 { display: grid; gap: 12px; max-width: min(520px, calc(100% - 28px)); margin: 0 auto; }
 .pk65 .pk65-f3-r { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
 .pk65 .pk65-f3-r.new { margin: 0 -14px 6px; padding: 20px 22px; box-shadow: 0 0 0 2px var(--sp-anthracite), 0 22px 40px -30px rgba(28, 19, 15, .5); }
 .pk65 .pk65-f3-r .pk65-qi { flex: none; width: 38px; height: 38px; font: 600 13px/1 var(--sp-serif); }
@@ -133,7 +135,9 @@
   background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .07), 0 18px 32px -24px rgba(28, 19, 15, .5);
 }
 .pk65 .mex.pk65-exh .mex-img { flex: none; width: 132px; height: 132px; margin: -10px 0 -10px -4px; }
-.pk65 .mex.pk65-exh .mex-in { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; }
+/* the words and the buttons share one row at 1512 even with a classic (8px) scrollbar: the reference fits them with 0px to
+   spare (544 + 32 + 332 = 908 of 908), so the gap is 24 and each button's sides 18 (the reference's 32 and 22) — 16px slack */
+.pk65 .mex.pk65-exh .mex-in { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; }
 .pk65 .mex.pk65-exh .mex-t { flex: 0 0 auto; min-width: auto; max-width: 100%; }
 .pk65 .mex.pk65-exh .mex-t > .mex-h { font-size: 25px !important; white-space: nowrap; }
 .pk65 .mex.pk65-exh .mex-t > .mex-p { font-size: 17.5px; white-space: nowrap; }
@@ -143,7 +147,7 @@
   .pk65 .mex.pk65-exh .mex-t > .mex-h, .pk65 .mex.pk65-exh .mex-t > .mex-p { white-space: normal; }
 }
 .pk65 .pk65-mb {
-  display: inline-flex; align-items: center; justify-content: center; height: 45px; padding: 0 22px; border: 0; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center; height: 45px; padding: 0 18px; border: 0; border-radius: 10px;
   font: 600 18px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
 .pk65 .pk65-mb.is-p { background: var(--sp-anthracite); color: #fff; }
