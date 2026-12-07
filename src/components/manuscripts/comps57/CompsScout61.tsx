@@ -9,7 +9,8 @@
  * and the example find as the top card of a stack (a white head, no tint). Open or closed is not remembered.
  *
  * ⚠️ THE EXAMPLE IS A PICTURE. Its Verified pill, ring, "Add to my list", "Query now" and "Example only" are spans in
- *    one `role="img"` block with one name, so none of them is a Tab stop or a node in the accessibility tree, and the
+ *    one `role="img"` block with one name, its inner card `aria-hidden` (Chrome's tree otherwise still lists an image's
+ *    text children), so none of them is a Tab stop or a node in the accessibility tree, and the
  *    block takes no clicks (`pointer-events: none`). No "1 of 5", no arrows. Lock: P9.
  * ⚠️ NO NAVY BAND, NO SAND STRIP, NO PALE-BLUE BLOCK anywhere in it (v57's are retired with CompsScout57).
  */
@@ -70,7 +71,7 @@ export const CompsScout61: React.FC<{ asked: boolean; onTell: () => void; initia
           </ul>
           {/* ⚠️ A PICTURE OF A FIND: one name, no Tab stops, no clicks */}
           <div className="cp61-stk" role="img" aria-label={SCOUT_EXAMPLE_NAME61} data-cp="scout-example">
-            <div className="cp61-fd">
+            <div className="cp61-fd" aria-hidden="true">
               <div className="cp61-fd-h">
                 <span className="ql6-li cp57-li"><Ic46 n="book" /></span>
                 <div className="cp61-fd-t"><b data-cp="scout-example-title">{f.title}</b><em>{`${f.author} · ${f.year}`}</em></div>

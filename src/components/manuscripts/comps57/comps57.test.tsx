@@ -19,6 +19,7 @@ import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
 import { compsLine61, noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
+import { CompsLibrary57 } from "./CompsLibrary57";
 import { CompsScout61, SCOUT_EXAMPLE_NAME61, SCOUT_FIND61 } from "./CompsScout61";
 
 const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
@@ -168,5 +169,22 @@ describe("P9 (unit) · the slim Scout: one row; the example behind a link, and a
     expect(open).toContain(`<b>Why it matches</b><p>${SCOUT_FIND61.why}</p>`);
     expect(open).toContain(">Example only</i>");
     expect(open).not.toMatch(/ql7-band|cp57-sband|cp57-sst|cp57-fd-w|\bAI\b/);
+  });
+});
+
+describe("P8 (unit) · the dashed tile ends the last group, and is absent at the ceiling", () => {
+  const item = (k: keyof typeof SEEDED) => { const r = row(k); return { row: r, m: matchComp(r.comp, MS46, NOW), current: false }; };
+  const items = [item("tidewater"), item("salt")];
+  const lib = (onAdd: (() => void) | null) => renderToStaticMarkup(
+    <CompsLibrary57 items={items} groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
+      shownCount={2} show="all" group="rec" sort="match" find="" findRef={null}
+      onShow={() => undefined} onGroup={() => undefined} onSort={() => undefined} onFind={() => undefined} onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
+  it("one tile, after the last card of the last group", () => {
+    const html = lib(() => undefined);
+    expect(html.match(/data-cp="add-tile"/g)).toHaveLength(1);
+    expect(html).toMatch(/data-group="b">[\s\S]*data-cp="card"[\s\S]*data-cp="add-tile"[^>]*>[\s\S]*<b>Add a comp<\/b><\/button><\/div><\/div>/);
+  });
+  it("at the 100 ceiling (onAdd null): no tile", () => {
+    expect(lib(null)).not.toContain('data-cp="add-tile"');
   });
 });
