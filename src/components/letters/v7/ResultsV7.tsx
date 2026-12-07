@@ -13,6 +13,10 @@
  *     number in typewriter, the label in lower case.
  *   - The sand band is "Expected back"'s band (STAGE_COLOURS.queried.band).
  *
+ * Query letters v7.1 (design-refs/query-letters-v7-1 `.rln`) — `ResultsLineV7`, the line under "The letter" tab's three cards:
+ * the hero card's colour, "{m} of {n} asked for more" (the same two numbers as the hero), a slim bar in the same four
+ * groups and colours, and "See results →", which switches to the Results tab. Nothing sent: "Not sent yet", no bar.
+ *
  * ⚠️ THE FOUR GROUPS ARE HOW FAR EACH QUERY GOT (Nick, 6 Dec; `resultGroups`), so full + partial is "asked for more".
  * ⚠️ NOTHING HERE WRITES.
  */
@@ -67,5 +71,21 @@ export const QueriesBand: React.FC<{ sent: number; attached: number }> = ({ sent
   <div className="ql7-qband" data-ql7="qband">
     <h3 className="ql6-h">Queries it&rsquo;s gone with</h3>
     {sent ? <span data-ql6="attached-line">{attachedOfLine(attached, sent)}</span> : null}
+  </div>
+);
+
+/** the results line under "The letter" tab's cards (v7.1); `onSee` switches to the Results tab */
+export const SEE_RESULTS = "See results \u2192";
+export const ResultsLineV7: React.FC<{ sent: number; more: number; groups: Record<ResultGroup, number>; onSee: () => void }> = ({ sent, more, groups: g, onSee }) => (
+  <div className="ql7-rln" data-ql7="rln" data-sent={sent} data-more={more}>
+    {sent ? (<>
+      <p data-ql7="rln-stmt"><b>{more}</b> of <b>{sent}</b> asked for more</p>
+      <div className="ql7-sbar" role="img" aria-label={resultBarLabel(g)} data-ql7="rln-bar">
+        {RESULT_GROUPS.map((k) => (g[k] ? <i key={k} className={`ql7-k-${k}`} style={{ flex: g[k] }} data-ql7="rln-part" data-k={k} data-n={g[k]} /> : null))}
+      </div>
+    </>) : (<>
+      <p data-ql7="rln-stmt">Not sent yet</p><span className="ql7-rln-sp" />
+    </>)}
+    <button type="button" className="ql7-sea" data-ql7="see" onClick={onSee}>{SEE_RESULTS}</button>
   </div>
 );

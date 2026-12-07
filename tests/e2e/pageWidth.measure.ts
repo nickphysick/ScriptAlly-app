@@ -28,7 +28,10 @@ const CAP = 1660 - 2 * GUTTER;
  * the visible page because every workspace page stays mounted. `col` names an element INSIDE the page; the column is
  * the content box of the scroller's child that holds it.
  */
-const PAGES: { route: string; col: string; blocks: string[] }[] = [
+/** Query letters v7.1 (6 Dec): a page with the Materials margin switch on (`MATERIALS_MARGINS`) has clamp(24px, 7.5vw, 96px)
+ *  each side at 768 and up in place of the 32px gutter; its cap is unchanged. */
+const MATERIALS_GUTTER = (vw: number) => (vw >= 768 ? Math.min(96, Math.max(24, 0.075 * vw)) : GUTTER);
+const PAGES: { route: string; col: string; blocks: string[]; gutter?: (vw: number) => number }[] = [
   { route: "/queries", col: ".qc151", blocks: [".qc151"] },
   { route: "/queries/responses", col: ".rsp5", blocks: [".rsp5"] },
   { route: "/queries/analytics", col: ".a17-flow", blocks: [".a17-flow"] },
@@ -38,7 +41,7 @@ const PAGES: { route: string; col: string; blocks: string[] }[] = [
   /* RE-POINTED (Query letters v5, 2 Dec): `.qlp > .qlp-head` had matched nothing since v2.4's header; the page's root is .ql5p */
   /* RE-POINTED (Query letters v6, 6 Dec): v5's frame is gone; the block under the header is the workspace, .ql6-dk */
   /* RE-POINTED (Query letters v7, 6 Dec): the navy header left this page; the column is the plain Materials header, .mph */
-  { route: "/materials/letters", col: ".ql5p > .mph", blocks: [".ql5p > .mph", ".ql5p > .ql6-dk"] },
+  { route: "/materials/letters", col: ".ql5p > .mph", blocks: [".ql5p > .mph", ".ql5p > .ql6-dk"], gutter: MATERIALS_GUTTER },
   { route: "/manuscripts/comps", col: ".cp30", blocks: [] } /* comps v30 renders .cp30 (re-pointed, workspace width v2) */,
   { route: "/todo", col: ".tws", blocks: [".tws-hd", ".tws-ws"] },
   /* RE-POINTED (Workspace headers v1, 14 Nov): at ≥768px the page header is the shared navy header (`.cb2 .wsnh`), not `.cb2-hd` */
@@ -141,11 +144,12 @@ for (const s of SIZES) {
       /* W1 — the tab in the corner */
       check(r.tabL !== null && within(r.tabL, r.sheet.l), `W1 ${tag}: tab left ${r.tabL} vs sheet ${r.sheet.l}`);
       /* W3 / W4 — the column: min(sheet − 2 × gutter, cap), centred */
-      const want = Math.min(r.sheet.w - 2 * GUTTER, CAP);
+      const g = p.gutter ? p.gutter(s.width) : GUTTER;
+      const want = Math.min(r.sheet.w - 2 * g, CAP);
       const gl = r.col.l - r.sheet.l, gr = r.sheet.r - r.col.r;
       check(within(r.col.w, want), `W3 ${tag}: column ${r.col.w.toFixed(1)} vs ${want}`);
       check(within(gl, gr), `W3 ${tag}: margins ${gl.toFixed(1)} / ${gr.toFixed(1)} unequal`);
-      if (r.sheet.w - 2 * GUTTER < CAP) check(within(gl, GUTTER) && within(gr, GUTTER), `W4 ${tag}: gutters ${gl.toFixed(1)} / ${gr.toFixed(1)} vs ${GUTTER}`);
+      if (r.sheet.w - 2 * g < CAP) check(within(gl, g) && within(gr, g), `W4 ${tag}: gutters ${gl.toFixed(1)} / ${gr.toFixed(1)} vs ${g}`);
       /* W2 — every block shares both of the column's edges */
       for (const b of r.blocks) check(within(b.l, r.col.l) && within(b.r, r.col.r), `W2 ${tag}: ${b.sel} ${b.l.toFixed(1)}–${b.r.toFixed(1)} vs column ${r.col.l.toFixed(1)}–${r.col.r.toFixed(1)}`);
       /* W6 — no sideways scroll, no wrapped row button */

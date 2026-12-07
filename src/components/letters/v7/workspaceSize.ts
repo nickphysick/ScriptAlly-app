@@ -11,6 +11,10 @@
  * On "Results" the table body shows at least four full rows whenever the letter has four or more queries: if the rule
  * above would leave it shorter, the workspace grows by the shortfall and the page scrolls.
  *
+ * Query letters v7.1: only on "Results". On "The letter" the workspace is its natural height (the card as tall as its
+ * content and never shorter than the list; the list does not scroll inside itself), so the page asks for the size only
+ * on that tab. `holdInPlace` keeps the navy band where it is on screen when the tab changes the card's height.
+ *
  * ⚠️ MEASURED, never a constant: the scroller (the stage, `#app-stage-scroll`, on the Materials pages) and the slim bar's
  *    published height (`--wpg-stuck-h`) are read each time, and re-read when the scroller changes size or the fonts land.
  * ⚠️ NOTHING HERE TOUCHES THE SCROLLER'S OVERFLOW. Nothing on this route may set overflow hidden on the page's scroller.
@@ -115,4 +119,24 @@ export function revealWorkspace(dk: HTMLElement | null) {
     const by = r.top - (box.top + stuck + 16);
     if (Math.abs(by) > 1) port.scrollBy({ top: by, behavior: "smooth" });
   }
+}
+
+/**
+ * Keep an element where it is on screen while the layout under it changes (v7.1: switching tabs changes the card's
+ * height, and the workspace is re-sized a frame or two later). Reads its top now, then for the next few frames scrolls
+ * the page by however far it has moved. The page can only scroll as far as it is tall, so a page shorter than the window
+ * still settles where the browser clamps it.
+ */
+export function holdInPlace(el: Element | null, frames = 12) {
+  if (!el) return;
+  const { port } = portOf(el);
+  if (!port) return;
+  const top0 = el.getBoundingClientRect().top;
+  let n = 0;
+  const step = () => {
+    const by = el.getBoundingClientRect().top - top0;
+    if (Math.abs(by) > 0.5) port.scrollTop += by;
+    if (++n < frames) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
