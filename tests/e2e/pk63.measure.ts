@@ -4,6 +4,11 @@
  *
  * Submission packages v63 — the rendered page, measured on the emulator's built bundle. Read-only: nothing here writes.
  *
+ * ⚠️ v65 (7 Dec) CUT THIS FILE TO WHAT STILL HOLDS: P (no "%"), S (nothing sideways) and C (the chart, whose rules v65
+ *    keeps; its plot height now follows the data). H, M and T measured MaterialsPageHeader, the 96px margins and the tab
+ *    strip, none of which v65 draws; D and F moved to tests/e2e/pk65.measure.ts (D, M8). See
+ *    tests/e2e/RETIRED-submission-packages-v63-v64.md.
+ *
  *   npm run e2e:emu -- tests/e2e/pk63.measure.ts --project=measure --workers=1
  *
  * Fixture: the committed harness snapshot, unchanged.
@@ -12,11 +17,8 @@
  *                  snapshot; no manuscript has packages and nothing sent, so the chart's all-unsent band is smoke-tested only)
  *   cv25-ms-empty  day one: no package at all
  *
- *   PK63-H  the page draws MaterialsPageHeader and no navy header, slim bar, founding note or Pro tag (everyday, day one)
- *   PK63-M  the rendered side margins are 96px at 1280 and 1512; the header's top and title sit where Query letters' do
- *   PK63-T  the sheet under the tabs paints what Query letters paints, and the active tab paints the sheet (no colour step)
  *   PK63-P  the page's text has no "%" (both manuscripts, both tabs of the open package)
- *   PK63-D  every v62 deep link still lands where it did (Phase 2)
+ *   PK63-S  nothing scrolls sideways at 1280, 1100, 900 and 768
  *   PK63-C  the chart (Phase 3)
  *
  * PK63_SHOTS=<dir> keeps screenshots. PK63_BREAK=all (or a comma list of the BREAKS keys) breaks each lock on purpose,
@@ -26,6 +28,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { openRoute } from "./measure";
 import { STAGE_COLOURS } from "../../src/lib/stageColours";
+import { plotHeight } from "../../src/lib/packagesV65";
 
 /* serial (stop at the first red) on a real run; with PK63_BREAK every test runs, so each planted break shows its own red */
 test.describe.configure({ mode: process.env.PK63_BREAK ? "default" : "serial" });
@@ -38,16 +41,9 @@ const ROOT = "[data-pk62='page']";
 const EVERYDAY = "seed-ms-1";
 const UNSENT = "cv25-ms"; /* the manuscript holding the one unsent package */
 const UNSENT_PKG = "cv25-pkg-coast";
-const EMPTY = "cv25-ms-empty";
 
 const BREAKS: Record<string, string> = {
-  header: ".pk63 > .mph { display: none !important; }",
-  margins: ".pk63.mat-margins.mat-margins { padding-left: 40px !important; padding-right: 40px !important; }",
-  top: ".pk63 > .mph { margin-top: 40px !important; }",
-  strip: "@media (min-width: 768px) { .pk63.ql5p.ql7p { display: block !important; } }",
-  tab: ".ws-app .ws-main.ws-main.ws-main.ws-main.ws-main.ws-main { --ink-tab: var(--ws-sheet) !important; }",
-  percent: ".pk63 .mph-l::after { content: ' 50%'; }",
-  deep: "", /* PK63_BREAK=deep drops the query string: every deep link must then fail */
+  percent: ".pk65 .pk65-yp h2::after { content: ' 50%'; }",
   fill: ".pk63 .pk63-sg { background: #cccccc !important; }",
   legend: ".pk63 .pk63-chh::after { content: 'Asked for the full'; }",
   sort: ".pk63 .pk63-vch { direction: rtl; }",
@@ -75,110 +71,6 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
 }
 
-/* ══ H — the plain header, and nothing of v62's navy one ══ */
-for (const [state, ms] of [["everyday", EVERYDAY], ["day one", EMPTY]] as const) {
-  test(`PK63-H the plain Materials header, ${state}`, async ({ page }) => {
-    await open(page, ROUTE, ms, { width: 1512, height: 900 }, broken("header"));
-    const r = await page.evaluate((root) => {
-      const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
-      const vis = (s: string) => [...el.querySelectorAll<HTMLElement>(s)].filter((x) => x.getClientRects().length).length;
-      return {
-        mph: vis(':scope > [data-mph="header"]'), title: el.querySelector('[data-mph="title"]')?.textContent ?? null,
-        /* present at all inside the page (the slim bar is in the DOM while hidden) */
-        navy: el.querySelectorAll(".qc1531-hd, [data-own-header], .wsnh").length, slim: el.querySelectorAll(".qc156-slim").length,
-        note: el.querySelectorAll('[data-pk62="note"]').length, pro: el.querySelectorAll('[data-pk62="pro-tag"], .k62-pro').length,
-        text: el.innerText,
-      };
-    }, ROOT);
-    console.log(`[PK63-H ${state}]`, JSON.stringify({ ...r, text: undefined }));
-    expect(r.mph, "the page draws MaterialsPageHeader").toBe(1);
-    expect(r.title).toBe("Submission packages");
-    expect(r.navy, "a navy header").toBe(0);
-    expect(r.slim, "a slim bar").toBe(0);
-    expect(r.note, "the founding writer's note").toBe(0);
-    expect(r.pro, "the Pro tag").toBe(0);
-    expect(r.text).not.toMatch(/Packages is a Pro page|founding writer/i);
-  });
-}
-
-/** an element's left and right distance from the sheet, and its top below the sheet's top */
-const edges = (page: Page, sel: string) => page.evaluate((s) => {
-  const sp = document.getElementById("app-stage-scroll")!.getBoundingClientRect();
-  const e = [...document.querySelectorAll(s)].find((x) => (x as HTMLElement).getClientRects().length) as HTMLElement | undefined;
-  if (!e) return null;
-  const r = e.getBoundingClientRect();
-  const r1 = (n: number) => Math.round(n * 10) / 10;
-  return { left: r1(r.left - sp.left), right: r1(sp.right - r.right), top: r1(r.top - sp.top), w: r1(r.width) };
-}, sel);
-
-/* ══ M — 96px margins at 1280 and 1512, and the header where Query letters' is ══ */
-for (const size of [{ width: 1280, height: 800 }, { width: 1512, height: 900 }]) for (const v of variants("margins", "top")) {
-  test(`PK63-M margins and header position at ${size.width}${tag(v)}`, async ({ page }) => {
-    await open(page, "/materials/letters", EVERYDAY, size);
-    const ql = { header: await edges(page, '[data-ql="page"] [data-mph="header"]'), title: await edges(page, '[data-ql="page"] [data-mph="title"]') };
-    await open(page, ROUTE, EVERYDAY, size, broken(...v));
-    const blocks: Record<string, Awaited<ReturnType<typeof edges>>> = {};
-    for (const [k, sel] of [["header", `${ROOT} [data-mph="header"]`], ["title", `${ROOT} [data-mph="title"]`], ["card", `${ROOT} [data-mex="card"]`], ["desk", `${ROOT} [data-pk62="desk"]`]] as const) blocks[k] = await edges(page, sel);
-    console.log(`[PK63-M ${size.width}]`, JSON.stringify({ packages: blocks, letters: ql }));
-    expect(blocks.header && blocks.card && blocks.desk, "the population: header, explainer card and desk on the page").toBeTruthy();
-    for (const k of ["header", "card", "desk"] as const) {
-      expect(Math.abs(blocks[k]!.left - 96), `${k} left margin`).toBeLessThanOrEqual(0.5);
-      expect(Math.abs(blocks[k]!.right - 96), `${k} right margin`).toBeLessThanOrEqual(0.5);
-    }
-    expect(Math.abs(blocks.header!.top - ql.header!.top), "header top against Query letters'").toBeLessThanOrEqual(1);
-    expect(Math.abs(blocks.title!.top - ql.title!.top), "title top against Query letters'").toBeLessThanOrEqual(1);
-    expect(Math.abs(blocks.header!.left - ql.header!.left), "header left against Query letters'").toBeLessThanOrEqual(0.5);
-    await shot(page, `m-${size.width}`);
-  });
-}
-
-/* ══ T — no colour step under the tabs: the active tab and the sheet paint what Query letters' do ══ */
-async function pixels(page: Page, pts: [number, number][]) {
-  const png = await page.screenshot();
-  return page.evaluate(async ([src, p]) => {
-    const i = await new Promise<HTMLImageElement>((res) => { const im = new Image(); im.onload = () => res(im); im.src = src as string; });
-    const cv = document.createElement("canvas"); cv.width = i.width; cv.height = i.height;
-    const g = cv.getContext("2d")!; g.drawImage(i, 0, 0);
-    const d = g.getImageData(0, 0, i.width, i.height).data;
-    return (p as [number, number][]).map(([x, y]) => { const k = (Math.round(y) * i.width + Math.round(x)) * 4; return [d[k], d[k + 1], d[k + 2]]; });
-  }, [`data:image/png;base64,${png.toString("base64")}`, pts] as const);
-}
-const geom = (page: Page) => page.evaluate(() => {
-  const s = document.getElementById("app-stage-scroll")!.getBoundingClientRect();
-  const t = document.querySelector<HTMLElement>('[data-shell="tabs"] [aria-current="page"]')!.getBoundingClientRect();
-  return { top: s.top, left: s.left, right: s.right, tab: { left: t.left, right: t.right, top: t.top, bottom: t.bottom } };
-});
-const far = (a: number[], b: number[]) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
-for (const size of [{ width: 1280, height: 800 }, { width: 1512, height: 900 }]) for (const v of variants("strip", "tab")) {
-  test(`PK63-T the active tab and the sheet under it at ${size.width}${tag(v)}`, async ({ page }) => {
-    const read = async (route: string, css: string) => {
-      await open(page, route, EVERYDAY, size, css);
-      const g = await geom(page);
-      const xs = [g.left + 24, Math.round((g.left + g.right) / 2), g.right - 24];
-      const sheetPts: [number, number][] = [];
-      for (const d of [4, 8, 24, 48]) for (const x of xs) sheetPts.push([x, g.top + d]);
-      /* the active tab: its lowest two pixel rows inside, 6px in from each side (clear of its label) */
-      const tabPts: [number, number][] = [[g.tab.left + 6, g.tab.bottom - 2], [g.tab.right - 6, g.tab.bottom - 2]];
-      const [sheet, tab] = await Promise.all([pixels(page, sheetPts), pixels(page, tabPts)]);
-      return { g, sheet, tab };
-    };
-    const ql = await read("/materials/letters", "");
-    const pk = await read(ROUTE, broken(...v));
-    const worstSheet = Math.max(...pk.sheet.map((c, i) => far(c, ql.sheet[i])));
-    const worstTab = Math.max(...pk.tab.map((c, i) => far(c, ql.tab[i])));
-    /* and on this page itself: the tab's paint equals the sheet's just under it */
-    const own = Math.max(...pk.tab.map((c) => far(c, pk.sheet[0])), far(pk.tab[0], pk.sheet[1]));
-    const qlOwn = Math.max(...ql.tab.map((c) => far(c, ql.sheet[0])));
-    console.log(`[PK63-T ${size.width}]`, JSON.stringify({ pkTop: pk.g.top, qlTop: ql.g.top, tab: pk.tab, sheet: pk.sheet.slice(0, 3), qlTab: ql.tab, worstSheet, worstTab, own, qlOwn }));
-    expect(pk.sheet.length).toBe(12);
-    expect(worstSheet, "the sheet under the tabs differs from Query letters'").toBeLessThanOrEqual(2);
-    /* the brief's lock: the active tab's paint equals the sheet's. (Query letters' own tab is not compared: on the dev line
-       it reads `--ws-page` over a `--ws-ground-cool` sheet — `worstTab` and `qlOwn` are logged for the report.) */
-    expect(own, "the active tab paints differently from the sheet under it").toBeLessThanOrEqual(2);
-    await shot(page, `t-${size.width}`);
-  });
-}
-
 /* ══ P — no percentages anywhere on the page ══ */
 for (const [state, ms] of [["everyday", EVERYDAY], ["a second manuscript", UNSENT]] as const) {
   test(`PK63-P no "%" on the page, ${state}`, async ({ page }) => {
@@ -199,71 +91,6 @@ for (const [state, ms] of [["everyday", EVERYDAY], ["a second manuscript", UNSEN
   });
 }
 
-
-/* ══ D — every v62 deep link lands where it did ══ */
-const openId = (page: Page) => page.evaluate((root) => {
-  const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
-  return {
-    open: el.querySelector('[data-pk62="open"]')?.getAttribute("data-pk62-id") ?? null,
-    pressed: [...el.querySelectorAll('[data-pk62-row][aria-pressed="true"]')].map((x) => x.getAttribute("data-pk62-row")),
-    /* v64: the toolbar's Retired list is showing (v63's retired rows are gone) */
-    retiredShown: el.querySelectorAll('[data-pk64-view="ret"] [data-pk63="tile"]').length,
-    retiredPill: el.querySelectorAll('[data-pk62="retired-pill"]').length,
-    drawer: document.querySelectorAll('[data-pk62="drawer"]').length,
-    drawerTitle: document.querySelector("#k62-hdrT")?.textContent ?? null,
-    opts: [...el.querySelectorAll("[data-pk62-opts]")].map((x) => x.getAttribute("data-pk62-opts")),
-  };
-}, ROOT);
-const DEEP: { name: string; ms: string; search: string; want: (r: Awaited<ReturnType<typeof openId>>) => void }[] = [
-  { name: "?pkg= opens that package", ms: EVERYDAY, search: "?pkg=seed-pkg-1", want: (r) => { expect(r.open).toBe("seed-pkg-1"); expect(r.pressed).toEqual(["seed-pkg-1"]); } } /* not the package that opens by default (seed-pkg-3, in use) */,
-  { name: "?pkg= a retired one shows the retired list, read-only", ms: EVERYDAY, search: "?pkg=seed-pkg-2", want: (r) => { expect(r.open).toBe("seed-pkg-2"); expect(r.retiredShown).toBeGreaterThan(0); expect(r.retiredPill).toBe(1); } },
-  { name: "?tab=builder opens New package", ms: EVERYDAY, search: "?tab=builder", want: (r) => { expect(r.drawer).toBe(1); expect(r.drawerTitle).toBe("New package"); } },
-  { name: "?new=1 opens New package", ms: EVERYDAY, search: "?new=1", want: (r) => { expect(r.drawer).toBe(1); expect(r.drawerTitle).toBe("New package"); } },
-  { name: "?new=1&version= opens New package", ms: EVERYDAY, search: "?new=1&version=nope", want: (r) => { expect(r.drawer).toBe(1); } },
-  { name: "?pkg=&tab=let opens the letter list on an unsent package", ms: UNSENT, search: `?pkg=${UNSENT_PKG}&tab=let`, want: (r) => { expect(r.open).toBe(UNSENT_PKG); expect(r.opts).toEqual(["let"]); } },
-  { name: "?pkg=&tab=ver opens the version list", ms: UNSENT, search: `?pkg=${UNSENT_PKG}&tab=ver`, want: (r) => { expect(r.opts).toEqual(["ver"]); } },
-  { name: "?pkg=&tab=syn opens the synopsis list", ms: UNSENT, search: `?pkg=${UNSENT_PKG}&tab=syn`, want: (r) => { expect(r.opts).toEqual(["syn"]); } },
-];
-for (const c of DEEP) {
-  test(`PK63-D ${c.name}`, async ({ page }) => {
-    await open(page, `${ROUTE}${keys.includes("deep") ? "" : c.search}`, c.ms, { width: 1512, height: 900 });
-    await page.waitForTimeout(600);
-    const r = await openId(page);
-    console.log(`[PK63-D ${c.name}]`, JSON.stringify(r));
-    c.want(r);
-  });
-}
-
-/* ══ F — How it works and New package keep v62's focus behaviour (ported from pk62.measure P5/P6) ══ */
-test("PK63-F How it works from the explainer card: focus in, Tab trapped, Escape out, focus back", async ({ page }) => {
-  await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 });
-  await page.locator(`${ROOT} [data-mex="how"]`).locator("visible=true").first().click();
-  const dialog = page.locator("[data-pk62='how'][role='dialog']");
-  await expect(dialog).toBeVisible();
-  const focusOk = await page.evaluate(() => document.activeElement?.getAttribute("data-pk62"));
-  for (let n = 0; n < 4; n++) await page.keyboard.press("Tab");
-  const inside = await page.evaluate(() => !!document.activeElement?.closest("[data-pk62='how']"));
-  await page.keyboard.press("Escape");
-  await expect(dialog).toHaveCount(0);
-  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-mex"));
-  console.log("[PK63-F how]", JSON.stringify({ focusOk, inside, back }));
-  expect(focusOk).toBe("how-ok");
-  expect(inside).toBe(true);
-  expect(back).toBe("how");
-});
-test("PK63-F New package from the header: the drawer, Escape, focus back", async ({ page }) => {
-  await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 });
-  await page.locator(`${ROOT} [data-mph="new"]`).locator("visible=true").first().click();
-  const drawer = page.locator("[data-pk62='drawer']");
-  await expect(drawer).toBeVisible();
-  const focus = await page.evaluate(() => document.activeElement?.getAttribute("data-pk62"));
-  await page.keyboard.press("Escape");
-  await expect(drawer).toHaveCount(0);
-  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-mph"));
-  console.log("[PK63-F new]", JSON.stringify({ focus, back }));
-  expect(focus).toBe("d-name");
-  expect(back).toBe("new");
-});
 
 /* ══ S — nothing scrolls sideways (ported from pk62.measure P8). ⚠️ Below 768 the app shows the phone page
    (PackagesRoute → PackagesPhone), not this one: the desktop page's narrowest real width is 768. ══ */
@@ -378,10 +205,12 @@ for (const ms of [EVERYDAY, UNSENT]) for (const v of variants("fill", "legend", 
   }
   /* no legend */
   expect(c0.legend, "group names drawn as a key").toEqual([]);
-  /* heights: sent ÷ the most sent, on one 240px plot with a 1.5px baseline; 24px least per segment; columns 150px and wider */
+  /* heights: sent ÷ the most sent, on one plot with a 1.5px baseline; 24px least per segment; columns 150px and wider.
+     v65 (7 Dec): the plot's height follows the data (plotHeight: 40px a query, 120–220), no longer a fixed 240 */
   const max = Math.max(...c0.cols.map((c) => c.sent));
+  const PH = plotHeight(max);
   for (const c of c0.cols) {
-    expect(c.plotH).toBeGreaterThan(238);
+    expect(Math.abs(c.plotH - PH), `${c.id} plot height`).toBeLessThanOrEqual(2);
     /* 1.5px navy; Chrome rounds a border to device pixels, so at DPR 1 it computes as 1px */
     expect(["1px solid rgb(42, 58, 82)", "1.5px solid rgb(42, 58, 82)"]).toContain(c.baseline);
 
@@ -389,7 +218,7 @@ for (const ms of [EVERYDAY, UNSENT]) for (const v of variants("fill", "legend", 
     for (const s of c.segs) expect(s.h, `${c.id} ${s.g} height`).toBeGreaterThanOrEqual(23.5);
     if (c.sent) {
       const least = c.segs.length * 24 + (c.segs.length - 1) * 2;
-      expect(Math.abs(c.stackH - Math.max((240 * c.sent) / max, least)), `${c.id} stack height`).toBeLessThanOrEqual(1);
+      expect(Math.abs(c.stackH - Math.max((PH * c.sent) / max, least)), `${c.id} stack height`).toBeLessThanOrEqual(1);
     } else expect(c.stub, `${c.id} unsent: a stub`).toBe(true);
   }
   expect(c0.cols.filter((c) => c.leader).length).toBeLessThanOrEqual(1);
