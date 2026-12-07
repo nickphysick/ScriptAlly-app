@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import React from "react";
-import { renderPage, renderPageSeeded, renderPageSeededWith, noNavigate, setActiveManuscript } from "../test/pageSmoke";
+import { renderPage, renderPageSeeded, renderPageSeededWith, noNavigate, setActiveManuscript, SEED_MANUSCRIPT } from "../test/pageSmoke";
 import { ComponentType } from "../types";
 
 vi.mock("../lib/db", async () => (await import("../test/pageSmoke")).dbMock());
@@ -319,6 +319,25 @@ describe("/queries/packages renders", () => {
     expect(html).not.toContain('data-pk62-row="pk-old"');
     expect(html).toContain('data-pk64-view="live"');
     expect(html).not.toContain('data-pk64="bring-back"');
+  });
+
+  it("v64 Phase 2: the package in use wears the corner tab on its tile, not the pill; the band keeps its pill", () => {
+    setActiveManuscript();
+    const OTHER = { ...PACKAGE, id: "pk2", packageName: "Second", createdDate: "2026-01-04T00:00:00.000Z" };
+    const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", {
+      versions: [LETTER], packages: [OTHER, PACKAGE], manuscripts: [{ ...SEED_MANUSCRIPT, activePackageId: "pk1" }],
+    });
+    const list = html.slice(html.indexOf('data-pk62="list"'), html.indexOf('data-pk62="list-new"'));
+    const tile = (id: string) => list.slice(list.indexOf(`data-pk62-row="${id}"`), list.indexOf("</button>", list.indexOf(`data-pk62-row="${id}"`)));
+    /* In use first: the tile in use leads the list */
+    expect(list.indexOf('data-pk62-row="pk1"')).toBeLessThan(list.indexOf('data-pk62-row="pk2"'));
+    expect(tile("pk1")).toMatch(/<span class="mut-tab" data-mut="in-use-tab"><svg[\s\S]*?<\/svg>In use<\/span>$/);
+    expect(tile("pk1")).toContain('<span data-pk63="tile-name">Standard UK</span></span>');
+    expect(tile("pk2")).not.toContain("mut-tab");
+    expect(list).not.toContain('data-ql6="in-use"');
+    expect(list).not.toContain("ql6-use");
+    /* the open package is the one in use: its band keeps "In use for new queries" */
+    expect(html).toContain('data-ql6="desk-in-use"');
   });
 
   it("populated, sent: asked of sent on the tile and the results line, Open links, the lock line", () => {

@@ -5,6 +5,7 @@
  * Submission packages v64 — source locks for the toolbar (the rendered page is measured in tests/e2e/pk64.measure.ts).
  */
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -50,3 +51,34 @@ describe("v64 toolbar", () => {
     expect(css).toContain(".pk63 .pk64-tb + .ql6-dk { margin-top: 16px; }");
   });
 });
+
+/* ══ Phase 2: In use as a tab on the tile's corner ══ */
+describe("v64 Phase 2: the In use corner tab", () => {
+  const read = (f: string) => readFileSync(join(process.cwd(), f), "utf8");
+  const tab = read("src/components/materials/InUseTab.tsx");
+  const tabCss = read("src/components/materials/inUseTab.css");
+  const list = read("src/components/packages/v63/Pk63List.tsx");
+  const letters = read("src/components/letters/v6/LettersV6.tsx");
+  it("the list tile draws the tab, not the pill", () => {
+    expect(list).toContain("{i.inUse ? <InUseTab ");
+    expect(list).not.toMatch(/UsePill/);
+  });
+  it("the tab: ✓ In use, 24px, 12px radius, 13px semibold serif, 10px sides, 11px above the tile, 14px in", () => {
+    expect(tab).toContain("{I6.check}{IN_USE_TAB}");
+    expect(tabCss).toContain(".ql6p .ql6-vr > .mut-tab { position: absolute; top: -11px; right: 14px;");
+    expect(tabCss).toMatch(/\.mut-tab \{[^}]*height: 24px; padding: 0 10px; border-radius: 12px;[^}]*font: 600 13px\/1 var\(--sp-serif\)/);
+  });
+  it("navy with cream on a tile, cream with ink on the selected tile; ringed in the page's ground", () => {
+    expect(tabCss).toMatch(/> \.mut-tab \{[^}]*background: var\(--ql6-navy\); color: var\(--ql6-cream\);/);
+    expect(tabCss).toContain('.ql6p .ql6-vr[aria-pressed="true"] > .mut-tab { background: var(--ql6-cream); color: var(--ql6-ink); }');
+    expect(tabCss).toContain("box-shadow: 0 0 0 2px var(--ws-ground-cool);");
+  });
+  it("Query letters' and Versions' tiles keep their in-use pill (nothing switched over)", () => {
+    expect(letters).toContain("{inUse ? <UsePill /> : null}");
+    expect(letters).not.toContain("InUseTab");
+    const versions = read("src/components/versions/v11/V11List.tsx");
+    expect(versions).toContain("{inUse ? <UsePill /> : null}");
+    expect(versions).not.toContain("InUseTab");
+  });
+});
+

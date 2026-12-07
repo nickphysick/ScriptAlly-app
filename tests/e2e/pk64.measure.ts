@@ -19,7 +19,9 @@
  *   PK64-B  Bring back: back to Live with the package open — then its toast's Undo, so the run leaves nothing changed
  *   PK64-D  ?pkg= a retired package switches the toolbar to Retired and opens it
  *   PK64-K  the menu: its title, Escape closes it and focus goes back to the button
- *   PK64-U  (Phase 2) the corner tab
+ *   PK64-U  the In use corner tab: on the in-use tile in place of the pill, fully drawn on the first tile (no ancestor
+ *           clips it, nothing covers it), its colours inverting between selected and unselected, ringed in the ground
+ *   PK64-P  Query letters' and Versions' tiles keep their in-use pill and have no tab
  *
  * PK64_SHOTS=<dir> keeps screenshots. PK64_BREAK=all (or a comma list of BREAKS keys) plants each break in its own test.
  */
@@ -43,6 +45,9 @@ const BREAKS: Record<string, string> = {
   below: ".pk63 .pk64-tb + .ql6-dk { margin-top: 32px !important; }",
   lists: ".pk63 .pk63-tray > .ql6-vr:first-of-type { display: none !important; }",
   order: ".pk63 .pk63-tray > .ql6-vr:first-of-type { order: 99; }",
+  clip: ".pk63 .pk63-tray { overflow: hidden; }",
+  invert: '.ql6p .ql6-vr[aria-pressed="true"] > .mut-tab { background: var(--ql6-navy) !important; color: var(--ql6-cream) !important; }',
+  pill: ".pk63 .ql6-vr > .mut-tab { display: none !important; }",
 };
 const keys = BREAK === "all" ? Object.keys(BREAKS) : BREAK.split(",").filter(Boolean);
 const broken = (...k: string[]) => keys.filter((x) => k.includes(x)).map((x) => BREAKS[x]).join("\n");
@@ -205,6 +210,10 @@ async function useThenUndo<T>(page: Page, id: string, body: () => Promise<T>): P
   await vis(page, `[data-pk62="list"] [data-pk62-row="${id}"]`).first().click();
   await vis(page, '[data-pk62="open"] [data-pk62="use"]').first().click();
   await expect(vis(page, `[data-pk62="list"] [data-pk62-row="${id}"] [data-pk63="disc"][data-on="true"]`).first()).toBeVisible({ timeout: 3000 });
+  /* the page opens the package only once the write resolves (the toast comes with it): wait for it, or a click made
+     in between is overridden */
+  await expect(page.locator(".sa-toast-undo:visible").last()).toBeVisible({ timeout: 3000 });
+  await page.waitForTimeout(100);
   let out: T;
   try { out = await body(); } finally {
     await page.locator(".sa-toast-undo:visible").last().click({ timeout: 3000 });
@@ -308,3 +317,98 @@ test("PK64-B Bring back returns to Live with the package open; its toast's Undo 
   expect(b.pressed).toBe("Live 4");
   expect(c.ids).not.toContain("seed-pkg-2");
 });
+
+/* ══ U — the In use corner tab (Phase 2). Makes msv12-pkg-2 in use and puts it back with the toast's Undo ══ */
+const tabRead = (page: Page, id: string) => page.evaluate(([root, id]) => {
+  const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
+  const tile = el.querySelector<HTMLElement>(`[data-pk62="list"] [data-pk62-row="${id}"]`)!;
+  const tab = tile.querySelector<HTMLElement>('[data-mut="in-use-tab"]');
+  const tiles = [...el.querySelectorAll<HTMLElement>('[data-pk62="list"] [data-pk63="tile"]')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  const t = tile.getBoundingClientRect();
+  const out: Record<string, unknown> = { first: tiles[0] === tile, selected: tile.getAttribute("aria-pressed"), tab: !!tab,
+    pills: tile.querySelectorAll('[data-ql6="in-use"], .ql6-use').length, tileBg: getComputedStyle(tile).backgroundColor };
+  if (!tab) return out;
+  const r = tab.getBoundingClientRect(), cs = getComputedStyle(tab);
+  /* every ancestor that clips (overflow other than visible) must contain the whole tab */
+  const clippedBy: string[] = [];
+  for (let a = tab.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+    const o = getComputedStyle(a);
+    if (o.overflowX !== "visible" || o.overflowY !== "visible" || o.clipPath !== "none") {
+      const b = a.getBoundingClientRect();
+      if (r.top < b.top - 0.5 || r.left < b.left - 0.5 || r.right > b.right + 0.5 || r.bottom > b.bottom + 0.5) clippedBy.push(`${a.tagName}.${a.className}`);
+    }
+  }
+  /* nothing drawn over it: five points inside its rounded shape (ends, top, bottom, centre) hit the tab */
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  tab.style.pointerEvents = "auto"; /* the tab is pointer-events: none (clicks go to the tile); hit-test it for the reading */
+  const pts = [[r.left + 6, cy], [r.right - 6, cy], [cx, r.top + 2], [cx, r.bottom - 2], [cx, cy]];
+  const covered = pts.filter(([x, y]) => { const h = document.elementFromPoint(x, y); return !h || !(h === tab || tab.contains(h) || h === tile); }).length;
+  /* the ground the tile stands on: the first opaque background up the tree */
+  let ground = "";
+  for (let a = tile.parentElement; a; a = a.parentElement) { const bg = getComputedStyle(a).backgroundColor; if (bg && bg !== "transparent" && !/rgba\(.*, 0\)$/.test(bg)) { ground = bg; break; } }
+  tab.style.pointerEvents = "";
+  return { ...out, text: tab.textContent, svg: !!tab.querySelector("svg"),
+    top: r.top - t.top, right: t.right - r.right, h: r.height, radius: cs.borderTopLeftRadius, font: `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily.split(",")[0]}`,
+    padL: cs.paddingLeft, padR: cs.paddingRight, bg: cs.backgroundColor, color: cs.color, ring: cs.boxShadow, ground,
+    inViewport: r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, clippedBy, covered,
+    nameW: tile.querySelector<HTMLElement>('[data-pk63="tile-name"]')!.parentElement!.getBoundingClientRect().width,
+    lineW: tile.querySelector<HTMLElement>('[data-pk63="tile-line"]')!.getBoundingClientRect().width };
+}, [ROOT, id] as const);
+
+for (const v of variants("clip", "invert", "pill")) test(`PK64-U the In use corner tab${tag(v)}`, async ({ page }) => {
+  await open(page, ROUTE, "msv12-ms", { width: 1512, height: 900 }, broken(...v));
+  const IN = "msv12-pkg-2", OTHER = "msv12-pkg-1";
+  const { sel, unsel } = await useThenUndo(page, IN, async () => {
+    const sel = await tabRead(page, IN);
+    await shot(page, "u-selected");
+    await vis(page, `[data-pk62="list"] [data-pk62-row="${OTHER}"]`).first().click();
+    await page.waitForTimeout(250);
+    const unsel = await tabRead(page, IN);
+    await shot(page, "u-unselected");
+    return { sel, unsel };
+  });
+  const after = await tabRead(page, IN);
+  console.log(`[PK64-U${tag(v)}]`, JSON.stringify({ sel, unsel, after }));
+  for (const [k, s] of [["selected", sel], ["unselected", unsel]] as const) {
+    expect(s.tab, `${k}: the tab renders`).toBe(true);
+    expect(s.pills, `${k}: no pill on the tile`).toBe(0);
+    expect(s.text).toBe("In use");
+    expect(s.svg, "the tick").toBe(true);
+    expect(s.first, "In use first: the tile in use is the first tile").toBe(true);
+    expect(Math.abs((s.top as number) + 11), "11px above the tile").toBeLessThanOrEqual(0.5);
+    expect(Math.abs((s.right as number) - 14), "14px in from the right").toBeLessThanOrEqual(0.5);
+    expect(Math.abs((s.h as number) - 24)).toBeLessThanOrEqual(0.5);
+    expect(s.radius).toBe("12px");
+    expect(s.padL).toBe("10px");
+    expect(s.padR).toBe("10px");
+    expect(String(s.font)).toMatch(/^600 13px /);
+    expect(s.clippedBy, `${k}: no ancestor clips the tab`).toEqual([]);
+    expect(s.covered, `${k}: nothing covers the tab`).toBe(0);
+    expect(s.inViewport).toBe(true);
+    expect(String(s.ring), "a 2px ring in the ground's colour").toBe(`${s.ground} 0px 0px 0px 2px`);
+    expect(Math.abs((s.nameW as number) - (s.lineW as number)), "the name takes the tile's full width").toBeLessThanOrEqual(0.5);
+  }
+  expect(sel.selected).toBe("true");
+  expect(unsel.selected).toBe("false");
+  /* the colours invert: navy/cream on a tile, cream/ink on the selected (navy) tile */
+  expect(unsel.bg, "unselected: the tab's ground is the selected tile's navy").toBe(sel.tileBg);
+  expect(sel.bg, "selected: the tab's ground is cream").not.toBe(unsel.bg);
+  expect(unsel.color, "unselected: cream type, the selected tab's ground").toBe(sel.bg);
+  expect(sel.color, "selected: ink type").not.toBe(unsel.color);
+  expect(after.tab, "after Undo nothing is in use").toBe(false);
+});
+
+/* ══ P — Query letters and Versions keep their pill ══ */
+for (const [name, route] of [["Query letters", "/materials/letters"], ["Versions", "/manuscripts/versions"]] as const) test(`PK64-P ${name} keeps its in-use pill`, async ({ page }) => {
+  await page.addInitScript((id) => { try { localStorage.setItem("scriptally_active_manuscript_id", id as string); } catch { /* */ } }, EVERYDAY);
+  await openRoute(page, route, { width: 1512, height: 900 });
+  await expect(page.locator('.ql6-tray [data-ql6="in-use"]').locator("visible=true").first()).toBeVisible({ timeout: 30_000 });
+  const s = await page.evaluate(() => ({
+    pills: [...document.querySelectorAll<HTMLElement>('.ql6-tray .ql6-vr [data-ql6="in-use"]')].filter((x) => x.offsetWidth > 0).length,
+    tabs: document.querySelectorAll('[data-mut="in-use-tab"]').length,
+  }));
+  console.log(`[PK64-P ${name}]`, JSON.stringify(s));
+  expect(s.pills).toBe(1);
+  expect(s.tabs).toBe(0);
+});
+

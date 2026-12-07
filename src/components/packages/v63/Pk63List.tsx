@@ -17,7 +17,8 @@ import { iconOf } from "../../../lib/packagesV26";
 import { tileLine } from "../../../lib/packagesV63";
 import { NO_RETIRED, type ListView } from "../../../lib/packagesV64";
 import type { SubmissionPackage } from "../../../types";
-import { I6, UsePill } from "../../letters/v6/LettersV6";
+import { I6 } from "../../letters/v6/LettersV6";
+import { InUseTab } from "../../materials/InUseTab";
 import { Pic } from "../v26/icons";
 import type { Pk62 } from "../v62/usePk62";
 
@@ -44,8 +45,10 @@ export const Pk63List: React.FC<{
         <button key={p.id} type="button" className="ql6-vr" data-pk62-row={p.id} data-pk63="tile" data-retired={i.retired ? "true" : undefined}
           aria-pressed={p.id === openId} onClick={() => onOpen(p)}>
           <PkgDisc p={p} on={i.inUse} />
-          <span className="ql6-vr-n"><span data-pk63="tile-name">{p.packageName}</span>{i.inUse ? <span className={stamp ? "pk63-stamp" : undefined}><UsePill /></span> : null}</span>
+          <span className="ql6-vr-n"><span data-pk63="tile-name">{p.packageName}</span></span>
           <span className="ql6-vr-s" data-pk63="tile-line">{tileLine(p, i.counts.sent, i.counts.asked)}</span>
+          {/* v64: In use is a tab on the tile's corner, so the name keeps the tile's full width */}
+          {i.inUse ? <InUseTab cls={stamp ? "pk63-stamp" : undefined} /> : null}
         </button>
       );
     })}

@@ -17,7 +17,7 @@
    as tall as its content (the page scrolls; nothing is fitted to the window) ── */
 .pk63 .pk63-work { display: flex; flex-direction: column; min-width: 0; }
 .pk63 .pk63-work > .ql7-desk { flex: 1; }
-/* the In use pill lands with v62's stamp (`.pk63-stamp` for 600ms after "Use for new queries") */
+/* the In use tab (v64; the pill before it) lands with v62's stamp (`.pk63-stamp` for 600ms after "Use for new queries") */
 .pk63 .pk63-stamp { display: inline-flex; animation: pk63-stamp .45s ease-out; }
 @keyframes pk63-stamp { from { transform: scale(1.25); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pk63 .pk63-stamp { animation: none; } }
