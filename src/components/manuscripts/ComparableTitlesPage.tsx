@@ -44,7 +44,7 @@ import { isShelvedPresentation } from "../../lib/manuscriptPage";
 import { CompDraft, MAX_COMPS, manuscriptComps, normalizeComp, withCompAdded, withCompEdited, withCompRemoved } from "../../lib/comps";
 import { currentYear } from "../../lib/compsPage";
 import { SAVE_FAILED, runWrite } from "../../lib/compsWrite";
-import { MAX_LETTER_COMPS, compKey, compsInLetter, letterRate, usageModel, withCompIds } from "../../lib/compUsage";
+import { MAX_LETTER_COMPS, compKey, compsInLetter, usageModel, withCompIds } from "../../lib/compUsage";
 import { buildRows } from "../../lib/compsLibrary";
 import { andList, podiumOf } from "../../lib/compsShelf";
 import { matchComp, type CompMatch, type MatchBook } from "../../lib/compMatch";
@@ -64,7 +64,10 @@ import { CompsDesk46 } from "./comps46/CompsDesk46";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
 import { CompsPodium46 } from "./comps46/CompsPodium46";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
-import { CompDetail46, type DetailLetter } from "./comps46/CompDetail46";
+import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
+import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
+import { RESULT_GROUPS, resultGroupOf } from "../../lib/queryLetters";
+import { openQueryPanel } from "../../lib/queryPanelStore";
 import { WhyPop46 } from "./comps46/WhyPop46";
 import "./compsV2.css";
 import "./comps25/compsV25.css";
@@ -90,6 +93,8 @@ const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 export const COMPS_ROUTE = "/manuscripts/comps";
 /** comps v46 §5: a replaced or removed cover is deleted this long after the save, once its toast's Undo has gone. */
 export const COVER_DELETE_AFTER = 6500;
+/** a comp a sent letter mentions cannot be removed (the edit drawer's words, also the panel's Remove) */
+export const REMOVE_BLOCKED = "You can’t remove this comp because a letter you’ve sent mentions it.";
 
 export const ComparableTitlesPage: React.FC<{
   onNavigate?: (tab: string, subPageName?: string, opts?: { manuscriptId?: string }) => void;
@@ -104,8 +109,9 @@ export const ComparableTitlesPage: React.FC<{
   const [group, setGroup] = useState<Group46>("rec");
   const [sort, setSort] = useState<Sort46>("own");
   const [find, setFind] = useState("");
-  /** v46: the comp open in the detail drawer */
+  /** the comp open in the slide-in panel, and its tab (v57: "The comp" or "Results") */
   const [detailKey, setDetailKey] = useState<string | null>(null);
+  const [detailTab, setDetailTab] = useState<CompTab57>("comp");
   /** v46: "What makes a comp recommended?" */
   const [why, setWhy] = useState(false);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
@@ -172,6 +178,24 @@ export const ComparableTitlesPage: React.FC<{
   const notice = model?.unrecorded[0] ?? null;
   const places = useMemo(() => podiumOf(rows), [rows]);
   const detailRow = detailKey ? rows.find((r) => r.key === detailKey) ?? null : null;
+  /* v57 Phase 3: the open comp's results — each query it has gone with, grouped by how far it got as Query letters
+     groups a letter's (`resultGroupOf` over the analytics rows, which read the history), furthest first, then by date */
+  const detailResults: PanelResults57 | null = useMemo(() => {
+    if (!detailRow) return null;
+    const ids = new Set(detailRow.queries.map((q) => q.id));
+    const mine = queries.filter((q) => ids.has(q.id));
+    const arows = new Map(buildAnalyticsRows(mine, [...activities], [], 0).map((r) => [r.id, r]));
+    const nameOf = new Map(detailRow.letters.map((l) => [l.id, l.name]));
+    const byId = new Map(mine.map((q) => [q.id, q]));
+    const rowsOut = detailRow.queries.flatMap((q) => {
+      const full = byId.get(q.id);
+      return full ? [{ q, group: resultGroupOf(full, arows), letter: nameOf.get(q.letterId) ?? "" }] : [];
+    })
+      .sort((a, b) => (RESULT_GROUPS.indexOf(a.group) - RESULT_GROUPS.indexOf(b.group)) || (a.q.dateSent ?? "").localeCompare(b.q.dateSent ?? ""));
+    const groups = { full: 0, partial: 0, waiting: 0, closed: 0 };
+    for (const r of rowsOut) groups[r.group] += 1;
+    return { sent: rowsOut.length, more: detailRow.askedForMore, groups, rows: rowsOut, letters: new Set(rowsOut.map((r) => r.q.letterId)).size };
+  }, [detailRow, queries, activities]);
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
 
   const openAdd = useCallback(() => {
@@ -442,7 +466,7 @@ export const ComparableTitlesPage: React.FC<{
   const empty = !loading && !!activeMs && isEmpty;
   const listed = !loading && !!activeMs && !isEmpty;
   const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setHow(false); setPicker({ letterId, forKey }); };
-  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailKey(key); };
+  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailTab("comp"); setDetailKey(key); };
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
     setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
@@ -466,14 +490,7 @@ export const ComparableTitlesPage: React.FC<{
     });
   };
   const letterById = new Map(letters.map((l) => [l.id, l]));
-  const detailLetters: DetailLetter[] = detailRow ? detailRow.letters.map((l) => {
-    const v = letterById.get(l.id);
-    return {
-      id: l.id, name: l.name, sent: l.sent,
-      others: compsInLetter(comps, v).filter((c) => c.id !== detailRow.comp.id).map((c) => c.title),
-      rate: model ? letterRate(model, l.id) : { asked: 0, sent: 0, pct: null },
-    };
-  }) : [];
+  const detailLetters: PanelLetter57[] = detailRow ? detailRow.letters.map((l) => ({ id: l.id, name: l.name, inUse: l.id === nowLetter?.id })) : [];
   const sentIn = (key: string): string => {
     const r = rows.find((x) => x.key === key);
     const s = r ? r.letters.filter((l) => l.sent) : [];
@@ -529,7 +546,7 @@ export const ComparableTitlesPage: React.FC<{
         <>
           <CompDrawer
             state={routeActive ? drawer : null} row={editRow} comps={comps}
-            removeBlocked={editRow && editRow.where === "sent" ? "You can’t remove this comp because a letter you’ve sent mentions it." : null}
+            removeBlocked={editRow && editRow.where === "sent" ? REMOVE_BLOCKED : null}
             onClose={() => setDrawer(null)}
             onSave={(d, o) => { if (editRow) void save(editRow.key, d, o); }}
             onAdd={(d, o) => void add(d, o)}
@@ -537,13 +554,23 @@ export const ComparableTitlesPage: React.FC<{
             onShowExisting={(index) => { const c = comps[index]; if (c) { setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
             match={{ book, now }}
           />
-          <CompDetail46
+          <CompPanel57
             row={routeActive ? detailRow : null} m={detailRow ? matchByKey.get(detailRow.key) ?? null : null} bookTitle={activeMs.title}
-            letters={detailLetters}
+            tab={detailTab} letters={detailLetters} results={detailResults}
+            onTab={setDetailTab}
             onClose={() => setDetailKey(null)}
             onToggle={(k) => { if (detailRow) toggleShare(detailRow.key, k); }}
             onEdit={(focus) => { if (detailRow) openEdit(detailRow.key, focus); }}
+            onRemove={() => {
+              if (!detailRow) return;
+              /* a comp a sent letter mentions cannot be removed (the edit drawer's rule, kept) */
+              if (detailRow.where === "sent") { showToast({ message: REMOVE_BLOCKED }); return; }
+              setDetailKey(null);
+              remove(detailRow.key);
+            }}
             onAddToLetter={() => { if (detailRow) openPicker(null, detailRow.key); }}
+            onWhy={() => setWhy(true)}
+            onOpenQuery={(id) => openQueryPanel(id, "other")}
           />
           <WhyPop46 open={routeActive && why && listed} onClose={() => setWhy(false)} />
           <CompLetterPicker
