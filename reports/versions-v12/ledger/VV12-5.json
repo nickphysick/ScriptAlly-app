@@ -1,0 +1,72 @@
+[
+ {
+  "where": "Special Elite: the explainer heading",
+  "ok": true,
+  "detail": "\"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "Special Elite: a list disc's numeral",
+  "ok": true,
+  "detail": "\"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "Special Elite: the open version's disc",
+  "ok": true,
+  "detail": "\"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "Special Elite: a change-number disc",
+  "ok": true,
+  "detail": "\"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "Special Elite: a batches-grid disc",
+  "ok": true,
+  "detail": "\"Special Elite\", \"Courier New\", Courier, monospace"
+ },
+ {
+  "where": "Source Serif 4: a tile's name",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: the open version's name",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: a tab",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: a box heading",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: \"Your versions\"",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: \"When they went and where they're at\"",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: \"Archived\"",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: the grid's header row",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ },
+ {
+  "where": "Source Serif 4: a block's figure",
+  "ok": true,
+  "detail": "\"Source Serif 4\", Georgia, serif"
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "where": "The changes: none under 36px tall (31 controls)",
+  "ok": false,
+  "detail": "[{\"h\":28,\"what\":\"edit\"},{\"h\":28,\"what\":\"new-from\"}]"
+ },
+ {
+  "where": "The changes: icon buttons at least 36px square",
+  "ok": false,
+  "detail": "[{\"w\":28,\"h\":28,\"what\":\"edit\"},{\"w\":28,\"h\":28,\"what\":\"new-from\"}]"
+ },
+ {
+  "where": "Results: none under 36px tall (44 controls)",
+  "ok": false,
+  "detail": "[{\"h\":28,\"what\":\"edit\"},{\"h\":28,\"what\":\"new-from\"}]"
+ },
+ {
+  "where": "Results: icon buttons at least 36px square",
+  "ok": false,
+  "detail": "[{\"w\":28,\"h\":28,\"what\":\"edit\"},{\"w\":28,\"h\":28,\"what\":\"new-from\"}]"
+ },
+ {
+  "where": "editing the name and word count: none under 36px tall (56 controls)",
+  "ok": false,
+  "detail": "[{\"h\":28,\"what\":\"edit\"},{\"h\":28,\"what\":\"new-from\"},{\"h\":28,\"what\":\"archive\"}]"
+ },
+ {
+  "where": "editing the name and word count: icon buttons at least 36px square",
+  "ok": false,
+  "detail": "[{\"w\":28,\"h\":28,\"what\":\"edit\"},{\"w\":28,\"h\":28,\"what\":\"new-from\"},{\"w\":28,\"h\":28,\"what\":\"archive\"}]"
+ },
+ {
+  "where": "How it works: none under 36px tall (3 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "How it works: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "day one: none under 36px tall (3 controls)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "day one: icon buttons at least 36px square",
+  "ok": true,
+  "detail": "[]"
+ }
+]

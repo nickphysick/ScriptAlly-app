@@ -1,0 +1,37 @@
+[
+ {
+  "where": "the card shows with v11's closed key set before the load",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the heading, word for word",
+  "ok": true,
+  "detail": "Save each change to your manuscript as a version"
+ },
+ {
+  "where": "the line, word for word",
+  "ok": true,
+  "detail": "Then pick it when you log a query and see which ones agents ask to read more of"
+ },
+ {
+  "where": "the heading is one line at 1512",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "the line is one line at 1512",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "the buttons: \"How it works\" then \"+ New version\"",
+  "ok": true,
+  "detail": "[\"How it works\",\"+ New version\"]"
+ },
+ {
+  "where": "no close",
+  "ok": true,
+  "detail": ""
+ }
+]

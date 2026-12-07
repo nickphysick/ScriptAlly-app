@@ -10,12 +10,13 @@
  *
  * ⚠️ THE TOGGLE IS NOT SAVED: it starts off on every visit (VV11-4). The page owns it in plain state.
  * ⚠️ NOTHING HERE WRITES. Selecting a tile only selects it (VV11-3).
- * ⚠️ THE TILE TAKES QUERY LETTERS' ROW EXACTLY (v11.1 ruling 6): selected = the navy row and its pointer; the navy disc
- *    (`.on`) and the pill mean in use, as on Query letters.
+ * ⚠️ VERSIONS v12 REVERSES v11.1 RULING 6 ON THIS PAGE (the brief and design-refs/versions-v12): the selected tile is
+ *    white with a 2px navy outline and a navy disc (`.on` = selected); the navy pill alone means in use. The "{n}
+ *    versions" row and the tree toggle moved to the page's "Your versions" heading.
  */
 import React from "react";
 import type { V2Version } from "../../../lib/bookVersions";
-import { V11, askedFor, plural, type ListRow } from "../../../lib/versionsV11";
+import { askedFor, type ListRow } from "../../../lib/versionsV11";
 import { I6, UsePill } from "../../letters/v6/LettersV6";
 
 export interface V11ListProps {
@@ -26,11 +27,8 @@ export interface V11ListProps {
   inUse: string | null;
   sel: string | null;
   connect: boolean;
-  onConnect?: () => void;
   onSelect?: (id: string) => void;
   onNew?: () => void;
-  /** day one's pictures: no header row, no "+ New version" */
-  picture?: boolean;
 }
 
 /** a version's numbered disc: blush; `.on` navy with a cream numeral (Query letters' `.ql6-li`, `.on`) */
@@ -40,7 +38,8 @@ export const NumDisc: React.FC<{ n: number; on?: boolean }> = ({ n, on }) => (
 
 export const V11Tile: React.FC<{ v: V2Version; n: number; more: number; sent: number; inUse: boolean; selected: boolean; onSelect?: () => void }> = ({ v, n, more, sent, inUse, selected, onSelect }) => (
   <button type="button" className="ql6-vr v11-vr" data-vv11="tile" data-id={v.id} aria-pressed={selected} onClick={onSelect}>
-    <NumDisc n={n} on={inUse} />
+    {/* Versions v12: the navy disc marks the SELECTED tile (the brief and the reference), not the version in use */}
+    <NumDisc n={n} on={selected} />
     <span className="ql6-vr-n"><span data-vv11="tile-name">{v.name}</span>{inUse ? <UsePill /> : null}</span>
     <span className="ql6-vr-s" data-vv11="tile-line">{askedFor(more, sent)}</span>
   </button>
@@ -48,14 +47,6 @@ export const V11Tile: React.FC<{ v: V2Version; n: number; more: number; sent: nu
 
 export const V11List: React.FC<V11ListProps> = (p) => (
   <div className="v11-list" data-vv11="list" data-order={p.connect ? "tree" : "plain"}>
-    {!p.picture && p.rows.length > 1 ? (
-      <div className="v11-lh" data-vv11="list-head">
-        <b data-vv11="count">{plural(p.rows.length, "version", "versions")}</b>
-        <button type="button" className="ql6-lnk v11-lnk" data-vv11="connect" aria-pressed={p.connect} onClick={p.onConnect}>
-          {p.connect ? V11.plain : V11.connect}
-        </button>
-      </div>
-    ) : null}
     <div className="ql6-tray v11-tray" role="group" aria-label="Your versions">
       {p.rows.map(({ v, depth, gut }) => {
         const c = p.counts.get(v.id) ?? { more: 0, sent: 0 };
@@ -67,11 +58,9 @@ export const V11List: React.FC<V11ListProps> = (p) => (
           </div>
         );
       })}
-      {p.picture ? null : (
-        <button type="button" className="v11-add" data-vv11="new" aria-label="+ New version" onClick={p.onNew}>
-          <span className="v11-add-i" aria-hidden="true">{I6.plus}</span><span>New version</span>
-        </button>
-      )}
+      <button type="button" className="v11-add" data-vv11="new" aria-label="+ New version" onClick={p.onNew}>
+        <span className="v11-add-i" aria-hidden="true">{I6.plus}</span><span>New version</span>
+      </button>
     </div>
   </div>
 );

@@ -1,0 +1,47 @@
+[
+ {
+  "where": "after 773px the first tile is fully in view, below the stuck bar",
+  "ok": true,
+  "detail": "{\"tile\":[126,194],\"bar\":106,\"bottom\":974}"
+ },
+ {
+  "where": "…16px under it",
+  "ok": true,
+  "detail": "20.0"
+ },
+ {
+  "where": "the explainer has scrolled out",
+  "ok": true,
+  "detail": "-443"
+ },
+ {
+  "where": "the open version's header has scrolled away",
+  "ok": true,
+  "detail": "-116.96875"
+ },
+ {
+  "where": "the list is the only sticky thing",
+  "ok": true,
+  "detail": "[\"list\"]"
+ },
+ {
+  "where": "eight tiles in the list",
+  "ok": true,
+  "detail": "8"
+ },
+ {
+  "where": "the list is taller than the window, so it scrolls inside",
+  "ok": true,
+  "detail": "{\"top\":29.125,\"bottom\":583.125,\"sh\":668,\"ch\":554}"
+ },
+ {
+  "where": "its foot stays in the window",
+  "ok": true,
+  "detail": "{\"list\":583.125,\"sc\":692}"
+ },
+ {
+  "where": "the page still reaches Archived",
+  "ok": true,
+  "detail": "{\"top\":420,\"bottom\":556.046875,\"left\":240,\"right\":1344,\"width\":1104,\"height\":136.046875}"
+ }
+]

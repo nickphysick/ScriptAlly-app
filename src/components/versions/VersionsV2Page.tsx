@@ -10,7 +10,8 @@
  * card (`.ql7-desk`, its navy band and boxes). The data layer is v2's, unchanged: every figure is lib/versionsV2, every
  * write lib/bookVersions + ONE db.writeVersionChange batch; the list, the "most" tag and the batches are lib/versionsV11.
  *
- * The page, top to bottom: the header → the explainer → the warning band → the list and the open version (V11List,
+ * The page, top to bottom (Versions v12, design-refs/versions-v12): a visually hidden h1 (no page header) → the
+ * explainer card, which leads (no close) → the warning band → "Your versions" → the list and the open version (V11List,
  * V11Open) → "When they went and where they're at" (V11Batches, two or more versions) → Archived. With no versions:
  * the day one only. Pro (and founding writers); Free sees v2's lock, as built.
  *
@@ -23,7 +24,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../lib/db";
-import { MATERIALS_MARGINS } from "../materials/materialsMargins";
+import { MATERIALS_MARGINS, MATERIALS_MARGINS_WIDE } from "../materials/materialsMargins";
 import { useToast } from "../toast/ToastProvider";
 import type { Agent, Query } from "../../types";
 import { scopedManuscript } from "../../lib/manuscriptSummary";
@@ -43,11 +44,10 @@ import {
 } from "../../lib/pageChecklist";
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
 import { PageChecklist } from "../shell/guide/PageChecklist";
-import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
 import { ExplainerCard } from "../materials/ExplainerCard";
-import { closeExplainer, explainerClosed } from "../../lib/explainerCard";
+import { V12, archivedLink, liveLine } from "../../lib/versionsV12";
 import { STAGE_COLOURS } from "../../lib/stageColours";
-import { V11, batchesOf, displayNumbers, firstMonthDay, monthColumns, mostAskedForMore, plainOrder, treeOrder, versionsLine } from "../../lib/versionsV11";
+import { V11, batchesOf, displayNumbers, firstMonthDay, monthColumns, mostAskedForMore, plainOrder, treeOrder } from "../../lib/versionsV11";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
@@ -57,7 +57,8 @@ import { V11List } from "./v11/V11List";
 import { V11Open, type EditResult, type OpenTab } from "./v11/V11Open";
 import { V11Batches, type BatchRow } from "./v11/V11Batches";
 import { V11Archived } from "./v11/V11Archived";
-import { V11DayOne } from "./v11/V11DayOne";
+import { V12Landing } from "./v12/V12Landing";
+import { useHowItWorks } from "../materials/useHowItWorks";
 import { PickThemPanel } from "./v7/V7Journeys";
 import { EMPTY_DRAFT, V9NewVersion, fromOf, typedWords, wordsOfVersion, type ComposerDraft, type ComposerErr } from "./v9/V9NewVersion";
 import { keepInUse } from "../../lib/versionsV7";
@@ -73,11 +74,13 @@ import "./v8/versionsV8.css";
 import "./v9/versionsV9.css";
 import "./v10/versionsV10.css";
 import "./v11/versionsV11.css";
+import "./v12/versionsV12.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
 const CHANNEL = "vv7";
-/** the explainer card's own key (lib/explainerCard: `sa.explainer.versions.{uid}`), apart from Query letters' */
+/** Versions v11's explainer key (lib/explainerCard: `sa.explainer.versions.{uid}`). v12's card cannot be closed: the
+ *  key is no longer read, and the page clears it for the writer (Versions v12, decision 1). */
 export const EXPLAINER_CARD = "versions";
 
 /* ⚠️ A REVIEW AID FOR THE FREE STATE, DEV BUILDS ONLY (as v1): with founding access on, no account is locked, so the
@@ -141,18 +144,33 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [focusAdd, setFocusAdd] = useState(0);
   const dkRef = useRef<HTMLDivElement>(null);
 
+  /* the Free lock card's "How it works" keeps v2's modal (the workspace under the lock is inert) */
   const [how, setHow] = useState(false);
-  /* the explainer card (Query letters' ExplainerCard): closed once, remembered for this writer on this device */
+  /* Versions v12: the explainer card is always shown (it has no close). v11's stored "closed" flag is cleared, never read. */
   const uid = currentUser?.id ?? null;
-  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD, uid));
-  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD, uid)); }, [uid]);
-  const closeCard = () => { closeExplainer(EXPLAINER_CARD, uid); setCardClosed(true); };
+  useEffect(() => { if (uid) { try { localStorage.removeItem(`sa.explainer.${EXPLAINER_CARD}.${uid}`); } catch { /* storage off: nothing to clear */ } } }, [uid]);
+  const archRef = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [pop, setPop] = useState<Pop>(null);
   const [journey, setJourney] = useState<Journey>(null);
   const [stamp, setStamp] = useState<Stamp>(null);
   const [freshShelf, setFreshShelf] = useState<ReadonlySet<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
+  /* Versions v12: "How it works" is the landing page swapped in for the workspace (materials/useHowItWorks: `?how=1`,
+     one history entry, Escape / Back / the pill return with the scroll position and focus on the card's button) */
+  const howBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  const hw = useHowItWorks({
+    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && !fresh && !locked,
+    scroller: () => rootRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null, howRef: howBtn, backRef: backBtn,
+  });
+  /** a version saved from "How it works": once the workspace is back, bring it (and the new version) into view */
+  const toWorkspace = useRef(false);
+  useEffect(() => {
+    if (hw.open || !toWorkspace.current) return;
+    toWorkspace.current = false;
+    requestAnimationFrame(() => pageTo(dkRef.current, "top"));
+  }, [hw.open]);
   /* ── the New version panel: its draft lives here (the panel only draws it); cleared on every open and on a save ── */
   const [draft, setDraftState] = useState<ComposerDraft>(EMPTY_DRAFT);
   const setDraft = useCallback((f: (d: ComposerDraft) => ComposerDraft) => setDraftState(f), []);
@@ -253,6 +271,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
     setCErr(null);
     setJourney(null);
     setPicked(id);
+    if (hw.open) { toWorkspace.current = true; hw.close("none"); }
     setFocusAdd((n) => n + 1);
     tick("add");
     stampOn(id, "Saved");
@@ -362,28 +381,31 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
   return (
     <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">
-      <div ref={rootRef} className={`vv7 vv11 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
+      <div ref={rootRef} className={`vv7 vv11 vv12 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS} ${MATERIALS_MARGINS_WIDE}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
         {ms && collectionsReady ? (
           <PageChecklist page="Versions" items={VERSIONS_CHECKLIST} done={doneMap} seen={guide.seen} hidden={guide.hidden}
             active={active && !locked} ready={collectionsReady} targetFor={targetFor} art={SCROLLS} disabled={disabled}
             onSeen={() => { if (!guide.seen) void updateUserPaths(VERSIONS_GUIDE_SEEN_PATH); }}
             onHide={() => { void updateUserPaths(VERSIONS_GUIDE_HIDDEN_PATH); }}
             onUnhide={() => { void updateUserPaths(VERSIONS_GUIDE_UNHIDE_PATH); }}
-            quiet={how || !!journey} empty={fresh} />
+            quiet={how || hw.open || !!journey} empty={fresh} />
         ) : null}
-        {/* Versions v11: the Query letters header, explainer card and warning band — not on day one */}
-        {!collectionsReady || (ms && !fresh) || locked ? (
-          <MaterialsPageHeader title={V11.title} line={ms && collectionsReady && !fresh ? versionsLine(m.live.length, ms.title) : null}
-            attrs={{ "data-vv2": "header" }}
-            primary={ms && collectionsReady && !locked ? { label: V11.newVersion, onClick: () => openNew(null), probe: "new" } : null}
-            secondary={collectionsReady && (cardClosed || locked) ? { label: V11.how, onClick: () => setHow(true), probe: "how" } : null} />
+        {/* Versions v12: no page header — the folder tab names the page; one visually hidden h1 for assistive tech */}
+        <h1 className="v12-sr" data-vv12="h1">{V12.title}</h1>
+        {/* the explainer card leads (Comparable titles v61's opt-in ExplainerCard: buttons under the line, no close).
+            `data-vv2="header"` / `data-mph="new"`: the probes the guide and the older locks press for "+ New version" */}
+        {ms && collectionsReady && !fresh && !locked && !hw.open ? (
+          <div className="v12-lead" data-vv2="header">
+            <ExplainerCard label="What versions are for" heading={V12.explainerHeading} line={V12.explainerLine}
+              art={{ src: SCROLLS }} onClose={null} className="v12-mex"
+              actions={<>
+                <button ref={howBtn} type="button" className="v12-b v12-b--o" data-vv12="how" onClick={hw.show}>{V12.how}</button>
+                <button type="button" className="v12-b v12-b--p" data-mph="new" data-vv12="new" onClick={() => openNew(null)}>{V12.newVersion}</button>
+              </>} />
+          </div>
         ) : null}
-        {ms && collectionsReady && !fresh && !locked && !cardClosed ? (
-          <ExplainerCard label="What versions are for" heading={V11.explainerHeading} line={V11.explainerLine}
-            art={{ src: SCROLLS }} onHow={() => setHow(true)} onClose={closeCard} />
-        ) : null}
-        {ms && collectionsReady && !fresh && !locked && un ? (
-          <div className="ql7-nq" data-vv8="notice" data-n={un}>
+        {ms && collectionsReady && !fresh && !locked && !hw.open && un ? (
+          <div className="ql7-nq v12-nq" data-vv8="notice" data-n={un}>
             <p><b>{un === 1 ? "1 query has" : `${un} queries have`} no version recorded.</b> Say which version each one went with, so it counts.</p>
             <button type="button" className="ql7-b2" data-vv8="pick" onClick={openPick}>Pick them</button>
           </div>
@@ -416,14 +438,29 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
-              {ms && collectionsReady && fresh ? <V11DayOne onNew={() => openNew(null)} onHow={() => setHow(true)} disabled={locked} /> : null}
+              {ms && collectionsReady && fresh ? <V12Landing mode="day-one" onNew={() => openNew(null)} disabled={locked} /> : null}
+              {ms && !fresh && hw.open ? <V12Landing mode="how" onNew={() => openNew(null)} onBack={() => hw.close()} backRef={backBtn} /> : null}
 
-              {ms && !fresh ? (
+              {ms && !fresh && !hw.open ? (
                 <>
+                  {/* "Your versions": on the page, not in a container; "{n} live", the archived link, the tree toggle */}
+                  <div className="v12-yv" data-vv12="yours">
+                    <div className="v12-yv-t">
+                      <h2 className="v12-h2" data-vv12="yours-h">{V12.yours}</h2>
+                      <p className="v12-yv-l"><b data-vv11="count">{liveLine(m.live.length)}</b>{shelf.length ? (<>{" · "}
+                        <button type="button" className="v12-lnk" data-vv12="archived-link"
+                          onClick={() => pageTo(archRef.current, "top")}>{archivedLink(shelf.length)}</button></>) : null}</p>
+                    </div>
+                    {m.live.length > 1 ? (
+                      <button type="button" className="ql6-lnk v11-lnk v12-lnk" data-vv11="connect" aria-pressed={connect} onClick={() => setConnect((c) => !c)}>
+                        {connect ? V11.plain : V11.connect}
+                      </button>
+                    ) : null}
+                  </div>
                   {selV ? (
                     <div ref={dkRef} className="ql6-dk v11-dk" data-vv11="workspace">
                       <V11List rows={listRows} nums={nums} counts={tileCounts} inUse={m.inUse} sel={sel} connect={connect}
-                        onConnect={() => setConnect((c) => !c)} onSelect={(id) => select(id, false)} onNew={() => openNew(null)} />
+                        onSelect={(id) => select(id, false)} onNew={() => openNew(null)} />
                       <V11Open key={selV.id} ms={ms} v={selV} n={nums.get(selV.id) ?? 0} f={m.facts.get(selV.id)!}
                         parent={selV.parentId ? m.versions.find((x) => x.id === selV.parentId) ?? null : null}
                         rows={rows} agents={agentById} inUse={selV.id === m.inUse} multi={m.live.length > 1} most={most === selV.id}
@@ -444,7 +481,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                     <V11Batches rows={batchRows} months={months} inUse={m.inUse} sel={sel}
                       onRow={(id) => select(id, false)} onBlock={(id) => { setTab("results"); select(id, true); }} />
                   ) : null}
-                  {shelf.length ? <V11Archived items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
+                  {shelf.length ? <V11Archived ref={archRef} items={shelf} fresh={freshShelf} onBack={(id) => void onBringBack(id)} /> : null}
                 </>
               ) : null}
             </div>

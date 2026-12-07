@@ -23,35 +23,5 @@
   "where": "selecting writes nothing",
   "ok": true,
   "detail": ""
- },
- {
-  "where": "ruling 6: the selected tile's tile paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions rgb(42, 58, 82) | rgb(244, 238, 229) | rgba(42, 58, 82, 0.75) 0px 16px 28px -16px | 14px · letters rgb(42, 58, 82) | rgb(244, 238, 229) | rgba(42, 58, 82, 0.75) 0px 16px 28px -16px | 14px"
- },
- {
-  "where": "ruling 6: the selected tile's after paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions \"\" | rgb(42, 58, 82) | -12px | block · letters \"\" | rgb(42, 58, 82) | -12px | block"
- },
- {
-  "where": "ruling 6: the selected tile's name paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions rgba(0, 0, 0, 0) | rgb(244, 238, 229) | none | 0px · letters rgba(0, 0, 0, 0) | rgb(244, 238, 229) | none | 0px"
- },
- {
-  "where": "ruling 6: the selected tile's line paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions rgba(0, 0, 0, 0) | rgba(244, 238, 229, 0.8) | none | 0px · letters rgba(0, 0, 0, 0) | rgba(244, 238, 229, 0.8) | none | 0px"
- },
- {
-  "where": "ruling 6: the selected tile's disc paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions rgb(244, 238, 229) | rgb(42, 58, 82) | none | 50% · letters rgb(244, 238, 229) | rgb(42, 58, 82) | none | 50%"
- },
- {
-  "where": "ruling 6: the selected tile's pill paints as Query letters' selected row's",
-  "ok": true,
-  "detail": "versions rgb(244, 238, 229) | rgb(28, 19, 15) | none | 15px · letters rgb(244, 238, 229) | rgb(28, 19, 15) | none | 15px"
  }
 ]

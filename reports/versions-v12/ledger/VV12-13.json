@@ -1,0 +1,17 @@
+[
+ {
+  "where": "query-letters: the sheet pixel-identical to the base line's at 1512",
+  "ok": true,
+  "detail": "0 pixels differ (1512×982 vs 1512×982)"
+ },
+ {
+  "where": "comps: the sheet pixel-identical to the base line's at 1512",
+  "ok": true,
+  "detail": "0 pixels differ (1512×982 vs 1512×982)"
+ },
+ {
+  "where": "packages: the sheet pixel-identical to the base line's at 1512",
+  "ok": true,
+  "detail": "0 pixels differ (1512×982 vs 1512×982)"
+ }
+]

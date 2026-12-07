@@ -13,13 +13,13 @@ import React from "react";
 import type { V2Version } from "../../../lib/bookVersions";
 import { V11, askedFor } from "../../../lib/versionsV11";
 
-export const V11Archived: React.FC<{
+export const V11Archived = React.forwardRef<HTMLElement, {
   items: readonly { v: V2Version; more: number; sent: number }[];
   /** just archived: the strip's edge marks it for a moment */
   fresh?: ReadonlySet<string>;
   onBack: (id: string) => void;
-}> = ({ items, fresh, onBack }) => (
-  <section className="ql5-shelf v11-shelf" data-vv11="archived-sec" aria-labelledby="vv11-arch-h">
+}>(({ items, fresh, onBack }, ref) => (
+  <section ref={ref} className="ql5-shelf v11-shelf" data-vv11="archived-sec" aria-labelledby="vv11-arch-h">
     <div className="ql5-shelf-h v11-shelf-h">
       <h2 className="ql5-h ql5-shelf-t" id="vv11-arch-h">{V11.archived}</h2>
       <span>{V11.archivedLine}</span>
@@ -34,4 +34,5 @@ export const V11Archived: React.FC<{
       ))}
     </div>
   </section>
-);
+));
+V11Archived.displayName = "V11Archived";

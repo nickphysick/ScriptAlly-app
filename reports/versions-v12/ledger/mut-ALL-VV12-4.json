@@ -1,0 +1,37 @@
+[
+ {
+  "where": "\"Your versions\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"5 live\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"1 archived\" (one archived version)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "v11's \"{n} versions\" row is gone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the link brings Archived into view",
+  "ok": true,
+  "detail": "{\"a\":702,\"sc\":[106,974]}"
+ },
+ {
+  "where": "vv7-early: \"2 live\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "vv7-early: nothing archived, so no archived link",
+  "ok": false,
+  "detail": ""
+ }
+]

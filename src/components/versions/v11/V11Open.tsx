@@ -14,6 +14,11 @@
  * ⚠️ THE TABS ARE A REAL TABLIST: roving tabindex, ←/→/Home/End move and select (Query letters' own `LetterSeg` is click
  *    only and is not changed). The page holds the tab, so it is kept when another version is selected (VV11-6).
  * ⚠️ NO ARCHIVE ON ORIGINAL OR ON THE VERSION IN USE; NO EDIT ON ORIGINAL (VV11-12).
+ * Versions v12 (7 Dec; design-refs/versions-v12) — THE NAVY BAR IS GONE. The card is white; row one is a navy disc, the
+ * name (Source Serif 4, 600, 22px) and its meta, then the white "In use" pill or the navy "Use for new queries", then
+ * round 36px icon buttons; row two, full width, is the tabs as plain words with a 3px navy underline under the selected
+ * one. The boxes are plain white with a thin outline and their bold heading inside the padding (no coloured band).
+ * Versions' own classes (`v12-*`), so nothing here leans on Query letters' `.ql7-band` / `.ql7-dab` / `.ql6-pn` any more.
  * ⚠️ NOTHING HERE WRITES. The page hands in every action; every write is the page's, one batch, with an Undo.
  */
 import React, { useEffect, useRef, useState } from "react";
@@ -71,10 +76,6 @@ export interface V11OpenProps {
   onSeeAll: (qs: Query[]) => void;
   /** a request (by count) to focus "Add a change" — after a save */
   focusAdd?: number;
-  /** day one's "Tweak it." picture: the bar without its controls, one box with this heading and a change being typed */
-  tweak?: { heading: string; typing: string };
-  /** probes: a picture's ids must not collide with the page's */
-  idBase?: string;
 }
 
 /** the tabs: the chart card's segmented control (Query letters' `.ql7-tog`), with arrow keys */
@@ -90,7 +91,7 @@ const Tabs: React.FC<{ name: string; tab: OpenTab; onTab: (t: OpenTab) => void; 
     refs.current[to]?.focus();
   };
   return (
-    <span className="ql7-tog v11-tog" role="tablist" aria-label={name} data-vv11="tabs">
+    <span className="v12-tabs" role="tablist" aria-label={name} data-vv11="tabs">
       {TABS.map((t) => (
         <button key={t} ref={(el) => { refs.current[t] = el; }} type="button" role="tab" id={`${idBase}-tab-${t}`} aria-controls={`${idBase}-panel`}
           aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} data-vv11="tab" data-t={t}
@@ -103,7 +104,7 @@ const Tabs: React.FC<{ name: string; tab: OpenTab; onTab: (t: OpenTab) => void; 
 export const V11Open: React.FC<V11OpenProps> = (p) => {
   const { ms, v, f } = p;
   const c = factsCounts(f);
-  const idBase = p.idBase ?? "vv11";
+  const idBase = "vv11";
   const words = wordsOf(v, ms);
   /* Withdrawn left out (v2's `counts`), so the list's {n} is the figure's sent; f.all is newest first */
   const listed = f.all.filter(counts);
@@ -134,7 +135,7 @@ export const V11Open: React.FC<V11OpenProps> = (p) => {
   useEscapeLayer(editing, () => setEditing(false), ESC_LEVEL.page);
 
   /* ── "Add a change": always open; Enter adds one, a pasted list adds one per line (never past eight) ── */
-  const [add, setAdd] = useState(p.tweak?.typing ?? "");
+  const [add, setAdd] = useState("");
   const addIn = useRef<HTMLInputElement>(null);
   useEffect(() => { if (p.focusAdd) requestAnimationFrame(() => addIn.current?.focus({ preventScroll: true })); }, [p.focusAdd]);
   const full = v.changes.length >= MAX_CHANGES;
@@ -151,19 +152,19 @@ export const V11Open: React.FC<V11OpenProps> = (p) => {
     void addThese(pastedChanges(t));
   };
 
-  const changesBox = v.original && !p.tweak ? (
-    <div className="ql6-pn" data-vv11="box" data-box="changes">
-      <div className="ql6-ph"><h3 className="ql6-h ql6-pn-t" data-vv11="box-h">{V11.whereStarted}</h3></div>
+  const changesBox = v.original ? (
+    <div className="v12-bx" data-vv11="box" data-box="changes">
+      <h3 className="v12-bx-h" data-vv11="box-h">{V11.whereStarted}</h3>
       <p className="v8-vnone" data-vv8="original-note">{V11.originalNote}</p>
     </div>
   ) : (
-    <div className="ql6-pn" data-vv11="box" data-box="changes">
-      <div className="ql6-ph"><h3 className="ql6-h ql6-pn-t" data-vv11="box-h">{p.tweak ? p.tweak.heading : changesFrom(v.changes.length, p.parent?.name ?? "Original")}</h3></div>
+    <div className="v12-bx" data-vv11="box" data-box="changes">
+      <h3 className="v12-bx-h" data-vv11="box-h">{changesFrom(v.changes.length, p.parent?.name ?? "Original")}</h3>
       {v.changes.length ? (
         <ol className="v10-slips" data-vv8="changes">
           {v.changes.map((x, i) => (
             <li key={`${i}-${x}`} data-vv8="change"><i aria-hidden="true">{i + 1}</i><span>{x}</span>
-              {v.changes.length > 1 && !p.tweak ? <button type="button" className="v8-rm v11-rm" data-tip="Remove" aria-label={`Remove ${x}`} data-vv8="change-rm"
+              {v.changes.length > 1 ? <button type="button" className="v8-rm v11-rm" data-tip="Remove" aria-label={`Remove ${x}`} data-vv8="change-rm"
                 onClick={() => void p.onChanges(v.changes.filter((_, k) => k !== i), "removed")}>{I.x}</button> : null}
             </li>
           ))}
@@ -179,28 +180,28 @@ export const V11Open: React.FC<V11OpenProps> = (p) => {
   );
 
   return (
-    <section className="ql7-desk sp-rc v11-desk" data-vv11="open" data-id={v.id} data-tab={p.tab} aria-label={v.name}>
-      <div className="ql7-in sp-rc-in">
-        <div className="ql7-band v11-band" data-vv11="bar">
-          <NumDisc n={p.n} />
-          <span className="v11-bn">
-            <h2 className="ql7-name" data-vv11="name">{v.name}</h2>
-            <span className="v11-meta" data-vv11="meta">{words ? `${commas(words)} words · saved ${shortDay(v.createdDate)}` : `Saved ${shortDay(v.createdDate)}`}</span>
+    <section className="v12-open" data-vv11="open" data-id={v.id} data-tab={p.tab} aria-label={v.name}>
+      <div className="v12-in">
+        <div className="v12-hd" data-vv11="bar">
+          <NumDisc n={p.n} on />
+          <span className="v11-bn v12-hn">
+            <h2 className="v12-name" data-vv11="name">{v.name}</h2>
+            <span className="v12-meta" data-vv11="meta">{words ? `${commas(words)} words · saved ${shortDay(v.createdDate)}` : `Saved ${shortDay(v.createdDate)}`}</span>
           </span>
-          {p.tweak ? null : (<>
-            {p.inUse ? <UsePill /> : <button type="button" className="ql7-b1" data-vv11="use" onClick={p.onUse}>{V11.use}</button>}
-            <span className="v11-ctl">
-              <Tabs name={v.name} tab={p.tab} onTab={p.onTab} idBase={idBase} />
-              {v.original ? null : <button type="button" className="ql7-ia" data-tip={V11.edit} aria-label={V11.edit} data-vv11="edit" aria-pressed={editing} onClick={startEdit}>{I6.pen}</button>}
-              <button type="button" className="ql7-ia" data-tip={V11.newFrom} aria-label={V11.newFrom} data-vv11="new-from" onClick={p.onNewFrom}>{BRANCH}</button>
-              {v.original || p.inUse ? null : <button type="button" className="ql7-ia" data-tip={V11.archive} aria-label={V11.archive} data-vv11="archive"
+          <>
+            {p.inUse ? <UsePill /> : <button type="button" className="v12-use" data-vv11="use" onClick={p.onUse}>{V11.use}</button>}
+            <span className="v12-ctl">
+              {v.original ? null : <button type="button" className="v12-ia" data-tip={V11.edit} aria-label={V11.edit} data-vv11="edit" aria-pressed={editing} onClick={startEdit}>{I6.pen}</button>}
+              <button type="button" className="v12-ia" data-tip={V11.newFrom} aria-label={V11.newFrom} data-vv11="new-from" onClick={p.onNewFrom}>{BRANCH}</button>
+              {v.original || p.inUse ? null : <button type="button" className="v12-ia" data-tip={V11.archive} aria-label={V11.archive} data-vv11="archive"
                 aria-haspopup="dialog" aria-expanded={p.archOpen} onClick={(e) => p.onArchiveAsk(e.currentTarget)}>{I6.box}</button>}
             </span>
-          </>)}
+            <Tabs name={v.name} tab={p.tab} onTab={p.onTab} idBase={idBase} />
+          </>
           {p.stamp ? <Postmark key={p.stamp.n} word={p.stamp.word} className="v11-post" /> : null}
         </div>
 
-        <div className="ql7-dab v11-dab" role={p.tweak ? undefined : "tabpanel"} id={`${idBase}-panel`} aria-labelledby={p.tweak ? undefined : `${idBase}-tab-${p.tab}`} data-vv11="panel">
+        <div className="v12-bd" role="tabpanel" id={`${idBase}-panel`} aria-labelledby={`${idBase}-tab-${p.tab}`} data-vv11="panel">
           {editing ? (
             <div className="v11-ed" data-vv8="tile-edit">
               <span className="v8-nm-ed">
@@ -216,31 +217,29 @@ export const V11Open: React.FC<V11OpenProps> = (p) => {
             </div>
           ) : null}
 
-          {p.tweak || p.tab === "changes" ? (<>
+          {p.tab === "changes" ? (<>
             {changesBox}
-            {p.tweak ? null : (
-              <div className="ql6-pn" data-vv11="box" data-box="samples">
-                <div className="ql6-ph"><h3 className="ql6-h ql6-pn-t" data-vv11="box-h">{V11.samples}</h3></div>
-                {samples.length ? (<>
-                  <ul className="v8-sml" aria-label={`Samples sent with ${v.name}`} data-vv8="samples">
-                    {shownSamples.map((s) => <li key={s.label} data-vv8="sample"><i aria-hidden="true">{chipIcon(s.icon, 17)}</i><span data-vv8="sample-label">{s.label}</span><b data-vv8="sample-n">{s.n}</b></li>)}
-                  </ul>
-                  {!smOpen && samples.length > SAMPLES_SHOWN
-                    ? <button type="button" className="v8-lnk v10-smore" data-vv10="sm-more" onClick={() => setSmOpen(true)}>and {samples.length - SAMPLES_SHOWN} more</button> : null}
-                </>) : <p className="v8-vnone" data-vv8="samples-none">None yet.</p>}
-              </div>
-            )}
+            <div className="v12-bx" data-vv11="box" data-box="samples">
+              <h3 className="v12-bx-h" data-vv11="box-h">{V11.samples}</h3>
+              {samples.length ? (<>
+                <ul className="v8-sml" aria-label={`Samples sent with ${v.name}`} data-vv8="samples">
+                  {shownSamples.map((s) => <li key={s.label} data-vv8="sample"><i aria-hidden="true">{chipIcon(s.icon, 17)}</i><span data-vv8="sample-label">{s.label}</span><b data-vv8="sample-n">{s.n}</b></li>)}
+                </ul>
+                {!smOpen && samples.length > SAMPLES_SHOWN
+                  ? <button type="button" className="v8-lnk v10-smore" data-vv10="sm-more" onClick={() => setSmOpen(true)}>and {samples.length - SAMPLES_SHOWN} more</button> : null}
+              </>) : <p className="v8-vnone" data-vv8="samples-none">None yet.</p>}
+            </div>
           </>) : (<>
-            <div className="ql6-pn" data-vv11="box" data-box="replies">
-              <div className="ql6-ph"><h3 className="ql6-h ql6-pn-t" data-vv11="box-h">{V11.replies}</h3></div>
+            <div className="v12-bx" data-vv11="box" data-box="replies">
+              <h3 className="v12-bx-h" data-vv11="box-h">{V11.replies}</h3>
               {c.sent ? (<>
                 {p.most ? <span className="v11-most" data-vv11="most">{I6.check}{V11.most}</span> : null}
                 <div className="v11-fig" data-vv8="col-fig"><b>{c.more}</b> of <b>{c.sent}</b> asked for more</div>
                 <V9Steps c={c} probe="col-steps" />
               </>) : <p className="v8-vnone" data-vv8="col-fig">Not sent yet</p>}
             </div>
-            <div className="ql6-pn" data-vv11="box" data-box="queries">
-              <div className="ql6-ph"><h3 className="ql6-h ql6-pn-t" data-vv11="box-h">{V11.sentWith}</h3></div>
+            <div className="v12-bx" data-vv11="box" data-box="queries">
+              <h3 className="v12-bx-h" data-vv11="box-h">{V11.sentWith}</h3>
               {listed.length ? (<>
                 <div className="v8-vq v11-vq" tabIndex={0} aria-label={`Queries sent with ${v.name}`} data-vv8="who">
                   {listed.map((q) => {

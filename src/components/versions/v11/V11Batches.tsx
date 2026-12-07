@@ -28,9 +28,7 @@ export const V11Batches: React.FC<{
   sel: string | null;
   onRow?: (id: string) => void;
   onBlock?: (id: string) => void;
-  /** day one's picture: no section heading */
-  picture?: boolean;
-}> = ({ rows, months, sel, onRow, onBlock, picture }) => {
+}> = ({ rows, months, sel, onRow, onBlock }) => {
   const cols = { gridTemplateColumns: `var(--v11-ac) repeat(${months.length}, minmax(var(--v11-mc), 1fr))` } as React.CSSProperties;
   const card = (
     <div className="v11-bgw" data-vv11="batches-scroll">
@@ -71,7 +69,6 @@ export const V11Batches: React.FC<{
       </div>
     </div>
   );
-  if (picture) return card;
   return (
     <section className="v11-sec" data-vv11="batches-sec" aria-label={V11.whenHeading}>
       <SectionHead title={V11.whenHeading} line={V11.whenLine} probe="batches-head" art="versions-batches" />

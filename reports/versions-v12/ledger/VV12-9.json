@@ -1,0 +1,207 @@
+[
+ {
+  "where": "the landing page, day one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Find which version lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Prologue? Flashback? Straight into the action?\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Tweak it.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Save it.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"See what lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Got a tweak in mind? Save it as a version.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example is The Glass Orchard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "never the writer's title",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"The prologue\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"1 of 14\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"The harbour\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"3 of 9\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"The wedding\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"3 of 12\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Most asked for more\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Opening chapters\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Cut\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Moved up\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"What did you change?\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Cut the prologue\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Moved the wedding to chapter one\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Saved 12 May\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Saved 3 Jul\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Saved 2 Oct\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Slower start\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"Also started from Wedding first\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"11 sent\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"13 May – 2 Jun\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"11–15 Jun\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"6–10 Jul\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"12–16 Aug\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a picture says \"3–9 Oct\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "four pictures, each inert, hidden, without pointer events or anything focusable",
+  "ok": true,
+  "detail": "[{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"focusable\":0},{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"focusable\":0},{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"focusable\":0},{\"inert\":true,\"hidden\":\"true\",\"pe\":\"none\",\"focusable\":0}]"
+ },
+ {
+  "where": "Tab never lands inside a picture (30 presses)",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "clicking the pictures changes nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "and writes nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"How it works\" brings \"Tweak it.\" into view",
+  "ok": true,
+  "detail": "{\"tw\":335.375,\"sc\":[106,974]}"
+ },
+ {
+  "where": "…without opening anything or changing the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "\"+ Create your first version\" (lp-new) opens the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"+ Create your first version\" (lp-end-new) opens the panel",
+  "ok": true,
+  "detail": ""
+ }
+]

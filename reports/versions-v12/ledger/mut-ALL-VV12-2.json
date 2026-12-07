@@ -1,0 +1,47 @@
+[
+ {
+  "where": "1512: the card's left edge is 160.00px in from the sheet",
+  "ok": false,
+  "detail": "56.00"
+ },
+ {
+  "where": "1512: the card's right edge is 160.00px in from the sheet",
+  "ok": false,
+  "detail": "56.00"
+ },
+ {
+  "where": "1512: the workspace shares the card's edges",
+  "ok": true,
+  "detail": "{\"ws\":[136,1448],\"card\":[136,1448]}"
+ },
+ {
+  "where": "1512: no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ },
+ {
+  "where": "1280: the card's left edge is 158.72px in from the sheet",
+  "ok": false,
+  "detail": "56.00"
+ },
+ {
+  "where": "1280: the card's right edge is 158.72px in from the sheet",
+  "ok": false,
+  "detail": "56.00"
+ },
+ {
+  "where": "1280: the workspace shares the card's edges",
+  "ok": true,
+  "detail": "{\"ws\":[136,1216],\"card\":[136,1216]}"
+ },
+ {
+  "where": "1280: no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ },
+ {
+  "where": "1100: no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ }
+]

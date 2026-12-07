@@ -25,7 +25,7 @@
   "detail": "m-ver"
  },
  {
-  "where": "1512 · m-ver: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
+  "where": "1512 · m-ver: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(246,246,243))",
   "ok": true,
   "detail": ""
  },
@@ -35,7 +35,7 @@
   "detail": "m-letters"
  },
  {
-  "where": "1512 · m-letters: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1512 · m-letters: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
   "ok": true,
   "detail": ""
  },
@@ -45,7 +45,7 @@
   "detail": "m-comps"
  },
  {
-  "where": "1512 · m-comps: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1512 · m-comps: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
   "ok": true,
   "detail": ""
  },
@@ -55,7 +55,7 @@
   "detail": "q-pkg"
  },
  {
-  "where": "1512 · q-pkg: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1512 · q-pkg: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(246,246,243))",
   "ok": true,
   "detail": ""
  },
@@ -85,7 +85,7 @@
   "detail": "m-ver"
  },
  {
-  "where": "1280 · m-ver: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
+  "where": "1280 · m-ver: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(246,246,243))",
   "ok": true,
   "detail": ""
  },
@@ -95,7 +95,7 @@
   "detail": "m-letters"
  },
  {
-  "where": "1280 · m-letters: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1280 · m-letters: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
   "ok": true,
   "detail": ""
  },
@@ -105,7 +105,7 @@
   "detail": "m-comps"
  },
  {
-  "where": "1280 · m-comps: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1280 · m-comps: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
   "ok": true,
   "detail": ""
  },
@@ -115,7 +115,7 @@
   "detail": "q-pkg"
  },
  {
-  "where": "1280 · q-pkg: the tab (rgb(242,238,232), computed rgb(242, 238, 232)) equals the sheet under it (rgb(242,238,232))",
+  "where": "1280 · q-pkg: the tab (rgb(245,245,243), computed rgb(245, 245, 243)) equals the sheet under it (rgb(245,245,243))",
   "ok": true,
   "detail": ""
  }

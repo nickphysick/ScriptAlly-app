@@ -1,0 +1,306 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Versions v12 (7 Dec; design-refs/versions-v12) — where v12 differs from v11. Every rule is under `.vv11.vv12` (two
+ * classes, so it outranks v11's one-class `.vv11 …` rules whichever loads first), and only the Versions root carries
+ * `.vv12`, so Query letters, Comparable titles and Packages cannot change.
+ *
+ * ⚠️ Faces: the shared Query letters rules that set the typewriter face are `!important` (qlv6 `.ql6-h`, qlv7
+ *    `.ql7-name`, qlv5 `.ql5-h`), and lib/brand.tsx forces h1–h3 to the brand face with `!important`. So every face
+ *    here is `!important` under three classes or more.
+ * ⚠️ No new colours, shadows or radii beyond the values the brief gives (#dcd5c9, #5b4f47, #efe9dd, 2px/3px navy,
+ *    radius 12/20) and the reference's own (its card shadow, its blush #f6e3da / #e3bfb0, its sand #f6f1e8 / #e9e1d4).
+ */
+
+/* ── the shell (decision 1) ── */
+.vv11.vv12 .v12-sr {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* the explainer card leads: ExplainerCard with v61's opt-ins (`actions`, no close) */
+.vv11.vv12 .v12-lead { padding-top: 64px; }
+.vv11.vv12 .v12-mex { flex-wrap: nowrap; gap: 26px; margin-bottom: 16px; padding: 22px 30px 22px 26px; }
+.vv11.vv12 .v12-mex .mex-img { width: 136px; height: 136px; margin: -10px 0 -10px -4px; }
+.vv11.vv12 .v12-mex .mex-t { min-width: 0; }
+.vv11.vv12 .v12-mex .mex-t > .mex-h { font: 400 22px/1.25 var(--sp-type) !important; white-space: nowrap; }
+.vv11.vv12 .v12-mex .mex-t > .mex-p { margin-top: 6px; font: 400 15.5px/1.4 var(--sp-serif); white-space: nowrap; }
+@media (max-width: 1179px) { .vv11.vv12 .v12-mex .mex-t > :is(.mex-h, .mex-p) { white-space: normal; } }
+.vv11.vv12 .v12-mex .mex-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.vv11.vv12 .v12-b {
+  display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border: 0;
+  border-radius: 10px; font: 600 15px/1 var(--sp-serif) !important; white-space: nowrap; cursor: pointer;
+}
+.vv11.vv12 .v12-b--p { background: var(--sp-anthracite); color: #fff; }
+.vv11.vv12 .v12-b--p:hover { background: #1f2c40; }
+.vv11.vv12 .v12-b--p:disabled { opacity: .5; cursor: default; }
+.vv11.vv12 .v12-b--o { background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
+.vv11.vv12 .v12-b--o:hover { background: #f1f3f6; }
+.vv11.vv12 .v12-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+/* the warning band: Query letters' solid blush `.ql7-nq`, 16px under the card (the card's own margin) */
+.vv11.vv12 .v12-nq { margin-top: 0; }
+.vv11.vv12 .v12-nq .ql7-b2 { height: 40px; }
+
+/* "Your versions": on the page, 40px below what is above it */
+.vv11.vv12 .v12-yv { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 40px; }
+.vv11.vv12 .v12-h2 { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; color: var(--sp-ink) !important; text-transform: none; }
+.vv11.vv12 .v12-yv-l { margin: 6px 0 0; font: 400 15.5px/1.4 var(--sp-serif); color: #5b4f47; }
+.vv11.vv12 .v12-yv-l b { font-weight: 600; color: var(--sp-ink); }
+.vv11.vv12 .v12-lnk {
+  min-height: 36px; padding: 0; border: 0; background: none; color: var(--sp-anthracite); font: 400 15.5px/1.4 var(--sp-serif) !important;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); cursor: pointer;
+}
+.vv11.vv12 .v12-lnk:hover { text-decoration-color: var(--sp-anthracite); }
+.vv11.vv12 .v12-yv + .ql6-dk { margin-top: 20px; }
+
+/* ── type: the typewriter face used sparingly (decision 2) ────────────────────────────────────────────────────────
+   Special Elite ONLY on: the explainer heading (above), every version disc numeral (`.v11-no`, list, open version,
+   batches grid) and the change-number discs (`.v10-slips > li > i`), and the landing page's headlines. Everything else
+   on the page is Source Serif 4: names and headings 600, body 400. Each rule names the shared selector it outranks. */
+.vv11.vv12.ql5p .v11-no { font: 400 18px/1 var(--sp-type) !important; padding-top: 2px; }
+.vv11.vv12.ql5p .v10-slips > li > i { font-family: var(--sp-type) !important; font-weight: 400 !important; }
+.vv11.vv12.ql5p .v10-slips > li > span { font: 400 15.5px/1.4 var(--sp-serif) !important; }
+/* the list tile's name (qlv6 `.ql6p .ql6-vr-n`) */
+.vv11.vv12.ql5p .ql6-vr-n { font: 600 16.5px/1.25 var(--sp-serif) !important; gap: 4px 8px; }
+.vv11.vv12.ql5p .ql6-vr-s { margin-top: 3px; font: 400 14.5px/1.3 var(--sp-serif); }
+/* box headings (qlv6 `.ql6p .ql6-h`, !important), Results' query names (v8 `.v8-qn b`), sample counts (v8 `.v8-sml b`),
+   the three steps' figures (v9 `.v9-stg > b`), the figure's numerals (v11 `.v11-fig b`), the tag (v11 `.v11-most`) */
+.vv11.vv12.ql5p .ql6-h.ql6-pn-t { font: 600 16px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; }
+.vv11.vv12.ql5p .v8-qn b { font: 600 15px/1.3 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v8-sml b { font: 600 15.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v9-stg > b { font: 600 15px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-fig { margin: 0 0 12px; font: 400 15.5px/1.3 var(--sp-serif); color: #5b4f47; }
+.vv11.vv12.ql5p .v11-fig b { font: 600 30px/1 var(--sp-serif) !important; color: var(--sp-ink); }
+.vv11.vv12.ql5p .v11-most { height: 26px; padding: 0 11px; font: 600 13px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-dab :is(.v8-vnone, .v8-sml, .v10-slips > li) { font-size: 15.5px; }
+.vv11.vv12.ql5p .v8-lnk { font-family: var(--sp-serif) !important; font-size: 15px; }
+
+/* ── the list (decision 3): sizes ── */
+.vv11.vv12.ql5p .ql6-tray.v11-tray { gap: 8px; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr {
+  grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; min-height: 68px; padding: 11px 16px; border-radius: 12px;
+  background: #fff; box-shadow: 0 0 0 1px #e3dcd0;
+}
+.vv11.vv12.ql5p button.v11-vr.ql6-vr:not([aria-pressed="true"]):hover { background: #fff; box-shadow: 0 0 0 1px var(--sp-anthracite); }
+.vv11.vv12.ql5p .v11-vr .ql6-li { width: 40px; height: 40px; background: #f6e3da; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px #e3bfb0; }
+.vv11.vv12.ql5p .v11-vr .ql6-li.on { background: var(--sp-anthracite); color: #f4eee5; box-shadow: none; }
+.vv11.vv12.ql5p .v11-vr .ql6-vr-n .ql6-use { height: 24px; padding: 0 10px 0 8px; font-size: 12.5px; gap: 5px; }
+.vv11.vv12.ql5p .v11-vr .ql6-vr-n .ql6-use svg { width: 12px; height: 12px; }
+/* selected: white, a 2px navy outline, a navy disc (the brief and the reference; not Query letters' navy row) */
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] {
+  background: #fff; color: var(--sp-ink); box-shadow: 0 0 0 2px var(--sp-anthracite), 0 14px 24px -18px rgba(42, 58, 82, .45);
+}
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"]::after { display: none; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] .ql6-vr-s { color: #5b4f47; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] .ql6-use { background: var(--sp-anthracite); color: #f4eee5; }
+/* the tree: 24px a level, the guide line at its centre */
+.vv11.vv12.ql5p .v11-g { width: 24px; }
+.vv11.vv12.ql5p .v11-g::before, .vv11.vv12.ql5p .v11-g.t::after { left: 11px; }
+/* the dashed "New version": 52px, 15px/600 */
+.vv11.vv12.ql5p .v11-add { min-height: 52px; gap: 10px; border-radius: 12px; font: 600 15px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-add-i { width: 26px; height: 26px; }
+.vv11.vv12.ql5p .v11-add-i svg { width: 13px; height: 13px; }
+/* the two columns: list 340, 24 gap; from 1320 down 290, 20 */
+.vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: 340px minmax(0, 1fr); gap: 24px; }
+@media (max-width: 1320px) { .vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: 290px minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 1099px) { .vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── "When they went and where they're at" and Archived (decision 5) ── */
+.vv11.vv12.ql5p .v11-sec { margin-top: 72px; }
+.vv11.vv12.ql5p .v8-sec { margin: 0 0 18px; }
+.vv11.vv12.ql5p .v8-sec .v8-h { font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; }
+.vv11.vv12.ql5p .v8-sec p { margin-top: 6px; font-size: 15.5px; }
+.vv11.vv12.ql5p .v11-bgw { margin: 0; border-radius: 16px; }
+.vv11.vv12.ql5p .v11-bg-h { min-height: 44px; font: 600 14.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-h > span + span { font: 600 14.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-v b { font: 600 16px/1.25 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-v em { font-size: 14.5px; }
+.vv11.vv12.ql5p .v11-bg-v .v11-no { width: 40px; height: 40px; }
+.vv11.vv12.ql5p .v11-bg-c { min-height: 84px; }
+.vv11.vv12.ql5p .v11-bg-b b { font: 600 15.5px/1.2 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-b span { font-size: 13.5px; }
+.vv11.vv12.ql5p .v11-bg-b em, .vv11.vv12.ql5p .v11-bg-s { font-size: 13px; }
+@media (max-width: 1320px) {
+  .vv11.vv12.ql5p .v11-bg-v b { font-size: 15px !important; }
+  .vv11.vv12.ql5p .v11-bg-b b { font-size: 14.5px !important; }
+  .vv11.vv12.ql5p .v11-bg-b span, .vv11.vv12.ql5p .v11-bg-b em, .vv11.vv12.ql5p .v11-bg-s { font-size: 12.5px; }
+}
+.vv11.vv12.ql5p .v11-shelf { margin: 72px 0 0; }
+.vv11.vv12.ql5p .v11-shelf-h .ql5-shelf-t { font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; }
+.vv11.vv12.ql5p .v11-shelf-h span { margin-top: 6px; font-size: 15.5px; }
+.vv11.vv12.ql5p .v11-rt { font-size: 14.5px; }
+.vv11.vv12.ql5p .v11-rt b { font: 600 16px/1.3 var(--sp-serif) !important; }
+
+/* ══ Phase 4 — the open version: a white card, a white header in two rows, plain boxes (decision 4) ══════════════
+   The ref's white variant (design-refs/versions-v12: `body[data-oh="white"] .qv-d / .qv-h / .qv-tabs`, `.qv-b`, `.qv-s`,
+   `.qv-sb`, `.qv-use`, `.vl-p.inv`, `.qv-h .ia`). Versions' own classes; Query letters' open-letter card is untouched. */
+.vv11.vv12 .v12-open { min-width: 0; padding: 10px 8px 8px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #e3dcd0, 0 18px 30px -24px rgba(28, 19, 15, .4); }
+.vv11.vv12 .v12-in { display: flex; flex-direction: column; min-width: 0; }
+.vv11.vv12 .v12-hd { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; row-gap: 10px; padding: 14px 20px 0; color: var(--sp-ink); }
+.vv11.vv12 .v12-hd .v11-no { width: 44px; height: 44px; font-size: 20px !important; }
+.vv11.vv12 .v12-hn { flex: 1 1 220px; min-width: 0; margin-right: auto; display: grid; gap: 2px; }
+.vv11.vv12.ql5p .v12-name { margin: 0; font: 600 22px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; color: var(--sp-ink) !important; overflow-wrap: anywhere; }
+.vv11.vv12 .v12-meta { font: 400 14.5px/1.3 var(--sp-serif); color: #5b4f47; }
+/* "In use": the white pill with a navy outline; "Use for new queries": solid navy, 38px */
+.vv11.vv12 .v12-hd .ql6-use { height: 32px; padding: 0 13px 0 10px; border-radius: 16px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); font-size: 14px; }
+.vv11.vv12 .v12-hd .ql6-use svg { color: var(--sp-anthracite); }
+.vv11.vv12 .v12-use { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: var(--sp-anthracite); color: #fff; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer; }
+.vv11.vv12 .v12-use:hover { background: #1f2c40; }
+.vv11.vv12 .v12-ctl { display: flex; align-items: center; gap: 10px; }
+.vv11.vv12 .v12-ia { position: relative; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--sp-ink); box-shadow: inset 0 0 0 1.5px rgba(28, 19, 15, .32); cursor: pointer; transition: background-color .15s; }
+.vv11.vv12 .v12-ia svg { width: 16px; height: 16px; }
+.vv11.vv12 .v12-ia:hover, .vv11.vv12 .v12-ia[aria-pressed="true"] { background: #f4f2ee; }
+.vv11.vv12 .v12-hd .v11-post { top: -6px; right: 16px; }
+/* row two: the tabs as plain words, full width, a 1px line under the row and 3px navy under the selected one */
+.vv11.vv12 .v12-tabs { order: 9; flex: 0 0 100%; display: flex; gap: 24px; box-shadow: inset 0 -1px 0 #dcd5c9; }
+.vv11.vv12 .v12-tabs button { height: 40px; padding: 0 2px; border: 0; border-radius: 0; background: none; color: #5b4f47; font: 600 15.5px/1 var(--sp-serif) !important; white-space: nowrap; cursor: pointer; }
+.vv11.vv12 .v12-tabs button[aria-selected="true"] { color: var(--sp-ink); box-shadow: inset 0 -3px 0 var(--sp-anthracite); }
+.vv11.vv12 .v12-tabs button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+/* the boxes: white, a thin outline, the bold heading inside the padding, 16px apart */
+.vv11.vv12 .v12-bd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 20px 18px; min-width: 0; }
+.vv11.vv12 .v12-bx { position: relative; min-width: 0; padding: 14px 18px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #dcd5c9; font-size: 15.5px; }
+.vv11.vv12.ql5p .v12-bx-h { margin: 0 0 12px; font: 600 16px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.vv11.vv12 .v12-bx .v10-slips { margin-bottom: 0; }
+/* controls 36–40px here, not v11's 44 (decision 4) */
+.vv11.vv12 .v11-addrow input, .vv11.vv12 .v11-addrow .v8-b2 { height: 40px; }
+.vv11.vv12 .v11-rm { width: 36px; height: 36px; margin: -8px -8px -8px 0; }
+.vv11.vv12 .v8-sw { width: 36px; height: 36px; }
+.vv11.vv12 .v8-lnk { min-height: 36px; }
+.vv11.vv12 .v11-ed .v8-tc button { width: 36px; height: 36px; }
+.vv11.vv12 .v11-ed .v8-wed input { height: 40px; }
+.vv11.vv12.ql5p .v11-ed .v8-nm-ed input { height: 40px; font: 600 17px/1 var(--sp-serif) !important; }
+
+/* ══ Phase 5 — the list stays in view (decision 3) ═══════════════════════════════════════════════════════════════
+   Sticky at the stuck bar's height + 16px (`--wpg-stuck-h`, published by WorkspacePageGrid; 0px on Versions today). Taller
+   than the window, it scrolls inside: the window's height is the grid's published `--wpg-port-h`, never 100vh less a
+   constant. 4px of padding (and −4px of margin) so the selected tile's 2px outline is not clipped by the scrolling box.
+   Nothing else on the page is sticky. One column below 1100px, where nothing sticks. Lock: VV12-8. */
+@media (min-width: 1100px) {
+  .vv11.vv12 .v11-dk { align-items: start; }
+  .vv11.vv12 .v11-dk > .v11-list {
+    position: sticky; top: calc(var(--wpg-stuck-h, 0px) + 16px); align-self: start; z-index: 2;
+    max-height: calc(var(--wpg-port-h, 100vh) - var(--wpg-stuck-h, 0px) - 32px); overflow-y: auto; overscroll-behavior: contain;
+    margin: -4px; padding: 4px; scrollbar-width: thin; scrollbar-color: rgba(28, 19, 15, .25) transparent;
+  }
+}
+
+/* ══ Phase 6 — the landing page: day one, and "How it works" in place of the workspace (decision 6) ═══════════════
+   design-refs/versions-v12 (`.lp`, `.lp-hero`, `.lp-s`, `.lp-end`, `.lp-back`, the four pictures `.fh`, `.ft`, `.fs`,
+   `.fm`). Typewriter only on the headlines and the pictures' numbered discs; everything else Source Serif 4. */
+.vv11.vv12 .v12-lp { margin: 0 8px; padding: 64px 0 40px; animation: v12-lpin .22s ease-out; }
+@keyframes v12-lpin { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .vv11.vv12 .v12-lp { animation: none; } }
+.vv11.vv12 .v12-lp-hero, .vv11.vv12 .v12-lp-s { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 56px; align-items: center; }
+.vv11.vv12 .v12-lp-hero { padding: 44px 0 20px; }
+.vv11.vv12 .v12-lp--how .v12-lp-hero { padding-top: 84px; }
+.vv11.vv12 .v12-lp-s { margin-top: 120px; }
+.vv11.vv12 .v12-lp-s.flip { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
+.vv11.vv12 .v12-lp-s.wide { display: block; }
+.vv11.vv12 .v12-lp-s.wide .v12-lp-t { max-width: 640px; margin-bottom: 30px; }
+.vv11.vv12.ql5p .v12-lp-h1 { margin: 0; font: 400 54px/1.05 var(--sp-type) !important; letter-spacing: -.01em !important; color: var(--sp-ink) !important; }
+.vv11.vv12.ql5p .v12-lp-h2 { margin: 0; font: 400 34px/1.1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.vv11.vv12 .v12-lp-t p { margin: 22px 0 0; max-width: 560px; font: 400 20px/1.55 var(--sp-serif); color: #3d332d; }
+.vv11.vv12 .v12-lp-a { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.vv11.vv12 .v12-lp-b { display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border: 0; border-radius: 12px; font: 600 17px/1 var(--sp-serif) !important; white-space: nowrap; cursor: pointer; }
+.vv11.vv12 .v12-lp-b--p { background: var(--sp-anthracite); color: #fff; }
+.vv11.vv12 .v12-lp-b--p:hover { background: #1f2c40; }
+.vv11.vv12 .v12-lp-b--o { background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
+.vv11.vv12 .v12-lp-b--o:hover { background: #f4f2ee; }
+.vv11.vv12 .v12-lp-b:disabled { opacity: .45; cursor: default; }
+.vv11.vv12 .v12-lp-end { display: grid; justify-items: center; gap: 26px; margin-top: 110px; padding: 54px 24px; border-radius: 20px; background: #efe9dd; text-align: center; }
+@media (max-width: 1320px) {
+  .vv11.vv12.ql5p .v12-lp-h1 { font-size: 44px !important; }
+  .vv11.vv12 .v12-lp-hero, .vv11.vv12 .v12-lp-s { gap: 36px; }
+}
+/* the way back: a white pill at the top left that stays as the page scrolls (the stuck bar's height + 16px) */
+.vv11.vv12 .v12-back { position: sticky; top: calc(var(--wpg-stuck-h, 0px) + 16px); z-index: 5; height: 0; }
+.vv11.vv12 .v12-back button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 20px; background: #fff; color: var(--sp-anthracite); font: 600 15.5px/1 var(--sp-serif) !important; box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 0 10px 20px -14px rgba(28, 19, 15, .5); cursor: pointer; }
+.vv11.vv12 .v12-back button:hover { background: #f1f3f6; }
+.vv11.vv12 .v12-back svg { width: 16px; height: 16px; }
+
+/* the pictures: inert, no pointer events (VV12-9); their own small parts */
+.vv11.vv12 .v12-lp-v { min-width: 0; pointer-events: none; user-select: none; font-family: var(--sp-serif); color: var(--sp-ink); }
+.vv11.vv12 .v12-lp-v :where(b, span, em, i) { font-family: inherit; }
+.vv11.vv12 .v12-lp-v .v12-pd { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding-top: 2px; box-sizing: border-box; border-radius: 50%; background: #f6e3da; box-shadow: inset 0 0 0 1.5px #e3bfb0; color: var(--sp-anthracite); font: 400 20px/1 var(--sp-type) !important; }
+.vv11.vv12 .v12-lp-v .v12-pd.on { background: var(--sp-anthracite); color: var(--ql6-cream, #fffaf3); box-shadow: none; }
+.vv11.vv12 .v12-lp-v .v12-pu { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 12px; background: var(--sp-anthracite); color: #fffaf3; font: 600 12.5px/1 var(--sp-serif); white-space: nowrap; }
+.vv11.vv12 .v12-lp-v .v12-pu svg { width: 12px; height: 12px; }
+/* A. three openings */
+.vv11.vv12 .v12-fh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; max-width: 600px; margin: 0 auto; padding: 26px 0 10px; }
+.vv11.vv12 .v12-fh-p { position: relative; display: grid; gap: 14px; padding: 18px 16px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .09), 0 22px 36px -28px rgba(28, 19, 15, .5); }
+.vv11.vv12 .v12-fh-p.l { transform: rotate(-3deg) translateX(4px); padding-right: 24px; }
+.vv11.vv12 .v12-fh-p.r { transform: rotate(3deg) translateX(-4px); padding-left: 24px; }
+.vv11.vv12 .v12-fh-p.on { z-index: 1; margin: 0 -2px; padding: 22px 18px 20px; box-shadow: 0 0 0 2px var(--sp-anthracite), 0 30px 46px -30px rgba(28, 19, 15, .55); }
+.vv11.vv12 .v12-fh-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); height: 26px; padding: 0 11px; border-radius: 13px; background: #f6ddd2; font: 600 12.5px/26px var(--sp-serif); white-space: nowrap; }
+.vv11.vv12 .v12-fh-h { display: flex; align-items: center; gap: 10px; }
+.vv11.vv12 .v12-fh-h .v12-pd { width: 32px; height: 32px; font-size: 15px !important; }
+.vv11.vv12 .v12-fh-h b { font: 600 15px/1.2 var(--sp-serif); }
+.vv11.vv12 .v12-fh-o { display: grid; gap: 3px; padding: 9px 11px; border-radius: 9px; background: #f6f1e8; box-shadow: inset 0 0 0 1px #e9e1d4; }
+.vv11.vv12 .v12-fh-o em { font-style: normal; font-size: 12.5px; color: #6b6058; }
+.vv11.vv12 .v12-fh-o span { font: 600 14.5px/1.2 var(--sp-serif); }
+.vv11.vv12 .v12-fh-p.on .v12-fh-o { background: #f6e3da; box-shadow: inset 0 0 0 1px #e3bfb0; }
+.vv11.vv12 .v12-fh-x { display: grid; gap: 7px; }
+.vv11.vv12 .v12-fh-x u { display: block; height: 6px; border-radius: 3px; background: #ece7de; }
+.vv11.vv12 .v12-fh-f { padding-top: 12px; border-top: 1px solid #ece5da; font-size: 14.5px; color: #3d332d; }
+.vv11.vv12 .v12-fh-f b { font: 600 30px/1 var(--sp-serif); color: var(--sp-ink); }
+.vv11.vv12 .v12-fh-f em { display: block; margin-top: 3px; font-style: normal; font-size: 13.5px; color: #6b6058; }
+/* B. chapters changed */
+.vv11.vv12 .v12-ft { display: grid; gap: 14px; max-width: 470px; margin: 0 auto; }
+.vv11.vv12 .v12-ft-c { display: grid; gap: 8px; padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 26px 44px -32px rgba(28, 19, 15, .5); }
+.vv11.vv12 .v12-ft-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.vv11.vv12 .v12-ft-h b { font: 600 17px/1.2 var(--sp-serif); }
+.vv11.vv12 .v12-ft-h em { font-style: normal; font-size: 14px; color: #6b6058; }
+.vv11.vv12 .v12-ft-r { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px #e6dfd3; font-size: 16px; }
+.vv11.vv12 .v12-ft-r i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #efe9dd; font: 600 13px/1 var(--sp-serif); font-style: normal; color: #3d332d; }
+.vv11.vv12 .v12-ft-r span { flex: 1; }
+.vv11.vv12 .v12-ft-r em { font-style: normal; height: 24px; padding: 0 9px; border-radius: 12px; font: 600 12.5px/24px var(--sp-serif); }
+.vv11.vv12 .v12-ft-r.cut { box-shadow: none; border: 1.5px dashed #cfc5b7; color: #8d8279; }
+.vv11.vv12 .v12-ft-r.cut span { text-decoration: line-through; }
+.vv11.vv12 .v12-ft-r.cut i { background: none; }
+.vv11.vv12 .v12-ft-r.cut em { background: #eceae6; color: #3d332d; }
+.vv11.vv12 .v12-ft-r.mv { background: #f6e3da; box-shadow: inset 0 0 0 1px #e3bfb0; }
+.vv11.vv12 .v12-ft-r.mv i { background: var(--sp-anthracite); color: #fffaf3; }
+.vv11.vv12 .v12-ft-r.mv em { background: #fff; color: var(--sp-anthracite); }
+.vv11.vv12 .v12-ft-n { display: grid; gap: 8px; margin: 0 22px; padding: 16px 18px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+.vv11.vv12 .v12-ft-nh { margin: 0 0 2px; font: 600 15.5px/1.3 var(--sp-serif); }
+.vv11.vv12 .v12-vs { display: flex; align-items: center; gap: 10px; font-size: 15.5px; }
+.vv11.vv12 .v12-vs i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding-top: 2px; box-sizing: border-box; border-radius: 50%; background: #f6e3da; box-shadow: inset 0 0 0 1.5px #e3bfb0; color: var(--sp-anthracite); font: 400 13px/1 var(--sp-type) !important; font-style: normal; }
+/* C. a line back to Original */
+.vv11.vv12 .v12-fs { max-width: 540px; margin: 0 auto; }
+.vv11.vv12 .v12-fs-l { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vv11.vv12 .v12-fs-l::before { content: ""; position: absolute; top: 26px; left: 16.66%; right: 16.66%; border-top: 2px solid #b9ad9d; }
+.vv11.vv12 .v12-fs-n { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 0 6px; text-align: center; }
+.vv11.vv12 .v12-fs-n .v12-pd { width: 52px; height: 52px; margin-bottom: 8px; font-size: 22px !important; box-shadow: inset 0 0 0 1.5px #e3bfb0, 0 0 0 6px #f5f5f3; }
+.vv11.vv12 .v12-fs-n .v12-pd.on { box-shadow: 0 0 0 6px #f5f5f3; }
+.vv11.vv12 .v12-fs-n b { font: 600 16px/1.25 var(--sp-serif); text-wrap: balance; }
+.vv11.vv12 .v12-fs-n em { font-style: normal; font-size: 14px; color: #6b6058; }
+.vv11.vv12 .v12-fs-n .v12-pu { margin-top: 6px; }
+.vv11.vv12 .v12-fs-b { position: relative; margin: -22px 0 0 50%; padding: 42px 0 0 30px; }
+.vv11.vv12 .v12-fs-b::before { content: ""; position: absolute; top: 0; left: -1px; width: 24px; height: 74px; border-left: 2px dashed #b9ad9d; border-bottom: 2px dashed #b9ad9d; border-radius: 0 0 0 12px; }
+.vv11.vv12 .v12-fs-bt { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+.vv11.vv12 .v12-fs-bt .v12-pd { width: 36px; height: 36px; font-size: 16px !important; }
+.vv11.vv12 .v12-fs-bt b { display: block; font: 600 15.5px/1.25 var(--sp-serif); }
+.vv11.vv12 .v12-fs-bt em { display: block; font-style: normal; font-size: 13.5px; color: #6b6058; }
+/* D. batches by month */
+.vv11.vv12 .v12-fm { border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 26px 44px -32px rgba(28, 19, 15, .5); }
+.vv11.vv12 .v12-fm-r { display: grid; grid-template-columns: minmax(210px, 1.5fr) repeat(6, minmax(0, 1fr)); }
+.vv11.vv12 .v12-fm-r + .v12-fm-r { border-top: 1px solid #e6dfd3; }
+.vv11.vv12 .v12-fm-h { background: #f1efea; font: 600 14px/1 var(--sp-serif); color: #3d332d; }
+.vv11.vv12 .v12-fm-h > div { padding: 14px 12px !important; min-height: 0 !important; }
+.vv11.vv12 .v12-fm-v { display: flex; align-items: center; gap: 12px; padding: 16px 14px 16px 20px; }
+.vv11.vv12 .v12-fm-v .v12-pd { width: 36px; height: 36px; font-size: 16px !important; }
+.vv11.vv12 .v12-fm-v b { font: 600 15.5px/1.25 var(--sp-serif); }
+.vv11.vv12 .v12-fm-c { min-height: 104px; padding: 10px 7px; border-left: 1px solid #efeae1; }
+.vv11.vv12 .v12-fm-c.pre { background: #f8f6f2; }
+.vv11.vv12 .v12-fm-r.on { box-shadow: inset 4px 0 0 var(--sp-anthracite); }
+.vv11.vv12 .v12-fm-b { display: block; padding: 9px 10px 10px; border-radius: 10px; background: #f4eee5; }
+.vv11.vv12 .v12-fm-b b { display: block; font: 600 15px/1.2 var(--sp-serif); }
+.vv11.vv12 .v12-fm-b span { display: block; margin-top: 2px; font-size: 13px; color: #5b4f47; }
+.vv11.vv12 .v12-fm-b em { display: inline-block; margin-top: 7px; padding: 3px 7px; border-radius: 6px; background: #f1c9ba; font-style: normal; font-size: 12.5px; line-height: 1.25; }
+@media (max-width: 1320px) {
+  .vv11.vv12 .v12-fh-h b { font-size: 13.5px; }
+  .vv11.vv12 .v12-fh-p { padding: 14px 12px; }
+  .vv11.vv12 .v12-fm-r { grid-template-columns: minmax(170px, 1.3fr) repeat(6, minmax(0, 1fr)); }
+  .vv11.vv12 .v12-fm-b em { font-size: 11.5px; padding: 3px 5px; }
+  .vv11.vv12 .v12-fm-b span { font-size: 12px; }
+}

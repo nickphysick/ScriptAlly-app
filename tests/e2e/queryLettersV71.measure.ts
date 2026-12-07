@@ -96,6 +96,7 @@ for (const size of SIZES.slice(0, 3)) {
   for (const [name, route, sel] of [["qc", "/queries", ".qc151"], ["versions", "/manuscripts/versions", ".vv7 > *"]] as const) {
     test(`QL71-M2 ${name} keeps its margins at ${size.width}`, async ({ page }) => {
       const v = name === "versions";
+      test.skip(v, "retired by Versions v12: Versions' margins are now 160px on purpose (VV12-2 holds them)");
       test.skip(v ? !VWRITE && !existsSync(`${VBASE}/edges.json`) : !BASE, v ? "the committed Versions v11 baseline" : "QL71_BASE only");
       await page.addInitScript((id) => { try { localStorage.setItem("scriptally_active_manuscript_id", id as string); } catch { /* */ } }, MS);
       await openRoute(page, route, size);

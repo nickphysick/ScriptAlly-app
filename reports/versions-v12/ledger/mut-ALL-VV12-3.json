@@ -1,0 +1,37 @@
+[
+ {
+  "where": "the card shows with v11's closed key set before the load",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "where": "the card is hidden: nothing to read",
+  "ok": false,
+  "detail": ""
+ }
+]

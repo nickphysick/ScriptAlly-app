@@ -1,0 +1,42 @@
+[
+ {
+  "where": "changes: \"changes\" heading has no fill of its own",
+  "ok": false,
+  "detail": "[\"rgb(217, 222, 232)\"]"
+ },
+ {
+  "where": "changes: \"changes\" is a white box with a thin outline",
+  "ok": true,
+  "detail": "rgb(255, 255, 255) · rgb(220, 213, 201) 0px 0px 0px 1px"
+ },
+ {
+  "where": "changes: \"samples\" heading has no fill of its own",
+  "ok": false,
+  "detail": "[\"rgb(217, 222, 232)\"]"
+ },
+ {
+  "where": "changes: \"samples\" is a white box with a thin outline",
+  "ok": true,
+  "detail": "rgb(255, 255, 255) · rgb(220, 213, 201) 0px 0px 0px 1px"
+ },
+ {
+  "where": "results: \"replies\" heading has no fill of its own",
+  "ok": false,
+  "detail": "[\"rgb(217, 222, 232)\"]"
+ },
+ {
+  "where": "results: \"replies\" is a white box with a thin outline",
+  "ok": true,
+  "detail": "rgb(255, 255, 255) · rgb(220, 213, 201) 0px 0px 0px 1px"
+ },
+ {
+  "where": "results: \"queries\" heading has no fill of its own",
+  "ok": false,
+  "detail": "[\"rgb(217, 222, 232)\"]"
+ },
+ {
+  "where": "results: \"queries\" is a white box with a thin outline",
+  "ok": true,
+  "detail": "rgb(255, 255, 255) · rgb(220, 213, 201) 0px 0px 0px 1px"
+ }
+]
