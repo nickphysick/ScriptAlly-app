@@ -130,6 +130,16 @@ Measured numbers (tests/e2e/pk65.measure.ts, emulator bundle, 1512×900 and 1280
 
 ## 8 · Branch, dev line, bundle
 
-DEPLOY_SECTION
+- Branch `submission-packages-v65` (pushed; tip before this report line `6822f2e7a`). NOT merged to main.
+- Dev line `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3-tw11-vv8f-vv8h-mov31-vv9-vv10-qlv6-msf1-qlv7-qlv71-vv11-qlv72-vv111-pk63-qlv9-pk64-cv57-cv61-pk65` at `21a930787`: `submission-packages-v65` merged over Comparable titles v61's line (`21eac55d2`, which
+  dev was serving as `index-gbcCroOv.js`). **One conflict**, ExplainerCard: both branches had added an `actions` prop
+  (v61: buttons under the line; v65: buttons beside the words). Resolved by keeping v61's API whole and naming v65's
+  layout `aside`; Packages passes `className` and `aside`. explainerCardStable's snapshots and v61's Comps assertions
+  still pass. ⚠️ This branch alone still says `actions`/`cls`; the dev line is where the two meet.
+- Gates on the merged tree: tsc 0; build clean; Vitest 43 touched files 652/652; **pk65.measure 31/31 on the merged
+  bundle** (M2 at 1512: the buttons beside the words).
+- **Dev: https://scriptally-dev.web.app serves `index-Bi0ZG1jT.js`**, built with `npm run build:dev` from a clean checkout
+  of the pushed tip and checked against the build after the deploy. Hosting only. Not checked signed in on the deployed
+  site (measured on the emulator bundle).
 
 main and prod untouched: nothing here was pushed to main or deployed to prod; no `firestore.rules` change.
