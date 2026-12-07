@@ -1,0 +1,67 @@
+[
+ {
+  "where": "\"Find which version lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Tweak it.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Save it.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"See what lands.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Got a tweak in mind? Save it as a version.\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "the example is The Glass Orchard (data-example: no picture draws a title)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "not the writer's title",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no header, explainer or notice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "Tab never lands inside a picture (30 presses)",
+  "ok": true,
+  "detail": "0 of 30"
+ },
+ {
+  "where": "clicking the pictures changes nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "and writes nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"+ Create your first version\" (first-new) opens the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"+ Create your first version\" (end-new) opens the panel",
+  "ok": true,
+  "detail": ""
+ }
+]

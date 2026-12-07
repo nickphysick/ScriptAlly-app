@@ -2,7 +2,7 @@
  {
   "where": "the columns run from the earliest live version's saved month to this month",
   "ok": true,
-  "detail": "[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"]"
+  "detail": "[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"]"
  },
  {
   "where": "days 1, 3, 8 and 20 make two batches, 3 and 1",
@@ -37,11 +37,16 @@
  {
   "where": "\"Saved {date}\" in each saved month; months before it tinted",
   "ok": true,
-  "detail": "[{\"at\":\"24317\",\"pre\":[]},{\"at\":\"24319\",\"pre\":[\"24317\",\"24318\"]}]"
+  "detail": "[{\"at\":\"24316\",\"pre\":[]},{\"at\":\"24319\",\"pre\":[\"24316\",\"24317\",\"24318\"]}]"
  },
  {
-  "where": "vv7-ms: an earlier batch's month opens the columns (Original's March queries)",
+  "where": "(a) vv7-gap: the save month (24316) is earlier than the first batch's (24317), and opens the columns",
   "ok": true,
-  "detail": "24314 vs 24314"
+  "detail": "24316"
+ },
+ {
+  "where": "(b) vv7-ms: the first batch's month (24314, Original's March queries) is earlier than any save (24316), and opens the columns",
+  "ok": true,
+  "detail": "24314"
  }
 ]

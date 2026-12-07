@@ -21,6 +21,12 @@
  *   VV11-14 the first save ends day one
  *   VV11-15 the explainer's close is remembered under Versions' own key
  *   VV11-16 every button and field at least 44px tall
+ *   VV11-17 (v11.1 fix A) on every Materials tab the active tab is the colour of the sheet under it
+ *   VV11-18 (v11.1 fix B) the bar's line: "{words} words · saved {date}", or "Saved {date}" with no word count
+ *   VV11-19 (v11.1 fix C) the guide chip never overlaps a tab, at 1512, 1280 and 1100
+ * v11.1 also re-points VV11-3 (ruling 6: the selected tile is Query letters' selected row; mutation key VV11-3s),
+ * VV11-10 (ruling 4: one case each way; VV11-10a, VV11-10b) and VV11-14 (ruling 5: two tiles, the header row and
+ * "When they went" after the first save; the one-live-version half keeps its v11 break as VV11-14b).
  *
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN ARITHMETIC (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV11_MUTATE=<lock>[,<lock>…]` (or ALL) applies those locks' named breaks IN THE PAGE (a style or a script injected by the
@@ -31,13 +37,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { openRoute } from "./measure";
+
+const { PNG } = createRequire(import.meta.url)("playwright-core/lib/utilsBundle") as { PNG: { sync: { read(b: Buffer): { width: number; height: number; data: Buffer } } } };
 
 test.describe.configure({ mode: process.env.VV11_MUTATE ? "default" : "serial" });
 test.setTimeout(420_000);
 const DIR = "reports/versions-v11";
 const MUT = process.env.VV11_MUTATE ?? "";
-const LOCKS = Array.from({ length: 16 }, (_, i) => `VV11-${i + 1}`);
+const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`), "VV11-3s", "VV11-10a", "VV11-10b", "VV11-14b"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV11_SHOTS === "1";
@@ -212,7 +221,25 @@ test("VV11-2, 3 at rest: nothing retired, the version in use open", async ({ pag
   await pick(page, other.id);
   L3.check(`selecting ${other.name} opens it`, (await openId(page)) === other.id && (await page.locator(tile(other.id)).getAttribute("aria-pressed")) === "true", String(await openId(page)));
   L3.check("selecting writes nothing", emu("ms", BOOK) === before, "");
-  L2.done(10); L3.done(5);
+  /* v11.1 ruling 6: the selected tile is Query letters' selected row exactly — every paint, read against Query letters'
+     own selected row in this run (both are the item in use, so both discs carry `.on`) */
+  const paint = (sel: string) => page.locator(sel).first().evaluate((t) => {
+    const cs = (e: Element | null, pseudo?: string) => { if (!e) return null; const c = getComputedStyle(e, pseudo); return [c.backgroundColor, c.color, c.boxShadow, c.borderRadius].join(" | "); };
+    const af = getComputedStyle(t, "::after");
+    return { tile: cs(t), after: [af.content, af.borderLeftColor, af.right, af.display].join(" | "), name: cs(t.querySelector(".ql6-vr-n")), line: cs(t.querySelector(".ql6-vr-s")),
+      disc: cs(t.querySelector(".ql6-li")), pill: cs(t.querySelector(".ql6-use")) };
+  });
+  /* Query letters' fixture book (queryLettersV6's seed-ms-1: three letters, one in use) */
+  await page.evaluate(() => localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"));
+  await openRoute(page, "/materials/letters", VPS[0]);
+  await page.locator('[data-ql="page"]:visible [data-ql6="row"][aria-pressed="true"]').first().waitFor({ timeout: 30_000 });
+  const ql = await paint('[data-ql="page"]:visible [data-ql6="row"][aria-pressed="true"]');
+  await openBook(page, BOOK, VPS[0]);
+  if (M("VV11-3s")) await css(page, `.vv11.ql6p .ql6-vr[aria-pressed="true"] { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 2px var(--sp-anthracite), 0 16px 28px -18px rgba(42, 58, 82, .55); }
+    .vv11.ql6p .ql6-vr[aria-pressed="true"]::after { display: none; }`);
+  const vv = await paint(vis(`[data-vv11="tile"][aria-pressed="true"]`));
+  for (const k of Object.keys(ql) as (keyof typeof ql)[]) L3.check(`ruling 6: the selected tile's ${k} paints as Query letters' selected row's`, vv[k] === ql[k], `versions ${vv[k]} · letters ${ql[k]}`);
+  L2.done(10); L3.done(11);
 });
 
 /* ── VV11-4 the tree ── */
@@ -393,12 +420,19 @@ test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
   const lines = await page.locator(vis('[data-vv11="batch-line"]')).allInnerTexts();
   L10.check('"4 queries in 2 batches", "2 queries in 2 batches"', JSON.stringify(lines) === JSON.stringify(["4 queries in 2 batches", "2 queries in 2 batches"]), JSON.stringify(lines));
   const saved = await page.locator(vis('[data-vv11="batch-row"]')).evaluateAll((rs) => rs.map((r) => ({ at: r.querySelector('[data-vv11="saved"]')?.closest('[data-vv11="cell"]')?.getAttribute("data-key"), pre: [...r.querySelectorAll('[data-vv11="cell"].pre')].map((c) => c.getAttribute("data-key")) })));
-  L10.check('"Saved {date}" in each saved month; months before it tinted', saved[0]?.at === String(mk(o.saved)) && saved[0]?.pre.length === 0 && saved[1]?.at === String(mk(s2.saved)) && JSON.stringify(saved[1]?.pre) === JSON.stringify([String(mk(o.saved)), String(mk(o.saved) + 1)]), JSON.stringify(saved));
-  /* vv7-ms: Original's queries went out before it was saved, so the first column is their month (a question for Nick) */
+  L10.check('"Saved {date}" in each saved month; months before it tinted', saved[0]?.at === String(mk(o.saved)) && saved[0]?.pre.length === 0 && saved[1]?.at === String(mk(s2.saved)) && JSON.stringify(saved[1]?.pre) === JSON.stringify(Array.from({ length: mk(s2.saved) - mk(o.saved) }, (_, i) => String(mk(o.saved) + i))), JSON.stringify(saved));
+  /* v11.1 ruling 4: the columns open on the earlier of (a) the earliest live version's save month and (b) the earliest
+     batch's month. One case each way: vv7-gap is (a), vv7-ms (b). */
+  const firstCol = async () => Number(await page.locator(vis('[data-vv11="month"]')).first().getAttribute("data-key"));
+  if (M("VV11-10a")) await page.evaluate(() => { const m = document.querySelector('[data-vv2="page"] [data-vv11="month"]'); if (m) { (m as HTMLElement).style.display = "none"; m.removeAttribute("data-vv11"); } });
+  const gapSaved = Math.min(...lv.map((v) => mk(v.saved)));
+  const gapBatch = Math.min(...blocks.map((b) => mk(b.first!)));
+  L10.check(`(a) vv7-gap: the save month (${gapSaved}) is earlier than the first batch's (${gapBatch}), and opens the columns`, gapSaved < gapBatch && (await firstCol()) === gapSaved, `${await firstCol()}`);
   await openBook(page, BOOK, VPS[0]);
-  const first = (await page.locator(vis('[data-vv11="month"]')).first().getAttribute("data-key"))!;
-  const earliest = Math.min(...live().map((v) => mk(v.saved)), mk("2026-03-01"));
-  L10.check("vv7-ms: an earlier batch's month opens the columns (Original's March queries)", Number(first) === earliest, `${first} vs ${earliest}`);
+  if (M("VV11-10b")) await page.evaluate(() => { const ms = [...document.querySelectorAll('[data-vv2="page"] [data-vv11="month"]')].slice(0, 2); for (const m of ms) { (m as HTMLElement).style.display = "none"; m.removeAttribute("data-vv11"); } });
+  const msSaved = Math.min(...live().map((v) => mk(v.saved)));
+  const msBatch = Math.min(...(await page.locator(vis('[data-vv11="block"]')).evaluateAll((bs) => bs.map((b) => b.getAttribute("data-first")!))).map(mk));
+  L10.check(`(b) vv7-ms: the first batch's month (${msBatch}, Original's March queries) is earlier than any save (${msSaved}), and opens the columns`, msBatch < msSaved && (await firstCol()) === msBatch, `${await firstCol()}`);
   /* VV11-11 */
   if (M("VV11-11")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest('[data-vv11="block"]')) setTimeout(() => document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv11="open"] [data-vv11="tab"][data-t="changes"]')?.click(), 60); }, true));
   const target = live().sort(byNum).find((v) => v.id !== F[BOOK].inUse && v.sent > 0)!;
@@ -410,7 +444,7 @@ test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
   L11.check('and shows "Results"', (await tabOf(page)) === "results", String(await tabOf(page)));
   const r = await page.locator(OPEN).evaluate((e) => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), h: window.innerHeight }; });
   L11.check("the open version is brought into view", r.top >= 0 && r.top < r.h * 0.6, JSON.stringify(r));
-  L10.done(9); L11.done(4);
+  L10.done(10); L11.done(4);
 });
 
 /* ── VV11-12 archive and Bring back ── */
@@ -442,7 +476,7 @@ test("VV11-12 Archive and Bring back", async ({ page }) => {
 
 /* ── VV11-13, 14 day one and the first save ── */
 test("VV11-13, 14 day one, and the first save ends it", async ({ page }) => {
-  const L13 = new Ledger("VV11-13"), L14 = new Ledger("VV11-14");
+  const L13 = new Ledger("VV11-13"), L14 = new Ledger("VV11-14"), L18 = new Ledger("VV11-18");
   await openBook(page, PRE, VPS[0]);
   if (M("VV11-13")) await page.evaluate(() => document.querySelectorAll('[data-vv2="page"] [data-vv11="picture"]').forEach((p) => { p.removeAttribute("inert"); (p as HTMLElement).style.pointerEvents = "auto"; }));
   const day = page.locator(vis('[data-vv11="day-one"]'));
@@ -483,25 +517,48 @@ test("VV11-13, 14 day one, and the first save ends it", async ({ page }) => {
   await page.locator('[data-vv9="name"]:visible').fill("Shorter opening");
   await page.locator('[data-vv9="ch"]:visible').fill("Cut the first scene");
   await page.locator('[data-vv9="save"]:visible').click(); await page.waitForTimeout(2000);
-  if (M("VV11-14")) await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0); const s = document.createElement("section"); s.setAttribute("data-vv11", "batches-sec"); r?.querySelector('[data-vv11="workspace"]')?.after(s); });
+  if (M("VV11-14")) await css(page, '.vv11 [data-vv11="list-head"], .vv11 [data-vv11="batches-sec"] { display: none !important; }');
+  if (M("VV11-18")) await page.evaluate(() => { new MutationObserver(() => {
+    for (const m of document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv11="meta"]')) {
+      if (!/^Saved /.test(m.textContent ?? "")) continue;
+      const c = m.cloneNode(true) as HTMLElement; c.textContent = (m.textContent ?? "").replace(/^Saved /, "saved "); m.style.display = "none"; m.removeAttribute("data-vv11"); m.after(c);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true }); document.body.appendChild(document.createElement("i")); });
+  await page.waitForTimeout(300);
   const saved = JSON.parse(emu("ms", PRE)) as { bookVersions?: { id: string; name: string }[] };
   L14.check("the save wrote Original and the new version (the first save's two)", (saved.bookVersions ?? []).map((v) => v.name).join(",") === "Original,Shorter opening", JSON.stringify(saved.bookVersions?.map((v) => v.name)));
   L14.check("day one is gone", (await page.locator(vis('[data-vv11="day-one"]')).count()) === 0, "");
   const tiles = await tileOrder(page);
   L14.check("a tile per version, the new one selected and open", tiles.length === 2 && (await openId(page)) === saved.bookVersions?.[1]?.id, JSON.stringify(tiles));
+  /* v11.1 ruling 5: the first save makes two tiles, so the header row and "When they went" are there at once */
+  L14.check('the "2 versions" header row shows', await page.locator(vis('[data-vv11="list-head"]')).isVisible() && (await page.locator(vis('[data-vv11="count"]')).innerText()) === "2 versions", "");
+  L14.check('"When they went" shows', await page.locator(vis('[data-vv11="batches-sec"]')).isVisible(), "");
+  /* VV11-18 (fix B): the new version has no word count → "Saved {date}"; Original has the book's → "{words} words · saved {date}" */
+  const nv = (saved.bookVersions ?? [])[1] as { wordCount?: number | null } | undefined;
+  L18.check("the first save's version has no word count (the case under test)", !nv?.wordCount, JSON.stringify(nv?.wordCount));
+  const meta = () => page.locator(vis('[data-vv11="open"] [data-vv11="meta"]')).innerText();
+  const DAY = "\\d{1,2} [A-Z][a-z]{2}( \\d{4})?";
+  const m1 = await meta();
+  L18.check('no word count: "Saved {date}", capital S', new RegExp(`^Saved ${DAY}$`).test(m1), m1);
+  await pick(page, saved.bookVersions![0].id);
+  const m0 = await meta();
+  L18.check('with a word count: "92,000 words · saved {date}"', new RegExp(`^92,000 words · saved ${DAY}$`).test(m0), m0);
+  await pick(page, saved.bookVersions![1].id);
+  const m2 = await meta();
+  L18.check('back on the new version: "Saved {date}" again', new RegExp(`^Saved ${DAY}$`).test(m2), m2);
   /* one live version: put Original in use and archive the new one, so the page has a single tile */
   await page.locator(tile(saved.bookVersions![0].id)).click(); await page.waitForTimeout(400);
   await page.locator(vis('[data-vv11="use"]')).click(); await page.waitForTimeout(1500);
   await page.locator(tile(saved.bookVersions![1].id)).click(); await page.waitForTimeout(400);
   await page.locator(vis('[data-vv11="open"] [data-vv11="archive"]')).click(); await page.waitForTimeout(400);
   await page.locator('[data-vv7="arch-go"]:visible').click(); await page.waitForTimeout(1500);
-  if (M("VV11-14")) await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0); if (!r?.querySelector('[data-vv11="batches-sec"]')) { const s = document.createElement("section"); s.setAttribute("data-vv11", "batches-sec"); r?.querySelector('[data-vv11="workspace"]')?.after(s); } });
+  if (M("VV11-14b")) await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0); if (!r?.querySelector('[data-vv11="batches-sec"]')) { const s = document.createElement("section"); s.setAttribute("data-vv11", "batches-sec"); r?.querySelector('[data-vv11="workspace"]')?.after(s); } });
   L14.check("one live version: one tile", (await page.locator(vis('[data-vv11="tile"]')).count()) === 1, "");
   L14.check('no "{n} versions" header row', (await page.locator(vis('[data-vv11="list-head"]')).count()) === 0, "");
   L14.check('no "When they went" section', (await page.locator(vis('[data-vv11="batches-sec"]')).count()) === 0, "");
   console.log(emu("reset", PRE));
   L14.check("restored: vv7-pre has no versions again", !(JSON.parse(emu("ms", PRE)).bookVersions ?? []).length, "");
-  L13.done(13); L14.done(7);
+  L13.done(13); L14.done(9); L18.done(4);
 });
 
 /* ── VV11-15 the explainer ── */
@@ -556,4 +613,89 @@ test("VV11-16 every button and field at least 44px tall", async ({ page }) => {
   await openBook(page, PRE, VPS[0]);
   await sweep("day one");
   L.done(4);
+});
+
+/* ══ Versions v11.1 ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+type RGB = [number, number, number];
+const near = (a: RGB, b: RGB, tol = 2) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
+const fmt = (a: RGB) => `rgb(${a.join(",")})`;
+const pngOf = async (page: Page, x: number, y: number, w: number) => PNG.sync.read(await page.screenshot({ clip: { x: Math.round(x), y: Math.round(y), width: Math.max(1, Math.round(w)), height: 1 } }));
+/** the most common colour in a 1px row (a doodle cannot outvote the ground; ST2-B4's reading) */
+const rowMode = async (page: Page, x: number, y: number, w: number): Promise<RGB> => {
+  const png = await pngOf(page, x, y, w);
+  const n = new Map<string, number>();
+  for (let i = 0; i < png.width; i++) { const k = [png.data[i * 4], png.data[i * 4 + 1], png.data[i * 4 + 2]].join(","); n.set(k, (n.get(k) ?? 0) + 1); }
+  return [...n.entries()].sort((a, b) => b[1] - a[1])[0][0].split(",").map(Number) as RGB;
+};
+const MATERIALS = ["m-overview", "m-ms", "m-ver", "m-letters", "m-comps", "q-pkg"];
+/** the Materials tabs, each made current by a click on the strip (the "+N" menu when a tab has left the strip) */
+async function eachMaterialsTab(page: Page, width: number, height: number, mode: "rail" | "pinned", fn: (id: string) => Promise<void>) {
+  if (!page.url().startsWith("http")) await openRoute(page, "/manuscripts/versions", { width, height });
+  await page.evaluate((m) => { localStorage.setItem("scriptally:sidebar-collapsed", m === "rail" ? "1" : "0"); localStorage.setItem("scriptally:sidebar-pinned", m === "pinned" ? "1" : "0"); }, mode);
+  await openRoute(page, "/manuscripts/versions", { width, height });
+  await page.waitForTimeout(1200);
+  for (const id of MATERIALS) {
+    const cur = await page.locator('.ws-main [data-shell="tabs"] .is-cur').first().getAttribute("data-tab");
+    if (cur !== id) {
+      const t = page.locator(`.ws-main [data-shell="tabs"] [data-tab="${id}"]`).first();
+      if (await t.count()) await t.click();
+      else { await page.locator('.ws-main [data-shell="tabs"] button.ws-ftmore').first().click(); await page.locator(`.ws-main [role="menuitem"][data-sib="${id}"]`).first().click(); }
+      await page.mouse.move(width - 30, height - 30);
+      await page.waitForTimeout(1500);
+    }
+    await fn(id);
+  }
+}
+
+/* ── VV11-17 the active tab is the sheet's colour, on every Materials tab ── */
+test("VV11-17 the active tab is the colour of the sheet under it", async ({ page }) => {
+  const L = new Ledger("VV11-17");
+  for (const vp of VPS) {
+    await eachMaterialsTab(page, vp.width, vp.height, "rail", async (id) => {
+      if (M("VV11-17")) await css(page, ".ws-app:has(.vv11:not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-page) !important; }");
+      await page.waitForTimeout(200);
+      const g = await page.evaluate(() => {
+        const cur = [...document.querySelectorAll<HTMLElement>('.ws-main [data-shell="tabs"] .is-cur')].find((e) => e.getBoundingClientRect().width > 0)!;
+        const bar = [...document.querySelectorAll<HTMLElement>(".ws-main .ws-pagebar")].find((e) => e.getBoundingClientRect().width > 0)!;
+        const c = cur.getBoundingClientRect();
+        return { id: cur.getAttribute("data-tab"), x: c.left, w: c.width, b: c.bottom, barB: bar.getBoundingClientRect().bottom, bg: getComputedStyle(cur).backgroundColor };
+      });
+      /* inside the tab: two rows up from its foot, clear of its name; the sheet: 4px under the bar, the tab's own width */
+      const tab = await rowMode(page, g.x + 10, g.b - 6, Math.max(8, g.w - 20));
+      const sheet = await rowMode(page, g.x, Math.ceil(g.barB) + 4, g.w);
+      L.check(`${vp.width} · ${id}: the current tab is ${id}`, g.id === id, String(g.id));
+      L.check(`${vp.width} · ${id}: the tab (${fmt(tab)}, computed ${g.bg}) equals the sheet under it (${fmt(sheet)})`, near(tab, sheet), "");
+    });
+  }
+  L.done(24);
+});
+
+/* ── VV11-19 the guide chip never overlaps a tab ── */
+test("VV11-19 the guide chip never overlaps a tab", async ({ page }) => {
+  const L = new Ledger("VV11-19");
+  let chips = 0;
+  for (const mode of ["rail", "pinned"] as const) {
+    for (const vp of [{ width: 1512, height: 900 }, { width: 1280, height: 800 }, { width: 1100, height: 800 }]) {
+      await eachMaterialsTab(page, vp.width, vp.height, mode, async (id) => {
+        if (M("VV11-19")) await css(page, `.ws-pagebar .ws-pageslot .pck-pill, .ws-pagebar .ws-pageslot .pck-pill .pck-pt { position: static !important; visibility: visible !important; pointer-events: auto !important; }
+          .ws-pagebar .ws-pageslot .pck-pill { width: 192px !important; }`);
+        await page.waitForTimeout(250);
+        const r = await page.evaluate(() => {
+          const bar = [...document.querySelectorAll<HTMLElement>(".ws-main .ws-pagebar")].find((e) => e.getBoundingClientRect().width > 0)!;
+          const chip = bar.querySelector<HTMLElement>('[data-pck="pill"]');
+          const shown = !!chip && chip.checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions) && chip.getBoundingClientRect().width > 0;
+          const box = (e: Element) => { const q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom }; };
+          const tabs = [...bar.querySelectorAll<HTMLElement>('[data-shell="tabs"] [data-tab], [data-shell="tabs"] .ws-ftmore')].map((t) => ({ id: t.getAttribute("data-tab") ?? "more", ...box(t) }));
+          const label = chip?.querySelector<HTMLElement>(".pck-pt");
+          return { shown, chip: chip && shown ? box(chip) : null, tabs, words: shown && !!label && label.checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions) && label.getBoundingClientRect().width > 0,
+            count: chip?.querySelector(".pck-pn")?.textContent ?? null, fold: chip?.closest("[data-fold]")?.getAttribute("data-fold") ?? null };
+        });
+        const hit = r.chip ? r.tabs.filter((t) => t.r > r.chip!.l + 0.5 && t.l < r.chip!.r - 0.5 && t.b > r.chip!.t && t.t < r.chip!.b).map((t) => t.id) : [];
+        if (r.shown) chips++;
+        L.check(`${mode} ${vp.width} · ${id}: the chip (${r.shown ? `${r.words ? "named" : `ring and "${r.count}"`}, ${Math.round(r.chip!.r - r.chip!.l)}px` : r.fold === "hide" ? "hidden" : "none"}) intersects no tab`, hit.length === 0, hit.join(", "));
+      });
+    }
+  }
+  L.check("a chip was on screen somewhere (the population is not empty)", chips > 0, String(chips));
+  L.done(37);
 });

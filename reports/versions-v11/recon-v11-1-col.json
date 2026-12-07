@@ -1,0 +1,50 @@
+{
+ "letters": {
+  "tab": "rgb(242, 238, 232)",
+  "inkTab": "rgb(242, 238, 232)",
+  "col": [
+   "+1: rgb(242, 238, 232) div.ws-window",
+   "+4: rgb(242, 238, 232) div.ws-window",
+   "+10: rgb(242, 238, 232) div.ws-window",
+   "+20: rgb(242, 238, 232) div.ws-window",
+   "+40: rgb(245, 245, 243) div.ql5p.ql5s.ql6p.ql7p",
+   "+80: rgb(245, 245, 243) div.ql5p.ql5s.ql6p.ql7p"
+  ]
+ },
+ "versions-ms": {
+  "tab": "rgb(242, 238, 232)",
+  "inkTab": "rgb(242, 238, 232)",
+  "col": [
+   "+1: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+4: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+10: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+20: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+40: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+80: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s"
+  ]
+ },
+ "versions-pre": {
+  "tab": "rgb(242, 238, 232)",
+  "inkTab": "rgb(242, 238, 232)",
+  "col": [
+   "+1: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+4: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+10: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+20: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+40: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s",
+   "+80: rgb(245, 245, 243) div.vv7.vv11.ql5p.ql5s"
+  ]
+ },
+ "overview": {
+  "tab": "rgb(242, 238, 232)",
+  "inkTab": "rgb(242, 238, 232)",
+  "col": [
+   "+1: rgb(245, 245, 243) div.mov.is-top",
+   "+4: rgb(245, 245, 243) div.mov.is-top",
+   "+10: rgb(245, 245, 243) div.mov.is-top",
+   "+20: rgb(245, 245, 243) div.mov.is-top",
+   "+40: rgb(42, 58, 82) header.qc1531-hd.wsnh-hd.wsnh-hd--two.wsnh-hd--wrap",
+   "+80: rgb(42, 58, 82) header.qc1531-hd.wsnh-hd.wsnh-hd--two.wsnh-hd--wrap"
+  ]
+ }
+}

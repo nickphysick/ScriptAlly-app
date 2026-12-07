@@ -12,7 +12,17 @@
  {
   "where": "a tile per version, the new one selected and open",
   "ok": true,
-  "detail": "[\"bv-wqupffvjmxch7p7t\",\"bv-s702ee7emxch7p7t\"]"
+  "detail": "[\"bv-mcxn4fvbmxd5yf8f\",\"bv-udoh0vfjmxd5yf8e\"]"
+ },
+ {
+  "where": "the \"2 versions\" header row shows",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"When they went\" shows",
+  "ok": true,
+  "detail": ""
  },
  {
   "where": "one live version: one tile",

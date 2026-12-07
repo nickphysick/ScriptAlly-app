@@ -1,0 +1,52 @@
+[
+ {
+  "where": "no rail",
+  "ok": true,
+  "detail": "[data-vv8=\"rail\"]"
+ },
+ {
+  "where": "no manuscript card",
+  "ok": true,
+  "detail": "[data-vv9=\"ms-card\"]"
+ },
+ {
+  "where": "no v10 manuscript card",
+  "ok": true,
+  "detail": "[data-vv10=\"ms\"]"
+ },
+ {
+  "where": "no columns",
+  "ok": true,
+  "detail": "[data-vv8=\"col\"]"
+ },
+ {
+  "where": "no tree section",
+  "ok": true,
+  "detail": "[data-vv8=\"tree-sec\"]"
+ },
+ {
+  "where": "no timeline",
+  "ok": true,
+  "detail": "[data-vv8=\"tl-sec\"]"
+ },
+ {
+  "where": "no timeline grid",
+  "ok": true,
+  "detail": ".v7-tl"
+ },
+ {
+  "where": "no tree cards",
+  "ok": true,
+  "detail": ".v7-card"
+ },
+ {
+  "where": "no \"How your versions connect\" heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "no \"When each version went out\" heading",
+  "ok": true,
+  "detail": ""
+ }
+]

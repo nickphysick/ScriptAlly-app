@@ -1,0 +1,187 @@
+[
+ {
+  "where": "rail 1512 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1512 · m-ms: the chip (named, 192px) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1512 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1512 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1512 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1512 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1280 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1280 · m-ms: the chip (ring and \"0 of 4\", 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-comps, q-pkg"
+ },
+ {
+  "where": "rail 1280 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-comps, q-pkg"
+ },
+ {
+  "where": "rail 1280 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1280 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1280 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1100 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1100 · m-ms: the chip (ring and \"0 of 4\", 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "rail 1100 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "rail 1100 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1100 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "rail 1100 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1512 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1512 · m-ms: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "q-pkg"
+ },
+ {
+  "where": "pinned 1512 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "q-pkg"
+ },
+ {
+  "where": "pinned 1512 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1512 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1512 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1280 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1280 · m-ms: the chip (ring and \"0 of 4\", 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "pinned 1280 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "pinned 1280 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1280 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1280 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1100 · m-overview: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1100 · m-ms: the chip (ring and \"0 of 4\", 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-ver, m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "pinned 1100 · m-ver: the chip (named, 192px) intersects no tab",
+  "ok": false,
+  "detail": "m-ver, m-letters, m-comps, q-pkg"
+ },
+ {
+  "where": "pinned 1100 · m-letters: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1100 · m-comps: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "pinned 1100 · q-pkg: the chip (none) intersects no tab",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "a chip was on screen somewhere (the population is not empty)",
+  "ok": true,
+  "detail": "12"
+ }
+]

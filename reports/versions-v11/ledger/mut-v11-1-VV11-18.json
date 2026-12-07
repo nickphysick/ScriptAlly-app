@@ -1,0 +1,21 @@
+[
+ {
+  "where": "the first save's version has no word count (the case under test)",
+  "ok": true
+ },
+ {
+  "where": "no word count: \"Saved {date}\", capital S",
+  "ok": false,
+  "detail": "saved 7 Dec"
+ },
+ {
+  "where": "with a word count: \"92,000 words · saved {date}\"",
+  "ok": true,
+  "detail": "92,000 words · saved 7 Dec"
+ },
+ {
+  "where": "back on the new version: \"Saved {date}\" again",
+  "ok": false,
+  "detail": "saved 7 Dec"
+ }
+]

@@ -68,13 +68,14 @@ const BOOKS = {
     ],
     unrecorded: 0,
   },
-  /* Versions v11 (VV11-10): batches by month. Original's four queries go out on days 1, 3, 8 and 20 after its save
-     (two batches, 3 and 1; the first asked for more once); Shorter opening's two go out exactly 7 days apart (two
+  /* Versions v11 (VV11-10): batches by month. Original's four queries go out on 2, 4, 9 and 21 June, 2, 5 and 12 days
+     apart (two batches, 3 and 1; the first asked for more once). Original is saved on 28 May (v11.1 ruling 4): its save
+     month is earlier than its first batch's, so the columns open on the save month — vv7-ms is the other way round; Shorter opening's two go out exactly 7 days apart (two
      batches of 1 — a 7-day rule would make one). Every query is stamped (`days` given), none counted by date. */
   [GAP]: {
     title: "The Salt Marsh",
     versions: [
-      { n: 0, name: "Original", parent: null, saved: "2026-06-01", q: [4, 2, 1, 0], days: ["2026-06-02", "2026-06-04", "2026-06-09", "2026-06-21"] },
+      { n: 0, name: "Original", parent: null, saved: "2026-05-28", q: [4, 2, 1, 0], days: ["2026-06-02", "2026-06-04", "2026-06-09", "2026-06-21"] },
       { n: 1, name: "Shorter opening", parent: 0, saved: "2026-08-01", q: [2, 1, 1, 0], days: ["2026-08-03", "2026-08-10"], changes: ["Cut the first scene"], words: 88000, use: true },
     ],
     unrecorded: 0,

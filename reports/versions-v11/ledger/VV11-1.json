@@ -2,12 +2,12 @@
  {
   "where": "1512: the header's left and right edges equal Query letters'",
   "ok": true,
-  "detail": "versions {\"l\":112,\"r\":1472} · letters {\"l\":112,\"r\":1472}"
+  "detail": "versions {\"l\":176,\"r\":1408} · letters {\"l\":176,\"r\":1408}"
  },
  {
   "where": "1512: the list and open version share the header's edges",
   "ok": true,
-  "detail": "{\"l\":112,\"r\":1472}"
+  "detail": "{\"l\":176,\"r\":1408}"
  },
  {
   "where": "1512: no sideways page scroll",
@@ -17,12 +17,12 @@
  {
   "where": "1280: the header's left and right edges equal Query letters'",
   "ok": true,
-  "detail": "versions {\"l\":112,\"r\":1240} · letters {\"l\":112,\"r\":1240}"
+  "detail": "versions {\"l\":176,\"r\":1176} · letters {\"l\":176,\"r\":1176}"
  },
  {
   "where": "1280: the list and open version share the header's edges",
   "ok": true,
-  "detail": "{\"l\":112,\"r\":1240}"
+  "detail": "{\"l\":176,\"r\":1176}"
  },
  {
   "where": "1280: no sideways page scroll",

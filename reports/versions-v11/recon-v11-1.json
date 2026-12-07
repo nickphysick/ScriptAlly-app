@@ -1,0 +1,1287 @@
+[
+ {
+  "tabs": [
+   {
+    "id": "m-overview",
+    "label": "Materials overview"
+   },
+   {
+    "id": "m-ms",
+    "label": "Manuscripts"
+   },
+   {
+    "id": "m-ver",
+    "label": "Versions"
+   },
+   {
+    "id": "m-letters",
+    "label": "Query letters"
+   },
+   {
+    "id": "m-comps",
+    "label": "Comparable titles"
+   },
+   {
+    "id": "q-pkg",
+    "label": "Submission packages"
+   }
+  ]
+ },
+ {
+  "width": 1512,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1512,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 879,
+   "r": 1097,
+   "w": 218,
+   "text": "Manuscripts guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 93px"
+  ],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1512,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 905,
+   "r": 1097,
+   "w": 192,
+   "text": "Versions guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 67px"
+  ],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1512,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1512,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:cur q-pkg:full"
+ },
+ {
+  "width": 1512,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:cur"
+ },
+ {
+  "width": 1440,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1440,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 807,
+   "r": 1025,
+   "w": 218,
+   "text": "Manuscripts guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "m-comps by 46px",
+   "q-pkg by 117px"
+  ],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1440,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 833,
+   "r": 1025,
+   "w": 192,
+   "text": "Versions guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "m-comps by 20px",
+   "q-pkg by 117px"
+  ],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1440,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1440,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:cur q-pkg:full"
+ },
+ {
+  "width": 1440,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:cur"
+ },
+ {
+  "width": 1366,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1366,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 1002,
+   "r": 1081,
+   "w": 79,
+   "text": "0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1366,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 889,
+   "r": 1081,
+   "w": 192,
+   "text": "Versions guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 83px"
+  ],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1366,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1366,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:cur q-pkg:full"
+ },
+ {
+  "width": 1366,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:cur"
+ },
+ {
+  "width": 1280,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1280,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 916,
+   "r": 995,
+   "w": 79,
+   "text": "0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 56px"
+  ],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1280,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 803,
+   "r": 995,
+   "w": 192,
+   "text": "Versions guide 0 of 4",
+   "fold": 0
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "m-comps by 50px",
+   "q-pkg by 117px"
+  ],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1280,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:full q-pkg:full"
+ },
+ {
+  "width": 1280,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:cur q-pkg:full"
+ },
+ {
+  "width": 1280,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 972,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:cur"
+ },
+ {
+  "width": 1200,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 892,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:full q-pkg:ic"
+ },
+ {
+  "width": 1200,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 877,
+   "r": 915,
+   "w": 38,
+   "text": "",
+   "fold": 1
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 892,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 15px"
+  ],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:full q-pkg:ic"
+ },
+ {
+  "width": 1200,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 877,
+   "r": 915,
+   "w": 38,
+   "text": "",
+   "fold": 1
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 892,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [
+   "q-pkg by 15px"
+  ],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:full q-pkg:ic"
+ },
+ {
+  "width": 1200,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 892,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:full q-pkg:ic"
+ },
+ {
+  "width": 1200,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 855,
+   "r": 892,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:cur q-pkg:ic"
+ },
+ {
+  "width": 1200,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 695,
+   "r": 812,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:full m-comps:ic q-pkg:cur"
+ },
+ {
+  "width": 1100,
+  "want": "m-overview",
+  "page": "m-overview",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.mov.is-top",
+   "chain": []
+  },
+  "belowEl": "div.mov.is-top",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 695,
+   "r": 732,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:cur m-ms:full m-ver:full m-letters:full m-comps:ic q-pkg:ic"
+ },
+ {
+  "width": 1100,
+  "want": "m-ms",
+  "page": "m-ms",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.wpg-scroll",
+   "chain": [
+    "div.msv12-own.msv12-root.ms21"
+   ]
+  },
+  "belowEl": "div.msv12-own.msv12-root.ms21.ms27.ms29",
+  "chip": {
+   "l": 777,
+   "r": 815,
+   "w": 38,
+   "text": "",
+   "fold": 1
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 695,
+   "r": 732,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:cur m-ver:full m-letters:full m-comps:ic q-pkg:ic"
+ },
+ {
+  "width": 1100,
+  "want": "m-ver",
+  "page": "m-ver",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(245, 245, 243)",
+   "el": "div.vv7.vv11.ql5p.ql5s.ql6p.ql7p.mat-margins",
+   "chain": [
+    "section.v11-lp-hero",
+    "div.v11-lp",
+    "div.v7-under",
+    "div.v7-lockwrap"
+   ]
+  },
+  "belowEl": "section.v11-lp-hero",
+  "chip": {
+   "l": 777,
+   "r": 815,
+   "w": 38,
+   "text": "",
+   "fold": 1
+  },
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 695,
+   "r": 732,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:cur m-letters:full m-comps:ic q-pkg:ic"
+ },
+ {
+  "width": 1100,
+  "want": "m-letters",
+  "page": "m-letters",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.",
+    "div.ws-work",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 695,
+   "r": 732,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:cur m-comps:ic q-pkg:ic"
+ },
+ {
+  "width": 1100,
+  "want": "m-comps",
+  "page": "m-comps",
+  "tabFill": "rgb(242, 238, 232)",
+  "tabBg": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.cpv-page.cp30.cp46",
+    "div.wpg-scroll",
+    "div.wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.cpv-page.cp30.cp46",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 733,
+   "r": 770,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:ic m-comps:cur q-pkg:ic"
+ },
+ {
+  "width": 1100,
+  "want": "q-pkg",
+  "page": "q-pkg",
+  "tabFill": "rgb(251, 249, 245)",
+  "tabBg": {
+   "colour": "rgb(251, 249, 245)",
+   "el": "button.ws-ftab.ws-fttab.is-cur",
+   "chain": []
+  },
+  "filletBg": null,
+  "sheet": {
+   "colour": "rgb(242, 238, 232)",
+   "el": "div.ws-window",
+   "chain": [
+    "div.qc151.qc153.pk43-hdw",
+    "div.pk43.pk62",
+    "div.wpg-scroll",
+    "div.wpg.pk39-wpg",
+    "div.",
+    "div.ws-work.ws-work--fit",
+    "div.ws-wbody.sv2-stagepad"
+   ]
+  },
+  "belowEl": "div.qc151.qc153.pk43-hdw",
+  "chip": null,
+  "lastTab": {
+   "t": "q-pkg",
+   "l": 573,
+   "r": 690,
+   "top": 67,
+   "b": 107
+  },
+  "overlap": [],
+  "tabModes": "m-overview:full m-ms:full m-ver:full m-letters:ic m-comps:ic q-pkg:cur"
+ }
+]

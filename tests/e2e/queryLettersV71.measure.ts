@@ -9,7 +9,10 @@
  *
  *   npm run e2e:emu -- tests/e2e/queryLettersV71.measure.ts --project=measure --workers=1
  *
- * QL71_BASE=<dir>: the v7 baseline (recon.json, qc-<w>.png, versions-<w>.png, phone-390.png, taken on v7's bundle).
+ * QL71_BASE=<dir>: the v7 baseline (recon.json, qc-<w>.png, phone-390.png, taken on v7's bundle).
+ * ⚠️ M2's Versions case is RE-POINTED (Versions v11.1 ruling 3, 7 Dec): v11 redrew Versions and gave it the Materials
+ * margins, so its baseline is now Versions v11 with the wider margins, COMMITTED in tests/e2e/fixtures/ql71-versions-v11
+ * (edges.json, versions-<w>.png) and read on every run. QL71_VBASE_WRITE=1 re-takes it — on purpose only.
  * QL71_SHOTS=<dir>: the screenshots on both tabs. QL71_BREAK=all (or a comma list) breaks each lock on purpose.
  */
 import { test, expect, type Page } from "@playwright/test";
@@ -17,6 +20,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { openRoute } from "./measure";
 
 const BASE = process.env.QL71_BASE ?? "";
+const VBASE = "tests/e2e/fixtures/ql71-versions-v11";
+const VWRITE = process.env.QL71_VBASE_WRITE === "1";
 const SHOTS = process.env.QL71_SHOTS ?? "";
 const BREAK = process.env.QL71_BREAK ?? "";
 const MS = "seed-ms-1";
@@ -86,11 +91,12 @@ for (const size of SIZES) {
   });
 }
 
-/* ══ M2 — the Query Centre and another Materials page (Versions) keep their baseline margins ══ */
+/* ══ M2 — the Query Centre and another Materials page (Versions) keep their baseline margins (Versions: v11's, ruling 3) ══ */
 for (const size of SIZES.slice(0, 3)) {
   for (const [name, route, sel] of [["qc", "/queries", ".qc151"], ["versions", "/manuscripts/versions", ".vv7 > *"]] as const) {
     test(`QL71-M2 ${name} keeps its margins at ${size.width}`, async ({ page }) => {
-      test.skip(!BASE, "QL71_BASE only");
+      const v = name === "versions";
+      test.skip(v ? !VWRITE && !existsSync(`${VBASE}/edges.json`) : !BASE, v ? "the committed Versions v11 baseline" : "QL71_BASE only");
       await page.addInitScript((id) => { try { localStorage.setItem("scriptally_active_manuscript_id", id as string); } catch { /* */ } }, MS);
       await openRoute(page, route, size);
       if (BROKEN) await page.addStyleTag({ content: BROKEN });
@@ -98,8 +104,20 @@ for (const size of SIZES.slice(0, 3)) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(500);
       const e = await edges(page, sel);
-      const base = JSON.parse(readFileSync(`${BASE}/recon.json`, "utf8"))[`${name}-${size.width}`];
-      /* Versions had no baseline box (v7's probe looked for .vv2): it is held to the shared column, min(sheet − 64, 1596) centred */
+      const sheetTop0 = await page.evaluate(() => Math.ceil(document.getElementById("app-stage-scroll")!.getBoundingClientRect().top));
+      if (v && VWRITE) {
+        mkdirSync(VBASE, { recursive: true });
+        const f = `${VBASE}/edges.json`;
+        const all = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+        all[`versions-${size.width}`] = e;
+        writeFileSync(f, JSON.stringify(all, null, 1) + "\n");
+        await page.screenshot({ path: `${VBASE}/versions-${size.width}.png`, clip: { x: 0, y: 0, width: size.width, height: Math.min(size.height, 640) } });
+        console.log(`[QL71-M2 versions ${size.width}] baseline written`, JSON.stringify(e), `sheet top ${sheetTop0}`);
+        return;
+      }
+      const base = JSON.parse(readFileSync(v ? `${VBASE}/edges.json` : `${BASE}/recon.json`, "utf8"))[`${name}-${size.width}`];
+      /* a missing box falls back to the shared column, min(sheet − 64, 1596) centred (v7's recon.json had no Versions box;
+         the committed v11 baseline has one at every width) */
       const want = base ?? (() => { const w = Math.min(e!.sheetW - 64, 1596); const m = (e!.sheetW - w) / 2; return { left: m, right: m, w }; })();
       console.log(`[QL71-M2 ${name} ${size.width}]`, JSON.stringify({ now: e, base: want }));
       expect(e).not.toBeNull();
@@ -109,7 +127,7 @@ for (const size of SIZES.slice(0, 3)) {
       /* the sheet only: the shell's bar above it carries live chrome (Versions' guide chip has a progress ring that
          differs run to run: 1,298 px at x 1350–1383, y 56–69 at 1920), and the bar is not the page's margin */
       const sheetTop = await page.evaluate(() => Math.ceil(document.getElementById("app-stage-scroll")!.getBoundingClientRect().top));
-      const diff = await pxDiff(page, readFileSync(`${BASE}/${name}-${size.width}.png`), now, sheetTop);
+      const diff = await pxDiff(page, readFileSync(`${v ? VBASE : BASE}/${name}-${size.width}.png`), now, sheetTop);
       console.log(`[QL71-M2 ${name} ${size.width}] pixels`, JSON.stringify(diff));
       if (SHOTS && diff.px > 4) { mkdirSync(SHOTS, { recursive: true }); writeFileSync(`${SHOTS}/m2-${name}-${size.width}-now.png`, now); }
       expect(diff.size).toBe(true);
