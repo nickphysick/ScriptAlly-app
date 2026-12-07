@@ -200,7 +200,9 @@ describe("/manuscripts/comps renders", () => {
     /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon", the podium. */
     expect(html, "the toolbar did not render").toMatch(/data-cp="toolbar"[\s\S]*data-cp="show"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"/);
     expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
-    expect(html, "the card's match did not run").toMatch(/data-cp="shares-n"[^>]*>\d+ of (8|10)</);
+    /* v61: the smoke comp has no details yet, so its card's match says so (the dashed ring) rather than "Shares x of y" */
+    expect(html, "the card's match did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);
+    expect(html, "the card's ring did not draw").toMatch(/aria-label="(Not checked yet|Shares \d+ of (8|10))" data-cp="ring"/);
     expect(html, "the card's verdict did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);
     expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');

@@ -25,6 +25,9 @@ const Select57: React.FC<{ label: string; probe: string; value: string; onChange
   </span>
 );
 
+/** v61: the dashed tile after the last card (the ref's `.cc.gho`) */
+export const ADD_TILE61 = "Add a comp";
+
 export const CompsLibrary57: React.FC<{
   items: readonly Item46[];
   groups: Group46Out[];
@@ -41,8 +44,11 @@ export const CompsLibrary57: React.FC<{
   onFind: (q: string) => void;
   onClear: () => void;
   onOpen: (key: string) => void;
+  /** v61: the dashed "Add a comp" tile after the last card; `null` at the 100 ceiling (no tile) */
+  onAdd: (() => void) | null;
 }> = (p) => {
   const total = p.items.length;
+  const lastGroup = p.groups.reduce((at, g, i) => (g.items.length ? i : at), -1);
   return (
     <section className="cp57-lib" aria-label="Your comparable titles" data-cp="library">
       <div className="cp57-bar" data-cp="toolbar">
@@ -67,7 +73,7 @@ export const CompsLibrary57: React.FC<{
         <p className="cp57-none" data-cp="no-match">Nothing matches. <button type="button" className="ql6-lnk" data-cp="clear" onClick={p.onClear}>Show all</button></p>
       ) : (
         <div className="cp57-groups" data-cp="groups">
-          {p.groups.map((g) => (
+          {p.groups.map((g, gi) => (
             <React.Fragment key={g.key}>
               {g.heading
                 ? <h3 className="ql6-h cp57-gh" data-cp="group-head" data-group={g.key}>{g.heading}<span data-cp="group-n">{g.items.length}</span></h3>
@@ -76,6 +82,9 @@ export const CompsLibrary57: React.FC<{
                 {g.items.map((i) => (
                   <CompCard57 key={i.row.key} row={i.row} m={i.m} current={i.current} hideCurrentPill={p.group === "used"} onOpen={() => p.onOpen(i.row.key)} />
                 ))}
+                {gi === lastGroup && p.onAdd ? (
+                  <button type="button" className="cp61-gho" data-cp="add-tile" data-cx-key="add-tile" onClick={p.onAdd}>{I57.plus}<b>{ADD_TILE61}</b></button>
+                ) : null}
               </div>
             </React.Fragment>
           ))}

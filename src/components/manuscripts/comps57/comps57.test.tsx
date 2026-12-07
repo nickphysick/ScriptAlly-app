@@ -66,6 +66,24 @@ describe("N4 (unit) · the ring and the line say the same thing", () => {
   });
 });
 
+describe("v61 (unit) · a comp that needs details: the dashed ring, no shares line, the verdict unchanged", () => {
+  for (const key of ["bright", "blank"] as const) {
+    it(`${key}: "Not checked yet", a dash, no "0 of 10", no "Shares … with your book"`, () => {
+      const m = matchComp(SEEDED[key], MS46, NOW);
+      expect(m.status).toBe("needs");
+      const html = card(key);
+      expect(html).toContain('<span class="cp57-rg cp61-rg-nd" style="width:48px;height:48px" role="img" aria-label="Not checked yet" data-cp="ring" data-needs="1"><b aria-hidden="true">–</b></span>');
+      expect(html).not.toMatch(/aria-label="Shares|of 10|data-cp="shares-line"/);
+      expect(html).toContain(`data-cp="verdict" data-status="needs">`);
+      expect(html).toMatch(/data-cp="verdict"[^>]*>[\s\S]*?Needs /);
+    });
+  }
+  it("a checked comp keeps its ring (48 across) and its line", () => {
+    expect(card("tidewater")).toContain('style="width:48px;height:48px" role="img" aria-label="Shares 9 of 10"');
+    expect(card("tidewater")).toContain('data-cp="shares-line"');
+  });
+});
+
 describe("N4 (unit) · the photo or the icon", () => {
   it("an uploaded photo takes the icon's place", () => {
     const html = card("tidewater", "https://example.test/t.jpg");

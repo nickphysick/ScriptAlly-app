@@ -531,7 +531,7 @@ export const ComparableTitlesPage: React.FC<{
         ) : null}
         {listed && cardClosed ? (
           <div className="cp61-exs" data-cp="slim">
-            <p data-cp="count">{activeMs ? compsLine61(comps.length, outWithQueries, activeMs.title) : null}</p>
+            <p data-cp="slim-line">{activeMs ? compsLine61(comps.length, outWithQueries, activeMs.title) : null}</p>
             <button type="button" className="cp61-lnk" data-cp="reopen" onClick={reopenCard}>{REOPEN61}</button>
             <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
             <button type="button" className="cp61-b is-p" data-cp="add" onClick={addComp}>{ADD_COMP57}</button>
@@ -552,6 +552,7 @@ export const ComparableTitlesPage: React.FC<{
               onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
               onClear={() => { setShow("all"); setFind(""); }}
               onOpen={openDetail}
+              onAdd={full ? null : openAdd}
             />
             <CompsPodium57 places={places} onOpen={openDetail} />
             <CompsScout57 asked={scoutAsked} onTell={toggleScout} />

@@ -21,6 +21,15 @@ export const Disc57: React.FC<{ url?: string | null; kind: CompKind; size?: "md"
     ? <img className={`cp57-ph${size === "lg" ? " is-lg" : ""}`} src={url} alt="" loading="lazy" data-cp="disc" data-photo="1" data-kind={kind} />
     : <span className={`ql6-li cp57-li${size === "lg" ? " is-lg" : ""}`} aria-hidden="true" data-cp="disc" data-photo="0" data-kind={kind}><Ic46 n={kind} /></span>;
 
+/** v61 (the ref's `ring()` under `x-tidy`): a comp that needs details has not been checked, so its card shows a dashed
+ *  ring with a dash, never "0 of 10". The panel keeps Ring57. */
+export const NOT_CHECKED61 = "Not checked yet";
+export const RingNeeds61: React.FC<{ size?: number }> = ({ size = 48 }) => (
+  <span className="cp57-rg cp61-rg-nd" style={{ width: size, height: size }} role="img" aria-label={NOT_CHECKED61} data-cp="ring" data-needs="1">
+    <b aria-hidden="true">{"\u2013"}</b>
+  </span>
+);
+
 /** The shares ring (the ref's `ring(m, sz)`): a navy arc over a pale track, the count large, "of y" small beneath. */
 export const Ring57: React.FC<{ n: number; of: number; size?: number; probe?: string }> = ({ n, of, size = 56, probe = "ring" }) => {
   const r = size / 2 - 4;
