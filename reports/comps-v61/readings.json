@@ -1,0 +1,2047 @@
+{
+  "readings": 280,
+  "fails": [],
+  "proofs": {},
+  "log": {
+    "P1@1680": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      }
+    ],
+    "P2@1680": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      }
+    ],
+    "P3@1680": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1680": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P5@1680": [
+      {
+        "what": "card open: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "card closed: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: one filled navy button, “+ Add your first comp”",
+        "got": [
+          "add: + Add your first comp"
+        ],
+        "ok": true
+      }
+    ],
+    "P6@1680": [
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 0,
+          "slim": 1
+        },
+        "ok": true
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      }
+    ],
+    "P7@1680": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1680": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P9@1680": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1680": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1680": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P1@1440": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      }
+    ],
+    "P2@1440": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      }
+    ],
+    "P3@1440": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1440": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P5@1440": [
+      {
+        "what": "card open: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "card closed: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: one filled navy button, “+ Add your first comp”",
+        "got": [
+          "add: + Add your first comp"
+        ],
+        "ok": true
+      }
+    ],
+    "P6@1440": [
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 0,
+          "slim": 1
+        },
+        "ok": true
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      }
+    ],
+    "P7@1440": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1440": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P9@1440": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1440": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1440": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P1@1288": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      }
+    ],
+    "P2@1288": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      }
+    ],
+    "P3@1288": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1288": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P5@1288": [
+      {
+        "what": "card open: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "card closed: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: one filled navy button, “+ Add your first comp”",
+        "got": [
+          "add: + Add your first comp"
+        ],
+        "ok": true
+      }
+    ],
+    "P6@1288": [
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 0,
+          "slim": 1
+        },
+        "ok": true
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      }
+    ],
+    "P7@1288": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1288": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P9@1288": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1288": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1288": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P1@1100": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      }
+    ],
+    "P2@1100": [
+      {
+        "what": "the card's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      }
+    ],
+    "P3@1100": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1100": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P5@1100": [
+      {
+        "what": "card open: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "card closed: one filled navy button, “+ Add a comp”",
+        "got": [
+          "add: + Add a comp"
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: one filled navy button, “+ Add your first comp”",
+        "got": [
+          "add: + Add your first comp"
+        ],
+        "ok": true
+      }
+    ],
+    "P6@1100": [
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 0,
+          "slim": 1
+        },
+        "ok": true
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      }
+    ],
+    "P7@1100": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1100": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P9@1100": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1100": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1100": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ]
+  }
+}

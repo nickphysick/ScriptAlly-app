@@ -1,0 +1,1262 @@
+{
+  "readings": 168,
+  "fails": [],
+  "proofs": {
+    "P9": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "P10": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "P11": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "P9@1680": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      },
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          1,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1680": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1680": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [
+          "reopen 150×10",
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P9@1440": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      },
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          1,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1440": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1440": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [
+          "reopen 150×10",
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P9@1288": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      },
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          1,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1288": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1288": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [
+          "reopen 150×10",
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "P9@1100": [
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "BUTTON",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      },
+      {
+        "what": "closed: one row, all on one line, “See an example”",
+        "got": {
+          "kids": 1,
+          "one": true,
+          "link": "See an example"
+        },
+        "ok": true
+      },
+      {
+        "what": "the link opens the example and reads “Hide the example”",
+        "got": [
+          1,
+          "Hide the example",
+          "true"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing in the example can take focus or a click",
+        "got": [
+          1,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Scout's accessibility tree was read",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the tree holds the example as one picture, none of its parts",
+        "got": [
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Tab stops after the link",
+        "got": [
+          "scout-btn",
+          "PICTURE",
+          "BUTTON"
+        ]
+      },
+      {
+        "what": "Tab reaches “Tell me when it’s ready” and never the example",
+        "got": [
+          "scout-btn",
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "the link closes the example",
+        "got": [
+          0,
+          "See an example"
+        ],
+        "ok": true
+      }
+    ],
+    "P10@1100": [
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the example open: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the example open: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the card closed: nothing runs outside",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the card closed: no clipped text",
+        "got": [
+          "x:scout-example-title",
+          "ellipsis:scout-example-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing outside, no clipped text",
+        "got": {
+          "over": [],
+          "clip": []
+        },
+        "ok": true
+      }
+    ],
+    "P11@1100": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "card open, the example open: nothing under 24 × 24",
+        "got": [
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "card closed: nothing under 24 × 24",
+        "got": [
+          "reopen 150×10",
+          "scout-ex 87×10"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ]
+  }
+}

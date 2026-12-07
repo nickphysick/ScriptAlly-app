@@ -1,0 +1,1518 @@
+{
+  "readings": 184,
+  "fails": [
+    {
+      "lock": "P3",
+      "vp": 1680,
+      "what": "letters (top) matches its Step 0 shot right of the rail",
+      "got": {
+        "n": 1741,
+        "box": [
+          83,
+          14,
+          1657,
+          26
+        ]
+      },
+      "want": {
+        "n": 0,
+        "box": null
+      }
+    },
+    {
+      "lock": "P3",
+      "vp": 1680,
+      "what": "letters (foot) matches its Step 0 shot right of the rail",
+      "got": {
+        "n": 1741,
+        "box": [
+          83,
+          14,
+          1657,
+          26
+        ]
+      },
+      "want": {
+        "n": 0,
+        "box": null
+      }
+    },
+    {
+      "lock": "P3",
+      "vp": 1680,
+      "what": "versions (top) matches its Step 0 shot right of the rail",
+      "got": {
+        "n": 1741,
+        "box": [
+          83,
+          14,
+          1657,
+          26
+        ]
+      },
+      "want": {
+        "n": 0,
+        "box": null
+      }
+    },
+    {
+      "lock": "P3",
+      "vp": 1680,
+      "what": "versions (foot) matches its Step 0 shot right of the rail",
+      "got": {
+        "n": 1741,
+        "box": [
+          83,
+          14,
+          1657,
+          26
+        ]
+      },
+      "want": {
+        "n": 0,
+        "box": null
+      }
+    },
+    {
+      "lock": "P3",
+      "vp": 1440,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    },
+    {
+      "lock": "P3",
+      "vp": 1288,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    },
+    {
+      "lock": "P3",
+      "vp": 1100,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    }
+  ],
+  "proofs": {
+    "P1": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "P2": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "P3": {
+      "1100": false,
+      "1288": false,
+      "1440": false,
+      "1680": true
+    },
+    "P4": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "P1@1680": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 1,
+          "podium": 0
+        },
+        "ok": false
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "header",
+          "header": 1,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": false
+      }
+    ],
+    "P2@1680": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      }
+    ],
+    "P3@1680": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 1741,
+          "box": [
+            83,
+            14,
+            1657,
+            26
+          ]
+        },
+        "ok": false
+      }
+    ],
+    "P4@1680": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Tidewater Line",
+          "Last Crossing",
+          "Bright Water",
+          "Blank",
+          "Salt Road",
+          "Kestrel Hour",
+          "The Scout"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Special Elite",
+          16
+        ],
+        "ok": false
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P1@1440": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 1,
+          "podium": 0
+        },
+        "ok": false
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "header",
+          "header": 1,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": false
+      }
+    ],
+    "P2@1440": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      }
+    ],
+    "P3@1440": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1440": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Tidewater Line",
+          "Last Crossing",
+          "Bright Water",
+          "Blank",
+          "Salt Road",
+          "Kestrel Hour",
+          "The Scout"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Special Elite",
+          16
+        ],
+        "ok": false
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P1@1288": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 1,
+          "podium": 0
+        },
+        "ok": false
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "header",
+          "header": 1,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": false
+      }
+    ],
+    "P2@1288": [
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the scout's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      }
+    ],
+    "P3@1288": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1288": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Tidewater Line",
+          "Last Crossing",
+          "Bright Water",
+          "Blank",
+          "Salt Road",
+          "Kestrel Hour",
+          "The Scout"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Special Elite",
+          16
+        ],
+        "ok": false
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "P1@1100": [
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 0,
+          "podium": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "card",
+        "ok": true
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "slim",
+        "ok": true
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "card",
+          "header": 0,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "no page header and no podium",
+        "got": {
+          "header": 1,
+          "podium": 0
+        },
+        "ok": false
+      },
+      {
+        "what": "card open: the first thing under the tabs is the opening card",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "card closed: the first thing under the tabs is the slim row",
+        "got": "header",
+        "ok": false
+      },
+      {
+        "what": "day one: the opening card first, no header, no close, the three steps, none of the everyday parts",
+        "got": {
+          "first": "header",
+          "header": 1,
+          "close": 0,
+          "steps": 3,
+          "heading": "Comparable titles help position your book in the market",
+          "add": "+ Add your first comp",
+          "gone": 0
+        },
+        "ok": false
+      }
+    ],
+    "P2@1100": [
+      {
+        "what": "the card's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the scout's left and right are 136 from the sheet",
+        "got": [
+          136,
+          136
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card's left and right are 136 from the sheet",
+        "got": [
+          83,
+          83
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right are 136 from the sheet",
+        "got": [
+          83,
+          83
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right are 136 from the sheet",
+        "got": [
+          83,
+          83
+        ],
+        "ok": false
+      },
+      {
+        "what": "the scout's left and right are 136 from the sheet",
+        "got": [
+          83,
+          83
+        ],
+        "ok": false
+      }
+    ],
+    "P3@1100": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P4@1100": [
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Scout"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Source Serif 4",
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page (the Scout's example open), the typewriter face is on the opening heading and “The Scout” only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "The Tidewater Line",
+          "Last Crossing",
+          "Bright Water",
+          "Blank",
+          "Salt Road",
+          "Kestrel Hour",
+          "The Scout"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the opening heading: the typewriter at 22",
+        "got": [
+          "Special Elite",
+          22
+        ],
+        "ok": true
+      },
+      {
+        "what": "a group heading: the serif at 18",
+        "got": [
+          "Source Serif 4",
+          18
+        ],
+        "ok": true
+      },
+      {
+        "what": "a card title: the serif at 16",
+        "got": [
+          "Special Elite",
+          16
+        ],
+        "ok": false
+      },
+      {
+        "what": "a ring's number: the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (comp): the serif",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "in the panel (results), no typewriter face",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the panel's title (results): the serif",
+        "got": true,
+        "ok": true
+      }
+    ]
+  }
+}

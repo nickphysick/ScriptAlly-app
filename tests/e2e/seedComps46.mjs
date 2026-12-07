@@ -22,6 +22,9 @@
  *   node tests/e2e/seedComps46.mjs --restore   # delete everything it wrote (and every cover file it can see)
  *   node tests/e2e/seedComps46.mjs --dump      # {"comps":[…],"letters":{…}} as stored
  *   node tests/e2e/seedComps46.mjs --empty     # also write `cp46-ms-empty` (no comps)
+ *   node tests/e2e/seedComps46.mjs --many      # comps v61 P6: eight plain comps more on `cp46-ms` (14 in all, still 2 out)
+ *   node tests/e2e/seedComps46.mjs --one       # comps v61 P6: also write `cp61-ms-one` ("The Single Comp", one comp)
+ *   node tests/e2e/seedComps46.mjs --unsent    # comps v61 P6: also write `cp61-ms-unsent` ("The Unsent Three", 3 comps, no letters)
  *
  * ⚠️ EMULATOR ONLY: `targetEnv()` is the demo project unless ALLOW_LIVE_FIRESTORE is set, and this pack never sets it.
  */
@@ -49,6 +52,10 @@ const at = (...p) => doc(db, "users", uid, ...p);
 
 export const MS = "cp46-ms";
 export const MS_EMPTY = "cp46-ms-empty";
+export const MS_ONE = "cp61-ms-one", MS_UNSENT = "cp61-ms-unsent";
+/* comps v61 P6: plain comps (no details, no letters) for the slim row's count line */
+const plain = (id, title) => ({ id, title, author: "A. Writer", year: 2022, source: "user" });
+const MORE61 = Array.from({ length: 8 }, (_, i) => plain(`cmp_cp61m${i + 1}`, `Extra comp ${i + 1}`));
 const L1 = "cp46-let-1", LO = "cp46-let-op", L2 = "cp46-let-2", LH = "cp46-let-hf", L3 = "cp46-let-3", SYN = "cp46-syn-1";
 const day = (d) => `${d}T12:00:00.000Z`;
 const IE = { period: "Contemporary", settingCountry: "Ireland", settingKind: "Coastal" };
@@ -100,7 +107,7 @@ async function clean() {
   const mine = await getDocs(query(collection(db, "users", uid, "versions"), where("manuscriptId", "==", MS)));
   for (const d of mine.docs) await deleteDoc(d.ref);
   for (const p of PKGS) await deleteDoc(at("packages", p.id));
-  for (const id of [MS, MS_EMPTY]) {
+  for (const id of [MS, MS_EMPTY, MS_ONE, MS_UNSENT]) {
     const feed = await getDocs(query(collection(db, "users", uid, "activities"), where("manuscriptId", "==", id)));
     for (const d of feed.docs) await deleteDoc(d.ref);
     await deleteDoc(at("manuscripts", id));
@@ -123,8 +130,10 @@ await clean();
 if (process.argv.includes("--restore")) { console.log("removed the comps v46 fixture"); process.exit(0); }
 
 const put = (path, data) => setDoc(at(...path), data).catch((e) => { console.error(`DENIED writing ${path.join("/")}: ${e.code}`); throw e; });
-await put(["manuscripts", MS], ms(MS, COMPS, { inUseLetterId: L3 }));
+await put(["manuscripts", MS], ms(MS, process.argv.includes("--many") ? [...COMPS, ...MORE61] : COMPS, { inUseLetterId: L3 }));
 if (process.argv.includes("--empty")) await put(["manuscripts", MS_EMPTY], ms(MS_EMPTY, []));
+if (process.argv.includes("--one")) await put(["manuscripts", MS_ONE], ms(MS_ONE, [plain("cmp_cp61one", "Only One")], { title: "The Single Comp" }));
+if (process.argv.includes("--unsent")) await put(["manuscripts", MS_UNSENT], ms(MS_UNSENT, [1, 2, 3].map((n) => plain(`cmp_cp61u${n}`, `Unsent comp ${n}`)), { title: "The Unsent Three" }));
 for (const l of LETTERS) {
   await put(["versions", l.id], {
     id: l.id, manuscriptId: MS, userId: uid, componentType: "Query Letter", versionName: l.versionName, fileAttached: false,

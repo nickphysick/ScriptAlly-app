@@ -1,31 +1,30 @@
 /**
- * Comparable titles v57 — locks N1 to N11 on the rendered page (design-refs/comps-v57/), over v46's `seedComps46.mjs`
- * on the emulator's harness account, at 1680, 1440, 1288 and 1100 wide (900 high), the sidebar as dev defaults.
- * N4 and N7 also have unit halves (src/components/manuscripts/comps57/comps57.test.tsx).
+ * Comparable titles v57 — the locks that still apply after v61, run as v61's P12 (design-refs/comps-v57/; v61's own
+ * locks are tests/e2e/comps61.measure.ts), over v46's `seedComps46.mjs` on the emulator's harness account, at 1680,
+ * 1440, 1288 and 1100 wide (900 high), the sidebar as dev defaults. N4 also has unit halves
+ * (src/components/manuscripts/comps57/comps57.test.tsx).
  *
- *   N1  the header's top edge; the left and right edges of the header, explainer, notice and library; the page's
- *       background — each the same as Query letters' (both pages measured, at every width)
  *   N2  the active "Comparable titles" tab is the colour of the page under it
  *   N3  no navy workspace header, slim header, side column, cover, jacket, wash, meter or postmark
- *   N4  a card's ring reads its "Shares x of y" line (a book, of 10; a film, of 8); a comp given a photo (uploaded here,
- *       through the page's own edit drawer) shows it in place of the icon; one without shows its kind's icon
+ *   N4  a checked card's ring reads its "Shares x of y" line (a book, of 10; a film, of 8); a comp given a photo
+ *       (uploaded here, through the page's own edit drawer) shows it in place of the icon; one without shows its
+ *       kind's icon. v61: a comp that needs details has no line (its dashed ring is P7)
  *   N5  a card opens the panel; "Voice" changes the figure in the panel and on the card behind it, the panel staying
  *       open; Esc closes it and focus returns to the card
  *   N6  Results: the four counts add to the queries count, and the table has that many rows
- *   N7  in the Scout, "Add to my list", "Query now" and the arrows are not reachable by Tab nor in the accessibility
- *       tree; "Tell me when it's ready" works (its words, the snackbar, and back again)
  *   N8  the notice shows for the seeded letter with no comps recorded and goes once they are chosen
- *   N9  no sideways overflow and no clipped text, with the panel open and closed
- *   N10 every clickable thing at least 24 × 24, on the page and in the panel
  *   N11 v46/v51 locks that still apply: the grouping (v46 L4's groups, headings and card order), the "What makes a
  *       comp recommended?" pop-up's five checks, the cover upload (v46 L9: a 3 MB picture ends a JPEG thumbnail under
- *       100 KB, 240 wide); day one (Phase 5) under the plain header with none of the everyday parts
+ *       100 KB, 240 wide)
+ * RETIRED in v61 (tests/e2e/RETIRED-comps-v61.md): N1 (the header and the edges equal to Query letters': v61 has no
+ * header and 160 margins, P1/P2), N7 (v57's Scout: P9), N9 (overflow: P10, with the Scout's example open), N10 (24 × 24:
+ * P11), N11's day one (the plain header: P1/P5).
  *
  * ⚠️ RED FIRST, IN THE SAME RUN: with `CP57_PROVE=1` every lock runs a second time with its named mutation
  *    (comps57Mutate.mjs) and that run must go red. A lock nothing can redden is unproved, and the run fails saying so.
  * ⚠️ A LOCK THAT CANNOT FIND ITS SUBJECT HAS FAILED, never skipped: every query that comes back empty is a reading.
- * ⚠️ N4, N5, N8 AND N11 WRITE, AND RESTORE: every lock re-seeds the fixture, N5 toggles Voice back, N7 presses its
- *    button twice, and the run ends with `--restore`.
+ * ⚠️ N4, N5, N8 AND N11 WRITE, AND RESTORE: every lock re-seeds the fixture, N5 toggles Voice back, and the run ends
+ *    with `--restore`.
  * ⚠️ THE FIXTURE'S FACTS ARE STATED HERE FROM THE SEEDER, never read back from the page they test.
  * ⚠️ EMULATOR ONLY: `npm run e2e:emu -- tests/e2e/comps57.measure.ts`.
  */
@@ -33,7 +32,6 @@ import { test, expect, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { openCp, seed, storedWhen, type Vp } from "./comps46Lib";
-import { openRoute } from "./measure";
 import { MUTATIONS } from "./comps57Mutate.mjs";
 
 const { PNG } = createRequire(import.meta.url)("playwright-core/lib/utilsBundle") as { PNG: { sync: { read(b: Buffer): { width: number; height: number; data: Buffer } } } };
@@ -42,7 +40,7 @@ test.describe.configure({ mode: "serial" });
 test.setTimeout(2_400_000);
 
 const PROVE = process.env.CP57_PROVE === "1";
-const DIR = "reports/comps-v57";
+const DIR = "reports/comps-v61"; /* v61: this spec is P12 now; its readings go to the v61 report */
 mkdirSync(DIR, { recursive: true });
 
 const SIZES57: Vp[] = [{ width: 1680, height: 900 }, { width: 1440, height: 900 }, { width: 1288, height: 900 }, { width: 1100, height: 900 }];
@@ -105,44 +103,8 @@ async function rowMode(page: Page, x: number, y: number, w: number): Promise<RGB
   for (let i = 0; i < png.width; i++) { const k = [png.data[i * 4], png.data[i * 4 + 1], png.data[i * 4 + 2]].join(","); n.set(k, (n.get(k) ?? 0) + 1); }
   return [...n.entries()].sort((a, b) => b[1] - a[1])[0][0].split(",").map(Number) as RGB;
 }
-/** the edges of a page's header, explainer, notice and main block, and a strip of its ground (in the left margin) */
-const EDGES = (root: string, notice: string, main: string) => `(() => {
-  const r = [...document.querySelectorAll('${root}')].find((e) => e.getBoundingClientRect().height > 0);
-  if (!r) return null;
-  const sc = r.closest('.wpg-scroll'); if (sc) sc.scrollTop = 0;
-  const b = (s) => { const e = r.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return q.width ? { t: Math.round(q.top), l: Math.round(q.left), r: Math.round(q.right), b: Math.round(q.bottom) } : null; };
-  const h = b('[data-mph="header"]'), s = (sc ?? r).getBoundingClientRect();
-  return { header: h, explainer: b('[data-mex="card"]'), notice: b('${notice}'), main: b('${main}'),
-    ground: h ? { x: Math.round(s.left) + 2, y: h.b + 6, w: Math.max(1, h.l - Math.round(s.left) - 4) } : null };
-})()`;
-
 type Lock = { name: string; run: (page: Page, vp: Vp, mut: () => Promise<void>) => Promise<void> };
 const LOCKS: Lock[] = [
-  /* N1 · the edges and the ground equal Query letters' */
-  { name: "N1", run: async (page, vp, mut) => {
-    await openRoute(page, "/materials/letters", vp);
-    await page.locator('[data-ql="page"]:visible [data-mph="header"]').first().waitFor({ timeout: 30_000 }).catch(() => undefined);
-    await page.evaluate(async () => { await document.fonts.ready; });
-    await page.waitForTimeout(800);
-    type E = { header: Record<string, number> | null; explainer: Record<string, number> | null; notice: Record<string, number> | null; main: Record<string, number> | null; ground: { x: number; y: number; w: number } | null } | null;
-    const ql = await ev<E>(page, EDGES('[data-ql="page"]', '[data-ql7="notice"]', '[data-ql6="workspace"]'));
-    const qlGround = ql?.ground ? await rowMode(page, ql.ground.x, ql.ground.y, ql.ground.w) : null;
-    await openCp(page, vp);
-    await mut();
-    const cp = await ev<E>(page, EDGES('[data-cp="page"]', '[data-cp="notice"]', '[data-cp="library"]'));
-    const cpGround = cp?.ground ? await rowMode(page, cp.ground.x, cp.ground.y, cp.ground.w) : null;
-    log[`N1@${vp.width}`] = [...(log[`N1@${vp.width}`] ?? []), { what: "the readings", got: { ql, cp, qlGround, cpGround } }];
-    check("N1", vp, "both headers found", [!!ql?.header, !!cp?.header], [true, true]);
-    check("N1", vp, "the header's top, left and right equal Query letters'", cp?.header ? [cp.header.t, cp.header.l, cp.header.r] : null, ql?.header ? [ql.header.t, ql.header.l, ql.header.r] : "Query letters' header");
-    check("N1", vp, "both explainers found", [!!ql?.explainer, !!cp?.explainer], [true, true]);
-    check("N1", vp, "the explainer's left and right equal Query letters'", cp?.explainer ? [cp.explainer.l, cp.explainer.r] : null, ql?.explainer ? [ql.explainer.l, ql.explainer.r] : "Query letters' explainer");
-    /* Query letters' own notice shows only when it has a letter to name; its column is the header's either way */
-    const qlCol = ql?.notice ?? ql?.header;
-    check("N1", vp, "the notice's left and right equal Query letters' column", cp?.notice ? [cp.notice.l, cp.notice.r] : null, qlCol ? [qlCol.l, qlCol.r] : "Query letters' column");
-    check("N1", vp, "the library's left and right equal Query letters' workspace", cp?.main ? [cp.main.l, cp.main.r] : null, ql?.main ? [ql.main.l, ql.main.r] : "Query letters' workspace");
-    check("N1", vp, "the page's ground equals Query letters'", !!qlGround && !!cpGround && near(qlGround, cpGround), true);
-  } },
-
   /* N2 · the active tab is the colour of the page under it */
   { name: "N2", run: async (page, vp, mut) => {
     await mut();
@@ -220,7 +182,8 @@ const LOCKS: Lock[] = [
       check("N4", vp, `${k}: the ring's label and data, its drawn figures and the line all read ${n} of ${of}`,
         c ? [c.ring, c.drawn, c.line] : null, [[n, of, n, of], [n, of], [n, of]]);
     }
-    for (const k of Object.keys(SHARES)) check("N4", vp, `${k}: the line reads the fixture's figure`, r[k]?.line ?? null, SHARES[k]);
+    /* v61: a comp that needs details (Bright Water, Blank) shows the dashed ring and no line (P7); the rest read theirs */
+    for (const k of Object.keys(SHARES)) check("N4", vp, `${k}: the line reads the fixture's figure`, r[k]?.line ?? null, [K.brit, K.blnk].includes(k) ? null : SHARES[k]);
     check("N4", vp, "Salt Road shows its photo (the stored URL), no icon", r[K.salt] ? [r[K.salt].photo, r[K.salt].src, r[K.salt].icon] : null, ["1", url, false]);
     for (const k of [K.tide, K.last, K.kest]) check("N4", vp, `${k} (no photo) shows its kind's icon`, r[k] ? [r[k].photo, r[k].kind, r[k].icon] : null, ["0", KIND[k], true]);
   } },
@@ -275,41 +238,6 @@ const LOCKS: Lock[] = [
     await closePanel(page);
   } },
 
-  /* N7 · the Scout's pictures are pictures; its one button works */
-  { name: "N7", run: async (page, vp, mut) => {
-    await mut();
-    const acts = await ev<{ focusable: number; hidden: boolean; nav: number; navHidden: boolean } | null>(page, `(() => {
-      const a = window.__q('[data-cp="scout-acts"]'), n = window.__q('[data-cp="scout-nav"]'); if (!a || !n) return null;
-      const f = (e) => [...e.querySelectorAll('*')].filter((x) => x.tabIndex >= 0 || /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)).length;
-      return { focusable: f(a) + f(n), hidden: !!a.closest('[aria-hidden="true"]'), nav: n.querySelectorAll('svg').length, navHidden: !!n.closest('[aria-hidden="true"]') };
-    })()`);
-    check("N7", vp, "the two pictured buttons and the arrows: found, nothing focusable, inside aria-hidden", acts, { focusable: 0, hidden: true, nav: 2, navHidden: true });
-    const tree = await page.locator('[data-cp="page"]:visible [data-cp="scout"]').ariaSnapshot().catch(() => "");
-    check("N7", vp, "the Scout's accessibility tree was read", tree.length > 0, true);
-    check("N7", vp, "the tree has no pictured button and no “1 of 5”", [/Add to my list/.test(tree), /Query now/.test(tree), /1 of 5/.test(tree)], [false, false, false]);
-    check("N7", vp, "…and has the real button", /Tell me when it/.test(tree), true);
-    /* Tab from the podium's last card: the next stops are the Scout's, and only its real button */
-    await page.evaluate(() => { const c = [...document.querySelectorAll<HTMLElement>('[data-cp="page"] [data-cp="podium-col"]')].filter((e) => e.offsetWidth > 0).pop(); c?.focus(); });
-    const stops: string[] = [];
-    for (let i = 0; i < 5; i++) {
-      await page.keyboard.press("Tab");
-      stops.push(await ev<string>(page, `(() => { const a = document.activeElement; return a?.closest('[data-cp="scout-acts"], [data-cp="scout-nav"]') ? 'PICTURE' : (a?.dataset?.cp || a?.tagName || 'none'); })()`));
-    }
-    log[`N7@${vp.width}`].push({ what: "the Tab stops after the podium", got: stops });
-    check("N7", vp, "Tab reaches “Tell me when it’s ready” and never a picture", [stops.includes("scout-btn"), stops.includes("PICTURE")], [true, false]);
-    const btn = page.locator('[data-cp="page"]:visible [data-cp="scout-btn"]');
-    const before = await btn.getAttribute("aria-pressed").catch(() => null);
-    await btn.click({ timeout: 8000 }).catch(() => undefined);
-    const said = await page.waitForFunction(() => [...document.querySelectorAll('.sa-toast, [data-pa="snack"]')].some((e) => /We’ll let you know when the Scout is ready\./.test(e.textContent ?? "")),
-      null, { timeout: 4000 }).then(() => true).catch(() => false);
-    const after = [await btn.getAttribute("aria-pressed").catch(() => null), (await btn.textContent().catch(() => ""))?.trim()];
-    check("N7", vp, "pressed: “We’ll let you know”", after, ["true", "We’ll let you know"]);
-    check("N7", vp, "the snackbar's words, as today", said, true);
-    await btn.click({ timeout: 8000 }).catch(() => undefined);
-    await page.waitForTimeout(800);
-    check("N7", vp, "pressed again: back as it was", await btn.getAttribute("aria-pressed").catch(() => null), before);
-  } },
-
   /* N8 · the notice: shows for the letter with no comps recorded; goes once they are chosen */
   { name: "N8", run: async (page, vp, mut) => {
     await mut();
@@ -335,71 +263,6 @@ const LOCKS: Lock[] = [
     await storedWhen(page, (x) => Array.isArray(x.letters[NOTICE[1]]?.compIds), 10_000);
     await page.waitForTimeout(1000);
     check("N8", vp, "both recorded: the notice is gone", await ev<number>(page, `window.__qa('[data-cp="notice"]').length`), 0);
-  } },
-
-  /* N9 · no sideways overflow, no clipped text; panel closed and open */
-  { name: "N9", run: async (page, vp, mut) => {
-    await mut();
-    const probe = (scope: string) => `(() => {
-      const roots = ${scope};
-      const over = [], clip = [];
-      for (const root of roots) {
-        if (!root) { over.push('NO ROOT'); continue; }
-        const rr = root.getBoundingClientRect();
-        for (const e of root.querySelectorAll('*')) {
-          if (e.closest('[aria-hidden="true"] svg, svg')) continue;
-          const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
-          /* the podium's numbered ring hangs off its card's corner by design (the ref's \`.pc-n\`, top -12, left -8) */
-          if (root.dataset.cp === 'podium-col' && e.dataset.cp === 'podium-n') continue;
-          if (r.right > rr.right + 0.5 || r.left < rr.left - 0.5) over.push((e.dataset.cp || e.className?.baseVal || e.className || e.tagName) + '');
-          const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-          if (!own) continue;
-          const cs = getComputedStyle(e);
-          if (cs.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1) clip.push('x:' + (e.dataset.cp || e.className || e.tagName));
-          if (cs.overflowY !== 'visible' && cs.overflowY !== 'auto' && cs.overflowY !== 'scroll' && e.scrollHeight > e.clientHeight + 2) clip.push('y:' + (e.dataset.cp || e.className || e.tagName));
-          if (cs.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) clip.push('ellipsis:' + (e.dataset.cp || e.className || e.tagName));
-        }
-      }
-      return { over: [...new Set(over)], clip: [...new Set(clip)] };
-    })()`;
-    const pageRoots = `[window.__cp(), ...window.__qa('[data-cp="card"], [data-cp="podium-col"], [data-cp="scout"], [data-cp="notice"], [data-mex="card"], [data-mph="header"]')]`;
-    const closed = await ev<{ over: string[]; clip: string[] }>(page, probe(pageRoots));
-    const side = await ev<{ doc: number; sc: number }>(page, `(() => { const sc = window.__cp().closest('.wpg-scroll'); return { doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, sc: sc.scrollWidth - sc.clientWidth }; })()`);
-    check("N9", vp, "panel closed: nothing runs outside its card, the page or the Scout", closed.over, []);
-    check("N9", vp, "panel closed: no clipped text", closed.clip, []);
-    check("N9", vp, "panel closed: no sideways scroll", side, { doc: 0, sc: 0 }, side.doc <= 0 && side.sc <= 0);
-    for (const tab of ["comp", "results"]) {
-      await openPanel(page, K.tide);
-      if (tab === "results") { await page.click(`${PANEL} [data-cp="detail-tab"][data-t="results"]`, { timeout: 8000 }).catch(() => undefined); await page.waitForTimeout(400); }
-      await mut();
-      const open = await ev<{ over: string[]; clip: string[] }>(page, probe(`[document.querySelector('${PANEL}')]`));
-      const pw = await ev<{ w: number; vw: number; sc: number }>(page, `(() => { const p = document.querySelector('${PANEL}'); const b = p.querySelector('.hdr-body') ?? p; return { w: Math.round(p.getBoundingClientRect().right), vw: innerWidth, sc: b.scrollWidth - b.clientWidth }; })()`);
-      check("N9", vp, `panel open (${tab}): nothing runs outside it`, open.over, []);
-      check("N9", vp, `panel open (${tab}): no clipped text`, open.clip, []);
-      check("N9", vp, `panel open (${tab}): inside the window, no sideways scroll`, pw.w <= pw.vw && pw.sc <= 0, true);
-      await closePanel(page);
-    }
-  } },
-
-  /* N10 · every clickable thing at least 24 × 24 */
-  { name: "N10", run: async (page, vp, mut) => {
-    const small = (scope: string) => `(() => {
-      const root = ${scope}; if (!root) return ['NO ROOT'];
-      const sel = 'button, a[href], input:not([type="hidden"]), select, [role="tab"], [role="checkbox"], [tabindex="0"]';
-      /* the app footer (\`.af\`) is the shell's, outside this build; its 22-high mail link is reported, not fixed here */
-      return [...root.querySelectorAll(sel)].filter((e) => !e.closest('[aria-hidden="true"], .af')).map((e) => { const r = e.getBoundingClientRect(); return { e, w: r.width, h: r.height }; })
-        .filter((x) => x.w > 0 && (x.w < 24 || x.h < 24)).map((x) => (x.e.dataset.cp || x.e.dataset.mph || x.e.dataset.mex || x.e.className || x.e.tagName) + ' ' + Math.round(x.w) + '×' + Math.round(x.h));
-    })()`;
-    await mut();
-    const count = await ev<number>(page, `window.__cp().querySelectorAll('button, a[href], input, select').length`);
-    check("N10", vp, "the page's controls were found", count > 20, true);
-    check("N10", vp, "on the page: nothing under 24 × 24", await ev<string[]>(page, small("window.__cp()")), []);
-    for (const tab of ["comp", "results"]) {
-      await openPanel(page, K.tide);
-      if (tab === "results") { await page.click(`${PANEL} [data-cp="detail-tab"][data-t="results"]`, { timeout: 8000 }).catch(() => undefined); await page.waitForTimeout(400); }
-      check("N10", vp, `in the panel (${tab}): nothing under 24 × 24`, await ev<string[]>(page, small(`document.querySelector('${PANEL}')`)), []);
-      await closePanel(page);
-    }
   } },
 
   /* N11 · the v46/v51 locks that still apply: grouping, the five checks, the upload; and day one */
@@ -447,32 +310,12 @@ const LOCKS: Lock[] = [
   } },
 ];
 
-/** Phase 5: day one, on the fixture's empty manuscript — the plain header, its line and one button, the three steps,
- *  and none of the everyday parts */
-async function dayOne(page: Page, vp: Vp) {
-  seed("--empty");
-  await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "cp46-ms-empty"); } catch { /* */ } });
-  await openRoute(page, "/manuscripts/comps", vp);
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-cp="page"]')].some((e) => e.getBoundingClientRect().height > 0 && e.getAttribute("data-state") === "empty"), null, { timeout: 30_000 }).catch(() => undefined);
-  await page.waitForTimeout(800);
-  const r = await ev<Record<string, unknown> | null>(page, `(() => {
-    const p = [...document.querySelectorAll('[data-cp="page"]')].find((e) => e.getBoundingClientRect().height > 0); if (!p) return null;
-    const t = (s) => p.querySelector(s)?.textContent?.trim() ?? null, n = (s) => p.querySelectorAll(s).length;
-    return { state: p.getAttribute('data-state'), title: t('[data-mph="title"]'), line: t('[data-mph="line"]'), button: t('[data-mph="add"]'), steps: n('[data-cp="how-step"]'),
-      gone: { explainer: n('[data-mex="card"]'), notice: n('[data-cp="notice"]'), toolbar: n('[data-cp="toolbar"]'), podium: n('[data-cp="podium-sec"]'), scout: n('[data-cp="scout"]') } };
-  })()`);
-  check("N11", vp, "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts", r, {
-    state: "empty", title: "Comparable titles", line: "No comparable titles yet for Murphy’s Day Out", button: "+ Add your first comp", steps: 3,
-    gone: { explainer: 0, notice: 0, toolbar: 0, podium: 0, scout: 0 } });
-  if (!PROVE) await page.screenshot({ path: `${DIR}/day-one-${vp.width}.png` });
-}
-
 const proofs: Record<string, Record<string, boolean>> = {};
 
 for (const vp of SIZES57) {
   test(`CP57 at ${vp.width}`, async ({ page }) => {
     await openCards(page);
-    /* CP57_ONLY=N1,N4 runs those locks alone */
+    /* CP57_ONLY=N2,N4 runs those locks alone */
     const only = (process.env.CP57_ONLY ?? "").split(",").filter(Boolean);
     for (const lock of LOCKS) {
       if (only.length && !only.includes(lock.name)) continue;
@@ -491,30 +334,12 @@ for (const vp of SIZES57) {
         }
       }
     }
-    if (!PROVE && !only.length) {
-      seed();
-      await openCp(page, vp);
-      await page.screenshot({ path: `${DIR}/page-${vp.width}.png` });
-      const sc = await page.evaluate(() => { const s = (window as any).__cp().closest(".wpg-scroll"); return { h: s.scrollHeight, c: s.clientHeight }; });
-      for (let y = sc.c - 80, i = 1; y < sc.h && i <= 4; y += sc.c - 80, i++) {
-        await page.evaluate((t) => { (window as any).__cp().closest(".wpg-scroll").scrollTop = t; }, y);
-        await page.waitForTimeout(300);
-        await page.screenshot({ path: `${DIR}/page-${vp.width}-scroll${i}.png` });
-      }
-      await openPanel(page, K.tide);
-      await page.screenshot({ path: `${DIR}/panel-comp-${vp.width}.png` });
-      await page.click(`${PANEL} [data-cp="detail-tab"][data-t="results"]`, { timeout: 8000 }).catch(() => undefined);
-      await page.waitForTimeout(400);
-      await page.screenshot({ path: `${DIR}/panel-results-${vp.width}.png` });
-      await closePanel(page);
-    }
-    if (!only.length || only.includes("N11")) await dayOne(page, vp);
   });
 }
 
 test("CP57 · the run measured enough, and nothing failed", () => {
-  writeFileSync(`${DIR}/readings${PROVE ? "-prove" : ""}.json`, JSON.stringify({ readings, fails, proofs, log }, null, 2));
-  if (!process.env.CP57_ONLY) expect(readings, "too few readings: a lock measured nothing").toBeGreaterThan(PROVE ? 300 : 150);
+  writeFileSync(`${DIR}/readings-p12${PROVE ? "-prove" : ""}.json`, JSON.stringify({ readings, fails, proofs, log }, null, 2));
+  if (!process.env.CP57_ONLY) expect(readings, "too few readings: a lock measured nothing").toBeGreaterThan(PROVE ? 160 : 80);
   expect(fails).toEqual([]);
 });
 

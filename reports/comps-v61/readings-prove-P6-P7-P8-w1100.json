@@ -1,0 +1,341 @@
+{
+  "readings": 46,
+  "fails": [],
+  "proofs": {
+    "P6": {
+      "1100": true
+    },
+    "P7": {
+      "1100": true
+    },
+    "P8": {
+      "1100": true
+    }
+  },
+  "log": {
+    "P6@1100": [
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 0,
+          "slim": 1
+        },
+        "ok": true
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      },
+      {
+        "what": "14 comps, 2 out: the line",
+        "got": "14 comparable titles for Murphy’s Day Out, 2 of them out with queries",
+        "ok": true
+      },
+      {
+        "what": "closing moves focus to “What comparable titles are for”",
+        "got": "reopen",
+        "ok": true
+      },
+      {
+        "what": "closed survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": false
+      },
+      {
+        "what": "the link reopens the card",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "reopened survives a reload",
+        "got": {
+          "card": 1,
+          "slim": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "1 comp: the line (no clause)",
+        "got": "1 comparable title for The Single Comp",
+        "ok": true
+      },
+      {
+        "what": "none sent: the line (no clause)",
+        "got": "3 comparable titles for The Unsent Three",
+        "ok": true
+      }
+    ],
+    "P7@1100": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1100": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ]
+  }
+}

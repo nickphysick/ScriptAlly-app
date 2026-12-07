@@ -6,6 +6,8 @@
  * with the explainer cards open (their closed state cleared) and motion killed (openRoute).
  * ⚠️ THE RAIL IS NOT THE PAGE: two runs of the same build differ by ~40 px in the rail's icons (Step 0, 1100 wide), so
  *    `sheetDiff` compares from the sheet's left edge (the rail is 80 wide at every width measured) and leaves the rail out.
+ * ⚠️ NOR IS THE BETA BANNER: one P3 run saw its text row (y 14–26, 1680 wide) differ from Step 0 with the page itself
+ *    identical, and the next run did not. The banner is the shell's (42 high); the comparison starts under it.
  */
 import type { Page } from "@playwright/test";
 import { KEY, MS } from "./comps46Lib";
@@ -29,7 +31,7 @@ export async function prepShots(page: Page) {
 }
 
 /** open one page and return its two shots (top, foot) as PNG buffers; null when its root never shows */
-export async function shootPage(page: Page, p: (typeof SHOT_PAGES)[number], vp: { width: number; height: number }) {
+export async function shootPage(page: Page, p: (typeof SHOT_PAGES)[number], vp: { width: number; height: number }, before?: () => Promise<void>) {
   await openRoute(page, p.route, vp);
   const ok = await page.locator(`${p.root}:visible`).first().waitFor({ timeout: 30_000 }).then(() => true, () => false);
   if (!ok) return null;
@@ -48,6 +50,7 @@ export async function shootPage(page: Page, p: (typeof SHOT_PAGES)[number], vp: 
     while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
     (sc ?? document.scrollingElement as HTMLElement).scrollTop = where === "top" ? 0 : 1e7;
   }, [p.root, to] as const);
+  if (before) await before(); /* P3's red-before proof: its mutation, applied to the page it shoots */
   await scroll("top"); await page.waitForTimeout(400);
   const top = await page.screenshot();
   await scroll("foot"); await page.waitForTimeout(400);
@@ -56,12 +59,12 @@ export async function shootPage(page: Page, p: (typeof SHOT_PAGES)[number], vp: 
   return { top, foot };
 }
 
-/** pixels that differ between two shots, right of the rail (x ≥ `from`), with their bounding box */
-export function sheetDiff(PNG: { sync: { read(b: Buffer): { width: number; height: number; data: Buffer } } }, a: Buffer, b: Buffer, from = 80) {
+/** pixels that differ between two shots, right of the rail (x ≥ `from`) and under the beta banner (y ≥ `top`), with their box */
+export function sheetDiff(PNG: { sync: { read(b: Buffer): { width: number; height: number; data: Buffer } } }, a: Buffer, b: Buffer, from = 80, top = 42) {
   const x = PNG.sync.read(a), y = PNG.sync.read(b);
   if (x.width !== y.width || x.height !== y.height) return { n: -1, box: null as number[] | null };
   let n = 0; const box = [1e9, 1e9, -1, -1];
-  for (let j = 0; j < x.height; j++) for (let i = from; i < x.width; i++) {
+  for (let j = top; j < x.height; j++) for (let i = from; i < x.width; i++) {
     const k = (j * x.width + i) * 4;
     if (x.data[k] !== y.data[k] || x.data[k + 1] !== y.data[k + 1] || x.data[k + 2] !== y.data[k + 2]) {
       n++; box[0] = Math.min(box[0], i); box[1] = Math.min(box[1], j); box[2] = Math.max(box[2], i); box[3] = Math.max(box[3], j);

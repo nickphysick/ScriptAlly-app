@@ -1,0 +1,383 @@
+{
+  "readings": 48,
+  "fails": [],
+  "proofs": {
+    "P3": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "P3@1680": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 8159,
+          "box": [
+            178,
+            145,
+            1001,
+            372
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P3@1440": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 8159,
+          "box": [
+            178,
+            145,
+            1001,
+            359
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P3@1288": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 8159,
+          "box": [
+            178,
+            145,
+            1001,
+            359
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "P3@1100": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 13069,
+          "box": [
+            164,
+            145,
+            913,
+            891
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 47373,
+          "box": [
+            199,
+            374,
+            988,
+            800
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ]
+  }
+}
