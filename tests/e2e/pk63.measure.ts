@@ -206,7 +206,8 @@ const openId = (page: Page) => page.evaluate((root) => {
   return {
     open: el.querySelector('[data-pk62="open"]')?.getAttribute("data-pk62-id") ?? null,
     pressed: [...el.querySelectorAll('[data-pk62-row][aria-pressed="true"]')].map((x) => x.getAttribute("data-pk62-row")),
-    retiredShown: el.querySelectorAll('[data-pk63="retired-row"]').length,
+    /* v64: the toolbar's Retired list is showing (v63's retired rows are gone) */
+    retiredShown: el.querySelectorAll('[data-pk64-view="ret"] [data-pk63="tile"]').length,
     retiredPill: el.querySelectorAll('[data-pk62="retired-pill"]').length,
     drawer: document.querySelectorAll('[data-pk62="drawer"]').length,
     drawerTitle: document.querySelector("#k62-hdrT")?.textContent ?? null,

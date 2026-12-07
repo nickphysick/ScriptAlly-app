@@ -99,6 +99,8 @@ export interface Pk63OpenProps {
   agents: ReadonlyMap<string, Agent>;
   onTab: (t: PkTab) => void;
   onUse: (p: SubmissionPackage) => void;
+  /** v64: bring a retired package back (the page returns to Live with it open) */
+  onBringBack: (p: SubmissionPackage) => void;
   onEdit: (p: SubmissionPackage) => void;
   onCopy: (p: SubmissionPackage) => void;
   onRetire: (p: SubmissionPackage) => void;
@@ -162,7 +164,11 @@ export const Pk63Open: React.FC<Pk63OpenProps> = (props) => {
     <div className="ql7-band" data-pk63="band">
       <PkgDisc p={p} on={i.inUse} />
       <h2 className="ql7-name" data-pk63="name" id={`pk63-name-${p.id}`}>{p.packageName}</h2>
-      {i.retired ? <span className="ql6-use pk63-off" data-pk62="retired-pill">Retired</span>
+      {i.retired ? <>
+        <span className="ql6-use pk63-off" data-pk62="retired-pill">Retired</span>
+        {/* v64: model.restorePkg brings it back (its toast's Undo retires it again) */}
+        <button type="button" className="ql7-b1" data-pk64="bring-back" onClick={() => props.onBringBack(p)}>Bring back</button>
+      </>
         : i.inUse ? <span data-pk62="in-use"><UsePill long /></span>
           : i.finished ? <button type="button" className="ql7-b1" data-pk62="use" onClick={() => props.onUse(p)}>Use for new queries</button> : null}
       <span className="ql7-sp" />

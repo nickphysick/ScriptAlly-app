@@ -124,7 +124,7 @@ export const dbStub: Record<string, unknown> = new Proxy(DB_DATA, {
  * quietly counting the query into no bucket at all. A seed that no derivation recognises tests the
  * empty path twice and reports it as coverage of the populated one.
  */
-const SEED_MANUSCRIPT = {
+export const SEED_MANUSCRIPT = {
   id: "m1", userId: SMOKE_USER.id, title: "The Smoke Test", genre: "Literary Fiction",
   ageCategory: "Adult", wordCount: 82000, logline: "A page that would not load.",
   /* ⚠️ ONE REAL COMP, NOT `[]` — and this block's own warning above is why. Comparable titles
