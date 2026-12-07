@@ -27,7 +27,8 @@ describe("the hero card", () => {
   it("the bar: four parts in order, each as wide as its count", () => {
     const parts = [...h.matchAll(/data-ql6="bar-part" data-k="(\w+)" data-n="(\d+)"/g)].map((m) => `${m[1]}:${m[2]}`);
     expect(parts).toEqual(["full:9", "partial:6", "waiting:10", "closed:8"]);
-    expect(h).toMatch(/class="ql7-k-full" style="flex:9"/);
+    /* v9: still as wide as its count, now in the Full stage's band with its edge inside (lib/stageColours) */
+    expect(h).toMatch(/class="ql7-k-full" style="flex:9;background:#b9c9da;box-shadow:inset 0 0 0 1px #9fb3c8"/);
   });
   it("the four counts: the status mark, the number, the lower-case label", () => {
     expect(text(h)).toContain("9 asked for the full 6 asked for a partial 10 waiting to hear 8 closed with no request");

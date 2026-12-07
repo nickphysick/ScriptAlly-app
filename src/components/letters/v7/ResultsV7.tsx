@@ -19,12 +19,28 @@
  *
  * ⚠️ THE FOUR GROUPS ARE HOW FAR EACH QUERY GOT (Nick, 6 Dec; `resultGroups`), so full + partial is "asked for more".
  * ⚠️ NOTHING HERE WRITES.
+ *
+ * Query letters v9, Phase 1 (design-refs/query-letters-v9) — THE FOUR GROUPS TAKE THE APP'S STAGE COLOURS, band and
+ * edge, so no key is needed: full → Full, partial → Partial, waiting → Queried, closed → Closed. The same source as the
+ * Submission packages chart (`GROUP_STAGE` in packages/v63/Pk63Chart over lib/stageColours), never a copy. Painted
+ * inline (`ResultSeg`), so Packages' own `.ql7-sbar` (Pk63Open), which still reads qlv7.css's four classes, is untouched.
+ * Each segment names its group and count in its title; the bar keeps its text alternative.
  */
 import React from "react";
 import { StatusDot } from "../../StatusDot";
 import { MARK_STATUS } from "../../../lib/dash3";
 import { RESULT_GROUPS, RESULT_LABEL, attachedOfLine, earlyDaysLine, resultBarLabel, type ResultGroup } from "../../../lib/queryLetters";
 import { NOT_SENT_LINE } from "../v6/DeskResults";
+import { STAGE_COLOURS } from "../../../lib/stageColours";
+import { GROUP_STAGE } from "../../packages/v63/Pk63Chart";
+
+/** a group's segment title: "{n} asked for the full" (the ref's `title`) */
+export const segTitle = (k: ResultGroup, n: number): string => `${n} ${RESULT_LABEL[k].toLowerCase()}`;
+/** one segment of a results bar, in its stage's band with its edge inside (v9) */
+export const ResultSeg: React.FC<{ k: ResultGroup; n: number; probe: Record<string, string> }> = ({ k, n, probe }) => {
+  const st = STAGE_COLOURS[GROUP_STAGE[k]];
+  return <i className={`ql7-k-${k}`} style={{ flex: n, background: st.band, boxShadow: `inset 0 0 0 1px ${st.edge}` }} {...probe} data-k={k} data-n={n} title={segTitle(k, n)} />;
+};
 
 /** which status mark each group draws: the request for full and partial, the query for waiting, closed for closed */
 export const GROUP_MARK = {
@@ -51,7 +67,7 @@ export const HeroV7: React.FC<{ sent: number; more: number; groups: Record<Resul
       </div>
       <div className="ql7-hero-r">
         <div className="ql7-sbar" role="img" aria-label={resultBarLabel(g)} data-ql6="bar">
-          {RESULT_GROUPS.map((k) => (g[k] ? <i key={k} className={`ql7-k-${k}`} style={{ flex: g[k] }} data-ql6="bar-part" data-k={k} data-n={g[k]} /> : null))}
+          {RESULT_GROUPS.map((k) => (g[k] ? <ResultSeg key={k} k={k} n={g[k]} probe={{ "data-ql6": "bar-part" }} /> : null))}
         </div>
         <ul className="ql7-srow" data-ql7="srow">
           {RESULT_GROUPS.map((k) => (
@@ -81,7 +97,7 @@ export const ResultsLineV7: React.FC<{ sent: number; more: number; groups: Recor
     {sent ? (<>
       <p data-ql7="rln-stmt"><b>{more}</b> of <b>{sent}</b> asked for more</p>
       <div className="ql7-sbar" role="img" aria-label={resultBarLabel(g)} data-ql7="rln-bar">
-        {RESULT_GROUPS.map((k) => (g[k] ? <i key={k} className={`ql7-k-${k}`} style={{ flex: g[k] }} data-ql7="rln-part" data-k={k} data-n={g[k]} /> : null))}
+        {RESULT_GROUPS.map((k) => (g[k] ? <ResultSeg key={k} k={k} n={g[k]} probe={{ "data-ql7": "rln-part" }} /> : null))}
       </div>
     </>) : (<>
       <p data-ql7="rln-stmt">Not sent yet</p><span className="ql7-rln-sp" />
