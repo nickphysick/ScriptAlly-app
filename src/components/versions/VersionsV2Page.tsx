@@ -409,10 +409,12 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
         ) : null}
 
           {/* Versions v12.1: on the Free plan the lock card's "How it works" swaps this landing page in for the lock
-              card and its inert workspace — no create button, no closing band; the pill returns to the lock card, where
-              focus goes back to "How it works" (howBtn is that button while locked). VV12-14. */}
+              card and its inert workspace, which are NOT RENDERED meanwhile (day one's disabled create buttons and its
+              closing band would otherwise sit hidden in the page) — no create button, no closing band; the pill returns
+              to the lock card, where focus goes back to "How it works" (howBtn is that button while locked). VV12-14. */}
           {locked && ms && hw.open ? <V12Landing mode="how" canCreate={false} onNew={() => {}} onBack={() => hw.close()} backRef={backBtn} /> : null}
-          <div className="v7-lockwrap" hidden={(locked && hw.open) || undefined}>
+          {locked && hw.open ? null : (
+          <div className="v7-lockwrap">
             {locked ? (
               <div className="vv2 v7-lockhost" data-tier="free">
                 <div className="mc lockwrap">
@@ -487,6 +489,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
               ) : null}
             </div>
           </div>
+          )}
 
         {pop?.kind === "arch" && archV ? (
           <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>

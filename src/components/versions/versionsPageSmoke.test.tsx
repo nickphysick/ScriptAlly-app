@@ -212,7 +212,18 @@ describe("/manuscripts/versions renders (Versions v8)", () => {
     expect(t).not.toContain("Got a tweak in mind? Save it as a version.");
     expect(t).not.toContain("+ New version");
     expect(t).not.toContain("+ Create your first version");
-    /* the lock card is held back while the landing shows, and comes back on the way out */
-    expect(h).toMatch(/class="v7-lockwrap" hidden=""/);
+    /* the lock card and its inert workspace are not rendered while the landing shows */
+    expect(h).not.toContain("v7-lockwrap");
+    expect(h).not.toContain('data-vv2="lock"');
+  });
+  it("locked day one, How it works (Versions v12.1): no create button or closing band anywhere in the page", () => {
+    vi.spyOn(ent, "versionsUnlocked").mockReturnValue(false);
+    state.data = { ...base(UserPlan.FREE), manuscripts: [MS([])], queries: [Q("q1", QueryStatus.QUERIED)] };
+    const h = render("/manuscripts/versions?how=1");
+    expect(h).toMatch(/data-vv12="landing" data-mode="how"/);
+    expect(h).not.toContain('data-mode="day-one"');
+    expect(h).not.toContain('data-vv12="lp-new"');
+    expect(h).not.toContain('data-vv12="lp-end-new"');
+    expect(h).not.toContain("v12-lp-end");
   });
 });
