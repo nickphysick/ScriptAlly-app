@@ -101,7 +101,8 @@
 .pk65 .pk65-f3 { display: grid; gap: 12px; max-width: min(520px, calc(100% - 28px)); margin: 0 auto; }
 .pk65 .pk65-f3-r { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
 .pk65 .pk65-f3-r.new { margin: 0 -14px 6px; padding: 20px 22px; box-shadow: 0 0 0 2px var(--sp-anthracite), 0 22px 40px -30px rgba(28, 19, 15, .5); }
-.pk65 .pk65-f3-r .pk65-qi { flex: none; width: 38px; height: 38px; font: 600 13px/1 var(--sp-serif); }
+/* v66: !important, as Query letters' `.ql5s .ql5-qi` sets its mono initials with !important (the reference draws these in the serif) */
+.pk65 .pk65-f3-r .pk65-qi { flex: none; width: 38px; height: 38px; font: 600 13px/1 var(--sp-serif) !important; }
 .pk65 .pk65-f3-n { flex: 1; display: grid; min-width: 0; }
 .pk65 .pk65-f3-n b { font: 600 18px/1.25 var(--sp-serif); color: var(--sp-ink); }
 .pk65 .pk65-f3-n em { font-size: 14.5px; color: #6b6058; }
@@ -136,7 +137,7 @@
 .pk65 .pk65-ws { container: pk66ws / inline-size; }
 .pk65 .mex.pk65-exh {
   position: relative; overflow: visible; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 24px; min-height: 104px;
-  margin: 66px 0 0; padding: 20px 28px 20px 182px; border-radius: 18px;
+  margin: 94px 0 0; padding: 20px 28px 20px 182px; border-radius: 18px;
   background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .07), 0 18px 32px -24px rgba(28, 19, 15, .5);
 }
 /* decorative (alt=""); flipped by ExplainerCard's `.is-mirrored` (transform: scaleX(-1)), never by a flipped file */
@@ -153,13 +154,16 @@
   .pk65 .mex.pk65-exh .mex-t { flex: 1 1 auto; }
   .pk65 .mex.pk65-exh .mex-t > .mex-h, .pk65 .mex.pk65-exh .mex-t > .mex-p { white-space: normal; }
 }
-/* (after the base rules: a container query adds no specificity) the space above the card keeps the top of the drawing 16px or more below the top of the sheet: 66px while the buttons
-   sit beside the words (a 104px card: 73px of the hawk above it), 30px once they drop beneath (a taller card, less above).
+/* (after the base rules: a container query adds no specificity) the space above the card keeps the top of the drawing 16px or more below the top of the sheet: v65's 28px and 66px more
+   while the buttons sit beside the words (94: a 104px card has 73px of the hawk above it, which then stands 21px down, as in
+   the reference), 30px more once they drop beneath (58: a 149px card, 28px above it, 30px down). The reference's 66 / 30
+   replace a 28px margin on a sheet with 28px of padding; this sheet has none, so the same drawing-to-sheet distances
+   need 94 / 58 here (measured: pk66.measure N2).
    The reference switches at 1400; here the switch is the card's own width (1000px, the reference's card at 1400), and
-   below it the buttons are made to drop, so the 30px never meets a short card. Above it they fit with room to spare
+   below it the buttons are made to drop, so the 58px never meets a short card. Above it they fit with room to spare
    (pk66.measure N2); if a font ever made them drop there, the card would only have more room above it, never less. */
 @container pk66ws (max-width: 1000px) {
-  .pk65 .mex.pk65-exh { margin-top: 30px; }
+  .pk65 .mex.pk65-exh { margin-top: 58px; }
   .pk65 .mex.pk65-exh .mex-b { flex-basis: 100%; }
 }
 .pk65 .pk65-mb {

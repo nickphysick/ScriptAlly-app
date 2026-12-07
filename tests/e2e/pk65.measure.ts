@@ -155,13 +155,16 @@ for (const v of variants("sticky")) {
     const deskTop = (await edges(page, `${ROOT} [data-pk62="desk"]`))!.top;
     await scrollTo(page, deskTop + 300);
     await page.waitForTimeout(300);
-    const after = { tray: await edges(page, `${ROOT} [data-pk62="list"]`), open: await edges(page, `${ROOT} [data-pk62="open"]`), port: await page.evaluate(`(${SCROLLER}).clientHeight`) as number };
+    const after = { tray: await edges(page, `${ROOT} [data-pk62="list"]`), open: await edges(page, `${ROOT} [data-pk62="open"]`), desk: await edges(page, `${ROOT} [data-pk62="desk"]`), port: await page.evaluate(`(${SCROLLER}).clientHeight`) as number };
     const pos = await page.evaluate(([root]) => {
       const el = [...document.querySelectorAll<HTMLElement>(root as string)].find((x) => x.getClientRects().length)!;
       return [...el.querySelectorAll<HTMLElement>("*")].filter((x) => getComputedStyle(x).position === "sticky" && x.getClientRects().length).map((x) => x.getAttribute("data-pk62") ?? x.className);
     }, [ROOT]);
     console.log("[M3]", JSON.stringify({ before, after, pos }));
-    expect(Math.abs(after.tray!.top - 4), "the list's box holds 4px under the port (16px less its 12px reach)").toBeLessThanOrEqual(2);
+    /* v66 re-pointed: the list's box sticks at its `top: 16px`, or higher only where the desk's bottom pushes it up (sticky
+       never leaves its grid area). v65's "4px" was that push at v65's sizes, not the rule; v66's smaller list stays at 16. */
+    const held = Math.min(16, after.desk!.top + after.desk!.h - after.tray!.h);
+    expect(Math.abs(after.tray!.top - held), `the list's box holds at ${held}px under the port`).toBeLessThanOrEqual(2);
     expect(after.open!.top, "the open package scrolled").toBeLessThan(before.open!.top - 200);
     expect(after.tray!.top + after.tray!.h, "the list fits the port").toBeLessThanOrEqual(after.port + 1);
     expect(pos, "only the list is sticky").toEqual(["list"]);
