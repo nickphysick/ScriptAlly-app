@@ -19,9 +19,7 @@
   --k62-mono: var(--sp-mono);
 }
 
-/* ══ §0 · the page: the workspace measure ══ */
-.pk39-wpg > .wpg-scroll > .pk62 { box-sizing: border-box; width: 100%; max-width: var(--work-max); margin: 0 auto; padding: 0 var(--work-gutter) 96px; font-family: var(--k62-serif); color: var(--k62-ink); }
-@media (max-width: 767px) { .pk39-wpg > .wpg-scroll > .pk62 { padding: 0 16px 64px; } }
+/* ══ §0 · the page's measure is Query letters' now (v63: the root carries `.ql5p` and MATERIALS_MARGINS; packages/v63/pk63.css) ══ */
 .pk62 *, .k62-layer * { box-sizing: border-box; }
 .pk62 h2, .pk62 h3, .pk62 h4, .pk62 p, .k62-layer h3, .k62-layer p { margin: 0; }
 .pk62 button, .k62-layer button { font-family: inherit; color: inherit; cursor: pointer; }
@@ -38,39 +36,7 @@
 .pk62 .k62-pic, .k62-layer .k62-pic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .k62-layer .k62-icons svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ══ §1 · the header: the Pro tag, the right block, Change ══ */
-@media (min-width: 768px) {
-  .pk62 .qc151.qc153 > .qc1531-hd.pk43-hd.pk43-hd { margin-bottom: 0; }
-}
-.pk62 .k62-pro { position: relative; display: inline-flex; align-items: center; height: 28px; margin-left: 18px; padding: 0 12px; border: 0; border-radius: 999px; background: #f5e3db; color: #6b3528 !important; font: 600 14px/1 var(--k62-serif) !important; letter-spacing: 0; vertical-align: middle; transform: translateY(-12px); }
-.pk62 .k62-pro-tip { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; padding: 9px 13px; border-radius: 9px; background: #fff; color: var(--k62-ink); font: 400 14.5px/1.2 var(--k62-serif); white-space: nowrap; box-shadow: 0 0 0 1px #e9e3d9, 0 12px 22px -10px rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .12s; }
-.pk62 .k62-pro:hover .k62-pro-tip, .pk62 .k62-pro:focus-visible .k62-pro-tip { opacity: 1; }
-.pk62 .k62-cb { position: relative; width: 320px; max-width: 100%; text-align: left; color: var(--k62-cream); }
-.pk62 .k62-cb-k { display: block; font: italic 400 17px/1.2 var(--k62-serif); color: rgba(244, 238, 229, .8); }
-.pk62 .k62-cb-n { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 400 26px/1.2 var(--k62-type); overflow-wrap: anywhere; }
-.pk62 .k62-cb-n .k62-disc { background: rgba(244, 238, 229, .12); color: #f4eee5; box-shadow: inset 0 0 0 1.5px rgba(244, 238, 229, .4); }
-.pk62 .k62-cb-s { display: block; margin-top: 8px; font: italic 400 17px/1.3 var(--k62-serif); color: rgba(244, 238, 229, .8); }
-.pk62 .k62-hb { height: 38px; margin-top: 14px; padding: 0 16px; border: 0; border-radius: 8px; background: none; box-shadow: inset 0 0 0 1.5px rgba(244, 238, 229, .7); color: var(--k62-cream); font: 400 16px/1 var(--k62-type); }
-.pk62 .k62-hb:hover { background: rgba(244, 238, 229, .1); }
-.pk62 .k62-cb :focus-visible { outline-color: #f4eee5; }
-.pk62 .k62-pick { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 32px); padding: 6px; background: #fff; color: var(--k62-ink); border-radius: 14px; box-shadow: 0 0 0 1px #e9e3d9, 0 18px 36px -16px rgba(28, 19, 15, .4); }
-.pk62 .k62-pick button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; }
-.pk62 .k62-pick button:hover { background: #f5f1eb; }
-.pk62 .k62-pick button[aria-selected="true"] { background: #f5e3db; }
-.pk62 .k62-pick button:focus-visible { outline-color: var(--sp-anthracite); outline-offset: 0; }
-.pk62 .k62-pick .k62-disc { width: 34px; height: 34px; background: #f5f1eb; }
-.pk62 .k62-pick [aria-selected="true"] .k62-disc { background: #fff; }
-.pk62 .k62-pick b { display: block; font: 600 16px/1.3 var(--k62-serif); }
-.pk62 .k62-pick em { display: block; font: 400 14px/1.3 var(--k62-serif); font-style: normal; color: var(--sp-quiet); }
-.pk62 .k62-pick p { padding: 8px 10px 6px; font-size: 14px; color: var(--sp-quiet); }
-
-/* ══ §2 · the first-visit note ══ */
-.pk62 .k62-note { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; padding: 8px 10px 8px 8px; border-radius: 14px; background: #f5e3db; color: #4a2f29; }
-.pk62 .k62-hdisc { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fbf4ee; overflow: hidden; }
-.pk62 .k62-hdisc img { width: 25px; display: block; margin-top: 4px; }
-.pk62 .k62-note p { flex: 1; min-width: 220px; font-size: 16px; }
-.pk62 .k62-note b { font-weight: 600; color: var(--k62-ink); }
-.pk62 .k62-note .k62-btn { height: 38px; }
+/* ══ §1 · the header and §2 · the first-visit note: deleted in v63 (the plain Materials header; no note, no Pro tag) ══ */
 
 /* ══ §3 · shared parts: the framed card, its band, discs, links, buttons ══ */
 /* Consistency roll-out v1, Phase 8: the framed card (primitives.css `.sp-rc` › `.sp-rc-in`) */ .pk62 .k62-rc { padding: var(--sp-rc-pad); border-radius: var(--sp-rc-r); background: #fff; box-shadow: var(--sp-rc-sh); min-width: 0; }

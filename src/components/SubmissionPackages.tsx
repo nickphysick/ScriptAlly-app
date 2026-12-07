@@ -2,21 +2,22 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ Submission packages v62 (18 Nov; ref design-refs/submission-packages-v62/) ══════════════════════════════════════
- * "Send a few, see what comes back, change one thing, send again." Each package is a record of exactly what went out,
- * and of what came back for it. Top to bottom:
- *   the navy header (Pk62Header) · the founding writer's first-visit note (once; then the Pro tag) ·
- *   the desk: "Your packages" (Pk62List) beside the open package (Pk62Open) and, once it has gone out, "What came
+ * ══ Submission packages v63 (7 Dec; ref design-refs/submission-packages-v63/) ════════════════════════════════════════
+ * The page on the Query letters / Versions parts. Top to bottom:
+ *   the plain Materials header (MaterialsPageHeader) · the explainer card (ExplainerCard, closed per writer per device,
+ *   as Query letters' is) · the desk: "Your packages" (Pk62List) beside the open package (Pk62Open) and, once it has gone out, "What came
  *   back" (Pk62Back) · "All your packages, side by side" (Pk62Table).
- *   Day one (no package at all): the header and one framed card holding the How it works storyboard (Pk62DayOne).
+ *   Day one (no package at all): the plain header, no explainer card, and v62's day-one card (Pk62DayOne).
+ * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and MATERIALS_MARGINS, as Versions' does.
+ * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
  *
  * ⚠️ /manuscripts/packages REDIRECTS HERE with its query string (lib/packagesRoute), so every deep link still works:
  *    `?pkg={id}` opens that package (a retired one shows the retired list), `?tab=builder` and `?new=1` open New package
  *    (`&version={id}` puts that version in the package it makes), `?tab=tracking` scrolls to the table, and
  *    `?tab=let|syn|ver` opens that piece's list on the open package when it has not been sent.
- * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. The founding writer's note and the Pro tag read only
- *    whether the plan came from the founding offer, and the note's one stored flag (todoPrefs.packages.foundingNoteHidden).
+ * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. v63 draws no founding writer's note and no Pro tag; the
+ *    note's stored flag (todoPrefs.packages.foundingNoteHidden) and lib/packagesV41's code path are left for other readers.
  * ⚠️ EVERY WORKSPACE PAGE STAYS MOUNTED: every Escape layer and overlay here is gated on `routeActive`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -24,15 +25,19 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { WorkspacePageGrid } from "./shell/WorkspacePageGrid";
 import { usePk26Model } from "./packages/v26/usePk26Model";
 import { useScriptAllyDb } from "../lib/db";
-import { packagesViaFounding } from "../lib/entitlements";
-import { FOUNDING_NOTE_PATH, foundingNoteHidden } from "../lib/packagesV41";
 import { libTabFromParam } from "../lib/packagesV38";
-import { FIRST_BUTTON, NEW_BUTTON, headerTitle, isFinished } from "../lib/packagesV62";
+import { FIRST_BUTTON, NEW_BUTTON } from "../lib/packagesV62";
+import { EXPLAINER_CARD, EXPLAINER_HEADING, EXPLAINER_LINE, PAGE_TITLE, packagesHeaderLine } from "../lib/packagesV63";
+import { HAWK_STANDING } from "../lib/packagesV43";
+import { closeExplainer, explainerClosed } from "../lib/explainerCard";
+import { STAGE_COLOURS } from "../lib/stageColours";
+import { MATERIALS_MARGINS } from "./materials/materialsMargins";
+import { MaterialsPageHeader } from "./materials/MaterialsPageHeader";
+import { ExplainerCard } from "./materials/ExplainerCard";
 import type { SubmissionPackage } from "../types";
 import { Pk26Drawer, type DrawerView as MatView } from "./packages/v26/Pk26Drawer";
 import { usePk62 } from "./packages/v62/usePk62";
 import { usePk62Actions } from "./packages/v62/usePk62Actions";
-import { Pk62Header, Pk62Note, Pk62Slim } from "./packages/v62/Pk62Header";
 import { Pk62List } from "./packages/v62/Pk62List";
 import { Pk62Open, type StepKey } from "./packages/v62/Pk62Open";
 import { Pk62Back } from "./packages/v62/Pk62Back";
@@ -49,14 +54,14 @@ import "./packages/v26/pk39.css";
 import "./packages/v26/pk391.generated.css";
 import "./packages/v26/pk391.css";
 import "./packages/v41/pk41.css";
-/* the Query Centre's navy header and collapsed bar (the sheets they are dressed by, as Query letters imports them) */
-import "./queries/centre/qcv1531.css";
-import "./queries/centre/qcv1534.css";
-import "./queries/centre/qcv154.css";
-import "./queries/centre/qcv156.css";
 import "./letters/queryLetters.css";
+/* v63: Query letters' parts (the tiles, the open card, the results), as Versions loads them */
+import "./letters/v5/qlv5.css";
+import "./letters/v6/qlv6.css";
+import "./letters/v7/qlv7.css";
 import "./packages/v43/pk43.css";
 import "./packages/v62/pk62.css";
+import "./packages/v63/pk63.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -66,12 +71,12 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const location = useLocation();
   const navigate = useNavigate();
 
-  /* §5.2 — the founding writer's note, once; then the Pro tag (one stored flag on the user) */
-  const { currentUser, entitlement, updateUserPaths } = useScriptAllyDb();
-  const founding = packagesViaFounding(entitlement);
-  const dismissed = foundingNoteHidden(currentUser);
-  const showNote = founding && !dismissed;
-  const proTag = founding && dismissed;
+  /* v63 — the explainer card, closed per writer per device (lib/explainerCard), as Query letters' */
+  const { currentUser } = useScriptAllyDb();
+  const uid = currentUser?.id ?? null;
+  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD, uid));
+  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD, uid)); }, [uid]);
+  const closeCard = () => { closeExplainer(EXPLAINER_CARD, uid); setCardClosed(true); };
 
   const [curId, setCurId] = useState<string | null>(null);
   const [showRetired, setShowRetired] = useState(false);
@@ -87,7 +92,6 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   const retired = useMemo(() => msPkgs.filter((p) => p.status === "Retired"), [msPkgs]);
   const going = active && live.some((p) => p.id === active.id) ? active : null;
-  const options = useMemo(() => live.filter(isFinished), [live]);
   /* the open package: the one chosen (a retired one only while the retired list shows), else the one going out, else the first */
   const current = useMemo<SubmissionPackage | null>(() => {
     const chosen = msPkgs.find((p) => p.id === curId) ?? null;
@@ -177,15 +181,23 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   /* §5.7 · DAY ONE: the manuscript has no package at all (only once every collection has answered) */
   const dayOne = !!activeMs && collectionsReady && msPkgs.length === 0;
-  const title = headerTitle(live.length);
+  const out = live.filter((p) => d.info(p).counts.sent > 0).length;
+  const line = activeMs && collectionsReady ? packagesHeaderLine(live.length, out, activeMs.title) : null;
+  const showCard = !dayOne && collectionsReady && msPkgs.length > 0 && !cardClosed;
+  /* the box bands' colours, read as Query letters reads them (the Dashboard's stage colours) */
+  const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
   return (
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Submission packages" masthead={null}>
-      <div ref={rootRef} className={`pk43 pk62${dayOne ? " k62--day1" : ""}`} data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
-        {dayOne ? null : <Pk62Slim title={title} going={going?.packageName ?? null} onNew={() => setDrawer({ m: "new" })} />}
-        <Pk62Header d={d} title={title} msTitle={activeMs?.title ?? null} proTag={proTag} newLabel={msPkgs.length ? NEW_BUTTON : FIRST_BUTTON}
-          onNew={() => setDrawer({ m: "new" })} onHow={() => setHow(true)} going={going} options={options} onScreen={routeActive} onChoose={(p) => void onChoose(p)} />
-        {showNote ? <Pk62Note onOk={() => { void updateUserPaths({ [FOUNDING_NOTE_PATH]: true }); }} /> : null}
+      <div ref={rootRef} className={`pk43 pk62 pk63 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
+        data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
+        <MaterialsPageHeader title={PAGE_TITLE} line={line} attrs={{ "data-pk62": "header" }}
+          primary={collectionsReady ? { label: msPkgs.length ? NEW_BUTTON : FIRST_BUTTON, onClick: () => setDrawer({ m: "new" }), probe: "new" } : null}
+          secondary={!dayOne && msPkgs.length && cardClosed ? { label: "How it works", onClick: () => setHow(true), probe: "how" } : null} />
+        {showCard ? (
+          <ExplainerCard label="What packages are for" heading={EXPLAINER_HEADING} line={EXPLAINER_LINE}
+            art={{ src: HAWK_STANDING }} onHow={() => setHow(true)} onClose={closeCard} />
+        ) : null}
         {dayOne ? <Pk62DayOne /> : msPkgs.length ? (
           <>
             <div className="k62-desk" data-pk62="desk">

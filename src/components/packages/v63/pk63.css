@@ -1,0 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Submission packages v63 (7 Dec; design-refs/submission-packages-v63) — the page on Query letters' parts. The root
+ * carries `.pk62.pk63.ql5p.ql5s.ql6p.ql7p` and MATERIALS_MARGINS, so the header, the explainer card, the paper, the
+ * tiles, the open card and its results are Query letters' own sheets (qlv5/6/7.css, materialsPageHeader.css). This
+ * sheet only places what Packages adds. Everything is under `.pk63`.
+ * Colours come from the app (`--sp-*`, STAGE_COLOURS through the page's custom properties); the ref's hexes are used
+ * only where Query letters' sheets already use the same ones.
+ */
+
+/* ── Phase 1: v62's day-one card sits under the plain header as Query letters' day one does ── */
+.pk63 > .k62-first, .pk63 > [data-pk62="day-one"] { margin-top: 8px; }
