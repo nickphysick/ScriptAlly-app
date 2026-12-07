@@ -1,0 +1,284 @@
+{
+  "readings": 20,
+  "fails": [],
+  "proofs": {},
+  "log": {
+    "N11@1680": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N11@1440": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the picture chosen is at least 3 MB",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) stored under the writer's own folder",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the stored file is a JPEG under 100 KB, 240 wide",
+        "got": [
+          true,
+          "image/jpeg",
+          240,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the card shows it in place of the icon",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_131fcee170acfb26234f3a23.jpg?alt=media&token=21eccdb2-c8a3-4dd5-aec1-d25be57fce1d",
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N11@1288": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N11@1100": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ]
+  }
+}

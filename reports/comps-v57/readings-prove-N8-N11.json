@@ -1,0 +1,1263 @@
+{
+  "readings": 164,
+  "fails": [
+    {
+      "lock": "N10",
+      "vp": 1680,
+      "what": "in the panel (comp): nothing under 24 × 24",
+      "got": [
+        "ql7-sea 101×16"
+      ],
+      "want": []
+    },
+    {
+      "lock": "N10",
+      "vp": 1440,
+      "what": "in the panel (comp): nothing under 24 × 24",
+      "got": [
+        "ql7-sea 101×16"
+      ],
+      "want": []
+    },
+    {
+      "lock": "N10",
+      "vp": 1288,
+      "what": "in the panel (comp): nothing under 24 × 24",
+      "got": [
+        "ql7-sea 101×16"
+      ],
+      "want": []
+    },
+    {
+      "lock": "N10",
+      "vp": 1100,
+      "what": "in the panel (comp): nothing under 24 × 24",
+      "got": [
+        "ql7-sea 101×16"
+      ],
+      "want": []
+    }
+  ],
+  "proofs": {
+    "N8": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N9": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N10": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N11": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "N8@1680": [
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": "cp46-let-1",
+        "ok": true
+      },
+      {
+        "what": "its words",
+        "got": "Query letter v1 went out with 3 queries and no comps recorded. Say which comps it mentioned, so they count.Choose its comps",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker on that letter",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "chosen: the notice moves to the next letter",
+        "got": "cp46-let-op",
+        "ok": true
+      },
+      {
+        "what": "both recorded: the notice is gone",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": null,
+        "ok": false
+      }
+    ],
+    "N9@1680": [
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [
+          "card-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N10@1680": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [
+          "scout-btn 123×18"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "N11@1680": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N8@1440": [
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": "cp46-let-1",
+        "ok": true
+      },
+      {
+        "what": "its words",
+        "got": "Query letter v1 went out with 3 queries and no comps recorded. Say which comps it mentioned, so they count.Choose its comps",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker on that letter",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "chosen: the notice moves to the next letter",
+        "got": "cp46-let-op",
+        "ok": true
+      },
+      {
+        "what": "both recorded: the notice is gone",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": null,
+        "ok": false
+      }
+    ],
+    "N9@1440": [
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [
+          "card-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 113
+        },
+        "ok": false
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N10@1440": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [
+          "scout-btn 123×18"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "N11@1440": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the picture chosen is at least 3 MB",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) stored under the writer's own folder",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the stored file is a JPEG under 100 KB, 240 wide",
+        "got": [
+          true,
+          "image/jpeg",
+          240,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the card shows it in place of the icon",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_904899f66d92cbd8f67bf3f8.jpg?alt=media&token=97908354-d5ce-4076-b8b0-e8c3d762d0c9",
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the picture chosen is at least 3 MB",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) stored under the writer's own folder",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the stored file is a JPEG under 100 KB, 240 wide",
+        "got": [
+          true,
+          "image/jpeg",
+          240,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L9) the card shows it in place of the icon",
+        "got": "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_fed7210608834e7b824d06e3.jpg?alt=media&token=e53792ba-4dff-426d-8f1e-4eecc09aeaee",
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N8@1288": [
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": "cp46-let-1",
+        "ok": true
+      },
+      {
+        "what": "its words",
+        "got": "Query letter v1 went out with 3 queries and no comps recorded. Say which comps it mentioned, so they count.Choose its comps",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker on that letter",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "chosen: the notice moves to the next letter",
+        "got": "cp46-let-op",
+        "ok": true
+      },
+      {
+        "what": "both recorded: the notice is gone",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": null,
+        "ok": false
+      }
+    ],
+    "N9@1288": [
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [
+          "card-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 215
+        },
+        "ok": false
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N10@1288": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [
+          "scout-btn 123×18"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "N11@1288": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ],
+    "N8@1100": [
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": "cp46-let-1",
+        "ok": true
+      },
+      {
+        "what": "its words",
+        "got": "Query letter v1 went out with 3 queries and no comps recorded. Say which comps it mentioned, so they count.Choose its comps",
+        "ok": true
+      },
+      {
+        "what": "Choose its comps opens the picker on that letter",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "chosen: the notice moves to the next letter",
+        "got": "cp46-let-op",
+        "ok": true
+      },
+      {
+        "what": "both recorded: the notice is gone",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the notice names the oldest letter with no comps recorded",
+        "got": null,
+        "ok": false
+      }
+    ],
+    "N9@1100": [
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel closed: nothing runs outside its card, the page or the Scout",
+        "got": [
+          "card-title"
+        ],
+        "ok": false
+      },
+      {
+        "what": "panel closed: no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel closed: no sideways scroll",
+        "got": {
+          "doc": 0,
+          "sc": 479
+        },
+        "ok": false
+      },
+      {
+        "what": "panel open (comp): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (comp): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "panel open (results): nothing runs outside it",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): no clipped text",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "panel open (results): inside the window, no sideways scroll",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N10@1100": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "on the page: nothing under 24 × 24",
+        "got": [
+          "scout-btn 123×18"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [
+          "ql7-sea 101×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ],
+    "N11@1100": [
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) the groups, their headings and their cards in order",
+        "got": [
+          [
+            "rec",
+            "Recommended",
+            [
+              "cmp_cp46last"
+            ]
+          ],
+          [
+            "needs",
+            "Need a few details before we can check them",
+            [
+              "cmp_cp46brit",
+              "cmp_cp46blnk"
+            ]
+          ],
+          [
+            "miss",
+            "Not recommended",
+            [
+              "cmp_cp46tide",
+              "cmp_cp46salt",
+              "cmp_cp46kest"
+            ]
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "(v46 L4) the pop-up lists the five checks",
+        "got": 5,
+        "ok": true
+      },
+      {
+        "what": "(v46 L4) Got it closes it, the panel still open",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Phase 5) day one: the plain header, its line, one button, the three steps, none of the everyday parts",
+        "got": {
+          "state": "empty",
+          "title": "Comparable titles",
+          "line": "No comparable titles yet for Murphy’s Day Out",
+          "button": "+ Add your first comp",
+          "steps": 3,
+          "gone": {
+            "explainer": 0,
+            "notice": 0,
+            "toolbar": 0,
+            "podium": 0,
+            "scout": 0
+          }
+        },
+        "ok": true
+      }
+    ]
+  }
+}

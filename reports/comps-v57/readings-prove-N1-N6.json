@@ -1,0 +1,2969 @@
+{
+  "readings": 272,
+  "fails": [
+    {
+      "lock": "N5",
+      "vp": 1680,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    },
+    {
+      "lock": "N5",
+      "vp": 1440,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    },
+    {
+      "lock": "N5",
+      "vp": 1288,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    },
+    {
+      "lock": "N5",
+      "vp": 1100,
+      "what": "UNPROVED: its mutation did not redden it",
+      "got": "green",
+      "want": "red"
+    }
+  ],
+  "proofs": {
+    "N1": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N2": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N3": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N4": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "N5": {
+      "1100": false,
+      "1288": false,
+      "1440": false,
+      "1680": false
+    },
+    "N6": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "N1@1680": [
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1576,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1576,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1576,
+              "b": 973
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1576,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1576,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 176,
+              "r": 1576,
+              "b": 562
+            },
+            "main": {
+              "t": 578,
+              "l": 176,
+              "r": 1576,
+              "b": 1536
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            242
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          176,
+          1576
+        ],
+        "ok": true
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          176,
+          1576
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          176,
+          1576
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          176,
+          1576
+        ],
+        "ok": true
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1576,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1576,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1576,
+              "b": 973
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 136,
+              "r": 1616,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 136,
+              "r": 1616,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 136,
+              "r": 1616,
+              "b": 562
+            },
+            "main": {
+              "t": 578,
+              "l": 136,
+              "r": 1616,
+              "b": 1536
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 52
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            242
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          136,
+          1616
+        ],
+        "ok": false
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          136,
+          1616
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          136,
+          1616
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          136,
+          1616
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N2@1680": [
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (245,245,243) equals the page under it (245,245,243)",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (242,238,232) equals the page under it (245,245,243)",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "N3@1680": [
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 1
+        },
+        "ok": false
+      }
+    ],
+    "N4@1680": [
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            9,
+            10,
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_da4506cf4c1bab09e8ba83c2.jpg?alt=media&token=c20463dc-ef9f-4f0f-814c-0556f069909b",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            8,
+            10,
+            8,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_52801bab609762c4ebb6c27c.jpg?alt=media&token=03df6951-2467-4e65-baa0-1cd1355c4554",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "N5@1680": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      }
+    ],
+    "N6@1680": [
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 11,
+        "ok": true
+      },
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 10,
+        "ok": false
+      }
+    ],
+    "N1@1440": [
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1336,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1336,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1336,
+              "b": 1027
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1336,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1336,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 176,
+              "r": 1336,
+              "b": 562
+            },
+            "main": {
+              "t": 578,
+              "l": 176,
+              "r": 1336,
+              "b": 1536
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            242
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          176,
+          1336
+        ],
+        "ok": true
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          176,
+          1336
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          176,
+          1336
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          176,
+          1336
+        ],
+        "ok": true
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1336,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1336,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1336,
+              "b": 1027
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 136,
+              "r": 1376,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 136,
+              "r": 1376,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 136,
+              "r": 1376,
+              "b": 562
+            },
+            "main": {
+              "t": 578,
+              "l": 136,
+              "r": 1376,
+              "b": 1536
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 52
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            242
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          136,
+          1376
+        ],
+        "ok": false
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          136,
+          1376
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          136,
+          1376
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          136,
+          1376
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N2@1440": [
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (245,245,243) equals the page under it (245,245,243)",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (242,238,232) equals the page under it (245,245,243)",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "N3@1440": [
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 1
+        },
+        "ok": false
+      }
+    ],
+    "N4@1440": [
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            9,
+            10,
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_4646ef7559c2d9f129122fc8.jpg?alt=media&token=a39cc3f9-930d-4a7b-84c0-227d4dbd8e5e",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            8,
+            10,
+            8,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_e979cb6aef0f59a440d73642.jpg?alt=media&token=631c8a3f-0ac0-483a-9b0f-f2d29ce1f2d5",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "N5@1440": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      }
+    ],
+    "N6@1440": [
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 11,
+        "ok": true
+      },
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 10,
+        "ok": false
+      }
+    ],
+    "N1@1288": [
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1184,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1184,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1184,
+              "b": 1148
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1184,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1184,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 176,
+              "r": 1184,
+              "b": 573
+            },
+            "main": {
+              "t": 589,
+              "l": 176,
+              "r": 1184,
+              "b": 1547
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            243
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          176,
+          1184
+        ],
+        "ok": true
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          176,
+          1184
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          176,
+          1184
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          176,
+          1184
+        ],
+        "ok": true
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 176,
+              "r": 1184,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 176,
+              "r": 1184,
+              "b": 462
+            },
+            "notice": null,
+            "main": {
+              "t": 494,
+              "l": 176,
+              "r": 1184,
+              "b": 1148
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 92
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 136,
+              "r": 1224,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 136,
+              "r": 1224,
+              "b": 482
+            },
+            "notice": {
+              "t": 498,
+              "l": 136,
+              "r": 1224,
+              "b": 562
+            },
+            "main": {
+              "t": 578,
+              "l": 136,
+              "r": 1224,
+              "b": 1536
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 52
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            243
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          136,
+          1224
+        ],
+        "ok": false
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          136,
+          1224
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          136,
+          1224
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          136,
+          1224
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N2@1288": [
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (245,245,243) equals the page under it (245,245,243)",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (242,238,232) equals the page under it (245,245,243)",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "N3@1288": [
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 1
+        },
+        "ok": false
+      }
+    ],
+    "N4@1288": [
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            9,
+            10,
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_5352e8267913247c9187cecd.jpg?alt=media&token=a483022c-3093-46fc-87b8-cc61bb37e8b0",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            8,
+            10,
+            8,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_a3e62aa7e00abbef36822b6b.jpg?alt=media&token=1169b451-d20f-4559-ba30-e2d7cba4c4e4",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "N5@1288": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      }
+    ],
+    "N6@1288": [
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 11,
+        "ok": true
+      },
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 10,
+        "ok": false
+      }
+    ],
+    "N1@1100": [
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 163,
+              "r": 1010,
+              "b": 333
+            },
+            "explainer": {
+              "t": 357,
+              "l": 163,
+              "r": 1010,
+              "b": 523
+            },
+            "notice": null,
+            "main": {
+              "t": 555,
+              "l": 163,
+              "r": 1010,
+              "b": 1223
+            },
+            "ground": {
+              "x": 82,
+              "y": 339,
+              "w": 79
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 163,
+              "r": 1010,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 163,
+              "r": 1010,
+              "b": 511
+            },
+            "notice": {
+              "t": 527,
+              "l": 163,
+              "r": 1010,
+              "b": 602
+            },
+            "main": {
+              "t": 618,
+              "l": 163,
+              "r": 1010,
+              "b": 1624
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 79
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            243
+          ],
+          "cpGround": [
+            245,
+            245,
+            242
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          163,
+          1010
+        ],
+        "ok": true
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          163,
+          1010
+        ],
+        "ok": true
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          163,
+          1010
+        ],
+        "ok": true
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          163,
+          1010
+        ],
+        "ok": true
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the readings",
+        "got": {
+          "ql": {
+            "header": {
+              "t": 134,
+              "l": 163,
+              "r": 1010,
+              "b": 333
+            },
+            "explainer": {
+              "t": 357,
+              "l": 163,
+              "r": 1010,
+              "b": 523
+            },
+            "notice": null,
+            "main": {
+              "t": 555,
+              "l": 163,
+              "r": 1010,
+              "b": 1223
+            },
+            "ground": {
+              "x": 82,
+              "y": 339,
+              "w": 79
+            }
+          },
+          "cp": {
+            "header": {
+              "t": 134,
+              "l": 136,
+              "r": 1036,
+              "b": 272
+            },
+            "explainer": {
+              "t": 296,
+              "l": 136,
+              "r": 1036,
+              "b": 486
+            },
+            "notice": {
+              "t": 502,
+              "l": 136,
+              "r": 1036,
+              "b": 577
+            },
+            "main": {
+              "t": 593,
+              "l": 136,
+              "r": 1036,
+              "b": 1599
+            },
+            "ground": {
+              "x": 82,
+              "y": 278,
+              "w": 52
+            }
+          },
+          "qlGround": [
+            245,
+            245,
+            243
+          ],
+          "cpGround": [
+            245,
+            245,
+            243
+          ]
+        }
+      },
+      {
+        "what": "both headers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the header's top, left and right equal Query letters'",
+        "got": [
+          134,
+          136,
+          1036
+        ],
+        "ok": false
+      },
+      {
+        "what": "both explainers found",
+        "got": [
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the explainer's left and right equal Query letters'",
+        "got": [
+          136,
+          1036
+        ],
+        "ok": false
+      },
+      {
+        "what": "the notice's left and right equal Query letters' column",
+        "got": [
+          136,
+          1036
+        ],
+        "ok": false
+      },
+      {
+        "what": "the library's left and right equal Query letters' workspace",
+        "got": [
+          136,
+          1036
+        ],
+        "ok": false
+      },
+      {
+        "what": "the page's ground equals Query letters'",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "N2@1100": [
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (245,245,243) equals the page under it (245,245,242)",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the current tab is Comparable titles",
+        "got": "m-comps",
+        "ok": true
+      },
+      {
+        "what": "the tab (242,238,232) equals the page under it (245,245,242)",
+        "got": false,
+        "ok": false
+      }
+    ],
+    "N3@1100": [
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 0
+        },
+        "ok": true
+      },
+      {
+        "what": "the page's grid was found, with its six cards",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "no navy header, slim header, side column, cover, jacket, wash, meter or postmark",
+        "got": {
+          "navy": 0,
+          "slim": 0,
+          "side": 0,
+          "cover": 0,
+          "jacket": 0,
+          "wash": 0,
+          "meter": 0,
+          "postmark": 1
+        },
+        "ok": false
+      }
+    ],
+    "N4@1100": [
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            9,
+            10,
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_b9cfc42dc57876c0415df5a2.jpg?alt=media&token=cdb921a0-9f0e-44e4-ac47-cce9284a1819",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "a photo was uploaded for Salt Road",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the ring's label and data, its drawn figures and the line all read 9 of 10",
+        "got": [
+          [
+            8,
+            10,
+            8,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: the ring's label and data, its drawn figures and the line all read 6 of 8",
+        "got": [
+          [
+            6,
+            8,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: the line reads the fixture's figure",
+        "got": [
+          9,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: the line reads the fixture's figure",
+        "got": [
+          6,
+          8
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: the line reads the fixture's figure",
+        "got": [
+          0,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: the line reads the fixture's figure",
+        "got": [
+          7,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: the line reads the fixture's figure",
+        "got": [
+          5,
+          10
+        ],
+        "ok": true
+      },
+      {
+        "what": "Salt Road shows its photo (the stored URL), no icon",
+        "got": [
+          "1",
+          "http://127.0.0.1:9195/v0/b/demo-scriptally.appspot.com/o/users%2FLS4ymFFCEvhN82advZQJ5zkr7sv2%2FcompCovers%2Fcv_fd1d1ac49b6546e76f42340d.jpg?alt=media&token=cd7ec6a2-6d86-4adf-94cf-e784f3205de3",
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "film",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (no photo) shows its kind's icon",
+        "got": [
+          "0",
+          "book",
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "N5@1100": [
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the card opens the panel on its comp",
+        "got": [
+          true,
+          "The Tidewater Line",
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Voice off: the panel and the card behind it both read 8 of 10, the panel still open",
+        "got": [
+          true,
+          "8 of 10",
+          "8 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Voice toggle reads off",
+        "got": "false",
+        "ok": true
+      },
+      {
+        "what": "Voice on again: back to 9 of 10 in both",
+        "got": [
+          true,
+          "9 of 10",
+          "9 of 10"
+        ],
+        "ok": true
+      },
+      {
+        "what": "stored as it was: Voice shared",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "Esc closes the panel and focus returns to the card",
+        "got": [
+          false,
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      }
+    ],
+    "N6@1100": [
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 11,
+        "ok": true
+      },
+      {
+        "what": "the Results tab is showing",
+        "got": "results",
+        "ok": true
+      },
+      {
+        "what": "the hero: the fixture's queries and asked-for-more",
+        "got": [
+          11,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "what": "four counts, adding to the queries",
+        "got": [
+          4,
+          11
+        ],
+        "ok": true
+      },
+      {
+        "what": "the table has one row per query",
+        "got": 10,
+        "ok": false
+      }
+    ]
+  }
+}
