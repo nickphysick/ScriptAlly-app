@@ -1,0 +1,307 @@
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (4.0s)
+1288:ql9-four-l1:letter:full w=47.88 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1288:ql9-four-l1:letter:partial w=47.88 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l1:letter:waiting w=119.69 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l1:letter:closed w=71.81 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1288:ql9-four-l1:results:full w=100.5 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1288:ql9-four-l1:results:partial w=100.5 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l1:results:waiting w=251.25 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l1:results:closed w=150.75 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1288:ql9-four-l2:letter:full w=58.03 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1288:ql9-four-l2:letter:partial w=38.69 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l2:letter:waiting w=116.05 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l2:letter:closed w=77.36 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1288:ql9-four-l2:results:full w=120.59 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1288:ql9-four-l2:results:partial w=80.41 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l2:results:waiting w=241.2 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l2:results:closed w=160.8 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1288:ql9-four-l3:letter:partial w=61.42 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l3:letter:waiting w=184.25 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l3:letter:closed w=61.42 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1288:ql9-four-l3:results:partial w=121.2 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1288:ql9-four-l3:results:waiting w=363.59 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1288:ql9-four-l3:results:closed w=121.2 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l1:letter:full w=66.53 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1440:ql9-four-l1:letter:partial w=66.55 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l1:letter:waiting w=166.36 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l1:letter:closed w=99.81 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l1:results:full w=50.3 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1440:ql9-four-l1:results:partial w=50.31 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l1:results:waiting w=125.77 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l1:results:closed w=75.45 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l2:letter:full w=80.42 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1440:ql9-four-l2:letter:partial w=53.63 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l2:letter:waiting w=160.84 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l2:letter:closed w=107.23 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l2:results:full w=61.34 bg=rgb(42, 58, 82) want rgb(185, 201, 218) shadow=none
+1440:ql9-four-l2:results:partial w=40.89 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l2:results:waiting w=122.69 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l2:results:closed w=81.8 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l3:letter:partial w=83.81 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l3:letter:waiting w=251.47 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l3:letter:closed w=83.81 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+1440:ql9-four-l3:results:partial w=66.67 bg=rgb(132, 147, 170) want rgb(232, 192, 175) shadow=none
+1440:ql9-four-l3:results:waiting w=200.03 bg=rgb(255, 255, 255) want rgb(239, 230, 214) shadow=rgb(195, 207, 221) 0px 0px 0px 1px inset
+1440:ql9-four-l3:results:closed w=66.67 bg=rgb(197, 204, 214) want rgb(236, 234, 230) shadow=none
+  ✘  2 [measure] › tests/e2e/queryLettersV9.measure.ts:79:1 › QL9-1 the result bars paint the stage colours, widths unchanged (27.5s)
+  ✘  3 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1288x650 (10.8s)
+  ✘  4 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1440x900 (10.9s)
+  ✘  5 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 900x800 (13.5s)
+  ✘  6 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1288x650 (10.0s)
+  ✘  7 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1440x900 (9.6s)
+  ✘  8 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 900x800 (9.8s)
+  ✓  9 [measure] › tests/e2e/queryLettersV9.measure.ts:243:1 › QL9-3 one live letter: no card (4.3s)
+    Error: 1288:ql9-four-l1:letter:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:letter:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:results:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:results:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l1:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l1:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:letter:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:letter:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:results:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:results:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l2:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l2:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1288:ql9-four-l3:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1288:ql9-four-l3:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:letter:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:letter:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:results:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:results:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l1:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l1:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:letter:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:letter:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:results:full: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:results:full: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l2:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l2:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:letter:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:letter:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:letter:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:letter:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:letter:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:letter:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:results:partial: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:results:partial: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:results:waiting: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:results:waiting: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: 1440:ql9-four-l3:results:closed: the band
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    Error: 1440:ql9-four-l3:results:closed: the edge inside
+      100 |           report.push(`${key} w=${s.w} bg=${s.bg} want ${want.band} shadow=${s.sh}`);
+    TypeError: expect(received).toMatch(expected)
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+    Error: the card shows with two or more live letters
+    expect(locator).toHaveCount(expected) failed
+      - the card shows with two or more live letters locator('[data-ql="page"] [data-ql9="cmp"]') with timeout 5000ms
+      - waiting for locator('[data-ql="page"] [data-ql9="cmp"]')
+           - unexpected value "0"
+  7 failed
+  2 passed (2.2m)
+Error: Script "node tests/emulator-seed/authUser.mjs && 'node' 'scripts/emu-e2e-inner.mjs' 'tests/e2e/queryLettersV9.measure.ts' '--project=measure' '--workers=1' '--grep' 'QL9-'" exited with code 1
+exit 1

@@ -1,0 +1,9 @@
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (21.3s)
+1288: 3 live letters
+1288: 8 segments checked
+  ✓  2 [measure] › tests/e2e/queryLettersV9.measure.ts:304:3 › QL9-LIVE deployed dev at 1288x650 (54.2s)
+1440: 3 live letters
+1440: 8 segments checked
+  ✓  3 [measure] › tests/e2e/queryLettersV9.measure.ts:304:3 › QL9-LIVE deployed dev at 1440x900 (56.4s)
+  3 passed (2.3m)
+exit 0

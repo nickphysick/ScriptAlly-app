@@ -1,0 +1,48 @@
+  ✓   1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (17.3s)
+  ✓   2 [measure] › tests/e2e/queryLettersV71.measure.ts:73:3 › QL71-M the side margins at 1920x1080 (4.7s)
+  ✓   3 [measure] › tests/e2e/queryLettersV71.measure.ts:73:3 › QL71-M the side margins at 1440x900 (4.7s)
+  ✓   4 [measure] › tests/e2e/queryLettersV71.measure.ts:73:3 › QL71-M the side margins at 1288x650 (4.3s)
+  ✓   5 [measure] › tests/e2e/queryLettersV71.measure.ts:73:3 › QL71-M the side margins at 1100x760 (4.3s)
+  ✓   6 [measure] › tests/e2e/queryLettersV71.measure.ts:73:3 › QL71-M the side margins at 900x700 (4.2s)
+  -   7 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 qc keeps its margins at 1920
+  ✓   8 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 versions keeps its margins at 1920 (7.0s)
+  -   9 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 qc keeps its margins at 1440
+  ✓  10 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 versions keeps its margins at 1440 (7.3s)
+  -  11 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 qc keeps its margins at 1288
+  ✘  12 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 versions keeps its margins at 1288 (7.5s)
+  ✓  13 [measure] › tests/e2e/queryLettersV71.measure.ts:167:3 › QL71-N The letter is its natural height, never shorter than the list, at 1920x1080 (7.1s)
+  ✓  14 [measure] › tests/e2e/queryLettersV71.measure.ts:167:3 › QL71-N The letter is its natural height, never shorter than the list, at 1440x900 (6.8s)
+  ✓  15 [measure] › tests/e2e/queryLettersV71.measure.ts:167:3 › QL71-N The letter is its natural height, never shorter than the list, at 1288x650 (6.8s)
+  ✓  16 [measure] › tests/e2e/queryLettersV71.measure.ts:167:3 › QL71-N The letter is its natural height, never shorter than the list, at 1100x760 (6.7s)
+  ✓  17 [measure] › tests/e2e/queryLettersV71.measure.ts:202:3 › QL71-R the results line agrees with the Results tab at 1440 (7.8s)
+  ✓  18 [measure] › tests/e2e/queryLettersV71.measure.ts:202:3 › QL71-R the results line agrees with the Results tab at 1288 (7.8s)
+  ✓  19 [measure] › tests/e2e/queryLettersV71.measure.ts:239:3 › QL71-B the navy band holds its place through tab switches at 1440 (11.1s)
+  ✓  20 [measure] › tests/e2e/queryLettersV71.measure.ts:239:3 › QL71-B the navy band holds its place through tab switches at 1288 (11.4s)
+  -  21 [measure] › tests/e2e/queryLettersV71.measure.ts:263:1 › QL71-P the phone page matches the v7 baseline pixel for pixel (390)
+  -  22 [measure] › tests/e2e/queryLettersV71.measure.ts:281:3 › QL71-SHOTS at 1288x650
+  -  23 [measure] › tests/e2e/queryLettersV71.measure.ts:281:3 › QL71-SHOTS at 1440x900
+  -  24 [measure] › tests/e2e/queryLettersV71.measure.ts:281:3 › QL71-SHOTS at 1920x1080
+  ✓  25 [measure] › tests/e2e/queryLettersV72.measure.ts:104:3 › QL72-S/E/T the top of the sheet matches Versions at 1288x650 (8.7s)
+  ✓  26 [measure] › tests/e2e/queryLettersV72.measure.ts:104:3 › QL72-S/E/T the top of the sheet matches Versions at 1440x900 (8.4s)
+  -  27 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O versions matches its baseline at 1288x650
+  -  28 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O comps matches its baseline at 1288x650
+  -  29 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O qc matches its baseline at 1288x650
+  -  30 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O versions matches its baseline at 1440x900
+  -  31 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O comps matches its baseline at 1440x900
+  -  32 [measure] › tests/e2e/queryLettersV72.measure.ts:147:5 › QL72-O qc matches its baseline at 1440x900
+  -  33 [measure] › tests/e2e/queryLettersV72.measure.ts:167:1 › QL72-P the phone page matches its baseline (390x844)
+  ✓  34 [measure] › tests/e2e/queryLettersV9.measure.ts:79:1 › QL9-1 the result bars paint the stage colours, widths unchanged (24.4s)
+  ✓  35 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1288x650 (18.7s)
+  ✓  36 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1440x900 (18.7s)
+  ✓  37 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 900x800 (20.5s)
+  ✓  38 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1288x650 (37.4s)
+  ✓  39 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1440x900 (37.5s)
+  ✓  40 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 900x800 (36.9s)
+  ✓  41 [measure] › tests/e2e/queryLettersV9.measure.ts:243:1 › QL9-3 one live letter: no card (4.5s)
+  ✓  42 [measure] › tests/e2e/queryLettersV9.measure.ts:260:1 › QL9 screens beside the ref (23.3s)
+    Expected: <= 4
+    Received:    7
+  1 failed
+  14 skipped
+  27 passed (6.2m)
+exit 1

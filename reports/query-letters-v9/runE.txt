@@ -1,0 +1,7 @@
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (17.0s)
+  ✘  2 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 versions keeps its margins at 1288 (7.6s)
+    Expected: <= 4
+    Received:    28
+  1 failed
+  1 passed (26.6s)
+exit 1

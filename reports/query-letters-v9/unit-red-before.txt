@@ -1,0 +1,44 @@
+== M1 order: ties by list order only (no 'more sent')
+   × Query letters v9 — the comparison card's arithmetic > orders judged by share (ties: more sent, then list order), then started by sent, then unsent in list order 4ms
+   ✓ Query letters v9 — the comparison card's arithmetic > the threshold is the app's Early days constant (10) 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > no letter sent 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > some sent, none with 10 or more 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > exactly one letter at the threshold 0ms
+   × Query letters v9 — the comparison card's arithmetic > exactly two letters at the threshold: the first in the column order is named 1ms
+   ✓ Query letters v9 — the comparison card's arithmetic > retired letters are left out and the card needs two live letters 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > columns showing at once by the card's width, the count, and where a press lands 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 6 passed (8)
+== M2 threshold: more than 10 instead of 10 or more
+   × Query letters v9 — the comparison card's arithmetic > orders judged by share (ties: more sent, then list order), then started by sent, then unsent in list order 4ms
+   ✓ Query letters v9 — the comparison card's arithmetic > the threshold is the app's Early days constant (10) 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > no letter sent 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > some sent, none with 10 or more 0ms
+   × Query letters v9 — the comparison card's arithmetic > exactly one letter at the threshold 0ms
+   × Query letters v9 — the comparison card's arithmetic > exactly two letters at the threshold: the first in the column order is named 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > retired letters are left out and the card needs two live letters 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > columns showing at once by the card's width, the count, and where a press lands 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 5 passed (8)
+== M3 card shows with one letter
+   ✓ Query letters v9 — the comparison card's arithmetic > orders judged by share (ties: more sent, then list order), then started by sent, then unsent in list order 1ms
+   ✓ Query letters v9 — the comparison card's arithmetic > the threshold is the app's Early days constant (10) 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > no letter sent 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > some sent, none with 10 or more 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > exactly one letter at the threshold 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > exactly two letters at the threshold: the first in the column order is named 0ms
+   × Query letters v9 — the comparison card's arithmetic > retired letters are left out and the card needs two live letters 3ms
+   ✓ Query letters v9 — the comparison card's arithmetic > columns showing at once by the card's width, the count, and where a press lands 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+== M4 the exactly-one sentence never chosen
+   ✓ Query letters v9 — the comparison card's arithmetic > orders judged by share (ties: more sent, then list order), then started by sent, then unsent in list order 1ms
+   ✓ Query letters v9 — the comparison card's arithmetic > the threshold is the app's Early days constant (10) 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > no letter sent 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > some sent, none with 10 or more 0ms
+   × Query letters v9 — the comparison card's arithmetic > exactly one letter at the threshold 3ms
+   ✓ Query letters v9 — the comparison card's arithmetic > exactly two letters at the threshold: the first in the column order is named 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > retired letters are left out and the card needs two live letters 0ms
+   ✓ Query letters v9 — the comparison card's arithmetic > columns showing at once by the card's width, the count, and where a press lands 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)

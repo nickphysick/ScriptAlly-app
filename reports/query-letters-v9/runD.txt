@@ -1,0 +1,16 @@
+  ✓   1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (16.9s)
+  ✘   2 [measure] › tests/e2e/queryLettersV71.measure.ts:97:5 › QL71-M2 versions keeps its margins at 1288 (7.1s)
+  ✓   3 [measure] › tests/e2e/queryLettersV9.measure.ts:79:1 › QL9-1 the result bars paint the stage colours, widths unchanged (24.8s)
+  ✓   4 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1288x650 (19.5s)
+  ✓   5 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 1440x900 (19.3s)
+  ✓   6 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-four at 900x800 (20.6s)
+  ✓   7 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1288x650 (36.6s)
+  ✓   8 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 1440x900 (36.9s)
+  ✓   9 [measure] › tests/e2e/queryLettersV9.measure.ts:142:5 › QL9-2 ql9-nine at 900x800 (37.9s)
+  ✓  10 [measure] › tests/e2e/queryLettersV9.measure.ts:243:1 › QL9-3 one live letter: no card (4.6s)
+  ✓  11 [measure] › tests/e2e/queryLettersV9.measure.ts:260:1 › QL9 screens beside the ref (23.1s)
+    Expected: <= 4
+    Received:    7
+  1 failed
+  10 passed (4.2m)
+exit 1

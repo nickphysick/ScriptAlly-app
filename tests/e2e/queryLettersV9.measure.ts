@@ -21,6 +21,11 @@
  *           g  clicking a column's name selects that letter on "The letter" tab and brings the workspace's top into view.
  *   QL9-3   one live letter (and one retired): no card.
  *
+ *   QL9-LIVE  QL9_LIVE=1, against deployed dev with the test account, READ-ONLY (no seed, no write; selecting a letter
+ *           and switching tabs are local state): at 1288x650 and 1440x900 every bar segment paints its stage colour; with
+ *           two or more live letters the card sits 32px under the workspace with its edges, each column's figure equals
+ *           that letter's Results headline, nothing in it is editable, and the page has no sideways overflow.
+ *
  * QL9_SHOTS=<dir>: the full page and the card at 1288x650 and 1440x900, each beside the ref at the same size
  * (QL9_REF=<path to query-letters-v9.html>). Nothing here writes to the database except the fixture's own seed.
  */
@@ -67,7 +72,9 @@ const setTab = async (page: Page, t: "letter" | "results") => { await P(page).lo
 const selectRow = async (page: Page, id: string) => { await P(page).locator(`[data-ql6="row"][data-id="${id}"]`).click(); await page.waitForTimeout(700); };
 const toTop = (page: Page) => page.evaluate(() => { document.getElementById("app-stage-scroll")!.scrollTop = 0; });
 
+const LIVE = process.env.QL9_LIVE === "1";
 test.beforeAll(() => {
+  if (LIVE) return; /* the deployed dev page: no fixture, nothing written (QL9-LIVE only) */
   console.log(emu("seed"));
   F = JSON.parse(emu("facts")) as Record<string, Book>;
   expect(F["ql9-four"].live, "fixture: four live letters").toBe(4);
@@ -76,6 +83,8 @@ test.beforeAll(() => {
 });
 
 /* ── QL9-1: the bars ── */
+test.beforeEach(({}, info) => { test.skip(LIVE !== info.title.startsWith("QL9-LIVE"), LIVE ? "QL9_LIVE runs QL9-LIVE only" : "QL9_LIVE=1 only"); });
+
 test("QL9-1 the result bars paint the stage colours, widths unchanged", async ({ page }) => {
   const book = F["ql9-four"];
   const base: Record<string, number> = !WRITE_WIDTHS && existsSync(WIDTHS) ? JSON.parse(readFileSync(WIDTHS, "utf8")) : {};
@@ -289,3 +298,59 @@ test("QL9 screens beside the ref", async ({ page, browser }) => {
     await refCtx.close();
   }
 });
+
+/* ── QL9-LIVE: the deployed page, read only ── */
+for (const size of SIZES.slice(0, 2)) {
+  test(`QL9-LIVE deployed dev at ${size.width}x${size.height}`, async ({ page }) => {
+    /* the test account's book with letters (the emulator snapshot is a copy of this account) */
+    await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"); } catch { /* */ } });
+    await openRoute(page, "/materials/letters", size);
+    await expect(page.locator('[data-ql="page"][data-ql5-state]:not([data-ql5-state="loading"])')).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    const rows = await P(page).locator('[data-ql6="tray"] [data-ql6="row"]').evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.id!));
+    console.log(`${size.width}: ${rows.length} live letters`);
+    expect(rows.length, "the test account has letters").toBeGreaterThan(0);
+    let segs = 0;
+    for (const id of rows) {
+      await toTop(page);
+      await selectRow(page, id);
+      for (const [tab, probe] of [["letter", '[data-ql7="rln-part"]'], ["results", '[data-ql6="bar-part"]']] as const) {
+        await setTab(page, tab);
+        const got = await P(page).locator(probe).evaluateAll((els) => els.map((e) => ({ k: (e as HTMLElement).dataset.k!, bg: getComputedStyle(e).backgroundColor, sh: getComputedStyle(e).boxShadow })));
+        for (const g of got) { segs++; const want = stage(STAGE_OF[g.k]); expect(g.bg, `${id} ${tab} ${g.k}`).toBe(want.band); expect(g.sh).toContain(want.edge); }
+      }
+      await setTab(page, "letter");
+    }
+    console.log(`${size.width}: ${segs} segments checked`);
+    const card = page.locator(CARD);
+    if (rows.length < 2) { await expect(card).toHaveCount(0); return; }
+    await expect(card).toHaveCount(1);
+    for (const t of ["letter", "results"] as const) {
+      await toTop(page); await setTab(page, t);
+      const g = await geo(page);
+      expect(Math.abs(g.card!.top - g.dk.bottom - 32), `${t}: 32px under`).toBeLessThanOrEqual(1);
+      expect(Math.abs(g.card!.left - g.dk.left)).toBeLessThanOrEqual(1);
+      expect(Math.abs(g.card!.right - g.dk.right)).toBeLessThanOrEqual(1);
+    }
+    expect(await card.locator("input, textarea, select, [contenteditable]").count()).toBe(0);
+    const over = await page.evaluate(() => { const s = document.getElementById("app-stage-scroll")!; return s.scrollWidth - s.clientWidth + document.documentElement.scrollWidth - document.documentElement.clientWidth; });
+    expect(over, "no sideways overflow").toBe(0);
+    const ids = await card.locator('[data-ql9="col"]').evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.id!));
+    expect([...ids].sort()).toEqual([...rows].sort());
+    for (const id of ids) {
+      const col = card.locator(`[data-ql9="col"][data-id="${id}"]`);
+      const sent = await col.getAttribute("data-sent"), more = await col.getAttribute("data-more");
+      await col.locator('[data-ql9="name"]').scrollIntoViewIfNeeded();
+      await col.locator('[data-ql9="name"]').click();
+      await page.waitForTimeout(900);
+      await expect(P(page).locator('[data-ql7="desk"]')).toHaveAttribute("data-id", id);
+      await setTab(page, "results");
+      if (sent !== "0") {
+        const hero = P(page).locator('[data-ql7="hero"]');
+        expect(await hero.getAttribute("data-sent")).toBe(sent);
+        expect(await hero.getAttribute("data-more")).toBe(more);
+      }
+      await setTab(page, "letter");
+    }
+  });
+}
