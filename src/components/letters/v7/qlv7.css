@@ -26,6 +26,11 @@
 .ql7p .ql7-b2:hover { background: #f1f3f6; }
 /* the ref's sheet sets the header 28px below the stage's top (`.sheet` padding-top); the app's stage starts the page flush */
 .ql7p > .mph { margin-top: 28px; }
+/* v7.2: the root holds that margin. `.ql5p` has no top padding and is not a formatting-context root, so the header's
+   28px collapsed through it and the root (with its patterned paper) started 28px down the sheet, leaving a strip of
+   bare sheet colour under the tabs. Versions' root is a grid item, which holds its first child's margin the same way.
+   The phone page (below 768) is left as it was. Lock: tests/e2e/queryLettersV72.measure.ts. */
+@media (min-width: 768px) { .ql5p.ql7p { display: flow-root; } }
 /* the workspace sits 32px under whatever is above it (the ref's `.dk{margin-top:32px}`) */
 .ql7p .ql6-dk { margin-top: 32px; }
 
