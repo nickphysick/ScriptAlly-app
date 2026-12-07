@@ -114,10 +114,12 @@ export const Pk63Open: React.FC<Pk63OpenProps> = (props) => {
   const c = i.counts;
 
   /* ── v62's piece lists, opened by "Change" (a sent or retired package has none) ── */
-  const [step, setStep] = useState<StepKey | "add" | null>(ro ? null : firstStep);
-  useEffect(() => { setStep(ro ? null : firstStep); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* `?tab=syn` (v62's synopsis step) opens "+ Add", where the synopsis list now lives */
+  const first: StepKey | "add" | null = firstStep === "syn" ? "add" : firstStep;
+  const [step, setStep] = useState<StepKey | "add" | null>(ro ? null : first);
+  useEffect(() => { setStep(ro ? null : first); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ro) setStep(null); }, [ro]);
-  useEffect(() => { if (firstStep && !ro) setStep(firstStep); }, [firstStep]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (first && !ro) setStep(first); }, [firstStep]); // eslint-disable-line react-hooks/exhaustive-deps
   useEscapeLayer(step != null && onScreen, () => {
     const k = step;
     setStep(null);

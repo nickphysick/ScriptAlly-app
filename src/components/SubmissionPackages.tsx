@@ -6,7 +6,7 @@
  * The page on the Query letters / Versions parts. Top to bottom:
  *   the plain Materials header (MaterialsPageHeader) · the explainer card (ExplainerCard, closed per writer per device,
  *   as Query letters' is) · the desk, 32px under it: the list (Pk63List, Query letters' tiles) beside the open package
- *   (Pk63Open, Query letters v7's card: "What's in it" / "Results") · "All your packages, side by side" (Pk62Table).
+ *   (Pk63Open, Query letters v7's card: "What's in it" / "Results") · "All your packages, side by side" (Pk63Chart, a stacked column chart).
  *   Day one (no package at all): the plain header, no explainer card, and v62's day-one card (Pk62DayOne).
  * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and MATERIALS_MARGINS, as Versions' does.
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
@@ -45,7 +45,7 @@ import { openQueryPanel } from "../lib/queryPanelStore";
 import { displayNumbers } from "../lib/versionsV11";
 import { readVersions } from "../lib/bookVersions";
 import type { Agent } from "../types";
-import { Pk62Table } from "./packages/v62/Pk62Table";
+import { Pk63Chart } from "./packages/v63/Pk63Chart";
 import { Pk62DayOne, Pk62How } from "./packages/v62/Pk62Story";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
@@ -108,6 +108,8 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     return going ?? live[0] ?? (showRetired ? retired[0] ?? null : null);
   }, [msPkgs, curId, showRetired, going, live, retired]);
   const ci = current ? d.info(current) : null;
+  /* the chart: every live package, then every retired one that went out */
+  const chartPkgs = useMemo(() => [...live, ...retired.filter((p) => d.info(p).counts.sent > 0)], [live, retired, d]);
 
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
@@ -161,7 +163,12 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (pending.step) setFirstStep({ id: p.id, step: pending.step });
       toDesk(null);
     } else if (pending.step && current) setFirstStep({ id: current.id, step: pending.step });
-    if (pending.track) part("table")?.scrollIntoView({ block: "start" });
+    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes) */
+    if (pending.track) {
+      const chart = part("table");
+      if (!chart) return;
+      chart.scrollIntoView({ block: "start" });
+    }
     setPending(null);
   }, [pending, msPkgs]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -230,7 +237,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
                 ) : null}
               </div>
             </div>
-            <Pk62Table d={d} pkgs={msPkgs} onOpen={(p) => { open(p); toDesk(p.id); }} />
+            <Pk63Chart d={d} model={model} pkgs={chartPkgs} onOpen={(p) => { open(p); toDesk(p.id); }} />
           </>
         ) : null}
       </div>

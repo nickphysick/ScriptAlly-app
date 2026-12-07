@@ -283,7 +283,17 @@ describe("/queries/packages renders", () => {
     expect(html).toContain('data-pk63="rln-stmt">Not ready to send yet</p>');
     /* not drawn in this design: the preview, the note, What came back */
     for (const gone of ['data-pk62="paper"', "What an agent receives", "No note yet. Who is this package for?", 'data-pk62="back"', 'data-pk62="going-out"']) expect(html).not.toContain(gone);
-    expect(html).toContain('data-pk62-tr="pk1"');
+    /* v63 Phase 3: the chart, nothing sent — the band says so, no Sort by, every column a dashed stub */
+    expect(html).toContain('data-pk62="table"');
+    expect(html).toContain('<h2 id="pk63-sbs-h" class="pk63-sbs-h">All your packages, side by side</h2>');
+    expect(html).toContain('data-pk63="chart-line">No queries have gone out with a package yet</span>');
+    expect(html).not.toContain('data-pk63="sort"');
+    expect(html).toContain('data-pk63="col" data-id="pk1"');
+    expect(html).toContain('data-pk63="col-none">Needs a manuscript version</span>');
+    expect(html).toContain('data-pk63="stub"');
+    expect(html).not.toContain('data-pk63="chart-seg"');
+    expect(html).toContain("Hook-first · no sample chosen yet");
+    for (const gone of ["k62-allp", "data-pk62-tr", 'data-pk62="totals"', "lgd"]) expect(html).not.toContain(gone);
     expect(html).not.toMatch(/\d%/);
   });
 
@@ -309,6 +319,15 @@ describe("/queries/packages renders", () => {
     /* the results line under the cards: asked of sent and Query letters' bar */
     expect(html).toContain('data-pk63="rln-stmt"><b>1</b> of <b>3</b> asked for more</p>');
     expect(html).toContain('data-pk63="rln-bar"');
+    /* v63 Phase 3: the chart — the band, Sort by (Most sent pressed), one stacked column in the stage colours, no legend */
+    expect(html).toContain('data-pk63="chart-line">3 queries sent with a package, 1 asked for more</span>');
+    expect(html).toContain('data-pk63="sort"');
+    expect(html).toContain('aria-pressed="true" data-k="sent">Most sent</button>');
+    expect(html).toContain('data-pk63="col-fig"><b>1</b> of <b>3</b> asked for more</span>');
+    expect(html).toContain('data-pk63="leader"');
+    expect(html).toMatch(/data-g="partial"[^>]*data-tip="Asked for a partial: 1 of 3\n[^"]+"/);
+    expect(html).toContain("--sg-bg:#e8c0af;--sg-edge:#e2b09c;--sg-ink:#1c130f");
+    expect(html).not.toContain('data-pk63="stub"');
     expect(html).not.toMatch(/\d%/);
   });
 });
