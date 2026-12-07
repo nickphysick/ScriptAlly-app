@@ -453,8 +453,9 @@ describe("the grid — the scroller owns the page (in-flow masthead)", () => {
        `.pk43`, whose measure (the workspace's, both sides) and padding live in packages/v43/pk43.css §0. v62 (18 Nov):
        the root is `.pk43.pk62`. v63 (7 Dec): the root also carries Query letters' `.ql5p` and MATERIALS_MARGINS, as
        Versions' does — its measure and padding live in letters/v5/qlv5.css and materials/materialsMargins.css; its one
-       inline style is the three `--ql7-*` band colours read from STAGE_COLOURS (no width, no padding) */
-    expect(pkg, "the Packages root changed shape — this assertion no longer reads it").toContain('className={`pk43 pk62 pk63 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}');
+       inline style is the three `--ql7-*` band colours read from STAGE_COLOURS (no width, no padding).
+       v65 (7 Dec): `.pk65` and PK65_MARGINS (packages/v65/pk65Margins.css, side padding only) replace MATERIALS_MARGINS */
+    expect(pkg, "the Packages root changed shape — this assertion no longer reads it").toContain('className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}');
     const bands = /const bands = \{([^}]*)\} as React\.CSSProperties;/.exec(pkg);
     expect(bands, "the Packages root's inline style is no longer the band colours").not.toBeNull();
     expect([...bands![1].matchAll(/"([^"]+)":/g)].map((m) => m[1]), "Packages states something other than colours inline on its root").toEqual(["--ql7-blue", "--ql7-sand", "--ql7-hero"]);

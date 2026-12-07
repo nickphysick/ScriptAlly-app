@@ -25,17 +25,18 @@ import {
 import { RESULT_GROUPS, RESULT_LABEL, resultGroupOf, type ResultGroup } from "../../../lib/queryLetters";
 import { STAGE_COLOURS, STAGE_INK, type Stage } from "../../../lib/stageColours";
 import { mostAskedForMore } from "../../../lib/versionsV11";
+import { plotHeight } from "../../../lib/packagesV65";
 import type { SubmissionPackage } from "../../../types";
 import { I6, UsePill } from "../../letters/v6/LettersV6";
 import type { Pk26Model } from "../v26/usePk26Model";
 import type { Pk62 } from "../v62/usePk62";
-import { PkgDisc } from "./Pk63List";
+import { PkgDisc } from "../v65/Pk65List";
 
 /** a group's stage colour (the brief's mapping) */
 export const GROUP_STAGE: Record<ResultGroup, Stage> = { full: "full", partial: "partial", waiting: "queried", closed: "closed" };
 
-/** the plot's height (px) and a segment's least height (px) — the ref's `.vch` 240px row and `.vstk .sg2` min-height */
-export const PLOT_H = 240;
+/** a segment's least height (px) — the ref's `.vstk .sg2` min-height. v65: the plot's height follows the data
+    (lib/packagesV65 `plotHeight`: 40px a query, 120 to 220), as the v65 reference's `--ph` does. */
 export const SEG_MIN = 24;
 const SEG_GAP = 2;
 /** px to two places (in px, not %, so the page carries no "%" even in its markup) */
@@ -67,11 +68,12 @@ export const Pk63Chart: React.FC<{
   const askedAll = cols.reduce((s, c) => s + c.f.asked, 0);
   const lead = mostAskedForMore(cols.filter((c) => c.f.sent > 0).map((c) => ({ id: c.p.id, more: c.f.asked, sent: c.f.sent })));
   const max = Math.max(1, ...cols.map((c) => c.f.sent));
-  const step = axisStep(max, PLOT_H);
+  const plotH = plotHeight(max);
+  const step = axisStep(max, plotH);
   const ticks: number[] = [];
   for (let t = 0; t <= max; t += step) ticks.push(t);
   /* a faint line at each whole number while they stand 6px apart, else at each label */
-  const lineEvery = PLOT_H / max >= 6 ? 1 : step;
+  const lineEvery = plotH / max >= 6 ? 1 : step;
 
   return (
     <section className="pk63-sbs" aria-labelledby="pk63-sbs-h" data-pk62="table" data-pk63="chart" data-sort={sort}>
@@ -93,9 +95,9 @@ export const Pk63Chart: React.FC<{
           </div>
           <div className="pk63-vscroll" data-pk63="chart-scroll">
             <div className="pk63-vch" data-none={sentAll ? undefined : "1"}
-              style={{ "--n": order.length, "--pk63-plot": `${PLOT_H}px`, "--pk63-gl": `${px((PLOT_H * lineEvery) / max)}px` } as React.CSSProperties}>
+              style={{ "--n": order.length, "--pk63-plot": `${plotH}px`, "--pk63-gl": `${px((plotH * lineEvery) / max)}px` } as React.CSSProperties}>
               <div className="pk63-vax" aria-hidden="true">
-                {sentAll ? ticks.map((t) => <span key={t} style={{ bottom: `${px((PLOT_H * t) / max)}px` }}>{t}</span>) : null}
+                {sentAll ? ticks.map((t) => <span key={t} style={{ bottom: `${px((plotH * t) / max)}px` }}>{t}</span>) : null}
               </div>
               {order.map((c) => {
                 const { p, at, i, n, who, f } = c;
@@ -113,7 +115,7 @@ export const Pk63Chart: React.FC<{
                     </span>
                     <span className="pk63-vplot" data-pk63="plot">
                       {f.sent ? (
-                        <span className="pk63-vstk" data-pk63="stack" style={{ height: `${px(Math.max((PLOT_H * f.sent) / max, least))}px` }}>
+                        <span className="pk63-vstk" data-pk63="stack" style={{ height: `${px(Math.max((plotH * f.sent) / max, least))}px` }}>
                           {segs.map((g) => {
                             const st = STAGE_COLOURS[GROUP_STAGE[g]];
                             const tip = `${segmentTip(RESULT_LABEL[g], n[g], f.sent)}\n${who[g].join(", ")}`;

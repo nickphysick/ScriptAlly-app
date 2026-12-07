@@ -2,18 +2,20 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Submission packages v63 Phase 3 — the column chart's source locks (the rendered chart is measured in
- * tests/e2e/pk63.measure.ts, PK63-C).
+ * Submission packages v63 Phase 3 — the column chart's source locks. v65 (Phase 5) draws it as the v65 reference:
+ * the plot's height follows the data and the columns are 150–240px wide (the rendered chart: tests/e2e/pk65.measure.ts).
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GROUP_STAGE, PLOT_H, SEG_MIN } from "./Pk63Chart";
+import { GROUP_STAGE, SEG_MIN } from "./Pk63Chart";
+import { plotHeight } from "../../../lib/packagesV65";
 
 const src = readFileSync(new URL("./Pk63Chart.tsx", import.meta.url), "utf8");
 /** the code without its comments (the header says "NO LEGEND") */
 const code = src.replace(/\/\*[\s\S]*?\*\//g, "");
 const css = readFileSync(new URL("./pk63.css", import.meta.url), "utf8");
 const page = readFileSync(new URL("../../SubmissionPackages.tsx", import.meta.url), "utf8");
+const css65 = readFileSync(new URL("../v65/pk65.css", import.meta.url), "utf8");
 
 describe("v63 chart", () => {
   it("each group takes the brief's stage: full → full, partial → partial, waiting → queried, closed → closed", () => {
@@ -26,10 +28,14 @@ describe("v63 chart", () => {
   it("no legend", () => {
     expect(code).not.toMatch(/lgd|legend/i);
   });
-  it("the ref's plot and segment sizes", () => {
-    expect(PLOT_H).toBe(240);
+  it("v65: the plot's height follows the data — 40px a query, 120 to 220 (the v65 reference's --ph)", () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 40].map(plotHeight)).toEqual([120, 120, 120, 160, 200, 220, 220, 220]);
+    expect(src).toContain("const plotH = plotHeight(max);");
     expect(SEG_MIN).toBe(24);
-    expect(css).toContain("grid-template-columns: 28px repeat(var(--n), minmax(150px, 1fr))");
+  });
+  it("v65: columns 150–240px from the left; the card as wide as its columns, never under min(760px, 100%)", () => {
+    expect(css65).toContain("grid-template-columns: 28px repeat(var(--n), minmax(150px, 240px)); justify-content: start;");
+    expect(css65).toContain(".pk65 .pk63-sbt { width: fit-content; max-width: 100%; min-width: min(760px, 100%);");
     expect(css).toContain(".pk63 .pk63-vscroll { overflow-x: auto;");
   });
   it("it replaces v62's table, and keeps the table's anchor for ?tab=tracking", () => {

@@ -23,7 +23,7 @@
  * Query letters v9, Phase 1 (design-refs/query-letters-v9) — THE FOUR GROUPS TAKE THE APP'S STAGE COLOURS, band and
  * edge, so no key is needed: full → Full, partial → Partial, waiting → Queried, closed → Closed. The same source as the
  * Submission packages chart (`GROUP_STAGE` in packages/v63/Pk63Chart over lib/stageColours), never a copy. Painted
- * inline (`ResultSeg`), so Packages' own `.ql7-sbar` (Pk63Open), which still reads qlv7.css's four classes, is untouched.
+ * inline (`ResultSeg`). (Submission packages drew its own `.ql7-sbar` until v65, 7 Dec; its bar is now Pk65Open's `.pk65-sg`.)
  * Each segment names its group and count in its title; the bar keeps its text alternative.
  */
 import React from "react";
