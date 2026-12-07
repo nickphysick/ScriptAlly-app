@@ -10,8 +10,9 @@
  *
  * ⚠️ THE TOGGLE IS NOT SAVED: it starts off on every visit (VV11-4). The page owns it in plain state.
  * ⚠️ NOTHING HERE WRITES. Selecting a tile only selects it (VV11-3).
- * ⚠️ THE TILE TAKES QUERY LETTERS' ROW EXACTLY (v11.1 ruling 6): selected = the navy row and its pointer; the navy disc
- *    (`.on`) and the pill mean in use, as on Query letters.
+ * ⚠️ VERSIONS v12 REVERSES v11.1 RULING 6 ON THIS PAGE (the brief and design-refs/versions-v12): the selected tile is
+ *    white with a 2px navy outline and a navy disc (`.on` = selected); the navy pill alone means in use. The "{n}
+ *    versions" row and the tree toggle moved to the page's "Your versions" heading.
  */
 import React from "react";
 import type { V2Version } from "../../../lib/bookVersions";
@@ -39,7 +40,8 @@ export const NumDisc: React.FC<{ n: number; on?: boolean }> = ({ n, on }) => (
 
 export const V11Tile: React.FC<{ v: V2Version; n: number; more: number; sent: number; inUse: boolean; selected: boolean; onSelect?: () => void }> = ({ v, n, more, sent, inUse, selected, onSelect }) => (
   <button type="button" className="ql6-vr v11-vr" data-vv11="tile" data-id={v.id} aria-pressed={selected} onClick={onSelect}>
-    <NumDisc n={n} on={inUse} />
+    {/* Versions v12: the navy disc marks the SELECTED tile (the brief and the reference), not the version in use */}
+    <NumDisc n={n} on={selected} />
     <span className="ql6-vr-n"><span data-vv11="tile-name">{v.name}</span>{inUse ? <UsePill /> : null}</span>
     <span className="ql6-vr-s" data-vv11="tile-line">{askedFor(more, sent)}</span>
   </button>

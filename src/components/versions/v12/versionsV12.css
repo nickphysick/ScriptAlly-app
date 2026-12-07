@@ -52,3 +52,81 @@
 }
 .vv11.vv12 .v12-lnk:hover { text-decoration-color: var(--sp-anthracite); }
 .vv11.vv12 .v12-yv + .ql6-dk { margin-top: 20px; }
+
+/* ── type: the typewriter face used sparingly (decision 2) ────────────────────────────────────────────────────────
+   Special Elite ONLY on: the explainer heading (above), every version disc numeral (`.v11-no`, list, open version,
+   batches grid) and the change-number discs (`.v10-slips > li > i`), and the landing page's headlines. Everything else
+   on the page is Source Serif 4: names and headings 600, body 400. Each rule names the shared selector it outranks. */
+.vv11.vv12.ql5p .v11-no { font: 400 18px/1 var(--sp-type) !important; padding-top: 2px; }
+.vv11.vv12.ql5p .v10-slips > li > i { font-family: var(--sp-type) !important; font-weight: 400 !important; }
+.vv11.vv12.ql5p .v10-slips > li > span { font: 400 15.5px/1.4 var(--sp-serif) !important; }
+/* the list tile's name (qlv6 `.ql6p .ql6-vr-n`) */
+.vv11.vv12.ql5p .ql6-vr-n { font: 600 16.5px/1.25 var(--sp-serif) !important; gap: 4px 8px; }
+.vv11.vv12.ql5p .ql6-vr-s { margin-top: 3px; font: 400 14.5px/1.3 var(--sp-serif); }
+/* box headings (qlv6 `.ql6p .ql6-h`, !important), Results' query names (v8 `.v8-qn b`), sample counts (v8 `.v8-sml b`),
+   the three steps' figures (v9 `.v9-stg > b`), the figure's numerals (v11 `.v11-fig b`), the tag (v11 `.v11-most`) */
+.vv11.vv12.ql5p .ql6-h.ql6-pn-t { font: 600 16px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; }
+.vv11.vv12.ql5p .v8-qn b { font: 600 15px/1.3 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v8-sml b { font: 600 15.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v9-stg > b { font: 600 15px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-fig { margin: 0 0 12px; font: 400 15.5px/1.3 var(--sp-serif); color: #5b4f47; }
+.vv11.vv12.ql5p .v11-fig b { font: 600 30px/1 var(--sp-serif) !important; color: var(--sp-ink); }
+.vv11.vv12.ql5p .v11-most { height: 26px; padding: 0 11px; font: 600 13px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-dab :is(.v8-vnone, .v8-sml, .v10-slips > li) { font-size: 15.5px; }
+.vv11.vv12.ql5p .v8-lnk { font-family: var(--sp-serif) !important; font-size: 15px; }
+
+/* ── the list (decision 3): sizes ── */
+.vv11.vv12.ql5p .ql6-tray.v11-tray { gap: 8px; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr {
+  grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; min-height: 68px; padding: 11px 16px; border-radius: 12px;
+  background: #fff; box-shadow: 0 0 0 1px #e3dcd0;
+}
+.vv11.vv12.ql5p button.v11-vr.ql6-vr:not([aria-pressed="true"]):hover { background: #fff; box-shadow: 0 0 0 1px var(--sp-anthracite); }
+.vv11.vv12.ql5p .v11-vr .ql6-li { width: 40px; height: 40px; background: #f6e3da; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px #e3bfb0; }
+.vv11.vv12.ql5p .v11-vr .ql6-li.on { background: var(--sp-anthracite); color: #f4eee5; box-shadow: none; }
+.vv11.vv12.ql5p .v11-vr .ql6-vr-n .ql6-use { height: 24px; padding: 0 10px 0 8px; font-size: 12.5px; gap: 5px; }
+.vv11.vv12.ql5p .v11-vr .ql6-vr-n .ql6-use svg { width: 12px; height: 12px; }
+/* selected: white, a 2px navy outline, a navy disc (the brief and the reference; not Query letters' navy row) */
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] {
+  background: #fff; color: var(--sp-ink); box-shadow: 0 0 0 2px var(--sp-anthracite), 0 14px 24px -18px rgba(42, 58, 82, .45);
+}
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"]::after { display: none; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] .ql6-vr-s { color: #5b4f47; }
+.vv11.vv12.ql5p .v11-vr.ql6-vr[aria-pressed="true"] .ql6-use { background: var(--sp-anthracite); color: #f4eee5; }
+/* the tree: 24px a level, the guide line at its centre */
+.vv11.vv12.ql5p .v11-g { width: 24px; }
+.vv11.vv12.ql5p .v11-g::before, .vv11.vv12.ql5p .v11-g.t::after { left: 11px; }
+/* the dashed "New version": 52px, 15px/600 */
+.vv11.vv12.ql5p .v11-add { min-height: 52px; gap: 10px; border-radius: 12px; font: 600 15px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-add-i { width: 26px; height: 26px; }
+.vv11.vv12.ql5p .v11-add-i svg { width: 13px; height: 13px; }
+/* the two columns: list 340, 24 gap; from 1320 down 290, 20 */
+.vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: 340px minmax(0, 1fr); gap: 24px; }
+@media (max-width: 1320px) { .vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: 290px minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 1099px) { .vv11.vv12.ql5p .ql6-dk.v11-dk { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── "When they went and where they're at" and Archived (decision 5) ── */
+.vv11.vv12.ql5p .v11-sec { margin-top: 72px; }
+.vv11.vv12.ql5p .v8-sec { margin: 0 0 18px; }
+.vv11.vv12.ql5p .v8-sec .v8-h { font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; }
+.vv11.vv12.ql5p .v8-sec p { margin-top: 6px; font-size: 15.5px; }
+.vv11.vv12.ql5p .v11-bgw { margin: 0; border-radius: 16px; }
+.vv11.vv12.ql5p .v11-bg-h { min-height: 44px; font: 600 14.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-h > span + span { font: 600 14.5px/1 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-v b { font: 600 16px/1.25 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-v em { font-size: 14.5px; }
+.vv11.vv12.ql5p .v11-bg-v .v11-no { width: 40px; height: 40px; }
+.vv11.vv12.ql5p .v11-bg-c { min-height: 84px; }
+.vv11.vv12.ql5p .v11-bg-b b { font: 600 15.5px/1.2 var(--sp-serif) !important; }
+.vv11.vv12.ql5p .v11-bg-b span { font-size: 13.5px; }
+.vv11.vv12.ql5p .v11-bg-b em, .vv11.vv12.ql5p .v11-bg-s { font-size: 13px; }
+@media (max-width: 1320px) {
+  .vv11.vv12.ql5p .v11-bg-v b { font-size: 15px !important; }
+  .vv11.vv12.ql5p .v11-bg-b b { font-size: 14.5px !important; }
+  .vv11.vv12.ql5p .v11-bg-b span, .vv11.vv12.ql5p .v11-bg-b em, .vv11.vv12.ql5p .v11-bg-s { font-size: 12.5px; }
+}
+.vv11.vv12.ql5p .v11-shelf { margin: 72px 0 0; }
+.vv11.vv12.ql5p .v11-shelf-h .ql5-shelf-t { font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: -.01em !important; }
+.vv11.vv12.ql5p .v11-shelf-h span { margin-top: 6px; font-size: 15.5px; }
+.vv11.vv12.ql5p .v11-rt { font-size: 14.5px; }
+.vv11.vv12.ql5p .v11-rt b { font: 600 16px/1.3 var(--sp-serif) !important; }
