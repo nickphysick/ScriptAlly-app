@@ -66,15 +66,15 @@
 .pk65 .pk67-pf-c:has(.pk65-sg:hover, .pk65-sg:focus-visible) { overflow: visible; }
 .pk65 .pk67-pft { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--sp-serif); }
 .pk65 .pk67-pft thead th {
-  padding: 11px 14px; background: #f1ebe0; font: 600 13.5px/1.2 var(--sp-serif); color: #4a3f38; text-align: left; white-space: nowrap;
+  padding: 11px 12px; background: #f1ebe0; font: 600 13.5px/1.2 var(--sp-serif); color: #4a3f38; text-align: left; white-space: nowrap;
 }
 .pk65 .pk67-pft thead th:first-child { border-top-left-radius: 14px; }
 .pk65 .pk67-pft thead th:last-child { border-top-right-radius: 14px; }
 .pk65 .pk67-pft thead th:first-child, .pk65 .pk67-pft tbody th { padding-left: 20px; }
-.pk65 .pk67-pft thead th:nth-child(1) { width: 31%; }
+.pk65 .pk67-pft thead th:nth-child(1) { width: 26%; }
 .pk65 .pk67-pft thead th:nth-child(2) { width: 8%; }
-.pk65 .pk67-pft thead th:nth-child(3) { width: 9%; }
-.pk65 .pk67-pft thead th:nth-child(4) { width: 14%; }
+.pk65 .pk67-pft thead th:nth-child(3) { width: 11%; }
+.pk65 .pk67-pft thead th:nth-child(4) { width: 17%; }
 .pk65 .pk67-pft thead th:nth-child(5) { width: 20%; }
 .pk65 .pk67-pft thead th button {
   display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
@@ -90,7 +90,7 @@
 .pk65 .pk67-pft tbody tr:hover { background: #fbf9f5; }
 .pk65 .pk67-pft tbody tr.is-on { background: #f8f4ec; }
 .pk65 .pk67-pft tbody th, .pk65 .pk67-pft tbody td {
-  padding: 12px 14px; font: 400 15px/1.35 var(--sp-serif); text-align: left; vertical-align: middle; color: var(--sp-ink);
+  padding: 12px 12px; font: 400 15px/1.35 var(--sp-serif); text-align: left; vertical-align: middle; color: var(--sp-ink);
 }
 .pk65 .pk67-pft tbody td.num { text-align: right; }
 .pk65 .pk67-pft tbody td.num b { font: 600 17px/1 var(--sp-serif); }

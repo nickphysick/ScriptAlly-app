@@ -12,9 +12,8 @@
  *   cv25-ms        a second manuscript: cv25-pkg-coast never sent
  *   cv25-ms-empty  day one: no package at all
  *
- *   M1   160px side margins at 1280 and 1512 (card, Your packages, desk, chart)
- *   M2   the card's heading and line are one line each, nothing clipped, no overlap with the buttons; the buttons drop
- *        beneath when they don't fit (1512, 1280, 1100)
+ *   M1   160px side margins at 1280 and 1512 (v67: the title row, the tabs, desk, Package performance)
+ *   M2   retired in v67 (8 Dec): the card is gone; the title row's words and buttons are tests/e2e/pk67.measure.ts T3
  *   M3   the list is sticky (and scrolls itself inside the port); the open package scrolls away under it
  *   M4   exactly one In use pill in the list (beside the line, first), plus one on the header — made in use on msv12-ms
  *        and undone from its toast, the stored value polled back (the one measure here that writes)
@@ -24,7 +23,7 @@
  *   M8   How it works: arrival (top, focus on Back), return by Back / Escape / the browser's Back (scroll, open package,
  *        focus on How it works restored), + New package returns and opens the drawer, ?how=1 with no packages is day one
  *   M9   no sideways overflow (1512, 1280, 1100; workspace, day one, How it works)
- *   M10  the card's top is the same in every populated state
+ *   M10  the title row's top is the same in every populated state (v67: was the card's)
  *   D    every deep link still lands (carried from pk63/pk64.measure, retired by v65)
  *
  * PK65_SHOTS=<dir> keeps screenshots. PK65_BREAK=all (or a comma list of BREAKS keys) plants each break in its own test.
@@ -48,8 +47,6 @@ const EMPTY = "cv25-ms-empty";
 
 const BREAKS: Record<string, string> = {
   margins: ".pk65-margins.pk65-margins.pk65-margins { padding-left: 120px !important; padding-right: 120px !important; }",
-  wrap: ".pk65 .mex.pk65-exh .mex-t > .mex-p { white-space: normal !important; max-width: 300px !important; }",
-  overlap: ".pk65 .mex.pk65-exh .mex-in { position: relative; } .pk65 .mex.pk65-exh .mex-b { position: absolute !important; left: 0; top: 0; }",
   sticky: ".pk65 .pk65-tray { position: static !important; }",
   inuse: ".pk65 .pk65-vr .pk65-upl { display: none !important; }",
   order: ".pk65 .pk65-ob-s[data-s='goes'] { display: flex !important; flex-direction: column-reverse !important; }",
@@ -57,8 +54,8 @@ const BREAKS: Record<string, string> = {
   picture: ".pk65 .pk65-lp-v { max-height: 80px !important; overflow: hidden !important; }",
   how: ".pk65 [data-pk65='back'] { display: none !important; }",
   sideways: ".pk65 .pk65-ws, .pk65 .pk65-lp { min-width: 3000px !important; }",
-  /* the card moves only while the retired list shows: one populated state differs from the rest */
-  top: ".pk65:has([data-pk64-view='ret']) .mex.pk65-exh { margin-top: 52px !important; }",
+  /* the title row moves only while the retired list shows: one populated state differs from the rest */
+  top: ".pk65:has([data-pk64-view='ret']) .pk67-ph { margin-top: 52px !important; }",
 };
 const keys = BREAK === "all" ? Object.keys(BREAKS) : BREAK.split(",").filter(Boolean);
 const broken = (...k: string[]) => keys.filter((x) => k.includes(x)).map((x) => BREAKS[x]).join("\n");
@@ -106,46 +103,18 @@ for (const size of [{ width: 1280, height: 800 }, { width: 1512, height: 900 }])
   test(`M1 160px margins at ${size.width}${tag(v)}`, async ({ page }) => {
     await open(page, ROUTE, EVERYDAY, size, broken(...v));
     const got: Record<string, Awaited<ReturnType<typeof edges>>> = {};
-    for (const [k, sel] of [["card", `${ROOT} [data-mex="card"]`], ["yours", `${ROOT} [data-pk65="yours"]`], ["desk", `${ROOT} [data-pk62="desk"]`], ["chart", `${ROOT} [data-pk63="chart"]`]] as const) got[k] = await edges(page, sel);
+    for (const [k, sel] of [["title", `${ROOT} [data-pk67="title-row"]`], ["tabs", `${ROOT} [data-pk67="tabs"]`], ["desk", `${ROOT} [data-pk62="desk"]`], ["perf", `${ROOT} [data-pk67="perf"]`]] as const) got[k] = await edges(page, sel);
     console.log(`[M1 ${size.width}]`, JSON.stringify(got));
     for (const k of Object.keys(got)) {
       expect(got[k], `${k} on the page`).toBeTruthy();
       expect(Math.abs(got[k]!.left - 160), `${k} left`).toBeLessThanOrEqual(0.5);
-      if (k !== "chart") expect(Math.abs(got[k]!.right - 160), `${k} right`).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(got[k]!.right - 160), `${k} right`).toBeLessThanOrEqual(0.5);
     }
     await shot(page, `m1-${size.width}`);
   });
 }
 
-/* ══ M2 — the card's words on one line each; the buttons beside or beneath, never over them ══ */
-const cardShape = (page: Page) => page.evaluate((root) => {
-  const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
-  const q = (s: string) => el.querySelector<HTMLElement>(s)!;
-  const lines = (e: HTMLElement) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
-  const box = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-  const h = q('[data-mex="heading"]'), p = q('[data-mex="line"]'), b = q('[data-mex="aside"]'), t = h.parentElement!;
-  const tb = box(t), bb = box(b);
-  const clipped = (e: HTMLElement) => e.scrollWidth > e.clientWidth + 1;
-  const overlap = !(bb.l >= tb.r - 0.5 || bb.r <= tb.l + 0.5 || bb.t >= tb.b - 0.5 || bb.b <= tb.t + 0.5);
-  const card = box(q('[data-mex="card"]'));
-  return { hLines: lines(h), pLines: lines(p), hClip: clipped(h), pClip: clipped(p), overlap, beside: bb.l >= tb.r - 0.5, beneath: bb.t >= tb.b - 0.5,
-    inCard: bb.r <= card.r + 0.5 && tb.r <= card.r + 0.5 };
-}, ROOT);
-for (const size of [{ width: 1512, height: 900 }, { width: 1280, height: 800 }, { width: 1100, height: 800 }]) for (const v of variants("wrap", "overlap")) {
-  test(`M2 the card at ${size.width}${tag(v)}`, async ({ page }) => {
-    await open(page, ROUTE, EVERYDAY, size, broken(...v));
-    const r = await cardShape(page);
-    console.log(`[M2 ${size.width}]`, JSON.stringify(r));
-    if (size.width > 1100) { expect(r.hLines, "heading on one line").toBe(1); expect(r.pLines, "line on one line").toBe(1); }
-    expect(r.hClip || r.pClip, "text hidden").toBe(false);
-    expect(r.overlap, "buttons over the words").toBe(false);
-    expect(r.beside || r.beneath, "buttons beside or beneath").toBe(true);
-    /* at 1512 the reference has them beside the words; with this harness's classic 8px scrollbar too */
-    if (size.width >= 1512) expect(r.beside, "at 1512 the buttons sit beside the words").toBe(true);
-    expect(r.inCard, "everything inside the card").toBe(true);
-    await shot(page, `m2-${size.width}`);
-  });
-}
+/* ══ M2 — retired in v67: the header card is gone (tests/e2e/pk67.measure.ts T3 measures the title row) ══ */
 
 /* ══ M3 — the list is sticky; only the list ══ */
 for (const v of variants("sticky")) {
@@ -224,7 +193,7 @@ for (const v of variants("inuse")) {
   });
 }
 
-/* ══ M5 — no tabs; the parts in order ══ */
+/* ══ M5 — the open package is one view (no tabs inside it); the parts in order. v67: the page's one tablist is Live / Retired ══ */
 for (const v of variants("order")) {
   test(`M5 one view, the parts in order${tag(v)}`, async ({ page }) => {
     await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 }, broken(...v));
@@ -232,11 +201,13 @@ for (const v of variants("order")) {
       const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
       const o = el.querySelector<HTMLElement>('[data-pk62="open"]')!;
       const top = (s: string) => { const e = o.querySelector<HTMLElement>(s); return e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().top) : null; };
-      return { tablist: el.querySelectorAll('[role="tablist"], [role="tab"]').length,
+      return { tablist: o.querySelectorAll('[role="tablist"], [role="tab"]').length,
+        pageLists: [...el.querySelectorAll<HTMLElement>('[role="tablist"]')].map((t) => t.dataset.pk67 ?? "?"),
         tops: [top('[data-pk65="goes"]'), top('[data-pk65="then"]'), top('[data-pk65="asks"]'), top('[data-pk62="lock-line"]'), top('[data-s="came"] > h3'), top('[data-pk65="queries"]')] };
     }, ROOT);
     console.log("[M5]", JSON.stringify(r));
-    expect(r.tablist).toBe(0);
+    expect(r.tablist, "no tabs inside the open package").toBe(0);
+    expect(r.pageLists, "the page's one tablist is Live / Retired").toEqual(["tabs"]);
     expect(r.tops.every((n) => n != null)).toBe(true);
     for (let k = 1; k < r.tops.length; k++) expect(r.tops[k]!, `part ${k} below part ${k - 1}`).toBeGreaterThanOrEqual(r.tops[k - 1]!);
     await shot(page, "m5");
@@ -286,7 +257,8 @@ for (const size of [{ width: 1512, height: 900 }, { width: 1280, height: 800 }])
       const h1 = el.querySelector<HTMLElement>("h1")!;
       const rg = document.createRange(); rg.selectNodeContents(h1);
       return { pics, h1Lines: new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size, h1: h1.innerText, h1s: el.querySelectorAll("h1").length,
-        cards: el.querySelectorAll('[data-mex="card"], [data-pk62="list"], [data-pk63="chart"]').length };
+        /* v67: the title row and Package performance replace the card and the chart; none of them on day one */
+        cards: el.querySelectorAll('[data-mex="card"], [data-pk67="title-row"], [data-pk62="list"], [data-pk67="perf"]').length };
     }, ROOT);
     console.log(`[M7 ${size.width}]`, JSON.stringify(r));
     expect(r.pics.map((p) => p.k)).toEqual(["hero", "bundle", "attach", "results"]);
@@ -413,15 +385,15 @@ for (const size of [{ width: 1512, height: 900 }, { width: 1280, height: 800 }, 
   });
 }
 
-/* ══ M10 — the card's top holds in every populated state ══ */
+/* ══ M10 — the title row's top holds in every populated state (v67: was the card's) ══ */
 for (const v of variants("top")) {
-  test(`M10 the card's top is the same in every populated state${tag(v)}`, async ({ page }) => {
+  test(`M10 the title row's top is the same in every populated state${tag(v)}`, async ({ page }) => {
     const tops: Record<string, number> = {};
     /* read at the top of the page: `?pkg=` scrolls to the desk on purpose, which is not the card moving */
-    const card = async () => { await scrollTo(page, 0); await page.waitForTimeout(150); return (await edges(page, `${ROOT} [data-mex="card"]`))!.top; };
+    const card = async () => { await scrollTo(page, 0); await page.waitForTimeout(150); return (await edges(page, `${ROOT} [data-pk67="title-row"]`))!.top; };
     await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 }, broken(...v)); tops.inUse = await card();
     await page.locator(`${ROOT} [data-pk62-row="seed-pkg-1"]`).locator("visible=true").first().click(); await page.waitForTimeout(300); tops.another = await card();
-    await page.locator(`${ROOT} [data-pk65="view"][data-k="ret"]`).click(); await page.waitForTimeout(300); tops.retired = await card();
+    await page.locator(`${ROOT} [data-pk67="tab"][data-k="ret"]`).locator("visible=true").first().click(); await page.waitForTimeout(300); tops.retired = await card();
     await open(page, ROUTE, UNSENT, { width: 1512, height: 900 }, broken(...v)); tops.second = await card();
     await open(page, `${ROUTE}?pkg=${UNSENT_PKG}`, UNSENT, { width: 1512, height: 900 }, broken(...v)); tops.unsent = await card();
     console.log("[M10]", JSON.stringify(tops));
@@ -462,12 +434,15 @@ for (const c of DEEP) {
     c.want(r);
   });
 }
-test("D ?tab=tracking scrolls to the chart", async ({ page }) => {
+test("D ?tab=tracking scrolls to Package performance (v67; was the chart)", async ({ page }) => {
   await page.addInitScript((id) => { try { localStorage.setItem("scriptally_active_manuscript_id", id as string); } catch { /* */ } }, EVERYDAY);
   await openRoute(page, `${ROUTE}?tab=tracking`, { width: 1512, height: 900 });
-  await expect(page.locator(`${ROOT} [data-pk63="chart"]`).locator("visible=true").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(`${ROOT} [data-pk67="perf"]`).locator("visible=true").first()).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1200);
-  const top = (await edges(page, `${ROOT} [data-pk63="chart"]`))!.top;
-  console.log("[D tracking]", top);
-  expect(Math.abs(top)).toBeLessThan(160);
+  const e = (await edges(page, `${ROOT} [data-pk67="perf"]`))!;
+  const [end, portH] = await page.evaluate((sc) => { const p = (0, eval)(sc as string) as HTMLElement; return [p.scrollHeight - p.clientHeight - p.scrollTop, p.clientHeight]; }, SCROLLER);
+  console.log("[D tracking]", JSON.stringify({ top: e.top, h: e.h, end, portH }));
+  /* at its top — or, when the section ends the page, scrolled to the end with all of it in view */
+  if (end > 1) expect(Math.abs(e.top)).toBeLessThan(160);
+  else expect([e.top > -1, e.top + e.h <= portH + 1], "at the page end, the whole section in view").toEqual([true, true]);
 });

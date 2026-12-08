@@ -17,12 +17,11 @@
  *   C0   the census: every element on the page that draws text, with its face, size and weight (logged, not asserted)
  *   N1   the hawk file's last pixel row: its alpha (⚠️ 1/255, not 0, in the pack's file — the report says so); the
  *        visible shadow (alpha 3 and up) ends inside the file, so nothing visible is cropped
- *   N2   the hawk: flipped, 174px tall, 26px in, bottom 3px inside the card, its top above the card's top while the buttons
- *        sit beside the words, 16px or more below the top of the sheet, clipped by no ancestor (1280–1680, several and one)
- *   N3   the hawk overlaps neither the words nor the buttons; the words start 24px to its right
- *   N4   Special Elite on exactly the card's heading (workspace) and the landing page's h1 and headlines (day one, How it
- *        works), and on nothing else, in every state at 1512 and 1280
- *   N5   the brief's sizes (C), each within 0.5px
+ *   N2, N3  retired in v67 (8 Dec): the card is gone; the title row's hawk is tests/e2e/pk67.measure.ts T2
+ *   N4   Special Elite on exactly the page's h1 "Your packages" (workspace; v67, was the card's heading) and the landing
+ *        page's h1 and headlines (day one, How it works), and on nothing else, in every state at 1512 and 1280
+ *   N5   the brief's sizes (C), each within 0.5px (v67: the card's, the links' and the chart's sizes went with them;
+ *        the title row's and the table's are pk67.measure)
  *   N7   nothing overflows sideways, every state, 1280–1680
  *   (N6 is pk65.measure.ts, run alongside; N8 is unit: explainerCardStable + pk66.test)
  *
@@ -45,10 +44,6 @@ const HEIGHT = 900;
 
 const BREAKS: Record<string, string> = {
   art: "", /* N1 reads HAWK_STANDING's cropped file instead of the full one */
-  flip: ".pk65 .mex.pk65-exh .mex-img { transform: none !important; }",
-  clip: ".pk65 .mex.pk65-exh { overflow: hidden !important; }",
-  top: ".pk65 .mex.pk65-exh { margin-top: 0 !important; }",
-  overlap: ".pk65 .mex.pk65-exh { padding-left: 100px !important; }",
   face: ".pk65 .pk65-vr-n { font-family: var(--sp-type) !important; }",
   size: ".pk65 .pk65-vr, .pk65 .pk65-gh { min-height: 84px !important; }",
   sideways: ".pk65 .pk65-ws, .pk65 .pk65-lp { min-width: 3000px !important; }",
@@ -81,7 +76,8 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
 }
 const retiredView = async (page: Page) => {
-  await page.locator(`${ROOT} [data-pk65="view"][data-k="ret"]`).locator("visible=true").first().click();
+  /* v67: Retired is a tab under the title (was the "{n} retired" link) */
+  await page.locator(`${ROOT} [data-pk67="tab"][data-k="ret"]`).locator("visible=true").first().click();
   await page.waitForTimeout(500);
 };
 /** the page's scroller: the nearest ancestor of the page root that scrolls — its box is the sheet */
@@ -131,8 +127,9 @@ test("C0 census: every element that draws text, by face", async ({ page }) => {
 for (const v of variants("art")) {
   test(`N1 the hawk file's last row${tag(v)}`, async ({ page }) => {
     await open(page, ROUTE, EVERYDAY, { width: 1512, height: HEIGHT });
-    const drawn = await page.locator(`${ROOT} [data-mex="art"]`).locator("visible=true").first().getAttribute("src");
-    expect(drawn, "the card draws the full standing hawk").toContain("packages-hawk-standing-full.png");
+    /* v67: the title row draws it (was the card) */
+    const drawn = await page.locator(`${ROOT} [data-pk67="hawk"]`).locator("visible=true").first().getAttribute("src");
+    expect(drawn, "the title row draws the full standing hawk").toContain("packages-hawk-standing-full.png");
     const src = v.includes("art") ? "/images/packages/packages-hawk-standing.png" : drawn!;
     const r = await page.evaluate(async (u) => {
       const img = new Image(); img.src = u as string; await img.decode();
@@ -151,60 +148,11 @@ for (const v of variants("art")) {
   });
 }
 
-/* ══ N2 / N3 — the hawk on the card ══ */
-const hawk = (page: Page) => page.evaluate(([root, sc]) => {
-  const el = [...document.querySelectorAll<HTMLElement>(root as string)].find((x) => x.getClientRects().length)!;
-  const port = (0, eval)(sc as string) as HTMLElement;
-  const q = (s: string) => el.querySelector<HTMLElement>(s)!;
-  const R = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
-  const img = q('[data-mex="art"]'), card = q('[data-mex="card"]'), words = q(".mex-t"), btns = q('[data-mex="aside"]');
-  const i = R(img), c = R(card), w = R(words), b = R(btns), sheet = R(port);
-  const hit = (a: typeof i, z: typeof i) => !(a.r <= z.l + 0.5 || a.l >= z.r - 0.5 || a.b <= z.t + 0.5 || a.t >= z.b - 0.5);
-  /* every ancestor that clips: the image's box must sit wholly inside it */
-  const clippedBy: string[] = [];
-  for (let a = img.parentElement; a; a = a.parentElement) {
-    const cs = getComputedStyle(a);
-    if (cs.overflowX === "visible" && cs.overflowY === "visible" && cs.clipPath === "none") continue;
-    const z = R(a);
-    if (i.l < z.l - 0.5 || i.r > z.r + 0.5 || i.t < z.t - 0.5 || i.b > z.b + 0.5) clippedBy.push(a.tagName.toLowerCase() + "." + [...a.classList].join("."));
-  }
-  const r1 = (n: number) => Math.round(n * 10) / 10;
-  return {
-    transform: getComputedStyle(img).transform, alt: img.getAttribute("alt"), filter: getComputedStyle(img).filter,
-    h: r1(i.h), w: r1(i.w), left: r1(i.l - c.l), bottomGap: r1(c.b - i.b), aboveCard: r1(c.t - i.t), fromSheet: r1(i.t - sheet.t),
-    cardH: r1(c.h), cardW: r1(c.w), cardTop: r1(c.t - sheet.t), marginTop: getComputedStyle(card).marginTop,
-    beside: b.l >= w.r - 0.5 && Math.abs(b.t + b.h / 2 - (w.t + w.h / 2)) < 20, slack: r1(b.l - w.r),
-    wordsGap: r1(w.l - i.r), hitWords: hit(i, w), hitButtons: hit(i, b), clippedBy,
-  };
-}, [ROOT, SCROLLER]);
-for (const width of WIDTHS) for (const st of ["several", "one"] as const) for (const v of variants("flip", "clip", "top", "overlap")) {
-  test(`N2 N3 the hawk at ${width}, ${st}${tag(v)}`, async ({ page }) => {
-    await open(page, ROUTE, EVERYDAY, { width, height: HEIGHT }, broken(...v));
-    if (st === "one") await retiredView(page);
-    await page.evaluate(`(${SCROLLER}).scrollTop = 0`);
-    const r = await hawk(page);
-    console.log(`[N2 ${width} ${st}${tag(v)}]`, JSON.stringify(r));
-    await shot(page, `n2-${width}-${st}`);
-    expect(r.transform, "flipped (scaleX(-1))").toBe("matrix(-1, 0, 0, 1, 0, 0)");
-    expect(r.alt, "decorative").toBe("");
-    expect(r.filter, "no filter").toBe("none");
-    expect(Math.abs(r.h - 174), "174px tall").toBeLessThanOrEqual(0.5);
-    expect(Math.abs(r.left - 26), "26px in from the card's left").toBeLessThanOrEqual(0.5);
-    expect(Math.abs(r.bottomGap - 3), "bottom 3px above the card's bottom").toBeLessThanOrEqual(0.5);
-    expect(r.cardH, "card at least 104px").toBeGreaterThanOrEqual(103.5);
-    if (r.beside) expect(r.aboveCard, "the boxes rise above the card").toBeGreaterThan(0);
-    expect(r.fromSheet, "16px or more below the top of the sheet").toBeGreaterThanOrEqual(16);
-    expect(r.clippedBy, "clipped by nothing").toEqual([]);
-    expect(r.hitWords, "clear of the words").toBe(false);
-    expect(r.hitButtons, "clear of the buttons").toBe(false);
-    expect(Math.abs(r.wordsGap - 24), "words 24px to its right").toBeLessThanOrEqual(0.5);
-    if (width >= 1512) expect(r.beside, "buttons beside the words at 1512 and up").toBe(true);
-  });
-}
+/* ══ N2 / N3 — retired in v67: the card and its hawk are gone (tests/e2e/pk67.measure.ts T2 measures the title row's) ══ */
 
 /* ══ N4 — Special Elite on exactly B's elements ══ */
 const TYPE_OK: Record<string, RegExp[]> = {
-  workspace: [/h2\.mex-h\[data-mex="heading"\]$/],
+  workspace: [/h1\.pk67-h1\[data-pk67="h1"\]$/],
   landing: [/ > h1(\[[^\]]*\])*$/, / > h2(\[[^\]]*\])*$/],
 };
 for (const width of [1512, 1280]) for (const v of variants("face")) {
@@ -218,8 +166,8 @@ for (const width of [1512, 1280]) for (const v of variants("face")) {
       const type = all.filter((x) => /Special Elite/i.test(x.face));
       seen[s.k] = type.length;
       for (const x of type) if (!TYPE_OK[kind].some((re) => re.test(x.path))) bad.push(`${s.k}: ${x.path} "${x.text}"`);
-      /* each allowed element really is in the face (the card's heading; the landing page's h1 and four headlines) */
-      if (kind === "workspace") expect(type.filter((x) => /mex-h/.test(x.path)).length, `${s.k}: the card's heading`).toBe(1);
+      /* each allowed element really is in the face (v67: the title h1; the landing page's h1 and four headlines) */
+      if (kind === "workspace") expect(type.filter((x) => /pk67-h1/.test(x.path)).length, `${s.k}: the title h1`).toBe(1);
       else expect(type.length, `${s.k}: h1 + four headlines`).toBe(5);
       /* everything else is Source Serif 4 — but for the queries table's initials, JetBrains Mono as in the reference */
       const other = [...new Set(all.filter((x) => !/Special Elite|Source Serif 4/i.test(x.face)).map((x) => `${x.face} ${x.path}`))];
@@ -243,9 +191,8 @@ const sizes = (page: Page) => page.evaluate((root) => {
   /* a tile whose name fits one line */
   const tiles = [...el.querySelectorAll<HTMLElement>('[data-pk63="tile"]')].filter((t) => { const n = t.querySelector<HTMLElement>(".pk65-vr-n")!; return n.getBoundingClientRect().height < parseFloat(getComputedStyle(n).lineHeight) * 1.5; });
   return {
-    "card heading": fs('[data-mex="heading"]'), "card line": fs('[data-mex="line"]'),
-    "card button h": h('[data-mex="aside"] .pk65-mb'), "card button fs": fs('[data-mex="aside"] .pk65-mb'), "card button radius": rad('[data-mex="aside"] .pk65-mb'),
-    "Your packages": fs('[data-pk65="yours"] h2'), "live link": fs('[data-pk65="view"]'),
+    /* v67: the card's heading and line and the live link are gone; + New package keeps its size in the title row */
+    "new button h": h('[data-pk67="title-row"] .pk65-mb'), "new button fs": fs('[data-pk67="title-row"] .pk65-mb'), "new button radius": rad('[data-pk67="title-row"] .pk65-mb'),
     "list column": w('[data-pk62="list"]'),
     "tile h (one line)": tiles.length ? Math.round(tiles[0].getBoundingClientRect().height * 10) / 10 : null,
     "tile disc": h('[data-pk63="tile"] .ql6-li'), "tile name": fs(".pk65-vr-n"), "tile line": fs('[data-pk63="tile-line"]'),
@@ -259,23 +206,19 @@ const sizes = (page: Page) => page.evaluate((root) => {
     "big figure": fs(".pk65-rh-f b"), "of": fs(".pk65-rh-f p"), "asked for more": fs(".pk65-rh-f span"), "bar h": h(".pk65-rh-bar"),
     "bar count": fs(".pk65-sg b"), "verdict h": h(".pk65-vd"), "verdict fs": fs(".pk65-vd"), "replied line": fs(".pk65-rh-b > p"),
     "agent name": fs(".pk65-qt .ql6-qn b"),
-    "chart heading": fs(".pk63-sbs-h"), "sort by": fs(".pk63-sob"), "sort button h": h(".pk63-sgc button"), "sort button fs": fs(".pk63-sgc button"),
-    "column figure": fs(".pk63-cres b"), "column name": fs(".pk63-vname"),
-    "chart pill inside its column": (() => { const p = one(".pk63-vtop .pk63-vd"); if (!p) return null; const c = p.closest(".pk63-vc"); if (!c) return null; const a = p.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.left >= b.left - 0.5 && a.right <= b.right + 0.5; })(),
+    /* v67: the chart's sizes went with the chart */
   };
 }, ROOT);
 const WANT: Record<string, number | string | boolean> = {
-  "card heading": 22, "card line": 15.5, "card button h": 40, "card button fs": 15, "card button radius": 10,
-  "Your packages": 24, "live link": 14.5, "tile h (one line)": 68, "tile disc": 40, "tile name": 16.5, "tile line": 14, "tile radius": 12,
+  "new button h": 40, "new button fs": 15, "new button radius": 10,
+  "tile h (one line)": 68, "tile disc": 40, "tile name": 16.5, "tile line": 14, "tile radius": 12,
   "ghost h": 68, "ghost name": 15.5, "ghost line": 13.5, "open name": 22, "header disc": 40, "use button h": 36, "use button fs": 14,
   "header pill h": 26, "group heading": 17, "doc name": 17, "doc label": 13.5, "doc sub": 14, "doc link": 14, "doc icon": 32, "doc radius": 12,
   "asks item": 15.5, "asks item weight": "400", "copied-from": 14.5, "lock line": 14.5, "big figure": 38, "of": 17, "asked for more": 14.5,
   "bar h": 28, "bar count": 14.5, "verdict h": 24, "verdict fs": 13, "replied line": 14.5, "agent name": 15.5,
-  "chart heading": 24, "sort by": 14, "sort button h": 32, "sort button fs": 14, "column figure": 22, "column name": 16.5,
-  "chart pill inside its column": true,
 };
 /* what this fixture cannot show: no package is in use (no header pill); a copied-from or lock line only where it applies */
-const FIXTURE_GAPS = ["header pill h", "lock line", "copied-from", "chart pill inside its column", "use button h", "use button fs"];
+const FIXTURE_GAPS = ["header pill h", "lock line", "copied-from", "use button h", "use button fs"];
 for (const width of [1280, 1512]) for (const v of variants("size")) {
   test(`N5 the sizes in C at ${width}${tag(v)}`, async ({ page }) => {
     const got: Record<string, unknown> = {};
