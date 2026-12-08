@@ -1,0 +1,956 @@
+{
+  "readings": 128,
+  "fails": [],
+  "proofs": {
+    "P7": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    },
+    "P8": {
+      "1100": true,
+      "1288": true,
+      "1440": true,
+      "1680": true
+    }
+  },
+  "log": {
+    "P7@1680": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1680": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P7@1440": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1440": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P7@1288": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1288": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P7@1100": [
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgb(255, 255, 255)",
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "six cards read",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46last: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46blnk: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46salt: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46kest: fully opaque white",
+        "got": "rgba(255, 255, 255, 0.7)",
+        "ok": false
+      },
+      {
+        "what": "cmp_cp46brit (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46blnk (needs details): the dashed ring, a dash, “Not checked yet”; no “0 of 10”, no shares line",
+        "got": [
+          "Not checked yet",
+          "1",
+          "dashed",
+          "–",
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46tide (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46last (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46salt (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "cmp_cp46kest (checked): its ring and its line",
+        "got": [
+          true,
+          1
+        ],
+        "ok": true
+      }
+    ],
+    "P8@1100": [
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "one dashed tile, after the last card of the last group, a card wide",
+        "got": [
+          1,
+          "add-tile",
+          "dashed",
+          false,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "it opens the add drawer",
+        "got": false,
+        "ok": false
+      },
+      {
+        "what": "a search that matches nothing: no tile",
+        "got": [
+          0,
+          1
+        ],
+        "ok": true
+      }
+    ]
+  }
+}

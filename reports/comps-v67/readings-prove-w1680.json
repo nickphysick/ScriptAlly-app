@@ -1,0 +1,1321 @@
+{
+  "readings": 158,
+  "fails": [],
+  "proofs": {
+    "R1": {
+      "1680": true
+    },
+    "R2": {
+      "1680": true
+    },
+    "R3": {
+      "1680": true
+    },
+    "R4": {
+      "1680": true
+    },
+    "R5": {
+      "1680": true
+    },
+    "R6": {
+      "1680": true
+    },
+    "R7": {
+      "1680": true
+    },
+    "R8": {
+      "1680": true
+    },
+    "R9": {
+      "1680": true
+    },
+    "R10": {
+      "1680": true
+    },
+    "R11": {
+      "1680": true
+    },
+    "R12": {
+      "1680": true
+    },
+    "R13": {
+      "1680": true
+    }
+  },
+  "log": {
+    "R1@1680": [
+      {
+        "what": "the first thing under the app's tabs is the title row",
+        "got": "title-row",
+        "ok": true
+      },
+      {
+        "what": "the hawk is 104 tall",
+        "got": 104,
+        "ok": true
+      },
+      {
+        "what": "the hawk's top is at least 16 under the sheet's top",
+        "got": 46,
+        "ok": true
+      },
+      {
+        "what": "the h1: “Your comparable titles”, the typewriter at 30, the only h1",
+        "got": [
+          "Your comparable titles",
+          [
+            "Special Elite",
+            30
+          ],
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "no explainer card, slim row or page header",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "the first thing under the app's tabs is the title row",
+        "got": "title-row",
+        "ok": true
+      },
+      {
+        "what": "the hawk is 104 tall",
+        "got": 90,
+        "ok": false
+      },
+      {
+        "what": "the hawk's top is at least 16 under the sheet's top",
+        "got": 46,
+        "ok": true
+      },
+      {
+        "what": "the h1: “Your comparable titles”, the typewriter at 30, the only h1",
+        "got": [
+          "Your comparable titles",
+          [
+            "Special Elite",
+            30
+          ],
+          1
+        ],
+        "ok": true
+      },
+      {
+        "what": "no explainer card, slim row or page header",
+        "got": 0,
+        "ok": true
+      }
+    ],
+    "R2@1680": [
+      {
+        "what": "one filled button in the title row: “+ Add a comp”",
+        "got": [
+          "add"
+        ],
+        "ok": true
+      },
+      {
+        "what": "“How it works”: no border, no fill, no ring",
+        "got": [
+          "0px",
+          "0px",
+          "rgba(0, 0, 0, 0)",
+          "none"
+        ],
+        "ok": true
+      },
+      {
+        "what": "nothing overlaps the title, and it is not cut off",
+        "got": [
+          [],
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "one filled button in the title row: “+ Add a comp”",
+        "got": [
+          "how",
+          "add"
+        ],
+        "ok": false
+      },
+      {
+        "what": "“How it works”: no border, no fill, no ring",
+        "got": [
+          "0px",
+          "0px",
+          "rgb(42, 58, 82)",
+          "none"
+        ],
+        "ok": false
+      },
+      {
+        "what": "nothing overlaps the title, and it is not cut off",
+        "got": [
+          [],
+          false
+        ],
+        "ok": true
+      }
+    ],
+    "R3@1680": [
+      {
+        "what": "the hairline: 1px, #e3dcd0",
+        "got": [
+          [
+            "1px"
+          ],
+          [
+            "rgb(227, 220, 208)"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "the hairline runs the content's width (the title row's left to its right)",
+        "got": [
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "the chosen tab's 2.5px underline (2px at 1×) sits on the hairline",
+        "got": [
+          310,
+          "2px",
+          "solid"
+        ],
+        "ok": true
+      },
+      {
+        "what": "four tabs read",
+        "got": 4,
+        "ok": true
+      },
+      {
+        "what": "“all”: its count is the number of cards it shows",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "“rec”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "“sent”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "“shelf”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "typing a search moves no count",
+        "got": [
+          [
+            "all",
+            6
+          ],
+          [
+            "rec",
+            2
+          ],
+          [
+            "sent",
+            2
+          ],
+          [
+            "shelf",
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "…while it filters the cards",
+        "got": [
+          "cmp_cp46salt"
+        ],
+        "ok": true
+      },
+      {
+        "what": "one unsent comp: no “Sent with queries” tab, “All” and “Not used yet” there",
+        "got": [
+          false,
+          true,
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the hairline: 1px, #e3dcd0",
+        "got": [
+          [
+            "2px"
+          ],
+          [
+            "rgb(227, 220, 208)"
+          ]
+        ],
+        "ok": false
+      },
+      {
+        "what": "the hairline runs the content's width (the title row's left to its right)",
+        "got": [
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "the chosen tab's 2.5px underline (2px at 1×) sits on the hairline",
+        "got": [
+          310,
+          "2px",
+          "solid"
+        ],
+        "ok": false
+      },
+      {
+        "what": "four tabs read",
+        "got": 4,
+        "ok": true
+      },
+      {
+        "what": "“all”: its count is the number of cards it shows",
+        "got": 6,
+        "ok": true
+      },
+      {
+        "what": "“rec”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "“sent”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "“shelf”: its count is the number of cards it shows",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "typing a search moves no count",
+        "got": [
+          [
+            "all",
+            6
+          ],
+          [
+            "rec",
+            2
+          ],
+          [
+            "sent",
+            2
+          ],
+          [
+            "shelf",
+            2
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "what": "…while it filters the cards",
+        "got": [
+          "cmp_cp46salt"
+        ],
+        "ok": true
+      },
+      {
+        "what": "one unsent comp: no “Sent with queries” tab, “All” and “Not used yet” there",
+        "got": [
+          false,
+          true,
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "R4@1680": [
+      {
+        "what": "“All”: the six comps",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46brit",
+          "cmp_cp46kest",
+          "cmp_cp46last",
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "“rec” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46last",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "“sent” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46salt",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "“shelf” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46kest"
+        ],
+        "ok": true
+      },
+      {
+        "what": "no Show menu",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Find: “Kestrel” shows Kestrel Hour",
+        "got": [
+          "cmp_cp46kest"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Group: another grouping regroups the cards",
+        "got": [
+          true,
+          true,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "what": "Sort: another order reorders the cards",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "“All”: the six comps",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46brit",
+          "cmp_cp46kest",
+          "cmp_cp46last",
+          "cmp_cp46tide"
+        ],
+        "ok": false
+      },
+      {
+        "what": "“rec” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46last",
+          "cmp_cp46tide"
+        ],
+        "ok": true
+      },
+      {
+        "what": "“sent” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46tide"
+        ],
+        "ok": false
+      },
+      {
+        "what": "“shelf” shows the comps the Show menu did",
+        "got": [
+          "cmp_cp46blnk",
+          "cmp_cp46kest"
+        ],
+        "ok": true
+      },
+      {
+        "what": "no Show menu",
+        "got": 0,
+        "ok": true
+      },
+      {
+        "what": "Find: “Kestrel” shows Kestrel Hour",
+        "got": [
+          "cmp_cp46kest"
+        ],
+        "ok": true
+      },
+      {
+        "what": "Group: another grouping regroups the cards",
+        "got": [
+          true,
+          true,
+          5
+        ],
+        "ok": false
+      },
+      {
+        "what": "Sort: another order reorders the cards",
+        "got": true,
+        "ok": true
+      }
+    ],
+    "R5@1680": [
+      {
+        "what": "the workspace starts 28 under the tools row",
+        "got": 28,
+        "ok": true
+      },
+      {
+        "what": "the Scout's heading is 64 under the last card",
+        "got": 64,
+        "ok": true
+      },
+      {
+        "what": "the workspace starts 28 under the tools row",
+        "got": 40,
+        "ok": false
+      },
+      {
+        "what": "the Scout's heading is 64 under the last card",
+        "got": 64,
+        "ok": true
+      }
+    ],
+    "R6@1680": [
+      {
+        "what": "the title row's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the tools row's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the workspace's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the Scout's left and right are 160 from the sheet",
+        "got": [
+          160,
+          160
+        ],
+        "ok": true
+      },
+      {
+        "what": "the title row's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the tools row's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the workspace's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      },
+      {
+        "what": "the Scout's left and right are 160 from the sheet",
+        "got": [
+          96,
+          96
+        ],
+        "ok": false
+      }
+    ],
+    "R7@1680": [
+      {
+        "what": "on the page, the typewriter is on the title only",
+        "got": [
+          "Your comparable titles"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the serif on “The Scout”, a group heading and a card title",
+        "got": [
+          "Source Serif 4",
+          "Source Serif 4",
+          "Source Serif 4"
+        ],
+        "ok": true
+      },
+      {
+        "what": "on the landing page, the typewriter is on its h1 and h2s only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "What makes a good comp",
+          "Then put them to work",
+          "Thought of another one? Add it to your list."
+        ],
+        "ok": true
+      },
+      {
+        "what": "a number disc in the serif",
+        "got": "Source Serif 4",
+        "ok": true
+      },
+      {
+        "what": "on the page, the typewriter is on the title only",
+        "got": [
+          "Your comparable titles",
+          "The Tidewater Line",
+          "Last Crossing",
+          "Bright Water",
+          "Blank",
+          "Salt Road",
+          "Kestrel Hour",
+          "The Scout"
+        ],
+        "ok": false
+      },
+      {
+        "what": "the serif on “The Scout”, a group heading and a card title",
+        "got": [
+          "Special Elite",
+          "Source Serif 4",
+          "Special Elite"
+        ],
+        "ok": false
+      },
+      {
+        "what": "on the landing page, the typewriter is on its h1 and h2s only",
+        "got": [
+          "Comparable titles help position your book in the market",
+          "What makes a good comp",
+          "Then put them to work",
+          "1",
+          "2",
+          "3",
+          "Thought of another one? Add it to your list."
+        ],
+        "ok": false
+      },
+      {
+        "what": "a number disc in the serif",
+        "got": "Special Elite",
+        "ok": false
+      }
+    ],
+    "R8@1680": [
+      {
+        "what": "the heading 24, the line one line, the card white with 14px corners",
+        "got": [
+          24,
+          1,
+          "rgb(255, 255, 255)",
+          "14px"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the picture: aria-hidden, no Tab stop, takes no click; no “See an example”",
+        "got": [
+          "true",
+          0,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "the tree was read, and holds none of the picture",
+        "got": [
+          true,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": [
+          "false",
+          "Tell me when it’s ready"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the heading 24, the line one line, the card white with 14px corners",
+        "got": [
+          24,
+          1,
+          "rgb(255, 255, 255)",
+          "14px"
+        ],
+        "ok": true
+      },
+      {
+        "what": "the picture: aria-hidden, no Tab stop, takes no click; no “See an example”",
+        "got": [
+          null,
+          1,
+          true,
+          false
+        ],
+        "ok": false
+      },
+      {
+        "what": "the tree was read, and holds none of the picture",
+        "got": [
+          true,
+          true
+        ],
+        "ok": false
+      },
+      {
+        "what": "pressed: “We’ll let you know”, and the snackbar's words",
+        "got": [
+          "true",
+          "We’ll let you know",
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "pressed again: back as it was",
+        "got": [
+          "false",
+          "Tell me when it’s ready"
+        ],
+        "ok": true
+      }
+    ],
+    "R9@1680": [
+      {
+        "what": "(the way back) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(the way back) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the way back) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          null,
+          false,
+          true,
+          200,
+          "how"
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Escape) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(Escape) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "(Escape) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          null,
+          false,
+          true,
+          200,
+          "how"
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          null,
+          false,
+          true,
+          200,
+          "how"
+        ],
+        "ok": true
+      },
+      {
+        "what": "scrolled to the foot, the way back stays in view, 16 under the scroller's top",
+        "got": [
+          true,
+          16
+        ],
+        "ok": true
+      },
+      {
+        "what": "the landing page's “+ Add a comp” returns to the page and opens the add drawer",
+        "got": [
+          true,
+          false,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the way back) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(the way back) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the way back) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          "1",
+          true,
+          false,
+          0,
+          null
+        ],
+        "ok": false
+      },
+      {
+        "what": "(Escape) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(Escape) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          200
+        ],
+        "ok": false
+      },
+      {
+        "what": "(Escape) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          null,
+          false,
+          true,
+          200,
+          "how"
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) the page scrolled part way down first",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) in: ?how=1, the landing page alone, at the top",
+        "got": [
+          "1",
+          true,
+          false,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "what": "(the browser's Back) out: the page, at the scroll position it had (200), focus on “How it works”",
+        "got": [
+          null,
+          false,
+          true,
+          200,
+          "how"
+        ],
+        "ok": true
+      },
+      {
+        "what": "scrolled to the foot, the way back stays in view, 16 under the scroller's top",
+        "got": [
+          false,
+          -106
+        ],
+        "ok": false
+      },
+      {
+        "what": "the landing page's “+ Add a comp” returns to the page and opens the add drawer",
+        "got": [
+          true,
+          false,
+          null
+        ],
+        "ok": true
+      }
+    ],
+    "R10@1680": [
+      {
+        "what": "day one: the landing page first and alone, its two buttons",
+        "got": {
+          "first": "landing",
+          "mode": "day-one",
+          "gone": 0,
+          "buttons": [
+            "+ Add your first comp",
+            "How it works"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "what": "day one with ?how=1: the same",
+        "got": {
+          "first": "landing",
+          "mode": "day-one",
+          "gone": 0,
+          "buttons": [
+            "+ Add your first comp",
+            "How it works"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "what": "“How it works” goes down to “What makes a good comp” (the page scrolled; the section at the top, within 64)",
+        "got": [
+          true,
+          52
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: the landing page first and alone, its two buttons",
+        "got": {
+          "first": "title-row",
+          "mode": "day-one",
+          "gone": 1,
+          "buttons": [
+            "+ Add your first comp",
+            "How it works"
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "day one with ?how=1: the same",
+        "got": {
+          "first": "title-row",
+          "mode": "day-one",
+          "gone": 1,
+          "buttons": [
+            "+ Add your first comp",
+            "How it works"
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "“How it works” goes down to “What makes a good comp” (the page scrolled; the section at the top, within 64)",
+        "got": [
+          true,
+          52
+        ],
+        "ok": true
+      }
+    ],
+    "R11@1680": [
+      {
+        "what": "populated: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the landing page: the headline on two lines",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "the landing page: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "one comp: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: the headline on two lines",
+        "got": 2,
+        "ok": true
+      },
+      {
+        "what": "day one: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "populated: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the panel open (comp): nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the panel open (results): nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "the landing page: the headline on two lines",
+        "got": 1,
+        "ok": false
+      },
+      {
+        "what": "the landing page: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "one comp: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      },
+      {
+        "what": "day one: the headline on two lines",
+        "got": 1,
+        "ok": false
+      },
+      {
+        "what": "day one: nothing runs outside, no clipped text, no sideways scroll",
+        "got": [
+          [],
+          [],
+          true
+        ],
+        "ok": true
+      }
+    ],
+    "R12@1680": [
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "packages rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "packages (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "packages (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "letters rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "letters (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 3283,
+          "box": [
+            178,
+            145,
+            566,
+            198
+          ]
+        },
+        "ok": false
+      },
+      {
+        "what": "letters (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "versions (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "versions (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "packages rendered",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "packages (top) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      },
+      {
+        "what": "packages (foot) matches its Step 0 shot right of the rail",
+        "got": {
+          "n": 0,
+          "box": null
+        },
+        "ok": true
+      }
+    ],
+    "R13@1680": [
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the landing page: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "day one: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the page's controls were found",
+        "got": true,
+        "ok": true
+      },
+      {
+        "what": "the page: nothing under 24 × 24",
+        "got": [
+          "how 90×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "in the panel (comp): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "in the panel (results): nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      },
+      {
+        "what": "the landing page: nothing under 24 × 24",
+        "got": [
+          "back 177×16"
+        ],
+        "ok": false
+      },
+      {
+        "what": "day one: nothing under 24 × 24",
+        "got": [],
+        "ok": true
+      }
+    ]
+  }
+}
