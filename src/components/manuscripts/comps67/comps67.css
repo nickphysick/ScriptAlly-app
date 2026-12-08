@@ -34,3 +34,45 @@
 }
 .cp57 .cp67-tr-b:hover { background: #1f2c40; }
 .cp57 :is(.cp67-tr-l, .cp67-tr-b):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+
+/* ══ Phase 2 · the tools row (the ref's `.tl`), 10 under the title row, on a 1px hairline the width of the content ══
+   ⚠️ THE TOOLS TAKE THEIR OWN LINE ON THE ROW'S OWN WIDTH (a container query, never the viewport): under the width the
+   tabs and the tools need side by side, the tools drop 12 under the hairline, left-aligned, and the tabs keep the hairline
+   across the whole width. Measured on the v46 fixture: the four tabs 546 (single-figure counts; ~574 with two-figure
+   ones), the tools 631 (190 + the two menus + 20) — so the break is a row under 1210 wide: one line at 1680, two at 1440. */
+.cp57 .cp67-tl { margin-top: 10px; container: cp67tl / inline-size; }
+.cp57 .cp67-tl-in { display: flex; align-items: flex-end; }
+.cp57 .cp67-tl-t { flex: 1 1 auto; display: flex; gap: 26px; min-width: 0; min-height: 44px; border-bottom: 1px solid #e3dcd0; }
+.cp57 .cp67-tl-t > button {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-bottom: -1px; padding: 0; border: 0;
+  border-bottom: 2.5px solid transparent; background: none; font: 600 15px/1 var(--sp-serif); color: #6b6058;
+  white-space: nowrap; cursor: pointer;
+}
+.cp57 .cp67-tl-t > button > i {
+  display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 11px; background: #efe9dd;
+  font: 600 12.5px/1 var(--sp-serif); font-style: normal; color: #5b4f47;
+}
+.cp57 .cp67-tl-t > button:hover { color: var(--sp-ink); }
+.cp57 .cp67-tl-t > button[aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); }
+.cp57 .cp67-tl-t > button[aria-selected="true"] > i { background: var(--sp-anthracite); color: #fff; }
+.cp57 .cp67-tl-t > button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+.cp57 .cp67-tl-r { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 0 7px 20px; border-bottom: 1px solid #e3dcd0; }
+.cp57 .cp57-fnd.cp67-fnd { width: 190px; }
+@container cp67tl (max-width: 1209px) {
+  .cp57 .cp67-tl-in { flex-wrap: wrap; }
+  .cp57 .cp67-tl-t { flex-basis: 100%; }
+  .cp57 .cp67-tl-r { flex: 1 1 auto; flex-wrap: wrap; padding: 12px 0 0; border: 0; }
+}
+
+/* ══ Phase 2 · the workspace, 28 under the tools row: the notice (when there is one), 18, then the groups ══
+   With no notice the first group heading sits 28 under the tools row with no margin of its own. Between groups: 34 above
+   a heading, 12 below it, 14 between cards. */
+.cp57 .cp67-ws { margin-top: 28px; }
+.cp57.ql7p .cp67-ws > .ql7-nq { margin: 0 0 18px; }
+.cp57 .cp67-ws .cp57-lib { margin-top: 0; }
+.cp57.ql5p .cp67-ws h3.cp57-gh { margin: 34px 0 12px; }
+.cp57 .cp67-ws .cp57-gh0 { height: 34px; }
+.cp57.ql5p .cp67-ws .cp57-groups > :first-child { margin-top: 0; }
+.cp57 .cp67-ws .cp57-groups > .cp57-gh0:first-child { height: 0; }
+.cp57 .cp67-ws .cp57-grid { gap: 14px; }
+.cp57 .cp67-ws .cp57-none { padding-top: 0; }

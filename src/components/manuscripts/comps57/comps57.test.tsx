@@ -170,9 +170,8 @@ describe("P8 (unit) · the dashed tile ends the last group, and is absent at the
   const item = (k: keyof typeof SEEDED) => { const r = row(k); return { row: r, m: matchComp(r.comp, MS46, NOW), current: false }; };
   const items = [item("tidewater"), item("salt")];
   const lib = (onAdd: (() => void) | null) => renderToStaticMarkup(
-    <CompsLibrary57 items={items} groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
-      shownCount={2} show="all" group="rec" sort="match" find="" findRef={null}
-      onShow={() => undefined} onGroup={() => undefined} onSort={() => undefined} onFind={() => undefined} onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
+    <CompsLibrary57 groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
+      shownCount={2} group="rec" tabId="cp67-tab-all" onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
   it("one tile, after the last card of the last group", () => {
     const html = lib(() => undefined);
     expect(html.match(/data-cp="add-tile"/g)).toHaveLength(1);

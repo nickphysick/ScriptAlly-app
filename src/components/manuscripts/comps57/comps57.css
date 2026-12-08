@@ -12,9 +12,8 @@
  * ⚠️ NO GREEN, NO SMALL UPPERCASE LABELS, NO HATCHING. Book, film and TV are told apart by icon, never by colour.
  */
 
-/* ── Phase 2: the library — no container; the toolbar on the page (the ref's `.cbar`, `.fnd`, `.selw`) ── */
+/* ── Phase 2: the library — no container; the find box and the menus (the ref's `.fnd`, `.selw`; v67 moves them to the tools row) ── */
 .cp57 .cp57-lib { margin-top: 8px; }
-.cp57 .cp57-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cp57 .cp57-fnd {
   display: flex; align-items: center; gap: 8px; width: 300px; max-width: 100%; min-width: 0; height: 36px; padding: 0 12px;
   border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .18); color: #6b6058;
@@ -30,7 +29,6 @@
 }
 .cp57 .cp57-sel select:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--sp-anthracite); }
 .cp57 .cp57-sel svg { position: absolute; right: 12px; top: 12px; width: 12px; height: 12px; pointer-events: none; color: var(--sp-ink); }
-.cp57 .cp57-bar-c { margin-left: 4px; font: 400 15px/1.3 var(--sp-serif); color: #5b4f47; }
 .cp57 .cp57-none { padding: 26px 4px 4px; font-size: 16px; color: #5b4f47; }
 
 /* the group headings (v61: the ref's `.gh2.big` under `x-sm x-hd`): serif semi-bold 18px, the count 13.5, 26 above, 10 below */

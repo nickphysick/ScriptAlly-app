@@ -39,7 +39,9 @@
  *
  * v67 (8 Dec; design-refs/comps-v67/comparable-titles-v67.html), "Materials page layout rules v1": no explainer card and no
  * slim row (and no stored "closed" state); the page opens with the title row (comps67/CompsTitleRow67: the hawk, "Your
- * comparable titles", "How it works" as a quiet link, "+ Add a comp"); margins clamp(24px, 12.5vw, 160px).
+ * comparable titles", "How it works" as a quiet link, "+ Add a comp"); margins clamp(24px, 12.5vw, 160px). Under it the
+ * tools row (comps67/CompsTools67: the Show menu as four tabs with search-blind counts; Find, Group and Sort), then the
+ * workspace 28 below it: the notice when there is one, then the groups.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -91,6 +93,8 @@ import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
 import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead57 } from "./comps57/compsCopy57";
 import { CompsTitleRow67 } from "./comps67/CompsTitleRow67";
+import { CompsTools67 } from "./comps67/CompsTools67";
+import { tabInForce67, tabs67 } from "./comps67/compsTabs67";
 import "./comps67/comps67.css";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
@@ -170,7 +174,10 @@ export const ComparableTitlesPage: React.FC<{
   }), [activeMs]);
   const items: Item46[] = useMemo(() => rows.map((row) => ({ row, m: matchComp(row.comp, book, now), current: currentKeys.has(row.key) })), [rows, book, now, currentKeys]);
   const matchByKey = useMemo(() => new Map<string, CompMatch>(items.map((i) => [i.row.key, i.m])), [items]);
-  const shownItems = useMemo(() => sort46(filter46(items, show, find), sort), [items, show, find, sort]);
+  /* v67: the tabs (four of the Show menu's options); a chosen tab that empties falls back to "All" */
+  const tabs = useMemo(() => tabs67(items), [items]);
+  const tab = tabInForce67(items, show);
+  const shownItems = useMemo(() => sort46(filter46(items, tab, find), sort), [items, tab, find, sort]);
   const groups = useMemo(() => groups46(shownItems, group, sort), [shownItems, group, sort]);
   /* v57: one sent letter at a time, oldest first (`unrecordedLetters` is oldest first); it goes once its comps are
      recorded. No "Later". */
@@ -503,23 +510,26 @@ export const ComparableTitlesPage: React.FC<{
         {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
         {/* v67: the title row, the page's only visible h1 (day one, until Phase 4's landing page, keeps v46's steps under it) */}
         {empty || listed ? <CompsTitleRow67 onHow={() => setHow(true)} onAdd={addComp} /> : null}
-        {listed && notice ? (
-          <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
-            <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
-            <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
-          </div>
-        ) : null}
         {empty ? <CompsFirst46 /> : null}
         {listed ? (
           <>
-            <CompsLibrary57
-              items={items} groups={groups} shownCount={shownItems.length}
-              show={show} group={group} sort={sort} find={find} findRef={findRef}
-              onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
-              onClear={() => { setShow("all"); setFind(""); }}
-              onOpen={openDetail}
-              onAdd={full ? null : openAdd}
-            />
+            <CompsTools67 tabs={tabs} tab={tab} onTab={setShow} find={find} findRef={findRef} onFind={setFind}
+              group={group} onGroup={setGroup} sort={sort} onSort={setSort} />
+            {/* the workspace, 28 under the tools row: the notice first when there is one (v61's, unchanged), then the groups */}
+            <div className="cp67-ws" data-cp="workspace">
+              {notice ? (
+                <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
+                  <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                </div>
+              ) : null}
+              <CompsLibrary57
+                groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
+                onClear={() => { setShow("all"); setFind(""); }}
+                onOpen={openDetail}
+                onAdd={full ? null : openAdd}
+              />
+            </div>
             <CompsScout61 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}

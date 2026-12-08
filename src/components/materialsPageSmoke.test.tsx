@@ -213,7 +213,9 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
     expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
     /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon". */
-    expect(html, "the toolbar did not render").toMatch(/data-cp="toolbar"[\s\S]*data-cp="show"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"/);
+    /* RE-POINTED (comps v67, 8 Dec): the tools row — the tabs, then Find, Group and Sort; no Show menu; then the workspace */
+    expect(html, "the tools row did not render").toMatch(/data-cp="title-row"[\s\S]*data-cp="tools"[\s\S]*role="tablist"[\s\S]*data-cp="find"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"[\s\S]*data-cp="workspace"/);
+    expect(html, "the Show menu is still on the page").not.toContain('data-cp="show"');
     expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
     /* v61: the smoke comp has no details yet, so its card's match says so (the dashed ring) rather than "Shares x of y" */
     expect(html, "the card's match did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);

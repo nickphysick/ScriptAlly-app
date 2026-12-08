@@ -16,3 +16,9 @@ export const HOW67 = "How it works";
  * — with its bookshelf and brush stroke, cut off at the waist — as the reference does. It faces the title; not flipped.
  */
 export const TITLE_HAWK67 = "/images/comps/comparable-titles-explainer.webp?v=33f892e8";
+
+/* ── the tools row: the Show menu as tabs (four of v46's five; "In a draft" is not a tab) ── */
+export const TABS_LABEL67 = "Which comps";
+export const FIND_PLACEHOLDER67 = "Find a comp";
+/** the library's id, which every tab controls */
+export const LIBRARY_ID67 = "cp67-library";
