@@ -83,15 +83,8 @@ export const NOT_READY_HINT = "Choose a query letter for it first. Then pick it 
 export const goneWithLine = (sent: number, waiting: number): string =>
   `${sent} ${sent === 1 ? "agent" : "agents"}, ${waiting ? `${waiting} still to reply` : "all replied"}`;
 
-/* ══ "All your packages, side by side": the column chart ══ */
-export const CHART_HEADING = "All your packages, side by side";
+/* ══ the sorts (v63's chart; v67: Package performance's three headings, lib/packagesV67 PERF_COLUMNS) ══ */
 export type ChartSort = "sent" | "replied" | "best";
-/** the three sorts, in the control's order; the first is the default (the choice is not remembered) */
-export const CHART_SORTS: readonly { k: ChartSort; label: string }[] = [
-  { k: "sent", label: "Most sent" },
-  { k: "replied", label: "Most replied" },
-  { k: "best", label: "Most successful" },
-];
 export interface ChartFigures { sent: number; replied: number; asked: number }
 
 /** −, 0, + as a beats, ties or loses to b on the sort's own figure (best = asked ÷ sent, compared without division) */
@@ -102,7 +95,7 @@ function byKey(a: ChartFigures, b: ChartFigures, k: ChartSort): number {
 }
 
 /**
- * The columns' order. Sent packages first, by the sort's figure, high to low; a tie goes to the one sent more, then to
+ * The rows' order (v63: the columns'). Sent packages first, by the sort's figure, high to low; a tie goes to the one sent more, then to
  * the original order. ⚠️ UNSENT PACKAGES ALWAYS COME LAST, in the original order, whatever the sort.
  */
 export function chartOrder<T>(items: readonly T[], k: ChartSort, fig: (x: T) => ChartFigures): T[] {
@@ -112,23 +105,11 @@ export function chartOrder<T>(items: readonly T[], k: ChartSort, fig: (x: T) => 
   return [...sent, ...unsent].map((r) => r.x);
 }
 
-/** the chart's sand band, left: "{sent} queries sent with a package, {asked} asked for more" */
+/** the line under Package performance (v63: the chart's sand band): "{sent} queries sent with a package, {asked} asked for more" */
 export function chartBandLine(sent: number, asked: number): string {
   if (!sent) return "No queries have gone out with a package yet";
   return `${sent} ${sent === 1 ? "query" : "queries"} sent with a package, ${asked} asked for more`;
 }
 
-/** what a column says it carries: "{letter} · sample from {version}" */
-export const chartContents = (letter: string | null, version: string | null): string =>
-  `${letter ?? "No letter yet"} · ${version ? `sample from ${version}` : "no sample chosen yet"}`;
-/** "If asked: {synopsis, extras}", or null when it carries nothing extra */
-export const ifAskedLine = (names: readonly string[]): string | null => (names.length ? `If asked: ${names.join(", ")}` : null);
-
 /** a segment's tooltip, first line: "{Group}: {n} of {sent}" */
 export const segmentTip = (group: string, n: number, sent: number): string => `${group}: ${n} of ${sent}`;
-
-/** the axis: a label step from 1, 2, 5, 10, 20, 50… so labels stand at least `minGap` px apart on a plot `h` px tall */
-export function axisStep(max: number, h: number, minGap = 20): number {
-  const m = Math.max(1, max);
-  for (let p = 1; ; p *= 10) for (const s of [1, 2, 5]) if ((h / m) * s * p >= minGap || s * p >= m) return s * p;
-}

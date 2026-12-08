@@ -15,13 +15,14 @@
  * v67 (8 Dec; ref design-refs/submission-packages-v67/): the header card and "Your packages" with its links are gone. A
  *   plain title row on the page (Pk67Head: the hawk, the one visible h1 "Your packages", How it works as a quiet link,
  *   + New package) and Live / Retired as a tablist under it; the desk is the tabs' panel. Nothing above the list sticks.
+ *   "All your packages, side by side" (the chart) became "Package performance", one sortable table (Pk67Perf).
  * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and PK65_MARGINS (clamp(24px, 12.5vw, 160px)).
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
  *
  * ⚠️ /manuscripts/packages REDIRECTS HERE with its query string (lib/packagesRoute), so every deep link still works:
  *    `?pkg={id}` opens that package (a retired one switches the list to Retired), `?tab=builder` and `?new=1` open New package
- *    (`&version={id}` puts that version in the package it makes), `?tab=tracking` scrolls to the table, and
+ *    (`&version={id}` puts that version in the package it makes), `?tab=tracking` scrolls to Package performance, and
  *    `?tab=let|syn|ver` opens that piece's list on the open package when it has not been sent.
  * ⚠️ OPEN TO ALL (D7). Nothing on this page reads the plan. v65 draws no founding writer's note and no Pro tag; the
  *    note's stored flag (todoPrefs.packages.foundingNoteHidden) and lib/packagesV41's code path are left for other readers.
@@ -46,7 +47,7 @@ import { openQueryPanel } from "../lib/queryPanelStore";
 import { displayNumbers } from "../lib/versionsV11";
 import { readVersions } from "../lib/bookVersions";
 import type { Agent } from "../types";
-import { Pk63Chart } from "./packages/v63/Pk63Chart";
+import { Pk67Perf } from "./packages/v67/Pk67Perf";
 import { Pk65Landing } from "./packages/v65/Pk65Landing";
 import { howOn, withHow } from "../lib/packagesV65";
 import { PANEL_ID, Pk67Head, tabId } from "./packages/v67/Pk67Head";
@@ -109,8 +110,8 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const current = useMemo<SubmissionPackage | null>(
     () => listed.find((p) => p.id === curId) ?? listed[0] ?? null, [listed, curId]);
   const ci = current ? d.info(current) : null;
-  /* the chart: every live package, then every retired one that went out */
-  const chartPkgs = useMemo(() => [...live, ...retired.filter((p) => d.info(p).counts.sent > 0)], [live, retired, d]);
+  /* v67 · Package performance: every live package, then every retired one (R1: whichever tab is showing) */
+  const perfPkgs = useMemo(() => [...live, ...retired], [live, retired]);
 
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
@@ -190,13 +191,13 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (pending.step) setFirstStep({ id: p.id, step: pending.step });
       toDesk(null);
     } else if (pending.step && current) setFirstStep({ id: current.id, step: pending.step });
-    /* the chart draws once the packages have arrived: wait for it (this effect runs again when msPkgs changes).
-       v65: and wait for every collection — the open package's queries table sits above the chart in one view, and it
-       fills in after the packages, so a scroll taken earlier lands ~450px short (measured, pk63.measure PK63-C). */
+    /* Package performance (v67; the chart before it) draws once the packages have arrived: wait for it (this effect runs
+       again when msPkgs changes). v65: and wait for every collection — the open package's queries table sits above it in
+       one view, and it fills in after the packages, so a scroll taken earlier lands ~450px short (measured, pk63.measure PK63-C). */
     if (pending.track) {
-      const chart = part("table");
-      if (!chart || !collectionsReady) return;
-      requestAnimationFrame(() => chart.scrollIntoView({ block: "start" }));
+      const perf = part("table");
+      if (!perf || !collectionsReady) return;
+      requestAnimationFrame(() => perf.scrollIntoView({ block: "start" }));
     }
     setPending(null);
   }, [pending, msPkgs, collectionsReady]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -289,7 +290,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
                 ) : null}
               </div>
             </div>
-            <Pk63Chart d={d} model={model} pkgs={chartPkgs} onOpen={(p) => { open(p); toDesk(p.id); }} />
+            <Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toDesk(p.id); }} />
           </div>
         ) : null}
       </div>

@@ -68,13 +68,11 @@ const LOCKS: Lock[] = [
     plant: (s) => s.replace(".pk65 .pk65-vr-n { min-width: 0; font: 600 16.5px/1.25 var(--sp-serif);", ".pk65 .pk65-vr-n { min-width: 0; font: 400 16.5px/1.25 var(--sp-type);"),
   },
   {
-    name: "B: the chart's and the table's typewriter rules are given Source Serif 4 at 600 under the page's class",
+    /* v67: the chart's half went with the chart (Package performance is Source Serif 4 throughout: pk67.test) */
+    name: "B: the open package's queries table's typewriter rule is given Source Serif 4 at 600 under the page's class",
     file: "css",
     check: (s) => {
       const c = noComments(s);
-      expect(rule(c, ".pk65 .pk63-vname")).toContain("font: 600 16.5px/1.3 var(--sp-serif)");
-      expect(rule(c, ".pk65 .pk63-vax, .pk65 .pk63-cres b, .pk65 .pk63-sg b")).toContain("font-family: var(--sp-serif); font-weight: 600");
-      expect(rule(c, ".pk65 .pk63-vtop .pk63-vd")).toContain("font: 600 12.5px/1.2 var(--sp-serif)");
       expect(rule(c, ".pk65 .pk65-qt .ql6-qn b")).toContain("font: 600 15.5px/1.3 var(--sp-serif)");
     },
     plant: (s) => s.replace(".pk65 .pk65-qt .ql6-qn b { font: 600 15.5px/1.3 var(--sp-serif); }", ".pk65 .pk65-qt .ql6-qn b { font-size: 15.5px; }"),
@@ -84,7 +82,7 @@ const LOCKS: Lock[] = [
     file: "css",
     check: (s) => {
       const c = noComments(s);
-      for (const sel of [".pk65 .pk65-vr-n", ".pk65 .pk65-gh-t b", ".pk65 .pk65-dh .pk65-name", ".pk65 .pk65-ob h3", ".pk65 .pk65-dt > b", ".pk65 .pk65-rh-f b", ".pk65 .pk65-sg b", ".pk65 .pk63-sbs-h"])
+      for (const sel of [".pk65 .pk65-vr-n", ".pk65 .pk65-gh-t b", ".pk65 .pk65-dh .pk65-name", ".pk65 .pk65-ob h3", ".pk65 .pk65-dt > b", ".pk65 .pk65-rh-f b", ".pk65 .pk65-sg b"])
         expect(rule(c, sel), sel).toMatch(/font: 600 [0-9.]+px\/[0-9.]+ var\(--sp-serif\)/);
       expect(rule(c, ".pk65 .pk65-xi")).toContain("font: 400 15.5px/1.3 var(--sp-serif)");
     },
@@ -150,7 +148,8 @@ const LOCKS: Lock[] = [
     plant: (s) => s.replace("gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fff;", "gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fbf9f5;"),
   },
   {
-    name: "C: What came back and the chart — 38 / 17, bar 28 / 14.5, verdict 24 / 13; chart 24, sort 14 / 32, figures 22, names 16.5, the pill wraps",
+    /* v67: the chart's sizes went with the chart */
+    name: "C: What came back — 38 / 17, bar 28 / 14.5, verdict 24 / 13",
     file: "css",
     check: (s) => {
       const c = noComments(s);
@@ -161,13 +160,8 @@ const LOCKS: Lock[] = [
       expect(rule(c, ".pk65 .pk65-sg b")).toContain("14.5px/1");
       expect(rule(c, ".pk65 .pk65-vd")).toContain("height: 24px");
       expect(rule(c, ".pk65 .pk65-vd")).toContain("13px/1");
-      expect(rule(c, ".pk65 .pk63-sbs-h")).toContain("24px/1.15");
-      expect(rule(c, ".pk65 .pk63-chh .pk63-sgc button")).toContain("height: 32px; font-size: 14px");
-      expect(rule(c, ".pk65 .pk63-cres b")).toContain("font-size: 22px");
-      const vd = rule(c, ".pk65 .pk63-vtop .pk63-vd");
-      for (const d of ["max-width: 100%", "height: auto", "white-space: normal"]) expect(vd, d).toContain(d);
     },
-    plant: (s) => s.replace("max-width: 100%; height: auto; min-height: 22px; padding: 3px 9px; font: 600 12.5px/1.2 var(--sp-serif); white-space: normal;", "max-width: 100%; height: auto; min-height: 22px; padding: 3px 9px; font: 600 12.5px/1.2 var(--sp-serif); white-space: nowrap;"),
+    plant: (s) => s.replace(".pk65 .pk65-rh-bar { display: flex; gap: 2px; height: 28px; }", ".pk65 .pk65-rh-bar { display: flex; gap: 2px; height: 22px; }"),
   },
 ];
 

@@ -55,8 +55,7 @@ describe("packagesV65 — the rules", () => {
     expect(W.withHow("?how=1", false)).toBe("");
     expect([W.howOn("?how=1"), W.howOn("?pkg=a&how=1"), W.howOn("?how=0"), W.howOn("")]).toEqual([true, true, false, false]);
   });
-  it("the chart's plot follows the data within 120–220, columns 150–240", () => {
-    expect([0, 1, 3, 4, 5, 6, 99].map(W.plotHeight)).toEqual([120, 120, 120, 160, 200, 220, 220]);
-    expect([W.COL_MIN, W.COL_MAX]).toEqual([150, 240]);
+  it("v67: the chart's plot and column sizes are gone with the chart", () => {
+    for (const gone of ["plotHeight", "COL_MIN", "COL_MAX"]) expect(W, gone).not.toHaveProperty(gone);
   });
 });

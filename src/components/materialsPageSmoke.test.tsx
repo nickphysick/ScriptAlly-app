@@ -314,13 +314,17 @@ describe("/queries/packages renders", () => {
     expect(html).toContain('data-pk63="asks-none">Nothing extra</p>');
     expect(html).toContain('data-pk63="extra-add" aria-expanded="false">+ Add</button>');
     expect(html).not.toContain("pk65-cfrom");
-    /* v65 Phase 5: the chart, nothing sent — the band says so, no Sort by, every column a dashed stub */
-    expect(html).toContain('<h2 id="pk63-sbs-h" class="pk63-sbs-h">All your packages, side by side</h2>');
-    expect(html).toContain('data-pk63="chart-line">No queries have gone out with a package yet</span>');
-    expect(html).not.toContain('data-pk63="sort"');
-    expect(html).toContain('data-pk63="col-none">Needs a manuscript version</span>');
-    expect(html).toContain('data-pk63="stub"');
-    expect(html).not.toContain('data-pk63="chart-seg"');
+    /* v67: Package performance, nothing sent — v63's line says so; the row: Sent 0, dashes, "Not sent yet" across two columns */
+    expect(html).not.toContain("All your packages, side by side");
+    expect(html).toContain('<h2 id="pk67-pf-h">Package performance</h2><p data-pk67="perf-line">No queries have gone out with a package yet</p>');
+    const th = [...html.matchAll(/<th scope="col"[^>]*data-pk67="th"[^>]*>(?:<button[^>]*>)?([^<]+)/g)].map((m) => m[1]);
+    expect(th).toEqual(["Package", "Sent", "Replied", "Asked for more", "What came back", "So far"]);
+    expect(html).toContain('aria-sort="descending" data-pk67="th" data-k="sent"><button type="button" aria-pressed="true" data-pk67="sort" data-k="sent">Sent');
+    expect(html).toContain('data-pk67="sent">0</td><td class="num" data-pk67="replied">–</td><td class="num" data-pk67="asked">–</td><td colSpan="2" class="pk67-pf-no" data-pk67="unsent">Not sent yet</td>');
+    expect(html).toContain('<button type="button" data-pk67="name">Standard UK</button>');
+    expect(html).toContain('data-pk67="contents">Hook-first</em>');
+    expect(html).not.toContain('data-pk67="bar"');
+    for (const gone of ['data-pk63="chart', 'data-pk63="col', 'data-pk63="stub"', "pk63-sbs"]) expect(html).not.toContain(gone);
     for (const gone of ["k62-allp", "data-pk62-tr", 'data-pk62="totals"', "lgd"]) expect(html).not.toContain(gone);
     expect(html).not.toMatch(/\d%/);
   });
@@ -383,11 +387,17 @@ describe("/queries/packages renders", () => {
     expect(html).toContain('data-pk63="verdict"');
     /* Queries it's gone with: the sortable table */
     for (const k of ["agent", "status", "sent"]) expect(html).toContain(`data-pk63="sort" data-k="${k}"`);
-    /* the chart: the band, Sort by (Most sent pressed), one stacked column, no legend */
-    expect(html).toContain('data-pk63="chart-line">3 queries sent with a package, 1 asked for more</span>');
-    expect(html).toContain('aria-pressed="true" data-k="sent">Most sent</button>');
-    expect(html).toMatch(/data-g="partial"[^>]*data-tip="Asked for a partial: 1 of 3\n[^"]+"/);
-    expect(html).not.toContain('data-pk63="stub"');
+    /* v67: Package performance — v63's line, Sent pressed, the row's figures, the bar in the stage colours, the verdict */
+    expect(html).toContain('data-pk67="perf-line">3 queries sent with a package, 1 asked for more</p>');
+    expect(html).toContain('aria-pressed="true" data-pk67="sort" data-k="sent">Sent');
+    expect(html).toContain('data-pk67="sent">3</td><td class="num" data-pk67="replied">2</td><td class="num" data-pk67="asked"><b>1</b> of 3</td>');
+    const bar = [...html.matchAll(/data-pk67="seg" data-g="(\w+)" data-n="(\d+)"/g)];
+    expect(bar.map((m) => m[1])).toEqual(["partial", "waiting", "closed"]);
+    expect(bar.reduce((n, m) => n + Number(m[2]), 0)).toBe(3);
+    expect(html).toMatch(/data-pk67="seg" data-g="partial"[^>]*data-tip="Asked for a partial: 1 of 3\n[^"]+"/);
+    expect(html).toContain('data-pk67="so-far"><span data-pk67="verdict">');
+    expect(html).toContain('data-pk67="leader">');
+    expect(html).not.toContain('data-pk67="unsent"');
     expect(html).not.toMatch(/\d%/);
   });
 });

@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { TAB_LABEL, TABS_LABEL, tabKey, tabsShown } from "../../../lib/packagesV67";
+import { LEADER_PILL, NEEDS_LETTER_OUT, PERF_COLUMNS, PERF_DEFAULT_SORT, PERF_HEADING, TAB_LABEL, TABS_LABEL, barShare, perfContents, tabKey, tabsShown } from "../../../lib/packagesV67";
 
 const SRC = resolve(__dirname, "../../..");
 const read = (p: string) => readFileSync(resolve(SRC, p), "utf8");
@@ -25,6 +25,7 @@ const rule = (css: string, sel: string): string => {
 const FILES = {
   page: "components/SubmissionPackages.tsx",
   head: "components/packages/v67/Pk67Head.tsx",
+  perf: "components/packages/v67/Pk67Perf.tsx",
   css: "components/packages/v67/pk67.css",
   css65: "components/packages/v65/pk65.css",
 } as const;
@@ -147,6 +148,93 @@ const LOCKS: Lock[] = [
     },
     plant: (s) => s.replace(".pk65 .pk67-ph {\n  position: relative;", ".pk65 .pk67-ph {\n  position: sticky; top: 0;"),
   },
+  /* ── D · Package performance ── */
+  {
+    name: "D: the page draws Pk67Perf with every live and every retired package (R1); no chart",
+    file: "page",
+    check: (s) => {
+      const c = noComments(s);
+      expect(c).toContain("const perfPkgs = useMemo(() => [...live, ...retired], [live, retired]);");
+      expect(c).toContain("<Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toDesk(p.id); }} />");
+      expect(c).not.toMatch(/Pk63Chart|chartPkgs/);
+      /* ?tab=tracking scrolls to the section (data-pk62="table"), once every collection is in */
+      expect(c).toContain('const perf = part("table");');
+      expect(c).toContain("if (!perf || !collectionsReady) return;");
+    },
+    plant: (s) => s.replace("[...live, ...retired], [live, retired]", "[...live, ...retired.filter((p) => d.info(p).counts.sent > 0)], [live, retired, d]"),
+  },
+  {
+    name: "D: v63's order and sorts — Sent / Replied / Asked for more are buttons with aria-sort, one direction; no Sort by",
+    file: "perf",
+    check: (s) => {
+      const c = noComments(s);
+      expect(c).toContain("const [sort, setSort] = useState<ChartSort>(PERF_DEFAULT_SORT);");
+      expect(c).toContain("const order = chartOrder(rows, sort, (r) => r.f);");
+      expect(c).toContain('aria-sort={on ? "descending" : "none"}');
+      expect(c).toContain('<button type="button" aria-pressed={on} data-pk67="sort" data-k={c.sort} onClick={() => setSort(c.sort!)}>{c.label}{I6.down}</button>');
+      expect(c).not.toMatch(/Sort by|ascending|CHART_SORTS/);
+      expect(c).toContain('data-pk62="table"');
+      expect(c).toContain("<p data-pk67=\"perf-line\">{chartBandLine(sentAll, askedAll)}</p>");
+    },
+    plant: (s) => s.replace("const order = chartOrder(rows, sort, (r) => r.f);", "const order = rows;"),
+  },
+  {
+    name: "D: a live name is a button that opens the package; a retired name is plain text with the Retired pill",
+    file: "perf",
+    check: (s) => {
+      const c = noComments(s);
+      expect(c).toContain('? <b data-pk67="name">{p.packageName}</b>');
+      expect(c).toContain(': <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>}');
+      expect(c).toContain('{i.retired ? <span className="pk67-rtd" data-pk67="retired">Retired</span> : null}');
+      expect(c).toContain("{i.inUse ? <UsePill /> : null}");
+      expect(c).toContain('p.id === openId ? " is-on" : ""');
+    },
+    plant: (s) => s.replace('? <b data-pk67="name">{p.packageName}</b>', '? <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>'),
+  },
+  {
+    name: "D: the row's figures — Sent, Replied, \"{asked} of {sent}\" (asked bold); the bar from STAGE_COLOURS; the verdict and the leader",
+    file: "perf",
+    check: (s) => {
+      const c = noComments(s);
+      expect(c).toContain('<td className="num" data-pk67="asked"><b>{f.asked}</b> of {f.sent}</td>');
+      expect(c).toContain("const st = STAGE_COLOURS[GROUP_STAGE[g]];");
+      expect(c).toContain('"--sg-bg": st.band, "--sg-edge": st.edge, "--sg-ink": STAGE_INK');
+      expect(c).toContain('style={{ "--share": barShare(f.sent, max) } as React.CSSProperties}');
+      expect(c).toContain("{i.verdict ? <span data-pk67=\"verdict\">{i.verdict.heading}</span> : null}");
+      expect(c).toContain('{lead === p.id ? <span className="pk63-vd" data-pk67="leader">{I6.check}{LEADER_PILL}</span> : null}');
+      expect(c).not.toMatch(/%`|"%"|\* 100/);
+    },
+    plant: (s) => s.replace("const st = STAGE_COLOURS[GROUP_STAGE[g]];", 'const st = { band: "#ccc", edge: "#bbb" };'),
+  },
+  {
+    name: "D: an unsent row — Sent 0, dashes, and across the last two columns Not sent yet or the letter it needs",
+    file: "perf",
+    check: (s) => {
+      const c = noComments(s);
+      expect(c).toContain('<td className="num" data-pk67="sent">0</td>');
+      expect(c.match(/<td className="num" data-pk67="(replied|asked)">–<\/td>/g) ?? []).toHaveLength(2);
+      expect(c).toContain('<td colSpan={2} className="pk67-pf-no" data-pk67="unsent">{p.queryLetterVersionId ? NOT_SENT : NEEDS_LETTER_OUT}</td>');
+    },
+    plant: (s) => s.replace("<td colSpan={2} className=", "<td className="),
+  },
+  {
+    name: "D: 64px below the workspace; heading 24px Source Serif 4; a white card, hairline, 14px corners; sand header 13.5px 600; bar 22px, never under 28px",
+    file: "css",
+    check: (s) => {
+      const c = noComments(s);
+      expect(rule(c, ".pk65 .pk67-pf")).toContain("margin-top: 64px");
+      expect(rule(c, ".pk65 .pk67-pf-h h2")).toContain("font: 600 24px/1.2 var(--sp-serif) !important");
+      const card = rule(c, ".pk65 .pk67-pf-c");
+      for (const d of ["border-radius: 14px", "background: #fff", "box-shadow: 0 0 0 1px rgba(28, 19, 15, .08)"]) expect(card, d).toContain(d);
+      expect(rule(c, ".pk65 .pk67-pft thead th")).toContain("background: #f1ebe0; font: 600 13.5px/1.2 var(--sp-serif)");
+      expect(rule(c, ".pk65 .pk67-pft .num")).toContain("text-align: right; font-variant-numeric: tabular-nums");
+      expect(rule(c, ".pk65 .pk67-bar")).toContain("height: 22px; width: max(28px, calc(var(--share, 1) * 100%))");
+      expect(rule(c, ".pk65 .pk67-pf-p .ql6-li")).toContain("width: 36px; height: 36px");
+      expect(rule(c, ".pk65 .pk67-pf-n > button, .pk65 .pk67-pf-n > b")).toContain("font: 600 15.5px/1.3 var(--sp-serif)");
+      expect(rule(c, ".pk65 .pk67-pf-n em")).toContain("13.5px");
+    },
+    plant: (s) => s.replace("width: max(28px, calc(var(--share, 1) * 100%))", "width: calc(var(--share, 1) * 100%)"),
+  },
   {
     name: "none of the brief's banned styles in pk67.css: no uppercase labels, no hatching, no italic notes",
     file: "css",
@@ -169,6 +257,23 @@ describe("Submission packages v67 — the words", () => {
     expect([tabKey(t, "live", "ArrowRight"), tabKey(t, "ret", "ArrowRight"), tabKey(t, "live", "ArrowLeft"), tabKey(t, "ret", "Home"), tabKey(t, "live", "End"), tabKey(t, "live", "Enter")])
       .toEqual(["ret", "live", "ret", "live", "ret", null]);
     expect(tabKey(tabsShown(0), "live", "ArrowRight")).toBe("live");
+  });
+});
+
+describe("Submission packages v67 — Package performance's words", () => {
+  it("the heading, the six columns in order, the three sorts by position, the default", () => {
+    expect(PERF_HEADING).toBe("Package performance");
+    expect(PERF_COLUMNS.map((c) => c.label)).toEqual(["Package", "Sent", "Replied", "Asked for more", "What came back", "So far"]);
+    expect(PERF_COLUMNS.map((c) => c.sort)).toEqual([null, "sent", "replied", "best", null, null]);
+    expect(PERF_DEFAULT_SORT).toBe("sent");
+  });
+  it("the line under a name; the unsent lines; the pill; the bar's share", () => {
+    expect(perfContents("Hook-first", "Draft 3")).toBe("Hook-first · Draft 3");
+    expect(perfContents(null, "Draft 3")).toBe("No letter yet · Draft 3");
+    expect(perfContents("Hook-first", null)).toBe("Hook-first");
+    expect(NEEDS_LETTER_OUT).toBe("Needs a query letter before it can go out");
+    expect(LEADER_PILL).toBe("Most asked for more");
+    expect([barShare(3, 6), barShare(6, 6), barShare(0, 6), barShare(0, 0)]).toEqual([0.5, 1, 0, 0]);
   });
 });
 
@@ -196,5 +301,15 @@ describe("Submission packages v67 — what it replaced is deleted", () => {
     const c = noComments(read(FILES.css65));
     for (const gone of ["pk65-exh", "pk66ws", "pk65-yp", "pk65-mb.is-o"]) expect(c, gone).not.toContain(gone);
     expect(existsSync(resolve(SRC, FILES.head))).toBe(true);
+  });
+  it("the chart's rules are gone from pk63.css and pk65.css; plotHeight and the chart-only words are gone", () => {
+    const c63 = noComments(read("components/packages/v63/pk63.css"));
+    const c65 = noComments(read(FILES.css65));
+    for (const gone of ["pk63-sbs", "pk63-vch", "pk63-vc", "pk63-chh", "pk63-cres", "pk63-vax", "pk63-sg"]) {
+      expect(c63, gone).not.toContain(gone);
+      expect(c65, gone).not.toContain(gone);
+    }
+    expect(read("lib/packagesV65.ts")).not.toMatch(/plotHeight|COL_MIN|COL_MAX/);
+    expect(read("lib/packagesV63.ts")).not.toMatch(/CHART_HEADING|CHART_SORTS|axisStep|chartContents|ifAskedLine/);
   });
 });

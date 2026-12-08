@@ -80,10 +80,3 @@ export function withHow(search: string, on: boolean): string {
   return s ? `?${s}` : "";
 }
 export const howOn = (search: string): boolean => new URLSearchParams(search).get(HOW_PARAM) === "1";
-
-/* ══ the chart (v63's rules; drawn as the reference) ══ */
-/** the plot's height follows the data: 40px a query, never under 120 or over 220 (the reference's `--ph`) */
-export const plotHeight = (maxSent: number): number => Math.max(120, Math.min(220, Math.max(1, maxSent) * 40));
-/** a column's width: at least 150, at most 240 (the reference's `minmax(150px, 240px)`) */
-export const COL_MIN = 150;
-export const COL_MAX = 240;

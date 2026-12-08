@@ -327,32 +327,10 @@
 }
 @container pk65desk (max-width: 460px) { .pk65 .pk65-dts { grid-template-columns: 1fr; } }
 
-/* ══ Phase 5 · "All your packages, side by side", drawn as the reference ("v71" `.rc .sbs`/`.sbt`/`.chh`/`.vch`) ══
-   v63's rules, sorts and colours are kept (Pk63Chart); the plot's height follows the data (Pk63Chart, lib/packagesV65
-   `plotHeight`); columns 150–240px wide, from the left; the card as wide as its columns, never under min(760px, 100%). */
-.pk65 .pk63-sbs { margin-top: 64px; }
-.pk65 .pk63-sbs-h { margin: 0 0 20px; font: 600 24px/1.15 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
-.pk65 .pk63-sbt { width: fit-content; max-width: 100%; min-width: min(760px, 100%); padding: 0; border-radius: 18px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -30px rgba(28, 19, 15, .45); }
-.pk65 .pk63-sbt-in { border-radius: 18px; box-shadow: none; }
-.pk65 .pk63-chh { min-height: 56px; padding: 8px 12px 8px 20px; background: #efe6d8; }
-.pk65 .pk63-vch {
-  grid-template-columns: 28px repeat(var(--n), minmax(150px, 240px)); justify-content: start; gap: 0 12px; padding: 20px 20px 20px 12px;
-  min-width: calc(12px + 28px + var(--n) * (150px + 12px) + 20px);
-}
-.pk65 .pk63-vc { padding: 8px 12px 12px; }
-.pk65 .pk63-vtop { padding-bottom: 12px; }
-/* the "Most asked for more" pill wraps inside its own column rather than running into the next */
-.pk65 .pk63-vtop .pk63-vd { max-width: 100%; height: auto; min-height: 22px; padding: 3px 9px; font: 600 12.5px/1.2 var(--sp-serif); white-space: normal; }
-.pk65 .pk63-vlab { padding-top: 14px; }
-.pk65 .pk63-cres b { font-size: 22px; }
-
 /* ══ v66 · the typewriter face used sparingly (design-refs/submission-packages-v66 "v85") ══
    Special Elite on this page: v67's title h1 "Your packages" (pk67.css; v66's header card heading is gone), and the
-   landing page's h1 and section and closing headlines — nothing else. Every other name, heading and figure is Source Serif 4 at 600, body at 400. The chart (pk63.css) and the
-   open package's queries table (Query letters' qlv6.css) set the typewriter face in their own sheets, so their faces are
-   set here, under the page's class, and those sheets are left as they are for their other readers. */
-.pk65 .pk63-vname { font: 600 16.5px/1.3 var(--sp-serif); }
-.pk65 .pk63-sob { font-size: 14px; }
-.pk65 .pk63-chh .pk63-sgc button { height: 32px; font-size: 14px; }
-.pk65 .pk63-vax, .pk65 .pk63-cres b, .pk65 .pk63-sg b { font-family: var(--sp-serif); font-weight: 600; }
+   landing page's h1 and section and closing headlines — nothing else. Every other name, heading and figure is Source
+   Serif 4 at 600, body at 400. The open package's queries table (Query letters' qlv6.css) sets the typewriter face in its
+   own sheet, so its face is set here, under the page's class, and that sheet is left as it is for its other readers.
+   (v67: the chart's face rules went with the chart.) */
 .pk65 .pk65-qt .ql6-qn b { font: 600 15.5px/1.3 var(--sp-serif); }
