@@ -113,5 +113,11 @@ The one baseline red is `todoNudgeClosePhase6.test.ts` (To-do / Analytics), not 
 
 ## 7. Where it is
 
-- Branch `submission-packages-v67` (pushed). Dev line `DEV_LINE`, bundle `DEV_BUNDLE`. DEV_CHECK
+- Branch `submission-packages-v67` (pushed), tip `8309c927f`.
+- Dev line `dev/line-…-pk65-vv12-pk66-vv121-pk67` — a fast-forward of the line dev served (`…-pk66-vv121`, 5a727459d,
+  `index-D4unyG1t.js`). Deployed from a clean checkout of the pushed tip; dev serves **`index-C6dGzNoI.js`** (hash checked
+  against the build; the page's chunk `AppRoot-VrSYmK7r.js` carries "Which packages" and "Package performance", 200).
+- `/queries/packages` on dev loads with no console errors **signed out only** (the sign-in gate). It could not be checked
+  signed in: the browser pane has no dev session, and the measured page is the emulator build of the same commit.
+- This report's own section 7 landed after the deploy as a docs-only commit on both branches (no redeploy).
 - main and prod untouched; no rules deploy.
