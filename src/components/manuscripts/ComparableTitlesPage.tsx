@@ -41,7 +41,9 @@
  * slim row (and no stored "closed" state); the page opens with the title row (comps67/CompsTitleRow67: the hawk, "Your
  * comparable titles", "How it works" as a quiet link, "+ Add a comp"); margins clamp(24px, 12.5vw, 160px). Under it the
  * tools row (comps67/CompsTools67: the Show menu as four tabs with search-blind counts; Find, Group and Sort), then the
- * workspace 28 below it: the notice when there is one, then the groups.
+ * workspace 28 below it: the notice when there is one, then the groups. The Scout is the second section, 64 below the
+ * last card (comps67/CompsScout67: a heading, a line, a white card with the words and a drawn picture; v61's slim row and
+ * its example are deleted).
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -71,7 +73,6 @@ import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsScout61 } from "./comps57/CompsScout61";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
 import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
@@ -94,6 +95,7 @@ import "../letters/v7/qlv7.css";
 import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead57 } from "./comps57/compsCopy57";
 import { CompsTitleRow67 } from "./comps67/CompsTitleRow67";
 import { CompsTools67 } from "./comps67/CompsTools67";
+import { CompsScout67 } from "./comps67/CompsScout67";
 import { tabInForce67, tabs67 } from "./comps67/compsTabs67";
 import "./comps67/comps67.css";
 
@@ -530,7 +532,7 @@ export const ComparableTitlesPage: React.FC<{
                 onAdd={full ? null : openAdd}
               />
             </div>
-            <CompsScout61 asked={scoutAsked} onTell={toggleScout} />
+            <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
         {empty || listed ? <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}

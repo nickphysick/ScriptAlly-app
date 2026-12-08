@@ -6,6 +6,8 @@
  *    search does not reach them); an empty tab is absent ("All" never is); a chosen tab that empties falls back to "All".
  *    The tools row is a tablist with one Tab stop, `aria-selected` and `aria-controls` the library; Find, Group and Sort
  *    keep every option; no Show menu.
+ * R8 (unit): the Scout — "The Scout" (an h2), "Coming soon", one line; the card's words and one button, wired to `asked`;
+ *    the picture is aria-hidden and holds no button, link or input; no "See an example" and none of v61's example.
  */
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,7 +18,8 @@ import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { GROUPS46, SORTS46, filter46, type Item46 } from "../../../lib/compsLibrary46";
 import { tabInForce67, tabs67 } from "./compsTabs67";
 import { CompsTools67 } from "./CompsTools67";
-import { LIBRARY_ID67 } from "./compsCopy67";
+import { LIBRARY_ID67, SCOUT_TEXT67 } from "./compsCopy67";
+import { CompsScout67 } from "./CompsScout67";
 
 const item = (key: keyof typeof SEEDED, where: CompRow["where"]): Item46 => {
   const comp = SEEDED[key];
@@ -67,5 +70,27 @@ describe("R3/R4 (unit) · the tools row", () => {
     for (const s of SORTS46) expect(html).toContain(`>${s.label}</option>`);
     expect(html).not.toContain('data-cp="show"');
     expect(html).not.toMatch(/Showing \d+ of/);
+  });
+});
+
+describe("R8 (unit) · the Scout as the second section", () => {
+  const html = renderToStaticMarkup(<CompsScout67 asked={false} onTell={() => undefined} />);
+  it("the heading, the pill and the line; the card's words and its one button", () => {
+    expect(html).toMatch(/<h2 id="cp67-scout-h" class="cp67-s-t" data-cp="scout-title">The Scout<\/h2><span class="cp67-soon" data-cp="scout-soon">Coming soon<\/span>/);
+    expect(html).toContain('data-cp="scout-line">Finds recent books, films and shows like yours.</p>');
+    expect(html).toContain(`data-cp="scout-text">${SCOUT_TEXT67}</p>`);
+    expect(html).toContain('aria-pressed="false">Tell me when it’s ready</button>');
+    expect(renderToStaticMarkup(<CompsScout67 asked onTell={() => undefined} />)).toContain('aria-pressed="true">We’ll let you know</button>');
+  });
+  it("the picture is hidden from the tree and has nothing to press; the find is fixed", () => {
+    const pic = html.slice(html.indexOf('data-cp="scout-picture"'));
+    expect(html).toMatch(/aria-hidden="true" data-cp="scout-picture"/);
+    expect(pic).not.toMatch(/<(button|a|input|select|textarea)[\s>]|tabindex=/);
+    expect(pic).toContain("<b>Harbour Lights Out</b><em>Tess Cavanagh · 2025</em>");
+    expect(pic.match(/class="cp67-sp-g"/g)).toHaveLength(4);
+    expect(pic).toMatch(/Verified[\s\S]*aria-label="Shares 9 of 10"/);
+  });
+  it("none of v61's example: no See an example, Why it matches, Add to my list, Query now, Example only or 1 of 5", () => {
+    for (const gone of ["See an example", "Hide the example", "Why it matches", "Add to my list", "Query now", "Example only", "1 of 5", "Looks through the last five years"]) expect(html).not.toContain(gone);
   });
 });

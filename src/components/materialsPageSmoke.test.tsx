@@ -224,10 +224,11 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
     expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
-    /* RE-POINTED (comps v61, 7 Dec): no podium; the Scout is one slim row after the library, its example shut */
+    /* RE-POINTED (comps v67, 8 Dec): no podium; the Scout is the second section after the workspace: its heading, the
+       line, then the card with the words, the button and the drawn picture; no "See an example" */
     expect(html, "the podium is still on the page").not.toMatch(/The podium|data-cp="podium/);
-    expect(html, "the Scout is not the slim row after the library").toMatch(/data-cp="library"[\s\S]*data-cp="scout"[^>]*><div class="cp61-sr" data-cp="scout-row">/);
-    expect(html, "the Scout's example is open on arrival").not.toContain('data-cp="scout-x"');
+    expect(html, "the Scout is not the second section").toMatch(/data-cp="workspace"[\s\S]*data-cp="library"[\s\S]*<section class="cp67-scout"[^>]*data-cp="scout"><div class="cp67-s-h"><h2[^>]*>The Scout<\/h2>/);
+    expect(html, "the Scout still has v61's example link").not.toContain('data-cp="scout-ex"');
     expect(html, "the v46 side column is still on the page").not.toMatch(/cp46-side|cp46-podc|cp46-pmark/);
     expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");
     expect(html, "v32's Comp-pendium is still on the page").not.toContain("The Comp-pendium");

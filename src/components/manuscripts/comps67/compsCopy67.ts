@@ -22,3 +22,15 @@ export const TABS_LABEL67 = "Which comps";
 export const FIND_PLACEHOLDER67 = "Find a comp";
 /** the library's id, which every tab controls */
 export const LIBRARY_ID67 = "cp67-library";
+
+/* ── the Scout, the page's second section ── */
+export const SCOUT_TITLE67 = "The Scout";
+export const SCOUT_SOON67 = "Coming soon";
+export const SCOUT_LINE67 = "Finds recent books, films and shows like yours.";
+export const SCOUT_TEXT67 = "It looks through the last five years, checks every title is real, and measures each one against your manuscript. You choose what joins your list.";
+export const SCOUT_TELL67 = "Tell me when it’s ready";
+export const SCOUT_TOLD67 = "We’ll let you know";
+/** the Scout's drawing (the ref's SCOUT_SRC is this drawing at 420 px) */
+export const SCOUT_ART67 = "/images/contact/discover-binoculars-bird.webp";
+/** the one find lifted out of the pile: the ref's sample, fixed, never live data. Its ring is its own figure, not a match. */
+export const SCOUT_FIND67 = { title: "Harbour Lights Out", author: "Tess Cavanagh", year: 2025, n: 9, of: 10 } as const;
