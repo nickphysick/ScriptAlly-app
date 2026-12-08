@@ -160,10 +160,6 @@
    only, so its line does not move: the row aligns its items to the centre) */
 .cp57-layer .ql7-rln .ql7-sea[data-ql7="see"] { padding: 4px 0; }
 
-/* Phase 5: day one keeps v46's three steps (CompsFirst46) under the plain header. The page borrows `.ql5p`, whose
-   heading-and-paragraph reset (qlv5.css, `margin: 0`) ties with v46's foot-line rule and wins on order: restate it. */
-.cp57.ql5p .cp46-first-in > p { margin-top: 32px; }
-
 /* ══ Comparable titles v61 (7 Dec; design-refs/comps-v61/comparable-titles-v61.html) ══════════════════════════════════
    Phase 1 — no page header: the explainer leads (the ref's `.ex.hero`), closed it is one slim row (`.exs`); 160 margins.
    ⚠️ THE SIZES ARE THE REF'S AND SMALLER THAN THE REST OF THE APP ON PURPOSE (the brief: "do not correct them").

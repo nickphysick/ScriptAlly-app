@@ -16,7 +16,8 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
-import { noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
+import { noticeLead57, NOTICE_REST57 } from "./compsCopy57";
+import { HERO_H67, HERO_LINE67 } from "../comps67/compsCopy67";
 import { CompsLibrary57 } from "./CompsLibrary57";
 
 const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
@@ -117,8 +118,8 @@ describe("the card is one button, with none of v46/v51's parts", () => {
 
 describe("v61: the opening card's words (v67: the landing page's hero), and the notice", () => {
   it("the opening card's words, exactly as the brief gives them", () => {
-    expect(OPEN_HEADING61).toBe("Comparable titles help position your book in the market");
-    expect(OPEN_LINE61).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
+    expect(HERO_H67).toBe("Comparable titles help position your book in the market");
+    expect(HERO_LINE67).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
   });
   it("the notice's words", () => {
     expect(`${noticeLead57("First go", 5)} ${NOTICE_REST57}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned, so they count.");

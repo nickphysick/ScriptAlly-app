@@ -72,9 +72,7 @@ import type { CoverChange } from "./CompForm";
 import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib/compCover";
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
-import { CompsHowPop30 } from "./comps30/CompsHow30";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
-import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
 import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
 import { RESULT_GROUPS, resultGroupOf } from "../../lib/queryLetters";
@@ -96,6 +94,8 @@ import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead5
 import { CompsTitleRow67 } from "./comps67/CompsTitleRow67";
 import { CompsTools67 } from "./comps67/CompsTools67";
 import { CompsScout67 } from "./comps67/CompsScout67";
+import { CompsLanding67 } from "./comps67/CompsLanding67";
+import { useHowItWorks } from "../materials/useHowItWorks";
 import { tabInForce67, tabs67 } from "./comps67/compsTabs67";
 import "./comps67/comps67.css";
 
@@ -127,8 +127,6 @@ export const ComparableTitlesPage: React.FC<{
   const [why, setWhy] = useState(false);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
-  /** the "How it works" pop-up, from the header */
-  const [how, setHow] = useState(false);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
   const seq = useRef(0);
@@ -213,7 +211,7 @@ export const ComparableTitlesPage: React.FC<{
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || how || !!detailRow || why;
+  const anyLayer = !!drawer || !!picker || !!detailRow || why;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -472,7 +470,25 @@ export const ComparableTitlesPage: React.FC<{
   const isEmpty = comps.length === 0;
   const empty = !loading && !!activeMs && isEmpty;
   const listed = !loading && !!activeMs && !isEmpty;
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setHow(false); setPicker({ letterId, forKey }); };
+  /* v67 Phase 4: "How it works" is the landing page in place of the page (materials/useHowItWorks: `?how=1`, one history
+     entry; Escape, Back and the way back return with the scroll position and focus on the title row's link). Only with
+     comps: with none the landing page IS the page, and `?how=1` is ignored. The scroller is the nearest ancestor that
+     really scrolls (Submission packages found `.wpg-scroll` is not always it). */
+  const howBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  const hw = useHowItWorks({
+    path: COMPS_ROUTE, active: routeActive, allowed: listed, howRef: howBtn, backRef: backBtn,
+    scroller: () => {
+      for (let el = pageRef.current?.parentElement ?? null; el; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight) return el;
+      }
+      return pageRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null;
+    },
+  });
+  /* the page's keys stand down while the landing page is up */
+  overlayRef.current = anyLayer || hw.open;
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setPicker({ letterId, forKey }); };
   const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailTab("comp"); setDetailKey(key); };
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
@@ -510,10 +526,12 @@ export const ComparableTitlesPage: React.FC<{
       <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
         {/* Only a writer with no manuscript at all still gets the plain header's title (there is nothing to list). */}
         {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
-        {/* v67: the title row, the page's only visible h1 (day one, until Phase 4's landing page, keeps v46's steps under it) */}
-        {empty || listed ? <CompsTitleRow67 onHow={() => setHow(true)} onAdd={addComp} /> : null}
-        {empty ? <CompsFirst46 /> : null}
-        {listed ? (
+        {/* v67: with no comps the landing page is the whole page; with comps, "How it works" swaps it in for the page */}
+        {empty ? <CompsLanding67 mode="day-one" onAdd={addComp} /> : null}
+        {listed && hw.open ? <CompsLanding67 mode="how" onAdd={() => { hw.close("none"); addComp(); }} onBack={() => hw.close()} backRef={backBtn} /> : null}
+        {/* the title row, the page's only visible h1 */}
+        {listed && !hw.open ? <CompsTitleRow67 onHow={hw.show} onAdd={addComp} howRef={howBtn} /> : null}
+        {listed && !hw.open ? (
           <>
             <CompsTools67 tabs={tabs} tab={tab} onTab={setShow} find={find} findRef={findRef} onFind={setFind}
               group={group} onGroup={setGroup} sort={sort} onSort={setSort} />
@@ -578,7 +596,6 @@ export const ComparableTitlesPage: React.FC<{
             onNewVersion={(letterId) => void newVersion(letterId)}
             onOpenPackages={() => { setPicker(null); onNavigate?.("manuscripts", "Submission packages"); }}
           />
-          <CompsHowPop30 open={routeActive && how && (listed || empty)} onClose={() => setHow(false)} />
         </>
       )}
     </WorkspacePageGrid>

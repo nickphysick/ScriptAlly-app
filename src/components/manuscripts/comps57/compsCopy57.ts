@@ -22,8 +22,3 @@ export const noticeLead57 = (name: string, queries: number): string =>
   `${name} went out with ${queries === 1 ? "1 query" : `${queries} queries`} and no comps recorded.`;
 export const NOTICE_REST57 = "Say which comps it mentioned, so they count.";
 export const NOTICE_BUTTON57 = "Choose its comps";
-
-/* ── v61's opening card, kept for v67's landing page hero (Phase 4 moves them) ── */
-export const OPEN_HEADING61 = "Comparable titles help position your book in the market";
-/** As written in the brief, hyphen and no full stop included. */
-export const OPEN_LINE61 = "Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best";

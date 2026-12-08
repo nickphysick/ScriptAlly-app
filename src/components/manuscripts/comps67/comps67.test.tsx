@@ -94,3 +94,41 @@ describe("R8 (unit) · the Scout as the second section", () => {
     for (const gone of ["See an example", "Hide the example", "Why it matches", "Add to my list", "Query now", "Example only", "1 of 5", "Looks through the last five years"]) expect(html).not.toContain(gone);
   });
 });
+
+/* Phase 4 (unit): the landing page. Day one: hero (the one h1, "+ Add your first comp", "How it works"), the five key
+   checks (the match function's own labels) round the example, three steps, the closing band; no way back. How it works:
+   the way back first, the hero's one button "+ Add a comp", the end band's own words. Every picture is aria-hidden. */
+import { CompsLanding67, KEY_LABELS67 } from "./CompsLanding67";
+import { END_H67, GOOD_WHY67, HERO_H67, STEPS67 } from "./compsCopy67";
+
+describe("Phase 4 (unit) · the landing page", () => {
+  it("the five checks are the match function's own labels, in its order", () => {
+    expect(KEY_LABELS67).toEqual([
+      "Same genre as your book", "Same age category", "Came out in the last five years",
+      "Did well, without being a household name", "Shares at least half",
+    ]);
+    expect(GOOD_WHY67).toHaveLength(5);
+  });
+  it("day one", () => {
+    const html = renderToStaticMarkup(<CompsLanding67 mode="day-one" onAdd={() => {}} />);
+    expect(html).toContain(`<h1 id="cp67-lp-h" data-cp="lp-h1">${HERO_H67}</h1>`);
+    expect((html.match(/<h1[\s>]/g) ?? []).length).toBe(1);
+    expect(html).toMatch(/data-cp="lp-add"[^>]*>\+ Add your first comp<\/button><button[^>]*data-cp="lp-how"[^>]*>How it works<\/button>/);
+    expect(html).not.toContain('data-cp="back"');
+    const checks = [...html.matchAll(/data-cp="lp-check">([^<]*)</g)].map((m) => m[1]);
+    expect(checks).toEqual([...KEY_LABELS67]);
+    expect(html).toMatch(/data-cp="lp-diagram"><ul class="cp67-lan-s">(?:(?!<\/ul>)[\s\S])*<\/ul><div class="cp67-lan-k" aria-hidden="true" data-cp="lp-example">/);
+    expect((html.match(/data-cp="lp-step"/g) ?? []).length).toBe(STEPS67.length);
+    expect(html).toContain(END_H67["day-one"]);
+    /* every picture is aria-hidden: the example, the three drawings, the hawk (alt="") */
+    expect((html.match(/class="cp67-lpp" aria-hidden="true"/g) ?? []).length).toBe(3);
+    expect(html).toMatch(/<img src="[^"]+" alt="" [^>]*data-cp="lp-art"/);
+  });
+  it("How it works", () => {
+    const html = renderToStaticMarkup(<CompsLanding67 mode="how" onAdd={() => {}} onBack={() => {}} />);
+    expect(html).toMatch(/<div class="cp67-lp is-how" data-cp="landing" data-mode="how"><div class="cp67-lp-back"><button type="button" data-cp="back">/);
+    expect(html).toMatch(/data-cp="lp-add"[^>]*>\+ Add a comp<\/button><\/div>/);
+    expect(html).not.toContain('data-cp="lp-how"');
+    expect(html).toContain(END_H67.how);
+  });
+});
