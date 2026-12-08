@@ -129,64 +129,16 @@
   .pk65 .pk65-fc { font-size: 13.5px; }
 }
 
-/* ══ Phase 3 · the header card, "Your packages", the list — the reference's "v72", "v74", "v76", "v77", "v78", "v79" ══ */
-/* the explainer card as the header: white, raised, the words on one line each, the buttons beside them or beneath */
-/* v66 (design-refs/submission-packages-v66 "v88"): the hawk breaks out of the card. It stands 26px in from the card's left
-   edge, 174px tall, its bottom 3px above the card's bottom so its whole ground shadow sits inside the card; the stack of
-   boxes rises above the card's top. The card does not clip it. The words start 24px to its right (26 + 132 + 24 = 182). */
-.pk65 .pk65-ws { container: pk66ws / inline-size; }
-.pk65 .mex.pk65-exh {
-  position: relative; overflow: visible; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 24px; min-height: 104px;
-  margin: 94px 0 0; padding: 20px 28px 20px 182px; border-radius: 18px;
-  background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .07), 0 18px 32px -24px rgba(28, 19, 15, .5);
-}
-/* decorative (alt=""); flipped by ExplainerCard's `.is-mirrored` (transform: scaleX(-1)), never by a flipped file */
-.pk65 .mex.pk65-exh .mex-img {
-  position: absolute; left: 26px; bottom: 3px; z-index: 2; width: auto; height: 174px; margin: 0;
-  pointer-events: none; user-select: none;
-}
-.pk65 .mex.pk65-exh .mex-in { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; }
-.pk65 .mex.pk65-exh .mex-t { flex: 0 0 auto; min-width: auto; max-width: 100%; }
-.pk65 .mex.pk65-exh .mex-t > .mex-h { font-size: 22px !important; line-height: 1.25 !important; white-space: nowrap; }
-.pk65 .mex.pk65-exh .mex-t > .mex-p { margin-top: 4px; font-size: 15.5px; white-space: nowrap; }
-.pk65 .mex.pk65-exh .mex-b { flex: none; display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 1100px) {
-  .pk65 .mex.pk65-exh .mex-t { flex: 1 1 auto; }
-  .pk65 .mex.pk65-exh .mex-t > .mex-h, .pk65 .mex.pk65-exh .mex-t > .mex-p { white-space: normal; }
-}
-/* (after the base rules: a container query adds no specificity) the space above the card keeps the top of the drawing 16px or more below the top of the sheet: v65's 28px and 66px more
-   while the buttons sit beside the words (94: a 104px card has 73px of the hawk above it, which then stands 21px down, as in
-   the reference), 30px more once they drop beneath (58: a 149px card, 28px above it, 30px down). The reference's 66 / 30
-   replace a 28px margin on a sheet with 28px of padding; this sheet has none, so the same drawing-to-sheet distances
-   need 94 / 58 here (measured: pk66.measure N2).
-   The reference switches at 1400; here the switch is the card's own width (1000px, the reference's card at 1400), and
-   below it the buttons are made to drop, so the 58px never meets a short card. Above it they fit with room to spare
-   (pk66.measure N2); if a font ever made them drop there, the card would only have more room above it, never less. */
-@container pk66ws (max-width: 1000px) {
-  .pk65 .mex.pk65-exh { margin-top: 58px; }
-  .pk65 .mex.pk65-exh .mex-b { flex-basis: 100%; }
-}
+/* ══ Phase 3 · the list — the reference's "v76", "v77", "v78", "v79" ══
+   v67 (design-refs/submission-packages-v67): the header card ("v72", v66's "v88" break-out hawk, its 94 / 58px and the
+   `pk66ws` container) and "Your packages" with its links ("v74") are gone; the title row and tabs are pk67.css. */
 .pk65 .pk65-mb {
   display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
   font: 600 15px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
 .pk65 .pk65-mb.is-p { background: var(--sp-anthracite); color: #fff; }
 .pk65 .pk65-mb.is-p:hover { background: #1f2c40; }
-.pk65 .pk65-mb.is-o { background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
-.pk65 .pk65-mb.is-o:hover { background: #f1f3f6; }
 .pk65 .pk65-mb:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-
-/* "Your packages": a heading on the page, then "{n} live" and "{n} retired" — the one showing bold, the other a link */
-.pk65 .pk65-yp { margin-top: 36px; }
-.pk65 .pk65-yp h2 { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
-.pk65 .pk65-yp p { display: flex; gap: 14px; margin: 4px 0 0; }
-.pk65 .pk65-yp button {
-  padding: 0; border: 0; background: none; font: 400 14.5px/1.4 var(--sp-serif); color: #5b4f47; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c9bfb0;
-}
-.pk65 .pk65-yp button:hover { color: var(--sp-ink); text-decoration-color: var(--sp-ink); }
-.pk65 .pk65-yp button[aria-pressed="true"] { font-weight: 600; color: var(--sp-ink); text-decoration: none; cursor: default; }
-.pk65 .pk65-yp button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 
 /* the workspace: the list beside the open package */
 .pk65 .pk65-dk { display: grid; grid-template-columns: minmax(300px, 348px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 22px; }
@@ -395,8 +347,8 @@
 .pk65 .pk63-cres b { font-size: 22px; }
 
 /* ══ v66 · the typewriter face used sparingly (design-refs/submission-packages-v66 "v85") ══
-   Special Elite on this page: the header card's heading, and the landing page's h1 and section and closing headlines —
-   nothing else. Every other name, heading and figure is Source Serif 4 at 600, body at 400. The chart (pk63.css) and the
+   Special Elite on this page: v67's title h1 "Your packages" (pk67.css; v66's header card heading is gone), and the
+   landing page's h1 and section and closing headlines — nothing else. Every other name, heading and figure is Source Serif 4 at 600, body at 400. The chart (pk63.css) and the
    open package's queries table (Query letters' qlv6.css) set the typewriter face in their own sheets, so their faces are
    set here, under the page's class, and those sheets are left as they are for their other readers. */
 .pk65 .pk63-vname { font: 600 16.5px/1.3 var(--sp-serif); }

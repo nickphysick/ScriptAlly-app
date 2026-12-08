@@ -55,32 +55,17 @@ const LOCKS: Lock[] = [
     },
     plant: (s) => s.replace("${PK65_MARGINS}", "${MATERIALS_MARGINS}"),
   },
+  /* v67 retired two locks here: "the card is the header" and "M2: heading and line hold one line each" — the header card
+     is gone. Their successors (the title row, no ExplainerCard, no stored dismissal read, no page header) are
+     packages/v67/pk67.test.ts. */
   {
-    name: "the card is the header: ExplainerCard with its two buttons, never closed, no page header, no stored dismissal read",
+    name: "the page reads no stored dismissal and draws no MaterialsPageHeader or v64 toolbar",
     file: "page",
     check: (s) => {
       const c = noComments(s);
-      const card = c.slice(c.indexOf("<ExplainerCard "), c.indexOf("/>", c.indexOf("</>} ")) + 2);
-      expect(card).toContain('className="pk65-exh"');
-      expect(card).toContain("aside={<>");
-      expect(card).not.toContain("onClose");
-      expect(card.indexOf('data-pk65="how"')).toBeLessThan(card.indexOf('data-pk65="new"'));
-      for (const gone of ["<MaterialsPageHeader", "lib/explainerCard", "useExplainerCard", "Pk64Toolbar", "role=\"tablist\""]) expect(c).not.toContain(gone);
+      for (const gone of ["<MaterialsPageHeader", "lib/explainerCard", "useExplainerCard", "Pk64Toolbar"]) expect(c).not.toContain(gone);
     },
-    plant: (s) => s.replace('<ExplainerCard className="pk65-exh"', '<ExplainerCard onClose={() => {}} className="pk65-exh"'),
-  },
-  {
-    name: "M2: heading and line hold one line each above 1100, and may wrap only at 1100 and below",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .mex.pk65-exh .mex-t > .mex-h")).toContain("white-space: nowrap");
-      expect(rule(c, ".pk65 .mex.pk65-exh .mex-t > .mex-p")).toContain("white-space: nowrap");
-      expect(rule(c, ".pk65 .mex.pk65-exh .mex-in")).toContain("flex-wrap: wrap");
-      expect(c).not.toMatch(/\.mex-[hp][^{]*\{[^}]*text-overflow: ellipsis/);
-    },
-    /* v66: the line is 15.5px with a 4px top margin (re-pointed; the check itself is unchanged) */
-    plant: (s) => s.replace(".pk65 .mex.pk65-exh .mex-t > .mex-p { margin-top: 4px; font-size: 15.5px; white-space: nowrap; }", ".pk65 .mex.pk65-exh .mex-t > .mex-p { margin-top: 4px; font-size: 15.5px; }"),
+    plant: (s) => s.replace('import { WorkspacePageGrid }', 'import { useExplainerCard } from "../lib/explainerCard";\nimport { WorkspacePageGrid }'),
   },
   {
     name: "M3: only the list is sticky (and the back button on How it works); it scrolls itself inside the port",

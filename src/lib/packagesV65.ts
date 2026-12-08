@@ -10,22 +10,13 @@
  */
 import { askedOfSent } from "./packagesV63";
 
-/* ══ the page ══ */
-/** P2: the page keeps a visually hidden h1 (the card's heading is an h2) */
-export const PAGE_H1 = "Submission packages";
-
-/* ══ the header card (the explainer card, never closed on this page) ══ */
-export const CARD_LABEL = "Submission packages";
-export const CARD_HEADING = "Bundle your materials into a package";
-export const CARD_LINE = "Then attach them to queries and see which combinations get results";
+/* ══ the page's two controls (v67: in the title row; v65's header card and hidden h1 are gone) ══ */
 export const HOW_BUTTON = "How it works";
 export const NEW_BUTTON = "+ New package";
 export const FIRST_BUTTON = "+ Create your first package";
 
-/* ══ "Your packages" ══ */
+/* ══ "Your packages" (v67: the page's h1; the "{n} live" / "{n} retired" links became the Live / Retired tabs) ══ */
 export const YOURS_HEADING = "Your packages";
-export const liveLink = (n: number): string => `${n} live`;
-export const retiredLink = (n: number): string => `${n} retired`;
 /** the first ghost tile: a working button */
 export const GHOST_NEW = "New package";
 export const GHOST_NEW_LINE = "Try a different letter, version or synopsis";

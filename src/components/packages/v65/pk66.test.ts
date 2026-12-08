@@ -38,16 +38,8 @@ const typeSelectors = (css: string) => [...noComments(css).matchAll(/([^{}]+)\{[
 
 const LOCKS: Lock[] = [
   /* ── A · the hawk ── */
-  {
-    name: "A: the card draws HAWK_STANDING_FULL, flipped by `mirrored` (scaleX on the image, never a flipped file)",
-    file: "page",
-    check: (s) => {
-      expect(s).toContain('<ExplainerCard className="pk65-exh"');
-      expect(s).toMatch(/art=\{\{ src: HAWK_STANDING_FULL, mirrored: true \}\}/);
-      expect(s).not.toMatch(/\bHAWK_STANDING\b(?!_FULL)/);
-    },
-    plant: (s) => s.replace("art={{ src: HAWK_STANDING_FULL, mirrored: true }}", "art={{ src: HAWK_STANDING_FULL }}"),
-  },
+  /* v67 retired "A: the card draws HAWK_STANDING_FULL, flipped by `mirrored`": the card is gone; the hawk is the title
+     row's own image, flipped in CSS (packages/v67/pk67.test.ts). */
   {
     name: "A: HAWK_STANDING keeps its file; HAWK_STANDING_FULL names the pack's full drawing",
     file: "v43",
@@ -57,36 +49,8 @@ const LOCKS: Lock[] = [
     },
     plant: (s) => s.replace('HAWK_STANDING = "/images/packages/packages-hawk-standing.png"', 'HAWK_STANDING = "/images/packages/packages-hawk-standing-full.png"'),
   },
-  {
-    name: "A: the hawk breaks out — absolute, 26px in, bottom 3px, 174px tall, the card unclipped, min 104px, words from 182px",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      const card = rule(c, ".pk65 .mex.pk65-exh");
-      for (const d of ["position: relative", "overflow: visible", "min-height: 104px", "margin: 94px 0 0", "padding: 20px 28px 20px 182px"]) expect(card, d).toContain(d);
-      const img = rule(c, ".pk65 .mex.pk65-exh .mex-img");
-      for (const d of ["position: absolute", "left: 26px", "bottom: 3px", "width: auto", "height: 174px", "pointer-events: none"]) expect(img, d).toContain(d);
-      expect(img).not.toMatch(/filter|drop-shadow|transform/);
-      expect(c).not.toMatch(/\.pk65-exh[^{]*\{[^}]*overflow: (hidden|clip)/);
-    },
-    plant: (s) => s.replace("position: absolute; left: 26px; bottom: 3px;", "position: absolute; left: 26px; bottom: -6px;"),
-  },
-  {
-    name: "A: 58px above the card (not 94) only where the buttons are made to drop (the card 1000px wide or less)",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .pk65-ws")).toContain("container: pk66ws / inline-size");
-      const q = c.slice(c.indexOf("@container pk66ws (max-width: 1000px) {"));
-      expect(q.length, "the container query").toBeGreaterThan(40);
-      const body = q.slice(0, q.indexOf("\n}"));
-      expect(body).toContain(".pk65 .mex.pk65-exh { margin-top: 58px; }");
-      expect(body).toContain(".pk65 .mex.pk65-exh .mex-b { flex-basis: 100%; }");
-      /* after the base `.mex-b { flex: none }` (a container query adds no specificity) */
-      expect(c.indexOf("@container pk66ws")).toBeGreaterThan(c.indexOf(".pk65 .mex.pk65-exh .mex-b { flex: none;"));
-    },
-    plant: (s) => s.replace("  .pk65 .mex.pk65-exh .mex-b { flex-basis: 100%; }\n", ""),
-  },
+  /* v67 retired "A: the hawk breaks out" and "A: 58px above the card": the card, its 94 / 58px and the `pk66ws` container
+     are gone (pk67.test locks the title row's hawk; pk67.measure T2 measures it). */
   {
     name: "N8: ExplainerCard is untouched by v66 — it still draws `art` as one decorative image, mirrored by class",
     file: "card",
@@ -120,7 +84,7 @@ const LOCKS: Lock[] = [
     file: "css",
     check: (s) => {
       const c = noComments(s);
-      for (const sel of [".pk65 .pk65-yp h2", ".pk65 .pk65-vr-n", ".pk65 .pk65-gh-t b", ".pk65 .pk65-dh .pk65-name", ".pk65 .pk65-ob h3", ".pk65 .pk65-dt > b", ".pk65 .pk65-rh-f b", ".pk65 .pk65-sg b", ".pk65 .pk63-sbs-h"])
+      for (const sel of [".pk65 .pk65-vr-n", ".pk65 .pk65-gh-t b", ".pk65 .pk65-dh .pk65-name", ".pk65 .pk65-ob h3", ".pk65 .pk65-dt > b", ".pk65 .pk65-rh-f b", ".pk65 .pk65-sg b", ".pk65 .pk63-sbs-h"])
         expect(rule(c, sel), sel).toMatch(/font: 600 [0-9.]+px\/[0-9.]+ var\(--sp-serif\)/);
       expect(rule(c, ".pk65 .pk65-xi")).toContain("font: 400 15.5px/1.3 var(--sp-serif)");
     },
@@ -128,12 +92,11 @@ const LOCKS: Lock[] = [
   },
   /* ── C · the sizes ── */
   {
-    name: "C: header card — heading 22px, line 15.5px, buttons 40px / 15px / 10px",
+    /* v67: the header card's heading and line are gone; the filled button keeps its v66 size in the title row */
+    name: "C: + New package — 40px / 15px / 10px",
     file: "css",
     check: (s) => {
       const c = noComments(s);
-      expect(rule(c, ".pk65 .mex.pk65-exh .mex-t > .mex-h")).toContain("font-size: 22px !important");
-      expect(rule(c, ".pk65 .mex.pk65-exh .mex-t > .mex-p")).toContain("font-size: 15.5px");
       const b = rule(c, ".pk65 .pk65-mb");
       for (const d of ["height: 40px", "border-radius: 10px", "font: 600 15px/1 var(--sp-serif)"]) expect(b, d).toContain(d);
     },
@@ -245,6 +208,7 @@ describe("Submission packages v66 — N8: nothing else changes", () => {
       }
     };
     walk(SRC);
-    expect(hits.sort()).toEqual(["components/SubmissionPackages.tsx", "lib/packagesV43.ts"]);
+    /* v67: the hawk moved from the page's card into the page's title row (packages/v67/Pk67Head) — still only this page */
+    expect(hits.sort()).toEqual(["components/packages/v67/Pk67Head.tsx", "lib/packagesV43.ts"]);
   });
 });

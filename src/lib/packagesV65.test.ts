@@ -8,17 +8,9 @@ import { describe, it, expect } from "vitest";
 import * as W from "./packagesV65";
 
 describe("packagesV65 — the words", () => {
-  it("the header card's words are the brief's", () => {
-    expect([W.CARD_HEADING, W.CARD_LINE, W.HOW_BUTTON, W.NEW_BUTTON]).toEqual([
-      "Bundle your materials into a package",
-      "Then attach them to queries and see which combinations get results",
-      "How it works",
-      "+ New package",
-    ]);
-    expect(W.PAGE_H1).toBe("Submission packages");
-  });
-  it("the live and retired links count", () => {
-    expect([W.liveLink(1), W.liveLink(4), W.retiredLink(0), W.retiredLink(2)]).toEqual(["1 live", "4 live", "0 retired", "2 retired"]);
+  it("the title row's words are the brief's (v67: the card's words and the live / retired links are gone)", () => {
+    expect([W.YOURS_HEADING, W.HOW_BUTTON, W.NEW_BUTTON]).toEqual(["Your packages", "How it works", "+ New package"]);
+    for (const gone of ["PAGE_H1", "CARD_LABEL", "CARD_HEADING", "CARD_LINE", "liveLink", "retiredLink"]) expect(W, gone).not.toHaveProperty(gone);
   });
   it("the group headings and their tips", () => {
     expect([W.GOES_HEADING, W.ASKS_HEADING]).toEqual(["Goes with every query", "If the agent asks"]);

@@ -11,7 +11,10 @@
  *   How it works, once there are packages: the same landing page in place of the workspace at `?how=1`
  *   (Pk65Landing mode="how"); Back, Escape and the browser's Back return, restoring scroll and focus.
  * v66 (7 Dec; ref design-refs/submission-packages-v66/): the hawk stands outside the card on its left, flipped to face the
- *   words (HAWK_STANDING_FULL, `mirrored`: pk65.css places it), and the page takes the simpler type scale. Look only.
+ *   words (the full standing drawing, `mirrored`), and the page takes the simpler type scale. Look only.
+ * v67 (8 Dec; ref design-refs/submission-packages-v67/): the header card and "Your packages" with its links are gone. A
+ *   plain title row on the page (Pk67Head: the hawk, the one visible h1 "Your packages", How it works as a quiet link,
+ *   + New package) and Live / Retired as a tablist under it; the desk is the tabs' panel. Nothing above the list sticks.
  * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and PK65_MARGINS (clamp(24px, 12.5vw, 160px)).
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
@@ -29,10 +32,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { WorkspacePageGrid } from "./shell/WorkspacePageGrid";
 import { usePk26Model } from "./packages/v26/usePk26Model";
 import { libTabFromParam } from "../lib/packagesV38";
-import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { STAGE_COLOURS } from "../lib/stageColours";
 import { PK65_MARGINS } from "./packages/v65/pk65Margins";
-import { ExplainerCard } from "./materials/ExplainerCard";
 import type { SubmissionPackage } from "../types";
 import { Pk26Drawer, type DrawerView as MatView } from "./packages/v26/Pk26Drawer";
 import { usePk62 } from "./packages/v62/usePk62";
@@ -47,7 +48,8 @@ import { readVersions } from "../lib/bookVersions";
 import type { Agent } from "../types";
 import { Pk63Chart } from "./packages/v63/Pk63Chart";
 import { Pk65Landing } from "./packages/v65/Pk65Landing";
-import { CARD_HEADING, CARD_LABEL, CARD_LINE, HOW_BUTTON, NEW_BUTTON, PAGE_H1, YOURS_HEADING, howOn, liveLink, retiredLink, withHow } from "../lib/packagesV65";
+import { howOn, withHow } from "../lib/packagesV65";
+import { PANEL_ID, Pk67Head, tabId } from "./packages/v67/Pk67Head";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
@@ -69,6 +71,7 @@ import "./packages/v43/pk43.css";
 import "./packages/v62/pk62.css";
 import "./packages/v63/pk63.css";
 import "./packages/v65/pk65.css";
+import "./packages/v67/pk67.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -78,11 +81,10 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const location = useLocation();
   const navigate = useNavigate();
 
-  /* v65: the explainer card is the page's header and never closes here. Its stored dismissal (lib/explainerCard, key
-     "packages") is left where it is, unread. */
+  /* v67: no explainer card on this page. Its stored dismissal (lib/explainerCard, key "packages") is left where it is, unread. */
 
   const [curId, setCurId] = useState<string | null>(null);
-  /* v65: "{n} live" / "{n} retired" under "Your packages" (page state, not remembered); the list is always "In use first" */
+  /* v67: the Live / Retired tab (page state, not remembered); the list is always "In use first" */
   const [view, setView] = useState<ListView>("live");
   const [drawer, setDrawer] = useState<DrawerView | null>(null);
   const [mat, setMat] = useState<MatView | null>(null);
@@ -262,26 +264,14 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Submission packages" masthead={null}>
       <div ref={rootRef} className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
         data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
-        {/* P2: no page header; the page keeps a visually hidden h1 (on day one and How it works the hero's is the h1) */}
-        {dayOne || how ? null : <h1 className="pk65-sr" data-pk65="h1">{PAGE_H1}</h1>}
+        {/* v67: the workspace's h1 is the title row's (Pk67Head); on day one and How it works the hero's is the h1 */}
         {dayOne ? <Pk65Landing mode="day-one" onNew={() => setDrawer({ m: "new" })} /> : null}
         {how ? <Pk65Landing mode="how" onNew={newFromHow} onBack={leaveHow} backRef={backRef} /> : null}
         {!dayOne && msPkgs.length ? (
           <div className="pk65-ws" data-pk65="workspace" hidden={how}>
-            {/* the explainer card is the header: never closed here, its own two buttons, no count line */}
-            <ExplainerCard className="pk65-exh" label={CARD_LABEL} heading={CARD_HEADING} line={CARD_LINE} art={{ src: HAWK_STANDING_FULL, mirrored: true }}
-              aside={<>
-                <button type="button" className="pk65-mb is-o" data-pk65="how" onClick={openHow}>{HOW_BUTTON}</button>
-                <button type="button" className="pk65-mb is-p" data-pk65="new" data-mph="new" onClick={() => setDrawer({ m: "new" })}>{NEW_BUTTON}</button>
-              </>} />
-            <div className="pk65-yp" data-pk65="yours">
-              <h2>{YOURS_HEADING}</h2>
-              <p>
-                <button type="button" aria-pressed={view === "live"} data-pk65="view" data-k="live" onClick={() => onView("live")}>{liveLink(live.length)}</button>
-                {retired.length ? <button type="button" aria-pressed={view === "ret"} data-pk65="view" data-k="ret" onClick={() => onView("ret")}>{retiredLink(retired.length)}</button> : null}
-              </p>
-            </div>
-            <div className="pk65-dk" data-pk62="desk">
+            {/* v67: the title row (the hawk, h1, How it works, + New package) and the Live / Retired tabs; the desk is their panel */}
+            <Pk67Head view={view} live={live.length} retired={retired.length} onView={onView} onHow={openHow} onNew={() => setDrawer({ m: "new" })} />
+            <div className="pk65-dk" data-pk62="desk" id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(view)}>
               <Pk65List d={d} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
                 onOpen={(p) => open(p)} onNew={() => setDrawer({ m: "new" })} />
               <div className="pk65-work" data-pk62="work">

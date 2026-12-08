@@ -273,26 +273,28 @@ describe("/queries/packages renders", () => {
     for (const gone of ['data-mex="card"', 'data-pk62="list"', 'data-pk62="open"', 'data-pk62="table"', 'data-pk65="back"', 'data-mph=', 'data-pk62="pro-tag"', "Founding writer perk", "Tell us what you think"]) expect(html).not.toContain(gone);
   });
 
-  it("populated, nothing sent: the card is the header, Your packages, the tiles and ghosts, the open package as one view", () => {
+  it("populated, nothing sent: the title row, the Live tab, the tiles and ghosts, the open package as one view", () => {
     setActiveManuscript();
     const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", { versions: [LETTER], packages: [PACKAGE] });
     expect(html).toContain('data-pk62-state="nothing-sent"');
-    /* v65: no page header; a visually hidden h1, then the explainer card with its two buttons and no close cross */
-    expect(html).toContain('<h1 class="pk65-sr" data-pk65="h1">Submission packages</h1>');
-    expect(html).not.toContain("data-mph=\"title\"");
-    expect(html).toContain('data-mex="heading">Bundle your materials into a package</h2>');
-    expect(html).toContain('data-mex="line">Then attach them to queries and see which combinations get results</p>');
-    expect(html).toContain('data-pk65="how">How it works</button>');
+    /* v67: no card and no hidden h1 — the title row: the hawk, the one h1 "Your packages", How it works, + New package */
+    expect(html.match(/<h1\b/g) ?? []).toHaveLength(1);
+    expect(html).toContain('<h1 class="pk67-h1" data-pk67="h1">Your packages</h1>');
+    for (const gone of ['data-mex="', 'class="pk65-sr" data-pk65="h1"', "Bundle your materials into a package", 'data-mph="title"']) expect(html).not.toContain(gone);
+    expect(html).toMatch(/<img class="pk67-hk" src="\/images\/packages\/packages-hawk-standing-full\.png" alt="" data-pk67="hawk"\/>/);
+    expect(html).toMatch(/class="pk67-how" data-pk65="how"><svg[^]*?<\/svg>How it works<\/button>/);
     expect(html).toContain('data-pk65="new" data-mph="new">+ New package</button>');
+    expect(html.indexOf('data-pk67="h1"')).toBeLessThan(html.indexOf('data-pk65="how"'));
     expect(html.indexOf('data-pk65="how"')).toBeLessThan(html.indexOf('data-pk65="new"'));
-    expect(html).not.toContain('data-mex="close"');
     for (const gone of ['data-pk62="note"', 'data-pk62="pro-tag"', "qc1531-hd", "data-own-header", 'data-pk64="toolbar"', 'data-pk64="order"']) expect(html).not.toContain(gone);
-    /* Your packages: the heading and "1 live", pressed; no retired link while none is retired */
-    expect(html).toContain("<h2>Your packages</h2>");
-    expect(html).toContain('aria-pressed="true" data-pk65="view" data-k="live">1 live</button>');
+    /* v67: the Live tab, selected, counting 1; no Retired tab while none is retired; the desk is its panel */
+    expect(html).toContain('role="tablist" aria-label="Which packages" data-pk67="tabs"');
+    expect(html).toContain('role="tab" aria-selected="true" aria-controls="pk67-panel" tabindex="0" data-pk67="tab" data-k="live">Live<span data-pk67="tab-count">1</span></button>');
+    expect(html).toContain('id="pk67-panel" role="tabpanel" aria-labelledby="pk67-tab-live"');
     expect(html).not.toContain('data-k="ret"');
-    expect(html.indexOf('data-mex="heading"')).toBeLessThan(html.indexOf('data-pk65="yours"'));
-    expect(html.indexOf('data-pk65="yours"')).toBeLessThan(html.indexOf('data-pk62="desk"'));
+    expect(html).not.toContain('data-pk65="yours"');
+    expect(html.indexOf('data-pk67="title-row"')).toBeLessThan(html.indexOf('data-pk67="tabs"'));
+    expect(html.indexOf('data-pk67="tabs"')).toBeLessThan(html.indexOf('data-pk62="desk"'));
     /* the list: one tile, the working ghost, one inert ghost (three slots) */
     expect(html).toContain('data-pk62-row="pk1"');
     expect(html).toContain('data-pk63="tile-line">Needs a manuscript version</span>');
@@ -301,7 +303,9 @@ describe("/queries/packages renders", () => {
     expect(html.indexOf('data-pk62="list"')).toBeLessThan(html.indexOf('data-pk62="open"'));
     /* the open package: no tabs; Goes with every query, then, If the agent asks, the lock line, What came back */
     expect(html).toContain('data-pk63="name" id="pk65-name-pk1">Standard UK</h2>');
-    expect(html).not.toContain('role="tablist"');
+    /* the open package has no tabs (v65 M5); the page's one tablist is Live / Retired */
+    expect(html.match(/role="tablist"/g) ?? []).toHaveLength(1);
+    expect(html.slice(html.indexOf('data-pk62="open"'))).not.toMatch(/role="tab(list)?"/);
     const order = ['data-pk65="goes"', 'data-pk65="then"', 'data-pk65="asks"', 'data-pk62="lock-line"', ">What came back</h3>"];
     for (let k = 1; k < order.length; k++) expect(html.indexOf(order[k - 1]), order[k]).toBeLessThan(html.indexOf(order[k]));
     expect(html).toContain('data-pk63="choose-ver"');
@@ -321,12 +325,12 @@ describe("/queries/packages renders", () => {
     expect(html).not.toMatch(/\d%/);
   });
 
-  it("v65: Live shows the live packages only; the retired link counts the retired one", () => {
+  it("v67: the Live tab shows the live packages only; the Retired tab counts the retired one", () => {
     setActiveManuscript();
     const OLD = { ...PACKAGE, id: "pk-old", packageName: "Old bundle", status: "Retired" };
     const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", { versions: [LETTER], packages: [PACKAGE, OLD] });
-    expect(html).toContain('aria-pressed="true" data-pk65="view" data-k="live">1 live</button>');
-    expect(html).toContain('aria-pressed="false" data-pk65="view" data-k="ret">1 retired</button>');
+    expect(html).toContain('aria-selected="true" aria-controls="pk67-panel" tabindex="0" data-pk67="tab" data-k="live">Live<span data-pk67="tab-count">1</span></button>');
+    expect(html).toContain('aria-selected="false" aria-controls="pk67-panel" tabindex="-1" data-pk67="tab" data-k="ret">Retired<span data-pk67="tab-count">1</span></button>');
     expect(html).toContain('data-pk62-row="pk1"');
     expect(html).not.toContain('data-pk62-row="pk-old"');
     expect(html).toContain('data-pk64-view="live"');
