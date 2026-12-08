@@ -7,13 +7,17 @@
  * read the same strings. v57's notice words stay in comps57/compsCopy57.
  */
 
-/* ── the title row ── */
-export const TITLE67 = "Your comparable titles";
+/* ── v69: the page heading (layout rules v3; it replaces v67's title row) ── */
+export const HEAD_H69 = "Comparable titles";
+export const HEAD_SUB69 = "Collect the titles yours sits beside and track which ones work in your letters";
+/** the section heading over the tabs row, and the workspace card's accessible name */
+export const MY_COMPS69 = "My comparable titles";
 export const HOW67 = "How it works";
 /**
  * The title row's hawk (and the landing page's hero picture). ⚠️ ONE CONSTANT, SO A CUT-OUT IS A ONE-LINE SWAP: there is
  * no cut-out of the magnifying-glass hawk under public/images/ yet (Step 0), so this is the drawing the explainer card used
- * — with its bookshelf and brush stroke, cut off at the waist — as the reference does. It faces the title; not flipped.
+ * — with its bookshelf and brush stroke, cut off at the waist — as the reference does.
+ * v69: it stands on the workspace card's sand header, FLIPPED IN CSS (`scaleX(-1)`), never a flipped file.
  */
 export const TITLE_HAWK67 = "/images/comps/comparable-titles-explainer.webp?v=33f892e8";
 
@@ -26,7 +30,6 @@ export const LIBRARY_ID67 = "cp67-library";
 /* ── the Scout, the page's second section ── */
 export const SCOUT_TITLE67 = "The Scout";
 export const SCOUT_SOON67 = "Coming soon";
-export const SCOUT_LINE67 = "Finds recent books, films and shows like yours.";
 export const SCOUT_TEXT67 = "It looks through the last five years, checks every title is real, and measures each one against your manuscript. You choose what joins your list.";
 export const SCOUT_TELL67 = "Tell me when it’s ready";
 export const SCOUT_TOLD67 = "We’ll let you know";
@@ -66,3 +69,12 @@ export const STEPS67 = [
 /** step 3's picture: title, asked for more, sent */
 export const STEP3_ROWS67 = [["Nine Miles Out", 4, 9], ["The Tidewater Line", 7, 23], ["Salt Road", 3, 14]] as const;
 export const END_H67 = { "day-one": "Know a book like yours? Start with that one.", how: "Thought of another one? Add it to your list." } as const;
+
+/* ── v69: the workspace card, the cards' third row and the performance table ── */
+export const NO_MATCH69 = "No comps match that.";
+export const NEEDS69 = "Needs a few details";
+export const IN_DRAFT69 = "In a draft letter, not sent yet";
+export const NOT_USED69 = "Not used yet";
+export const PERF_H69 = "Comp performance";
+export const PERF_SUB69 = "How queries did when each title was in the letter.";
+export const LEAD_CHIP69 = "Most asked for more";

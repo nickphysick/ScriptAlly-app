@@ -22,3 +22,21 @@ v61's unit halves retired with them (src/components/manuscripts/comps57/comps57.
 (`compsLine61`, deleted) and P9's Scout (CompsScout61 is deleted; R8's unit half in comps67.test.tsx replaces it).
 The materials smoke test (src/components/materialsPageSmoke.test.tsx) is re-pointed, not retired: day one is the landing
 page, a page with comps leads with the title row, and `?how=1` swaps in the landing page.
+
+## Retired by v69 (8 Dec, design-refs/comps-v69/)
+
+v69 replaced the title row with a page heading, moved "How it works" to the end of the tabs row, moved Find, Group and
+Sort into one workspace card's sticky header, and put the Scout's heading inside its card. These v67 locks
+(tests/e2e/comps67.measure.ts) read what is gone; the harness is not rebuilt (v69's checks ran once, see
+reports/comps-v69/REPORT.md).
+
+| Lock | Why it is retired |
+|---|---|
+| R1 | Reads the title row, its 104 hawk and "Your comparable titles"; the heading is now "Comparable titles" with no hawk. |
+| R2 | Reads "How it works" and "+ Add a comp" as the title row's pair; the link now ends the tabs row. |
+| R3 (hairline, underline) | Reads the tools row's #e3dcd0 hairline spanning the title row; the tabs row's hairline is #e7e0d5 and the tools left it. |
+| R4 (Find, Group, Sort) | Reads them in the tools row; they are in the workspace card's header. |
+| R5 | Reads the workspace 28 under the tools row and the Scout's heading 64 under the last card; now 46 and 48, heading inside the card. |
+| R6 | Measures the title row and tools row edges, both gone. |
+| R7 (typewriter title) | Expects the typewriter on "Your comparable titles"; it is on "Comparable titles". |
+| R8 (heading, line) | Reads the Scout's heading above the card, its one-line line and 14px corners; the heading is inside, the line is gone, corners 12. |

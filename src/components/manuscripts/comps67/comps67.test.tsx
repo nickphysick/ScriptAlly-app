@@ -8,6 +8,10 @@
  *    keep every option; no Show menu.
  * R8 (unit): the Scout — "The Scout" (an h2), "Coming soon", one line; the card's words and one button, wired to `asked`;
  *    the picture is aria-hidden and holds no button, link or input; no "See an example" and none of v61's example.
+ *
+ * v69: the tools row left (comps67/CompsTools67 is deleted): the tabs are CompsTabs69's, with "How it works" at the row's
+ * end; Find, Group and Sort are in the workspace card's header (Workspace69) under "Showing x of y". The Scout's heading
+ * is inside its card and its line is gone. Further v69 locks: comps69.test.tsx.
  */
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -17,7 +21,7 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { GROUPS46, SORTS46, filter46, type Item46 } from "../../../lib/compsLibrary46";
 import { tabInForce67, tabs67 } from "./compsTabs67";
-import { CompsTools67 } from "./CompsTools67";
+import { CompsTabs69, Workspace69 } from "./CompsWorkspace69";
 import { LIBRARY_ID67, SCOUT_TEXT67 } from "./compsCopy67";
 import { CompsScout67 } from "./CompsScout67";
 
@@ -52,11 +56,13 @@ describe("R3/R4 (unit) · the tabs", () => {
   });
 });
 
-describe("R3/R4 (unit) · the tools row", () => {
+describe("R3/R4 (unit, v69) · the tabs row and the card's header", () => {
   const tabs = [{ key: "all" as const, label: "All", n: 14 }, { key: "rec" as const, label: "Recommended", n: 5 }];
-  const html = renderToStaticMarkup(
-    <CompsTools67 tabs={tabs} tab="rec" onTab={() => undefined} find="" findRef={null} onFind={() => undefined}
-      group="rec" onGroup={() => undefined} sort="own" onSort={() => undefined} />);
+  const html = renderToStaticMarkup(<>
+    <CompsTabs69 tabs={tabs} tab="rec" onTab={() => undefined} onHow={() => undefined} />
+    <Workspace69 shown={5} total={14} find="" findRef={null} onFind={() => undefined}
+      group="rec" onGroup={() => undefined} sort="own" onSort={() => undefined} notice={null}>x</Workspace69>
+  </>);
   it("a tablist: each tab a role=tab controlling the library, the chosen one selected and the only Tab stop", () => {
     expect(html).toMatch(/role="tablist" aria-label="Which comps" data-cp="tabs"/);
     expect(html.match(/role="tab"/g)).toHaveLength(2);
@@ -64,20 +70,23 @@ describe("R3/R4 (unit) · the tools row", () => {
     expect(html).toContain(`id="cp67-tab-all" aria-selected="false" aria-controls="${LIBRARY_ID67}" tabindex="-1"`);
     expect(html).toContain('>Recommended<i data-cp="tab-n">5</i></button>');
   });
-  it("Find, Group and Sort with every option they had; no Show menu and no help text", () => {
-    expect(html).toContain('placeholder="Find a comp"');
-    for (const g of GROUPS46) expect(html).toContain(`>${g.label}</option>`);
-    for (const s of SORTS46) expect(html).toContain(`>${s.label}</option>`);
+  it("Find, Group and Sort with every option they had, in the card's header under “Showing x of y”; no Show menu", () => {
+    const head = html.slice(html.indexOf('data-cp="card-head"'));
+    expect(head).toContain('placeholder="Find a comp"');
+    for (const g of GROUPS46) expect(head).toContain(`>${g.label}</option>`);
+    for (const s of SORTS46) expect(head).toContain(`>${s.label}</option>`);
     expect(html).not.toContain('data-cp="show"');
-    expect(html).not.toMatch(/Showing \d+ of/);
+    expect(head).toContain('Showing <b data-cp="showing-x">5</b> of <b data-cp="showing-y">14</b>');
+    expect(html.indexOf('data-cp="how"')).toBeLessThan(html.indexOf('data-cp="workspace"'));
   });
 });
 
 describe("R8 (unit) · the Scout as the second section", () => {
   const html = renderToStaticMarkup(<CompsScout67 asked={false} onTell={() => undefined} />);
-  it("the heading, the pill and the line; the card's words and its one button", () => {
+  it("the heading and the pill inside the card (v69); no line; the card's words and its one button", () => {
     expect(html).toMatch(/<h2 id="cp67-scout-h" class="cp67-s-t" data-cp="scout-title">The Scout<\/h2><span class="cp67-soon" data-cp="scout-soon">Coming soon<\/span>/);
-    expect(html).toContain('data-cp="scout-line">Finds recent books, films and shows like yours.</p>');
+    expect(html.indexOf('data-cp="scout-card"')).toBeLessThan(html.indexOf('data-cp="scout-title"'));
+    expect(html).not.toContain("Finds recent books, films and shows like yours.");
     expect(html).toContain(`data-cp="scout-text">${SCOUT_TEXT67}</p>`);
     expect(html).toContain('aria-pressed="false">Tell me when it’s ready</button>');
     expect(renderToStaticMarkup(<CompsScout67 asked onTell={() => undefined} />)).toContain('aria-pressed="true">We’ll let you know</button>');

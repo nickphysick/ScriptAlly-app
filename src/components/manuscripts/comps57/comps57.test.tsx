@@ -7,6 +7,8 @@
  *    button, and none of v46/v51's card parts (cover, jacket, wash, meter, postmark, pills, "Add details") is drawn.
  * v61: the needs-details card (dashed ring, no shares line); the opening card's words, the notice. (v67: no slim row.)
  * (v61's P9 unit half, the slim Scout, is retired with CompsScout61 in v67; v67's Scout is R8, comps67.test.tsx.)
+ * v69: "Shares x of y with your book" left the card (the ring keeps its label, now 40 across); the verdict row carries
+ *    the "In your letter" pill; a third row says how it is doing (the results bar, a draft, or not used yet).
  */
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -15,6 +17,7 @@ import type { CompRow } from "../../../lib/compsLibrary";
 import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
+import type { PanelResults57 } from "./CompPanel57";
 import { Ring57 } from "./marks57";
 import { noticeLead57, NOTICE_REST57 } from "./compsCopy57";
 import { HERO_H67, HERO_LINE67 } from "../comps67/compsCopy67";
@@ -24,38 +27,28 @@ const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
   const comp = url ? { ...SEEDED[key], coverUrl: url } : SEEDED[key];
   return { key, index: 0, comp, kind: comp.media === "film" ? "film" : "book", ready: true, where: "none", letters: [], packages: [], queries: [], askedForMore: 0, lastSent: null } as unknown as CompRow;
 };
-const card = (key: keyof typeof SEEDED, url?: string, current = false) => {
-  const r = row(key, url);
-  return renderToStaticMarkup(<CompCard57 row={r} m={matchComp(r.comp, MS46, NOW)} current={current} hideCurrentPill={false} onOpen={() => undefined} />);
-};
+const NONE: PanelResults57 = { sent: 0, more: 0, groups: { full: 0, partial: 0, waiting: 0, closed: 0 }, rows: [], letters: 0 };
+const card = (key: keyof typeof SEEDED, url?: string, current = false, results = NONE, r = row(key, url)) =>
+  renderToStaticMarkup(<CompCard57 row={r} m={matchComp(r.comp, MS46, NOW)} current={current} hideCurrentPill={false} results={results} onOpen={() => undefined} />);
 const ringOf = (html: string) => {
   const m = html.match(/role="img" aria-label="Shares (\d+) of (\d+)" data-cp="ring" data-n="(\d+)" data-of="(\d+)"/);
   if (!m) throw new Error("no ring on the card");
   const big = html.match(/<b aria-hidden="true">(\d+)<\/b><i aria-hidden="true">of (\d+)<\/i>/)!;
   return { label: [+m[1], +m[2]], data: [+m[3], +m[4]], drawn: [+big[1], +big[2]] };
 };
-const lineOf = (html: string) => {
-  const m = html.match(/data-cp="shares-line">Shares <b data-cp="shares-n">(\d+) of (\d+)<\/b> with your book</);
-  if (!m) throw new Error("no shares line on the card");
-  return [+m[1], +m[2]];
-};
-
-describe("N4 (unit) · the ring and the line say the same thing", () => {
-  it("a book: of 10, the ring's label, its drawn figures and the line agree", () => {
+describe("N4 (unit, v69) · the ring says what the match says; no shares line on the card", () => {
+  it("a book: of 10, the ring's label, its data and its drawn figures agree with the match", () => {
     const html = card("tidewater");
     const m = matchComp(SEEDED.tidewater, MS46, NOW);
     const r = ringOf(html);
-    expect(lineOf(html)).toEqual([m.n, m.of]);
     expect(m.of).toBe(10);
-    expect(r.label).toEqual(lineOf(html));
-    expect(r.data).toEqual(lineOf(html));
-    expect(r.drawn).toEqual(lineOf(html));
+    for (const v of [r.label, r.data, r.drawn]) expect(v).toEqual([m.n, m.of]);
+    expect(html).not.toMatch(/data-cp="shares-line"|with your book/);
   });
   it("a film: of 8, the same", () => {
-    const html = card("crossing");
-    expect(lineOf(html)[1]).toBe(8);
-    expect(ringOf(html).label).toEqual(lineOf(html));
-    expect(ringOf(html).drawn).toEqual(lineOf(html));
+    const m = matchComp(SEEDED.crossing, MS46, NOW);
+    expect(m.of).toBe(8);
+    expect(ringOf(card("crossing")).drawn).toEqual([m.n, m.of]);
   });
   it("the arc is n / of of the circle", () => {
     const html = renderToStaticMarkup(<Ring57 n={9} of={10} size={56} />);
@@ -64,21 +57,41 @@ describe("N4 (unit) · the ring and the line say the same thing", () => {
   });
 });
 
-describe("v61 (unit) · a comp that needs details: the dashed ring, no shares line, the verdict unchanged", () => {
+describe("v61/v69 (unit) · a comp that needs details: the dashed ring, a blush dot and “Needs a few details”", () => {
   for (const key of ["bright", "blank"] as const) {
-    it(`${key}: "Not checked yet", a dash, no "0 of 10", no "Shares … with your book"`, () => {
+    it(`${key}: "Not checked yet", a dash, no "0 of 10"`, () => {
       const m = matchComp(SEEDED[key], MS46, NOW);
       expect(m.status).toBe("needs");
       const html = card(key);
-      expect(html).toContain('<span class="cp57-rg cp61-rg-nd" style="width:48px;height:48px" role="img" aria-label="Not checked yet" data-cp="ring" data-needs="1"><b aria-hidden="true">–</b></span>');
+      expect(html).toContain('<span class="cp57-rg cp61-rg-nd" style="width:40px;height:40px" role="img" aria-label="Not checked yet" data-cp="ring" data-needs="1"><b aria-hidden="true">–</b></span>');
       expect(html).not.toMatch(/aria-label="Shares|of 10|data-cp="shares-line"/);
-      expect(html).toContain(`data-cp="verdict" data-status="needs">`);
-      expect(html).toMatch(/data-cp="verdict"[^>]*>[\s\S]*?Needs /);
+      expect(html).toContain('data-cp="verdict" data-status="needs"><i class="cp69-dot cp69-dot-b" aria-hidden="true"></i><span>Needs a few details</span>');
     });
   }
-  it("a checked comp keeps its ring (48 across) and its line", () => {
-    expect(card("tidewater")).toContain('style="width:48px;height:48px" role="img" aria-label="Shares 9 of 10"');
-    expect(card("tidewater")).toContain('data-cp="shares-line"');
+  it("a checked comp keeps its ring, 40 across", () => {
+    expect(card("tidewater")).toContain('style="width:40px;height:40px" role="img" aria-label="Shares 9 of 10"');
+  });
+});
+
+describe("v69 (unit) · the third row: how it is doing", () => {
+  it("sent: the results bar in the panel's four outcomes, then “x of y asked for more”", () => {
+    const r: PanelResults57 = { ...NONE, sent: 5, more: 2, groups: { full: 1, partial: 1, waiting: 2, closed: 1 } };
+    const html = card("tidewater", undefined, false, r);
+    expect(html).toContain('data-cp="card-foot" data-how="sent"');
+    expect(html).toContain('role="img" aria-label="Asked for the full: 1, Asked for a partial: 1, Waiting to hear: 2, Closed with no request: 1" data-cp="card-bar"');
+    expect(html.match(/data-cp="seg" data-k="(\w+)"/g)!.map((x) => x.split('"')[3])).toEqual(["full", "partial", "waiting", "closed"]);
+    expect(html).toContain('<b data-cp="card-more">2</b> of 5 asked for more');
+  });
+  it("an empty outcome draws no segment", () => {
+    const html = card("tidewater", undefined, false, { ...NONE, sent: 2, groups: { full: 0, partial: 0, waiting: 2, closed: 0 } });
+    expect(html.match(/data-cp="seg"/g)).toHaveLength(1);
+  });
+  it("in a draft letter only: a grey dot and “In a draft letter, not sent yet”", () => {
+    const r = { ...row("tidewater"), letters: [{ id: "l1", name: "First go" }] } as unknown as CompRow;
+    expect(card("tidewater", undefined, false, NONE, r)).toContain('data-how="draft"><i class="cp69-dot" aria-hidden="true"></i>In a draft letter, not sent yet</span>');
+  });
+  it("otherwise: a grey dot and “Not used yet”", () => {
+    expect(card("tidewater")).toContain('data-how="none"><i class="cp69-dot" aria-hidden="true"></i>Not used yet</span>');
   });
 });
 
@@ -98,7 +111,8 @@ describe("N4 (unit) · the photo or the icon", () => {
 describe("the card is one button, with none of v46/v51's parts", () => {
   const html = card("tidewater", undefined, true);
   it("one button, and nothing focusable inside it", () => {
-    expect(html.startsWith('<button type="button" class="cp57-cc" data-cp="card"')).toBe(true);
+    expect(html).toMatch(/^(<link[^>]*>)*<button type="button" class="cp69-kc" data-cp="card"/);
+    expect(html).toContain(`title="${SEEDED.tidewater.title}"`);
     expect(html.match(/<button/g)).toHaveLength(1);
     expect(html).not.toMatch(/<a |tabindex|<input/);
   });
@@ -106,13 +120,12 @@ describe("the card is one button, with none of v46/v51's parts", () => {
     for (const probe of ["cover", "jacket", "wash", "meter", "postmark", "key-pill", "share-pill", "card-fix"]) expect(html).not.toContain(`data-cp="${probe}"`);
     expect(html).not.toContain("Add details");
   });
-  it("the In your letter pill, the verdict and the usage line, in order", () => {
+  it("v69: the ring, then the verdict with the In your letter pill at its end, then how it is doing", () => {
     const at = (s: string) => html.indexOf(s);
-    expect(at('data-cp="card-current"')).toBeGreaterThan(at('data-cp="ring"'));
-    expect(at('data-cp="shares-line"')).toBeGreaterThan(at('data-cp="card-current"'));
-    expect(at('data-cp="verdict"')).toBeGreaterThan(at('data-cp="shares-line"'));
-    expect(at('data-cp="card-foot"')).toBeGreaterThan(at('data-cp="verdict"'));
-    expect(html).toContain(">In your letter</span>");
+    expect(at('data-cp="verdict"')).toBeGreaterThan(at('data-cp="ring"'));
+    expect(at('data-cp="card-current"')).toBeGreaterThan(at('data-cp="verdict"'));
+    expect(at('data-cp="card-foot"')).toBeGreaterThan(at('data-cp="card-current"'));
+    expect(html).toContain('<span class="cp69-kp" data-cp="card-current">In your letter</span></span>');
   });
 });
 
@@ -132,7 +145,7 @@ describe("P8 (unit) · the dashed tile ends the last group, and is absent at the
   const items = [item("tidewater"), item("salt")];
   const lib = (onAdd: (() => void) | null) => renderToStaticMarkup(
     <CompsLibrary57 groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
-      shownCount={2} group="rec" tabId="cp67-tab-all" onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
+      shownCount={2} group="rec" tabId="cp67-tab-all" results={new Map()} onOpen={() => undefined} onAdd={onAdd} />);
   it("one tile, after the last card of the last group", () => {
     const html = lib(() => undefined);
     expect(html.match(/data-cp="add-tile"/g)).toHaveLength(1);
@@ -140,5 +153,9 @@ describe("P8 (unit) · the dashed tile ends the last group, and is absent at the
   });
   it("at the 100 ceiling (onAdd null): no tile", () => {
     expect(lib(null)).not.toContain('data-cp="add-tile"');
+  });
+  it("v69: nothing found says “No comps match that.”", () => {
+    expect(renderToStaticMarkup(<CompsLibrary57 groups={[]} shownCount={0} group="rec" tabId="cp67-tab-all" results={new Map()} onOpen={() => undefined} onAdd={null} />))
+      .toContain('<p class="cp69-none" data-cp="no-match">No comps match that.</p>');
   });
 });

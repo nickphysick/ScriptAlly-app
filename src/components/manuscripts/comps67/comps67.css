@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Comparable titles v67 (8 Dec; design-refs/comps-v67/comparable-titles-v67.html), "Materials page layout rules v1":
- * the title row, the tools row, the workspace's spacing, the Scout as the second section and the landing page. Every rule
+ * the Scout and the landing page; v69 ("layout rules v3"): the page heading, the tabs row, the one workspace card, the cards,
+ * the performance table. Every rule
  * hangs off `.cp57` (the page's root) or `.cp67-*`; nothing here reaches another page.
  * ⚠️ FACES AND THE NAVY ARE THE APP'S (--sp-type, --sp-serif, --sp-anthracite, --sp-ink); hairlines, sands and greys are the
  *    ref's where the app has no token (#e3dcd0, #efe9dd, #6b6058).
@@ -12,89 +13,169 @@
  * ⚠️ THE TYPEWRITER IS ON THE PAGE TITLE AND THE LANDING PAGE'S HEADLINES ONLY (R7).
  */
 
-/* ══ Phase 1 · the title row (the ref's `.tr`): on the ground, scrolls away, never sticks ══
-   The hawk's top 46 under the sheet's, as the ref renders it (its sheet's 28 of padding and the row's 18); never under 16 (R1). */
-.cp57 .cp67-tr { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding-top: 46px; }
-.cp57 .cp67-tr-h { flex: none; display: block; width: auto; height: 104px; }
-/* the title keeps one line and its own width (it never shrinks): the link and button wrap under it instead */
-.cp57.ql5p h1.cp67-tr-t {
-  flex: 1 0 auto; margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important;
-  color: var(--sp-ink) !important; white-space: nowrap;
+/* ══ v69 · the page heading (the ref's `.v8h`): on the ground, 30 under the sheet's top; the button centred against the
+   heading and subheading together; the subheading on one line from 1100 up ══ */
+.cp57 .cp69-h { display: flex; align-items: center; gap: 24px; padding-top: 30px; }
+.cp57 .cp69-h-t { flex: 1; min-width: 0; }
+.cp57.ql5p h1.cp69-h1 { margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.cp57.ql5p p.cp69-h-s { margin: 6px 0 0; font: 400 15px/1.45 var(--sp-serif); color: #4a3f38; }
+@media (min-width: 1100px) { .cp57.ql5p p.cp69-h-s { white-space: nowrap; } }
+.cp57 .cp69-h-b {
+  flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: var(--sp-anthracite); color: #fff; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
-.cp57 .cp67-tr-a { display: flex; align-items: center; gap: 20px; margin-left: auto; }
-.cp57 .cp67-tr-l {
-  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 2px; border: 0; background: none;
-  color: var(--sp-anthracite); font: 600 15px/1 var(--sp-serif); cursor: pointer; white-space: nowrap;
-}
-.cp57 .cp67-tr-l svg { flex: none; width: 17px; height: 17px; }
-.cp57 .cp67-tr-l:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cp57 .cp67-tr-b {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
-  background: var(--sp-anthracite); color: #fff; font: 600 15px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
-}
-.cp57 .cp67-tr-b:hover { background: #1f2c40; }
-.cp57 :is(.cp67-tr-l, .cp67-tr-b):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+.cp57 .cp69-h-b:hover { background: #1f2c40; }
 
-/* ══ Phase 2 · the tools row (the ref's `.tl`), 10 under the title row, on a 1px hairline the width of the content ══
-   ⚠️ THE TOOLS TAKE THEIR OWN LINE ON THE ROW'S OWN WIDTH (a container query, never the viewport): under the width the
-   tabs and the tools need side by side, the tools drop 12 under the hairline, left-aligned, and the tabs keep the hairline
-   across the whole width. Measured on the v46 fixture: the four tabs 546 (single-figure counts; ~574 with two-figure
-   ones), the tools 631 (190 + the two menus + 20) — so the break is a row under 1210 wide: one line at 1680, two at 1440. */
-.cp57 .cp67-tl { margin-top: 10px; container: cp67tl / inline-size; }
-.cp57 .cp67-tl-in { display: flex; align-items: flex-end; }
-.cp57 .cp67-tl-t { flex: 1 1 auto; display: flex; gap: 26px; min-width: 0; min-height: 44px; border-bottom: 1px solid #e3dcd0; }
-.cp57 .cp67-tl-t > button {
-  display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-bottom: -1px; padding: 0; border: 0;
-  border-bottom: 2.5px solid transparent; background: none; font: 600 15px/1 var(--sp-serif); color: #6b6058;
-  white-space: nowrap; cursor: pointer;
+/* ══ v69 · "My comparable titles" 34 under it; the tabs row 4 under that, on a 1px #e7e0d5 hairline (`.v8s`, `.v8t`) ══ */
+.cp57.ql5p h2.cp69-s { margin: 34px 0 0; font: 600 18px/1.25 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.cp57.ql5p .cp69-sec > h2.cp69-s { margin-top: 0; }
+.cp57.ql5p p.cp69-sl { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: #6b6058; }
+.cp57 .cp69-t { display: flex; align-items: flex-end; margin-top: 4px; border-bottom: 1px solid #e7e0d5; }
+.cp57 .cp69-t-t { flex: 1; display: flex; gap: 24px; min-width: 0; }
+.cp57 .cp69-t-t > button {
+  display: inline-flex; align-items: center; gap: 7px; height: 42px; margin-bottom: -1px; padding: 0; border: 0;
+  border-bottom: 2px solid transparent; background: none; font: 600 14.5px/1 var(--sp-serif); color: #6b6058; white-space: nowrap; cursor: pointer;
 }
-.cp57 .cp67-tl-t > button > i {
-  display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 11px; background: #efe9dd;
-  font: 600 12.5px/1 var(--sp-serif); font-style: normal; color: #5b4f47;
+.cp57 .cp69-t-t > button > i {
+  display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: #f4e6d6; font: 600 12px/1 var(--sp-serif); font-style: normal; color: #5b4f47;
 }
-.cp57 .cp67-tl-t > button:hover { color: var(--sp-ink); }
-.cp57 .cp67-tl-t > button[aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); }
-.cp57 .cp67-tl-t > button[aria-selected="true"] > i { background: var(--sp-anthracite); color: #fff; }
-.cp57 .cp67-tl-t > button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-.cp57 .cp67-tl-r { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 0 7px 20px; border-bottom: 1px solid #e3dcd0; }
-.cp57 .cp57-fnd.cp67-fnd { width: 190px; }
-@container cp67tl (max-width: 1209px) {
-  .cp57 .cp67-tl-in { flex-wrap: wrap; }
-  .cp57 .cp67-tl-t { flex-basis: 100%; }
-  .cp57 .cp67-tl-r { flex: 1 1 auto; flex-wrap: wrap; padding: 12px 0 0; border: 0; }
+.cp57 .cp69-t-t > button:hover { color: var(--sp-ink); }
+.cp57 .cp69-t-t > button[aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); }
+.cp57 .cp69-t-t > button[aria-selected="true"] > i { background: var(--sp-anthracite); color: #fff; }
+.cp57 .cp69-how {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 2px; border: 0; background: none;
+  color: #6b6058; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
+.cp57 .cp69-how svg { flex: none; width: 16px; height: 16px; }
+.cp57 .cp69-how:hover { color: var(--sp-ink); }
+.cp57 :is(.cp69-h-b, .cp69-t-t > button, .cp69-how, .cp69-lk, .cp69-kc, .cp69-tb th button, .cp69-pn):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 
-/* ══ Phase 2 · the workspace, 28 under the tools row: the notice (when there is one), 18, then the groups ══
-   With no notice the first group heading sits 28 under the tools row with no margin of its own. Between groups: 34 above
-   a heading, 12 below it, 14 between cards. */
-.cp57 .cp67-ws { margin-top: 28px; }
-.cp57.ql7p .cp67-ws > .ql7-nq { margin: 0 0 18px; }
-.cp57 .cp67-ws .cp57-lib { margin-top: 0; }
-.cp57.ql5p .cp67-ws h3.cp57-gh { margin: 34px 0 12px; }
-.cp57 .cp67-ws .cp57-gh0 { height: 34px; }
-.cp57.ql5p .cp67-ws .cp57-groups > :first-child { margin-top: 0; }
-.cp57 .cp67-ws .cp57-groups > .cp57-gh0:first-child { height: 0; }
-.cp57 .cp67-ws .cp57-grid { gap: 14px; }
-.cp57 .cp67-ws .cp57-none { padding-top: 0; }
+/* ══ v69 · ONE white card, 46 under the tabs (`.v8w`). ⚠️ NO overflow:hidden HERE: it would end the header's stickiness ══ */
+.cp57 .cp69-w { position: relative; margin-top: 46px; border: 1px solid #e7e0d5; border-radius: 12px; background: #fff; }
+/* the hawk: the card's, not the header's — it stands on the header's bottom edge (96 − 132 = −36) and never sticks */
+.cp57 .cp69-hawk { position: absolute; right: 22px; top: -36px; z-index: 3; display: block; width: auto; height: 132px; pointer-events: none; user-select: none; transform: scaleX(-1); }
+@media (max-width: 1099px) { .cp57 .cp69-hawk { display: none; } }
+/* the sand header: 96 high, sticks under the workspace's top bar (the published `--wpg-stuck-h`) */
+.cp57 .cp69-wh {
+  position: sticky; top: var(--wpg-stuck-h, 0px); z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  box-sizing: border-box; height: 96px; padding: 0 24px; border-bottom: 1px solid #e9d8c3; border-radius: 11px 11px 0 0; background: #f4e6d6;
+}
+/* the ref keeps 152 clear; the hawk's box is 132 wide at 22 in (154 from the card's edge), so 156 keeps the box clear too */
+@media (min-width: 1100px) { .cp57 .cp69-wh { padding-right: 156px; } }
+.cp57.ql5p p.cp69-wh-1 { margin: 0; font: 400 15px/1.2 var(--sp-serif); color: #4a3f38; white-space: nowrap; }
+.cp57 .cp69-wh-1 b { font: 700 15px/1.2 var(--sp-serif); color: var(--sp-ink); }
+.cp57 .cp69-wh-2 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cp57 .cp69-wh-2 .cp69-fnd { flex: 0 1 220px; width: auto; min-width: 120px; height: 32px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px #e0d2bb; }
+.cp57 .cp69-wh-2 .cp69-fnd input { font-size: 14px; }
+/* Group and Sort keep their own width (the longest option); only Find gives way, down to 120 */
+.cp57 .cp69-wh-2 .cp57-sel { flex: none; }
+.cp57 .cp69-wh-2 .cp57-sel select { height: 32px; padding: 0 30px 0 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px #e0d2bb; font-size: 14px; }
+.cp57 .cp69-wh-2 .cp57-sel svg { right: 11px; top: 10px; }
+.cp57 .cp69-wh-2 :is(.cp69-fnd:focus-within, .cp57-sel select:focus-visible) { box-shadow: inset 0 0 0 2px var(--sp-anthracite); }
+/* the notice as a quiet row (`.v8n`) */
+.cp57 .cp69-n-row { display: flex; align-items: center; gap: 10px; padding: 11px 24px; border-bottom: 1px solid #e7e0d5; }
+.cp57 .cp69-n-row > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e8c0af; }
+.cp57.ql5p .cp69-n-row > p { flex: 1; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.4; color: #3d332d; }
+.cp57 .cp69-n-row > p > b { font-weight: 600; color: var(--sp-ink); }
+.cp57 .cp69-lk {
+  flex: none; padding: 6px 0; border: 0; background: none; color: var(--sp-anthracite); font: 600 14.5px/1 var(--sp-serif);
+  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer;
+}
+/* the pane (`.v8p`) */
+.cp57 .cp69-p { padding: 14px 12px 12px; border-radius: 0 0 11px 11px; background: #eff2f5; }
+.cp57 .cp69-p .cp57-lib { margin-top: 0; }
+.cp57.ql5p h3.cp69-g { display: flex; align-items: baseline; gap: 8px; margin: 18px 2px 10px; font: 600 15px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.cp57.ql5p h3.cp69-g:first-child { margin-top: 4px; }
+.cp57 .cp69-g > span { font: 400 13px/1 var(--sp-serif); color: #6b6058; }
+.cp57 .cp69-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 8px; }
+.cp57.ql5p p.cp69-none { margin: 0; padding: 26px 4px; font-size: 14.5px; color: #5b4f47; }
+
+/* ══ v69 · the card (`.kc`): three rows 9 apart ══ */
+.cp57 .cp69-kc {
+  display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; padding: 12px 14px; border: 1px solid #dde2e9;
+  border-radius: 10px; background: #fff; text-align: left; font: 400 14.5px/1.3 var(--sp-serif); color: var(--sp-ink); cursor: pointer;
+}
+.cp57 .cp69-kc:hover { border-color: #aeb8c6; }
+.cp57 .cp69-kc-t { display: flex; align-items: flex-start; gap: 10px; }
+.cp57 .cp69-kc-t > .cp57-li, .cp57 .cp69-kc-t > .cp57-ph { flex: none; width: 32px; height: 32px; border-radius: 50%; }
+.cp57 .cp69-kc-t > .cp57-li { background: #f6e1d8; box-shadow: inset 0 0 0 1px #e8c0af; color: var(--sp-anthracite); }
+.cp57 .cp69-kc-t > .cp57-li svg { width: 15px; height: 15px; }
+.cp57 .cp69-kc-n { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.cp57 .cp69-kc-n > b { font: 600 15px/1.3 var(--sp-serif); color: var(--sp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp57 .cp69-kc-n > em { font-style: normal; font-size: 13px; line-height: 1.3; color: #6b6058; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp57 .cp69-kc-t .cp57-rg { margin: 0; }
+.cp57 .cp69-kc-t .cp57-rg b { margin-top: -7px; font-size: 15px; }
+.cp57 .cp69-kc-t .cp57-rg i { bottom: 7px; font-size: 7px; }
+.cp57 .cp69-kc-t .cp57-rg.cp61-rg-nd b { margin-top: 0; }
+.cp57 .cp69-kc-v { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 13.5px/1.2 var(--sp-serif); color: var(--sp-ink); }
+.cp57 .cp69-kc-v > svg { flex: none; width: 17px; height: 17px; }
+.cp57 .cp69-kc-v > span:not(.cp69-kp) { flex: 1; min-width: 0; }
+.cp57 .cp69-kc-v > .cp69-dot { margin: 0 4px 0 5px; }
+.cp57 .cp69-kp {
+  flex: none; display: inline-flex; align-items: center; height: 19px; padding: 0 8px; border-radius: 10px;
+  background: var(--sp-anthracite); color: #fff; font: 600 11.5px/1 var(--sp-serif); white-space: nowrap;
+}
+.cp57 .cp69-kc-h { display: flex; align-items: center; gap: 9px; min-width: 0; font: 400 13px/1.2 var(--sp-serif); color: #5b4f47; white-space: nowrap; }
+.cp57 .cp69-kc-h b { font-weight: 700; color: var(--sp-ink); }
+.cp57 .cp69-bar { flex: 1; display: flex; gap: 1.5px; height: 6px; min-width: 40px; border-radius: 3px; overflow: hidden; }
+.cp57 .cp69-bar > i { display: block; min-width: 0; }
+.cp57 .cp69-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c9c3ba; }
+.cp57 .cp69-dot.cp69-dot-b { background: #e8c0af; }
+.cp57 .cp69-gho {
+  flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 104px; border: 1.5px dashed #c3cbd6;
+  background: transparent; color: var(--sp-anthracite);
+}
+.cp57 .cp69-gho:hover { border-color: #c3cbd6; background: #fff; }
+.cp57 .cp69-gho b { font: 600 14.5px/1 var(--sp-serif); }
+.cp57 .cp69-gho svg { width: 15px; height: 15px; }
+
+/* ══ v69 · "Comp performance", 48 under the card (`.v8sec`, `.v8tb`) ══ */
+.cp57 .cp69-sec { margin-top: 48px; }
+.cp57 .cp69-tb { margin-top: 14px; border: 1px solid #e7e0d5; border-radius: 12px; background: #fff; overflow-x: auto; }
+.cp57 .cp69-tb table { width: 100%; border-collapse: collapse; font: 400 14.5px/1.35 var(--sp-serif); color: var(--sp-ink); }
+.cp57 .cp69-tb th {
+  height: 38px; padding: 0 12px; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; text-align: left;
+  font: 600 12.5px/1 var(--sp-serif); color: #4a3f38; white-space: nowrap;
+}
+.cp57 .cp69-tb th:first-child { padding-left: 18px; border-top-left-radius: 11px; }
+.cp57 .cp69-tb th:last-child { border-top-right-radius: 11px; }
+.cp57 .cp69-tb th button { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.cp57 .cp69-tb th button > i { font-style: normal; }
+.cp57 .cp69-tb th.cp69-n { text-align: right; }
+.cp57 .cp69-tb th.cp69-n button { flex-direction: row-reverse; }
+.cp57 .cp69-tb td { padding: 11px 12px; border-top: 1px solid #efe9df; vertical-align: middle; }
+.cp57 .cp69-tb tbody tr:first-child td { border-top: 0; }
+.cp57 .cp69-tb td:first-child { padding-left: 18px; }
+.cp57 .cp69-tb td.cp69-n { text-align: right; white-space: nowrap; }
+.cp57 .cp69-tb td em { display: block; margin-top: 1px; font-style: normal; font-size: 13px; color: #6b6058; }
+.cp57 .cp69-pn { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; text-align: left; color: var(--sp-ink); cursor: pointer; }
+.cp57 .cp69-pn > b { font: 600 15px/1.3 var(--sp-serif); }
+.cp57 .cp69-pn:hover > b { text-decoration: underline; text-underline-offset: 3px; }
+.cp57 .cp69-bar.cp69-pb { display: flex; height: 8px; min-width: 90px; border-radius: 4px; }
+.cp57 .cp69-vch {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: #f6e1d8;
+  box-shadow: inset 0 0 0 1px #e8c0af; font: 600 12px/1 var(--sp-serif); color: var(--sp-ink); white-space: nowrap;
+}
+@media (max-width: 1180px) { .cp57 .cp69-tb :is(th, td):nth-child(2) { display: none; } }
 
 /* ══ Phase 3 · the Scout as the second section (the ref's `.scw.sG2`, `.s2h`, `.s2l`, `.s2c.sG`, picture "pile" `.sp3`) ══
-   64 below the last card; serif throughout (no typewriter on "The Scout" in v67). */
-.cp57 .cp67-scout { margin-top: 64px; }
-.cp57 .cp67-s-h { display: flex; align-items: center; gap: 12px; }
+   v69: 48 below the table (or the card), its heading inside the white card; serif throughout. */
+.cp57 .cp67-scout { margin-top: 48px; }
+.cp57 .cp67-s-h { display: flex; align-items: center; gap: 10px; }
 .cp57.ql5p h2.cp67-s-t { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
 .cp57 .cp67-soon {
   flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px;
   background: #f8e9e3; color: #8a4a3c; box-shadow: inset 0 0 0 1px #e6c9ba; font: 600 12.5px/1 var(--sp-serif); white-space: nowrap;
 }
-.cp57.ql5p p.cp67-s-l { margin: 6px 0 0; font-size: 15.5px; line-height: 1.5; color: #3d332d; }
 .cp57 .cp67-s-c {
-  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 44px; align-items: center; margin-top: 18px;
-  padding: 36px 40px 40px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e3dcd0;
+  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 44px; align-items: center;
+  padding: 32px 36px 36px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e7e0d5;
 }
-.cp57.ql5p .cp67-s-w > p { margin: 0; max-width: 400px; font-size: 16.5px; line-height: 1.55; color: #3d332d; }
+.cp57.ql5p .cp67-s-w > p { margin: 12px 0 0; max-width: 400px; font-size: 15.5px; line-height: 1.55; color: #3d332d; }
 .cp57 .cp67-s-b {
-  display: inline-flex; align-items: center; height: 40px; margin-top: 22px; padding: 0 18px; border: 0; border-radius: 10px;
-  background: var(--sp-anthracite); color: #fff; font: 600 15px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; height: 38px; margin-top: 22px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: var(--sp-anthracite); color: #fff; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
 .cp57 .cp67-s-b:hover { background: #1f2c40; }
 .cp57 .cp67-s-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }

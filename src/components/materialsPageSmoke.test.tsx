@@ -228,29 +228,37 @@ describe("/manuscripts/comps renders", () => {
     expect(html, "the page header is still on a page with comps").not.toContain('data-mph="header"');
     expect(html, "the explainer card is still on the page").not.toContain('data-mex="card"');
     expect(html, "the slim row is still on the page").not.toContain('data-cp="slim"');
-    expect(html, "the title row did not render first").toMatch(/data-cp="page"[^>]*><header class="cp67-tr" data-cp="title-row"><img class="cp67-tr-h" data-cp="title-hawk"/);
-    expect(html, "the title is not the one h1").toMatch(/<h1 class="cp67-tr-t" data-cp="title">Your comparable titles<\/h1>/);
+    /* RE-POINTED (comps v69, 8 Dec): the page heading leads (h1 "Comparable titles", the subheading, "+ Add a comp"; no
+       hawk and no "How it works" there); "How it works" is at the end of the tabs row */
+    expect(html, "the page heading did not render first").toMatch(/data-cp="page"[^>]*><header class="cp69-h" data-cp="heading"><div class="cp69-h-t"><h1 class="cp69-h1" data-cp="title">Comparable titles<\/h1><p class="cp69-h-s" data-cp="subheading">/);
     expect((html.match(/<h1[\s>]/g) ?? []).length, "more than one h1").toBe(1);
-    expect(html, "the title row's link and button").toMatch(/<button type="button" class="cp67-tr-l" data-cp="how">[\s\S]*?How it works<\/button><button type="button" class="cp67-tr-b" data-cp="add">\+ Add a comp<\/button>/);
+    expect(html, "the heading's button").toMatch(/<\/p><\/div><button type="button" class="cp69-h-b" data-cp="add">\+ Add a comp<\/button><\/header>/);
+    expect(html, "How it works is not at the end of the tabs row").toMatch(/data-cp="tools"><div[^>]*role="tablist"[\s\S]*?<\/div><button type="button" class="cp69-how" data-cp="how">[\s\S]*?How it works<\/button><\/div>/);
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
     expect(html, "the landing page is on the page").not.toContain('data-cp="landing"');
     expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
     /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon". */
     /* RE-POINTED (comps v67, 8 Dec): the tools row — the tabs, then Find, Group and Sort; no Show menu; then the workspace */
-    expect(html, "the tools row did not render").toMatch(/data-cp="title-row"[\s\S]*data-cp="tools"[\s\S]*role="tablist"[\s\S]*data-cp="find"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"[\s\S]*data-cp="workspace"/);
+    /* RE-POINTED (comps v69, 8 Dec): "My comparable titles", the tabs row, then ONE card: the hawk, the sand header with
+       "Showing x of y" and Find, Group and Sort, then the pane with the library */
+    expect(html, "the workspace card did not render").toMatch(/data-cp="heading"[\s\S]*>My comparable titles<\/h2>[\s\S]*data-cp="tools"[\s\S]*role="tablist"[\s\S]*data-cp="workspace"><img class="cp69-hawk"[^>]*data-cp="hawk"\/><div class="cp69-wh" data-cp="card-head"><p[^>]*data-cp="showing">Showing <b data-cp="showing-x">1<\/b> of <b data-cp="showing-y">1<\/b><\/p>[\s\S]*data-cp="find"[\s\S]*data-cp="group"[\s\S]*data-cp="sort"[\s\S]*data-cp="pane"[\s\S]*data-cp="library"/);
     expect(html, "the Show menu is still on the page").not.toContain('data-cp="show"');
     expect(html, "the comp's card did not render").toMatch(/data-cp="card"[^>]*>[\s\S]*The Smoke Comp/);
     /* v61: the smoke comp has no details yet, so its card's match says so (the dashed ring) rather than "Shares x of y" */
     expect(html, "the card's match did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);
     expect(html, "the card's ring did not draw").toMatch(/aria-label="(Not checked yet|Shares \d+ of (8|10))" data-cp="ring"/);
     expect(html, "the card's verdict did not run").toMatch(/data-cp="verdict" data-status="(rec|needs|miss)"/);
-    expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot"[^>]*>(Not used yet|In a draft letter|Sent to|<b>)/);
+    expect(html, "the card's foot did not run").toMatch(/data-cp="card-foot" data-how="(none|draft|sent)">/);
+    /* v69: one comp, nothing sent — no "Comp performance" */
+    expect(html, "the performance table shows with fewer than two sent").not.toContain('data-cp="perf"');
     expect(html, "the pills are not folded away on load").not.toContain('data-cp="share-pill"');
     expect(html, "the Scout is not coming soon").toMatch(/data-cp="scout"[\s\S]*Coming soon/);
     /* RE-POINTED (comps v67, 8 Dec): no podium; the Scout is the second section after the workspace: its heading, the
        line, then the card with the words, the button and the drawn picture; no "See an example" */
     expect(html, "the podium is still on the page").not.toMatch(/The podium|data-cp="podium/);
-    expect(html, "the Scout is not the second section").toMatch(/data-cp="workspace"[\s\S]*data-cp="library"[\s\S]*<section class="cp67-scout"[^>]*data-cp="scout"><div class="cp67-s-h"><h2[^>]*>The Scout<\/h2>/);
+    /* RE-POINTED (comps v69, 8 Dec): the Scout's heading is inside its card; its line is gone */
+    expect(html, "the Scout is not after the workspace").toMatch(/data-cp="workspace"[\s\S]*data-cp="library"[\s\S]*<section class="cp67-scout"[^>]*data-cp="scout"><div class="cp67-s-c" data-cp="scout-card"><div class="cp67-s-w"><div class="cp67-s-h"><h2[^>]*>The Scout<\/h2>/);
+    expect(html, "the Scout's line is still on the page").not.toContain("Finds recent books, films and shows like yours.");
     expect(html, "the Scout still has v61's example link").not.toContain('data-cp="scout-ex"');
     expect(html, "the v46 side column is still on the page").not.toMatch(/cp46-side|cp46-podc|cp46-pmark/);
     expect(html, "v32's shelf is still on the page").not.toContain("Your shelf");

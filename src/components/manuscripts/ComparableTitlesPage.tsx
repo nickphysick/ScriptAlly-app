@@ -44,6 +44,14 @@
  * workspace 28 below it: the notice when there is one, then the groups. The Scout is the second section, 64 below the
  * last card (comps67/CompsScout67: a heading, a line, a white card with the words and a drawn picture; v61's slim row and
  * its example are deleted).
+ *
+ * v69 (8 Dec; design-refs/comps-v69/comparable-titles-v69.html), "Materials page layout rules v3": the page heading on the
+ * page background (comps67/CompsWorkspace69 `CompsHeading69`: h1 "Comparable titles", the subheading, "+ Add a comp"),
+ * then "My comparable titles" and the tabs row with "How it works" at its end (`CompsTabs69`, the control focus returns
+ * to), then ONE white card (`Workspace69`: the sticky sand header with "Showing x of y" and Find, Group and Sort; the hawk
+ * on the header's edge; the notice as a quiet row; the pale pane with the groups). Then "Comp performance"
+ * (comps67/CompsPerf69, two or more comps sent), then the Scout in its card. Every comp's results are compResults69, the
+ * panel's computation, so the cards, the table and the panel agree.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -74,8 +82,7 @@ import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
-import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
-import { RESULT_GROUPS, resultGroupOf } from "../../lib/queryLetters";
+import { compResults69 } from "./comps57/compResults69";
 import { openQueryPanel } from "../../lib/queryPanelStore";
 import { WhyPop46 } from "./comps46/WhyPop46";
 import "./compsV2.css";
@@ -91,8 +98,8 @@ import "../letters/v5/qlv5.css";
 import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
 import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead57 } from "./comps57/compsCopy57";
-import { CompsTitleRow67 } from "./comps67/CompsTitleRow67";
-import { CompsTools67 } from "./comps67/CompsTools67";
+import { CompsHeading69, CompsTabs69, Workspace69 } from "./comps67/CompsWorkspace69";
+import { CompsPerf69 } from "./comps67/CompsPerf69";
 import { CompsScout67 } from "./comps67/CompsScout67";
 import { CompsLanding67 } from "./comps67/CompsLanding67";
 import { useHowItWorks } from "../materials/useHowItWorks";
@@ -183,24 +190,10 @@ export const ComparableTitlesPage: React.FC<{
      recorded. No "Later". */
   const notice = model?.unrecorded[0] ?? null;
   const detailRow = detailKey ? rows.find((r) => r.key === detailKey) ?? null : null;
-  /* v57 Phase 3: the open comp's results — each query it has gone with, grouped by how far it got as Query letters
-     groups a letter's (`resultGroupOf` over the analytics rows, which read the history), furthest first, then by date */
-  const detailResults: PanelResults57 | null = useMemo(() => {
-    if (!detailRow) return null;
-    const ids = new Set(detailRow.queries.map((q) => q.id));
-    const mine = queries.filter((q) => ids.has(q.id));
-    const arows = new Map(buildAnalyticsRows(mine, [...activities], [], 0).map((r) => [r.id, r]));
-    const nameOf = new Map(detailRow.letters.map((l) => [l.id, l.name]));
-    const byId = new Map(mine.map((q) => [q.id, q]));
-    const rowsOut = detailRow.queries.flatMap((q) => {
-      const full = byId.get(q.id);
-      return full ? [{ q, group: resultGroupOf(full, arows), letter: nameOf.get(q.letterId) ?? "" }] : [];
-    })
-      .sort((a, b) => (RESULT_GROUPS.indexOf(a.group) - RESULT_GROUPS.indexOf(b.group)) || (a.q.dateSent ?? "").localeCompare(b.q.dateSent ?? ""));
-    const groups = { full: 0, partial: 0, waiting: 0, closed: 0 };
-    for (const r of rowsOut) groups[r.group] += 1;
-    return { sent: rowsOut.length, more: detailRow.askedForMore, groups, rows: rowsOut, letters: new Set(rowsOut.map((r) => r.q.letterId)).size };
-  }, [detailRow, queries, activities]);
+  /* v57 Phase 3, v69: every comp's results — the panel's computation (comps57/compResults69), read by the cards, the
+     performance table and the panel alike */
+  const resultsByKey = useMemo(() => new Map(rows.map((r) => [r.key, compResults69(r, queries, activities)])), [rows, queries, activities]);
+  const detailResults: PanelResults57 | null = detailRow ? resultsByKey.get(detailRow.key) ?? null : null;
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
 
   const openAdd = useCallback(() => {
@@ -529,27 +522,28 @@ export const ComparableTitlesPage: React.FC<{
         {/* v67: with no comps the landing page is the whole page; with comps, "How it works" swaps it in for the page */}
         {empty ? <CompsLanding67 mode="day-one" onAdd={addComp} /> : null}
         {listed && hw.open ? <CompsLanding67 mode="how" onAdd={() => { hw.close("none"); addComp(); }} onBack={() => hw.close()} backRef={backBtn} /> : null}
-        {/* the title row, the page's only visible h1 */}
-        {listed && !hw.open ? <CompsTitleRow67 onHow={hw.show} onAdd={addComp} howRef={howBtn} /> : null}
+        {/* v69: the page heading (the page's only visible h1), the tabs row, the workspace card, the table, the Scout */}
         {listed && !hw.open ? (
           <>
-            <CompsTools67 tabs={tabs} tab={tab} onTab={setShow} find={find} findRef={findRef} onFind={setFind}
-              group={group} onGroup={setGroup} sort={sort} onSort={setSort} />
-            {/* the workspace, 28 under the tools row: the notice first when there is one (v61's, unchanged), then the groups */}
-            <div className="cp67-ws" data-cp="workspace">
-              {notice ? (
-                <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+            <CompsHeading69 onAdd={addComp} />
+            <CompsTabs69 tabs={tabs} tab={tab} onTab={setShow} onHow={hw.show} howRef={howBtn} />
+            <Workspace69 shown={shownItems.length} total={items.length} find={find} findRef={findRef} onFind={setFind}
+              group={group} onGroup={setGroup} sort={sort} onSort={setSort}
+              notice={notice ? (
+                <div className="cp69-n-row" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+                  <i aria-hidden="true" />
                   <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
-                  <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
                 </div>
-              ) : null}
+              ) : null}>
               <CompsLibrary57
                 groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
-                onClear={() => { setShow("all"); setFind(""); }}
+                results={resultsByKey}
                 onOpen={openDetail}
-                onAdd={full ? null : openAdd}
+                onAdd={tab === "all" && !find.trim() && !full ? openAdd : null}
               />
-            </div>
+            </Workspace69>
+            <CompsPerf69 items={items} results={resultsByKey} onOpen={openDetail} />
             <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}

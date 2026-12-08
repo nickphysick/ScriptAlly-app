@@ -10,6 +10,9 @@
  * pressed); and a picture — four greyed placeholder rows with one find lifted out of the pile third, on a white card with a
  * 2px navy outline, the Scout's drawing perched at the top right. Under 1020 the picture drops under the words; up to
  * 1180 the "Verified" pill and the drawing leave the picture (the ref's own breakpoints).
+ * v69 (design-refs/comps-v69: `scout()`, `.v8sec .s2c`): 48 below what precedes it, with NO heading on the page — the card
+ * (#e7e0d5, 12 corners, padding 32/36/36) opens with "The Scout" (24) and its pill, 12 above the paragraph (15.5); the
+ * button is 38 high with 8 corners; v67's line "Finds recent books, films and shows like yours." is gone.
  *
  * ⚠️ THE PICTURE IS A PICTURE: `aria-hidden`, no Tab stops, no clicks (`pointer-events: none`). Fixed content. Lock: R8.
  * ⚠️ NO "See an example", no example stack, "Why it matches", "Add to my list", "Query now", "Example only" or the four
@@ -18,7 +21,7 @@
 import React from "react";
 import { Ic46 } from "../comps46/marks46";
 import { I57, Ring57 } from "../comps57/marks57";
-import { SCOUT_ART67, SCOUT_FIND67, SCOUT_LINE67, SCOUT_SOON67, SCOUT_TELL67, SCOUT_TEXT67, SCOUT_TITLE67, SCOUT_TOLD67 } from "./compsCopy67";
+import { SCOUT_ART67, SCOUT_FIND67, SCOUT_SOON67, SCOUT_TELL67, SCOUT_TEXT67, SCOUT_TITLE67, SCOUT_TOLD67 } from "./compsCopy67";
 
 /** a greyed placeholder row of the pile: a disc, two bars, an empty ring */
 const Ghost: React.FC = () => (
@@ -29,13 +32,13 @@ export const CompsScout67: React.FC<{ asked: boolean; onTell: () => void }> = ({
   const f = SCOUT_FIND67;
   return (
     <section className="cp67-scout" aria-labelledby="cp67-scout-h" data-cp="scout">
-      <div className="cp67-s-h">
-        <h2 id="cp67-scout-h" className="cp67-s-t" data-cp="scout-title">{SCOUT_TITLE67}</h2>
-        <span className="cp67-soon" data-cp="scout-soon">{SCOUT_SOON67}</span>
-      </div>
-      <p className="cp67-s-l" data-cp="scout-line">{SCOUT_LINE67}</p>
+      {/* v69: no heading on the page; the heading and "Coming soon" open the card's words, and v67's one-line intro is gone */}
       <div className="cp67-s-c" data-cp="scout-card">
         <div className="cp67-s-w">
+          <div className="cp67-s-h">
+            <h2 id="cp67-scout-h" className="cp67-s-t" data-cp="scout-title">{SCOUT_TITLE67}</h2>
+            <span className="cp67-soon" data-cp="scout-soon">{SCOUT_SOON67}</span>
+          </div>
           <p data-cp="scout-text">{SCOUT_TEXT67}</p>
           <button type="button" className="cp67-s-b" data-cp="scout-btn" aria-pressed={asked} onClick={onTell}>{asked ? SCOUT_TOLD67 : SCOUT_TELL67}</button>
         </div>
