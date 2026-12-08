@@ -12,14 +12,8 @@
  * ⚠️ NO GREEN, NO SMALL UPPERCASE LABELS, NO HATCHING. Book, film and TV are told apart by icon, never by colour.
  */
 
-/* ── the explainer's drawing runs off the card's left and bottom edges, as it is drawn (the ref's v56 block) ──
-   Page-scoped: ExplainerCard itself is unchanged, and Query letters' and Versions' drawings stay where they are. */
-.cp57 > .mex { overflow: hidden; }
-.cp57 > .mex > .mex-img { width: 176px; height: 176px; margin: -12px 4px -22px -24px; align-self: flex-end; object-fit: contain; object-position: left bottom; }
-
-/* ── Phase 2: the library — no container; the toolbar on the page (the ref's `.cbar`, `.fnd`, `.selw`) ── */
+/* ── Phase 2: the library — no container; the find box and the menus (the ref's `.fnd`, `.selw`; v67 moves them to the tools row) ── */
 .cp57 .cp57-lib { margin-top: 8px; }
-.cp57 .cp57-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cp57 .cp57-fnd {
   display: flex; align-items: center; gap: 8px; width: 300px; max-width: 100%; min-width: 0; height: 36px; padding: 0 12px;
   border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .18); color: #6b6058;
@@ -35,7 +29,6 @@
 }
 .cp57 .cp57-sel select:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--sp-anthracite); }
 .cp57 .cp57-sel svg { position: absolute; right: 12px; top: 12px; width: 12px; height: 12px; pointer-events: none; color: var(--sp-ink); }
-.cp57 .cp57-bar-c { margin-left: 4px; font: 400 15px/1.3 var(--sp-serif); color: #5b4f47; }
 .cp57 .cp57-none { padding: 26px 4px 4px; font-size: 16px; color: #5b4f47; }
 
 /* the group headings (v61: the ref's `.gh2.big` under `x-sm x-hd`): serif semi-bold 18px, the count 13.5, 26 above, 10 below */
@@ -167,50 +160,16 @@
    only, so its line does not move: the row aligns its items to the centre) */
 .cp57-layer .ql7-rln .ql7-sea[data-ql7="see"] { padding: 4px 0; }
 
-/* Phase 5: day one keeps v46's three steps (CompsFirst46) under the plain header. The page borrows `.ql5p`, whose
-   heading-and-paragraph reset (qlv5.css, `margin: 0`) ties with v46's foot-line rule and wins on order: restate it. */
-.cp57.ql5p .cp46-first-in > p { margin-top: 32px; }
-
 /* ══ Comparable titles v61 (7 Dec; design-refs/comps-v61/comparable-titles-v61.html) ══════════════════════════════════
    Phase 1 — no page header: the explainer leads (the ref's `.ex.hero`), closed it is one slim row (`.exs`); 160 margins.
    ⚠️ THE SIZES ARE THE REF'S AND SMALLER THAN THE REST OF THE APP ON PURPOSE (the brief: "do not correct them").
    ⚠️ PAGE-SCOPED: ExplainerCard takes v61's buttons through its opt-in props; every rule here is under `.cp57`. */
 
-/* the margins: clamp(24px, 12.4vw, 160px) from the sheet's edges at 768 and up (the ref's last `.col`: 160 from about
-   1290 wide, 136 at 1100), over MATERIALS_MARGINS' 96. One class more than `.mat-margins.mat-margins`, whichever loads first. */
+/* the margins (v67: clamp(24px, 12.5vw, 160px), the layout rules' — v61's 12.4vw) from the sheet's edges at 768 and up:
+   160 from 1280 wide, 137.5 at 1100, over MATERIALS_MARGINS' 96. One class more than `.mat-margins.mat-margins`. Lock: R6. */
 @media (min-width: 768px) {
-  .cp57.mat-margins.mat-margins { padding-left: clamp(24px, 12.4vw, 160px); padding-right: clamp(24px, 12.4vw, 160px); }
+  .cp57.mat-margins.mat-margins { padding-left: clamp(24px, 12.5vw, 160px); padding-right: clamp(24px, 12.5vw, 160px); }
 }
-
-/* the opening card: the drawing flush left and bottom, 172 across; the words, then two 38-high buttons; "Hide this" */
-.cp57 > .mex.cp61-hero { margin: 54px 0 16px; padding: 22px 56px 22px 0; gap: 8px 28px; align-items: center; }
-.cp57 > .mex.cp61-hero > .mex-img { width: 172px; height: 172px; margin: -22px 0; align-self: flex-end; }
-.cp57.ql5p .mex.cp61-hero .mex-t > .mex-h { font-size: 22px !important; line-height: 1.2 !important; }
-.cp57.ql5p .mex.cp61-hero .mex-t > .mex-p { margin: 8px 0 0; font-size: 15.5px; }
-.cp57 .mex.cp61-hero .mex-a { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-
-/* the page's buttons at the ref's `.mb` under `x-sm`: 38 high, 14.5px; filled navy or white with a navy edge */
-.cp57 .cp61-b {
-  display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0;
-  border-radius: 10px; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
-}
-.cp57 .cp61-b.is-p { background: var(--sp-anthracite); color: #fff; }
-.cp57 .cp61-b.is-p:hover { background: #1f2c40; }
-.cp57 .cp61-b.is-o { background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
-.cp57 .cp61-b.is-o:hover { background: #f1f3f6; }
-.cp57 .cp61-b:focus-visible, .cp57 .cp61-lnk:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-
-/* the slim row once the card is closed: the count line, the link that reopens the card, the two buttons; a hairline */
-.cp57 .cp61-exs {
-  display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 50px; padding-bottom: 16px;
-  border-bottom: 1px solid rgba(28, 19, 15, .14);
-}
-.cp57.ql5p .cp61-exs > p { flex: 1; min-width: 240px; margin: 0; font: 600 16px/1.3 var(--sp-serif); color: var(--sp-ink); }
-.cp57 .cp61-lnk {
-  min-height: 28px; padding: 0; border: 0; background: none; color: var(--sp-anthracite); font: 400 14.5px/1.3 var(--sp-serif);
-  text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); cursor: pointer;
-}
-.cp57 .cp61-lnk:hover { text-decoration-color: var(--sp-anthracite); }
 
 /* the notice, slimmer (the ref's `.nq` under `x-sm`): 14.5px, a 34-high button */
 .cp57.ql7p .ql7-nq { margin-top: 14px; padding: 9px 10px 9px 18px; font-size: 14.5px; }
@@ -243,54 +202,3 @@
   font-family: var(--sp-serif) !important; font-weight: 600 !important; letter-spacing: -.005em !important;
 }
 :is(.cp57, .cp57-layer)[class][class] :is(.ql7-stmt b, .ql7-srow b, .ql7-rln p b, .ql6-fig b) { font-weight: 700 !important; }
-
-/* ══ v61 Phase 3: the Scout, one slim white row 48 below the library (the ref's `scout()` under `x-slim x-calm x-sm`) ══
-   A white card, radius 16, a 1px warm edge (the ref's `.dsh-in`). The example opens under a hairline: the four lines
-   plain, the find as the top card of a stack with a white head and a hairline, "Why it matches" with no tint.
-   ⚠️ NO NAVY BAND, NO SAND STRIP, NO PALE-BLUE BLOCK. The example takes no clicks: it is a picture (P9). */
-.cp57 .cp61-scout { margin-top: 48px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; }
-.cp57 .cp61-sr { display: flex; align-items: center; gap: 16px 18px; flex-wrap: wrap; padding: 14px 22px; }
-.cp57 .cp61-sart { flex: none; width: 58px; height: auto; margin: -6px 0; }
-.cp57 .cp61-st { flex: 1; min-width: 220px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; }
-.cp57.ql5p .cp61-st > h2.cp61-sh { margin: 0; font: 400 20px/1.2 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
-.cp57 .cp61-soon {
-  justify-self: start; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px;
-  background: #f8e9e3; color: #8a4a3c; box-shadow: inset 0 0 0 1px #e6c9ba; font: 600 12.5px/1 var(--sp-serif); white-space: nowrap;
-}
-.cp57.ql5p .cp61-st > p { grid-column: 1 / -1; margin: 0; font-size: 14.5px; line-height: 1.4; color: #5b4f47; }
-.cp57 .cp61-sx { padding: 0 22px 22px; border-top: 1px solid #ece5da; }
-.cp57 .cp61-sst { list-style: none; margin: 0; padding: 14px 0 16px; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; color: #3d332d; }
-.cp57 .cp61-sst li { display: flex; align-items: center; gap: 9px; }
-.cp57 .cp61-sst svg { flex: none; width: 16px; height: 16px; color: var(--sp-anthracite); }
-/* the stack: the find, and two cards' edges behind it */
-.cp57 .cp61-stk { position: relative; padding-bottom: 34px; pointer-events: none; user-select: none; }
-.cp57 .cp61-stk::before, .cp57 .cp61-stk::after { content: ""; position: absolute; height: 60px; border-radius: 0 0 16px 16px; box-shadow: 0 0 0 1px #cfc5b7, 0 14px 22px -16px rgba(28, 19, 15, .5); }
-.cp57 .cp61-stk::before { left: 22px; right: 22px; bottom: 17px; z-index: 1; background: #f8f4ed; }
-.cp57 .cp61-stk::after { left: 46px; right: 46px; bottom: 0; z-index: 0; background: #efe9df; }
-.cp57 .cp61-fd { position: relative; z-index: 2; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px #e3dbcf, 0 18px 30px -24px rgba(28, 19, 15, .5); }
-.cp57 .cp61-fd-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; background: #fff; color: var(--sp-ink); border-bottom: 1px solid #ece5da; }
-.cp57 .cp61-fd-t { min-width: 0; }
-.cp57 .cp61-fd-t b { display: block; font: 600 18px/1.2 var(--sp-serif); letter-spacing: -.005em; overflow-wrap: anywhere; }
-.cp57 .cp61-fd-t em { font-style: normal; font-size: 13.5px; color: #5b4f47; }
-.cp57 .cp61-vf { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border-radius: 14px; background: var(--sp-anthracite); color: #f4eee5; font: 600 13.5px/1 var(--sp-serif); }
-.cp57 .cp61-vf svg { width: 14px; height: 14px; }
-.cp57 .cp61-fd-h .cp57-rg b { font-size: 18px; }
-.cp57 .cp61-fd-k { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #ece5da; }
-.cp57 .cp61-fd-k > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 1px 10px; padding: 12px 16px; border-left: 1px solid #ece5da; }
-.cp57 .cp61-fd-k > div:first-child { border-left: 0; }
-.cp57 .cp61-fd-k em { font-style: normal; font-size: 12.5px; color: #5b4f47; }
-.cp57 .cp61-fd-k b { font: 600 14.5px/1.25 var(--sp-serif); color: var(--sp-ink); overflow-wrap: anywhere; }
-.cp57 .cp61-fd-w { padding: 14px 18px; }
-.cp57 .cp61-fd-w b { font: 600 15px/1.3 var(--sp-serif); letter-spacing: -.005em; color: var(--sp-ink); }
-.cp57.ql5p .cp61-fd-w p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #2e3a4d; }
-.cp57 .cp61-fd-a { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px 14px; }
-.cp57 .cp61-sb { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; font: 600 14px/1 var(--sp-serif); }
-.cp57 .cp61-sb svg { width: 14px; height: 14px; }
-.cp57 .cp61-sb.is-p { background: var(--sp-anthracite); color: #fff; }
-.cp57 .cp61-sb.is-o { box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); color: var(--sp-anthracite); }
-.cp57 .cp61-fd-a > i { margin-left: auto; font-style: normal; font-size: 14px; color: #6b6058; }
-@media (max-width: 1280px) {
-  .cp57 .cp61-fd-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cp57 .cp61-fd-k > div:nth-child(3) { border-left: 0; }
-  .cp57 .cp61-fd-k > div:nth-child(n + 3) { border-top: 1px solid #ece5da; }
-}

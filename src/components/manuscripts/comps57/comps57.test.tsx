@@ -5,10 +5,8 @@
  * N4 (unit): a card's ring reads the same x and y as its "Shares x of y" line, for a book (of 10) and a film (of 8); a
  *    comp with an uploaded photo shows the photo and no icon; one without shows its kind's icon. The whole card is one
  *    button, and none of v46/v51's card parts (cover, jacket, wash, meter, postmark, pills, "Add details") is drawn.
- * v61: the needs-details card (dashed ring, no shares line); the slim row's line, the opening card's words, the notice.
- * P9 (unit, v61): the slim Scout — closed it has two buttons ("See an example", "Tell me when it’s ready"); open, the
- *    example is one `role="img"` picture with nothing focusable in it, and no "1 of 5" or arrows. (v57's podium and N7
- *    halves are retired with CompsPodium57 and CompsScout57.)
+ * v61: the needs-details card (dashed ring, no shares line); the opening card's words, the notice. (v67: no slim row.)
+ * (v61's P9 unit half, the slim Scout, is retired with CompsScout61 in v67; v67's Scout is R8, comps67.test.tsx.)
  */
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -18,9 +16,9 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
-import { compsLine61, noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
+import { noticeLead57, NOTICE_REST57 } from "./compsCopy57";
+import { HERO_H67, HERO_LINE67 } from "../comps67/compsCopy67";
 import { CompsLibrary57 } from "./CompsLibrary57";
-import { CompsScout61, SCOUT_EXAMPLE_NAME61, SCOUT_FIND61 } from "./CompsScout61";
 
 const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
   const comp = url ? { ...SEEDED[key], coverUrl: url } : SEEDED[key];
@@ -118,16 +116,10 @@ describe("the card is one button, with none of v46/v51's parts", () => {
   });
 });
 
-describe("v61: the slim row's line, the opening card's words, and the notice", () => {
-  it("N comps, M of them out with queries; none out: no clause; one comp: no clause, out or not", () => {
-    expect(compsLine61(12, 4, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out, 4 of them out with queries");
-    expect(compsLine61(12, 0, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out");
-    expect(compsLine61(1, 0, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
-    expect(compsLine61(1, 1, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
-  });
+describe("v61: the opening card's words (v67: the landing page's hero), and the notice", () => {
   it("the opening card's words, exactly as the brief gives them", () => {
-    expect(OPEN_HEADING61).toBe("Comparable titles help position your book in the market");
-    expect(OPEN_LINE61).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
+    expect(HERO_H67).toBe("Comparable titles help position your book in the market");
+    expect(HERO_LINE67).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
   });
   it("the notice's words", () => {
     expect(`${noticeLead57("First go", 5)} ${NOTICE_REST57}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned, so they count.");
@@ -135,50 +127,12 @@ describe("v61: the slim row's line, the opening card's words, and the notice", (
   });
 });
 
-describe("P9 (unit) · the slim Scout: one row; the example behind a link, and a picture", () => {
-  const shut = renderToStaticMarkup(<CompsScout61 asked={false} onTell={() => undefined} />);
-  const open = renderToStaticMarkup(<CompsScout61 asked={false} onTell={() => undefined} initiallyOpen />);
-  it("closed: the drawing, “The Scout”, “Coming soon”, the line, “See an example”, “Tell me when it’s ready”; no example", () => {
-    expect(shut).toContain('data-cp="scout-title">The Scout</h2>');
-    expect(shut).toContain('data-cp="scout-soon">Coming soon</span>');
-    expect(shut).toContain('data-cp="scout-line">Finds recent books, films and shows like yours.</p>');
-    expect([...shut.matchAll(/<button[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(["See an example", "Tell me when it’s ready"]);
-    expect(shut).toMatch(/data-cp="scout-ex"[^>]*aria-expanded="false"/);
-    expect(shut).not.toContain('data-cp="scout-x"');
-    expect(renderToStaticMarkup(<CompsScout61 asked onTell={() => undefined} />)).toContain('aria-pressed="true">We’ll let you know</button>');
-  });
-  it("open: the link reads “Hide the example”; the example is one picture with one name and nothing focusable", () => {
-    expect([...open.matchAll(/<button[^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(["Hide the example", "Tell me when it’s ready"]);
-    expect(open).toMatch(/data-cp="scout-ex"[^>]*aria-expanded="true"/);
-    const ex = open.match(/<div class="cp61-stk" role="img" aria-label="([^"]+)" data-cp="scout-example">([^]*)<\/div><\/div><\/div><\/section>$/);
-    expect(ex?.[1]).toBe(SCOUT_EXAMPLE_NAME61);
-    expect(ex?.[2]).toContain("Add to my list");
-    expect(ex?.[2]).toContain("Query now");
-    expect(ex?.[2]).toContain(">Verified</span>");
-    expect(ex?.[2]).not.toMatch(/<button|<a |href=|tabindex|<input|<select/);
-    expect(open).not.toMatch(/1 of 5|data-cp="scout-nav"/);
-  });
-  it("the fixed example, the four lines, the details and the reason, word for word; no band, strip colour or tint classes", () => {
-    expect(open).toContain(">Harbour Lights Out</b>");
-    expect(open).toContain(">Tess Cavanagh · 2025</em>");
-    expect(open).toContain('aria-label="Shares 9 of 10" data-cp="scout-ring"');
-    expect([...open.matchAll(/<li><svg[^]*?<\/svg><span>([^<]+)<\/span><\/li>/g)].map((m) => m[1])).toEqual([
-      "Looks through the last five years", "Verifies every title is real", "Checks each one against your manuscript", "You choose what joins your library"]);
-    expect([...open.matchAll(/<em>([^<]+)<\/em><b>([^<]+)<\/b>/g)].map((m) => `${m[1]}: ${m[2]}`)).toEqual([
-      "Genre: Literary fiction", "Age category: Adult", "Came out: 2025", "How it did: Did well"]);
-    expect(open).toContain(`<b>Why it matches</b><p>${SCOUT_FIND61.why}</p>`);
-    expect(open).toContain(">Example only</i>");
-    expect(open).not.toMatch(/ql7-band|cp57-sband|cp57-sst|cp57-fd-w|\bAI\b/);
-  });
-});
-
 describe("P8 (unit) · the dashed tile ends the last group, and is absent at the ceiling", () => {
   const item = (k: keyof typeof SEEDED) => { const r = row(k); return { row: r, m: matchComp(r.comp, MS46, NOW), current: false }; };
   const items = [item("tidewater"), item("salt")];
   const lib = (onAdd: (() => void) | null) => renderToStaticMarkup(
-    <CompsLibrary57 items={items} groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
-      shownCount={2} show="all" group="rec" sort="match" find="" findRef={null}
-      onShow={() => undefined} onGroup={() => undefined} onSort={() => undefined} onFind={() => undefined} onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
+    <CompsLibrary57 groups={[{ key: "a", heading: "A", items: [items[0]] }, { key: "b", heading: "B", items: [items[1]] }]}
+      shownCount={2} group="rec" tabId="cp67-tab-all" onClear={() => undefined} onOpen={() => undefined} onAdd={onAdd} />);
   it("one tile, after the last card of the last group", () => {
     const html = lib(() => undefined);
     expect(html.match(/data-cp="add-tile"/g)).toHaveLength(1);

@@ -36,6 +36,14 @@
  * opening card leads, with "+ Add a comp" and "How it works"; closed, one slim row), 160 margins, smaller type and solid
  * white cards, the typewriter face only on the opening heading and "The Scout"; no podium (v57's CompsPodium57 is
  * deleted; "Best response" sorting stays); the Scout is one slim row with its example behind a link (comps57/CompsScout61).
+ *
+ * v67 (8 Dec; design-refs/comps-v67/comparable-titles-v67.html), "Materials page layout rules v1": no explainer card and no
+ * slim row (and no stored "closed" state); the page opens with the title row (comps67/CompsTitleRow67: the hawk, "Your
+ * comparable titles", "How it works" as a quiet link, "+ Add a comp"); margins clamp(24px, 12.5vw, 160px). Under it the
+ * tools row (comps67/CompsTools67: the Show menu as four tabs with search-blind counts; Find, Group and Sort), then the
+ * workspace 28 below it: the notice when there is one, then the groups. The Scout is the second section, 64 below the
+ * last card (comps67/CompsScout67: a heading, a line, a white card with the words and a drawn picture; v61's slim row and
+ * its example are deleted).
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -64,10 +72,7 @@ import type { CoverChange } from "./CompForm";
 import { COVER_FAILED, COVER_TOO_BIG, deleteCover, uploadCover } from "../../lib/compCover";
 import { CompLetterPicker, PickerRequest } from "./comps25/CompLetterPicker";
 import { openerOf, refocus } from "./comps28/refocus";
-import { CompsHowPop30 } from "./comps30/CompsHow30";
-import { CompsScout61 } from "./comps57/CompsScout61";
 import { CompsLibrary57 } from "./comps57/CompsLibrary57";
-import { CompsFirst46 } from "./comps46/CompsFirst46";
 import { CompPanel57, type CompTab57, type PanelLetter57, type PanelResults57 } from "./comps57/CompPanel57";
 import { buildRows as buildAnalyticsRows } from "../../lib/analytics";
 import { RESULT_GROUPS, resultGroupOf } from "../../lib/queryLetters";
@@ -80,17 +85,19 @@ import "./comps30/comps30.css";
 import "./comps46/comps46.css";
 import "./comps57/comps57.css";
 import { MaterialsPageHeader } from "../materials/MaterialsPageHeader";
-import { ExplainerCard } from "../materials/ExplainerCard";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
-import { closeExplainer, explainerClosed, openExplainer } from "../../lib/explainerCard";
 import { STAGE_COLOURS } from "../../lib/stageColours";
 import "../letters/v5/qlv5.css";
 import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
-import {
-  ADD_COMP57, ADD_FIRST57, FULL_LINE57, COMPS_TITLE57, EXPLAINER_ART57, EXPLAINER_CARD57, NOTICE_BUTTON57, NOTICE_REST57,
-  noticeLead57, HIDE_CARD61, HOW61, OPEN_HEADING61, OPEN_LABEL61, OPEN_LINE61, REOPEN61, compsLine61,
-} from "./comps57/compsCopy57";
+import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead57 } from "./comps57/compsCopy57";
+import { CompsTitleRow67 } from "./comps67/CompsTitleRow67";
+import { CompsTools67 } from "./comps67/CompsTools67";
+import { CompsScout67 } from "./comps67/CompsScout67";
+import { CompsLanding67 } from "./comps67/CompsLanding67";
+import { useHowItWorks } from "../materials/useHowItWorks";
+import { tabInForce67, tabs67 } from "./comps67/compsTabs67";
+import "./comps67/comps67.css";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -120,8 +127,6 @@ export const ComparableTitlesPage: React.FC<{
   const [why, setWhy] = useState(false);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
-  /** the "How it works" pop-up, from the header */
-  const [how, setHow] = useState(false);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
   const seq = useRef(0);
@@ -136,12 +141,6 @@ export const ComparableTitlesPage: React.FC<{
   /* a dev-only review aid, gated HERE on the build mode so production never carries the module */
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const held = import.meta.env.MODE !== "production" ? useCompsHold() : false;
-
-  /* v57: the explainer card, closed once and remembered for this writer on this device (lib/explainerCard, as Query
-     letters and Versions: `sa.explainer.comps.{uid}`) */
-  const uid = currentUser?.id ?? null;
-  const [cardClosed, setCardClosed] = useState(() => explainerClosed(EXPLAINER_CARD57, uid));
-  useEffect(() => { setCardClosed(explainerClosed(EXPLAINER_CARD57, uid)); }, [uid]);
 
   const selectedMsId = typeof window === "undefined" ? null : localStorage.getItem(ACTIVE_MS_KEY);
   const ordered = [...manuscripts].sort((a, b) => Number(isShelvedPresentation(a)) - Number(isShelvedPresentation(b)));
@@ -175,7 +174,10 @@ export const ComparableTitlesPage: React.FC<{
   }), [activeMs]);
   const items: Item46[] = useMemo(() => rows.map((row) => ({ row, m: matchComp(row.comp, book, now), current: currentKeys.has(row.key) })), [rows, book, now, currentKeys]);
   const matchByKey = useMemo(() => new Map<string, CompMatch>(items.map((i) => [i.row.key, i.m])), [items]);
-  const shownItems = useMemo(() => sort46(filter46(items, show, find), sort), [items, show, find, sort]);
+  /* v67: the tabs (four of the Show menu's options); a chosen tab that empties falls back to "All" */
+  const tabs = useMemo(() => tabs67(items), [items]);
+  const tab = tabInForce67(items, show);
+  const shownItems = useMemo(() => sort46(filter46(items, tab, find), sort), [items, tab, find, sort]);
   const groups = useMemo(() => groups46(shownItems, group, sort), [shownItems, group, sort]);
   /* v57: one sent letter at a time, oldest first (`unrecordedLetters` is oldest first); it goes once its comps are
      recorded. No "Later". */
@@ -209,7 +211,7 @@ export const ComparableTitlesPage: React.FC<{
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || how || !!detailRow || why;
+  const anyLayer = !!drawer || !!picker || !!detailRow || why;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -468,7 +470,25 @@ export const ComparableTitlesPage: React.FC<{
   const isEmpty = comps.length === 0;
   const empty = !loading && !!activeMs && isEmpty;
   const listed = !loading && !!activeMs && !isEmpty;
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setHow(false); setPicker({ letterId, forKey }); };
+  /* v67 Phase 4: "How it works" is the landing page in place of the page (materials/useHowItWorks: `?how=1`, one history
+     entry; Escape, Back and the way back return with the scroll position and focus on the title row's link). Only with
+     comps: with none the landing page IS the page, and `?how=1` is ignored. The scroller is the nearest ancestor that
+     really scrolls (Submission packages found `.wpg-scroll` is not always it). */
+  const howBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  const hw = useHowItWorks({
+    path: COMPS_ROUTE, active: routeActive, allowed: listed, howRef: howBtn, backRef: backBtn,
+    scroller: () => {
+      for (let el = pageRef.current?.parentElement ?? null; el; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight) return el;
+      }
+      return pageRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null;
+    },
+  });
+  /* the page's keys stand down while the landing page is up */
+  overlayRef.current = anyLayer || hw.open;
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setPicker({ letterId, forKey }); };
   const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailTab("comp"); setDetailKey(key); };
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
@@ -494,26 +514,8 @@ export const ComparableTitlesPage: React.FC<{
   };
   const letterById = new Map(letters.map((l) => [l.id, l]));
   const detailLetters: PanelLetter57[] = detailRow ? detailRow.letters.map((l) => ({ id: l.id, name: l.name, inUse: l.id === nowLetter?.id })) : [];
-  /* v57 header: "N comparable titles for <title>, M of them out with queries"; M is the comps named by a letter with
-     at least one sent query */
-  const outWithQueries = rows.filter((r) => r.letters.some((l) => l.sent)).length;
-  /* v61: closing the card or opening it again moves focus to what took its place (the link, or the card's "Hide this") */
-  const cardFocus = useRef<"link" | "card" | null>(null);
-  const closeCard = () => { closeExplainer(EXPLAINER_CARD57, uid); cardFocus.current = "link"; setCardClosed(true); };
-  const reopenCard = () => { openExplainer(EXPLAINER_CARD57, uid); cardFocus.current = "card"; setCardClosed(false); };
-  useEffect(() => {
-    const to = cardFocus.current; cardFocus.current = null;
-    if (!to) return;
-    pageRef.current?.querySelector<HTMLElement>(to === "link" ? '[data-cp="reopen"]' : '[data-mex="close"]')?.focus();
-  }, [cardClosed]);
-  /* v61: "+ Add a comp" keeps v57's ceiling: at 100 it says so instead of opening the drawer */
+  /* v61, kept: "+ Add a comp" keeps v57's ceiling: at 100 it says so instead of opening the drawer */
   const addComp = () => (full ? showToast({ message: FULL_LINE57 }) : openAdd());
-  const addButtons = (
-    <>
-      <button type="button" className="cp61-b is-p" data-cp="add" onClick={addComp}>{ADD_COMP57}</button>
-      <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
-    </>
-  );
   /* the Dashboard's band colours, as Query letters and Versions pass them (lib/stageColours) */
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
@@ -522,50 +524,33 @@ export const ComparableTitlesPage: React.FC<{
       {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
           its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
       <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        {/* v61: no page header on day one or once there is a comp: the opening card leads. Only a writer with no
-            manuscript at all still gets the plain header's title (there is nothing to open a card about). */}
+        {/* Only a writer with no manuscript at all still gets the plain header's title (there is nothing to list). */}
         {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
-        {/* day one: the same card, one filled "+ Add your first comp", "How it works", and no close */}
-        {empty ? (
-          <ExplainerCard className="cp61-hero" label={OPEN_LABEL61} heading={OPEN_HEADING61} line={OPEN_LINE61}
-            art={{ src: EXPLAINER_ART57 }} onClose={null}
-            actions={(
-              <>
-                <button type="button" className="cp61-b is-p" data-cp="add" onClick={openAdd}>{ADD_FIRST57}</button>
-                <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
-              </>
-            )} />
-        ) : null}
-        {listed && !cardClosed ? (
-          <ExplainerCard className="cp61-hero" label={OPEN_LABEL61} heading={OPEN_HEADING61} line={OPEN_LINE61}
-            art={{ src: EXPLAINER_ART57 }} actions={addButtons} closeLabel={HIDE_CARD61} onClose={closeCard} />
-        ) : null}
-        {listed && cardClosed ? (
-          <div className="cp61-exs" data-cp="slim">
-            <p data-cp="slim-line">{activeMs ? compsLine61(comps.length, outWithQueries, activeMs.title) : null}</p>
-            <button type="button" className="cp61-lnk" data-cp="reopen" onClick={reopenCard}>{REOPEN61}</button>
-            <button type="button" className="cp61-b is-o" data-cp="how" onClick={() => setHow(true)}>{HOW61}</button>
-            <button type="button" className="cp61-b is-p" data-cp="add" onClick={addComp}>{ADD_COMP57}</button>
-          </div>
-        ) : null}
-        {listed && notice ? (
-          <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
-            <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
-            <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
-          </div>
-        ) : null}
-        {empty ? <CompsFirst46 /> : null}
-        {listed ? (
+        {/* v67: with no comps the landing page is the whole page; with comps, "How it works" swaps it in for the page */}
+        {empty ? <CompsLanding67 mode="day-one" onAdd={addComp} /> : null}
+        {listed && hw.open ? <CompsLanding67 mode="how" onAdd={() => { hw.close("none"); addComp(); }} onBack={() => hw.close()} backRef={backBtn} /> : null}
+        {/* the title row, the page's only visible h1 */}
+        {listed && !hw.open ? <CompsTitleRow67 onHow={hw.show} onAdd={addComp} howRef={howBtn} /> : null}
+        {listed && !hw.open ? (
           <>
-            <CompsLibrary57
-              items={items} groups={groups} shownCount={shownItems.length}
-              show={show} group={group} sort={sort} find={find} findRef={findRef}
-              onShow={setShow} onGroup={setGroup} onSort={setSort} onFind={setFind}
-              onClear={() => { setShow("all"); setFind(""); }}
-              onOpen={openDetail}
-              onAdd={full ? null : openAdd}
-            />
-            <CompsScout61 asked={scoutAsked} onTell={toggleScout} />
+            <CompsTools67 tabs={tabs} tab={tab} onTab={setShow} find={find} findRef={findRef} onFind={setFind}
+              group={group} onGroup={setGroup} sort={sort} onSort={setSort} />
+            {/* the workspace, 28 under the tools row: the notice first when there is one (v61's, unchanged), then the groups */}
+            <div className="cp67-ws" data-cp="workspace">
+              {notice ? (
+                <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
+                  <button type="button" className="ql7-b2" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                </div>
+              ) : null}
+              <CompsLibrary57
+                groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
+                onClear={() => { setShow("all"); setFind(""); }}
+                onOpen={openDetail}
+                onAdd={full ? null : openAdd}
+              />
+            </div>
+            <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
         {empty || listed ? <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
@@ -611,7 +596,6 @@ export const ComparableTitlesPage: React.FC<{
             onNewVersion={(letterId) => void newVersion(letterId)}
             onOpenPackages={() => { setPicker(null); onNavigate?.("manuscripts", "Submission packages"); }}
           />
-          <CompsHowPop30 open={routeActive && how && (listed || empty)} onClose={() => setHow(false)} />
         </>
       )}
     </WorkspacePageGrid>
