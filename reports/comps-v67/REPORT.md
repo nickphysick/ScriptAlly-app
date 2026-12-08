@@ -114,4 +114,9 @@ row and example, day one's steps) were deleted.
 
 ## Dev
 
-(Filled in after the dev deploy.)
+https://scriptally-dev.web.app/manuscripts/comps — bundle **`index-DA6JzFwm.js`**, built from `dev/line-vv7-atf31-cfp1-vv7r-atf32-cfp11-dcu1-fl1-fl1f-dcu11-qrd1-cv46-mov1-qlh1-cv51-mov2-ncp1-tw1-vv8-mov3-tw11-vv8f-vv8h-mov31-vv9-vv10-qlv6-msf1-qlv7-qlv71-vv11-qlv72-vv111-pk63-qlv9-pk64-cv57-cv61-pk65-vv12-pk66-vv121-pk67-cv67`
+@ b8371e4a5 (hosting only). Dev had moved on while this was built: it served `index-C6dGzNoI.js` from the `…-vv121-pk67` line
+(Submission packages v67), so comps-v67 was merged onto that line as a new branch (clean merge; tsc and the shared tests
+green on the merged tree) and deployed from a clean scratch checkout, the served hash checked after.
+On the merged line, R12's Packages shots no longer match this build's Step 0: Submission packages v67 changed that page.
+R12 holds on `comps-v67` itself, where it was measured.
