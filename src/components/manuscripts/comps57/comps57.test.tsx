@@ -5,7 +5,7 @@
  * N4 (unit): a card's ring reads the same x and y as its "Shares x of y" line, for a book (of 10) and a film (of 8); a
  *    comp with an uploaded photo shows the photo and no icon; one without shows its kind's icon. The whole card is one
  *    button, and none of v46/v51's card parts (cover, jacket, wash, meter, postmark, pills, "Add details") is drawn.
- * v61: the needs-details card (dashed ring, no shares line); the slim row's line, the opening card's words, the notice.
+ * v61: the needs-details card (dashed ring, no shares line); the opening card's words, the notice. (v67: no slim row.)
  * P9 (unit, v61): the slim Scout — closed it has two buttons ("See an example", "Tell me when it’s ready"); open, the
  *    example is one `role="img"` picture with nothing focusable in it, and no "1 of 5" or arrows. (v57's podium and N7
  *    halves are retired with CompsPodium57 and CompsScout57.)
@@ -18,7 +18,7 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import { Ring57 } from "./marks57";
-import { compsLine61, noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
+import { noticeLead57, NOTICE_REST57, OPEN_HEADING61, OPEN_LINE61 } from "./compsCopy57";
 import { CompsLibrary57 } from "./CompsLibrary57";
 import { CompsScout61, SCOUT_EXAMPLE_NAME61, SCOUT_FIND61 } from "./CompsScout61";
 
@@ -118,13 +118,7 @@ describe("the card is one button, with none of v46/v51's parts", () => {
   });
 });
 
-describe("v61: the slim row's line, the opening card's words, and the notice", () => {
-  it("N comps, M of them out with queries; none out: no clause; one comp: no clause, out or not", () => {
-    expect(compsLine61(12, 4, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out, 4 of them out with queries");
-    expect(compsLine61(12, 0, "Murphy’s Day Out")).toBe("12 comparable titles for Murphy’s Day Out");
-    expect(compsLine61(1, 0, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
-    expect(compsLine61(1, 1, "Murphy’s Day Out")).toBe("1 comparable title for Murphy’s Day Out");
-  });
+describe("v61: the opening card's words (v67: the landing page's hero), and the notice", () => {
   it("the opening card's words, exactly as the brief gives them", () => {
     expect(OPEN_HEADING61).toBe("Comparable titles help position your book in the market");
     expect(OPEN_LINE61).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");

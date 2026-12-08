@@ -25,13 +25,3 @@ export function closeExplainer(card: string, uid: string | null | undefined): vo
     /* the page's own state still hides it for this visit */
   }
 }
-
-/** Comparable titles v61: the slim row's "What comparable titles are for" opens the card again, and that holds too. */
-export function openExplainer(card: string, uid: string | null | undefined): void {
-  try {
-    if (!uid || typeof localStorage === "undefined") return;
-    localStorage.removeItem(explainerKey(card, uid));
-  } catch {
-    /* the page's own state still shows it for this visit */
-  }
-}

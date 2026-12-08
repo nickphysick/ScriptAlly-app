@@ -157,17 +157,16 @@ describe("/manuscripts/comps renders", () => {
     expect(() => renderPageSeeded(page(), "/manuscripts/comps")).not.toThrow();
   });
 
-  /* v61 day one (a manuscript with no comps): no page header; the opening card with one filled "+ Add your first comp",
-     "How it works" and no close; under it v46's steps; no notice, toolbar, grid or Scout. */
-  it("day one: the opening card, no header and no close, then the steps and nothing else", () => {
+  /* v67 Phase 1 day one (a manuscript with no comps): the title row, then v46's steps (Phase 4's landing page replaces
+     both); no explainer card, notice, toolbar, grid or Scout. */
+  it("day one: the title row, no explainer card, then the steps and nothing else", () => {
     setActiveManuscript();
     const html = renderPageSeededWith(page(), "/manuscripts/comps", { manuscripts: [{ ...SEED_MANUSCRIPT, comps: [] }] });
     expect(html, "the page is not on day one").toContain('data-state="empty"');
     expect(html, "the page header is still on day one").not.toContain('data-mph="header"');
-    expect(html, "the opening card did not lead").toMatch(/data-cp="page"[^>]*><section class="mex cp61-hero" data-mex="card"/);
-    expect(html, "day one's buttons").toMatch(/data-mex="actions"><button[^>]*class="cp61-b is-p" data-cp="add"[^>]*>\+ Add your first comp<\/button><button[^>]*class="cp61-b is-o" data-cp="how"[^>]*>How it works</);
-    expect(html, "day one's card can be closed").not.toContain('data-mex="close"');
-    expect(html, "the steps are not under the card").toMatch(/data-mex="card"[\s\S]*data-cp="how-steps"/);
+    expect(html, "the explainer card is still on day one").not.toContain('data-mex="card"');
+    expect(html, "the title row did not lead").toMatch(/data-cp="page"[^>]*><header class="cp67-tr" data-cp="title-row">/);
+    expect(html, "the steps are not under the title row").toMatch(/data-cp="title-row"[\s\S]*data-cp="how-steps"/);
     for (const gone of ["notice", "toolbar", "tiles", "scout", "slim"]) expect(html, `day one shows ${gone}`).not.toContain(`data-cp="${gone}"`);
   });
 
@@ -202,13 +201,15 @@ describe("/manuscripts/comps renders", () => {
     /* RE-POINTED (comps v57, 7 Dec): the plain Materials header (no navy header): "Comparable titles", the line
        "1 comparable title for <manuscript>", one button; under it the explainer card. The v46 banner is gone. */
     expect(html, "the navy header is still on the page").not.toContain('data-wsnh-page="comps"');
-    /* RE-POINTED (comps v61, 7 Dec): no page header once there is a comp; the opening card leads, its two buttons under
-       its words ("+ Add a comp" filled, "How it works" outlined) and "Hide this" at its corner. */
+    /* RE-POINTED (comps v67, 8 Dec): no page header and no explainer card or slim row; the title row leads — the hawk,
+       the one h1 "Your comparable titles", "How it works" as a quiet link, then the one filled "+ Add a comp". */
     expect(html, "the page header is still on a page with comps").not.toContain('data-mph="header"');
-    expect(html, "the opening card did not render first").toMatch(/data-cp="page"[^>]*><section class="mex cp61-hero" data-mex="card"/);
-    expect(html, "the opening card's heading").toContain(">Comparable titles help position your book in the market</h2>");
-    expect(html, "the card's buttons").toMatch(/data-mex="actions"><button[^>]*class="cp61-b is-p" data-cp="add"[^>]*>\+ Add a comp<\/button><button[^>]*class="cp61-b is-o" data-cp="how"[^>]*>How it works</);
-    expect(html, "the card's close is not “Hide this”").toMatch(/data-mex="close" aria-label="Hide this"/);
+    expect(html, "the explainer card is still on the page").not.toContain('data-mex="card"');
+    expect(html, "the slim row is still on the page").not.toContain('data-cp="slim"');
+    expect(html, "the title row did not render first").toMatch(/data-cp="page"[^>]*><header class="cp67-tr" data-cp="title-row"><img class="cp67-tr-h" data-cp="title-hawk"/);
+    expect(html, "the title is not the one h1").toMatch(/<h1 class="cp67-tr-t" data-cp="title">Your comparable titles<\/h1>/);
+    expect((html.match(/<h1[\s>]/g) ?? []).length, "more than one h1").toBe(1);
+    expect(html, "the title row's link and button").toMatch(/<button type="button" class="cp67-tr-l" data-cp="how">[\s\S]*?How it works<\/button><button type="button" class="cp67-tr-b" data-cp="add">\+ Add a comp<\/button>/);
     expect(html, "the steps are on the page").not.toContain('data-cp="how-steps"');
     expect(html, "the v46 banner is still on the page").not.toContain("Every title like yours, in one place");
     /* comps v46, kept: the library (toolbar, grouped cards, each with its match), the Scout's "Coming soon". */

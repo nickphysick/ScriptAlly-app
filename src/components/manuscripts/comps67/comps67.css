@@ -1,0 +1,36 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Comparable titles v67 (8 Dec; design-refs/comps-v67/comparable-titles-v67.html), "Materials page layout rules v1":
+ * the title row, the tools row, the workspace's spacing, the Scout as the second section and the landing page. Every rule
+ * hangs off `.cp57` (the page's root) or `.cp67-*`; nothing here reaches another page.
+ * ⚠️ FACES AND THE NAVY ARE THE APP'S (--sp-type, --sp-serif, --sp-anthracite, --sp-ink); hairlines, sands and greys are the
+ *    ref's where the app has no token (#e3dcd0, #efe9dd, #6b6058).
+ * ⚠️ THE ROOT BORROWS `.ql5p`, whose heading reset and the brand's forced heading face tie with a plain class: headings here
+ *    carry `.cp57.ql5p` and `!important` on their face.
+ * ⚠️ THE TYPEWRITER IS ON THE PAGE TITLE AND THE LANDING PAGE'S HEADLINES ONLY (R7).
+ */
+
+/* ══ Phase 1 · the title row (the ref's `.tr`): on the ground, scrolls away, never sticks ══
+   The hawk's top 46 under the sheet's, as the ref renders it (its sheet's 28 of padding and the row's 18); never under 16 (R1). */
+.cp57 .cp67-tr { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding-top: 46px; }
+.cp57 .cp67-tr-h { flex: none; display: block; width: auto; height: 104px; }
+/* the title keeps one line and its own width (it never shrinks): the link and button wrap under it instead */
+.cp57.ql5p h1.cp67-tr-t {
+  flex: 1 0 auto; margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important;
+  color: var(--sp-ink) !important; white-space: nowrap;
+}
+.cp57 .cp67-tr-a { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+.cp57 .cp67-tr-l {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 2px; border: 0; background: none;
+  color: var(--sp-anthracite); font: 600 15px/1 var(--sp-serif); cursor: pointer; white-space: nowrap;
+}
+.cp57 .cp67-tr-l svg { flex: none; width: 17px; height: 17px; }
+.cp57 .cp67-tr-l:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cp57 .cp67-tr-b {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
+  background: var(--sp-anthracite); color: #fff; font: 600 15px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+}
+.cp57 .cp67-tr-b:hover { background: #1f2c40; }
+.cp57 :is(.cp67-tr-l, .cp67-tr-b):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
