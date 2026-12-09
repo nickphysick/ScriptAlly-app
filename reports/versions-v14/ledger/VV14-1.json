@@ -1,0 +1,117 @@
+[
+ {
+  "where": "1680 no sideways scroll",
+  "ok": true,
+  "detail": "doc 0, scroller 0"
+ },
+ {
+  "where": "1680 the subheading is one line",
+  "ok": true,
+  "detail": "1 lines"
+ },
+ {
+  "where": "1680 the heading's edges sit clamp(24px, 12.5vw, 160px) inside the sheet (want 160.0)",
+  "ok": true,
+  "detail": "left 160.0, right 160.0"
+ },
+ {
+  "where": "1680 the card's edges match the heading's",
+  "ok": true,
+  "detail": "card 240.0–1512.0, head 240.0–1512.0"
+ },
+ {
+  "where": "1680 two columns",
+  "ok": true,
+  "detail": "2 columns"
+ },
+ {
+  "where": "1680 the hawk shows",
+  "ok": true,
+  "detail": "no hawk"
+ },
+ {
+  "where": "1288 no sideways scroll",
+  "ok": true,
+  "detail": "doc 0, scroller 0"
+ },
+ {
+  "where": "1288 the subheading is one line",
+  "ok": true,
+  "detail": "1 lines"
+ },
+ {
+  "where": "1288 the heading's edges sit clamp(24px, 12.5vw, 160px) inside the sheet (want 160.0)",
+  "ok": true,
+  "detail": "left 159.7, right 159.7"
+ },
+ {
+  "where": "1288 the card's edges match the heading's",
+  "ok": true,
+  "detail": "card 239.7–1120.3, head 239.7–1120.3"
+ },
+ {
+  "where": "1288 two columns",
+  "ok": true,
+  "detail": "2 columns"
+ },
+ {
+  "where": "1288 the hawk shows",
+  "ok": true,
+  "detail": "no hawk"
+ },
+ {
+  "where": "1100 no sideways scroll",
+  "ok": true,
+  "detail": "doc 0, scroller 0"
+ },
+ {
+  "where": "1100 the subheading is one line",
+  "ok": true,
+  "detail": "1 lines"
+ },
+ {
+  "where": "1100 the heading's edges sit clamp(24px, 12.5vw, 160px) inside the sheet (want 137.5)",
+  "ok": true,
+  "detail": "left 136.4, right 136.4"
+ },
+ {
+  "where": "1100 the card's edges match the heading's",
+  "ok": true,
+  "detail": "card 216.4–955.6, head 216.4–955.6"
+ },
+ {
+  "where": "1100 two columns",
+  "ok": true,
+  "detail": "2 columns"
+ },
+ {
+  "where": "1100 the hawk shows",
+  "ok": true,
+  "detail": "no hawk"
+ },
+ {
+  "where": "1040 no sideways scroll",
+  "ok": true,
+  "detail": "doc 0, scroller 0"
+ },
+ {
+  "where": "1040 the heading's edges sit clamp(24px, 12.5vw, 160px) inside the sheet (want 130.0)",
+  "ok": true,
+  "detail": "left 129.0, right 129.0"
+ },
+ {
+  "where": "1040 the card's edges match the heading's",
+  "ok": true,
+  "detail": "card 209.0–903.0, head 209.0–903.0"
+ },
+ {
+  "where": "1040 one column",
+  "ok": true,
+  "detail": "1 columns"
+ },
+ {
+  "where": "1040 no hawk",
+  "ok": true,
+  "detail": "hawk shown"
+ }
+]

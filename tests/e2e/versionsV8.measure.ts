@@ -7,6 +7,7 @@
  *
  *   ⚠️ Versions v11 (6 Dec): VV8-1, 2, 3, 8, 9, 10, 12, 14, 15 and 16 are RETIRED (tests/e2e/RETIRED-versions-v9-v10.md);
  *      VV8-11 is RE-POINTED at the open version (its query rows, figure and samples); VV8-5 and VV8-13 are unchanged.
+ *   ⚠️ Versions v14 (8 Dec): VV8-11 is RE-POINTED (no tabs; eight query rows then "See all {n}"; the figure's first line).
  *   VV8-1  page order: the columns, the tree, the timeline, the shelf; no founding band; no hatched pink (v9: no card)
  *   VV8-2  three columns in view at both widths; no horizontal page overflow; the in-use column in view on load
  *   VV8-3  every column has the same five rows in the same order; the tiles are one height (±1)
@@ -84,16 +85,16 @@ const vis = (s: string) => `${ROOT}:visible ${s}`;
 /* Versions v11: a version's "column" is its open card (select its tile first) */
 const col = (vid: string) => vis(`[data-vv11="open"][data-id="${vid}"]`);
 const pickTile = async (page: Page, vid: string) => { await page.locator(vis(`[data-vv11="tile"][data-id="${vid}"]`)).click(); await page.waitForTimeout(400); };
-const tabTo = async (page: Page, t: "changes" | "results") => { await page.locator(vis(`[data-vv11="open"] [data-vv11="tab"][data-t="${t}"]`)).click(); await page.waitForTimeout(300); };
-const openResults = async (page: Page, vid: string) => { await pickTile(page, vid); await tabTo(page, "results"); };
+/* Versions v14: no tabs in the open version; its four sections are all there at once */
+const openResults = pickTile;
 /** One version's figure, query rows and samples, read through the open card (VV8-11's figures follow the swap). */
 const openRead = async (page: Page, vid: string) => {
-  await pickTile(page, vid); await tabTo(page, "changes");
+  await pickTile(page, vid);
   const n = await page.evaluate(() => { const bs = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv11="open"] [data-vv10="sm-more"]')]; bs.forEach((b) => b.click()); return bs.length; });
   if (n) await page.waitForTimeout(300);
   const samples = await page.locator(`${col(vid)} [data-vv8="sample"]`).evaluateAll((xs) => xs.map((x) => ({ label: (x.querySelector('[data-vv8="sample-label"]') as HTMLElement).innerText, n: Number((x.querySelector('[data-vv8="sample-n"]') as HTMLElement).innerText) })));
-  await tabTo(page, "results");
-  const fig = (await page.locator(`${col(vid)} [data-vv8="col-fig"]`).innerText()).replace(/\s+/g, " ");
+  /* Versions v14: the figure's first line */
+  const fig = (await page.locator(`${col(vid)} [data-vv8="col-fig"]`).innerText()).split("\n")[0].replace(/\s+/g, " ").trim();
   const qrows = await page.locator(`${col(vid)} [data-vv8="qrow"]`).evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.id!));
   const all = /See all (\d+) in the Query Centre/.exec(await page.locator(`${col(vid)} [data-vv8="see-all"]`).innerText().catch(() => ""))?.[1];
   /* "{n} queries": v8's count line is gone; "See all {n} in the Query Centre" carries the same n */
@@ -255,7 +256,8 @@ test.describe("VV8 journeys @ 1512", () => {
     const cs = [await openRead(page, from.id), await openRead(page, to.id)];
     for (const v of [from, to]) {
       const f = byId(v.id, F2), c = cs.find((x) => x.id === v.id)!;
-      L.check(`${v.name}: figure, count and list follow (${f.sent})`, f.sent === v.sent + (v.id === to.id ? 1 : -1) && c.fig.endsWith(`of ${f.sent} asked for more`) && c.whoN === `${f.sent} queries` && c.qrows.length === f.sent, `${c.fig} · ${c.whoN} · ${c.qrows.length}`);
+      /* Versions v14: eight rows, newest first, then "See all {n}" */
+      L.check(`${v.name}: figure, count and list follow (${f.sent})`, f.sent === v.sent + (v.id === to.id ? 1 : -1) && c.fig.endsWith(`of ${f.sent} asked for more`) && c.whoN === `${f.sent} queries` && c.qrows.length === Math.min(8, f.sent), `${c.fig} · ${c.whoN} · ${c.qrows.length}`);
       L.check(`${v.name}: opening samples + "${NO_SAMPLE}" sum to ${f.sent}`, c.samples.filter((s) => Object.keys(f.opening).some((k) => openingLabel(k) === s.label)).reduce((s, x) => s + x.n, 0) + noSampleN(c) === f.sent, JSON.stringify(c.samples));
     }
     L.check(`the row is now in ${to.name}'s list`, cs.find((x) => x.id === to.id)!.qrows.includes(qid) && !cs.find((x) => x.id === from.id)!.qrows.includes(qid), "");

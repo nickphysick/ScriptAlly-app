@@ -1,0 +1,62 @@
+[
+ {
+  "where": "1680 four buttons on Prologue cut",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "where": "1680 the last button's right edge ≥ 16px left of the hawk",
+  "ok": true,
+  "detail": "gap 253.4"
+ },
+ {
+  "where": "1680 the header is 96px tall",
+  "ok": true,
+  "detail": "96"
+ },
+ {
+  "where": "1680 the hawk's feet on the header's bottom edge (±2)",
+  "ok": true,
+  "detail": "hawk 473.9, header 473.9"
+ },
+ {
+  "where": "1680 the hawk rises 36px above the card (±1)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 the hawk is flipped",
+  "ok": true,
+  "detail": "matrix(-1, 0, 0, 1, 0, 0)"
+ },
+ {
+  "where": "1288 four buttons on Prologue cut",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "where": "1288 the last button's right edge ≥ 16px left of the hawk",
+  "ok": true,
+  "detail": "gap 29.8"
+ },
+ {
+  "where": "1288 the header is 96px tall",
+  "ok": true,
+  "detail": "96"
+ },
+ {
+  "where": "1288 the hawk's feet on the header's bottom edge (±2)",
+  "ok": true,
+  "detail": "hawk 473.9, header 473.9"
+ },
+ {
+  "where": "1288 the hawk rises 36px above the card (±1)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 the hawk is flipped",
+  "ok": true,
+  "detail": "matrix(-1, 0, 0, 1, 0, 0)"
+ }
+]

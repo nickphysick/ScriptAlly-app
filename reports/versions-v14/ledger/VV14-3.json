@@ -1,0 +1,72 @@
+[
+ {
+  "where": "1680 the in-use version is open",
+  "ok": true,
+  "detail": "vv7-ms-bv-2 vs vv7-ms-bv-2"
+ },
+ {
+  "where": "1680 scrolled 800",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "where": "1680 the first list card in view",
+  "ok": true,
+  "detail": "{\"top\":190.4375,\"bottom\":283.3125,\"left\":253,\"right\":544,\"width\":291,\"height\":92.875}"
+ },
+ {
+  "where": "1680 the sand header in view, under the stuck bar",
+  "ok": true,
+  "detail": "{\"top\":106,\"bottom\":202,\"left\":557,\"right\":1511,\"width\":954,\"height\":96}"
+ },
+ {
+  "where": "1680 the page heading out of view",
+  "ok": true,
+  "detail": "{\"top\":-632,\"bottom\":-570.5,\"left\":240,\"right\":1512,\"width\":1272,\"height\":61.5}"
+ },
+ {
+  "where": "1680 the tabs row out of view",
+  "ok": true,
+  "detail": "{\"top\":-509.109375,\"bottom\":-469.109375,\"left\":240,\"right\":1512,\"width\":1272,\"height\":40}"
+ },
+ {
+  "where": "1680 the hawk out of view",
+  "ok": true,
+  "detail": "{\"top\":-458.109375,\"bottom\":-326.109375,\"left\":1389,\"right\":1489,\"width\":100,\"height\":132}"
+ },
+ {
+  "where": "1288 the in-use version is open",
+  "ok": true,
+  "detail": "vv7-ms-bv-2 vs vv7-ms-bv-2"
+ },
+ {
+  "where": "1288 scrolled 800",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "where": "1288 the first list card in view",
+  "ok": true,
+  "detail": "{\"top\":190.4375,\"bottom\":283.3125,\"left\":252.703125,\"right\":543.703125,\"width\":291,\"height\":92.875}"
+ },
+ {
+  "where": "1288 the sand header in view, under the stuck bar",
+  "ok": true,
+  "detail": "{\"top\":106,\"bottom\":202,\"left\":556.703125,\"right\":1119.296875,\"width\":562.59375,\"height\":96}"
+ },
+ {
+  "where": "1288 the page heading out of view",
+  "ok": true,
+  "detail": "{\"top\":-632,\"bottom\":-570.5,\"left\":239.703125,\"right\":1120.296875,\"width\":880.59375,\"height\":61.5}"
+ },
+ {
+  "where": "1288 the tabs row out of view",
+  "ok": true,
+  "detail": "{\"top\":-509.109375,\"bottom\":-469.109375,\"left\":239.703125,\"right\":1120.296875,\"width\":880.59375,\"height\":40}"
+ },
+ {
+  "where": "1288 the hawk out of view",
+  "ok": true,
+  "detail": "{\"top\":-458.109375,\"bottom\":-326.109375,\"left\":997.296875,\"right\":1097.296875,\"width\":100,\"height\":132}"
+ }
+]
