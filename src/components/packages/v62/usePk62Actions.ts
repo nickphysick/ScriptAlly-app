@@ -17,6 +17,7 @@ import { useScriptAllyDb } from "../../../lib/db";
 import { useToast } from "../../toast/ToastProvider";
 import { copyFields, canMakeActive } from "../../../lib/packagesV40";
 import { copyNameOf, isFinished } from "../../../lib/packagesV62";
+import { makesActive, newFields, savedToast, type NewDraft } from "../../../lib/packagesV681";
 import type { PackageIcon, SubmissionPackage } from "../../../types";
 import type { Pk26Model, PieceKind } from "../v26/usePk26Model";
 
@@ -54,6 +55,30 @@ export function usePk62Actions(model: Pk26Model) {
     if (!res.success || !res.id) { showToast({ message: res.error ?? "That didn't save. Try again." }); return null; }
     const id = res.id;
     showToast({ message: `${name} created. Pick its pieces.`, undo: async () => { await db.deletePackage(id); } });
+    return id;
+  };
+
+  /**
+   * v68.1 · New package with everything in one write (the drawer's name, version, letter, synopsis and extras —
+   * lib/packagesV681 `newFields`; note absent, icon today's default). Then the existing in-use rules (`makesActive`:
+   * switch on → useForNew's guard; off → put's first-finished rule) through the same writer. One toast, "{name} saved.",
+   * whose Undo puts back whatever was in use and deletes the package. Returns its id, or null when the write failed
+   * (the drawer then stays filled and says so — no toast here).
+   * ⚠️ useForNew is NOT called: its own toast would sit over "{name} saved." and split one act across two undos.
+   */
+  const createWith = async (d: NewDraft): Promise<string | null> => {
+    if (!msId) return null;
+    const f = newFields(msId, d, model.extras, "box");
+    const res = await db.addPackage(f);
+    if (!res.success || !res.id) return null;
+    const id = res.id;
+    const prev = activeMs?.activePackageId ?? "";
+    const made = makesActive(d.use, { ...f, id, status: "Active" }, active?.id);
+    if (made) await db.setActivePackage(msId, id);
+    showToast({
+      message: savedToast(f.packageName),
+      undo: async () => { if (made) await db.setActivePackage(msId, prev); await db.deletePackage(id); },
+    });
     return id;
   };
 
@@ -114,5 +139,5 @@ export function usePk62Actions(model: Pk26Model) {
     if (!active && msId && isFinished(after)) await db.setActivePackage(msId, p.id);
   };
 
-  return { useForNew, create, copy, save, remove, put, retire: model.retire, take: model.removePiece, toggleExtra: model.toggleExtra, addExtra: model.addExtra };
+  return { useForNew, create, createWith, copy, save, remove, put, retire: model.retire, take: model.removePiece, toggleExtra: model.toggleExtra, addExtra: model.addExtra };
 }
