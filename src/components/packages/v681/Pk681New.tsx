@@ -51,6 +51,14 @@ export const Pk681New: React.FC<{
   const { trapTab, scrimClick } = useOverlay(rootRef, { scrimClasses: ["k62-dim"], onScrimClick: onClose });
   useEscapeLayer(true, onClose, ESC_LEVEL.pageModal);
   useEffect(() => { nameRef.current?.focus(); }, []);
+  /* `?new=1&version=` preselects that version — once the versions have loaded (the drawer can open before the
+     manuscript's versions arrive), and never over a version the writer has already picked */
+  const preApplied = useRef(false);
+  useEffect(() => {
+    if (preApplied.current || !preVersion || !versions.some((v) => v.id === preVersion)) return;
+    preApplied.current = true;
+    setVersionId((x) => x ?? preVersion);
+  }, [preVersion, versions]);
   /* a stop clears as soon as what it asked for is there */
   useEffect(() => { if (stop && stopOf({ name, versionId, letterId, use }, versions.length > 0) !== stop) setStop(null); }, [name, versionId, letterId, use, stop, versions.length]);
 

@@ -7,8 +7,29 @@
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Query letters (`/materials/letters`): v5 (2 Dec, branch `query-letters-v5`, NOT merged) — letters you track, not write. See its section below.
 - Materials overview (`/materials`, desktop): v3.1 (5 Dec, branch `materials-overview-v3-1`, NOT merged; dev serves it via `…-vv8f-vv8h-mov31`, `index-Dpo0Oe_D.js`) — v3 with a quick (≤0.9s) scroll animation, no drawing shadow, a navigator jump that clears the slim bar, and no Day one flash while reads are in flight; the ≤900px tile holes are closed by spanning Versions and Packages (not `dense`, which breaks tab order). See its section below; v3's section stays for the tiles and the slim bar.
+- Submission packages, New package: v68.1 (9 Dec, branch `submission-packages-v68-1`, NOT merged) — one drawer asks the name, the version, the letter, what goes only if asked and whether to use it for new queries, saved in one write. See its section below.
 - Submission packages (`/queries/packages`, desktop): v68 (8 Dec, branch `submission-packages-v68`, NOT merged) — the page rebuilt clean: h1 "Submission packages" with a line under it, "My packages" over the Live / Retired tabs, one workspace card (a list of cards beside the open package, whose 96px sand header carries the hawk and labelled buttons), Package performance restyled; dev serves it via `dev/line2-vv14-pk68` (`index-wX3W9U2k.js`; the dev-line names restart as `line2` — the old scheme passed GitHub's 255-byte ref limit). See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Submission packages v68.1 — New package asks for everything in one drawer (9 Dec 2026; drawer = the v68 ref's `drawPanel` and `.jp` rules, its "Copy of…" variant not shipped; report reports/submission-packages-v68-1/REPORT.md; branch `submission-packages-v68-1`, NOT merged)
+
+- **What changed**: only "new". Edit (name, "Who is it for?", icon) and Make a copy are unchanged. Same drawer shell (Pk62Drawer: scrim, focus trap, Escape, ✕, focus back to the opener); its "new" body is `packages/v681/Pk681New.tsx`, words in `lib/packagesV681.ts`.
+- **The questions**, in order:
+  - "What do you call it?" (focused on open);
+  - the version (pills, one, the Versions page's number order);
+  - the query letter (pills, one; pressing the chosen one clears it);
+  - "What do you send only if an agent asks?": the live synopses (one, because the store holds one `synopsisVersionId`) and the manuscript's extras (any number; creating a new extra stays on the open package);
+  - the switch "Use this package for new queries", off on open.
+- **Stops** by the foot (role="alert"), first that applies: no name (focus goes to the name), no version (not required when the manuscript has no live version), switch on with no letter. A stop writes nothing.
+- **The write**: usePk62Actions `createWith`, beside `create`.
+  - One `db.addPackage(newFields(...))`, with every field Make a copy already writes; `bookVersionId` is absent when unset (the rules need size ≥ 1); note absent; icon `box`.
+  - Then `makesActive`: switch on → useForNew's guard; off → put's first-finished rule; it uses the existing writer `setActivePackage`.
+  - ONE toast "{name} saved.", whose Undo puts back the package in use and deletes the new one. useForNew is not called, because its own toast would stack on top.
+  - On failure the drawer stays filled and says "That didn't save. Try again."
+- **Openers**: the heading, the dashed card, day one, How it works, `?tab=builder`, `?new=1`. `?new=1&version=` preselects that version in the drawer (it was a second write after create).
+- **No versions / no letters**: the open package's "+ Save a new version" / "+ Write or paste a new query letter" stand in place of the pills.
+- **Locks**: `packages/v681/pk681.test.ts` (8 source locks, each red on an in-memory planted break) and `lib/packagesV681.test.ts` (the words and the rules). Measured by `tests/e2e/pk681.measure.ts` T1–T6 at 1288 and 1512, each with a planted break (`PK681_BREAK=all`).
+- ⚠️ `create` stays exported and unchanged (the brief's DO NOT TOUCH), but the page no longer calls it.
 
 ## Submission packages v68 — the page rebuilt clean (8 Dec 2026; ref design-refs/submission-packages-v68/submission-packages-v68.html, SHA256 70d311bd…401be6, its `z-…` classes (renderNew) only; report reports/submission-packages-v68/REPORT.md; branch `submission-packages-v68`, NOT merged)
 
