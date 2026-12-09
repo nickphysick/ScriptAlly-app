@@ -76,11 +76,12 @@
 .pk65 .pk68-how:hover { color: var(--sp-anthracite); text-decoration: underline; text-underline-offset: 3px; }
 .pk65 .pk68-how:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
 
-/* ══ the one workspace card ("v93" `.z-card`, `.z-split`; "v98" 316px) — v69 ("v102"): 42px under the tabs line ══
+/* ══ the one workspace card ("v93" `.z-card`, `.z-split`; "v98" 316px) — v69 ("v102"): 42px under the tabs line, 45 from materials-heading-v1 ══
    The hawk is the card's child, so nothing inside the card can move it: 22px in from its right edge, its top 26px above
    the card's top edge, 138px tall, so its feet stand on the header's bottom edge (26 + 112 = 138). Not flipped. */
 .pk65 .pk68-card {
-  position: relative; display: grid; grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px;
+  /* materials-heading-v1: 46 from the tabs hairline to the card (the layout rules' figure; was 43) */
+  position: relative; display: grid; grid-template-columns: 316px minmax(0, 1fr); margin-top: 45px;
   background: #fff; border: 1px solid #e7e0d5; border-radius: 12px;
 }
 .pk65 .pk68-hk {

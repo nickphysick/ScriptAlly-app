@@ -79,7 +79,7 @@ const LOCKS: Lock[] = [
     plant: (s) => s.replace(".pk65 .pk68-h2.pk68-h2 { margin: 34px 0 0; font: 600 18px/1.3 var(--sp-serif) !important;", ".pk65 .pk68-h2.pk68-h2 { margin: 34px 0 0; font: 400 18px/1.3 var(--sp-type) !important;"),
   },
   {
-    name: "A–C: the gaps — heading 58px down, My packages 34px, tabs 4px, the card 42px (v69); the line under the heading on one line",
+    name: "A–C: the gaps — heading 58px down, My packages 34px, tabs 4px, the card 45px (v69 42; materials-heading-v1: 46 from the hairline); the line under the heading on one line",
     file: "css",
     check: (s) => {
       const c = topLevel(s);
@@ -87,9 +87,9 @@ const LOCKS: Lock[] = [
       expect(rule(c, ".pk65 .pk68-sub")).toContain("font: 400 15px/1.4 var(--sp-serif); color: #4a3f38; white-space: nowrap");
       /* the class twice: .ql5p's reset (0,2,1) would eat a single-class margin (C2 measured it) */
       expect(rule(c, ".pk65 .pk68-h2.pk68-h2")).toContain("margin: 34px 0 0; font: 600 18px/1.3");
-      expect(rule(c, ".pk65 .pk68-card")).toContain("grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px");
+      expect(rule(c, ".pk65 .pk68-card")).toContain("grid-template-columns: 316px minmax(0, 1fr); margin-top: 45px");
     },
-    plant: (s) => s.replace("grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px;", "grid-template-columns: 316px minmax(0, 1fr); margin-top: 46px;"),
+    plant: (s) => s.replace("grid-template-columns: 316px minmax(0, 1fr); margin-top: 45px;", "grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px;"),
   },
   {
     name: "E/C1 (v69): the hawk — the card's child, 22px in, 26px above, 138px, never flipped, never in the way",
