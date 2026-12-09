@@ -47,15 +47,15 @@ const EMPTY = "cv25-ms-empty";
 
 const BREAKS: Record<string, string> = {
   margins: ".pk65-margins.pk65-margins.pk65-margins { padding-left: 120px !important; padding-right: 120px !important; }",
-  sticky: ".pk65 .pk65-tray { position: static !important; }",
-  inuse: ".pk65 .pk65-vr .pk65-upl { display: none !important; }",
-  order: ".pk65 .pk65-ob-s[data-s='goes'] { display: flex !important; flex-direction: column-reverse !important; }",
-  fill: ".pk65 .pk65-sg { --sg-bg: #cccccc !important; }",
+  sticky: ".pk65 .pk68-li { position: static !important; }",
+  inuse: ".pk65 .pk68-row .pk68-badge { display: none !important; }",
+  order: ".pk65 .pk68-dl { display: flex !important; flex-direction: column-reverse !important; }",
+  fill: ".pk65 .pk68-lg i { background: #cccccc !important; }",
   picture: ".pk65 .pk65-lp-v { max-height: 80px !important; overflow: hidden !important; }",
   how: ".pk65 [data-pk65='back'] { display: none !important; }",
   sideways: ".pk65 .pk65-ws, .pk65 .pk65-lp { min-width: 3000px !important; }",
   /* the title row moves only while the retired list shows: one populated state differs from the rest */
-  top: ".pk65:has([data-pk64-view='ret']) .pk67-ph { margin-top: 52px !important; }",
+  top: ".pk65:has([data-pk64-view='ret']) .pk68-top { margin-top: 52px !important; }",
 };
 const keys = BREAK === "all" ? Object.keys(BREAKS) : BREAK.split(",").filter(Boolean);
 const broken = (...k: string[]) => keys.filter((x) => k.includes(x)).map((x) => BREAKS[x]).join("\n");
@@ -103,7 +103,7 @@ for (const size of [{ width: 1280, height: 800 }, { width: 1512, height: 900 }])
   test(`M1 160px margins at ${size.width}${tag(v)}`, async ({ page }) => {
     await open(page, ROUTE, EVERYDAY, size, broken(...v));
     const got: Record<string, Awaited<ReturnType<typeof edges>>> = {};
-    for (const [k, sel] of [["title", `${ROOT} [data-pk67="title-row"]`], ["tabs", `${ROOT} [data-pk67="tabs"]`], ["desk", `${ROOT} [data-pk62="desk"]`], ["perf", `${ROOT} [data-pk67="perf"]`]] as const) got[k] = await edges(page, sel);
+    for (const [k, sel] of [["title", `${ROOT} [data-pk68="top"]`], ["tabs", `${ROOT} [data-pk68="tabs-row"]`], ["desk", `${ROOT} [data-pk62="desk"]`], ["perf", `${ROOT} [data-pk67="perf"]`]] as const) got[k] = await edges(page, sel);
     console.log(`[M1 ${size.width}]`, JSON.stringify(got));
     for (const k of Object.keys(got)) {
       expect(got[k], `${k} on the page`).toBeTruthy();
@@ -114,7 +114,7 @@ for (const size of [{ width: 1280, height: 800 }, { width: 1512, height: 900 }])
   });
 }
 
-/* ══ M2 — retired in v67: the header card is gone (tests/e2e/pk67.measure.ts T3 measures the title row) ══ */
+/* ══ M2 — retired in v67: the header card is gone (v68: the heading is measured in tests/e2e/pk68.measure.ts C2) ══ */
 
 /* ══ M3 — the list is sticky; only the list ══ */
 for (const v of variants("sticky")) {
@@ -136,7 +136,8 @@ for (const v of variants("sticky")) {
     expect(Math.abs(after.tray!.top - held), `the list's box holds at ${held}px under the port`).toBeLessThanOrEqual(2);
     expect(after.open!.top, "the open package scrolled").toBeLessThan(before.open!.top - 200);
     expect(after.tray!.top + after.tray!.h, "the list fits the port").toBeLessThanOrEqual(after.port + 1);
-    expect(pos, "only the list is sticky").toEqual(["list"]);
+    /* v68: the list and the open package's header stick (the brief's H) */
+    expect(pos, "only the list and the open package's header are sticky").toEqual(["list", "pk68-dh"]);
   });
 }
 
@@ -156,9 +157,9 @@ const inUseRead = (page: Page) => page.evaluate((root) => {
   const shown = (s: string) => [...el.querySelectorAll<HTMLElement>(s)].filter((x) => x.getClientRects().length && getComputedStyle(x).visibility !== "hidden");
   const tile = shown('[data-pk62="list"] [data-pk65="tile-in-use"]').map((x) => x.closest("[data-pk62-row]")!.getAttribute("data-pk62-row"));
   const first = [...el.querySelectorAll<HTMLElement>('[data-pk62="list"] [data-pk63="tile"]')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
-  /* the pill sits beside the tile's line: same row, to its right */
+  /* v68: the pill sits beside the card's name: same row, to its right */
   const pill = shown('[data-pk62="list"] [data-pk65="tile-in-use"]')[0];
-  const line = pill?.closest("[data-pk62-row]")?.querySelector<HTMLElement>('[data-pk63="tile-line"]');
+  const line = pill?.closest("[data-pk62-row]")?.querySelector<HTMLElement>('[data-pk63="tile-name"]');
   const beside = pill && line ? Math.abs(pill.getBoundingClientRect().top + pill.getBoundingClientRect().height / 2 - (line.getBoundingClientRect().top + line.getBoundingClientRect().height / 2)) <= 3 && pill.getBoundingClientRect().left >= line.getBoundingClientRect().right - 0.5 : false;
   return { tile, first: first?.getAttribute("data-pk62-row"), beside, header: shown('[data-pk63="band"] [data-pk62="in-use"]').length,
     open: el.querySelector('[data-pk62="open"]')?.getAttribute("data-pk62-id"), tabs: el.querySelectorAll(".mut-tab, [data-mut]").length };
@@ -185,7 +186,7 @@ for (const v of variants("inuse")) {
     expect(before.tile, "nothing in use: no pill").toEqual([]);
     expect(during!.tile, "exactly one pill in the list, on the package in use").toEqual([IN]);
     expect(during!.first, "In use first").toBe(IN);
-    expect(during!.beside, "the pill beside the tile's line").toBe(true);
+    expect(during!.beside, "the pill beside the card's name").toBe(true);
     expect(during!.open).toBe(IN);
     expect(during!.header, "one In use on the open package's header").toBe(1);
     expect(during!.tabs, "no corner tab").toBe(0);
@@ -203,7 +204,8 @@ for (const v of variants("order")) {
       const top = (s: string) => { const e = o.querySelector<HTMLElement>(s); return e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().top) : null; };
       return { tablist: o.querySelectorAll('[role="tablist"], [role="tab"]').length,
         pageLists: [...el.querySelectorAll<HTMLElement>('[role="tablist"]')].map((t) => t.dataset.pk67 ?? "?"),
-        tops: [top('[data-pk65="goes"]'), top('[data-pk65="then"]'), top('[data-pk65="asks"]'), top('[data-pk62="lock-line"]'), top('[data-s="came"] > h3'), top('[data-pk65="queries"]')] };
+        /* v68: What's in it (sample, letter, asks), the lock line, What came back, the queries */
+        tops: [top('[data-pk68="head"]'), top('[data-pk65="goes"] [data-k="ver"]'), top('[data-pk65="goes"] [data-k="let"]'), top('[data-pk65="goes"] [data-k="asks"]'), top('[data-pk62="lock-line"]'), top('[data-s="came"] > h3'), top('[data-pk65="queries"]')] };
     }, ROOT);
     console.log("[M5]", JSON.stringify(r));
     expect(r.tablist, "no tabs inside the open package").toBe(0);
@@ -223,7 +225,8 @@ for (const v of variants("fill")) {
     const r = await page.evaluate((root) => {
       const el = [...document.querySelectorAll<HTMLElement>(root)].find((x) => x.getClientRects().length)!;
       const o = el.querySelector<HTMLElement>('[data-pk62="open"]')!;
-      const segs = [...o.querySelectorAll<HTMLElement>('[data-pk65="seg"]')].map((s) => ({ g: s.dataset.g!, n: Number(s.dataset.n), bg: getComputedStyle(s).backgroundColor }));
+      /* v68: the legend's four results (the ring draws the same colours as strokes) */
+      const segs = [...o.querySelectorAll<HTMLElement>('[data-pk68="legend"] li')].map((s) => ({ g: s.dataset.g!, n: Number(s.dataset.n), bg: getComputedStyle(s.querySelector("i")!).backgroundColor }));
       const fig = o.querySelector('[data-s="came"]')?.textContent ?? "";
       const rows = o.querySelectorAll('[data-pk65="queries"] [data-pk63="qrow"], [data-pk65="queries"] tbody tr, [data-pk65="queries"] [role="row"]:not(:first-child)').length;
       return { segs, fig, rows };
@@ -258,7 +261,7 @@ for (const size of [{ width: 1512, height: 900 }, { width: 1280, height: 800 }])
       const rg = document.createRange(); rg.selectNodeContents(h1);
       return { pics, h1Lines: new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size, h1: h1.innerText, h1s: el.querySelectorAll("h1").length,
         /* v67: the title row and Package performance replace the card and the chart; none of them on day one */
-        cards: el.querySelectorAll('[data-mex="card"], [data-pk67="title-row"], [data-pk62="list"], [data-pk67="perf"]').length };
+        cards: el.querySelectorAll('[data-mex="card"], [data-pk68="top"], [data-pk62="list"], [data-pk67="perf"]').length };
     }, ROOT);
     console.log(`[M7 ${size.width}]`, JSON.stringify(r));
     expect(r.pics.map((p) => p.k)).toEqual(["hero", "bundle", "attach", "results"]);
@@ -390,7 +393,7 @@ for (const v of variants("top")) {
   test(`M10 the title row's top is the same in every populated state${tag(v)}`, async ({ page }) => {
     const tops: Record<string, number> = {};
     /* read at the top of the page: `?pkg=` scrolls to the desk on purpose, which is not the card moving */
-    const card = async () => { await scrollTo(page, 0); await page.waitForTimeout(150); return (await edges(page, `${ROOT} [data-pk67="title-row"]`))!.top; };
+    const card = async () => { await scrollTo(page, 0); await page.waitForTimeout(150); return (await edges(page, `${ROOT} [data-pk68="top"]`))!.top; };
     await open(page, ROUTE, EVERYDAY, { width: 1512, height: 900 }, broken(...v)); tops.inUse = await card();
     await page.locator(`${ROOT} [data-pk62-row="seed-pkg-1"]`).locator("visible=true").first().click(); await page.waitForTimeout(300); tops.another = await card();
     await page.locator(`${ROOT} [data-pk67="tab"][data-k="ret"]`).locator("visible=true").first().click(); await page.waitForTimeout(300); tops.retired = await card();

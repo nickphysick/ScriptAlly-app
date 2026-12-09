@@ -7,6 +7,8 @@
  *
  * One row per package: every live one and every retired one (R1: whichever tab is showing). Columns: Package · Sent ·
  * Replied · Asked for more · What came back · So far.
+ * v68 (8 Dec; design-refs/submission-packages-v68 `zPerf`): restyled — no disc, In use / Retired as v68's badges, a slim
+ *   bar, the verdict as a chip (lib/packagesV68 VERDICT_GROUP → STAGE_COLOURS). Columns, sorts, rules and words unchanged.
  *
  * ⚠️ EVERY RULE IS AN OLDER ONE: the counts and the verdict are v62's (usePk62 `info`), the order is v63's `chartOrder`
  *    (Sent = Most sent, the default; Replied = Most replied; Asked for more = Most successful; one direction; packages that
@@ -24,11 +26,11 @@ import { RESULT_GROUPS, RESULT_LABEL, resultBarLabel, resultGroupOf, type Result
 import { STAGE_COLOURS, STAGE_INK } from "../../../lib/stageColours";
 import { mostAskedForMore } from "../../../lib/versionsV11";
 import type { SubmissionPackage } from "../../../types";
-import { I6, UsePill } from "../../letters/v6/LettersV6";
+import { I6 } from "../../letters/v6/LettersV6";
 import type { Pk26Model } from "../v26/usePk26Model";
 import type { Pk62 } from "../v62/usePk62";
 import { GROUP_STAGE } from "../v63/Pk63Chart";
-import { PkgDisc } from "../v65/Pk65List";
+import { IN_USE, RETIRED, VERDICT_GROUP } from "../../../lib/packagesV68";
 
 export const Pk67Perf: React.FC<{
   d: Pk62;
@@ -87,13 +89,12 @@ export const Pk67Perf: React.FC<{
                   data-pk67="row" data-id={p.id} data-sent={f.sent} data-replied={f.replied} data-asked={f.asked} data-retired={i.retired ? "true" : undefined}>
                   <th scope="row">
                     <span className="pk67-pf-p">
-                      <PkgDisc p={p} on={i.inUse} />
                       <span className="pk67-pf-n">
                         {i.retired
                           ? <b data-pk67="name">{p.packageName}</b>
                           : <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>}
-                        {i.inUse ? <UsePill /> : null}
-                        {i.retired ? <span className="pk67-rtd" data-pk67="retired">Retired</span> : null}
+                        {i.inUse ? <span className="pk68-badge" data-pk67="in-use">{IN_USE}</span> : null}
+                        {i.retired ? <span className="pk68-badge is-r" data-pk67="retired">{RETIRED}</span> : null}
                         <em data-pk67="contents">{perfContents(i.letter?.name ?? null, i.version?.name ?? null)}</em>
                       </span>
                     </span>
@@ -118,7 +119,11 @@ export const Pk67Perf: React.FC<{
                         </span>
                       </td>
                       <td className="pk67-pf-v" data-pk67="so-far">
-                        {i.verdict ? <span data-pk67="verdict">{i.verdict.heading}</span> : null}
+                        {i.verdict ? (() => {
+                          /* v68: the verdict as a chip in the colour of the result it reads like (STAGE_COLOURS) */
+                          const vc = STAGE_COLOURS[GROUP_STAGE[VERDICT_GROUP[i.verdict.kind]]];
+                          return <span className="pk68-vd" data-pk67="verdict" data-kind={i.verdict.kind} style={{ background: vc.tint, boxShadow: `inset 0 0 0 1px ${vc.edge}` }}>{i.verdict.heading}</span>;
+                        })() : null}
                         {lead === p.id ? <span className="pk63-vd" data-pk67="leader">{I6.check}{LEADER_PILL}</span> : null}
                       </td>
                     </>

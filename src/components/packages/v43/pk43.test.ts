@@ -19,9 +19,10 @@ describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", ()
   it("finds the population it reads", () => {
     expect(files.filter((f) => f.endsWith(".css")).length).toBeGreaterThan(100);
     /* v65 (7 Dec): no page header. v67 (8 Dec): no explainer card either; the title row (Pk67Head) is the header, and the
-       Archivist stands in it */
+       Archivist stands in it. v68 (8 Dec): the heading is Pk68Head; the Archivist stands on the open package's header,
+       a child of the workspace card */
     expect(page).not.toContain("<MaterialsPageHeader");
-    expect(page).toContain("<Pk67Head ");
+    expect(page).toContain("<Pk68Head ");
   });
   it("Pk41Hawk no longer resolves, and nothing imports it", async () => {
     expect(existsSync(resolve(SRC, "components/packages/v41/Pk41Hawk.tsx"))).toBe(false);
@@ -33,15 +34,15 @@ describe("PK43 P6 — the Archivist stands in the header; nothing is pinned", ()
     const perch = files.filter((f) => f.endsWith(".css") && /\.p41-perch\b/.test(readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
     expect(perch).toEqual([]);
   });
-  it("v41's, v43's and v62's headers are gone; the hawk stands in the title row (v67)", () => {
+  it("v41's, v43's and v62's headers are gone; the hawk stands on the open package's header, the card's child (v68)", () => {
     expect(existsSync(resolve(SRC, "components/packages/v41/Pk41Header.tsx"))).toBe(false);
     expect(existsSync(resolve(SRC, "components/packages/v43/Pk43Header.tsx"))).toBe(false);
     expect(existsSync(resolve(SRC, "components/packages/v62/Pk62Header.tsx"))).toBe(false);
     expect(page).not.toMatch(/OpenHeader|qc151|pk43-hdw/);
     /* v67: the title row draws the full standing hawk (feet and whole shadow), flipped in CSS to face the title;
        HAWK_STANDING's own file and path are unchanged for every other reader */
-    const head = readFileSync(resolve(SRC, "components/packages/v67/Pk67Head.tsx"), "utf8");
-    expect(head).toContain('<img className="pk67-hk" src={HAWK_STANDING_FULL} alt=""');
+    /* v68: the card draws it, not flipped (it faces the header's buttons) */
+    expect(page).toContain('<img className="pk68-hk" src={HAWK_STANDING_FULL} alt="" data-pk68="hawk" />');
     const v43 = readFileSync(resolve(SRC, "lib/packagesV43.ts"), "utf8");
     expect(v43).toContain('HAWK_STANDING = "/images/packages/packages-hawk-standing.png"');
     expect(v43).toContain('HAWK_STANDING_FULL = "/images/packages/packages-hawk-standing-full.png"');
@@ -111,8 +112,9 @@ describe("PK43 P8 (source) — Change offers only packages that can go out; the 
     expect(page).toContain("if (await act.useForNew(p))");
     /* v63: the band's button goes through the page's onChoose, which calls the one writer */
     /* v65: the open package is Pk65Open (one view); the header's button is the same door */
-    const open = readFileSync(resolve(SRC, "components/packages/v65/Pk65Open.tsx"), "utf8");
-    expect(open).toContain('onClick={() => props.onUse(p)}>Use for new queries</button>');
+    /* v68: Pk68Open; the header's labelled button is the same door */
+    const open = readFileSync(resolve(SRC, "components/packages/v68/Pk68Open.tsx"), "utf8");
+    expect(open).toContain('label={USE_FOR_NEW} primary onClick={() => props.onUse(p)}');
     expect(page).toContain("onUse={(p) => void onChoose(p)}");
     expect(readFileSync(resolve(SRC, "components/packages/v62/usePk62Actions.ts"), "utf8")).toContain("!canMakeActive(p, active?.id) || !isFinished(p)");
   });

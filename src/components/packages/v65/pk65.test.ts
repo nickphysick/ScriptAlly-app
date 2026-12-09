@@ -26,8 +26,6 @@ const FILES = {
   page: "components/SubmissionPackages.tsx",
   margins: "components/packages/v65/pk65Margins.css",
   css: "components/packages/v65/pk65.css",
-  list: "components/packages/v65/Pk65List.tsx",
-  open: "components/packages/v65/Pk65Open.tsx",
   landing: "components/packages/v65/Pk65Landing.tsx",
   pictures: "components/packages/v65/Pk65Pictures.tsx",
 } as const;
@@ -67,89 +65,9 @@ const LOCKS: Lock[] = [
     },
     plant: (s) => s.replace('import { WorkspacePageGrid }', 'import { useExplainerCard } from "../lib/explainerCard";\nimport { WorkspacePageGrid }'),
   },
-  {
-    name: "M3: only the list is sticky (and the back button on How it works); it scrolls itself inside the port",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      const tray = rule(c, ".pk65 .pk65-tray");
-      expect(tray).toContain("position: sticky");
-      expect(tray).toContain("max-height: calc(var(--wpg-port-h, 100vh) - 32px)");
-      expect(tray).toContain("overflow-y: auto");
-      const sticky = [...c.matchAll(/([^{}]+)\{[^}]*position: sticky/g)].map((m) => m[1].trim().split("\n").pop()!.trim());
-      expect(sticky).toEqual([".pk65 .pk65-lp-back", ".pk65 .pk65-tray"]);
-    },
-    plant: (s) => s.replace(".pk65 .pk65-dh {", ".pk65 .pk65-dh { position: sticky; top: 0;"),
-  },
-  {
-    name: "the selected tile is light with a navy outline — never a navy tile",
-    file: "css",
-    check: (s) => {
-      const on = rule(noComments(s), '.pk65 .pk65-vr[aria-pressed="true"]');
-      expect(on).toContain("background: #f8f4ec");
-      expect(on).toContain("inset 0 0 0 2px var(--sp-anthracite)");
-      expect(on).not.toMatch(/background: (var\(--sp-anthracite\)|#2a3a52)/);
-    },
-    plant: (s) => s.replace('.pk65 .pk65-vr[aria-pressed="true"] { background: #f8f4ec;', '.pk65 .pk65-vr[aria-pressed="true"] { background: var(--sp-anthracite);'),
-  },
-  {
-    name: "M4: the list draws the In use pill once, beside the line, only on the package in use; no corner tab",
-    file: "list",
-    check: (s) => {
-      const c = noComments(s);
-      expect(c.match(/<InUseMark\b/g) ?? []).toHaveLength(1);
-      expect(c).toContain("{i.inUse ? <InUseMark stamp={stamp} /> : null}");
-      const row = c.slice(c.indexOf('data-pk65="tile-row"'), c.indexOf("</span>", c.indexOf("{i.inUse ? <InUseMark")));
-      expect(row).toContain('data-pk63="tile-line"');
-      for (const gone of ["InUseTab", "mut-tab", "UsePill"]) expect(c).not.toContain(gone);
-    },
-    plant: (s) => s.replace("{i.inUse ? <InUseMark stamp={stamp} /> : null}", "<InUseMark stamp={stamp} />"),
-  },
-  {
-    name: "ghosts: the first is a working New package button; the rest are inert and hidden from assistive tech",
-    file: "list",
-    check: (s) => {
-      const c = noComments(s);
-      expect(c).toContain('view === "live" ? ghostCount(pkgs.length)');
-      expect(c).toMatch(/<button type="button" className="pk65-gh"[^>]*data-pk65="ghost-new"/);
-      expect(c).toContain('<div key={n} className="pk65-gh is-inert" aria-hidden="true" data-pk65="ghost">');
-    },
-    plant: (s) => s.replace('className="pk65-gh is-inert" aria-hidden="true"', 'className="pk65-gh is-inert"'),
-  },
-  {
-    name: "M5: one view, no tabs — goes, then, asks, copied, lock; then What came back and the table",
-    file: "open",
-    check: (s) => {
-      const c = noComments(s);
-      expect(c).not.toMatch(/role="tab(list)?"|aria-selected/);
-      const view = c.slice(c.indexOf('<div className="pk65-ob" data-pk65="view">'));
-      const order = ["{goes}", 'data-pk65="then"', "{asks}", "{copied}", "{lock}", "{CAME_HEADING}", "{came}", "{table}"];
-      const at = order.map((t) => view.indexOf(t));
-      expect(at.every((n) => n >= 0), order.filter((_, k) => at[k] < 0).join()).toBe(true);
-      expect([...at].sort((a, b) => a - b)).toEqual(at);
-    },
-    plant: (s) => s.replace("          {copied}\n          {lock}\n", "          {lock}\n          {copied}\n"),
-  },
-  {
-    name: "the pickers' Escape sits above How it works's, so Escape closes them first",
-    file: "open",
-    check: (s) => {
-      const c = noComments(s);
-      expect(c).toMatch(/useEscapeLayer\(step != null && onScreen, \(\) => \{[\s\S]*?\}, ESC_LEVEL\.page\);/);
-    },
-    plant: (s) => s.replace("}, ESC_LEVEL.page);", "}, ESC_LEVEL.pageMode - 1);"),
-  },
-  {
-    name: "M6: What came back paints each stage from STAGE_COLOURS, never a copied hex",
-    file: "open",
-    check: (s) => {
-      const c = noComments(s);
-      expect(c).toContain("STAGE_COLOURS[");
-      expect(c).toMatch(/"--sg-bg": st\.band/);
-      expect(c).not.toMatch(/#b9c9da|#e8c0af|#efe6d6|#eceae6/i);
-    },
-    plant: (s) => s.replace(/"--sg-bg": st\.band/, '"--sg-bg": "#e8c0af"'),
-  },
+  /* v68 (8 Dec) retired seven locks here, with the parts they read (Pk65List, Pk65Open, pk65.css's list and open rules,
+     all deleted): M3 sticky, the selected tile, M4 the In use pill, ghosts (the brief: no ghost slots), M5 one view, the
+     pickers' Escape and M6 STAGE_COLOURS. Their successors are packages/v68/pk68.test.ts. */
   {
     name: "M7: every landing picture is inert and aria-hidden",
     file: "pictures",
@@ -237,6 +155,8 @@ describe("Submission packages v65 — what it replaced is deleted", () => {
     for (const f of [
       "components/packages/v62/Pk62Story.tsx", "components/packages/v63/Pk63List.tsx", "components/packages/v63/Pk63Open.tsx",
       "components/packages/v64/Pk64Toolbar.tsx", "components/packages/v64/pk64.css", "components/materials/InUseTab.tsx", "components/materials/inUseTab.css",
+      /* v68 (8 Dec): v65's list and open package */
+      "components/packages/v65/Pk65List.tsx", "components/packages/v65/Pk65Open.tsx",
     ]) expect(existsSync(resolve(SRC, f)), f).toBe(false);
   });
 });

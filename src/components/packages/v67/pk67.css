@@ -2,75 +2,30 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Submission packages v67 (8 Dec; design-refs/submission-packages-v67) — the title row, the tabs and Package performance.
- * Loaded after pk65.css. Nothing here is sticky: only the list is (v65's rule, pk65.css).
+ * Submission packages v67 (8 Dec; design-refs/submission-packages-v67) — Package performance. v68 (design-refs/
+ * submission-packages-v68 `.z-perf`, `.z-pt`) restyled it in place: 48px under the workspace card, an 18px heading, a
+ * hairline card with 12px corners, the Dashboard's sand header row, slim bars, the verdict as a chip. Nothing here sticks.
  */
 
-/* ══ the title row ("v89" `.ph`, "v90" `.ph.hw`, "v91" `#page.vt-tabs .ph`) ══
-   On the page, not in a container. The reference's row stands 38px below a sheet with 28px of padding; this sheet has
-   none, so the same distance from the top of the sheet is 66px (measured: pk67.measure T2, the hawk 18px down). The hawk
-   is 104px tall, its feet 2px below the row's bottom so its whole shadow shows, 4px left of the row; the title starts at
-   100px, 25px to the hawk's right. The two controls are one flex item, so they wrap beneath the title together. */
-.pk65 .pk67-ph {
-  position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
-  margin: 66px 0 0; padding: 0 0 14px 100px; min-height: 54px; box-sizing: border-box;
-}
-/* decorative (alt=""), flipped here — never a flipped file */
-.pk65 .pk67-hk {
-  position: absolute; left: -4px; bottom: -2px; width: auto; height: 104px; margin: 0;
-  transform: scaleX(-1); pointer-events: none; user-select: none;
-}
-.pk65 .pk67-ph .pk67-h1 {
-  min-width: 0; margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important;
-  color: var(--sp-ink) !important; text-transform: none;
-}
-.pk65 .pk67-pa { flex: none; display: flex; align-items: center; gap: 18px; }
-/* "How it works": a quiet text link — navy, 600, 15px, no border, no fill */
-.pk65 .pk67-how {
-  display: inline-flex; align-items: center; gap: 7px; padding: 6px 2px; border: 0; background: none; cursor: pointer;
-  font: 600 15px/1 var(--sp-serif); color: var(--sp-anthracite);
-}
-.pk65 .pk67-how svg { width: 17px; height: 17px; flex: none; }
-.pk65 .pk67-how:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pk65 .pk67-how:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
-
-/* ══ Live / Retired ("v91" `.pt`): tabs on a hairline the width of the content ══ */
-.pk65 .pk67-pt { display: flex; gap: 26px; margin-top: 12px; border-bottom: 1px solid #e3dcd0; }
-.pk65 .pk67-pt [role="tab"] {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 2px 11px; border: 0; background: none;
-  cursor: pointer; font: 600 15px/1 var(--sp-serif); color: #6b6058;
-}
-.pk65 .pk67-pt [role="tab"] > span {
-  min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; box-sizing: border-box; background: #ece6db;
-  font: 600 12.5px/20px var(--sp-serif) !important; color: #5b4f47; text-align: center; font-variant-numeric: tabular-nums;
-}
-.pk65 .pk67-pt [role="tab"]:hover { color: var(--sp-anthracite); }
-.pk65 .pk67-pt [role="tab"][aria-selected="true"] { color: var(--sp-ink); cursor: default; }
-.pk65 .pk67-pt [role="tab"][aria-selected="true"]::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; border-radius: 2px; background: var(--sp-anthracite);
-}
-.pk65 .pk67-pt [role="tab"][aria-selected="true"] > span { background: var(--sp-anthracite); color: var(--ql6-cream); }
-.pk65 .pk67-pt [role="tab"]:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
-
-/* the workspace starts 28px below the hairline (R2) */
-.pk65 .pk67-pt + .pk65-dk { margin-top: 28px; }
+/* v68 (8 Dec): the title row, its hawk and the tabs' rules are gone — v68's heading and tabs row are pk68.css. */
 
 /* ══ Package performance ("v92" `.pf`, `.pft`) — replaces v63's column chart ══
    64px below the workspace (R2); a heading on the page and v63's sentence; one table in a white card, a hairline, 14px
    corners, the header row in sand. The card clips its corners, so it lets go while a bar's tip is showing (as the open
    package's card does, pk65.css `.pk65-desk:has(…)`). */
-.pk65 .pk67-pf { margin-top: 64px; }
-.pk65 .pk67-pf-h h2 { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
-.pk65 .pk67-pf-h p { margin: 4px 0 0; font: 400 14.5px/1.4 var(--sp-serif); color: #5b4f47; }
-.pk65 .pk67-pf-c { margin-top: 18px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); overflow: hidden; }
+.pk65 .pk67-pf { margin-top: 48px; }
+.pk65 .pk67-pf-h h2 { margin: 0; font: 600 18px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
+.pk65 .pk67-pf-h p { margin: 2px 0 0; font: 400 13.5px/1.4 var(--sp-serif); color: #6b6058; }
+.pk65 .pk67-pf-c { margin-top: 14px; padding-bottom: 6px; border: 1px solid #e7e0d5; border-radius: 12px; background: #fff; overflow: hidden; }
 .pk65 .pk67-pf-c:has(.pk65-sg:hover, .pk65-sg:focus-visible) { overflow: visible; }
 .pk65 .pk67-pft { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--sp-serif); }
 .pk65 .pk67-pft thead th {
-  padding: 11px 12px; background: #f1ebe0; font: 600 13.5px/1.2 var(--sp-serif); color: #4a3f38; text-align: left; white-space: nowrap;
+  padding: 12px 12px 10px; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; font: 600 12.5px/1.2 var(--sp-serif); color: #4a3f38; text-align: left; white-space: nowrap;
 }
-.pk65 .pk67-pft thead th:first-child { border-top-left-radius: 14px; }
-.pk65 .pk67-pft thead th:last-child { border-top-right-radius: 14px; }
-.pk65 .pk67-pft thead th:first-child, .pk65 .pk67-pft tbody th { padding-left: 20px; }
+.pk65 .pk67-pft thead th:first-child { border-top-left-radius: 11px; }
+.pk65 .pk67-pft thead th:last-child { border-top-right-radius: 11px; padding-right: 24px; }
+.pk65 .pk67-pft tbody td:last-child { padding-right: 24px; }
+.pk65 .pk67-pft thead th:first-child, .pk65 .pk67-pft tbody th { padding-left: 24px; }
 .pk65 .pk67-pft thead th:nth-child(1) { width: 26%; }
 .pk65 .pk67-pft thead th:nth-child(2) { width: 8%; }
 .pk65 .pk67-pft thead th:nth-child(3) { width: 11%; }
@@ -86,41 +41,37 @@
 .pk65 .pk67-pft thead th button[aria-pressed="true"] svg { opacity: 1; }
 .pk65 .pk67-pft thead th button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
 .pk65 .pk67-pft .num { text-align: right; font-variant-numeric: tabular-nums; }
-.pk65 .pk67-pft tbody tr { border-top: 1px solid #ece5da; }
+.pk65 .pk67-pft tbody tr + tr { border-top: 1px solid #f0eae0; }
 .pk65 .pk67-pft tbody tr:hover { background: #fbf9f5; }
 .pk65 .pk67-pft tbody tr.is-on { background: #f8f4ec; }
 .pk65 .pk67-pft tbody th, .pk65 .pk67-pft tbody td {
-  padding: 12px 12px; font: 400 15px/1.35 var(--sp-serif); text-align: left; vertical-align: middle; color: var(--sp-ink);
+  padding: 12px 12px; font: 400 14px/1.35 var(--sp-serif); text-align: left; vertical-align: middle; color: var(--sp-ink);
 }
 .pk65 .pk67-pft tbody td.num { text-align: right; }
-.pk65 .pk67-pft tbody td.num b { font: 600 17px/1 var(--sp-serif); }
+.pk65 .pk67-pft tbody td.num { color: #4a3f38; }
+.pk65 .pk67-pft tbody td.num b { font: 600 14px/1 var(--sp-serif); color: var(--sp-ink); }
 .pk65 .pk67-pf-p { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.pk65 .pk67-pf-p .ql6-li { flex: none; width: 36px; height: 36px; }
-.pk65 .pk67-pf-p .ql6-li svg { width: 16px; height: 16px; }
 .pk65 .pk67-pf-n { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
 .pk65 .pk67-pf-n > button, .pk65 .pk67-pf-n > b {
   min-width: 0; padding: 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere;
-  font: 600 15.5px/1.3 var(--sp-serif); color: var(--sp-ink);
+  font: 600 14.5px/1.3 var(--sp-serif); color: var(--sp-ink);
 }
 .pk65 .pk67-pf-n > button { cursor: pointer; }
 .pk65 .pk67-pf-n > button:hover { color: var(--sp-anthracite); text-decoration: underline; text-underline-offset: 3px; }
 .pk65 .pk67-pf-n > button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
-.pk65 .pk67-pf-n em { flex-basis: 100%; min-width: 0; font: 400 13.5px/1.35 var(--sp-serif); font-style: normal; color: #6b6058; overflow-wrap: anywhere; }
-.pk65 .pk67-pf-n .ql6-use { height: 20px; margin: 0; padding: 0 8px; font-size: 12px; }
-.pk65 .pk67-rtd {
-  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #e9e6e0;
-  font: 600 12px/1 var(--sp-serif); color: #3d332d;
-}
-/* the open package's bar (pk65.css `.pk65-sg`), 22px tall; its length is the package's sent against the most sent */
-.pk65 .pk67-bar { display: flex; gap: 2px; height: 22px; width: max(28px, calc(var(--share, 1) * 100%)); }
-.pk65 .pk67-bar .pk65-sg { min-width: 0; }
-.pk65 .pk67-bar .pk65-sg b { font: 600 12.5px/1 var(--sp-serif); }
+.pk65 .pk67-pf-n em { flex-basis: 100%; min-width: 0; font: 400 13px/1.35 var(--sp-serif); font-style: normal; color: #6b6058; overflow-wrap: anywhere; }
+/* v68: a slim bar (8px, the counts in its tips only); its length is the package's sent against the most sent */
+.pk65 .pk67-bar { display: flex; gap: 2px; height: 8px; width: max(28px, calc(var(--share, 1) * 100%)); }
+.pk65 .pk67-bar .pk65-sg { min-width: 0; border-radius: 2px; }
+.pk65 .pk67-bar .pk65-sg:first-child { border-radius: 4px 2px 2px 4px; }
+.pk65 .pk67-bar .pk65-sg:last-child { border-radius: 2px 4px 4px 2px; }
+.pk65 .pk67-bar .pk65-sg:only-child { border-radius: 4px; }
+.pk65 .pk67-bar .pk65-sg b { display: none; }
 .pk65 .pk67-pft tbody td.pk67-pf-v { font-size: 14px; color: #4a3f38; }
 .pk65 .pk67-pf-v .pk63-vd {
   display: inline-flex; margin: 4px 0 0; height: auto; min-height: 20px; padding: 2px 8px; font: 600 12px/1.2 var(--sp-serif);
   white-space: normal;
 }
-.pk65 .pk67-pf-v [data-pk67="verdict"] { display: block; }
+.pk65 .pk67-pf-v .pk68-vd { margin-top: 0; }
 .pk65 .pk67-pft tbody td.pk67-pf-no { font-size: 14px; color: #6b6058; }
 .pk65 .pk67-pft tr.is-unsent .num { color: #8a7f75; }
-.pk65 .pk67-pft tr.is-ret .pk67-pf-p .ql6-li { opacity: .6; }

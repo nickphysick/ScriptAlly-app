@@ -16,6 +16,11 @@
  *   plain title row on the page (Pk67Head: the hawk, the one visible h1 "Your packages", How it works as a quiet link,
  *   + New package) and Live / Retired as a tablist under it; the desk is the tabs' panel. Nothing above the list sticks.
  *   "All your packages, side by side" (the chart) became "Package performance", one sortable table (Pk67Perf).
+ * v68 (8 Dec; ref design-refs/submission-packages-v68/): rebuilt clean. The heading "Submission packages" with its line
+ *   and "+ New package" (Pk68Head), "My packages", the tabs row with How it works at its end; ONE workspace card holding
+ *   the list as cards (Pk68List, a dashed "+ New package" card at its foot) and the open package (Pk68Open: a 96px sand
+ *   header with labelled buttons, which sticks; "What's in it", "What came back" as a ring, the queries table). The hawk
+ *   stands on the open package's header but is the CARD's child, so nothing inside the card moves it.
  * The root carries Query letters' classes (`ql5p ql5s ql6p ql7p`) and PK65_MARGINS (clamp(24px, 12.5vw, 160px)).
  * ══ v62 (18 Nov) below: the rules, words, drawers and deep links are still v62's ══
  * Every rule and word is lib/packagesV62's; the data is usePk62's, joined from the packages model (usePk26Model).
@@ -40,9 +45,7 @@ import { Pk26Drawer, type DrawerView as MatView } from "./packages/v26/Pk26Drawe
 import { usePk62 } from "./packages/v62/usePk62";
 import { usePk62Actions } from "./packages/v62/usePk62Actions";
 import type { StepKey } from "./packages/v62/Pk62Pieces";
-import { Pk65List } from "./packages/v65/Pk65List";
 import { listOrder, type ListView } from "../lib/packagesV64";
-import { Pk65Open } from "./packages/v65/Pk65Open";
 import { openQueryPanel } from "../lib/queryPanelStore";
 import { displayNumbers } from "../lib/versionsV11";
 import { readVersions } from "../lib/bookVersions";
@@ -50,7 +53,10 @@ import type { Agent } from "../types";
 import { Pk67Perf } from "./packages/v67/Pk67Perf";
 import { Pk65Landing } from "./packages/v65/Pk65Landing";
 import { howOn, withHow } from "../lib/packagesV65";
-import { PANEL_ID, Pk67Head, tabId } from "./packages/v67/Pk67Head";
+import { PANEL_ID, Pk68Head, tabId } from "./packages/v68/Pk68Head";
+import { Pk68List } from "./packages/v68/Pk68List";
+import { Pk68Open } from "./packages/v68/Pk68Open";
+import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
@@ -73,6 +79,7 @@ import "./packages/v62/pk62.css";
 import "./packages/v63/pk63.css";
 import "./packages/v65/pk65.css";
 import "./packages/v67/pk67.css";
+import "./packages/v68/pk68.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -265,20 +272,22 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Submission packages" masthead={null}>
       <div ref={rootRef} className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
         data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
-        {/* v67: the workspace's h1 is the title row's (Pk67Head); on day one and How it works the hero's is the h1 */}
+        {/* v68: the workspace's h1 is the heading's (Pk68Head); on day one and How it works the hero's is the h1 */}
         {dayOne ? <Pk65Landing mode="day-one" onNew={() => setDrawer({ m: "new" })} /> : null}
         {how ? <Pk65Landing mode="how" onNew={newFromHow} onBack={leaveHow} backRef={backRef} /> : null}
         {!dayOne && msPkgs.length ? (
           <div className="pk65-ws" data-pk65="workspace" hidden={how}>
-            {/* v67: the title row (the hawk, h1, How it works, + New package) and the Live / Retired tabs; the desk is their panel */}
-            <Pk67Head view={view} live={live.length} retired={retired.length} onView={onView} onHow={openHow} onNew={() => setDrawer({ m: "new" })} />
-            <div className="pk65-dk" data-pk62="desk" id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(view)}>
-              <Pk65List d={d} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
+            {/* v68: the heading, "My packages" and the tabs row; the workspace card is the tabs' panel */}
+            <Pk68Head view={view} live={live.length} retired={retired.length} onView={onView} onHow={openHow} onNew={() => setDrawer({ m: "new" })} />
+            <div className="pk68-card" data-pk62="desk" data-pk68="card" id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(view)}>
+              {/* the hawk belongs to the card (decorative, not flipped: it faces the header's buttons) */}
+              <img className="pk68-hk" src={HAWK_STANDING_FULL} alt="" data-pk68="hawk" />
+              <Pk68List d={d} model={model} pkgs={listed} view={view} openId={current?.id ?? null} stamp={stamp}
                 onOpen={(p) => open(p)} onNew={() => setDrawer({ m: "new" })} />
-              <div className="pk65-work" data-pk62="work">
+              <div className="pk68-work" data-pk62="work">
                 <span className="k62-sr" aria-live="polite">{said}</span>
                 {ci ? (
-                  <Pk65Open model={model} d={d} act={act} i={ci} onScreen={routeActive && !how}
+                  <Pk68Open model={model} d={d} act={act} i={ci} onScreen={routeActive && !how}
                     firstStep={firstStep && (firstStep.id === ci.p.id) ? firstStep.step : null}
                     numOf={(id) => versionNums.get(id) ?? null}
                     wordsOf={(id) => versionsAll.find((v) => v.id === id)?.wordCount ?? null}
