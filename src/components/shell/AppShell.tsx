@@ -512,7 +512,10 @@ export const AppShell: React.FC<AppShellProps> = ({ routeKey, onNavigate, search
             own. Every link below was correct; the break is here. `plans` and `help` are their own
             route keys and keep the growing wrapper. */
         fit={routeKey === "queries" || routeKey === "todo"
-          || routeKey === "agents" || routeKey === "manuscripts" || routeKey === "account"}
+          || routeKey === "agents" || routeKey === "manuscripts" || routeKey === "account"
+          /* Synopses v1: its grid owns the scroll, as Packages' does; Query letters and the Overview (also
+             routeKey "materials") keep the growing wrapper, so the path is named, not the key */
+          || pathname === "/materials/synopses"}
         sections={sections}
         icons={WORKSPACE_ICONS}
         onNavigatePath={goPath}

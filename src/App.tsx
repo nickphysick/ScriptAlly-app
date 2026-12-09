@@ -812,7 +812,7 @@ function AppContent() {
           <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview && !materialsSynopses} /></MaterialsLock></MaterialsRoute>
         </StagePage>
         {/* Synopses v1 (9 Dec; design-refs/packages-synopses-v69/, the Synopses tab): the same gate as Query letters */}
-        <StagePage name="synopses" active={materialsSynopses}>
+        <StagePage name="synopses" active={materialsSynopses} layout="fill" clip>
           <MaterialsLock page="synopses"><SynopsesPage active={materialsSynopses} /></MaterialsLock>
         </StagePage>
         {/* Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html): the section's index on a computer.
