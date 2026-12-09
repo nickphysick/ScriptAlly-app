@@ -19,6 +19,17 @@ brief (5a38d96b…), and all 31 SHA256SUMS lines verify.
   were my stated defaults (one change: the panel is SidePanel itself rather than the query-letters JourneyPanel wrapper,
   so it takes the reference's look).
 
+## v15.1 — Nick's rulings on facts 5 and 6 (9 Dec)
+- Both facts were false premises: the slim footer and the slide-in panel are in the latest Comparable titles mock, not
+  in the built page. No Comparable titles file is touched.
+- **How it works:** the slide-in now uses the very drawer the New version panel uses (letters v5's `JourneyPanel`,
+  imported unchanged; `SidePanel` underneath), at that drawer's width. With versions, `?how=1` opens the panel, and the
+  parameter is dropped from the address. Day one ignores it, and the locked card opens the landing page, exactly as at
+  the base (`allowed: locked || !fresh`, restored).
+- **Footer:** the large shared footer (`shell/AppFooter`) is rendered page by page, never by the shell or a shared
+  layout, and the Versions page has never rendered it. So the slim footer is the page's only footer; nothing shared was
+  edited. Its links go where AppFooter's go (`help`, `privacy`, `terms`).
+
 ## What changed
 1. **Sticky behaviour.**
    - The open version's sand header no longer sticks; it scrolls away.

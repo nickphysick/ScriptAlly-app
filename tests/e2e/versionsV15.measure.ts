@@ -96,6 +96,9 @@ test("VV15 screens", async ({ page }) => {
   for (const vp of [W1680, W1288]) {
     await openBook(page, vp);
     await shot(page, `01-top-${vp.width}`);
+    await page.locator(vis('[data-vv12="how"]')).click(); await page.waitForTimeout(700);
+    await shot(page, `14-how-panel-${vp.width}`);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(400);
     await scrollTo(page, 800);
     await shot(page, `08-scrolled-${vp.width}`);
     await page.locator(vis('[data-box="seen"]')).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior }));
@@ -229,7 +232,7 @@ test("VV15-d a batch opens under its row from the timeline; Escape closes it", a
   L.done(16);
 });
 
-test("VV15-e How it works: a slide-in panel; the cross, a press outside and Escape close it; focus back; nothing written", async ({ page }) => {
+test("VV15-e How it works: a slide-in panel; the cross, a press outside and Escape close it; focus back; ?how=1 opens it; nothing written", async ({ page }) => {
   const L = new Ledger("VV15-e");
   const writes: string[] = [];
   page.on("request", (r) => { const u = r.url(); if (r.method() !== "GET" && /Firestore\/(Write|Commit)|:commit|documents.*:(batchWrite|commit)/.test(u)) writes.push(u); });
@@ -254,6 +257,16 @@ test("VV15-e How it works: a slide-in panel; the cross, a press outside and Esca
     }
     L.check(`${vp.width} the open version unchanged`, (await page.locator(vis('[data-vv11="open"]')).getAttribute("data-id")) === openId, "");
   }
+  /* Versions v15.1 (Nick, 9 Dec): with versions, `?how=1` opens the slide-in, not the landing page; the address drops it */
+  await openBook(page, W1288);
+  await page.goto("/manuscripts/versions?how=1");
+  await page.locator(panel).waitFor({ timeout: 30_000 }).catch(() => undefined);
+  await page.waitForTimeout(800);
+  L.check("?how=1: the panel is open", (await page.locator(panel).count()) === 1, "");
+  L.check("?how=1: no landing page, the workspace behind", (await page.locator(vis('[data-vv12="landing"]')).count()) === 0 && (await page.locator('[data-vv11="workspace"]').count()) > 0, "");
+  L.check("?how=1: dropped from the address", !page.url().includes("how=1"), page.url());
+  await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+  L.check("?how=1: Escape closes it", (await page.locator(panel).count()) === 0, "");
   L.check("nothing written", writes.length === 0, writes.join(" "));
-  L.done(27);
+  L.done(31);
 });

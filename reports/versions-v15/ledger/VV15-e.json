@@ -2,7 +2,7 @@
  {
   "where": "1680 cross: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+  "detail": "{\"x\":1112,\"y\":8,\"width\":560,\"height\":577.828125}"
  },
  {
   "where": "1680 cross: its words",
@@ -22,7 +22,7 @@
  {
   "where": "1680 outside: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+  "detail": "{\"x\":1112,\"y\":8,\"width\":560,\"height\":577.828125}"
  },
  {
   "where": "1680 outside: its words",
@@ -42,7 +42,7 @@
  {
   "where": "1680 Escape: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+  "detail": "{\"x\":1112,\"y\":8,\"width\":560,\"height\":577.828125}"
  },
  {
   "where": "1680 Escape: its words",
@@ -67,7 +67,7 @@
  {
   "where": "1288 cross: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+  "detail": "{\"x\":760,\"y\":8,\"width\":520,\"height\":577.828125}"
  },
  {
   "where": "1288 cross: its words",
@@ -87,7 +87,7 @@
  {
   "where": "1288 outside: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+  "detail": "{\"x\":760,\"y\":8,\"width\":520,\"height\":577.828125}"
  },
  {
   "where": "1288 outside: its words",
@@ -107,7 +107,7 @@
  {
   "where": "1288 Escape: the panel opens from the right",
   "ok": true,
-  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+  "detail": "{\"x\":760,\"y\":8,\"width\":520,\"height\":577.828125}"
  },
  {
   "where": "1288 Escape: its words",
@@ -126,6 +126,26 @@
  },
  {
   "where": "1288 the open version unchanged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "?how=1: the panel is open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "?how=1: no landing page, the workspace behind",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "?how=1: dropped from the address",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "?how=1: Escape closes it",
   "ok": true,
   "detail": ""
  },
