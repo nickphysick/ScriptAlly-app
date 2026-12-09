@@ -59,6 +59,7 @@ import { Pk68Open } from "./packages/v68/Pk68Open";
 import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
+import { versionOrder, type NewDraft } from "../lib/packagesV681";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
 import "./packages/v26/pk40.generated.css";
 import "./packages/v26/pk26.css";
@@ -80,6 +81,7 @@ import "./packages/v63/pk63.css";
 import "./packages/v65/pk65.css";
 import "./packages/v67/pk67.css";
 import "./packages/v68/pk68.css";
+import "./packages/v681/pk681.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -221,18 +223,12 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     const id = await act.copy(p);
     if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(null); }
   };
-  const onCreate = async (x: { name: string; note: string; icon: SubmissionPackage["icon"] & string }) => {
-    const id = await act.create(x);
+  /* v68.1: New package saves everything in one write (usePk62Actions `createWith`); on success the drawer closes, the
+     Live tab shows and the new package is open. `?new=1&version=` preselects the version in the drawer. */
+  const onSaveNew = async (x: NewDraft) => {
+    const id = await act.createWith(x);
     if (!id) return false;
-    setCurId(id);
-    const v = withVersion && model.versionRows.some((r) => r.id === withVersion) ? withVersion : null;
-    setWithVersion(null);
-    if (v) {
-      const made = { id, queryLetterVersionId: "", synopsisVersionId: "", bookVersionId: "" } as SubmissionPackage;
-      await model.putPiece(made, "ver", v);
-      setFirstStep({ id, step: "let" });
-    } else setFirstStep({ id, step: "ver" });
-    toDesk(null);
+    setWithVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk(null);
     return true;
   };
   const onNewPiece = (k: StepKey) => setMat(k === "ver" ? { m: "newver", parentId: null } : { m: "newmat", kind: k });
@@ -304,8 +300,12 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
         ) : null}
       </div>
       <Pk26Drawer model={model} view={routeActive ? mat : null} go={setMat} onSeeQueries={goQueries} onOpenComps={goComps} />
-      <Pk62Drawer view={routeActive ? drawer : null} pkgOf={(id) => msPkgs.find((p) => p.id === id) ?? null} infoOf={d.info} onClose={() => setDrawer(null)}
-        onCreate={onCreate} onSave={act.save} onDelete={(p) => act.remove(p, d.info(p).sent)} onRetire={act.retire} />
+      <Pk62Drawer view={routeActive ? drawer : null} pkgOf={(id) => msPkgs.find((p) => p.id === id) ?? null} infoOf={d.info} onClose={() => { setDrawer(null); setWithVersion(null); }}
+        newProps={{
+          versions: versionOrder(model.versionRows).map((r) => ({ id: r.id, name: r.name, desc: "" })), letters: d.letters, synopses: d.synopses, extras: model.extras,
+          preVersion: withVersion, onSave: onSaveNew, onNewPiece: (k) => { setDrawer(null); setWithVersion(null); onNewPiece(k); },
+        }}
+        onSave={act.save} onDelete={(p) => act.remove(p, d.info(p).sent)} onRetire={act.retire} />
     </WorkspacePageGrid>
   );
 };

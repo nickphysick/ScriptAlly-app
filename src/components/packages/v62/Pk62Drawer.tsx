@@ -4,13 +4,15 @@
  *
  * Submission packages v62 §5.9 — New package and Edit package, in the app's slide-out drawer. The fields are the ones
  * the page has always had: the name, "Who is it for?" (the package's note) and its icon.
- *   New    "Name it, then pick its pieces on the page."             · Create package
+ *   New    (v68.1: Pk681New — see below)
  *   Edit   "Rename it, or change its icon or its note."             · Save
  * Edit also offers, at its foot:
  *   - never sent:                    "Delete this package"
  *   - sent:                          "You can't delete this package because agents have received it."
  *   - sent, not retired, not in use: "Retire this package" (Retire had no place in the ref; it is the page's only way)
  * The drawer traps focus, closes on Escape, the scrim or ✕, and gives focus back to the button that opened it.
+ * v68.1 (8 Dec): "new" is Pk681New (packages/v681) — the name, the version, the letter, what goes only if asked and the
+ * switch, saved in one write — inside the same shell. Body below is Edit only; its fields and words are unchanged.
  */
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -20,21 +22,21 @@ import { iconOf } from "../../../lib/packagesV26";
 import { useOverlay } from "../../shell/useOverlay";
 import { PicBare } from "../v26/icons";
 import type { PkInfo } from "./usePk62";
+import { Pk681New } from "../v681/Pk681New";
 
 export type DrawerView = { m: "new" } | { m: "edit"; id: string };
 
 const Body: React.FC<{
-  p: SubmissionPackage | null;
-  i: PkInfo | null;
+  p: SubmissionPackage;
+  i: PkInfo;
   onClose: () => void;
-  onCreate: (d: { name: string; note: string; icon: PackageIcon }) => Promise<boolean>;
   onSave: (p: SubmissionPackage, d: { name: string; note: string; icon: PackageIcon }) => Promise<boolean>;
   onDelete: (p: SubmissionPackage) => Promise<boolean>;
   onRetire: (p: SubmissionPackage) => Promise<boolean>;
-}> = ({ p, i, onClose, onCreate, onSave, onDelete, onRetire }) => {
-  const [name, setName] = useState(p?.packageName ?? "");
-  const [note, setNote] = useState(p?.note ?? "");
-  const [ic, setIc] = useState<PackageIcon>(p ? iconOf(p) : "box");
+}> = ({ p, i, onClose, onSave, onDelete, onRetire }) => {
+  const [name, setName] = useState(p.packageName);
+  const [note, setNote] = useState(p.note ?? "");
+  const [ic, setIc] = useState<PackageIcon>(iconOf(p));
   const [err, setErr] = useState(false);
   const [busy, setBusy] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -47,7 +49,7 @@ const Body: React.FC<{
     if (busy) return;
     if (!name.trim()) { setErr(true); nameRef.current?.focus(); return; }
     setBusy(true);
-    const done = p ? await onSave(p, { name, note, icon: ic }) : await onCreate({ name, note, icon: ic });
+    const done = await onSave(p, { name, note, icon: ic });
     setBusy(false);
     if (done) onClose();
   };
@@ -60,14 +62,14 @@ const Body: React.FC<{
     setIc(next);
     requestAnimationFrame(() => rootRef.current?.querySelector<HTMLElement>(`[data-pk62-icon="${next}"]`)?.focus());
   };
-  const canRetire = !!p && !!i && i.sent && !i.retired && !i.inUse;
+  const canRetire = i.sent && !i.retired && !i.inUse;
 
   return (
     <div className="k62-dim k62-layer" ref={rootRef} tabIndex={-1} onClick={scrimClick} onKeyDown={trapTab} data-pk62="drawer-layer">
       <aside className="k62-hdr" role="dialog" aria-modal="true" aria-labelledby="k62-hdrT" aria-describedby="k62-hdrS" data-pk62="drawer">
         <div className="k62-hdr-head">
-          <h3 id="k62-hdrT">{p ? "Edit package" : "New package"}</h3>
-          <small id="k62-hdrS">{p ? "Rename it, or change its icon or its note." : "Name it, then pick its pieces on the page."}</small>
+          <h3 id="k62-hdrT">Edit package</h3>
+          <small id="k62-hdrS">Rename it, or change its icon or its note.</small>
           <button type="button" className="k62-hdr-x" aria-label="Close" onClick={onClose}>✕</button>
         </div>
         <div className="k62-hdr-body">
@@ -87,13 +89,13 @@ const Body: React.FC<{
               ))}
             </div>
           </div>
-          {p && i ? (i.sent ? <p data-pk62="cant-delete">You can’t delete this package because agents have received it.</p>
-            : <button type="button" className="k62-go" data-pk62="delete" onClick={async () => { if (await onDelete(p)) onClose(); }}>Delete this package</button>) : null}
-          {canRetire ? <p className="k62-retire"><button type="button" className="k62-go" data-pk62="retire" onClick={async () => { if (await onRetire(p!)) onClose(); }}>Retire this package</button></p> : null}
+          {i.sent ? <p data-pk62="cant-delete">You can’t delete this package because agents have received it.</p>
+            : <button type="button" className="k62-go" data-pk62="delete" onClick={async () => { if (await onDelete(p)) onClose(); }}>Delete this package</button>}
+          {canRetire ? <p className="k62-retire"><button type="button" className="k62-go" data-pk62="retire" onClick={async () => { if (await onRetire(p)) onClose(); }}>Retire this package</button></p> : null}
         </div>
         <div className="k62-hdr-foot">
           <button type="button" className="k62-btn" onClick={onClose}>Cancel</button>
-          <button type="button" className="k62-btn k62-pri" disabled={busy} data-pk62="d-ok" onClick={() => void ok()}>{p ? "Save" : "Create package"}</button>
+          <button type="button" className="k62-btn k62-pri" disabled={busy} data-pk62="d-ok" onClick={() => void ok()}>Save</button>
         </div>
       </aside>
     </div>
@@ -105,13 +107,15 @@ export const Pk62Drawer: React.FC<{
   pkgOf: (id: string) => SubmissionPackage | null;
   infoOf: (p: SubmissionPackage) => PkInfo;
   onClose: () => void;
-  onCreate: (d: { name: string; note: string; icon: PackageIcon }) => Promise<boolean>;
+  /** v68.1: what the New package drawer offers and how it saves (everything but onClose) */
+  newProps: Omit<React.ComponentProps<typeof Pk681New>, "onClose">;
   onSave: (p: SubmissionPackage, d: { name: string; note: string; icon: PackageIcon }) => Promise<boolean>;
   onDelete: (p: SubmissionPackage) => Promise<boolean>;
   onRetire: (p: SubmissionPackage) => Promise<boolean>;
-}> = ({ view, pkgOf, infoOf, onClose, ...rest }) => {
+}> = ({ view, pkgOf, infoOf, onClose, newProps, ...rest }) => {
   if (!view) return null;
-  const p = view.m === "edit" ? pkgOf(view.id) : null;
-  if (view.m === "edit" && !p) return null;
-  return createPortal(<Body key={view.m === "edit" ? view.id : "new"} p={p} i={p ? infoOf(p) : null} onClose={onClose} {...rest} />, document.body);
+  if (view.m === "new") return createPortal(<Pk681New key="new" {...newProps} onClose={onClose} />, document.body);
+  const p = pkgOf(view.id);
+  if (!p) return null;
+  return createPortal(<Body key={view.id} p={p} i={infoOf(p)} onClose={onClose} {...rest} />, document.body);
 };
