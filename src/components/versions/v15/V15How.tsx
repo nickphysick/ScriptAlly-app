@@ -3,16 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Versions v15 (9 Dec; design-refs/versions-v15 `hwOpen()`, `.hwp`, screen 14) — HOW IT WORKS AS A SLIDE-IN PANEL, for a
- * writer with at least one version. It is the app's own right-hand panel (shell/SidePanel, imported, unchanged): the dimmed
- * page behind, focus in on open and back to the button that opened it on close; the cross, a press outside and Escape
- * close it. Day one (the landing page) and the Free plan's lock card are unchanged.
+ * writer with at least one version. It is the right-hand drawer the New version panel uses (Nick, 9 Dec): letters v5's
+ * `JourneyPanel`, imported unchanged (shell/SidePanel underneath: the dimmed page behind, focus in on open and back to
+ * the button that opened it on close). The cross and Escape close it; a press outside is SidePanel's Escape, which this
+ * panel's own layer turns into close. `?how=1` opens it too (VersionsV2Page). Day one and the Free plan's lock card
+ * are unchanged.
  *
  * ⚠️ Comparable titles has no slide-in "How it works" to reuse (its link swaps the landing page in, as Versions' did):
  *    this panel follows the reference.
  */
 import React from "react";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
-import { SidePanel } from "../../shell/SidePanel";
+import { JourneyPanel } from "../../letters/v5/LetterJourneys";
 import { I } from "../../letters/v5/LettersV5";
 
 export const HOW15 = {
@@ -30,8 +32,8 @@ export const HOW15 = {
 export const V15How: React.FC<{ onClose: () => void; onHelp: () => void }> = ({ onClose, onHelp }) => {
   useEscapeLayer(true, onClose, ESC_LEVEL.drawer);
   return (
-    <SidePanel label={HOW15.title} className="v15-hwp" attrs={{ "data-vv15": "how-panel" }} onScrim={onClose}>
-      <div className="v15-hwp-in">
+    <JourneyPanel label={HOW15.title} data="vv15-how">
+      <div className="v15-hwp-in" data-vv15="how-panel">
         <button type="button" className="v15-hwp-x" aria-label="Close" data-vv15="how-close" onClick={onClose}>{I.x}</button>
         <h2 id="vv15-hwp-t">{HOW15.title}</h2>
         <p className="v15-hwp-l">{HOW15.lead}</p>
@@ -40,6 +42,6 @@ export const V15How: React.FC<{ onClose: () => void; onHelp: () => void }> = ({ 
         </ol>
         <button type="button" className="v15-hwp-k" data-vv15="how-help" onClick={onHelp}>{HOW15.help}</button>
       </div>
-    </SidePanel>
+    </JourneyPanel>
   );
 };

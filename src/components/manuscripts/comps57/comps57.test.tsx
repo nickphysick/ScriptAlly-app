@@ -19,8 +19,8 @@ import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { CompCard57 } from "./CompCard57";
 import type { PanelResults57 } from "./CompPanel57";
 import { Ring57 } from "./marks57";
-import { noticeLead57, NOTICE_REST57 } from "./compsCopy57";
-import { HERO_H67, HERO_LINE67 } from "../comps67/compsCopy67";
+import { noticeLead57 } from "./compsCopy57";
+import { NOTICE_REST78 } from "../comps78/compsCopy78";
 import { CompsLibrary57 } from "./CompsLibrary57";
 
 const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
@@ -30,25 +30,33 @@ const row = (key: keyof typeof SEEDED, url?: string): CompRow => {
 const NONE: PanelResults57 = { sent: 0, more: 0, groups: { full: 0, partial: 0, waiting: 0, closed: 0 }, rows: [], letters: 0 };
 const card = (key: keyof typeof SEEDED, url?: string, current = false, results = NONE, r = row(key, url)) =>
   renderToStaticMarkup(<CompCard57 row={r} m={matchComp(r.comp, MS46, NOW)} current={current} hideCurrentPill={false} results={results} onOpen={() => undefined} />);
+/* v78: the card's ring is a percentage, round(n / of × 100), its label "Shares n of of, a x% match" */
 const ringOf = (html: string) => {
-  const m = html.match(/role="img" aria-label="Shares (\d+) of (\d+)" data-cp="ring" data-n="(\d+)" data-of="(\d+)"/);
+  const m = html.match(/role="img" aria-label="Shares (\d+) of (\d+), a (\d+)% match" data-cp="ring" data-n="(\d+)" data-of="(\d+)"/);
   if (!m) throw new Error("no ring on the card");
-  const big = html.match(/<b aria-hidden="true">(\d+)<\/b><i aria-hidden="true">of (\d+)<\/i>/)!;
-  return { label: [+m[1], +m[2]], data: [+m[3], +m[4]], drawn: [+big[1], +big[2]] };
+  const big = html.match(/<b class="cp78-rgp( is-100)?" aria-hidden="true">(\d+)<small>%<\/small><\/b>/)!;
+  return { label: [+m[1], +m[2]], pct: +m[3], data: [+m[4], +m[5]], drawn: +big[2], full: !!big[1] };
 };
-describe("N4 (unit, v69) · the ring says what the match says; no shares line on the card", () => {
-  it("a book: of 10, the ring's label, its data and its drawn figures agree with the match", () => {
+describe("N4 (unit, v69 → v78) · the ring says what the match says, as a percentage; no shares line on the card", () => {
+  it("a book: of 10, the ring's label and data agree with the match, and it reads round(n / of × 100) %", () => {
     const html = card("tidewater");
     const m = matchComp(SEEDED.tidewater, MS46, NOW);
     const r = ringOf(html);
     expect(m.of).toBe(10);
-    for (const v of [r.label, r.data, r.drawn]) expect(v).toEqual([m.n, m.of]);
-    expect(html).not.toMatch(/data-cp="shares-line"|with your book/);
+    for (const v of [r.label, r.data]) expect(v).toEqual([m.n, m.of]);
+    expect([r.pct, r.drawn]).toEqual([Math.round((m.n / m.of) * 100), Math.round((m.n / m.of) * 100)]);
+    expect(html).not.toMatch(/data-cp="shares-line"|with your book|<i aria-hidden="true">of /);
   });
-  it("a film: of 8, the same", () => {
+  it("a film: of 8, the same (6 of 8 is 75%)", () => {
     const m = matchComp(SEEDED.crossing, MS46, NOW);
     expect(m.of).toBe(8);
-    expect(ringOf(card("crossing")).drawn).toEqual([m.n, m.of]);
+    expect(ringOf(card("crossing")).drawn).toBe(Math.round((m.n / m.of) * 100));
+  });
+  it("a third rounds (1 of 3 is 33%); 100 carries the smaller class; with no pct the ring still says x of y (the panel's)", () => {
+    expect(renderToStaticMarkup(<Ring57 n={1} of={3} pct />)).toContain('aria-label="Shares 1 of 3, a 33% match"');
+    expect(renderToStaticMarkup(<Ring57 n={10} of={10} pct />)).toContain('<b class="cp78-rgp is-100" aria-hidden="true">100<small>%</small></b>');
+    expect(renderToStaticMarkup(<Ring57 n={9} of={10} />)).toContain('aria-label="Shares 9 of 10" data-cp="ring" data-n="9" data-of="10"><svg');
+    expect(renderToStaticMarkup(<Ring57 n={9} of={10} />)).toContain('<b aria-hidden="true">9</b><i aria-hidden="true">of 10</i>');
   });
   it("the arc is n / of of the circle", () => {
     const html = renderToStaticMarkup(<Ring57 n={9} of={10} size={56} />);
@@ -69,7 +77,7 @@ describe("v61/v69 (unit) · a comp that needs details: the dashed ring, a blush 
     });
   }
   it("a checked comp keeps its ring, 40 across", () => {
-    expect(card("tidewater")).toContain('style="width:40px;height:40px" role="img" aria-label="Shares 9 of 10"');
+    expect(card("tidewater")).toContain('style="width:40px;height:40px" role="img" aria-label="Shares 9 of 10, a 90% match"');
   });
 });
 
@@ -129,13 +137,10 @@ describe("the card is one button, with none of v46/v51's parts", () => {
   });
 });
 
-describe("v61: the opening card's words (v67: the landing page's hero), and the notice", () => {
-  it("the opening card's words, exactly as the brief gives them", () => {
-    expect(HERO_H67).toBe("Comparable titles help position your book in the market");
-    expect(HERO_LINE67).toBe("Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best");
-  });
-  it("the notice's words", () => {
-    expect(`${noticeLead57("First go", 5)} ${NOTICE_REST57}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned, so they count.");
+/* v78: the landing page's hero is retired with the landing page (tests/e2e/RETIRED-comps-v69.md) */
+describe("the notice", () => {
+  it("the notice's words (v78: no \u201cso they count\u201d)", () => {
+    expect(`${noticeLead57("First go", 5)} ${NOTICE_REST78}`).toBe("First go went out with 5 queries and no comps recorded. Say which comps it mentioned.");
     expect(noticeLead57("First go", 1)).toBe("First go went out with 1 query and no comps recorded.");
   });
 });

@@ -52,6 +52,18 @@
  * on the header's edge; the notice as a quiet row; the pale pane with the groups). Then "Comp performance"
  * (comps67/CompsPerf69, two or more comps sent), then the Scout in its card. Every comp's results are compResults69, the
  * panel's computation, so the cards, the table and the panel agree.
+ *
+ * v78 (9 Dec; design-refs/comps-v78/comparable-titles-v78.html): a slim bar on scroll (comps78/CompsSlim78: the title and
+ * "+ Add a comp", 52 high); the sand header no longer sticks; the cards' ring as a percentage (the panel and the table keep
+ * "x of y"); day one is this page itself ("+ Add your first comp", no tabs, a dashed card and two pale ones, no table);
+ * "How it works" is a panel from the right (comps78/CompsHow78), so v67's landing page is retired
+ * (tests/e2e/RETIRED-comps-v69.md); a "Discover" heading over the Scout.
+ * v78 Phase 3: adding a comp is a journey (comps78/CompAddJourney78) in a side panel, over the same form
+ * (CompForm `useCompForm`); `add()` here is still the one place that writes. Editing stays in the drawer, which only
+ * edits now.
+ * v78 Phase 4: the notice's "Choose its comps" (a sent letter with nothing recorded) is a journey too
+ * (comps78/CompChooseJourney78, saved through comps78/recordComps78); the old dialog (comps25/CompLetterPicker) keeps
+ * its other three uses: an unsent letter, a recorded letter, and one comp across letters.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -97,14 +109,21 @@ import { STAGE_COLOURS } from "../../lib/stageColours";
 import "../letters/v5/qlv5.css";
 import "../letters/v6/qlv6.css";
 import "../letters/v7/qlv7.css";
-import { FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, NOTICE_REST57, noticeLead57 } from "./comps57/compsCopy57";
+import { ADD_COMP57, FULL_LINE57, COMPS_TITLE57, NOTICE_BUTTON57, noticeLead57 } from "./comps57/compsCopy57";
 import { CompsHeading69, CompsTabs69, Workspace69 } from "./comps67/CompsWorkspace69";
 import { CompsPerf69 } from "./comps67/CompsPerf69";
 import { CompsScout67 } from "./comps67/CompsScout67";
-import { CompsLanding67 } from "./comps67/CompsLanding67";
-import { useHowItWorks } from "../materials/useHowItWorks";
 import { tabInForce67, tabs67 } from "./comps67/compsTabs67";
 import "./comps67/comps67.css";
+import { I57 } from "./comps57/marks57";
+import { CompsSlim78 } from "./comps78/CompsSlim78";
+import { CompsHow78 } from "./comps78/CompsHow78";
+import { CompAddJourney78 } from "./comps78/CompAddJourney78";
+import { CompChooseJourney78, type ChooseLetter78, type ChooseSave78 } from "./comps78/CompChooseJourney78";
+import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
+import { SidePanel } from "../shell/SidePanel";
+import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
+import "./comps78/comps78.css";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -132,7 +151,16 @@ export const ComparableTitlesPage: React.FC<{
   const [detailTab, setDetailTab] = useState<CompTab57>("comp");
   /** v46: "What makes a comp recommended?" */
   const [why, setWhy] = useState(false);
+  /** v78: "How it works", a short panel from the right */
+  const [how, setHow] = useState(false);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
+  /** v78: Add a comp is a journey (comps78/CompAddJourney78) in a side panel; the drawer only edits */
+  const [adding, setAdding] = useState(0);
+  /** the journey's "leave?" question, asked by the scrim */
+  const addLeave = useRef<(() => void) | null>(null);
+  /** v78 Phase 4: Choose its comps, for the notice's sent letter with nothing recorded (`n` makes "Next" a new journey) */
+  const [choosing, setChoosing] = useState<(ChooseLetter78 & { n: number }) | null>(null);
+  const chooseLeave = useRef<(() => void) | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
@@ -196,15 +224,18 @@ export const ComparableTitlesPage: React.FC<{
   const detailResults: PanelResults57 | null = detailRow ? resultsByKey.get(detailRow.key) ?? null : null;
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
 
+  /* v78: every "+ Add a comp", the N key, the dashed card and day one open the journey (a new one each time) */
   const openAdd = useCallback(() => {
     if (compsRef.current.length >= MAX_COMPS) return;
     setPicker(null);
-    setDrawer({ mode: "add" });
+    setDrawer(null);
+    setDetailKey(null);
+    setAdding((n) => n + 1);
   }, []);
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || !!detailRow || why;
+  const anyLayer = !!drawer || !!picker || !!detailRow || why || how || adding > 0 || !!choosing;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -225,7 +256,8 @@ export const ComparableTitlesPage: React.FC<{
       if (isEditableTarget(e.target) || overlayRef.current) return;
       if (!pageRef.current || pageRef.current.getBoundingClientRect().height === 0) return;
       if (escapeDepth() > 0) return;
-      if (compsRef.current.length === 0) return;
+      /* v78: day one is the page itself, so N adds there too; there is nothing to find yet */
+      if (look && !findRef.current) return;
       e.preventDefault();
       if (add) openAddRef.current();
       else findRef.current?.focus();
@@ -290,17 +322,19 @@ export const ComparableTitlesPage: React.FC<{
     }
   };
 
-  /** `again` ("Add and add another") keeps the drawer open on a cleared form; a plain add closes it. */
-  const add = async (draft: CompDraft, o: { again: boolean; cover?: CoverChange } = { again: false }) => {
-    if (uploading.current) return;
+  /** v78: Add a comp's last step. Uploads the cover, then writes; true once the comp is on the list (the journey then
+   *  shows "On your list."). A refused write has put the list back and said so: the journey stays on its last step. */
+  const add = async (draft: CompDraft, o: { cover?: CoverChange } = {}): Promise<boolean> => {
+    if (uploading.current) return false;
     uploading.current = true;
     let coverUrl: string | undefined | false;
     try { coverUrl = await coverFor(draft, o.cover); } finally { uploading.current = false; }
-    if (coverUrl === false) return;
+    if (coverUrl === false) return false;
     const [comp] = withCompIds([normalizeComp({ ...draft, coverUrl, source: "user" })]);
     const next = withCompAdded(compsRef.current, comp);
-    void commit(next);
-    if (!o.again) { setDrawer(null); setShow("all"); setFind(""); }
+    if (next === compsRef.current) { showToast({ message: FULL_LINE57 }); return false; }
+    if (!(await commit(next))) { if (coverUrl) void deleteCover(coverUrl); return false; }
+    setShow("all"); setFind("");
     showToast({
       message: `Added ${comp.title}.`,
       undo: async () => {
@@ -308,6 +342,7 @@ export const ComparableTitlesPage: React.FC<{
         if (at >= 0 && await commit(withCompRemoved(compsRef.current, at)) && coverUrl) void deleteCover(coverUrl);
       },
     });
+    return true;
   };
 
   const save = async (key: string, draft: CompDraft, o: { cover?: CoverChange } = {}) => {
@@ -396,6 +431,41 @@ export const ComparableTitlesPage: React.FC<{
     }
   };
 
+  /** v78 Phase 4: Choose its comps' Save (comps78/recordComps78). One comps write for comps added or completed in the
+   *  journey — refused: nothing is written to the letter and the journey stays on its last step; then the letter's record
+   *  through the same path as `saveLetter` (`ensureIds`, `updateVersion(letterId, { compIds })`) — refused: it says so and
+   *  stays, and the comps stay. The toast says the done screen's sentence; its Undo puts the letter's record back exactly
+   *  (its list, or no list at all) and closes the done screen if it is up. Comps added on the way stay. */
+  const saveChoose = async (plan: RecordPlan78): Promise<ChooseSave78> => {
+    const letter = letters.find((l) => l.id === plan.letterId);
+    if (busyRef.current || !letter) return { status: "refused", error: SAVE_FAILED };
+    busyRef.current = true;
+    try {
+      const had = Array.isArray(letter.compIds) ? [...letter.compIds] : null;
+      const r = await recordComps78(plan, {
+        comps: () => compsRef.current,
+        commit,
+        ensureIds,
+        updateVersion: (letterId, ids) => updateVersion(letterId, { compIds: ids }),
+      }, had);
+      if (r.status === "refused") {
+        if (r.stage === "letter") showToast({ message: r.error ?? SAVE_FAILED });
+        return { status: "refused", error: r.error ?? SAVE_FAILED };
+      }
+      const name = letter.versionName;
+      showToast({
+        message: r.ids.length ? nowRef78(name, andList(r.titles)) : nowNone78(name),
+        undo: async () => {
+          await updateVersion(plan.letterId, { compIds: had ?? deleteField() }, { restoring: true });
+          setChoosing((c) => (c && c.letterId === plan.letterId ? null : c));
+        },
+      });
+      return { status: "saved", titles: r.titles };
+    } finally {
+      busyRef.current = false;
+    }
+  };
+
   /** "Add to a letter": put ONE comp into, or take it out of, each unsent letter, as ticked. Sent letters never change. */
   const saveForComp = async (key: string, letterIds: string[]) => {
     if (busyRef.current) return;
@@ -463,26 +533,19 @@ export const ComparableTitlesPage: React.FC<{
   const isEmpty = comps.length === 0;
   const empty = !loading && !!activeMs && isEmpty;
   const listed = !loading && !!activeMs && !isEmpty;
-  /* v67 Phase 4: "How it works" is the landing page in place of the page (materials/useHowItWorks: `?how=1`, one history
-     entry; Escape, Back and the way back return with the scroll position and focus on the title row's link). Only with
-     comps: with none the landing page IS the page, and `?how=1` is ignored. The scroller is the nearest ancestor that
-     really scrolls (Submission packages found `.wpg-scroll` is not always it). */
-  const howBtn = useRef<HTMLButtonElement>(null);
-  const backBtn = useRef<HTMLButtonElement>(null);
-  const hw = useHowItWorks({
-    path: COMPS_ROUTE, active: routeActive, allowed: listed, howRef: howBtn, backRef: backBtn,
-    scroller: () => {
-      for (let el = pageRef.current?.parentElement ?? null; el; el = el.parentElement) {
-        const oy = getComputedStyle(el).overflowY;
-        if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight) return el;
-      }
-      return pageRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null;
-    },
-  });
-  /* the page's keys stand down while the landing page is up */
-  overlayRef.current = anyLayer || hw.open;
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setPicker({ letterId, forKey }); };
-  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailTab("comp"); setDetailKey(key); };
+  /* v78: "How it works" is a panel (comps78/CompsHow78), a layer like the others: the page's keys stand down, and focus
+     goes back to the link that opened it. v67's landing page and `?how=1` are retired (tests/e2e/RETIRED-comps-v69.md). */
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setAdding(0); setChoosing(null); setPicker({ letterId, forKey }); };
+  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setAdding(0); setChoosing(null); setDetailTab("comp"); setDetailKey(key); };
+  /** v78: the notice's "Choose its comps" opens the journey for that letter; the old dialog keeps its other three uses */
+  const openChoose = (letterId: string) => {
+    const u = model?.unrecorded.find((x) => x.letterId === letterId);
+    if (!u) return;
+    setDrawer(null); setPicker(null); setDetailKey(null); setAdding(0);
+    setChoosing((c) => ({ letterId: u.letterId, name: u.name, queries: u.queries, n: (c?.n ?? 0) + 1 }));
+  };
+  /** another sent letter still waiting, oldest first, once this one is saved */
+  const nextUnrecorded = choosing ? model?.unrecorded.find((x) => x.letterId !== choosing.letterId) ?? null : null;
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
     setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
@@ -519,31 +582,43 @@ export const ComparableTitlesPage: React.FC<{
       <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
         {/* Only a writer with no manuscript at all still gets the plain header's title (there is nothing to list). */}
         {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
-        {/* v67: with no comps the landing page is the whole page; with comps, "How it works" swaps it in for the page */}
-        {empty ? <CompsLanding67 mode="day-one" onAdd={addComp} /> : null}
-        {listed && hw.open ? <CompsLanding67 mode="how" onAdd={() => { hw.close("none"); addComp(); }} onBack={() => hw.close()} backRef={backBtn} /> : null}
-        {/* v69: the page heading (the page's only visible h1), the tabs row, the workspace card, the table, the Scout */}
-        {listed && !hw.open ? (
+        {/* v69: the page heading (the page's only visible h1), the tabs row, the workspace card, the table, the Scout.
+            v78: day one is this same page (no tabs, the card's header says there are none yet, a dashed card and two
+            pale ones, no table); the slim bar shows once the heading has scrolled away. */}
+        {empty || listed ? (
           <>
-            <CompsHeading69 onAdd={addComp} />
-            <CompsTabs69 tabs={tabs} tab={tab} onTab={setShow} onHow={hw.show} howRef={howBtn} />
+            <CompsSlim78 label={empty ? ADD_FIRST78 : ADD_COMP57} onAdd={addComp} />
+            <CompsHeading69 onAdd={addComp} label={empty ? ADD_FIRST78 : ADD_COMP57} />
+            <CompsTabs69 tabs={empty ? [] : tabs} tab={tab} onTab={setShow} onHow={() => setHow(true)} />
             <Workspace69 shown={shownItems.length} total={items.length} find={find} findRef={findRef} onFind={setFind}
-              group={group} onGroup={setGroup} sort={sort} onSort={setSort}
-              notice={notice ? (
+              group={group} onGroup={setGroup} sort={sort} onSort={setSort} zero={empty}
+              notice={listed && notice ? (
                 <div className="cp69-n-row" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
                   <i aria-hidden="true" />
-                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST57}</p>
-                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST78}</p>
+                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
                 </div>
               ) : null}>
-              <CompsLibrary57
-                groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
-                results={resultsByKey}
-                onOpen={openDetail}
-                onAdd={tab === "all" && !find.trim() && !full ? openAdd : null}
-              />
+              {empty ? (
+                <div className="cp69-grid" data-cp="day-one">
+                  <button type="button" className="cp69-kc cp69-gho cp78-first" data-cp="add-tile" data-first="" data-cx-key="add-tile" onClick={addComp}>{I57.plus}<b>{ADD_FIRST_CARD78}</b></button>
+                  {[0, 1].map((n) => (
+                    <div key={n} className="cp69-kc cp78-gk" aria-hidden="true" data-cp="ghost-card">
+                      <span className="cp69-kc-t"><i className="cp78-gk-d" /><span className="cp78-gk-l"><i style={{ width: "62%" }} /><i style={{ width: "40%" }} /></span><i className="cp78-gk-r" /></span>
+                      <i className="cp78-gk-b" style={{ width: "46%" }} /><i className="cp78-gk-b" style={{ width: "78%" }} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <CompsLibrary57
+                  groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
+                  results={resultsByKey}
+                  onOpen={openDetail}
+                  onAdd={tab === "all" && !find.trim() && !full ? openAdd : null}
+                />
+              )}
             </Workspace69>
-            <CompsPerf69 items={items} results={resultsByKey} onOpen={openDetail} />
+            {listed ? <CompsPerf69 items={items} results={resultsByKey} onOpen={openDetail} /> : null}
             <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
@@ -557,7 +632,6 @@ export const ComparableTitlesPage: React.FC<{
             removeBlocked={editRow && editRow.where === "sent" ? REMOVE_BLOCKED : null}
             onClose={() => setDrawer(null)}
             onSave={(d, o) => { if (editRow) void save(editRow.key, d, o); }}
-            onAdd={(d, o) => void add(d, o)}
             onRemove={() => editRow && remove(editRow.key)}
             onShowExisting={(index) => { const c = comps[index]; if (c) { setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
             match={{ book, now }}
@@ -581,6 +655,29 @@ export const ComparableTitlesPage: React.FC<{
             onOpenQuery={(id) => openQueryPanel(id, "other")}
           />
           <WhyPop46 open={routeActive && why && listed} onClose={() => setWhy(false)} />
+          <CompsHow78 open={routeActive && how && (empty || listed)} onClose={() => setHow(false)} />
+          {routeActive && adding > 0 ? (
+            <SidePanel label="Add a comp" className="qsp" attrs={{ "data-cp": "add-panel" }} onScrim={() => addLeave.current?.()}>
+              <CompAddJourney78 key={adding}
+                existing={comps.map((x, index) => ({ title: x.title, index }))}
+                match={{ book, now }}
+                onAdd={(d, o) => add(d, o)}
+                onShowExisting={(index) => { const c = comps[index]; if (c) { setAdding(0); setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
+                onClose={() => setAdding(0)}
+                leaveRef={addLeave} />
+            </SidePanel>
+          ) : null}
+          {routeActive && choosing && listed ? (
+            <SidePanel label="Choose its comps" className="qsp" attrs={{ "data-cp": "choose-panel" }} onScrim={() => chooseLeave.current?.()}>
+              <CompChooseJourney78 key={choosing.n}
+                letter={choosing} comps={comps} now={now}
+                onSave={saveChoose}
+                nextLetter={nextUnrecorded ? { letterId: nextUnrecorded.letterId, name: nextUnrecorded.name } : null}
+                onNext={openChoose}
+                onClose={() => setChoosing(null)}
+                leaveRef={chooseLeave} />
+            </SidePanel>
+          ) : null}
           <CompLetterPicker
             request={routeActive ? picker : null} letters={letters} currentLetterId={nowLetter?.id ?? null} comps={comps} rows={rows} now={now}
             sentByLetter={model?.sentByLetter ?? new Map()}
