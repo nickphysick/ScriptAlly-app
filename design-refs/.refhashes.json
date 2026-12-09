@@ -1600,7 +1600,8 @@
     "design-refs/versions-v15/screens/16-what-agents-have-seen.png": "22132fae8e25af0779a31c4b0a5badb8d5b0a37507716705c8e5d42bdb5247da",
     "design-refs/versions-v15/screens/16b-what-agents-have-seen-five-samples.png": "64dea7cc05d9bc348424b01fd9f0c2e77e676ea1a6320443355e0a6d48353584",
     "design-refs/versions-v15/screens/17-new-version-panel.png": "df09397189f07b9760457f3cf8f64ba47ededbf41b930f9072fcbfd0031fc5b4",
-    "design-refs/versions-v15/screens/19-page-footer.png": "ee6d2b4e38b3afc274d964da8d17d0f23e5cf1a61578b967de3101226fe3e892"
+    "design-refs/versions-v15/screens/19-page-footer.png": "ee6d2b4e38b3afc274d964da8d17d0f23e5cf1a61578b967de3101226fe3e892",
+    "design-refs/packages-synopses-v69/packages-synopses-v69.html": "60bced115f171eafdcefe478b25ab175b2bc171e11a306bf1a28f3fe1b54ad56"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

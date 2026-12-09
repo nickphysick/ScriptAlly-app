@@ -56,6 +56,7 @@ import { howOn, withHow } from "../lib/packagesV65";
 import { PANEL_ID, Pk68Head, tabId } from "./packages/v68/Pk68Head";
 import { Pk68List } from "./packages/v68/Pk68List";
 import { Pk68Open } from "./packages/v68/Pk68Open";
+import { Pk69Slim } from "./packages/v69/Pk69Slim";
 import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
@@ -140,10 +141,15 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const part = (k: string) => rootRef.current?.querySelector<HTMLElement>(`[data-pk62="${k}"]`) ?? null;
-  const toDesk = (focusRow: string | null) => {
+  const toDesk = () => {
+    requestAnimationFrame(() => part("desk")?.scrollIntoView({ block: "start", behavior: "auto" }));
+  };
+  /* v69: Package performance opens a package (live or retired) and brings "My packages" to the top of the view — just
+     under the slim heading bar, which shows by then (pk68.css `scroll-margin-top` on the heading) */
+  const toMine = (focusRow: string) => {
     requestAnimationFrame(() => {
-      part("desk")?.scrollIntoView({ block: "start", behavior: "auto" });
-      if (focusRow) rootRef.current?.querySelector<HTMLElement>(`[data-pk62-row="${focusRow}"]`)?.focus({ preventScroll: true });
+      rootRef.current?.querySelector<HTMLElement>('[data-pk68="mine"]')?.scrollIntoView({ block: "start", behavior: "auto" });
+      rootRef.current?.querySelector<HTMLElement>(`[data-pk62-row="${focusRow}"]`)?.focus({ preventScroll: true });
     });
   };
   /* ── v65 · How it works is a page (`?how=1`), shown in place of the workspace, which stays mounted underneath ── */
@@ -198,7 +204,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
       if (!p) return;
       open(p);
       if (pending.step) setFirstStep({ id: p.id, step: pending.step });
-      toDesk(null);
+      toDesk();
     } else if (pending.step && current) setFirstStep({ id: current.id, step: pending.step });
     /* Package performance (v67; the chart before it) draws once the packages have arrived: wait for it (this effect runs
        again when msPkgs changes). v65: and wait for every collection — the open package's queries table sits above it in
@@ -221,14 +227,14 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   const goPiece = (k: "let" | "ver") => navigate(k === "ver" ? "/manuscripts/versions" : "/materials/letters");
   const onCopy = async (p: SubmissionPackage) => {
     const id = await act.copy(p);
-    if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(null); }
+    if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(); }
   };
   /* v68.1: New package saves everything in one write (usePk62Actions `createWith`); on success the drawer closes, the
      Live tab shows and the new package is open. `?new=1&version=` preselects the version in the drawer. */
   const onSaveNew = async (x: NewDraft) => {
     const id = await act.createWith(x);
     if (!id) return false;
-    setWithVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk(null);
+    setWithVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk();
     return true;
   };
   const onNewPiece = (k: StepKey) => setMat(k === "ver" ? { m: "newver", parentId: null } : { m: "newmat", kind: k });
@@ -273,6 +279,8 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
         {how ? <Pk65Landing mode="how" onNew={newFromHow} onBack={leaveHow} backRef={backRef} /> : null}
         {!dayOne && msPkgs.length ? (
           <div className="pk65-ws" data-pk65="workspace" hidden={how}>
+            {/* v69: the slim heading bar, first so it sticks for the page's whole length; it shows once the heading has gone */}
+            <Pk69Slim onNew={() => setDrawer({ m: "new" })} />
             {/* v68: the heading, "My packages" and the tabs row; the workspace card is the tabs' panel */}
             <Pk68Head view={view} live={live.length} retired={retired.length} onView={onView} onHow={openHow} onNew={() => setDrawer({ m: "new" })} />
             <div className="pk68-card" data-pk62="desk" data-pk68="card" id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(view)}>
@@ -295,7 +303,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
                 ) : null}
               </div>
             </div>
-            <Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toDesk(p.id); }} />
+            <Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toMine(p.id); }} />
           </div>
         ) : null}
       </div>

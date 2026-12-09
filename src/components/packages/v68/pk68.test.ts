@@ -4,7 +4,7 @@
  *
  * Submission packages v68 (8 Dec; design-refs/submission-packages-v68) — THE SOURCE LOCKS. As pk65.test: every check runs
  * on the real files (green), then on a planted break made in memory from the same text, which it must fail (red), in the
- * same run. The rendered page is measured in tests/e2e/pk68.measure.ts (C1–C4). These succeed the v65 list/open locks
+ * same run. The rendered page is measured in tests/e2e/pk69.measure.ts (C1–C5). These succeed the v65 list/open locks
  * and the v67 title-row locks retired with Pk65List, Pk65Open and Pk67Head.
  */
 import { describe, it, expect } from "vitest";
@@ -67,16 +67,19 @@ const LOCKS: Lock[] = [
     plant: (s) => s.replace('<p className="pk68-sub" data-pk68="sub">{PAGE_SUB}</p>', '<h1 className="pk68-sub" data-pk68="sub">{PAGE_SUB}</h1>'),
   },
   {
-    name: "I: in pk68.css the typewriter face is set only on the h1, at 30px",
+    name: "I (v69): in pk68.css the typewriter face is set only on the h1 (30px), the open package's name (26px) and the slim bar's title (19px)",
     file: "css",
     check: (s) => {
-      expect(selectorsWith(noComments(s), /var\(--sp-type\)/)).toEqual([".pk65 .pk68-top .pk68-h1"]);
+      expect(selectorsWith(noComments(s), /var\(--sp-type\)/)).toEqual([".pk65 .pk68-top .pk68-h1", ".pk65 .pk68-dh .pk68-name", ".pk65 .pk69-slim b"]);
       expect(rule(noComments(s), ".pk65 .pk68-top .pk68-h1")).toContain("font: 400 30px/1.15 var(--sp-type) !important");
+      expect(rule(noComments(s), ".pk65 .pk68-dh .pk68-name")).toContain("font: 400 26px/1.15 var(--sp-type) !important");
+      expect(rule(noComments(s), ".pk65 .pk68-dh .pk68-name")).toContain("white-space: nowrap; overflow: hidden; text-overflow: ellipsis");
+      expect(rule(noComments(s), ".pk65 .pk69-slim b")).toContain("font: 400 19px/1 var(--sp-type) !important");
     },
     plant: (s) => s.replace(".pk65 .pk68-h2.pk68-h2 { margin: 34px 0 0; font: 600 18px/1.3 var(--sp-serif) !important;", ".pk65 .pk68-h2.pk68-h2 { margin: 34px 0 0; font: 400 18px/1.3 var(--sp-type) !important;"),
   },
   {
-    name: "A–C: the gaps — heading 58px down, My packages 34px, tabs 4px, the card 46px; the line under the heading on one line",
+    name: "A–C: the gaps — heading 58px down, My packages 34px, tabs 4px, the card 42px (v69); the line under the heading on one line",
     file: "css",
     check: (s) => {
       const c = topLevel(s);
@@ -84,36 +87,37 @@ const LOCKS: Lock[] = [
       expect(rule(c, ".pk65 .pk68-sub")).toContain("font: 400 15px/1.4 var(--sp-serif); color: #4a3f38; white-space: nowrap");
       /* the class twice: .ql5p's reset (0,2,1) would eat a single-class margin (C2 measured it) */
       expect(rule(c, ".pk65 .pk68-h2.pk68-h2")).toContain("margin: 34px 0 0; font: 600 18px/1.3");
-      expect(rule(c, ".pk65 .pk68-card")).toContain("grid-template-columns: 316px minmax(0, 1fr); margin-top: 46px");
+      expect(rule(c, ".pk65 .pk68-card")).toContain("grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px");
     },
-    plant: (s) => s.replace("grid-template-columns: 316px minmax(0, 1fr); margin-top: 46px;", "grid-template-columns: 316px minmax(0, 1fr); margin-top: 28px;"),
+    plant: (s) => s.replace("grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px;", "grid-template-columns: 316px minmax(0, 1fr); margin-top: 46px;"),
   },
   {
-    name: "E/C1: the hawk — the card's child, 22px in, 36px above, 132px, never flipped, never in the way",
+    name: "E/C1 (v69): the hawk — the card's child, 22px in, 26px above, 138px, never flipped, never in the way",
     file: "css",
     check: (s) => {
       const c = topLevel(s);
       const hk = rule(c, ".pk65 .pk68-hk");
-      for (const d of ["position: absolute", "right: 22px; top: -36px", "height: 132px", "pointer-events: none"]) expect(hk, d).toContain(d);
+      for (const d of ["position: absolute", "right: 22px; top: -26px", "height: 138px", "pointer-events: none"]) expect(hk, d).toContain(d);
       expect(noComments(s)).not.toMatch(/\.pk68-hk[^{]*\{[^}]*(transform|scale)/);
     },
-    plant: (s) => s.replace("right: 22px; top: -36px; width: auto; height: 132px;", "right: 22px; top: -36px; width: auto; height: 132px; transform: scaleX(-1);"),
+    plant: (s) => s.replace("right: 22px; top: -26px; width: auto; height: 138px;", "right: 22px; top: -26px; width: auto; height: 138px; transform: scaleX(-1);"),
   },
   {
-    name: "E/C1: the open package's header — always 96px, room for the hawk (130px), sand with its line",
+    name: "E/C1 (v69): the open package's header — exactly 112px (16px top and bottom, 12px between rows), room for the hawk (130px), sand, not sticky",
     file: "css",
     check: (s) => {
       const dh = rule(topLevel(s), ".pk65 .pk68-dh");
-      for (const d of ["min-height: 96px", "padding: 14px 130px 14px 24px", "background: #f4e6d6", "border-bottom: 1px solid #e9d8c3"]) expect(dh, d).toContain(d);
+      for (const d of ["gap: 12px; height: 112px; box-sizing: border-box", "padding: 16px 130px 16px 24px", "background: #f4e6d6", "border-bottom: 1px solid #e9d8c3"]) expect(dh, d).toContain(d);
+      expect(dh).not.toMatch(/sticky/);
     },
-    plant: (s) => s.replace("padding: 14px 130px 14px 24px;", "padding: 14px 24px;"),
+    plant: (s) => s.replace("padding: 16px 130px 16px 24px;", "padding: 16px 24px;"),
   },
   {
-    name: "H: only the list and the open package's header stick; nothing else in pk68.css does",
+    name: "H (v69): only the list (60px down) and the slim heading bar stick; nothing else in pk68.css does",
     file: "css",
     check: (s) => {
-      expect(selectorsWith(topLevel(s), /position:\s*(sticky|fixed)/)).toEqual([".pk65 .pk68-li", ".pk65 .pk68-dh"]);
-      expect(rule(topLevel(s), ".pk65 .pk68-li")).toContain("max-height: calc(var(--wpg-port-h, 100vh) - 32px); overflow-y: auto");
+      expect(selectorsWith(topLevel(s), /position:\s*(sticky|fixed)/)).toEqual([".pk65 .pk68-li", ".pk65 .pk69-slim"]);
+      expect(rule(topLevel(s), ".pk65 .pk68-li")).toContain("position: sticky; top: 60px; max-height: calc(var(--wpg-port-h, 100vh) - 76px); overflow-y: auto");
     },
     plant: (s) => s.replace(".pk65 .pk68-top {\n  display: grid;", ".pk65 .pk68-top {\n  position: sticky; top: 0; display: grid;"),
   },

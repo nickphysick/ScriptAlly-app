@@ -6,7 +6,7 @@
  * tabs), C (only the list sticks) and D (Package performance). As pk65.test: every check runs on the real files (green),
  * then on a planted break made in memory from the same text, which it must fail (red), in the same run. The rendered page
  * was measured in tests/e2e/pk67.measure.ts (T1–T11), retired with v68's rebuild; the page is now measured in
- * tests/e2e/pk68.measure.ts (C1–C4) and pk65.measure.ts.
+ * tests/e2e/pk69.measure.ts (C1–C5) and pk65.measure.ts.
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -39,7 +39,7 @@ interface Lock { name: string; file: Key; check: (s: string) => void; plant: (s:
 const LOCKS: Lock[] = [
   /* ── A · the title row ── */
   /* v68 (8 Dec) retired the five A locks with the title row (Pk67Head deleted; the h1, How it works, + New package and the
-     hawk all moved): their successors are packages/v68/pk68.test.ts, measured in tests/e2e/pk68.measure.ts C1–C2. */
+     hawk all moved): their successors are packages/v68/pk68.test.ts, measured in tests/e2e/pk69.measure.ts C1. */
   /* ── B · the tabs ── */
   {
     name: "B: a real tablist — role=tab, aria-selected, aria-controls, roving tabindex, arrow keys; the desk is the tabpanel",
@@ -80,7 +80,7 @@ const LOCKS: Lock[] = [
     check: (s) => {
       const c = noComments(s);
       expect(c).toContain("const perfPkgs = useMemo(() => [...live, ...retired], [live, retired]);");
-      expect(c).toContain("<Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toDesk(p.id); }} />");
+      expect(c).toContain("<Pk67Perf d={d} model={model} pkgs={perfPkgs} openId={current?.id ?? null} onOpen={(p) => { open(p); toMine(p.id); }} />");
       expect(c).not.toMatch(/Pk63Chart|chartPkgs/);
       /* ?tab=tracking scrolls to the section (data-pk62="table"), once every collection is in */
       expect(c).toContain('const perf = part("table");');
@@ -104,18 +104,18 @@ const LOCKS: Lock[] = [
     plant: (s) => s.replace("const order = chartOrder(rows, sort, (r) => r.f);", "const order = rows;"),
   },
   {
-    name: "D: a live name is a button that opens the package; a retired name is plain text with the Retired pill",
+    name: "D (v69): every name — live or retired — is a button that opens the package; the Retired pill stays beside it",
     file: "perf",
     check: (s) => {
       const c = noComments(s);
-      expect(c).toContain('? <b data-pk67="name">{p.packageName}</b>');
-      expect(c).toContain(': <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>}');
+      expect(c).toContain('<button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>');
+      expect(c).not.toContain('<b data-pk67="name">');
       /* v68: the Retired pill is the page's one pill style */
       expect(c).toContain('{i.retired ? <span className="pk68-badge is-r" data-pk67="retired">{RETIRED}</span> : null}');
       expect(c).toContain('{i.inUse ? <span className="pk68-badge" data-pk67="in-use">{IN_USE}</span> : null}');
       expect(c).toContain('p.id === openId ? " is-on" : ""');
     },
-    plant: (s) => s.replace('? <b data-pk67="name">{p.packageName}</b>', '? <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>'),
+    plant: (s) => s.replace('<button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>', '{i.retired ? <b data-pk67="name">{p.packageName}</b> : <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>}'),
   },
   {
     name: "D: the row's figures — Sent, Replied, \"{asked} of {sent}\" (asked bold); the bar from STAGE_COLOURS; the verdict and the leader",

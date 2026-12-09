@@ -16,6 +16,11 @@
  *      still to reply", the verdict as a chip, then a legend counting the four results. Before anything: today's sentence.
  *   3. "Queries it's gone with" — v63's sortable table, each row opening its query.
  * The hawk is NOT here: it belongs to the workspace card (SubmissionPackages.tsx), so nothing in this component moves it.
+ * v69 (9 Dec; design-refs/packages-synopses-v69 "v102", "v104"): the name is Special Elite 26px and the header exactly
+ *   112px (pk68.css); the header no longer sticks. "What's in it" is two groups: "Core materials" (Query letter, Sample
+ *   taken from, then Synopsis when there is one, "Sent when the agent asks for one") and "Supplementary materials" (one
+ *   row, "Sent if an agent asks": the extras by name, or "Nothing yet"), then Copied from. The synopsis is no longer
+ *   among the extras; its picker is still "+ Add"'s and its ✕ still takes it out. Every link, picker and write is as before.
  *
  * ⚠️ EVERY WRITE IS v62's (usePk62Actions, usePk26Model), exactly as v65 called them. Nothing new is stored.
  * ⚠️ RETIRE IS v62's RULE: only a package that has gone out, is not in use and is not retired.
@@ -29,11 +34,12 @@ import { dayMonth } from "../../../lib/dates";
 import { dayOfStored } from "../../../lib/versionsV2";
 import { RESULT_GROUPS, RESULT_LABEL, resultBarLabel, resultGroupOf, sortQueries, type ResultGroup, type SortKey } from "../../../lib/queryLetters";
 import { LOCK_COPY, LOCK_OPEN, LOCK_SENT, NO_LETTER, NO_LETTER_LINE, NOT_READY_HINT, askedOfSent, mentionsLine, segmentTip, versionLine } from "../../../lib/packagesV63";
-import { CAME_HEADING, NOTHING_BACK, NOTHING_EXTRA, QUERIES_HEADING, agentsLine, copiedLine, repliedLine } from "../../../lib/packagesV65";
+import { CAME_HEADING, NOTHING_BACK, QUERIES_HEADING, agentsLine, copiedLine, repliedLine } from "../../../lib/packagesV65";
 import {
-  ASKS_LABEL, BRING_BACK, CHANGE, COPIED_LABEL, COPY, EDIT, IN_IT_HEADING, IN_USE, LETTER_LABEL, OPEN, RETIRE, RETIRED, SAMPLE_LABEL,
+  BRING_BACK, CHANGE, COPIED_LABEL, COPY, EDIT, IN_IT_HEADING, IN_USE, LETTER_LABEL, OPEN, RETIRE, RETIRED, SAMPLE_LABEL,
   USE_FOR_NEW, VERDICT_GROUP,
 } from "../../../lib/packagesV68";
+import { CORE_GROUP, NOTHING_YET, SUPP_GROUP, SUPP_LABEL, SYNOPSIS_LABEL, SYNOPSIS_LINE } from "../../../lib/packagesV69";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
 import { I6 } from "../../letters/v6/LettersV6";
 import { AgentDisc, StagePill } from "../../letters/v5/LettersV5";
@@ -134,11 +140,9 @@ export const Pk68Open: React.FC<Pk68OpenProps> = (props) => {
   const comps = (letterRow?.compIds ?? []).map((id) => model.comps.find((x) => x.id === id)?.title).filter((t): t is string => !!t);
   const ids = new Set(p.extraIds ?? []);
   const ticked = model.extras.filter((e) => ids.has(e.id));
-  const extras: { key: string; name: string; onRm?: () => void }[] = [
-    ...(i.synopsis ? [{ key: "syn", name: i.synopsis.name, onRm: ro ? undefined : () => void act.take(p, "syn") }] : []),
-    ...(ro ? i.extras.map((x) => ({ key: `x:${x}`, name: x }))
-      : ticked.map((e) => ({ key: e.id, name: e.name, onRm: () => void act.toggleExtra(p, e.id) }))),
-  ];
+  /* v69: the synopsis is its own row under Core materials, no longer among the extras */
+  const extras: { key: string; name: string; onRm?: () => void }[] = ro ? i.extras.map((x) => ({ key: `x:${x}`, name: x }))
+    : ticked.map((e) => ({ key: e.id, name: e.name, onRm: () => void act.toggleExtra(p, e.id) }));
   const cmp = d.compare(i);
   const parentCounts = i.parent ? d.info(i.parent).counts : null;
 
@@ -177,15 +181,9 @@ export const Pk68Open: React.FC<Pk68OpenProps> = (props) => {
   const inIt = (
     <section className="pk68-sec" data-pk65="section" data-s="goes" aria-labelledby={`pk68-in-${p.id}`}>
       <h3 id={`pk68-in-${p.id}`}>{IN_IT_HEADING}</h3>
-      <dl className="pk68-dl" data-pk65="goes">
-        <Kv k="ver" icon={I6.book} label={SAMPLE_LABEL}
-          link={i.version ? link("ver") : <span />}>
-          {i.version ? <>
-            <b data-pk63="piece-name">{i.version.name}</b>
-            {versionLine(props.numOf(i.version.id), props.wordsOf(i.version.id)) ? <em data-pk63="piece-line">{versionLine(props.numOf(i.version.id), props.wordsOf(i.version.id))}</em> : null}
-          </> : ro ? <b data-pk63="piece-name">Not recorded</b>
-            : <button type="button" className="pk68-miss" data-pk62-step="ver" data-pk63="choose-ver" aria-expanded={step === "ver"} onClick={() => toggle("ver")}>Choose a version</button>}
-        </Kv>
+      {/* v69: two groups — Core materials (letter, sample, synopsis), then Supplementary materials (the extras), then Copied from */}
+      <p className="pk68-grp" data-pk69="grp-core">{CORE_GROUP}</p>
+      <dl className="pk68-dl" data-pk65="goes" data-pk69="core">
         <Kv k="let" icon={MAIL} label={LETTER_LABEL} link={i.letter ? link("let") : <span />}>
           {i.letter ? <>
             <b data-pk63="piece-name">{i.letter.name}</b>
@@ -196,14 +194,35 @@ export const Pk68Open: React.FC<Pk68OpenProps> = (props) => {
               <em data-pk68="no-letter-line">{NO_LETTER_LINE}</em>
             </>}
         </Kv>
-        <Kv k="asks" icon={I6.file} opt label={ASKS_LABEL}
+        <Kv k="ver" icon={I6.book} label={SAMPLE_LABEL}
+          link={i.version ? link("ver") : <span />}>
+          {i.version ? <>
+            <b data-pk63="piece-name">{i.version.name}</b>
+            {versionLine(props.numOf(i.version.id), props.wordsOf(i.version.id)) ? <em data-pk63="piece-line">{versionLine(props.numOf(i.version.id), props.wordsOf(i.version.id))}</em> : null}
+          </> : ro ? <b data-pk63="piece-name">Not recorded</b>
+            : <button type="button" className="pk68-miss" data-pk62-step="ver" data-pk63="choose-ver" aria-expanded={step === "ver"} onClick={() => toggle("ver")}>Choose a version</button>}
+        </Kv>
+        {i.synopsis ? (
+          /* its picker is still "+ Add"'s (the Synopsis list there, with its None); its remove is still the ✕ beside its name */
+          <Kv k="syn" icon={I6.file} label={SYNOPSIS_LABEL}>
+            <span className="pk68-xi" data-pk63="chip" data-pk69="synopsis">
+              <b data-pk63="piece-name">{i.synopsis.name}</b>
+              {ro ? null : <button type="button" className="ql6-rm" aria-label={`Remove ${i.synopsis.name}`} data-pk63="chip-rm" onClick={() => void act.take(p, "syn")}>{I6.x}</button>}
+            </span>
+            <em data-pk69="synopsis-line">{SYNOPSIS_LINE}</em>
+          </Kv>
+        ) : null}
+      </dl>
+      <p className="pk68-grp" data-pk69="grp-supp">{SUPP_GROUP}</p>
+      <dl className="pk68-dl" data-pk69="supp">
+        <Kv k="asks" icon={I6.file} opt label={SUPP_LABEL}
           link={ro ? <span /> : <button type="button" className="pk68-a" data-pk63="extra-add" aria-expanded={step === "add"} onClick={() => toggle("add")}>+ Add</button>}>
           {extras.length ? extras.map((x) => (
             <span key={x.key} className="pk68-xi" data-pk63="chip">
               <b className="n">{x.name}</b>
               {x.onRm ? <button type="button" className="ql6-rm" aria-label={`Remove ${x.name}`} data-pk63="chip-rm" onClick={x.onRm}>{I6.x}</button> : null}
             </span>
-          )) : <em data-pk63="asks-none">{NOTHING_EXTRA}</em>}
+          )) : <em data-pk63="asks-none">{NOTHING_YET}</em>}
         </Kv>
         {cmp && parentCounts ? (
           <Kv k="from" icon={<M62 k="copy" />} opt label={COPIED_LABEL}>

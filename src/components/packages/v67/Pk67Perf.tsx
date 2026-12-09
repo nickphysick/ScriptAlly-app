@@ -17,7 +17,10 @@
  * ⚠️ NO PERCENTAGES, not even in the markup: the bar's length is a custom property (`--share`, 0–1) that pk67.css turns
  *    into a width, floored at 28px.
  * ⚠️ `data-pk62="table"` is on the section: `?tab=tracking` scrolls to it (SubmissionPackages' deep links).
- * ⚠️ A RETIRED NAME IS PLAIN TEXT. A live name is a button that opens the package in the workspace above.
+ * v69 (9 Dec; design-refs/packages-synopses-v69 "v102"): EVERY NAME IS A BUTTON, a retired one too. Pressing it opens
+ *   the package in the workspace (on the Retired tab if retired) with "My packages" at the top (SubmissionPackages
+ *   `toMine`). Hovering a row underlines its name; only the name is the control. The hover box sits above its segment,
+ *   centred, over everything (pk67.css).
  */
 import React, { useMemo, useState } from "react";
 import { NOT_SENT, chartBandLine, chartOrder, segmentTip, type ChartSort } from "../../../lib/packagesV63";
@@ -90,9 +93,7 @@ export const Pk67Perf: React.FC<{
                   <th scope="row">
                     <span className="pk67-pf-p">
                       <span className="pk67-pf-n">
-                        {i.retired
-                          ? <b data-pk67="name">{p.packageName}</b>
-                          : <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>}
+                        <button type="button" data-pk67="name" onClick={() => onOpen(p)}>{p.packageName}</button>
                         {i.inUse ? <span className="pk68-badge" data-pk67="in-use">{IN_USE}</span> : null}
                         {i.retired ? <span className="pk68-badge is-r" data-pk67="retired">{RETIRED}</span> : null}
                         <em data-pk67="contents">{perfContents(i.letter?.name ?? null, i.version?.name ?? null)}</em>
