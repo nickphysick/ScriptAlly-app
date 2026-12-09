@@ -94,6 +94,9 @@ The baseline's one red is on the line already and unrelated: `src/lib/todoNudgeC
 
 ## 7 · Branch, dev line, bundle
 
-DEV_LINE
+- **Branch** `submission-packages-v68-1`: Phase 1 608671921, Phase 2 565c2b73b, Phase 3 e9a52b00c, plus this docs-only follow-up.
+- **Dev line** `dev/line2-pk68-pk681`: a fast-forward of `dev/line2-vv14-pk68` (cf2bf1ea5, `index-wX3W9U2k.js`), so its tree is the branch's and the branch's gates are the line's.
+- **Dev serves `index-C-RlOoZZ.js`** (deployed from the clean pushed tip, after checking dev still served `index-wX3W9U2k.js`).
+- **Checked signed out only:** https://scriptally-dev.web.app/#/queries/packages?new=1 loads the new bundle (the landing page, no console errors). Not checked signed in on dev; the signed-in behaviour is measured on the emulator (T1–T6).
 
 main and prod untouched; no rules, no data-model change, no new stored field.
