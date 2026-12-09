@@ -35,6 +35,13 @@
  *            "VV11 screens" → "VV12 screens".
  *   RE-POINTED  VV11-4 (the tree indent is 24px a level); VV11-14 / 14b (the day one is v12's landing page; the first
  *            save's "{n} versions" row is now "Your versions" with "2 live" / "1 live").
+ * Versions v14 (8 Dec; tests/e2e/versionsV14.measure.ts, tests/e2e/RETIRED-versions-v14.md) re-points or retires these:
+ *   RETIRED  VV11-6 (the open version's tabs: v14 has none, four sections instead); VV11-11 (a block selected its version
+ *            and showed Results: v14's block opens a panel under its row and changes nothing → VV14-4).
+ *   RE-POINTED  VV11-4 (14px a level); VV11-7 (the heading is "What changed" with "{n} changes" beside it; the field opens
+ *            from "+ Add a change"); VV11-8, 9 (no tab to press; the figure's first line); VV11-10 (quiet months merge
+ *            into one narrow column); VV11-12 (Archived is a tab: the card and Bring back are there); VV11-14 (the Live
+ *            tab's count in place of "{n} live"); VV11-18 (the line is "Version {n} · {words} words · saved {date}").
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN ARITHMETIC (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV11_MUTATE=<lock>[,<lock>…]` (or ALL) applies those locks' named breaks IN THE PAGE (a style or a script injected by the
  *    test; nothing in src/ changes). A lock green under its break is unproved. `VV11_SHOTS=1` writes the report's
@@ -54,7 +61,8 @@ test.setTimeout(420_000);
 const DIR = "reports/versions-v11";
 const MUT = process.env.VV11_MUTATE ?? "";
 /* Versions v12 retired VV11-1, 3s, 13, 15 and 16 (see the header) */
-const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`).filter((k) => !["VV11-1", "VV11-13", "VV11-15", "VV11-16"].includes(k)), "VV11-10a", "VV11-10b", "VV11-14b", "VV11-17q"];
+/* …and Versions v14 VV11-6 and 11 */
+const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`).filter((k) => !["VV11-1", "VV11-6", "VV11-11", "VV11-13", "VV11-15", "VV11-16"].includes(k)), "VV11-10a", "VV11-10b", "VV11-14b", "VV11-17q"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV11_SHOTS === "1";
@@ -115,7 +123,6 @@ const byNum = (a: FV, b: FV) => a.num - b.num;
 const toastUndo = async (page: Page) => { const u = page.locator(".sa-toast-undo:visible").first(); await u.waitFor({ timeout: 10_000 }); await u.click(); await page.waitForTimeout(1500); };
 const pick = async (page: Page, id: string) => { await toView(page, tile(id), "center"); await page.locator(tile(id)).click(); await page.waitForTimeout(400); };
 const openId = (page: Page) => page.locator(OPEN).getAttribute("data-id");
-const tabOf = (page: Page) => page.locator(OPEN).getAttribute("data-tab");
 const tileOrder = (page: Page) => page.locator(vis('[data-vv11="tile"]')).evaluateAll((ts) => ts.map((t) => t.getAttribute("data-id")));
 /** the pill's owners: tiles and the open bar */
 const pills = (page: Page) => page.evaluate(() => {
@@ -191,7 +198,7 @@ test("VV11-4 Show how they connect", async ({ page }) => {
   const got = await page.locator(vis('[data-vv11="row"]')).evaluateAll((rs) => rs.map((r) => ({ id: r.querySelector('[data-vv11="tile"]')!.getAttribute("data-id")!, depth: Number(r.getAttribute("data-depth")), left: Math.round(r.querySelector('[data-vv11="tile"]')!.getBoundingClientRect().left) })));
   L.check("the tiles reorder into the tree (each under its parent's subtree)", JSON.stringify(got.map((g) => [g.id, g.depth])) === JSON.stringify(want.map((w) => [w.id, w.depth])), JSON.stringify(got.map((g) => [g.id, g.depth])));
   const x0 = got[0]?.left ?? 0;
-  L.check("each level indents 24px (Versions v12)", got.every((g) => g.left - x0 === g.depth * 24), JSON.stringify(got.map((g) => g.left - x0)));
+  L.check("each level indents 14px (Versions v14)", got.every((g) => g.left - x0 === g.depth * 14), JSON.stringify(got.map((g) => g.left - x0)));
   L.check('pressed: the link reads "Show as a plain list"', (await link.innerText()) === "Show as a plain list" && (await link.getAttribute("aria-pressed")) === "true", await link.innerText());
   await link.click(); await page.waitForTimeout(400);
   L.check("pressed again: number order", JSON.stringify(await tileOrder(page)) === JSON.stringify(live().sort(byNum).map((v) => v.id)), "");
@@ -232,40 +239,22 @@ test("VV11-5 Use for new queries", async ({ page }) => {
   L.done(6);
 });
 
-/* ── VV11-6 the tabs ── */
-test("VV11-6 the tabs", async ({ page }) => {
-  const L = new Ledger("VV11-6");
-  await openBook(page, BOOK, VPS[0]);
-  if (M("VV11-6")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest('[data-vv11="tile"]')) setTimeout(() => document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv11="open"] [data-vv11="tab"][data-t="changes"]')?.click(), 60); }, true));
-  const tab = (t: string) => page.locator(vis(`[data-vv11="open"] [data-vv11="tab"][data-t="${t}"]`));
-  L.check("a real tablist", (await page.locator(vis('[data-vv11="open"] [role="tablist"] [role="tab"]')).count()) === 2, "");
-  L.check('"The changes" selected on load', (await tabOf(page)) === "changes" && (await tab("changes").getAttribute("aria-selected")) === "true", String(await tabOf(page)));
-  await tab("results").click(); await page.waitForTimeout(300);
-  L.check('"Results" chosen', (await tabOf(page)) === "results" && (await tab("results").getAttribute("aria-selected")) === "true", "");
-  const other = live().sort(byNum).find((v) => v.id !== F[BOOK].inUse)!;
-  await pick(page, other.id); await page.waitForTimeout(300);
-  L.check(`another version (${other.name}): "Results" still selected`, (await openId(page)) === other.id && (await tabOf(page)) === "results", String(await tabOf(page)));
-  await tab("results").focus();
-  await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(300);
-  const a = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-t"));
-  L.check("ArrowLeft moves to (and selects) The changes", a === "changes" && (await tabOf(page)) === "changes", String(a));
-  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(300);
-  L.check("ArrowRight moves back to Results", (await tabOf(page)) === "results", String(await tabOf(page)));
-  L.done(6);
-});
-
 /* ── VV11-7 the changes ── */
 test("VV11-7 add a change, paste three, remove one; Original", async ({ page }) => {
   const L = new Ledger("VV11-7");
   await openBook(page, BOOK, VPS[0]);
-  if (M("VV11-7")) await css(page, '.vv11 [data-vv11="open"] [data-vv8="add-in"], .vv11 [data-vv11="open"] [data-vv8="add"] { display: none !important; }');
+  if (M("VV11-7")) await css(page, '.vv11 [data-vv11="open"] [data-vv8="add-in"], .vv11 [data-vv11="open"] [data-vv14="add"] { display: none !important; }');
   const v = live().filter((x) => !x.original && x.changes.length <= 3).sort(byNum)[0];
   const before = emu("ms", BOOK);
   await pick(page, v.id);
   const add = page.locator(vis('[data-vv11="open"] [data-vv8="add-in"]'));
-  L.check('"Add a change" visible without pressing anything', await add.isVisible().catch(() => false), "");
+  /* Versions v14: "+ Add a change" opens the field */
+  const opener = page.locator(vis('[data-vv11="open"] [data-vv14="add"]'));
+  if (await opener.isVisible().catch(() => false)) { await opener.click(); await page.waitForTimeout(300); }
+  L.check('"+ Add a change" opens the field', await add.isVisible().catch(() => false), "");
   const n0 = await page.locator(vis('[data-vv11="open"] [data-vv8="change"]')).count();
-  L.check(`heading: "${v.changes.length} change${v.changes.length === 1 ? "" : "s"} from …"`, (await page.locator(vis('[data-vv11="open"] [data-box="changes"] [data-vv11="box-h"]')).innerText()).startsWith(`${v.changes.length} change`), "");
+  const side = await page.locator(vis('[data-vv11="open"] [data-box="changes"] .v14-sh2')).innerText();
+  L.check(`heading: "What changed", "${v.changes.length} change${v.changes.length === 1 ? "" : "s"}" beside it`, side.replace(/\s+/g, " ").trim() === `What changed ${v.changes.length} change${v.changes.length === 1 ? "" : "s"}`, side);
   if (await add.isVisible().catch(() => false)) {
     await add.fill("Opened on the storm"); await page.keyboard.press("Enter"); await page.waitForTimeout(1500);
     L.check("Enter adds one", (await page.locator(vis('[data-vv11="open"] [data-vv8="change"]')).count()) === n0 + 1, "");
@@ -280,7 +269,7 @@ test("VV11-7 add a change, paste three, remove one; Original", async ({ page }) 
   L.check("the run leaves the version's changes as it found them", changesOf(emu("ms", BOOK)) === changesOf(before), changesOf(emu("ms", BOOK)));
   const o = live().find((x) => x.original)!;
   await pick(page, o.id);
-  L.check('Original: "Where you started"', (await page.locator(vis('[data-vv11="open"] [data-box="changes"] [data-vv11="box-h"]')).innerText()) === "Where you started", "");
+  L.check('Original: "What changed"', (await page.locator(vis('[data-vv11="open"] [data-box="changes"] [data-vv11="box-h"]')).innerText()) === "What changed", "");
   L.check("Original: the note, no field", (await page.locator(vis('[data-vv11="open"] [data-vv8="original-note"]')).innerText()) === "This is the manuscript before any changes. Every other version starts from it." && (await page.locator(vis('[data-vv11="open"] [data-vv8="add-in"]')).count()) === 0, "");
   L.done(8);
 });
@@ -310,16 +299,16 @@ test("VV11-8, 9 Replies so far and Most asked for more", async ({ page }) => {
         else if (o.dataset.id !== low && tag && !tag.hasAttribute("data-mut")) { tag.removeAttribute("data-vv11"); tag.setAttribute("data-mut", "1"); tag.style.display = "none"; }
       }).observe(document.body, { subtree: true, childList: true }); }, lowest);
     }
-    await page.locator(vis('[data-vv11="open"] [data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(300);
     for (const v of lv) {
       await pick(page, v.id);
-      const fig = await page.locator(vis('[data-vv11="open"] [data-vv8="col-fig"]')).innerText();
+      /* Versions v14: the figure's first line ("{x} of {y} asked for more"), or the not-sent sentence */
+      const fig = (await page.locator(vis('[data-vv11="open"] [data-vv8="col-fig"]')).innerText()).split("\n")[0];
       const steps = await page.locator(vis('[data-vv11="open"] [data-vv9="step"]')).evaluateAll((s) => s.map((x) => Number(x.getAttribute("data-n"))));
       if (v.sent) {
         L8.check(`${book} · ${v.name}: "${v.more} of ${v.sent} asked for more"`, fig.replace(/\s+/g, " ").trim() === `${v.more} of ${v.sent} asked for more`, fig);
         L8.check(`${book} · ${v.name}: the steps are ${v.replied}, ${v.more}, ${v.full}`, JSON.stringify(steps) === JSON.stringify([v.replied, v.more, v.full]), JSON.stringify(steps));
       } else {
-        L8.check(`${book} · ${v.name}: "Not sent yet" only, no steps`, fig.trim() === "Not sent yet" && steps.length === 0, `${fig} · ${steps.length}`);
+        L8.check(`${book} · ${v.name}: "Not sent yet. Pick …" only, no steps`, fig.trim() === `Not sent yet. Pick ${v.name} when you log a query and it shows up here.` && steps.length === 0, `${fig} · ${steps.length}`);
       }
       const has = (await page.locator(vis('[data-vv11="open"] [data-vv11="most"]')).count()) === 1;
       L9.check(`${book} · ${v.name}: ${most === v.id ? "carries" : "does not carry"} "Most asked for more"`, has === (most === v.id), String(has));
@@ -330,8 +319,8 @@ test("VV11-8, 9 Replies so far and Most asked for more", async ({ page }) => {
 });
 
 /* ── VV11-10, 11 batches by month ── */
-test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
-  const L10 = new Ledger("VV11-10"), L11 = new Ledger("VV11-11");
+test("VV11-10 batches by month", async ({ page }) => {
+  const L10 = new Ledger("VV11-10");
   await openBook(page, GAP, VPS[0]);
   if (M("VV11-10")) await page.evaluate(() => {
     /* a 7-day rule: the two blocks exactly 7 days apart become one */
@@ -342,8 +331,12 @@ test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
   const t = todayIso();
   const want: string[] = [];
   for (let k = mk(lv[0].saved); k <= mk(t); k++) want.push(MONTHS[k % 12]);
-  const months = await page.locator(vis('[data-vv11="month"]')).allInnerTexts();
-  L10.check("the columns run from the earliest live version's saved month to this month", JSON.stringify(months) === JSON.stringify(want), JSON.stringify(months));
+  /* Versions v14: a run of quiet months is one column ("Aug–Sep"), so the columns' first keys, each run expanded to the
+     next column's key, cover every month from the first to this one */
+  const cols = await page.locator(vis('[data-vv11="month"]')).evaluateAll((ms) => ms.map((m) => Number(m.getAttribute("data-key"))));
+  const expanded: string[] = [];
+  cols.forEach((k, i) => { for (let j = k; j < (cols[i + 1] ?? k + 1); j++) expanded.push(MONTHS[j % 12]); });
+  L10.check("the columns run from the earliest live version's saved month to this month", JSON.stringify(expanded) === JSON.stringify(want), JSON.stringify(expanded));
   const blocks = await page.locator(vis('[data-vv11="block"]')).evaluateAll((bs) => bs.map((b) => ({
     id: b.getAttribute("data-id"), first: b.getAttribute("data-first"), n: Number(b.getAttribute("data-n")), text: (b as HTMLElement).innerText.replace(/\s+/g, " ").trim(),
     tag: b.querySelector('[data-vv11="block-more"]')?.textContent ?? null, col: b.closest('[data-vv11="cell"]')?.getAttribute("data-key") ?? null })));
@@ -357,7 +350,8 @@ test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
   const lines = await page.locator(vis('[data-vv11="batch-line"]')).allInnerTexts();
   L10.check('"4 queries in 2 batches", "2 queries in 2 batches"', JSON.stringify(lines) === JSON.stringify(["4 queries in 2 batches", "2 queries in 2 batches"]), JSON.stringify(lines));
   const saved = await page.locator(vis('[data-vv11="batch-row"]')).evaluateAll((rs) => rs.map((r) => ({ at: r.querySelector('[data-vv11="saved"]')?.closest('[data-vv11="cell"]')?.getAttribute("data-key"), pre: [...r.querySelectorAll('[data-vv11="cell"].pre')].map((c) => c.getAttribute("data-key")) })));
-  L10.check('"Saved {date}" in each saved month; months before it tinted', saved[0]?.at === String(mk(o.saved)) && saved[0]?.pre.length === 0 && saved[1]?.at === String(mk(s2.saved)) && JSON.stringify(saved[1]?.pre) === JSON.stringify(Array.from({ length: mk(s2.saved) - mk(o.saved) }, (_, i) => String(mk(o.saved) + i))), JSON.stringify(saved));
+  const colsBefore = (k: number) => cols.filter((c) => c < k).map(String);
+  L10.check('"Saved {date}" in each saved month; columns before it tinted', saved[0]?.at === String(mk(o.saved)) && saved[0]?.pre.length === 0 && saved[1]?.at === String(mk(s2.saved)) && JSON.stringify(saved[1]?.pre) === JSON.stringify(colsBefore(mk(s2.saved))), JSON.stringify(saved));
   /* v11.1 ruling 4: the columns open on the earlier of (a) the earliest live version's save month and (b) the earliest
      batch's month. One case each way: vv7-gap is (a), vv7-ms (b). */
   const firstCol = async () => Number(await page.locator(vis('[data-vv11="month"]')).first().getAttribute("data-key"));
@@ -370,18 +364,7 @@ test("VV11-10, 11 batches by month and a block's press", async ({ page }) => {
   const msSaved = Math.min(...live().map((v) => mk(v.saved)));
   const msBatch = Math.min(...(await page.locator(vis('[data-vv11="block"]')).evaluateAll((bs) => bs.map((b) => b.getAttribute("data-first")!))).map(mk));
   L10.check(`(b) vv7-ms: the first batch's month (${msBatch}, Original's March queries) is earlier than any save (${msSaved}), and opens the columns`, msBatch < msSaved && (await firstCol()) === msBatch, `${await firstCol()}`);
-  /* VV11-11 */
-  if (M("VV11-11")) await page.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest('[data-vv11="block"]')) setTimeout(() => document.querySelector<HTMLElement>('[data-vv2="page"] [data-vv11="open"] [data-vv11="tab"][data-t="changes"]')?.click(), 60); }, true));
-  const target = live().sort(byNum).find((v) => v.id !== F[BOOK].inUse && v.sent > 0)!;
-  L11.check("starts on The changes, another version open", (await tabOf(page)) === "changes" && (await openId(page)) !== target.id, "");
-  const blk = page.locator(vis(`[data-vv11="block"][data-id="${target.id}"]`)).first();
-  await toView(page, vis(`[data-vv11="block"][data-id="${target.id}"]`), "center");
-  await blk.click(); await page.waitForTimeout(1200);
-  L11.check(`the block selects ${target.name}`, (await openId(page)) === target.id && (await page.locator(vis(`[data-vv11="batch-row"][data-id="${target.id}"]`)).getAttribute("data-selected")) === "true", String(await openId(page)));
-  L11.check('and shows "Results"', (await tabOf(page)) === "results", String(await tabOf(page)));
-  const r = await page.locator(OPEN).evaluate((e) => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), h: window.innerHeight }; });
-  L11.check("the open version is brought into view", r.top >= 0 && r.top < r.h * 0.6, JSON.stringify(r));
-  L10.done(10); L11.done(4);
+  L10.done(10);
 });
 
 /* ── VV11-12 archive and Bring back ── */
@@ -401,14 +384,22 @@ test("VV11-12 Archive and Bring back", async ({ page }) => {
   await page.locator('[data-vv7="arch-go"]:visible').click(); await page.waitForTimeout(1500);
   L.check(`archiving ${v.name} removes its tile`, (await page.locator(tile(v.id)).count()) === 0, "");
   L.check("and its batches row", (await page.locator(vis(`[data-vv11="batch-row"][data-id="${v.id}"]`)).count()) === 0, "");
-  const strip = page.locator(vis(`[data-vv11="archived-sec"] [data-vv11="archived"][data-id="${v.id}"]`));
-  L.check('and adds its strip under "Archived", with its figure', (await strip.count()) === 1 && (await strip.innerText()).includes(`${v.more} of ${v.sent} asked for more`), await strip.innerText().catch(() => ""));
-  await strip.locator('[data-vv11="back"]').click(); await page.waitForTimeout(1500);
-  L.check('"Bring back" puts the tile and its row back', (await page.locator(tile(v.id)).count()) === 1 && (await page.locator(vis(`[data-vv11="batch-row"][data-id="${v.id}"]`)).count()) === 1, "");
-  L.check("its strip leaves", (await strip.count()) === 0, "");
+  /* Versions v14: archiving stays on Live; the Archived tab holds the version's card, open on arrival when it is first */
+  L.check("archiving stays on Live", (await page.locator(vis('[data-vv14="tab"][data-t="live"]')).getAttribute("aria-selected")) === "true", "");
+  await page.locator(vis('[data-vv14="tab"][data-t="archived"]')).click(); await page.waitForTimeout(500);
+  const card = page.locator(tile(v.id));
+  if (await card.count()) { await card.click(); await page.waitForTimeout(300); }
+  L.check('the Archived tab holds its card, with its figure', (await card.count()) === 1 && (await card.innerText()).includes(`${v.more} of ${v.sent} asked for more`), await card.innerText().catch(() => ""));
+  await page.locator(vis('[data-vv11="open"] [data-vv11="back"]')).click(); await page.waitForTimeout(1500);
+  /* the fixture keeps one archived version, so this is not the last: the page stays on Archived (only the last returns to Live) */
+  const onArc = (await page.locator(vis('[data-vv14="tab"][data-t="archived"]')).getAttribute("aria-selected")) === "true";
+  L.check("not the last archived: Bring back stays on Archived", onArc, "");
+  await page.locator(vis('[data-vv14="tab"][data-t="live"]')).click(); await page.waitForTimeout(500);
+  L.check('"Bring back" puts the tile and its row back on Live', (await page.locator(tile(v.id)).count()) === 1 && (await page.locator(vis(`[data-vv11="batch-row"][data-id="${v.id}"]`)).count()) === 1, "");
+  L.check("it leaves the Archived tab's count", Number(await page.locator(vis('[data-vv14="tab"][data-t="archived"] [data-vv14="tab-n"]')).innerText().catch(() => "0")) === F[BOOK].versions.filter((x) => x.archived).length, "");
   const flags = (j: string) => (JSON.parse(j).bookVersions as { id: string; archived?: boolean }[]).map((x) => `${x.id}:${!!x.archived}`).join(",");
   L.check("the archived flags are as they were", flags(emu("ms", BOOK)) === flags(before), flags(emu("ms", BOOK)));
-  L.done(8);
+  L.done(10);
 });
 
 /* ── VV11-13, 14 day one and the first save ── */
@@ -421,11 +412,11 @@ test("VV11-14 the first save ends day one (Versions v12: the landing page)", asy
   await page.locator('[data-vv9="ch"]:visible').fill("Cut the first scene");
   await page.locator('[data-vv9="save"]:visible').click(); await page.waitForTimeout(2000);
   await page.locator('[data-journey="vv9-new"]').waitFor({ state: "detached", timeout: 20_000 }).catch(() => undefined); /* the panel closes once the write is acknowledged */ 
-  if (M("VV11-14")) await css(page, '.vv11 [data-vv12="yours"], .vv11 [data-vv11="batches-sec"] { display: none !important; }');
+  if (M("VV11-14")) await css(page, '.vv11 [data-vv14="tabs-row"], .vv11 [data-vv11="batches-sec"] { display: none !important; }');
   if (M("VV11-18")) await page.evaluate(() => { new MutationObserver(() => {
     for (const m of document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv11="meta"]')) {
-      if (!/^Saved /.test(m.textContent ?? "")) continue;
-      const c = m.cloneNode(true) as HTMLElement; c.textContent = (m.textContent ?? "").replace(/^Saved /, "saved "); m.style.display = "none"; m.removeAttribute("data-vv11"); m.after(c);
+      if (!/· saved /.test(m.textContent ?? "") || m.hasAttribute("data-mut")) continue;
+      const c = m.cloneNode(true) as HTMLElement; c.setAttribute("data-mut", "1"); c.textContent = (m.textContent ?? "").replace(/· saved /, "· Saved "); m.style.display = "none"; m.removeAttribute("data-vv11"); m.after(c);
     }
   }).observe(document.body, { childList: true, subtree: true, characterData: true }); document.body.appendChild(document.createElement("i")); });
   await page.waitForTimeout(300);
@@ -435,7 +426,8 @@ test("VV11-14 the first save ends day one (Versions v12: the landing page)", asy
   const tiles = await tileOrder(page);
   L14.check("a tile per version, the new one selected and open", tiles.length === 2 && (await openId(page)) === saved.bookVersions?.[1]?.id, JSON.stringify(tiles));
   /* v11.1 ruling 5: the first save makes two tiles, so the header row and "When they went" are there at once */
-  L14.check('"Your versions" shows "2 live"', await page.locator(vis('[data-vv12="yours"]')).isVisible() && (await page.locator(vis('[data-vv11="count"]')).innerText()) === "2 live", "");
+  const liveN = () => page.locator(vis('[data-vv14="tab"][data-t="live"] [data-vv14="tab-n"]'));
+  L14.check('the Live tab shows "2"', await liveN().isVisible() && (await liveN().innerText()) === "2", "");
   L14.check('"When they went" shows', await page.locator(vis('[data-vv11="batches-sec"]')).isVisible(), "");
   /* VV11-18 (fix B): the new version has no word count → "Saved {date}"; Original has the book's → "{words} words · saved {date}" */
   const nv = (saved.bookVersions ?? [])[1] as { wordCount?: number | null } | undefined;
@@ -443,13 +435,13 @@ test("VV11-14 the first save ends day one (Versions v12: the landing page)", asy
   const meta = () => page.locator(vis('[data-vv11="open"] [data-vv11="meta"]')).innerText();
   const DAY = "\\d{1,2} [A-Z][a-z]{2}( \\d{4})?";
   const m1 = await meta();
-  L18.check('no word count: "Saved {date}", capital S', new RegExp(`^Saved ${DAY}$`).test(m1), m1);
+  L18.check('no word count: "Version 2 · saved {date}"', new RegExp(`^Version 2 · saved ${DAY}$`).test(m1), m1);
   await pick(page, saved.bookVersions![0].id);
   const m0 = await meta();
-  L18.check('with a word count: "92,000 words · saved {date}"', new RegExp(`^92,000 words · saved ${DAY}$`).test(m0), m0);
+  L18.check('with a word count: "Version 1 · 92,000 words · saved {date}"', new RegExp(`^Version 1 · 92,000 words · saved ${DAY}$`).test(m0), m0);
   await pick(page, saved.bookVersions![1].id);
   const m2 = await meta();
-  L18.check('back on the new version: "Saved {date}" again', new RegExp(`^Saved ${DAY}$`).test(m2), m2);
+  L18.check('back on the new version: "Version 2 · saved {date}" again', new RegExp(`^Version 2 · saved ${DAY}$`).test(m2), m2);
   /* one live version: put Original in use and archive the new one, so the page has a single tile */
   await page.locator(tile(saved.bookVersions![0].id)).click(); await page.waitForTimeout(400);
   await page.locator(vis('[data-vv11="use"]')).click(); await page.waitForTimeout(1500);
@@ -458,7 +450,7 @@ test("VV11-14 the first save ends day one (Versions v12: the landing page)", asy
   await page.locator('[data-vv7="arch-go"]:visible').click(); await page.waitForTimeout(1500);
   if (M("VV11-14b")) await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0); if (!r?.querySelector('[data-vv11="batches-sec"]')) { const s = document.createElement("section"); s.setAttribute("data-vv11", "batches-sec"); r?.querySelector('[data-vv11="workspace"]')?.after(s); } });
   L14.check("one live version: one tile", (await page.locator(vis('[data-vv11="tile"]')).count()) === 1, "");
-  L14.check('"Your versions" shows "1 live"', (await page.locator(vis('[data-vv11="count"]')).innerText()) === "1 live", "");
+  L14.check('the Live tab shows "1"', (await liveN().innerText()) === "1", "");
   L14.check('no "When they went" section', (await page.locator(vis('[data-vv11="batches-sec"]')).count()) === 0, "");
   console.log(emu("reset", PRE));
   L14.check("restored: vv7-pre has no versions again", !(JSON.parse(emu("ms", PRE)).bookVersions ?? []).length, "");

@@ -30,6 +30,10 @@
  *   VV12-14 (v12.1) Free: the lock card's "How it works" opens the landing page with no create button and no closing
  *           band; the pill, Escape and browser Back return to the lock card; `?how=1` too; nothing written
  *
+ * Versions v14 (8 Dec; tests/e2e/versionsV14.measure.ts, tests/e2e/RETIRED-versions-v14.md): VV12-1 to 8 and VV12-12 are
+ * RETIRED (the hidden h1, the 12.4vw edges → VV14-1, the explainer, "Your versions", typewriter, the white header and its
+ * tabs, the boxes, the list's stick → VV14-3, the 36px floor: v14's header buttons are 32px by the brief). VV12-10 is
+ * RE-POINTED (no tab to keep). VV12-9, 11, 13 and 14 are unchanged.
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV12_MUTATE=<lock>[,<lock>…]` applies those locks' named breaks IN THE PAGE (a style or a script injected by the test;
  *    nothing in src/ changes). A lock green under its break is unproved. `VV12_SHOTS=1` writes the report's screenshots.
@@ -49,7 +53,7 @@ test.describe.configure({ mode: process.env.VV12_MUTATE ? "default" : "serial" }
 test.setTimeout(420_000);
 const DIR = "reports/versions-v12";
 const MUT = process.env.VV12_MUTATE ?? "";
-const LOCKS = Array.from({ length: 14 }, (_, i) => `VV12-${i + 1}`);
+const LOCKS = ["VV12-9", "VV12-10", "VV12-11", "VV12-13", "VV12-14"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV12_SHOTS === "1";
@@ -118,290 +122,6 @@ test.beforeAll(() => {
   expect(F[EARLY].versions.filter((v) => v.archived).length, "fixture: vv7-early has none archived").toBe(0);
 });
 
-/* ── the report's screenshots ── */
-test("VV12 screens", async ({ page }) => {
-  test.skip(!SHOTS, "VV12_SHOTS=1 writes the report's screenshots");
-  for (const vp of [W1512, W1280]) {
-    await openBook(page, BOOK, vp);
-    await shot(page, `everyday-${vp.width}`);
-    await scrollTo(page, 900);
-    await shot(page, `scrolled-${vp.width}`);
-    await scrollTo(page, 0);
-    await page.locator(vis('[data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(300);
-    await toView(page, vis('[data-vv11="workspace"]'));
-    await shot(page, `results-${vp.width}`);
-    await page.locator(vis('[data-vv11="tab"][data-t="changes"]')).click();
-    await toView(page, vis('[data-vv11="batches-sec"]'));
-    await shot(page, `batches-${vp.width}`);
-    await toView(page, vis('[data-vv11="archived-sec"]'), "center");
-    await shot(page, `archived-${vp.width}`);
-    await scrollTo(page, 0);
-    await page.locator(vis('[data-vv12="how"]')).click(); await page.waitForTimeout(800);
-    await shot(page, `how-${vp.width}`);
-    for (const [i, s] of ["lp-tweak", "picture\"][data-picture=\"line", "picture\"][data-picture=\"batches"].entries()) {
-      await toView(page, vis(`[data-vv12="${s}"]`), "center");
-      await shot(page, `how-${i + 2}-${vp.width}`);
-    }
-    await openBook(page, PRE, vp);
-    await shot(page, `day-one-${vp.width}`);
-  }
-});
-
-/* ── VV12-1 no header ── */
-test("VV12-1 no visible page header; one hidden h1", async ({ page }) => {
-  const L = new Ledger("VV12-1");
-  for (const [book, what] of [[BOOK, "with versions"], [PRE, "day one"]] as const) {
-    await openBook(page, book, W1512);
-    if (M("VV12-1")) await page.evaluate(() => {
-      const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
-      const h = document.createElement("header"); h.setAttribute("data-mph", "header"); h.innerHTML = '<h1 data-mph="title" style="font-size:44px">Versions</h1><p data-mph="line">Save each change as a version</p>';
-      r.prepend(h);
-    });
-    const r = await page.evaluate(() => {
-      const root = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
-      const h1s = [...root.querySelectorAll<HTMLElement>("h1")];
-      const shown = h1s.filter((h) => { const b = h.getBoundingClientRect(); return b.width > 2 && b.height > 2; });
-      return { n: h1s.length, text: h1s.map((h) => h.textContent), shown: shown.length, header: [...root.querySelectorAll<HTMLElement>('[data-mph="header"], [data-mph="title"]')].filter((e) => e.offsetWidth > 0).length };
-    });
-    L.check(`${what}: exactly one h1`, r.n === 1, JSON.stringify(r.text));
-    L.check(`${what}: it says "Versions"`, r.text[0] === "Versions", JSON.stringify(r.text));
-    L.check(`${what}: it is visually hidden`, r.shown === 0, String(r.shown));
-    L.check(`${what}: no visible page header`, r.header === 0, String(r.header));
-  }
-  L.done(8);
-});
-
-/* ── VV12-2 the edges ── */
-test("VV12-2 160px edges at 1512, eased at 1280; no sideways scroll", async ({ page }) => {
-  const L = new Ledger("VV12-2");
-  for (const vp of [W1512, W1280, W1100]) {
-    await openBook(page, BOOK, vp);
-    if (M("VV12-2")) await css(page, ".vv11.vv12.mat-margins { padding-left: 56px !important; padding-right: 56px !important; }");
-    await page.waitForTimeout(300);
-    const sc = await scroller(page);
-    const card = await box(page, vis('[data-vv2="header"] [data-mex="card"]'));
-    const ws = await box(page, vis('[data-vv11="workspace"]'));
-    const want = Math.min(160, Math.max(24, vp.width * 0.124));
-    const sheet = await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!; const b = r.getBoundingClientRect(); return { l: b.left, r: b.right }; });
-    if (vp.width >= 1280) {
-      L.check(`${vp.width}: the card's left edge is ${want.toFixed(2)}px in from the sheet`, Math.abs(card.left - sheet.l - want) <= 0.6, `${(card.left - sheet.l).toFixed(2)}`);
-      L.check(`${vp.width}: the card's right edge is ${want.toFixed(2)}px in from the sheet`, Math.abs(sheet.r - card.right - want) <= 0.6, `${(sheet.r - card.right).toFixed(2)}`);
-      L.check(`${vp.width}: the workspace shares the card's edges`, Math.abs(ws.left - card.left) <= 0.6 && Math.abs(ws.right - card.right) <= 0.6, JSON.stringify({ ws: [ws.left, ws.right], card: [card.left, card.right] }));
-    }
-    const side = await page.evaluate(() => { const s = document.querySelector<HTMLElement>('[data-vv2="page"]')?.closest<HTMLElement>(".wpg-scroll"); return { doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, sc: s ? s.scrollWidth - s.clientWidth : -1 }; });
-    L.check(`${vp.width}: no sideways scroll`, side.doc <= 0 && side.sc <= 0, JSON.stringify(side));
-    void sc;
-  }
-  L.done(7);
-});
-
-/* ── VV12-3 the explainer ── */
-test("VV12-3 the explainer: the words, one line each, both buttons, no close, the old key ignored", async ({ page }) => {
-  const L = new Ledger("VV12-3");
-  /* v11's stored "closed" flag (lib/explainerCard: `sa.explainer.versions.{uid}` = "1"), set before the page loads */
-  const uid = (JSON.parse(readFileSync("tests/emulator-seed/harness.json", "utf8")) as { uid: string }).uid;
-  if (M("VV12-3")) await page.addInitScript(() => {
-    const had = Object.keys(localStorage).some((k) => k.startsWith("sa.explainer.versions."));
-    if (had) new MutationObserver(() => { document.querySelectorAll<HTMLElement>('[data-vv2="page"] .v12-lead').forEach((e) => { e.style.display = "none"; }); }).observe(document, { childList: true, subtree: true });
-  });
-  await openRoute(page, "/manuscripts/versions", W1512);
-  await page.evaluate((u) => { localStorage.setItem("scriptally_active_manuscript_id", "vv7-ms"); localStorage.setItem(`sa.explainer.versions.${u}`, "1"); }, uid);
-  await page.goto("/manuscripts/versions");
-  await page.locator(vis('[data-vv11="tile"]')).first().waitFor({ timeout: 60_000 });
-  await page.evaluate(async () => { await document.fonts.ready; });
-  await page.waitForTimeout(800);
-  const card = vis('[data-vv2="header"] [data-mex="card"]');
-  L.check("the card shows with v11's closed key set before the load", await page.locator(card).isVisible(), "");
-  const lines = async (sel: string) => page.locator(sel).first().evaluate((e) => {
-    const rg = document.createRange(); rg.selectNodeContents(e);
-    return new Set([...rg.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size;
-  });
-  const hSel = `${card} [data-mex="heading"], ${card} h2`, lSel = `${card} [data-mex="line"], ${card} p`;
-  if (await page.locator(card).isVisible()) {
-    L.check("the heading, word for word", (await page.locator(hSel).first().innerText()).trim() === "Save each change to your manuscript as a version", await page.locator(hSel).first().innerText());
-    L.check("the line, word for word", (await page.locator(lSel).first().innerText()).trim() === "Then pick it when you log a query and see which ones agents ask to read more of", await page.locator(lSel).first().innerText());
-    L.check("the heading is one line at 1512", (await lines(hSel)) === 1, String(await lines(hSel)));
-    L.check("the line is one line at 1512", (await lines(lSel)) === 1, String(await lines(lSel)));
-    const btns = await page.locator(`${card} button`).evaluateAll((bs) => bs.filter((b) => (b as HTMLElement).offsetWidth > 0).map((b) => (b as HTMLElement).innerText.trim()));
-    L.check('the buttons: "How it works" then "+ New version"', JSON.stringify(btns) === JSON.stringify(["How it works", "+ New version"]), JSON.stringify(btns));
-    L.check("no close", (await page.locator(`${card} [data-mex="close"]`).count()) === 0, "");
-  } else for (let i = 0; i < 6; i++) L.check("the card is hidden: nothing to read", false, "");
-  L.done(7);
-});
-
-/* ── VV12-4 Your versions ── */
-test("VV12-4 Your versions, {n} live, {m} archived", async ({ page }) => {
-  const L = new Ledger("VV12-4");
-  await openBook(page, BOOK, W1512);
-  L.check('"Your versions"', (await page.locator(vis('[data-vv12="yours-h"]')).innerText()).trim() === "Your versions", "");
-  L.check('"5 live"', (await page.locator(vis('[data-vv12="yours"] [data-vv11="count"]')).innerText()).trim() === "5 live", "");
-  const link = page.locator(vis('[data-vv12="archived-link"]'));
-  L.check('"1 archived" (one archived version)', (await link.count()) === 1 && (await link.innerText()).trim() === "1 archived", "");
-  L.check("v11's \"{n} versions\" row is gone", (await page.locator(vis('[data-vv11="list-head"]')).count()) === 0, "");
-  if (await link.count()) {
-    await link.click(); await page.waitForTimeout(1500);
-    const sc = await scroller(page), a = await box(page, vis('[data-vv11="archived-sec"]'));
-    L.check("the link brings Archived into view", a.top >= sc.top - 1 && a.top < sc.bottom - 40, JSON.stringify({ a: a.top, sc: [sc.top, sc.bottom] }));
-  } else L.check("the link brings Archived into view", false, "no link");
-  await openBook(page, EARLY, W1512);
-  if (M("VV12-4")) await page.evaluate(() => { const l = document.querySelector('[data-vv2="page"] .v12-yv-l'); if (l) l.insertAdjacentHTML("beforeend", ' · <button type="button" data-vv12="archived-link">0 archived</button>'); });
-  L.check('vv7-early: "2 live"', (await page.locator(vis('[data-vv12="yours"] [data-vv11="count"]')).innerText()).trim() === "2 live", "");
-  L.check("vv7-early: nothing archived, so no archived link", (await page.locator(vis('[data-vv12="archived-link"]')).count()) === 0, "");
-  L.done(7);
-});
-
-/* ── VV12-5 the faces ── */
-test("VV12-5 typewriter on the discs and the explainer heading; Source Serif 4 everywhere else", async ({ page }) => {
-  const L = new Ledger("VV12-5");
-  await openBook(page, BOOK, W1512);
-  if (M("VV12-5")) await css(page, '.vv11.vv12.ql5p [data-vv11="name"] { font-family: "Special Elite", monospace !important; }');
-  const TYPE = /Special Elite/, SERIF = /Source Serif 4/;
-  const typeSel: [string, string][] = [
-    ["the explainer heading", vis('[data-vv2="header"] [data-mex="card"] h2')],
-    ["a list disc's numeral", vis('[data-vv11="list"] [data-vv11="disc"]')],
-    ["the open version's disc", vis('[data-vv11="bar"] [data-vv11="disc"]')],
-    ["a change-number disc", vis('[data-vv8="change"] > i')],
-    ["a batches-grid disc", vis('[data-vv11="batch-version"] [data-vv11="disc"], [data-vv11="batch-version"] .ql6-li')],
-  ];
-  for (const [what, sel] of typeSel) {
-    const n = await page.locator(sel).count();
-    L.check(`Special Elite: ${what}`, n > 0 && TYPE.test(await face(page, sel)), n ? await face(page, sel) : "absent");
-  }
-  const serifSel: [string, string][] = [
-    ["a tile's name", vis('[data-vv11="tile-name"]')],
-    ["the open version's name", vis('[data-vv11="name"]')],
-    ["a tab", vis('[data-vv11="tab"]')],
-    ["a box heading", vis('[data-vv11="box-h"]')],
-    ['"Your versions"', vis('[data-vv12="yours-h"]')],
-    ['"When they went and where they\'re at"', vis('[data-vv11="batches-sec"] h2')],
-    ['"Archived"', vis('[data-vv11="archived-sec"] h2')],
-    ["the grid's header row", vis('[data-vv11="month"]')],
-    ["a block's figure", vis('[data-vv11="block"] b')],
-  ];
-  for (const [what, sel] of serifSel) {
-    const n = await page.locator(sel).count();
-    L.check(`Source Serif 4: ${what}`, n > 0 && SERIF.test(await face(page, sel)) && !TYPE.test(await face(page, sel)), n ? await face(page, sel) : "absent");
-  }
-  L.done(14);
-});
-
-/* ── VV12-6 the open version's header ── */
-test("VV12-6 a white header; the tabs beneath, underlined; arrows; Results kept", async ({ page }) => {
-  const L = new Ledger("VV12-6");
-  await openBook(page, BOOK, W1512);
-  if (M("VV12-6")) await css(page, ".vv11.vv12 .v12-hd { background: var(--sp-anthracite) !important; color: #fffaf3 !important; }");
-  await toView(page, vis('[data-vv11="workspace"]'));
-  const paint = await page.locator(vis('[data-vv11="bar"]')).evaluate((b) => {
-    const navy = getComputedStyle(document.documentElement).getPropertyValue("--sp-anthracite").trim();
-    const probe = document.createElement("i"); probe.style.color = navy; document.body.appendChild(probe); const navyRgb = getComputedStyle(probe).color; probe.remove();
-    const bgs: string[] = []; let e: HTMLElement | null = b as HTMLElement;
-    while (e && !e.matches('[data-vv11="open"]')) { bgs.push(getComputedStyle(e).backgroundColor); e = e.parentElement; }
-    if (e) bgs.push(getComputedStyle(e).backgroundColor);
-    return { bgs, navyRgb };
-  });
-  L.check("no navy fill from the header up to the card", !paint.bgs.includes(paint.navyRgb), JSON.stringify(paint));
-  L.check("the card is white", paint.bgs[paint.bgs.length - 1] === "rgb(255, 255, 255)", paint.bgs[paint.bgs.length - 1]);
-  const name = await box(page, vis('[data-vv11="bar"] [data-vv11="name"]'));
-  const tabs = await box(page, vis('[data-vv11="bar"] [data-vv11="tabs"]'));
-  const inner = await page.locator(vis('[data-vv11="bar"]')).evaluate((b) => { const r = b.getBoundingClientRect(), c = getComputedStyle(b); return { l: r.left + parseFloat(c.paddingLeft), r: r.right - parseFloat(c.paddingRight) }; });
-  L.check("the tabs sit beneath the name", tabs.top >= name.bottom, JSON.stringify({ tabs: tabs.top, name: name.bottom }));
-  L.check("the tabs row spans the header's inner width", Math.abs(tabs.left - inner.l) <= 1 && Math.abs(tabs.right - inner.r) <= 1, JSON.stringify({ tabs: [tabs.left, tabs.right], inner }));
-  const under = await page.locator(vis('[data-vv11="tab"][aria-selected="true"]')).evaluate((t) => getComputedStyle(t).boxShadow);
-  L.check("the selected tab: a 3px navy underline", /inset/.test(under) && /0px -3px 0px/.test(under), under);
-  /* arrows */
-  await page.locator(vis('[data-vv11="tab"][aria-selected="true"]')).focus();
-  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(300);
-  L.check("ArrowRight selects Results", (await page.locator(OPEN).getAttribute("data-tab")) === "results", String(await page.locator(OPEN).getAttribute("data-tab")));
-  L.check("and focus follows", await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-t") === "results"), "");
-  await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(300);
-  L.check("ArrowLeft back to The changes", (await page.locator(OPEN).getAttribute("data-tab")) === "changes", "");
-  await page.keyboard.press("End"); await page.waitForTimeout(300);
-  const other = live().find((v) => v.id !== F[BOOK].inUse)!;
-  await toView(page, tile(other.id), "center");
-  await page.locator(tile(other.id)).click(); await page.waitForTimeout(400);
-  L.check(`Results kept when ${other.name} is selected`, (await page.locator(OPEN).getAttribute("data-tab")) === "results" && (await page.locator(OPEN).getAttribute("data-id")) === other.id, "");
-  L.done(9);
-});
-
-/* ── VV12-7 plain boxes ── */
-test("VV12-7 no box heading has a fill of its own", async ({ page }) => {
-  const L = new Ledger("VV12-7");
-  await openBook(page, BOOK, W1512);
-  if (M("VV12-7")) await css(page, ".vv11.vv12 .v12-bx-h { background: #d9dee8 !important; }");
-  for (const t of ["changes", "results"]) {
-    await page.locator(vis(`[data-vv11="tab"][data-t="${t}"]`)).click(); await page.waitForTimeout(300);
-    const r = await page.locator(vis('[data-vv11="box"]')).evaluateAll((bs) => bs.map((b) => {
-      const h = b.querySelector<HTMLElement>('[data-vv11="box-h"]')!;
-      const fills: string[] = []; let e: HTMLElement | null = h;
-      while (e && e !== b) { fills.push(getComputedStyle(e).backgroundColor); e = e.parentElement; }
-      return { box: b.getAttribute("data-box"), bg: getComputedStyle(b).backgroundColor, fills, outline: getComputedStyle(b).boxShadow };
-    }));
-    for (const x of r) {
-      L.check(`${t}: "${x.box}" heading has no fill of its own`, x.fills.every((f) => f === "rgba(0, 0, 0, 0)" || f === x.bg), JSON.stringify(x.fills));
-      L.check(`${t}: "${x.box}" is a white box with a thin outline`, x.bg === "rgb(255, 255, 255)" && /1px/.test(x.outline), `${x.bg} · ${x.outline}`);
-    }
-  }
-  L.done(8);
-});
-
-/* ── VV12-8 the list stays in view ── */
-test("VV12-8 at 773px the list sticks under the stuck bar; scrolls inside when tall; nothing else sticks", async ({ page }) => {
-  const L = new Ledger("VV12-8");
-  await openBook(page, BOOK, W1512);
-  if (M("VV12-8")) await css(page, ".vv11.vv12 .v11-dk > .v12-open { position: sticky !important; top: 16px !important; align-self: start !important; }");
-  /* the open version at its tallest in this fixture: Original (the most queries sent), Results. The list can only stick
-     while its row (the list beside the open version) is on screen, so the reading needs a row that reaches 773px. */
-  const orig = live().find((v) => v.original)!;
-  await page.locator(tile(orig.id)).click(); await page.waitForTimeout(300);
-  await page.locator(vis('[data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(400);
-  const row = await box(page, vis('[data-vv11="workspace"]'));
-  console.log("[VV12-8] the workspace row", JSON.stringify(row));
-  /* ⚠️ READ AT 773px (Versions v12.1 ruling: "773px is enough"; the v12 brief said 900px, but this fixture's row runs
-     out at 773px and no sticky list stays in view past its row). The test data stays as it is. At 773px all three hold:
-     the first tile fully in view below the stuck bar, the explainer out of view, the open version's header gone. */
-  const s0 = await scroller(page);
-  const listH = (await box(page, vis('[data-vv11="list"]'))).height;
-  const deepest = Math.floor(row.bottom - s0.top + s0.y - listH - 16 - s0.stuck - 8);
-  const Y = 773;
-  console.log("[VV12-8] reading at", Y, "(deepest the row allows:", deepest, ")");
-  L.check("the fixture's row reaches 773px", deepest >= Y, String(deepest));
-  await scrollTo(page, Y);
-  const sc = await scroller(page);
-  const t1 = await box(page, vis('[data-vv11="tile"]'));
-  const barTop = sc.top + sc.stuck;
-  L.check(`after ${Y}px the first tile is fully in view, below the stuck bar`, t1.top >= barTop - 0.5 && t1.bottom <= sc.bottom, JSON.stringify({ tile: [t1.top, t1.bottom], bar: barTop, bottom: sc.bottom }));
-  L.check("…16px under it", Math.abs(t1.top - (barTop + 16)) <= 6, (t1.top - barTop).toFixed(1));
-  const lead = await box(page, vis('[data-vv2="header"]'));
-  L.check("the explainer has scrolled out", lead.bottom <= sc.top + 0.5, String(lead.bottom));
-  const bar = await box(page, vis('[data-vv11="bar"]'));
-  L.check("the open version's header has scrolled away", bar.bottom <= sc.top + 0.5, String(bar.bottom));
-  const sticky = await page.evaluate(() => {
-    const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
-    return [...r.querySelectorAll<HTMLElement>("*")].filter((e) => getComputedStyle(e).position === "sticky" && e.offsetWidth > 0).map((e) => e.getAttribute("data-vv11") ?? e.className);
-  });
-  L.check("the list is the only sticky thing", JSON.stringify(sticky) === JSON.stringify(["list"]), JSON.stringify(sticky));
-  /* eight versions at 700px tall: three more tiles drawn into the list (clones of a real tile; nothing written) */
-  await openBook(page, BOOK, { width: 1512, height: 700 });
-  if (M("VV12-8")) await css(page, ".vv11.vv12 .v11-dk > .v12-open { position: sticky !important; top: 16px !important; align-self: start !important; }");
-  await page.evaluate(() => {
-    const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
-    const row = r.querySelector<HTMLElement>('[data-vv11="row"]')!;
-    const add = r.querySelector('[data-vv11="new"]');
-    for (let i = 0; i < 3; i++) { const c = row.cloneNode(true) as HTMLElement; c.setAttribute("data-clone", "1"); add?.before(c); }
-  });
-  const tiles = await page.locator(vis('[data-vv11="tile"]')).count();
-  L.check("eight tiles in the list", tiles === 8, String(tiles));
-  await scrollTo(page, 600);
-  const s2 = await scroller(page);
-  const list = await page.locator(vis('[data-vv11="list"]')).evaluate((l) => { const b = l.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, sh: l.scrollHeight, ch: l.clientHeight }; });
-  L.check("the list is taller than the window, so it scrolls inside", list.sh > list.ch + 10, JSON.stringify(list));
-  L.check("its foot stays in the window", list.bottom <= s2.bottom + 0.5, JSON.stringify({ list: list.bottom, sc: s2.bottom }));
-  await toView(page, vis('[data-vv11="archived-sec"]'), "center");
-  const a = await box(page, vis('[data-vv11="archived-sec"]'));
-  L.check("the page still reaches Archived", a.top < s2.bottom && a.bottom > s2.top, JSON.stringify(a));
-  L.done(10);
-});
-
 /* ── VV12-9 day one ── */
 test("VV12-9 day one: the copy, the example, inert pictures, both create buttons", async ({ page }) => {
   const L = new Ledger("VV12-9");
@@ -461,10 +181,9 @@ test("VV12-10 How it works and back: the pill, Escape, browser Back", async ({ p
     if (r?.querySelector('[data-vv12="landing"][data-mode="how"]')) r.setAttribute("data-was-how", "1");
   }).observe(document.body, { childList: true, subtree: true }); });
   for (const way of ["the pill", "Escape", "browser Back"]) {
-    /* set the page up: version 2, Results, the tree, 500px down */
+    /* set the page up: version 2, the tree, 500px down (Versions v14: no tabs to set) */
     await toView(page, tile(v2.id), "center");
     await page.locator(tile(v2.id)).click(); await page.waitForTimeout(300);
-    await page.locator(vis('[data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(200);
     if ((await page.locator(vis('[data-vv11="connect"]')).getAttribute("aria-pressed")) !== "true") { await page.locator(vis('[data-vv11="connect"]')).click(); await page.waitForTimeout(300); }
     await scrollTo(page, 500);
     const y0 = (await scroller(page)).y;
@@ -481,7 +200,7 @@ test("VV12-10 How it works and back: the pill, Escape, browser Back", async ({ p
     await page.waitForTimeout(900);
     const y1 = (await scroller(page)).y;
     L.check(`${way}: the workspace is back`, (await page.locator(vis('[data-vv11="workspace"]')).count()) === 1 && (await page.locator(vis('[data-vv12="landing"]')).count()) === 0, "");
-    L.check(`${way}: the same version, tab and list mode`, (await page.locator(OPEN).getAttribute("data-id")) === v2.id && (await page.locator(OPEN).getAttribute("data-tab")) === "results"
+    L.check(`${way}: the same version and list mode`, (await page.locator(OPEN).getAttribute("data-id")) === v2.id
       && (await page.locator(vis('[data-vv11="list"]')).getAttribute("data-order")) === "tree", "");
     L.check(`${way}: the same scroll position`, Math.abs(y1 - y0) <= 2, `${y1} vs ${y0}`);
     L.check(`${way}: focus on "How it works"`, await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-vv12") === "how"), "");
@@ -521,39 +240,6 @@ test("VV12-11 ?how=1 on load; ignored on day one; a save comes back selected", a
   const after = (JSON.parse(emu("ms", EARLY)) as { bookVersions?: { name: string }[] }).bookVersions ?? [];
   L.check("restored: Undo removed it", !after.some((v) => v.name === "Tighter middle") && after.length === live(EARLY).length, JSON.stringify(after.map((v) => v.name)));
   L.done(9);
-});
-
-/* ── VV12-12 36px ── */
-test("VV12-12 every button, tab and field at least 36px tall; icon buttons 36px square", async ({ page }) => {
-  const L = new Ledger("VV12-12");
-  const sweep = async (where: string) => {
-    if (M("VV12-12")) await css(page, ".vv11.vv12 .v12-ia { width: 28px !important; height: 28px !important; }");
-    const r = await page.evaluate(() => {
-      const root = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
-      const all = [...root.querySelectorAll<HTMLElement>('button, input, select, textarea, [role="tab"]')].filter((e) => e.offsetParent !== null && !e.closest('[data-vv12="picture"]') && !e.closest('[class*="pck"]'));
-      const what = (e: HTMLElement) => e.getAttribute("data-vv12") ?? e.getAttribute("data-vv11") ?? e.getAttribute("data-vv8") ?? e.getAttribute("data-mph") ?? e.className;
-      const short = all.map((e) => ({ h: Math.round(e.getBoundingClientRect().height * 10) / 10, what: what(e) })).filter((x) => x.h < 36);
-      const icons = [...root.querySelectorAll<HTMLElement>(".v12-ia, .v11-rm, .v8-sw")].filter((e) => e.offsetParent !== null).map((e) => { const b = e.getBoundingClientRect(); return { w: b.width, h: b.height, what: what(e) }; }).filter((x) => x.w < 36 || x.h < 36);
-      return { n: all.length, short, icons };
-    });
-    L.check(`${where}: none under 36px tall (${r.n} controls)`, r.n > 0 && r.short.length === 0, JSON.stringify(r.short));
-    L.check(`${where}: icon buttons at least 36px square`, r.icons.length === 0, JSON.stringify(r.icons));
-  };
-  await openBook(page, BOOK, W1512);
-  await sweep("The changes");
-  await page.locator(vis('[data-vv11="tab"][data-t="results"]')).click(); await page.waitForTimeout(300);
-  await sweep("Results");
-  const v = live().find((x) => !x.original)!;
-  await toView(page, tile(v.id), "center"); await page.locator(tile(v.id)).click(); await page.waitForTimeout(300);
-  await page.locator(vis('[data-vv11="open"] [data-vv11="edit"]')).click(); await page.waitForTimeout(400);
-  await sweep("editing the name and word count");
-  await page.locator(vis('[data-vv8="edit-no"]')).click(); await page.waitForTimeout(300);
-  await scrollTo(page, 0);
-  await page.locator(vis('[data-vv12="how"]')).click(); await page.waitForTimeout(800);
-  await sweep("How it works");
-  await openBook(page, PRE, W1512);
-  await sweep("day one");
-  L.done(10);
 });
 
 /* ── VV12-13 the other Materials pages, pixel for pixel ── */

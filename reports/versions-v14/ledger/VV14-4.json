@@ -1,0 +1,402 @@
+[
+ {
+  "where": "1680 Original: list card \"1 of 14 asked for more\"",
+  "ok": true,
+  "detail": "1 Original Where you started 1 of 14 asked for more"
+ },
+ {
+  "where": "1680 Original: What came back",
+  "ok": true,
+  "detail": "What came back 1 of 14 asked for more 9 replied, 5 still to reply Some interest Replied 9 Asked for more 1 Asked for the full 0"
+ },
+ {
+  "where": "1680 Original: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 14 agents | See all 14 in the Query Centre"
+ },
+ {
+  "where": "1680 Prologue cut: list card \"3 of 12 asked for more\"",
+  "ok": true,
+  "detail": "2 Prologue cut 2 changes from Original 3 of 12 asked for more"
+ },
+ {
+  "where": "1680 Prologue cut: What came back",
+  "ok": true,
+  "detail": "What came back 3 of 12 asked for more 8 replied, 4 still to reply Some interest Replied 8 Asked for more 3 Asked for the full 1"
+ },
+ {
+  "where": "1680 Prologue cut: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 12 agents | See all 12 in the Query Centre"
+ },
+ {
+  "where": "1680 Fast-paced opening: list card \"3 of 9 asked for more\"",
+  "ok": true,
+  "detail": "3 Fast-paced opening In use 3 changes from Prologue cut 3 of 9 asked for more"
+ },
+ {
+  "where": "1680 Fast-paced opening: What came back",
+  "ok": true,
+  "detail": "What came back 3 of 9 asked for more 4 replied, 5 still to reply This is working Most asked for more Replied 4 Asked for more 3 Asked for the full 1"
+ },
+ {
+  "where": "1680 Fast-paced opening: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 9 agents | See all 9 in the Query Centre"
+ },
+ {
+  "where": "1680 World-building first: list card \"0 of 6 asked for more\"",
+  "ok": true,
+  "detail": "4 World-building first 1 change from Original 0 of 6 asked for more"
+ },
+ {
+  "where": "1680 World-building first: What came back",
+  "ok": true,
+  "detail": "What came back 0 of 6 asked for more 5 replied, 1 still to reply Not landing yet Replied 5 Asked for more 0 Asked for the full 0"
+ },
+ {
+  "where": "1680 World-building first: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 6 agents | See all 6 in the Query Centre"
+ },
+ {
+  "where": "1680 Dual timeline: list card \"Not sent yet\"",
+  "ok": true,
+  "detail": "5 Dual timeline 1 change from Fast-paced opening Not sent yet"
+ },
+ {
+  "where": "1680 Dual timeline: What came back",
+  "ok": true,
+  "detail": "What came back Not sent yet. Pick Dual timeline when you log a query and it shows up here."
+ },
+ {
+  "where": "1680 Dual timeline: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with | "
+ },
+ {
+  "where": "1680 archived Present tense: list card",
+  "ok": true,
+  "detail": "6 Present tense 1 change from Prologue cut 1 of 5 asked for more"
+ },
+ {
+  "where": "1680 archived Present tense: Bring back is the only button",
+  "ok": true,
+  "detail": "Bring back"
+ },
+ {
+  "where": "1680 a performance row per version",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "where": "1680 Original: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-0\",\"sent\":14,\"replied\":9,\"more\":1,\"t\":\"Original Version 1 · where you started 14 9 1 of 14 Some interest\"}"
+ },
+ {
+  "where": "1680 Prologue cut: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-1\",\"sent\":12,\"replied\":8,\"more\":3,\"t\":\"Prologue cut Version 2 · 2 changes from Original 12 8 3 of 12 Some interest\"}"
+ },
+ {
+  "where": "1680 Fast-paced opening: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-2\",\"sent\":9,\"replied\":4,\"more\":3,\"t\":\"Fast-paced opening In use Version 3 · 3 changes from Prologue cut 9 4 3 of 9 This is working Most asked for more\"}"
+ },
+ {
+  "where": "1680 World-building first: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"sent\":6,\"replied\":5,\"more\":0,\"t\":\"World-building first Version 4 · 1 change from Original 6 5 0 of 6 Not landing yet\"}"
+ },
+ {
+  "where": "1680 Dual timeline: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-4\",\"sent\":0,\"replied\":0,\"more\":0,\"t\":\"Dual timeline Version 5 · 1 change from Fast-paced opening 0 – – Not sent yet\"}"
+ },
+ {
+  "where": "1680 Present tense: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-5\",\"sent\":5,\"replied\":3,\"more\":1,\"t\":\"Present tense Archived Version 6 · 1 change from Prologue cut 5 3 1 of 5 Too early to say\"}"
+ },
+ {
+  "where": "1680 the performance line",
+  "ok": true,
+  "detail": "46 queries sent with a version, 8 asked for more"
+ },
+ {
+  "where": "1680 blocks drawn = the line's batches",
+  "ok": true,
+  "detail": "4 vs 4"
+ },
+ {
+  "where": "1680 blocks with replies to come = the line's",
+  "ok": true,
+  "detail": "4 vs 4"
+ },
+ {
+  "where": "1680 Original: its blocks hold its sent",
+  "ok": true,
+  "detail": "14 vs 14"
+ },
+ {
+  "where": "1680 Original: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "1 Original 14 queries in 1 batch 5 still to reply"
+ },
+ {
+  "where": "1680 Prologue cut: its blocks hold its sent",
+  "ok": true,
+  "detail": "12 vs 12"
+ },
+ {
+  "where": "1680 Prologue cut: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "2 Prologue cut 12 queries in 1 batch 4 still to reply"
+ },
+ {
+  "where": "1680 Fast-paced opening: its blocks hold its sent",
+  "ok": true,
+  "detail": "9 vs 9"
+ },
+ {
+  "where": "1680 Fast-paced opening: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "3 Fast-paced opening 9 queries in 1 batch 5 still to reply"
+ },
+ {
+  "where": "1680 World-building first: its blocks hold its sent",
+  "ok": true,
+  "detail": "6 vs 6"
+ },
+ {
+  "where": "1680 World-building first: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "4 World-building first 6 queries in 1 batch 1 still to reply"
+ },
+ {
+  "where": "1680 Dual timeline: its blocks hold its sent",
+  "ok": true,
+  "detail": "0 vs 0"
+ },
+ {
+  "where": "1680 the block is expanded and the panel is open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 the open version is unchanged",
+  "ok": true,
+  "detail": "vv7-ms-bv-4 → vv7-ms-bv-4"
+ },
+ {
+  "where": "1680 no write",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 Escape closes the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 Original: list card \"1 of 14 asked for more\"",
+  "ok": true,
+  "detail": "1 Original Where you started 1 of 14 asked for more"
+ },
+ {
+  "where": "1288 Original: What came back",
+  "ok": true,
+  "detail": "What came back 1 of 14 asked for more 9 replied, 5 still to reply Some interest Replied 9 Asked for more 1 Asked for the full 0"
+ },
+ {
+  "where": "1288 Original: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 14 agents | See all 14 in the Query Centre"
+ },
+ {
+  "where": "1288 Prologue cut: list card \"3 of 12 asked for more\"",
+  "ok": true,
+  "detail": "2 Prologue cut 2 changes from Original 3 of 12 asked for more"
+ },
+ {
+  "where": "1288 Prologue cut: What came back",
+  "ok": true,
+  "detail": "What came back 3 of 12 asked for more 8 replied, 4 still to reply Some interest Replied 8 Asked for more 3 Asked for the full 1"
+ },
+ {
+  "where": "1288 Prologue cut: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 12 agents | See all 12 in the Query Centre"
+ },
+ {
+  "where": "1288 Fast-paced opening: list card \"3 of 9 asked for more\"",
+  "ok": true,
+  "detail": "3 Fast-paced opening In use 3 changes from Prologue cut 3 of 9 asked for more"
+ },
+ {
+  "where": "1288 Fast-paced opening: What came back",
+  "ok": true,
+  "detail": "What came back 3 of 9 asked for more 4 replied, 5 still to reply This is working Most asked for more Replied 4 Asked for more 3 Asked for the full 1"
+ },
+ {
+  "where": "1288 Fast-paced opening: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 9 agents | See all 9 in the Query Centre"
+ },
+ {
+  "where": "1288 World-building first: list card \"0 of 6 asked for more\"",
+  "ok": true,
+  "detail": "4 World-building first 1 change from Original 0 of 6 asked for more"
+ },
+ {
+  "where": "1288 World-building first: What came back",
+  "ok": true,
+  "detail": "What came back 0 of 6 asked for more 5 replied, 1 still to reply Not landing yet Replied 5 Asked for more 0 Asked for the full 0"
+ },
+ {
+  "where": "1288 World-building first: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with 6 agents | See all 6 in the Query Centre"
+ },
+ {
+  "where": "1288 Dual timeline: list card \"Not sent yet\"",
+  "ok": true,
+  "detail": "5 Dual timeline 1 change from Fast-paced opening Not sent yet"
+ },
+ {
+  "where": "1288 Dual timeline: What came back",
+  "ok": true,
+  "detail": "What came back Not sent yet. Pick Dual timeline when you log a query and it shows up here."
+ },
+ {
+  "where": "1288 Dual timeline: \"{n} agents\" and \"See all {n}\" = sent",
+  "ok": true,
+  "detail": "Queries it’s gone with | "
+ },
+ {
+  "where": "1288 archived Present tense: list card",
+  "ok": true,
+  "detail": "6 Present tense 1 change from Prologue cut 1 of 5 asked for more"
+ },
+ {
+  "where": "1288 archived Present tense: Bring back is the only button",
+  "ok": true,
+  "detail": "Bring back"
+ },
+ {
+  "where": "1288 a performance row per version",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "where": "1288 Original: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-0\",\"sent\":14,\"replied\":9,\"more\":1,\"t\":\"Original Version 1 · where you started 14 9 1 of 14 Some interest\"}"
+ },
+ {
+  "where": "1288 Prologue cut: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-1\",\"sent\":12,\"replied\":8,\"more\":3,\"t\":\"Prologue cut Version 2 · 2 changes from Original 12 8 3 of 12 Some interest\"}"
+ },
+ {
+  "where": "1288 Fast-paced opening: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-2\",\"sent\":9,\"replied\":4,\"more\":3,\"t\":\"Fast-paced opening In use Version 3 · 3 changes from Prologue cut 9 4 3 of 9 This is working Most asked for more\"}"
+ },
+ {
+  "where": "1288 World-building first: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-3\",\"sent\":6,\"replied\":5,\"more\":0,\"t\":\"World-building first Version 4 · 1 change from Original 6 5 0 of 6 Not landing yet\"}"
+ },
+ {
+  "where": "1288 Dual timeline: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-4\",\"sent\":0,\"replied\":0,\"more\":0,\"t\":\"Dual timeline Version 5 · 1 change from Fast-paced opening 0 – – Not sent yet\"}"
+ },
+ {
+  "where": "1288 Present tense: performance figures",
+  "ok": true,
+  "detail": "{\"id\":\"vv7-ms-bv-5\",\"sent\":5,\"replied\":3,\"more\":1,\"t\":\"Present tense Archived Version 6 · 1 change from Prologue cut 5 3 1 of 5 Too early to say\"}"
+ },
+ {
+  "where": "1288 the performance line",
+  "ok": true,
+  "detail": "46 queries sent with a version, 8 asked for more"
+ },
+ {
+  "where": "1288 blocks drawn = the line's batches",
+  "ok": true,
+  "detail": "4 vs 4"
+ },
+ {
+  "where": "1288 blocks with replies to come = the line's",
+  "ok": true,
+  "detail": "4 vs 4"
+ },
+ {
+  "where": "1288 Original: its blocks hold its sent",
+  "ok": true,
+  "detail": "14 vs 14"
+ },
+ {
+  "where": "1288 Original: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "1 Original 14 queries in 1 batch 5 still to reply"
+ },
+ {
+  "where": "1288 Prologue cut: its blocks hold its sent",
+  "ok": true,
+  "detail": "12 vs 12"
+ },
+ {
+  "where": "1288 Prologue cut: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "2 Prologue cut 12 queries in 1 batch 4 still to reply"
+ },
+ {
+  "where": "1288 Fast-paced opening: its blocks hold its sent",
+  "ok": true,
+  "detail": "9 vs 9"
+ },
+ {
+  "where": "1288 Fast-paced opening: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "3 Fast-paced opening 9 queries in 1 batch 5 still to reply"
+ },
+ {
+  "where": "1288 World-building first: its blocks hold its sent",
+  "ok": true,
+  "detail": "6 vs 6"
+ },
+ {
+  "where": "1288 World-building first: \"{n} queries in {b} batches\"",
+  "ok": true,
+  "detail": "4 World-building first 6 queries in 1 batch 1 still to reply"
+ },
+ {
+  "where": "1288 Dual timeline: its blocks hold its sent",
+  "ok": true,
+  "detail": "0 vs 0"
+ },
+ {
+  "where": "1288 the block is expanded and the panel is open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 the open version is unchanged",
+  "ok": true,
+  "detail": "vv7-ms-bv-4 → vv7-ms-bv-4"
+ },
+ {
+  "where": "1288 no write",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 Escape closes the panel",
+  "ok": true,
+  "detail": ""
+ }
+]
