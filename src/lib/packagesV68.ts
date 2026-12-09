@@ -26,7 +26,6 @@ export const RETIRED = "Retired";
 export const IN_IT_HEADING = "What’s in it";
 export const SAMPLE_LABEL = "Sample taken from";
 export const LETTER_LABEL = "Query letter";
-export const ASKS_LABEL = "If an agent asks";
 export const COPIED_LABEL = "Copied from";
 export const OPEN = "Open";
 export const CHANGE = "Change";

@@ -6,13 +6,14 @@
  * winning as they do in the reference, only the classes on screen) — the page rebuilt clean. Loaded after pk65.css and
  * pk67.css. Everything is under `.pk65`, the page root. Colours are the reference's named values and STAGE_COLOURS.
  *
- * What sticks: the list (v65's rule: 16px down, scrolling itself when taller than the window) and, new, the open
- * package's header (at the top of the scroll area). The heading, "My packages", the tabs row and the hawk scroll away.
+ * What sticks (v69): only the list (60px down, clear of the slim heading bar; scrolling itself when taller than the
+ * window) and the slim heading bar, which shows once the page heading has scrolled away. The open package's header no
+ * longer sticks. The heading, "My packages", the tabs row and the hawk scroll away.
  * ⚠️ brand.tsx names bare p / span / div / button as the body face and h1–h3 as the heading face (!important): the v68
  *    parts take Source Serif 4 here, the headings with !important. Day one and How it works are not reached.
  */
 
-/* ══ the face: Source Serif 4 on every v68 part; Special Elite only on the h1 ══ */
+/* ══ the face: Source Serif 4 on every v68 part; Special Elite only on the h1, the open package's name and the slim bar's title ══ */
 .pk65 :is(.pk68-top, .pk68-h2, .pk68-tr, .pk68-card, .pk67-pf) { font-family: var(--sp-serif); color: var(--sp-ink); }
 .pk65 :is(.pk68-top, .pk68-tr, .pk68-card, .pk67-pf) :is(p, span, div, button, em, b, i, dt, dd, li, a) { font-family: inherit; }
 .pk65 :is(.pk68-card, .pk67-pf, .pk68-tr) :is(h2, h3) { font-family: var(--sp-serif) !important; letter-spacing: 0 !important; text-transform: none; }
@@ -31,6 +32,10 @@
 /* ⚠️ `.ql5p :is(h1, h2, h3, h4, p):not(.qc1531-hd *) { margin: 0 }` (0,2,1) wraps this page and outranks `.pk65 .x`
    (0,2,0): every h2 / p here that keeps a margin names its class twice (measured: pk68.measure C2's "mineRules"). */
 .pk65 .pk68-h2.pk68-h2 { margin: 34px 0 0; font: 600 18px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
+/* v69: Package performance scrolls "My packages" to 60px down, just under where the slim heading bar sits: 48px here plus
+   the scroller's own 12px `scroll-padding-top` (workspacePageGrid.css), which adds to every landing (measured: 60 alone
+   landed at 72) */
+.pk65 .pk68-h2 { scroll-margin-top: 48px; }
 
 /* ══ buttons ("v93" `.z-btn`) ══ */
 .pk65 .pk68-btn {
@@ -71,22 +76,22 @@
 .pk65 .pk68-how:hover { color: var(--sp-anthracite); text-decoration: underline; text-underline-offset: 3px; }
 .pk65 .pk68-how:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 4px; }
 
-/* ══ the one workspace card ("v93" `.z-card`, `.z-split`; "v98" 316px) — 46px under the tabs line ══
-   The hawk is the card's child, so nothing inside the card can move it: 22px in from its right edge, its top 36px above
-   the card's top edge, 132px tall, so its feet stand on the header's bottom edge (36 + 96 = 132). Not flipped. */
+/* ══ the one workspace card ("v93" `.z-card`, `.z-split`; "v98" 316px) — v69 ("v102"): 42px under the tabs line ══
+   The hawk is the card's child, so nothing inside the card can move it: 22px in from its right edge, its top 26px above
+   the card's top edge, 138px tall, so its feet stand on the header's bottom edge (26 + 112 = 138). Not flipped. */
 .pk65 .pk68-card {
-  position: relative; display: grid; grid-template-columns: 316px minmax(0, 1fr); margin-top: 46px;
+  position: relative; display: grid; grid-template-columns: 316px minmax(0, 1fr); margin-top: 42px;
   background: #fff; border: 1px solid #e7e0d5; border-radius: 12px;
 }
 .pk65 .pk68-hk {
-  position: absolute; z-index: 4; right: 22px; top: -36px; width: auto; height: 132px; margin: 0; pointer-events: none; user-select: none;
+  position: absolute; z-index: 4; right: 22px; top: -26px; width: auto; height: 138px; margin: 0; pointer-events: none; user-select: none;
 }
 
 /* ══ the list pane: pale blue-grey, cards ("v98", "v101") ══ */
 .pk65 .pk68-lp { min-width: 0; background: #eff2f5; border-right: 1px solid #dfe4ea; border-radius: 11px 0 0 11px; }
 .pk65 .pk68-li {
   display: grid; gap: 8px; align-content: start; padding: 12px;
-  position: sticky; top: 16px; max-height: calc(var(--wpg-port-h, 100vh) - 32px); overflow-y: auto; overscroll-behavior: contain;
+  position: sticky; top: 60px; max-height: calc(var(--wpg-port-h, 100vh) - 76px); overflow-y: auto; overscroll-behavior: contain;
 }
 .pk65 .pk68-row {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 12px; width: 100%; padding: 12px 14px;
@@ -132,14 +137,16 @@
 
 /* ══ the open package ══ */
 .pk65 .pk68-work, .pk65 .pk68-op { min-width: 0; }
-/* the header: the Dashboard's sand (`d2-tone--sand`), always 96px, two rows; it sticks to the top of the scroll area */
+/* the header: the Dashboard's sand (`d2-tone--sand`), two rows; v69 ("v102", "v104"): exactly 112px for every package
+   (16px top and bottom, 12px between the rows) and no longer sticky */
 .pk65 .pk68-dh {
-  position: sticky; top: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 96px; box-sizing: border-box;
-  padding: 14px 130px 14px 24px; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; border-radius: 0 11px 0 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 12px; height: 112px; box-sizing: border-box;
+  padding: 16px 130px 16px 24px; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; border-radius: 0 11px 0 0;
 }
 .pk65 .pk68-dh-1 { display: flex; align-items: center; gap: 10px; min-width: 0; }
+/* v69: the name in Special Elite 400 26px, one line, ellipsis (the reference's 3px lifts the typewriter face's baseline) */
 .pk65 .pk68-dh .pk68-name {
-  min-width: 0; margin: 0; font: 600 19px/1.25 var(--sp-serif) !important; color: var(--sp-ink) !important;
+  min-width: 0; margin: 0; padding-top: 3px; font: 400 26px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pk65 .pk68-da { display: flex; gap: 8px; flex-wrap: nowrap; }
@@ -151,7 +158,10 @@
 .pk65 .pk68-sh { display: flex; align-items: baseline; justify-content: space-between; }
 .pk65 .pk68-sh > span { font-size: 13px; color: #6b6058; }
 /* "What's in it": the icon tile, the label over the value, the link */
-.pk65 .pk68-dl { margin: 8px 0 0; }
+.pk65 .pk68-dl { margin: 0; }
+/* v69 ("v104" `.z-grp`): the two group labels, 13px semi-bold muted; the class twice against .ql5p's margin reset */
+.pk65 .pk68-grp.pk68-grp { margin: 14px 0 2px; font: 600 13px/1.3 var(--sp-serif); color: #6b6058; }
+.pk65 .pk68-sec > h3 + .pk68-grp.pk68-grp { margin-top: 10px; }
 .pk65 .pk68-kv { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 10px 0; }
 .pk65 .pk68-kv + .pk68-kv { border-top: 1px solid #f0eae0; }
 .pk65 .pk68-ki { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--sp-anthracite); color: #fff; }
@@ -240,6 +250,26 @@
   .pk65 .pk68-hk { display: none; }
   .pk65 .pk68-lp { border-right: 0; border-bottom: 1px solid #dfe4ea; border-radius: 11px 11px 0 0; }
   .pk65 .pk68-li { position: static; max-height: none; overflow: visible; }
-  .pk65 .pk68-dh { position: relative; padding-right: 24px; border-radius: 0; }
+  .pk65 .pk68-dh { height: auto; min-height: 112px; padding-right: 24px; border-radius: 0; }
   .pk65 .pk68-da { flex-wrap: wrap; }
 }
+
+/* ══ v69 ("v104" `.z-slim`): the slim heading bar ══
+   Once the page heading has scrolled out of view (Pk69Slim watches it), a 52px bar at the top of the scroll area: the
+   title in Special Elite 19px, a compact "+ New package" (32px), the page ground, a hairline under it, the full width of
+   the sheet (its ::before reaches out over the page's side margins, pk65Margins). It fades in over 160ms. It takes no
+   room (height 0). While hidden it is `inert` (not focusable) and takes no pointer. */
+.pk65 .pk69-slim { position: sticky; top: 0; z-index: 30; height: 0; pointer-events: none; }
+.pk65 .pk69-slim > div {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; box-sizing: border-box;
+  background: var(--ws-ground-cool); border-bottom: 1px solid #e7e0d5; opacity: 0; transform: translateY(-8px); transition: opacity .16s, transform .16s;
+}
+.pk65 .pk69-slim > div::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * clamp(24px, 12.5vw, 160px)) -1px;
+  background: var(--ws-ground-cool); border-bottom: 1px solid #e7e0d5;
+}
+.pk65 .pk69-slim.is-on > div { opacity: 1; transform: none; pointer-events: auto; }
+.pk65 .pk69-slim b { padding-top: 3px; font: 400 19px/1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink); white-space: nowrap; }
+.pk65 .pk69-slim .pk68-btn { height: 32px; padding-inline: 12px; font-size: 13.5px; }
+@media (max-width: 767px) { .pk65 .pk69-slim > div::before { inset: 0 0 -1px; } }
+@media (prefers-reduced-motion: reduce) { .pk65 .pk69-slim > div { transition: none; transform: none; } }
