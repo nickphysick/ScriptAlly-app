@@ -229,10 +229,10 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     const id = await act.copy(p);
     if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(); }
   };
-  /* v68.1: New package saves everything in one write (usePk62Actions `createWith`); on success the drawer closes, the
+  /* v68.1: New package saves everything in one write (usePk62Actions `createPackage`); on success the drawer closes, the
      Live tab shows and the new package is open. `?new=1&version=` preselects the version in the drawer. */
   const onSaveNew = async (x: NewDraft) => {
-    const id = await act.createWith(x);
+    const id = await act.createPackage(x, true);
     if (!id) return false;
     setWithVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk();
     return true;
