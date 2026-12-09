@@ -6,8 +6,8 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  V14, batchColumns, batchTrackingLine, changesFromLine, metaLine, ofAsked, panelHead, panelLine, perfLine, perfOrder,
-  perfVersionLine, repliedLine, rowBatchesLine, seeResultsLine, unrecordedLine, verdictOf14,
+  V14, batchTrackingLine, changesFromLine, metaLine, ofAsked, panelHead, panelLine, perfLine, perfOrder,
+  perfVersionLine, repliedLine, rowBatchesLine, unrecordedLine, verdictOf14,
 } from "./versionsV14";
 
 describe("Versions v14 words", () => {
@@ -28,7 +28,6 @@ describe("Versions v14 words", () => {
     expect(rowBatchesLine(6, 2)).toBe("6 queries in 2 batches");
     expect(panelHead(3, "3–9 Oct", "Dual timeline")).toBe("3 queries sent 3–9 Oct with Dual timeline");
     expect(panelLine(2, 1, 1)).toBe("2 replied · 1 asked for more · 1 still to reply");
-    expect(seeResultsLine("Dual timeline")).toBe("See all of Dual timeline’s results");
     expect(metaLine(2, "82,000", "3 Mar")).toContain("Version 2 · 82,000 words · saved 3 Mar");
   });
 });
@@ -58,13 +57,3 @@ describe("Version performance's order", () => {
   });
 });
 
-describe("Batch tracking's columns", () => {
-  const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((label, i) => ({ key: 100 + i, label }));
-  it("quiet months are narrow and a run of them merges; this month is never quiet", () => {
-    const cols = batchColumns(months, new Set([100, 104]), 106);
-    expect(cols.map((c) => [c.label, c.quiet, c.now])).toEqual([
-      ["Jun", false, false], ["Jul–Sep", true, false], ["Oct", false, false], ["Nov", true, false], ["Dec", false, true],
-    ]);
-    expect(cols[1].to).toBe(103);
-  });
-});

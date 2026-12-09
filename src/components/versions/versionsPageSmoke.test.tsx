@@ -90,8 +90,8 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(h).toMatch(/data-vv11="name">Dual timeline</);
     expect(h).not.toMatch(/>The changes</);
     const boxes = [...h.matchAll(/data-vv11="box" data-box="([a-z]+)"/g)].map((m) => m[1]);
-    expect(boxes).toEqual(["changes", "samples", "replies", "queries"]);
-    ["What changed", "Samples sent", "What came back", "Queries it’s gone with", "1 change from Original", "+ Add a change", "Started from"].forEach((x) => expect(t).toContain(x));
+    expect(boxes).toEqual(["changes", "seen", "replies", "queries"]);
+    ["What changed", "What agents have seen", "What came back", "Queries it’s gone with", "1 change from Original", "+ Add a change", "Started from"].forEach((x) => expect(t).toContain(x));
     expect(t).toContain("New version from this");
     expect(t).not.toContain("Use for new queries");
     /* Version performance (two versions have gone out), then Batch tracking (three live) */
@@ -102,10 +102,27 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(h).toContain('data-vv14="batches"');
     expect(t).toContain("Batch tracking");
     expect((h.match(/data-vv11="batch-row"/g) ?? []).length).toBe(3);
+    /* Versions v15: Batch tracking is the timeline (no month grid), with its key; the slim header waits, hidden, at the top */
+    expect(h).toContain('data-vv15="timeline"');
+    expect(h).not.toContain("v14-bg-h");
+    ["Each square is one query", "Asked for the full", "Asked for a partial", "Still to reply", "Passed"].forEach((x) => expect(t).toContain(x));
+    expect(h).toContain('data-vv15="slim" data-on="false"');
+    expect(h.indexOf('data-vv15="slim"')).toBeLessThan(h.indexOf('data-vv14="head"'));
     expect(h.indexOf('data-vv11="workspace"')).toBeLessThan(h.indexOf('data-vv14="perf"'));
     expect(h.indexOf('data-vv14="perf"')).toBeLessThan(h.indexOf('data-vv14="batches"'));
     expect(t).not.toContain("When they went and where they're at");
     expect(h).not.toContain("data-vv6");
+  });
+  it("Versions v15: How it works is a slide-in, so `?how=1` no longer swaps the landing page in for a writer with versions; the page footer in all three states", () => {
+    state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1])], queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" })] };
+    const h = render("/manuscripts/versions?how=1");
+    expect(h).not.toContain('data-vv12="landing"');
+    expect(h).toContain('data-vv11="workspace"');
+    expect(h).toMatch(/data-vv12="how"[^>]*>.*How it works</);
+    const foot = (x: string) => /data-vv15="foot"/.test(x) && /© \d{4} QueryHawk/.test(text(x)) && ["Help centre", "Privacy", "Terms"].every((w) => text(x).includes(w));
+    expect(foot(h), "with versions").toBe(true);
+    state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [] };
+    expect(foot(render()), "day one").toBe(true);
   });
   it("two versions: a card each, Archive on the one not in use, no Archive on Original; no performance (one sent), no Batch tracking needed", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };

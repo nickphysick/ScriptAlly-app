@@ -1,0 +1,172 @@
+[
+ {
+  "where": "1680 Original: rows = different samples sent (4)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Original: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 92,000 have been seen by at least one agent"
+ },
+ {
+  "where": "1680 Original: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Original: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Prologue cut: rows = different samples sent (5)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Prologue cut: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,500 have been seen by at least one agent. 1 agent has the full manuscript"
+ },
+ {
+  "where": "1680 Prologue cut: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Prologue cut: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Fast-paced opening: rows = different samples sent (5)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Fast-paced opening: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript"
+ },
+ {
+  "where": "1680 Fast-paced opening: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1680 Fast-paced opening: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1680 World-building first: rows = different samples sent (3)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1680 World-building first: the sentence's figure = the longest partial (9600)",
+  "ok": true,
+  "detail": "About the first 9,600 words of 93,200 have been seen by at least one agent"
+ },
+ {
+  "where": "1680 World-building first: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1680 World-building first: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1680 Dual timeline: nothing sent",
+  "ok": true,
+  "detail": "Nothing sent yet. Once Dual timeline goes out with a query, this shows how much of it agents have seen."
+ },
+ {
+  "where": "1288 Original: rows = different samples sent (4)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Original: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 92,000 have been seen by at least one agent"
+ },
+ {
+  "where": "1288 Original: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Original: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":4},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Prologue cut: rows = different samples sent (5)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Prologue cut: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,500 have been seen by at least one agent. 1 agent has the full manuscript"
+ },
+ {
+  "where": "1288 Prologue cut: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Prologue cut: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":4},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":4},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89500\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Fast-paced opening: rows = different samples sent (5)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Fast-paced opening: the sentence's figure = the longest partial (12500)",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript"
+ },
+ {
+  "where": "1288 Fast-paced opening: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1288 Fast-paced opening: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":3},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2},{\"t\":\"First 50 pages\",\"w\":\"12500\",\"n\":1},{\"t\":\"Full manuscript\",\"w\":\"89100\",\"n\":1}]"
+ },
+ {
+  "where": "1288 World-building first: rows = different samples sent (3)",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1288 World-building first: the sentence's figure = the longest partial (9600)",
+  "ok": true,
+  "detail": "About the first 9,600 words of 93,200 have been seen by at least one agent"
+ },
+ {
+  "where": "1288 World-building first: shortest first, the full last",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1288 World-building first: the rows' sends add up",
+  "ok": true,
+  "detail": "[{\"t\":\"First 10 pages\",\"w\":\"2500\",\"n\":2},{\"t\":\"First 5,000 words\",\"w\":\"5000\",\"n\":2},{\"t\":\"First 3 chapters\",\"w\":\"9600\",\"n\":2}]"
+ },
+ {
+  "where": "1288 Dual timeline: nothing sent",
+  "ok": true,
+  "detail": "Nothing sent yet. Once Dual timeline goes out with a query, this shows how much of it agents have seen."
+ }
+]

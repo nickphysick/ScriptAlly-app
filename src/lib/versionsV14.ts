@@ -13,7 +13,7 @@
  *    lands, Versions should call its function instead.
  */
 import { VERDICT_MIN_REPLIES, isWorking } from "./packagesV62";
-import { plural, type MonthCol } from "./versionsV11";
+import { plural } from "./versionsV11";
 
 export const V14 = {
   title: "Versions",
@@ -39,7 +39,6 @@ export const V14 = {
   startedFrom: "Started from",
   addChange: "+ Add a change",
   originalNote: "This is the manuscript before any changes. Every other version starts from it.",
-  samples: "Samples sent",
   cameBack: "What came back",
   askedForMore: "asked for more",
   most: "Most asked for more",
@@ -50,7 +49,6 @@ export const V14 = {
   perf: "Version performance",
   perfCols: ["Version", "Sent", "Replied", "Asked for more", "What came back", "So far"] as const,
   batches: "Batch tracking",
-  thisMonth: "This month",
   words: "words",
 } as const;
 
@@ -85,12 +83,9 @@ export const rowBatchesLine = (n: number, b: number): string => `${plural(n, "qu
 /** "{k} still to reply" */
 export const stillLine = (k: number): string => `${k} still to reply`;
 /** a block's "{k} asked for more" / "{k} to reply" */
-export const blockMore = (k: number): string => `${k} asked for more`;
-export const blockWait = (k: number): string => `${k} to reply`;
 /** the batch panel's heading and line */
 export const panelHead = (n: number, dates: string, name: string): string => `${plural(n, "query", "queries")} sent ${dates} with ${name}`;
 export const panelLine = (r: number, m: number, k: number): string => `${r} replied · ${m} asked for more · ${k} still to reply`;
-export const seeResultsLine = (name: string): string => `See all of ${name}’s results`;
 
 /* ══ the verdict chip (brief §6) ═══════════════════════════════════════════════════════════════════════════════════ */
 export type VerdictKey = "early" | "working" | "some" | "not";
@@ -118,23 +113,4 @@ export function perfOrder<T>(rows: readonly T[], k: PerfSort, fig: (x: T) => Per
     const fa = fig(a), fb = fig(b);
     return key(fb) - key(fa) || fb.sent - fa.sent || fa.n - fb.n;
   });
-}
-
-/* ══ Batch tracking's columns (brief §8) ═══════════════════════════════════════════════════════════════════════════ */
-export interface Col14 { key: number; to: number; label: string; quiet: boolean; now: boolean }
-/**
- * A month with no version saved and no batch sent is quiet (a narrow column); a run of quiet months is one column
- * labelled with its first and last ("Aug–Sep"). The current month is never quiet.
- */
-export function batchColumns(months: readonly MonthCol[], active: ReadonlySet<number>, nowKey: number): Col14[] {
-  const out: Col14[] = [];
-  for (const m of months) {
-    const quiet = !active.has(m.key) && m.key !== nowKey;
-    const last = out[out.length - 1];
-    if (quiet && last?.quiet) {
-      last.to = m.key;
-      last.label = `${last.label.split("–")[0]}–${m.label}`;
-    } else out.push({ key: m.key, to: m.key, label: m.label, quiet, now: m.key === nowKey });
-  }
-  return out;
 }

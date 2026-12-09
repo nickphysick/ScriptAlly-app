@@ -9,7 +9,7 @@ import { QueryStatus, type Query } from "../types";
 import type { AnalyticsRow } from "./analytics";
 import type { V2Version } from "./bookVersions";
 import {
-  batchRange, batchesLine, batchesOf, changesFrom, displayNumbers, firstMonthDay, liveParent, monthColumns, mostAskedForMore,
+  batchRange, batchesLine, batchesOf, changesFrom, displayNumbers, firstMonthDay, liveParent, mostAskedForMore,
   plainOrder, treeOrder, versionsLine,
 } from "./versionsV11";
 
@@ -77,9 +77,7 @@ describe("batches by month", () => {
     expect(versionsLine(1, "The Salt Road")).toBe("1 version of The Salt Road");
     expect(changesFrom(1, "Original")).toBe("1 change from Original");
   });
-  it("months run from the first to the last, short names", () => {
-    expect(monthColumns("2026-05-12", "2026-12-06").map((m) => m.label)).toEqual(["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
-    expect(monthColumns("2025-12-01", "2026-01-31").map((m) => m.label)).toEqual(["Dec", "Jan"]);
+  it("the line starts at the earliest save or batch", () => {
     expect(firstMonthDay(["2026-07-03", "2026-05-12"], ["2026-06-01"], "2026-12-06")).toBe("2026-05-12");
   });
 });

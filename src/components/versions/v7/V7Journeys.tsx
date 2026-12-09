@@ -23,13 +23,14 @@ import { Disc } from "./V7Parts";
 
 /* ══ the journey shell — COPIED from letters/v5/LetterJourneys.tsx (`Shell`, `useLeave`) ═══════════════════════════ */
 export const Shell: React.FC<{
-  h1: string; h2: string; data: string; leaveAsk: boolean; onX: () => void; onKeep: () => void; onLeave: () => void;
+  /** h2: the blush second line; Versions v15 drops it from the New version panel (absent: one heading line) */
+  h1: string; h2?: string; data: string; leaveAsk: boolean; onX: () => void; onKeep: () => void; onLeave: () => void;
   shakeRef: React.RefObject<HTMLDivElement | null>; foot: React.ReactNode; children: React.ReactNode;
 }> = (p) => (
   <div ref={p.shakeRef} className="laq ql5j ql5s v7j" data-vv7j={p.data}>
     <div className="laq-in">
       <div className="laq-top">
-        <FlowHead title={<>{p.h1}<span className="is-c br" data-vv7j="head-2">{p.h2}</span></>} titleKey={`${p.h1}|${p.h2}`}
+        <FlowHead title={p.h2 ? <>{p.h1}<span className="is-c br" data-vv7j="head-2">{p.h2}</span></> : p.h1} titleKey={`${p.h1}|${p.h2 ?? ""}`}
           mark={<img className="flh-m ql5j-art" src={ARCHIVIST} alt="" width={52} height={52} />}
           onClose={p.onX} data={{ "data-vv7j": "head" }} closeData={{ "data-vv7j": "close" }} />
       </div>

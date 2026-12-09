@@ -24,14 +24,15 @@ import { MAX_CHANGES, MAX_CHANGE_LEN, MAX_VERSION_NAME, type EditVersionInput, t
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { counts, type VersionFacts } from "../../../lib/versionsV2";
 import { factsCounts } from "../../../lib/versionsV6";
-import { addChanges, pastedChanges, samplesSent } from "../../../lib/versionsV8";
+import { addChanges, pastedChanges } from "../../../lib/versionsV8";
+import { V15, seenOf } from "../../../lib/versionsV15";
+import { V15Seen } from "../v15/V15Seen";
 import { sentDayOf, type ListRow } from "../../../lib/versionsV11";
 import {
   V14, agentsLine, changesFromLine, metaLine, notSentLine, ofAsked, repliedLine, seeAllLine, unrecordedLine, verdictOf14,
 } from "../../../lib/versionsV14";
 import { RESULT_GROUPS, RESULT_LABEL, resultGroupOf, type ResultGroup } from "../../../lib/queryLetters";
 import { STAGE_COLOURS } from "../../../lib/stageColours";
-import { chipIcon } from "../../queries/centre/QcBubble152";
 import { I, Postmark, StagePill } from "../../letters/v5/LettersV5";
 import { I6, UsePill } from "../../letters/v6/LettersV6";
 import { GROUP_STAGE } from "../../packages/v63/Pk63Chart";
@@ -175,7 +176,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
   const words = wordsOf(v, ms);
   /* Withdrawn left out (v2's `counts`), so the table's {n} is the figure's sent; f.all is newest first */
   const listed = f.all.filter(counts);
-  const samples = samplesSent(listed, p.rows as Map<string, AnalyticsRow>);
+  const seen = seenOf(listed, p.rows, words);
 
   /* ── name and word count, edited in the header ── */
   const [editing, setEditing] = useState(false);
@@ -272,11 +273,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
     )}
   </>);
 
-  const samplesBody = samples.length ? (
-    <ul className="v14-sml" aria-label={`Samples sent with ${v.name}`} data-vv8="samples">
-      {samples.map((s) => <li key={s.label} data-vv8="sample"><i aria-hidden="true">{chipIcon(s.icon, 16)}</i><span data-vv8="sample-label">{s.label}</span><b data-vv8="sample-n">{s.n}</b></li>)}
-    </ul>
-  ) : <p className="v14-none" data-vv8="samples-none">None yet.</p>;
+  const seenBody = <V15Seen s={seen} total={words} name={v.name} />;
 
   const back = c.sent ? (
     <div className="v14-res" data-vv14="came-back">
@@ -337,7 +334,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
         {p.stamp ? <Postmark key={p.stamp.n} word={p.stamp.word} className="v14-post" /> : null}
       </div>
       {sec("changes", V14.whatChanged, changes, v.original ? null : `${v.changes.length} ${v.changes.length === 1 ? "change" : "changes"}`)}
-      {sec("samples", V14.samples, samplesBody)}
+      {sec("seen", V15.seen, seenBody, listed.length ? agentsLine(listed.length) : null)}
       {sec("replies", V14.cameBack, back)}
       {sec("queries", V14.goneWith, table, listed.length ? agentsLine(listed.length) : null)}
     </section>

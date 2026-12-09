@@ -28,6 +28,7 @@ import { I } from "../../letters/v5/LettersV5";
 import { commas } from "../v2Bits";
 import { Disc } from "../v7/V7Parts";
 import { Shell, useLeave } from "../v7/V7Journeys";
+import { V15 } from "../../../lib/versionsV15";
 import { Info } from "../v8/V8Parts";
 
 export interface ComposerDraft {
@@ -114,7 +115,7 @@ export const V9NewVersion: React.FC<V9NewVersionProps> = ({ ms, m, earlier, draf
     clearErr();
   };
   return (
-    <Shell h1={first ? "Create your first version" : "Create another"} h2="Save a new version of your manuscript here." data="new"
+    <Shell h1={first ? V15.firstPanel : V15.newPanel} data="new"
       leaveAsk={ask} shakeRef={shakeRef} onX={tryClose} onKeep={() => setAsk(false)} onLeave={onClose}
       foot={<>
         <button type="button" className="laq-lnk" data-vv7j="cancel" onClick={tryClose}>Cancel</button>

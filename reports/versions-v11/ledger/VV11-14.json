@@ -12,10 +12,10 @@
  {
   "where": "a tile per version, the new one selected and open",
   "ok": true,
-  "detail": "[\"bv-26obmrplmxdspgn8\",\"bv-dd3lhrd0mxdspgn8\"]"
+  "detail": "[\"bv-q62c7p1smxg08u4o\",\"bv-9vvkngnxmxg08u4m\"]"
  },
  {
-  "where": "\"Your versions\" shows \"2 live\"",
+  "where": "the Live tab shows \"2\"",
   "ok": true,
   "detail": ""
  },
@@ -30,7 +30,7 @@
   "detail": ""
  },
  {
-  "where": "\"Your versions\" shows \"1 live\"",
+  "where": "the Live tab shows \"1\"",
   "ok": true,
   "detail": ""
  },

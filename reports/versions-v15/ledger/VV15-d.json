@@ -1,0 +1,82 @@
+[
+ {
+  "where": "1680 stack 0: the batch opens",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-0\",\"pfirst\":\"2026-03-01\",\"under\":true,\"link\":\"See all results for Original\"}"
+ },
+ {
+  "where": "1680 stack 0: under its own row",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-0\",\"pfirst\":\"2026-03-01\",\"under\":true,\"link\":\"See all results for Original\"}"
+ },
+ {
+  "where": "1680 stack 0: \"See all results for …\"",
+  "ok": true,
+  "detail": "See all results for Original"
+ },
+ {
+  "where": "1680 stack 0: Escape closes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 stack 3: the batch opens",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-3\",\"pfirst\":\"2026-07-21\",\"under\":true,\"link\":\"See all results for World-building first\"}"
+ },
+ {
+  "where": "1680 stack 3: under its own row",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-3\",\"pfirst\":\"2026-07-21\",\"under\":true,\"link\":\"See all results for World-building first\"}"
+ },
+ {
+  "where": "1680 stack 3: \"See all results for …\"",
+  "ok": true,
+  "detail": "See all results for World-building first"
+ },
+ {
+  "where": "1680 stack 3: Escape closes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 stack 0: the batch opens",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-0\",\"pfirst\":\"2026-03-01\",\"under\":true,\"link\":\"See all results for Original\"}"
+ },
+ {
+  "where": "1288 stack 0: under its own row",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-0\",\"pfirst\":\"2026-03-01\",\"under\":true,\"link\":\"See all results for Original\"}"
+ },
+ {
+  "where": "1288 stack 0: \"See all results for …\"",
+  "ok": true,
+  "detail": "See all results for Original"
+ },
+ {
+  "where": "1288 stack 0: Escape closes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 stack 3: the batch opens",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-3\",\"pfirst\":\"2026-07-21\",\"under\":true,\"link\":\"See all results for World-building first\"}"
+ },
+ {
+  "where": "1288 stack 3: under its own row",
+  "ok": true,
+  "detail": "{\"open\":true,\"pid\":\"vv7-ms-bv-3\",\"pfirst\":\"2026-07-21\",\"under\":true,\"link\":\"See all results for World-building first\"}"
+ },
+ {
+  "where": "1288 stack 3: \"See all results for …\"",
+  "ok": true,
+  "detail": "See all results for World-building first"
+ },
+ {
+  "where": "1288 stack 3: Escape closes it",
+  "ok": true,
+  "detail": ""
+ }
+]

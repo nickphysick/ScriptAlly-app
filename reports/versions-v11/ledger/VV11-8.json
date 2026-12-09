@@ -40,9 +40,9 @@
   "detail": "[5,0,0]"
  },
  {
-  "where": "vv7-ms · Dual timeline: \"Not sent yet\" only, no steps",
+  "where": "vv7-ms · Dual timeline: \"Not sent yet. Pick …\" only, no steps",
   "ok": true,
-  "detail": "Not sent yet · 0"
+  "detail": "Not sent yet. Pick Dual timeline when you log a query and it shows up here. · 0"
  },
  {
   "where": "vv7-early · Original: \"1 of 8 asked for more\"",

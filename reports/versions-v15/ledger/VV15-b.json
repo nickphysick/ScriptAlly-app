@@ -1,0 +1,77 @@
+[
+ {
+  "where": "1680 no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ },
+ {
+  "where": "1680 stacks drawn",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "where": "1680 no two stacks overlap",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1680 no stack leaves the card",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1680 squares 12px",
+  "ok": true,
+  "detail": "12"
+ },
+ {
+  "where": "1288 no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ },
+ {
+  "where": "1288 stacks drawn",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "where": "1288 no two stacks overlap",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1288 no stack leaves the card",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1288 squares 12px",
+  "ok": true,
+  "detail": "12"
+ },
+ {
+  "where": "1100 no sideways scroll",
+  "ok": true,
+  "detail": "{\"doc\":0,\"sc\":0}"
+ },
+ {
+  "where": "1100 stacks drawn",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "where": "1100 no two stacks overlap",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1100 no stack leaves the card",
+  "ok": true,
+  "detail": "[{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":1,\"hit\":0,\"out\":0},{\"n\":0,\"hit\":0,\"out\":0}]"
+ },
+ {
+  "where": "1100 squares 9px",
+  "ok": true,
+  "detail": "9"
+ }
+]

@@ -42,6 +42,9 @@
  *            from "+ Add a change"); VV11-8, 9 (no tab to press; the figure's first line); VV11-10 (quiet months merge
  *            into one narrow column); VV11-12 (Archived is a tab: the card and Bring back are there); VV11-14 (the Live
  *            tab's count in place of "{n} live"); VV11-18 (the line is "Version {n} · {words} words · saved {date}").
+ * Versions v15 (9 Dec; tests/e2e/versionsV15.measure.ts, tests/e2e/RETIRED-versions-v15.md) retires VV11-10, 10a, 10b
+ *   (the month columns and a block's month: Batch tracking is a timeline now, no columns; the 6-day rule is unchanged and
+ *   stays locked by lib/versionsV11's unit tests and VV14-4's counts).
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN ARITHMETIC (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV11_MUTATE=<lock>[,<lock>…]` (or ALL) applies those locks' named breaks IN THE PAGE (a style or a script injected by the
  *    test; nothing in src/ changes). A lock green under its break is unproved. `VV11_SHOTS=1` writes the report's
@@ -62,7 +65,7 @@ const DIR = "reports/versions-v11";
 const MUT = process.env.VV11_MUTATE ?? "";
 /* Versions v12 retired VV11-1, 3s, 13, 15 and 16 (see the header) */
 /* …and Versions v14 VV11-6 and 11 */
-const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`).filter((k) => !["VV11-1", "VV11-6", "VV11-11", "VV11-13", "VV11-15", "VV11-16"].includes(k)), "VV11-10a", "VV11-10b", "VV11-14b", "VV11-17q"];
+const LOCKS = [...Array.from({ length: 19 }, (_, i) => `VV11-${i + 1}`).filter((k) => !["VV11-1", "VV11-6", "VV11-10", "VV11-11", "VV11-13", "VV11-15", "VV11-16"].includes(k)), "VV11-14b", "VV11-17q"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV11_SHOTS === "1";
@@ -316,55 +319,6 @@ test("VV11-8, 9 Replies so far and Most asked for more", async ({ page }) => {
     L9.check(`${book}: no tile carries the tag`, (await page.locator(vis('[data-vv11="tile"] [data-vv11="most"]')).count()) === 0, "");
   }
   L8.done(14); L9.done(12);
-});
-
-/* ── VV11-10, 11 batches by month ── */
-test("VV11-10 batches by month", async ({ page }) => {
-  const L10 = new Ledger("VV11-10");
-  await openBook(page, GAP, VPS[0]);
-  if (M("VV11-10")) await page.evaluate(() => {
-    /* a 7-day rule: the two blocks exactly 7 days apart become one */
-    const bs = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"] [data-vv11="block"]')].filter((b) => b.closest('[data-vv11="batch-row"]')?.querySelector("b")?.textContent === "Shorter opening");
-    if (bs.length === 2) { bs[1].remove(); bs[0].setAttribute("data-n", "2"); bs[0].querySelector("b")!.textContent = "2 sent"; }
-  });
-  const lv = live(GAP).sort(byNum);
-  const t = todayIso();
-  const want: string[] = [];
-  for (let k = mk(lv[0].saved); k <= mk(t); k++) want.push(MONTHS[k % 12]);
-  /* Versions v14: a run of quiet months is one column ("Aug–Sep"), so the columns' first keys, each run expanded to the
-     next column's key, cover every month from the first to this one */
-  const cols = await page.locator(vis('[data-vv11="month"]')).evaluateAll((ms) => ms.map((m) => Number(m.getAttribute("data-key"))));
-  const expanded: string[] = [];
-  cols.forEach((k, i) => { for (let j = k; j < (cols[i + 1] ?? k + 1); j++) expanded.push(MONTHS[j % 12]); });
-  L10.check("the columns run from the earliest live version's saved month to this month", JSON.stringify(expanded) === JSON.stringify(want), JSON.stringify(expanded));
-  const blocks = await page.locator(vis('[data-vv11="block"]')).evaluateAll((bs) => bs.map((b) => ({
-    id: b.getAttribute("data-id"), first: b.getAttribute("data-first"), n: Number(b.getAttribute("data-n")), text: (b as HTMLElement).innerText.replace(/\s+/g, " ").trim(),
-    tag: b.querySelector('[data-vv11="block-more"]')?.textContent ?? null, col: b.closest('[data-vv11="cell"]')?.getAttribute("data-key") ?? null })));
-  const o = lv[0], s2 = lv[1];
-  const ob = blocks.filter((b) => b.id === o.id), sb = blocks.filter((b) => b.id === s2.id);
-  L10.check("days 1, 3, 8 and 20 make two batches, 3 and 1", JSON.stringify(ob.map((b) => b.n)) === "[3,1]", JSON.stringify(ob.map((b) => b.n)));
-  L10.check('their dates: "2–9 Jun" and "21 Jun"', ob[0]?.text.includes("2–9 Jun") && ob[1]?.text.includes("21 Jun"), JSON.stringify(ob.map((b) => b.text)));
-  L10.check("two queries exactly 7 days apart are two batches", JSON.stringify(sb.map((b) => b.n)) === "[1,1]", JSON.stringify(sb.map((b) => b.n)));
-  L10.check("each block sits in the month of its first query", blocks.every((b) => b.col === String(mk(b.first!))), JSON.stringify(blocks.map((b) => [b.first, b.col])));
-  L10.check('"1 asked for more" on the batches with one, no tag at zero', ob[0]?.tag === "1 asked for more" && ob[1]?.tag === null && sb[0]?.tag === "1 asked for more" && sb[1]?.tag === null, JSON.stringify(blocks.map((b) => b.tag)));
-  const lines = await page.locator(vis('[data-vv11="batch-line"]')).allInnerTexts();
-  L10.check('"4 queries in 2 batches", "2 queries in 2 batches"', JSON.stringify(lines) === JSON.stringify(["4 queries in 2 batches", "2 queries in 2 batches"]), JSON.stringify(lines));
-  const saved = await page.locator(vis('[data-vv11="batch-row"]')).evaluateAll((rs) => rs.map((r) => ({ at: r.querySelector('[data-vv11="saved"]')?.closest('[data-vv11="cell"]')?.getAttribute("data-key"), pre: [...r.querySelectorAll('[data-vv11="cell"].pre')].map((c) => c.getAttribute("data-key")) })));
-  const colsBefore = (k: number) => cols.filter((c) => c < k).map(String);
-  L10.check('"Saved {date}" in each saved month; columns before it tinted', saved[0]?.at === String(mk(o.saved)) && saved[0]?.pre.length === 0 && saved[1]?.at === String(mk(s2.saved)) && JSON.stringify(saved[1]?.pre) === JSON.stringify(colsBefore(mk(s2.saved))), JSON.stringify(saved));
-  /* v11.1 ruling 4: the columns open on the earlier of (a) the earliest live version's save month and (b) the earliest
-     batch's month. One case each way: vv7-gap is (a), vv7-ms (b). */
-  const firstCol = async () => Number(await page.locator(vis('[data-vv11="month"]')).first().getAttribute("data-key"));
-  if (M("VV11-10a")) await page.evaluate(() => { const m = document.querySelector('[data-vv2="page"] [data-vv11="month"]'); if (m) { (m as HTMLElement).style.display = "none"; m.removeAttribute("data-vv11"); } });
-  const gapSaved = Math.min(...lv.map((v) => mk(v.saved)));
-  const gapBatch = Math.min(...blocks.map((b) => mk(b.first!)));
-  L10.check(`(a) vv7-gap: the save month (${gapSaved}) is earlier than the first batch's (${gapBatch}), and opens the columns`, gapSaved < gapBatch && (await firstCol()) === gapSaved, `${await firstCol()}`);
-  await openBook(page, BOOK, VPS[0]);
-  if (M("VV11-10b")) await page.evaluate(() => { const ms = [...document.querySelectorAll('[data-vv2="page"] [data-vv11="month"]')].slice(0, 2); for (const m of ms) { (m as HTMLElement).style.display = "none"; m.removeAttribute("data-vv11"); } });
-  const msSaved = Math.min(...live().map((v) => mk(v.saved)));
-  const msBatch = Math.min(...(await page.locator(vis('[data-vv11="block"]')).evaluateAll((bs) => bs.map((b) => b.getAttribute("data-first")!))).map(mk));
-  L10.check(`(b) vv7-ms: the first batch's month (${msBatch}, Original's March queries) is earlier than any save (${msSaved}), and opens the columns`, msBatch < msSaved && (await firstCol()) === msBatch, `${await firstCol()}`);
-  L10.done(10);
 });
 
 /* ── VV11-12 archive and Bring back ── */

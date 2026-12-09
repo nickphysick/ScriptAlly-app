@@ -13,8 +13,11 @@
  * The page, top to bottom (Versions v14, design-refs/versions-v14, "Materials page layout rules v3"): the page heading
  * (the one visible h1, the subheading, "+ New version") → 34px → "My versions" → the Live / Archived tabs row → 46px →
  * the workspace card (v14/V14Work: the list and the open version, the hawk) → 48px → Version performance (V14Perf, two or
- * more versions gone out) → 48px → Batch tracking (V14Batches, two or more live versions). With no versions: the day one
+ * more versions gone out) → 48px → Batch tracking (two or more live versions). With no versions: the day one
  * only; while "How it works" is up, the landing page only. Pro (and founding writers); Free sees v2's lock, as built.
+ * Versions v15 (design-refs/versions-v15): the slim page header (v15/V15Slim) once the title row scrolls away; the open
+ * version's header no longer sticks; "What agents have seen" (v15/V15Seen) in place of "Samples sent"; Batch tracking
+ * is the timeline (v15/V15Timeline) in place of v14's month grid.
  *
  * ⚠️ THE ROUTE STAYS /manuscripts/versions, AND THIS FILE KEEPS ITS NAME — App.tsx and every route register import it.
  * ⚠️ EVERY UNDO IS THE SNAPSHOT TAKEN BEFORE ITS WRITE (absent stays absent).
@@ -46,7 +49,7 @@ import {
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
 import { PageChecklist } from "../shell/guide/PageChecklist";
 import { STAGE_COLOURS } from "../../lib/stageColours";
-import { batchesOf, displayNumbers, firstMonthDay, monthColumns, mostAskedForMore, plainOrder, treeOrder } from "../../lib/versionsV11";
+import { batchesOf, displayNumbers, firstMonthDay, mostAskedForMore, plainOrder, treeOrder } from "../../lib/versionsV11";
 import { I } from "../letters/v5/LettersV5";
 import { JourneyPanel, QlPop } from "../letters/v5/LetterJourneys";
 import { agentLine, sentDay, shortDay, today } from "./v2Bits";
@@ -54,7 +57,11 @@ import { pageTo, scrollerOf } from "./v8/V8Parts";
 import { V14Head, type ListTab } from "./v14/V14Head";
 import { V14Work, type EditResult } from "./v14/V14Work";
 import { V14Perf, perfShown } from "./v14/V14Perf";
-import { V14Batches, type BatchRow14 } from "./v14/V14Batches";
+import { V15Timeline, type BatchRow15 } from "./v15/V15Timeline";
+import { V15Slim, useSlim } from "./v15/V15Slim";
+import { V15 } from "../../lib/versionsV15";
+import { V15How } from "./v15/V15How";
+import { V15Foot } from "./v15/V15Foot";
 import { V12Landing } from "./v12/V12Landing";
 import { useHowItWorks } from "../materials/useHowItWorks";
 import { PickThemPanel } from "./v7/V7Journeys";
@@ -73,6 +80,7 @@ import "./v9/versionsV9.css";
 import "./v10/versionsV10.css";
 import "./v12/versionsV12.css";
 import "./v14/versionsV14.css";
+import "./v15/versionsV15.css";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 const SCROLLS = "/images/versions/versions-scrolls-hawk.webp";
@@ -106,7 +114,7 @@ const roomFor = (anchor: HTMLElement) => {
   if (short > 0) sc.scrollBy({ top: short });
 };
 
-export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: string) => void; active?: boolean }> = ({ active = true }) => {
+export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: string) => void; active?: boolean }> = ({ onNavigate, active = true }) => {
   const db = useScriptAllyDb();
   const { manuscripts, packages, queries, activities, agents, versions: materials, currentUser, collectionsReady, writeVersionChange, updateUserPaths } = db;
   const { showToast } = useToast();
@@ -128,14 +136,11 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const tileCounts = useMemo(() => new Map(m.versions.map((v) => { const c = factsCounts(m.facts.get(v.id)!); return [v.id, { more: c.more, sent: c.sent }]; })), [m]);
   /* Batch tracking: each live version's batches, in number order; the months run from the earliest live version's saved
      month (or an earlier batch's) to this month */
-  const batchRows = useMemo<BatchRow14[]>(() => [...m.live].sort((a, b) => a.num - b.num).map((v) => {
+  const batchRows = useMemo<BatchRow15[]>(() => [...m.live].sort((a, b) => a.num - b.num).map((v) => {
     const f = m.facts.get(v.id)!;
     return { v, n: nums.get(v.id) ?? 0, f, batches: batchesOf(f.qs, rows) };
   }), [m, nums, rows]);
-  const months = useMemo(() => {
-    const t = today();
-    return monthColumns(firstMonthDay(m.live.map((v) => v.createdDate.slice(0, 10)), batchRows.flatMap((r) => r.batches.map((b) => b.first)), t), t);
-  }, [m.live, batchRows]);
+  const lineStart = useMemo(() => firstMonthDay(m.live.map((v) => v.createdDate.slice(0, 10)), batchRows.flatMap((r) => r.batches.map((b) => b.first)), today()), [m.live, batchRows]);
   const most = useMemo(() => mostAskedForMore(m.live.map((v) => ({ id: v.id, ...tileCounts.get(v.id)! }))), [m.live, tileCounts]);
   /* Versions v14: Live / Archived (not saved: Live on every visit); on Archived the first archived version opens */
   const [ltab, setLtab] = useState<ListTab>("live");
@@ -154,12 +159,17 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [journey, setJourney] = useState<Journey>(null);
   const [stamp, setStamp] = useState<Stamp>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  /* Versions v15: the slim page header, shown once the title row has scrolled out of view */
+  const slim = useSlim(rootRef, active && !fresh);
   /* Versions v12: "How it works" is the landing page swapped in for the workspace (materials/useHowItWorks: `?how=1`,
      one history entry, Escape / Back / the pill return with the scroll position and focus on the card's button) */
   const howBtn = useRef<HTMLButtonElement>(null);
+  /* Versions v15: with a version saved, "How it works" is a slide-in panel (v15/V15How); not saved across visits */
+  const [how, setHow] = useState(false);
+  useEffect(() => { if (!active || fresh || locked) setHow(false); }, [active, fresh, locked]);
   const backBtn = useRef<HTMLButtonElement>(null);
   const hw = useHowItWorks({
-    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && (locked || !fresh),
+    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && locked,
     scroller: () => rootRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null, howRef: howBtn, backRef: backBtn,
   });
   /** a version saved from "How it works": once the workspace is back, bring it (and the new version) into view */
@@ -383,14 +393,14 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
   return (
     <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">
-      <div ref={rootRef} className={`vv7 vv11 vv12 vv14 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS} ${MATERIALS_MARGINS_WIDE}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
+      <div ref={rootRef} className={`vv7 vv11 vv12 vv14 vv15 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS} ${MATERIALS_MARGINS_WIDE}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
         {ms && collectionsReady ? (
           <PageChecklist page="Versions" items={VERSIONS_CHECKLIST} done={doneMap} seen={guide.seen} hidden={guide.hidden}
             active={active && !locked} ready={collectionsReady} targetFor={targetFor} art={SCROLLS} disabled={disabled}
             onSeen={() => { if (!guide.seen) void updateUserPaths(VERSIONS_GUIDE_SEEN_PATH); }}
             onHide={() => { void updateUserPaths(VERSIONS_GUIDE_HIDDEN_PATH); }}
             onUnhide={() => { void updateUserPaths(VERSIONS_GUIDE_UNHIDE_PATH); }}
-            quiet={hw.open || !!journey} empty={fresh} />
+            quiet={hw.open || how || !!journey} empty={fresh} />
         ) : null}
 
           {/* Versions v12.1: on the Free plan the lock card's "How it works" swaps this landing page in for the lock
@@ -427,13 +437,13 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             <div className="v7-under" inert={locked || undefined} data-vv2="under">
 
               {ms && collectionsReady && fresh ? <V12Landing mode="day-one" onNew={() => openNew(null)} disabled={locked} /> : null}
-              {ms && !fresh && !locked && hw.open ? <V12Landing mode="how" onNew={() => openNew(null)} onBack={() => hw.close()} backRef={backBtn} /> : null}
 
               {ms && !fresh && !hw.open ? (
                 <>
+                  <V15Slim on={slim} onNew={() => openNew(null)} />
                   <V14Head tab={onArc ? "archived" : "live"} live={m.live.length} archived={m.archived.length} connect={connect}
                     onTab={(t) => { setLtab(t); setAPicked(null); setPop(null); }} onConnect={() => setConnect((c) => !c)}
-                    onHow={hw.show} onNew={() => openNew(null)} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />
+                    onHow={() => { setPop(null); setHow(true); }} onNew={() => openNew(null)} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />
                   {openV ? (
                     <V14Work tab={onArc ? "archived" : "live"} ms={ms} list={onArc ? arcRows : listRows} nums={nums} facts={m.facts} all={m.versions}
                       rows={rows} agents={agentById} inUse={m.inUse} sel={openV} connect={connect} unrecorded={un} most={most}
@@ -455,7 +465,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
                       inUse={m.inUse} most={most} onOpen={(id) => select(id, true)} />
                   ) : null}
                   {m.live.length > 1 ? (
-                    <V14Batches rows={batchRows} months={months} today={today()} inUse={m.inUse} sel={sel} analytics={rows} agents={agentById}
+                    <V15Timeline rows={batchRows} start={lineStart} today={today()} inUse={m.inUse} sel={sel} analytics={rows} agents={agentById}
                       onRow={(id) => select(id, false)} onResults={(id) => select(id, true)} onOpenQuery={(q) => openQueryPanel(q.id, "other")} />
                   ) : null}
                 </>
@@ -463,6 +473,8 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
             </div>
           </div>
           )}
+
+        {ms && collectionsReady && !(locked && hw.open) ? <V15Foot onNavigate={onNavigate} /> : null}
 
         {pop?.kind === "arch" && archV ? (
           <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>
@@ -488,8 +500,9 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
           );
         })() : null}
 
+        {how && !fresh && !locked ? <V15How onClose={() => setHow(false)} onHelp={() => { setHow(false); onNavigate("help"); }} /> : null}
         {journey?.kind === "new" && ms ? (
-          <JourneyPanel label={fresh ? "Create your first version" : "Create another"} data="vv9-new">
+          <JourneyPanel label={fresh ? V15.firstPanel : V15.newPanel} data="vv9-new">
             <V9NewVersion key={journey.n} ms={ms} m={m} earlier={fresh ? m.sentTotal : 0} draft={draft} setDraft={setDraft}
               err={cErr} setErr={setCErr} busy={cBusy} onSave={() => void onSaveNew()} nameRef={nameRef} chRef={chRef}
               onClose={() => { setJourney(null); setDraftState(EMPTY_DRAFT); setCErr(null); }} />

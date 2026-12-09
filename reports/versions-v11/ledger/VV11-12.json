@@ -20,17 +20,27 @@
   "detail": ""
  },
  {
-  "where": "and adds its strip under \"Archived\", with its figure",
-  "ok": true,
-  "detail": "World-building first\n0 of 6 asked for more\nBring back"
- },
- {
-  "where": "\"Bring back\" puts the tile and its row back",
+  "where": "archiving stays on Live",
   "ok": true,
   "detail": ""
  },
  {
-  "where": "its strip leaves",
+  "where": "the Archived tab holds its card, with its figure",
+  "ok": true,
+  "detail": "4\nWorld-building first\n1 change from Original\n0 of 6 asked for more"
+ },
+ {
+  "where": "not the last archived: Bring back stays on Archived",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "\"Bring back\" puts the tile and its row back on Live",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "it leaves the Archived tab's count",
   "ok": true,
   "detail": ""
  },

@@ -11,8 +11,10 @@
  * ⚠️ MARGINS ON h2/h3/p NEED `.vv14.vv14`: versionsV7.css's `.vv7 :is(h2, h3, h4, p, ul):not(…):not(…) { margin: 0 }` is
  *    (0,3,1) and would beat `.vv12.vv14 …` (0,3,0).
  * ⚠️ NOTHING NAVY LARGER THAN A BUTTON, PILL, DISC OR ICON TILE.
- * ⚠️ WHAT STICKS: the list (inside its pane) and the open version's sand header. Both under the stuck bar
- *    (`--wpg-stuck-h`), both only from 1100px. The hawk is the card's child, so it scrolls away.
+ * ⚠️ WHAT STICKS (Versions v15 changed it; versionsV15.css): the slim page header and, from 1100px, the list under
+ *    it. The open version's sand header no longer sticks. The hawk is the card's child, so it scrolls away.
+ * ⚠️ BATCH TRACKING'S MONTH GRID AND "SAMPLES SENT" WENT IN v15 (their rules with them); the batch panel's rules
+ *    (`.v14-bg-d*`, `.v14-qrow`) stay, used by v15's timeline.
  */
 .vv12.vv14 {
   --v14-ink: #1c130f; --v14-navy: #2a3a52; --v14-cream: #f4eee5; --v14-mut: #6b6058; --v14-body: #4a3f38;
@@ -55,7 +57,7 @@
 .vv12.vv14 .v14-pt-t { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(107, 96, 88, .45); }
 .vv12.vv14 .v14-pt-how svg { width: 16px; height: 16px; flex: none; }
 .vv12.vv14 .v14-pt-t:hover, .vv12.vv14 .v14-pt-how:hover { color: var(--v14-navy); }
-.vv12.vv14 :is(.v14-pt [role="tab"], .v14-pt-t, .v14-pt-how, .v14-b1, .v14-b, .v14-c, .v14-lnk, .v14-new, .v14-pv, .v14-bg-b, .v14-bg-v, .v14-qrow, .v14-ia, .v14-pft button, .v14-q button):focus-visible {
+.vv12.vv14 :is(.v14-pt [role="tab"], .v14-pt-t, .v14-pt-how, .v14-b1, .v14-b, .v14-c, .v14-lnk, .v14-new, .v14-pv, .v15-m, .v15-vl, .v15-b1, .v14-qrow, .v14-ia, .v14-pft button, .v14-q button):focus-visible {
   outline: 2px solid var(--v14-navy); outline-offset: 2px;
 }
 
@@ -75,7 +77,6 @@
 .vv12.vv14 .ql6-use svg { width: 11px; height: 11px; }
 .vv12.vv14 .v14-rtd { flex: none; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #ece6db; font: 600 12px/1 var(--sp-serif); color: #5b4f47; }
 .vv12.vv14 .v14-bar { flex: 0 1 76px; min-width: 24px; display: flex; gap: 2px; width: 76px; height: 6px; border-radius: 3px; overflow: hidden; }
-.vv12.vv14 .v14-bar u, .vv12.vv14 .v14-bg-bar u { display: block; }
 .vv12.vv14 .v14-vch { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font: 600 12.5px/1 var(--sp-serif); color: var(--v14-ink); white-space: nowrap; }
 .vv12.vv14 .v14-vch.working { background: #dfe6ef; box-shadow: inset 0 0 0 1px #a9b9cd; }
 .vv12.vv14 .v14-vch.some { background: #f8e3da; box-shadow: inset 0 0 0 1px #e8c0af; }
@@ -207,13 +208,6 @@
 }
 .vv12.vv14 .v14-addrow input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--v14-navy); }
 .vv12.vv14 .v14-addrow .v14-b { height: 36px; }
-.vv12.vv14 .v14-sml { display: grid; margin: 0; padding: 0; list-style: none; }
-.vv12.vv14 .v14-sml li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #f1ece3; font-size: 14.5px; }
-.vv12.vv14 .v14-sml li:first-child { border-top: 0; padding-top: 0; }
-.vv12.vv14 .v14-sml li > i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; box-shadow: inset 0 0 0 1px #cfd6df; color: var(--v14-navy); }
-.vv12.vv14 .v14-sml li > i svg { width: 16px; height: 16px; }
-.vv12.vv14 .v14-sml li > span { flex: 1; min-width: 0; }
-.vv12.vv14 .v14-sml li > b { font-weight: 600; }
 .vv12.vv14 .v14-res { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 1.4fr); gap: 32px; align-items: center; }
 .vv12.vv14 .v14-fig { font-size: 15px; color: var(--v14-ink); }
 .vv12.vv14 .v14-fig > b { font: 600 22px/1.2 var(--sp-serif); }
@@ -288,44 +282,6 @@
 .vv12.vv14 .v14-pf-v { white-space: nowrap; }
 .vv12.vv14 .v14-pf-v .v14-most { display: flex; margin-top: 6px; }
 
-.vv12.vv14 .v14-bgw { --v14-ac: 236px; --v14-mc: 92px; overflow-x: auto; overscroll-behavior-x: contain; }
-@media (max-width: 1399.98px) { .vv12.vv14 .v14-bgw { --v14-ac: 204px; --v14-mc: 84px; } }
-.vv12.vv14 .v14-bg { min-width: min-content; }
-.vv12.vv14 .v14-bg-h, .vv12.vv14 .v14-bg-r { display: grid; }
-.vv12.vv14 .v14-bg-h { min-height: 44px; align-items: center; background: var(--v14-sand); color: var(--v14-body); font: 600 12.5px/1 var(--sp-serif); border-radius: 11px 11px 0 0; }
-.vv12.vv14 .v14-bg-h > span { align-self: stretch; display: flex; align-items: center; padding-left: 14px; }
-.vv12.vv14 .v14-bg-h > span:first-child { padding-left: 22px; }
-.vv12.vv14 .v14-bg-h > span + span { border-left: 1px solid #ead9c4; }
-.vv12.vv14 .v14-bg-h > span.qt { justify-content: center; padding: 0; font-size: 12px; font-weight: 400; color: #7a6f66; white-space: nowrap; }
-.vv12.vv14 .v14-bg-h > span.now { color: var(--v14-ink); gap: 8px; }
-.vv12.vv14 .v14-bg-h > span.now i { font-style: normal; font-weight: 400; font-size: 12px; color: var(--v14-mut); }
-@media (max-width: 1399.98px) { .vv12.vv14 .v14-bg-h > span.now i { display: none; } .vv12.vv14 .v14-bg-h > span + span { padding-left: 10px; } }
-.vv12.vv14 .v14-bg-r { border-top: 1px solid #e6dfd3; }
-.vv12.vv14 .v14-bg-r.sel { background: #fbf9f5; box-shadow: inset 5px 0 0 var(--v14-navy); }
-.vv12.vv14 .v14-bg-vc { display: flex; min-width: 0; }
-.vv12.vv14 .v14-bg-v { display: flex; align-items: center; gap: 12px; min-width: 0; width: 100%; padding: 16px 12px 16px 22px; border: 0; background: none; cursor: pointer; color: var(--v14-ink); text-align: left; font: inherit; }
-@media (max-width: 1399.98px) { .vv12.vv14 .v14-bg-v { padding-left: 16px; } }
-.vv12.vv14 .v14-bg-v > span:last-child { min-width: 0; }
-.vv12.vv14 .v14-bg-v b { display: block; font: 600 15px/1.25 var(--sp-serif); overflow-wrap: anywhere; }
-.vv12.vv14 .v14-bg-v em { display: block; margin-top: 3px; font-style: normal; font-size: 13px; line-height: 1.3; color: var(--v14-mut); }
-.vv12.vv14 .v14-bg-v em + em { color: #5b4f47; }
-.vv12.vv14 .v14-bg-v:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.vv12.vv14 .v14-bg-c { display: grid; gap: 7px; align-content: start; min-width: 0; min-height: 96px; padding: 10px 7px; border-left: 1px solid #efeae1; }
-@media (max-width: 1399.98px) { .vv12.vv14 .v14-bg-c { padding: 8px 5px; } }
-.vv12.vv14 .v14-bg-c.pre { background: #f6f4ef; }
-.vv12.vv14 .v14-bg-c.qt { padding: 0; background: #fbfaf7; }
-.vv12.vv14 .v14-bg-c.qt.pre { background: #f6f4ef; }
-.vv12.vv14 .v14-bg-s { justify-self: start; max-width: 100%; padding: 3px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px #c9c2b6; font-size: 12.5px; line-height: 1.2; color: #5b4f47; box-sizing: border-box; }
-.vv12.vv14 .v14-bg-b { display: block; min-width: 0; padding: 9px 10px 10px; border: 0; border-radius: 10px; background: #f4eee5; cursor: pointer; color: var(--v14-ink); text-align: left; font: inherit; }
-@media (max-width: 1399.98px) { .vv12.vv14 .v14-bg-b { padding: 8px 8px 9px; } }
-.vv12.vv14 .v14-bg-b:hover { box-shadow: 0 0 0 1.5px var(--v14-navy); }
-.vv12.vv14 .v14-bg-b.on { background: #fff; box-shadow: 0 0 0 2px var(--v14-navy); }
-.vv12.vv14 .v14-bg-b > b { display: block; font: 600 14.5px/1.2 var(--sp-serif); }
-.vv12.vv14 .v14-bg-b > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.25; color: #5b4f47; }
-.vv12.vv14 .v14-bg-bar { display: flex; gap: 1.5px; height: 7px; margin-top: 8px; border-radius: 4px; overflow: hidden; }
-.vv12.vv14 .v14-bg-b > em { display: block; position: relative; margin-top: 8px; padding-left: 13px; font-style: normal; font-size: 12.5px; line-height: 1.3; color: var(--v14-ink); }
-.vv12.vv14 .v14-bg-b > em::before { content: ""; position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #e8c0af; box-shadow: inset 0 0 0 1px #d9a593; }
-.vv12.vv14 .v14-bg-b > .v14-bg-w { margin-top: 5px; padding-left: 14px; font-size: 13px; color: #5b4f47; }
 .vv12.vv14 .v14-bg-d { border-top: 1px solid #e3dcd0; background: #fbf9f5; padding: 16px 20px 18px; }
 .vv12.vv14 .v14-bg-dh { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
 .vv12.vv14 .v14-bg-dh > div { flex: 1; min-width: 240px; }

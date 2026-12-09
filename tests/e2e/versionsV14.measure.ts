@@ -14,6 +14,9 @@
  *   VV14-4 every version's figures in its list card, the open version and its performance row equal the fixture's; the
  *          batches drawn and Batch tracking's count agree; pressing a block writes nothing and keeps the open version
  *
+ * Versions v15 (9 Dec; tests/e2e/RETIRED-versions-v15.md) RETIRES VV14-3: the sand header no longer sticks. What it
+ *   still says (the list in view, the heading gone) is VV15-a, with the slim header. VV14-4's blocks are the timeline's
+ *   stacks (the same `data-vv11="block"` probe and data).
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ EMULATOR ONLY: `npm run e2e:emu -- tests/e2e/versionsV14.measure.ts`. Nothing here writes.
  */
@@ -166,31 +169,6 @@ test("VV14-2 version 2 open: the last button 16px clear of the hawk; the header 
     L.check(`${vp.width} the hawk is flipped`, /^matrix\(-1, 0, 0, 1/.test(flip), flip);
   }
   L.done(12);
-});
-
-test("VV14-3 scrolled 800px with the in-use version open", async ({ page }) => {
-  const L = new Ledger("VV14-3");
-  for (const vp of [W1680, W1288]) {
-    await openBook(page, vp);
-    const openId = await page.locator(vis('[data-vv11="open"]')).getAttribute("data-id");
-    L.check(`${vp.width} the in-use version is open`, openId === F[BOOK].inUse, `${openId} vs ${F[BOOK].inUse}`);
-    await scrollTo(page, 800);
-    const s = await scroller(page);
-    const top = s.top + s.stuck;
-    const inView = (b: { top: number; bottom: number }) => b.bottom > top + 1 && b.top < s.bottom - 1;
-    const first = await box(page, vis('[data-vv11="tile"]'));
-    const hdr = await box(page, vis('[data-vv11="bar"]'));
-    const head = await box(page, vis('[data-vv14="head"]'));
-    const tabs = await box(page, vis('[data-vv14="tabs-row"]'));
-    const hawk = await box(page, vis('[data-vv14="hawk"]'));
-    L.check(`${vp.width} scrolled 800`, Math.abs(s.y - 800) <= 1, `${s.y}`);
-    L.check(`${vp.width} the first list card in view`, inView(first) && first.top >= top - 1, JSON.stringify(first));
-    L.check(`${vp.width} the sand header in view, under the stuck bar`, inView(hdr) && hdr.top >= top - 1, JSON.stringify(hdr));
-    L.check(`${vp.width} the page heading out of view`, head.bottom <= top + 1, JSON.stringify(head));
-    L.check(`${vp.width} the tabs row out of view`, tabs.bottom <= top + 1, JSON.stringify(tabs));
-    L.check(`${vp.width} the hawk out of view`, hawk.bottom <= top + 1, JSON.stringify(hawk));
-  }
-  L.done(14);
 });
 
 test("VV14-4 the figures equal the fixture's everywhere; batches agree; a block's press writes nothing", async ({ page }) => {

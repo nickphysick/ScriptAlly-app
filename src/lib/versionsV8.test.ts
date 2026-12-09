@@ -5,10 +5,8 @@
  * Versions v8 — the pure helpers (lib/versionsV8). Run red against a stub before the code went in (P1).
  */
 import { describe, expect, it } from "vitest";
-import { QueryStatus, type Query } from "../types";
-import type { AnalyticsRow } from "./analytics";
 import {
-  CHANGES_HINT, addChanges, changesHint, columnOrder, pastedChanges, samplesSent, viewPos, type SampleRow,
+  CHANGES_HINT, addChanges, changesHint, columnOrder, pastedChanges, viewPos,
 } from "./versionsV8";
 
 describe("pastedChanges", () => {
@@ -67,51 +65,3 @@ describe("viewPos", () => {
   });
 });
 
-/* ── samples ── */
-const Q = (id: string, materialsWanted: Query["materialsWanted"], more: Partial<Query> = {}): Query =>
-  ({ id, status: QueryStatus.QUERIED, materialsWanted, ...more }) as unknown as Query;
-const R = (id: string, stageMs: AnalyticsRow["stageMs"] = {}, fullSentMs: number | null = null): AnalyticsRow =>
-  ({ id, stageMs, fullSentMs }) as unknown as AnalyticsRow;
-const ch3 = [{ material: "Query Letter" }, { material: "Sample Pages", type: "chapters", quantity: 3 }] as unknown as Query["materialsWanted"];
-const p50 = [{ material: "Sample Pages", type: "pages", quantity: 50 }] as unknown as Query["materialsWanted"];
-const pick = (rows: SampleRow[]) => rows.map((r) => [r.label, r.n]);
-
-describe("samplesSent", () => {
-  it("counts each query's opening sample by the app's formatter, most-sent first", () => {
-    const qs = [Q("a", ch3), Q("b", p50), Q("c", ch3)];
-    expect(pick(samplesSent(qs, new Map()))).toEqual([["First 3 chapters", 2], ["First 50 pages", 1]]);
-  });
-  it("counts a query that records no sample on a last \"No sample recorded\" line; Withdrawn is left out", () => {
-    const qs = [Q("a", ch3), Q("b", []), Q("c", ch3, { status: QueryStatus.WITHDRAWN }), Q("d", undefined)];
-    expect(pick(samplesSent(qs, new Map()))).toEqual([["First 3 chapters", 1], ["No sample recorded", 2]]);
-  });
-  it("keeps \"No sample recorded\" last even when it is the most, with no icon; opening lines plus it equal sent", () => {
-    const qs = [Q("a", ch3), Q("b", []), Q("c", []), Q("d", [{ material: "Synopsis" }] as unknown as Query["materialsWanted"])];
-    const out = samplesSent(qs, new Map());
-    expect(pick(out)).toEqual([["First 3 chapters", 1], ["No sample recorded", 3]]);
-    expect(out[out.length - 1].icon).toBeNull();
-    expect(out.reduce((s, r) => s + r.n, 0)).toBe(qs.length);
-  });
-  it("has no \"No sample recorded\" line when every query records one", () => {
-    expect(pick(samplesSent([Q("a", ch3), Q("b", p50)], new Map())).map((r) => r[0])).not.toContain("No sample recorded");
-  });
-  it("counts a partial sent after a request by what was asked, and the full manuscript", () => {
-    const qs = [
-      Q("a", ch3, { status: QueryStatus.PARTIAL_SENT, materialsRequestedType: "pages", materialsRequestedQuantity: "100" } as Partial<Query>),
-      Q("b", ch3, { status: QueryStatus.FULL_SENT }),
-    ];
-    const rows = new Map([
-      ["a", R("a", { [QueryStatus.PARTIAL_SENT]: 5 })],
-      ["b", R("b", { [QueryStatus.FULL_SENT]: 9 }, 9)],
-    ]);
-    expect(pick(samplesSent(qs, rows))).toEqual([["First 3 chapters", 2], ["First 100 pages", 1], ["Full manuscript", 1]]);
-  });
-  it("gives each row the material icon it takes", () => {
-    const qs = [Q("a", ch3), Q("b", p50, { status: QueryStatus.FULL_SENT })];
-    const rows = new Map([["b", R("b", {}, 9)]]);
-    expect(samplesSent(qs, rows).map((r) => r.icon)).toEqual(["chapters", "pages", "full"]);
-  });
-  it("reads nothing as None yet", () => {
-    expect(samplesSent([], new Map())).toEqual([]);
-  });
-});

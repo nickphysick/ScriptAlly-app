@@ -171,15 +171,6 @@ export function batchRange(first: string, last: string): string {
   return `${day(f)} – ${day(l)}`;
 }
 
-/** a month as a number (year × 12 + month index) */
-export const monthKey = (day: string): number => { const [y, m] = day.split("-").map(Number); return y * 12 + (m - 1); };
-export interface MonthCol { key: number; label: string }
-/** Every calendar month from `from`'s to `to`'s, short names. */
-export function monthColumns(from: string, to: string): MonthCol[] {
-  const out: MonthCol[] = [];
-  for (let k = monthKey(from), end = monthKey(to); k <= end; k++) out.push({ key: k, label: MONTHS_SHORT[k % 12] });
-  return out;
-}
 /** The first column: the month the earliest live version was saved — or, if any batch went out earlier (queries logged
  *  before Original was saved count towards it), that batch's month, so no block falls off the left. */
 export function firstMonthDay(saved: readonly string[], batchFirsts: readonly string[], today: string): string {

@@ -1,0 +1,137 @@
+[
+ {
+  "where": "1680 cross: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+ },
+ {
+  "where": "1680 cross: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1680 cross: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1680 cross: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1680 outside: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+ },
+ {
+  "where": "1680 outside: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1680 outside: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1680 outside: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1680 Escape: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":1232,\"y\":8,\"width\":440,\"height\":984}"
+ },
+ {
+  "where": "1680 Escape: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1680 Escape: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1680 Escape: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1680 the open version unchanged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 cross: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+ },
+ {
+  "where": "1288 cross: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1288 cross: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1288 cross: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1288 outside: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+ },
+ {
+  "where": "1288 outside: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1288 outside: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1288 outside: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1288 Escape: the panel opens from the right",
+  "ok": true,
+  "detail": "{\"x\":840,\"y\":8,\"width\":440,\"height\":844}"
+ },
+ {
+  "where": "1288 Escape: its words",
+  "ok": true,
+  "detail": "How versions work A version is your manuscript after a change to how it opens, such as a cut prologue or a new first chapter. Saving each one shows which opening agents ask to read more of. 1 Save it "
+ },
+ {
+  "where": "1288 Escape: the workspace stays (no landing page, no ?how=1)",
+  "ok": true,
+  "detail": "http://127.0.0.1:4321/manuscripts/versions"
+ },
+ {
+  "where": "1288 Escape: closed, focus back on How it works",
+  "ok": true,
+  "detail": "how"
+ },
+ {
+  "where": "1288 the open version unchanged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "nothing written",
+  "ok": true,
+  "detail": ""
+ }
+]

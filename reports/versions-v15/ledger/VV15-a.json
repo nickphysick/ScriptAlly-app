@@ -1,0 +1,102 @@
+[
+ {
+  "where": "1680 at rest the slim header is hidden",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 scrolled 800",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "where": "1680 the slim header is shown",
+  "ok": true,
+  "detail": "true 1"
+ },
+ {
+  "where": "1680 the slim header is flush at the top (no gap)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1680 the slim header is 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1680 it reads \"Versions\" and \"+ New version\"",
+  "ok": true,
+  "detail": "Versions + New version"
+ },
+ {
+  "where": "1680 the list sits 12px under it",
+  "ok": true,
+  "detail": "170 vs 170"
+ },
+ {
+  "where": "1680 the first list card is in view",
+  "ok": true,
+  "detail": "{\"top\":242.4375,\"bottom\":335.3125,\"left\":253,\"right\":544,\"width\":291,\"height\":92.875}"
+ },
+ {
+  "where": "1680 the version's sand header has scrolled away",
+  "ok": true,
+  "detail": "{\"top\":-422.109375,\"bottom\":-326.109375,\"left\":557,\"right\":1511,\"width\":954,\"height\":96}"
+ },
+ {
+  "where": "1680 back at the top the slim header hides",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 at rest the slim header is hidden",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 scrolled 800",
+  "ok": true,
+  "detail": "800"
+ },
+ {
+  "where": "1288 the slim header is shown",
+  "ok": true,
+  "detail": "true 1"
+ },
+ {
+  "where": "1288 the slim header is flush at the top (no gap)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1288 the slim header is 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1288 it reads \"Versions\" and \"+ New version\"",
+  "ok": true,
+  "detail": "Versions + New version"
+ },
+ {
+  "where": "1288 the list sits 12px under it",
+  "ok": true,
+  "detail": "170 vs 170"
+ },
+ {
+  "where": "1288 the first list card is in view",
+  "ok": true,
+  "detail": "{\"top\":242.4375,\"bottom\":335.3125,\"left\":252.703125,\"right\":543.703125,\"width\":291,\"height\":92.875}"
+ },
+ {
+  "where": "1288 the version's sand header has scrolled away",
+  "ok": true,
+  "detail": "{\"top\":-422.109375,\"bottom\":-326.109375,\"left\":556.703125,\"right\":1119.296875,\"width\":562.59375,\"height\":96}"
+ },
+ {
+  "where": "1288 back at the top the slim header hides",
+  "ok": true,
+  "detail": ""
+ }
+]

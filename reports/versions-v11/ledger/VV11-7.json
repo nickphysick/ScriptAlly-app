@@ -1,13 +1,13 @@
 [
  {
-  "where": "\"Add a change\" visible without pressing anything",
+  "where": "\"+ Add a change\" opens the field",
   "ok": true,
   "detail": ""
  },
  {
-  "where": "heading: \"2 changes from …\"",
+  "where": "heading: \"What changed\", \"2 changes\" beside it",
   "ok": true,
-  "detail": ""
+  "detail": "What changed\n2 changes"
  },
  {
   "where": "Enter adds one",
@@ -30,7 +30,7 @@
   "detail": "Cut the prologue|Opened on chapter one"
  },
  {
-  "where": "Original: \"Where you started\"",
+  "where": "Original: \"What changed\"",
   "ok": true,
   "detail": ""
  },

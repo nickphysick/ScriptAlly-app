@@ -4,18 +4,18 @@
   "ok": true
  },
  {
-  "where": "no word count: \"Saved {date}\", capital S",
+  "where": "no word count: \"Version 2 · saved {date}\"",
   "ok": true,
-  "detail": "Saved 7 Dec"
+  "detail": "Version 2 · saved 9 Dec"
  },
  {
-  "where": "with a word count: \"92,000 words · saved {date}\"",
+  "where": "with a word count: \"Version 1 · 92,000 words · saved {date}\"",
   "ok": true,
-  "detail": "92,000 words · saved 7 Dec"
+  "detail": "Version 1 · 92,000 words · saved 9 Dec"
  },
  {
-  "where": "back on the new version: \"Saved {date}\" again",
+  "where": "back on the new version: \"Version 2 · saved {date}\" again",
   "ok": true,
-  "detail": "Saved 7 Dec"
+  "detail": "Version 2 · saved 9 Dec"
  }
 ]

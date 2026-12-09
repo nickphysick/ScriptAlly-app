@@ -34,6 +34,8 @@
  * RETIRED (the hidden h1, the 12.4vw edges → VV14-1, the explainer, "Your versions", typewriter, the white header and its
  * tabs, the boxes, the list's stick → VV14-3, the 36px floor: v14's header buttons are 32px by the brief). VV12-10 is
  * RE-POINTED (no tab to keep). VV12-9, 11, 13 and 14 are unchanged.
+ * Versions v15 (9 Dec; tests/e2e/RETIRED-versions-v15.md) RETIRES VV12-10 and VV12-11: with a version saved, "How it
+ * works" is a slide-in panel (→ VV15-e) and `?how=1` no longer applies. Day one and the Free lock card (VV12-9, 14) stand.
  * ⚠️ EXPECTED FIGURES ARE THE FIXTURE'S OWN (`vv7Emu.mjs facts`), never lib/versionsV2's.
  * ⚠️ `VV12_MUTATE=<lock>[,<lock>…]` applies those locks' named breaks IN THE PAGE (a style or a script injected by the test;
  *    nothing in src/ changes). A lock green under its break is unproved. `VV12_SHOTS=1` writes the report's screenshots.
@@ -53,7 +55,7 @@ test.describe.configure({ mode: process.env.VV12_MUTATE ? "default" : "serial" }
 test.setTimeout(420_000);
 const DIR = "reports/versions-v12";
 const MUT = process.env.VV12_MUTATE ?? "";
-const LOCKS = ["VV12-9", "VV12-10", "VV12-11", "VV12-13", "VV12-14"];
+const LOCKS = ["VV12-9", "VV12-13", "VV12-14"];
 const MUTS = new Set(MUT === "ALL" ? LOCKS : MUT.split(",").filter(Boolean));
 const M = (k: string) => MUTS.has(k);
 const SHOTS = process.env.VV12_SHOTS === "1";
@@ -170,78 +172,6 @@ test("VV12-9 day one: the copy, the example, inert pictures, both create buttons
 });
 
 /* ── VV12-10 How it works and back ── */
-test("VV12-10 How it works and back: the pill, Escape, browser Back", async ({ page }) => {
-  const L = new Ledger("VV12-10");
-  await openBook(page, BOOK, W1512);
-  const v2 = live().find((v) => v.num === 2)!;
-  const before = emu("ms", BOOK);
-  if (M("VV12-10")) await page.evaluate(() => { new MutationObserver(() => {
-    const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0);
-    if (r && !r.querySelector('[data-vv12="landing"]') && r.getAttribute("data-was-how") === "1") { r.removeAttribute("data-was-how"); setTimeout(() => { r.closest<HTMLElement>(".wpg-scroll")!.scrollTop = 0; }, 30); }
-    if (r?.querySelector('[data-vv12="landing"][data-mode="how"]')) r.setAttribute("data-was-how", "1");
-  }).observe(document.body, { childList: true, subtree: true }); });
-  for (const way of ["the pill", "Escape", "browser Back"]) {
-    /* set the page up: version 2, the tree, 500px down (Versions v14: no tabs to set) */
-    await toView(page, tile(v2.id), "center");
-    await page.locator(tile(v2.id)).click(); await page.waitForTimeout(300);
-    if ((await page.locator(vis('[data-vv11="connect"]')).getAttribute("aria-pressed")) !== "true") { await page.locator(vis('[data-vv11="connect"]')).click(); await page.waitForTimeout(300); }
-    await scrollTo(page, 500);
-    const y0 = (await scroller(page)).y;
-    await page.locator(vis('[data-vv12="how"]')).evaluate((b) => (b as HTMLElement).click());
-    await page.waitForTimeout(900);
-    L.check(`${way}: opening shows How it works`, (await page.locator(vis('[data-vv12="landing"][data-mode="how"]')).count()) === 1, "");
-    L.check(`${way}: ?how=1 in the address`, urlHow(page) === "1", page.url());
-    L.check(`${way}: at the top, focus on the pill`, (await scroller(page)).y === 0 && await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-vv12") === "back"), "");
-    L.check(`${way}: no workspace, card or "How it works" button`, (await page.locator(vis('[data-vv11="workspace"], [data-vv2="header"]')).count()) === 0 && (await page.locator(vis('[data-vv12="lp-how"]')).count()) === 0, "");
-    await scrollTo(page, 1400);
-    if (way === "the pill") await page.locator(vis('[data-vv12="back"]')).click();
-    else if (way === "Escape") await page.keyboard.press("Escape");
-    else await page.goBack();
-    await page.waitForTimeout(900);
-    const y1 = (await scroller(page)).y;
-    L.check(`${way}: the workspace is back`, (await page.locator(vis('[data-vv11="workspace"]')).count()) === 1 && (await page.locator(vis('[data-vv12="landing"]')).count()) === 0, "");
-    L.check(`${way}: the same version and list mode`, (await page.locator(OPEN).getAttribute("data-id")) === v2.id
-      && (await page.locator(vis('[data-vv11="list"]')).getAttribute("data-order")) === "tree", "");
-    L.check(`${way}: the same scroll position`, Math.abs(y1 - y0) <= 2, `${y1} vs ${y0}`);
-    L.check(`${way}: focus on "How it works"`, await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("data-vv12") === "how"), "");
-    L.check(`${way}: no ?how=1`, urlHow(page) === null, page.url());
-  }
-  L.check("nothing written", emu("ms", BOOK) === before, "");
-  L.done(28);
-});
-
-/* ── VV12-11 ?how=1, and a save from How it works ── */
-test("VV12-11 ?how=1 on load; ignored on day one; a save comes back selected", async ({ page }) => {
-  const L = new Ledger("VV12-11");
-  await openBook(page, BOOK, W1512, "?how=1");
-  L.check("with versions: ?how=1 opens How it works", (await page.locator(vis('[data-vv12="landing"][data-mode="how"]')).count()) === 1, "");
-  await openBook(page, PRE, W1512, "?how=1");
-  if (M("VV12-11")) await page.evaluate(() => { const l = document.querySelector('[data-vv2="page"] [data-vv12="landing"]'); if (l) { l.setAttribute("data-mode", "how"); l.insertAdjacentHTML("afterbegin", '<div class="v12-back"><button type="button" data-vv12="back">Back to your versions</button></div>'); } });
-  L.check("day one: ?how=1 ignored (the day-one page)", (await page.locator(vis('[data-vv12="landing"][data-mode="day-one"]')).count()) === 1, "");
-  L.check("day one: no way back pill", (await page.locator(vis('[data-vv12="back"]')).count()) === 0, "");
-  /* a version saved from How it works */
-  await openBook(page, EARLY, W1512);
-  await page.locator(vis('[data-vv12="how"]')).click(); await page.waitForTimeout(800);
-  await page.locator(vis('[data-vv12="lp-new"]')).click(); await page.waitForTimeout(600);
-  L.check('"+ New version" opens the panel', (await page.locator('[data-journey="vv9-new"]:visible').count()) === 1, "");
-  await page.locator('[data-vv9="name"]:visible').fill("Tighter middle");
-  await page.locator('[data-vv9="ch"]:visible').fill("Cut the harbour chapter");
-  await page.locator('[data-vv9="save"]:visible').click(); await page.waitForTimeout(2200);
-  await page.locator('[data-journey="vv9-new"]').waitFor({ state: "detached", timeout: 20_000 }).catch(() => undefined); /* the panel closes once the write is acknowledged */ 
-  const saved = (JSON.parse(emu("ms", EARLY)) as { bookVersions?: { id: string; name: string }[] }).bookVersions ?? [];
-  const nv = saved.find((v) => v.name === "Tighter middle");
-  L.check("the save wrote the new version", !!nv, JSON.stringify(saved.map((v) => v.name)));
-  L.check("How it works closed; no ?how=1", (await page.locator(vis('[data-vv12="landing"]')).count()) === 0 && urlHow(page) === null, page.url());
-  L.check("the workspace shows the new version selected", !!nv && (await page.locator(OPEN).getAttribute("data-id")) === nv.id && (await page.locator(tile(nv.id)).getAttribute("aria-pressed")) === "true", "");
-  const ws = await box(page, vis('[data-vv11="workspace"]')), sc = await scroller(page);
-  L.check("…in view", ws.top < sc.bottom && ws.bottom > sc.top, JSON.stringify({ ws: ws.top, sc: [sc.top, sc.bottom] }));
-  /* restore: the toast's Undo */
-  const u = page.locator(".sa-toast-undo:visible").first(); await u.waitFor({ timeout: 10_000 }); await u.click(); await page.waitForTimeout(1800);
-  const after = (JSON.parse(emu("ms", EARLY)) as { bookVersions?: { name: string }[] }).bookVersions ?? [];
-  L.check("restored: Undo removed it", !after.some((v) => v.name === "Tighter middle") && after.length === live(EARLY).length, JSON.stringify(after.map((v) => v.name)));
-  L.done(9);
-});
-
 /* ── VV12-13 the other Materials pages, pixel for pixel ── */
 const OTHERS = [
   { name: "query-letters", route: "/materials/letters", ms: "seed-ms-1", ready: '[data-ql="page"]:visible' },
