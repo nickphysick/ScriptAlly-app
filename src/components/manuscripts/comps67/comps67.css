@@ -18,7 +18,8 @@
 .cp57 .cp69-h { display: flex; align-items: center; gap: 24px; padding-top: 30px; }
 .cp57 .cp69-h-t { flex: 1; min-width: 0; }
 .cp57.ql5p h1.cp69-h1 { margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
-.cp57.ql5p p.cp69-h-s { margin: 6px 0 0; font: 400 15px/1.45 var(--sp-serif); color: #4a3f38; }
+/* v78.2: 15/1.4, the line height Versions and Submission packages both render (21px); the heading's TOP stays 30 — those two pages disagree (62 / 58), see the v78.2 report */
+.cp57.ql5p p.cp69-h-s { margin: 6px 0 0; font: 400 15px/1.4 var(--sp-serif); color: #4a3f38; }
 @media (min-width: 1100px) { .cp57.ql5p p.cp69-h-s { white-space: nowrap; } }
 .cp57 .cp69-h-b {
   flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 0; border-radius: 8px;
