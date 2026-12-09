@@ -300,45 +300,42 @@ describe("/queries/packages renders", () => {
     for (const gone of ['data-mex="card"', 'data-pk62="list"', 'data-pk62="open"', 'data-pk62="table"', 'data-pk65="back"', 'data-mph=', 'data-pk62="pro-tag"', "Founding writer perk", "Tell us what you think"]) expect(html).not.toContain(gone);
   });
 
-  it("populated, nothing sent: the title row, the Live tab, the tiles and ghosts, the open package as one view", () => {
+  it("populated, nothing sent: the heading, My packages and the Live tab, the list as cards, the open package as one view (v68)", () => {
     setActiveManuscript();
     const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", { versions: [LETTER], packages: [PACKAGE] });
     expect(html).toContain('data-pk62-state="nothing-sent"');
-    /* v67: no card and no hidden h1 — the title row: the hawk, the one h1 "Your packages", How it works, + New package */
+    /* v68: the one h1 "Submission packages", the line under it, + New package; then My packages, the tabs, How it works */
     expect(html.match(/<h1\b/g) ?? []).toHaveLength(1);
-    expect(html).toContain('<h1 class="pk67-h1" data-pk67="h1">Your packages</h1>');
-    for (const gone of ['data-mex="', 'class="pk65-sr" data-pk65="h1"', "Bundle your materials into a package", 'data-mph="title"']) expect(html).not.toContain(gone);
-    expect(html).toMatch(/<img class="pk67-hk" src="\/images\/packages\/packages-hawk-standing-full\.png" alt="" data-pk67="hawk"\/>/);
-    expect(html).toMatch(/class="pk67-how" data-pk65="how"><svg[^]*?<\/svg>How it works<\/button>/);
-    expect(html).toContain('data-pk65="new" data-mph="new">+ New package</button>');
-    expect(html.indexOf('data-pk67="h1"')).toBeLessThan(html.indexOf('data-pk65="how"'));
-    expect(html.indexOf('data-pk65="how"')).toBeLessThan(html.indexOf('data-pk65="new"'));
+    expect(html).toContain('<h1 class="pk68-h1" data-pk68="h1">Submission packages</h1><p class="pk68-sub" data-pk68="sub">Organise your materials into packages, attach them to queries and track their performance</p>');
+    for (const gone of ['data-mex="', 'class="pk65-sr" data-pk65="h1"', "Bundle your materials into a package", 'data-mph="title"', 'data-pk67="title-row"', "pk67-hk"]) expect(html).not.toContain(gone);
+    expect(html).toContain('data-pk65="new" data-mph="new" data-pk68="new">+ New package</button></header><h2 class="pk68-h2" data-pk68="mine">My packages</h2>');
+    expect(html).toMatch(/class="pk68-how" data-pk65="how" data-pk68="how"><svg[^]*?<\/svg>How it works<\/button>/);
     for (const gone of ['data-pk62="note"', 'data-pk62="pro-tag"', "qc1531-hd", "data-own-header", 'data-pk64="toolbar"', 'data-pk64="order"']) expect(html).not.toContain(gone);
-    /* v67: the Live tab, selected, counting 1; no Retired tab while none is retired; the desk is its panel */
+    /* the Live tab, selected, counting 1; no Retired tab while none is retired; the card is its panel */
     expect(html).toContain('role="tablist" aria-label="Which packages" data-pk67="tabs"');
     expect(html).toContain('role="tab" aria-selected="true" aria-controls="pk67-panel" tabindex="0" data-pk67="tab" data-k="live">Live<span data-pk67="tab-count">1</span></button>');
     expect(html).toContain('id="pk67-panel" role="tabpanel" aria-labelledby="pk67-tab-live"');
     expect(html).not.toContain('data-k="ret"');
-    expect(html).not.toContain('data-pk65="yours"');
-    expect(html.indexOf('data-pk67="title-row"')).toBeLessThan(html.indexOf('data-pk67="tabs"'));
-    expect(html.indexOf('data-pk67="tabs"')).toBeLessThan(html.indexOf('data-pk62="desk"'));
-    /* the list: one tile, the working ghost, one inert ghost (three slots) */
+    expect(html.indexOf('data-pk67="tabs"')).toBeLessThan(html.indexOf('data-pk65="how"'));
+    expect(html.indexOf('data-pk65="how"')).toBeLessThan(html.indexOf('data-pk62="desk"'));
+    /* the card: the hawk its first child, then the list, then the open package */
+    expect(html).toMatch(/data-pk68="card" id="pk67-panel" role="tabpanel" aria-labelledby="pk67-tab-live"><img class="pk68-hk" src="\/images\/packages\/packages-hawk-standing-full\.png" alt="" data-pk68="hawk"\/>/);
+    /* the list: one card, then the dashed New package card; no ghosts */
     expect(html).toContain('data-pk62-row="pk1"');
     expect(html).toContain('data-pk63="tile-line">Needs a manuscript version</span>');
-    expect(html).toContain('data-pk65="ghost-new"');
-    expect(html.match(/aria-hidden="true" data-pk65="ghost"/g) ?? []).toHaveLength(1);
+    expect(html).toContain('data-pk62="list-new" data-pk68="list-new"><span aria-hidden="true">+</span>New package</button>');
+    expect(html).not.toContain('data-pk65="ghost');
     expect(html.indexOf('data-pk62="list"')).toBeLessThan(html.indexOf('data-pk62="open"'));
-    /* the open package: no tabs; Goes with every query, then, If the agent asks, the lock line, What came back */
-    expect(html).toContain('data-pk63="name" id="pk65-name-pk1">Standard UK</h2>');
-    /* the open package has no tabs (v65 M5); the page's one tablist is Live / Retired */
+    /* the open package: the 96px header (name, then its buttons), What's in it, the lock line, What came back */
+    expect(html).toContain('data-pk63="name" id="pk68-name-pk1">Standard UK</h2>');
     expect(html.match(/role="tablist"/g) ?? []).toHaveLength(1);
     expect(html.slice(html.indexOf('data-pk62="open"'))).not.toMatch(/role="tab(list)?"/);
-    const order = ['data-pk65="goes"', 'data-pk65="then"', 'data-pk65="asks"', 'data-pk62="lock-line"', ">What came back</h3>"];
+    const order = ['data-pk68="buttons"', 'data-pk65="goes"', 'data-k="asks"', 'data-pk62="lock-line"', ">What came back</h3>"];
     for (let k = 1; k < order.length; k++) expect(html.indexOf(order[k - 1]), order[k]).toBeLessThan(html.indexOf(order[k]));
     expect(html).toContain('data-pk63="choose-ver"');
     expect(html).toContain('data-pk63="piece-name">Hook-first</b>');
     expect(html).toContain(">Change</button>");
-    expect(html).toContain('data-pk63="asks-none">Nothing extra</p>');
+    expect(html).toContain('data-pk63="asks-none">Nothing extra</em>');
     expect(html).toContain('data-pk63="extra-add" aria-expanded="false">+ Add</button>');
     expect(html).not.toContain("pk65-cfrom");
     /* v67: Package performance, nothing sent — v63's line says so; the row: Sent 0, dashes, "Not sent yet" across two columns */
@@ -368,7 +365,7 @@ describe("/queries/packages renders", () => {
     expect(html).not.toContain('data-pk64="bring-back"');
   });
 
-  it("v65 Phase 3: the package in use wears the In use pill beside its line, never a corner tab; the header keeps its pill", () => {
+  it("v65 Phase 3 (v68: cards): the package in use wears the In use pill on its card, never a corner tab; the header keeps its pill", () => {
     setActiveManuscript();
     const OTHER = { ...PACKAGE, id: "pk2", packageName: "Second", createdDate: "2026-01-04T00:00:00.000Z" };
     const html = renderPageSeededWith(<SubmissionPackages />, "/queries/packages", {
@@ -381,7 +378,7 @@ describe("/queries/packages renders", () => {
     expect(list.indexOf('data-pk65="tile-in-use"')).toBeLessThan(list.indexOf('data-pk62-row="pk2"'));
     for (const gone of ["mut-tab", "data-mut=", 'data-ql6="in-use"']) expect(list).not.toContain(gone);
     /* the open package is the one in use: its header wears the pill */
-    const band = html.slice(html.indexOf('data-pk63="band"'), html.indexOf('data-pk65="view"', html.indexOf('data-pk63="band"')));
+    const band = html.slice(html.indexOf('data-pk63="band"'), html.indexOf("</header>", html.indexOf('data-pk63="band"')));
     expect(band).toContain('data-pk62="in-use"');
     expect(band).not.toContain('data-pk62="use"');
   });
@@ -402,15 +399,17 @@ describe("/queries/packages renders", () => {
     expect(html).toContain(">Open</button>");
     expect(html).not.toContain(">Change</button>");
     expect(html).not.toContain('data-pk63="extra-add"');
-    expect(html).toContain('data-pk63="asks-none">Nothing extra</p>');
+    expect(html).toContain('data-pk63="asks-none">Nothing extra</em>');
     /* not yet in use: the header offers Use for new queries */
     expect(html).toContain('data-pk62="use">Use for new queries</button>');
-    /* What came back: one segment per stage in STAGE_COLOURS, the counts sum to sent, replied and still to reply */
-    const segs = [...html.matchAll(/data-pk65="seg" data-g="(\w+)" data-n="(\d+)"/g)];
-    expect(segs.map((m) => m[1])).toEqual(["partial", "waiting", "closed"]);
-    expect(segs.reduce((n, m) => n + Number(m[2]), 0)).toBe(3);
-    expect(html).toContain("--sg-bg:#e8c0af;--sg-edge:#e2b09c;--sg-ink:#1c130f");
-    expect(html).toContain('data-pk65="replied">2 replied, 1 still to reply</span>');
+    /* v68: What came back — the ring, asked over "of {sent}", and a legend of the four results in STAGE_COLOURS summing to sent */
+    expect(html).toContain('data-pk68="ring"');
+    expect(html).toContain("<span><b>1</b><em>of 3</em></span>");
+    expect(html).toContain('data-pk63="stmt"><b>1 of 3</b> asked for more</p>');
+    const legend = [...html.matchAll(/data-g="(\w+)" data-n="(\d+)"><i style="background:(#[0-9a-f]+)"/g)];
+    expect(legend.map((m) => [m[1], m[3]])).toEqual([["full", "#b9c9da"], ["partial", "#e8c0af"], ["waiting", "#efe6d6"], ["closed", "#eceae6"]]);
+    expect(legend.reduce((n, m) => n + Number(m[2]), 0)).toBe(3);
+    expect(html).toContain('data-pk65="replied">2 replied, 1 still to reply</p>');
     expect(html).toContain('data-pk63="verdict"');
     /* Queries it's gone with: the sortable table */
     for (const k of ["agent", "status", "sent"]) expect(html).toContain(`data-pk63="sort" data-k="${k}"`);
@@ -422,7 +421,8 @@ describe("/queries/packages renders", () => {
     expect(bar.map((m) => m[1])).toEqual(["partial", "waiting", "closed"]);
     expect(bar.reduce((n, m) => n + Number(m[2]), 0)).toBe(3);
     expect(html).toMatch(/data-pk67="seg" data-g="partial"[^>]*data-tip="Asked for a partial: 1 of 3\n[^"]+"/);
-    expect(html).toContain('data-pk67="so-far"><span data-pk67="verdict">');
+    /* v68: the verdict is a chip */
+    expect(html).toMatch(/data-pk67="so-far"><span class="pk68-vd" data-pk67="verdict" data-kind="wait"/);
     expect(html).toContain('data-pk67="leader">');
     expect(html).not.toContain('data-pk67="unsent"');
     expect(html).not.toMatch(/\d%/);

@@ -5,7 +5,7 @@
  * Submission packages v66 (7 Dec; design-refs/submission-packages-v66) — THE SOURCE LOCKS for A (the hawk), B (the
  * typewriter face used sparingly) and C (the sizes). As pk65.test: every check runs on the real files (green), then on a
  * planted break made in memory from the same text, which it must fail (red), in the same run. The rendered page is
- * measured in tests/e2e/pk66.measure.ts (N1–N7); these hold the declarations the measure cannot reach on the harness
+ * measured in tests/e2e/pk66.measure.ts (N1–N7; retired with v68's rebuild, succeeded by pk68.measure.ts); these hold the declarations the measure cannot reach on the harness
  * (no package is in use there, so the In use pills are held here) and N8 (no other page changes).
  */
 import { describe, it, expect } from "vitest";
@@ -65,104 +65,16 @@ const LOCKS: Lock[] = [
     name: "B: in pk65.css the typewriter face is set only on the landing page's h1 and h2",
     file: "css",
     check: (s) => expect(typeSelectors(s)).toEqual([".pk65 .pk65-lp h1", ".pk65 .pk65-lp h2"]),
-    plant: (s) => s.replace(".pk65 .pk65-vr-n { min-width: 0; font: 600 16.5px/1.25 var(--sp-serif);", ".pk65 .pk65-vr-n { min-width: 0; font: 400 16.5px/1.25 var(--sp-type);"),
+    /* v68: re-anchored on a landing rule (the list rules it planted on are gone with Pk65List) */
+    plant: (s) => s.replace(".pk65 .pk65-fd b { font: 600 19px/1.25 var(--sp-serif);", ".pk65 .pk65-fd b { font: 400 19px/1.25 var(--sp-type);"),
   },
-  {
-    /* v67: the chart's half went with the chart (Package performance is Source Serif 4 throughout: pk67.test) */
-    name: "B: the open package's queries table's typewriter rule is given Source Serif 4 at 600 under the page's class",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .pk65-qt .ql6-qn b")).toContain("font: 600 15.5px/1.3 var(--sp-serif)");
-    },
-    plant: (s) => s.replace(".pk65 .pk65-qt .ql6-qn b { font: 600 15.5px/1.3 var(--sp-serif); }", ".pk65 .pk65-qt .ql6-qn b { font-size: 15.5px; }"),
-  },
-  {
-    name: "B: names, headings and figures at 600; the If-the-agent-asks items at 400",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      for (const sel of [".pk65 .pk65-vr-n", ".pk65 .pk65-gh-t b", ".pk65 .pk65-dh .pk65-name", ".pk65 .pk65-ob h3", ".pk65 .pk65-dt > b", ".pk65 .pk65-rh-f b", ".pk65 .pk65-sg b"])
-        expect(rule(c, sel), sel).toMatch(/font: 600 [0-9.]+px\/[0-9.]+ var\(--sp-serif\)/);
-      expect(rule(c, ".pk65 .pk65-xi")).toContain("font: 400 15.5px/1.3 var(--sp-serif)");
-    },
-    plant: (s) => s.replace(".pk65 .pk65-dt > b { font: 600 17px/1.25 var(--sp-serif);", ".pk65 .pk65-dt > b { font: 400 17px/1.25 var(--sp-serif);"),
-  },
+  /* v68 (8 Dec) retired "B: the open package's queries table's typewriter rule…" and "B: names, headings and figures at
+     600…": the rules they read left pk65.css with Pk65Open and Pk65List; pk68.css scopes Source Serif 4 over its own parts
+     and sets the typewriter face only on the h1 (packages/v68/pk68.test.ts). */
   /* ── C · the sizes ── */
-  {
-    /* v67: the header card's heading and line are gone; the filled button keeps its v66 size in the title row */
-    name: "C: + New package — 40px / 15px / 10px",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      const b = rule(c, ".pk65 .pk65-mb");
-      for (const d of ["height: 40px", "border-radius: 10px", "font: 600 15px/1 var(--sp-serif)"]) expect(b, d).toContain(d);
-    },
-    plant: (s) => s.replace("height: 40px; padding: 0 18px; border: 0; border-radius: 10px;\n  font: 600 15px/1", "height: 45px; padding: 0 18px; border: 0; border-radius: 10px;\n  font: 600 15px/1"),
-  },
-  {
-    name: "C: the list — column minmax(300px, 348px), tiles 68px / 12px 14px / 12px, discs 40px, name 16.5, line 14, pill 20px / 12px",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .pk65-dk")).toContain("grid-template-columns: minmax(300px, 348px) minmax(0, 1fr)");
-      expect(c).not.toMatch(/\.pk65-dk \{ grid-template-columns: 260px/);
-      expect(rule(c, ".pk65 .pk65-tray")).toContain("gap: 8px");
-      const vr = rule(c, ".pk65 .pk65-vr");
-      for (const d of ["grid-template-columns: 40px minmax(0, 1fr)", "min-height: 68px", "padding: 12px 14px", "border-radius: 12px"]) expect(vr, d).toContain(d);
-      expect(rule(c, ".pk65 .pk65-vr .ql6-li")).toContain("width: 40px; height: 40px");
-      expect(rule(c, ".pk65 .pk65-vr .ql6-li svg")).toContain("width: 17px; height: 17px");
-      expect(rule(c, ".pk65 .pk65-vr-n")).toContain("16.5px/1.25");
-      expect(rule(c, ".pk65 .pk65-vr-s")).toContain("font-size: 14px");
-      const upl = rule(c, ".pk65 .pk65-upl");
-      for (const d of ["height: 20px", "font: 600 12px/1 var(--sp-serif)"]) expect(upl, d).toContain(d);
-      const gh = rule(c, ".pk65 .pk65-gh");
-      for (const d of ["min-height: 68px", "padding: 12px 14px", "border-radius: 12px"]) expect(gh, d).toContain(d);
-      expect(rule(c, ".pk65 .pk65-gh-t b")).toContain("15.5px");
-      expect(rule(c, ".pk65 .pk65-gh-t em")).toContain("font-size: 13.5px");
-    },
-    plant: (s) => s.replace("height: 20px; padding: 0 8px; border-radius: 10px;", "height: 22px; padding: 0 8px; border-radius: 10px;"),
-  },
-  {
-    name: "C: the open package — header 64px, name 22, disc 40, pill 26 / 13, buttons 36 / 14; body 22 24 20; tiles white",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .pk65-dh")).toContain("min-height: 64px; padding: 12px 20px");
-      expect(rule(c, ".pk65 .pk65-dh .pk65-name")).toContain("font: 600 22px/1.2");
-      expect(rule(c, ".pk65 .pk65-dh .ql6-li")).toContain("width: 40px; height: 40px");
-      expect(rule(c, ".pk65 .pk65-dh .ql6-use")).toContain("height: 26px; font-size: 13px");
-      expect(rule(c, ".pk65 .pk65-b1")).toContain("height: 36px");
-      expect(rule(c, ".pk65 .pk65-b1")).toContain("font: 600 14px/1 var(--sp-serif)");
-      expect(rule(c, ".pk65 .pk65-ob")).toContain("padding: 22px 24px 20px");
-      expect(rule(c, ".pk65 .pk65-ob h3")).toContain("17px/1.2");
-      const dt = rule(c, ".pk65 .pk65-dt");
-      for (const d of ["padding: 12px 14px 14px", "border-radius: 12px", "background: #fff", "box-shadow: inset 0 0 0 1px #e3dbcf"]) expect(dt, d).toContain(d);
-      expect(rule(c, ".pk65 .pk65-dt .ql6-lf-i")).toContain("width: 32px; height: 32px");
-      expect(rule(c, ".pk65 .pk65-dt > b")).toContain("17px/1.25");
-      expect(rule(c, ".pk65 .pk65-dt.is-opt")).toContain("1.5px dashed");
-      /* the copied-from line (no fixture package was copied, so held here, not measured) and the lock line */
-      expect(rule(c, ".pk65 .pk65-cfrom")).toContain("font-size: 14.5px");
-      expect(rule(c, ".pk65 .pk65-lk")).toContain("font-size: 14.5px");
-    },
-    plant: (s) => s.replace("gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fff;", "gap: 4px; min-width: 0; padding: 12px 14px 14px; border: 0; border-radius: 12px;\n  background: #fbf9f5;"),
-  },
-  {
-    /* v67: the chart's sizes went with the chart */
-    name: "C: What came back — 38 / 17, bar 28 / 14.5, verdict 24 / 13",
-    file: "css",
-    check: (s) => {
-      const c = noComments(s);
-      expect(rule(c, ".pk65 .pk65-rh")).toContain("padding: 16px 20px; border-radius: 12px");
-      expect(rule(c, ".pk65 .pk65-rh-f b")).toContain("38px/1");
-      expect(rule(c, ".pk65 .pk65-rh-f p")).toContain("font-size: 17px");
-      expect(rule(c, ".pk65 .pk65-rh-bar")).toContain("height: 28px");
-      expect(rule(c, ".pk65 .pk65-sg b")).toContain("14.5px/1");
-      expect(rule(c, ".pk65 .pk65-vd")).toContain("height: 24px");
-      expect(rule(c, ".pk65 .pk65-vd")).toContain("13px/1");
-    },
-    plant: (s) => s.replace(".pk65 .pk65-rh-bar { display: flex; gap: 2px; height: 28px; }", ".pk65 .pk65-rh-bar { display: flex; gap: 2px; height: 22px; }"),
-  },
+  /* v68 (8 Dec) retired the four C locks (+ New package 40px, the list, the open package, What came back): the rules they
+     read left pk65.css with Pk65List and Pk65Open; v68's sizes are the reference's, locked in packages/v68/pk68.test.ts
+     and measured in tests/e2e/pk68.measure.ts. */
 ];
 
 describe("Submission packages v66 — the source locks (green on the real files)", () => {
@@ -202,7 +114,8 @@ describe("Submission packages v66 — N8: nothing else changes", () => {
       }
     };
     walk(SRC);
-    /* v67: the hawk moved from the page's card into the page's title row (packages/v67/Pk67Head) — still only this page */
-    expect(hits.sort()).toEqual(["components/packages/v67/Pk67Head.tsx", "lib/packagesV43.ts"]);
+    /* v67: the hawk moved from the page's card into the page's title row (packages/v67/Pk67Head) — still only this page.
+       v68: the page itself draws it, on the workspace card */
+    expect(hits.sort()).toEqual(["components/SubmissionPackages.tsx", "lib/packagesV43.ts"]);
   });
 });

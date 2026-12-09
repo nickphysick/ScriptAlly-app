@@ -41,7 +41,7 @@ const UNSENT = "cv25-ms"; /* the manuscript holding the one unsent package */
 
 const BREAKS: Record<string, string> = {
   /* v67: the title h1 (the "Your packages" heading it planted on is the h1 now); the chart's four breaks went with PK63-C */
-  percent: ".pk65 .pk67-ph .pk67-h1::after { content: ' 50%'; }",
+  percent: ".pk65 .pk68-top .pk68-h1::after { content: ' 50%'; }",
 };
 const keys = BREAK === "all" ? Object.keys(BREAKS) : BREAK.split(",").filter(Boolean);
 const broken = (...k: string[]) => keys.filter((x) => k.includes(x)).map((x) => BREAKS[x]).join("\n");
