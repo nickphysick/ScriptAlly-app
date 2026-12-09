@@ -95,7 +95,7 @@ export function usePk62Actions(model: Pk26Model) {
     if (kind !== "ext") return model.addMaterial(kind, { name: n, summary: "", text: "" });
     const { extra, created } = extraNamed(n, model.extras);
     if (!created) return extra.id;
-    try { await db.updateManuscript(msId, { extras: [...model.extras, extra] }); } catch { showToast({ message: FAILED }); return null; }
+    try { await db.updateManuscriptQuiet(msId, { extras: [...model.extras, extra] }); } catch { showToast({ message: FAILED }); return null; }
     return extra.id;
   };
 

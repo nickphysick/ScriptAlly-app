@@ -153,7 +153,7 @@ describe("usePk62Actions — v70's two actions, beside the old ones", () => {
     const b = body("addNamed");
     expect(b).toContain('model.addMaterial(kind, { name: n, summary: "", text: "" })');
     expect(b).toContain("extraNamed(n, model.extras)");
-    expect(b).toContain("db.updateManuscript(msId, { extras: [...model.extras, extra] })");
+    expect(b).toContain("db.updateManuscriptQuiet(msId, { extras: [...model.extras, extra] })");
     expect(b).not.toMatch(/saveVersion|writeVersionChange/);
   });
   it("create, copy, save, remove, put and useForNew are still there", () => {

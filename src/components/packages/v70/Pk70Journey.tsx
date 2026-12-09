@@ -276,7 +276,7 @@ export const Pk70Journey: React.FC<{
           <span className="pk70-sp" />
           {key === "let" && !letterId ? <button type="button" className="pk70-lnk" data-pk70="skip" onClick={() => goTo(step + 1)}>{W.SKIP}</button> : null}
           {key === "save" ? <button type="button" className="pk70-go" disabled={busy} data-pk70="save" onClick={() => void save()}>{W.SAVE}</button>
-            : quietNext ? null : <button type="button" className="pk70-go" data-pk70="next" onClick={next}>{W.CONTINUE}</button>}
+            : quietNext ? null : <button type="button" className="pk70-go" disabled={busy} data-pk70="next" onClick={next}>{W.CONTINUE}</button>}
         </div>
       </aside>
     </div>,
