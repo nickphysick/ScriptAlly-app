@@ -58,6 +58,9 @@
  * "x of y"); day one is this page itself ("+ Add your first comp", no tabs, a dashed card and two pale ones, no table);
  * "How it works" is a panel from the right (comps78/CompsHow78), so v67's landing page is retired
  * (tests/e2e/RETIRED-comps-v69.md); a "Discover" heading over the Scout.
+ * v78 Phase 3: adding a comp is a journey (comps78/CompAddJourney78) in a side panel, over the same form
+ * (CompForm `useCompForm`); `add()` here is still the one place that writes. Editing stays in the drawer, which only
+ * edits now.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -112,6 +115,8 @@ import "./comps67/comps67.css";
 import { I57 } from "./comps57/marks57";
 import { CompsSlim78 } from "./comps78/CompsSlim78";
 import { CompsHow78 } from "./comps78/CompsHow78";
+import { CompAddJourney78 } from "./comps78/CompAddJourney78";
+import { SidePanel } from "../shell/SidePanel";
 import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
 
@@ -144,6 +149,10 @@ export const ComparableTitlesPage: React.FC<{
   /** v78: "How it works", a short panel from the right */
   const [how, setHow] = useState(false);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
+  /** v78: Add a comp is a journey (comps78/CompAddJourney78) in a side panel; the drawer only edits */
+  const [adding, setAdding] = useState(0);
+  /** the journey's "leave?" question, asked by the scrim */
+  const addLeave = useRef<(() => void) | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
@@ -207,15 +216,18 @@ export const ComparableTitlesPage: React.FC<{
   const detailResults: PanelResults57 | null = detailRow ? resultsByKey.get(detailRow.key) ?? null : null;
   const editRow = drawer && drawer.mode === "edit" ? rows.find((r) => r.key === drawer.key) ?? null : null;
 
+  /* v78: every "+ Add a comp", the N key, the dashed card and day one open the journey (a new one each time) */
   const openAdd = useCallback(() => {
     if (compsRef.current.length >= MAX_COMPS) return;
     setPicker(null);
-    setDrawer({ mode: "add" });
+    setDrawer(null);
+    setDetailKey(null);
+    setAdding((n) => n + 1);
   }, []);
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || !!detailRow || why || how;
+  const anyLayer = !!drawer || !!picker || !!detailRow || why || how || adding > 0;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -302,17 +314,19 @@ export const ComparableTitlesPage: React.FC<{
     }
   };
 
-  /** `again` ("Add and add another") keeps the drawer open on a cleared form; a plain add closes it. */
-  const add = async (draft: CompDraft, o: { again: boolean; cover?: CoverChange } = { again: false }) => {
-    if (uploading.current) return;
+  /** v78: Add a comp's last step. Uploads the cover, then writes; true once the comp is on the list (the journey then
+   *  shows "On your list."). A refused write has put the list back and said so: the journey stays on its last step. */
+  const add = async (draft: CompDraft, o: { cover?: CoverChange } = {}): Promise<boolean> => {
+    if (uploading.current) return false;
     uploading.current = true;
     let coverUrl: string | undefined | false;
     try { coverUrl = await coverFor(draft, o.cover); } finally { uploading.current = false; }
-    if (coverUrl === false) return;
+    if (coverUrl === false) return false;
     const [comp] = withCompIds([normalizeComp({ ...draft, coverUrl, source: "user" })]);
     const next = withCompAdded(compsRef.current, comp);
-    void commit(next);
-    if (!o.again) { setDrawer(null); setShow("all"); setFind(""); }
+    if (next === compsRef.current) { showToast({ message: FULL_LINE57 }); return false; }
+    if (!(await commit(next))) { if (coverUrl) void deleteCover(coverUrl); return false; }
+    setShow("all"); setFind("");
     showToast({
       message: `Added ${comp.title}.`,
       undo: async () => {
@@ -320,6 +334,7 @@ export const ComparableTitlesPage: React.FC<{
         if (at >= 0 && await commit(withCompRemoved(compsRef.current, at)) && coverUrl) void deleteCover(coverUrl);
       },
     });
+    return true;
   };
 
   const save = async (key: string, draft: CompDraft, o: { cover?: CoverChange } = {}) => {
@@ -477,8 +492,8 @@ export const ComparableTitlesPage: React.FC<{
   const listed = !loading && !!activeMs && !isEmpty;
   /* v78: "How it works" is a panel (comps78/CompsHow78), a layer like the others: the page's keys stand down, and focus
      goes back to the link that opened it. v67's landing page and `?how=1` are retired (tests/e2e/RETIRED-comps-v69.md). */
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setPicker({ letterId, forKey }); };
-  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setDetailTab("comp"); setDetailKey(key); };
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setAdding(0); setPicker({ letterId, forKey }); };
+  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setAdding(0); setDetailTab("comp"); setDetailKey(key); };
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
     setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
@@ -565,7 +580,6 @@ export const ComparableTitlesPage: React.FC<{
             removeBlocked={editRow && editRow.where === "sent" ? REMOVE_BLOCKED : null}
             onClose={() => setDrawer(null)}
             onSave={(d, o) => { if (editRow) void save(editRow.key, d, o); }}
-            onAdd={(d, o) => void add(d, o)}
             onRemove={() => editRow && remove(editRow.key)}
             onShowExisting={(index) => { const c = comps[index]; if (c) { setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
             match={{ book, now }}
@@ -590,6 +604,17 @@ export const ComparableTitlesPage: React.FC<{
           />
           <WhyPop46 open={routeActive && why && listed} onClose={() => setWhy(false)} />
           <CompsHow78 open={routeActive && how && (empty || listed)} onClose={() => setHow(false)} />
+          {routeActive && adding > 0 ? (
+            <SidePanel label="Add a comp" className="qsp" attrs={{ "data-cp": "add-panel" }} onScrim={() => addLeave.current?.()}>
+              <CompAddJourney78 key={adding}
+                existing={comps.map((x, index) => ({ title: x.title, index }))}
+                match={{ book, now }}
+                onAdd={(d, o) => add(d, o)}
+                onShowExisting={(index) => { const c = comps[index]; if (c) { setAdding(0); setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
+                onClose={() => setAdding(0)}
+                leaveRef={addLeave} />
+            </SidePanel>
+          ) : null}
           <CompLetterPicker
             request={routeActive ? picker : null} letters={letters} currentLetterId={nowLetter?.id ?? null} comps={comps} rows={rows} now={now}
             sentByLetter={model?.sentByLetter ?? new Map()}

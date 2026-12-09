@@ -44,7 +44,6 @@ export type CoverPick = { kind: "keep" } | { kind: "new"; blob: Blob; preview: s
 export type CoverChange = Blob | null | undefined;
 import { ready } from "../../lib/compUsage";
 import { CompKind, kindOf } from "../../lib/compsLibrary";
-import { CompExplainer } from "./comps25/CompExplainer";
 import { KindIcon } from "./comps25/marks";
 
 /** The four types, in the control's order. Stored in `CompTitle.media`; "book" is the absent default. */
@@ -96,11 +95,11 @@ export function readyState(d: Pick<CompTitle, "title" | "year" | "media" | "publ
 }
 
 /* comps v46: the details matched against the manuscript, held as the selects' and inputs' strings ("" = not chosen) */
-interface Fields {
+export interface Fields {
   title: string; who: string; pub: string; year: string; media: CompMedia; tags: string[]; tagText: string; note: string;
   genre: string; age: string; words: string; period: string; country: string; kind: string; fame: string;
 }
-const fieldsOf = (c?: CompTitle): Fields => ({
+export const fieldsOf = (c?: CompTitle): Fields => ({
   title: c?.title ?? "", who: c?.author ?? "", pub: c?.publisher ?? "", year: c?.year != null ? String(c.year) : "",
   media: c?.media ?? "book", tags: splitTags(c?.matchAxis).slice(0, MAX_TAGS), tagText: "", note: c?.note ?? "",
   genre: c?.genre?.trim() ? normaliseStoredGenre(c.genre.trim()) : "", age: c?.ageCategory ? (normaliseAgeCategory(c.ageCategory) ?? c.ageCategory) : "",
@@ -144,13 +143,15 @@ export interface CompFormApi {
   hasTitle: boolean;
   yearErr: string | null;
   dupe: { title: string; index: number } | null;
-  /** the explainer card is open (add mode only) */
-  explain: boolean;
-  setExplain: (on: boolean) => void;
   addTag: (raw: string) => void;
   removeTag: (i: number) => void;
-  /** save; `again` keeps the drawer open and clears the form (add only) */
-  save: (o?: { again?: boolean; force?: boolean }) => void;
+  /** save: the title, then the year, then (adding, unless `force`) the duplicate; then the draft goes to `onSave` */
+  save: (o?: { force?: boolean }) => void;
+  /** comps v78: save's checks without saving — the first that fails ("title", "year" or "dupe", showing its message
+   *  as save does), or null. Add a comp's step 2 runs it before moving on. */
+  check: (o?: { force?: boolean }) => "title" | "year" | "dupe" | null;
+  /** comps v78: "Add anyway" — the duplicate's block goes, the title stays */
+  clearDupe: () => void;
   onShowExisting: (index: number) => void;
   titleRef: React.RefObject<HTMLInputElement | null>;
   yearRef: React.RefObject<HTMLInputElement | null>;
@@ -176,23 +177,31 @@ export interface CompFormOptions {
   focusDetails?: boolean;
   /** the list, for the duplicate check (add only): title and index */
   existing: { title: string; index: number }[];
-  /** the writer has no comps on this manuscript yet: the explainer opens */
-  first: boolean;
-  onSave: (draft: CompDraft, o: { again: boolean; cover?: CoverChange }) => void;
+  onSave: (draft: CompDraft, o: { cover?: CoverChange }) => void;
   onShowExisting: (index: number) => void;
-  /** after "Add and add another": the drawer scrolls its body back to the top */
-  onCleared?: () => void;
 }
 
-/** The explainer starts open only for an ADD by a writer with no comps on this manuscript yet. */
-export const startsOpen = (o: Pick<CompFormOptions, "mode" | "first">): boolean => o.mode === "add" && o.first;
+/**
+ * comps v78: the draft a save hands the page, from the form's fields — the ONE builder, whether the fields were filled
+ * in the edit drawer or in Add a comp's steps (comps78/CompAddJourney78 holds the same hook). A tag still being typed
+ * is kept; a removed cover leaves the draft with none (a new one is uploaded by the page and its URL put in then).
+ */
+export function saveDraftOf(f: Fields, o: { initial?: CompTitle; coverRemoved?: boolean } = {}): CompDraft {
+  const y = f.year.trim();
+  const tags = f.tagText.trim() ? withTag(f.tags, f.tagText) : f.tags;
+  return {
+    title: f.title.trim(), author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined, year: y ? +y : undefined,
+    media: f.media, matchAxis: joinTags(tags) || undefined, note: f.note.trim() || undefined,
+    ...detailsOf(f, o.initial),
+    ...(o.coverRemoved ? { coverUrl: undefined } : {}),
+  };
+}
 
 export function useCompForm(o: CompFormOptions): CompFormApi {
   const [seed, setSeed] = useState(o.resetKey);
   const [f, setF] = useState<Fields>(() => fieldsOf(o.initial));
   const [yearErr, setYearErr] = useState<string | null>(null);
   const [dupe, setDupe] = useState<{ title: string; index: number } | null>(null);
-  const [explain, setExplain] = useState(startsOpen(o));
   const [focusTick, setFocusTick] = useState(0);
   const [cover, setCover] = useState<CoverPick>({ kind: "keep" });
   const [coverErr, setCoverErr] = useState<string | null>(null);
@@ -204,7 +213,6 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     setCoverErr(null);
     setYearErr(null);
     setDupe(null);
-    setExplain(startsOpen(o));
     setFocusTick((n) => n + 1);
   }
   const titleRef = useRef<HTMLInputElement | null>(null);
@@ -258,40 +266,28 @@ export function useCompForm(o: CompFormOptions): CompFormApi {
     ...(f.media === "book" ? { coverUrl: coverShown ?? undefined } : {}),
   };
 
-  const save = (opt: { again?: boolean; force?: boolean } = {}) => {
+  /* comps v78: save's three checks, shared with Add a comp's step 2 (one set of rules, one set of messages) */
+  const check = (opt: { force?: boolean } = {}): "title" | "year" | "dupe" | null => {
     const t = f.title.trim();
-    if (!t) { titleRef.current?.focus(); return; }
+    if (!t) { titleRef.current?.focus(); return "title"; }
     const ye = yearError(f.year);
-    if (ye) { setYearErr(ye); yearRef.current?.focus(); return; }
+    if (ye) { setYearErr(ye); yearRef.current?.focus(); return "year"; }
     if (o.mode === "add" && !opt.force) {
       const hit = o.existing.find((x) => x.title.trim().toLowerCase() === t.toLowerCase());
-      if (hit) { setDupe(hit); return; }
+      if (hit) { setDupe(hit); return "dupe"; }
     }
-    const tags = f.tagText.trim() ? withTag(f.tags, f.tagText) : f.tags;
-    const again = o.mode === "add" && !!opt.again;
-    o.onSave({
-      title: t, author: f.who.trim() || undefined, publisher: f.pub.trim() || undefined, year: y ? +y : undefined,
-      media: f.media, matchAxis: joinTags(tags) || undefined, note: f.note.trim() || undefined,
-      ...detailsOf(f, o.mode === "edit" ? o.initial : undefined),
-      /* a removed cover leaves the draft with none; a new one is uploaded by the page and its URL put in then */
-      ...(cover.kind === "none" ? { coverUrl: undefined } : {}),
-    }, { again, cover: f.media === "book" ? coverChange : keptUrl ? null : undefined });
-    if (again) {
-      /* the drawer stays open for the next one: every field empty, the type back on Book, the explainer folded */
-      setF(fieldsOf(undefined));
-      setYearErr(null);
-      setDupe(null);
-      setExplain(false);
-      setCover({ kind: "keep" });
-      setCoverErr(null);
-      setFocusTick((n) => n + 1);
-      o.onCleared?.();
-    }
+    return null;
+  };
+
+  const save = (opt: { force?: boolean } = {}) => {
+    if (check(opt)) return;
+    o.onSave(saveDraftOf(f, { initial: o.mode === "edit" ? o.initial : undefined, coverRemoved: cover.kind === "none" }),
+      { cover: f.media === "book" ? coverChange : keptUrl ? null : undefined });
   };
 
   return {
     mode: o.mode, f, set, kind: kindOf(draft), draft, state: readyState(draft), hasTitle: !!f.title.trim(), yearErr, dupe,
-    explain, setExplain,
+    check, clearDupe: () => setDupe(null),
     addTag: (raw) => setF((x) => ({ ...x, tags: withTag(x.tags, raw), tagText: "" })),
     removeTag: (i) => setF((x) => ({ ...x, tags: x.tags.filter((_, j) => j !== i) })),
     save, onShowExisting: o.onShowExisting, titleRef, yearRef, noteRef, tagRef, detailsRef,
@@ -317,7 +313,8 @@ const SectionHead: React.FC<{ n: number; title: string; tag?: string }> = ({ n, 
 
 export const DETAILS_HEAD = "Details we match against your manuscript";
 export const WORDS_HINT = "A rough figure is fine. 300 pages is about 90,000 words.";
-export const FAME_HINT = "The best comps did well but aren’t the biggest books around. Agents see those in a lot of letters.";
+/** comps v78: the well-known line, in the edit drawer and Add a comp alike */
+export const FAME_HINT = "If possible, avoid household names and blockbusters. Agents see them all the time.";
 const GENRE_CHOICES = [...CANONICAL_GENRES].sort((a, b) => a.label.localeCompare(b.label, "en-GB"));
 
 /** comps v46 §5: the cover field (books only): the thumbnail or (v51) the typed jacket, "Choose a picture", "Remove it". */
@@ -397,7 +394,7 @@ export const CompDetailsBlock: React.FC<{ form: CompFormApi; match?: { book: Mat
           <input id="cpv-f-country" autoComplete="off" maxLength={80} value={f.country} onChange={(e) => set({ country: e.target.value })} />
         </label>
         <label className="cf-fld" htmlFor="cpv-f-kind">
-          <span>Kind of place</span>
+          <span>Setting</span>
           <select id="cpv-f-kind" value={f.kind} onChange={(e) => set({ kind: e.target.value })}>
             <option value="">Choose</option>
             {SETTING_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
@@ -418,10 +415,9 @@ export const CompDetailsBlock: React.FC<{ form: CompFormApi; match?: { book: Mat
 
 export const CompFormBody: React.FC<{
   form: CompFormApi;
-  first: boolean;
   /** comps v46: the manuscript the live line matches against (absent: no live line) */
   match?: { book: MatchBook; now: number };
-}> = ({ form, first, match }) => {
+}> = ({ form, match }) => {
   const { f, set, state } = form;
   const copy = FIELD_COPY[f.media];
   const enterSaves = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -445,7 +441,6 @@ export const CompFormBody: React.FC<{
       onSubmit={(e) => { e.preventDefault(); form.save(); }}
       onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.save(); } }}
     >
-      {form.mode === "add" && <CompExplainer open={form.explain} first={first} onToggle={form.setExplain} />}
 
       <section className="cf-sec" data-cf="section" data-section="what">
         <SectionHead n={1} title="What is it?" tag="Only the title is needed now" />
@@ -546,27 +541,20 @@ export const CompFormBody: React.FC<{
 
 /* ══ the foot ═════════════════════════════════════════════════════════════════════════════════ */
 
+/** The edit drawer's foot (comps v78: the drawer only edits; adding is comps78/CompAddJourney78, with its own foot). */
 export const CompFormFoot: React.FC<{
   form: CompFormApi;
   onCancel: () => void;
-  /** edit only */
-  onRemove?: () => void;
+  onRemove: () => void;
   /** why Remove is not offered, or null when it is */
   removeBlocked?: string | null;
 }> = ({ form, onCancel, onRemove, removeBlocked }) => (
   <div className="cv-layer cf-foot" data-cf="foot">
-    <span data-cf="foot-line">{form.mode === "edit" && removeBlocked ? removeBlocked : !form.hasTitle ? "" : form.state === "ready" ? "Ready for a letter." : "Fill in the rest any time."}</span>
+    <span data-cf="foot-line">{removeBlocked ? removeBlocked : !form.hasTitle ? "" : form.state === "ready" ? "Ready for a letter." : "Fill in the rest any time."}</span>
     <span className="cf-bt">
-      {form.mode === "edit" && (
-        <button type="button" className="cf-remove" data-cf="remove" disabled={!!removeBlocked} title={removeBlocked ?? undefined} onClick={onRemove}>Remove</button>
-      )}
+      <button type="button" className="cf-remove" data-cf="remove" disabled={!!removeBlocked} title={removeBlocked ?? undefined} onClick={onRemove}>Remove</button>
       <button type="button" className="cv-ghost" data-cf="cancel" onClick={onCancel}>Cancel</button>
-      {form.mode === "add" && (
-        <button type="button" className="cv-ghost" data-cf="again" disabled={!form.hasTitle} onClick={() => form.save({ again: true })}>Add and add another</button>
-      )}
-      <button type="button" className="cv-pillbtn" data-cf="save" disabled={!form.hasTitle} onClick={() => form.save()}>
-        {form.mode === "edit" ? "Save changes" : "Add comp"}
-      </button>
+      <button type="button" className="cv-pillbtn" data-cf="save" disabled={!form.hasTitle} onClick={() => form.save()}>Save changes</button>
     </span>
   </div>
 );

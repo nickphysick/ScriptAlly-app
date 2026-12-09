@@ -22,3 +22,19 @@ with nothing listed, `?how=1` changes nothing, the slim bar is first (hidden), a
 `tests/e2e/comps67.measure.ts` is not rebuilt. Its R7 (landing face), R9 (`?how=1`) and R10 (day one, the landing
 page) read the landing page, which is gone. The spec was already stale before v78: it reads v67's title row, which v69
 removed (see RETIRED-comps-v67.md, "Retired by v69"). v78's checks ran once (tests/e2e/comps78.check.measure.ts).
+
+## Phase 3 — adding in the drawer
+
+Every way in to adding ("+ Add a comp" in the heading and the slim bar, the N key, the dashed card, day one's card)
+opens Add a comp, the journey (comps78/CompAddJourney78). Editing stays in the drawer (comps25/CompDrawer). These add
+paths could no longer be reached, so they are deleted:
+
+| Retired | What it was |
+|---|---|
+| CompDrawer's add mode (`DrawerState` `{ mode: "add" }`, `onAdd`, the "Add a comp" / "Add your first comp" head with the type disc) | The drawer opened empty to add |
+| CompForm's "Add and add another" (`save({ again })`, the cleared form, `onCleared`) and the foot's add buttons | Adding several in a row; the journey's done screen has "Add another" |
+| `comps25/CompExplainer.tsx`, `compExplainer.css`, `compExplainer.test.tsx` (deleted), CompForm's `explain`, `setExplain`, `startsOpen` and the `first` option | The first-comp explainer at the top of the add form |
+| The page's `add()` `again` option | The drawer staying open after an add |
+| `CompFormFoot`'s add branches (the "Add comp" label; Remove and the blocked line shown only when editing) | The foot of the drawer's add mode; the foot is the edit drawer's alone |
+
+Kept: `useCompForm`'s add mode (the journey holds the same hook, with the title, year and duplicate checks).
