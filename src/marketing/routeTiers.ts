@@ -35,6 +35,8 @@ export const WORKSPACE_PATHS = new Set([
   "/manuscripts", "/manuscripts/comps", "/queries/packages", "/manuscripts/versions", "/import",
   // Sidebar materials v1 (6 Nov): the Materials section's Query letters page.
   "/materials/letters",
+  // Synopses v1 (9 Dec): the Materials section's Synopses page.
+  "/materials/synopses",
   // Your notes v1 (9 Nov): the founding writer's notes, under More › Founding writer.
   "/your-notes",
   "/account", "/plans", "/help",

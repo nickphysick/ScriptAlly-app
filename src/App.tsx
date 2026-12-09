@@ -28,6 +28,7 @@ import { DiaryLab } from "./components/dashboard/DiaryLab";
 import { ComparableTitlesPage } from "./components/manuscripts/ComparableTitlesPage";
 import { VersionsV2Page } from "./components/versions/VersionsV2Page";
 import { QueryLettersPage } from "./components/letters/QueryLettersPage";
+import { SynopsesPage } from "./components/synopses/SynopsesPage";
 import { MaterialsLock } from "./components/letters/MaterialsLock";
 import { MaterialsOverviewPage } from "./components/materials/overview/MaterialsOverviewPage";
 import { ImportPage } from "./components/import/ImportPage";
@@ -662,6 +663,8 @@ function AppContent() {
   /* Materials overview v1 (4 Dec): bare `/materials` on a computer is the Overview; on a phone it stays the dock's
      Materials tab (MaterialsRoute, in the "materials" stage below) */
   const materialsOverview = routeBase(path) === "/materials" && !isPhoneNow;
+  /* Synopses v1 (9 Dec): its own Materials page on a computer; on a phone `/materials/*` stays the dock's Materials tab */
+  const materialsSynopses = path === "/materials/synopses" && !isPhoneNow;
   const manuscriptsVersions = path === "/manuscripts/versions";
 
   return (
@@ -805,8 +808,12 @@ function AppContent() {
         {/* Sidebar materials v1 (6 Nov) — the Materials section's own route. Query letters is a placeholder until the
             Query letters pack; Comparable titles and Submission packages keep their old addresses. */}
         {/* Phone app v5: below 768px `/materials` is the dock's Materials tab (MaterialsRoute chooses by width) */}
-        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview}>
-          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview} /></MaterialsLock></MaterialsRoute>
+        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview && !materialsSynopses}>
+          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview && !materialsSynopses} /></MaterialsLock></MaterialsRoute>
+        </StagePage>
+        {/* Synopses v1 (9 Dec; design-refs/packages-synopses-v69/, the Synopses tab): the same gate as Query letters */}
+        <StagePage name="synopses" active={materialsSynopses}>
+          <MaterialsLock page="synopses"><SynopsesPage active={materialsSynopses} /></MaterialsLock>
         </StagePage>
         {/* Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html): the section's index on a computer.
             The same gate as the pages it leads to (read-only on Free). */}

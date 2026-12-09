@@ -171,6 +171,13 @@
     color: var(--ink-on-light);
     cursor: default;
   }
+  /* SYNOPSES v1 (9 Dec; brief A, Y4): below 1400px the tabs close up so Materials' seven fit beside the search field and
+     Quick actions at 1288 — 12px sides, no gap. Size never changes with the current tab (B2 holds: every tab, both
+     states, the same). The strip's own fit (`.ws-ftmeasure`) reads these same rules. */
+  @media (max-width: 1399.98px) {
+    .ws-fttabs { gap: 0; }
+    .ws-fttab { padding: 3px 12px 0; }
+  }
   .ws-fttab .ws-ftn { font: inherit; }
   .ws-fttab .ws-fttl { font: inherit; }
   /* the two curves (an SVG each — never a gradient, INK4): 10 × 10 plus the 1px column over the tab body */

@@ -16,7 +16,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { PAGE_TITLE } from "../../../lib/packagesV63";
 import { NEW_BUTTON } from "../../../lib/packagesV65";
 
-export const Pk69Slim: React.FC<{ onNew: () => void }> = ({ onNew }) => {
+/* Synopses v1: the same bar on the Synopses page, with its own title and button words (the defaults are this page's) */
+export const Pk69Slim: React.FC<{ onNew: () => void; title?: string; newLabel?: string }> = ({ onNew, title = PAGE_TITLE, newLabel = NEW_BUTTON }) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -43,8 +44,8 @@ export const Pk69Slim: React.FC<{ onNew: () => void }> = ({ onNew }) => {
   return (
     <div ref={ref} className={`pk69-slim${on ? " is-on" : ""}`} data-pk69="slim" data-on={on ? "true" : "false"} aria-hidden={!on} inert={!on}>
       <div>
-        <b>{PAGE_TITLE}</b>
-        <button type="button" className="pk68-btn is-p" data-pk69="slim-new" onClick={onNew}>{NEW_BUTTON}</button>
+        <b>{title}</b>
+        <button type="button" className="pk68-btn is-p" data-pk69="slim-new" onClick={onNew}>{newLabel}</button>
       </div>
     </div>
   );

@@ -57,7 +57,7 @@ const HeadBtn: React.FC<{ probe: Record<string, string>; icon?: React.ReactNode;
 );
 
 /** one row of "What's in it": the icon tile, the label over the value, the link on the right */
-const Kv: React.FC<{ k: string; icon: React.ReactNode; opt?: boolean; label: string; children: React.ReactNode; link?: React.ReactNode }> =
+export const Kv: React.FC<{ k: string; icon: React.ReactNode; opt?: boolean; label: string; children: React.ReactNode; link?: React.ReactNode }> =
   ({ k, icon, opt, label, children, link }) => (
     <div className={`pk68-kv${opt ? " is-opt" : ""}`} data-pk63="piece" data-k={k}>
       <span className="pk68-ki" aria-hidden="true">{icon}</span>
@@ -66,8 +66,8 @@ const Kv: React.FC<{ k: string; icon: React.ReactNode; opt?: boolean; label: str
     </div>
   );
 
-/** the ring: one arc per result group, in STAGE_COLOURS' bands, "{asked}" over "of {sent}" in its centre */
-const Ring: React.FC<{ groups: Record<ResultGroup, number>; sent: number; asked: number }> = ({ groups, sent, asked }) => {
+/** the ring: one arc per result group (Synopses v1 draws it too, for a synopsis's queries), in STAGE_COLOURS' bands, "{asked}" over "of {sent}" in its centre */
+export const Ring: React.FC<{ groups: Record<ResultGroup, number>; sent: number; asked: number }> = ({ groups, sent, asked }) => {
   const R = 38, C = 2 * Math.PI * R;
   const on = RESULT_GROUPS.filter((g) => groups[g] > 0);
   const gap = sent > 1 && on.length > 1 ? 3 : 0;
@@ -109,6 +109,8 @@ export interface Pk68OpenProps {
   onNewPiece: (k: StepKey) => void;
   onOpenMaterial: (k: "let" | "syn", id: string) => void;
   onGo: (k: "let" | "ver") => void;
+  /** Synopses v1: the Synopsis row's "Open" — that synopsis on the Synopses page */
+  onOpenSyn?: (id: string) => void;
   onOpenQuery: (q: Query) => void;
 }
 
@@ -204,7 +206,8 @@ export const Pk68Open: React.FC<Pk68OpenProps> = (props) => {
         </Kv>
         {i.synopsis ? (
           /* its picker is still "+ Add"'s (the Synopsis list there, with its None); its remove is still the ✕ beside its name */
-          <Kv k="syn" icon={I6.file} label={SYNOPSIS_LABEL}>
+          <Kv k="syn" icon={I6.file} label={SYNOPSIS_LABEL}
+            link={props.onOpenSyn ? <button type="button" className="pk68-a" data-syn1="pkg-syn-open" data-id={i.synopsis.id} onClick={() => props.onOpenSyn?.(i.synopsis!.id)}>{OPEN}</button> : undefined}>
             <span className="pk68-xi" data-pk63="chip" data-pk69="synopsis">
               <b data-pk63="piece-name">{i.synopsis.name}</b>
               {ro ? null : <button type="button" className="ql6-rm" aria-label={`Remove ${i.synopsis.name}`} data-pk63="chip-rm" onClick={() => void act.take(p, "syn")}>{I6.x}</button>}

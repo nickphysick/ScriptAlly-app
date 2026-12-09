@@ -22,7 +22,7 @@ import { PageBoundary } from "../PageBoundary";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
-  ArrowLeftRight, Book, BookCopy, CalendarDays, Compass, FilePenLine, Layers, LayoutGrid, Library, LineChart, ListChecks,
+  ArrowLeftRight, Book, BookCopy, CalendarDays, Compass, FilePenLine, FileText, Layers, LayoutGrid, Library, LineChart, ListChecks,
   Mail, MessageSquareText, Send, Settings, StickyNote, Sun, Users,
 } from "lucide-react";
 import { parchment } from "../../lib/designTokens";
@@ -230,6 +230,8 @@ export const WORKSPACE_ICONS: Record<string, React.ReactNode> = {
   /* sidebar materials v1 — the Materials section (Mail) and its Query letters row (FilePenLine) */
   mail: <Mail aria-hidden="true" />,
   letter: <FilePenLine aria-hidden="true" />,
+  /* Synopses v1 — the Synopses row: a page of text */
+  synopsis: <FileText aria-hidden="true" />,
   folder: <Book aria-hidden="true" />,
   /* Manuscripts v27 Part E — Versions: the mock's ⇆ */
   versions: <ArrowLeftRight aria-hidden="true" />,

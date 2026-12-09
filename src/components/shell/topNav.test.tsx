@@ -81,7 +81,8 @@ describe("⚠️ the shell renders what EXISTS, never what is planned", () => {
     const nav = readFileSync(resolve(__dirname, "../../lib/workspaceNav.ts"), "utf8");
     /* "Query letters" left this list on 6 Nov (sidebar materials v1): it has a route now, /materials/letters, which
        the loop below proves for every workspace nav page. */
-    for (const gone of ["Archive", "Synopses", "Opening samples", "Documents", "Learn"]) {
+    /* "Synopses" left it on 9 Dec (Synopses v1): /materials/synopses, proved by the same loop */
+    for (const gone of ["Archive", "Opening samples", "Documents", "Learn"]) {
       expect(nav, gone).not.toContain(`label: "${gone}"`);
     }
     for (const sec of workspaceSections({ todo: 0 })) {

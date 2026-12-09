@@ -60,7 +60,7 @@ describe("shell nav v3 — the nav's Pro marks", () => {
     user.founding = false;
     const h = render("/manuscripts/versions");
     expect(taggedHeads(h)).toEqual([]);
-    expect(taggedRows(h)).toEqual(["Discover", "Materials overview", "Versions", "Query letters", "Comparable titles", "Submission packages"]);
+    expect(taggedRows(h)).toEqual(["Discover", "Materials overview", "Versions", "Query letters", "Synopses", "Comparable titles", "Submission packages"]);
     expect(h).not.toContain("wsr-pro");
   });
 
@@ -90,8 +90,8 @@ describe("shell nav v3 — the rail is five places", () => {
     expect(h).not.toContain("wsm-");
   });
 
-  it("SNV3-R2 on each of the fourteen pages the right row is lit, and only that one", () => {
-    expect(NAV_PATHS).toHaveLength(14);
+  it("SNV3-R2 on each of the fifteen pages the right row is lit, and only that one", () => {
+    expect(NAV_PATHS).toHaveLength(15); /* Synopses v1 */
     for (const [path, sec] of NAV_PATHS) {
       const lit = railRows(render(path)).filter((m) => /\bwsr-on\b/.test(m[1])).map((m) => m[2]);
       expect(lit, path).toEqual([sec]);

@@ -115,7 +115,7 @@ export function wordsOf(v: Pick<ManuscriptVersion, "wordCount" | "contentDraft">
 export function synRows(i: SynInput): SynRow[] {
   const order = [...i.synopses].sort((a, b) => Number(isRetired(a)) - Number(isRetired(b)) || (b.createdDate ?? "").localeCompare(a.createdDate ?? ""));
   return order.map((v) => {
-    const text = v.contentDraft ?? "";
+    const text = v.contentType === "ref" ? "" : (v.contentDraft ?? "");
     const fileName = v.contentType === "ref" && v.fileName ? v.fileName : null;
     const pkgs = i.packages.filter((p) => p.synopsisVersionId === v.id)
       .sort((a, b) => Number(a.status === "Retired") - Number(b.status === "Retired"));

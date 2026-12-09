@@ -308,7 +308,8 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
                     onUse={(p) => void onChoose(p)} onBringBack={(p) => void onBringBack(p)}
                     onEdit={(p) => setDrawer({ m: "edit", id: p.id })} onCopy={(p) => void onCopy(p)} onRetire={(p) => void onRetire(p)}
                     onNewPiece={onNewPiece} onOpenMaterial={(k, id) => setMat({ m: "mat", kind: k, id })}
-                    onGo={goPiece} onOpenQuery={(q) => openQueryPanel(q.id, "other")} />
+                    onGo={goPiece} onOpenQuery={(q) => openQueryPanel(q.id, "other")}
+                    onOpenSyn={(id) => navigate({ pathname: "/materials/synopses", search: `?syn=${encodeURIComponent(id)}` })} />
                 ) : null}
               </div>
             </div>

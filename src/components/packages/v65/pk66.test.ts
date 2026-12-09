@@ -116,7 +116,8 @@ describe("Submission packages v66 — N8: nothing else changes", () => {
     walk(SRC);
     /* v67: the hawk moved from the page's card into the page's title row (packages/v67/Pk67Head) — still only this page.
        v68: the page itself draws it, on the workspace card.
-       v70: and the page's own New package journey and Edit frame (brief A: "navy header with the page's hawk") */
-    expect(hits.sort()).toEqual(["components/SubmissionPackages.tsx", "components/packages/v62/Pk62Drawer.tsx", "components/packages/v70/Pk70Journey.tsx", "lib/packagesV43.ts"]);
+       v70: and the page's own New package journey and Edit frame (brief A: "navy header with the page's hawk")
+       Synopses v1: and the synopsis slide-in, which is that journey's frame (the reference's `openSyn` draws HAWK) */
+    expect(hits.sort()).toEqual(["components/SubmissionPackages.tsx", "components/packages/v62/Pk62Drawer.tsx", "components/packages/v70/Pk70Journey.tsx", "components/synopses/Syn1Drawer.tsx", "lib/packagesV43.ts"]);
   });
 });

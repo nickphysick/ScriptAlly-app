@@ -43,10 +43,11 @@ const LOCKS: Lock[] = [
     check: (s) => {
       const c = noComments(s);
       inOrder(c, ["{CORE_GROUP}", 'k="let"', 'k="ver"', '{i.synopsis ? (', 'k="syn"', "{SYNOPSIS_LINE}", "{SUPP_GROUP}", 'k="asks"', "label={SUPP_LABEL}", "{NOTHING_YET}", 'k="from"']);
-      expect(c).toMatch(/<Kv k="syn" icon=\{I6\.file\} label=\{SYNOPSIS_LABEL\}>/);
+      /* Synopses v1: the row carries an "Open" to the Synopses page */
+      expect(c).toMatch(/<Kv k="syn" icon=\{I6\.file\} label=\{SYNOPSIS_LABEL\}\s+link=\{props\.onOpenSyn/);
       expect(c).toMatch(/<Kv k="asks" icon=\{I6\.file\} opt label=\{SUPP_LABEL\}/);
     },
-    plant: (s) => s.replace('<Kv k="syn" icon={I6.file} label={SYNOPSIS_LABEL}>', '<Kv k="syn" icon={I6.file} opt label={SYNOPSIS_LABEL}>'),
+    plant: (s) => s.replace('<Kv k="syn" icon={I6.file} label={SYNOPSIS_LABEL}', '<Kv k="syn" icon={I6.file} opt label={SYNOPSIS_LABEL}'),
   },
   {
     name: "B: the synopsis is no longer among the extras",
@@ -66,8 +67,10 @@ const LOCKS: Lock[] = [
       expect(c).toContain("aria-hidden={!on} inert={!on}");
       expect(c).toContain('[data-pk68="top"]');
       expect(c).toContain("setOn(top.getBoundingClientRect().bottom < edge + 4);");
-      expect(c).toContain('<button type="button" className="pk68-btn is-p" data-pk69="slim-new" onClick={onNew}>{NEW_BUTTON}</button>');
-      expect(c).toContain("<b>{PAGE_TITLE}</b>");
+      /* Synopses v1: the words are props now, and this page's are the defaults */
+      expect(c).toContain('<button type="button" className="pk68-btn is-p" data-pk69="slim-new" onClick={onNew}>{newLabel}</button>');
+      expect(c).toContain("<b>{title}</b>");
+      expect(c).toContain("title = PAGE_TITLE, newLabel = NEW_BUTTON");
       expect(c).not.toMatch(/<h[1-6]\b/);
     },
     plant: (s) => s.replace("aria-hidden={!on} inert={!on}", "aria-hidden={!on}"),

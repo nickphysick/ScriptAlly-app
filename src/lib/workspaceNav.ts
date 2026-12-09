@@ -122,6 +122,8 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
         /* Manuscripts v27 Part E — Versions on its own page. Pro, dormant under founding access. */
         { id: "m-ver", label: "Versions", path: "/manuscripts/versions", icon: "versions", pro: "versions", tally: input.materials?.versions },
         { id: "m-letters", label: "Query letters", path: "/materials/letters", icon: "letter", pro: "materials", group: "What you send", tally: input.materials?.letters },
+        /* Synopses v1 (9 Dec): between Query letters and Comparable titles, on the same plans as Query letters */
+        { id: "m-syn", label: "Synopses", path: "/materials/synopses", icon: "synopsis", pro: "materials" },
         { id: "m-comps", label: "Comparable titles", path: "/manuscripts/comps", icon: "books", pro: "materials", tally: input.materials?.comps },
         { id: "q-pkg", label: "Submission packages", tabLabel: "Packages", path: "/queries/packages", icon: "folder", pro: "materials", tally: input.materials?.packages },
       ],

@@ -39,6 +39,7 @@ export const WORKSPACE_SHELL_PATHS = new Set([
   "/manuscripts/comps",
   "/manuscripts/versions", // Manuscripts v27 Part E — the interim Versions page
   "/materials/letters", // sidebar materials v1 — Query letters
+  "/materials/synopses", // Synopses v1
   "/your-notes", // Your notes v1 — the founding writer's notes
   // Data entry against your own records — it belongs beside the queries it creates.
   "/import",
