@@ -113,7 +113,7 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(t).not.toContain("When they went and where they're at");
     expect(h).not.toContain("data-vv6");
   });
-  it("Versions v15: How it works is a slide-in, so `?how=1` no longer swaps the landing page in for a writer with versions; the page footer in all three states", () => {
+  it("Versions v15.1: with versions, `?how=1` opens the slide-in (an effect, so measured in VV15-e), never the landing page; the workspace renders; the page footer in all three states", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1])], queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" })] };
     const h = render("/manuscripts/versions?how=1");
     expect(h).not.toContain('data-vv12="landing"');

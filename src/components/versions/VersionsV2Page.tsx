@@ -169,9 +169,17 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   useEffect(() => { if (!active || fresh || locked) setHow(false); }, [active, fresh, locked]);
   const backBtn = useRef<HTMLButtonElement>(null);
   const hw = useHowItWorks({
-    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && locked,
+    path: "/manuscripts/versions", active, allowed: !!ms && collectionsReady && (locked || !fresh),
     scroller: () => rootRef.current?.closest<HTMLElement>(".wpg-scroll") ?? null, howRef: howBtn, backRef: backBtn,
   });
+  /* Versions v15.1 (Nick, 9 Dec): with a version saved, `?how=1` opens the slide-in panel, not the landing page; the
+     parameter is then dropped from the address (the panel is not an address of its own). Locked: the landing page, as
+     before. Day one: ignored, as before (`allowed`). */
+  const hwSlide = hw.open && !locked && !fresh;
+  useEffect(() => {
+    if (!hwSlide) return;
+    setPop(null); setHow(true); hw.close("none");
+  }, [hwSlide]); // eslint-disable-line react-hooks/exhaustive-deps
   /** a version saved from "How it works": once the workspace is back, bring it (and the new version) into view */
   const toWorkspace = useRef(false);
   useEffect(() => {
@@ -438,7 +446,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && collectionsReady && fresh ? <V12Landing mode="day-one" onNew={() => openNew(null)} disabled={locked} /> : null}
 
-              {ms && !fresh && !hw.open ? (
+              {ms && !fresh && !(locked && hw.open) ? (
                 <>
                   <V15Slim on={slim} onNew={() => openNew(null)} />
                   <V14Head tab={onArc ? "archived" : "live"} live={m.live.length} archived={m.archived.length} connect={connect}

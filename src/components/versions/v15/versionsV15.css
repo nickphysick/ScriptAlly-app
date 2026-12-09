@@ -117,7 +117,6 @@
 }
 
 /* ══ 5 · How it works, the slide-in (shell/SidePanel portals to body: these rules are not page-scoped) ══ */
-.spanel.v15-hwp { width: min(440px, calc(100vw - 16px)); }
 .v15-hwp-in { position: relative; padding: 34px 32px; font-family: var(--sp-serif, "Source Serif 4", Georgia, serif); color: #1c130f; }
 .v15-hwp-in h2 { max-width: 300px; margin: 0; font: 400 26px/1.15 "Special Elite", "Courier New", monospace !important; letter-spacing: 0 !important; color: #1c130f !important; }
 .v15-hwp-x { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #f4efe7; color: #1c130f; cursor: pointer; }
