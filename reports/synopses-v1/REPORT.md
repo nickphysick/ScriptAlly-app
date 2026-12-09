@@ -111,5 +111,10 @@ Branch `synopses-v1`, cut from `dev/line2-vv152-cv781-pk70` (0b12197b0), which c
 ## 8. Where it is
 
 - **Branch:** `synopses-v1`, pushed, not merged.
-- **Dev line, bundle and deployed check:** written into the deploy note below once the deploy has run.
+- **Dev line:** `dev/line2-vv152-cv781-pk70-syn1` = `synopses-v1` at `cc565a026`. It fast-forwards the line dev served (`dev/line2-vv152-cv781-pk70`, `index-BREeFb4d.js`; checked inside the deploy command).
+- **Deployed:** https://scriptally-dev.web.app now serves `index-MwDc5QlV.js` (built from a clean checkout of the pushed tip).
+- **Deployed check:**
+  - The bundle loads with no console errors.
+  - The deployed AppRoot chunk carries the route (`/materials/synopses`, 5 times) and the page's subheading.
+  - The page was not viewed signed in: the browser pane had no dev session. The emulator measure is the rendered evidence.
 - **main and prod:** untouched.
