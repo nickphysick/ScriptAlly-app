@@ -32,4 +32,7 @@ Ref design-refs/submission-packages-v68/submission-packages-v68.html (SHA256 70d
    - S2: "My packages" has no line under it.
    - S3: the open package's header sticks (C3: at 0).
    - S4: the header buttons lose their icons below 1400px.
-10. **Branch** `submission-packages-v68` (one commit). The dev line, deploy and served bundle are recorded below after the deploy. NOT merged to main; nothing on prod.
+10. **Branch** `submission-packages-v68` @ 68c43f01f. **Dev line** `dev/line2-vv14-pk68` @ d80ed96c8: v68 merged cleanly onto the line dev served (`dev/line-…-pk67-cv67-cv69-vv14` @ 56793977b, `index-DXdj3H9j.js`). The old naming scheme hit GitHub's 255-byte ref limit (GH005), so the line restarts as `dev/line2-…`.
+    - On that line: tsc clean; 180/180; build clean; pk68.measure 9/9.
+    - Dev serves `index-wX3W9U2k.js` at https://scriptally-dev.web.app/#/queries/packages. Checked signed out only (the landing page, no console errors).
+    - NOT merged to main; nothing on prod.
