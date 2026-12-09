@@ -11,7 +11,9 @@
  */
 
 /* ══ the slim bar (`.z-slim`): sticky under the app's top bar, taking no space; 52 high once shown ══ */
-.cp57 .cp78-slim { position: sticky; top: var(--wpg-stuck-h, 0px); z-index: 30; height: 0; pointer-events: none; }
+/* materials-heading-v1: the bar shows once the heading's bottom is 4px from the top, as Submission packages' (shell/slimReveal reads
+   the row's height as the line): 4 high, taking no space (the -4 margin), so the bar still sits at 0 */
+.cp57 .cp78-slim { position: sticky; top: var(--wpg-stuck-h, 0px); z-index: 30; height: 4px; margin-bottom: -4px; pointer-events: none; }
 .cp57 .cp78-slim-in {
   position: relative; display: flex; align-items: center; justify-content: space-between; height: 52px;
   opacity: 0; transform: translateY(-8px); transition: opacity .16s, transform .16s;

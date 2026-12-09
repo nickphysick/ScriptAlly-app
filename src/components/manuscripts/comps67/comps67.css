@@ -15,7 +15,8 @@
 
 /* ══ v69 · the page heading (the ref's `.v8h`): on the ground, 30 under the sheet's top; the button centred against the
    heading and subheading together; the subheading on one line from 1100 up ══ */
-.cp57 .cp69-h { display: flex; align-items: center; gap: 24px; padding-top: 30px; }
+/* materials-heading-v1: the heading placement is Submission packages' (Nick, 9 Dec) — h1 58 from the sheet's top */
+.cp57 .cp69-h { display: flex; align-items: center; gap: 24px; padding-top: 58px; }
 .cp57 .cp69-h-t { flex: 1; min-width: 0; }
 .cp57.ql5p h1.cp69-h1 { margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
 /* v78.2: 15/1.4, the line height Versions and Submission packages both render (21px); the heading's TOP stays 30 — those two pages disagree (62 / 58), see the v78.2 report */
@@ -30,6 +31,8 @@
 /* ══ v69 · "My comparable titles" 34 under it; the tabs row 4 under that, on a 1px #e7e0d5 hairline (`.v8s`, `.v8t`) ══ */
 .cp57.ql5p h2.cp69-s { margin: 34px 0 0; font: 600 18px/1.25 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
 .cp57.ql5p .cp69-sec > h2.cp69-s { margin-top: 0; }
+/* materials-heading-v1: "My comparable titles" at 18/1.3, as the standard (the other section headings keep 1.25) */
+.cp57.ql5p h2.cp69-s[data-cp="section-head"] { line-height: 1.3 !important; }
 .cp57.ql5p p.cp69-sl { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: #6b6058; }
 .cp57 .cp69-t { display: flex; align-items: flex-end; margin-top: 4px; border-bottom: 1px solid #e7e0d5; }
 .cp57 .cp69-t-t { flex: 1; display: flex; gap: 24px; min-width: 0; }
@@ -45,7 +48,7 @@
 .cp57 .cp69-t-t > button[aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); }
 .cp57 .cp69-t-t > button[aria-selected="true"] > i { background: var(--sp-anthracite); color: #fff; }
 .cp57 .cp69-how {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 2px; border: 0; background: none;
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 41px; padding: 0 2px; border: 0; background: none;
   color: #6b6058; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
 }
 .cp57 .cp69-how svg { flex: none; width: 16px; height: 16px; }
@@ -53,7 +56,7 @@
 .cp57 :is(.cp69-h-b, .cp69-t-t > button, .cp69-how, .cp69-lk, .cp69-kc, .cp69-tb th button, .cp69-pn):focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 
 /* ══ v69 · ONE white card, 46 under the tabs (`.v8w`). ⚠️ NO overflow:hidden HERE: it would end the header's stickiness ══ */
-.cp57 .cp69-w { position: relative; margin-top: 46px; border: 1px solid #e7e0d5; border-radius: 12px; background: #fff; }
+.cp57 .cp69-w { position: relative; margin-top: 45px; border: 1px solid #e7e0d5; border-radius: 12px; background: #fff; }
 /* the hawk: the card's, not the header's — it stands on the header's bottom edge (96 − 132 = −36) and never sticks */
 .cp57 .cp69-hawk { position: absolute; right: 22px; top: -36px; z-index: 3; display: block; width: auto; height: 132px; pointer-events: none; user-select: none; transform: scaleX(-1); }
 @media (max-width: 1099px) { .cp57 .cp69-hawk { display: none; } }
