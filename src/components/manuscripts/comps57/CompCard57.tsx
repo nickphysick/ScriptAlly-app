@@ -65,7 +65,7 @@ export const CompCard57: React.FC<{
           <b data-cp="card-title">{c.title}</b>
           <em data-cp="card-by">{byLine57(c.author, c.year)}</em>
         </span>
-        {unchecked ? <RingNeeds61 size={40} /> : <Ring57 n={m.n} of={m.of} size={40} />}
+        {unchecked ? <RingNeeds61 size={40} /> : <Ring57 n={m.n} of={m.of} size={40} pct />}
       </span>
       <span className="cp69-kc-v" data-cp="verdict" data-status={m.status}>
         {unchecked ? <i className="cp69-dot cp69-dot-b" aria-hidden="true" /> : <StatusMark46 status={m.status} />}
