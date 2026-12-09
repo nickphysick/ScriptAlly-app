@@ -61,6 +61,9 @@
  * v78 Phase 3: adding a comp is a journey (comps78/CompAddJourney78) in a side panel, over the same form
  * (CompForm `useCompForm`); `add()` here is still the one place that writes. Editing stays in the drawer, which only
  * edits now.
+ * v78 Phase 4: the notice's "Choose its comps" (a sent letter with nothing recorded) is a journey too
+ * (comps78/CompChooseJourney78, saved through comps78/recordComps78); the old dialog (comps25/CompLetterPicker) keeps
+ * its other three uses: an unsent letter, a recorded letter, and one comp across letters.
  */
 import { SHORTCUTS, isEditableTarget, matchesShortcut } from "../../lib/shortcuts";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -116,8 +119,10 @@ import { I57 } from "./comps57/marks57";
 import { CompsSlim78 } from "./comps78/CompsSlim78";
 import { CompsHow78 } from "./comps78/CompsHow78";
 import { CompAddJourney78 } from "./comps78/CompAddJourney78";
+import { CompChooseJourney78, type ChooseLetter78, type ChooseSave78 } from "./comps78/CompChooseJourney78";
+import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
 import { SidePanel } from "../shell/SidePanel";
-import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78 } from "./comps78/compsCopy78";
+import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
@@ -153,6 +158,9 @@ export const ComparableTitlesPage: React.FC<{
   const [adding, setAdding] = useState(0);
   /** the journey's "leave?" question, asked by the scrim */
   const addLeave = useRef<(() => void) | null>(null);
+  /** v78 Phase 4: Choose its comps, for the notice's sent letter with nothing recorded (`n` makes "Next" a new journey) */
+  const [choosing, setChoosing] = useState<(ChooseLetter78 & { n: number }) | null>(null);
+  const chooseLeave = useRef<(() => void) | null>(null);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   /** the optimistic list while a write is in flight */
   const [pending, setPending] = useState<{ msId: string; comps: CompTitle[] } | null>(null);
@@ -227,7 +235,7 @@ export const ComparableTitlesPage: React.FC<{
   /* ⚠️ FOCUS GOES BACK WHERE IT CAME FROM (comps v28 §E): the control focused when the FIRST layer opened takes focus
      again when the LAST one closes; a re-rendered opener is found by its `data-cx-key` (comps28/refocus). */
   const openerRef = useRef<HTMLElement | null>(null);
-  const anyLayer = !!drawer || !!picker || !!detailRow || why || how || adding > 0;
+  const anyLayer = !!drawer || !!picker || !!detailRow || why || how || adding > 0 || !!choosing;
   const hadLayer = useRef(false);
   useEffect(() => {
     if (anyLayer && !hadLayer.current) openerRef.current = openerOf();
@@ -423,6 +431,41 @@ export const ComparableTitlesPage: React.FC<{
     }
   };
 
+  /** v78 Phase 4: Choose its comps' Save (comps78/recordComps78). One comps write for comps added or completed in the
+   *  journey — refused: nothing is written to the letter and the journey stays on its last step; then the letter's record
+   *  through the same path as `saveLetter` (`ensureIds`, `updateVersion(letterId, { compIds })`) — refused: it says so and
+   *  stays, and the comps stay. The toast says the done screen's sentence; its Undo puts the letter's record back exactly
+   *  (its list, or no list at all) and closes the done screen if it is up. Comps added on the way stay. */
+  const saveChoose = async (plan: RecordPlan78): Promise<ChooseSave78> => {
+    const letter = letters.find((l) => l.id === plan.letterId);
+    if (busyRef.current || !letter) return { status: "refused", error: SAVE_FAILED };
+    busyRef.current = true;
+    try {
+      const had = Array.isArray(letter.compIds) ? [...letter.compIds] : null;
+      const r = await recordComps78(plan, {
+        comps: () => compsRef.current,
+        commit,
+        ensureIds,
+        updateVersion: (letterId, ids) => updateVersion(letterId, { compIds: ids }),
+      }, had);
+      if (r.status === "refused") {
+        if (r.stage === "letter") showToast({ message: r.error ?? SAVE_FAILED });
+        return { status: "refused", error: r.error ?? SAVE_FAILED };
+      }
+      const name = letter.versionName;
+      showToast({
+        message: r.ids.length ? nowRef78(name, andList(r.titles)) : nowNone78(name),
+        undo: async () => {
+          await updateVersion(plan.letterId, { compIds: had ?? deleteField() }, { restoring: true });
+          setChoosing((c) => (c && c.letterId === plan.letterId ? null : c));
+        },
+      });
+      return { status: "saved", titles: r.titles };
+    } finally {
+      busyRef.current = false;
+    }
+  };
+
   /** "Add to a letter": put ONE comp into, or take it out of, each unsent letter, as ticked. Sent letters never change. */
   const saveForComp = async (key: string, letterIds: string[]) => {
     if (busyRef.current) return;
@@ -492,8 +535,17 @@ export const ComparableTitlesPage: React.FC<{
   const listed = !loading && !!activeMs && !isEmpty;
   /* v78: "How it works" is a panel (comps78/CompsHow78), a layer like the others: the page's keys stand down, and focus
      goes back to the link that opened it. v67's landing page and `?how=1` are retired (tests/e2e/RETIRED-comps-v69.md). */
-  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setAdding(0); setPicker({ letterId, forKey }); };
-  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setAdding(0); setDetailTab("comp"); setDetailKey(key); };
+  const openPicker = (letterId: string | null, forKey?: string) => { setDrawer(null); setDetailKey(null); setAdding(0); setChoosing(null); setPicker({ letterId, forKey }); };
+  const openDetail = (key: string) => { setDrawer(null); setPicker(null); setAdding(0); setChoosing(null); setDetailTab("comp"); setDetailKey(key); };
+  /** v78: the notice's "Choose its comps" opens the journey for that letter; the old dialog keeps its other three uses */
+  const openChoose = (letterId: string) => {
+    const u = model?.unrecorded.find((x) => x.letterId === letterId);
+    if (!u) return;
+    setDrawer(null); setPicker(null); setDetailKey(null); setAdding(0);
+    setChoosing((c) => ({ letterId: u.letterId, name: u.name, queries: u.queries, n: (c?.n ?? 0) + 1 }));
+  };
+  /** another sent letter still waiting, oldest first, once this one is saved */
+  const nextUnrecorded = choosing ? model?.unrecorded.find((x) => x.letterId !== choosing.letterId) ?? null : null;
   const openEdit = (key: string, focus?: "note" | "details") => {
     setDetailKey(null);
     setDrawer({ mode: "edit", key, focusNote: focus === "note", focusDetails: focus === "details" });
@@ -544,7 +596,7 @@ export const ComparableTitlesPage: React.FC<{
                 <div className="cp69-n-row" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
                   <i aria-hidden="true" />
                   <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST78}</p>
-                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openPicker(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
                 </div>
               ) : null}>
               {empty ? (
@@ -613,6 +665,17 @@ export const ComparableTitlesPage: React.FC<{
                 onShowExisting={(index) => { const c = comps[index]; if (c) { setAdding(0); setShow("all"); setFind(""); openDetail(compKey(c, index)); } }}
                 onClose={() => setAdding(0)}
                 leaveRef={addLeave} />
+            </SidePanel>
+          ) : null}
+          {routeActive && choosing && listed ? (
+            <SidePanel label="Choose its comps" className="qsp" attrs={{ "data-cp": "choose-panel" }} onScrim={() => chooseLeave.current?.()}>
+              <CompChooseJourney78 key={choosing.n}
+                letter={choosing} comps={comps} now={now}
+                onSave={saveChoose}
+                nextLetter={nextUnrecorded ? { letterId: nextUnrecorded.letterId, name: nextUnrecorded.name } : null}
+                onNext={openChoose}
+                onClose={() => setChoosing(null)}
+                leaveRef={chooseLeave} />
             </SidePanel>
           ) : null}
           <CompLetterPicker
