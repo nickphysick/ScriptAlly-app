@@ -131,5 +131,7 @@ They are in STEP0.md:
 - **Ruling 3's separate brief:** desktop Log a query storing `basedOnPackageId` / `sentChanges`.
 
 ## 8. Where it is
-- Branch `submission-packages-v70`. The dev line and bundle are in the deploy note below.
+- Branch `submission-packages-v70`.
+- **Deploy note.** When v70 was ready, dev served `index-Dhp575Ld.js`. Building `dev/line2-vv152-cv781` (Versions v15.2 and Comparable titles v78.1 over the line this branch merged) reproduced that hash exactly, so v70 was merged onto it as **`dev/line2-vv152-cv781-pk70`**. The merge was clean, with no file touched by both sides. On the merged line, tsc was 0 and 1035 packages/versions/manuscripts/smoke tests passed.
+- Deployed by a clean checkout of the pushed tip, guarded on the served hash. **Dev serves `index-BREeFb4d.js`**, which loads with no console errors.
 - main and prod are untouched; no rules were deployed.
