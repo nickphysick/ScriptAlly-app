@@ -58,7 +58,7 @@ import { V14Head, type ListTab } from "./v14/V14Head";
 import { V14Work, type EditResult } from "./v14/V14Work";
 import { V14Perf, perfShown } from "./v14/V14Perf";
 import { V15Timeline, type BatchRow15 } from "./v15/V15Timeline";
-import { V15Slim, useSlim } from "./v15/V15Slim";
+import { V15Slim } from "./v15/V15Slim";
 import { V15 } from "../../lib/versionsV15";
 import { V15How } from "./v15/V15How";
 import { V15Foot } from "./v15/V15Foot";
@@ -159,8 +159,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const [journey, setJourney] = useState<Journey>(null);
   const [stamp, setStamp] = useState<Stamp>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  /* Versions v15: the slim page header, shown once the title row has scrolled out of view */
-  const slim = useSlim(rootRef, active && !fresh);
   /* Versions v12: "How it works" is the landing page swapped in for the workspace (materials/useHowItWorks: `?how=1`,
      one history entry, Escape / Back / the pill return with the scroll position and focus on the card's button) */
   const howBtn = useRef<HTMLButtonElement>(null);
@@ -448,7 +446,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
 
               {ms && !fresh && !(locked && hw.open) ? (
                 <>
-                  <V15Slim on={slim} onNew={() => openNew(null)} />
+                  <V15Slim onNew={() => openNew(null)} />
                   <V14Head tab={onArc ? "archived" : "live"} live={m.live.length} archived={m.archived.length} connect={connect}
                     onTab={(t) => { setLtab(t); setAPicked(null); setPop(null); }} onConnect={() => setConnect((c) => !c)}
                     onHow={() => { setPop(null); setHow(true); }} onNew={() => openNew(null)} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />

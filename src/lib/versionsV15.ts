@@ -163,7 +163,16 @@ export const V15 = {
   newShort: "New from this",
   newPanel: "Create a new version of your manuscript",
   firstPanel: "Create your first version",
+  /** Versions v15.2: no word count on the version or the manuscript */
+  addWords: "Add a word count",
+  addWordsRest: " to see how much of the manuscript that is.",
 } as const;
+
+/** Versions v15.2 (Nick, 9 Dec): the whole-manuscript total is the version's word count, else the manuscript's (a
+ *  version saved with a blank word count keeps the manuscript's, as the New version panel says). Null: neither has one,
+ *  and no total is guessed. */
+export const seenTotal = (versionWords: number | null, msWords: number | null | undefined): number | null =>
+  versionWords != null && versionWords > 0 ? versionWords : msWords != null && msWords > 0 ? msWords : null;
 
 /* ── the batch timeline ── */
 

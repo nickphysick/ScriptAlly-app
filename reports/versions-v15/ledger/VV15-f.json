@@ -1,0 +1,222 @@
+[
+ {
+  "where": "1680 c: \"of N\" in the sentence",
+  "ok": true,
+  "detail": "89100 | About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript Page 1 The "
+ },
+ {
+  "where": "1680 c: the bar with Page 1 and The end",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript Page 1 The end · 89,100 words First 10 pages about 2,500 words sent to 3 agents First 5,000"
+ },
+ {
+  "where": "1680 @300: shown",
+  "ok": true,
+  "detail": "true 1 y=300"
+ },
+ {
+  "where": "1680 @300: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1680 @300: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1680 @300: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1680 @300: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 @300: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1680 @800: shown",
+  "ok": true,
+  "detail": "true 1 y=800"
+ },
+ {
+  "where": "1680 @800: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1680 @800: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1680 @800: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1680 @800: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 @800: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1680 @bottom: shown",
+  "ok": true,
+  "detail": "true 1 y=2262"
+ },
+ {
+  "where": "1680 @bottom: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1680 @bottom: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1680 @bottom: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1680 @bottom: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 @bottom: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1680 @0: not visible",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 @0: not clickable (inert, not hit)",
+  "ok": true,
+  "detail": "{\"op\":0,\"hitIsBtn\":false,\"inert\":true}"
+ },
+ {
+  "where": "1288 c: \"of N\" in the sentence",
+  "ok": true,
+  "detail": "89100 | About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript Page 1 The "
+ },
+ {
+  "where": "1288 c: the bar with Page 1 and The end",
+  "ok": true,
+  "detail": "About the first 12,500 words of 89,100 have been seen by at least one agent. 1 agent has the full manuscript Page 1 The end · 89,100 words First 10 pages about 2,500 words sent to 3 agents First 5,000"
+ },
+ {
+  "where": "1288 @300: shown",
+  "ok": true,
+  "detail": "true 1 y=300"
+ },
+ {
+  "where": "1288 @300: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1288 @300: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1288 @300: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1288 @300: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 @300: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1288 @800: shown",
+  "ok": true,
+  "detail": "true 1 y=800"
+ },
+ {
+  "where": "1288 @800: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1288 @800: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1288 @800: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1288 @800: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 @800: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1288 @bottom: shown",
+  "ok": true,
+  "detail": "true 1 y=2493"
+ },
+ {
+  "where": "1288 @bottom: the bar's top is the sheet's visible top (0px)",
+  "ok": true,
+  "detail": "106 vs 106"
+ },
+ {
+  "where": "1288 @bottom: 52px",
+  "ok": true,
+  "detail": "52"
+ },
+ {
+  "where": "1288 @bottom: the button 34px, 14px text, inside the bar",
+  "ok": true,
+  "detail": "[115,149,34,\"14px\"]"
+ },
+ {
+  "where": "1288 @bottom: the pixel row above the bar is not page content",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 @bottom: the ground reaches the sheet's edge and covers the content",
+  "ok": true,
+  "detail": "[true,true]"
+ },
+ {
+  "where": "1288 @0: not visible",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1288 @0: not clickable (inert, not hit)",
+  "ok": true,
+  "detail": "{\"op\":0,\"hitIsBtn\":false,\"inert\":true}"
+ }
+]

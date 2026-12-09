@@ -25,7 +25,7 @@ import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { counts, type VersionFacts } from "../../../lib/versionsV2";
 import { factsCounts } from "../../../lib/versionsV6";
 import { addChanges, pastedChanges } from "../../../lib/versionsV8";
-import { V15, seenOf } from "../../../lib/versionsV15";
+import { V15, seenOf, seenTotal } from "../../../lib/versionsV15";
 import { V15Seen } from "../v15/V15Seen";
 import { sentDayOf, type ListRow } from "../../../lib/versionsV11";
 import {
@@ -176,7 +176,9 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
   const words = wordsOf(v, ms);
   /* Withdrawn left out (v2's `counts`), so the table's {n} is the figure's sent; f.all is newest first */
   const listed = f.all.filter(counts);
-  const seen = seenOf(listed, p.rows, words);
+  /* Versions v15.2: What agents have seen measures against the version's count, else the manuscript's */
+  const total = seenTotal(words, ms.wordCount);
+  const seen = seenOf(listed, p.rows, total);
 
   /* ── name and word count, edited in the header ── */
   const [editing, setEditing] = useState(false);
@@ -185,8 +187,21 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const nameIn = useRef<HTMLInputElement>(null);
-  const startEdit = () => { setName(v.name); setWc(words ? commas(words) : ""); setErr(null); setEditing(true); };
-  useEffect(() => { if (editing) requestAnimationFrame(() => { nameIn.current?.focus(); nameIn.current?.select(); }); }, [editing]);
+  const wordsIn = useRef<HTMLInputElement>(null);
+  /** Versions v15.2: "Add a word count" opens the same Edit, focused on the word count */
+  const toWords = useRef(false);
+  const startEdit = (at: "name" | "words" = "name") => { toWords.current = at === "words"; setName(v.name); setWc(words ? commas(words) : ""); setErr(null); setEditing(true); };
+  useEffect(() => {
+    if (!editing) return;
+    requestAnimationFrame(() => {
+      const el = toWords.current ? wordsIn.current : nameIn.current;
+      toWords.current = false;
+      if (!el) return;
+      if (el === wordsIn.current) { el.focus({ preventScroll: true }); el.closest(".v14-h")?.scrollIntoView({ block: "nearest", behavior: "instant" as ScrollBehavior }); }
+      else el.focus();
+      el.select();
+    });
+  }, [editing]);
   const saveEdit = async () => {
     if (busy) return;
     setBusy(true);
@@ -224,7 +239,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
     <button type="button" className={`v14-b${fill ? " fill" : ""}`} data-vv11={probe} onClick={onClick} {...extra}>{icon}<span>{label}</span></button>
   );
   const buttons = arc ? hb("back", null, V14.bringBack, () => p.onBringBack(), true) : (<>
-    {v.original ? null : hb("edit", I6.pen, V14.edit, startEdit, false, { "aria-pressed": editing })}
+    {v.original ? null : hb("edit", I6.pen, V14.edit, () => startEdit(), false, { "aria-pressed": editing })}
     {hb("new-from", BRANCH, <>New <i className="v14-lg">version </i>from this</>, () => p.onNewFrom())}
     {v.original || inUse ? null : hb("archive", I6.box, V14.archive, (e) => p.onArchiveAsk(e.currentTarget), false, { "aria-haspopup": "dialog", "aria-expanded": p.archOpen })}
     {inUse ? null : hb("use", I6.check, V14.use, () => p.onUse(), true)}
@@ -273,7 +288,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
     )}
   </>);
 
-  const seenBody = <V15Seen s={seen} total={words} name={v.name} />;
+  const seenBody = <V15Seen s={seen} total={total} name={v.name} onAddWords={v.original || editing ? null : () => startEdit("words")} />;
 
   const back = c.sent ? (
     <div className="v14-res" data-vv14="came-back">
@@ -315,7 +330,7 @@ const V14Open: React.FC<V14WorkProps & { v: V2Version; n: number; f: VersionFact
         {editing ? (
           <div className="v14-ed" data-vv8="tile-edit">
             <input ref={nameIn} className="v14-ed-n" value={name} maxLength={MAX_VERSION_NAME} aria-label="Version name" data-vv8="rename-in" onChange={(e) => { setName(e.target.value); setErr(null); }} onKeyDown={editKeys} />
-            <label className="v14-ed-w"><input inputMode="numeric" value={wc} aria-label="Word count" data-vv8="words-in" onChange={(e) => setWc(e.target.value)} onKeyDown={editKeys} /> {V14.words}</label>
+            <label className="v14-ed-w"><input ref={wordsIn} inputMode="numeric" value={wc} aria-label="Word count" data-vv8="words-in" onChange={(e) => setWc(e.target.value)} onKeyDown={editKeys} /> {V14.words}</label>
             <span className="v14-tc">
               <button type="button" className="ok" aria-label="Save" data-vv8="edit-ok" disabled={busy} onClick={() => void saveEdit()}>{I.tick}</button>
               <button type="button" className="no" aria-label="Cancel" data-vv8="edit-no" onClick={() => setEditing(false)}>{I.x}</button>

@@ -12,19 +12,26 @@
 .vv12.vv15 { --v15-slim-h: 52px; }
 
 /* ══ 1 · the slim page header ══ */
-.vv12.vv15 .v15-slim { position: sticky; top: var(--v14-stuck); z-index: 8; height: 0; margin: 0 8px; }
+/* v15.2: Comparable titles v78's pinned bar, copied (comps78.css `.cp78-slim`): a height-0 sticky box flush under
+   whatever the workspace pins (nothing, on this page: --wpg-stuck-h 0), the ground a ::before measured out to the
+   sheet's edges, the hairline its bottom border; the content stays in the page's column */
+.vv12.vv15 .v15-slim { position: sticky; top: var(--wpg-stuck-h, 0px); z-index: 30; height: 0; margin: 0; pointer-events: none; }
 .vv12.vv15 .v15-slim > div {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--v15-slim-h); box-sizing: border-box;
-  background: #f5f5f3; box-shadow: 0 0 0 100vmax #f5f5f3, 0 1px 0 100vmax #e3dcd0; clip-path: inset(0 -100vmax -1px);
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: var(--v15-slim-h); box-sizing: border-box; margin: 0; padding: 0;
   opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .16s, transform .16s;
 }
-.vv12.vv15 .v15-slim.on > div { opacity: 1; transform: none; pointer-events: auto; }
-.vv12.vv15 .v15-slim b { font: 400 20px/1 var(--sp-type); color: var(--v14-ink); padding-top: 3px; }
-.vv12.vv15 .v15-b1 {
-  flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 0; border-radius: 8px;
-  background: var(--v14-navy); color: #fff; font: 600 14px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+.vv12.vv15 .v15-slim > div::before {
+  content: ""; position: absolute; top: 0; bottom: -1px; left: calc(-1 * var(--v15-bl, 0px)); right: calc(-1 * var(--v15-br, 0px));
+  z-index: -1; background: var(--ws-ground-cool, #f5f5f3); border-bottom: 1px solid #e7e0d5;
 }
-.vv12.vv15 .v15-b1:hover { background: #1f2c40; }
+.vv12.vv15 .v15-slim.on > div { opacity: 1; transform: none; pointer-events: auto; }
+.vv12.vv15.vv15 .v15-slim b { margin: 0; padding-top: 3px; font: 400 20px/1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--v14-ink); }
+.vv12.vv15.vv15 .v15-b1 {
+  flex: none; display: inline-flex; align-items: center; height: 34px; min-height: 0; margin: 0; padding: 0 14px; border: 0; border-radius: 8px;
+  box-sizing: border-box; background: var(--v14-navy); color: #fff; font: 600 14px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+}
+.vv12.vv15.vv15 .v15-b1:hover { background: #1f2c40; }
 @media (prefers-reduced-motion: reduce) { .vv12.vv15 .v15-slim > div { transition: none; } }
 /* the list sticks 12px under the slim header; the sand header no longer sticks */
 .vv12.vv15 .v14-ls { top: calc(var(--v14-stuck) + var(--v15-slim-h) + 12px); max-height: calc(var(--wpg-port-h, 100vh) - var(--v14-stuck) - var(--v15-slim-h) - 24px); }
@@ -53,6 +60,8 @@
 .vv12.vv15 .v15-sn-t .t3 { background: #93a4ba; }
 .vv12.vv15 .v15-sn-t .t4 { background: #c5d0de; }
 .vv12.vv15 .v15-sn-e { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--v14-mut); }
+.vv12.vv15.vv15 .v15-sn-add { margin: 8px 0 0; font-size: 13.5px; color: var(--v14-mut); }
+.vv12.vv15 .v15-sn-add .v14-lnk { font-size: inherit; }
 .vv12.vv15.vv15 .v15-sq { display: grid; gap: 11px; margin: 20px 0 0; padding: 0; list-style: none; }
 .vv12.vv15.vv15 .v15-sn-h + .v15-sq { margin-top: 14px; }
 .vv12.vv15 .v15-sq li { display: grid; grid-template-columns: 176px minmax(0, 1fr) 136px 118px; align-items: center; gap: 16px; font-size: 14px; }

@@ -270,3 +270,58 @@ test("VV15-e How it works: a slide-in panel; the cross, a press outside and Esca
   L.check("nothing written", writes.length === 0, writes.join(" "));
   L.done(31);
 });
+
+/* ── Versions v15.2 (Nick, 9 Dec): the pinned page header, at 300, 800 and the bottom; hidden at 0 ── */
+test("VV15-f the pinned header: flush, 52px, the button inside it, nothing above it; hidden and unclickable at 0", async ({ page }) => {
+  const L = new Ledger("VV15-f");
+  for (const vp of [W1680, W1288]) {
+    await openBook(page, vp);
+    const max = await page.evaluate(() => {
+      const r = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
+      const sc = r.closest<HTMLElement>(".wpg-scroll")!; return sc.scrollHeight - sc.clientHeight;
+    });
+    /* check c, the fixture's half: the open version has a word count, so "of N" and the bar with both end labels */
+    const sn = await txt(page, vis('[data-vv15="seen"]'));
+    const tot = await page.locator(vis('[data-vv15="seen-bar"]')).first().getAttribute("data-total");
+    L.check(`${vp.width} c: "of N" in the sentence`, !!tot && sn.includes(` of ${Number(tot).toLocaleString("en-GB")} have been seen`), `${tot} | ${sn.slice(0, 120)}`);
+    L.check(`${vp.width} c: the bar with Page 1 and The end`, sn.includes("Page 1") && sn.includes(`The end · ${Number(tot).toLocaleString("en-GB")} words`), sn.slice(0, 200));
+    for (const [lab, y] of [["300", 300], ["800", 800], ["bottom", max]] as const) {
+      await scrollTo(page, y);
+      const r = await page.evaluate(() => {
+        const root = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
+        const sc = root.closest<HTMLElement>(".wpg-scroll")!;
+        const s = sc.getBoundingClientRect();
+        const bar = root.querySelector<HTMLElement>('[data-vv15="slim"] > div')!;
+        const b = bar.getBoundingClientRect();
+        const btn = root.querySelector<HTMLElement>('[data-vv15="slim-new"]')!.getBoundingClientRect();
+        const above = document.elementFromPoint(Math.round(s.left + s.width / 2), Math.floor(b.top) - 1);
+        const edge = document.elementFromPoint(Math.round(s.left + 3), Math.round(b.top + 26));
+        const mid = document.elementFromPoint(Math.round((b.left + b.right) / 2), Math.round(b.top + 26));
+        const slim = root.querySelector('[data-vv15="slim"]')!;
+        return { sTop: s.top, top: b.top, h: b.height, op: +getComputedStyle(bar).opacity, on: slim.getAttribute("data-on"),
+          bt: btn.top, bb: btn.bottom, bh: btn.height, fs: getComputedStyle(root.querySelector('[data-vv15="slim-new"]')!).fontSize,
+          aboveIsPage: !!above && root.contains(above), edgeIsBar: !!edge && slim.contains(edge), midIsBar: !!mid && slim.contains(mid), y: sc.scrollTop };
+      });
+      const k = `${vp.width} @${lab}`;
+      L.check(`${k}: shown`, r.on === "true" && r.op === 1, `${r.on} ${r.op} y=${r.y}`);
+      L.check(`${k}: the bar's top is the sheet's visible top (0px)`, Math.abs(r.top - r.sTop) < 0.5, `${r.top} vs ${r.sTop}`);
+      L.check(`${k}: 52px`, Math.abs(r.h - 52) < 0.5, `${r.h}`);
+      L.check(`${k}: the button 34px, 14px text, inside the bar`, Math.abs(r.bh - 34) < 0.5 && r.fs === "14px" && r.bt >= r.top - 0.5 && r.bb <= r.top + r.h + 0.5, JSON.stringify([r.bt, r.bb, r.bh, r.fs]));
+      L.check(`${k}: the pixel row above the bar is not page content`, !r.aboveIsPage, "");
+      L.check(`${k}: the ground reaches the sheet's edge and covers the content`, r.edgeIsBar && r.midIsBar, JSON.stringify([r.edgeIsBar, r.midIsBar]));
+      if (lab === "800") await shot(page, `08-pinned-${vp.width}`);
+    }
+    await scrollTo(page, 0);
+    const z = await page.evaluate(() => {
+      const root = [...document.querySelectorAll<HTMLElement>('[data-vv2="page"]')].find((x) => x.getBoundingClientRect().width > 0)!;
+      const bar = root.querySelector<HTMLElement>('[data-vv15="slim"] > div')!;
+      const btn = root.querySelector<HTMLElement>('[data-vv15="slim-new"]')!;
+      const b = btn.getBoundingClientRect();
+      const hit = document.elementFromPoint(Math.round((b.left + b.right) / 2), Math.round((b.top + b.bottom) / 2));
+      return { op: +getComputedStyle(bar).opacity, hitIsBtn: hit === btn, inert: !!btn.closest("[inert]") };
+    });
+    L.check(`${vp.width} @0: not visible`, z.op === 0, `${z.op}`);
+    L.check(`${vp.width} @0: not clickable (inert, not hit)`, z.inert && !z.hitIsBtn, JSON.stringify(z));
+  }
+  L.done(44);
+});

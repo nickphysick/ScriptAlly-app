@@ -19,6 +19,37 @@ brief (5a38d96b…), and all 31 SHA256SUMS lines verify.
   were my stated defaults (one change: the panel is SidePanel itself rather than the query-letters JourneyPanel wrapper,
   so it takes the reference's look).
 
+## v15.2 — two display fixes (9 Dec)
+Branch `versions-v15-2`, cut from what dev served: `dev/line2-vv151-cv78` @ 41fea4aa0 (`index-BGYv_FRQ.js`;
+Comparable titles v78 over v15.1). The brief named `dev/line2-vv15-pk69-vv151`, which had been replaced.
+- **Why the bar was missing.** The total was the version's own word count only. A version saved with a blank word
+  count takes the count of the version it started from; when that one had none, nothing is stored. With no total,
+  v15 left out the bar and "of N" (my own call in v15).
+- **Fix 1.**
+  - The total is now the version's word count, else the manuscript's (`seenTotal`).
+  - The section always has three parts: the sentence, the bar, the rows. The shading is capped at the bar's end.
+  - With no total anywhere: the sentence has no "of N", the bar is an empty track, and under it is "Add a word count
+    to see how much of the manuscript that is." The link opens this version's Edit, focused on the word count.
+    Original has no Edit (its count is the manuscript's), so it shows the line without a link.
+  - The rows are unchanged.
+- **Fix 2.** Comparable titles v78 has the pinned bar (`comps78/CompsSlim78`). It is Comps' own component (its title,
+  classes and probes), so its behaviour is **copied**, not imported:
+  - the shared reader `shell/slimReveal` (imported, unchanged);
+  - a ground measured out to the sheet's edges on a `::before`, in place of v15's box-shadow;
+  - the same height-0 sticky box, the 160ms fade with an 8px slide, none under reduced motion.
+  Sizes are the brief's: 52px, "Versions" 20px, the button 34px with 14px text.
+  - The emulator did not show the gap: v15 already measured flush there. The one failure on this line before the fix
+    was that the box-shadow ground could not be hit-tested at the sheet's edge.
+- **Checks.**
+  - VV15-f 44/44, at 1680 and 1288, after scrolling to 300, 800 and the bottom: the bar's top equals the sheet's
+    visible top (0px); it is 52px; the button is 34px, 14px text, inside it; the pixel row above is not page content;
+    the ground reaches the sheet's edge. At 0 it is not visible and not clickable.
+  - Check c:
+    - the fixture's version shows "of N" and both end labels;
+    - the version-without-a-count and neither-has-one cases are covered by the page smoke test (the fixture has no
+      such version).
+  - VV15-a–e all green.
+
 ## v15.1 — Nick's rulings on facts 5 and 6 (9 Dec)
 - Both facts were false premises: the slim footer and the slide-in panel are in the latest Comparable titles mock, not
   in the built page. No Comparable titles file is touched.

@@ -124,6 +124,38 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([])], queries: [] };
     expect(foot(render()), "day one").toBe(true);
   });
+  it("Versions v15.2: What agents have seen is always the sentence, the bar and the rows; the total is the version's word count, else the manuscript's, else an empty track and Add a word count", () => {
+    const sample = { materialsWanted: [{ material: "Sample Pages", type: "words", quantity: 10000 }] };
+    const at = (v1: Record<string, unknown>, msWords: number) => {
+      state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, { ...V1, ...v1 }], { inUseBookVersionId: "bv-1", wordCount: msWords })],
+        queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1", ...sample })] };
+      const h = render();
+      const i = h.indexOf('data-vv15="seen"');
+      return h.slice(i, h.indexOf("</ul>", i));
+    };
+    const order = (x: string) => x.indexOf('data-vv15="seen-line"') < x.indexOf('data-vv15="seen-bar"') && x.indexOf('data-vv15="seen-bar"') < x.indexOf('data-vv15="seen-row"');
+    /* the version's own count */
+    const own = at({ wordCount: 89100 }, 80000);
+    expect(order(own)).toBe(true);
+    expect(text(own)).toContain("The first 10,000 words of 89,100 have been seen by at least one agent");
+    expect(own).toMatch(/data-vv15="seen-bar" data-total="89100"/);
+    expect(text(own)).toContain("Page 1");
+    expect(text(own)).toContain("The end · 89,100 words");
+    expect(own).not.toContain('data-vv15="add-words"');
+    /* none on the version: the manuscript's */
+    const ms = at({}, 80000);
+    expect(order(ms)).toBe(true);
+    expect(text(ms)).toContain("The first 10,000 words of 80,000 have been seen by at least one agent");
+    expect(text(ms)).toContain("The end · 80,000 words");
+    /* neither: no "of", an empty track, and the link */
+    const none = at({}, 0);
+    expect(order(none)).toBe(true);
+    expect(text(none)).toContain("The first 10,000 words have been seen by at least one agent");
+    expect(text(none)).not.toMatch(/ of [0-9]/);
+    expect(none).toMatch(/data-vv15="seen-bar" data-total="">\s*<div class="v15-sn-t" aria-hidden="true"><\/div>/);
+    expect(none).toMatch(/data-vv15="add-words-link"[^>]*>Add a word count<\/button> to see how much of the manuscript that is\./);
+    expect(none).not.toContain("The end ·");
+  });
   it("two versions: a card each, Archive on the one not in use, no Archive on Original; no performance (one sent), no Batch tracking needed", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
     const h = render();
