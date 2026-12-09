@@ -17,7 +17,8 @@ import { useScriptAllyDb } from "../../../lib/db";
 import { useToast } from "../../toast/ToastProvider";
 import { copyFields, canMakeActive } from "../../../lib/packagesV40";
 import { copyNameOf, isFinished } from "../../../lib/packagesV62";
-import { makesActive, newFields, savedToast, type NewDraft } from "../../../lib/packagesV681";
+import { FAILED, makesActive, newFields, savedToast, type NewDraft } from "../../../lib/packagesV70";
+import { extraNamed } from "../../../lib/packagesV26";
 import type { PackageIcon, SubmissionPackage } from "../../../types";
 import type { Pk26Model, PieceKind } from "../v26/usePk26Model";
 
@@ -59,27 +60,43 @@ export function usePk62Actions(model: Pk26Model) {
   };
 
   /**
-   * v68.1 · New package with everything in one write (the drawer's name, version, letter, synopsis and extras —
-   * lib/packagesV681 `newFields`; note absent, icon today's default). Then the existing in-use rules (`makesActive`:
-   * switch on → useForNew's guard; off → put's first-finished rule) through the same writer. One toast, "{name} saved.",
-   * whose Undo puts back whatever was in use and deletes the package. Returns its id, or null when the write failed
-   * (the drawer then stays filled and says so — no toast here).
+   * v70 · THE NEW PACKAGE JOURNEY's save: everything in one write (lib/packagesV70 `newFields` — the name, letter,
+   * version, synopsis and extras; note absent, icon today's default). Then the existing in-use rules (`makesActive`:
+   * switch on → useForNew's guard; off → put's first-finished rule; never with an unwritten letter) through the same
+   * writer. One toast, "{name} saved.", whose Undo puts back whatever was in use and deletes the package. Returns its
+   * id, or null when the write failed (the journey then stays filled and says so — no toast here).
    * ⚠️ useForNew is NOT called: its own toast would sit over "{name} saved." and split one act across two undos.
    */
-  const createWith = async (d: NewDraft): Promise<string | null> => {
+  const createPackage = async (d: NewDraft, written: boolean): Promise<string | null> => {
     if (!msId) return null;
     const f = newFields(msId, d, model.extras, "box");
     const res = await db.addPackage(f);
     if (!res.success || !res.id) return null;
     const id = res.id;
     const prev = activeMs?.activePackageId ?? "";
-    const made = makesActive(d.use, { ...f, id, status: "Active" }, active?.id);
+    const made = makesActive(d.use, { ...f, id, status: "Active" }, active?.id, written);
     if (made) await db.setActivePackage(msId, id);
     showToast({
       message: savedToast(f.packageName),
       undo: async () => { if (made) await db.setActivePackage(msId, prev); await db.deletePackage(id); },
     });
     return id;
+  };
+
+  /**
+   * v70 · "Add new" in the journey, with only a name, through each kind's existing create path (lib/packagesV70
+   * ADDS_IN_PLACE): a query letter or a synopsis is an empty draft (usePk26Model.addMaterial); an extra is a
+   * `{ id, name }` on the manuscript (extraNamed — an extra of that name already there is reused, not doubled).
+   * Versions are not made here: their link opens the existing Versions form. Returns the new id, or null.
+   */
+  const addNamed = async (kind: "let" | "syn" | "ext", name: string): Promise<string | null> => {
+    const n = name.trim();
+    if (!msId || !n) return null;
+    if (kind !== "ext") return model.addMaterial(kind, { name: n, summary: "", text: "" });
+    const { extra, created } = extraNamed(n, model.extras);
+    if (!created) return extra.id;
+    try { await db.updateManuscriptQuiet(msId, { extras: [...model.extras, extra] }); } catch { showToast({ message: FAILED }); return null; }
+    return extra.id;
   };
 
   /** Make a copy: "{name} copy", the same pieces, nothing sent, and where it came from. Returns its id. */
@@ -139,5 +156,5 @@ export function usePk62Actions(model: Pk26Model) {
     if (!active && msId && isFinished(after)) await db.setActivePackage(msId, p.id);
   };
 
-  return { useForNew, create, createWith, copy, save, remove, put, retire: model.retire, take: model.removePiece, toggleExtra: model.toggleExtra, addExtra: model.addExtra };
+  return { useForNew, create, createPackage, addNamed, copy, save, remove, put, retire: model.retire, take: model.removePiece, toggleExtra: model.toggleExtra, addExtra: model.addExtra };
 }

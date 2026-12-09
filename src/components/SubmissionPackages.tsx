@@ -60,7 +60,8 @@ import { Pk69Slim } from "./packages/v69/Pk69Slim";
 import { HAWK_STANDING_FULL } from "../lib/packagesV43";
 import { ESC_LEVEL, useEscapeLayer } from "../lib/escapeStack";
 import { Pk62Drawer, type DrawerView } from "./packages/v62/Pk62Drawer";
-import { versionOrder, type NewDraft } from "../lib/packagesV681";
+import { versionLine, versionOrder, letterWritten, type NewDraft } from "../lib/packagesV70";
+import type { JLetter, JRow } from "./packages/v70/Pk70Journey";
 /* the material drawer (a new letter, synopsis or version) is v26's, dressed by these */
 import "./packages/v26/pk40.generated.css";
 import "./packages/v26/pk26.css";
@@ -82,7 +83,7 @@ import "./packages/v63/pk63.css";
 import "./packages/v65/pk65.css";
 import "./packages/v67/pk67.css";
 import "./packages/v68/pk68.css";
-import "./packages/v681/pk681.css";
+import "./packages/v70/pk70.css";
 
 export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab: string, sub?: string) => void }> = ({ active: routeActive = true }) => {
   const model = usePk26Model();
@@ -229,14 +230,22 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
     const id = await act.copy(p);
     if (id) { setView("live"); setCurId(id); setFirstStep(null); toDesk(); }
   };
-  /* v68.1: New package saves everything in one write (usePk62Actions `createWith`); on success the drawer closes, the
-     Live tab shows and the new package is open. `?new=1&version=` preselects the version in the drawer. */
-  const onSaveNew = async (x: NewDraft) => {
-    const id = await act.createWith(x);
+  /** v70: the version the Versions form just made from inside the journey ("Add a new version"), handed back to it */
+  const [madeVersion, setMadeVersion] = useState<string | null>(null);
+  /* v70: the New package journey saves everything in one write (usePk62Actions `createPackage`); on success the
+     journey closes, the Live tab shows and the new package is open. `?new=1&version=` pre-picks the version. */
+  const onSaveNew = async (x: NewDraft, written: boolean) => {
+    const id = await act.createPackage(x, written);
     if (!id) return false;
-    setWithVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk();
+    setWithVersion(null); setMadeVersion(null); setView("live"); setCurId(id); setFirstStep(null); toDesk();
     return true;
   };
+  const jLetters = useMemo<JLetter[]>(() => d.letters.map((l) => ({ id: l.id, name: l.name, line: l.desc, written: letterWritten(model.letters.find((m) => m.id === l.id)?.text) })), [d.letters, model.letters]);
+  const jVersions = useMemo<JRow[]>(() => versionOrder(model.versionRows).map((r) => {
+    const w = versionsAll.find((v) => v.id === r.id)?.wordCount ?? null;
+    return { id: r.id, name: r.name, line: versionLine(versionNums.get(r.id) ?? r.num, w && w > 0 ? `${w.toLocaleString("en-GB")} words` : null) };
+  }), [model.versionRows, versionsAll, versionNums]);
+  const jSynopses = useMemo<JRow[]>(() => d.synopses.map((x) => ({ id: x.id, name: x.name, line: x.desc })), [d.synopses]);
   const onNewPiece = (k: StepKey) => setMat(k === "ver" ? { m: "newver", parentId: null } : { m: "newmat", kind: k });
 
   /* §5.7 · DAY ONE: the manuscript has no package at all (only once every collection has answered) */
@@ -307,11 +316,14 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
           </div>
         ) : null}
       </div>
-      <Pk26Drawer model={model} view={routeActive ? mat : null} go={setMat} onSeeQueries={goQueries} onOpenComps={goComps} />
-      <Pk62Drawer view={routeActive ? drawer : null} pkgOf={(id) => msPkgs.find((p) => p.id === id) ?? null} infoOf={d.info} onClose={() => { setDrawer(null); setWithVersion(null); }}
+      <Pk26Drawer model={model} view={routeActive ? mat : null} go={setMat} onSeeQueries={goQueries} onOpenComps={goComps}
+        onVersionMade={drawer?.m === "new" ? setMadeVersion : undefined} />
+      <Pk62Drawer view={routeActive ? drawer : null} pkgOf={(id) => msPkgs.find((p) => p.id === id) ?? null} infoOf={d.info}
+        onClose={() => { setDrawer(null); setWithVersion(null); setMadeVersion(null); }}
         newProps={{
-          versions: versionOrder(model.versionRows).map((r) => ({ id: r.id, name: r.name, desc: "" })), letters: d.letters, synopses: d.synopses, extras: model.extras,
-          preVersion: withVersion, onSave: onSaveNew, onNewPiece: (k) => { setDrawer(null); setWithVersion(null); onNewPiece(k); },
+          letters: jLetters, versions: jVersions, synopses: jSynopses, extras: model.extras, preVersion: withVersion,
+          hidden: !!mat, madeVersion, onSave: onSaveNew, onAdd: act.addNamed,
+          onNewVersion: () => setMat({ m: "newver", parentId: null }),
         }}
         onSave={act.save} onDelete={(p) => act.remove(p, d.info(p).sent)} onRetire={act.retire} />
     </WorkspacePageGrid>

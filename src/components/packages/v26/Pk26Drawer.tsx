@@ -31,7 +31,7 @@ export type DrawerView =
 
 const NM = { let: "Query letter", syn: "Synopsis", ext: "Extra" } as const;
 
-export const Pk26Drawer: React.FC<{ model: Pk26Model; view: DrawerView | null; go: (v: DrawerView | null) => void; onSeeQueries: (ids: string[]) => void; onOpenComps: () => void }> = ({ model, view, go, onSeeQueries, onOpenComps }) => {
+export const Pk26Drawer: React.FC<{ model: Pk26Model; view: DrawerView | null; go: (v: DrawerView | null) => void; onSeeQueries: (ids: string[]) => void; onOpenComps: () => void; /** v70: told the id of a version the form saved (the New package journey picks it) */ onVersionMade?: (id: string) => void }> = ({ model, view, go, onSeeQueries, onOpenComps, onVersionMade }) => {
   const open = !!view;
   const [shown, setShown] = useState(false);
   /* the ref slides the drawer in by adding `.on` after it is mounted */
@@ -44,7 +44,7 @@ export const Pk26Drawer: React.FC<{ model: Pk26Model; view: DrawerView | null; g
       <aside className={`p6-cx-drw${shown ? " p6-on" : ""}`} role="dialog" aria-modal="true" aria-label="Material" data-pk26="drawer">
         {view.m === "mat" || view.m === "newmat" ? <MaterialForm key={view.m === "mat" ? view.id : `new-${view.kind}`} model={model} view={view} go={go} onSeeQueries={onSeeQueries} onOpenComps={onOpenComps} />
           : view.m === "ext" ? <ExtraForm key={view.id} model={model} id={view.id} go={go} onSeeQueries={onSeeQueries} />
-            : view.m === "newver" ? <VersionForm model={model} parentId={view.parentId} go={go} />
+            : view.m === "newver" ? <VersionForm model={model} parentId={view.parentId} go={go} onMade={onVersionMade} />
               : <VersionAsk model={model} versionId={view.versionId} parentId={view.parentId} go={go} />}
       </aside>
     </div>,
@@ -218,13 +218,14 @@ const ExtraForm: React.FC<{ model: Pk26Model; id: string; go: (v: DrawerView | n
 };
 
 /** A new version of the book — Versions v2's own save (it becomes the version in use). */
-const VersionForm: React.FC<{ model: Pk26Model; parentId: string | null; go: (v: DrawerView | null) => void }> = ({ model, parentId, go }) => {
+const VersionForm: React.FC<{ model: Pk26Model; parentId: string | null; go: (v: DrawerView | null) => void; onMade?: (id: string) => void }> = ({ model, parentId, go, onMade }) => {
   const [name, setName] = useState("");
   const [change, setChange] = useState("");
   const parent = model.versionRows.find((v) => v.id === (parentId ?? model.activeMs?.inUseBookVersionId)) ?? model.versionRows[0] ?? null;
   const save = async () => {
     const id = await model.saveVersion({ name, change, parentId: parent?.id ?? null });
     if (!id) return;
+    onMade?.(id);
     const using = parent ? model.live.filter((p) => p.bookVersionId === parent.id) : [];
     go(using.length ? { m: "verask", versionId: id, parentId: parent!.id } : null);
   };

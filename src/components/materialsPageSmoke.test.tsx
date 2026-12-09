@@ -347,7 +347,7 @@ describe("/queries/packages renders", () => {
     expect(html).toContain('data-pk63="choose-ver"');
     expect(html).toContain('data-pk63="piece-name">Hook-first</b>');
     expect(html).toContain(">Change</button>");
-    expect(html).toContain('data-pk63="asks-none">Nothing extra</em>');
+    expect(html).toContain('data-pk63="asks-none">Nothing yet</em>');
     expect(html).toContain('data-pk63="extra-add" aria-expanded="false">+ Add</button>');
     expect(html).not.toContain("pk65-cfrom");
     /* v67: Package performance, nothing sent — v63's line says so; the row: Sent 0, dashes, "Not sent yet" across two columns */
@@ -405,13 +405,13 @@ describe("/queries/packages renders", () => {
     });
     expect(html).toContain('data-pk62-state="sent"');
     expect(html).toContain('data-pk63="tile-line">1 of 3 asked for more</span>');
-    /* gone out: Open, not Change; the lock line with the copy link; Nothing extra */
+    /* gone out: Open, not Change; the lock line with the copy link; Nothing yet (v69) */
     expect(html).toContain('data-pk62="lock-line"');
     expect(html).toContain("Make a copy to try something different");
     expect(html).toContain(">Open</button>");
     expect(html).not.toContain(">Change</button>");
     expect(html).not.toContain('data-pk63="extra-add"');
-    expect(html).toContain('data-pk63="asks-none">Nothing extra</em>');
+    expect(html).toContain('data-pk63="asks-none">Nothing yet</em>');
     /* not yet in use: the header offers Use for new queries */
     expect(html).toContain('data-pk62="use">Use for new queries</button>');
     /* v68: What came back — the ring, asked over "of {sent}", and a legend of the four results in STAGE_COLOURS summing to sent */

@@ -414,7 +414,7 @@ const openId = (page: Page) => page.evaluate((root) => {
     retiredShown: el.querySelectorAll('[data-pk64-view="ret"] [data-pk63="tile"]').length,
     retiredPill: el.querySelectorAll('[data-pk62="retired-pill"]').length,
     drawer: document.querySelectorAll('[data-pk62="drawer"]').length,
-    drawerTitle: document.querySelector("#k62-hdrT")?.textContent ?? null,
+    drawerTitle: document.querySelector('[data-pk62="drawer"]')?.getAttribute("aria-label") ?? null,
     opts: [...el.querySelectorAll("[data-pk62-opts]")].map((x) => x.getAttribute("data-pk62-opts")),
   };
 }, ROOT);
