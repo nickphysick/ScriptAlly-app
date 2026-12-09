@@ -20,5 +20,4 @@ export const FULL_LINE57 = `You’ve reached the most comps a manuscript can hol
 /* the notice: one sent letter with no comps recorded, oldest first; no "Later" */
 export const noticeLead57 = (name: string, queries: number): string =>
   `${name} went out with ${queries === 1 ? "1 query" : `${queries} queries`} and no comps recorded.`;
-export const NOTICE_REST57 = "Say which comps it mentioned, so they count.";
 export const NOTICE_BUTTON57 = "Choose its comps";

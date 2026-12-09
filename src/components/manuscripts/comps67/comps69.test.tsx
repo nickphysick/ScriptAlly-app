@@ -2,7 +2,7 @@
  * Comparable titles v69 — unit locks (design-refs/comps-v69/comparable-titles-v69.html).
  *
  * The heading: one h1 "Comparable titles", the subheading, "+ Add a comp"; no hawk and no "How it works" there.
- * The tabs row: "How it works" at its end, with the howRef. The card: the hawk (alt "", the old drawing, flipped in CSS),
+ * The tabs row: "How it works" at its end (v78: it opens a panel; the howRef is gone). The card: the hawk (alt "", the old drawing, flipped in CSS),
  *    "Showing x of y", Find, Group, Sort, the notice slot, the pane.
  * "Comp performance": absent with fewer than two sent; one row per sent comp, the figures the results' own; the lead chip
  *    on the highest share (ties: more sent; none when nobody asked for more); the sort keys and first-press directions.
@@ -40,11 +40,11 @@ describe("v69 (unit) · the page heading", () => {
 });
 
 describe("v69 (unit) · the tabs row and the card", () => {
-  it("“How it works” is the tabs row's last control and takes the howRef", () => {
-    const ref = React.createRef<HTMLButtonElement>();
-    const html = renderToStaticMarkup(<CompsTabs69 tabs={[{ key: "all", label: "All", n: 3 }]} tab="all" onTab={() => undefined} onHow={() => undefined} howRef={ref} />);
+  /* v78: it opens a panel (aria-haspopup); the landing page's howRef went with useHowItWorks */
+  it("“How it works” is the tabs row's last control", () => {
+    const html = renderToStaticMarkup(<CompsTabs69 tabs={[{ key: "all", label: "All", n: 3 }]} tab="all" onTab={() => undefined} onHow={() => undefined} />);
     expect(html).toMatch(/<h2 class="cp69-s" id="cp69-my" data-cp="section-head">My comparable titles<\/h2>/);
-    expect(html).toMatch(/<button type="button" class="cp69-how" data-cp="how"><svg[\s\S]*<\/svg>How it works<\/button><\/div>$/);
+    expect(html).toMatch(/<button type="button" class="cp69-how" data-cp="how" aria-haspopup="dialog"><svg[\s\S]*<\/svg>How it works<\/button><\/div>$/);
   });
   it("the card: the hawk first (alt \"\", the title hawk), the header, the notice, the pane", () => {
     const html = renderToStaticMarkup(

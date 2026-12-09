@@ -14,6 +14,7 @@
 import React from "react";
 import type { CompKind } from "../../../lib/compsLibrary";
 import { Ic46 } from "../comps46/marks46";
+import { pct78, ringPctLabel78 } from "../comps78/compsCopy78";
 
 /** The comp's disc: the uploaded photo (44 × 44, radius 10; `lg` 48 × 64 in the panel's band), or its kind's icon. */
 export const Disc57: React.FC<{ url?: string | null; kind: CompKind; size?: "md" | "lg" }> = ({ url, kind, size = "md" }) =>
@@ -30,20 +31,24 @@ export const RingNeeds61: React.FC<{ size?: number }> = ({ size = 48 }) => (
   </span>
 );
 
-/** The shares ring (the ref's `ring(m, sz)`): a navy arc over a pale track, the count large, "of y" small beneath. */
-export const Ring57: React.FC<{ n: number; of: number; size?: number; probe?: string }> = ({ n, of, size = 56, probe = "ring" }) => {
+/** The shares ring (the ref's `ring(m, sz)`): a navy arc over a pale track, the count large, "of y" small beneath.
+ *  Comps v78 (`.rg b.rgp`): `pct` shows the same figures as a percentage, `Math.round(n / of * 100)` with a small %,
+ *  slightly smaller at 100; the accessible name says both. The cards and the Scout's picture pass it; the panel does not. */
+export const Ring57: React.FC<{ n: number; of: number; size?: number; probe?: string; pct?: boolean }> = ({ n, of, size = 56, probe = "ring", pct = false }) => {
   const r = size / 2 - 4;
   const c = 2 * Math.PI * r;
   const f = of ? Math.min(1, n / of) : 0;
   const mid = size / 2;
   return (
-    <span className="cp57-rg" style={{ width: size, height: size }} role="img" aria-label={`Shares ${n} of ${of}`} data-cp={probe} data-n={n} data-of={of}>
+    <span className="cp57-rg" style={{ width: size, height: size }} role="img" aria-label={pct ? ringPctLabel78(n, of) : `Shares ${n} of ${of}`} data-cp={probe} data-n={n} data-of={of}>
       <svg viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle className="cp57-rg-t" cx={mid} cy={mid} r={r} fill="none" strokeWidth={5} />
         <circle className="cp57-rg-a" cx={mid} cy={mid} r={r} fill="none" strokeWidth={5} strokeLinecap="round"
           strokeDasharray={`${(c * f).toFixed(1)} ${c.toFixed(1)}`} transform={`rotate(-90 ${mid} ${mid})`} />
       </svg>
-      <b aria-hidden="true">{n}</b><i aria-hidden="true">of {of}</i>
+      {pct
+        ? <b className={`cp78-rgp${pct78(n, of) >= 100 ? " is-100" : ""}`} aria-hidden="true">{pct78(n, of)}<small>%</small></b>
+        : <><b aria-hidden="true">{n}</b><i aria-hidden="true">of {of}</i></>}
     </span>
   );
 };

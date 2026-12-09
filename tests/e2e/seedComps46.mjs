@@ -25,6 +25,8 @@
  *   node tests/e2e/seedComps46.mjs --many      # comps v61 P6: eight plain comps more on `cp46-ms` (14 in all, still 2 out)
  *   node tests/e2e/seedComps46.mjs --one       # comps v61 P6: also write `cp61-ms-one` ("The Single Comp", one comp)
  *   node tests/e2e/seedComps46.mjs --unsent    # comps v61 P6: also write `cp61-ms-unsent` ("The Unsent Three", 3 comps, no letters)
+ *   node tests/e2e/seedComps46.mjs --nopub     # comps v78 check e: one book more on `cp46-ms` with a year and NO publisher
+ *                                              # ("Harbour Song", not letter-ready), for Choose its comps' "Anything missing?"
  *
  * ⚠️ EMULATOR ONLY: `targetEnv()` is the demo project unless ALLOW_LIVE_FIRESTORE is set, and this pack never sets it.
  */
@@ -130,7 +132,10 @@ await clean();
 if (process.argv.includes("--restore")) { console.log("removed the comps v46 fixture"); process.exit(0); }
 
 const put = (path, data) => setDoc(at(...path), data).catch((e) => { console.error(`DENIED writing ${path.join("/")}: ${e.code}`); throw e; });
-await put(["manuscripts", MS], ms(MS, process.argv.includes("--many") ? [...COMPS, ...MORE61] : COMPS, { inUseLetterId: L3 }));
+/* comps v78: a book a letter cannot name yet (no publisher) */
+const NOPUB78 = { id: "cmp_cp78nopb", title: "Harbour Song", author: "M. Doyle", year: 2022, source: "user" };
+const base = process.argv.includes("--many") ? [...COMPS, ...MORE61] : COMPS;
+await put(["manuscripts", MS], ms(MS, process.argv.includes("--nopub") ? [...base, NOPUB78] : base, { inUseLetterId: L3 }));
 if (process.argv.includes("--empty")) await put(["manuscripts", MS_EMPTY], ms(MS_EMPTY, []));
 if (process.argv.includes("--one")) await put(["manuscripts", MS_ONE], ms(MS_ONE, [plain("cmp_cp61one", "Only One")], { title: "The Single Comp" }));
 if (process.argv.includes("--unsent")) await put(["manuscripts", MS_UNSENT], ms(MS_UNSENT, [1, 2, 3].map((n) => plain(`cmp_cp61u${n}`, `Unsent comp ${n}`)), { title: "The Unsent Three" }));

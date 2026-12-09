@@ -38,38 +38,6 @@ export const SCOUT_ART67 = "/images/contact/discover-binoculars-bird.webp";
 /** the one find lifted out of the pile: the ref's sample, fixed, never live data. Its ring is its own figure, not a match. */
 export const SCOUT_FIND67 = { title: "Harbour Lights Out", author: "Tess Cavanagh", year: 2025, n: 9, of: 10 } as const;
 
-/* ── the landing page (day one, and How it works in place of the page) ── */
-export const HERO_H67 = "Comparable titles help position your book in the market";
-/** As written in the brief, hyphen and no full stop included. */
-export const HERO_LINE67 = "Books, films, TV shows - add titles similar to yours, then link them to a query letter and track which ones work best";
-export const ADD_FIRST67 = "+ Add your first comp";
-export const BACK67 = "Back to your comparable titles";
-export const GOOD_H67 = "What makes a good comp";
-export const GOOD_SUB67 = "We check every title you add against your own book. These five things decide whether we’d recommend it.";
-/**
- * The one-line reason under each of the five key checks, in the match function's order (lib/compMatch `keys`: genre,
- * age, recent, fame, half). The checks' LABELS are not here: the landing page reads them from the match function itself
- * (CompsLanding67 `KEY_LABELS67`), so the page and the match can never disagree.
- */
-export const GOOD_WHY67 = [
-  "So it sits on the same shelf as yours.",
-  "Adult beside adult, YA beside YA.",
-  "It shows what is selling now.",
-  "Known in the trade, not a blockbuster.",
-  "Of ten things, like setting, voice and themes.",
-] as const;
-/** the diagram's example comp: fixed, never live data (its ring is its own figure) */
-export const GOOD_EXAMPLE67 = { title: "The Ferry at Dusk", author: "Mairead Quinn", year: 2025, n: 8, of: 10, verdict: "Recommended" } as const;
-export const WORK_H67 = "Then put them to work";
-export const STEPS67 = [
-  { h: "Add it", p: "A book, a film or a TV show. The title and who made it is enough to start." },
-  { h: "Link it to a letter", p: "Say which comps each query letter mentions. Every query sent with that letter then counts towards them." },
-  { h: "See which ones work", p: "Each comp keeps count of how many agents asked to read more, so you know which ones have earned their place." },
-] as const;
-/** step 3's picture: title, asked for more, sent */
-export const STEP3_ROWS67 = [["Nine Miles Out", 4, 9], ["The Tidewater Line", 7, 23], ["Salt Road", 3, 14]] as const;
-export const END_H67 = { "day-one": "Know a book like yours? Start with that one.", how: "Thought of another one? Add it to your list." } as const;
-
 /* ── v69: the workspace card, the cards' third row and the performance table ── */
 export const NO_MATCH69 = "No comps match that.";
 export const NEEDS69 = "Needs a few details";

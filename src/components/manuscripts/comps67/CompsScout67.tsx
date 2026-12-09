@@ -21,6 +21,7 @@
 import React from "react";
 import { Ic46 } from "../comps46/marks46";
 import { I57, Ring57 } from "../comps57/marks57";
+import { DISCOVER78 } from "../comps78/compsCopy78";
 import { SCOUT_ART67, SCOUT_FIND67, SCOUT_SOON67, SCOUT_TELL67, SCOUT_TEXT67, SCOUT_TITLE67, SCOUT_TOLD67 } from "./compsCopy67";
 
 /** a greyed placeholder row of the pile: a disc, two bars, an empty ring */
@@ -31,12 +32,13 @@ const Ghost: React.FC = () => (
 export const CompsScout67: React.FC<{ asked: boolean; onTell: () => void }> = ({ asked, onTell }) => {
   const f = SCOUT_FIND67;
   return (
-    <section className="cp67-scout" aria-labelledby="cp67-scout-h" data-cp="scout">
-      {/* v69: no heading on the page; the heading and "Coming soon" open the card's words, and v67's one-line intro is gone */}
+    <section className="cp67-scout cp69-sec" aria-labelledby="cp78-discover" data-cp="scout">
+      {/* v78: a "Discover" section heading, as "My comparable titles"; "The Scout" in the card goes typewriter at 40 */}
+      <h2 className="cp69-s" id="cp78-discover" data-cp="discover">{DISCOVER78}</h2>
       <div className="cp67-s-c" data-cp="scout-card">
         <div className="cp67-s-w">
           <div className="cp67-s-h">
-            <h2 id="cp67-scout-h" className="cp67-s-t" data-cp="scout-title">{SCOUT_TITLE67}</h2>
+            <h3 id="cp67-scout-h" className="cp67-s-t" data-cp="scout-title">{SCOUT_TITLE67}</h3>
             <span className="cp67-soon" data-cp="scout-soon">{SCOUT_SOON67}</span>
           </div>
           <p data-cp="scout-text">{SCOUT_TEXT67}</p>
@@ -51,7 +53,7 @@ export const CompsScout67: React.FC<{ asked: boolean; onTell: () => void }> = ({
               <span className="ql6-li cp57-li cp67-sp-li"><Ic46 n="book" /></span>
               <span className="cp67-sp-n"><b>{f.title}</b><em>{`${f.author} · ${f.year}`}</em></span>
               <span className="cp67-vf" data-cp="scout-verified">{I57.shield}Verified</span>
-              <Ring57 n={f.n} of={f.of} size={60} probe="scout-ring" />
+              <Ring57 n={f.n} of={f.of} size={60} probe="scout-ring" pct />
             </div>
             <Ghost /><Ghost />
           </div>

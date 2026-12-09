@@ -21,7 +21,7 @@ import { matchComp } from "../../../lib/compMatch";
 import { MS46, NOW, SEEDED } from "../../../lib/compMatch.fixture";
 import { GROUPS46, SORTS46, filter46, type Item46 } from "../../../lib/compsLibrary46";
 import { tabInForce67, tabs67 } from "./compsTabs67";
-import { CompsTabs69, Workspace69 } from "./CompsWorkspace69";
+import { CompsHeading69, CompsTabs69, Workspace69 } from "./CompsWorkspace69";
 import { LIBRARY_ID67, SCOUT_TEXT67 } from "./compsCopy67";
 import { CompsScout67 } from "./CompsScout67";
 
@@ -84,7 +84,9 @@ describe("R3/R4 (unit, v69) · the tabs row and the card's header", () => {
 describe("R8 (unit) · the Scout as the second section", () => {
   const html = renderToStaticMarkup(<CompsScout67 asked={false} onTell={() => undefined} />);
   it("the heading and the pill inside the card (v69); no line; the card's words and its one button", () => {
-    expect(html).toMatch(/<h2 id="cp67-scout-h" class="cp67-s-t" data-cp="scout-title">The Scout<\/h2><span class="cp67-soon" data-cp="scout-soon">Coming soon<\/span>/);
+    /* v78: "Discover" is the section's heading, as "My comparable titles"; "The Scout" is the card's h3 (the typewriter, 40) */
+    expect(html).toMatch(/<section class="cp67-scout cp69-sec" aria-labelledby="cp78-discover" data-cp="scout"><h2 class="cp69-s" id="cp78-discover" data-cp="discover">Discover<\/h2><div class="cp67-s-c" data-cp="scout-card">/);
+    expect(html).toMatch(/<h3 id="cp67-scout-h" class="cp67-s-t" data-cp="scout-title">The Scout<\/h3><span class="cp67-soon" data-cp="scout-soon">Coming soon<\/span>/);
     expect(html.indexOf('data-cp="scout-card"')).toBeLessThan(html.indexOf('data-cp="scout-title"'));
     expect(html).not.toContain("Finds recent books, films and shows like yours.");
     expect(html).toContain(`data-cp="scout-text">${SCOUT_TEXT67}</p>`);
@@ -97,47 +99,32 @@ describe("R8 (unit) · the Scout as the second section", () => {
     expect(pic).not.toMatch(/<(button|a|input|select|textarea)[\s>]|tabindex=/);
     expect(pic).toContain("<b>Harbour Lights Out</b><em>Tess Cavanagh · 2025</em>");
     expect(pic.match(/class="cp67-sp-g"/g)).toHaveLength(4);
-    expect(pic).toMatch(/Verified[\s\S]*aria-label="Shares 9 of 10"/);
+    expect(pic).toMatch(/Verified[\s\S]*aria-label="Shares 9 of 10, a 90% match"[\s\S]*<b class="cp78-rgp" aria-hidden="true">90<small>%<\/small><\/b>/);
   });
   it("none of v61's example: no See an example, Why it matches, Add to my list, Query now, Example only or 1 of 5", () => {
     for (const gone of ["See an example", "Hide the example", "Why it matches", "Add to my list", "Query now", "Example only", "1 of 5", "Looks through the last five years"]) expect(html).not.toContain(gone);
   });
 });
 
-/* Phase 4 (unit): the landing page. Day one: hero (the one h1, "+ Add your first comp", "How it works"), the five key
-   checks (the match function's own labels) round the example, three steps, the closing band; no way back. How it works:
-   the way back first, the hero's one button "+ Add a comp", the end band's own words. Every picture is aria-hidden. */
-import { CompsLanding67, KEY_LABELS67 } from "./CompsLanding67";
-import { END_H67, GOOD_WHY67, HERO_H67, STEPS67 } from "./compsCopy67";
-
-describe("Phase 4 (unit) · the landing page", () => {
-  it("the five checks are the match function's own labels, in its order", () => {
-    expect(KEY_LABELS67).toEqual([
-      "Same genre as your book", "Same age category", "Came out in the last five years",
-      "Did well, without being a household name", "Shares at least half",
-    ]);
-    expect(GOOD_WHY67).toHaveLength(5);
+/* v78 (unit): day one is the page itself — the heading's button, a tabs row with no tabs ("How it works" at its end), and
+   the card's header saying there are none yet, with no Find, Group or Sort. */
+describe("v78 (unit) · day one in the page's own frame", () => {
+  it("the heading's button takes the day-one words", () => {
+    expect(renderToStaticMarkup(<CompsHeading69 onAdd={() => undefined} label="+ Add your first comp" />)).toContain('data-cp="add">+ Add your first comp</button>');
+    expect(renderToStaticMarkup(<CompsHeading69 onAdd={() => undefined} />)).toContain('data-cp="add">+ Add a comp</button>');
   });
-  it("day one", () => {
-    const html = renderToStaticMarkup(<CompsLanding67 mode="day-one" onAdd={() => {}} />);
-    expect(html).toContain(`<h1 id="cp67-lp-h" data-cp="lp-h1">${HERO_H67}</h1>`);
-    expect((html.match(/<h1[\s>]/g) ?? []).length).toBe(1);
-    expect(html).toMatch(/data-cp="lp-add"[^>]*>\+ Add your first comp<\/button><button[^>]*data-cp="lp-how"[^>]*>How it works<\/button>/);
-    expect(html).not.toContain('data-cp="back"');
-    const checks = [...html.matchAll(/data-cp="lp-check">([^<]*)</g)].map((m) => m[1]);
-    expect(checks).toEqual([...KEY_LABELS67]);
-    expect(html).toMatch(/data-cp="lp-diagram"><ul class="cp67-lan-s">(?:(?!<\/ul>)[\s\S])*<\/ul><div class="cp67-lan-k" aria-hidden="true" data-cp="lp-example">/);
-    expect((html.match(/data-cp="lp-step"/g) ?? []).length).toBe(STEPS67.length);
-    expect(html).toContain(END_H67["day-one"]);
-    /* every picture is aria-hidden: the example, the three drawings, the hawk (alt="") */
-    expect((html.match(/class="cp67-lpp" aria-hidden="true"/g) ?? []).length).toBe(3);
-    expect(html).toMatch(/<img src="[^"]+" alt="" [^>]*data-cp="lp-art"/);
+  it("no tabs: no tablist, How it works still at the row's end", () => {
+    const html = renderToStaticMarkup(<CompsTabs69 tabs={[]} tab="all" onTab={() => undefined} onHow={() => undefined} />);
+    expect(html).not.toContain('role="tablist"');
+    expect(html).toMatch(/data-cp="tools"><span class="cp69-t-t" data-cp="tabs" data-none=""><\/span><button type="button" class="cp69-how" data-cp="how" aria-haspopup="dialog">/);
   });
-  it("How it works", () => {
-    const html = renderToStaticMarkup(<CompsLanding67 mode="how" onAdd={() => {}} onBack={() => {}} />);
-    expect(html).toMatch(/<div class="cp67-lp is-how" data-cp="landing" data-mode="how"><div class="cp67-lp-back"><button type="button" data-cp="back">/);
-    expect(html).toMatch(/data-cp="lp-add"[^>]*>\+ Add a comp<\/button><\/div>/);
-    expect(html).not.toContain('data-cp="lp-how"');
-    expect(html).toContain(END_H67.how);
+  it("the card's header: “No comparable titles yet” and its line; no Showing, Find, Group or Sort", () => {
+    const html = renderToStaticMarkup(
+      <Workspace69 shown={0} total={0} find="" findRef={null} onFind={() => undefined} group="rec" onGroup={() => undefined} sort="own" onSort={() => undefined} notice={null} zero>
+        <i />
+      </Workspace69>,
+    );
+    expect(html).toMatch(/data-cp="card-head" data-zero=""><div class="cp78-wh0" data-cp="empty-head"><b>No comparable titles yet<\/b><span>Add a book, film or show an agent would shelve beside yours\./);
+    for (const gone of ["showing", "find", "group", "sort"]) expect(html).not.toContain(`data-cp="${gone}"`);
   });
 });
