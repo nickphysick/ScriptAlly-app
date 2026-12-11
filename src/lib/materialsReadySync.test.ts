@@ -38,3 +38,19 @@ describe("materialsReady hears the server confirm an empty collection", () => {
     expect(src).toContain("!snap.metadata?.fromCache || (snap.size ?? 0) > 0;");
   });
 });
+
+/* Found measuring (MOV-HOLD): registered before the readers, the confirmation listeners went out on the channel first,
+   so on a slow network the user document and every reader queued behind them and sign-in stayed busy. They are
+   registered after every reader, so the order the app asks for its data is what it was. */
+describe("the confirmation listeners come after every reader", () => {
+  it("MAT_SYNC is set up below the user document, the entitlement and each collection reader", () => {
+    const at = src.indexOf("const MAT_SYNC");
+    expect(at).toBeGreaterThan(0);
+    for (const r of ["unsubUser = onSnapshot", "unsubEntitlement = onSnapshot", "unsubManuscripts = onSnapshot", "unsubVersions = onSnapshot",
+      "unsubPackages = onSnapshot", "unsubAgents = onSnapshot", "unsubQueries = onSnapshot", "unsubActivities = onSnapshot", "unsubTaskFlags = onSnapshot"]) {
+      const i = src.indexOf(r);
+      expect(i, r).toBeGreaterThan(0);
+      expect(i, `${r} before MAT_SYNC`).toBeLessThan(at);
+    }
+  });
+});

@@ -427,8 +427,8 @@ describe("materials overview v4 — up and running", () => {
     expect(html).toContain('data-mov-state="running"');
     const at = (k: string) => html.indexOf(`data-mov="${k}"`);
     expect(at("tiles")).toBeGreaterThan(0);
-    expect(at("in-use")).toBeGreaterThan(at("tiles"));
-    expect(at("most-used")).toBeGreaterThan(at("in-use"));
+    expect(at("in-use-card")).toBeGreaterThan(at("tiles"));
+    expect(at("most-used")).toBeGreaterThan(at("in-use-card"));
     expect(at("not-in-use")).toBeGreaterThan(at("most-used"));
     expect(html).toContain(`>${MOST_USED}<`);
     expect(html).toContain(`>${NOT_IN_USE}<`);
@@ -437,7 +437,7 @@ describe("materials overview v4 — up and running", () => {
   });
   it("the in-use card has five rows in order, and its form's buttons", () => {
     const html = running();
-    const card = html.slice(html.indexOf('data-mov="in-use"'), html.indexOf('data-mov="most-used"'));
+    const card = html.slice(html.indexOf('data-mov="in-use-card"'), html.indexOf('data-mov="most-used"'));
     expect([...card.matchAll(/data-mov="in-use-row" data-kind="([a-z]+)"/g)].map((m) => m[1])).toEqual(["version", "sample", "letter", "synopsis", "supplementary"]);
     const form = /data-form="([a-z]+)"/.exec(card)![1];
     if (form === "package") expect(card).toContain(`>${CHANGE_PACKAGE}<`);
@@ -452,5 +452,24 @@ describe("materials overview v4 — up and running", () => {
     const html = running();
     expect(html.match(/is-blush/g)?.length ?? 0).toBeLessThanOrEqual(1);
     if (html.includes(MISSING_TITLE)) expect(html).toContain('data-mov="see-these"');
+  });
+});
+
+/* v4 measurement found it (MOV-NAV): `${PANELS}[data-mov="s5"]` puts the id on the LAST alternative only, so the first
+   (`:scope > .mov-pn`) matched step 4 for any id and the navigator's 5 jumped to 4. Each alternative carries the id. */
+describe("materials overview v4 — the navigator's panel selector", () => {
+  const src = readFileSync(fileURLToPath(new URL("./MaterialsOverviewPage.tsx", import.meta.url)), "utf8");
+  it("never appends an attribute to the PANELS list as a whole", () => {
+    expect(src).not.toMatch(/\$\{PANELS\}\[/);
+    expect(src).not.toMatch(/\$\{PARTS\}\[/);
+  });
+  it("goStep finds its panel through panelOf, whose every alternative names the step", async () => {
+    const { panelOf } = await import("./MaterialsOverviewPage");
+    for (const id of ["s1", "s3", "s4", "s5"]) {
+      const alts = panelOf(id).split(",").map((x) => x.trim());
+      expect(alts.length).toBeGreaterThan(1);
+      for (const a of alts) expect(a.endsWith(`[data-mov="${id}"]`), a).toBe(true);
+    }
+    expect(src).toMatch(/querySelector<HTMLElement>\(panelOf\(id\)\)/);
   });
 });

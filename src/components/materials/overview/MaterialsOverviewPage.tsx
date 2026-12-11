@@ -165,6 +165,9 @@ const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 /** the journey's panels and trunks, at either depth (v4: steps 1 to 3 are inside the outline) */
 const PANELS = ":scope > .mov-pn, :scope > .mov-pw > .mov-pn";
 const PARTS = `${PANELS}, :scope > .mov-trunk, :scope > .mov-pw > .mov-trunk`;
+/** one step's panel: the id goes on EVERY alternative of PANELS (appended to the list it would bind only the last,
+ *  and the first, `:scope > .mov-pn`, would match step 4 for any id) */
+export const panelOf = (id: string): string => PANELS.split(",").map((x) => `${x.trim()}[data-mov="${id}"]`).join(", ");
 /** the gap above a step's number circle after a jump from the navigator (v3.1's slim bar's top gap, 12px) */
 const STEP_GAP = 12;
 
@@ -564,7 +567,7 @@ export const MaterialsOverviewPage: React.FC<{
      a gap above it. v4 removed the slim bar, so nothing else has to be cleared. The circle's offset is read from layout
      (offsetTop), never from its rect, which is mid-stamp. */
   const goStep = (id: StepId) => {
-    const pn = jrRef.current?.querySelector<HTMLElement>(`${PANELS}[data-mov="${id}"]`);
+    const pn = jrRef.current?.querySelector<HTMLElement>(panelOf(id));
     if (!pn) return;
     const sc = scrollerOf(pn);
     const tf = getComputedStyle(pn).transform;
@@ -850,7 +853,7 @@ export const MaterialsOverviewPage: React.FC<{
   const runningCards = (
     <div className="mov-run" data-mov="running">
       <div className="mov-r2">
-        <section className="mov-card mov-cp" data-mov="in-use" data-form={card.form} aria-label={card.title}>
+        <section className="mov-card mov-cp" data-mov="in-use-card" data-form={card.form} aria-label={card.title}>
           <div className="mov-cp-h">
             <h2 className="mov-h mov-card-h">{card.title}</h2>
             <p className="mov-cp-n" data-mov="in-use-note">{card.form === "package" && card.pkg ? <>{IC.pkg}<b>{card.pkg.name}</b>{card.note}</> : card.note}</p>

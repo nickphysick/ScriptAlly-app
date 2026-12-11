@@ -68,6 +68,12 @@ It has one "Missing materials" switch (`Qc138Filters.missing`, "What you sent is
 Centre's filters live in session memory only. "See these queries" will open the Query Centre unfiltered. Adding a
 filter is Query Centre work, which is do-not-touch.
 
+**Corrected in Phase 3: the answer above was wrong about "unfiltered".** The Query Centre already opens on a
+given set of queries: `queriesForIds(ids, from)` (lib/queriesFilterParam.ts) builds `/queries?ids=…&from=…`, and
+the Centre shows exactly those, with a chip naming where they came from. There is still no "no letter" or "no
+version" filter in the Centre. "See these queries" passes the ids the missing card counted, so it opens
+filtered, and nothing in the Query Centre changed.
+
 ## Doors for the adds
 - Versions: no `?new=` today. I will add a `?new=1` reader to VersionsV2Page that opens its own New version panel.
   It stays behind Versions' gate.
@@ -82,7 +88,7 @@ filter is Query Centre work, which is do-not-touch.
 | No manuscript | a fresh emulator account, created and deleted by the spec |
 | Manuscript only | `db60-pre`: no versions, materials, packages or queries |
 | A few things, no query | `db60-pre` with a version and a letter added by the spec, then removed |
-| Running, with a package | `seed-ms-1`: active `pkg-h22iuu9vx`, 52 queries |
+| Running, with a package | `seed-ms-1`, 52 queries. **Corrected in measurement:** its `activePackageId` `pkg-h22iuu9vx` names no package, so as seeded nothing is in use. The spec writes a package, "Autumn agents", sets it in use, and removes it in the same run. |
 | Running, without one | `msv12-ms`: no active package, 8 queries |
 
 None of these is false in a way that changes what gets built.
