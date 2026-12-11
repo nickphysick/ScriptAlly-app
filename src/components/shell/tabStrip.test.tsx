@@ -62,7 +62,7 @@ describe("shell nav v3 — the tab strip", () => {
         n++;
       }
     }
-    expect(n).toBe(13); /* materials overview v1: + the Overview; Synopses v1: + Synopses; Manuscript v30: − Versions */
+    expect(n).toBe(14); /* materials overview v1: + the Overview; Synopses v1: + Synopses; Manuscript v30: − Versions; Tasks overview v1: + the Tasks Overview — measured on the rendered tab strips */
   });
 
   it("SNV3-T2 no group label in the bar on any page, off-nav ones included", () => {

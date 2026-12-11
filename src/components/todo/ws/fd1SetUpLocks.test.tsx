@@ -83,7 +83,7 @@ describe("FD1-L1 · one derivation, the same rows in the same order on both page
     expect(d).toEqual(derived());
   });
   it("both pages call setUpRows, and neither assembles the rows another way", () => {
-    for (const f of ["../../dashboard/v58/Dash58.tsx", "./TodoWorkspace.tsx"]) {
+    for (const f of ["../../dashboard/v58/Dash58.tsx", "./wsShared.tsx"]) { /* Tasks overview v1: the To-do list and the Overview share wsShared's useSetUpLeft */
       const src = readFileSync(resolve(__dirname, f), "utf8");
       expect(src.match(/\bsetUpRows\(/g)?.length, f).toBe(1);
       expect(src, f).not.toMatch(/\b(gettingStartedRows|gsOrder|gsRowDone)\(/);
@@ -154,7 +154,7 @@ describe("FD1-L5 · the copy, verbatim", () => {
     expect(d).toMatch(/>\d of 5 set up</);
     expect(d).toContain(">Setting up<");
     /* no real task on this account: the header counts the steps alone; with real tasks it counts both, as "to do" */
-    expect(t).toMatch(/>2 things to set up</);
+    expect(t).toMatch(/>2 things to set up( for <b|<)/); /* the plain header's line, then its book (Tasks overview v1 · Part B) */
     expect(thingsTitleWithSetUp(2, 3)).toBe("5 things to do");
     expect(thingsTitleWithSetUp(0, 1)).toBe("1 thing to set up");
     expect(t, "no need-you ring with only set-up left").not.toContain('data-tws56="ring"');
@@ -162,7 +162,7 @@ describe("FD1-L5 · the copy, verbatim", () => {
     expect(t).toContain(amp("Once that's in:"));
     expect(t).toContain(">Hide setting up<");
     fx.queries = [];
-    expect(todo()).toMatch(/>\d+ things to set up</);
+    expect(todo()).toMatch(/>\d+ things to set up( for <b|<)/);
   });
 });
 

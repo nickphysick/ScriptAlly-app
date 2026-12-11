@@ -82,16 +82,18 @@ export const WsHeader56: React.FC<{
   loading?: "blank" | "outline" | null;
   /** Dashboard first days v1: the set-up steps left (0 once finished or hidden) */
   setUp?: number;
-}> = ({ todo, bd, book, onAdd, onQuickFill, onJump, loading = null, setUp = 0 }) => {
+  /** Tasks overview v1: false draws the panel with NO drawing (the Overview's header); the art slot is not rendered */
+  art?: boolean;
+}> = ({ todo, bd, book, onAdd, onQuickFill, onJump, loading = null, setUp = 0, art = true }) => {
   /* only set-up left: no "need you" figure (the page has no task that needs the writer) */
   const onlySetUp = !loading && todo === 0 && setUp > 0;
   const parts = wordsLine56(bd);
   return (
-    <div className="qc151 tws56-hdw tws-hd" data-tws="header" data-twl-head={loading ?? undefined}>
+    <div className={`qc151 tws56-hdw tws-hd${art ? "" : " tws56-noart"}`} data-tws="header" data-twl-head={loading ?? undefined}>
       <OpenHeader
         className="tws56-hd"
         attrs={{ "data-tws56": "header" }}
-        art={<img src={TODO_HEADER_ART} alt="" width={TODO_ART_W} draggable={false} data-tws56="art" />}
+        art={art ? <img src={TODO_HEADER_ART} alt="" width={TODO_ART_W} draggable={false} data-tws56="art" /> : null}
         artClassName="tws56-art"
         title={loading ? <i className="twl-b" data-on="navy" data-twl="htitle" aria-hidden="true" /> : todo === null ? " " : thingsTitleWithSetUp(todo, setUp)}
         titleAttrs={{ "data-tws54": "title" }}

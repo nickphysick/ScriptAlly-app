@@ -110,7 +110,7 @@ describe("⚠️ THE PAGE NEVER SCROLLS — the frame is a window, the zones do 
     const app = readFileSync(join(here, "..", "..", "App.tsx"), "utf8");
     /* retargeted (crash reporting v1): a slot now carries `name` before `active`; the law is the layout, not the order */
     const todoSlots = [...app.matchAll(/<StagePage\b[^>]*active=\{routeKey === "todo"[^>]*>/g)].map((m) => m[0]);
-    expect(todoSlots).toHaveLength(2); // list · noteboard (Today retired 9 Aug; the Calendar page retired 29 Oct)
+    expect(todoSlots).toHaveLength(3); // overview (Tasks overview v1) · list · noteboard (Today retired 9 Aug; the Calendar page retired 29 Oct)
     for (const slot of todoSlots) {
       /* `fill` renders the slot `display: block` (isFillCol is false without a contentVariant),
          which leaves `.spine-root` resolving a percentage height. `fillColumn` makes it a flex

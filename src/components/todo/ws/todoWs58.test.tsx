@@ -149,7 +149,8 @@ describe("v58 phase 5 — the row and the desk say the same thing, and nothing s
   it("the desk reads the row's figure on the one count, never dueChip", () => {
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
     expect(src).toContain("const f = startFigure(t, countOf(t), now); return f ? { b: f.n, s: f.words, late: f.late } : null;");
-    expect(src).toContain("const fig = startFigure(t, countOf(t), now);");
+    expect(readFileSync("src/components/todo/ws/wsShared.tsx", "utf8")).toContain("const fig = startFigure(t, count, nowMs);"); /* the row face (RowFace) is fed countOf(t) */
+    expect(src).toContain("<RowFace t={t} count={countOf(t)} nowMs={now} />");
     expect(src).not.toMatch(/\bdueChip\(/);
   });
   it("no string from dayBit, dueFigure (through trayFigure), dueChip or trayFigure matches /\\blate\\b/", () => {

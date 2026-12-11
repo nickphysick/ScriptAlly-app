@@ -20,7 +20,7 @@ describe("the slim bar's frame is shared", () => {
     for (const k of Object.keys(fixture)) expect(now[k], k).toBe(fixture[k]);
   });
   it("both bars render through shell/SlimBar; neither keeps a reader or a ground measurement of its own", () => {
-    for (const f of ["../queries/centre/QcSlim156.tsx", "../todo/ws/WsSlim56.tsx"]) {
+    for (const f of ["../queries/centre/QcSlim156.tsx"]) { /* Tasks overview v1 · Part B: the To-do list's bar (WsSlim56) left with its navy header */
       const s = src(f);
       expect(s, f).toMatch(/<SlimBar /);
       expect(s, f).not.toMatch(/useSlimReveal\(|--qc156-bl|ResizeObserver/);

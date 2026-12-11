@@ -48,20 +48,21 @@ describe("while loading, no empty state", () => {
     expect(html).toContain('aria-busy="true"');
     expect(html).toContain("Loading your tasks");
   });
-  it("the frame is drawn at once: the header's hawk and both buttons, the tabs with no count, the desk's navy bar", () => {
+  /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one (no hawk), the list is open while loading, and the
+     page always opens on a task's desk, so the outline is the desk's */
+  it("the frame is drawn at once: the plain header and both buttons, the tabs with no count, the desk's navy bar", () => {
     const html = render();
-    expect(html).toContain('data-tws56="art"');
+    expect(html).toContain('data-mph="header"');
+    expect(html).not.toContain('data-tws56="art"');
     expect(html).toContain("+ Add a task");
     expect(html).toContain("Quick fill");
-    /* RE-POINTED (To-do start v2): with no task asked for, the list is drawn as the rail from the start (so nothing moves
-       when the tasks land); no count is drawn anywhere until they are in */
-    expect(html).toContain('data-twr="rail"');
+    /* RE-POINTED (Tasks overview v1 · Part B): the list is open from the start; no count anywhere until the tasks are in */
+    expect(html).not.toContain('data-twr="rail"');
+    expect(html).toMatch(/data-tws55-tab="todo"[^>]*>\s*To do<\/button>/);
     expect(html).not.toContain('data-twr="count"');
     expect(html).not.toContain('data-tws="todo-count"');
-    /* RE-POINTED (To-do arrival v1 · Phase 3): with no task asked for the page will open on "Where to start", so the
-       outline is the run-through's (no navy bar); with a task asked for, the desk's navy bar as before */
-    expect(html).toContain('data-twl-out="run"');
-    expect(html).not.toContain('data-twl-out="desk"');
+    expect(html).toContain('data-twl-out="desk"');
+    expect(html).not.toContain('data-twl-out="run"');
   });
   it("…and with a task asked for (the visit's memory), the desk's outline and its navy bar", () => {
     rememberTodoTask(todoTaskScope("u1", "m1"), "t1");
@@ -75,16 +76,18 @@ describe("while loading, no empty state", () => {
 });
 
 describe("the header's ring while loading", () => {
-  it("a list already in hand (a nudge) draws no ring segment and no count until the page has loaded", () => {
+  /* RE-POINTED (Tasks overview v1 · Part B): the ring is the Overview's now; on the To-do list the header's line carries the
+     count, and it is blank until the tasks are in */
+  it("a list already in hand (a nudge) draws no count until the page has loaded", () => {
     store.agents = [{ id: "a1", userId: "u1", name: "William Fox", agency: "Fox Literary", status: "Active", createdAt: ISO(-200), updatedAt: ISO(-200), responseTimeWeeks: 4 } as unknown as Agent];
     store.queries = [{ id: "q1", userId: "u1", agentId: "a1", manuscriptId: "m1", status: QueryStatus.QUERIED, dateSent: ISO(-120).slice(0, 10), createdAt: ISO(-120), updatedAt: ISO(-10) } as unknown as Query];
     store.tasks = [{ id: "t1", priority: "urgent", title: "", description: "", manuscriptTitle: "", context: "", relatedRecordId: "q1", taskType: "nudge_overdue", actionLabel: "", actionPath: "" } as Task];
     store.tasksReady = true;
     const loaded = render();
-    expect(loaded, "loaded: the nudge draws its segment").toContain('data-tws56="seg"');
+    expect(loaded, "loaded: the line counts the nudge").toMatch(/data-mph="line">\d+ things? to/);
     store.tasksReady = false;
     const loading = render();
-    expect(loading).not.toContain('data-tws56="seg"');
+    expect(loading).not.toMatch(/data-mph="line">\d/);
     expect(loading).not.toContain('data-tws="todo-count"');
   });
 });

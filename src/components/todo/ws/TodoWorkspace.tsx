@@ -23,7 +23,7 @@ import { useScriptAllyDb } from "../../../lib/db";
 import type { BoardCard } from "../../../lib/todoBoard";
 import {
   NO_WS_FILTERS, WS_GROUPINGS, WS_GROUPS, breakdownOf, mentorLine, passes, milestoneFor, stageVars, wsSections, wsStage,
-  type DoneRow, type WsFilters, type WsGrouping, type WsTask,
+  type DoneRow, type WsFilters, type WsGroupId, type WsGrouping, type WsTask,
   nudgeOrCloseTitle,
 } from "../../../lib/todoWs";
 import { RULE_OFF_WORDS, RULE_TITLE, RULE_PLAIN, type SetAsideItem } from "../../../lib/taskSettings";
@@ -31,14 +31,14 @@ import { openQueryPanel } from "../../../lib/queryPanelStore";
 import { openAgentCard } from "../../../lib/agentCardStore";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { openNewAgentCard } from "../../../lib/agentCardStore";
-import { scopeQueries } from "../../../lib/manuscriptScope";
 import { gsHideWrite, type GsKey } from "../../../lib/dashFirstVisit";
-import { setUpHiddenFor, setUpPartsCtx, setUpPathOf, setUpRows, setUpShown, type SetUpGo } from "../../../lib/setUp";
+import { setUpPartsCtx, type SetUpGo } from "../../../lib/setUp";
 import { SetUpPile, WsSetUpDesk } from "./WsSetUp";
 import { heldSendDoor } from "../../../lib/queryActions/journeyCreated";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { TODO_OPEN_TASK_KEY } from "../../../lib/corkboard";
+import { PILE_PARAM, QUICK_FILL_TASK, TODO_COMPOSE_KEY, TODO_OVERVIEW_PATH, TODO_PATH, TODO_QUICK_FILL_KEY, pileOf } from "../../../lib/todoLinks";
 import { TODO_OPEN_COMPOSER } from "../../../lib/todoRoutes";
 import { MON, addDays, dayDiff, dm, fmt } from "../../../lib/queryActions/dates";
 import { nudgeDayWord } from "../../../lib/todoNudgeDesk";
@@ -46,34 +46,35 @@ import { dayWords as dayWordsOf } from "./WsDeskParts";
 import { QueryStatus, type UserTask } from "../../../types";
 import { type Answers, type Draft, type Flow, type FlowDone } from "./wsFlows";
 import { useWsCore, useWsBatch } from "./useWsCore";
-import { DatePick, DeskTiles, DIS, FORM, QUIET_MARK, TICK, ZZ, dayFromYmd } from "./WsControls";
-import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
+import { DatePick, DeskTiles, DIS, TICK, ZZ, dayFromYmd } from "./WsControls";
+import { RowFace, SHUT_ON_ARRIVAL, pilesInOrder, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "./wsShared";
 import { NextFoot, PreviewAgentCard, PreviewQueryCard, ScaledCard, useQueryLog } from "./WsPreview";
 import { stampedCardRows } from "../../queries/centre/qcCardView";
 import { quietWeeksOf } from "../../../lib/queryState";
 import { packagesUnlocked } from "../../../lib/entitlements";
 import { DismissPop, SnoozePop, SwitchedOffPop, type DismissChoice } from "./WsPops";
 import { WsOwnTask } from "./WsOwnTask";
-import { StatusDot } from "../../StatusDot";
 import { AnchoredPanel } from "../AnchoredPanel";
+import { THOUGHT_BELOW, WsThought, thoughtFits, type ThoughtKind } from "./WsThought";
 import TagsPane from "../TagsSheet";
 import "./todoWs.css";
 import "./todoWs54.css";
-import { WsHeader56 } from "./WsHeader56";
-import { useTodoLoad, TrayOutline, TrayStill, TrayFailed, DeskOutline, RunOutline, LOAD_WORDS } from "./WsLoading";
+import { thingsTitleWithSetUp } from "./WsHeader56";
+import { MaterialsPageHeader } from "../../materials/MaterialsPageHeader";
+import "./todoWsOnly.css";
+import { useTodoLoad, TrayOutline, TrayStill, TrayFailed, DeskOutline, LOAD_WORDS } from "./WsLoading";
 import { loadHoldFor } from "../../../lib/todoLoad";
 import { useLoadFailure } from "../../notes/useLoadFailure";
-import { WsSlim56 } from "./WsSlim56";
 import { WsBatch54 } from "./WsBatch54";
 import { openingView, type BatchView } from "../../../lib/todoBatch54";
 import { devBatchCap } from "../../../lib/todoBatchReviewAid";
 import "./todoWs55.css";
 import "./todoWs57.css";
 import "./todoWs58.css";
-import { WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
-import { filterLine, stripCounts } from "../../../lib/todoTrayHead55";
-import { escGoesBack, shortDate, wayBackShown } from "../../../lib/todoNudgeDesk";
-import { deskMode, needsYou, tuckFigure, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
+import { WsGroupRow, WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
+import { stripCounts } from "../../../lib/todoTrayHead55";
+import { shortDate } from "../../../lib/todoNudgeDesk";
+import { deskMode, needsYou, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
 import { buildJourneyCtx, saveJourney } from "../../queries/centre/cardJourneySave";
 import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
@@ -88,12 +89,11 @@ import { WsCloseDesk, closeSuccess, closeLeft, closeReady, closeVerb, type Close
 import { isLive } from "../../queryActions/journeys/common";
 import { activeManuscriptOf } from "../../../lib/events";
 import { STAGE_REPLAY_EVENT } from "../../shell/BarSwitcher";
-import { WsStart, type RunLight } from "./WsStart";
 import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { arrivePaper, leavePaper, type LeftPaper } from "./wsWelcomeSwap";
 import { needLine, startWords } from "../../../lib/todoStart3";
 import { needYou } from "../../../lib/todoHeader54";
-import { deskCount, sendAskMs, startFigure, type DeskCount } from "./wsStartDays";
+import { sendAskMs, startFigure } from "./wsStartDays";
 import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk } from "./WsHouseDesks";
@@ -117,7 +117,12 @@ import { stageThread, stepsToGo, threadVars } from "../../../lib/todoDeskParts";
 
 const MENTOR = "/images/todo/mentor.webp";
 /** To-do nudge desk v1: the way back's overview mark (four squares) */
-const OVERVIEW = <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.5" /><rect x="10" y="2.5" width="5.5" height="5.5" rx="1.5" /><rect x="2.5" y="10" width="5.5" height="5.5" rx="1.5" /><rect x="10" y="10" width="5.5" height="5.5" rx="1.5" /></svg>;
+/** Tasks overview v1 · Part B: how long a chosen task may be missing (a save in flight) before the first task takes the desk */
+const GONE_MS = 800;
+/** Part D: the add card's height before it has been drawn once (its real height replaces it) */
+const THOUGHT_GUESS_H = 110;
+/** Part D: how long the Your tasks ring and the Corkboard tab mark last */
+const PULSE_MS = 1400;
 const HOUR = "/images/todo/hour.webp";
 /** the row is brought into the tray's own view; never scrollIntoView, which would scroll the page too */
 function revealRow(key: string): void {
@@ -145,7 +150,6 @@ const LEAVE_MS = 380;
 const reducedMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 
 
-const initialsOf = (n: string) => { const w = n.trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? "").slice(0, 2)).toUpperCase() || "··"; };
 const dayWord = (ms: number, today: Date): string => {
   const d = new Date(ms); const n = dayDiff(new Date(d.getFullYear(), d.getMonth(), d.getDate()), today);
   return n === 0 ? "Today" : n === -1 ? "Yesterday" : `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
@@ -253,13 +257,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* ── Dashboard first days v1 · Phase 4 — SET-UP: the Dashboard's own derivation (lib/setUp), never stored. Shown until
      the fifth step is done or, once querying, hidden (gsHidden — the Dashboard's Hide; before the first query neither page
      can hide it). Its rows are not tasks: `all` never holds one, so the badge and "need you" never count them. ── */
-  const suMs = activeManuscriptOf(manuscripts);
-  const suPath = setUpPathOf(currentUser, suMs);
-  const suQueries = scopeQueries(queries, suMs?.id ?? null).length;
-  const suAll = useMemo(() => setUpRows({ path: suPath, manuscripts, agentCount: agents.length, scopedQueryCount: suQueries, versions: db.versions ?? [], activeManuscript: suMs }),
-    [suPath, manuscripts, agents.length, suQueries, db.versions, suMs]);
-  const suRows = setUpShown(suAll, suQueries > 0 && setUpHiddenFor(currentUser, suMs?.id ?? null)) ? suAll : [];
-  const suLeft = suRows.filter((r) => !r.done);
+  /* Tasks overview v1: moved to wsShared (`useSetUpLeft`), which the Tasks overview reads too */
+  const { suMs, suPath, suQueries, suRows, suLeft } = useSetUpLeft();
   const [suKey, setSuKey] = useState<GsKey | null>(null);
   const logged = !!held;
 
@@ -272,12 +271,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      is left, and is written as one leaf each. Filters and search are never saved. */
   const prefs = currentUser?.todoPrefs as { trayGrouping?: WsGrouping; trayCollapsed?: boolean } | undefined;
   const [groupingPick, setGroupingPick] = useState<WsGrouping | null>(null);
-  const grouping: WsGrouping = groupingPick ?? (WS_GROUPINGS.some((g) => g.id === prefs?.trayGrouping) ? prefs!.trayGrouping! : "category");
+  const grouping: WsGrouping = groupingPick ?? savedGrouping(prefs);
   const [menu, setMenuState] = useState(false);
   /* v55 (D2): search turns the head's one line into a field */
   const [searching, setSearching] = useState(false);
   /* v53 (D4): Housekeeping starts folded — its header, its count and Quick fill; the header opens it */
-  const [shut, setShut] = useState<ReadonlySet<string>>(() => new Set(["house"]));
+  const [shut, setShut] = useState<ReadonlySet<string>>(() => new Set(SHUT_ON_ARRIVAL));
   const [hkMore, setHkMore] = useState(false);
   const [slimPick, setSlimPick] = useState<boolean | null>(null);
   const slim = slimPick ?? prefs?.trayCollapsed === true;
@@ -293,20 +292,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   };
   /* v3.1 · Phase 2 — the one day count: each task's, as its own desk's timeline draws it. v3.2: the list's chips, the desk
      bar and the list's order read it too (wsStartDays `deskCount`) */
-  const logs = useMemo(() => {
-    const m = new Map<string, typeof activities>();
-    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
-    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
-    return m;
-  }, [activities]);
-  const counts = useMemo(() => {
-    const m = new Map<string, DeskCount | null>();
-    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
-    return m;
-  }, [all, logs, today, now, quietFacts]);
-  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
-  const daysOf = (t: WsTask): number | null => countOf(t)?.days ?? null;
-  const visible = useMemo(() => all.filter((t) => passes(t, filters)), [all, filters]);
+  /* Tasks overview v1: moved to wsShared (`useDeskCounts`), which the Tasks overview reads too */
+  const { counts, countOf, daysOf } = useDeskCounts(all, now, today, quietFacts);
+  /* Tasks overview v1 · Part C: the breakdown bar's one pile (null: every pile) — it narrows the list, never the counts */
+  const [pileOnly, setPileOnly] = useState<WsGroupId | null>(null);
+  const visible = useMemo(() => all.filter((t) => passes(t, filters) && (!pileOnly || t.group === pileOnly)), [all, filters, pileOnly]);
   /* v3.2 — within each group, longest-waited first, on that count */
   const sections = useMemo(() => wsSections(visible, grouping, daysOf), [visible, grouping, counts]); // eslint-disable-line react-hooks/exhaustive-deps
   const order = useMemo(() => sections.flatMap((s) => (shut.has(s.id) ? [] : s.tasks)), [sections, shut]);
@@ -334,10 +324,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      start for all of that time. */
   const [askHold, setAskHold] = useState<WsTask | null>(null);
   const sel = fillHold && fillHold.task.key === selKey ? fillHold.task : askHold && askHold.key === selKey ? askHold : selectedTask(order, all, selKey);
-  /* To-do Where to start v3 — WHERE TO START IS THE FIRST TASK'S DESK, ONE STEP EARLIER. While it shows, the desk is built
-     for that task (`view`): its card, its headline, its place. `sel` is still null, so nothing can be written. */
-  const startT = !sel && deskMode({ loaded, all, selected: false }) === "run" ? order[0] ?? seq[0] ?? all.find(needsYou) ?? null : null;
-  const view = sel ?? startT;
+  /* Tasks overview v1 · Part B — NO "WHERE TO START": the desk holds the open task, and arriving with none asked for opens
+     the first task in the list's order (the layout effect under `openFromStart`). The day's overview is /todo/overview. */
+  const view = sel;
   useEffect(() => { rememberTodoTask(arrScope, selKey); }, [arrScope, selKey]);
   const [A, setA] = useState<Answers>({});
   /* To-do nudge or close v1 · Phase 3 — THE OTHER WAY OUT. A nudge's desk switches to closing it (or giving it longer), a
@@ -419,12 +408,24 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEffect(() => {
     /* read once the board is in: the key is one-shot, so reading it before the tasks arrive would lose the task */
     if (location.pathname !== "/todo" || !loaded) return;
-    let id: string | null = null, compose: string | null = null;
-    try { id = sessionStorage.getItem(TODO_OPEN_TASK_KEY); compose = sessionStorage.getItem("sa.todoCompose"); } catch { /* private mode */ }
-    try { sessionStorage.removeItem(TODO_OPEN_TASK_KEY); sessionStorage.removeItem("sa.todoCompose"); } catch { /* private mode */ }
-    if (id) { const t = all.find((x) => x.userTask?.id === id || x.key === id); if (t) go(t.key); }
+    let id: string | null = null, compose: string | null = null, qf: string | null = null;
+    try { id = sessionStorage.getItem(TODO_OPEN_TASK_KEY); compose = sessionStorage.getItem(TODO_COMPOSE_KEY); qf = sessionStorage.getItem(TODO_QUICK_FILL_KEY); } catch { /* private mode */ }
+    try { sessionStorage.removeItem(TODO_OPEN_TASK_KEY); sessionStorage.removeItem(TODO_COMPOSE_KEY); sessionStorage.removeItem(TODO_QUICK_FILL_KEY); } catch { /* private mode */ }
+    /* Tasks overview v1 — a pile's Open (`?pile=`): that pile's first task, as the list orders it; then the address is
+       put back to /todo, so the parameter is read once */
+    const pile = pileOf(new URLSearchParams(location.search).get(PILE_PARAM));
+    if (pile) {
+      const t = catSections.find((x) => x.id === pile)?.tasks[0];
+      if (t) openFromStart(t.key);
+      navigate(TODO_PATH, { replace: true });
+    }
+    /* a task asked for by key (the Corkboard, the search palette, the Tasks overview); its group opens with it */
+    if (id) {
+      const t = all.find((x) => x.userTask?.id === id || x.key === id);
+      if (t) { openFromStart(t.key); if (qf && t.key === QUICK_FILL_TASK) { setTab("todo"); setBatchView("table"); } }
+    }
     if (compose) { setMile(null); setAdding(true); }
-  }, [location.pathname, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.pathname, location.search, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
   /* To-do arrival v1 · Phase 3: is a task asked for — chosen already, or an arrival key waiting to be read? */
   const taskAsked = (): boolean => {
     if (selKey) return true;
@@ -447,6 +448,52 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     toastTimer.current = window.setTimeout(() => setToast(null), sub ? SNACK_MS : undo ? UNDO_MS : 3200);
   }, []);
   useEffect(() => () => { if (toastTimer.current) window.clearTimeout(toastTimer.current); }, []);
+
+  /* ── Tasks overview v1 · Part D: where "Thought of something else?" goes, or null where it does not fit whole. Its height
+     is its own, measured once drawn (and remembered, so a resize asks again against it); the room is the scrollport's foot
+     less the workspace's, read while the page sits at its top. ── */
+  const wsRef = useRef<HTMLDivElement>(null);
+  const thoughtRef = useRef<HTMLDivElement>(null);
+  const thoughtH = useRef(THOUGHT_GUESS_H);
+  const [thoughtAt, setThoughtAt] = useState<{ left: number; top: number; width: number } | null>(null);
+  const [thoughtTick, setThoughtTick] = useState(0);
+  useLayoutEffect(() => {
+    const root = rootRef.current, ws = wsRef.current;
+    const sc = root?.querySelector<HTMLElement>(".wpg-scroll");
+    if (!root || !ws || !sc) return undefined;
+    const wide = () => { try { return window.matchMedia("(min-width: 768px)").matches; } catch { return true; } };
+    const place = () => {
+      const card = thoughtRef.current;
+      if (card && card.offsetHeight > 0) thoughtH.current = card.offsetHeight;
+      const r = root.getBoundingClientRect(), s2 = sc.getBoundingClientRect(), w = ws.getBoundingClientRect();
+      const still = sc.scrollTop === 0 && sc.scrollHeight <= sc.clientHeight + 1;
+      const fits = wide() && r.width > 0 && w.height > 0 && still && thoughtFits(s2.bottom - w.bottom, thoughtH.current);
+      const next = fits ? { left: Math.round(w.left - r.left), top: Math.round(s2.bottom - r.top - THOUGHT_BELOW - thoughtH.current), width: Math.round(w.width) } : null;
+      setThoughtAt((o) => (o && next && o.left === next.left && o.top === next.top && o.width === next.width ? o : next));
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(sc); ro.observe(ws); ro.observe(root);
+    if (thoughtRef.current) ro.observe(thoughtRef.current);
+    window.addEventListener("resize", place);
+    sc.addEventListener("scroll", place, { passive: true });
+    return () => { ro.disconnect(); window.removeEventListener("resize", place); sc.removeEventListener("scroll", place); };
+  }, [thoughtTick, !!thoughtAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* after a write: a ring on the Your tasks pile, or a mark on the Corkboard tab, for about a second (none under reduced motion) */
+  const [pulseYours, setPulseYours] = useState(0);
+  const markAdded = (what: ThoughtKind) => {
+    setThoughtTick((n) => n + 1);
+    if (reducedMotion()) return;
+    if (what === "task") {
+      setPulseYours((n) => n + 1);
+      window.setTimeout(() => setPulseYours(0), PULSE_MS);
+      return;
+    }
+    const tab = document.querySelector<HTMLElement>('[data-shell="tab-siblings"] [data-sib="noteboard"]');
+    if (!tab) return;
+    tab.setAttribute("data-tws-pinned", "");
+    window.setTimeout(() => tab.removeAttribute("data-tws-pinned"), PULSE_MS);
+  };
 
   /* ── the scrollport's height, published for the workspace (never 100vh) ── */
   const rootRef = useRef<HTMLDivElement>(null);
@@ -826,8 +873,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (location.pathname !== "/todo" || isEditableTarget(e.target) || escapeDepth() > 0 || e.metaKey || e.ctrlKey || e.altKey) return;
-      /* To-do nudge desk v1 · Phase 1 — Esc goes back to "Where to start" from an open task (a text field, a pop, a menu,
-         a dialog or a journey keeps its own Esc: the checks above, and modalOpen) */
+      /* Tasks overview v1 · Part B — Esc on a desk does nothing (it went back to "Where to start", which is gone) */
       /* To-do nudge desk v1 · Phase 2: 1, 2 and 3 pick the nudge desk's answers (no text field has focus: the guard above) */
       /* To-do nudge desk v2: only while step 2 is unlocked (step 1 confirmed); 3 opens Another day's picker */
       if (sel && nd && nd.sent && tab === "todo" && !held && !adding && !pop && ["1", "2", "3"].includes(e.key)) {
@@ -835,9 +881,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         if (e.key === "3") setNudgeOther(true); else { setNudgeOther(false); nd.pick(e.key === "1" ? "today" : "yesterday"); }
         return;
       }
-      if (escGoesBack({ key: e.key, selected: !!sel, held: !!held, adding, startShown: wayBackShown(all), modal: modalOpen() })) { e.preventDefault(); goBack(); return; }
-      /* v3: Enter is Start, while Where to start shows and nothing else has the key */
-      if (e.key === "Enter" && startT && running && !modalOpen() && !(e.target as Element | null)?.closest?.("button, a, [role='button'], [role='tab'], summary")) { e.preventDefault(); openFromStart(startT.key); return; }
       if (matchesShortcut(SHORTCUTS.todoDown, e) && tab === "todo") { e.preventDefault(); move(1); }
       else if (matchesShortcut(SHORTCUTS.todoUp, e) && tab === "todo") { e.preventDefault(); move(-1); }
       else if (matchesShortcut(SHORTCUTS.todoSearch, e)) { e.preventDefault(); openSearch(); }
@@ -856,6 +899,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* ── v53 (D3): the breakdown bar reads the category groups the tray draws, so its counts are the groups' counts ── */
   /* v55 (D4): read off EVERY task, never the filtered view — a search or a filter narrows the list, never the counts */
   const catSections = useMemo(() => wsSections(all, "category", daysOf), [all, counts]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* Tasks overview v1 · Part C: the breakdown bar's piles (every task, the piles' order); a pile that empties lets go */
+  const barPiles = useMemo(() => pilesInOrder(catSections), [catSections]);
+  const pickPile = (id: WsGroupId) => { setTab("todo"); setPileOnly((p) => (p === id ? null : id)); setShut((x) => { const n = new Set(x); n.delete(id); return n; }); };
+  useEffect(() => { if (pileOnly && !barPiles.some((g) => g.id === pileOnly)) setPileOnly(null); }, [pileOnly, barPiles]);
   const bd = useMemo(() => breakdownOf(catSections), [catSections]);
   /* To-do arrival v1: "Where to start" is on the desk (nothing open, something needs the writer); what it lights */
   /* Phase 4: the set-up step whose desk is open — the one picked; else, with no task open and none needing the writer
@@ -879,9 +926,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     }
   };
   const suHide = suQueries > 0 && suMs ? () => { setSuKey(null); void updateUserPaths(gsHideWrite(suMs.id)).catch(() => flash("Couldn’t save that choice.")); } : null;
-  const running = deskMode({ loaded, all, selected: !!sel }) === "run" && !adding && !suOpen;
-  /* To-do nudge desk v1 · Phase 1: back to "Where to start" — nothing open, the visit's memory follows (its effect) */
-  const goBack = () => { setRunLightState(null); go(null); };
   /** v1.2 · Phase 4: the list over the desk — opened from the rail, folded back by Esc, a click outside or « */
   const openOver = (opener: HTMLElement | null, group?: string) => {
     setListOver({ opener });
@@ -979,7 +1023,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     t = window.setTimeout(still ? back : late, still ? 0 : FOLD_MS * 2);
     return () => { head?.removeEventListener("transitionend", end); window.clearTimeout(t); cancelAnimationFrame(raf); };
   }, [foldOn]);
-  const fold: "open" | "strip" | "rail" = (loaded ? running && !selKey : load.phase !== "failed" && !taskAsked()) ? "rail" : deskRail ? "rail" : slim ? "strip" : "open";
+  /* Tasks overview v1 · Part B: the list is open on arrival (and while the tasks load); the rail is the narrow desk's only */
+  const fold: "open" | "strip" | "rail" = deskRail ? "rail" : slim ? "strip" : "open";
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
   const railEase = useRef(false);
@@ -1001,13 +1046,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     ro.observe(ws);
     return () => ro.disconnect();
   }, []);
-  /* v3: the first task's desk is already drawn; its element is kept as it opens, and as the writer comes back to it */
-  const frameKey = useRef<string | null>(null);
-  if (startT) frameKey.current = startT.key; else if (sel && frameKey.current !== sel.key) frameKey.current = null;
   /* done today: the app's own count (lib/todoCleared, the Done tab's source), from London's midnight */
   const doneToday = useMemo(() => clearedToday({ activities, taskFlags, userTasks, queries, agents }, now).length, [activities, taskFlags, userTasks, queries, agents, now]);
   const openFromStart = (key: string) => {
-    setRunLightState(null); go(key);
+    go(key);
     /* its group opens too (Housekeeping starts folded), so the open row is drawn and brought into view */
     const g = all.find((t) => t.key === key)?.group;
     if (g && shut.has(g)) setShut((x) => { const n = new Set(x); n.delete(g); return n; });
@@ -1015,9 +1057,21 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (slim) setSlimPick(false);
     if (fold === "rail") window.setTimeout(() => revealRow(key), UNFOLD_MS + 40);
   };
-  const [runLight, setRunLightState] = useState<RunLight>(null);
-  const setRunLight = (l: RunLight) => setRunLightState(running ? l : null);
-  const litNow: RunLight = running ? runLight : null;
+  /* Tasks overview v1 · Part B — ON ARRIVAL THE FIRST TASK IS ON THE DESK. With nothing chosen (no add, no set-up step open,
+     no task or pile asked for by the link, which its own effect opens) the first task in the list's order opens. A chosen
+     task that has gone (done elsewhere, a stale memory) gives way to it once no save holds the desk. */
+  const firstT = order[0] ?? seq[0] ?? all.find(needsYou) ?? null;
+  const linkAsked = (): boolean => {
+    if (new URLSearchParams(location.search).get(PILE_PARAM)) return true;
+    try { return !!sessionStorage.getItem(TODO_OPEN_TASK_KEY); } catch { return false; }
+  };
+  useLayoutEffect(() => {
+    if (location.pathname !== TODO_PATH || !loaded || adding || suOpen || sel || !firstT || deskMode({ loaded, all, selected: false }) !== "run" || linkAsked()) return undefined;
+    if (!selKey) { openFromStart(firstT.key); return undefined; }
+    if (fillHold || askHold) return undefined;
+    const t = window.setTimeout(() => openFromStart(firstT.key), GONE_MS);
+    return () => window.clearTimeout(t);
+  }, [location.pathname, location.search, loaded, adding, suOpen, !!sel, selKey, firstT?.key, !!fillHold, !!askHold]); // eslint-disable-line react-hooks/exhaustive-deps
   const jump = (id: string) => {
     setShut((x) => { const n = new Set(x); n.delete(id); return n; });
     /* the TRAY scrolls, never the page: its own scrollTop, never scrollIntoView */
@@ -1032,13 +1086,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
 
   /* v56: the header's (and the slim bar's) "+ Add a task" — one action */
   const openAdd = () => { setMile(null); setAdding(true); };
-  /* v56: settle the page on the pinned workspace (the header scrolled away), the page's own scroller to its end */
-  const settle = () => {
-    const sc = rootRef.current?.querySelector<HTMLElement>(".wpg-scroll");
-    if (!sc) return;
-    const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sc.scrollTo({ top: sc.scrollHeight - sc.clientHeight, behavior: reduce ? "auto" : "smooth" });
-  };
   /* v54 (D1): "Quick fill" opens the "Fill in what you sent" batch (there is one: v51.1 folds every gap into it) */
   const quickFill = () => { setTab("todo"); go("materials-batch"); setBatchView("table"); };
   /* D9: a pick is remembered (todoPrefs.batchView, one leaf) and used from then on */
@@ -1048,55 +1095,29 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* ── render: the tray ── */
   const toggleSet = <T,>(s: ReadonlySet<T>, v: T) => { const n = new Set(s); if (n.has(v)) n.delete(v); else n.add(v); return n; };
   /* v55 (D4): the filters (never the search, never the grouping) clear here; the line says what is showing */
-  const clearFilters = () => setFilters((f) => ({ ...f, types: new Set(), whens: new Set() }));
-  const fLine = filterLine(filters, visible.length, all.length);
 
   /**
    * v53 (D4): every row leads with its glyph — the query's status (StatusDot), a nudge's "!" ring, Gone quiet's dotted
    * ring, a form for housekeeping, a real tick for the writer's own task. To-do arrival v1: one drawing for the row and
    * the run-through's discs; a disc (`cls` given) carries its own stage colours, as the row carries them for its glyph.
    */
-  const avatar = (t: WsTask, cls?: string) => {
-    const glyph = t.kind === "nudge" ? NUDGE_MARK : t.kind === "quiet" ? QUIET_MARK
-      : t.query ? <StatusDot status={t.query.status as QueryStatus} overrideSize={20} decorative /> : null;
-    const k = t.kind === "own" ? "own" : t.group === "house" ? "form" : glyph ? "glyph" : undefined;
-    const stage = cls ? wsStage(t) : null;
-    return (
-      <span className={cls ? `tws-av ${cls}` : "tws-av"} data-k={k} data-tws={cls ? undefined : "glyph"} aria-hidden="true"
-        data-tws58-stage={stage ?? undefined} style={cls ? stageVars(stage, t.query?.status) as React.CSSProperties | undefined : undefined}>
-        {k === "own" ? TICK : k === "form" ? FORM : glyph ?? initialsOf(t.agentName || t.title)}
-      </span>
-    );
-  };
+  /* Tasks overview v1: the glyph is wsShared's `taskGlyph` (moved), which the Tasks overview draws too */
+  const avatar = (t: WsTask, cls?: string) => taskGlyph(t, cls);
+
   /** `onOpen` (Where to start's "Then"): the same row, opening through it, with no quick actions and no list hook */
   const row = (t: WsTask, onOpen?: (key: string) => void) => {
     /* v3.1: a "Then" row is the list's row on its desk's own count */
     /* v3.1: a "Then" row on its desk's own count; v3.2: every row */
-    const fig = startFigure(t, countOf(t), now);
     const on = !!sel && sel.key === t.key && !adding;
-    const house = t.group === "house";
     /* v58: the query's stage, as custom properties the glyph's disc reads (none for an own task or housekeeping) */
     const stage = wsStage(t);
-    /* To-do arrival v1: while "Where to start" shows, a row lights with its pile or its disc, and lights its disc */
-    const runLit = litNow ? litNow.keys.has(t.key) : false;
     return (
       <div key={t.key} className="tws-ti" role="button" tabIndex={0} data-tws-row={onOpen ? undefined : t.key} data-tsv-then={onOpen ? t.key : undefined} data-twa-open={onOpen ? t.key : undefined} data-kind={t.kind} aria-current={on ? "true" : undefined}
         data-tws58-stage={stage ?? undefined} style={stageVars(stage, t.query?.status) as React.CSSProperties | undefined}
         data-ticked={held?.task.key === t.key ? "" : undefined} data-leaving={held?.task.key === t.key && held.phase === "leave" ? "" : undefined}
-        data-twa-lit={runLit ? "" : undefined}
-        onMouseEnter={running ? () => setRunLight({ src: "task", key: t.key, group: t.group, keys: new Set([t.key]) }) : undefined}
-        onMouseLeave={running ? () => setRunLight(null) : undefined}
         onClick={() => (onOpen ?? go)(t.key)} onKeyDown={(e) => { if (e.key === "Enter") (onOpen ?? go)(t.key); }} title={t.title}>
-        {avatar(t)}
-        <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
-        {house ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
-          /* To-do journeys v1 · Phase 1 — THE FIGURE IS A CHIP: "{n} days" in a pill; the second line ("waiting", "since your
-             reminder") is not drawn, and the whole wording is the chip's title and accessible name */
-          : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (
-              <span className="tws-du tjl-chip" data-tws="figure" data-late={fig.late ? "" : undefined} title={full} aria-label={full} role="img">
-                <span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>
-              </span>
-            ); })() : <span className="tws-du" data-tws="figure" />}
+        {/* Tasks overview v1: the glyph, the words and the chip are wsShared's `RowFace` (moved), which the overview draws too */}
+        <RowFace t={t} count={countOf(t)} nowMs={now} />
         {onOpen ? null : <span className="tws-qact">
           {/* To-do desks v1.1 · ruling 5 — Snooze only on the rows whose desks have it (send, own, housekeeping) */}
           {snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}
@@ -1113,7 +1134,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const sectionsBody = (() => {
     if (!visible.length) return <p className="tws55-none" data-tws55="none">No tasks match. <button type="button" onClick={() => setFilters(NO_WS_FILTERS)}>Clear the filters</button></p>;
     return sections.map((s) => {
-      if (!s.tasks.length && s.id !== "yours") return null;
+      /* Your tasks stays for its "+ Add a task", except while the breakdown bar shows one other pile (Part C) */
+      if (!s.tasks.length && (s.id !== "yours" || pileOnly)) return null;
       const isShut = shut.has(s.id);
       const house = s.id === "house" && !hkMore && s.tasks.length > 4;
       const rows = house ? s.tasks.slice(0, 4) : s.tasks;
@@ -1121,7 +1143,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
          in the Where to start pile's colours (todoJourneys.css); a folded group is its band alone */
       return (
         <section key={s.id} className="tjl-tray" data-tjl={s.id} data-band={s.band} data-shut={isShut ? "" : undefined}>
-          <div className="tws-gbw" data-tws-group={s.id}>
+          <div className="tws-gbw" data-tws-group={s.id} data-pulse={s.id === "yours" && pulseYours ? "" : undefined}>
             <button type="button" className="tws-gb" data-band={s.band} aria-expanded={!isShut} onClick={() => setShut((x) => toggleSet(x, s.id))}>
               <b>{s.name}</b><em>{s.tasks.length}</em><span className="tws58-rule" data-tws58="rule" aria-hidden="true" /><span className="tws-cv" aria-hidden="true">⌄</span>
             </button>
@@ -1211,23 +1233,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     }
     /* Phase 4: before the first query (or with nothing else to do) the Setting up pile is the list */
     if (!all.length) return suLeft.length ? <SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /> : <div className="tws-empty">Nothing to do yet.</div>;
-    /* To-do nudge desk v1 · Phase 1 — THE WAY BACK: "Where to start", pinned above the first group, while it exists */
-    return <>{wayBackShown(all) ? (
-      <div className="tws-ti twn-back" role="button" tabIndex={0} data-twn="back" aria-current={running ? "true" : undefined}
-        onClick={goBack} onKeyDown={(e) => { if (e.key === "Enter") goBack(); }} title="Where to start">
-        <span className="tws-av" data-k="overview" aria-hidden="true">{OVERVIEW}</span>
-        <span className="tws-tx"><b>Where to start</b><span>Your day at a glance</span></span>
-        <kbd className="twn-kbd" aria-hidden="true">Esc</kbd>
-      </div>
-    ) : null}{sectionsBody}{/* Phase 4: always the last pile */}<SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /></>;
+    return <>{sectionsBody}{/* Phase 4: always the last pile */}<SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /></>;
   })();
   /* ── render: the desk ── */
   const desk = (() => {
     /* B1: nor does the desk — no "Nothing to do yet", no "You're all caught up." before the tasks are in; its navy bar
        at once, the outline from 150ms (R2, R4) */
-    /* To-do arrival v1 · Phase 3: with no task asked for (nothing chosen, no arrival key waiting) the page will open on
-       "Where to start", so the outline takes the run-through's shape */
-    if (!loaded) return taskAsked() ? <DeskOutline on={load.phase === "outline"} /> : <RunOutline on={load.phase === "outline"} />;
+    /* Tasks overview v1 · Part B: the page always opens on a task's desk, so the outline is the desk's */
+    if (!loaded) return <DeskOutline on={load.phase === "outline"} />;
     if (adding) return <AddTask today={today} onCancel={() => setAdding(false)} onAdd={async (text, due, detail) => {
       /* the desk goes back at once; the new task is opened when it lands, unless another has been picked meanwhile
          (the write resolves when the server answers, which can be after the writer has moved on) */
@@ -1241,27 +1254,31 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (suOpen) return <WsSetUpDesk rows={suRows} path={suPath} step={suOpen} onGo={suGo} onHide={suHide}
       ctx={setUpPartsCtx({ path: suPath, agents, queries, versions: db.versions ?? [], activeManuscript: suMs })} />;
     const mode = deskMode({ loaded, all, selected: !!sel });
+    /* Tasks overview v1 · Part B: the empty states keep today's words and add the way to the Overview */
+    const toOverview = <p className="tws-tov"><button type="button" className="tws-lnk" data-tws="to-overview" onClick={() => navigate(TODO_OVERVIEW_PATH)}>See your Tasks overview</button></p>;
     if (mode === "empty") {
       return (
         <div className="tws-wsx"><div className="tws-calm">
           <img src={MENTOR} alt="" />
           <div><h2>Nothing to do yet</h2><p>Tasks show up here when something needs doing. You pick one from the tray and finish it right here.</p>
-            <div className="tws-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={() => setAdding(true)}>+ Add a task</button></div></div>
+            <div className="tws-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={() => setAdding(true)}>+ Add a task</button></div>
+            {toOverview}</div>
         </div></div>
       );
     }
+    /* the first task is on its way to the desk (the arrival effect, or the link's): its outline, never "all caught up" */
+    if (!view && firstT && mode === "run") return <DeskOutline on={false} />;
     if (!view) {
       return (
         <div className="tws-wsx"><div className="tws-calm">
           <img src={HOUR} alt="" />
           <div><h2>You’re all caught up.</h2><p>No agent is waiting on you and nothing needs a nudge.</p>
-            <div className="tws-bt"><button type="button" className="tws-btn" data-k="o" onClick={() => setAdding(true)}>+ Add a task</button></div></div>
+            <div className="tws-bt"><button type="button" className="tws-btn" data-k="o" onClick={() => setAdding(true)}>+ Add a task</button></div>
+            {toOverview}</div>
         </div></div>
       );
     }
     const t = deskT ?? view;
-    /* v3: nothing open and something needs the writer — the first task's desk, before it is opened */
-    const start = !sel;
     /* v3.2: the desk bar's figure is the row's, on the one count */
     const chip = (() => { const f = startFigure(t, countOf(t), now); return f ? { b: f.n, s: f.words, late: f.late } : null; })();
     /* v58 (phase 7): the hawk's bubble wears the task's query stage; a task with no query keeps the blush bubble */
@@ -1276,14 +1293,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
 
     /* the questions column */
     let main: React.ReactNode;
-    if (start) {
-      /* To-do welcome v1: a greeting and a plan; no desk headline. The count is the header ring's own (`needYou(bd)`) */
-      const at = order.findIndex((x) => x.key === t.key);
-      const words = startWords(t, catSections, userFirst, new Date(now), daysOf);
-      main = <WsStart daysOf={daysOf} all={all} sections={catSections} first={t} greeting={words.greeting} need={needLine(needYou(bd))} reason={words.reason}
-        stage={stageVars(deskStage, t.query?.status) as React.CSSProperties | undefined}
-        then={order.slice(at + 1, at + 3).map((x) => row(x, openFromStart))} glyph={avatar} onOpen={openFromStart} lit={litNow} onLight={setRunLight} />;
-    } else if (own) {
+    if (own) {
       /* To-do journeys v1 · Phase 7 — YOUR OWN TASK: one column, the headline, and the task as a paper slip (WsOwnTask's
          desktop variant: every edit its own field, as before). The tick is the footer's Mark as done. A query put on
          hold in Log a query keeps its "I've sent it" (Log a query v2.1), on the slip. */
@@ -1392,9 +1402,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* the pending change shows once something has been answered */
     /* once logged, the draft only names the new step (for the card's stamp); the card itself is the live one */
     const jDraft: Draft | null = jSend ? (jReady || held ? sendDraft(jSend) : {}) : jOffer ? (jReady || held ? offerDraft(jOffer) : {}) : null;
-    const previewDraft = start ? null : jDraft ? jDraft : cAns && cAns.act !== "close" && !held ? null : held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
+    const previewDraft = jDraft ? jDraft : cAns && cAns.act !== "close" && !held ? null : held ? flow?.draft ?? null : flow && Object.values(A).some((v) => v !== undefined) ? flow.draft : flow ? { section: flow.draft.section } : null;
     /* v53 (D8): typing dots while questions are open, the future card on the check step, the stamped card once logged */
-    const cardMode: "typing" | "future" | "logged" | "plain" = start ? "plain" : held?.task.key === t.key ? "logged"
+    const cardMode: "typing" | "future" | "logged" | "plain" = held?.task.key === t.key ? "logged"
       /* To-do journeys v1: a send or an offer on the desk is typing until every step is answered, then the future step */
       : jDraft ? (jReady ? "future" : "typing")
       /* v1.1 · Phase 4: close or keep waiting — typing until a choice; Close it shows the close to come; Give it longer and
@@ -1435,15 +1445,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* Phase 7: an own task has no preview card and no card column: the desk is one column.
        To-do welcome v1 · Phase 2 (rulings 1 and 2) — while nothing is open the paper column holds the Mentor and nothing
        else: no card (it is mounted only while a task is open), no words. He is decorative (alt="", aria-hidden). */
-    const side = start ? (
-        <div className="tws-wp twm-paper" data-tws="side" data-twm="paper">
-          <div className="twm-art" data-twm="mentor" aria-hidden="true"><img src={MENTOR} alt="" width={260} height={438} /></div>
-        </div>
-      ) : own ? null
+    const side = own ? null
       : (() => { const p = previewFor(); const fut = cardMode === "future" && !!t.query; return p ? (
         <div className="tws-wp" data-tws="side" data-future={fut ? "" : undefined} onMouseMove={clipHover} onMouseLeave={() => setClipPop(null)}>
           {p}
-          {askT && !start ? <SendThem a={askA} k={t.key} first={askT.first} /> : null}
+          {askT ? <SendThem a={askA} k={t.key} first={askT.first} /> : null}
         </div>
       ) : null; })();
 
@@ -1513,8 +1519,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
        withdrawn or snoozed; an offer has none (it needs an answer; "Still deciding" is its hold); your own task can be
        deleted or snoozed. Housekeeping and every other desk keep the footer they had. */
     const snoozeExit: DeskExit = { k: "snooze", label: "Snooze", icon: EXIT_ICON.clock, title: "Snooze (S)", go: (el) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: el }) };
-    const exits: DeskExit[] | null = start ? null
-      : nd && noDismiss(t) ? [{ k: "close", label: "Close it", icon: EXIT_ICON.close, go: () => switchWay("close", "close") },
+    const exits: DeskExit[] | null = nd && noDismiss(t) ? [{ k: "close", label: "Close it", icon: EXIT_ICON.close, go: () => switchWay("close", "close") },
         ...(limitFor(t).ceiling >= 7 ? [{ k: "longer", label: "Give it longer", icon: EXIT_ICON.clock, go: () => switchWay("close", "wait") }] : [])]
       : cAns && noDismiss(t) ? (t.kind === "quiet" && quietFacts(t).nrmn ? [] : [{ k: "nudge", label: `Nudge ${t.first} instead`, icon: EXIT_ICON.nudge, go: () => switchWay("nudge") }])
       : jSend && t.query ? [{ k: "withdraw", label: "Withdraw it", icon: EXIT_ICON.close, go: () => openQueryDrawer({ mode: "close", queryId: t.query!.id, preset: { closeWhy: "withdraw" } } as never) }, snoozeExit]
@@ -1531,7 +1536,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const footBtns = exits ? <DeskExits exits={exits} refs={{ snooze: snzRef, delete: disRef }} /> : (
       <>
           <button ref={snzRef} type="button" className="tws-sb" aria-label="Snooze" title="Snooze (S)" aria-expanded={pop?.kind === "snooze"} onClick={(e) => setPop(pop?.kind === "snooze" ? null : { kind: "snooze", opener: e.currentTarget })}>{ZZ}<span>Snooze</span><kbd>S</kbd></button>
-          {houseUnknown(t) && !start ? <button type="button" className="tws-sb" data-tws="unknown" title="I don’t know (D)" onClick={() => void doUnknown(t)}>{DIS}<span>I don’t know</span><kbd>D</kbd></button>
+          {houseUnknown(t) ? <button type="button" className="tws-sb" data-tws="unknown" title="I don’t know (D)" onClick={() => void doUnknown(t)}>{DIS}<span>I don’t know</span><kbd>D</kbd></button>
             : noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"} title={own ? "Delete (D)" : "Dismiss (D)"} aria-expanded={pop?.kind === "dismiss"} onClick={(e) => setPop(pop?.kind === "dismiss" ? null : { kind: "dismiss", opener: e.currentTarget })}>{DIS}<span>{own ? "Delete" : "Dismiss"}</span><kbd>D</kbd></button>}
       </>
     );
@@ -1551,8 +1556,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
       /* To-do journeys v1 · Phase 2 — THE STAGE THREAD (lib/todoDeskParts): the query's stage colour under the navy bar
          and at the top of the card column's ground; none for an own task or housekeeping. A task opened from the list
          eases in from the list's side (`data-tj-in`); one opened from "Where to start" keeps arrival v1's fade. */
-      <div key={t.key} className="tws-wsx tws-in" data-tws="desk" data-twa-fade={!start && fadeKey === view.key ? "" : undefined} data-tj-in={start || fadeKey === view.key ? undefined : ""}
-        data-tsv-frame={frameKey.current === view.key ? "" : undefined} data-tsv-open={start ? "0" : "1"}
+      <div key={t.key} className="tws-wsx tws-in" data-tws="desk" data-twa-fade={fadeKey === view.key ? "" : undefined} data-tj-in={fadeKey === view.key ? undefined : ""}
+        data-tsv-open="1"
         data-tj-thread={thread ? "" : undefined} data-tdx-stage={deskStage ?? undefined} data-phase={held?.task.key === t.key ? held.phase : undefined}
         style={{ containerType: "inline-size", ...(threadVars(thread) ?? {}) } as React.CSSProperties}>
         {isBatch ? (
@@ -1571,23 +1576,22 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         ) : (
           <>
           <div className="tws-wh" data-band={band}>
-            {start ? <><h2 data-twa="title">Where to start</h2><span className="tws-sp" />
-              {doneToday > 0 ? <span className="tsv-done" data-tsv="done">{TICK}<span><b>{doneToday}</b> done today</span></span> : null}</> : <>
             <h2 data-tws="desk-title">{t.kind === "batch" && bCur ? `${t.first} · ${bRemaining.indexOf(bCur) + 1} of ${bRemaining.length}`
               : noDismiss(t) && jWay ? nudgeOrCloseTitle(reKind(t)!.kind as "nudge" | "quiet", t.first) : t.kind === "own" ? "Your task" : t.title}</h2>
             {meta ? <span className="tws-m">{t.kind === "batch" ? t.agency || meta : meta}</span> : null}
             <span className="tws-sp" />
+            {/* Tasks overview v1 · Part C (`.posn`): the task's place in the list, "{i} of {n}", before the days chip */}
+            {seqPos >= 0 ? <span className="tws-posn" data-tws="pos"><i>{seqPos + 1}</i> of <i>{seq.length}</i></span> : null}
             {chip ? <span className="tws-dchip" data-late={chip.late ? "" : undefined}><b>{chip.b}</b>{chip.s ? ` ${chip.s}` : ""}</span> : null}
-            {seqPos >= 0 ? <span className="tws-pos" data-tws="pos"><b>{seqPos + 1}</b>/{seq.length}</span> : null}
             <button type="button" className="tws-wb" aria-label="Previous task (K)" title="Previous (K)" onClick={() => move(-1)}>‹</button>
-            <button type="button" className="tws-wb" aria-label="Next task (J)" title="Next (J)" onClick={() => move(1)}>›</button></>}
+            <button type="button" className="tws-wb" aria-label="Next task (J)" title="Next (J)" onClick={() => move(1)}>›</button>
           </div>
           <div className="tws-wbody">
             <div className="tws-wcol" data-tws="qcol">
-              {start ? <div key="start" className="tws-wq tsv-wq">{main}</div> : <><div key="desk" className="tws-wq" ref={setWqEl} data-tws="questions">{main}{t.kind === "batch" && bRemaining.length > 1 && !held ? (
+              <div key="desk" className="tws-wq" ref={setWqEl} data-tws="questions">{main}{t.kind === "batch" && bRemaining.length > 1 && !held ? (
                 <div className="tws-skip"><button type="button" className="tws-lnk" data-tws="skip" onClick={skipOne}>Skip this one</button></div>
               ) : null}</div>
-              {foot}</>}
+              {foot}
             </div>
             {side}
             {/* v1.1 · Phase 3: the success screen takes the desk below the navy bar (both columns), never the list */}
@@ -1611,20 +1615,31 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               role={over ? "dialog" : undefined} aria-modal={over ? false : undefined}>
               <div className="tws55-th">
                 <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}
+                  done={loaded ? clearedN : null}
                   searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
-                  menu={menu} onMenu={setMenu}
-                  filters={filters} onType={(k) => { setTab("todo"); setFilters((f) => ({ ...f, types: toggleSet(f.types, k) })); }}
-                  onWhen={(k) => { setTab("todo"); setFilters((f) => ({ ...f, whens: toggleSet(f.whens, k) })); }}
-                  onClear={clearFilters}
-                  grouping={grouping} onGroup={(g) => { setTab("todo"); setGrouping(g); }} groupings={WS_GROUPINGS}
-                  onCollapse={() => (over ? closeOver() : setSlim(true))} menuRef={filtRef}
-                  extra={<button type="button" className="tws-mlink" data-tws="tags-open" onClick={() => { setMenuState(false); setTagsOpen(true); }}>Manage your tags</button>} />
+                  onCollapse={() => (over ? closeOver() : setSlim(true))} />
                 {!loaded && load.still ? <TrayStill /> : null}
-                {tab === "todo" && fLine ? (
-                  <p className="tws55-fline" data-tws55="fline">{fLine} · <button type="button" data-tws55="fline-clear" onClick={clearFilters}>Clear</button></p>
+                {/* Tasks overview v1 · Part C (design-refs/tasks-overview-v1 `.pbar`, `.showing`, `.sgrow`) — THE BREAKDOWN BAR: one
+                    segment per pile with anything in it, in the piles' order, each as wide as its share and in its tint; a
+                    segment shows only that pile (again, or Show all, shows every pile). Then the Group control. */}
+                {loaded && tab === "todo" && barPiles.length ? (
+                  <div className="tws-pbar" data-tws="pbar" data-f={pileOnly ? "" : undefined} role="group" aria-label="Your tasks by pile">
+                    {barPiles.map((g) => (
+                      <button key={g.id} type="button" className="tws-pseg" data-pile={g.id} data-on={pileOnly === g.id ? "" : undefined} aria-pressed={pileOnly === g.id}
+                        aria-label={`Show only ${g.name}, ${g.tasks.length}`} title={`${g.name}: ${g.tasks.length}`} style={{ flexGrow: g.tasks.length }}
+                        onClick={() => pickPile(g.id)} />
+                    ))}
+                  </div>
+                ) : null}
+                {loaded && tab === "todo" && pileOnly ? (
+                  <p className="tws-showing" data-tws="showing">Showing {barPiles.find((g) => g.id === pileOnly)?.name ?? ""} only · <button type="button" data-tws="show-all" onClick={() => setPileOnly(null)}>Show all</button></p>
+                ) : null}
+                {tab === "todo" ? (
+                  <WsGroupRow open={menu} onOpen={setMenu} grouping={grouping} onGroup={(g) => { setTab("todo"); setGrouping(g); }} groupings={WS_GROUPINGS} btnRef={filtRef}
+                    extra={<button type="button" className="tws-mlink" data-tws="tags-open" onClick={() => { setMenuState(false); setTagsOpen(true); }}>Manage your tags</button>} />
                 ) : null}
               </div>
-              <div className="tws-tl" data-tws="list" data-twa-lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : undefined}>{trayBody}</div>
+              <div className="tws-tl" data-tws="list">{trayBody}</div>
             </aside>
   );
 
@@ -1632,29 +1647,28 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     <div ref={rootRef} className="tws-root" data-tws="root">
       <WorkspacePageGrid className="tws-wpg" scrollLabel="To-do list" masthead={null}>
         <div className="tws tws56" data-tws="page" data-tj-fold={foldOn ? "" : undefined}>
-          {/* v56: the slim bar, first in the page so it is sticky for the whole page; it takes no space and shows once
-              the navy panel has gone under it */}
-          <WsSlim56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} bd={bd} book={statBook} onAdd={openAdd} />
           {/* To-do journeys v1 · Phase 5: the full-screen moment, inside the page so it reads the page's tokens */}
           {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
-          {/* v56: the page header is the Query Centre's navy panel — the hawk at the desk, "{n} things to do", "for {book}"
-              between rules (one book only), "+ Add a task" and "Quick fill", the ring and "What needs doing". A segment
-              settles the page on the pinned workspace, then scrolls the tray to its group. */}
-          <WsHeader56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"} bd={loaded ? bd : NO_BREAKDOWN} book={statBook}
-            onAdd={openAdd}
-            onQuickFill={all.some((x) => x.key === "materials-batch") ? () => quickFill() : null}
-            onJump={(k) => { settle(); jump(k); }} />
+          {/* Tasks overview v1 · Part B — THE PLAIN HEADER (the Materials pages' MaterialsPageHeader, at Submission packages'
+              placement: todoWsOnly.css): "To-do list", "{n} things to do for {book}" (one book only, as the navy header said
+              it), Quick fill outlined and "+ Add a task" in navy. The navy panel and its ring are the Overview's now.
+              `data-tws="header"` keeps the narrow fold (todoJourneys.css) folding it while a task is open. */}
+          <MaterialsPageHeader title="To-do list" className="tws-phd" attrs={{ "data-tws": "header" }}
+            lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}{statBook ? <> for <b className="tws-phd-bk" data-tws="book">{statBook}</b></> : null}
+              {/* Part C: what was finished today (the Done tab's own count, from London's midnight), hidden at 0 */}
+              {doneToday > 0 ? <span data-tws="done-today"> · {doneToday} done today</span> : null}</> : <span aria-hidden="true">&nbsp;</span>}
+            secondary={{ label: "Quick fill", probe: "quick-fill", onClick: quickFill, disabled: !all.some((x) => x.key === "materials-batch") }}
+            primary={{ label: "+ Add a task", probe: "add", onClick: openAdd }} />
 
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}
           <span className="twl-live" role="status" aria-live="polite" data-twl="live">{loaded || load.phase === "failed" ? "" : LOAD_WORDS.live}</span>
-          <div className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined} data-tj-deskrail={deskRail ? "" : undefined}
+          <div ref={wsRef} className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined} data-tj-deskrail={deskRail ? "" : undefined}
             data-twr-ease={railEase.current ? "" : undefined} aria-busy={loaded ? undefined : true} data-twl-phase={load.phase} data-twl-enter={load.entering ? "" : undefined}>
             {fold === "rail" ? (
-              <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND} startIcon={OVERVIEW}
+              <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND}
                 onUnfold={() => { if (order[0]) openFromStart(order[0].key); }} firstKey={order[0]?.key ?? null} onOpen={openFromStart}
-                lit={litNow ? (litNow.src === "pile" ? litNow.id : litNow.group) : null}
-                desk={deskRail ? { current: sel?.group ?? null, expanded: !!listOver, onStart: goBack,
+                desk={deskRail ? { current: sel?.group ?? null, expanded: !!listOver,
                   onUnfold: (el) => (listOver ? closeOver() : openOver(el)), onGroup: (id, el) => openOver(el, id) } : undefined} />
             ) : fold === "strip" ? (
               /* v55 (D5): the tray as a 64px strip — » and one round count per category group (the name is its
@@ -1684,6 +1698,17 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           </div>
         </div>
       </WorkspacePageGrid>
+      {/* Tasks overview v1 · Part D — "Thought of something else?": only where it fits whole, 48px clear of the workspace
+          and 32px clear of the window's foot (`thoughtAt`), placed by measurement, never by a constant offset */}
+      {thoughtAt ? (
+        <div ref={thoughtRef} className="tws-layer tws-thw" data-tws="thought-wrap" style={{ left: thoughtAt.left, top: thoughtAt.top, width: thoughtAt.width }}>
+          <WsThought today={today} todayYmd={todayYmd}
+            onTask={(text, dueDate) => addUserTask({ text, dueDate })}
+            onNote={(text) => addUserTask({ text })}
+            onUndo={(id) => deleteUserTask(id)}
+            onAdded={markAdded} />
+        </div>
+      ) : null}
       {offPop && offRows.length ? <SwitchedOffPop rows={offRows} opener={offPop} onClose={() => setOffPop(null)} onTurnOn={(r) => void turnOn(r)} /> : null}
       {tagsOpen && filtRef.current ? (
         <AnchoredPanel anchor={filtRef.current} ariaLabel="Tags" variant="panel" onClose={(back) => { setTagsOpen(false); if (back) filtRef.current?.focus(); }}>

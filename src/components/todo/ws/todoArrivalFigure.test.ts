@@ -41,7 +41,7 @@ describe("the row and the sheet", () => {
   /* To-do journeys v1 · Phase 1 supersedes the tucked second line: the row's figure is a chip, "{n} days", with the whole
      wording as its title and accessible name (measured: tests/e2e/todoJourneys.measure.ts J1) */
   it("the row draws the number and its unit as a chip, named by the whole wording", () => {
-    const ws = readFileSync(join(__dirname, "TodoWorkspace.tsx"), "utf8");
+    const ws = readFileSync(join(__dirname, "wsShared.tsx"), "utf8"); /* Tasks overview v1: the row face moved to wsShared (RowFace) */
     expect(ws).toContain('<span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>');
     expect(ws).toContain('const full = [fig.n, fig.words].filter(Boolean).join(" ")');
     expect(ws).toContain('title={full} aria-label={full}');

@@ -349,13 +349,13 @@ describe("shell nav v3 — the model everything reads", () => {
     expect(pages("queries")).toEqual(["Query Centre", "Responses", "Analytics"]);
     expect(pages("agents")).toEqual(["Contact list", "Discover"]);
     expect(pages("materials")).toEqual(["Materials overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages"]); /* Synopses v1 (9 Dec); Manuscript v30 */
-    expect(pages("tasks")).toEqual(["To-do list", "Corkboard"]);
+    expect(pages("tasks")).toEqual(["Tasks overview", "To-do list", "Corkboard"]); /* Tasks overview v1 */
     expect(nav.find((s) => s.id === "tasks")!.children!.map((c) => c.id)).toEqual(TODO_ROUTES.map((r) => r.id));
   });
   it("SNV3-M3 no page in two sections; every nav path in shellForRoute's workspace routes is in exactly one; /your-notes in none", () => {
     const all = nav.flatMap((s) => (s.children ?? []).map((c) => c.path));
     expect(new Set(all).size).toBe(all.length);
-    expect(all).toHaveLength(14); /* Synopses v1: + /materials/synopses; Manuscript v30: − /manuscripts/versions (a view of /manuscripts) */
+    expect(all).toHaveLength(15); /* Synopses v1: + /materials/synopses; Manuscript v30: − /manuscripts/versions (a view of /manuscripts); Tasks overview v1: + /todo/overview — measured on the rendered side menu: the Dashboard row + 14 hover-menu pages */
     for (const p of all) {
       expect([...WORKSPACE_SHELL_PATHS], p).toContain(p);
       expect(nav.filter((s) => (s.children ?? []).some((c) => c.path === p)), p).toHaveLength(1);
@@ -367,7 +367,7 @@ describe("shell nav v3 — the model everything reads", () => {
   it("SNV3-M4 the tab strip's short names: Overview and Packages (materials overview v1); every other page its label", () => {
     expect(nav.flatMap((s) => (s.children ?? []).map(tabLabelOf))).toEqual([
       "Dashboard", "Query Centre", "Responses", "Analytics", "Contact list", "Discover",
-      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Packages", "To-do list", "Corkboard",
+      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Packages", "Overview", "To-do list", "Corkboard",
     ]);
     /* `label` stays the full name for the palette, the title, the crumbs and aria-labels */
     expect(pages("materials")).toContain("Comparable titles");
@@ -387,7 +387,7 @@ describe("shell nav v3 — the model everything reads", () => {
   });
   it("SNV3-M7 a rail row goes to its def page, or the first unlocked page of its section", () => {
     const none = new Set<string>();
-    expect(nav.map((s) => railTargetFor(s, none))).toEqual(["/dashboard", "/queries", "/agents", "/materials", "/todo"]);
+    expect(nav.map((s) => railTargetFor(s, none))).toEqual(["/dashboard", "/queries", "/agents", "/materials", "/todo/overview"]); /* Tasks overview v1 */
     const free = new Set(["discover", "packages", "versions", "materials"]);
     expect(railTargetFor(nav.find((s) => s.id === "materials")!, free)).toBe("/manuscripts");
     expect(railTargetFor(nav.find((s) => s.id === "agents")!, free)).toBe("/agents");
@@ -420,7 +420,7 @@ describe("shell nav v3 — the model everything reads", () => {
   it("the full sidebar's short label: Queries (25 Oct) and Overview (4 Dec), every other row its full name", () => {
     expect(nav.flatMap((s) => (s.children ?? []).map((c) => sidebarLabel(c)))).toEqual([
       "Dashboard", "Queries", "Responses", "Analytics", "Contact list", "Discover",
-      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages", "To-do list", "Corkboard",
+      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages", "Overview", "To-do list", "Corkboard",
     ]);
   });
   it("the settings rail's short labels cover every account section", () => {

@@ -91,8 +91,8 @@ describe("shell nav v3 — the rail is five places", () => {
     expect(h).not.toContain("wsm-");
   });
 
-  it("SNV3-R2 on each of the fourteen pages the right row is lit, and only that one", () => {
-    expect(NAV_PATHS).toHaveLength(14); /* Synopses v1; Manuscript v30: − Versions (a view of the Manuscript page) */
+  it("SNV3-R2 on each of the fifteen pages the right row is lit, and only that one", () => {
+    expect(NAV_PATHS).toHaveLength(15); /* Synopses v1; Manuscript v30: − Versions (a view of the Manuscript page); Tasks overview v1: + /todo/overview — measured on the rendered side menu: the Dashboard row + 14 hover-menu pages */
     for (const [path, sec] of NAV_PATHS) {
       const lit = railRows(render(path)).filter((m) => /\bwsr-on\b/.test(m[1])).map((m) => m[2]);
       expect(lit, path).toEqual([sec]);

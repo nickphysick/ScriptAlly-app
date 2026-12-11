@@ -37,18 +37,19 @@ describe("L1 · /todo/calendar redirects to /todo, keeping the query string and 
 describe("L2 · no nav, sidebar or palette model still offers the Calendar page", () => {
   const isCalendarPath = (p: string | undefined) => !!p && p.replace(/\/+$/, "") === "/todo/calendar";
 
-  it("TODO_ROUTES is exactly the To-do list and the Corkboard", () => {
+  it("TODO_ROUTES is exactly the Overview, the To-do list and the Corkboard", () => {
     expect(TODO_ROUTES.map((r) => [r.id, r.label, r.path])).toEqual([
+      ["overview", "Tasks overview", "/todo/overview"],
       ["list", "To-do list", "/todo"],
       ["noteboard", "Corkboard", "/todo/corkboard"],
     ]);
   });
 
-  it("the sidebar's Tasks group and the shell's Tasks section read To-do list, Corkboard", () => {
+  it("the sidebar's Tasks group and the shell's Tasks section read (Tasks) Overview, To-do list, Corkboard", () => {
     const tasks = workspaceSections({ todo: 0 }).find((s) => s.id === "tasks")!;
-    expect(tasks.children!.map((c) => c.label)).toEqual(["To-do list", "Corkboard"]);
+    expect(tasks.children!.map((c) => c.label)).toEqual(["Tasks overview", "To-do list", "Corkboard"]);
     const todo = SHELL_SECTIONS.find((s) => s.key === "todo")!;
-    expect(todo.pages.map((p) => p.label)).toEqual(["To-do list", "Corkboard"]);
+    expect(todo.pages.map((p) => p.label)).toEqual(["Tasks overview", "To-do list", "Corkboard"]);
   });
 
   it("no route list, nav row or palette entry carries the path or a Calendar page label", () => {

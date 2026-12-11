@@ -19,6 +19,7 @@ import { EditQueryHost } from "./components/EditQueryHost";
 import { Dashboard } from "./components/Dashboard";
 import { Queries } from "./components/Queries";
 import { TodoRoute } from "./components/todo/TodoRoute";
+import { TasksOverviewRoute } from "./components/todo/overview/TasksOverviewRoute";
 import { Agents } from "./components/Agents";
 import { DiscoverPage } from "./components/agents/discover1/DiscoverPage";
 import { AgentsRoute, DiscoverRoute } from "./components/agents/phone/AgentsRoutes";
@@ -741,7 +742,8 @@ function AppContent() {
         {/* THE TO-DO WORKSPACE — four routes under one routeKey (To-do workspace pack, Phase 1).
             The list page owns its internal scroll like the Queries desk and stays mounted so its
             mode/filter/selection survive; the other three are ordinary flow pages. */}
-        <StagePage name="todo" active={routeKey === "todo" && todoPage === "list"} layout="fillColumn" clip>
+        {/* Tasks overview v1: on a phone `/todo/overview` is the dock's To do, as `/todo` is (nothing below 768px changes) */}
+        <StagePage name="todo" active={routeKey === "todo" && (todoPage === "list" || (todoPage === "overview" && isPhoneNow))} layout="fillColumn" clip>
           {/* To-do list v5: the tray and the desk on a desktop, the v2 page on a phone (TodoRoute chooses) */}
           <TodoRoute onNavigate={handleNavigate} />
         </StagePage>
@@ -757,6 +759,11 @@ function AppContent() {
 
         {/* Calendar retired (29 Oct): its slot went with the page. `/todo/calendar` now redirects to `/todo`
             (TODO_RETIRED_PATHS); the To-do list keeps its own calendar card and slide-out drawer. */}
+
+        {/* Tasks overview v1 (11 Dec): "what's on my plate?" — the Tasks section's landing page on a computer */}
+        <StagePage name="todo-overview" active={routeKey === "todo" && todoPage === "overview" && !isPhoneNow} layout="fillColumn" clip>
+          <TasksOverviewRoute active={routeKey === "todo" && todoPage === "overview" && !isPhoneNow} />
+        </StagePage>
 
         {/* tasks-pages P4: the Noteboard is REAL — the placeholder era ends for good. */}
         <StagePage name="corkboard" active={routeKey === "todo" && todoPage === "noteboard"} layout="fillColumn" clip>

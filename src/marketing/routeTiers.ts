@@ -30,7 +30,7 @@ export const WORKSPACE_PATHS = new Set([
      reported "no visible .wpg" on a page that renders one. */
   "/dashboard", "/queries", "/queries/analytics", "/queries/responses",
   // The To-do WORKSPACE — four pages, one section (workspace pack P1).
-  "/todo", "/todo/corkboard",
+  "/todo", "/todo/overview", "/todo/corkboard",
   "/agents", "/agents/discover",
   "/manuscripts", "/manuscripts/comps", "/queries/packages", "/manuscripts/versions", "/import",
   // Sidebar materials v1 (6 Nov): the Materials section's Query letters page.

@@ -47,6 +47,7 @@ export const PAGE_SOURCES = [
   // tasks-pages P3/P4: the placeholder retired with its last consumer; the real pages join
   // the Calendar page (TodoCalendarPage.tsx) left this census by being deleted (29 Oct)
   "components/todo/TodoNoteboardPage.tsx",
+  "components/todo/overview/TasksOverview.tsx", // Tasks overview v1 (11 Dec) — /todo/overview
   "marketing/Landing.tsx",
   "marketing/MarketingShell.tsx",
   "components/shell/AppShell.tsx",

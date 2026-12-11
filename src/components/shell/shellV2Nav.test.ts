@@ -40,11 +40,11 @@ describe("shellV2Nav — the accordion model", () => {
        TODO_ROUTES, so this and the palette cannot drift apart: one definition, three consumers. */
     const todo = SHELL_SECTIONS.find((s) => s.key === "todo")!;
     /* Two since 29 Oct: the Calendar page is retired, and its path redirects to /todo. */
-    expect(todo.pages.map((p) => p.label)).toEqual(["To-do list", "Corkboard"]);
-    expect(todo.pages.map((p) => p.path)).toEqual(["/todo", "/todo/corkboard"]);
+    expect(todo.pages.map((p) => p.label)).toEqual(["Tasks overview", "To-do list", "Corkboard"]); /* Tasks overview v1 (11 Dec): the Overview first */
+    expect(todo.pages.map((p) => p.path)).toEqual(["/todo/overview", "/todo", "/todo/corkboard"]);
     // The default page keeps the BARE path, so every existing link and the rail's
     // section-select land on it with no redirect.
-    expect(todo.pages[0].path).toBe("/todo");
+    expect(todo.pages[1].path).toBe("/todo"); /* the list keeps the bare path; the Overview is page one */
   });
 
   it("Agents = Agent list + Discover; Shelf = Manuscripts + Comparable titles (Import is OFF the nav — baked)", () => {
