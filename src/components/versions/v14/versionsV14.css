@@ -306,3 +306,7 @@
    (`.ql7-b2`). The bar and the card are siblings in one column, so their widths are the same box's. */
 .vv12.vv14 .ql7-nq.v30-nq { margin: 22px 0 0; }
 .vv12.vv14 .ql7-nq.v30-nq + .v14-card, .vv12.vv14.vv30 .v14-card { margin-top: 22px; }
+/* Embedded (the Manuscript page's Versions view): the page is the Manuscript page's column, so the root drops Query
+   letters' page ground (the doodle tile), its side gutters and its full-height floor — otherwise the view reads as a
+   patterned box inset 32px inside the page, narrower than the header above it. */
+.vv12.vv14.vv30.ql5p { padding-inline: 0; min-height: 0; background: none; }

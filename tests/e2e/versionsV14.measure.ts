@@ -52,6 +52,11 @@ class Ledger {
   }
 }
 
+/* RETIRED BY MANUSCRIPT v30 (11 Dec; tests/e2e/RETIRED-manuscripts-v29.md): the subheading and the hawk are gone and
+   Version performance and Batch tracking are hidden, and every lock left here reads one of them. */
+const RETIRED_BY_MS30 = /^VV14( screens|-1 |-2 |-4 )/;
+test.beforeEach(({}, info) => { test.skip(RETIRED_BY_MS30.test(info.title), "retired by Manuscript v30 (RETIRED-manuscripts-v29.md)"); });
+
 const ROOT = '[data-vv2="page"]';
 const vis = (s: string) => `${ROOT}:visible ${s}`;
 const tile = (id: string) => vis(`[data-vv11="tile"][data-id="${id}"]`);

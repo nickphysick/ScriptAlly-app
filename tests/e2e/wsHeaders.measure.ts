@@ -116,10 +116,13 @@ const PAGES: Record<string, PageDef> = {
   /* RE-POINTED (Manuscripts v29, 18 Nov): the book container and the page foot are gone; the first section is the desk
      (the pitch · Details and Your manuscripts), 24 under the header as the v29 ref sets it (its `.head` margin), not 48.
      The header's own box, title and bar are untouched (MSV29 L1 holds them against the line before the pack). */
+  /* RE-POINTED (Manuscript v30, 11 Dec): the header has no drawing (its title at 48px, so H1's titleLeft is not the
+     Query Centre's; MS30 M2 holds the header's top and left against Materials overview's), and the first section is
+     the switch, 30 under the header (the ref's `.mseg` margin). */
   manuscripts: {
-    route: "/manuscripts", root: "[data-msv12='page']", first: "[data-ms29='desk']", old: "[data-ms27='header']",
-    head: /^.+$/, gone: ["[data-ms27='header']", "[data-ms27='book']", "[data-ms28='foot']"], gap: 24,
-    oldColumn: "[data-ms29='desk'] { margin-inline: 24px !important; }", init: scope(MS), ready: "[data-ms29='desk']",
+    route: "/manuscripts", root: "[data-msv12='page']", first: "[data-ms30='switch']", old: "[data-ms27='header']",
+    head: /^.+$/, gone: ["[data-ms27='header']", "[data-ms27='book']", "[data-ms28='foot']", "[data-ms29='desk']"], gap: 30,
+    oldColumn: "[data-ms30='switch'] { margin-inline: 24px !important; }", init: scope(MS), ready: "[data-ms30='book']",
   },
   corkboard: {
     route: "/todo/corkboard", root: "[data-cb2='page']", first: "[data-cb2='tools']", old: "[data-cb2='panel']",
@@ -362,7 +365,8 @@ for (const key of PAGE_KEYS) {
         expect.soft(has, "H1 the shared header is on the page").toBe(true);
         if (has && qc) {
           const q = qc.header;
-          const fields = key === "manuscripts" && (hd.titleLines as number) > 1 ? ["left", "right", "titleLeft", "buttonH"] : ["left", "right", "height", "titleLeft", "buttonH"];
+          const fields = (key === "manuscripts" && (hd.titleLines as number) > 1 ? ["left", "right", "titleLeft", "buttonH"] : ["left", "right", "height", "titleLeft", "buttonH"])
+            .filter((f) => !(key === "manuscripts" && f === "titleLeft")); /* Manuscript v30: no drawing, the title at 48px */
           for (const f of fields) expect.soft(near(hd[f], q[f]), `H1 ${f}: ${hd[f]} vs the Query Centre's ${q[f]}`).toBe(true);
           for (const f of ["radius", "bg"]) expect.soft(hd[f], `H1 ${f}`).toBe(q[f]);
           /* RE-POINTED (comps v32, 17 Nov): Comparable titles sizes its headline on its own page only,

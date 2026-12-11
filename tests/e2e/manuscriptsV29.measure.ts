@@ -33,6 +33,10 @@ const TAG = process.env.MSV29_TAG ?? "";
 const ONLY = process.env.MSV29_ONLY ?? "";
 const MUT = process.env.MSV29_MUTATE ?? "";
 const run = (id: string) => !ONLY || id.startsWith(ONLY);
+/* RETIRED BY MANUSCRIPT v30 (11 Dec; tests/e2e/RETIRED-manuscripts-v29.md): v29's desk is deleted, and every lock here
+   opens on it or reads it. The header's box (L1) is MS30 M1/M2's; the rest moved to MS30 and msv30.test. */
+const RETIRED_BY_V30 = /^(L\d+|S) /;
+test.beforeEach(({}, info) => { test.skip(RETIRED_BY_V30.test(info.title), "retired by Manuscript v30 (RETIRED-manuscripts-v29.md)"); });
 const brk = (id: string) => MUT === "all" || MUT === id;
 
 const MS = "cv25-ms";

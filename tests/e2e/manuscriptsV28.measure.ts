@@ -38,7 +38,7 @@ export async function openPage(page: Page) {
   await page.goto("/manuscripts");
   await page.evaluate((id) => { localStorage.setItem("scriptally_active_manuscript_id", id); sessionStorage.setItem("sa.guide.autoOpened", "1"); }, MS_ID);
   await page.goto("/manuscripts");
-  await page.waitForSelector('[data-ms29="desk"]'); /* RE-POINTED (Manuscripts v29): the desk */
+  await page.waitForSelector('[data-ms30="book"]'); /* RE-POINTED (Manuscript v30): The book (v29's desk is deleted) */
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);
 }

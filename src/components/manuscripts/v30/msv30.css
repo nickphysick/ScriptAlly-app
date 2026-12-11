@@ -56,7 +56,8 @@
   .ms30-book .ms30-pd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 22px; align-items: stretch; }
   .ms30-book .ms30-card { display: flex; flex-direction: column; min-width: 0; padding: 0; border-radius: 20px; background: #fff;
     box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); }
-  .ms30-book .ms30-bh { display: flex; align-items: center; gap: 12px; padding: 16px 22px 14px 24px; border-radius: 20px 20px 0 0; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; }
+  /* both bands one height (67: the pitch band's 36px Copy plus the ref's padding and hairline), so the two headings sit level */
+  .ms30-book .ms30-bh { display: flex; align-items: center; gap: 12px; min-height: 67px; box-sizing: border-box; padding: 16px 22px 14px 24px; border-radius: 20px 20px 0 0; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; }
   .ms30-book .ms30-bh h2 { flex: 1; margin: 0; padding-top: 3px; font: 400 24px/1.2 var(--sp-type) !important; color: var(--ms30-ink); }
   .ms30-book .ms30-ep-t { flex: 1; margin: 0; padding: 24px 28px 22px; font: 400 19px/1.65 var(--sp-serif) !important; color: #2a211c; white-space: pre-line; overflow-wrap: anywhere; }
   .ms30-book .ms30-ep-f { margin: 0; padding: 12px 28px 14px; border-top: 1px solid #ece5da; font: 400 15px/1.5 var(--sp-serif) !important; color: var(--ms30-mut); }

@@ -51,6 +51,11 @@ class Ledger {
   }
 }
 
+/* RETIRED BY MANUSCRIPT v30 (11 Dec; tests/e2e/RETIRED-manuscripts-v29.md): Batch tracking (the timeline) is hidden, and
+   these three read it. VV15-a, -c, -e and -f stand. */
+const RETIRED_BY_MS30 = /^VV15( screens|-b |-d )/;
+test.beforeEach(({}, info) => { test.skip(RETIRED_BY_MS30.test(info.title), "retired by Manuscript v30 (RETIRED-manuscripts-v29.md)"); });
+
 const ROOT = '[data-vv2="page"]';
 const vis = (s: string) => `${ROOT}:visible ${s}`;
 const tile = (id: string) => vis(`[data-vv11="tile"][data-id="${id}"]`);

@@ -34,10 +34,7 @@ const save = () => writeFileSync(`${DIR}/${PHASE}.json`, JSON.stringify(out, nul
 
 type Sel = { h1: string; sub: string; btn: string; sec: string; tabs: string; how: string; card: string; slim: string; inner: string; title: string; sbtn: string; on: string };
 const PAGES: Record<string, { route: string; sel: Sel }> = {
-  versions: { route: "/manuscripts/versions", sel: {
-    h1: '[data-vv14="h1"]', sub: '[data-vv14="sub"]', btn: '[data-vv14="new"]', sec: '[data-vv14="mine"]', tabs: '[data-vv14="tabs-row"]',
-    how: '[data-vv12="how"]', card: '[data-vv14="card-ws"]', slim: '[data-vv15="slim"]', inner: '[data-vv15="slim"] > div',
-    title: '[data-vv15="slim"] b', sbtn: '[data-vv15="slim-new"]', on: '[data-vv15="slim"][data-on="true"]' } },
+  /* RETIRED (Manuscript v30, 11 Dec; RETIRED-manuscripts-v29.md): Versions has no h1, subheading or "My versions" now */
   packages: { route: "/manuscripts/packages", sel: {
     h1: '[data-pk68="h1"]', sub: '[data-pk68="sub"]', btn: '[data-pk68="new"]', sec: '[data-pk68="mine"]', tabs: '[data-pk68="tabs-row"]',
     how: '[data-pk68="how"]', card: '[data-pk68="card"]', slim: '[data-pk69="slim"]', inner: '[data-pk69="slim"] > div',
@@ -197,7 +194,6 @@ test("CP78.2 readings", async ({ browser }) => {
   /* Versions with data: vv7's books (vv7-ms, five live versions); Packages: the harness's seed-ms-1 (pk69's) */
   console.log(execFileSync("node", ["tests/e2e/vv7Emu.mjs", "seed"], { encoding: "utf8", timeout: 120_000 }).trim().split("\n").pop());
   for (const vp of SIZES) {
-    await measurePage(browser, vp, "versions", "vv7-ms");
     await measurePage(browser, vp, "packages", "seed-ms-1");
     await measurePage(browser, vp, "comps", "cp46-ms", "listed");
     await measurePage(browser, vp, "comps", "cp61-ms-one", "listed");

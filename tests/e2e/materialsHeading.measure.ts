@@ -43,10 +43,8 @@ type Sel = { h1: string; sub: string; btn: string; sec: string; tabs: string; ca
 type PageDef = { route: string; data: string; day: string; sel: Sel; dayState?: string };
 const PK_SLIM = { slim: '[data-pk69="slim"]', inner: '[data-pk69="slim"] > div', title: '[data-pk69="slim"] b', sbtn: '[data-pk69="slim-new"]', on: '[data-pk69="slim"][data-on="true"]' };
 const PAGES: Record<string, PageDef> = {
-  versions: { route: "/manuscripts/versions", data: "vv7-ms", day: "vv7-fresh", sel: {
-    h1: '[data-vv14="h1"]', sub: '[data-vv14="sub"]', btn: '[data-vv14="new"]', sec: '[data-vv14="mine"]', tabs: '[data-vv14="tabs-row"]',
-    card: '[data-vv14="card-ws"]', slim: '[data-vv15="slim"]', inner: '[data-vv15="slim"] > div', title: '[data-vv15="slim"] b',
-    sbtn: '[data-vv15="slim-new"]', on: '[data-vv15="slim"][data-on="true"]', head: '[data-vv14="head"]' } },
+  /* RETIRED (Manuscript v30, 11 Dec; RETIRED-manuscripts-v29.md): Versions is the Manuscript page's second view, under
+     its navy header and switch, with one heading row and no subheading — no longer a Materials page heading. MS30 holds it. */
   packages: { route: "/manuscripts/packages", data: "seed-ms-1", day: "cp46-ms-empty", sel: {
     h1: '[data-pk68="h1"]', sub: '[data-pk68="sub"]', btn: '[data-pk68="new"]', sec: '[data-pk68="mine"]', tabs: '[data-pk68="tabs-row"]',
     card: '[data-pk68="card"]', ...PK_SLIM, head: '[data-pk68="top"]' } },

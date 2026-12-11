@@ -103,7 +103,7 @@ async function openAt(page: Page, route: string, vp: { width: number; height: nu
   if (!o.motion) await page.addStyleTag({ content: `/*${KILL_MOTION_ID}*/${KILL_MOTION}` });
   if (CSS_MUT[MUTATE]) await page.addStyleTag({ content: CSS_MUT[MUTATE] });
   await expect(page.locator(".ws-work").first()).toBeVisible({ timeout: 30_000 });
-  const sel = route === "/manuscripts/versions" ? '[data-ver1="header"]' : '[data-ms29="desk"]'; /* RE-POINTED (Manuscripts v29): the desk */ /* Versions v1 replaced the interim page */
+  const sel = route === "/manuscripts/versions" ? '[data-ver1="header"]' : '[data-ms30="book"]'; /* RE-POINTED (Manuscript v30): The book (v29's desk is deleted) */ /* Versions v1 replaced the interim page */
   await page.waitForFunction((s) => [...document.querySelectorAll(s)].some((e) => e.getBoundingClientRect().height > 0), sel, { timeout: 30_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);

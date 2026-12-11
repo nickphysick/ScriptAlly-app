@@ -2,10 +2,19 @@
 
 ## Current state
 
-- Newest recorded build: Manuscripts v21 (9 Oct; ref design-refs/manuscripts/manuscripts-v21.html, report reports/manuscripts-v21/REPORT.md).
+- Newest recorded build: Manuscript v30 (11 Dec; branch `manuscript-v30`, NOT merged; ref design-refs/materials-four-tabs-v1, report reports/manuscript-v30/REPORT.md). Older: Manuscripts v21 (9 Oct; ref design-refs/manuscripts/manuscripts-v21.html, report reports/manuscripts-v21/REPORT.md).
 - The book profile (26 Aug) is `AllManuscripts.tsx`, locked and unit-tested, rendered by no route. v1/v2 hold the CompTitle model and suggestions notes.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Manuscript v30 — one page, two views (11 Dec; ref = design-refs/materials-four-tabs-v1, BRIEF-1; branch `manuscript-v30`, not merged)
+- **`/manuscripts` and `/manuscripts/versions` are ONE element** (App.tsx renders the same `ManuscriptRoute` for both, with `view`), so the navy header and the switch never remount when the view changes. MS30 M1 measures the header's box identical on both views and the same DOM node after a switch.
+- **The tab is "Manuscript"; Versions is not a tab, rail row or sidebar row** (`workspaceNav.ts` only). `/manuscripts/versions` lights the Manuscript row by prefix. Versions stays in the search palette outside the nav.
+- **Versions' own Pro gate moved to its segment** (`versionsLocked`: the plan or the dev aid `sa.dev.versionsFree`); every `pro: "materials"` mark is untouched.
+- **The header draws no illustration** (`art={null}` → `wsnh-hd--noart`, title at 48px). Its top and left equal Materials overview's (MS30 M2).
+- **The book:** the logline on the page (italic 38px, Query letters' drawing as a stand-in), the Elevator pitch card (7/12, "{n} words · about {s} seconds read aloud", s = words ÷ 2.5 to the nearest 5, never under 5 while there are words) and the Details card (5/12) ending level, the synopses strip (this book's synopsis documents, retired ones included). **The stored pitch synopsis is neither drawn nor deleted**; the drawer still edits it.
+- **The Versions view** is `VersionsV2Page embedded`: no grid of its own and no Materials margins (it takes the Manuscript column's width). One heading row (Versions, live count, + New version); the no-version notice is a full-width blush bar above the workspace card; no hawk; Version performance and Batch tracking hidden by `SHOW_VERSION_PERFORMANCE` / `SHOW_BATCH_TRACKING` (components kept).
+- Locks: `tests/e2e/manuscriptV30.measure.ts` (MS30), `v30/msv30.test.tsx`, `lib/manuscriptV30.test.ts`. Retired: `tests/e2e/RETIRED-manuscripts-v29.md`.
 
 ## Manuscripts — v21, the Contact list look (9 Oct; ref = design-refs/manuscripts/manuscripts-v21.html; report reports/manuscripts-v21/REPORT.md; merged to `main` 9 Oct; SUPERSEDES v13 for the routed page)
 - **Manuscripts page: open header, the book and activity, a versions banner and stacked deck, three material doors on a band; the empty state shares the header.**

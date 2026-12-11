@@ -1,0 +1,768 @@
+{
+ "rows": [
+  {
+   "lock": "M5 /manuscripts opens The book @1288",
+   "ok": true,
+   "detail": "book"
+  },
+  {
+   "lock": "M1 header found @1288",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112},\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M3 cards end level @1288",
+   "ok": true,
+   "detail": "{\"pitchBottom\":958.5,\"detBottom\":958.5}"
+  },
+  {
+   "lock": "M3 the two bands end level @1288",
+   "ok": true,
+   "detail": "[753.5,753.5]"
+  },
+  {
+   "lock": "M3 logline on the page, italic 38px @1288",
+   "ok": true,
+   "detail": "italic 38px \"Source Serif 4\""
+  },
+  {
+   "lock": "M5 no Versions tab @1288",
+   "ok": true,
+   "detail": "{\"ids\":[\"m-overview\",\"m-ms\",\"m-letters\",\"m-syn\",\"m-comps\",\"q-pkg\"],\"labels\":[\"Materials overview|Overview\",\"Manuscript|Manuscript\",\"Query letters|Query letters\",\"Synopses|Synopses\",\"Comparable titles|Comparable titles\",\"Submission packages|Packages\"],\"name\":[\"Manuscript\"]}"
+  },
+  {
+   "lock": "M1 switching keeps the header element @1288",
+   "ok": true,
+   "detail": "kept"
+  },
+  {
+   "lock": "M1 switching: header box identical @1288",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112},\"hSw\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switching: switch box identical @1288",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112},\"swSw\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M5 the switch changes the address @1288",
+   "ok": true,
+   "detail": "http://127.0.0.1:4321/manuscripts/versions"
+  },
+  {
+   "lock": "M5 /manuscripts/versions opens Versions @1288",
+   "ok": true,
+   "detail": "versions"
+  },
+  {
+   "lock": "M1 header box identical on both addresses @1288",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switch box identical on both addresses @1288",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112},\"swVer\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "Versions heading row @1288",
+   "ok": true,
+   "detail": "Versions 5 New version"
+  },
+  {
+   "lock": "M4 notice bar = workspace card width @1288",
+   "ok": true,
+   "detail": "{\"nq\":{\"top\":481,\"left\":32,\"right\":1168,\"bottom\":545,\"width\":1136,\"height\":64,\"vTop\":587,\"vLeft\":112},\"ws\":{\"top\":567,\"left\":32,\"right\":1168,\"bottom\":1915.5,\"width\":1136,\"height\":1348.5,\"vTop\":673,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 the Versions view spans the header's width @1288",
+   "ok": true,
+   "detail": "{\"ws\":{\"top\":567,\"left\":32,\"right\":1168,\"bottom\":1915.5,\"width\":1136,\"height\":1348.5,\"vTop\":673,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 hawk gone, both sections hidden @1288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M2 header top = Materials overview's @1288",
+   "ok": true,
+   "detail": "{\"ms\":144,\"materials\":144}"
+  },
+  {
+   "lock": "M2 header left = Materials overview's @1288",
+   "ok": true,
+   "detail": "{\"ms\":112,\"materials\":112}"
+  },
+  {
+   "lock": "M2 header width and height = Materials overview's @1288",
+   "ok": true,
+   "detail": "{\"ms\":{\"top\":38,\"left\":32,\"right\":1168,\"bottom\":265,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112},\"materials\":{\"top\":144,\"left\":112,\"right\":1248,\"bottom\":371,\"width\":1136,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M5 /manuscripts opens The book @1680",
+   "ok": true,
+   "detail": "book"
+  },
+  {
+   "lock": "M1 header found @1680",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112},\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M3 cards end level @1680",
+   "ok": true,
+   "detail": "{\"pitchBottom\":953,\"detBottom\":953}"
+  },
+  {
+   "lock": "M3 the two bands end level @1680",
+   "ok": true,
+   "detail": "[748,748]"
+  },
+  {
+   "lock": "M3 logline on the page, italic 38px @1680",
+   "ok": true,
+   "detail": "italic 38px \"Source Serif 4\""
+  },
+  {
+   "lock": "M5 no Versions tab @1680",
+   "ok": true,
+   "detail": "{\"ids\":[\"m-overview\",\"m-ms\",\"m-letters\",\"m-syn\",\"m-comps\",\"q-pkg\"],\"labels\":[\"Materials overview|Overview\",\"Manuscript|Manuscript\",\"Query letters|Query letters\",\"Synopses|Synopses\",\"Comparable titles|Comparable titles\",\"Submission packages|Packages\"],\"name\":[\"Manuscript\"]}"
+  },
+  {
+   "lock": "M1 switching keeps the header element @1680",
+   "ok": true,
+   "detail": "kept"
+  },
+  {
+   "lock": "M1 switching: header box identical @1680",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112},\"hSw\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switching: switch box identical @1680",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112},\"swSw\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M5 the switch changes the address @1680",
+   "ok": true,
+   "detail": "http://127.0.0.1:4321/manuscripts/versions"
+  },
+  {
+   "lock": "M5 /manuscripts/versions opens Versions @1680",
+   "ok": true,
+   "detail": "versions"
+  },
+  {
+   "lock": "M1 header box identical on both addresses @1680",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switch box identical on both addresses @1680",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112},\"swVer\":{\"top\":295,\"left\":32,\"right\":339.8,\"bottom\":345,\"width\":307.8,\"height\":50,\"vTop\":401,\"vLeft\":112}}"
+  },
+  {
+   "lock": "Versions heading row @1680",
+   "ok": true,
+   "detail": "Versions 5 New version"
+  },
+  {
+   "lock": "M4 notice bar = workspace card width @1680",
+   "ok": true,
+   "detail": "{\"nq\":{\"top\":481,\"left\":32,\"right\":1560,\"bottom\":545,\"width\":1528,\"height\":64,\"vTop\":587,\"vLeft\":112},\"ws\":{\"top\":567,\"left\":32,\"right\":1560,\"bottom\":1898.7,\"width\":1528,\"height\":1331.7,\"vTop\":673,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 the Versions view spans the header's width @1680",
+   "ok": true,
+   "detail": "{\"ws\":{\"top\":567,\"left\":32,\"right\":1560,\"bottom\":1898.7,\"width\":1528,\"height\":1331.7,\"vTop\":673,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 hawk gone, both sections hidden @1680",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M2 header top = Materials overview's @1680",
+   "ok": true,
+   "detail": "{\"ms\":144,\"materials\":144}"
+  },
+  {
+   "lock": "M2 header left = Materials overview's @1680",
+   "ok": true,
+   "detail": "{\"ms\":112,\"materials\":112}"
+  },
+  {
+   "lock": "M2 header width and height = Materials overview's @1680",
+   "ok": true,
+   "detail": "{\"ms\":{\"top\":38,\"left\":32,\"right\":1560,\"bottom\":265,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112},\"materials\":{\"top\":144,\"left\":112,\"right\":1640,\"bottom\":371,\"width\":1528,\"height\":227,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M5 /manuscripts opens The book @1100",
+   "ok": true,
+   "detail": "book"
+  },
+  {
+   "lock": "M1 header found @1100",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112},\"swBook\":{\"top\":336.6,\"left\":32,\"right\":339.8,\"bottom\":386.6,\"width\":307.8,\"height\":50,\"vTop\":442.6,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M3 cards stack @1100",
+   "ok": true,
+   "detail": "{\"pitch\":{\"top\":672.3,\"left\":32,\"right\":980,\"bottom\":960.1,\"width\":948,\"height\":287.9,\"vTop\":778.3,\"vLeft\":112},\"det\":{\"top\":982.1,\"left\":32,\"right\":980,\"bottom\":1360.2,\"width\":948,\"height\":378.1,\"vTop\":1088.1,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M3 logline on the page, italic 38px @1100",
+   "ok": true,
+   "detail": "italic 38px \"Source Serif 4\""
+  },
+  {
+   "lock": "M5 no Versions tab @1100",
+   "ok": true,
+   "detail": "{\"ids\":[\"m-overview\",\"m-ms\",\"m-letters\",\"m-syn\",\"m-comps\",\"q-pkg\"],\"labels\":[\"Materials overview|Overview\",\"Manuscript|Manuscript\",\"Query letters|Query letters\",\"Synopses|Synopses\",\"Comparable titles|\",\"Submission packages|\"],\"name\":[\"Manuscript\"]}"
+  },
+  {
+   "lock": "M1 switching keeps the header element @1100",
+   "ok": true,
+   "detail": "kept"
+  },
+  {
+   "lock": "M1 switching: header box identical @1100",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112},\"hSw\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switching: switch box identical @1100",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":336.6,\"left\":32,\"right\":339.8,\"bottom\":386.6,\"width\":307.8,\"height\":50,\"vTop\":442.6,\"vLeft\":112},\"swSw\":{\"top\":336.6,\"left\":32,\"right\":339.8,\"bottom\":386.6,\"width\":307.8,\"height\":50,\"vTop\":442.6,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M5 the switch changes the address @1100",
+   "ok": true,
+   "detail": "http://127.0.0.1:4321/manuscripts/versions"
+  },
+  {
+   "lock": "M5 /manuscripts/versions opens Versions @1100",
+   "ok": true,
+   "detail": "versions"
+  },
+  {
+   "lock": "M1 header box identical on both addresses @1100",
+   "ok": true,
+   "detail": "{\"hBook\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M1 switch box identical on both addresses @1100",
+   "ok": true,
+   "detail": "{\"swBook\":{\"top\":336.6,\"left\":32,\"right\":339.8,\"bottom\":386.6,\"width\":307.8,\"height\":50,\"vTop\":442.6,\"vLeft\":112},\"swVer\":{\"top\":336.6,\"left\":32,\"right\":339.8,\"bottom\":386.6,\"width\":307.8,\"height\":50,\"vTop\":442.6,\"vLeft\":112}}"
+  },
+  {
+   "lock": "Versions heading row @1100",
+   "ok": true,
+   "detail": "Versions 5 New version"
+  },
+  {
+   "lock": "M4 notice bar = workspace card width @1100",
+   "ok": true,
+   "detail": "{\"nq\":{\"top\":522.6,\"left\":32,\"right\":980,\"bottom\":586.6,\"width\":948,\"height\":64,\"vTop\":628.6,\"vLeft\":112},\"ws\":{\"top\":608.6,\"left\":32,\"right\":980,\"bottom\":2001.7,\"width\":948,\"height\":1393,\"vTop\":714.6,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 the Versions view spans the header's width @1100",
+   "ok": true,
+   "detail": "{\"ws\":{\"top\":608.6,\"left\":32,\"right\":980,\"bottom\":2001.7,\"width\":948,\"height\":1393,\"vTop\":714.6,\"vLeft\":112},\"hVer\":{\"top\":38,\"left\":32,\"right\":980,\"bottom\":306.6,\"width\":948,\"height\":268.6,\"vTop\":144,\"vLeft\":112}}"
+  },
+  {
+   "lock": "M4 hawk gone, both sections hidden @1100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M6 Edit details on the Versions view",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "lock": "M6 the drawer opens, on the book's fields",
+   "ok": true,
+   "detail": "{\"opened\":true,\"firstField\":\"The Salt Ledger\"}"
+  },
+  {
+   "lock": "M6 Escape closes it, still on the Versions view",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "M7 PRO on the Versions segment only",
+   "ok": true,
+   "detail": "{\"pro\":1,\"bookPro\":0}"
+  },
+  {
+   "lock": "M7 the Versions view is the lock card, its workspace inert",
+   "ok": true,
+   "detail": "{\"shown\":true,\"tier\":[\"vv7 vv11 vv12 vv14 vv15 ql5p ql5s ql6p ql7p vv30\",\"vv2 v7-lockhost\"],\"inert\":\"\",\"lockText\":\"VERSIONS · PART OF PRO THE SALT LEDGER Find out which opening gets agents reading on. Save each version of your manuscript as it changes. QueryHawk records which one went out with every query, then sh\"}"
+  },
+  {
+   "lock": "M8 slim hidden at the top @1288",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":359,\"barH\":52,\"headBottom\":407,\"opacity\":\"0\"}"
+  },
+  {
+   "lock": "M8 slim shown, pinned at the scroller's top, once the heading row has gone @1288",
+   "ok": true,
+   "detail": "{\"y\":487,\"on\":\"true\",\"barTop\":0,\"barH\":52,\"headBottom\":-80,\"opacity\":\"1\"}"
+  },
+  {
+   "lock": "M8 slim hidden again back at the top @1288",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":359,\"barH\":52,\"headBottom\":407,\"opacity\":\"0\"}"
+  },
+  {
+   "lock": "M8 slim hidden at the top @1680",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":359,\"barH\":52,\"headBottom\":407,\"opacity\":\"0\"}"
+  },
+  {
+   "lock": "M8 slim shown, pinned at the scroller's top, once the heading row has gone @1680",
+   "ok": true,
+   "detail": "{\"y\":487,\"on\":\"true\",\"barTop\":0,\"barH\":52,\"headBottom\":-80,\"opacity\":\"1\"}"
+  },
+  {
+   "lock": "M8 slim hidden again back at the top @1680",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":359,\"barH\":52,\"headBottom\":407,\"opacity\":\"0\"}"
+  },
+  {
+   "lock": "ledger: every lock read",
+   "ok": true,
+   "detail": "67"
+  }
+ ],
+ "out": {
+  "cards@1288": {
+   "pitch": {
+    "top": 580.5,
+    "left": 32,
+    "right": 681.8,
+    "bottom": 958.5,
+    "width": 649.8,
+    "height": 378.1,
+    "vTop": 686.5,
+    "vLeft": 112
+   },
+   "det": {
+    "top": 580.5,
+    "left": 703.8,
+    "right": 1168,
+    "bottom": 958.5,
+    "width": 464.2,
+    "height": 378.1,
+    "vTop": 686.5,
+    "vLeft": 783.8
+   }
+  },
+  "tabs@1288": {
+   "ids": [
+    "m-overview",
+    "m-ms",
+    "m-letters",
+    "m-syn",
+    "m-comps",
+    "q-pkg"
+   ],
+   "labels": [
+    "Materials overview|Overview",
+    "Manuscript|Manuscript",
+    "Query letters|Query letters",
+    "Synopses|Synopses",
+    "Comparable titles|Comparable titles",
+    "Submission packages|Packages"
+   ],
+   "name": [
+    "Manuscript"
+   ]
+  },
+  "header@1288": {
+   "hBook": {
+    "top": 38,
+    "left": 32,
+    "right": 1168,
+    "bottom": 265,
+    "width": 1136,
+    "height": 227,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "hVer": {
+    "top": 38,
+    "left": 32,
+    "right": 1168,
+    "bottom": 265,
+    "width": 1136,
+    "height": 227,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "swBook": {
+    "top": 295,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 345,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 401,
+    "vLeft": 112
+   },
+   "swVer": {
+    "top": 295,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 345,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 401,
+    "vLeft": 112
+   }
+  },
+  "notice@1288": {
+   "nq": {
+    "top": 481,
+    "left": 32,
+    "right": 1168,
+    "bottom": 545,
+    "width": 1136,
+    "height": 64,
+    "vTop": 587,
+    "vLeft": 112
+   },
+   "ws": {
+    "top": 567,
+    "left": 32,
+    "right": 1168,
+    "bottom": 1915.5,
+    "width": 1136,
+    "height": 1348.5,
+    "vTop": 673,
+    "vLeft": 112
+   }
+  },
+  "other@1288": {
+   "top": 144,
+   "left": 112,
+   "right": 1248,
+   "bottom": 371,
+   "width": 1136,
+   "height": 227,
+   "vTop": 144,
+   "vLeft": 112
+  },
+  "cards@1680": {
+   "pitch": {
+    "top": 575,
+    "left": 32,
+    "right": 910.5,
+    "bottom": 953,
+    "width": 878.5,
+    "height": 378.1,
+    "vTop": 681,
+    "vLeft": 112
+   },
+   "det": {
+    "top": 575,
+    "left": 932.5,
+    "right": 1560,
+    "bottom": 953,
+    "width": 627.5,
+    "height": 378.1,
+    "vTop": 681,
+    "vLeft": 1012.5
+   }
+  },
+  "tabs@1680": {
+   "ids": [
+    "m-overview",
+    "m-ms",
+    "m-letters",
+    "m-syn",
+    "m-comps",
+    "q-pkg"
+   ],
+   "labels": [
+    "Materials overview|Overview",
+    "Manuscript|Manuscript",
+    "Query letters|Query letters",
+    "Synopses|Synopses",
+    "Comparable titles|Comparable titles",
+    "Submission packages|Packages"
+   ],
+   "name": [
+    "Manuscript"
+   ]
+  },
+  "header@1680": {
+   "hBook": {
+    "top": 38,
+    "left": 32,
+    "right": 1560,
+    "bottom": 265,
+    "width": 1528,
+    "height": 227,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "hVer": {
+    "top": 38,
+    "left": 32,
+    "right": 1560,
+    "bottom": 265,
+    "width": 1528,
+    "height": 227,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "swBook": {
+    "top": 295,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 345,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 401,
+    "vLeft": 112
+   },
+   "swVer": {
+    "top": 295,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 345,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 401,
+    "vLeft": 112
+   }
+  },
+  "notice@1680": {
+   "nq": {
+    "top": 481,
+    "left": 32,
+    "right": 1560,
+    "bottom": 545,
+    "width": 1528,
+    "height": 64,
+    "vTop": 587,
+    "vLeft": 112
+   },
+   "ws": {
+    "top": 567,
+    "left": 32,
+    "right": 1560,
+    "bottom": 1898.7,
+    "width": 1528,
+    "height": 1331.7,
+    "vTop": 673,
+    "vLeft": 112
+   }
+  },
+  "other@1680": {
+   "top": 144,
+   "left": 112,
+   "right": 1640,
+   "bottom": 371,
+   "width": 1528,
+   "height": 227,
+   "vTop": 144,
+   "vLeft": 112
+  },
+  "cards@1100": {
+   "pitch": {
+    "top": 672.3,
+    "left": 32,
+    "right": 980,
+    "bottom": 960.1,
+    "width": 948,
+    "height": 287.9,
+    "vTop": 778.3,
+    "vLeft": 112
+   },
+   "det": {
+    "top": 982.1,
+    "left": 32,
+    "right": 980,
+    "bottom": 1360.2,
+    "width": 948,
+    "height": 378.1,
+    "vTop": 1088.1,
+    "vLeft": 112
+   }
+  },
+  "tabs@1100": {
+   "ids": [
+    "m-overview",
+    "m-ms",
+    "m-letters",
+    "m-syn",
+    "m-comps",
+    "q-pkg"
+   ],
+   "labels": [
+    "Materials overview|Overview",
+    "Manuscript|Manuscript",
+    "Query letters|Query letters",
+    "Synopses|Synopses",
+    "Comparable titles|",
+    "Submission packages|"
+   ],
+   "name": [
+    "Manuscript"
+   ]
+  },
+  "header@1100": {
+   "hBook": {
+    "top": 38,
+    "left": 32,
+    "right": 980,
+    "bottom": 306.6,
+    "width": 948,
+    "height": 268.6,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "hVer": {
+    "top": 38,
+    "left": 32,
+    "right": 980,
+    "bottom": 306.6,
+    "width": 948,
+    "height": 268.6,
+    "vTop": 144,
+    "vLeft": 112
+   },
+   "swBook": {
+    "top": 336.6,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 386.6,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 442.6,
+    "vLeft": 112
+   },
+   "swVer": {
+    "top": 336.6,
+    "left": 32,
+    "right": 339.8,
+    "bottom": 386.6,
+    "width": 307.8,
+    "height": 50,
+    "vTop": 442.6,
+    "vLeft": 112
+   }
+  },
+  "notice@1100": {
+   "nq": {
+    "top": 522.6,
+    "left": 32,
+    "right": 980,
+    "bottom": 586.6,
+    "width": 948,
+    "height": 64,
+    "vTop": 628.6,
+    "vLeft": 112
+   },
+   "ws": {
+    "top": 608.6,
+    "left": 32,
+    "right": 980,
+    "bottom": 2001.7,
+    "width": 948,
+    "height": 1393,
+    "vTop": 714.6,
+    "vLeft": 112
+   }
+  },
+  "free": {
+   "shown": true,
+   "tier": [
+    "vv7 vv11 vv12 vv14 vv15 ql5p ql5s ql6p ql7p vv30",
+    "vv2 v7-lockhost"
+   ],
+   "inert": "",
+   "lockText": "VERSIONS · PART OF PRO THE SALT LEDGER Find out which opening gets agents reading on. Save each version of your manuscript as it changes. QueryHawk records which one went out with every query, then sh"
+  },
+  "slim@1288": {
+   "a0": {
+    "y": 0,
+    "on": "false",
+    "barTop": 359,
+    "barH": 52,
+    "headBottom": 407,
+    "opacity": "0"
+   },
+   "past": {
+    "y": 487,
+    "on": "true",
+    "barTop": 0,
+    "barH": 52,
+    "headBottom": -80,
+    "opacity": "1"
+   },
+   "back": {
+    "y": 0,
+    "on": "false",
+    "barTop": 359,
+    "barH": 52,
+    "headBottom": 407,
+    "opacity": "0"
+   },
+   "headTop": {
+    "top": 367,
+    "left": 32,
+    "right": 1168,
+    "bottom": 407,
+    "width": 1136,
+    "height": 40,
+    "vTop": 473,
+    "vLeft": 112
+   }
+  },
+  "slim@1680": {
+   "a0": {
+    "y": 0,
+    "on": "false",
+    "barTop": 359,
+    "barH": 52,
+    "headBottom": 407,
+    "opacity": "0"
+   },
+   "past": {
+    "y": 487,
+    "on": "true",
+    "barTop": 0,
+    "barH": 52,
+    "headBottom": -80,
+    "opacity": "1"
+   },
+   "back": {
+    "y": 0,
+    "on": "false",
+    "barTop": 359,
+    "barH": 52,
+    "headBottom": 407,
+    "opacity": "0"
+   },
+   "headTop": {
+    "top": 367,
+    "left": 32,
+    "right": 1560,
+    "bottom": 407,
+    "width": 1528,
+    "height": 40,
+    "vTop": 473,
+    "vLeft": 112
+   }
+  }
+ }
+}
