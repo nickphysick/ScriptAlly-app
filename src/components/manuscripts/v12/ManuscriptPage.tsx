@@ -2,18 +2,21 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * ══ THE MANUSCRIPTS PAGE (v29) — the book on the page ══
+ * ══ THE MANUSCRIPT PAGE (v30) — one page, two views ══
  *
- * Design authority: design-refs/manuscripts-v29/manuscripts-v29.html. Locks: tests/e2e/manuscriptsV29.measure.ts
- * (MSV29) and v29/msv29.test.tsx.
+ * Design authority: design-refs/materials-four-tabs-v1 (the Manuscript tab; BRIEF-1). Locks: v30/msv30.test.tsx and
+ * tests/e2e/manuscriptV30.measure.ts (MS30); the header's right block, the drawer and Undo keep v29's locks
+ * (v29/msv29.test.tsx).
  *
- * THE NAVY HEADER (one button, "Edit details"; the book's vitals on the right) and THE DESK beneath it: "The pitch" on
- * the left; "Details" and "Your manuscripts" stacked on the right (v29/Msv29Parts). No footer. Every edit is the one
- * Edit details drawer (`v28/MsEditDrawer`, on the shared HalfDrawer), opened on a field; a save's toast carries Undo.
- * v29 retired the book view, "View summary", the logline strip and the coming-soon foot with its two tiles.
+ * THE NAVY HEADER (no drawing; one button, "Edit details"; the book's vitals on the right) and THE SWITCH under it
+ * (v30/MsSwitch: "The book" at /manuscripts, "Versions" at /manuscripts/versions), then the view:
+ *   · The book (v30/MsBook) — the logline on the page, the Elevator pitch and Details cards, the synopses strip;
+ *   · Versions — the Versions page (versions/VersionsV2Page), rendered `embedded`.
+ * Every edit is the one Edit details drawer (`v28/MsEditDrawer`, on the shared HalfDrawer), opened on a field from
+ * either view; a save's toast carries Undo. No footer on a book's page.
  *
- * ⚠️ NO PRO INFORMATION HERE. Versions moved to their own page (`/manuscripts/versions`, `v27/VersionsPage`); packages,
- *    materials, comps and activity are their own pages' business.
+ * ⚠️ THE ONLY PRO INFORMATION HERE IS VERSIONS' OWN GATE, on its segment (BRIEF-1 Phase 1). Packages, materials, comps
+ *    and activity are their own pages' business.
  * ⚠️ SINGLE-MANUSCRIPT BY DESIGN. The page shows the SCOPED manuscript — the shell's own
  *    `scriptally_active_manuscript_id` selection resolved through `scopedManuscript` — read on every arrival
  *    (`location.key`), because the switcher writes the key and re-opens the route.
@@ -26,7 +29,7 @@ import { queryingSince, scopedManuscript } from "../../../lib/manuscriptSummary"
 import { msGuideDone, statusWord, wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import { COPY_FAILED, PITCH, type PitchKey } from "../../../lib/manuscriptV29";
 import { invokeCapture } from "../../shell/railNav";
-import { ActivityType } from "../../../types";
+import { ActivityType, ComponentType } from "../../../types";
 import type { MsGuideKey } from "../../../lib/manuscriptV27";
 import { MS_CHECKLIST, MS_GUIDE_HIDDEN_PATH, MS_GUIDE_SEEN_PATH, MS_GUIDE_UNHIDE_PATH, msGuideOf } from "../../../lib/pageChecklist";
 import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
@@ -37,7 +40,9 @@ import { EmptyPreviews, MsBanner } from "./Msv21Parts";
 import { Msv21AddManuscript } from "./Msv21Dialogs";
 import { MsEditDrawer, type EditField } from "../v28/MsEditDrawer";
 import { MsHeader } from "../v27/Msv27Parts";
-import { DetailsFrame, MsVitals, PitchFrame, ShelfFrame, writeClipboard } from "../v29/Msv29Parts";
+import { MsVitals, writeClipboard } from "../v29/Msv29Parts";
+import { DetailsCard, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
+import { BOOK } from "../../../lib/manuscriptV30";
 import { MS_VIEW_PATH, MsSwitch, type MsView } from "../v30/MsSwitch";
 import { VersionsV2Page, versionsLocked } from "../../versions/VersionsV2Page";
 import { readVersions } from "../../../lib/bookVersions";
@@ -82,7 +87,7 @@ export interface ManuscriptPageProps {
 
 export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, active = true, openId = null, view = "book" }) => {
   const {
-    currentUser, manuscripts, queries, activities, collectionsReady, entitlement,
+    currentUser, manuscripts, queries, activities, versions, collectionsReady, entitlement,
     updateManuscript, updateManuscriptQuiet, deleteActivity, addManuscript, updateUserPaths,
   } = useScriptAllyDb();
   const location = useLocation();
@@ -208,6 +213,8 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
   const book = view === "book";
   /* the switch's count: live versions on the book (lib/versionsV2's `live`, read straight off the manuscript) */
   const liveVersions = readVersions(ms).filter((v) => !v.archived).length;
+  /* the synopses strip's count: every synopsis saved for this book (Synopses' own documents, retired ones included) */
+  const synopses = versions.filter((v) => v.manuscriptId === ms.id && v.componentType === ComponentType.SYNOPSIS).length;
   /** the page's own classes: on the column for The book only — never an ancestor of the Versions view, whose sheets
    *  were written without `.msv12-own`'s face reset or `.ms21`'s button and margin resets */
   const OWN = "msv12-own ms21 ms27 ms29";
@@ -262,13 +269,16 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
                 { label: "Build a package", onClick: toPackages, attrs: { "data-ms27": "final-packages" } },
               ],
             }} />
-            <div className="ms29-desk" data-ms29="desk">
-              <PitchFrame ms={ms} flash={flash} onEdit={(k) => openEdit(k)} onCopy={copy} />
-              <div className="ms29-side" data-ms29="side">
-                <DetailsFrame ms={ms} since={since} queries={msQueries.length} onEdit={() => openEdit("basics")}
+            {/* Manuscript v30 Phase 3: The book — the logline on the page, the pitch and details cards, the synopses strip.
+                v29's Synopsis row and "Your manuscripts" are gone from the page; the stored pitch synopsis is untouched. */}
+            <div className="ms30-book" data-ms30="book">
+              <LoglineRow ms={ms} flash={flash.includes("logline")} onEdit={(k) => openEdit(k)} onCopy={copy} />
+              <div className="ms30-pd" data-ms30="cards">
+                <PitchCard ms={ms} flash={flash.includes("elevatorPitch")} onEdit={(k) => openEdit(k)} onCopy={copy} />
+                <DetailsCard ms={ms} since={since} queries={msQueries.length} onEdit={() => openEdit("basics")}
                   onSeeQueries={() => onNavigate("queries")} onLogQuery={() => invokeCapture("query", onNavigate)} />
-                <ShelfFrame ms={ms} />
               </div>
+              <SynopsesStrip n={synopses} onOpen={() => navigate(BOOK.synopsesPath)} />
             </div>
           </>
         ) : (

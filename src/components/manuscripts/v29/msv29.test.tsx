@@ -2,7 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Manuscripts v29 — the unit locks beside the page (design-refs/manuscripts-v29/manuscripts-v29.html). Source and
+ * Manuscripts v29 — the unit locks beside the page. Manuscript v30 (11 Dec) replaced v29's desk with The book, so its
+ * B, C, D1–D2, E1 and F4 locks went with the frames (The book's are v30/msv30.test.tsx); the rules, the header and the
+ * drawer stay here (design-refs/manuscripts-v29/manuscripts-v29.html). Source and
  * markup only (this repo's Vitest runs in node, no DOM): the rendered page's geometry, focus, clipboard and the
  * save → Undo round trip are tests/e2e/manuscriptsV29.measure.ts.
  */
@@ -19,7 +21,7 @@ vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pa
 import { ManuscriptPage } from "../v12/ManuscriptPage";
 import { writeClipboard } from "./Msv29Parts";
 import {
-  pitchSub, queryFoot, sinceShown, unquoted, splitLastWord, countWords, inverseOf, pitchChanged, writtenCount,
+  queryFoot, sinceShown, unquoted, splitLastWord, countWords, inverseOf, pitchChanged,
 } from "../../../lib/manuscriptV29";
 import { ManuscriptStatus, QueryStatus } from "../../../types";
 import type { Manuscript } from "../../../types";
@@ -58,13 +60,6 @@ const part = (html: string, probe: string) => {
 /* ══ the rules ═══════════════════════════════════════════════════════════════════════════════════════════════════ */
 
 describe("R — the pure rules", () => {
-  it("R1 the pitch band's three sub-lines", () => {
-    expect(pitchSub(3)).toBe("Your book in one line, in thirty seconds and in full.");
-    expect(pitchSub(1)).toBe("1 of 3 written.");
-    expect(pitchSub(2)).toBe("2 of 3 written.");
-    expect(pitchSub(0)).toBe("Three ways of telling people what your book is. Add them when you’re ready.");
-    expect(writtenCount(FULL({ elevatorPitch: "  " }))).toBe(2);
-  });
   it("R2 the queries foot: many, one, none", () => {
     expect(queryFoot(14)).toEqual({ n: 14, text: "queries sent for this book", link: "See them" });
     expect(queryFoot(1)).toEqual({ n: 1, text: "query sent for this book", link: "See them" });
@@ -135,56 +130,10 @@ describe("Everyday — all three written, a long synopsis, further genres, Query
     const v = part(html, "vitals");
     expect(text(v.slice(0, v.indexOf("</div></div>") + 12))).toBe("84,000 words Literary mystery Adult Querying since 10 Mar 2026");
   });
-  it("B1 the pitch: the band, three written rows, each with Copy and Edit", () => {
-    expect(text(part(html, "band-sub").slice(0, 200))).toMatch(/^Your book in one line, in thirty seconds and in full\./);
-    expect(html.match(/data-ms29="copy"/g)?.length).toBe(3);
-    expect(html.match(/data-ms29="edit" /g)?.length).toBe(3);
-    expect(html).not.toContain('data-ms29="add"');
-    for (const h of ["logline", "elevator pitch", "synopsis"]) expect(html).toContain(`aria-label="Copy the ${h}"`);
-  });
-  it("B2 the logline sits in one pair of curly quotes, the closing mark bound to the last word", () => {
-    expect(html).toMatch(/<p class="ms29-q" data-ms29="text">“Murphy has [^<]*<span class="ms29-qend">them\.”<\/span><\/p>/);
-  });
-  it("B3 the synopsis clamps above 90 words: Read it all, aria-expanded false, the word count", () => {
-    expect(html).toMatch(/<p class="ms29-cl" id="ms29-syn"/);
-    expect(html).toMatch(/data-ms29="more" aria-expanded="false" aria-controls="ms29-syn">Read it all</);
-    expect(html).toContain(`>${countWords(SYN)} words<`);
-  });
-  it("C1 Details: five rows, each a button with its aria-label; since 10 March 2026; also fits", () => {
-    const rows = [...html.matchAll(/data-ms29="dt-row" data-k="(\w+)" aria-label="([^"]*)"/g)].map((m) => [m[1], m[2].replace(/&#x27;/g, "'")]);
-    expect(rows).toEqual([
-      ["status", "Where it stands: Querying. Edit"], ["genre", "Genre: Literary mystery. Edit"], ["age", "Age category: Adult. Edit"],
-      ["words", "Word count: 84,000. Edit"], ["series", "Series: Standalone. Edit"],
-    ]);
-    expect(html).toContain("<small>since 10 March 2026</small>");
-    expect(html).toContain("<small>also fits Book club, Crime</small>");
-  });
-  it("C2 the foot: 14 queries sent for this book · See them", () => {
-    expect(text(part(html, "foot").slice(0, 400))).toMatch(/^14 queries sent for this book See them/);
-  });
-  it("D1 your manuscripts: the active book, then the coming-soon tile — no button, no tabindex, labelled", () => {
-    expect(text(part(html, "active").slice(0, 400))).toMatch(/^Murphy’s Day Out Literary mystery Active/);
-    const nx = part(html, "next");
-    const tile = nx.slice(0, nx.indexOf("</div></div>") + 12);
-    expect(tile).toMatch(/^<div class="ms29-nx" data-ms29="next" role="group" aria-label="Add a manuscript, coming soon">/);
-    expect(tile).not.toMatch(/<button|<a |tabindex/);
-    expect(text(tile)).toBe("Add a manuscript Coming soon We’re working on this – watch this space.");
-  });
-  it("D2 the desk: the pitch, then the side column of Details then Your manuscripts", () => {
-    const order = [...html.matchAll(/data-ms29="(desk|pitch|side|details|shelf)"/g)].map((m) => m[1]);
-    expect(order).toEqual(["desk", "pitch", "side", "details", "shelf"]);
-  });
   it("D3 the retired parts are gone: the book view, the logline strip, the foot and its tiles", () => {
     for (const p of ['data-ms27="book"', 'data-ms27="logline"', 'data-ms28="foot"', 'data-ms28="tile-versions"', "ms27-bx"]) expect(html).not.toContain(p);
     expect(text(html)).not.toMatch(/Multiple manuscripts|Open Versions|Open Submission packages/);
     for (const f of ["v27/BookView.tsx", "v28/MsFoot.tsx", "v28/QuotedLine.tsx"]) expect(existsSync(join(__dirname, "..", f)), f).toBe(false);
-  });
-  it("E1 no verdicts, no Pro information, no small uppercase labels on the page", () => {
-    const desk = html.slice(html.indexOf('data-ms29="desk"'));
-    expect(text(desk)).not.toMatch(/missing|incomplete|readiness|ready to send|versions?\b|packages?\b|comps\b|activity/i);
-    const css = readFileSync(join(__dirname, "msv29.css"), "utf8");
-    expect(css).not.toMatch(/text-transform:\s*uppercase|--font-mono/);
-    expect(css).not.toMatch(/#7c3a2a|#a2452a|burgundy/i);
   });
 });
 
@@ -196,48 +145,6 @@ describe("Just added — none written, no word count, Drafting, no queries", () 
     expect(html).toMatch(/data-ms29="add-words"[^>]*>Add a word count<\/button>/);
     expect(text(part(html, "vit-status").slice(0, 200))).toMatch(/^Drafting\b/);
     expect(text(html)).not.toMatch(/since/);
-  });
-  it("B4 the pitch band says nothing is written yet, and each row says why and offers Add one", () => {
-    expect(html).toContain("Three ways of telling people what your book is. Add them when you’re ready.");
-    expect(html.match(/data-ms29="add"/g)?.length).toBe(3);
-    expect(html).not.toContain('data-ms29="copy"');
-    for (const [b, w] of [
-      ["No logline yet.", "The hook in a single sentence. It’s the line that opens your query letter."],
-      ["No elevator pitch yet.", "What you’d say if someone asked what your book’s about. Keep it on the tip of your tongue."],
-      ["No synopsis yet.", "The whole story in brief, ending included."],
-    ]) expect(html.replace(/&#x27;/g, "'")).toContain(`<p><b>${b}</b>${w}</p>`);
-  });
-  it("C3 Not set for the word count; the foot offers Log a query", () => {
-    expect(html).toContain('aria-label="Word count: Not set. Edit"');
-    expect(text(part(html, "foot").slice(0, 300))).toMatch(/^No queries sent for this book yet\. Log a query/);
-  });
-});
-
-/* ══ the edge seeds ══════════════════════════════════════════════════════════════════════════════════════════════ */
-
-describe("Edges — 90 words exactly, one query, Shelved with an old date, a writer's own quotes", () => {
-  it("B5 a synopsis of exactly 90 words: no clamp, no link, the count still shows", () => {
-    const html = render(FULL({ synopsis: words(90) }), Q(3));
-    expect(html).not.toContain('data-ms29="more"');
-    expect(html).not.toContain("ms29-cl");
-    expect(html).toContain(">90 words<");
-    expect(render(FULL({ synopsis: words(91) }), Q(3))).toContain('data-ms29="more"');
-  });
-  it("C4 one query: 1 query sent for this book · See them", () => {
-    expect(text(part(render(FULL(), Q(1)), "foot").slice(0, 300))).toMatch(/^1 query sent for this book See them/);
-  });
-  it("C5 Shelved with an old querying-since date: no since anywhere", () => {
-    const html = render(FULL({ status: ManuscriptStatus.SHELVED }), Q(2, "2024-02-01T00:00:00.000Z"));
-    expect(text(html)).not.toMatch(/since/);
-    expect(html).toContain('aria-label="Where it stands: Shelved. Edit"');
-  });
-  it("B6 a logline the writer quoted shows one pair of marks", () => {
-    const html = render(FULL({ logline: "“One Saturday to find him.”" }), Q(1));
-    expect(text(html)).toContain("“One Saturday to find him.”");
-    expect(text(html)).not.toContain("““");
-  });
-  it("B7 one or two written: {n} of 3 written.", () => {
-    expect(render(FULL({ elevatorPitch: "", synopsis: "" }), Q(1))).toContain("1 of 3 written.");
   });
 });
 
@@ -259,10 +166,5 @@ describe("F — the drawer: Undo, the word-count entry, the flash", () => {
   it("F3 Add a word count opens the drawer on the word count input", () => {
     expect(page).toContain('onAddWords={() => openEdit("wordCount")}');
     expect(drawer).toContain('field === "wordCount" ? "#ms21-f-words"');
-  });
-  it("F4 the flash is one animation, off under reduced motion", () => {
-    const css = readFileSync(join(__dirname, "msv29.css"), "utf8");
-    expect(css).toMatch(/\.ms29-pt\.is-flash \{ animation: ms29-fl 1\.1s ease-out; \}/);
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ms29 \.ms29-pt\.is-flash \{ animation: none !important; \}/);
   });
 });

@@ -137,3 +137,105 @@ describe("MS30-P2 the header, with no drawing", () => {
     expect(callers).toHaveLength(3);
   });
 });
+
+/* ══ Phase 3 · The book ══════════════════════════════════════════════════════════════════════════════════════════ */
+
+const SYN_STORED = "The stored pitch synopsis, which this page no longer draws.";
+const PITCH_TEXT = "It’s a road trip with an urn. Murphy steals his father’s ashes on the morning of the funeral to scatter them where the old man actually wanted, and has one day, one ferry and one very determined sister between him and Holyhead. It’s funny until it isn’t, and it’s really about who gets to decide how someone is remembered.";
+const BOOKMS = (over: Partial<Manuscript> = {}): Manuscript => ({
+  ...MS(), subGenres: ["Book club", "Crime"],
+  logline: "Murphy has twelve hours to get his father’s ashes across the Irish Sea before his sister finds out he took them.",
+  elevatorPitch: PITCH_TEXT, synopsis: SYN_STORED, ...over,
+} as Manuscript);
+const Qs = (n: number) => Array.from({ length: n }, (_, i) => ({
+  id: `q${i}`, userId: "smoke-user", manuscriptId: "m1", agentId: "a1", packageId: "", status: "Queried",
+  dateSent: i === 0 ? "2026-03-10T09:00:00.000Z" : "2026-04-01T00:00:00.000Z", personalisationNotes: "", materialsWanted: [],
+}));
+const SYNDOC = (id: string, manuscriptId: string, componentType = "Synopsis") => ({ id, userId: "smoke-user", manuscriptId, componentType, versionName: id, contentType: "text", createdDate: "2026-02-01" });
+const renderBook = (ms: Manuscript, more: Record<string, unknown> = {}) => {
+  setActiveManuscript("m1");
+  return renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} view="book" />, "/manuscripts", { manuscripts: [ms], ...more });
+};
+const probe = (html: string, p: string) => {
+  const i = html.indexOf(`data-ms30="${p}"`);
+  expect(i, `${p} is on the page`).toBeGreaterThan(-1);
+  return html.slice(html.lastIndexOf("<", i));
+};
+
+describe("MS30-P3 The book", () => {
+  const html = renderBook(BOOKMS(), { queries: Qs(14), versions: [SYNDOC("s1", "m1"), SYNDOC("s2", "m1"), SYNDOC("s3", "other"), SYNDOC("l1", "m1", "Query Letter")] });
+  it("P3a in order under the switch: the logline, the two cards (pitch then details), the synopses strip", () => {
+    const order = [...html.matchAll(/data-ms30="(switch|book|logline|cards|pitch|details|synopses)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["switch", "book", "logline", "cards", "pitch", "details", "synopses"]);
+  });
+  it("P3b the logline on the page: the stand-in drawing, the line in one pair of curly quotes, Copy and Edit — no heading", () => {
+    const l = probe(html, "logline");
+    const row = l.slice(0, l.indexOf("</section>"));
+    expect(row).toContain('src="/images/letters/query-letters-header.webp"');
+    expect(row).toMatch(/<p class="ms30-logq" data-ms30="logline-text">“Murphy has [^<]*<span class="ms30-qend">them\.”<\/span><\/p>/);
+    expect(row).toContain('aria-label="Copy the logline"');
+    expect(row).toContain('aria-label="Edit the logline"');
+    expect(row).not.toMatch(/<h[1-6]/);
+  });
+  it("P3c the Elevator pitch card: band heading, Copy and Edit in the band, the text, and its words-and-seconds line", () => {
+    const c = probe(html, "pitch");
+    const card = c.slice(0, c.indexOf("</section>"));
+    expect(text(card.slice(0, card.indexOf('<p class="ms30-ep-t"')))).toBe("Elevator pitch Copy Edit");
+    expect(card).toContain('aria-label="Copy the elevator pitch"');
+    expect(text(probe(card, "pitch-foot").slice(0, 200))).toMatch(/^59 words · about 25 seconds read aloud/);
+  });
+  it("P3d the Details card: Edit in the band; six cells — five facts, then the navy queries cell with See them", () => {
+    const d = probe(html, "details");
+    const card = d.slice(0, d.indexOf("</section>"));
+    const cells = [...card.matchAll(/data-ms30="cell" data-k="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], text(m[2]).replace(/&#x27;/g, "'")]);
+    expect(cells).toEqual([
+      ["status", "Where it stands Querying since 10 March 2026"],
+      ["genre", "Genre Literary mystery also fits Book club, Crime"],
+      ["age", "Age category Adult"],
+      ["words", "Word count 84,000"],
+      ["series", "Series Standalone"],
+      ["queries", "Queries sent for this book 14 See them"],
+    ]);
+    expect(card).toMatch(/<div class="ms30-q" data-ms30="cell" data-k="queries">/);
+    expect(card).toContain('aria-label="Edit the details"');
+  });
+  it("P3e the synopses strip counts this book's synopses only (not another book's, not a letter)", () => {
+    expect(text(probe(html, "synopses").slice(0, 1200))).toMatch(/^Your synopses are kept with your materials\. You have 2 saved\. Open synopses/);
+  });
+  it("P3f the stored pitch synopsis is not drawn; v29's Synopsis row and Your manuscripts are gone, and their frames deleted", () => {
+    expect(html).not.toContain(SYN_STORED);
+    for (const p of ["desk", "pitch", "details", "shelf", "pt", "active", "next"]) expect(html, p).not.toContain(`data-ms29="${p}"`);
+    expect(text(html)).not.toMatch(/Your manuscripts|Add a manuscript|Coming soon/);
+    const parts = src("../v29/Msv29Parts.tsx");
+    for (const gone of ["PitchFrame", "DetailsFrame", "ShelfFrame"]) expect(parts, gone).not.toContain(gone);
+    expect(src("../v29/msv29.css")).not.toMatch(/ms29-(desk|frame|pt|dt|bk|nx)\b/);
+  });
+});
+
+describe("MS30-P3 The book, nothing written yet", () => {
+  const html = renderBook(BOOKMS({ logline: "", elevatorPitch: "", wordCount: 0, status: ManuscriptStatus.DRAFTING } as Partial<Manuscript>), { queries: [] });
+  it("P3g no logline: Add your logline where the sentence would be, and no Copy; no pitch: Add your elevator pitch", () => {
+    const l = probe(html, "logline");
+    expect(l.slice(0, l.indexOf("</section>"))).toMatch(/data-ms30="add" data-k="logline"[^>]*>Add your logline</);
+    expect(html).not.toContain('data-ms30="copy"');
+    expect(html).toMatch(/data-ms30="add" data-k="elevatorPitch"[^>]*>Add your elevator pitch</);
+    expect(html).not.toContain('data-ms30="pitch-foot"');
+  });
+  it("P3h no word count reads Not set; no queries: 0 and Log a query; no synopses: You have 0 saved.", () => {
+    const d = probe(html, "details");
+    expect(text(d.slice(0, d.indexOf("</section>")))).toMatch(/Word count Not set .*Queries sent for this book 0 Log a query/);
+    expect(text(probe(html, "synopses").slice(0, 1200))).toMatch(/You have 0 saved\./);
+  });
+});
+
+describe("MS30-P3 the sheet", () => {
+  const css = src("msv30.css");
+  it("P3i the ref's sizes: logline 38px italic serif, drawing 168, cards 7:5 stretched, stacking at 1100; the flash off under reduced motion", () => {
+    expect(css).toMatch(/p\.ms30-logq \{[^}]*font: italic 400 38px\/1\.32 var\(--sp-serif\) !important/);
+    expect(css).toMatch(/\.ms30-logp-i \{ flex: none; width: 168px;/);
+    expect(css).toMatch(/\.ms30-pd \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(0, 5fr\); gap: 22px; align-items: stretch; \}/);
+    expect(css).toMatch(/max-width: 1100px\) \{\s*\.ms30-book \.ms30-pd \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+    expect(css).toMatch(/\.ms30-ep-t \{[^}]*font: 400 19px\/1\.65/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ms30-book \.is-flash \{ animation: none !important; \}/);
+  });
+});

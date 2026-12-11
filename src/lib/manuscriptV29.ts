@@ -28,21 +28,13 @@ export const PITCH: { k: PitchKey; h: string; tag: string; none: string; why: st
 export const COPY_FAILED = "That didn’t copy. Select the text and copy it yourself.";
 export const SAVED = "Saved the book’s details.";
 export const UNDONE = "Put back as it was.";
-export const SOON_LINE = "We’re working on this – watch this space.";
 
-/** The pitch band's sub-line, by how many of the three are written. */
-export const pitchSub = (written: number): string =>
-  written >= 3 ? "Your book in one line, in thirty seconds and in full."
-    : written <= 0 ? "Three ways of telling people what your book is. Add them when you’re ready."
-      : `${written} of 3 written.`;
-
+/** A pitch field's stored text, trimmed (Manuscript v30 deleted v29's band sub-line, its written count, the synopsis
+ *  clamp and the coming-soon line with the frames that drew them). */
 export const pitchText = (ms: Manuscript, k: PitchKey): string => (ms[k] ?? "").trim();
-export const writtenCount = (ms: Manuscript): number => PITCH.filter((p) => pitchText(ms, p.k)).length;
 
 /** Words in a text, as the ref counts them (runs of non-space). */
 export const countWords = (s: string): number => (s.trim() ? s.trim().split(/\s+/).length : 0);
-/** The synopsis clamps to five lines only above this many words (baked decision 11). */
-export const SYNOPSIS_CLAMP_WORDS = 90;
 
 /**
  * The logline as displayed inside the page's own curly quotes: a writer's own outer quote marks are dropped from the
