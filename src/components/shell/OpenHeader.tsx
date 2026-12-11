@@ -30,9 +30,11 @@ export const OpenHeader: React.FC<{
   forLine?: { lead?: string; text: React.ReactNode; attrs?: Attrs } | null;
   actions: React.ReactNode;
   ring?: React.ReactNode;
-}> = ({ className, attrs, art, artClassName, title, titleAttrs, forLine, actions, ring = null }) => (
+  /** Tasks overview v1: no art slot at all (a panel with no drawing); absent = as before */
+  noArt?: boolean;
+}> = ({ className, attrs, art, artClassName, title, titleAttrs, forLine, actions, ring = null, noArt = false }) => (
   <header className={`qc1531-hd${className ? ` ${className}` : ""}`} {...attrs}>
-    <div className={`qc1531-art${artClassName ? ` ${artClassName}` : ""}`} aria-hidden="true">{art}</div>
+    {noArt ? null : <div className={`qc1531-art${artClassName ? ` ${artClassName}` : ""}`} aria-hidden="true">{art}</div>}
     <div className="qc1531-main">
       <h1 className="qc1531-t" data-page-title="true" {...titleAttrs}>{title}</h1>
       {forLine ? (

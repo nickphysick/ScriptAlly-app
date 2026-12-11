@@ -25,6 +25,7 @@ dropped.
 | `/dashboard` | `Dashboard` | needs smoke |
 | `/queries` | `Queries` | needs smoke |
 | `/todo` | `todo/ToDoPage` | **has coverage** — `todoPageSmoke.test.tsx` |
+| `/todo/overview` | `todo/overview/TasksOverview` | **has coverage** — `tasksOverviewSmoke.test.tsx` (Tasks overview v1) |
 | `/todo/today` | `todo/TodoTodayPage` | **has coverage** — `todoPageSmoke.test.tsx` |
 | `/todo/calendar` | `todo/TodoPlaceholderPage page="calendar"` | needs smoke |
 | `/todo/noteboard` | `todo/TodoPlaceholderPage page="noteboard"` | needs smoke |

@@ -56,6 +56,7 @@ export interface MaterialsTallies { manuscripts: number; versions: number; lette
 /** The To-do pages' row icons — keyed by TODO_ROUTES' own ids, so a fifth page cannot be
  *  added to the routes without this map (and therefore the nav) noticing. */
 const TASKS_ICON: Record<string, string> = {
+  overview: "layers",
   list: "check",
   today: "sun",
   noteboard: "note",
@@ -134,10 +135,12 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
       id: "tasks",
       label: "Tasks",
       icon: "check",
-      def: "list",
+      /* Tasks overview v1 (11 Dec): the Tasks item lands on the Overview, as Materials' lands on its own */
+      def: "overview",
       children: TODO_ROUTES.map((r) => ({
         id: r.id,
         label: r.label,
+        ...(r.tabLabel ? { navLabel: r.tabLabel, tabLabel: r.tabLabel } : {}),
         path: r.path,
         icon: TASKS_ICON[r.id],
         ...(r.id === "list" ? { count: input.todo || undefined, urgent: true as const } : {}),

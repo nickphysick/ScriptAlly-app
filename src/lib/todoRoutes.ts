@@ -25,7 +25,7 @@ import { TASK_GROUP_META } from "./todoGroups";
    bookmark keeps working without a redirect table anyone has to maintain. The fallback was
    written for a different reason and happens to be exactly right here; `todoWorkspace.test.ts`
    asserts it against the retired path so it cannot quietly stop being true. */
-export type TodoPageId = "list" | "noteboard";
+export type TodoPageId = "overview" | "list" | "noteboard";
 
 export interface TodoRoute {
   id: TodoPageId;
@@ -33,10 +33,16 @@ export interface TodoRoute {
   path: string;
   /** The palette's one-line explanation — what the page is FOR, not what it is called. */
   blurb: string;
+  /** The page's name in the folder tabs and the side menu where it differs from `label` (Tasks overview v1) */
+  tabLabel?: string;
 }
 
 /** The default is the bare `/todo`, so an existing link or bookmark still lands somewhere real. */
 export const TODO_ROUTES: TodoRoute[] = [
+  /* Tasks overview v1 (11 Dec; design-refs/tasks-overview-v1): "what's on my plate?" — the navy header, the greeting and
+     First up, each pile's next three and the timeline. FIRST, and the Tasks section's landing page; `/todo` stays the
+     To-do list so every existing link to it keeps working. Its tab reads "Overview" (`tabLabel`), as Materials' does. */
+  { id: "overview", label: "Tasks overview", tabLabel: "Overview", path: "/todo/overview", blurb: "What’s on your plate, pile by pile" },
   { id: "list", label: "To-do list", path: "/todo", blurb: "Everything waiting on you, most pressing first" },
   /* The Calendar page was RETIRED on 29 Oct. The To-do list keeps its own calendar (the day card and the
      slide-out month/week drawer); `/todo/calendar` redirects to `/todo` through TODO_RETIRED_PATHS below. */

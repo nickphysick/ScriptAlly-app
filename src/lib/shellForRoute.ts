@@ -31,6 +31,7 @@ export const WORKSPACE_SHELL_PATHS = new Set([
   "/queries/analytics",
   "/queries/responses",
   "/todo",
+  "/todo/overview", // Tasks overview v1
   "/todo/corkboard",
   "/agents",
   "/agents/discover",

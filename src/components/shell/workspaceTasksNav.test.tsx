@@ -110,9 +110,10 @@ describe("⚠️ the TASKS section renders — same grammar, two rows, in order"
     expect(chipAt).toBeLessThan(nextRowAt);   // …and before the next row begins
     // the model behind it: count + urgent on the list child, nowhere else
     const rows = workspaceSections({ todo: 7 }).find((s) => s.id === "tasks")!.children!;
-    expect(rows[0].count).toBe(7);
-    expect(rows[0].urgent).toBe(true);
-    expect(rows.slice(1).every((r) => r.count === undefined && r.urgent === undefined)).toBe(true);
+    const list = rows.find((r) => r.id === "list")!; /* Tasks overview v1: the list is the second row */
+    expect(list.count).toBe(7);
+    expect(list.urgent).toBe(true);
+    expect(rows.filter((r) => r !== list).every((r) => r.count === undefined && r.urgent === undefined)).toBe(true);
     // and a quiet day renders no chip at all
     expect(renderShell("/todo", 0)).not.toMatch(/["\s`]ws-ct["\s`]/);
   });

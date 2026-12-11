@@ -83,7 +83,7 @@ describe("FD1-L1 · one derivation, the same rows in the same order on both page
     expect(d).toEqual(derived());
   });
   it("both pages call setUpRows, and neither assembles the rows another way", () => {
-    for (const f of ["../../dashboard/v58/Dash58.tsx", "./TodoWorkspace.tsx"]) {
+    for (const f of ["../../dashboard/v58/Dash58.tsx", "./wsShared.tsx"]) { /* Tasks overview v1: the To-do list and the Overview share wsShared's useSetUpLeft */
       const src = readFileSync(resolve(__dirname, f), "utf8");
       expect(src.match(/\bsetUpRows\(/g)?.length, f).toBe(1);
       expect(src, f).not.toMatch(/\b(gettingStartedRows|gsOrder|gsRowDone)\(/);

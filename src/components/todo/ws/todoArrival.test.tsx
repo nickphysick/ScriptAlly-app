@@ -123,7 +123,7 @@ describe("the page wires it (source)", () => {
     expect(lib).not.toMatch(/localStorage|sessionStorage/);
   });
   it("the arrival key still opens its task (the one-shot key is read once the tasks are in)", () => {
-    expect(src).toContain("if (id) { const t = all.find((x) => x.userTask?.id === id || x.key === id); if (t) go(t.key); }");
+    expect(src).toMatch(/if \(id\) \{\s*const t = all\.find\(\(x\) => x\.userTask\?\.id === id \|\| x\.key === id\);\s*if \(t\) \{ openFromStart\(t\.key\);/);
     expect(src).toMatch(/if \(location\.pathname !== "\/todo" \|\| !loaded\) return;/);
   });
 });

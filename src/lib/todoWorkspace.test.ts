@@ -25,7 +25,7 @@ describe("the two routes", () => {
        the over-complication. The ORDER is still the assertion that matters: these three are one
        definition serving the nav, the palette and the route table alike. */
     /* ⚠️ TWO SINCE 29 Oct: the Calendar page is retired (its path redirects to /todo — calendarRetired.test.ts). */
-    expect(TODO_ROUTES.map((r) => r.id)).toEqual(["list", "noteboard"]);
+    expect(TODO_ROUTES.map((r) => r.id)).toEqual(["overview", "list", "noteboard"]); /* Tasks overview v1 (11 Dec): the Overview first */
   });
 
   it("every route is a real workspace path", () => {
@@ -107,32 +107,33 @@ describe("the app sidebar's TASKS section", () => {
   });
 
   it("its two rows ARE the routes, in order, with the list as the default", () => {
-    expect(tasks.children!.map((c) => c.label)).toEqual(["To-do list", "Corkboard"]);
+    expect(tasks.children!.map((c) => c.label)).toEqual(["Tasks overview", "To-do list", "Corkboard"]);
     expect(tasks.children!.map((c) => c.path)).toEqual(TODO_ROUTES.map((r) => r.path));
-    expect(tasks.def).toBe("list");
-    expect(tasks.children![0].path).toBe("/todo");
+    expect(tasks.def).toBe("overview"); /* Tasks overview v1: the Tasks item lands on the Overview */
+    expect(tasks.children![1].path).toBe("/todo");
   });
 
   it("the count and the urgency dot ride the To-do list row — and ONLY that row", () => {
     const secs = workspaceSections({ todo: 42 });
     const rows = secs.find((s) => s.id === "tasks")!.children!;
-    expect(rows[0].count).toBe(42);
-    expect(rows[0].urgent).toBe(true);
-    for (const r of rows.slice(1)) {
+    const list = rows.find((r) => r.id === "list")!;
+    expect(list.count).toBe(42);
+    expect(list.urgent).toBe(true);
+    for (const r of rows.filter((x) => x !== list)) {
       expect(r.count, r.label).toBeUndefined();
       expect(r.urgent, r.label).toBeUndefined();
     }
   });
 
   it("a zero count is omitted rather than rendered as 0", () => {
-    const r = workspaceSections({ todo: 0 }).find((s) => s.id === "tasks")!.children![0];
+    const r = workspaceSections({ todo: 0 }).find((s) => s.id === "tasks")!.children!.find((c) => c.id === "list")!;
     expect(r.count).toBeUndefined();
   });
 
   /* The two ROUTES still exist and are still individually reachable — one definition serves
      the nav, the palette and the route table alike. */
   it("both To-do routes remain real, and remain in the palette", () => {
-    expect(TODO_ROUTES).toHaveLength(2);
+    expect(TODO_ROUTES).toHaveLength(3);
     for (const r of TODO_ROUTES) expect([...WORKSPACE_SHELL_PATHS], r.label).toContain(r.path);
   });
 });

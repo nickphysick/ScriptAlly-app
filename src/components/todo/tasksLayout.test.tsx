@@ -122,7 +122,7 @@ describe("⚠️ one gutter, one cap — equal LEFT offsets by construction", ()
        Nick's call (align the three to the BOARD): every slot is the board's own shape, so
        nothing about the mounting can differ at all. */
     const slots = [...app.matchAll(/<StagePage[^>]*routeKey === "todo"[^>]*>/g)].map((m) => m[0]);
-    expect(slots.length).toBe(2); // list · noteboard (Today retired 9 Aug; the Calendar page retired 29 Oct)
+    expect(slots.length).toBe(3); // overview (Tasks overview v1) · list · noteboard (Today retired 9 Aug; the Calendar page retired 29 Oct)
     for (const slot of slots) {
       expect(slot, slot).not.toContain("contentVariant");
       /* ⚠️ `fillColumn` SINCE 7 Aug (was `fill`): `fill` renders the slot `display: block`, which

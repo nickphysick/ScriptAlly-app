@@ -1,0 +1,111 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Tasks overview v1 (design-refs/tasks-overview-v1) — WHAT THE TO-DO LIST AND THE TASKS OVERVIEW SHARE, moved out of
+ * TodoWorkspace unchanged so the two pages read one count, one order and one row face:
+ *   · `useDeskCounts` — every task's own desk's day count (v3.2's "one count everywhere"), keyed by the task;
+ *   · `useSetUpLeft` — the Dashboard's set-up steps left (Dashboard first days v1), never stored;
+ *   · `listOrder` — the list's order on arrival (the grouping the writer keeps, Housekeeping folded);
+ *   · `TaskGlyph` and `RowFace` — the row's glyph, its title and agency line, and its days chip.
+ * ⚠️ MOVED, NOT REBUILT. Each body is the code that stood in TodoWorkspace; the list draws its rows through these.
+ */
+import React, { useMemo } from "react";
+import { useScriptAllyDb } from "../../../lib/db";
+import { scopeQueries } from "../../../lib/manuscriptScope";
+import { activeManuscriptOf } from "../../../lib/events";
+import { setUpHiddenFor, setUpPathOf, setUpRows, setUpShown } from "../../../lib/setUp";
+import { WS_GROUPINGS, stageVars, wsSections, wsStage, type WsGrouping, type WsTask } from "../../../lib/todoWs";
+import { tuckFigure } from "../../../lib/todoArrival";
+import { QueryStatus } from "../../../types";
+import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
+import { StatusDot } from "../../StatusDot";
+import { FORM, QUIET_MARK, TICK } from "./WsControls";
+import { deskCount, startFigure, type DeskCount } from "./wsStartDays";
+import type { QuietFacts } from "../../../lib/todoWs";
+
+const initialsOf = (n: string) => { const w = n.trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? "").slice(0, 2)).toUpperCase() || "··"; };
+
+/** v3.1 · Phase 2 — the one day count: each task's, as its own desk's timeline draws it (moved from TodoWorkspace) */
+export function useDeskCounts(all: readonly WsTask[], now: number, today: Date, quietFacts: (t: WsTask) => QuietFacts) {
+  const { activities } = useScriptAllyDb();
+  const logs = useMemo(() => {
+    const m = new Map<string, typeof activities>();
+    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
+    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+    return m;
+  }, [activities]);
+  const counts = useMemo(() => {
+    const m = new Map<string, DeskCount | null>();
+    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+    return m;
+  }, [all, logs, today, now, quietFacts]);
+  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+  const daysOf = (t: WsTask): number | null => countOf(t)?.days ?? null;
+  return { counts, countOf, daysOf };
+}
+
+/** Dashboard first days v1 · Phase 4 — the set-up steps (the Dashboard's own derivation, never stored; moved from TodoWorkspace) */
+export function useSetUpLeft() {
+  const db = useScriptAllyDb();
+  const { manuscripts, agents, queries, currentUser } = db;
+  const suMs = activeManuscriptOf(manuscripts);
+  const suPath = setUpPathOf(currentUser, suMs);
+  const suQueries = scopeQueries(queries, suMs?.id ?? null).length;
+  const suAll = useMemo(() => setUpRows({ path: suPath, manuscripts, agentCount: agents.length, scopedQueryCount: suQueries, versions: db.versions ?? [], activeManuscript: suMs }),
+    [suPath, manuscripts, agents.length, suQueries, db.versions, suMs]);
+  const suRows = setUpShown(suAll, suQueries > 0 && setUpHiddenFor(currentUser, suMs?.id ?? null)) ? suAll : [];
+  const suLeft = suRows.filter((r) => !r.done);
+  return { suMs, suPath, suQueries, suRows, suLeft };
+}
+
+/** the grouping the writer keeps (v55 D6: `todoPrefs.trayGrouping`), else Category */
+export function savedGrouping(prefs: { trayGrouping?: WsGrouping } | undefined): WsGrouping {
+  return WS_GROUPINGS.some((g) => g.id === prefs?.trayGrouping) ? prefs!.trayGrouping! : "category";
+}
+
+/** the groups the list holds folded when it opens (v53 D4: Housekeeping) */
+export const SHUT_ON_ARRIVAL: ReadonlySet<string> = new Set(["house"]);
+
+/** the list's order as it opens: its sections, longest waited first, the folded groups left out (TodoWorkspace's `order`) */
+export function listOrder(all: readonly WsTask[], grouping: WsGrouping, daysOf: (t: WsTask) => number | null, shut: ReadonlySet<string> = SHUT_ON_ARRIVAL): WsTask[] {
+  return wsSections(all, grouping, daysOf).flatMap((s) => (shut.has(s.id) ? [] : s.tasks));
+}
+
+/**
+ * v53 (D4): every row leads with its glyph — the query's status (StatusDot), a nudge's "!" ring, Gone quiet's dotted
+ * ring, a form for housekeeping, a real tick for the writer's own task. A disc (`cls` given) carries its own stage
+ * colours, as the row carries them for its glyph. (TodoWorkspace's `avatar`, moved.)
+ */
+export function taskGlyph(t: WsTask, cls?: string): React.ReactNode {
+  const glyph = t.kind === "nudge" ? NUDGE_MARK : t.kind === "quiet" ? QUIET_MARK
+    : t.query ? <StatusDot status={t.query.status as QueryStatus} overrideSize={20} decorative /> : null;
+  const k = t.kind === "own" ? "own" : t.group === "house" ? "form" : glyph ? "glyph" : undefined;
+  const stage = cls ? wsStage(t) : null;
+  return (
+    <span className={cls ? `tws-av ${cls}` : "tws-av"} data-k={k} data-tws={cls ? undefined : "glyph"} aria-hidden="true"
+      data-tws58-stage={stage ?? undefined} style={cls ? stageVars(stage, t.query?.status) as React.CSSProperties | undefined : undefined}>
+      {k === "own" ? TICK : k === "form" ? FORM : glyph ?? initialsOf(t.agentName || t.title)}
+    </span>
+  );
+}
+
+/**
+ * The row's face: its glyph, its title and agency line, and its figure — Housekeeping's "Quick fill", else the days chip
+ * (To-do journeys v1 · Phase 1: "{n} days" in a pill, the whole wording its title and accessible name).
+ */
+export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: number }> = ({ t, count, nowMs }) => {
+  const fig = startFigure(t, count, nowMs);
+  return (
+    <>
+      {taskGlyph(t)}
+      <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
+      {t.group === "house" ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
+        : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (
+            <span className="tws-du tjl-chip" data-tws="figure" data-late={fig.late ? "" : undefined} title={full} aria-label={full} role="img">
+              <span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>
+            </span>
+          ); })() : <span className="tws-du" data-tws="figure" />}
+    </>
+  );
+};

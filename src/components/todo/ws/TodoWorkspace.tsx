@@ -31,14 +31,14 @@ import { openQueryPanel } from "../../../lib/queryPanelStore";
 import { openAgentCard } from "../../../lib/agentCardStore";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { openNewAgentCard } from "../../../lib/agentCardStore";
-import { scopeQueries } from "../../../lib/manuscriptScope";
 import { gsHideWrite, type GsKey } from "../../../lib/dashFirstVisit";
-import { setUpHiddenFor, setUpPartsCtx, setUpPathOf, setUpRows, setUpShown, type SetUpGo } from "../../../lib/setUp";
+import { setUpPartsCtx, type SetUpGo } from "../../../lib/setUp";
 import { SetUpPile, WsSetUpDesk } from "./WsSetUp";
 import { heldSendDoor } from "../../../lib/queryActions/journeyCreated";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
 import { TODO_OPEN_TASK_KEY } from "../../../lib/corkboard";
+import { PILE_PARAM, QUICK_FILL_TASK, TODO_COMPOSE_KEY, TODO_PATH, TODO_QUICK_FILL_KEY, pileOf } from "../../../lib/todoLinks";
 import { TODO_OPEN_COMPOSER } from "../../../lib/todoRoutes";
 import { MON, addDays, dayDiff, dm, fmt } from "../../../lib/queryActions/dates";
 import { nudgeDayWord } from "../../../lib/todoNudgeDesk";
@@ -46,15 +46,14 @@ import { dayWords as dayWordsOf } from "./WsDeskParts";
 import { QueryStatus, type UserTask } from "../../../types";
 import { type Answers, type Draft, type Flow, type FlowDone } from "./wsFlows";
 import { useWsCore, useWsBatch } from "./useWsCore";
-import { DatePick, DeskTiles, DIS, FORM, QUIET_MARK, TICK, ZZ, dayFromYmd } from "./WsControls";
-import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
+import { DatePick, DeskTiles, DIS, TICK, ZZ, dayFromYmd } from "./WsControls";
+import { RowFace, SHUT_ON_ARRIVAL, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "./wsShared";
 import { NextFoot, PreviewAgentCard, PreviewQueryCard, ScaledCard, useQueryLog } from "./WsPreview";
 import { stampedCardRows } from "../../queries/centre/qcCardView";
 import { quietWeeksOf } from "../../../lib/queryState";
 import { packagesUnlocked } from "../../../lib/entitlements";
 import { DismissPop, SnoozePop, SwitchedOffPop, type DismissChoice } from "./WsPops";
 import { WsOwnTask } from "./WsOwnTask";
-import { StatusDot } from "../../StatusDot";
 import { AnchoredPanel } from "../AnchoredPanel";
 import TagsPane from "../TagsSheet";
 import "./todoWs.css";
@@ -73,7 +72,7 @@ import "./todoWs58.css";
 import { WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
 import { filterLine, stripCounts } from "../../../lib/todoTrayHead55";
 import { escGoesBack, shortDate, wayBackShown } from "../../../lib/todoNudgeDesk";
-import { deskMode, needsYou, tuckFigure, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
+import { deskMode, needsYou, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
 import { buildJourneyCtx, saveJourney } from "../../queries/centre/cardJourneySave";
 import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
@@ -93,7 +92,7 @@ import { arriveColumn, leaveColumn, type LeftColumn } from "./wsStartOpen";
 import { arrivePaper, leavePaper, type LeftPaper } from "./wsWelcomeSwap";
 import { needLine, startWords } from "../../../lib/todoStart3";
 import { needYou } from "../../../lib/todoHeader54";
-import { deskCount, sendAskMs, startFigure, type DeskCount } from "./wsStartDays";
+import { sendAskMs, startFigure } from "./wsStartDays";
 import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk } from "./WsHouseDesks";
@@ -145,7 +144,6 @@ const LEAVE_MS = 380;
 const reducedMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 
 
-const initialsOf = (n: string) => { const w = n.trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? "").slice(0, 2)).toUpperCase() || "··"; };
 const dayWord = (ms: number, today: Date): string => {
   const d = new Date(ms); const n = dayDiff(new Date(d.getFullYear(), d.getMonth(), d.getDate()), today);
   return n === 0 ? "Today" : n === -1 ? "Yesterday" : `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
@@ -253,13 +251,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* ── Dashboard first days v1 · Phase 4 — SET-UP: the Dashboard's own derivation (lib/setUp), never stored. Shown until
      the fifth step is done or, once querying, hidden (gsHidden — the Dashboard's Hide; before the first query neither page
      can hide it). Its rows are not tasks: `all` never holds one, so the badge and "need you" never count them. ── */
-  const suMs = activeManuscriptOf(manuscripts);
-  const suPath = setUpPathOf(currentUser, suMs);
-  const suQueries = scopeQueries(queries, suMs?.id ?? null).length;
-  const suAll = useMemo(() => setUpRows({ path: suPath, manuscripts, agentCount: agents.length, scopedQueryCount: suQueries, versions: db.versions ?? [], activeManuscript: suMs }),
-    [suPath, manuscripts, agents.length, suQueries, db.versions, suMs]);
-  const suRows = setUpShown(suAll, suQueries > 0 && setUpHiddenFor(currentUser, suMs?.id ?? null)) ? suAll : [];
-  const suLeft = suRows.filter((r) => !r.done);
+  /* Tasks overview v1: moved to wsShared (`useSetUpLeft`), which the Tasks overview reads too */
+  const { suMs, suPath, suQueries, suRows, suLeft } = useSetUpLeft();
   const [suKey, setSuKey] = useState<GsKey | null>(null);
   const logged = !!held;
 
@@ -272,12 +265,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      is left, and is written as one leaf each. Filters and search are never saved. */
   const prefs = currentUser?.todoPrefs as { trayGrouping?: WsGrouping; trayCollapsed?: boolean } | undefined;
   const [groupingPick, setGroupingPick] = useState<WsGrouping | null>(null);
-  const grouping: WsGrouping = groupingPick ?? (WS_GROUPINGS.some((g) => g.id === prefs?.trayGrouping) ? prefs!.trayGrouping! : "category");
+  const grouping: WsGrouping = groupingPick ?? savedGrouping(prefs);
   const [menu, setMenuState] = useState(false);
   /* v55 (D2): search turns the head's one line into a field */
   const [searching, setSearching] = useState(false);
   /* v53 (D4): Housekeeping starts folded — its header, its count and Quick fill; the header opens it */
-  const [shut, setShut] = useState<ReadonlySet<string>>(() => new Set(["house"]));
+  const [shut, setShut] = useState<ReadonlySet<string>>(() => new Set(SHUT_ON_ARRIVAL));
   const [hkMore, setHkMore] = useState(false);
   const [slimPick, setSlimPick] = useState<boolean | null>(null);
   const slim = slimPick ?? prefs?.trayCollapsed === true;
@@ -293,19 +286,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   };
   /* v3.1 · Phase 2 — the one day count: each task's, as its own desk's timeline draws it. v3.2: the list's chips, the desk
      bar and the list's order read it too (wsStartDays `deskCount`) */
-  const logs = useMemo(() => {
-    const m = new Map<string, typeof activities>();
-    for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
-    for (const l of m.values()) l.sort((x, y) => String(x.date).localeCompare(String(y.date)));
-    return m;
-  }, [activities]);
-  const counts = useMemo(() => {
-    const m = new Map<string, DeskCount | null>();
-    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
-    return m;
-  }, [all, logs, today, now, quietFacts]);
-  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
-  const daysOf = (t: WsTask): number | null => countOf(t)?.days ?? null;
+  /* Tasks overview v1: moved to wsShared (`useDeskCounts`), which the Tasks overview reads too */
+  const { counts, countOf, daysOf } = useDeskCounts(all, now, today, quietFacts);
   const visible = useMemo(() => all.filter((t) => passes(t, filters)), [all, filters]);
   /* v3.2 — within each group, longest-waited first, on that count */
   const sections = useMemo(() => wsSections(visible, grouping, daysOf), [visible, grouping, counts]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -419,12 +401,24 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   useEffect(() => {
     /* read once the board is in: the key is one-shot, so reading it before the tasks arrive would lose the task */
     if (location.pathname !== "/todo" || !loaded) return;
-    let id: string | null = null, compose: string | null = null;
-    try { id = sessionStorage.getItem(TODO_OPEN_TASK_KEY); compose = sessionStorage.getItem("sa.todoCompose"); } catch { /* private mode */ }
-    try { sessionStorage.removeItem(TODO_OPEN_TASK_KEY); sessionStorage.removeItem("sa.todoCompose"); } catch { /* private mode */ }
-    if (id) { const t = all.find((x) => x.userTask?.id === id || x.key === id); if (t) go(t.key); }
+    let id: string | null = null, compose: string | null = null, qf: string | null = null;
+    try { id = sessionStorage.getItem(TODO_OPEN_TASK_KEY); compose = sessionStorage.getItem(TODO_COMPOSE_KEY); qf = sessionStorage.getItem(TODO_QUICK_FILL_KEY); } catch { /* private mode */ }
+    try { sessionStorage.removeItem(TODO_OPEN_TASK_KEY); sessionStorage.removeItem(TODO_COMPOSE_KEY); sessionStorage.removeItem(TODO_QUICK_FILL_KEY); } catch { /* private mode */ }
+    /* Tasks overview v1 — a pile's Open (`?pile=`): that pile's first task, as the list orders it; then the address is
+       put back to /todo, so the parameter is read once */
+    const pile = pileOf(new URLSearchParams(location.search).get(PILE_PARAM));
+    if (pile) {
+      const t = catSections.find((x) => x.id === pile)?.tasks[0];
+      if (t) openFromStart(t.key);
+      navigate(TODO_PATH, { replace: true });
+    }
+    /* a task asked for by key (the Corkboard, the search palette, the Tasks overview); its group opens with it */
+    if (id) {
+      const t = all.find((x) => x.userTask?.id === id || x.key === id);
+      if (t) { openFromStart(t.key); if (qf && t.key === QUICK_FILL_TASK) { setTab("todo"); setBatchView("table"); } }
+    }
     if (compose) { setMile(null); setAdding(true); }
-  }, [location.pathname, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.pathname, location.search, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
   /* To-do arrival v1 · Phase 3: is a task asked for — chosen already, or an arrival key waiting to be read? */
   const taskAsked = (): boolean => {
     if (selKey) return true;
@@ -1056,25 +1050,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
    * ring, a form for housekeeping, a real tick for the writer's own task. To-do arrival v1: one drawing for the row and
    * the run-through's discs; a disc (`cls` given) carries its own stage colours, as the row carries them for its glyph.
    */
-  const avatar = (t: WsTask, cls?: string) => {
-    const glyph = t.kind === "nudge" ? NUDGE_MARK : t.kind === "quiet" ? QUIET_MARK
-      : t.query ? <StatusDot status={t.query.status as QueryStatus} overrideSize={20} decorative /> : null;
-    const k = t.kind === "own" ? "own" : t.group === "house" ? "form" : glyph ? "glyph" : undefined;
-    const stage = cls ? wsStage(t) : null;
-    return (
-      <span className={cls ? `tws-av ${cls}` : "tws-av"} data-k={k} data-tws={cls ? undefined : "glyph"} aria-hidden="true"
-        data-tws58-stage={stage ?? undefined} style={cls ? stageVars(stage, t.query?.status) as React.CSSProperties | undefined : undefined}>
-        {k === "own" ? TICK : k === "form" ? FORM : glyph ?? initialsOf(t.agentName || t.title)}
-      </span>
-    );
-  };
+  /* Tasks overview v1: the glyph is wsShared's `taskGlyph` (moved), which the Tasks overview draws too */
+  const avatar = (t: WsTask, cls?: string) => taskGlyph(t, cls);
+
   /** `onOpen` (Where to start's "Then"): the same row, opening through it, with no quick actions and no list hook */
   const row = (t: WsTask, onOpen?: (key: string) => void) => {
     /* v3.1: a "Then" row is the list's row on its desk's own count */
     /* v3.1: a "Then" row on its desk's own count; v3.2: every row */
-    const fig = startFigure(t, countOf(t), now);
     const on = !!sel && sel.key === t.key && !adding;
-    const house = t.group === "house";
     /* v58: the query's stage, as custom properties the glyph's disc reads (none for an own task or housekeeping) */
     const stage = wsStage(t);
     /* To-do arrival v1: while "Where to start" shows, a row lights with its pile or its disc, and lights its disc */
@@ -1087,16 +1070,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         onMouseEnter={running ? () => setRunLight({ src: "task", key: t.key, group: t.group, keys: new Set([t.key]) }) : undefined}
         onMouseLeave={running ? () => setRunLight(null) : undefined}
         onClick={() => (onOpen ?? go)(t.key)} onKeyDown={(e) => { if (e.key === "Enter") (onOpen ?? go)(t.key); }} title={t.title}>
-        {avatar(t)}
-        <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
-        {house ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
-          /* To-do journeys v1 · Phase 1 — THE FIGURE IS A CHIP: "{n} days" in a pill; the second line ("waiting", "since your
-             reminder") is not drawn, and the whole wording is the chip's title and accessible name */
-          : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (
-              <span className="tws-du tjl-chip" data-tws="figure" data-late={fig.late ? "" : undefined} title={full} aria-label={full} role="img">
-                <span className="tws-du1" aria-hidden="true"><b>{f.n}</b>{f.unit ? <> <span>{f.unit}</span></> : null}</span>
-              </span>
-            ); })() : <span className="tws-du" data-tws="figure" />}
+        {/* Tasks overview v1: the glyph, the words and the chip are wsShared's `RowFace` (moved), which the overview draws too */}
+        <RowFace t={t} count={countOf(t)} nowMs={now} />
         {onOpen ? null : <span className="tws-qact">
           {/* To-do desks v1.1 · ruling 5 — Snooze only on the rows whose desks have it (send, own, housekeeping) */}
           {snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}

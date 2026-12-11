@@ -1,0 +1,65 @@
+/*
+ * Tasks overview v1 (design-refs/tasks-overview-v1) — `/todo/overview`. Desktop and tablet only (768px up).
+ * Ported from the ref: the greeting strip `.ostart` (`.ohello`, `.gm`), the pile sections `.ogrid` in their typewriter-
+ * heading form (`.gcard`, `.gb`, `.orows`, `.ofoot`, `.oadd`) and the full-width timeline's layout `.otl`. The navy
+ * header is the To-do list's own (todoWs56.css), with no drawing; the rows are the list's (`.tws-ti`).
+ * Faces and the navy are the app's; the greys, the rust and the hairlines are the ref's. Everything is under `.tov`.
+ */
+@media (min-width: 768px) {
+  .tov { --tov-quiet: #6b6058; --tov-mut: #8a8076; --tov-rust: #a4502f; padding-bottom: 40px; }
+
+  /* ── the navy header with no drawing: the title block takes the art's column, at the header's built height ── */
+  .qc151.tws56-hdw.tws56-noart > .qc1531-hd.tws56-hd { grid-template-columns: minmax(0, 1fr) auto; }
+  .tws56-hdw.tws56-noart .qc1531-main { min-height: calc(190px * 347 / 360); display: flex; flex-direction: column; justify-content: center; padding-left: 26px; }
+
+  /* ── a white card (the ref's `.ocard`) ── */
+  .tov .ocard { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -8px rgba(40, 50, 72, .22); }
+
+  /* ── the greeting strip ── */
+  .tov .ostart { margin-top: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; padding: 22px 26px 22px 28px; }
+  .tov .ohello { display: flex; align-items: center; gap: 20px; }
+  .tov .ohello .tsv-hi > h2 { margin: 0; font: normal 400 32px/1.15 var(--tw-type) !important; letter-spacing: -.01em !important; white-space: nowrap; color: var(--tw-ink); }
+  .tov .ohello .tsv-hi > p { margin: 10px 0 0; font: 17px var(--tw-serif); color: var(--tov-quiet); }
+  .tov .gm { position: relative; flex: none; width: 96px; height: 112px; }
+  .tov .gm::before { content: ""; position: absolute; left: 2px; right: 2px; top: 14px; height: 78px; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; background: #e4dccb; transform: rotate(-9deg); }
+  .tov .gm img { position: absolute; left: 50%; bottom: 0; height: 112px; width: auto; transform: translateX(-50%); }
+  .tov .ostart .tsv-first { margin-top: 0; }
+  .tov .ostart .tsv-first h6 { margin-bottom: 8px; }
+  .tov .ostart .tsv-fu { background: #f1f4f8; box-shadow: inset 0 0 0 1.5px #dbe4f1; }
+
+  /* ── the piles: six columns; each section's span is set inline (the first three share a row, the rest the next) ── */
+  .tov .ogrid { margin-top: 26px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 20px; }
+  .tov .ogrid .gcard { margin: 0; display: flex; flex-direction: column; min-width: 0; background: none; box-shadow: none; }
+  .tov .ogrid .gb { display: flex; align-items: baseline; gap: 12px; height: 40px; padding: 0 4px 6px; box-sizing: border-box; }
+  .tov .ogrid .gb .n { font: 400 26px var(--tw-type); color: var(--tw-ink); }
+  .tov .ogrid .gb b { font: 400 22px var(--tw-type); color: var(--tw-ink); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .tov .gb .op { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 600 14.5px var(--tw-serif); color: var(--sp-anthracite); }
+  .tov .gb .op svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tov .gb .op:hover { text-decoration: underline; }
+  .tov .gb .op:focus-visible { outline: 2px solid var(--tov-rust); outline-offset: 2px; }
+  .tov .orows { flex: 1; display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -10px rgba(40, 50, 72, .2); overflow: hidden; }
+  .tov .orows > .tws-ti { padding: 11px 14px 11px 16px; border-radius: 0; cursor: pointer; }
+  .tov .orows > .tws-ti + .tws-ti { box-shadow: inset 0 1px 0 #eee9e1; }
+  .tov .orows > .tws-ti:hover { background: #faf8f4; }
+  .tov .orows > .tws-ti:focus-visible { outline: 2px solid var(--tov-rust); outline-offset: -2px; }
+  .tov .ofoot { margin-top: auto; padding: 10px 16px 14px 57px; font: 14.5px var(--tw-serif); color: var(--tov-quiet); min-height: 44px; box-sizing: border-box; }
+  .tov .oadd { margin-top: auto; display: flex; gap: 10px; padding: 12px 14px 14px 16px; border-top: 1px solid #eee9e1; }
+  .tov .oadd input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #d6cdc0; font: 16px var(--tw-serif); color: var(--tw-ink); background: #fff; }
+  .tov .oadd input:focus-visible { outline: 2px solid var(--tov-rust); outline-offset: 1px; }
+  .tov .oadd input::placeholder { color: var(--tov-mut); }
+  .tov .tov-addb { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite);
+    font: 600 15px var(--tw-serif); cursor: pointer; }
+  .tov .tov-addb:focus-visible { outline: 2px solid var(--tov-rust); outline-offset: 2px; }
+
+  /* ── the timeline at the page's full width: its heading on the page in the typewriter face, the line on a card ── */
+  .tov .otl { margin-top: 26px; display: flex; flex-direction: column; }
+  .tov .otl .twn-tl.tsv-line { margin-top: 0; box-shadow: none; }
+  .tov .otl .twn-tl.tsv-line .twn-band { background: none; min-height: 40px; padding: 0 4px 6px; margin: 0; align-items: baseline;
+    font: 400 22px var(--tw-type) !important; color: var(--tw-ink) !important; letter-spacing: -.01em; }
+  .tov .otl .tsv-track { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -10px rgba(40, 50, 72, .2); }
+
+  /* ── day one and all caught up: the workspace's own states, on a white card under the header ── */
+  .tov .tov-calm { margin-top: 26px; display: flex; }
+  .tov .tov-fail { margin-top: 26px; }
+}
