@@ -2,6 +2,27 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Tasks overview v1, 11 Dec 2026 — branch `tasks-overview-v1` at 371d03c1b, NOT merged, NOT on dev yet; report reports/tasks-overview-v1/REPORT.md)
+
+**Supersedes the To-do welcome v1 section below wherever they disagree. Where to start is gone, and WsStart, `fitStart`, `START_DROPS` and RunOutline are deleted.**
+
+- **Tasks has three folder tabs: Overview (`/todo/overview`), To-do list (`/todo`), Corkboard.** The side menu's Tasks item lands on the Overview (workspaceNav `def: "overview"`). `/todo` is still the To-do list, so every old link works.
+- **The Overview** (overview/TasksOverview.tsx; CSS prefix `tov-`) has the navy WsHeader56 with no drawing (`art={false}`). Then: the greeting strip (Mentor, "Morning, {first}.", "{n} things need you today.", First up with "Start with {First} →"); one section per non-empty pile in the rail's order (`pilesInOrder`, wsShared), each with its next 3 rows in the list's face, "and {n} more" and "Open ›" (Your tasks ends in an add field); and the timeline at full width. Its day-one and "All caught up" states sit here.
+- **Links into the list:** `todoLinkTo` (lib/todoLinks): a task goes through the one-shot `TODO_OPEN_TASK_KEY`; a pile through `?pile=` (read once on arrival, then replaced with `/todo`).
+- **The To-do list is a workspace only.** It has the plain MaterialsPageHeader at the Materials placement: "To-do list", "{n} things to do[ for {book}][ · {k} done today]", then Quick fill (outlined) and "+ Add a task" (navy). It opens on the first task's desk, or on the task or pile the link named. Esc on a desk does nothing. The workspace is capped at **744px** (`todoWsOnly.css`); at 1512×982 that is 40px shorter than before. No desk among the piles' first desks newly scrolls there (housekeeping scrolled before too).
+- **The list's head** has three parts:
+  - the breakdown bar: 12px, one segment per pile, its share wide, in the reference's tints. A segment filters to its pile; the counts never narrow.
+  - "Showing {pile} only · Show all".
+  - "Group: {current}", which replaced the filter icon and its type/when chips; Manage your tags is at its foot.
+  There is no Sort control, because the list has one order.
+- **The desk bar** reads "{i} of {n}" before the days chip. n is the tray's row count (`seq`), the To do tab's number. The Done tab carries its count.
+- **"Thought of something else?" (ws/WsThought.tsx)** is drawn only where it fits whole: 48px clear of the workspace and 32px clear of the window's foot, by its own measured height (`thoughtFits`). It is placed by measurement, absolute in `.tws-root`.
+  - A task is always dated, through `addUserTask({ text, dueDate })`, with DatePick in an AnchoredPanel.
+  - A note goes through `addUserTask({ text })` with no date, so it lands on the Corkboard.
+  - Undo is `deleteUserTask`, and puts back the words, the choice and the date.
+  - The limit is the reference's 80; the app had none of its own.
+- Locks: `tests/e2e/tasksOverview.measure.ts`, A1–A4, B1–B2, C1–C2, D1–D4 (25 readings); `overview/tasksOverviewSmoke.test.tsx`; `ws/wsThought.test.tsx`.
+
 ## Current state (To-do welcome v1, 5 Dec 2026 — branch `todo-welcome-v1`, on dev, NOT merged; report reports/todo-welcome-v1/REPORT.md)
 
 Nick's rulings, 5 Dec ("to-do opens and throws the user in too quickly… help it feel more like a welcome"):

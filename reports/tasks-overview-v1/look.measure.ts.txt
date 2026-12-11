@@ -1,0 +1,116 @@
+/**
+ * Tasks overview v1 — a LOOK, not a lock: screenshots of the Overview and the To-do list at the four sizes the report
+ * shows, and the numbers each page draws, written to TOV_OUT (default the session scratchpad; the repo is public).
+ * EMULATOR ONLY: npm run e2e:emu -- tests/e2e/tasksOverviewLook.measure.ts --project=measure --workers=1
+ * TOV_STATES=1 adds "All caught up" and "day one": it DELETES the harness account's documents in the local emulator
+ * (127.0.0.1:8085 only; the run imports its snapshot and exports nothing, so the next run starts whole again).
+ */
+import { test } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { openRoute } from "./measure";
+
+test.describe.configure({ mode: "serial" });
+test.setTimeout(900_000);
+
+const DIR = process.env.TOV_OUT ?? "/private/tmp/claude-501/s/372691126557/scratchpad/tov";
+const TAG = process.env.TOV_TAG ?? "look";
+mkdirSync(DIR, { recursive: true });
+const SIZES = (process.env.TOV_SIZES ?? "1512x982").split(",").map((s) => { const [w, h] = s.split("x").map(Number); return { width: w, height: h }; });
+const out: Record<string, unknown> = {};
+
+for (const vp of SIZES) {
+  test(`look ${vp.width}x${vp.height}`, async ({ page }) => {
+    const errs: string[] = [];
+    page.on("pageerror", (e) => errs.push(String(e)));
+    await openRoute(page, "/todo/overview", vp);
+    await page.waitForTimeout(2500);
+    const ov = await page.evaluate(() => {
+      const root = [...document.querySelectorAll<HTMLElement>('[data-tov="page"]')].find((e) => e.getBoundingClientRect().width > 0);
+      const r = (el: Element | null | undefined) => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
+      return {
+        found: !!root,
+        title: root?.querySelector('[data-tws54="title"]')?.textContent ?? null,
+        img: root?.querySelectorAll('[data-tws="header"] img').length ?? null,
+        piles: [...(root?.querySelectorAll<HTMLElement>("[data-tov-pile]") ?? [])].map((p) => ({ id: p.dataset.tovPile, n: p.querySelector('[data-tov="count"]')?.textContent, rows: p.querySelectorAll("[data-tov-row]").length, box: r(p) })),
+        start: r(root?.querySelector('[data-tov="start"]')),
+        timeline: r(root?.querySelector('[data-tov="timeline"]')),
+        state: root?.querySelector('[data-tov="empty"]') ? "empty" : root?.querySelector('[data-tov="caught-up"]') ? "caught-up" : "run",
+        tabs: [...document.querySelectorAll<HTMLElement>("[role=tab], .ws-tab, [data-ws-tab]")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.textContent?.trim()).slice(0, 8),
+      };
+    });
+    await page.screenshot({ path: `${DIR}/${TAG}-overview-${vp.width}x${vp.height}.png` });
+    await page.screenshot({ path: `${DIR}/${TAG}-overview-${vp.width}x${vp.height}-full.png`, fullPage: true });
+    await openRoute(page, "/todo", vp);
+    await page.waitForTimeout(2500);
+    const td = await page.evaluate(() => {
+      const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().width > 0 && !e.matches('[data-tov="page"]'));
+      const r = (el: Element | null | undefined) => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
+      return {
+        ws: r(root?.querySelector('[data-tws="workspace"]')),
+        deskTitle: root?.querySelector('[data-tws="desk-title"]')?.textContent ?? null,
+        start: !!root?.querySelector('[data-twa="title"]'),
+        header: r(root?.querySelector('[data-tws="header"], [data-mph="header"]')),
+      };
+    });
+    await page.screenshot({ path: `${DIR}/${TAG}-todo-${vp.width}x${vp.height}.png` });
+    out[`${vp.width}x${vp.height}`] = { ov, td, errs };
+    writeFileSync(`${DIR}/${TAG}.json`, JSON.stringify(out, null, 2));
+  });
+}
+
+const EMU = "http://127.0.0.1:8085/v1/projects/demo-scriptally/databases/(default)/documents";
+const UID = "LS4ymFFCEvhN82advZQJ5zkr7sv2"; // the harness account (tests/emulator-seed/harness.json)
+const H = { Authorization: "Bearer owner" };
+async function wipe(keep: readonly string[]): Promise<Record<string, number>> {
+  const ids = await (await fetch(`${EMU}/users/${UID}:listCollectionIds`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ pageSize: 100 }) })).json() as { collectionIds?: string[] };
+  const gone: Record<string, number> = {};
+  for (const c of ids.collectionIds ?? []) {
+    if (keep.includes(c)) continue;
+    gone[c] = 0;
+    for (let i = 0; i < 50; i++) {
+      const j = await (await fetch(`${EMU}/users/${UID}/${c}?pageSize=300`, { headers: H })).json() as { documents?: { name: string }[] };
+      if (!j.documents?.length) break;
+      for (const d of j.documents) { await fetch(`http://127.0.0.1:8085/v1/${d.name}`, { method: "DELETE", headers: H }); gone[c]++; }
+    }
+  }
+  return gone;
+}
+if (process.env.TOV_STATES) {
+  for (const st of [{ tag: "caught-up", keep: ["agents", "manuscripts", "versions", "packages", "submissionPackages", "tags", "notes"] }, { tag: "day-one", keep: ["manuscripts"] }] as const) {
+    test(`state ${st.tag}`, async ({ page }) => {
+      const gone = await wipe(st.keep);
+      const shots: Record<string, unknown> = { gone };
+      for (const vp of (process.env.TOV_STATE_SIZES ?? "1512x982,3425x1283").split(",").map((x) => { const [w, h] = x.split("x").map(Number); return { width: w, height: h }; })) {
+        await openRoute(page, "/todo/overview", vp);
+        await page.waitForTimeout(2500);
+        shots[`ov ${vp.width}`] = await page.evaluate(() => { const r = [...document.querySelectorAll<HTMLElement>('[data-tov="page"]')].find((e) => e.getBoundingClientRect().width > 0); return r?.querySelector('[data-tov="empty"]') ? "empty" : r?.querySelector('[data-tov="caught-up"]') ? "caught-up" : "run"; });
+        await page.screenshot({ path: `${DIR}/${TAG}-${st.tag}-overview-${vp.width}x${vp.height}.png` });
+        await openRoute(page, "/todo", vp);
+        await page.waitForTimeout(2500);
+        await page.screenshot({ path: `${DIR}/${TAG}-${st.tag}-todo-${vp.width}x${vp.height}.png` });
+      }
+      out[st.tag] = shots;
+      writeFileSync(`${DIR}/${TAG}.json`, JSON.stringify(out, null, 2));
+    });
+  }
+}
+
+/* TOV_DESKS=1: at 1512x982, each pile's first desk — does its questions column scroll, and would it with 40px more
+   (the workspace was 784px tall there before the 744px cap)? */
+if (process.env.TOV_DESKS) {
+  test("desks scroll at 1512x982", async ({ page }) => {
+    const res: Record<string, unknown> = {};
+    for (const pile of ["wait", "nudge", "quiet", "yours", "house"]) {
+      await openRoute(page, `/todo?pile=${pile}`, { width: 1512, height: 982 });
+      await page.waitForTimeout(2500);
+      res[pile] = await page.evaluate(() => {
+        const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => e.getBoundingClientRect().width > 0 && !e.matches('[data-tov="page"]'));
+        const wq = root?.querySelector<HTMLElement>(".tws-wq");
+        const title = root?.querySelector('[data-tws="desk-title"]')?.textContent ?? null;
+        return wq ? { title, sh: wq.scrollHeight, ch: wq.clientHeight, scrolls: wq.scrollHeight > wq.clientHeight + 2, wouldAt784: wq.scrollHeight > wq.clientHeight + 40 + 2 } : { title, wq: null };
+      });
+    }
+    out.desks = res;
+    writeFileSync(`${DIR}/${TAG}.json`, JSON.stringify(out, null, 2));
+  });
+}
