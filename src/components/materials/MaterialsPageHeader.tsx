@@ -36,15 +36,18 @@ export interface MaterialsPageHeaderProps {
   /** extra attributes for the header element (probes) */
   attrs?: Record<string, string>;
   titleRef?: React.Ref<HTMLHeadingElement>;
+  /** Materials shelves v1: the actions as given, in place of `primary`/`secondary` (the Materials page's "+ Add material"
+   *  and its menu, which sits under the button) */
+  actions?: React.ReactNode;
 }
 
-export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, lineNode, className, primary, secondary, attrs, titleRef }) => (
+export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, lineNode, className, primary, secondary, attrs, titleRef, actions }) => (
   <header className={className ? `mph ${className}` : "mph"} data-mph="header" {...attrs}>
     <div className="mph-t">
       <h1 ref={titleRef} className="mph-h" data-mph="title" tabIndex={-1}>{title}</h1>
       {lineNode ? <p className="mph-l" data-mph="line">{lineNode}</p> : line ? <p className="mph-l" data-mph="line">{line}</p> : null}
     </div>
-    {primary || secondary ? (
+    {actions ? <div className="mph-a">{actions}</div> : primary || secondary ? (
       <div className="mph-a">
         {secondary ? <button type="button" className="mph-b mph-b--o" data-mph={secondary.probe ?? "secondary"} disabled={secondary.disabled} onClick={secondary.onClick}>{secondary.label}</button> : null}
         {primary ? <button type="button" className="mph-b mph-b--p" data-mph={primary.probe ?? "primary"} disabled={primary.disabled} onClick={primary.onClick}>{primary.label}</button> : null}

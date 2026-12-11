@@ -10,7 +10,8 @@ export const BOOK = {
   pitch: "Elevator pitch",
   details: "Details",
   openSynopses: "Open synopses",
-  synopsesPath: "/materials/synopses",
+  /* Materials shelves v1 (11 Dec): the Synopses shelf of the Materials page (the old page redirects there too) */
+  synopsesPath: "/materials/library#synopses",
 } as const;
 
 /**
@@ -24,6 +25,5 @@ export const readAloudSeconds = (words: number): number => (words > 0 ? Math.max
 export const pitchFootLine = (words: number): string =>
   `${words} ${words === 1 ? "word" : "words"} · about ${readAloudSeconds(words)} seconds read aloud`;
 
-/** "Your synopses are kept with your materials. You have {n} saved." — {n} counts every synopsis saved for the book,
- *  retired ones included (they are kept too) */
+/** "Your synopses are kept with your materials. You have {n} saved." — {n} counts the book's live synopses (not retired ones) */
 export const synopsesLine = (n: number): string => `Your synopses are kept with your materials. You have ${n} saved.`;

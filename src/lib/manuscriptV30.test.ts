@@ -23,7 +23,7 @@ describe("MS30-R the book's rules", () => {
     expect(synopsesLine(2)).toBe("Your synopses are kept with your materials. You have 2 saved.");
     expect(synopsesLine(0)).toBe("Your synopses are kept with your materials. You have 0 saved.");
     expect(BOOK.openSynopses).toBe("Open synopses");
-    expect(BOOK.synopsesPath).toBe("/materials/synopses");
+    expect(BOOK.synopsesPath).toBe("/materials/library#synopses"); /* Materials shelves v1: the Synopses shelf */
     expect(BOOK.addLogline).toBe("Add your logline");
   });
 });

@@ -26,9 +26,6 @@ import { AgentsRoute, DiscoverRoute } from "./components/agents/phone/AgentsRout
 import { AnalyticsRoute, GoalsRoute, YouRoute, HelpRoute, ManuscriptRoute, PackagesRoute, PlansRoute, ResponsesRoute, SettingsRoute } from "./components/phone/pages/PageRoutes";
 import { PACKAGES_PATH, packagesRedirectFor } from "./lib/packagesRoute";
 import { DiaryLab } from "./components/dashboard/DiaryLab";
-import { ComparableTitlesPage } from "./components/manuscripts/ComparableTitlesPage";
-import { QueryLettersPage } from "./components/letters/QueryLettersPage";
-import { SynopsesPage } from "./components/synopses/SynopsesPage";
 import { MaterialsLock } from "./components/letters/MaterialsLock";
 import { MaterialsOverviewPage } from "./components/materials/overview/MaterialsOverviewPage";
 import { ImportPage } from "./components/import/ImportPage";
@@ -74,6 +71,9 @@ import { closeAgentCard } from "./lib/agentCardStore";
 import { PhoneSectionLanding, phoneSectionFor } from "./components/phone/PhoneSectionLanding";
 import { desktopV5Redirect, phoneV5Redirect } from "./lib/phoneV5";
 import { MaterialsRoute } from "./components/phone/v5/MaterialsV5";
+import { QueryLettersPage } from "./components/letters/QueryLettersPage";
+import { MaterialsLibraryPage } from "./components/materials/library/MaterialsLibraryPage";
+import { LIBRARY_PATH, libraryRedirectFor } from "./lib/materialsLibrary";
 import { PhoneMaterialsHost } from "./components/phone/materials/PhoneMaterialsHost";
 import { StatusDotDemo } from "./components/StatusDotDemo";
 import { PlansPage } from "./components/PlansPage";
@@ -586,6 +586,11 @@ function AppContent() {
      (`/queries/all`, `/materials`) send a computer where it went before they existed. */
   const v5Redirect = isPhoneNow ? phoneV5Redirect(path, location.search, location.hash) : desktopV5Redirect(path, location.search);
   if (v5Redirect) return <Navigate to={v5Redirect} replace />;
+  /* Materials shelves v1 (11 Dec; brief 2): on a computer, the three pages the Materials page replaced — Query letters,
+     Synopses, Comparable titles — land on its shelf, with their query string (`?syn=` opens that synopsis there; `?new=1`
+     becomes `?new={shelf}`, the shelf's add journey). The phone's addresses are untouched (phoneV5Redirect above). */
+  const libraryRedirect = isPhoneNow ? null : libraryRedirectFor(path, location.search);
+  if (libraryRedirect) return <Navigate to={libraryRedirect} replace />;
   const phoneSection = isPhoneNow ? phoneSectionFor(path) : null;
   if (phoneSection) return <Navigate to={`/manuscripts${location.search}#${phoneSection}`} replace />;
   /* (Phone app v3 sent `/todo` to Today and `/materials/letters` to the book page on a phone. Phone app v5: To do is a
@@ -659,12 +664,12 @@ function AppContent() {
   const queriesPackages = path === PACKAGES_PATH;
   const todoPage = todoPageForPath(path);
   const agentsDiscover = path === "/agents/discover";
-  const manuscriptsComps = path === "/manuscripts/comps";
   /* Materials overview v1 (4 Dec): bare `/materials` on a computer is the Overview; on a phone it stays the dock's
      Materials tab (MaterialsRoute, in the "materials" stage below) */
   const materialsOverview = routeBase(path) === "/materials" && !isPhoneNow;
-  /* Synopses v1 (9 Dec): its own Materials page on a computer; on a phone `/materials/*` stays the dock's Materials tab */
-  const materialsSynopses = path === "/materials/synopses" && !isPhoneNow;
+  /* Materials shelves v1 (11 Dec): the Materials page — four shelves — on a computer; on a phone `/materials/*` stays the
+     dock's Materials tab */
+  const materialsLibrary = path === LIBRARY_PATH && !isPhoneNow;
   const manuscriptsVersions = path === "/manuscripts/versions";
 
   return (
@@ -733,7 +738,7 @@ function AppContent() {
 
         {/* Responses v2 (15 Oct) — every agent answer for the book in scope. A flowing page in the shared grid. */}
         <StagePage name="packages" active={queriesPackages} layout="fill" clip>
-          <MaterialsLock page="packages"><PackagesRoute active={queriesPackages} onNavigate={handleNavigate} /></MaterialsLock>
+          <MaterialsLock page="packages" desktop={!isPhoneNow}><PackagesRoute active={queriesPackages} onNavigate={handleNavigate} /></MaterialsLock>
         </StagePage>
         <StagePage name="responses" active={queriesResponses} layout="fill" clip>
           <ResponsesRoute onNavigate={handleNavigate} routeActive={queriesResponses} />
@@ -791,10 +796,11 @@ function AppContent() {
             together and centred the lot. Measured at 2400px against the built stylesheet:
             Contact list (no variant) 2400, Discover (`work`) 1600, Manuscripts (`read`)
             1200 — four width regimes across six pages that share two tokens. */}
-        <StagePage name={manuscriptsComps ? "comps" : manuscriptsVersions ? "versions" : "manuscripts"} active={routeKey === "manuscripts"} layout="fill">
-          {manuscriptsComps ? (
-            <MaterialsLock page="comps"><ComparableTitlesPage onNavigate={handleNavigate} /></MaterialsLock>
-          ) : (
+        {/* Materials shelves v1 (11 Dec): /manuscripts/comps is no longer drawn here — a computer's goes to the Materials
+            page's Comparable titles shelf, a phone's to its Materials tab (both redirect above). ComparableTitlesPage
+            stays in the tree and draws that shelf. */}
+        <StagePage name={manuscriptsVersions ? "versions" : "manuscripts"} active={routeKey === "manuscripts"} layout="fill">
+          {
             /* Manuscripts v12 (25 Sep): the route renders `ManuscriptPage` — one manuscript. `AllManuscripts` is a
                locked file and stays in the tree, unrouted.
                ⚠️ MANUSCRIPT v30 (11 Dec): /manuscripts and /manuscripts/versions are the SAME element here — the
@@ -804,25 +810,30 @@ function AppContent() {
               onNavigate={handleNavigate}
               openId={manuscriptView}
               view={manuscriptsVersions ? "versions" : "book"}
-              active={routeKey === "manuscripts" && !manuscriptsComps}
+              active={routeKey === "manuscripts"}
             />
-          )}
+          }
         </StagePage>
 
         {/* Sidebar materials v1 (6 Nov) — the Materials section's own route. Query letters is a placeholder until the
             Query letters pack; Comparable titles and Submission packages keep their old addresses. */}
         {/* Phone app v5: below 768px `/materials` is the dock's Materials tab (MaterialsRoute chooses by width) */}
-        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview && !materialsSynopses}>
-          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview && !materialsSynopses} /></MaterialsLock></MaterialsRoute>
+        {/* Materials shelves v1 (11 Dec): on a computer this slot draws nothing now — /materials/letters and
+            /materials/synopses redirect to the Materials page's shelves, which are QueryLettersPage and SynopsesPage in
+            shelf mode (one instance each: SynopsesPage's packages model runs a one-time migration that must not run
+            twice, and a second letters page would double its listeners and ids). Below 768px it is still the phone's
+            Materials tab: MaterialsRoute draws MaterialsV5 there and never its children, which are unchanged. */}
+        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview && !materialsLibrary}>
+          {isPhoneNow ? <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials"} /></MaterialsLock></MaterialsRoute> : null}
         </StagePage>
-        {/* Synopses v1 (9 Dec; design-refs/packages-synopses-v69/, the Synopses tab): the same gate as Query letters */}
-        <StagePage name="synopses" active={materialsSynopses} layout="fill" clip>
-          <MaterialsLock page="synopses"><SynopsesPage active={materialsSynopses} /></MaterialsLock>
+        {/* Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, brief 2): the Materials page, four shelves */}
+        <StagePage name="materials-library" active={materialsLibrary}>
+          <MaterialsLock page="library" desktop={!isPhoneNow}><MaterialsLibraryPage active={materialsLibrary} onNavigate={handleNavigate} /></MaterialsLock>
         </StagePage>
         {/* Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html): the section's index on a computer.
             The same gate as the pages it leads to (read-only on Free). */}
         <StagePage name="materials-overview" active={materialsOverview}>
-          <MaterialsLock page="overview"><MaterialsOverviewPage active={materialsOverview} /></MaterialsLock>
+          <MaterialsLock page="overview" desktop={!isPhoneNow}><MaterialsOverviewPage active={materialsOverview} /></MaterialsLock>
         </StagePage>
 
         {/* Secondary pages mount on demand (same lifecycle as the old conditional render).

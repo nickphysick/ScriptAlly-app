@@ -2,6 +2,7 @@
 
 ## Current state
 
+- **Materials shelves v1 (11 Dec, branch `materials-shelves-v1`, NOT merged): Materials is Overview · Manuscript · Materials · Submission packages; one "Materials" row replaces Query letters, Synopses and Comparable titles; with `MATERIALS_ALL_OPEN` on, no Materials page carries a PRO mark and the rail's Materials row opens the Overview for every plan.** Detail: docs/decisions/packages-materials.md.
 - **Manuscript foot v1 (6 Dec, branch `manuscript-foot-v1`, NOT merged): the foot reads Feedback, hairline, manuscript, account in fixed slots identical in both states; the manuscript tile is navy with typewriter initials; its menu is a book card in the Quick actions frame.** Section below. It supersedes sidebar layout v1's foot order and heights, its cream tile, and the sidebar's use of the house menu language for the manuscript menu.
 - **Materials overview v1 (4 Dec, branch `materials-overview-v1`, NOT merged): Materials opens on its Overview; the rail panel groups the pages under plain labels with plain tallies.** Section below.
 - **Sidebar layout v1 (28 Nov, branch `sidebar-layout-v1`, NOT merged): one grid for the rail and the expanded sidebar, one order (pages, then a foot of manuscript · Feedback · account), the manuscript tile in place of the spine, the rail's hover panels restyled, the hawk opens the sidebar.** Section below. It supersedes manuscript spine v1 and parts of shell rail menu v1 (offsets, timings, "no icons, no counts").

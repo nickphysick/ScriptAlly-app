@@ -22,10 +22,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../lib/db";
 import { readOnly } from "../../lib/entitlements";
+import { materialsLocked } from "../../lib/materialsOpen";
 import type { ProFeature } from "../../lib/planRules";
 import "./materialsLock.css";
 
-export type MaterialsPage = "letters" | "synopses" | "comps" | "packages" | "overview" | "scout";
+export type MaterialsPage = "letters" | "synopses" | "comps" | "packages" | "overview" | "library" | "scout";
 
 /**
  * PLAN RULES v1 — PRO WORK ON FREE IS READ-ONLY, NOT LOCKED AWAY. On Query letters, Comparable titles and Submission
@@ -33,7 +34,7 @@ export type MaterialsPage = "letters" | "synopses" | "comps" | "packages" | "ove
  * and one line says so with a "See Pro plans" link. Nothing is deleted. The Scout is different: it is not the writer's
  * own work, so a Free writer gets the lock card, not a read-only view of it.
  */
-export const READ_ONLY_LINE: Record<"letters" | "synopses" | "comps" | "packages" | "overview", string> = {
+export const READ_ONLY_LINE: Record<"letters" | "synopses" | "comps" | "packages" | "overview" | "library", string> = {
   letters: "Your query letters are kept and readable on Free. Writing and editing them is part of Pro.",
   /* Synopses v1 (9 Dec): the same plans as Query letters, in the same words */
   synopses: "Your synopses are kept and readable on Free. Writing and editing them is part of Pro.",
@@ -41,6 +42,9 @@ export const READ_ONLY_LINE: Record<"letters" | "synopses" | "comps" | "packages
   packages: "Your submission packages are kept and readable on Free. Building and editing them is part of Pro.",
   /* Materials overview v1 (4 Dec): the Overview takes the same gate as the pages it leads to */
   overview: "Your materials are kept and readable on Free. Adding and editing them is part of Pro.",
+  /* Materials shelves v1 (11 Dec): the Materials page holds letters, comps, synopses and supplementary materials, so it
+     says what the Overview says (shown only if MATERIALS_ALL_OPEN is turned off) */
+  library: "Your materials are kept and readable on Free. Adding and editing them is part of Pro.",
 };
 
 export const LOCK_COPY: Record<"scout", { h: string; body: string; free: string }> = {
@@ -87,12 +91,14 @@ export const MaterialsLockGate: React.FC<{ page: MaterialsPage; locked: boolean;
   );
 };
 
-const FEATURE: Record<MaterialsPage, ProFeature> = { overview: "letters", letters: "letters", synopses: "letters", comps: "comps", packages: "packages", scout: "scout" };
+const FEATURE: Record<MaterialsPage, ProFeature> = { overview: "letters", letters: "letters", synopses: "letters", comps: "comps", packages: "packages", library: "letters", scout: "scout" };
 
 /** The gate with the signed-in writer's entitlement (plan rules v1: the one resolver). Founding writers, paid Pro and
  *  trial accounts never see it. The nav's Pro mark for the same page (`navLockedFor`) is the same answer. */
-export const MaterialsLock: React.FC<{ page: MaterialsPage; children: React.ReactNode }> = ({ page, children }) => {
+export const MaterialsLock: React.FC<{ page: MaterialsPage; desktop?: boolean; children: React.ReactNode }> = ({ page, desktop = false, children }) => {
   const { entitlement } = useScriptAllyDb();
-  const locked = readOnly(entitlement, FEATURE[page]);
+  /* Materials shelves v1 (Nick's correction 2): while MATERIALS_ALL_OPEN is on, a computer's Materials pages are open to
+     every account — the lock is not applied. The phone passes no `desktop`, so its lock is today's. The Scout keeps its. */
+  const locked = materialsLocked(readOnly(entitlement, FEATURE[page]), page, desktop);
   return <MaterialsLockGate page={page} locked={locked}>{children}</MaterialsLockGate>;
 };

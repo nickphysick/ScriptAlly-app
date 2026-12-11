@@ -237,7 +237,7 @@ const VersionForm: React.FC<{ model: Pk26Model; parentId: string | null; go: (v:
           <label><span>Name</span><input className="p6-id-ldName" value={name} placeholder="e.g. Tighter first chapter" onChange={(e) => setName(e.target.value)} /></label>
           <label><span>What changed <em>shown in your lists and packages</em></span><input className="p6-id-ldSum" value={change} placeholder="e.g. Trimmed chapter one" onChange={(e) => setChange(e.target.value)} /></label>
         </div>
-        <p className="p6-cp-n">The full history, and who has which version, is on the Versions page.</p>
+        <p className="p6-cp-n">The full history, and who has which version, is on Versions, on the Manuscript page.</p>
       </div>
       <div className="p6-df"><span className="p6-dfn" /><div className="p6-bt"><button type="button" className="p6-cx-b p6-g" onClick={() => go(null)}>Cancel</button><button type="button" className="p6-cx-b p6-p" onClick={() => void save()}>Save version</button></div></div>
     </>

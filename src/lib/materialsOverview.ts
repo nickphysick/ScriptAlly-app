@@ -182,14 +182,22 @@ export const SAMPLE_ROWS = 3;
 export function materialsTallies(
   manuscripts: readonly Manuscript[], ms: Manuscript | null,
   materials: readonly ManuscriptVersion[], packages: readonly SubmissionPackage[],
-): { manuscripts: number; versions: number; letters: number; comps: number; packages: number } {
+): { manuscripts: number; versions: number; letters: number; comps: number; packages: number; library: number } {
   const msId = ms?.id ?? "";
+  const mats = materials.filter((m) => m.manuscriptId === msId);
+  const letters = ms ? lettersFor(msId, mats).filter(isLiveLetter).length : 0;
+  const comps = ms ? manuscriptComps(ms).length : 0;
+  /* the Overview's own synopses and extras counts (selectMaterialsOverview 3c, 3d) */
+  const synopses = ms ? mats.filter((m) => m.componentType === ComponentType.SYNOPSIS && (m.status ?? "Active") !== "Retired").length : 0;
+  const extras = ms ? (ms.extras ?? []).filter((x) => (x.name ?? "").trim()).length : 0;
   return {
     manuscripts: manuscripts.length,
     versions: readVersions(ms).filter((v) => !v.archived).length,
-    letters: ms ? lettersFor(msId, materials.filter((m) => m.manuscriptId === msId)).filter(isLiveLetter).length : 0,
-    comps: ms ? manuscriptComps(ms).length : 0,
+    letters,
+    comps,
     packages: packages.filter((p) => p.manuscriptId === msId && isLivePkg(p)).length,
+    /* Materials shelves v1: the Materials page's four shelves together */
+    library: letters + comps + synopses + extras,
   };
 }
 

@@ -61,7 +61,9 @@ describe("shell nav v3 — the nav's Pro marks", () => {
     const h = render("/manuscripts/versions");
     expect(taggedHeads(h)).toEqual([]);
     /* Manuscript v30: no Versions row — its tag is the Manuscript page's "Versions" segment now (v30/MsSwitch) */
-    expect(taggedRows(h)).toEqual(["Discover", "Materials overview", "Query letters", "Synopses", "Comparable titles", "Submission packages"]);
+    /* Materials shelves v1 (Nick's correction 2): MATERIALS_ALL_OPEN takes the tag off Overview, Materials and Submission
+       packages; the Scout keeps its (materialsOpenOff.test.tsx proves the tags return with it off) */
+    expect(taggedRows(h)).toEqual(["Discover"]);
     expect(h).not.toContain("wsr-pro");
   });
 
@@ -91,8 +93,8 @@ describe("shell nav v3 — the rail is five places", () => {
     expect(h).not.toContain("wsm-");
   });
 
-  it("SNV3-R2 on each of the fifteen pages the right row is lit, and only that one", () => {
-    expect(NAV_PATHS).toHaveLength(15); /* Synopses v1; Manuscript v30: − Versions (a view of the Manuscript page); Tasks overview v1: + /todo/overview — measured on the rendered side menu: the Dashboard row + 14 hover-menu pages */
+  it("SNV3-R2 on each of the thirteen pages the right row is lit, and only that one", () => {
+    expect(NAV_PATHS).toHaveLength(13); /* Manuscript v30: − Versions; Tasks overview v1: + /todo/overview; Materials shelves v1: three pages become one */
     for (const [path, sec] of NAV_PATHS) {
       const lit = railRows(render(path)).filter((m) => /\bwsr-on\b/.test(m[1])).map((m) => m[2]);
       expect(lit, path).toEqual([sec]);
@@ -113,13 +115,15 @@ describe("shell nav v3 — the rail is five places", () => {
     for (const r of rows) expect(r.props["data-tip"], String(r.props["data-go"])).toBeUndefined();
   });
 
-  it("SNV3-R5 the Materials row sends a writer with Materials locked to /manuscripts", () => {
+  it("SNV3-R5 the Materials row sends a Free writer to the Overview while MATERIALS_ALL_OPEN is on (no page is marked)", () => {
     const went: string[] = [];
     const locked = navLockedFor(ent("free"));
     const el = SidebarRailView(railProps({ locked, onGo: (p: string) => went.push(p) })) as React.ReactElement;
     const btn = findButtons(el).find((b) => b.props["data-go"] === "materials")!;
     (btn.props.onClick as () => void)();
-    expect(went).toEqual(["/manuscripts"]);
+    /* Materials shelves v1: with the constant off it is /manuscripts again (materialsOpenOff.test.tsx: the marks return,
+       and railTargetFor skips a marked page) */
+    expect(went).toEqual(["/materials"]);
     const open: string[] = [];
     const el2 = SidebarRailView(railProps({ onGo: (p: string) => open.push(p) })) as React.ReactElement;
     (findButtons(el2).find((b) => b.props["data-go"] === "materials")!.props.onClick as () => void)();

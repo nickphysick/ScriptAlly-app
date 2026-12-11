@@ -62,7 +62,7 @@ describe("shell nav v3 — the tab strip", () => {
         n++;
       }
     }
-    expect(n).toBe(14); /* materials overview v1: + the Overview; Synopses v1: + Synopses; Manuscript v30: − Versions; Tasks overview v1: + the Tasks Overview — measured on the rendered tab strips */
+    expect(n).toBe(12); /* materials overview v1: + the Overview; Manuscript v30: − Versions; Tasks overview v1: + the Tasks Overview; Materials shelves v1: three pages become one */
   });
 
   it("SNV3-T2 no group label in the bar on any page, off-nav ones included", () => {
@@ -86,19 +86,20 @@ describe("shell nav v3 — the tab strip", () => {
 
   it("SNV3-T4 (shell tabs v2) the current tab carries both curves wherever it stands — the first tab is inset 24px now", () => {
     const fil = (h: string) => ({ r: (strip(h).match(/class="ws-ftfl"/g) ?? []).length, l: (strip(h).match(/class="ws-ftfl-l"/g) ?? []).length });
-    expect(fil(render("/materials/letters"))).toEqual({ r: 1, l: 1 });
+    expect(fil(render("/materials/library"))).toEqual({ r: 1, l: 1 });
     expect(fil(render("/dashboard"))).toEqual({ r: 1, l: 1 });
-    expect(fil(render("/manuscripts/comps"))).toEqual({ r: 1, l: 1 });
     expect(fil(render("/manuscripts"))).toEqual({ r: 1, l: 1 });
   });
 
-  it("SNV3-T5 a locked page's tab carries the small PRO tag after its name", () => {
+  it("SNV3-T5 a locked page's tab carries the small PRO tag after its name — none in Materials while MATERIALS_ALL_OPEN is on", () => {
     user.founding = false;
     try {
       const s = strip(render("/manuscripts"));
       const locked = [...s.matchAll(/<button[^>]*data-tab="([^"]+)"(?:(?!<\/button>).)*?<\/button>/gs)].filter((m) => m[0].includes("ws-ftpro")).map((m) => m[1]);
       /* Manuscript v30: no Versions tab; Versions' own gate is the Manuscript page's segment */
-      expect(locked).toEqual(["m-overview", "m-letters", "m-syn", "m-comps", "q-pkg"]);
+      /* Materials shelves v1 (Nick's correction 2): no PRO tag on Overview, Materials or Submission packages; with the
+         constant off they return (materialsOpenOff.test.tsx) */
+      expect(locked).toEqual([]);
     } finally { user.founding = true; }
     expect(strip(render("/manuscripts"))).not.toContain("ws-ftpro");
   });

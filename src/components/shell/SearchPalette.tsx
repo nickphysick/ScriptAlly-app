@@ -11,6 +11,7 @@
  * Everything it searches is already in memory (DbProvider subscribes on every route), so there is no debounce, no
  * loading state and no fetch. Matching, grouping and highlighting are the pure `lib/searchPalette` core.
  */
+import { shelfPath } from "../../lib/materialsLibrary";
 import { createPortal } from "react-dom";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Plus, Reply, UserPlus, Send, LayoutGrid, Settings, HelpCircle, Book } from "lucide-react";
@@ -188,8 +189,8 @@ export const SearchPalette: React.FC<SearchPaletteProps> = ({
         break;
       /* no way to bring a note forward from outside the Corkboard: its page */
       case "note": onNavigatePath("/todo/corkboard"); break;
-      /* the Letters page holds its selection in local state: its page */
-      case "letter": onNavigatePath("/materials/letters"); break;
+      /* the letters shelf holds its selection in local state: the Materials page, at its Query letters shelf */
+      case "letter": onNavigatePath(shelfPath("letters")); break;
       /* the Packages page's own deep link (?pkg=) */
       case "package": onNavigatePath(`${PACKAGES_PATH}?pkg=${encodeURIComponent(run.packageId)}`); break;
       case "help": onNavigatePath(articleHref(run.slug)); break;

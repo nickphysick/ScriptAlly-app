@@ -47,6 +47,8 @@ import { useScriptAllyDb } from "../../lib/db";
 import { Syn1Perf } from "./Syn1Perf";
 import { EXPLAINER_ART } from "../letters/QueryLettersPage";
 import { Syn1Drawer, type SynDrawer } from "./Syn1Drawer";
+import { MI, Shelf, ShelfCard, ShelfGrid, ShelfLink, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
+import { retiredLink, synCardExtra } from "../../lib/materialsLibrary";
 import "../packages/v26/pk40.generated.css";
 import "../packages/v26/pk26.css";
 import "../packages/v41/pk41.css";
@@ -69,7 +71,12 @@ const tabId = (v: ListView) => `syn1-tab-${v}`;
 const PANEL_ID = "syn1-panel";
 const HELP_FILE = I6.file;
 
-export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActive = true }) => {
+/**
+ * Materials shelves v1 (11 Dec; brief 2): with `shelf`, this page draws the Synopses SHELF of the Materials page
+ * (`/materials/library`) — the live synopses' count, their cards, the open synopsis in place — through its own rows
+ * (lib/synopsesV1 `synRows`), writers and slide-in, unchanged. Without it, the page is as it was (now unrouted).
+ */
+export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = ({ active: routeActive = true, shelf }) => {
   const model = usePk26Model();
   const d = usePk62(model);
   const { activeMs, msId, msPkgs, msQueries, collectionsReady } = model;
@@ -89,7 +96,8 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
   const [drawer, setDrawer] = useState<SynDrawer | null>(null);
   const live = rows.filter((r) => !r.retired), ret = rows.filter((r) => r.retired);
   const listed = view === "ret" ? ret : live;
-  const cur = listed.find((r) => r.id === curId) ?? listed[0] ?? null;
+  /* on the Materials page nothing is open until a card is chosen */
+  const cur = listed.find((r) => r.id === curId) ?? (shelf ? null : listed[0] ?? null);
   useEffect(() => { if (view === "ret" && !ret.length) setView("live"); }, [view, ret.length]);
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
@@ -101,6 +109,14 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
     if (!r) return;
     setView(r.retired ? "ret" : "live");
     setCurId(id);
+    /* on the Materials page: the shelf unfolds and the synopsis, open in place, comes into view */
+    if (shelf) {
+      shelf.reveal();
+      if (toTop) requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.getElementById("shelf-synopses")?.querySelector<HTMLElement>('[data-msh="open"]')?.scrollIntoView({ block: "start", behavior: "auto" });
+      }));
+      return;
+    }
     if (toTop) requestAnimationFrame(() => {
       rootRef.current?.querySelector<HTMLElement>('[data-syn1="mine"]')?.scrollIntoView({ block: "start", behavior: "auto" });
       rootRef.current?.querySelector<HTMLElement>(`[data-syn1-row="${id}"]`)?.focus({ preventScroll: true });
@@ -112,7 +128,8 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
   useEffect(() => {
     if (!routeActive) return;
     const q = new URLSearchParams(location.search);
-    if (q.get("new") === "1") setDrawer({ m: "new" });
+    /* on the Materials page `?new=` is the page's own (it bumps `shelf.addSignal`) */
+    if (!shelf && q.get("new") === "1") setDrawer({ m: "new" });
     const s = q.get("syn");
     if (s) setPending(s);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -122,6 +139,10 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
     open(pending, true);
     setPending(null);
   }, [pending, rows]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* the Materials page's "+ Add material" and `?new=synopses` ask for a new synopsis */
+  const addSignal = shelf?.addSignal ?? 0;
+  useEffect(() => { if (addSignal > 0) setDrawer({ m: "new" }); }, [addSignal]);
 
   const rowFor = (id: string) => model.synopsesAll.find((m) => m.id === id) ?? null;
   const onCopy = async (r: Y.SynRow) => {
@@ -145,6 +166,62 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
   };
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
   const ready = !!activeMs && collectionsReady;
+
+  /* ── Materials shelves v1: the shelf ── */
+  const drawerEl = (
+    <Syn1Drawer view={routeActive ? drawer : null} model={model} rows={rows} versionsOf={(id) => model.synopsesAll.find((m) => m.id === id) ?? null}
+      onClose={() => setDrawer(null)} onMade={(id) => { setView("live"); setCurId(id); }} />
+  );
+  /* the synopsis, in place: the Synopses page's own open view (SynOpen), in its own card's frame */
+  const openEl = !shelf ? null : cur && ready ? (
+            <ShelfOpen k="synopses" id={cur.id} name={cur.name} onClose={() => setCurId(null)}>
+              <div className="pk43 pk62 pk63 pk65 syn1 msh-syn" style={bands}>
+                <div className="pk68-card msh-card1" data-syn1="card">
+                  <div className="pk68-work" data-syn1="work">
+                    <SynOpen r={cur} d={d} agents={agentById} rowsById={model.rowsById} activeId={activeMs?.activePackageId ?? null}
+                      onEdit={() => setDrawer({ m: "edit", id: cur.id })} onCopy={() => void onCopy(cur)} onRetire={() => void onRetire(cur)}
+                      onBringBack={() => void onBringBack(cur)} onPackage={goPackage} />
+                  </div>
+                </div>
+              </div>
+            </ShelfOpen>
+          ) : null;
+  if (shelf) {
+    return (
+      <>
+        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null}>
+          {ready && live.length ? (
+            <ShelfGrid label={Y.LIST_LABEL.live}>
+              {/* every figure is synRows': words (wordsLine), pkgs, counts.sent */}
+              {live.map((r) => (
+                <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}
+                  extra={synCardExtra(r.pkgs.length, r.counts.sent)}
+                  selected={view === "live" && r.id === cur?.id} onSelect={() => (view === "live" && r.id === cur?.id ? setCurId(null) : open(r.id, true))} />
+              ))}
+            </ShelfGrid>
+          ) : null}
+          {view === "live" ? openEl : null}
+          {/* the retired synopses, at the shelf's foot, opened in place; a retired one opens with its Bring back */}
+          {ready && ret.length ? (
+            <div className="msh-ret" data-msh="retired" data-k="synopses">
+              <ShelfLink probe="retired-toggle" expanded={view === "ret"} onClick={() => { setView(view === "ret" ? "live" : "ret"); setCurId(null); }}>{retiredLink("synopses", ret.length)}</ShelfLink>
+              {view === "ret" ? (
+                <ShelfGrid label={Y.LIST_LABEL.ret}>
+                  {ret.map((r) => (
+                    <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}
+                      extra={synCardExtra(r.pkgs.length, r.counts.sent)}
+                      selected={r.id === cur?.id} onSelect={() => (r.id === cur?.id ? setCurId(null) : open(r.id, true))} />
+                  ))}
+                </ShelfGrid>
+              ) : null}
+              {view === "ret" ? openEl : null}
+            </div>
+          ) : null}
+        </Shelf>
+        {drawerEl}
+      </>
+    );
+  }
 
   return (
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Synopses" masthead={null}>
@@ -213,8 +290,7 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
           <Syn1Perf rows={rows} rowsById={model.rowsById} agents={agentById} openId={cur?.id ?? null} onOpen={(id) => open(id, true)} />
         </div>
       </div>
-      <Syn1Drawer view={routeActive ? drawer : null} model={model} rows={rows} versionsOf={(id) => model.synopsesAll.find((m) => m.id === id) ?? null}
-        onClose={() => setDrawer(null)} onMade={(id) => { setView("live"); setCurId(id); }} />
+      {drawerEl}
     </WorkspacePageGrid>
   );
 };
