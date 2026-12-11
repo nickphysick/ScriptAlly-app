@@ -66,7 +66,8 @@ import "./v6/qlv6.css";
 import "./v7/qlv7.css";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { holdInPlace, revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
-import { Shelf, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfBar, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { letterCardExtra, letterCardSub } from "../../lib/materialsLibrary";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
 /** The explainer card's words (v7, final) */
@@ -175,7 +176,8 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
 
   /* selection: the in-use letter by default, and back to it when the selected letter goes */
   const liveIds = useMemo(() => new Set(live.map((v) => v.id)), [live]);
-  const sel = selId && liveIds.has(selId) ? selId : use?.id ?? ordered[0]?.id ?? null;
+  /* on the Materials page nothing is open until a card is chosen */
+  const sel = selId && liveIds.has(selId) ? selId : shelf ? null : use?.id ?? ordered[0]?.id ?? null;
   const selLetter = live.find((v) => v.id === sel) ?? null;
   const n = live.length;
 
@@ -545,7 +547,23 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
   if (shelf) {
     return (
       <>
-        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading ? null : () => openJourney("new")} />
+        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading ? null : () => openJourney("new")}>
+          {!loading && n ? (
+            <ShelfGrid label="Your query letters">
+              {/* every figure is the page's own: letterFacts (sent, more), resultGroups (the bar), the letter's compIds */}
+              {ordered.map((l) => {
+                const f = facts.get(l.id);
+                return (
+                  <ShelfCard key={l.id} k="letters" id={l.id} icon={MI.letters} name={l.versionName} inUse={l.id === use?.id}
+                    sub={letterCardSub(f?.sent ?? 0, f?.more ?? 0)}
+                    bar={<ShelfBar g={f ? resultGroups(f, rows) : { full: 0, partial: 0, waiting: 0, closed: 0 }} />}
+                    extra={letterCardExtra(namedOf(l.compIds).map((c) => c.title))}
+                    selected={l.id === sel} onSelect={() => setSelId(l.id === sel ? null : l.id)} />
+                );
+              })}
+            </ShelfGrid>
+          ) : null}
+        </Shelf>
         {journeysEl}
       </>
     );

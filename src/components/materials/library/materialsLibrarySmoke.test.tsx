@@ -75,6 +75,26 @@ describe("/materials/library renders", () => {
     for (const w of ["Query letters", "Comparable titles", "Synopses", "Supplementary materials", "New letter", "Add a comparable title", "New synopsis"]) expect(t).toContain(w);
     expect(t).toContain("Every letter you’ve sent out, with the comparable titles each one mentions.");
   });
+  it("populated: the cards, with their own pages' figures; nothing open until a card is chosen", () => {
+    state.data = populated();
+    const h = render(), t = text(h);
+    const cards = [...h.matchAll(/data-msh="card" data-k="([a-z]+)" data-id="([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+    expect(cards).toEqual(["letters:l2", "letters:l1", "comps:c1", "comps:c2", "synopses:s1", "supplementary:x1", "supplementary:x2"]);
+    expect(t).toContain("1 query · 1 asked for more");
+    expect(t).toContain("Mentions The Salt Path");
+    expect(t).toContain("No comparable titles in this one");
+    expect(t).toContain("Not sent yet");
+    expect(t).toContain("Raynor Winn · 2018");
+    expect(t).toMatch(/Shares \d+ of \d+ with your manuscript · in 1 letter/);
+    expect(t).toContain("not in a letter yet");
+    expect(t).toContain("3 words");
+    expect(t).toContain("Goes out in 0 packages · sent with 1 query");
+    expect(t).toContain("Author bio · 0 words");
+    expect(t).toContain("Author bio · 5 words");
+    expect(t).toContain("Not in a package yet · not sent yet");
+    expect(h).not.toContain('aria-pressed="true"');
+    expect(h).not.toContain('data-msh="open"');
+  });
   it("day one: four shelves, each with nothing on it", () => {
     state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
     const h = render();

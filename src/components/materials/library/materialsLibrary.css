@@ -48,6 +48,8 @@
 .msh .msh-li { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f8e9e3; color: #8a4a3c; box-shadow: inset 0 0 0 1px #e6c9ba; }
 .msh .msh-li svg { width: 20px; height: 20px; }
 .msh .msh-cover { width: 44px; height: 44px; display: grid; place-items: center; }
+/* a comp's cover, as the comps page draws it (comps57 `.cp57-ph`) */
+.msh .msh-cover-img { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #ebe5db; box-shadow: inset 0 0 0 1px rgba(28, 19, 15, .12); }
 .msh .msh-vr-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .msh .msh-vr-n > span:first-child { min-width: 0; font: 400 19px/1.25 var(--sp-type) !important; overflow-wrap: anywhere; }
 .msh .msh-vr-s { font: 400 14.5px/1.5 var(--sp-serif) !important; color: #5b4f47; }

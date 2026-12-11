@@ -6,8 +6,9 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  ADD_MENU, LIBRARY_PATH, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, headerLine, libraryRedirectFor, shelfOfHash, shelfPath, shutShelvesOf, shutWrite,
+  ADD_MENU, LIBRARY_PATH, compByLine, compCardExtra, letterCardExtra, letterCardSub, synCardExtra, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, headerLine, libraryRedirectFor, shelfOfHash, shelfPath, shutShelvesOf, shutWrite,
 } from "./materialsLibrary";
+import { byLine57 } from "../components/manuscripts/comps57/CompCard57";
 
 describe("the Materials page", () => {
   it("has four shelves in the reference's order, with its words", () => {
@@ -40,5 +41,23 @@ describe("the Materials page", () => {
     expect(libraryRedirectFor("/manuscripts", "")).toBeNull();
     expect(libraryRedirectFor(LIBRARY_PATH, "")).toBeNull();
     expect(shelfPath("comps")).toBe("/materials/library#comps");
+  });
+});
+
+describe("the cards' words", () => {
+  it("say what each item has done, from the numbers its page already derives", () => {
+    expect(letterCardSub(14, 3)).toBe("14 queries · 3 asked for more");
+    expect(letterCardSub(1, 0)).toBe("1 query · 0 asked for more");
+    expect(letterCardSub(0, 0)).toBe("Not sent yet");
+    expect(letterCardExtra(["The Salt Path", "Normal People"])).toBe("Mentions The Salt Path, Normal People");
+    expect(letterCardExtra([])).toBe("No comparable titles in this one");
+    expect(compCardExtra(5, 10, 2)).toBe("Shares 5 of 10 with your manuscript · in 2 letters");
+    expect(compCardExtra(3, 8, 1)).toBe("Shares 3 of 8 with your manuscript · in 1 letter");
+    expect(compCardExtra(0, 10, 0)).toBe("Shares 0 of 10 with your manuscript · not in a letter yet");
+    expect(synCardExtra(2, 1)).toBe("Goes out in 2 packages · sent with 1 query");
+    expect(synCardExtra(0, 0)).toBe("Goes out in 0 packages · sent with 0 queries");
+    expect(compByLine("Raynor Winn", 2018)).toBe("Raynor Winn · 2018");
+    expect(compByLine(" ", undefined)).toBe("");
+    for (const [a, y] of [["Raynor Winn", 2018], ["", 2001], [" Ann ", undefined], [undefined, undefined]] as const) expect(compByLine(a, y)).toBe(byLine57(a, y));
   });
 });

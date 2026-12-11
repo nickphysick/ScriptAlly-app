@@ -682,6 +682,15 @@ export interface PackageExtra {
   id: string;
   name: string;
   files?: MaterialFile[];
+  /* Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, brief 2 Phase 5) — a supplementary material's
+     own fields, all optional and never back-filled: an extra with only a name shows its name as its kind
+     (lib/materialsLibrary `supKindOf`). The rules check `extras` only as a list of at most 60, so NO rules change. */
+  /** "Author bio" | "Pitch sheet" | "Chapter outline" | "Series overview", or the writer's own words; at most 60 characters */
+  kind?: string;
+  /** what the writer wrote or pasted; at most 20,000 characters */
+  text?: string;
+  /** ISO time of the last save from the supplementary panel */
+  updatedAt?: string;
 }
 
 /** An attached file (Submission packages v26, Phase 5 — not yet live: Storage is not set up on dev). */

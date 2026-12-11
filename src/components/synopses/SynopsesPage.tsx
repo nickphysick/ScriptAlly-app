@@ -47,7 +47,8 @@ import { useScriptAllyDb } from "../../lib/db";
 import { Syn1Perf } from "./Syn1Perf";
 import { EXPLAINER_ART } from "../letters/QueryLettersPage";
 import { Syn1Drawer, type SynDrawer } from "./Syn1Drawer";
-import { Shelf, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { synCardExtra } from "../../lib/materialsLibrary";
 import "../packages/v26/pk40.generated.css";
 import "../packages/v26/pk26.css";
 import "../packages/v41/pk41.css";
@@ -95,7 +96,8 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
   const [drawer, setDrawer] = useState<SynDrawer | null>(null);
   const live = rows.filter((r) => !r.retired), ret = rows.filter((r) => r.retired);
   const listed = view === "ret" ? ret : live;
-  const cur = listed.find((r) => r.id === curId) ?? listed[0] ?? null;
+  /* on the Materials page nothing is open until a card is chosen */
+  const cur = listed.find((r) => r.id === curId) ?? (shelf ? null : listed[0] ?? null);
   useEffect(() => { if (view === "ret" && !ret.length) setView("live"); }, [view, ret.length]);
   /* a different manuscript is a different page */
   const lastMs = useRef(msId);
@@ -165,7 +167,18 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
   if (shelf) {
     return (
       <>
-        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null} />
+        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null}>
+          {ready && live.length ? (
+            <ShelfGrid label={Y.LIST_LABEL.live}>
+              {/* every figure is synRows': words (wordsLine), pkgs, counts.sent */}
+              {live.map((r) => (
+                <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}
+                  extra={synCardExtra(r.pkgs.length, r.counts.sent)}
+                  selected={view === "live" && r.id === cur?.id} onSelect={() => { setView("live"); setCurId(r.id === cur?.id && view === "live" ? null : r.id); }} />
+              ))}
+            </ShelfGrid>
+          ) : null}
+        </Shelf>
         {drawerEl}
       </>
     );

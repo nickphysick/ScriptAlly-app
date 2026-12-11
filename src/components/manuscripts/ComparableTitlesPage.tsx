@@ -124,7 +124,8 @@ import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
 import { SidePanel } from "../shell/SidePanel";
 import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
-import { Shelf, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { compByLine, compCardExtra } from "../../lib/materialsLibrary";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -156,6 +157,8 @@ export const ComparableTitlesPage: React.FC<{
   /** the comp open in the slide-in panel, and its tab (v57: "The comp" or "Results") */
   const [detailKey, setDetailKey] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<CompTab57>("comp");
+  /** Materials shelves v1: the comp open in place on the Materials page's shelf */
+  const [shelfKey, setShelfKey] = useState<string | null>(null);
   /** v46: "What makes a comp recommended?" */
   const [why, setWhy] = useState(false);
   /** v78: "How it works", a short panel from the right */
@@ -661,7 +664,20 @@ export const ComparableTitlesPage: React.FC<{
   if (shelf) {
     return (
       <>
-        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp} />
+        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp}>
+          {listed ? (
+            <ShelfGrid label="Your comparable titles">
+              {/* in the writer's own order; every figure is the page's own: matchComp (n of of), buildRows (letters) */}
+              {items.map(({ row, m }) => (
+                <ShelfCard key={row.key} k="comps" id={row.key} icon={row.kind === "tv" ? MI.tv : MI.comps}
+                  cover={row.comp.coverUrl ? <span className="msh-cover" aria-hidden="true"><img className="msh-cover-img" src={row.comp.coverUrl} alt="" loading="lazy" data-msh="cover" /></span> : undefined}
+                  name={row.comp.title} sub={compByLine(row.comp.author, row.comp.year)}
+                  extra={compCardExtra(m.n, m.of, row.letters.length)}
+                  selected={row.key === shelfKey} onSelect={() => setShelfKey(row.key === shelfKey ? null : row.key)} />
+              ))}
+            </ShelfGrid>
+          ) : null}
+        </Shelf>
         {layersEl}
       </>
     );

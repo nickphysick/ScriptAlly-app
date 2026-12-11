@@ -76,3 +76,18 @@ export function libraryRedirectFor(path: string, search: string): string | null 
 }
 /** where a shelf lives, for links from elsewhere in the app */
 export const shelfPath = (k: ShelfKey, search = ""): string => `${LIBRARY_PATH}${search}#${k}`;
+
+/* ── the cards' words (the reference's `sub` and `extra`); every number is passed in from its page's own derivation ── */
+export const plural = (n: number, one: string, many: string): string => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
+/** a letter: "{n} queries · {m} asked for more", or "Not sent yet" (lib/queryLetters `letterFacts` sent and more) */
+export const letterCardSub = (sent: number, more: number): string => (sent ? `${plural(sent, "query", "queries")} · ${more} asked for more` : "Not sent yet");
+/** a letter: "Mentions {titles}", or "No comparable titles in this one" (the letter's own `compIds`) */
+export const letterCardExtra = (titles: readonly string[]): string => (titles.length ? `Mentions ${titles.join(", ")}` : "No comparable titles in this one");
+/** a comp: "{author} · {year}" (the comps panel's own byline rule, comps57 `byLine57`, which a lock keeps out of this page's imports) */
+export const compByLine = (author?: string, year?: number): string => [author?.trim(), year ? String(year) : ""].filter(Boolean).join(" · ");
+/** a comp: "Shares {n} of {of} with your manuscript · in {k} letters" (lib/compMatch `matchComp`; compsLibrary `buildRows` letters) */
+export const compCardExtra = (n: number, of: number, letters: number): string =>
+  `Shares ${n} of ${of} with your manuscript · ${letters ? `in ${plural(letters, "letter", "letters")}` : "not in a letter yet"}`;
+/** a synopsis: "Goes out in {n} packages · sent with {q} queries" (lib/synopsesV1 `synRows` pkgs and counts.sent) */
+export const synCardExtra = (packages: number, sent: number): string =>
+  `Goes out in ${plural(packages, "package", "packages")} · sent with ${plural(sent, "query", "queries")}`;
