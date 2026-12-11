@@ -98,8 +98,9 @@ export const ADD_ITEMS = [
 export const GO = {
   manuscript: "/manuscripts",
   versions: "/manuscripts/versions",
-  letters: "/materials/letters",
-  comps: "/manuscripts/comps",
+  /* Materials shelves v1 (11 Dec): the Materials page's shelves (lib/materialsLibrary shelfPath) */
+  letters: "/materials/library#letters",
+  comps: "/materials/library#comps",
   synopsis: "/manuscripts",
   extras: PACKAGES_PATH,
   sample: "/queries",
@@ -261,7 +262,8 @@ export const TILES = [
   { k: "letters", n: "Query letters", s: "Letters", go: GO.letters },
   { k: "comps", n: "Comparable titles", s: "Comps", go: GO.comps },
   { k: "synopsis", n: "Synopsis", s: "Synopsis", go: GO.synopsis },
-  { k: "extras", n: "Also sends", s: "Also sends", go: GO.extras },
+  /* Materials shelves v1 (Nick's correction 3): one name — "Supplementary" on the Overview (was "Also sends") */
+  { k: "extras", n: "Supplementary", s: "Supplementary", go: GO.extras },
   { k: "packages", n: "Packages", s: "Packages", go: GO.packages },
 ] as const;
 export type TileKey = (typeof TILES)[number]["k"];
@@ -576,12 +578,12 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
     </XBox>
   );
   const extrasBox = noExtras ? (
-    <XBox go={go(GO.extras)} tone="gap" probe="extras" icon={IC.bio} name="Also sends">
+    <XBox go={go(GO.extras)} tone="gap" probe="extras" icon={IC.bio} name="Supplementary">
       <Tx t="Anything else an agent asks for. Nothing here yet." />
       <span className="mov-egs"><span>{IC.bio}Author bio</span><span>{IC.syn}Series outline</span><span>{IC.chap}Chapter breakdown</span></span><span className="mov-go">Add one</span>
     </XBox>
   ) : (
-    <XBox go={go(GO.extras)} tone="pink" probe="extras" icon={IC.bio} name="Also sends" n={o.extras.count}>
+    <XBox go={go(GO.extras)} tone="pink" probe="extras" icon={IC.bio} name="Supplementary" n={o.extras.count}>
       <span className="mov-its">{o.extras.rows.map((r) => <It key={r.id} name={r.name} note={r.note} />)}</span>
     </XBox>
   );

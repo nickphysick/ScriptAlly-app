@@ -105,7 +105,7 @@ describe("materials overview v3 — the summary tiles", () => {
     const wrap = t.slice(t.indexOf('data-mov="tile-letters-wrap"'), t.indexOf('data-mov="tile-synopsis"'));
     expect(wrap).toContain('data-mov="tile-comps"');
     expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf(MO_HEADING));
-    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopsis", "Also sends", "Packages"]);
+    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopsis", "Supplementary", "Packages"]);
   });
 
   it("a tile is its icon, its count and its name, and nothing else", () => {
@@ -128,7 +128,7 @@ describe("materials overview v3 — the summary tiles", () => {
     const a = html.indexOf('data-mov="slimbar"');
     const bar = html.slice(a, html.indexOf("</nav>", a));
     expect([...bar.matchAll(/data-mov="bar-([a-z]+)"/g)].map((m) => m[1])).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
-    expect([...bar.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Versions", "Letters", "Comps", "Synopsis", "Also sends", "Packages"]);
+    expect([...bar.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Versions", "Letters", "Comps", "Synopsis", "Supplementary", "Packages"]);
     expect(html.slice(html.lastIndexOf("<nav", a), a)).not.toContain("is-on");
   });
 

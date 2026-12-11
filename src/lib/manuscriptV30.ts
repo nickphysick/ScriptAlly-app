@@ -10,7 +10,8 @@ export const BOOK = {
   pitch: "Elevator pitch",
   details: "Details",
   openSynopses: "Open synopses",
-  synopsesPath: "/materials/synopses",
+  /* Materials shelves v1 (11 Dec): the Synopses shelf of the Materials page (the old page redirects there too) */
+  synopsesPath: "/materials/library#synopses",
 } as const;
 
 /**

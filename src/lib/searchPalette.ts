@@ -18,6 +18,7 @@
 import { RailCaptureKey } from "../components/shell/railNav";
 import { TODO_ROUTES } from "./todoRoutes";
 import { workspaceSections } from "./workspaceNav";
+import { LIBRARY_PATH, shelfPath } from "./materialsLibrary";
 import { stageOf } from "./stageColours";
 import { courtOf } from "./qcSummary";
 import { standingQuery } from "./contactList";
@@ -523,10 +524,14 @@ const NAV_PAGE_META: Readonly<Record<string, { id: string; subtitle: string; key
   "/agents/discover": { id: "page:discover", subtitle: "Find new agents", keywords: "scout community" },
   "/manuscripts": { id: "page:manuscripts", subtitle: "Your shelf", keywords: "manuscript manuscripts book synopsis" },
   "/materials": { id: "page:materials-overview", subtitle: "How your materials come together", keywords: "materials overview synopsis sample how it fits together" },
-  "/materials/letters": { id: "page:letters", subtitle: "Your query letters", keywords: "letters query letters materials" },
+  /* Materials shelves v1 (11 Dec): one page, four shelves; the shelves are named below too, so "letters" or "comps"
+     still finds them */
+  [LIBRARY_PATH]: { id: "page:materials", subtitle: "Letters, comps, synopses and supplementary materials", keywords: "materials letters comps synopses supplementary author bio pitch sheet outline" },
+  [shelfPath("letters")]: { id: "page:letters", subtitle: "Your query letters", keywords: "letters query letters materials" },
+  [shelfPath("comps")]: { id: "page:comps", subtitle: "Find comps for your book", keywords: "comps comparable titles" },
+  [shelfPath("synopses")]: { id: "page:synopses", subtitle: "The synopses you send when an agent asks", keywords: "synopsis synopses" },
   "/queries/packages": { id: "page:packages", subtitle: "Submission package workshop", keywords: "packages submission packages materials" },
   "/manuscripts/versions": { id: "page:versions", subtitle: "Every version of your book, and what each one landed", keywords: "drafts revisions" },
-  "/manuscripts/comps": { id: "page:comps", subtitle: "Find comps for your book", keywords: "comps comparable titles" },
   "/your-notes": { id: "page:your-notes", subtitle: "Everything you’ve told us, and what happened", keywords: "feedback" },
   ...Object.fromEntries(TODO_ROUTES.map((r) => [r.path, {
     id: r.id === "list" ? "page:todo" : `page:todo-${r.id}`, subtitle: r.blurb,
@@ -546,6 +551,12 @@ export const PALETTE_PAGES: PaletteItem[] = [
   ...NAV_PAGES,
   /* Manuscript v30 (11 Dec): Versions left the nav (it is a view of the Manuscript page), so the palette names it here */
   { id: NAV_PAGE_META["/manuscripts/versions"].id, group: "Pages", kind: "page", title: "Versions", subtitle: NAV_PAGE_META["/manuscripts/versions"].subtitle, keywords: NAV_PAGE_META["/manuscripts/versions"].keywords, run: { kind: "path", path: "/manuscripts/versions" } },
+  /* Materials shelves v1 (11 Dec): Query letters, Comparable titles and Synopses left the nav (they are shelves of the
+     Materials page), so the palette names each, opening its shelf */
+  ...([["letters", "Query letters"], ["comps", "Comparable titles"], ["synopses", "Synopses"]] as const).map(([k, title]): PaletteItem => {
+    const m = NAV_PAGE_META[shelfPath(k)];
+    return { id: m.id, group: "Pages", kind: "page", title, subtitle: m.subtitle, keywords: m.keywords, run: { kind: "path", path: shelfPath(k) } };
+  }),
   /* Shell nav v3 (13 Nov): Your notes left the nav's sections, so the palette names it here */
   { id: "page:your-notes", group: "Pages", kind: "page", title: "Your notes", subtitle: NAV_PAGE_META["/your-notes"].subtitle, keywords: NAV_PAGE_META["/your-notes"].keywords, run: { kind: "path", path: "/your-notes" } },
   { id: "page:import", group: "Pages", kind: "page", title: "Import", subtitle: "Bring in queries from a spreadsheet", keywords: "smart import template csv excel", run: { kind: "path", path: "/import" } },

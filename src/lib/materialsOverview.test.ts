@@ -222,10 +222,19 @@ describe("the rail panel's tallies agree with the page's own counts", () => {
     const pkgs = [P("p1"), P("p2", { status: "Retired" }), P("p3"), P("p4", { manuscriptId: "m2" })];
     const t = materialsTallies([book, other], book, mats, pkgs);
     const o = run({ ms: book, materials: mats, packages: pkgs });
-    expect(t).toEqual({ manuscripts: 2, versions: 2, letters: 2, comps: 2, packages: 2 });
+    expect(t).toEqual({ manuscripts: 2, versions: 2, letters: 2, comps: 2, packages: 2, library: 4 });
     expect([t.versions, t.letters, t.comps, t.packages]).toEqual([o.versions.count, o.letters.count, o.comps.count, o.packages.count]);
   });
+  it("Materials shelves v1: the Materials row counts the four shelves — live letters, comps, live synopses, supplementary materials", () => {
+    const book = ms({ comps: [{ id: "c1", title: "T1" } as CompTitle], extras: [{ id: "x1", name: "Author bio" }, { id: "x2", name: "Pitch sheet" }] } as Partial<Manuscript>);
+    const syn = (id: string, more: Partial<ManuscriptVersion> = {}) => ({ ...L(id), componentType: ComponentType.SYNOPSIS, ...more }) as ManuscriptVersion;
+    const mats = [L("a"), L("r", { status: "Retired" }), syn("s1"), syn("s2", { status: "Retired" }), syn("s3", { manuscriptId: "m2" })];
+    const t = materialsTallies([book], book, mats, []);
+    const o = run({ ms: book, materials: mats, packages: [] });
+    expect(t.library).toBe(1 + 1 + 1 + 2);
+    expect(t.library).toBe(o.letters.count + o.comps.count + o.synopses.count + o.extras.count);
+  });
   it("no book in scope: nothing but the shelf", () => {
-    expect(materialsTallies([], null, [L("a")], [P("p1")])).toEqual({ manuscripts: 0, versions: 0, letters: 0, comps: 0, packages: 0 });
+    expect(materialsTallies([], null, [L("a")], [P("p1")])).toEqual({ manuscripts: 0, versions: 0, letters: 0, comps: 0, packages: 0, library: 0 });
   });
 });

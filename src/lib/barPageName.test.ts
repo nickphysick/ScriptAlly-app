@@ -18,9 +18,9 @@ describe("barPageName — the sidebar's own section heading and label", () => {
     expect(name("/agents")).toEqual({ section: "Agents", name: "Contact list" });
     expect(name("/queries")).toEqual({ section: "Queries", name: "Query Centre" });
     /* shell nav v3 (13 Nov): every materials page and the book's two are in Materials (their addresses unchanged) */
-    expect(name("/manuscripts/comps")).toEqual({ section: "Materials", name: "Comparable titles" });
     expect(name("/queries/packages")).toEqual({ section: "Materials", name: "Submission packages" });
-    expect(name("/materials/letters")).toEqual({ section: "Materials", name: "Query letters" });
+    /* Materials shelves v1 (11 Dec): one Materials page for letters, comps, synopses and supplementary materials */
+    expect(name("/materials/library")).toEqual({ section: "Materials", name: "Materials" });
     /* Manuscript v30 (11 Dec): Versions is a view of the Manuscript page, so the bar names the page on both addresses */
     expect(name("/manuscripts/versions")).toEqual({ section: "Materials", name: "Manuscript" });
     expect(name("/manuscripts")).toEqual({ section: "Materials", name: "Manuscript" });

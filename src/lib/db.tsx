@@ -50,6 +50,7 @@ import {
 import { seedCommunityAgentsIfEmpty, localSeedCommunityAgents } from "./seedCommunityAgents";
 import { narratesManuscriptWrite } from "./manuscriptFeed";
 import { packagesUnlocked, resolveEntitlement, type Entitlement } from "./entitlements";
+import { packageWriteOpen } from "./materialsOpen";
 import { manuscriptLimitError } from "./manuscripts";
 import { versionAtLogging } from "./versionsV2";
 
@@ -2140,12 +2141,16 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const addPackage = async (p: Omit<SubmissionPackage, "id" | "userId" | "status" | "createdDate">): Promise<{ success: boolean; error?: string; id?: string }> => {
     if (!currentUser) return { success: false, error: "Authentication required." };
 
-    /* plan rules v1: the one resolver (lib/entitlements.ts) — founding, Pro or trial */
+    /* plan rules v1: the one resolver (lib/entitlements.ts) — founding, Pro or trial. Materials shelves v1 (Nick's
+       correction 2): while MATERIALS_ALL_OPEN is on, every account may save one (lib/materialsOpen `packageWriteOpen`
+       with the resolver's "no"); off, this is today's refusal. The resolver itself is unchanged. */
     if (!packagesUnlocked(entitlement)) {
-      return {
-        success: false,
-        error: "Submission packages are part of Pro. On Free, the packages you made stay readable."
-      };
+      if (!packageWriteOpen(false)) {
+        return {
+          success: false,
+          error: "Submission packages are part of Pro. On Free, the packages you made stay readable."
+        };
+      }
     }
 
     const id = "pkg-" + Math.random().toString(36).substr(2, 9);

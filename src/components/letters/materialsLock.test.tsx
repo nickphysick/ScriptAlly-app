@@ -70,11 +70,18 @@ describe("the Materials lock", () => {
     state.shut = true; state.plan = UserPlan.PRO;
     for (const p of PAGES) expect(render(p)).not.toContain("data-mlk");
   });
-  it("App.tsx mounts it around each of the three pages", () => {
+  it("App.tsx mounts it around each page", () => {
     const app = readFileSync("src/App.tsx", "utf8");
-    expect(app).toContain('<MaterialsLock page="letters"><QueryLettersPage');
-    expect(app).toContain('<MaterialsLock page="comps"><ComparableTitlesPage');
-    expect(app).toContain('<MaterialsLock page="packages"><PackagesRoute');
+    /* the phone's Materials tab (MaterialsRoute) applies it with no `desktop`, so its lock is today's */
+    expect(app).toContain('<MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage');
+    /* Materials shelves v1 (11 Dec): a computer's Materials pages pass `desktop` (lib/materialsOpen opens them while
+       MATERIALS_ALL_OPEN is on); the Materials page replaces Query letters, Synopses and Comparable titles */
+    expect(app).toContain('<MaterialsLock page="library" desktop={!isPhoneNow}><MaterialsLibraryPage');
+    expect(app).toContain('<MaterialsLock page="packages" desktop={!isPhoneNow}><PackagesRoute');
+    expect(app).toContain('<MaterialsLock page="overview" desktop={!isPhoneNow}><MaterialsOverviewPage');
+    expect(app).not.toContain("<ComparableTitlesPage");
+    expect(app).not.toContain("<SynopsesPage");
+    /* the Scout keeps its gate everywhere */
     expect(app).toContain('<MaterialsLock page="scout"><DiscoverRoute');
   });
 });
