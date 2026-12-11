@@ -89,7 +89,7 @@
 }
 @media (max-width: 1400px) { .mov .mov-ov { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mov .mov-ov .is-wd { grid-column: span 2; } }
 /* v3.1 (Nick, 5 Dec): at 900px and below Versions and Packages span both columns too, so the rows are Versions / Query
-   letters / Synopsis + Also sends / Packages — no empty cell, and the DOM (tab) order is the screen order. Never reorder. */
+   letters / Synopsis + Supplementary / Packages — no empty cell, and the DOM (tab) order is the screen order. Never reorder. */
 @media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mov .mov-ov > [data-mov="tile-versions"], .mov .mov-ov > [data-mov="tile-packages"] { grid-column: span 2; } }
 /* loading: the same boxes, blank */
 .mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }

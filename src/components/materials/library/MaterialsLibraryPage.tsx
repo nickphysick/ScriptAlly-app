@@ -69,28 +69,42 @@ export const MaterialsLibraryPage: React.FC<{
   const [adds, setAdds] = useState<Record<ShelfKey, number>>({ letters: 0, comps: 0, synopses: 0, supplementary: 0 });
   const startAdd = useCallback((k: ShelfKey) => setAdds((a) => ({ ...a, [k]: a[k] + 1 })), []);
 
-  /* ── arriving: a hash opens its shelf and scrolls to it; `?new=` opens that shelf's add journey ── */
+  /* ── arriving: a hash opens its shelf and scrolls to it; `?new=` opens that shelf's add journey ──
+     Held until the writer's data and stored folding have arrived: on a fresh load the stored list lands after the
+     address is read, and would shut the shelf again; the shelves' heights land with the data, and would move it; and
+     the list can name another manuscript before the pinned one arrives (the shelves clear a journey when the
+     manuscript changes). A change of hash alone keeps the router's key, so the hash is read as well. */
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const [arrival, setArrival] = useState<{ k: ShelfKey | null; add: ShelfKey | null } | null>(null);
   useEffect(() => {
     if (!active) return;
     const k = shelfOfHash(location.hash);
     const q = new URLSearchParams(location.search);
     const nk = q.get(NEW_PARAM);
-    if (k) {
-      reveal(k);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        rootRef.current?.querySelector<HTMLElement>(`[data-msh="shelf"][data-k="${k}"]`)?.scrollIntoView({ block: "start", behavior: "auto" });
-      }));
-    }
-    if (isShelfKey(nk)) {
-      reveal(nk);
-      startAdd(nk);
+    const add = isShelfKey(nk) ? nk : null;
+    /* merged, never replaced: taking `?new=` off the address re-runs this with the hash alone, and must not drop the
+       journey still waiting for the data */
+    if (k || add) setArrival((prev) => ({ k: k ?? prev?.k ?? null, add: add ?? prev?.add ?? null }));
+    if (add) {
       q.delete(NEW_PARAM);
       const s = q.toString();
       navigate({ pathname: location.pathname, search: s ? `?${s}` : "", hash: location.hash }, { replace: true, state: location.state });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.key, active]);
+  }, [location.key, location.hash, active]);
+  const userReady = !!currentUser;
+  const msSettled = !stored || manuscripts.some((m) => m.id === stored);
+  useEffect(() => {
+    if (!arrival || !collectionsReady || !userReady || !msSettled) return;
+    const { k, add } = arrival;
+    setArrival(null);
+    if (k) reveal(k);
+    if (add) { reveal(add); startAdd(add); }
+    const to = k ?? add;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      rootRef.current?.querySelector<HTMLElement>(`[data-msh="shelf"][data-k="${to}"]`)?.scrollIntoView({ block: "start", behavior: "auto" });
+    }));
+  }, [arrival, collectionsReady, userReady, msSettled, storedKey, reveal, startAdd]);
 
   /* ── "+ Add material": a short menu of the four add journeys ── */
   const [menu, setMenu] = useState(false);
