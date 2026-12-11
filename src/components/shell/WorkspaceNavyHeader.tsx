@@ -39,7 +39,9 @@ const cover = () => null;
 export interface WorkspaceNavyHeaderProps {
   /** the page's key: the probe value and the drawing's slot (`<page>-header`) */
   page: string;
-  art: ArtSlotName;
+  /** the drawing's slot; `null` = no drawing and no slot: the title block starts at the header's left padding (48), the
+   *  right block keeps its place (Manuscript v30; `wsnh-hd--noart` in wsnh.css) */
+  art: ArtSlotName | null;
   title: React.ReactNode;
   /** the ruled line under the title: "<em>for</em> Murphy's Day Out", or the text alone with no lead */
   forLine?: { lead?: string; text: React.ReactNode } | null;
@@ -69,9 +71,9 @@ export const WorkspaceNavyHeader: React.FC<WorkspaceNavyHeaderProps> = ({ page, 
         button={{ label: bar.button.label, onClick: bar.button.onClick, disabled: bar.button.disabled, probe: "slim-button" }} />
     ) : null}
     <OpenHeader
-      className={`wsnh-hd${right && !loading ? "" : " wsnh-hd--two"}${wrap ? " wsnh-hd--wrap" : ""}`}
+      className={`wsnh-hd${right && !loading ? "" : " wsnh-hd--two"}${wrap ? " wsnh-hd--wrap" : ""}${art === null ? " wsnh-hd--noart" : ""}`}
       attrs={{ "data-wsnh": "header", "data-wsnh-page": page, "data-own-header": "" }}
-      art={<ArtSlot name={art} />}
+      art={art === null ? null : <ArtSlot name={art} />}
       artClassName="wsnh-art"
       title={loading ? " " : title}
       titleAttrs={{ "data-wsnh": "title" }}

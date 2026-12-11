@@ -111,3 +111,29 @@ describe("MS30-P1 the route", () => {
     expect(app).toMatch(/view=\{manuscriptsVersions \? "versions" : "book"\}/);
   });
 });
+
+describe("MS30-P2 the header, with no drawing", () => {
+  it("P2a no drawing slot on either view (nor the empty state); the no-drawing class is on the header; the vitals stay right", () => {
+    for (const view of ["book", "versions"] as const) {
+      const h = render(view);
+      const hd = h.slice(h.indexOf("<header"), h.indexOf("</header>"));
+      expect(hd, view).not.toContain("qc1531-art");
+      expect(hd, view).not.toContain('data-art=');
+      expect(hd, view).toMatch(/class="qc1531-hd wsnh-hd wsnh-hd--wrap wsnh-hd--noart"/);
+      expect(hd.indexOf('data-ms29="vitals"'), view).toBeGreaterThan(hd.indexOf('data-ms29="edit-details"'));
+    }
+    setActiveManuscript(null);
+    const empty = renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} />, "/manuscripts", { manuscripts: [] });
+    expect(empty).toContain("wsnh-hd--noart");
+    expect(empty).not.toContain("qc1531-art");
+  });
+  it("P2b the shared header keeps its drawing for every page that names one; the no-drawing grid is 48 in, two columns", () => {
+    const sheet = readFileSync(join(__dirname, "../../shell/wsnh.css"), "utf8");
+    expect(sheet).toMatch(/\.qc151\.qc153\.wsnh > \.qc1531-hd\.wsnh-hd\.wsnh-hd--noart \{ grid-template-columns: minmax\(0, 1fr\) auto; padding-left: 48px; \}/);
+    const open = readFileSync(join(__dirname, "../../shell/OpenHeader.tsx"), "utf8");
+    expect(open).toMatch(/\{art === null \? null : <div className=\{`qc1531-art/);
+    /* only the Manuscript page opts out: every other caller still passes a slot name */
+    const callers = readFileSync(join(__dirname, "../v27/Msv27Parts.tsx"), "utf8").match(/art=\{null\}/g);
+    expect(callers).toHaveLength(3);
+  });
+});

@@ -20,8 +20,8 @@ export const OpenHeader: React.FC<{
   /** classes after `qc1531-hd` */
   className?: string;
   attrs?: Attrs;
-  /** the drawing (the slot is `aria-hidden`: the drawing is decoration) */
-  art: React.ReactNode;
+  /** the drawing (the slot is `aria-hidden`: the drawing is decoration); `null` draws no slot at all (Manuscript v30) */
+  art: React.ReactNode | null;
   artClassName?: string;
   title: React.ReactNode;
   titleAttrs?: Attrs;
@@ -32,7 +32,7 @@ export const OpenHeader: React.FC<{
   ring?: React.ReactNode;
 }> = ({ className, attrs, art, artClassName, title, titleAttrs, forLine, actions, ring = null }) => (
   <header className={`qc1531-hd${className ? ` ${className}` : ""}`} {...attrs}>
-    <div className={`qc1531-art${artClassName ? ` ${artClassName}` : ""}`} aria-hidden="true">{art}</div>
+    {art === null ? null : <div className={`qc1531-art${artClassName ? ` ${artClassName}` : ""}`} aria-hidden="true">{art}</div>}
     <div className="qc1531-main">
       <h1 className="qc1531-t" data-page-title="true" {...titleAttrs}>{title}</h1>
       {forLine ? (

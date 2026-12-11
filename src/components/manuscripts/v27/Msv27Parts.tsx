@@ -52,20 +52,22 @@ export const MsHeader: React.FC<
   | { kind: "book"; title: string; byline: string | null; words: string | null; status: string; vitals: React.ReactNode; onEdit: (opener: HTMLElement | null) => void }
 > = (p) => {
   if (p.kind === "loading") {
-    return <WorkspaceNavyHeader page="manuscripts" art="manuscripts-header" loading title=" " actions={null} bar={null} />;
+    return <WorkspaceNavyHeader page="manuscripts" art={null} loading title=" " actions={null} bar={null} />;
   }
   if (p.kind === "empty") {
     return (
-      <WorkspaceNavyHeader page="manuscripts" art="manuscripts-header" title={p.title}
+      <WorkspaceNavyHeader page="manuscripts" art={null} title={p.title}
         actions={<button type="button" className="qc1531-b qc1531-b--n" data-ms21="add" onClick={p.onAdd}>+ Add your manuscript</button>}
         bar={{ title: p.title, button: { label: "+ Add your manuscript", onClick: p.onAdd } }} />
     );
   }
-  /* Manuscripts v29 (18 Nov): ONE button, "Edit details" (white, the pen), and on the right the book's vitals
+  /* Manuscript v30 (11 Dec): NO DRAWING in any state (baked decision) — a null `art` draws no slot, and the title block
+     starts at the header's 48px left padding.
+     Manuscripts v29 (18 Nov): ONE button, "Edit details" (white, the pen), and on the right the book's vitals
      (v29/Msv29Parts `MsVitals`): the count with "words" beneath (or "Add a word count"), a hairline, then the main
      genre, the age category and the status line. The collapsed bar's button is "Edit details" too. */
   return (
-    <WorkspaceNavyHeader page="manuscripts" art="manuscripts-header" wrap
+    <WorkspaceNavyHeader page="manuscripts" art={null} wrap
       title={p.title}
       forLine={p.byline ? { lead: "by", text: p.byline } : null}
       actions={

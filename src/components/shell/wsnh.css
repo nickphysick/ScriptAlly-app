@@ -42,6 +42,10 @@
   .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { grid-template-columns: 268px minmax(0, 1fr) auto; }
   .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd--two { grid-template-columns: 268px minmax(0, 1fr); }
   .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd--two > .qc1531-rc { display: none; }
+  /* Manuscript v30 (11 Dec): a header with no drawing — no 268px column; the title block starts at a 48px left padding
+     (the ref's picture, design-refs/materials-four-tabs-v1/img/manuscript-head-v16.webp); the right block as before */
+  .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd--noart { grid-template-columns: minmax(0, 1fr) auto; padding-left: 48px; }
+  .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd--noart.wsnh-hd--two { grid-template-columns: minmax(0, 1fr); }
   /* the drawing's box: exactly 190 × 142 with its dashed edge inside it, no caption (Query letters v2.4's recipe) */
   .qc151.qc153.wsnh .wsnh-art .art { width: 190px; margin: 0; }
   .qc151.qc153.wsnh .wsnh-art .art-box { box-sizing: border-box; height: 142px; padding-top: 0 !important; }
