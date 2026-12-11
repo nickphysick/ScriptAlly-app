@@ -17,7 +17,6 @@ import { plural } from "./versionsV11";
 
 export const V14 = {
   title: "Versions",
-  sub: "Keep every version of your manuscript, see which went where and how each one did",
   newVersion: "+ New version",
   mine: "My versions",
   live: "Live",

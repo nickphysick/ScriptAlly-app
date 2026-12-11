@@ -2,11 +2,12 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Versions v14 (8 Dec; design-refs/versions-v14 `leadCard()`) — THE PAGE HEADING, "My versions" AND THE TABS ROW.
- * Replaces v12's hidden h1, its explainer card and "Your versions" with its count line and archived link.
+ * Versions v14 (8 Dec; design-refs/versions-v14 `leadCard()`) — THE HEADING ROW AND THE TABS ROW.
  *
- * On the page background, scrolling away: the one visible h1 "Versions" (Special Elite 30px), the subheading, and on the
- * right the page's one filled button "+ New version". Then "My versions" and a real tablist on a hairline: Live and
+ * Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1 `.vhd`, BRIEF-1 Phase 4 and Nick's ruling): Versions is a
+ * view of the Manuscript page, under its navy header and switch, so v14's h1, subheading and "My versions" are gone.
+ * One row instead: "Versions" (an h2; the page's h1 is the book's title), the live count in a navy circle, and on the
+ * right "+ New version". Then a real tablist on a hairline: Live and
  * Archived (Archived only while something is archived), each with its count in a chip; at the right end the tree toggle
  * (Live, two or more versions) and "How it works" as a quiet link with a question mark.
  *
@@ -28,6 +29,11 @@ const HELP = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.8v.1" />
   </svg>
+);
+
+/* the ref's plus (`.b2 svg`, 13px) — the label is "+ New version" with the plus drawn */
+const PLUS = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
 );
 
 export const V14Head: React.FC<{
@@ -54,16 +60,15 @@ export const V14Head: React.FC<{
   };
   return (
     <>
-      <header className="v14-ph" data-vv14="head" data-vv2="header">
-        <div className="v14-ph-t">
-          <h1 data-vv14="h1">{V14.title}</h1>
-          <p data-vv14="sub">{V14.sub}</p>
-        </div>
-        <button type="button" className="v14-b1" data-mph="new" data-vv14="new" onClick={onNew}>{V14.newVersion}</button>
-      </header>
-      <h2 className="v14-sh" data-vv14="mine">{V14.mine}</h2>
+      {/* the ref's `.vhd`: v15's pinned bar still reads this row (`data-vv14="head"`) */}
+      <div className="v30-vhd" data-vv14="head" data-vv2="header">
+        <h2 data-vv14="h2">{V14.title}</h2>
+        <span className="v30-cnt" data-vv14="count" aria-label={`${live} live`}>{live}</span>
+        <span className="v30-sp" aria-hidden="true" />
+        <button type="button" className="v30-b2" data-mph="new" data-vv14="new" onClick={onNew}>{PLUS}New version</button>
+      </div>
       <div className="v14-pt" data-vv14="tabs-row">
-        <div role="tablist" aria-label={V14.mine} data-vv14="tabs">
+        <div role="tablist" aria-label={V14.title} data-vv14="tabs">
           {shown.map((t) => (
             <button key={t} ref={(el) => { refs.current[t] = el; }} type="button" role="tab" id={tabId14(t)} aria-controls={PANEL_ID14}
               aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} data-vv14="tab" data-t={t}

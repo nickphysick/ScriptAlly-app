@@ -12,7 +12,7 @@
  *    (0,3,1) and would beat `.vv12.vv14 …` (0,3,0).
  * ⚠️ NOTHING NAVY LARGER THAN A BUTTON, PILL, DISC OR ICON TILE.
  * ⚠️ WHAT STICKS (Versions v15 changed it; versionsV15.css): the slim page header and, from 1100px, the list under
- *    it. The open version's sand header no longer sticks. The hawk is the card's child, so it scrolls away.
+ *    it. The open version's sand header no longer sticks. (Manuscript v30 took the hawk out of the card.)
  * ⚠️ BATCH TRACKING'S MONTH GRID AND "SAMPLES SENT" WENT IN v15 (their rules with them); the batch panel's rules
  *    (`.v14-bg-d*`, `.v14-qrow`) stay, used by v15's timeline.
  */
@@ -21,21 +21,25 @@
   --v14-line: #e7e0d5; --v14-sand: #f4e6d6; --v14-sand-line: #e9d8c3; --v14-stuck: var(--wpg-stuck-h, 0px);
 }
 
-/* ══ the page heading ══ */
-/* materials-heading-v1: the heading placement is Submission packages' (Nick, 9 Dec) — h1 58 from the sheet's top */
-.vv12.vv14 .v14-ph { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; margin: 58px 0 0; }
-.vv12.vv14 .v14-ph-t { min-width: 0; }
-.vv12.vv14 .v14-ph h1 { margin: 0; font: 400 30px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--v14-ink) !important; text-transform: none; }
-.vv12.vv14.vv14 .v14-ph p { margin: 6px 0 0; font: 400 15px/1.4 var(--sp-serif); color: var(--v14-body); }
-@media (min-width: 1100px) { .vv12.vv14 .v14-ph p { white-space: nowrap; } }
-.vv12.vv14 .v14-b1 {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 8px;
-  background: var(--v14-navy); color: #fff; font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+/* ══ the heading row (Manuscript v30; design-refs/materials-four-tabs-v1 `.vhd`, `.cnt`, `.b2`) ══
+   Under the Manuscript page's switch: "Versions" in the typewriter face at 32, the live count in a navy circle, and
+   "+ New version" as the ref's outline button on the right. Replaces v14's h1, subheading and "My versions" (BRIEF-1
+   Phase 4, Nick's ruling). The Live / Archived row follows straight after. */
+.vv12.vv14 .v30-vhd { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; }
+.vv12.vv14.vv14 .v30-vhd h2 { margin: 0; font: 400 32px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--v14-ink) !important; text-transform: none; }
+.vv12.vv14 .v30-cnt {
+  flex: none; min-width: 36px; height: 36px; box-sizing: border-box; padding: 3px 8px 0; border-radius: 18px; display: grid; place-items: center;
+  background: var(--v14-navy); color: var(--v14-cream); font: 400 19px/1 var(--sp-type) !important; font-variant-numeric: tabular-nums;
 }
-.vv12.vv14 .v14-b1:hover { background: #1f2c40; }
+.vv12.vv14 .v30-sp { flex: 1; }
+.vv12.vv14 .v30-b2 {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
+  background: #fff; color: var(--v14-navy); box-shadow: inset 0 0 0 1.5px var(--v14-navy); font: 600 15px/1 var(--sp-serif); white-space: nowrap; cursor: pointer;
+}
+.vv12.vv14 .v30-b2 svg { width: 13px; height: 13px; flex: none; }
+.vv12.vv14 .v30-b2:hover { background: #f7f4ee; }
 
-/* ══ "My versions" and the tabs row ══ */
-.vv12.vv14.vv14 .v14-sh { margin: 34px 0 4px; font: 600 18px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--v14-ink) !important; }
+/* ══ the tabs row ══ */
 .vv12.vv14 .v14-pt { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--v14-line); }
 .vv12.vv14 .v14-pt [role="tablist"] { display: flex; gap: 24px; }
 .vv12.vv14 .v14-pt [role="tab"] {
@@ -58,7 +62,7 @@
 .vv12.vv14 .v14-pt-t { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(107, 96, 88, .45); }
 .vv12.vv14 .v14-pt-how svg { width: 16px; height: 16px; flex: none; }
 .vv12.vv14 .v14-pt-t:hover, .vv12.vv14 .v14-pt-how:hover { color: var(--v14-navy); }
-.vv12.vv14 :is(.v14-pt [role="tab"], .v14-pt-t, .v14-pt-how, .v14-b1, .v14-b, .v14-c, .v14-lnk, .v14-new, .v14-pv, .v15-m, .v15-vl, .v15-b1, .v14-qrow, .v14-ia, .v14-pft button, .v14-q button):focus-visible {
+.vv12.vv14 :is(.v14-pt [role="tab"], .v14-pt-t, .v14-pt-how, .v30-b2, .ql7-b2, .v14-b, .v14-c, .v14-lnk, .v14-new, .v14-pv, .v15-m, .v15-vl, .v15-b1, .v14-qrow, .v14-ia, .v14-pft button, .v14-q button):focus-visible {
   outline: 2px solid var(--v14-navy); outline-offset: 2px;
 }
 
@@ -98,10 +102,6 @@
   max-height: calc(var(--wpg-port-h, 100vh) - var(--v14-stuck) - 24px); overflow: auto; overscroll-behavior: contain;
   scrollbar-width: thin; margin: -2px; padding: 2px;
 }
-.vv12.vv14 .v14-note { display: grid; gap: 6px; padding: 10px 14px; border-radius: 10px; background: #f6e3da; box-shadow: inset 0 0 0 1px #e6c9ba; font-size: 13.5px; color: #3d332d; }
-.vv12.vv14 .v14-note p { margin: 0; }
-.vv12.vv14 .v14-note b { font-weight: 600; }
-.vv12.vv14 .v14-note .v14-lnk { justify-self: start; font-size: 13.5px; }
 .vv12.vv14 .v14-row { display: flex; min-width: 0; }
 .vv12.vv14 .v14-g { flex: none; width: 14px; position: relative; }
 .vv12.vv14 .v14-g.t::before, .vv12.vv14 .v14-g.l::before, .vv12.vv14 .v14-g.v::before { content: ""; position: absolute; left: 6px; top: -8px; bottom: 0; border-left: 1.5px solid #b4bdc9; }
@@ -155,10 +155,6 @@
   .vv12.vv14 .v14-h2 { gap: 6px; }
 }
 .vv12.vv14 .v14-post { position: absolute; right: 150px; top: 10px; }
-.vv12.vv14 .v14-hk {
-  position: absolute; right: 22px; top: -36px; height: 132px; width: auto; z-index: 4; pointer-events: none; user-select: none;
-  transform: scaleX(-1); filter: drop-shadow(0 6px 4px rgba(28, 19, 15, .18));
-}
 /* editing: one row — name, word count with "words", tick and cross */
 .vv12.vv14 .v14-ed { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .vv12.vv14 .v14-ed input {
@@ -240,7 +236,6 @@
   .vv12.vv14 .v14-card { grid-template-columns: minmax(0, 1fr); }
   .vv12.vv14 .v14-l { border-right: 0; border-bottom: 1px solid #dfe4ea; border-radius: 11px 11px 0 0; }
   .vv12.vv14 .v14-ls { position: static; max-height: none; overflow: visible; }
-  .vv12.vv14 .v14-hk { display: none; }
   .vv12.vv14 .v14-h { position: static; padding-right: 24px; border-radius: 0; }
   .vv12.vv14 .v14-res { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .vv12.vv14 .v14-steps { padding-left: 0; border-left: 0; }
@@ -304,3 +299,10 @@
 .vv12.vv14 .v14-qn em { display: block; font-style: normal; font-size: 13px; color: var(--v14-mut); }
 .vv12.vv14 .v14-qd { font-size: 13px; color: var(--v14-mut); white-space: nowrap; min-width: 48px; text-align: right; }
 .vv12.vv14 .v14-qrow .ql5-stp { height: 24px; font-size: 12.5px; }
+
+/* ══ Manuscript v30: the notice bar (BRIEF-1 Phase 4) ══
+   "N queries have no version recorded" left the list for a full-width bar between the tabs row and the workspace card,
+   in Query letters' blush notice (`.ql7-nq`, qlv7.css; the page root carries `.ql7p`) with its outline "Pick them"
+   (`.ql7-b2`). The bar and the card are siblings in one column, so their widths are the same box's. */
+.vv12.vv14 .ql7-nq.v30-nq { margin: 22px 0 0; }
+.vv12.vv14 .ql7-nq.v30-nq + .v14-card, .vv12.vv14.vv30 .v14-card { margin-top: 22px; }

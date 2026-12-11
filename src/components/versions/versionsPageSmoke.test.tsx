@@ -21,7 +21,7 @@ vi.mock("../../lib/db", () => ({
 vi.mock("../../lib/firebase", async () => (await import("../../test/pageSmoke")).firebaseMock());
 vi.mock("../toast/ToastProvider", async () => (await import("../../test/pageSmoke")).toastMock());
 
-import { VersionsV2Page } from "./VersionsV2Page";
+import { VersionsV2Page, SHOW_BATCH_TRACKING, SHOW_VERSION_PERFORMANCE } from "./VersionsV2Page";
 import * as ent from "../../lib/entitlements";
 
 const MS = (bv: unknown[], extra: Record<string, unknown> = {}) => ({
@@ -44,22 +44,22 @@ const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").repl
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("/manuscripts/versions renders (Versions v14)", () => {
-  it("populated (Versions v14): the visible heading, My versions and its tabs, the workspace card, Version performance, Batch tracking", () => {
+  it("populated (Versions v14, Manuscript v30): the heading row, its tabs, the notice bar, the workspace card; Version performance and Batch tracking hidden", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1, V2], { inUseBookVersionId: "bv-2" })],
       queries: [Q("q1", QueryStatus.QUERIED, { bookVersionId: "bv-1" }), Q("q2", QueryStatus.PARTIAL_REQUESTED, { bookVersionId: "bv-2" }), Q("q3", QueryStatus.QUERIED)] };
     const h = render();
     const t = text(h);
     expect(h).toContain('data-state="filled"');
     expect(h).not.toContain('data-wsnh-page="versions"');
-    /* the one h1, visible, then its subheading and + New version; no hawk and no How it works in that row */
-    expect((h.match(/<h1[\s>]/g) ?? []).length).toBe(1);
-    expect(h).toMatch(/<h1 data-vv14="h1">Versions<\/h1>/);
+    /* Manuscript v30: one heading row — "Versions" (an h2: the Manuscript page's h1 is the book's title), the live count
+       in a navy circle, "+ New version" on the right; no h1, no subheading, no "My versions", no How it works in it */
+    expect(h).not.toMatch(/<h1[\s>]/);
+    expect(h).toMatch(/<div class="v30-vhd" data-vv14="head" data-vv2="header"><h2 data-vv14="h2">Versions<\/h2><span class="v30-cnt" data-vv14="count" aria-label="3 live">3<\/span>/);
     expect(h).not.toContain('class="v12-sr"');
-    expect(t).toContain("Keep every version of your manuscript, see which went where and how each one did");
-    const head = h.slice(h.indexOf('data-vv14="head"'), h.indexOf('data-vv14="mine"'));
-    expect(head).toMatch(/data-mph="new" data-vv14="new"[^>]*>\+ New version</);
+    expect(t).not.toContain("Keep every version of your manuscript");
+    const head = h.slice(h.indexOf('data-vv14="head"'), h.indexOf('data-vv14="tabs-row"'));
+    expect(head).toMatch(/data-mph="new" data-vv14="new"[^>]*><svg[^]*<\/svg>New version<\/button>/);
     expect(head).not.toContain("How it works");
-    expect(head).not.toContain('data-vv14="hawk"');
     /* the retired: the explainer card, Your versions and its count line, the band, the Archived section */
     expect(h).not.toContain('data-mex="card"');
     expect(t).not.toContain("Save each change to your manuscript as a version");
@@ -68,22 +68,26 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(h).not.toContain('data-vv8="band"');
     expect(h).not.toContain('data-vv11="archived-sec"');
     expect(t).not.toContain("Versions is a QueryHawk Pro feature.");
-    /* My versions, the tablist (Live only: nothing archived), the toggle, then How it works */
-    expect(h).toMatch(/<h2 class="v14-sh" data-vv14="mine">My versions<\/h2>/);
+    /* no "My versions"; the tablist (Live only: nothing archived), the toggle, then How it works */
+    expect(h).not.toContain('data-vv14="mine"');
+    expect(t).not.toMatch(/My versions/);
     expect(h).toMatch(/role="tablist"/);
     expect((h.match(/data-vv14="tab" /g) ?? []).length).toBe(1);
     expect(h).toMatch(/aria-selected="true"[^>]*data-t="live">Live<span data-vv14="tab-n">3</);
     expect(h).toMatch(/data-vv11="connect" aria-pressed="false">Show how they connect</);
     expect(h.indexOf('data-vv11="connect"')).toBeLessThan(h.indexOf('data-vv12="how"'));
-    /* the card: the no-version line first, three cards, the new card, the hawk a child of the card */
-    expect(t).toContain("1 query has no version recorded");
-    expect(t).toContain("Pick them");
+    /* Manuscript v30: the no-version line is a full-width bar between the tabs row and the card (Query letters' blush
+       notice, its outline Pick them); then the card: three cards, the new card, and no hawk */
+    expect(h).toMatch(/<div class="ql7-nq v30-nq" data-vv8="notice" data-n="1"><p><b>1 query has no version recorded<\/b><\/p><button type="button" class="ql7-b2" data-vv8="pick">Pick them<\/button><\/div>/);
+    expect(h.indexOf('data-vv14="tabs-row"')).toBeLessThan(h.indexOf('data-vv8="notice"'));
+    expect(h.indexOf('data-vv8="notice"')).toBeLessThan(h.indexOf('data-vv11="workspace"'));
     const card = h.slice(h.indexOf('data-vv11="workspace"'));
-    expect(card.indexOf('data-vv8="notice"')).toBeLessThan(card.indexOf('data-vv11="tile"'));
+    expect(card).not.toContain('data-vv8="notice"');
     const tiles = h.match(/data-vv11="tile"[^>]*data-id="[^"]+"/g)?.map((x) => x.replace(/.*data-id=/, "")) ?? [];
     expect(tiles).toEqual(['"bv-0"', '"bv-1"', '"bv-2"']);
     expect(h).toContain('data-vv11="new"');
-    expect(card).toContain('data-vv14="hawk"');
+    expect(h).not.toContain('data-vv14="hawk"');
+    expect(h).not.toContain("v14-hk");
     expect(h).not.toContain('data-vv8="ghost"');
     /* the open version: the in-use one, its four sections in order, no tabs */
     expect(h).toMatch(/data-vv11="open"[^>]*data-id="bv-2"/);
@@ -94,22 +98,18 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     ["What changed", "What agents have seen", "What came back", "Queries it’s gone with", "1 change from Original", "+ Add a change", "Started from"].forEach((x) => expect(t).toContain(x));
     expect(t).toContain("New version from this");
     expect(t).not.toContain("Use for new queries");
-    /* Version performance (two versions have gone out), then Batch tracking (three live) */
-    expect(h).toContain('data-vv14="perf"');
-    expect(t).toContain("Version performance");
-    expect(t).toContain("2 queries sent with a version, 1 asked for more");
-    expect((h.match(/data-vv14="perf-row"/g) ?? []).length).toBe(3);
-    expect(h).toContain('data-vv14="batches"');
-    expect(t).toContain("Batch tracking");
-    expect((h.match(/data-vv11="batch-row"/g) ?? []).length).toBe(3);
-    /* Versions v15: Batch tracking is the timeline (no month grid), with its key; the slim header waits, hidden, at the top */
-    expect(h).toContain('data-vv15="timeline"');
-    expect(h).not.toContain("v14-bg-h");
-    ["Each square is one query", "Asked for the full", "Asked for a partial", "Still to reply", "Passed"].forEach((x) => expect(t).toContain(x));
+    /* Manuscript v30: Version performance and Batch tracking are hidden by their flags (both would show here: two
+       versions have gone out, three are live); their components stay */
+    expect(SHOW_VERSION_PERFORMANCE).toBe(false);
+    expect(SHOW_BATCH_TRACKING).toBe(false);
+    expect(h).not.toContain('data-vv14="perf"');
+    expect(t).not.toContain("Version performance");
+    expect(h).not.toContain('data-vv14="batches"');
+    expect(h).not.toContain('data-vv15="timeline"');
+    expect(t).not.toContain("Batch tracking");
+    /* the slim header waits, hidden, at the top */
     expect(h).toContain('data-vv15="slim" data-on="false"');
     expect(h.indexOf('data-vv15="slim"')).toBeLessThan(h.indexOf('data-vv14="head"'));
-    expect(h.indexOf('data-vv11="workspace"')).toBeLessThan(h.indexOf('data-vv14="perf"'));
-    expect(h.indexOf('data-vv14="perf"')).toBeLessThan(h.indexOf('data-vv14="batches"'));
     expect(t).not.toContain("When they went and where they're at");
     expect(h).not.toContain("data-vv6");
   });
@@ -156,7 +156,7 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(none).toMatch(/data-vv15="add-words-link"[^>]*>Add a word count<\/button> to see how much of the manuscript that is\./);
     expect(none).not.toContain("The end ·");
   });
-  it("two versions: a card each, Archive on the one not in use, no Archive on Original; no performance (one sent), no Batch tracking needed", () => {
+  it("two versions: a card each, Archive on the one not in use, no Archive on Original; no performance, no Batch tracking (hidden)", () => {
     state.data = { ...base(UserPlan.PRO), manuscripts: [MS([O, V1], { inUseBookVersionId: "bv-1" })], queries: [] };
     const h = render();
     expect(h).toContain('data-state="filled"');
@@ -164,7 +164,7 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(h).toMatch(/data-vv11="open"[^>]*data-id="bv-1"/);
     expect(h).not.toContain('data-vv8="ghost"');
     expect(h).not.toContain('data-vv14="perf"');
-    expect(h).toContain('data-vv14="batches"');
+    expect(h).not.toContain('data-vv14="batches"');
   });
   it("Archived (Versions v14): a tab with its count; the page opens on Live; the archived version leaves the list, the batches and the foot", () => {
     const A = { ...V1, archived: true, archivedDate: "2026-10-01" };

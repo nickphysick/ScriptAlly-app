@@ -12,7 +12,7 @@ import {
 
 describe("Versions v14 words", () => {
   it("are the brief's, singular and plural", () => {
-    expect(V14.sub).toBe("Keep every version of your manuscript, see which went where and how each one did");
+    expect("sub" in V14, "Manuscript v30: the Versions heading row has no subheading").toBe(false);
     expect(unrecordedLine(1)).toBe("1 query has no version recorded");
     expect(unrecordedLine(4)).toBe("4 queries have no version recorded");
     expect(changesFromLine(1, "Original")).toBe("1 change from Original");

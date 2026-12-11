@@ -12,7 +12,7 @@
  *
  * The page, top to bottom (Versions v14, design-refs/versions-v14, "Materials page layout rules v3"): the page heading
  * (the one visible h1, the subheading, "+ New version") → 34px → "My versions" → the Live / Archived tabs row → 46px →
- * the workspace card (v14/V14Work: the list and the open version, the hawk) → 48px → Version performance (V14Perf, two or
+ * the workspace card (v14/V14Work: the list and the open version) → 48px → Version performance (V14Perf, two or
  * more versions gone out) → 48px → Batch tracking (two or more live versions). With no versions: the day one
  * only; while "How it works" is up, the landing page only. Pro (and founding writers); Free sees v2's lock, as built.
  * Versions v15 (design-refs/versions-v15): the slim page header (v15/V15Slim) once the title row scrolls away; the open
@@ -24,6 +24,11 @@
  * ⚠️ THE PAGE ROOT IS NOT `.vv2`: v2's generated sheet reverts every descendant of `.vv2` (`:where(*) { all: revert }`).
  *    Only the lock card's host carries it, so v2's lock card keeps its look.
  * ⚠️ NO WRITING ADVICE ANYWHERE. The page reports figures.
+ *
+ * Manuscript v30 (11 Dec; BRIEF-1 Phase 4): this page is the Manuscript page's Versions view (`embedded`, under its navy
+ * header and switch). The heading row is "Versions", the live count and "+ New version" (v14/V14Head); "N queries have
+ * no version recorded" is a full-width bar above the workspace card; the hawk is gone; Version performance and Batch
+ * tracking are hidden (`SHOW_VERSION_PERFORMANCE`, `SHOW_BATCH_TRACKING`).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -59,6 +64,14 @@ import { V14Work, type EditResult } from "./v14/V14Work";
 import { V14Perf, perfShown } from "./v14/V14Perf";
 import { V15Timeline, type BatchRow15 } from "./v15/V15Timeline";
 import { V15Slim } from "./v15/V15Slim";
+import { V14, unrecordedLine } from "../../lib/versionsV14";
+
+/**
+ * Manuscript v30 (BRIEF-1 Phase 4): Version performance and Batch tracking are hidden while Versions is a view of the
+ * Manuscript page. Their components, rules and tests are kept; turn either back on here.
+ */
+export const SHOW_VERSION_PERFORMANCE = false;
+export const SHOW_BATCH_TRACKING = false;
 import { V15 } from "../../lib/versionsV15";
 import { V15How } from "./v15/V15How";
 import { V15Foot } from "./v15/V15Foot";
@@ -459,12 +472,20 @@ export const VersionsV2Page: React.FC<{
                   <V14Head tab={onArc ? "archived" : "live"} live={m.live.length} archived={m.archived.length} connect={connect}
                     onTab={(t) => { setLtab(t); setAPicked(null); setPop(null); }} onConnect={() => setConnect((c) => !c)}
                     onHow={() => { setPop(null); setHow(true); }} onNew={() => openNew(null)} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />
+                  {/* Manuscript v30: the notice left the list for a full-width bar above the workspace card (Query
+                      letters' blush notice and its outline button), on the Live tab only, as it was */}
+                  {!onArc && un ? (
+                    <div className="ql7-nq v30-nq" data-vv8="notice" data-n={un}>
+                      <p><b>{unrecordedLine(un)}</b></p>
+                      <button type="button" className="ql7-b2" data-vv8="pick" onClick={openPick}>{V14.pick}</button>
+                    </div>
+                  ) : null}
                   {openV ? (
                     <V14Work tab={onArc ? "archived" : "live"} ms={ms} list={onArc ? arcRows : listRows} nums={nums} facts={m.facts} all={m.versions}
-                      rows={rows} agents={agentById} inUse={m.inUse} sel={openV} connect={connect} unrecorded={un} most={most}
+                      rows={rows} agents={agentById} inUse={m.inUse} sel={openV} connect={connect} most={most}
                       multi={m.live.length > 1} stamp={stamp && stamp.id === openV.id ? stamp : null}
-                      archOpen={pop?.kind === "arch" && pop.id === openV.id} swapFor={swapQ?.q.id ?? null} focusAdd={focusAdd} hawk workRef={dkRef}
-                      onSelect={(id) => select(id, false)} onPick={openPick} onNew={() => openNew(null)}
+                      archOpen={pop?.kind === "arch" && pop.id === openV.id} swapFor={swapQ?.q.id ?? null} focusAdd={focusAdd} workRef={dkRef}
+                      onSelect={(id) => select(id, false)} onNew={() => openNew(null)}
                       onUse={() => void onUse(openV.id)}
                       onEdit={(input) => onEdit(openV.id, input)}
                       onNewFrom={() => openNew(openV.id)}
@@ -475,11 +496,11 @@ export const VersionsV2Page: React.FC<{
                       onSwap={(q, anchor) => { if (!locked) togglePop({ kind: "swap", q, from: openV.id, anchor }, swapQ?.q.id === q.id); }}
                       onSeeAll={(qs) => navigate(queriesForIds(qs.map((q) => q.id), `Sent with ${openV.name}`))} />
                   ) : null}
-                  {perfShown(m.versions, m.facts) ? (
+                  {SHOW_VERSION_PERFORMANCE && perfShown(m.versions, m.facts) ? (
                     <V14Perf versions={[...m.versions].sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0))} facts={m.facts} rows={rows} nums={nums}
                       inUse={m.inUse} most={most} onOpen={(id) => select(id, true)} />
                   ) : null}
-                  {m.live.length > 1 ? (
+                  {SHOW_BATCH_TRACKING && m.live.length > 1 ? (
                     <V15Timeline rows={batchRows} start={lineStart} today={today()} inUse={m.inUse} sel={sel} analytics={rows} agents={agentById}
                       onRow={(id) => select(id, false)} onResults={(id) => select(id, true)} onOpenQuery={(q) => openQueryPanel(q.id, "other")} />
                   ) : null}
