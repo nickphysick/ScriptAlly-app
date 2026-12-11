@@ -1,0 +1,62 @@
+[
+ {
+  "name": "1288: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1288 desk: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 desk: b · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 desk: c · date and glyph in one run, bottom-right, no disc (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 desk: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1288 desk: d · no pill anywhere but on a send",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Full Requested\",false]]"
+ },
+ {
+  "name": "1680: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1680 desk: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 desk: b · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 desk: c · date and glyph in one run, bottom-right, no disc (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 desk: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1680 desk: d · no pill anywhere but on a send",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Full Requested\",false]]"
+ }
+]

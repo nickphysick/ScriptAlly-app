@@ -2,12 +2,12 @@
  {
   "name": "nudges",
   "ok": true,
-  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"12 Aug\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":null,\"stamp\":\"11 Oct\"},{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"12 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"10 Nov\"}]"
+  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"23 Aug\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"22 Oct\"},{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"23 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"21 Nov\"}]"
  },
  {
   "name": "quiet2",
   "ok": true,
-  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":true,\"quote\":null,\"stamp\":\"14 May\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"15.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":null,\"stamp\":\"12 Aug\"},{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.3deg\",\"size\":\"18.5px\",\"fol\":false,\"marker\":\"out\",\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"14 May\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"1 Oct\"}]"
+  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"25 May\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"23 Aug\"},{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"25 May\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"12 Oct\"}]"
  },
  {
   "name": "a long thread: the last nudge alone",

@@ -2,7 +2,7 @@
  {
   "name": "offer: the words",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Greg offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"26 Nov\"}"
+  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Greg offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"7 Dec\"}"
  },
  {
   "name": "offer: the hawk",
@@ -12,12 +12,12 @@
  {
   "name": "offer: the type and the date",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"26 Nov\"]"
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"7 Dec\"]"
  },
  {
   "name": "told: the words",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Tom offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"20 Nov\"}"
+  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Tom offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"1 Dec\"}"
  },
  {
   "name": "told: the hawk",
@@ -27,12 +27,12 @@
  {
   "name": "told: the type and the date",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"20 Nov\"]"
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"1 Dec\"]"
  },
  {
   "name": "signed: the words",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Sam offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"18 Nov\"}"
+  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Sam offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"29 Nov\"}"
  },
  {
   "name": "signed: the hawk",
@@ -42,7 +42,7 @@
  {
   "name": "signed: the type and the date",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"18 Nov\"]"
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"29 Nov\"]"
  },
  {
   "name": "the pass is plain grey",

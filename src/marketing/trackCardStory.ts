@@ -19,12 +19,14 @@ export function makeTrackStory(root: HTMLElement) {
   const front = root.querySelector<HTMLElement>('[data-hc="front"]')!;
   const $ = (k: string) => front.querySelector<HTMLElement>(`[data-hc="${k}"]`)!;
   const $$ = (k: string) => [...front.querySelectorAll<HTMLElement>(`[data-hc="${k}"]`)];
-  /* Query card v169 — the desktop's card: the capsule, the latest reply as the slip (the phone's pile is as it was) */
+  /* Query card v169 — the desktop's card: the capsule; thread v1: the newest message in focus (the phone's pile is as it was) */
   const cap = root.classList.contains("mk-qc-pile--desk");
   const band = $("band"), track = $("track"), word = $("word"), day = $("day"), th = $("thread"), rb = $("foot");
   const laters = $$("later"), msgs = $$("msg").map((el) => ({
     el, title: el.querySelector<HTMLElement>('[data-hc="title"]')!, quote: el.querySelector<HTMLElement>('[data-hc="quote"]'),
     list: el.querySelector<HTMLElement>('[data-hc="chips"]')!, chips: [...el.querySelectorAll<HTMLElement>(".mk-qc-ch")],
+    /* thread v1 — "Matches what they asked for", on a send that matches (the desktop's card only) */
+    ok: el.querySelector<HTMLElement>('[data-hc="ok"]'),
   }));
   const beats = TRACK_STORY.filter((b): b is TrackBeat & { msg: TrackMessage } => !!b.msg);
   const withLater = beats.filter((b) => b.later);
@@ -124,34 +126,36 @@ export function makeTrackStory(root: HTMLElement) {
       if (btn) { A(btn, [{ transform: "scale(1)" }, { transform: "scale(.94)", offset: .55 }, { transform: "scale(1)" }], { duration: TRACK_MS.press }); await wait(TRACK_MS.press); }
     }
     const later = b.later ? laters[withLater.indexOf(b as TrackBeat & { msg: TrackMessage })] : null;
-    grow(() => { wt?.remove(); if (later) later.style.display = ""; p.el.style.display = ""; slips(); });
+    grow(() => { wt?.remove(); if (later) later.style.display = ""; p.el.style.display = ""; focus(); });
     if (later) fadeIn(later, 300);
     A(p.el, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: OUT });
     setStage(b.stage, true); pulseDay();
     await typeInto(p.title, m.title);
     if (p.quote && m.quote) { const q = p.quote; grow(() => { q.style.display = ""; }); await wait(TRACK_MS.quote); await typeInto(q, m.quote); }
     for (const c of p.chips) { await wait(TRACK_MS.chip); grow(() => { p.list.classList.remove("mk-none"); c.style.display = ""; }); stamp(c); }
+    if (p.ok) { const ok = p.ok; await wait(TRACK_MS.chip); grow(() => { ok.style.display = ""; }); fadeIn(ok, 300); }
     await wait(TRACK_MS.foot); setFoot(b.stage); await wait(TRACK_MS.rest);
   }
 
-  /** v169 — the agent's newest message showing is the airmail slip; the ones before it go quiet */
-  function slips() {
+  /** Query card thread v1 — the newest message showing, on either side, is in focus; the ones before it go quiet */
+  function focus() {
     if (!cap) return;
-    const on = msgs.filter((p) => p.el.style.display !== "none" && p.el.classList.contains("mk-them"));
-    on.forEach((p, i) => { p.el.classList.toggle("mk-air", i === on.length - 1); p.el.classList.toggle("mk-was", i < on.length - 1); });
+    const on = msgs.filter((p) => p.el.style.display !== "none");
+    on.forEach((p, i) => { p.el.classList.toggle("mk-now", i === on.length - 1); p.el.classList.toggle("mk-was", i < on.length - 1); });
   }
   /** Day 1 before anything is sent: an empty thread and no footer yet. */
   function blank() {
     buildClock(); show(1); setStage("queried", false); rb.innerHTML = "";
     laters.forEach((l) => { l.style.display = "none"; });
-    msgs.forEach((p) => { p.el.style.display = "none"; p.title.textContent = ""; p.list.classList.add("mk-none"); p.chips.forEach((c) => { c.style.display = "none"; }); if (p.quote) { p.quote.textContent = ""; p.quote.style.display = "none"; } });
+    msgs.forEach((p) => { p.el.style.display = "none"; p.title.textContent = ""; p.list.classList.add("mk-none"); p.chips.forEach((c) => { c.style.display = "none"; }); if (p.ok) p.ok.style.display = "none"; if (p.quote) { p.quote.textContent = ""; p.quote.style.display = "none"; } });
   }
   /** The end of the story, exactly as the markup draws it. */
   function end() {
     day.textContent = "Day " + TRACK_END.day; day.dataset.n = String(TRACK_END.day);
     setStage(TRACK_END.stage, false); rb.innerHTML = footHtml(TRACK_FOOT[TRACK_END.stage]);
     laters.forEach((l) => { l.style.display = ""; });
-    msgs.forEach((p, i) => { p.el.style.display = ""; p.title.textContent = beats[i].msg.title; p.list.classList.toggle("mk-none", !p.chips.length); p.chips.forEach((c) => { c.style.display = ""; }); if (p.quote) { p.quote.textContent = beats[i].msg.quote ?? ""; p.quote.style.display = ""; } });
+    msgs.forEach((p, i) => { p.el.style.display = ""; p.title.textContent = beats[i].msg.title; p.list.classList.toggle("mk-none", !p.chips.length); p.chips.forEach((c) => { c.style.display = ""; }); if (p.ok) p.ok.style.display = ""; if (p.quote) { p.quote.textContent = beats[i].msg.quote ?? ""; p.quote.style.display = ""; } });
+    focus();
   }
   function cancelAll() {
     run++; anims.forEach((a) => a.cancel()); anims = []; glide = null;

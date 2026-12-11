@@ -3,8 +3,10 @@
    ⚠️ DESKTOP ONLY. Every rule is inside `min-width: 768px` AND keyed to `.k169`, the class QcCard152 sets on a desktop
       only (the phone's To-do sheet draws the same component, and takes neither). The phone card is untouched.
    ⚠️ THE CARD PORTALS WITH THE PANEL: literals and `:root` --sp-* tokens only. A stage's colours arrive as custom
-      properties from lib/stageColours (--band, --tint, --edge, --sb, --sx, --pmc): no stage hex is written
+      properties from lib/stageColours (--band, --tint, --edge, --sb, --sx): no stage hex is written
       here. No `var()` in a keyframe.
+   ⚠️ QUERY CARD THREAD v1 (design-refs/query-card-thread-v1): no airmail edge and no postmark on the thread; the newest
+      full step is tilted and lifted, every earlier one flat and quieter (`.k169-t`, section A2).
    ⚠️ NOTHING MOVES ON HOVER, and nothing here moves at all under reduced motion. */
 @media (min-width: 768px) {
 
@@ -37,20 +39,6 @@
 .k169 .qc152-th > .k169-fp { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .k169 .k169-fp path { fill: none; stroke: #b9ad9e; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.1, 6; }
 
-/* the writer's: white, the mark on its stage colour */
-.k169[data-qc164] .qc152-m.me:not(.qc1522-draft) .qc152-g0 { background: var(--dc, #efe6d6); box-shadow: none; }
-.k169[data-qc164] .qc152-m.me .qc152-bw { gap: 15px; }
-/* the writer's own query before any reply: the big lifted treatment */
-.k169[data-qc164] .qc152-m.k169-big { max-width: 100%; width: calc(100% - 60px); }
-.k169[data-qc164] .qc152-m.k169-big .qc152-bx { flex: 1 1 0%; padding: 13px 14px; border-radius: 16px 16px 5px 16px; rotate: 1.3deg; box-shadow: inset 0 0 0 1px #e4ddd1, 0 14px 22px -14px rgba(28, 19, 15, 0.45), 0 2px 4px rgba(28, 19, 15, 0.06) !important; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-bw { gap: 18px; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-g0 { width: 46px; height: 46px; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-g0 > span { width: 28px !important; height: 28px !important; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-g0 svg { width: 28px; height: 28px; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-r1 b { font: 600 18.5px/1.25 var(--sp-serif) !important; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-r2 { margin-top: 6px; }
-.k169[data-qc164] .qc152-m.k169-big .qc152-ts { right: 14px; bottom: 11px; }
-
 /* v169.1 — the newest nudge is lifted the same way, and quotes the query across its top */
 .k169 .k169-nq { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 10px 7px 8px; border-radius: 8px; background: #f8f4ed; box-shadow: inset 3px 0 0 #e0d2bb; font: 400 13.5px/1.25 var(--sp-serif) !important; color: #6f655c; }
 .k169 .k169-nqi { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #efe6d6; color: #1c130f; }
@@ -59,7 +47,7 @@
 .k169 .k169-nqd { flex: none; font: 400 12px/1 var(--sp-type) !important; color: #6f655c; }
 .k169[data-qc164] .qc152-m.k169-nudge .qc152-bx { min-width: 0; }
 
-/* the agent's replies: the seal in the bubble (the seal beside it goes), the reply's mark as its badge */
+/* the offer and the pass (v169, kept exactly): the seal in the bubble (the seal beside it goes), the reply's mark as its badge */
 .k169 .qc152-m.k169-r > .qc152-av { display: none; }
 .k169[data-qc164] .qc152-m.k169-r { max-width: 100%; width: calc(100% - 14px); }
 .k169[data-qc164] .qc152-m.k169-r .qc152-bx { flex: 1 1 0%; border-radius: 16px 16px 16px 5px; }
@@ -72,34 +60,71 @@
 .k169[data-qc164] .qc152-m.k169-r .qc152-r1 b { font: 600 18.5px/1.25 var(--sp-serif) !important; }
 .k169[data-qc164] .qc152-m.k169-r .qc152-r2 { margin-top: 6px; }
 
-/* the latest reply: an airmail slip in the stage's stripes, a soft tint inside, lifted, with a postmark */
-.k169[data-qc164] .qc152-m.k169-slip .qc152-bx {
-  border: 6px solid transparent; padding: 8px 84px 8px 9px !important; rotate: -1.5deg;
-  background: linear-gradient(var(--sb), var(--sb)) padding-box, repeating-linear-gradient(-45deg, #2a3a52 0, #2a3a52 9px, var(--sb) 9px, var(--sb) 18px, var(--sx) 18px, var(--sx) 27px, var(--sb) 27px, var(--sb) 36px) border-box !important;
-  box-shadow: inset 0 0 0 1px var(--be), 0 14px 22px -14px rgba(28, 19, 15, 0.45), 0 2px 4px rgba(28, 19, 15, 0.06) !important;
+/* ═══ A2 · Query card thread v1 (design-refs/query-card-thread-v1, ported from the ref's `.thread`) ═══
+   Every step but the offer and the pass is one bubble: yours white with a hairline, as wide as its words up to 80%; the
+   agent's in their stage's tint with a hairline in its colour, their seal outside on the left joined by a small
+   pointer. The date and the step's glyph (13px, on nothing) sit in the bottom-right corner. The newest step is tilted
+   1.2deg (theirs anticlockwise on its left edge, yours clockwise on its right), larger and lifted; every earlier one is
+   flat and quieter. Hover never changes the tilt or a box. */
+.k169[data-qc164] .qc152-th > .qc152-m.k169-t { gap: 10px; }
+.k169[data-qc164] .qc152-m.k169-t.me { max-width: 80%; }
+.k169[data-qc164] .qc152-m.k169-t.them { max-width: 88%; }
+.k169[data-qc164] .qc152-m.k169-t.k169-now { margin-top: 5px; margin-bottom: 7px; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-bx { flex: 0 1 auto; min-width: 0; box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; transition: box-shadow 0.15s; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-bw { display: block; }
+.k169[data-qc164] .qc152-m.k169-t.me .qc152-bx { background: #fff; border: 1px solid #e6ddd0; border-radius: 16px 16px 5px 16px; box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.07) !important; }
+.k169[data-qc164] .qc152-m.k169-t.them .qc152-bx {
+  --k169-e: color-mix(in srgb, var(--sx, #dedbd5) 55%, #fff); --k169-bg: var(--sb, #f6f5f3);
+  background: var(--k169-bg); border: 1px solid var(--k169-e); box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.06) !important;
 }
-.k169[data-qc164] .qc152-m.k169-slip.k169-nopm .qc152-bx { padding-right: 12px !important; }
-.k169[data-qc164] .qc152-m.k169-slip :is(.qc152-ts, .qc152-tsp) { display: none; }
-.k169 .k169-pm { position: absolute; right: 8px; top: 50%; margin-top: -31px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; rotate: 9deg; color: var(--pmc); opacity: 0.85; text-align: center; font: 400 12.5px/1.05 var(--sp-type) !important; box-shadow: inset 0 0 0 1.5px currentColor, inset 0 0 0 4px var(--sb), inset 0 0 0 5px currentColor; }
-.k169 .k169-pm > span { font: inherit !important; color: inherit; }
-.k169 .k169-pm i { display: block; font-style: normal; }
-.k169 .k169-pm i:first-child { font-size: 17px; line-height: 1; }
-.k169 .k169-pm.y { font-size: 12px !important; line-height: 1 !important; }
-.k169 .k169-pm.y i:first-child { font-size: 14px; }
-
-/* an earlier reply: small, flat and quiet, a soft tint of its stage */
-.k169[data-qc164] .qc152-m.k169-old { width: auto; max-width: 84%; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-bx { display: flex; align-items: flex-end; gap: 18px; padding: 8px 14px 8px 10px; border-radius: 12px 12px 12px 4px; background: var(--sb); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--be) 45%, transparent) !important; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-bw { gap: 11px; align-items: center; min-width: 0; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-g0 { width: 30px; height: 30px; margin: 0 2px 0 0; box-shadow: none; }
-.k169 .qc152-m.k169-old .k169-sl { font-size: 12px !important; letter-spacing: -0.04em; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-g0 > span:not(.k169-sl) { right: -6px; bottom: -5px; width: 16px !important; height: 16px !important; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-g0 > span:not(.k169-sl) svg { width: 16px; height: 16px; padding: 1.5px; }
-.k169 .qc152-m.k169-old .k169-ab { width: 13px; height: 13px; background-size: 7px auto; top: -4px; right: -5px; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-r1 b { font: 400 15px/1.25 var(--sp-serif) !important; color: #3d332c; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-r2 { margin: 2px 0 0; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-tsp { display: none; }
-.k169[data-qc164] .qc152-m.k169-old .qc152-ts { position: static; display: inline-flex; margin: 0 0 2px auto; font: 400 12px/1 var(--sp-type) !important; color: var(--pmc); white-space: nowrap; }
+.k169[data-qc164] .qc152-m.k169-t.them .qc152-bx::before { content: ""; position: absolute; left: -6.5px; top: 16px; width: 11px; height: 11px; box-sizing: border-box; background: var(--k169-bg); border-left: 1px solid var(--k169-e); border-bottom: 1px solid var(--k169-e); border-radius: 0 0 0 3px; rotate: 45deg; }
+.k169[data-qc164] .qc152-m.k169-t:not(.k169-now)[data-qc152="msg"]:hover .qc152-bx { box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.07), 0 4px 12px rgba(28, 19, 15, 0.08) !important; }
+/* the agent's seal, outside the bubble, with the inbound marker */
+.k169[data-qc164] .qc152-m.k169-t > .qc152-av { position: relative; width: 40px; height: 40px; margin-top: 2px; border-radius: 50%; background: #2a3a52; color: #f4eee5; font: 400 13px/1 var(--sp-type) !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(42, 58, 82, 0.35); }
+.k169 .qc152-m.k169-t > .qc152-av > .k169-ab { top: -4px; right: -4px; width: 15px; height: 15px; background-size: 9px auto; }
+/* the title, the chips and the corner */
+.k169[data-qc164] .qc152-m.k169-t .qc152-r1 { display: block; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-r1 b { font: 600 16px/1.3 var(--sp-serif) !important; color: #1c130f; white-space: normal; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-r2 { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-top: 7px; }
+.k169 .k169-chs { display: contents; }
+.k169[data-qc164] .qc152-ch.k169-ch { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0; font: 400 13.5px/1 var(--sp-serif) !important; letter-spacing: 0; text-transform: none; color: #1c130f; white-space: nowrap; }
+.k169[data-qc164] .qc152-m.k169-t.them .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px var(--k169-e); }
+.k169[data-qc164] .qc152-ch.k169-ch > :is(svg, span) { flex: none; }
+.k169[data-qc164] .qc152-ch.k169-ch:hover { text-decoration: underline; text-underline-offset: 2px; }
+.k169[data-qc164] .qc152-ch.k169-ch:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-ts { right: 14px; bottom: 8px; gap: 5px; font: 400 12px/16px var(--sp-serif) !important; color: #6f655c; font-variant-numeric: tabular-nums; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-tsp { display: inline-flex; gap: 5px; height: 16px; padding-left: 16px; vertical-align: -6px; font: 400 12px/16px var(--sp-serif) !important; font-variant-numeric: tabular-nums; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-r2 > .qc152-tsp { margin-left: auto; padding-left: 10px; vertical-align: 0; }
+.k169 .k169-dt { font: inherit !important; color: inherit; }
+.k169 .k169-mg { display: inline-grid; place-items: center; width: 13px; height: 13px; color: #1c130f; }
+.k169 .k169-mg > span, .k169 .k169-mg svg { width: 13px !important; height: 13px !important; }
+.k169 .k169-mg.grey { color: #8a8076; }
+/* the step in focus: larger, lifted, tilted */
+.k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-bx { padding: 12px 15px 10px 16px; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.07), 0 10px 22px rgba(28, 19, 15, 0.12) !important; }
+.k169[data-qc164] .qc152-m.k169-t.k169-now.me .qc152-bx { rotate: 1.2deg; transform-origin: 100% 50%; }
+.k169[data-qc164] .qc152-m.k169-t.k169-now.them .qc152-bx { rotate: -1.2deg; transform-origin: 0 50%; }
+.k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-r1 b { font-size: 19px !important; line-height: 1.25 !important; }
+.k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-ts { right: 15px; bottom: 10px; }
+/* a send that matches what was asked for: a small paper pill with a navy tick (B7). No match: nothing. */
+.k169[data-qc164] .qc152-m.k169-t .qc152-r2.k169-okr { margin-top: 6px; }
+.k169 .k169-ok { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px 0 4px; border-radius: 99px; background: #f5f1ea; font: 400 12.5px/1 var(--sp-serif) !important; color: #1c130f; white-space: nowrap; }
+.k169 .k169-ok > svg { flex: none; }
+/* every earlier step: flat and quieter */
+.k169[data-qc164] .qc152-m.k169-was .qc152-r1 b { color: #3d332c; }
+.k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch { color: #5c534c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6ddd0 70%, #fff); }
+.k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch > :is(svg, span) { opacity: 0.7; }
+.k169[data-qc164] .qc152-m.k169-was .k169-ok { background: none; padding-left: 0; color: #6f655c; }
+.k169[data-qc164] .qc152-m.k169-was.me .qc152-bx { box-shadow: none !important; }
+.k169[data-qc164] .qc152-m.k169-was.them .qc152-bx { --k169-bg: color-mix(in srgb, var(--sb, #f6f5f3) 50%, #fff); border-color: color-mix(in srgb, var(--k169-e) 55%, #fff); box-shadow: none !important; }
+.k169[data-qc164] .qc152-m.k169-was.them .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k169-e) 55%, #fff); }
+.k169[data-qc164] .qc152-m.k169-was.them .qc152-bx::before { top: 12px; border-color: color-mix(in srgb, var(--k169-e) 55%, #fff); }
+.k169[data-qc164] .qc152-m.k169-was > .qc152-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px !important; }
+/* the pencil: outside the bubble, at its middle, on hover (it takes no room, so nothing moves) */
+.k169[data-qc164] .qc152-m.k169-t > .qc152-bx > .qc168-pen { top: 50%; margin-top: -13px; right: auto; left: -34px; }
+.k169[data-qc164] .qc152-m.k169-t.them > .qc152-bx > .qc168-pen { left: auto; right: -34px; }
+/* "3 days later": on the dotted path, the card's white behind it (QcThread169 places it on the path's middle) */
+.k169[data-qc164] .qc152-th > .qc1522-lt { position: relative; align-self: stretch; height: 30px; margin: 0 !important; text-align: left; }
+.k169[data-qc164] .qc1522-lt > .k169-gl { position: absolute; left: var(--k169-gx, 46%); top: 50%; translate: -50% -50%; padding: 0 9px; background: #fff; white-space: nowrap; font: italic 400 12.5px/1.2 var(--sp-serif) !important; color: #6f655c; }
 
 /* a holding reply keeps its own note (Controls: entry v1); its mark carries the marker, small */
 .k169 .qc152-m.oc-note .k169-ab { top: -4px; right: -5px; width: 13px; height: 13px; background-size: 7px auto; }
@@ -250,7 +275,7 @@
 /* ═══ the arrival, once, as the card opens ═══ */
 @media (prefers-reduced-motion: no-preference) {
   .k169.k169-play .qc152-th > :is(.qc152-m, .qc1522-lt) { animation: k169In 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-  .k169.k169-play .qc152-th > :is(.k169-slip, .k169-big, .k169-offer, .k169-pass) { animation: k169Pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; transform-origin: left bottom; }
+  .k169.k169-play .qc152-th > :is(.k169-now, .k169-offer, .k169-pass) { animation: k169Pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; transform-origin: left bottom; }
   .k169.k169-play .k169-cdn .ac { animation: k169Cdn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
   .k169.k169-play .qc152-th > .k169-fp { animation: k169Fp 0.8s ease 1s both; }
   .k169.k169-play .k169-trk { animation: k169Trk 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }

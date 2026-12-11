@@ -1,0 +1,22 @@
+[
+ {
+  "name": "1288 landing: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0,\"steps\":[{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"none\",\"pill\":false},{\"side\":\"me\",\"rot\":\"none\",\"pill\":true},{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"-1.2deg\",\"pill\":false}]}"
+ },
+ {
+  "name": "1288 landing: b · exactly one tilted, the newest (the agent's request)",
+  "ok": true,
+  "got": "[{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"none\",\"pill\":false},{\"side\":\"me\",\"rot\":\"none\",\"pill\":true},{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"-1.2deg\",\"pill\":false}]"
+ },
+ {
+  "name": "1680 landing: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0,\"steps\":[{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"none\",\"pill\":false},{\"side\":\"me\",\"rot\":\"none\",\"pill\":true},{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"-1.2deg\",\"pill\":false}]}"
+ },
+ {
+  "name": "1680 landing: b · exactly one tilted, the newest (the agent's request)",
+  "ok": true,
+  "got": "[{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"none\",\"pill\":false},{\"side\":\"me\",\"rot\":\"none\",\"pill\":true},{\"side\":\"me\",\"rot\":\"none\",\"pill\":false},{\"side\":\"them\",\"rot\":\"-1.2deg\",\"pill\":false}]"
+ }
+]

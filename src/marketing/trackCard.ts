@@ -8,7 +8,7 @@
  * ⚠️ THE MARKS ARE StatusDot'S DRAWINGS AS THE CARD DRAWS THEM, copied from the ref (the public pages load their own
  * bundle and do not pull in the app's status component). Strings, not JSX: the story redraws the track as it plays.
  */
-import { STAGE_COLOURS, STAGE_TRACKING, quietBackground, statusBand } from "../lib/stageColours";
+import { STAGE_COLOURS, quietBackground, statusBand } from "../lib/stageColours";
 import { QueryStatus } from "../types";
 import type { MaterialIconKind } from "../lib/materialIcon";
 
@@ -62,9 +62,8 @@ export const trackHtml = (stage: TrackStage, cap = false): string => {
     (i ? `<i class="mk-qc-l${i > s.at ? " mk-fut" : ""}"></i>` : "") +
     `<span class="mk-qc-n${i === s.at ? " mk-cur" : i > s.at ? " mk-fut" : ""}">${i === s.at ? s.mark + (cap ? `<b class="mk-qc-cw">${wordHtml(stage)}</b>` : "") + badge : m}</span>`).join("");
 };
-/** Query card v169 — a message's marker, and the writer's mark on its own stage's colour (the table's) */
+/** Query card v169 — a message's marker (thread v1: the agent's, on their seal beside the bubble) */
 export const msgMarker = (m: TrackMessage): string => `<span class="mk-qc-dir" data-dir="${m.side === "me" ? "out" : "in"}">${DIR[m.side === "me" ? "out" : "in"]}</span>`;
-export const msgDisc = (b: TrackBeat): string => (b.stage === "nudged" || b.stage === "quiet" ? TRACK_STAGES.queried.band : TRACK_STAGES[b.stage].band);
 
 /* ── the footer ── */
 export interface TrackFoot { icon: string; title: string; line: string; button: string; primary: boolean }
@@ -86,11 +85,11 @@ export interface TrackMessage {
   /** `kind` is the app's icon for the material; the full manuscript has none (`materialIconKind`). */
   chips: readonly { kind: MaterialIconKind | null; text: string }[];
   /** The agent's bubble: the status's requested shade, and the stage's edge. The writer's stay paper. */
-  tint?: { fill: string; edge: string; soft: string; mark: string };
+  tint?: { fill: string; edge: string; soft: string };
 }
 /** One beat: the day it lands on, the stage it moves to, and (unless the query only went quiet) its message. */
 export interface TrackBeat { day: number; stage: Exclude<TrackStage, "passed">; later?: string; press?: boolean; msg?: TrackMessage }
-const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge, soft: STAGE_COLOURS[s].tint, mark: STAGE_TRACKING[s].postmark });
+const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge, soft: STAGE_COLOURS[s].tint });
 export const TRACK_STORY: readonly TrackBeat[] = [
   { day: 1, stage: "queried", msg: { side: "me", glyph: MARK.ring(22), title: "You sent Eleanor your query", date: "2 Apr",
     chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }] } },
@@ -103,6 +102,17 @@ export const TRACK_STORY: readonly TrackBeat[] = [
   { day: 110, stage: "fullRequested", later: "13 days later", msg: { side: "them", glyph: MARK.full(22, true), title: "Eleanor asked for your full manuscript", date: "20 Jul",
     quote: "“Loved the first three chapters. Please send the rest when you can.”", chips: [{ kind: null, text: "Full manuscript" }], tint: requested("full") } },
 ];
+/** Query card thread v1 (the app's lib/sendMatch, by the card's own words): a message of yours that sends what the agent's
+ *  most recent message before it asked for, the same items and nothing else, carries "Matches what they asked for".
+ *  The story's messages, by index among those with a message. */
+export const TRACK_MATCHES: ReadonlySet<number> = (() => {
+  const ms = TRACK_STORY.flatMap((b) => (b.msg ? [b.msg] : []));
+  const key = (m: TrackMessage) => m.chips.map((c) => c.text).sort().join("|");
+  const out = new Set<number>();
+  let ask: TrackMessage | null = null;
+  ms.forEach((m, i) => { if (m.side === "them") ask = m; else if (ask && m.chips.length && key(m) === key(ask)) out.add(i); });
+  return out;
+})();
 /** Where the story ends, and so what the markup draws with no script. */
 export const TRACK_END = TRACK_STORY[TRACK_STORY.length - 1];
 

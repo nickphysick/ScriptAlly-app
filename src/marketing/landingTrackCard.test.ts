@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NO_QUERY_RIM, STAGE_COLOURS, quietBackground } from "../lib/stageColours";
 import { QueryStatus } from "../types";
-import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
+import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
 import { TRACK_MS } from "./trackCardStory";
 import { HeroCard } from "./HeroCard";
 
@@ -100,6 +100,25 @@ describe("the card", () => {
     expect(h).not.toMatch(/<(button|a|input)\b|tabindex/);
     for (const s of ["Day 110", "You nudged Eleanor", "Mark full sent"]) expect(h).toContain(s);
     expect(h.match(/data-hc="msg"/g)).toHaveLength(5);
+  });
+  it("draws Query card thread v1 on the desktop: no airmail, no postmark, one step in focus, the pill on the matching send", () => {
+    const h = markup();
+    for (const gone of ["mk-air", "mk-qc-pm", "--mk-qc-pmc", "airmail"]) {
+      expect(h, gone).not.toContain(gone);
+      for (const f of CARD) expect(bare(read(f)), `${f}: ${gone}`).not.toContain(gone);
+    }
+    expect(bare(read("trackCard.css"))).not.toMatch(/repeating-linear-gradient/);
+    expect(h.match(/mk-t mk-now/g), "exactly one step in focus").toHaveLength(1);
+    expect(h.match(/mk-t mk-was/g)).toHaveLength(4);
+    /* the newest is the agent's full request, theirs is the one tilted */
+    expect(/class="mk-qc-m mk-them mk-t mk-now"[\s\S]*?Eleanor asked for your full manuscript/.test(h)).toBe(true);
+    /* the partial sent matches the partial asked for (the same First 3 chapters); nothing else does, and nothing says otherwise */
+    expect([...TRACK_MATCHES]).toEqual([2]);
+    expect(h.match(/Matches what they asked for/g)).toHaveLength(1);
+    expect(text(h)).not.toMatch(/does not match|doesn’t match|differs/i);
+    /* the phone's pile draws what it drew */
+    const phone = renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "phone" }));
+    expect(phone).not.toMatch(/mk-now|mk-was|Matches what they asked for/);
   });
   it("does not import the app's card or its styles", () => {
     expect(CARD.slice(0, 3).map(read).join("\n")).not.toMatch(/from "\.\.\/components\/(?!shared\/MaterialIcon")|heroCard\.css|qcv1/);

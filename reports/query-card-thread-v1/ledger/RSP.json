@@ -1,0 +1,22 @@
+[
+ {
+  "name": "1288 responses: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 responses: b · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 responses: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 responses: b · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ }
+]

@@ -1,0 +1,382 @@
+[
+ {
+  "name": "1288 queried: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 queried: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 queried: c · date and glyph in one run, bottom-right, no disc (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 partial: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 partial: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 partial: c · date and glyph in one run, bottom-right, no disc (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 partial: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1288 psent: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 psent: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 psent: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 psent: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-psent\",\"send\":{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":true},\"ask\":{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1288 psent: d · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true]]"
+ },
+ {
+  "name": "1288 psent: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1288 pdiff: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 pdiff: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 pdiff: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 pdiff: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-pdiff\",\"send\":{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false},\"ask\":{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1288 pdiff: d · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,false]]"
+ },
+ {
+  "name": "1288 full: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 full: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 full: c · date and glyph in one run, bottom-right, no disc (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 fsent: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 fsent: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 fsent: c · date and glyph in one run, bottom-right, no disc (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 fsent: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-fsent\",\"send\":{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":true},\"ask\":{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":false}}"
+ },
+ {
+  "name": "1288 fsent: d · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",1,false],[\"Full Sent\",1,true]]"
+ },
+ {
+  "name": "1288 fdiff: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 fdiff: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 fdiff: c · date and glyph in one run, bottom-right, no disc (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 fdiff: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-fdiff\",\"send\":{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":false},\"ask\":{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1288 fdiff: d · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",2,false],[\"Full Sent\",1,false]]"
+ },
+ {
+  "name": "1288 nudges: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 nudges: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"me\",\"nudge\",\"past\",\"none\"],[\"me\",\"nudge\",\"nudge\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 nudges: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"nudge\",{\"oneRun\":true,\"right\":13,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"nudge\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 nudges: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1288 rr: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 rr: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"past\",\"none\"],[\"them\",\"Revise & Resubmit\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 rr: c · date and glyph in one run, bottom-right, no disc (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Revise & Resubmit\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 queried: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 queried: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 queried: c · date and glyph in one run, bottom-right, no disc (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 partial: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 partial: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 partial: c · date and glyph in one run, bottom-right, no disc (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 partial: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1680 psent: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 psent: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 psent: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 psent: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-psent\",\"send\":{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":true},\"ask\":{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1680 psent: d · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true]]"
+ },
+ {
+  "name": "1680 psent: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1680 pdiff: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 pdiff: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 pdiff: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 pdiff: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-pdiff\",\"send\":{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false},\"ask\":{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1680 pdiff: d · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,false]]"
+ },
+ {
+  "name": "1680 full: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 full: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 full: c · date and glyph in one run, bottom-right, no disc (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 fsent: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 fsent: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 fsent: c · date and glyph in one run, bottom-right, no disc (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 fsent: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-fsent\",\"send\":{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":true},\"ask\":{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":false}}"
+ },
+ {
+  "name": "1680 fsent: d · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",1,false],[\"Full Sent\",1,true]]"
+ },
+ {
+  "name": "1680 fdiff: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 fdiff: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 fdiff: c · date and glyph in one run, bottom-right, no disc (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Requested\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Partial Sent\",{\"oneRun\":true,\"right\":14,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 fdiff: d · the seed is there (a send with chips, after a request with chips)",
+  "ok": true,
+  "got": "{\"id\":\"q169-fdiff\",\"send\":{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"now\",\"note\":false,\"t1\":true,\"rot\":\"1.2deg\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":1,\"pill\":false},\"ask\":{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"note\":false,\"t1\":true,\"rot\":\"none\",\"corner\":{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false},\"chips\":2,\"pill\":false}}"
+ },
+ {
+  "name": "1680 fdiff: d · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",2,false],[\"Full Sent\",1,false]]"
+ },
+ {
+  "name": "1680 nudges: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 nudges: b · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"me\",\"nudge\",\"past\",\"none\"],[\"me\",\"nudge\",\"nudge\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 nudges: c · date and glyph in one run, bottom-right, no disc (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":13,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"nudge\",{\"oneRun\":true,\"right\":13,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"nudge\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 nudges: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1680 rr: a · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 rr: b · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"past\",\"none\"],[\"them\",\"Revise & Resubmit\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 rr: c · date and glyph in one run, bottom-right, no disc (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"oneRun\":true,\"right\":13,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Requested\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Full Sent\",{\"oneRun\":true,\"right\":15,\"bottom\":8,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}],[\"Revise & Resubmit\",{\"oneRun\":true,\"right\":15,\"bottom\":10,\"abs\":\"absolute\",\"inside\":true,\"gw\":13,\"disc\":false}]]"
+ }
+]

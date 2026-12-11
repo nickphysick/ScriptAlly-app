@@ -118,6 +118,14 @@ export function buildCardView(i: CardViewIn) {
       return m.flatMap((x) => storedLabels([x], o).map((label) => ({ label, detail: mut168("19") ? label : "",
         icon: typeof x === "string" ? materialIconKind(x) : x && typeof x === "object" && "kind" in x ? stepMaterialIcon(x as StepMaterial) : null })));
     };
+    /* Query card thread v1 — the step's stored materials as written (maps with a kind), for lib/sendMatch; a legacy
+       string list says nothing structured and gives none */
+    const stepMats = (activityId?: string): StepMaterial[] | null => {
+      const m = activityId ? evById.get(activityId)?.materials : undefined;
+      if (!Array.isArray(m)) return null;
+      const out = m.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x);
+      return out.length ? out : null;
+    };
     /* v152.1 §2.6 — what the agent said: the step's own `replyNote`; on an older query, the one text the query holds for
        that kind of reply, shown on the LATEST step of that kind only (display-only, Nick: rrNotes, rejectionFeedbackText,
        offerNotes). A holding reply's words are its log note. New saves write `replyNote` and never the old fields. */
@@ -164,6 +172,7 @@ export function buildCardView(i: CardViewIn) {
       reply: x.kind === "reply" && x.reply ? { kind: x.reply.kind, chase: chaseOf(standing.get(x.key)), dateMs: x.reply.dateMs,
         withYou: courtOf((standing.get(x.key) ?? QueryStatus.QUERIED) as QueryStatus) === "you", stage: standing.get(x.key) ?? null } : null,
       chips: x.status === QueryStatus.QUERIED && !x.kind ? (stepChips(x.activityId).length ? stepChips(x.activityId) : queryChips) : stepChips(x.activityId),
+      mats: stepMats(x.activityId),
       via: x.status === QueryStatus.QUERIED && !x.kind ? methodQualifier(q.sendMethod)
         : x.kind === "nudge" ? methodQualifier(q.sendMethod)
         : !x.kind && (x.status === QueryStatus.WITHDRAWN || x.status === QueryStatus.NO_RESPONSE) ? reason : null,

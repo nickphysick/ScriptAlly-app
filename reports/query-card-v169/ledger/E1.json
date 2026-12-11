@@ -1,17 +1,17 @@
 [
  {
   "name": "the review's preview card takes the new header",
-  "ok": true,
-  "got": "{\"word\":\"Full sent\",\"fits\":true,\"label\":0}"
+  "ok": false,
+  "got": "no preview"
  },
  {
   "name": "after Mark full sent: the card moved on",
   "ok": true,
-  "got": "{\"k169\":true,\"word\":\"Full sent\",\"cap\":true,\"band\":\"rgb(185, 201, 218)\",\"roles\":[\"Queried:-\",\"Partial Requested:old\",\"Partial Sent:-\",\"Full Requested:slip\",\"Full Sent:-\"]}"
+  "got": "{\"k169\":true,\"word\":\"Full sent\",\"cap\":true,\"band\":\"rgb(185, 201, 218)\",\"roles\":[\"Queried:past\",\"Partial Requested:past\",\"Partial Sent:past\",\"Full Requested:past\",\"Full Sent:now\"]}"
  },
  {
-  "name": "after Record a response: the old reply goes quiet, the new one is the slip",
+  "name": "after Record a response: the old reply goes quiet, the new one is in focus",
   "ok": true,
-  "got": "{\"k169\":true,\"word\":\"Full requested\",\"cap\":true,\"band\":\"rgb(211, 222, 234)\",\"roles\":[\"Queried:-\",\"Partial Requested:old\",\"Partial Sent:-\",\"Full Requested:slip\"]}"
+  "got": "{\"k169\":true,\"word\":\"Full requested\",\"cap\":true,\"band\":\"rgb(211, 222, 234)\",\"roles\":[\"Queried:past\",\"Partial Requested:past\",\"Partial Sent:past\",\"Full Requested:now\"]}"
  }
 ]

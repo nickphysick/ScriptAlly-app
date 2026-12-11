@@ -86,6 +86,10 @@ const CASES = {
   quietnr: ["Greg Panetta", "Queried", [q(120)], {}],
   quietp: ["Greg Panetta", "Partial Sent", [q(300), preq(280), psent(278)], {}],
   quiet: ["Quentin Ash", "Queried", [q(200)], {}],
+  /* Query card thread v1 — a send that differs from its request: 30 pages where 10 were asked; the full without the
+     synopsis that was asked with it (psent and fsent above are the sends that match) */
+  pdiff: ["Greg Panetta", "Partial Sent", [q(158), preq(155), ["psent", "Partial Sent", 47, { materials: [{ kind: "sample", unit: "pages", n: 30 }, { kind: "synopsis" }] }]], {}],
+  fdiff: ["Greg Panetta", "Full Sent", [q(158), preq(155), psent(47), ["freq", "Full Requested", 9, { materials: [{ kind: "full" }, { kind: "synopsis" }] }], fsent(8)], {}],
 };
 const NOTES = [
   ["queried", "n1", 21, "Met Greg at the Bath festival. Greg remembered the pitch."],

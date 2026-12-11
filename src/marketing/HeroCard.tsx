@@ -17,7 +17,7 @@
  */
 import React, { useEffect, useRef } from "react";
 import { MaterialIcon } from "../components/shared/MaterialIcon";
-import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackBeat, TrackFoot, TrackMessage, TrackStage, footHtml, msgDisc, msgMarker, trackHtml, wordHtml } from "./trackCard";
+import { MARK, TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, msgMarker, trackHtml, wordHtml } from "./trackCard";
 import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
@@ -29,34 +29,41 @@ const BookIcon = () => (
     <path d="M3.5 5.5c2.8-1.3 5.8-1.3 8.5.6 2.7-1.9 5.7-1.9 8.5-.6v13c-2.8-1.3-5.8-1.3-8.5.6-2.7-1.9-5.7-1.9-8.5-.6z" /><path d="M12 6.1v13" />
   </svg>
 );
-const LAST_THEM = TRACK_STORY.map((b) => b.msg?.side).lastIndexOf("them");
+const MSG_BEATS = TRACK_STORY.filter((b) => !!b.msg);
+const LAST_MSG = TRACK_STORY.map((b) => !!b.msg).lastIndexOf(true);
 const html = (__html: string) => ({ dangerouslySetInnerHTML: { __html } });
+/** the confirmation's tick: navy, on nothing (the app's QcBubble152 TICK_OK) */
+const TICK_OK = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke-width="1.3"></circle><path d="M5 8.3l2.1 2.1L11 6.2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
-/** `desk` (Query card v169): the seal in the bubble, the markers, the latest reply's airmail slip and postmark; the phone's
- *  pile draws what it drew. `last`: the newest of the agent's, so the markup is the story's end with no script. */
-const Message: React.FC<{ m: TrackMessage; b: TrackBeat; desk: boolean; last: boolean }> = ({ m, b, desk, last }) => (
-  <div className={"mk-qc-m mk-" + m.side + (desk && m.side === "them" ? (last ? " mk-air" : " mk-was") : "")} data-hc="msg"
-    style={{ ...(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft, "--mk-qc-pmc": m.tint.mark } : {}) } : {}), ...(desk && m.side === "me" ? { "--mk-qc-dc": msgDisc(b) } : {}) } as React.CSSProperties}>
-    {m.side === "them" && <span className="mk-qc-av">{TRACK_AGENT.ini}</span>}
+/** `desk` (Query card thread v1): the agent's seal beside the bubble with its marker, the glyph after the date in the
+ *  corner, chips with their icons, the newest step tilted (`now`) and every earlier one quiet; a send that matches the
+ *  request carries the pill (`ok`). The phone's pile draws what it drew. The markup is the story's end with no script. */
+const Message: React.FC<{ m: TrackMessage; desk: boolean; now: boolean; ok: boolean }> = ({ m, desk, now, ok }) => {
+  const room = <span className="mk-qc-tsp">{m.date}{desk ? <span className="mk-qc-mg" {...html(m.glyph)} /> : null}</span>;
+  return (
+  <div className={"mk-qc-m mk-" + m.side + (desk ? (now ? " mk-t mk-now" : " mk-t mk-was") : "")} data-hc="msg"
+    style={(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft } : {}) } : {}) as React.CSSProperties}>
+    {m.side === "them" && (desk ? <span className="mk-qc-av" {...html(TRACK_AGENT.ini + msgMarker(m))} /> : <span className="mk-qc-av">{TRACK_AGENT.ini}</span>)}
     <div className="mk-qc-bx">
       <div className="mk-qc-bw">
-        <span className="mk-qc-g" {...html((desk && m.side === "them" ? `<span class="mk-qc-sl">${TRACK_AGENT.ini}</span>` : "") + m.glyph + (desk ? msgMarker(m) : ""))} />
+        {desk ? null : <span className="mk-qc-g" {...html(m.glyph)} />}
         <div className="mk-qc-qx">
           <div className="mk-qc-r1"><b data-hc="title">{m.title}</b></div>
           {m.quote && <div className="mk-qc-qw" data-hc="quote">{m.quote}</div>}
           <div className="mk-qc-r2">
             <span className={"mk-qc-chs" + (m.chips.length ? "" : " mk-none")} data-hc="chips">
-              {m.chips.map((c) => <span className="mk-qc-ch" key={c.text}>{c.kind && <MaterialIcon kind={c.kind} />}{c.text}</span>)}
+              {m.chips.map((c) => <span className="mk-qc-ch" key={c.text}>{c.kind ? <MaterialIcon kind={c.kind} /> : desk ? <span {...html(MARK.full(13))} /> : null}{c.text}</span>)}
             </span>
-            <span className="mk-qc-tsp">{m.date}</span>
+            {desk && ok ? null : room}
           </div>
+          {desk && ok ? <div className="mk-qc-r2 mk-qc-okr" data-hc="ok"><span className="mk-qc-ok" {...html(TICK_OK + "Matches what they asked for")} />{room}</div> : null}
         </div>
       </div>
-      <span className="mk-qc-ts">{m.date}</span>
-      {desk && m.side === "them" ? <span className="mk-qc-pm"><span>{m.date.split(" ").map((x) => <i key={x}>{x}</i>)}</span></span> : null}
+      <span className="mk-qc-ts">{m.date}{desk ? <span className="mk-qc-mg" {...html(m.glyph)} /> : null}</span>
     </div>
   </div>
-);
+  );
+};
 
 /** One card, at one stage. The front card and the two behind are this same markup. */
 const QueryCard: React.FC<{ slot: "front" | "back1" | "back2"; stage: TrackStage; day: number; agent: { ini: string; name: string; agency: string }; foot: TrackFoot; desk: boolean; children?: React.ReactNode }> =
@@ -113,7 +120,7 @@ export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; var
         {TRACK_STORY.map((b) => b.msg && (
           <React.Fragment key={b.day + b.stage}>
             {b.later && <div className="mk-qc-later" data-hc="later">{b.later}</div>}
-            <Message m={b.msg} b={b} desk={variant === "desk"} last={b === TRACK_STORY[LAST_THEM]} />
+            <Message m={b.msg} desk={variant === "desk"} now={b === TRACK_STORY[LAST_MSG]} ok={TRACK_MATCHES.has(MSG_BEATS.indexOf(b))} />
           </React.Fragment>
         ))}
       </QueryCard>

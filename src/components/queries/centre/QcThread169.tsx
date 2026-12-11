@@ -2,7 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Query card v169.1, Part A — what sits BEHIND the Tracking thread: the dotted path from each message to the next, and, on
+ * Query card v169.1, Part A — what sits BEHIND the Tracking thread: the dotted path from each message to the next (thread
+ * v1: with each "N days later" placed on its middle), and, on
  * a query with nothing after it, the countdown (a dotted track, a navy arc for the share of the reply window that has
  * passed, "Reply expected" over the date). Both are measured off the rendered thread and re-read when it changes size.
  * (v169's stage mark behind the thread is gone.)
@@ -28,6 +29,14 @@ function read(th: HTMLElement): Behind {
     if (!a || !b) continue;
     const ax = A.offsetLeft + a.offsetLeft + a.offsetWidth / 2, ay = A.offsetTop + A.offsetHeight - 2;
     const bx = B.offsetLeft + b.offsetLeft + b.offsetWidth / 2, by = B.offsetTop + 2, k = (by - ay) * 0.75;
+    /* Query card thread v1 — "3 days later" sits on this stretch of the path, at its middle (the curve's midpoint is
+       halfway across); it is absolute in its own row, so placing it moves nothing */
+    for (let j = kids.indexOf(A) + 1; j < kids.indexOf(B); j++) {
+      const w = kids[j];
+      if (!w.classList.contains("qc1522-lt")) continue;
+      const v = `${((ax + bx) / 2 - w.offsetLeft).toFixed(1)}px`;
+      if (w.style.getPropertyValue("--k169-gx") !== v) w.style.setProperty("--k169-gx", v);
+    }
     d += `M${ax.toFixed(1)} ${ay.toFixed(1)}C${ax.toFixed(1)} ${(ay + k).toFixed(1)} ${bx.toFixed(1)} ${(by - k).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
   }
   return { d, w: th.clientWidth, h: th.scrollHeight, tw: th.clientWidth, free: kids[0] ? kids[0].offsetTop : th.clientHeight };
