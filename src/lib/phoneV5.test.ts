@@ -580,7 +580,9 @@ describe("phone v5 Materials (Phase F) — letters, comps, versions", () => {
     expect(versionsLocked(pro, "development", () => "1")).toBe(true);
     expect(versionsLocked(pro, "production", () => "1")).toBe(false);
     const desk = readFileSync(resolve(__dirname, "../components/versions/VersionsV2Page.tsx"), "utf8");
-    expect(desk).toContain('const locked = reviewFree() || !versionsUnlocked(db.entitlement);');
+    /* RE-POINTED (Manuscript v30): the desktop's gate is one exported helper, shared with the Manuscript page's switch */
+    expect(desk).toContain('export const versionsLocked = (e: Parameters<typeof versionsUnlocked>[0]): boolean => reviewFree() || !versionsUnlocked(e);');
+    expect(desk).toContain('const locked = versionsLocked(db.entitlement);');
     expect(desk).toContain('sessionStorage.getItem("sa.dev.versionsFree") === "1"');
     expect(desk).toContain('if (import.meta.env.MODE === "production") return false;');
   });
