@@ -22,6 +22,14 @@
  *   C1 bar     each segment's width is its pile's share of the bar (less its gaps) within 2px; pressing Nudges shows only
  *              that group and "Showing Nudges only"; Show all brings back every group  (mutation: filter the wrong pile)
  *   C2 place   the first task reads "1 of {n}", n the To do tab's count; after Next, "2 of {n}"  (mutation: count from zero)
+ *   D1 fits   at 3425x1283 "Thought of something else?" is whole inside the window, 48px+ below the workspace and 32px+
+ *              above the window's foot; at 1512x982 and 1280x800 it is not drawn  (mutation: always draw it)
+ *   D2 task   Enter writes ONE task, dated today (read back from the emulator); Your tasks rises by one; Undo deletes it
+ *              and puts the words back  (mutation: create with no date)
+ *   D3 note   "Just a note" writes a task with no date and no colour; no count moves; the line names the Corkboard; Undo
+ *              takes it back  (mutation: add it to Your tasks)
+ *   D4 empty  an empty press writes nothing and says "Type the task first, then add it."  (mutation: create an empty task)
+ *   D2–D4 write to the local emulator only (127.0.0.1:8085, the harness account) and undo in the same run, on the page.
  *
  * ⚠️ THE BRIEF'S FIXTURE (3/7/1/3/30) IS NOT SEEDED: the harness account is the fixture, and A3 compares the Overview with
  * the To-do list's own groups on the same data (both counts and order), after proving the harness has tasks in them.
@@ -303,3 +311,160 @@ for (const vp of SIZES) {
     expect(second).toBe(`2 of ${n}`);
   });
 }
+
+/* ── Part D ── */
+const EMU = "http://127.0.0.1:8085/v1/projects/demo-scriptally/databases/(default)/documents";
+const UID = "LS4ymFFCEvhN82advZQJ5zkr7sv2"; // the harness account (tests/emulator-seed/harness.json)
+type TaskDoc = { id: string; fields: Record<string, { stringValue?: string; booleanValue?: boolean }> };
+async function tasksNow(): Promise<TaskDoc[]> {
+  const all: TaskDoc[] = [];
+  let token = "";
+  for (let i = 0; i < 20; i++) {
+    const r = await fetch(`${EMU}/users/${UID}/tasks?pageSize=300${token ? `&pageToken=${token}` : ""}`, { headers: { Authorization: "Bearer owner" }, signal: AbortSignal.timeout(15_000) });
+    const j = await r.json() as { documents?: { name: string; fields: TaskDoc["fields"] }[]; nextPageToken?: string };
+    for (const d of j.documents ?? []) all.push({ id: d.name.split("/").pop()!, fields: d.fields ?? {} });
+    if (!j.nextPageToken) break;
+    token = j.nextPageToken;
+  }
+  return all;
+}
+const named = (docs: TaskDoc[], text: string) => docs.filter((d) => d.fields.text?.stringValue === text);
+const localYmd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const THOUGHT = '[data-tws="thought"]';
+async function counts(page: Page) {
+  return page.evaluate(() => {
+    const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
+    return { todo: root.querySelector('[data-tws="todo-count"]')?.textContent ?? null,
+      yours: root.querySelector('[data-tws-group="yours"] .tws-gb em')?.textContent ?? null };
+  });
+}
+async function openThought(page: Page) {
+  await openRoute(page, "/todo", { width: 3425, height: 1283 });
+  await page.locator(THOUGHT).waitFor({ state: "visible", timeout: 30_000 });
+  await page.locator(`${TODO} [data-tws="todo-count"]`).first().waitFor({ state: "visible", timeout: 30_000 });
+  await page.waitForTimeout(600);
+}
+
+for (const vp of [{ width: 3425, height: 1283 }, { width: 1512, height: 982 }, { width: 1280, height: 800 }]) {
+  const at = `${vp.width}x${vp.height}`;
+  test(`D1 the add card fits whole or is not drawn · ${at}`, async ({ page }) => {
+    await openRoute(page, "/todo", vp);
+    await page.locator(`${TODO} [data-tws="desk-title"]`).first().waitFor({ state: "visible", timeout: 30_000 });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(() => {
+      const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
+      const ws = root.querySelector<HTMLElement>('[data-tws="workspace"]')!.getBoundingClientRect();
+      const card = document.querySelector<HTMLElement>('[data-tws="thought"]');
+      const c = card?.getBoundingClientRect();
+      return { win: innerHeight, winW: innerWidth, wsBottom: ws.bottom, wsLeft: ws.left, wsW: ws.width, card: c ? { top: c.top, bottom: c.bottom, left: c.left, w: c.width, h: c.height } : null,
+        heading: card?.querySelector("h3")?.textContent ?? null, sub: card?.querySelector("p")?.textContent ?? null,
+        ph: card?.querySelector("input")?.getAttribute("placeholder") ?? null, go: card?.querySelector('[data-tws="thought-go"]')?.textContent ?? null };
+    });
+    out[`D1 ${at}`] = r; save();
+    if (vp.width === 3425) {
+      expect(r.card, "drawn at 3425x1283").not.toBeNull();
+      expect(r.card!.top - r.wsBottom).toBeGreaterThanOrEqual(48);
+      expect(r.win - r.card!.bottom).toBeGreaterThanOrEqual(32);
+      expect(r.card!.top).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(r.card!.left - r.wsLeft)).toBeLessThanOrEqual(1);
+      expect(r.heading).toBe("Thought of something else?");
+      expect(r.sub).toBe("Add it to your list now.");
+      expect(r.ph).toBe("What do you need to do?");
+      expect(r.go).toBe("Add to my list");
+    } else {
+      expect(r.card, `not drawn at ${at}`).toBeNull();
+    }
+  });
+}
+
+test("D2 a task: one write, dated today, Your tasks +1, Undo", async ({ page }) => {
+  await openThought(page);
+  const words = `TOV D2 task ${Date.now()}`;
+  const before = await counts(page);
+  const docsBefore = named(await tasksNow(), words).length;
+  const field = page.locator(`${THOUGHT} [data-tws="thought-input"]`);
+  await field.fill(words);
+  const shown = { kinds: await page.locator(`${THOUGHT} [data-kind]`).allTextContents(), date: await page.locator(`${THOUGHT} [data-tws="thought-date"]`).textContent(),
+    goBg: await page.locator(`${THOUGHT} [data-tws="thought-go"]`).evaluate((b) => getComputedStyle(b).backgroundColor) };
+  await field.press("Enter");
+  await expect(page.locator(`${THOUGHT} [data-tws="thought-undo"]`)).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(1200);
+  const docs = named(await tasksNow(), words);
+  const after = await counts(page);
+  const line = await page.locator(`${THOUGHT} [data-tws="thought-said"]`).textContent();
+  const focused = await field.evaluate((e) => document.activeElement === e);
+  const left = await field.inputValue();
+  await page.locator(`${THOUGHT} [data-tws="thought-undo"]`).click();
+  await expect(page.locator(`${THOUGHT} [data-tws="thought-said"]`)).toHaveText("Taken back off your list.", { timeout: 15_000 });
+  await page.waitForTimeout(1200);
+  const docsBack = named(await tasksNow(), words).length;
+  const restored = await field.inputValue();
+  const back = await counts(page);
+  await field.press("Escape");
+  out["D2"] = { words, before, after, back, shown, docs: docs.map((d) => ({ id: d.id, due: d.fields.dueDate?.stringValue ?? null, colour: d.fields.colour ?? null })), docsBefore, docsBack, line, focused, left, restored };
+  save();
+  expect(shown.kinds).toEqual(["A task", "Just a note"]);
+  expect(shown.date?.trim()).toBe("Today");
+  expect(docsBefore).toBe(0);
+  expect(docs.length, "one write").toBe(1);
+  expect(docs[0].fields.dueDate?.stringValue, "dated today").toBe(localYmd());
+  expect(docs[0].fields.colour, "no colour").toBeUndefined();
+  expect(Number(after.yours)).toBe(Number(before.yours) + 1);
+  expect(line).toBe(`${words} is in Your tasks, for today.Undo`);
+  expect(focused).toBe(true);
+  expect(left).toBe("");
+  expect(docsBack, "Undo deleted it").toBe(0);
+  expect(restored).toBe(words);
+  expect(back.yours).toBe(before.yours);
+});
+
+test("D3 a note: no date, no colour, no count moves, the Corkboard", async ({ page }) => {
+  await openThought(page);
+  const words = `TOV D3 note ${Date.now()}`;
+  const before = await counts(page);
+  const field = page.locator(`${THOUGHT} [data-tws="thought-input"]`);
+  await field.fill(words);
+  await page.locator(`${THOUGHT} [data-kind="note"]`).click();
+  const noteFace = { date: await page.locator(`${THOUGHT} [data-tws="thought-date"]`).count(), go: await page.locator(`${THOUGHT} [data-tws="thought-go"]`).textContent() };
+  await field.press("Enter");
+  await expect(page.locator(`${THOUGHT} [data-tws="thought-undo"]`)).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(1200);
+  const docs = named(await tasksNow(), words);
+  const after = await counts(page);
+  const line = await page.locator(`${THOUGHT} [data-tws="thought-said"]`).textContent();
+  const reset = { kind: await page.locator(`${THOUGHT} [data-kind="task"]`).count() };
+  await page.locator(`${THOUGHT} [data-tws="thought-undo"]`).click();
+  await expect(page.locator(`${THOUGHT} [data-tws="thought-said"]`)).toHaveText("Taken back off your Corkboard.", { timeout: 15_000 });
+  await page.waitForTimeout(1200);
+  const docsBack = named(await tasksNow(), words).length;
+  const restoredKind = await page.locator(`${THOUGHT} [data-kind="note"]`).getAttribute("aria-pressed");
+  await field.press("Escape");
+  out["D3"] = { words, before, after, noteFace, docs: docs.map((d) => ({ id: d.id, fields: Object.keys(d.fields) })), line, reset, docsBack, restoredKind };
+  save();
+  expect(noteFace.date, "no date button for a note").toBe(0);
+  expect(noteFace.go).toBe("Keep as a note");
+  expect(docs.length).toBe(1);
+  expect(docs[0].fields.dueDate, "a note has no date").toBeUndefined();
+  expect(docs[0].fields.colour, "a note has no colour").toBeUndefined();
+  expect(after).toEqual(before);
+  expect(line).toBe(`${words} is pinned to your Corkboard.Undo`);
+  expect(docsBack).toBe(0);
+  expect(restoredKind).toBe("true");
+});
+
+test("D4 an empty press writes nothing", async ({ page }) => {
+  await openThought(page);
+  const n0 = (await tasksNow()).length;
+  const before = await counts(page);
+  await page.locator(`${THOUGHT} [data-tws="thought-go"]`).click();
+  await page.waitForTimeout(1200);
+  const line = await page.locator(`${THOUGHT} [data-tws="thought-said"]`).textContent().catch(() => null);
+  const edge = await page.locator(`${THOUGHT} [data-tws="thought-input"]`).evaluate((e) => getComputedStyle(e).boxShadow);
+  const n1 = (await tasksNow()).length;
+  const after = await counts(page);
+  out["D4"] = { n0, n1, before, after, line, edge }; save();
+  expect(n1, "nothing written").toBe(n0);
+  expect(after).toEqual(before);
+  expect(line).toBe("Type the task first, then add it.");
+  expect(edge).toContain("164, 80, 47");
+});

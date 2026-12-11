@@ -55,6 +55,7 @@ import { packagesUnlocked } from "../../../lib/entitlements";
 import { DismissPop, SnoozePop, SwitchedOffPop, type DismissChoice } from "./WsPops";
 import { WsOwnTask } from "./WsOwnTask";
 import { AnchoredPanel } from "../AnchoredPanel";
+import { THOUGHT_BELOW, WsThought, thoughtFits, type ThoughtKind } from "./WsThought";
 import TagsPane from "../TagsSheet";
 import "./todoWs.css";
 import "./todoWs54.css";
@@ -118,6 +119,10 @@ const MENTOR = "/images/todo/mentor.webp";
 /** To-do nudge desk v1: the way back's overview mark (four squares) */
 /** Tasks overview v1 · Part B: how long a chosen task may be missing (a save in flight) before the first task takes the desk */
 const GONE_MS = 800;
+/** Part D: the add card's height before it has been drawn once (its real height replaces it) */
+const THOUGHT_GUESS_H = 110;
+/** Part D: how long the Your tasks ring and the Corkboard tab mark last */
+const PULSE_MS = 1400;
 const HOUR = "/images/todo/hour.webp";
 /** the row is brought into the tray's own view; never scrollIntoView, which would scroll the page too */
 function revealRow(key: string): void {
@@ -443,6 +448,52 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     toastTimer.current = window.setTimeout(() => setToast(null), sub ? SNACK_MS : undo ? UNDO_MS : 3200);
   }, []);
   useEffect(() => () => { if (toastTimer.current) window.clearTimeout(toastTimer.current); }, []);
+
+  /* ── Tasks overview v1 · Part D: where "Thought of something else?" goes, or null where it does not fit whole. Its height
+     is its own, measured once drawn (and remembered, so a resize asks again against it); the room is the scrollport's foot
+     less the workspace's, read while the page sits at its top. ── */
+  const wsRef = useRef<HTMLDivElement>(null);
+  const thoughtRef = useRef<HTMLDivElement>(null);
+  const thoughtH = useRef(THOUGHT_GUESS_H);
+  const [thoughtAt, setThoughtAt] = useState<{ left: number; top: number; width: number } | null>(null);
+  const [thoughtTick, setThoughtTick] = useState(0);
+  useLayoutEffect(() => {
+    const root = rootRef.current, ws = wsRef.current;
+    const sc = root?.querySelector<HTMLElement>(".wpg-scroll");
+    if (!root || !ws || !sc) return undefined;
+    const wide = () => { try { return window.matchMedia("(min-width: 768px)").matches; } catch { return true; } };
+    const place = () => {
+      const card = thoughtRef.current;
+      if (card && card.offsetHeight > 0) thoughtH.current = card.offsetHeight;
+      const r = root.getBoundingClientRect(), s2 = sc.getBoundingClientRect(), w = ws.getBoundingClientRect();
+      const still = sc.scrollTop === 0 && sc.scrollHeight <= sc.clientHeight + 1;
+      const fits = wide() && r.width > 0 && w.height > 0 && still && thoughtFits(s2.bottom - w.bottom, thoughtH.current);
+      const next = fits ? { left: Math.round(w.left - r.left), top: Math.round(s2.bottom - r.top - THOUGHT_BELOW - thoughtH.current), width: Math.round(w.width) } : null;
+      setThoughtAt((o) => (o && next && o.left === next.left && o.top === next.top && o.width === next.width ? o : next));
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(sc); ro.observe(ws); ro.observe(root);
+    if (thoughtRef.current) ro.observe(thoughtRef.current);
+    window.addEventListener("resize", place);
+    sc.addEventListener("scroll", place, { passive: true });
+    return () => { ro.disconnect(); window.removeEventListener("resize", place); sc.removeEventListener("scroll", place); };
+  }, [thoughtTick, !!thoughtAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* after a write: a ring on the Your tasks pile, or a mark on the Corkboard tab, for about a second (none under reduced motion) */
+  const [pulseYours, setPulseYours] = useState(0);
+  const markAdded = (what: ThoughtKind) => {
+    setThoughtTick((n) => n + 1);
+    if (reducedMotion()) return;
+    if (what === "task") {
+      setPulseYours((n) => n + 1);
+      window.setTimeout(() => setPulseYours(0), PULSE_MS);
+      return;
+    }
+    const tab = document.querySelector<HTMLElement>('[data-shell="tab-siblings"] [data-sib="noteboard"]');
+    if (!tab) return;
+    tab.setAttribute("data-tws-pinned", "");
+    window.setTimeout(() => tab.removeAttribute("data-tws-pinned"), PULSE_MS);
+  };
 
   /* ── the scrollport's height, published for the workspace (never 100vh) ── */
   const rootRef = useRef<HTMLDivElement>(null);
@@ -1092,7 +1143,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
          in the Where to start pile's colours (todoJourneys.css); a folded group is its band alone */
       return (
         <section key={s.id} className="tjl-tray" data-tjl={s.id} data-band={s.band} data-shut={isShut ? "" : undefined}>
-          <div className="tws-gbw" data-tws-group={s.id}>
+          <div className="tws-gbw" data-tws-group={s.id} data-pulse={s.id === "yours" && pulseYours ? "" : undefined}>
             <button type="button" className="tws-gb" data-band={s.band} aria-expanded={!isShut} onClick={() => setShut((x) => toggleSet(x, s.id))}>
               <b>{s.name}</b><em>{s.tasks.length}</em><span className="tws58-rule" data-tws58="rule" aria-hidden="true" /><span className="tws-cv" aria-hidden="true">⌄</span>
             </button>
@@ -1612,7 +1663,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}
           <span className="twl-live" role="status" aria-live="polite" data-twl="live">{loaded || load.phase === "failed" ? "" : LOAD_WORDS.live}</span>
-          <div className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined} data-tj-deskrail={deskRail ? "" : undefined}
+          <div ref={wsRef} className="tws-ws" data-tws="workspace" data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined} data-tj-deskrail={deskRail ? "" : undefined}
             data-twr-ease={railEase.current ? "" : undefined} aria-busy={loaded ? undefined : true} data-twl-phase={load.phase} data-twl-enter={load.entering ? "" : undefined}>
             {fold === "rail" ? (
               <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND}
@@ -1647,6 +1698,17 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           </div>
         </div>
       </WorkspacePageGrid>
+      {/* Tasks overview v1 · Part D — "Thought of something else?": only where it fits whole, 48px clear of the workspace
+          and 32px clear of the window's foot (`thoughtAt`), placed by measurement, never by a constant offset */}
+      {thoughtAt ? (
+        <div ref={thoughtRef} className="tws-layer tws-thw" data-tws="thought-wrap" style={{ left: thoughtAt.left, top: thoughtAt.top, width: thoughtAt.width }}>
+          <WsThought today={today} todayYmd={todayYmd}
+            onTask={(text, dueDate) => addUserTask({ text, dueDate })}
+            onNote={(text) => addUserTask({ text })}
+            onUndo={(id) => deleteUserTask(id)}
+            onAdded={markAdded} />
+        </div>
+      ) : null}
       {offPop && offRows.length ? <SwitchedOffPop rows={offRows} opener={offPop} onClose={() => setOffPop(null)} onTurnOn={(r) => void turnOn(r)} /> : null}
       {tagsOpen && filtRef.current ? (
         <AnchoredPanel anchor={filtRef.current} ariaLabel="Tags" variant="panel" onClose={(back) => { setTagsOpen(false); if (back) filtRef.current?.focus(); }}>

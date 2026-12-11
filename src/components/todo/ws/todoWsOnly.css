@@ -57,4 +57,72 @@
   .tws .tws-sgb .tws-sga { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .tws .tws-sgb:focus-visible { outline: 2px solid #a4502f; outline-offset: 2px; }
   .tws .tws-sgrow > .tws55-menu { left: 0; right: auto; top: 38px; }
+
+  /* ── Part D (design-refs/tasks-overview-v1 `.tadd`, `.kind`, `.dchipb`, `.tstat`, `.stamp`) — "Thought of something
+     else?", placed by TodoWorkspace's measurement over the page's foot (left, top and width are the workspace's) ── */
+  .tws-root { position: relative; }
+  .tws-layer.tws-thw { position: absolute; z-index: 5; color: var(--tw-ink); font-family: var(--tw-serif); }
+  .tws-thw .tws-tadd {
+    display: flex; align-items: flex-start; gap: 28px; padding: 20px 24px 20px 28px; margin: 0;
+    background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -8px rgba(40, 50, 72, .22);
+  }
+  .tws-thw .tws-thead { flex: none; padding-top: 1px; }
+  .tws-thw .tws-thead h3 { margin: 0; font: 400 24px var(--sp-type); letter-spacing: -.01em; white-space: nowrap; }
+  .tws-thw .tws-thead p { margin: 6px 0 0; font: 16px var(--tw-serif); color: #6b6058; white-space: nowrap; }
+  .tws-thw .tws-tform { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .tws-thw .tws-tfield { position: relative; flex: 1; min-width: 0; display: flex; }
+  .tws-thw .tws-tfield input {
+    flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff;
+    box-shadow: inset 0 0 0 1.5px #d6cdc0; font: 16px var(--tw-serif); color: var(--tw-ink);
+  }
+  .tws-thw .tws-tfield input::placeholder { color: #8a8076; }
+  .tws-thw .tws-tfield input:focus-visible { outline: 2px solid #a4502f; outline-offset: 1px; }
+  .tws-thw .tws-tfield[data-bad] input { box-shadow: inset 0 0 0 1.5px #a4502f; animation: tws-nope .28s; }
+  @keyframes tws-nope { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .tws-thw .tws-tcnt { position: absolute; right: 12px; top: 14px; font: 13.5px var(--tw-serif); color: #8a8076; }
+  .tws-thw .tws-tcnt[data-near] { color: #a4502f; }
+  .tws-thw .tws-kind { display: inline-flex; height: 46px; padding: 3px; border-radius: 10px; background: #efebe5; animation: tws-rise .2s both; }
+  .tws-thw .tws-kind button {
+    display: inline-flex; align-items: center; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+    font: 15.5px var(--tw-serif); color: #6b6058; white-space: nowrap;
+  }
+  .tws-thw .tws-kind button[aria-pressed="true"] { background: #fff; color: var(--tw-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+  .tws-thw .tws-kind button:focus-visible { outline: 2px solid #a4502f; outline-offset: 1px; }
+  .tws-thw .tws-dchipb {
+    display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px #d6cdc0; font: 15.5px var(--tw-serif); color: #6b6058; white-space: nowrap; animation: tws-rise .2s both;
+  }
+  .tws-thw .tws-dchipb[data-set] { color: var(--tw-ink); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); }
+  .tws-thw .tws-dchipb:focus-visible { outline: 2px solid #a4502f; outline-offset: 2px; }
+  .tws-thw .tws-tdi { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tws-thw .tws-tgo {
+    height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; white-space: nowrap;
+    box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); font: 600 15px var(--tw-serif); color: var(--sp-anthracite);
+    transition: background .15s, color .15s;
+  }
+  .tws-thw .tws-tadd[data-has] .tws-tgo { background: var(--sp-anthracite); color: #fff; }
+  .tws-thw .tws-tgo:focus-visible { outline: 2px solid #a4502f; outline-offset: 2px; }
+  .tws-thw .tws-tstat { flex: none; width: 330px; min-height: 46px; display: flex; align-items: center; gap: 12px; font: 15px/1.35 var(--tw-serif); color: #6b6058; }
+  .tws-thw .tws-tstat b { color: var(--tw-ink); font-weight: 600; }
+  .tws-thw .tws-tstat button { margin-left: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 15px var(--tw-serif); color: var(--sp-anthracite); white-space: nowrap; }
+  .tws-thw .tws-tstat button:hover { text-decoration: underline; }
+  .tws-thw .tws-stamp {
+    flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-10deg);
+    box-shadow: inset 0 0 0 2px #a4502f, inset 0 0 0 5px #fff, inset 0 0 0 6px #a4502f; animation: tws-stamp .26s cubic-bezier(.2, .9, .3, 1.2) both;
+  }
+  .tws-thw .tws-stamp svg { width: 18px; height: 18px; fill: none; stroke: #a4502f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes tws-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.7); } to { opacity: 1; transform: rotate(-10deg) scale(1); } }
+  @keyframes tws-rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tws-tcal { padding: 6px 8px; }
+  /* after a task: the Your tasks pile's ring, and its count rising; after a note: the Corkboard tab's mark */
+  .tws .tws-gbw[data-pulse] .tws-gb { animation: tws-gpulse 1.4s ease-out; }
+  .tws .tws-gbw[data-pulse] .tws-gb em { display: inline-block; animation: tws-nup .3s ease-out; }
+  @keyframes tws-gpulse { 0%, 55% { box-shadow: inset 0 0 0 2px var(--sp-anthracite); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+  @keyframes tws-nup { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ws-ftsib[data-tws-pinned] { animation: tws-tabp 1.4s ease-out; }
+  @keyframes tws-tabp { 0%, 55% { background: #3a4257; color: #fff; box-shadow: inset 0 -3px 0 #e2a184; } 100% { background: transparent; box-shadow: inset 0 -3px 0 transparent; } }
+}
+/* under reduced motion: no ring, no tab mark, no shake, and the stamp appears where it is */
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .tws-thw .tws-tadd *, .tws .tws-gbw[data-pulse] .tws-gb, .tws .tws-gbw[data-pulse] .tws-gb em, .ws-ftsib[data-tws-pinned] { animation: none !important; transition: none !important; }
 }
