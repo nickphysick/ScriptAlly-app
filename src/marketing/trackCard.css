@@ -143,11 +143,10 @@
 .mk-qc-pile--phone .mk-qc-back2 { left: 190px; top: 10px; transform: scale(.64) rotate(5deg); }
 
 /* ── Query card v169 (design-refs/query-card-v169) — the desktop's card takes the app's new look: the white capsule on the
-   track, the 56px seal, the markers, the agent's seal in the bubble, the latest reply as the airmail slip and the earlier
-   ones quiet. Copy and timing are the story's own. Desktop only: the phone's pile (`mk-qc-pile--phone`) is untouched, and
+   track, the 56px seal and the markers; the thread is thread v1's (below). Copy and timing are the story's own. Desktop only: the phone's pile (`mk-qc-pile--phone`) is untouched, and
    every rule is inside `min-width: 768px`. ── */
 @media (min-width: 768px) {
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m { --mk-qc-soft: #fff; --mk-qc-dc: #f3efe8; --mk-qc-pmc: #8a8076; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m { --mk-qc-soft: #fff; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-stt > .mk-qc-w { display: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-band { min-height: 58px; padding: 10px 12px 10px 18px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-l { width: 16px; height: 1.5px; margin: 0 4px; }
@@ -160,33 +159,51 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-agent { padding: 16px 18px 12px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-disc { width: 56px; height: 56px; font: 400 15px/1 var(--mk-f-display); box-shadow: 0 0 0 3.5px #fff, 0 0 0 4.5px rgba(42,58,82,.3); }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-th { justify-content: flex-end; padding-bottom: 20px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-g { position: relative; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-me .mk-qc-g { background: var(--mk-qc-dc); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-me .mk-qc-bw { gap: 15px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-av { display: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-g { width: 50px; height: 50px; margin: 2px 4px 2px 3px; background: var(--mk-navy); box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(42,58,82,.35); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-sl { font: 400 14px/1 var(--mk-f-display); color: #f4eee5; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them .mk-qc-g > .mk-qc-sd { position: absolute; right: -9px; bottom: -7px; width: 24px; height: 24px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--mk-qc-be); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm { display: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air { max-width: 100%; width: calc(100% - 14px); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-bx {
-  flex: 1 1 0%; border: 6px solid transparent; padding: 8px 84px 8px 9px; rotate: -1.5deg;
-  background: linear-gradient(var(--mk-qc-soft), var(--mk-qc-soft)) padding-box, repeating-linear-gradient(-45deg, var(--mk-navy) 0, var(--mk-navy) 9px, var(--mk-qc-soft) 9px, var(--mk-qc-soft) 18px, var(--mk-qc-be) 18px, var(--mk-qc-be) 27px, var(--mk-qc-soft) 27px, var(--mk-qc-soft) 36px) border-box;
-  box-shadow: inset 0 0 0 1px var(--mk-qc-be), 0 14px 22px -14px rgba(28,19,15,.45), 0 2px 4px rgba(28,19,15,.06);
-}
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-bw { gap: 14px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-r1 b { font: 600 18.5px/1.25 var(--mk-f-serif); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air :is(.mk-qc-ts, .mk-qc-tsp) { display: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-air .mk-qc-pm { position: absolute; right: 8px; top: 50%; margin-top: -31px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; rotate: 9deg; opacity: .85; text-align: center; color: var(--mk-qc-pmc); font: 400 12.5px/1.05 var(--mk-f-display); box-shadow: inset 0 0 0 1.5px currentColor, inset 0 0 0 4px var(--mk-qc-soft), inset 0 0 0 5px currentColor; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm i { display: block; font-style: normal; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-pm i:first-child { font-size: 17px; line-height: 1; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was { max-width: 84%; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-bx { padding: 8px 14px 8px 10px; border-radius: 12px 12px 12px 4px; background: var(--mk-qc-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-be) 45%, transparent); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-g { width: 30px; height: 30px; margin: 0 2px 0 0; box-shadow: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-sl { font-size: 12px; letter-spacing: -.04em; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-g > .mk-qc-sd { right: -6px; bottom: -5px; width: 16px; height: 16px; padding: 1.5px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-dir { top: -4px; right: -5px; width: 13px; height: 13px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-dir svg { width: 7px; height: 7px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-r1 b { font: 400 15px/1.25 var(--mk-f-serif); color: #3d332c; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ts { font: 400 12px/1 var(--mk-f-display); color: var(--mk-qc-pmc); }
+/* Query card thread v1 (design-refs/query-card-thread-v1) — the app's thread, as QcBubble152 + qcard169.css draw it: no
+   airmail and no postmark; the agent's seal beside the bubble with the inbound marker and a pointer; the glyph at 13px on
+   nothing after the date in the corner; materials as chips with their icons; the newest step tilted, larger and lifted,
+   every earlier one flat and quieter; a send that matches what was asked for carries a small paper pill. */
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t { gap: 10px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me { max-width: 80%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them { max-width: 88%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now { margin: 5px 0 7px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx { box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me .mk-qc-bx { background: #fff; border: 1px solid #e6ddd0; border-radius: 16px 16px 5px 16px; box-shadow: 0 1px 1.5px rgba(28,19,15,.07); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-bx { --mk-qc-e: color-mix(in srgb, var(--mk-qc-be) 55%, #fff); --mk-qc-bg: var(--mk-qc-soft); background: var(--mk-qc-bg); border: 1px solid var(--mk-qc-e); box-shadow: 0 1px 1.5px rgba(28,19,15,.06); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-bx::before { content: ""; position: absolute; left: -6.5px; top: 16px; width: 11px; height: 11px; box-sizing: border-box; background: var(--mk-qc-bg); border-left: 1px solid var(--mk-qc-e); border-bottom: 1px solid var(--mk-qc-e); border-radius: 0 0 0 3px; rotate: 45deg; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-g { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t > .mk-qc-av { position: relative; width: 40px; height: 40px; margin-top: 2px; font: 400 13px/1 var(--mk-f-display); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(42,58,82,.35); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t > .mk-qc-av > .mk-qc-dir { position: absolute; top: -4px; right: -4px; width: 15px; height: 15px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-r1 { min-height: 0; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-r1 b { font: 600 16px/1.3 var(--mk-f-serif); color: #1c130f; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-r2 { align-items: flex-end; margin-top: 7px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-chs { display: contents; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-chs::before { content: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; box-sizing: border-box; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0; font: 400 13.5px/1 var(--mk-f-serif); color: #1c130f; white-space: nowrap; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-ch { box-shadow: inset 0 0 0 1px var(--mk-qc-e); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch svg { display: block; flex: none; width: 13px; height: 13px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch + .mk-qc-ch::before { content: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t :is(.mk-qc-ts, .mk-qc-tsp) { display: inline-flex; align-items: center; gap: 5px; font: 400 12px/16px var(--mk-f-serif); font-variant-numeric: tabular-nums; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ts { right: 14px; bottom: 8px; color: #6f655c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-r2 > .mk-qc-tsp { margin-left: auto; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-mg { display: inline-grid; place-items: center; width: 13px; height: 13px; color: #1c130f; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-mg svg { width: 13px; height: 13px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-okr { margin-top: 6px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-ok { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px 0 4px; border-radius: 99px; background: #f5f1ea; font: 400 12.5px/1 var(--mk-f-serif); color: #1c130f; white-space: nowrap; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-ok svg { flex: none; color: var(--mk-navy); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-bx { padding: 12px 15px 10px 16px; box-shadow: 0 1px 2px rgba(28,19,15,.07), 0 10px 22px rgba(28,19,15,.12); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me .mk-qc-bx { rotate: 1.2deg; transform-origin: 100% 50%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-them .mk-qc-bx { rotate: -1.2deg; transform-origin: 0 50%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-r1 b { font-size: 19px; line-height: 1.25; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-ts { right: 15px; bottom: 10px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-r1 b { color: #3d332c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch { color: #5c534c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6ddd0 70%, #fff); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch svg { opacity: .7; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ok { background: none; padding-left: 0; color: #6f655c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-me .mk-qc-bx { box-shadow: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx { --mk-qc-bg: color-mix(in srgb, var(--mk-qc-soft) 50%, #fff); border-color: color-mix(in srgb, var(--mk-qc-e) 55%, #fff); box-shadow: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-e) 55%, #fff); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx::before { top: 12px; border-color: color-mix(in srgb, var(--mk-qc-e) 55%, #fff); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was > .mk-qc-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-later { align-self: center; margin: 9px 0 5px; font-size: 12.5px; }
 }

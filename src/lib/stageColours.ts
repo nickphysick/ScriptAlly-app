@@ -43,15 +43,6 @@ for (const k of Object.keys(PHONE_OFFER) as (keyof StageColour)[]) {
   Object.defineProperty(STAGE_COLOURS.offer, k, { enumerable: true, configurable: true, get: () => (phoneView() ? PHONE_OFFER[k] : navy) });
 }
 
-/** Query card v169 — the slide-in card's Tracking tab only, per stage: a reply's postmark. One entry beside the table; the table itself is unchanged. */
-export const STAGE_TRACKING: Record<Stage, { postmark: string }> = {
-  queried: { postmark: "#8a7a5c" },
-  partial: { postmark: "#8a6a5c" },
-  full: { postmark: "#5d7391" },
-  offer: { postmark: "#5a6779" },
-  closed: { postmark: "#8a8580" },
-};
-
 /** Agent card v2.1 — the agent card's border with no query to follow: slate (the card's band), and its light's bright end.
  *  One entry beside the table; the table itself is unchanged. */
 export const NO_QUERY_RIM: Pick<StageColour, "rim" | "rimHi"> = { rim: "#5e7189", rimHi: "#c3cedb" };
