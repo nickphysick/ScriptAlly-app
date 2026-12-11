@@ -32,7 +32,8 @@ import { footer1522, type FootAct, type FootCtx } from "../../../lib/qcFoot1522"
 import { waitWords } from "../../../lib/qc1522";
 import { MatChips, PopCtx, useOutsideClose, type MatEnv } from "./QcEdit152";
 import type { StepMaterial } from "../../../lib/qc152Write";
-import { Bubble, StepGlyph } from "./QcBubble152";
+import { Bubble, StepGlyph, chipIcon } from "./QcBubble152";
+import { StatusDot } from "../../StatusDot";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 /* Stage colours v1 — last, so the stage colours sit over every earlier layer of the card */
 import "./sc1card.css";
@@ -55,7 +56,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { fullDay, offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -527,7 +528,17 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   /* v164 — what went is ONE LINE: a paperclip, then each item in Source Serif, joined by " · ". Each item is still its
      own button and does what its chip did (the tip, with its detail). v168.2: a chip with no detail (a step's own
      materials) shows its label alone, never a head over an empty line. */
-  const chips = (cs: ThreadChip[], key: string) => cs.length ? (
+  /* Query card thread v1 (B6) — on the desktop card the materials are chips, each with its material's icon (the full
+     manuscript its status glyph); no paperclip and no " · ". Each is still its own button with its tip. */
+  const chips = (cs: ThreadChip[], key: string) => cs.length && k169 ? (
+    <span className="qc152-chs k169-chs" data-qc152="chips">
+      {cs.map((c, i) => (
+        <button key={`${key}-${i}`} type="button" className="qc152-ch k169-ch" data-qc152="chip"
+          onClick={(e) => { e.stopPropagation(); if (c.detail) tip.show(e.currentTarget, c.detail, c.label); else tip.show(e.currentTarget, c.label); }}
+          onBlur={() => tip.hide()}>{c.icon === "full" ? <StatusDot status={QueryStatus.FULL_SENT} overrideSize={13} decorative /> : chipIcon(c.icon, 13)}{c.label}</button>
+      ))}
+    </span>
+  ) : cs.length ? (
     <span className="qc152-chs qc164-went" data-qc152="chips">
       {CLIP}
       {cs.map((c, i) => (
@@ -611,7 +622,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           if (folded && i === 0) return null;
           const out = outKeys.has(it.key);
           return <div key={rk(it.key)} className={`qc1522-lt ${it.side}${out ? " qc160-out" : ""}`} data-qc152="wait" data-qc1522="wait" data-side={it.side} data-label={it.label} data-rk={rk(it.key)} title={it.tip ?? undefined}
-            data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined} style={playing ? { animationDelay: `${150 + i * 200}ms` } : undefined}>{it.label}</div>;
+            data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined} style={playing ? { animationDelay: `${150 + i * 200}ms` } : undefined}>{k169 ? <span className="k169-gl">{it.label}</span> : it.label}</div>;
         }
         if (p.editingId && it.activityId === p.editingId && p.editNode) return <React.Fragment key={it.key}>{p.editNode}</React.Fragment>;
         const out = outKeys.has(it.key);
@@ -622,7 +633,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <React.Fragment key={rk(it.key)}>
             <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={clip ? `You sent ${first} your materials` : roles?.get(it.key) === "offer" ? offerLine169(first) : it.title} date={it.date} dated={it.dated}
               stamp={it.stamp} viaIcon={it.side === "me" ? viaKind(it.via) : null}
-              q169={roles ? { role: roles.get(it.key) ?? null, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: it.side === "me" ? { "--dc": softBand(it.status ?? QueryStatus.QUERIED) } : it.status ? slipVars(it.status) : {} } : null}
+              q169={roles ? { role: roles.get(it.key) ?? null, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: it.side === "them" && it.status ? slipVars(it.status) : {} } : null}
+              fullDate={k169 && it.dayMs != null ? fullDay(it.dayMs) : null}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub}
               className={[(p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
               mark={checking ? <span className="qc153-chkw" data-qc153="checking">Checking</span> : stamped ? <span className="qc153-stamp" data-qc153="logged">Logged</span> : null}

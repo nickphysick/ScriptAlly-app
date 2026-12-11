@@ -8,6 +8,8 @@
  * ⚠️ THE COLOUR RULE: your bubbles are paper (#f6f3ee) and always paper; the agent's are tinted by what the reply was
  *    (lib/qcThread152 tintOf), with a 1px inset edge. The glyph is ink on nothing — a StatusDot at 18px in a 26px box,
  *    no disc behind it; a pass and your closes are grey. No navy anywhere inside.
+ * ⚠️ QUERY CARD THREAD v1 (design-refs/query-card-thread-v1, the desktop slide-in card only, `q169`): no airmail edge and
+ *    no postmark on any step; no disc behind a glyph on either side — the glyph sits after the date in the corner.
  * ⚠️ THE NUDGE'S "!" IS DRAWN HERE AND IN THE RECORD FORM ONLY, never on a row, pill, tag or Birds-eye bar (§2.4): it is not
  *    a status, so StatusDot stays the only status glyph.
  */
@@ -19,7 +21,7 @@ import { QueryStatus } from "../../../types";
 /* Controls: entry v1 — the note between steps (every `reply` step, on every card that draws a thread) */
 import "./qcv168oc.css";
 import { ReplyMark } from "./ReplyMark";
-import { postmark, type Role169 } from "../../../lib/qcard169";
+import type { Role169 } from "../../../lib/qcard169";
 
 /** §2.4 the nudge's glyph: a ring with "!" (nudge-icons.html, option A) */
 export const NUDGE_MARK = (
@@ -91,9 +93,12 @@ export interface BubbleProps {
   /** Controls: entry v1 — the small note between steps: its date line ("Send by Fri 4 Dec"), right under the title and
    *  before their words (design-refs/controls-entry-v1 `.oc-sub`) */
   noteSub?: string | null;
-  /** Query card v169 (the slide-in card on a desktop only) — the agent's seal in the bubble, the sent or received marker on
-   *  the mark, the latest reply's postmark. Absent: the bubble's DOM is exactly what it was. */
+  /** Query card v169 (the slide-in card on a desktop only), and thread v1 — the step's role (lib/qcard169 roles169). In
+   *  focus or past: the agent's seal beside the bubble with the inbound marker, the glyph at 13px after the date in the
+   *  corner, no disc. Offer and pass: v169's seal in the bubble. Absent: the bubble's DOM is exactly what it was. */
   q169?: { role: Role169; vars: Record<string, string>; quote?: { went: string | null; date: string | null } | null } | null;
+  /** Query card thread v1 — the full date the corner's date gives on hover ("Thursday 25 June 2026") */
+  fullDate?: string | null;
 }
 
 export const Bubble: React.FC<BubbleProps> = (b0) => {
@@ -103,23 +108,29 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const note = b0.kind === "reply";
   const b: BubbleProps = note ? { ...b0, noteSub: b0.noteSub ?? b0.sub ?? null, sub: null, className: ["oc oc-note", b0.className].filter(Boolean).join(" ") } : b0;
   const q = b.q169 ?? null;
-  const reply = !!q?.role && b.side === "them";
-  const pm = q?.role === "now" && b.side === "them" && b.stamp ? postmark(b.stamp) : null;
+  /* Query card thread v1 — a step in focus or past is the new bubble (`k169-t`); the offer and the pass keep v169's
+     seal-in-the-bubble designs (`k169-r`) exactly, and a holding reply keeps its note */
+  const t1 = !!q && (q.role === "now" || q.role === "nudge" || q.role === "past");
+  const reply = !!q?.role && !t1 && b.side === "them";
   const style = b.tint || q ? ({ ...(b.tint ? { ["--bt" as string]: b.tint.fill, ["--be" as string]: b.tint.edge } : {}), ...(q?.vars ?? {}) } as React.CSSProperties) : undefined;
   const icon = b.side === "me" && b.viaIcon ? <i className="qc152-via" data-qc152="via-icon" data-via={b.viaIcon}>{VIA_ICON[b.viaIcon]}</i> : null;
   /* the stamp sits in the bubble's bottom-right corner; a hidden copy at the end of the last line keeps its room, so the
-     two share the line when there is space and the stamp drops below it when there is not */
-  const ts = b.stamp ? <>{b.stamp}{icon}</> : null;
-  const room = ts ? <span className="qc152-tsp" aria-hidden="true">{ts}</span> : null;
+     two share the line when there is space and the stamp drops below it when there is not. Thread v1: how it went, the
+     date, then the step's glyph at 13px on nothing (no disc), in that order; hovering the date gives the full date. */
+  const mg = (live: boolean) => <span className={`k169-mg${b.grey ? " grey" : ""}`} data-qc152={live ? "glyph" : undefined}>{StepGlyph({ status: b.status, kind: b.kind, size: 13 })}</span>;
+  const ts = t1 ? <>{icon}{b.stamp ? <span className="k169-dt" title={b.fullDate ?? undefined}>{b.stamp}</span> : null}{mg(true)}</> : b.stamp ? <>{b.stamp}{icon}</> : null;
+  const room = ts ? <span className="qc152-tsp" aria-hidden="true">{t1 ? <>{icon}{b.stamp}{mg(false)}</> : ts}</span> : null;
   /* the via WORDS stay only where they are not a method (a close's reason, an offer deadline) */
   const viaText = b.via && !(b.side === "me" && b.viaIcon) ? b.via : null;
   /* v164 (`wordsFirst`, the slide-in card only) — their words sit under the title, before what went; the stamp's room goes
      on whichever line is last */
   const tail = b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
   const quote = b.quote ? <div className="qc152-qt" data-qc152="quote">“{b.quote}”{tail === "quote" ? room : null}</div> : null;
+  const roleCls = q?.role ? ` ${t1 ? `k169-t ${q.role === "past" ? "k169-was" : "k169-now"} ` : reply ? "k169-r " : ""}k169-${q.role}` : "";
   return (
-    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${q?.role ? ` ${reply ? "k169-r " : q.role === "nudge" ? "k169-big " : ""}k169-${q.role}${q.role === "now" && b.side === "them" && !pm ? " k169-nopm" : ""}` : ""}`} data-k169-role={q?.role ?? undefined}>
-      {b.side === "them" ? <span className="qc152-av" aria-hidden="true">{b.initials}</span> : null}
+    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${roleCls}`} data-k169-role={q?.role ?? undefined}>
+      {/* thread v1: the agent's seal beside the bubble, the inbound marker on it */}
+      {b.side === "them" ? <span className="qc152-av" data-k169={t1 ? "seal" : undefined} aria-hidden="true">{b.initials}{t1 ? <i className="k169-ab in" data-k169="marker" data-dir="in" aria-hidden="true" /> : null}</span> : null}
       <div className={`qc152-bx${b.tint ? " tinted" : ""}`} data-qc152="bubble" style={style}>
         {/* v169.1 — the writer's newest nudge quotes the query it follows; no nudge on this card draws "Following up" */}
         {q?.role === "nudge" && q.quote ? (
@@ -133,7 +144,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           <div className="qc152-fq" data-qc152="follows"><i /><b>Following up</b><span>{b.follows}</span></div>
         ) : null}
         <div className="qc152-bw">
-          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind, size: q?.role === "past" ? 13 : 18 })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
+          {t1 ? null : <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>}
           <div className="qc152-qx">
             <div className="qc152-r1">
               {q?.role === "offer" ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}
@@ -150,7 +161,6 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           </div>
         </div>
         {ts ? <span className="qc152-ts" data-qc152="msg-date">{ts}</span> : null}
-        {pm ? <span className={`k169-pm${pm.length > 2 ? " y" : ""}`} data-k169="postmark"><span>{pm.map((x) => <i key={x}>{x}</i>)}</span></span> : null}
         {q?.role === "offer" ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
         {b.mark}
         {b.after}

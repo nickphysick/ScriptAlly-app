@@ -7,7 +7,8 @@
  * tab draws a status in. The card (QcCard152 and its tabs) draws it; nothing here writes.
  */
 import { QueryStatus } from "../types";
-import { STAGE_COLOURS, STAGE_TRACKING, lightBand, stageOf, type Stage } from "./stageColours";
+import { STAGE_COLOURS, lightBand, stageOf, type Stage } from "./stageColours";
+import { formatDate } from "./dates";
 import { slipDir, type SlipDir } from "./qc153";
 import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
 
@@ -44,10 +45,11 @@ export const softBand = lightBand;
 export const softInk = (status: QueryStatus | string): string => (stageOf(status) === "offer" ? "#2a3a52" : "#1c130f");
 export const softOf = (stage: Stage): string => (stage === "offer" ? STAGE_COLOURS.offer.tint : STAGE_COLOURS[stage].bandRequested);
 
-/** the airmail slip's own colours, set on the bubble: the tint inside, the stripe, the postmark's ink */
+/** a stage's soft tint and its edge, set on what draws in them: the agent's thread bubble (thread v1), the Materials tab's
+ *  pending request and a Notes quote */
 export const slipVars = (status: QueryStatus | string): Record<string, string> => {
   const c = STAGE_COLOURS[stageOf(status)];
-  return { "--sb": c.tint, "--sx": c.edge, "--pmc": STAGE_TRACKING[stageOf(status)].postmark };
+  return { "--sb": c.tint, "--sx": c.edge };
 };
 
 /** how far the wait has run, 0–1, or null when nothing says when a reply is due */
@@ -86,8 +88,8 @@ export function statusAt(steps: readonly ThreadStepIn[], ms: number | null): Que
   return best?.status ?? QueryStatus.QUERIED;
 }
 
-/** the postmark's lines: "21" / "Nov" (and the year when it is not this one) */
-export const postmark = (stamp: string): string[] => stamp.split(" ");
+/** Query card thread v1 — the full date a step's corner date gives on hover: "Thursday 25 June 2026" */
+export const fullDay = (ms: number): string => formatDate(ms, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(",", "");
 
 /** the sent or received marker on a mark: in, out, or none (it ended) */
 export const markerOf = (status: QueryStatus | string): "in" | "out" | null => { const d = slipDir(status); return d === "end" ? null : d; };
