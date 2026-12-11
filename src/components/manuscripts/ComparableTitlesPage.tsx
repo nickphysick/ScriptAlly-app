@@ -124,8 +124,8 @@ import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
 import { SidePanel } from "../shell/SidePanel";
 import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
-import { MI, Shelf, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
-import { compByLine, compCardExtra } from "../../lib/materialsLibrary";
+import { MI, Shelf, ShelfCard, ShelfGrid, ShelfLink, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
+import { HOW_IT_WORKS, compByLine, compCardExtra } from "../../lib/materialsLibrary";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -673,7 +673,15 @@ export const ComparableTitlesPage: React.FC<{
   if (shelf) {
     return (
       <>
-        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp}>
+        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp}
+          headExtra={<ShelfLink probe="how" onClick={() => setHow(true)}>{HOW_IT_WORKS}</ShelfLink>}>
+          {/* the old page's notice (a sent letter with no comps recorded), at the top of the shelf, in the letters notice's form */}
+          {listed && notice ? (
+            <div className="ql7-nq" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+              <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST78}</p>
+              <button type="button" className="ql7-b2" data-cp="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
+            </div>
+          ) : null}
           {listed ? (
             <ShelfGrid label="Your comparable titles">
               {/* in the writer's own order; every figure is the page's own: matchComp (n of of), buildRows (letters) */}

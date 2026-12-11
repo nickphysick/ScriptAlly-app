@@ -66,8 +66,8 @@ import "./v6/qlv6.css";
 import "./v7/qlv7.css";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { holdInPlace, revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
-import { MI, Shelf, ShelfBar, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
-import { letterCardExtra, letterCardSub } from "../../lib/materialsLibrary";
+import { MI, Shelf, ShelfBar, ShelfCard, ShelfGrid, ShelfLink, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
+import { letterCardExtra, letterCardSub, retiredLink } from "../../lib/materialsLibrary";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
 /** The explainer card's words (v7, final) */
@@ -563,6 +563,13 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
     return (
       <>
         <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading ? null : () => openJourney("new")}>
+          {/* the old page's notice for sent queries with no letter recorded, at the top of the shelf */}
+          {!loading && notice ? (
+            <div className="ql7-nq" data-ql7="notice" data-n={noLetter}>
+              <p><b>{notice.lead}</b> {notice.rest}</p>
+              <button type="button" className="ql7-b2" data-ql7="pick" onClick={() => openJourney("pick")}>{notice.button}</button>
+            </div>
+          ) : null}
           {!loading && n ? (
             <ShelfGrid label="Your query letters">
               {/* every figure is the page's own: letterFacts (sent, more), resultGroups (the bar), the letter's compIds */}
@@ -588,6 +595,22 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
               </div>
               {compareCols.length ? <CompareV9 cols={compareCols} active={active} onOpen={openFromCompare} /> : null}
             </ShelfOpen>
+          ) : null}
+          {/* the retired letters, at the shelf's foot: the tray's list and its Bring back, opened in place */}
+          {!loading && retired.length ? (
+            <div className="msh-ret" data-msh="retired" data-k="letters">
+              <ShelfLink probe="retired-toggle" expanded={showRet} onClick={() => setShowRet((x) => !x)}>{retiredLink("letters", retired.length)}</ShelfLink>
+              {showRet ? (
+                <div className="msh-ret-l">
+                  {retired.map(rowOf).map((r) => (
+                    <div key={r.letter.id} className="msh-ret-r" data-msh="retired-row" data-id={r.letter.id}>
+                      <span><b>{r.letter.versionName}</b><em>{r.sent ? `${r.sent} sent` : "Not sent"}</em></span>
+                      <button type="button" className="msh-lnk" data-msh="back" onClick={() => void bringBack(r.letter.id)}>Bring back</button>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ) : null}
         </Shelf>
         {popEl}

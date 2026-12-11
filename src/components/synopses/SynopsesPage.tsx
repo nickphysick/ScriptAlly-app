@@ -47,8 +47,8 @@ import { useScriptAllyDb } from "../../lib/db";
 import { Syn1Perf } from "./Syn1Perf";
 import { EXPLAINER_ART } from "../letters/QueryLettersPage";
 import { Syn1Drawer, type SynDrawer } from "./Syn1Drawer";
-import { MI, Shelf, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
-import { synCardExtra } from "../../lib/materialsLibrary";
+import { MI, Shelf, ShelfCard, ShelfGrid, ShelfLink, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
+import { retiredLink, synCardExtra } from "../../lib/materialsLibrary";
 import "../packages/v26/pk40.generated.css";
 import "../packages/v26/pk26.css";
 import "../packages/v41/pk41.css";
@@ -172,6 +172,20 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
     <Syn1Drawer view={routeActive ? drawer : null} model={model} rows={rows} versionsOf={(id) => model.synopsesAll.find((m) => m.id === id) ?? null}
       onClose={() => setDrawer(null)} onMade={(id) => { setView("live"); setCurId(id); }} />
   );
+  /* the synopsis, in place: the Synopses page's own open view (SynOpen), in its own card's frame */
+  const openEl = !shelf ? null : cur && ready ? (
+            <ShelfOpen k="synopses" id={cur.id} name={cur.name} onClose={() => setCurId(null)}>
+              <div className="pk43 pk62 pk63 pk65 syn1 msh-syn" style={bands}>
+                <div className="pk68-card msh-card1" data-syn1="card">
+                  <div className="pk68-work" data-syn1="work">
+                    <SynOpen r={cur} d={d} agents={agentById} rowsById={model.rowsById} activeId={activeMs?.activePackageId ?? null}
+                      onEdit={() => setDrawer({ m: "edit", id: cur.id })} onCopy={() => void onCopy(cur)} onRetire={() => void onRetire(cur)}
+                      onBringBack={() => void onBringBack(cur)} onPackage={goPackage} />
+                  </div>
+                </div>
+              </div>
+            </ShelfOpen>
+          ) : null;
   if (shelf) {
     return (
       <>
@@ -186,19 +200,22 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
               ))}
             </ShelfGrid>
           ) : null}
-          {/* the synopsis, in place: the Synopses page's own open view (SynOpen), in its own card's frame */}
-          {cur && ready ? (
-            <ShelfOpen k="synopses" id={cur.id} name={cur.name} onClose={() => setCurId(null)}>
-              <div className="pk43 pk62 pk63 pk65 syn1 msh-syn" style={bands}>
-                <div className="pk68-card msh-card1" data-syn1="card">
-                  <div className="pk68-work" data-syn1="work">
-                    <SynOpen r={cur} d={d} agents={agentById} rowsById={model.rowsById} activeId={activeMs?.activePackageId ?? null}
-                      onEdit={() => setDrawer({ m: "edit", id: cur.id })} onCopy={() => void onCopy(cur)} onRetire={() => void onRetire(cur)}
-                      onBringBack={() => void onBringBack(cur)} onPackage={goPackage} />
-                  </div>
-                </div>
-              </div>
-            </ShelfOpen>
+          {view === "live" ? openEl : null}
+          {/* the retired synopses, at the shelf's foot, opened in place; a retired one opens with its Bring back */}
+          {ready && ret.length ? (
+            <div className="msh-ret" data-msh="retired" data-k="synopses">
+              <ShelfLink probe="retired-toggle" expanded={view === "ret"} onClick={() => { setView(view === "ret" ? "live" : "ret"); setCurId(null); }}>{retiredLink("synopses", ret.length)}</ShelfLink>
+              {view === "ret" ? (
+                <ShelfGrid label={Y.LIST_LABEL.ret}>
+                  {ret.map((r) => (
+                    <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}
+                      extra={synCardExtra(r.pkgs.length, r.counts.sent)}
+                      selected={r.id === cur?.id} onSelect={() => (r.id === cur?.id ? setCurId(null) : open(r.id, true))} />
+                  ))}
+                </ShelfGrid>
+              ) : null}
+              {view === "ret" ? openEl : null}
+            </div>
           ) : null}
         </Shelf>
         {drawerEl}
