@@ -62,7 +62,7 @@ describe("shell nav v3 — the tab strip", () => {
         n++;
       }
     }
-    expect(n).toBe(14); /* materials overview v1: + the Overview; Synopses v1: + Synopses */
+    expect(n).toBe(13); /* materials overview v1: + the Overview; Synopses v1: + Synopses; Manuscript v30: − Versions */
   });
 
   it("SNV3-T2 no group label in the bar on any page, off-nav ones included", () => {
@@ -97,7 +97,8 @@ describe("shell nav v3 — the tab strip", () => {
     try {
       const s = strip(render("/manuscripts"));
       const locked = [...s.matchAll(/<button[^>]*data-tab="([^"]+)"(?:(?!<\/button>).)*?<\/button>/gs)].filter((m) => m[0].includes("ws-ftpro")).map((m) => m[1]);
-      expect(locked).toEqual(["m-overview", "m-ver", "m-letters", "m-syn", "m-comps", "q-pkg"]);
+      /* Manuscript v30: no Versions tab; Versions' own gate is the Manuscript page's segment */
+      expect(locked).toEqual(["m-overview", "m-letters", "m-syn", "m-comps", "q-pkg"]);
     } finally { user.founding = true; }
     expect(strip(render("/manuscripts"))).not.toContain("ws-ftpro");
   });

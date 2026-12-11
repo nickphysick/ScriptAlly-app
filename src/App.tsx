@@ -26,7 +26,6 @@ import { AnalyticsRoute, GoalsRoute, YouRoute, HelpRoute, ManuscriptRoute, Packa
 import { PACKAGES_PATH, packagesRedirectFor } from "./lib/packagesRoute";
 import { DiaryLab } from "./components/dashboard/DiaryLab";
 import { ComparableTitlesPage } from "./components/manuscripts/ComparableTitlesPage";
-import { VersionsV2Page } from "./components/versions/VersionsV2Page";
 import { QueryLettersPage } from "./components/letters/QueryLettersPage";
 import { SynopsesPage } from "./components/synopses/SynopsesPage";
 import { MaterialsLock } from "./components/letters/MaterialsLock";
@@ -788,19 +787,17 @@ function AppContent() {
         <StagePage name={manuscriptsComps ? "comps" : manuscriptsVersions ? "versions" : "manuscripts"} active={routeKey === "manuscripts"} layout="fill">
           {manuscriptsComps ? (
             <MaterialsLock page="comps"><ComparableTitlesPage onNavigate={handleNavigate} /></MaterialsLock>
-          ) : manuscriptsVersions ? (
-            /* Versions v2 (23 Oct) — the Versions page, built to design-refs/versions-v2. It replaces Versions v1
-               (deleted in the same commit). v27 Part E's interim page stays in the tree, mounted nowhere. */
-            <VersionsV2Page onNavigate={handleNavigate} active={routeKey === "manuscripts" && manuscriptsVersions} />
           ) : (
-            /* Manuscripts v12 (25 Sep): the route now renders `ManuscriptPage` — one manuscript,
-               its versions, letters, synopses, packages and comps, built to
-               design-refs/manuscripts/manuscripts-v12.html. `AllManuscripts` is a locked file and
-               stays in the tree, unrouted. */
+            /* Manuscripts v12 (25 Sep): the route renders `ManuscriptPage` — one manuscript. `AllManuscripts` is a
+               locked file and stays in the tree, unrouted.
+               ⚠️ MANUSCRIPT v30 (11 Dec): /manuscripts and /manuscripts/versions are the SAME element here — the
+               Manuscript page's two views (The book, Versions) — so switching between them never remounts the page,
+               its header or its switch. Versions (VersionsV2Page) renders inside it, `embedded`. */
             <ManuscriptRoute
               onNavigate={handleNavigate}
               openId={manuscriptView}
-              active={routeKey === "manuscripts" && !manuscriptsComps && !manuscriptsVersions}
+              view={manuscriptsVersions ? "versions" : "book"}
+              active={routeKey === "manuscripts" && !manuscriptsComps}
             />
           )}
         </StagePage>

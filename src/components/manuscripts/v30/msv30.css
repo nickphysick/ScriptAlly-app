@@ -1,0 +1,31 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1) — the Manuscript page's shared top (the navy header with no
+ * drawing, and the switch). Values are the reference's (`.segc`, `.mseg`); fonts are the app's tokens with `!important`,
+ * because lib/brand.tsx forces bare buttons and spans on every route. Desktop only (768px and up).
+ */
+@media (min-width: 768px) {
+  /* ── the column: one box for both views, so the header sits at the same pixel on each ─────────────────────── */
+  .ms30-col { padding-block: 0; min-width: 0; position: relative; }
+
+  /* the header's 48 below it (wsnh.css) gives way to the switch's own 30: one gap, not two (0-7-0 over its 0-6-0) */
+  .ms30-col .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 0; }
+  /* v29's desk sat 40 under the header (its -8 against the header's 48); under the switch it starts at the switch's 22 */
+  .ms30-col .ms29 .ms29-desk, .ms30-col.ms29 .ms29-desk { margin-top: 0; }
+
+  /* ── the switch (the ref's `.segc.mseg`): 30 under the header's card, 22 over the view ──────────────────────── */
+  .ms30-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 30px 0 22px; padding: 4px; border-radius: 14px; background: #e9e6e0; }
+  .ms30-seg button { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; border: 0; border-radius: 10px; background: none; cursor: pointer;
+    font: 600 16px/1 var(--sp-serif) !important; color: #3d332d; }
+  .ms30-seg button svg { width: 17px; height: 17px; flex: none; }
+  .ms30-seg button b { font: 400 15px/1 var(--sp-type) !important; padding: 5px 8px 3px; border-radius: 9px; background: rgba(28, 19, 15, .08); color: inherit; }
+  .ms30-seg button[aria-pressed="true"] { background: #fff; color: #1c130f; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 4px 10px -6px rgba(28, 19, 15, .4); cursor: default; }
+  .ms30-seg button[aria-pressed="true"] b { background: #2a3a52; color: #f4eee5; }
+  .ms30-seg button:not([aria-pressed="true"]):hover { color: #1c130f; background: rgba(255, 255, 255, .5); }
+  .ms30-seg button:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+  /* the Versions gate's mark on a light ground: the shell's PRO tag (`.ws-qpro`) is drawn for the ink sidebar */
+  .ms30-seg .ms30-pro { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: #f5e2da; color: #8a3b2a;
+    font: 600 11px/1 var(--font-mono) !important; letter-spacing: .08em; }
+}

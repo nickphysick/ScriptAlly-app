@@ -119,7 +119,7 @@ describe("v2 shell — smoke renders", () => {
     expect(html).toContain("sv2-tuck");        // the bar's only chrome control
     expect(html).toContain("sv2-crumb");
     expect(html).toContain("Materials</span>"); // the section — the workspace nav's name (shell nav v3: Manuscripts is in Materials)
-    expect(html).toContain("<b>Manuscripts</b>"); // the page, bold and inert
+    expect(html).toContain("<b>Manuscript</b>"); // the page, bold and inert (Manuscript v30: one Manuscript page)
     expect(html).toContain("sv2-vr");
     expect(html).toContain("sv2-scope");
     expect(html).toContain("sv2-searchopen");

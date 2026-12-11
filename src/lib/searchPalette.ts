@@ -544,6 +544,8 @@ const NAV_PAGES: PaletteItem[] = workspaceSections({ todo: 0 }).flatMap((sec) =>
 
 export const PALETTE_PAGES: PaletteItem[] = [
   ...NAV_PAGES,
+  /* Manuscript v30 (11 Dec): Versions left the nav (it is a view of the Manuscript page), so the palette names it here */
+  { id: NAV_PAGE_META["/manuscripts/versions"].id, group: "Pages", kind: "page", title: "Versions", subtitle: NAV_PAGE_META["/manuscripts/versions"].subtitle, keywords: NAV_PAGE_META["/manuscripts/versions"].keywords, run: { kind: "path", path: "/manuscripts/versions" } },
   /* Shell nav v3 (13 Nov): Your notes left the nav's sections, so the palette names it here */
   { id: "page:your-notes", group: "Pages", kind: "page", title: "Your notes", subtitle: NAV_PAGE_META["/your-notes"].subtitle, keywords: NAV_PAGE_META["/your-notes"].keywords, run: { kind: "path", path: "/your-notes" } },
   { id: "page:import", group: "Pages", kind: "page", title: "Import", subtitle: "Bring in queries from a spreadsheet", keywords: "smart import template csv excel", run: { kind: "path", path: "/import" } },

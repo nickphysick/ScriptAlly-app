@@ -152,12 +152,12 @@ describe("The IA renders what exists — and nothing else", () => {
     expect(sidebarLabel(byId("agents").children![0])).toBe("Contact list");
     expect(byId("workspace").noHeading).toBe(true);
     /* shell nav v3 (13 Nov): no "Your book" SECTION — materials overview v1 (4 Dec) made it a plain group label inside
-       Materials' rail panel, over Manuscripts and Versions */
+       Materials' rail panel, over Manuscript (Manuscript v30: Versions is a view of that page, not a row) */
     expect(NAV.map((s) => s.id)).not.toContain("book");
     expect(byId("materials").label).toBe("Materials");
     /* the full sidebar prints the full names in Materials */
-    expect(byId("materials").children!.map(sidebarLabel)).toEqual(["Overview", "Manuscripts", "Versions", "Query letters", "Synopses", "Comparable titles", "Submission packages"]); /* Synopses v1 (9 Dec) */
-    expect(byId("materials").children!.map((c) => c.path)).toEqual(["/materials", "/manuscripts", "/manuscripts/versions", "/materials/letters", "/materials/synopses", "/manuscripts/comps", "/queries/packages"]);
+    expect(byId("materials").children!.map(sidebarLabel)).toEqual(["Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages"]); /* Synopses v1 (9 Dec); Manuscript v30 (11 Dec) */
+    expect(byId("materials").children!.map((c) => c.path)).toEqual(["/materials", "/manuscripts", "/materials/letters", "/materials/synopses", "/manuscripts/comps", "/queries/packages"]);
   });
 
   it("no filter child survives in the nav", () => {
@@ -348,14 +348,14 @@ describe("shell nav v3 — the model everything reads", () => {
     expect(pages("workspace")).toEqual(["Dashboard"]);
     expect(pages("queries")).toEqual(["Query Centre", "Responses", "Analytics"]);
     expect(pages("agents")).toEqual(["Contact list", "Discover"]);
-    expect(pages("materials")).toEqual(["Materials overview", "Manuscripts", "Versions", "Query letters", "Synopses", "Comparable titles", "Submission packages"]); /* Synopses v1 (9 Dec) */
+    expect(pages("materials")).toEqual(["Materials overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages"]); /* Synopses v1 (9 Dec); Manuscript v30 */
     expect(pages("tasks")).toEqual(["To-do list", "Corkboard"]);
     expect(nav.find((s) => s.id === "tasks")!.children!.map((c) => c.id)).toEqual(TODO_ROUTES.map((r) => r.id));
   });
   it("SNV3-M3 no page in two sections; every nav path in shellForRoute's workspace routes is in exactly one; /your-notes in none", () => {
     const all = nav.flatMap((s) => (s.children ?? []).map((c) => c.path));
     expect(new Set(all).size).toBe(all.length);
-    expect(all).toHaveLength(15); /* Synopses v1: + /materials/synopses */
+    expect(all).toHaveLength(14); /* Synopses v1: + /materials/synopses; Manuscript v30: − /manuscripts/versions (a view of /manuscripts) */
     for (const p of all) {
       expect([...WORKSPACE_SHELL_PATHS], p).toContain(p);
       expect(nav.filter((s) => (s.children ?? []).some((c) => c.path === p)), p).toHaveLength(1);
@@ -367,15 +367,17 @@ describe("shell nav v3 — the model everything reads", () => {
   it("SNV3-M4 the tab strip's short names: Overview and Packages (materials overview v1); every other page its label", () => {
     expect(nav.flatMap((s) => (s.children ?? []).map(tabLabelOf))).toEqual([
       "Dashboard", "Query Centre", "Responses", "Analytics", "Contact list", "Discover",
-      "Overview", "Manuscripts", "Versions", "Query letters", "Synopses", "Comparable titles", "Packages", "To-do list", "Corkboard",
+      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Packages", "To-do list", "Corkboard",
     ]);
     /* `label` stays the full name for the palette, the title, the crumbs and aria-labels */
     expect(pages("materials")).toContain("Comparable titles");
   });
   it("SNV3-M5 Pro marks are the pages' own; no section carries one", () => {
     const pro = nav.flatMap((s) => (s.children ?? []).filter((c) => c.pro).map((c) => `${c.label}:${c.pro}`));
-    expect(pro).toEqual(["Discover:discover", "Materials overview:materials", "Versions:versions", "Query letters:materials", "Synopses:materials", "Comparable titles:materials", "Submission packages:materials"]);
+    expect(pro).toEqual(["Discover:discover", "Materials overview:materials", "Query letters:materials", "Synopses:materials", "Comparable titles:materials", "Submission packages:materials"]);
     expect(nav.some((s) => "pro" in s)).toBe(false);
+    /* Manuscript v30: Versions' own gate left the nav for the Manuscript page's "Versions" segment (v30/MsSwitch) */
+    expect(nav.flatMap((s) => s.children ?? []).some((c) => c.pro === "versions")).toBe(false);
   });
   it("SNV3-M6 no per-page rail flags survive", () => {
     for (const c of nav.flatMap((s) => s.children ?? [])) {
@@ -418,7 +420,7 @@ describe("shell nav v3 — the model everything reads", () => {
   it("the full sidebar's short label: Queries (25 Oct) and Overview (4 Dec), every other row its full name", () => {
     expect(nav.flatMap((s) => (s.children ?? []).map((c) => sidebarLabel(c)))).toEqual([
       "Dashboard", "Queries", "Responses", "Analytics", "Contact list", "Discover",
-      "Overview", "Manuscripts", "Versions", "Query letters", "Synopses", "Comparable titles", "Submission packages", "To-do list", "Corkboard",
+      "Overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages", "To-do list", "Corkboard",
     ]);
   });
   it("the settings rail's short labels cover every account section", () => {
@@ -429,8 +431,11 @@ describe("shell nav v3 — the model everything reads", () => {
   it("every Materials page names Materials as its section in every reader (the phone's title included)", () => {
     expect(workspacePageForPath("/materials/letters")).toEqual({ section: "Materials", page: "Query letters", single: false });
     expect(workspacePageForPath("/manuscripts/comps")).toEqual({ section: "Materials", page: "Comparable titles", single: false });
-    expect(workspacePageForPath("/manuscripts/versions")).toEqual({ section: "Materials", page: "Versions", single: false });
-    expect(workspacePageForPath("/manuscripts")).toEqual({ section: "Materials", page: "Manuscripts", single: false });
+    expect(workspacePageForPath("/manuscripts")).toEqual({ section: "Materials", page: "Manuscript", single: false });
+    /* Manuscript v30: Versions is a view of the Manuscript page, not a nav page (a phone is redirected off its address) */
+    expect(workspacePageForPath("/manuscripts/versions")).toBeNull();
+    /* …and on a computer its address lights the Manuscript row, by prefix */
+    expect(shellHitFor(nav, "/manuscripts/versions")).toEqual({ section: "materials", child: "m-ms" });
   });
 });
 
@@ -441,12 +446,12 @@ describe("materials overview v1 — the Materials section", () => {
   it("MOV-N1 the Overview is first and the section's default; two plain group labels open the book and what you send", () => {
     expect(mat.def).toBe("m-overview");
     expect(mat.children!.map((c) => [sidebarLabel(c), c.group ?? null])).toEqual([
-      ["Overview", null], ["Manuscripts", "Your book"], ["Versions", null],
+      ["Overview", null], ["Manuscript", "Your book"],
       ["Query letters", "What you send"], ["Synopses", null], ["Comparable titles", null], ["Submission packages", null],
     ]);
   });
   it("MOV-N2 the tallies are plain figures carried on the rows (not the attention count); none without input", () => {
-    expect(mat.children!.map((c) => c.tally ?? null)).toEqual([null, 1, 3, 3, null, 5, 2]); /* Synopses v1: no tally (none was asked for) */
+    expect(mat.children!.map((c) => c.tally ?? null)).toEqual([null, 1, 3, null, 5, 2]); /* Synopses v1: no tally (none was asked for); Manuscript v30: no Versions row */
     expect(mat.children!.some((c) => typeof c.count === "number")).toBe(false);
     const bare = workspaceSections({ todo: 0 }).find((s) => s.id === "materials")!;
     expect(bare.children!.every((c) => c.tally === undefined)).toBe(true);

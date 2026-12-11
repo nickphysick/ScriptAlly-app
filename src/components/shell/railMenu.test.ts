@@ -22,7 +22,8 @@ describe("shell rail menu v1 — the rows", () => {
       queries: ["Query Centre", "Responses", "Analytics"],
       agents: ["Contact list", "Discover"],
       /* materials overview v1 (4 Dec): the Overview first, then the book, then what you send */
-      materials: ["Materials overview", "Manuscripts", "Versions", "Query letters", "Synopses", "Comparable titles", "Submission packages"],
+      /* Manuscript v30 (11 Dec): "Manuscript", which holds Versions as a view; no Versions row */
+      materials: ["Materials overview", "Manuscript", "Query letters", "Synopses", "Comparable titles", "Submission packages"],
     };
     for (const id of ["queries", "agents", "materials", "tasks"]) {
       const sec = byId(id);

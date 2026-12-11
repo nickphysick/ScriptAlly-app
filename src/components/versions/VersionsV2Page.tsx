@@ -97,6 +97,10 @@ const reviewFree = (): boolean => {
   try { return sessionStorage.getItem("sa.dev.versionsFree") === "1"; } catch { return false; }
 };
 
+/** Versions' own gate (Pro, or a founding writer): the page's lock card, and since Manuscript v30 the "Versions"
+ *  segment's PRO tag (manuscripts/v30/MsSwitch) — one rule for both, the dev review aid included. */
+export const versionsLocked = (e: Parameters<typeof versionsUnlocked>[0]): boolean => reviewFree() || !versionsUnlocked(e);
+
 type Pop = { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
 type Journey = { kind: "pick"; n: number } | { kind: "new"; n: number } | null;
 type Stamp = { id: string; word: string; n: number } | null;
@@ -114,7 +118,13 @@ const roomFor = (anchor: HTMLElement) => {
   if (short > 0) sc.scrollBy({ top: short });
 };
 
-export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: string) => void; active?: boolean }> = ({ onNavigate, active = true }) => {
+export const VersionsV2Page: React.FC<{
+  onNavigate: (tab: string, subPage?: string) => void;
+  active?: boolean;
+  /** Manuscript v30: the Versions VIEW of the Manuscript page (v12/ManuscriptPage), under its header and switch — no
+   *  grid of its own and no Materials margins (the Manuscript page's column is its width) */
+  embedded?: boolean;
+}> = ({ onNavigate, active = true, embedded = false }) => {
   const db = useScriptAllyDb();
   const { manuscripts, packages, queries, activities, agents, versions: materials, currentUser, collectionsReady, writeVersionChange, updateUserPaths } = db;
   const { showToast } = useToast();
@@ -122,7 +132,7 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const navigate = useNavigate();
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
-  const locked = reviewFree() || !versionsUnlocked(db.entitlement);
+  const locked = versionsLocked(db.entitlement);
 
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
   const rows = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
@@ -397,9 +407,8 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
   const aSel = onArc ? (aPicked && m.archived.some((v) => v.id === aPicked) ? aPicked : arcRows[0]?.v.id ?? null) : null;
   const openV = onArc ? m.archived.find((v) => v.id === aSel) ?? null : selV;
 
-  return (
-    <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">
-      <div ref={rootRef} className={`vv7 vv11 vv12 vv14 vv15 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS} ${MATERIALS_MARGINS_WIDE}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
+  const page = (
+      <div ref={rootRef} className={`vv7 vv11 vv12 vv14 vv15 ql5p ql5s ql6p ql7p${embedded ? " vv30" : ` ${MATERIALS_MARGINS} ${MATERIALS_MARGINS_WIDE}`}`} style={bands} data-vv2="page" data-state={state} {...attrs}>
         {ms && collectionsReady ? (
           <PageChecklist page="Versions" items={VERSIONS_CHECKLIST} done={doneMap} seen={guide.seen} hidden={guide.hidden}
             active={active && !locked} ready={collectionsReady} targetFor={targetFor} art={SCROLLS} disabled={disabled}
@@ -521,6 +530,6 @@ export const VersionsV2Page: React.FC<{ onNavigate: (tab: string, subPage?: stri
         ) : null}
 
       </div>
-    </WorkspacePageGrid>
   );
+  return embedded ? page : <WorkspacePageGrid className="vv2-wpg" masthead={null} scrollLabel="Versions">{page}</WorkspacePageGrid>;
 };

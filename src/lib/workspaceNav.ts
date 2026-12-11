@@ -105,11 +105,11 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
       ],
     },
     /* ⚠️ MATERIALS (materials overview v1, 4 Dec; ref design-refs/materials-overview-v1.html): the Overview first and
-       the section's default, then the book (Manuscripts, Versions), then what goes out with a query (Query letters,
+       the section's default, then the book (Manuscript, which holds Versions since v30), then what goes out with a query (Query letters,
        Comparable titles, Submission packages). `group` names the rail panel's plain label above a row; `tally` is the
        row's plain count there, injected by the shell (never read here). The Pro marks are the PAGES' own: the
-       Overview and the three "what you send" pages carry "materials", Versions "versions", Manuscripts none, so a
-       Free writer's rail click on Materials lands on Manuscripts. Comps and Packages keep their old addresses
+       Overview and the "what you send" pages carry "materials", Manuscript none, so a Free writer's rail click on
+       Materials lands on Manuscript. Comps and Packages keep their old addresses
        (/manuscripts/comps, /queries/packages). The tabs name each page in full but Packages. */
     {
       id: "materials",
@@ -118,9 +118,11 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
       def: "m-overview",
       children: [
         { id: "m-overview", label: "Materials overview", navLabel: "Overview", tabLabel: "Overview", path: "/materials", icon: "layers", pro: "materials" },
-        { id: "m-ms", label: "Manuscripts", path: "/manuscripts", icon: "library", group: "Your book", tally: input.materials?.manuscripts },
-        /* Manuscripts v27 Part E — Versions on its own page. Pro, dormant under founding access. */
-        { id: "m-ver", label: "Versions", path: "/manuscripts/versions", icon: "versions", pro: "versions", tally: input.materials?.versions },
+        /* Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1): ONE page, "Manuscript", with two views under its
+           header — The book (/manuscripts) and Versions (/manuscripts/versions). Versions is no longer a tab, rail row or
+           sidebar row: /manuscripts/versions lights this row by prefix (shellHitFor step 4), and its Pro gate
+           ("versions") is the page's "Versions" segment (manuscripts/v30/MsSwitch), never a mark here. */
+        { id: "m-ms", label: "Manuscript", path: "/manuscripts", icon: "library", group: "Your book", tally: input.materials?.manuscripts },
         { id: "m-letters", label: "Query letters", path: "/materials/letters", icon: "letter", pro: "materials", group: "What you send", tally: input.materials?.letters },
         /* Synopses v1 (9 Dec): between Query letters and Comparable titles, on the same plans as Query letters */
         { id: "m-syn", label: "Synopses", path: "/materials/synopses", icon: "synopsis", pro: "materials" },

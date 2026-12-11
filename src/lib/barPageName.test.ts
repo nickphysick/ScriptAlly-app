@@ -21,8 +21,9 @@ describe("barPageName — the sidebar's own section heading and label", () => {
     expect(name("/manuscripts/comps")).toEqual({ section: "Materials", name: "Comparable titles" });
     expect(name("/queries/packages")).toEqual({ section: "Materials", name: "Submission packages" });
     expect(name("/materials/letters")).toEqual({ section: "Materials", name: "Query letters" });
-    expect(name("/manuscripts/versions")).toEqual({ section: "Materials", name: "Versions" });
-    expect(name("/manuscripts")).toEqual({ section: "Materials", name: "Manuscripts" });
+    /* Manuscript v30 (11 Dec): Versions is a view of the Manuscript page, so the bar names the page on both addresses */
+    expect(name("/manuscripts/versions")).toEqual({ section: "Materials", name: "Manuscript" });
+    expect(name("/manuscripts")).toEqual({ section: "Materials", name: "Manuscript" });
     expect(name("/todo/corkboard")).toEqual({ section: "Tasks", name: "Corkboard" });
     expect(name("/account/profile")).toEqual({ section: null, name: "Settings" }); // non-workspace v1.1 (4a): no "Account" label
     expect(name("/plans")).toEqual({ section: null, name: "Plans" });

@@ -123,7 +123,8 @@ describe("R — the pure rules", () => {
 describe("Everyday — all three written, a long synopsis, further genres, Querying since 10 Mar, 14 queries", () => {
   const html = render(FULL(), Q(14));
   it("A1 the header has ONE button, Edit details, with the pen; Edit and View summary are gone", () => {
-    const hd = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-ms29="desk"'));
+    /* Manuscript v30: the switch follows the header now, so the header ends where the switch starts */
+    const hd = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-ms30="switch"'));
     const btns = [...hd.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => text(m[1]));
     expect(btns).toEqual(["Edit details"]);
     expect(hd).toMatch(/data-ms29="edit-details"[^>]*><svg/);
