@@ -15,7 +15,8 @@ import { useScriptAllyDb } from "../../../lib/db";
 import { scopeQueries } from "../../../lib/manuscriptScope";
 import { activeManuscriptOf } from "../../../lib/events";
 import { setUpHiddenFor, setUpPathOf, setUpRows, setUpShown } from "../../../lib/setUp";
-import { WS_GROUPINGS, stageVars, wsSections, wsStage, type WsGrouping, type WsTask } from "../../../lib/todoWs";
+import { WS_GROUPINGS, stageVars, wsSections, wsStage, type WsGroupId, type WsGrouping, type WsTask } from "../../../lib/todoWs";
+import { RAIL_GROUPS } from "./WsRail";
 import { tuckFigure } from "../../../lib/todoArrival";
 import { QueryStatus } from "../../../types";
 import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
@@ -109,3 +110,13 @@ export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: numb
     </>
   );
 };
+
+/**
+ * Tasks overview v1 — THE PILES, IN THE PILES' ORDER (the rail's: Agents are waiting, Nudges, Gone quiet, Your tasks,
+ * Housekeeping), each with its tasks in the list's order; only the piles with anything in them. The Overview's sections
+ * and the To-do list's breakdown bar both read it.
+ */
+export function pilesInOrder(catSections: readonly { id: string; tasks: WsTask[] }[]): { id: WsGroupId; name: string; tasks: WsTask[] }[] {
+  const byId = new Map(catSections.map((s) => [s.id, s.tasks]));
+  return RAIL_GROUPS.map((g) => ({ id: g.id, name: g.name, tasks: byId.get(g.id) ?? [] })).filter((g) => g.tasks.length > 0);
+}

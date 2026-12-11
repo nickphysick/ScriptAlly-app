@@ -131,7 +131,8 @@ describe("one count on the page, and the badge says what it counts", () => {
     /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one; its line counts every task and the set-up steps
        left, and is blank while the tasks are not yet in (or a read is down) */
     expect(w).toContain("lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}");
-    expect(w).toMatch(/<b>\{seqPos \+ 1\}<\/b>\/\{seq\.length\}/);
+    /* RE-POINTED (Tasks overview v1 · Part C): "{i} of {n}" in the desk bar, still counting `seq` */
+    expect(w).toContain("<i>{seqPos + 1}</i> of <i>{seq.length}</i>");
     expect(w, "the tab no longer reads the board's card count").not.toContain("boardFigures(");
   });
   it("the sidebar badges keep the needs-you count, with the tooltip \"{n} need you now\"", () => {

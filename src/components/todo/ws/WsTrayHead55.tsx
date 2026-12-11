@@ -12,11 +12,11 @@
  * except where focus goes: the workspace owns the tab, the query, the filters, the grouping and the collapse.
  */
 import React, { useEffect, useRef } from "react";
-import { WS_TYPES, WS_WHENS, type WsFilters, type WsGrouping, type WsType, type WsWhen } from "../../../lib/todoWs";
-import { TRAY_GROUP_HINT, TRAY_WHEN_WORD } from "../../../lib/todoTrayHead55";
+import { type WsGrouping } from "../../../lib/todoWs";
+import { TRAY_GROUP_HINT } from "../../../lib/todoTrayHead55";
 
 const SVG_SEARCH = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>;
-const SVG_MENU = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>;
+const SVG_DOWN = <svg className="tws-sga" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>;
 export const SVG_COLLAPSE = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l-6 6 6 6M19 6l-6 6 6 6" /></svg>;
 export const SVG_EXPAND = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l6 6-6 6M5 6l6 6-6 6" /></svg>;
 
@@ -24,32 +24,15 @@ export type TrayTab = "todo" | "snoozed" | "done";
 
 export function WsTrayHead55(p: {
   tab: TrayTab; onTab: (t: TrayTab) => void; /** null while the tasks load (To-do load v1): the tab shows no count */ todo: number | null;
+  /** Tasks overview v1 · Part C: the Done tab's count (the Done tab's rows); null while the tasks load */
+  done: number | null;
   searching: boolean; q: string; onQ: (q: string) => void; onOpenSearch: () => void; onCloseSearch: () => void;
-  menu: boolean; onMenu: (open: boolean) => void;
-  filters: WsFilters; onType: (k: WsType) => void; onWhen: (k: WsWhen) => void; onClear: () => void;
-  grouping: WsGrouping; onGroup: (g: WsGrouping) => void; groupings: readonly { id: WsGrouping; label: string }[];
   onCollapse: () => void;
-  /** the menu button, which the tags panel opens from */
-  menuRef?: React.Ref<HTMLButtonElement>;
-  /** the menu's foot: tag management's only way in (kept; not a filter) */
-  extra?: React.ReactNode;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const wrap = useRef<HTMLDivElement>(null);
-  const filtered = p.filters.types.size + p.filters.whens.size > 0;
   useEffect(() => { if (p.searching) input.current?.focus(); }, [p.searching]);
-  /* the menu closes on a click outside it (and outside its own button, which toggles it) */
-  useEffect(() => {
-    if (!p.menu) return;
-    const on = (e: PointerEvent) => {
-      const w = wrap.current;
-      if (w && !w.contains(e.target as Node)) p.onMenu(false);
-    };
-    document.addEventListener("pointerdown", on, true);
-    return () => document.removeEventListener("pointerdown", on, true);
-  }, [p.menu, p.onMenu]);
   return (
-    <div className="tws55-head" data-tws55="head" data-search={p.searching ? "" : undefined} ref={wrap}>
+    <div className="tws55-head" data-tws55="head" data-search={p.searching ? "" : undefined}>
       {p.searching ? (
         <label className="tws55-sfield" data-tws55="search">
           {SVG_SEARCH}
@@ -65,28 +48,53 @@ export function WsTrayHead55(p: {
               To do{p.todo === null ? null : <sup data-tws="todo-count">{p.todo}</sup>}
             </button>
             <button type="button" className="tws55-tab" data-tws55-tab="snoozed" aria-pressed={p.tab === "snoozed"} onClick={() => p.onTab("snoozed")}>Snoozed</button>
-            <button type="button" className="tws55-tab" data-tws55-tab="done" aria-pressed={p.tab === "done"} onClick={() => p.onTab("done")}>Done</button>
+            <button type="button" className="tws55-tab" data-tws55-tab="done" aria-pressed={p.tab === "done"} onClick={() => p.onTab("done")}>
+              Done{p.done === null ? null : <sup data-tws="done-count">{p.done}</sup>}
+            </button>
           </div>
           <span className="tws55-icons">
             <button type="button" className="tws55-ic" data-tws55="search-btn" aria-label="Search (/)" title="Search (/)" onClick={p.onOpenSearch}>{SVG_SEARCH}</button>
-            <button type="button" ref={p.menuRef} className="tws55-ic" data-tws55="menu-btn" data-open={p.menu ? "" : undefined} aria-label="Filter and group" title="Filter and group"
-              aria-expanded={p.menu} onClick={() => p.onMenu(!p.menu)}>
-              {SVG_MENU}{filtered ? <span className="tws55-pip" data-tws55="dot" aria-hidden="true" /> : null}
-            </button>
             <button type="button" className="tws55-ic" data-tws="collapse" aria-label="Collapse the list" title="Collapse the list" onClick={p.onCollapse}>{SVG_COLLAPSE}</button>
           </span>
         </>
       )}
-      {p.menu ? (
-        <div className="tws55-menu" data-tws55="menu" role="dialog" aria-label="Filter and group">
-          <h4>Show only</h4>
-          <div className="tws55-chips">
-            {WS_TYPES.map((k) => <button key={k} type="button" className="tws55-chip" data-tws55-type={k} aria-pressed={p.filters.types.has(k)} onClick={() => p.onType(k)}>{k}</button>)}
-          </div>
-          <div className="tws55-chips">
-            {WS_WHENS.map((k) => <button key={k} type="button" className="tws55-chip" data-tws55-when={k} aria-pressed={p.filters.whens.has(k)} onClick={() => p.onWhen(k)}>{TRAY_WHEN_WORD[k]}</button>)}
-          </div>
-          <hr />
+    </div>
+  );
+}
+
+/**
+ * Tasks overview v1 · Part C (design-refs/tasks-overview-v1 `.sgrow`) — "GROUP: {current}", REPLACING THE FILTER ICON. It
+ * opens the built Group by options (WS_GROUPINGS) and, at its foot, tag management's way in (kept: it had no other). The
+ * reference's "Sort: {current}" is left out: the list has one order (longest-waited first), so there is nothing to choose.
+ * The type and when chips the filter menu held are gone with it; the breakdown bar filters by pile.
+ */
+export function WsGroupRow(p: {
+  open: boolean; onOpen: (open: boolean) => void;
+  grouping: WsGrouping; onGroup: (g: WsGrouping) => void; groupings: readonly { id: WsGrouping; label: string }[];
+  /** the Group button, which the tags panel opens from */
+  btnRef?: React.Ref<HTMLButtonElement>;
+  /** the menu's foot: tag management's only way in */
+  extra?: React.ReactNode;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  /* the menu closes on a click outside it (and outside its own button, which toggles it) */
+  useEffect(() => {
+    if (!p.open) return;
+    const on = (e: PointerEvent) => {
+      const w = wrap.current;
+      if (w && !w.contains(e.target as Node)) p.onOpen(false);
+    };
+    document.addEventListener("pointerdown", on, true);
+    return () => document.removeEventListener("pointerdown", on, true);
+  }, [p.open, p.onOpen]);
+  const current = p.groupings.find((g) => g.id === p.grouping)?.label ?? "";
+  return (
+    <div className="tws-sgrow" data-tws="group-row" ref={wrap}>
+      <button type="button" ref={p.btnRef} className="tws-sgb" data-tws="group-btn" aria-haspopup="dialog" aria-expanded={p.open} onClick={() => p.onOpen(!p.open)}>
+        Group: <b>{current}</b>{SVG_DOWN}
+      </button>
+      {p.open ? (
+        <div className="tws55-menu" data-tws55="menu" role="dialog" aria-label="Group by">
           <h4>Group by</h4>
           <div role="radiogroup" aria-label="Group by">
             {p.groupings.map((g) => (
@@ -95,9 +103,7 @@ export function WsTrayHead55(p: {
               </button>
             ))}
           </div>
-          <hr />
-          <button type="button" className="tws55-clear" data-tws55="clear" onClick={p.onClear}>Clear filters</button>
-          {p.extra}
+          {p.extra ? <><hr />{p.extra}</> : null}
         </div>
       ) : null}
     </div>

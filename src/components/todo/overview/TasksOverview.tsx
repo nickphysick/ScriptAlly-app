@@ -34,10 +34,9 @@ import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
 import { useLoadFailure } from "../../notes/useLoadFailure";
 import { useWsCore } from "../ws/useWsCore";
-import { RowFace, listOrder, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "../ws/wsShared";
+import { RowFace, listOrder, pilesInOrder, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "../ws/wsShared";
 import { WsHeader56 } from "../ws/WsHeader56";
 import { StartFirst, StartLine } from "../ws/WsStart";
-import { RAIL_GROUPS } from "../ws/WsRail";
 import { TrayFailed, useTodoLoad } from "../ws/WsLoading";
 import "../ws/todoWs.css";
 import "../ws/todoWs54.css";
@@ -54,10 +53,7 @@ const CHEVRON = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** the sections the page draws: the piles with anything in them, in the piles' order, each with its tasks in the list's */
-export function overviewPiles(catSections: readonly { id: string; tasks: WsTask[] }[]): { id: WsGroupId; name: string; tasks: WsTask[] }[] {
-  const byId = new Map(catSections.map((s) => [s.id, s.tasks]));
-  return RAIL_GROUPS.map((g) => ({ id: g.id, name: g.name, tasks: byId.get(g.id) ?? [] })).filter((g) => g.tasks.length > 0);
-}
+export const overviewPiles = pilesInOrder; /* Part C: moved to wsShared, which the To-do list's breakdown bar reads too */
 /** the grid's span for a section (six columns): the first three share the first row equally, the rest the second */
 export function pileSpan(index: number, count: number): number {
   const inRow = index < 3 ? Math.min(3, count) : count - 3;
