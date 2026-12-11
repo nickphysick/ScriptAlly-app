@@ -25,6 +25,7 @@ import { sampleOfMaterials } from "./sentSample";
 import { dayOfStored, isMore, isReply, versionsModel } from "./versionsV2";
 import { agentInitials, agentPrimary, agentSecondary } from "./agentDisplay";
 import { ageDisplay, mainGenre } from "./manuscriptV29";
+import { extrasOf } from "./packagesV26";
 
 /* ══ results ════════════════════════════════════════════════════════════════════════════════════════════════ */
 
@@ -189,7 +190,8 @@ export function materialsTallies(
   const comps = ms ? manuscriptComps(ms).length : 0;
   /* the Overview's own synopses and extras counts (selectMaterialsOverview 3c, 3d) */
   const synopses = ms ? mats.filter((m) => m.componentType === ComponentType.SYNOPSIS && (m.status ?? "Active") !== "Retired").length : 0;
-  const extras = ms ? (ms.extras ?? []).filter((x) => (x.name ?? "").trim()).length : 0;
+  /* v4 (correction 6): the Supplementary shelf's own derivation */
+  const extras = ms ? extrasOf(ms).length : 0;
   return {
     manuscripts: manuscripts.length,
     versions: readVersions(ms).filter((v) => !v.archived).length,
@@ -252,8 +254,9 @@ export function selectMaterialsOverview({ ms, queries, materials, packages, agen
   const inPkgs = (n: number) => (n ? `in ${plural(n, "package")}` : "not in a package");
   const synRows: Row[] = synopses.slice(0, SYNOPSIS_ROWS).map((s) => ({ id: s.id, name: s.versionName, note: inPkgs(livePkgs.filter((p) => p.synopsisVersionId === s.id).length) }));
 
-  /* 3d · also sends: the manuscript's extras, with the live packages that tick each */
-  const extras = (ms?.extras ?? []).filter((x) => (x.name ?? "").trim());
+  /* 3d · supplementary: the manuscript's extras, with the live packages that tick each. v4 (Nick's correction 6): the
+     Supplementary shelf's own derivation (`extrasOf`), so the tile and the shelf's count circle cannot differ */
+  const extras = extrasOf(ms);
   const extraRows: Row[] = extras.map((x) => ({ id: x.id, name: x.name, note: inPkgs(livePkgs.filter((p) => (p.extraIds ?? []).includes(x.id)).length) }));
 
   /* 3e · samples: the distinct samples recorded on counted queries, by how many queries */

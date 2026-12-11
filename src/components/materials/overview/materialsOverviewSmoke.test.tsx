@@ -16,7 +16,7 @@ vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSm
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
 import { ADD_ITEMS, ADD_MANUSCRIPT, BACK_BUTTON, HOW_BUTTON, addPath } from "./MaterialsOverviewPage";
-import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_DIM, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -67,8 +67,9 @@ describe("materials overview v2 — the structure", () => {
     expect(s3).toContain('data-mov="letters-card"');
     expect(s3).toContain('data-mov="synopsis"');
     expect(s3).toContain('data-mov="extras"');
-    expect(s3).toContain("These can be saved together as a package");
-    expect(s3).toContain("Your letter, your synopsis and anything else you send alongside the sample.");
+    /* v4: the outline's label is on the outline round steps 1 to 3, after step 3 (not inside it); step 3's words are the ref's */
+    expect(s3).toContain("Your pick of each is saved together as a package");
+    expect(s3).toContain("Your query letter and the comparable titles it mentions, a synopsis, and anything else an agent asks for, like an author bio or a chapter outline.");
     const ss = html.slice(at(html, "ss"), at(html, "s3"));
     expect(ss).toContain("A sample is a cut from the front of the version you&#x27;re sending.");
   });
@@ -77,9 +78,11 @@ describe("materials overview v2 — the structure", () => {
     expect(seeded()).toContain("One version, the sample that agent asked for, and the pieces that went with it.");
   });
 
-  it("one trunk between each pair of panels, and no side line for the sample", () => {
+  it("one trunk between each pair of panels, and no side line for the sample (v4: Packages to A query is the two-into-one)", () => {
     const html = seeded();
-    expect(html.match(/data-mov-trunk="/g)?.length).toBe(5);
+    expect([...html.matchAll(/data-mov-trunk="([^"]+)"/g)].map((m) => m[1])).toEqual(["1-2", "2-s", "s-3", "3-4"]);
+    expect(html.indexOf('data-mov="merge"')).toBeGreaterThan(at(html, "s4"));
+    expect(html.indexOf('data-mov="merge"')).toBeLessThan(at(html, "s5"));
     expect(html).not.toContain("mov-pass");
     expect(html).not.toContain('data-mov-wire="5-in"');
   });
@@ -101,36 +104,36 @@ describe("materials overview v3 — the summary tiles", () => {
   it("five tiles in the ref's order, Comparable titles inside Query letters, before the heading", () => {
     const html = seeded();
     const t = tilesOf(html);
-    const order = [...t.matchAll(/data-mov="tile-([a-z]+)"/g)].map((m) => m[1]);
+    const order = [...t.matchAll(/data-mov="tile-([a-z]+)"/g)].map((m) => m[1]).filter((k) => k !== "add");
     expect(order).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
     const wrap = t.slice(t.indexOf('data-mov="tile-letters-wrap"'), t.indexOf('data-mov="tile-synopsis"'));
     expect(wrap).toContain('data-mov="tile-comps"');
     expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf('mov-jr-h')); /* v4: the header's button says MO_HEADING too */
-    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopsis", "Supplementary", "Packages"]);
+    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopses", "Supplementary", "Packages"]);
   });
 
-  it("a tile is its icon, its count and its name, and nothing else", () => {
+  it("a tile is its icon, its count and its name, then its strip (v4)", () => {
     const t = tilesOf(seeded());
-    for (const w of ["In use", "to pick", "Open", "mov-flag", "mov-use"]) expect(t, w).not.toContain(w);
+    for (const w of ["to pick", "mov-flag", "mov-use"]) expect(t, w).not.toContain(w);
     expect(t.match(/class="mov-ot-i"/g)?.length).toBe(6);
     expect(t.match(/class="mov-ot-n"/g)?.length).toBe(6);
-    expect((t.match(/class="mov-ot-c"/g)?.length ?? 0) + (t.match(new RegExp(TILE_NONE, "g"))?.length ?? 0)).toBe(6);
+    expect(t.match(/class="mov-ot-c[ "]/g)?.length).toBe(6);
+    expect(t.match(/class="mov-ot-u"/g)?.length).toBe(5);
   });
 
-  it("an empty shelf: every count is None yet, and every tile is dashed", () => {
+  it("no manuscript: every count is 0, greyed; every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
     const t = tilesOf(renderPage(<MaterialsOverviewPage />, "/materials"));
-    expect(t.match(new RegExp(TILE_NONE, "g"))?.length).toBe(6);
-    expect(t).not.toContain('class="mov-ot-c"');
-    expect(t.match(/is-z/g)?.length).toBe(6);
+    expect(t.match(/class="mov-ot-c is-zero"/g)?.length).toBe(6);
+    expect(t.match(new RegExp(TILE_DIM, "g"))?.length).toBe(5);
+    expect(t.match(/ is-dim/g)?.length).toBe(5);
+    expect(t).not.toContain("<button");
   });
 
-  it("the slim bar names all six with short names, and is off until the tiles have gone", () => {
+  it("v4: the slim bar is gone", () => {
     const html = seeded();
-    const a = html.indexOf('data-mov="slimbar"');
-    const bar = html.slice(a, html.indexOf("</nav>", a));
-    expect([...bar.matchAll(/data-mov="bar-([a-z]+)"/g)].map((m) => m[1])).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
-    expect([...bar.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Versions", "Letters", "Comps", "Synopsis", "Supplementary", "Packages"]);
-    expect(html.slice(html.lastIndexOf("<nav", a), a)).not.toContain("is-on");
+    for (const w of ["slimbar", "mov-sbar", "mov-sbw", "bar-versions"]) expect(html, w).not.toContain(w);
+    const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
+    expect(css).not.toMatch(/\.mov-sbar|\.mov-sbw/);
   });
 
   it("step 1 is one row: the drawing, the heading, then the manuscript card, all in the panel's top row", () => {
@@ -155,11 +158,14 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(s5).not.toContain("mov-qend-x");
   });
 
-  it("step 5 on day one: No queries yet, Log your first query, and the faded Example with no Package row", () => {
+  it("step 5 on day one: No queries yet, Log a query once there is a manuscript (v4), and the faded Example with no Package row", () => {
     const s5 = (h: string) => h.slice(h.indexOf('data-mov="s5"'));
-    const html = s5(renderPage(<MaterialsOverviewPage />, "/materials"));
+    expect(s5(renderPage(<MaterialsOverviewPage />, "/materials"))).not.toContain("Log a query");
+    setActiveManuscript();
+    const html = s5(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }));
     expect(html).toContain("No queries yet");
-    expect(html).toContain("Log your first query");
+    expect(html).toContain(">Log a query<");
+    expect(html).not.toContain("Log your first query");
     expect(html).toContain(Q5_EX_TITLE);
     expect(html).toContain("mov-q5-c is-ex");
     expect([...html.matchAll(/<i>([A-Za-z ]+)<\/i><b>([^<]+)<\/b>/g)].map((m) => `${m[1]}: ${m[2]}`))
@@ -244,7 +250,7 @@ describe("materials overview v3.1 — data held in loading", () => {
     });
     expect(html).toContain('data-mov="skeleton"');
     expect(html).toContain('data-mov-state="loading"');
-    for (const s of ["Example", "No queries yet", TILE_NONE, Q5_EX_TITLE, 'data-mov-state="day-one"']) expect(html, s).not.toContain(s);
+    for (const s of ["Example", "No queries yet", TILE_DIM, Q5_EX_TITLE, 'data-mov-state="day-one"']) expect(html, s).not.toContain(s);
     expect(html).not.toMatch(/data-count="0"/);
     expect(html).not.toMatch(/>0<\/b>/);
   });
@@ -255,7 +261,8 @@ describe("materials overview v3.1 — data held in loading", () => {
       collectionsReady: true, materialsReady: true, queries: [], versions: [], packages: [], activities: [],
     });
     expect(html).toContain("No queries yet");
-    expect(html).toContain(TILE_NONE);
+    expect(html).toContain('data-mov-state="day-one"');
+    expect(html).toContain('class="mov-ot-c is-zero"');
   });
 });
 
@@ -295,5 +302,113 @@ describe("materials overview v4 — the header", () => {
       ["letters", "A query letter"], ["comps", "A comparable title"], ["synopses", "A synopsis"], ["supplementary", "A supplementary material"],
     ]);
     expect(addPath("supplementary")).toBe("/materials/library?new=supplementary");
+  });
+});
+
+/* v4 Phase 2 (brief 3 §2): day one */
+import { ADD_LABEL, MERGE_CAP, MERGE_IN, PACKAGE_BRACKET, PACKAGE_GATE, SAMPLE_NONE, SAMPLE_OUT, START_HERE, STEP_ADDS, TILE_ADDS } from "./MaterialsOverviewPage";
+describe("materials overview v4 — day one", () => {
+  const dayOne = () => { setActiveManuscript(); return renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }); };
+  const noMs = () => renderPage(<MaterialsOverviewPage />, "/materials");
+  const between = (h: string, a: string, b: string) => h.slice(h.indexOf(a), h.indexOf(b, h.indexOf(a)));
+
+  it("one dashed outline round steps 1, 2, the sample and 3 — not Packages or A query — labelled on its edge", () => {
+    const html = dayOne();
+    const pw = between(html, 'data-mov="outline"', 'data-mov-trunk="3-4"');
+    for (const id of ["s1", "s2", "ss", "s3"]) expect(pw, id).toContain(`data-mov="${id}"`);
+    for (const id of ["s4", "s5"]) expect(pw, id).not.toContain(`data-mov="${id}"`);
+    expect(pw).toContain(PACKAGE_BRACKET);
+    expect(PACKAGE_BRACKET).toBe("Your pick of each is saved together as a package");
+    expect(html.match(/data-mov="outline"/g)?.length).toBe(1);
+    expect(html).not.toContain('data-mov="bracket"');
+  });
+
+  it("the sample, inside the outline, is tagged as going with the query and has no add", () => {
+    const ss = between(dayOne(), 'data-mov="ss"', 'data-mov="s3"');
+    expect(ss).toContain(SAMPLE_OUT);
+    expect(SAMPLE_OUT).toBe("Goes with the query, not the package");
+    expect(ss).toContain(SAMPLE_NONE);
+    expect(SAMPLE_NONE).toBe("Nothing to add here. You choose the sample when you log a query.");
+    expect(ss).not.toContain('data-mov="add-step"');
+  });
+
+  it("between Packages and A query: A package and The sample they asked for, into sent to one agent as a query", () => {
+    const mg = between(dayOne(), 'data-mov="merge"', 'data-mov="s5"');
+    expect([...MERGE_IN]).toEqual(["A package", "The sample they asked for"]);
+    for (const w of [...MERGE_IN, MERGE_CAP]) expect(mg, w).toContain(w);
+    expect(MERGE_CAP).toBe("sent to one agent as a query");
+  });
+
+  it("with a manuscript, an add on every step: the brief's labels, in order", () => {
+    const html = dayOne();
+    const adds = (id: string, next: string) => [...between(html, `data-mov="${id}"`, `data-mov="${next}"`).matchAll(/data-mov="add-step" data-k="([a-z]+)"/g)].map((m) => m[1]);
+    expect(adds("s1", "s2")).toEqual([]);
+    expect(adds("s2", "ss")).toEqual(["version"]);
+    expect(adds("s3", "s4")).toEqual(["letter", "comp", "synopsis", "supplementary"]);
+    expect(adds("s4", "merge")).toEqual(["package"]);
+    expect([...html.slice(html.indexOf('data-mov="s5"')).matchAll(/data-mov="add-step" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["query"]);
+    expect(Object.values(ADD_LABEL)).toEqual(["Add a version", "Add a query letter", "Add a comparable title", "Add a synopsis", "Add supplementary material", "Create a package", "Log a query"]);
+    expect(STEP_ADDS.ss).toBeUndefined();
+  });
+
+  it("Packages' line shows until there is a live version and a live letter", () => {
+    expect(dayOne()).toContain(PACKAGE_GATE);
+    expect(PACKAGE_GATE).toBe("A package needs a version and a query letter to put in it.");
+  });
+
+  it("the tiles' strips hold their adds; Query letters has two", () => {
+    const t = between(dayOne(), 'data-mov="tiles"', 'data-mov="card"');
+    expect([...t.matchAll(/data-mov="tile-add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["version", "letter", "comp", "synopsis", "supplementary", "package"]);
+    expect(TILE_ADDS.letters).toEqual(["letter", "comp"]);
+    expect(t).toContain(">+ Add a query letter<");
+  });
+
+  it("Start here only on Your manuscript, only with none; then no add anywhere else", () => {
+    const none = noMs();
+    expect(none.match(new RegExp(`>${START_HERE}<`, "g"))?.length).toBe(1);
+    expect(between(none, 'data-mov="s1"', 'data-mov="s2"')).toContain(START_HERE);
+    expect(none).toContain('data-mov="add-ms-step"');
+    expect(none).not.toContain('data-mov="add-step"');
+    expect(none).not.toContain('data-mov="tile-add"');
+    expect(dayOne()).not.toContain(START_HERE);
+  });
+
+  it("up and running draws no adds", () => {
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    expect(html).not.toContain('data-mov="add-step"');
+    expect(html).not.toContain('data-mov="tile-add"');
+  });
+
+  it("material type first: each box's band names its type, the writer's name beneath", () => {
+    const html = dayOne();
+    const types = [...between(html, 'data-mov="card"', 'data-mov="s5"').matchAll(/data-mov="type">([^<]+)</g)].map((m) => m[1]);
+    expect(types).toContain("Sample");
+    expect(types).toContain("Supplementary materials");
+    expect(types.some((t) => /^Query letters?$/.test(t))).toBe(true);
+    expect(types.some((t) => /^(Synopsis|Synopses)$/.test(t))).toBe(true);
+    expect(types.some((t) => /^Packages?$/.test(t))).toBe(true);
+    expect(types.some((t) => /^Versions?$/.test(t))).toBe(true);
+    expect(html.slice(html.indexOf('data-mov="s5"'))).toContain('data-mov="type">Query<');
+  });
+
+  it("every journey part is found at either depth, so steps 1 to 3 still play inside the outline", () => {
+    const src = readFileSync(fileURLToPath(new URL("./MaterialsOverviewPage.tsx", import.meta.url)), "utf8");
+    expect(src).toContain('const PANELS = ":scope > .mov-pn, :scope > .mov-pw > .mov-pn";');
+    expect(src).toMatch(/querySelectorAll<HTMLElement>\(PARTS\)/);
+    const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
+    expect(css).not.toContain(".mov-jr.is-anim > ");
+  });
+});
+
+describe("Versions opens its New version panel from ?new=1 (the Overview's Add a version)", () => {
+  it("reads the parameter, drops it, and opens the panel through openNew (which keeps Versions' own gate)", () => {
+    const src = readFileSync(fileURLToPath(new URL("../../versions/VersionsV2Page.tsx", import.meta.url)), "utf8");
+    const at = src.indexOf('get("new") === "1"');
+    expect(at).toBeGreaterThan(src.indexOf("const openNew = (from: string | null) => {\n    if (locked || !ms) return;"));
+    const effect = src.slice(at, src.indexOf("eslint-disable-line", at));
+    expect(effect).toContain('sp.delete("new")');
+    expect(effect).toContain("{ replace: true }");
+    expect(effect).toContain("openNew(null)");
   });
 });

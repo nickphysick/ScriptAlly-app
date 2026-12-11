@@ -62,7 +62,7 @@
 .mov .qc151.qc153.wsnh .wsnh-art .art { position: relative; width: 160px; }
 .mov .qc151.qc153.wsnh .wsnh-art .art .art-img { position: static; display: block; width: 160px !important; height: auto !important; margin-bottom: -2px; object-fit: contain; }
 .mov .mov-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
-.mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
 .mov .mov-ot:hover { transform: translateY(-4px); box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .16), 0 28px 34px -24px rgba(28, 19, 15, .6); }
 .mov .mov-ot:focus-visible, .mov .mov-ot-main:focus-visible, .mov .mov-ot-in:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 3px; }
 .mov .mov-ot-r { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -76,10 +76,13 @@
 .mov .mov-ot.is-z:hover { background: #fff; box-shadow: 0 22px 30px -24px rgba(28, 19, 15, .45); }
 .mov .mov-ot.is-z .mov-ot-i { color: #a2978a; }
 .mov .mov-ot.is-z .mov-ot-n { color: var(--mov-body); }
-/* Query letters: the wide tile, its own target on the left, Comparable titles inset on the right */
-.mov .mov-ot.is-wd { flex-direction: row; padding: 0; cursor: pointer; }
-.mov .mov-ot-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px 0 0 14px; }
-.mov .mov-ot-in { flex: none; display: flex; flex-direction: column; justify-content: space-between; width: 45%; min-width: 0; margin: 18px 14px 14px 0; padding: 14px 16px; border-radius: 10px; background: #f6f1e8; color: var(--mov-ink); box-shadow: inset 0 0 0 1px #e3dbcf; transition: background-color .2s, box-shadow .2s; }
+/* v4 · every tile is a card: its own button (`.mov-ot-main`) over the padding the tile had, then the strip. Query
+   letters is the wide one, its button on the left and Comparable titles inset on the right, the strip under both. */
+.mov .mov-ot { cursor: pointer; }
+.mov .mov-ot-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; }
+.mov .mov-ot.is-wd { display: grid; grid-template-columns: minmax(0, 1fr) 45%; grid-template-rows: 1fr auto; padding: 0; }
+.mov .mov-ot.is-wd > .mov-ot-u { grid-column: 1 / -1; }
+.mov .mov-ot-in { flex: none; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; margin: 18px 14px 14px 0; padding: 14px 16px; border-radius: 10px; background: #f6f1e8; color: var(--mov-ink); box-shadow: inset 0 0 0 1px #e3dbcf; transition: background-color .2s, box-shadow .2s; }
 .mov .mov-ot-in:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
 .mov .mov-ot-in .mov-ot-i svg { width: 28px !important; height: 28px !important; stroke-width: 1.5 !important; }
 .mov .mov-ot-in .mov-ot-c { font-size: 38px; }
@@ -92,34 +95,33 @@
 @media (max-width: 1500px) and (min-width: 1401px) {
   .mov .mov-ot-in .mov-ot-n { font-size: 14px; }
   .mov .mov-ot-in { padding-left: 12px; padding-right: 12px; }
-  .mov button.mov-ot, .mov .mov-ot-main { padding-left: 18px; padding-right: 18px; }
+  .mov .mov-ot-main { padding-left: 18px; padding-right: 18px; }
 }
 @media (max-width: 1400px) { .mov .mov-ov { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mov .mov-ov .is-wd { grid-column: span 2; } }
 /* v3.1 (Nick, 5 Dec): at 900px and below Versions and Packages span both columns too, so the rows are Versions / Query
    letters / Synopsis + Supplementary / Packages — no empty cell, and the DOM (tab) order is the screen order. Never reorder. */
-@media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mov .mov-ov > [data-mov="tile-versions"], .mov .mov-ov > [data-mov="tile-packages"] { grid-column: span 2; } }
+@media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mov .mov-ov > [data-mov="tile-versions-wrap"], .mov .mov-ov > [data-mov="tile-packages-wrap"] { grid-column: span 2; } }
+/* the strip (the ref's `.ft-u`): sand, a hairline above, at least 52px; on day one the tile's adds, one per line;
+   up and running what is in use. A zero count is the numeral, greyed (the ref's `.zero`). */
+.mov .mov-ot-u { display: flex; align-items: center; min-height: 52px; margin-top: auto; padding: 8px 22px; background: #f7f3ec; border-top: 1px solid #e8e1d6; font-size: 15px; line-height: 1.35; color: var(--mov-body); }
+.mov .mov-ot-adds { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.mov .mov-ot-add { min-height: 28px; font-weight: 600; font-size: 15.5px; }
+.mov .mov-ot-c.is-zero { color: #a89d92; }
+.mov .mov-ot.is-z .mov-ot-u { background: #f4efe6; }
+/* no manuscript: greyed, nothing opens, the strip says why */
+.mov .mov-ot.is-dim { cursor: default; }
+.mov .mov-ot.is-dim:hover { transform: none; }
+.mov .mov-ot.is-dim > .mov-ot-main, .mov .mov-ot.is-dim > .mov-ot-in { opacity: .45; }
+.mov .mov-ot-dim { color: #6b6058; }
 /* loading: the same boxes, blank */
-.mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+.mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); padding: 26px 22px 22px; }
+.mov .mov-ov.is-sk .mov-ot.is-wd { display: flex; flex-direction: row; padding: 0; }
 .mov .mov-ov.is-sk .mov-ot-in { box-shadow: none; background: var(--mov-card); }
 .mov .mov-sk--ic { width: 44px; height: 44px; border-radius: 50%; }
 .mov .mov-ot-in .mov-sk--ic { width: 28px; height: 28px; }
 
-/* the slim bar: a dark pill at the top centre of the stage once the tiles are gone (sticky in a zero-height row, so it
-   rides the page's own scroller and centres on the page); a zero dimmed. Below 1320px icon and number only; below
-   900px none. The ref's peach icon is the app's peach. */
-.mov .mov-sbw { position: sticky; top: 12px; z-index: 36; height: 0; display: flex; justify-content: center; pointer-events: none; }
-.mov .mov-sbar { display: flex; gap: 2px; height: 50px; padding: 6px; border-radius: 999px; background: var(--ink-shell); box-shadow: 0 0 0 1px rgba(244, 238, 229, .14), 0 18px 34px -14px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(-18px); visibility: hidden; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s linear .22s; }
-.mov .mov-sbar.is-on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .22s ease-out, transform .22s ease-out, visibility 0s; }
-.mov .mov-sbar button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 19px; color: rgba(244, 238, 229, .86); font: 400 15px/1 var(--sp-serif); white-space: nowrap; }
-.mov .mov-sbar button:hover { background: rgba(244, 238, 229, .12); color: #fffaf3; }
-.mov .mov-sbar button:focus-visible { outline: 2px solid var(--mov-cream); outline-offset: 2px; }
-.mov .mov-sbar svg { width: 16px !important; height: 16px !important; flex: none; color: var(--mov-peach); }
-.mov .mov-sbar b { font: 400 18px/1 var(--sp-type); color: #fffaf3; }
-.mov .mov-sbar button.is-none { opacity: .55; }
-.mov .mov-sbar button.is-none b { color: rgba(244, 238, 229, .5); }
-@media (max-width: 1320px) { .mov .mov-sbar button span { display: none; } }
-@media (max-width: 900px) { .mov .mov-sbw { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in, .mov .mov-sbar { transition: none; } .mov .mov-ot:hover { transform: none; } }
+/* v4 (§2.9): the slim bar that followed the tiles down the page is gone */
+@media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in { transition: none; } .mov .mov-ot:hover { transform: none; } }
 
 /* links */
 .mov .mov-lnk { flex: none; align-self: flex-start; min-height: 32px; color: var(--mov-navy); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
@@ -194,9 +196,9 @@
 .mov .mov-ex-t { position: absolute; top: -11px; right: 12px; display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1px var(--mov-line3); font: 400 13px/1 var(--sp-serif); color: var(--mov-quiet); }
 .mov .mov-btn2 { display: inline-flex; align-items: center; height: 40px; margin-top: 16px; padding: 0 18px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 15px/1 var(--sp-serif); color: var(--mov-navy); background: #fff; }
 .mov .mov-card-b:hover .mov-btn2 { background: rgba(42, 58, 82, .06); }
-.mov .mov-start { position: absolute; top: -13px; left: 20px; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: var(--mov-navy); color: var(--mov-cream); font: 600 13.5px/1 var(--sp-serif); }
-.mov .mov-xc.t-gap.is-first { outline: 3px solid var(--mov-navy); outline-offset: -3px; background: #fff; }
-.mov .mov-xc .mov-start { z-index: 1; top: -14px; left: 22px; height: 28px; font-size: 14.5px; }
+/* v4 (§2.7): "Start here" is a tag beside step 1's heading (the ref's `.use`), with no manuscript only */
+.mov .mov-start { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: var(--mov-navy); color: var(--mov-cream); font: 600 14px/1 var(--sp-serif); }
+.mov .mov-pn.is-start { box-shadow: 0 0 0 3px var(--mov-navy), 0 22px 40px -24px rgba(42, 58, 82, .6); }
 
 
 /* ══ v2 · the journey: a panel per step, one trunk between them (layout) ══════════════════════════════════════════ */
@@ -254,13 +256,7 @@
 .mov .mov-xc-foot { display: block; padding: 0 22px 22px; }
 
 /* the package outline round letters, synopsis and also sends; the label closes it, on the trunk */
-.mov .mov-pkgo { padding: 22px 9px 46px; }
-/* the outline pads its sides by 9px, so its three columns' centres sit 6px in from the row's sixths: the fan into it is
-   inset by the same 9px, or its outer legs miss their boxes by 6px (measured, MOV-M1) */
-.mov .mov-xg.in-mov-pkgo > .mov-xw:first-child { width: calc(100% - 18px); margin: 0 9px; }
-.mov .mov-brk2 { position: absolute; inset: 0 0 22px 0; border: 2.5px dashed var(--mov-navy); border-radius: 30px; pointer-events: none; }
-.mov .mov-brk2-t { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--mov-navy); color: var(--mov-cream); font: 600 16.5px/1 var(--sp-serif); white-space: nowrap; }
-.mov .mov-brk2-t svg { width: 18px; height: 18px; }
+/* v4 (§2.4): v2's bracket round step 3 is replaced by the one outline round steps 1 to 3 (`.mov-pw`, below) */
 
 /* 1 · the manuscript */
 .mov .mov-ms { display: flex; align-items: center; gap: 38px; width: 100%; max-width: 900px; margin: 38px auto 0; padding: 30px 36px; border-radius: 22px; background: var(--mov-card); text-align: left; box-shadow: inset 0 0 0 1px var(--mov-line); }
@@ -368,7 +364,7 @@
   .mov .mov-xrow.c1 > .mov-xcell { grid-column: 1; }
   .mov .mov-pn { padding-bottom: 40px; }
   .mov .mov-ms { flex-direction: column; align-items: flex-start; }
-  .mov .mov-brk2-t { white-space: normal; height: auto; min-height: 44px; padding: 10px 18px; max-width: calc(100% - 36px); }
+  .mov .mov-pw-t { white-space: normal; max-width: calc(100% - 36px); }
   /* the drawing sits above its heading */
   .mov .mov-pn-top, .mov .mov-pn-top.is-r, .mov .mov-pn.is-blush .mov-pn-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .mov .mov-pn-top.is-r .mov-pn-art { order: -1; }
@@ -416,8 +412,7 @@
 .mov .mov-lens.mov-pcs > span { background: #f1ece3; }
 
 /* the package outline in Harbour, the packages' colour */
-.mov .mov-brk2 { border-color: var(--mov-harbour); background: rgba(29, 75, 99, .05); }
-.mov .mov-brk2-t { background: var(--mov-harbour); }
+
 
 /* 1 · the book, as a hero */
 .mov .mov-ms { background: #f6f1e8; box-shadow: inset 0 0 0 1px #e3dbcf; transition: box-shadow .2s; }
@@ -458,61 +453,58 @@
 .mov .mov-jr.is-anim .mov-trunk::after { transform: scaleY(0); transition: transform .22s ease-out; }
 .mov .mov-jr.is-anim .mov-trunk.is-in::after { transform: none; }
 /* 2 · the panel rises and fades in */
-.mov .mov-jr.is-anim > .mov-pn { opacity: 0; transform: translateY(18px); transition: opacity .26s ease-out, transform .26s ease-out; }
-.mov .mov-jr.is-anim > .mov-pn.is-in { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn { opacity: 0; transform: translateY(18px); transition: opacity .26s ease-out, transform .26s ease-out; }
+.mov .mov-jr.is-anim .mov-pn.is-in { opacity: 1; transform: none; }
 /* 3 · its number is stamped on — the app's postmark stamp (Query letters' `ql5-post`: scale 1.6 to 1), .24s from .06s,
    landing square; the one overshoot on the page */
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-no { opacity: 0; }
+.mov .mov-jr.is-anim .mov-pn .mov-pn-no { opacity: 0; }
 /* ⚠️ the played state is opacity 1 in its own right, not only by the animation's fill: `is-now` (focus) sets animation
    none, and a number whose final state lived in the fill stayed invisible (measured, MOV-T) */
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-no { opacity: 1; animation: mov-stamp .24s cubic-bezier(.2, .9, .3, 1.2) .06s both; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-pn-no { opacity: 1; animation: mov-stamp .24s cubic-bezier(.2, .9, .3, 1.2) .06s both; }
 @keyframes mov-stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 1; transform: none; } }
 /* 4 · the drawing slides in from its own side; the heading and sentence rise beside it */
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-art { opacity: 0; transform: translateX(-22px); transition: opacity .3s ease-out .06s, transform .3s ease-out .06s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-top.is-r .mov-pn-art { transform: translateX(22px); }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { opacity: 0; transform: translateY(8px); transition: opacity .24s ease-out .06s, transform .24s ease-out .06s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-pn-tx > .mov-pn-p { transition-delay: .1s; }
+.mov .mov-jr.is-anim .mov-pn .mov-pn-art { opacity: 0; transform: translateX(-22px); transition: opacity .3s ease-out .06s, transform .3s ease-out .06s; }
+.mov .mov-jr.is-anim .mov-pn .mov-pn-top.is-r .mov-pn-art { transform: translateX(22px); }
+.mov .mov-jr.is-anim .mov-pn .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim .mov-pn .mov-pn-tx > .mov-pn-p { opacity: 0; transform: translateY(8px); transition: opacity .24s ease-out .06s, transform .24s ease-out .06s; }
+.mov .mov-jr.is-anim .mov-pn .mov-pn-tx > .mov-pn-p { transition-delay: .1s; }
 /* ⚠️ the right-hand start (.is-r, one class more) must be matched here too, or a right-hand drawing stays 46px out
    for good (measured, MOV-T motion stripped). No tilt (v3.1). */
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-top.is-r .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-pn-top.is-r .mov-pn-art, .mov .mov-jr.is-anim .mov-pn.is-in .mov-pn-art, .mov .mov-jr.is-anim .mov-pn.is-in .mov-pn-tx > .mov-pn-h, .mov .mov-jr.is-anim .mov-pn.is-in .mov-pn-tx > .mov-pn-p { opacity: 1; transform: none; }
 /* 5 · the fan draws downward, the boxes rise left to right, then the gathering lines (and step 1's line) draw */
-.mov .mov-jr.is-anim > .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .2s ease-out .14s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim > .mov-pn.is-one > .mov-xw { transition-delay: .46s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-xw { clip-path: inset(0 0 0 0); }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms { opacity: 0; transform: translateY(14px); transition: opacity .26s ease-out, transform .26s ease-out; }
-.mov .mov-jr.is-anim > .mov-pn .mov-ms { transition-delay: .12s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(1) { transition-delay: .2s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(2) { transition-delay: .26s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-xcell:nth-of-type(3) { transition-delay: .32s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-xcell, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-ms { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn .mov-xw { clip-path: inset(0 0 100% 0); transition: clip-path .2s ease-out .14s; }
+.mov .mov-jr.is-anim .mov-pn .mov-xg > .mov-xw:last-child, .mov .mov-jr.is-anim .mov-pn.is-one > .mov-xw { transition-delay: .46s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-xw { clip-path: inset(0 0 0 0); }
+.mov .mov-jr.is-anim .mov-pn .mov-xcell, .mov .mov-jr.is-anim .mov-pn .mov-ms { opacity: 0; transform: translateY(14px); transition: opacity .26s ease-out, transform .26s ease-out; }
+.mov .mov-jr.is-anim .mov-pn .mov-ms { transition-delay: .12s; }
+.mov .mov-jr.is-anim .mov-pn .mov-xcell:nth-of-type(1) { transition-delay: .2s; }
+.mov .mov-jr.is-anim .mov-pn .mov-xcell:nth-of-type(2) { transition-delay: .26s; }
+.mov .mov-jr.is-anim .mov-pn .mov-xcell:nth-of-type(3) { transition-delay: .32s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-xcell, .mov .mov-jr.is-anim .mov-pn.is-in .mov-ms { opacity: 1; transform: none; }
 /* 6 · the sample's lengths slide out one at a time */
-.mov .mov-jr.is-anim > .mov-pn .mov-cut { opacity: 0; transform: translateX(-12px); transition: opacity .22s ease-out, transform .22s ease-out; transition-delay: calc(.18s + var(--i, 0) * .06s); }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-cut { opacity: 1; transform: none; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-cuts.is-ex .mov-cut { opacity: .6; }
-.mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n { opacity: 0; transition: opacity .22s ease-out .38s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-smp-n { opacity: 1; }
+.mov .mov-jr.is-anim .mov-pn .mov-cut { opacity: 0; transform: translateX(-12px); transition: opacity .22s ease-out, transform .22s ease-out; transition-delay: calc(.18s + var(--i, 0) * .06s); }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-cut { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-cuts.is-ex .mov-cut { opacity: .6; }
+.mov .mov-jr.is-anim .mov-pn .mov-smp-e, .mov .mov-jr.is-anim .mov-pn .mov-smp-n { opacity: 0; transition: opacity .22s ease-out .38s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-smp-e, .mov .mov-jr.is-anim .mov-pn.is-in .mov-smp-n { opacity: 1; }
 /* 7 · the package outline and its label fade in after the three boxes have landed */
-.mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 0; transition: opacity .22s ease-out .46s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2, .mov .mov-jr.is-anim > .mov-pn.is-in .mov-brk2-t { opacity: 1; }
 /* 8 · the query: the count runs up (script), the latest card rises, its chips drop in one by one in their order */
-.mov .mov-jr.is-anim > .mov-pn .mov-qend-n { opacity: 0; transition: opacity .24s ease-out .1s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-qend-n { opacity: 1; }
+.mov .mov-jr.is-anim .mov-pn .mov-qend-n { opacity: 0; transition: opacity .24s ease-out .1s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-qend-n { opacity: 1; }
 /* the button fades in just after the count; the card rises (.mov-lq); the drawing slides in from .22s; the rows appear .05s apart */
-.mov .mov-jr.is-anim > .mov-pn .mov-btnc { opacity: 0; transition: opacity .24s ease-out .16s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-btnc { opacity: 1; }
-.mov .mov-jr.is-anim > .mov-pn.is-q5 .mov-pn-art { transition-delay: .22s; }
-.mov .mov-jr.is-anim > .mov-pn .mov-lq { opacity: 0; transform: translateY(14px); transition: opacity .28s ease-out .14s, transform .28s ease-out .14s; }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq { opacity: 1; transform: none; }
-.mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease-out, transform .2s ease-out; transition-delay: calc(.28s + var(--i, 0) * .05s); }
-.mov .mov-jr.is-anim > .mov-pn.is-in .mov-lq-c > span { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn .mov-btnc { opacity: 0; transition: opacity .24s ease-out .16s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-btnc { opacity: 1; }
+.mov .mov-jr.is-anim .mov-pn.is-q5 .mov-pn-art { transition-delay: .22s; }
+.mov .mov-jr.is-anim .mov-pn .mov-lq { opacity: 0; transform: translateY(14px); transition: opacity .28s ease-out .14s, transform .28s ease-out .14s; }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-lq { opacity: 1; transform: none; }
+.mov .mov-jr.is-anim .mov-pn .mov-lq-c > span { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease-out, transform .2s ease-out; transition-delay: calc(.28s + var(--i, 0) * .05s); }
+.mov .mov-jr.is-anim .mov-pn.is-in .mov-lq-c > span { opacity: 1; transform: none; }
 /* keyboard focus: the panel (and everything above it) at once */
-.mov .mov-jr.is-anim > .is-now, .mov .mov-jr.is-anim > .is-now::after, .mov .mov-jr.is-anim > .is-now .mov-pn-no, .mov .mov-jr.is-anim > .is-now .mov-pn-art, .mov .mov-jr.is-anim > .is-now .mov-pn-h, .mov .mov-jr.is-anim > .is-now .mov-pn-p, .mov .mov-jr.is-anim > .is-now .mov-xw, .mov .mov-jr.is-anim > .is-now .mov-xcell, .mov .mov-jr.is-anim > .is-now .mov-ms, .mov .mov-jr.is-anim > .is-now .mov-cut, .mov .mov-jr.is-anim > .is-now .mov-smp-e, .mov .mov-jr.is-anim > .is-now .mov-smp-n, .mov .mov-jr.is-anim > .is-now .mov-brk2, .mov .mov-jr.is-anim > .is-now .mov-brk2-t, .mov .mov-jr.is-anim > .is-now .mov-qend-n, .mov .mov-jr.is-anim > .is-now .mov-btnc, .mov .mov-jr.is-anim > .is-now .mov-lq, .mov .mov-jr.is-anim > .is-now .mov-lq-c > span { transition: none !important; animation: none !important; }
-.mov .mov-jr.is-anim > .mov-pn.is-now .mov-pn-no { opacity: 1; }
+.mov .mov-jr.is-anim .is-now, .mov .mov-jr.is-anim .is-now::after, .mov .mov-jr.is-anim .is-now .mov-pn-no, .mov .mov-jr.is-anim .is-now .mov-pn-art, .mov .mov-jr.is-anim .is-now .mov-pn-h, .mov .mov-jr.is-anim .is-now .mov-pn-p, .mov .mov-jr.is-anim .is-now .mov-xw, .mov .mov-jr.is-anim .is-now .mov-xcell, .mov .mov-jr.is-anim .is-now .mov-ms, .mov .mov-jr.is-anim .is-now .mov-cut, .mov .mov-jr.is-anim .is-now .mov-smp-e, .mov .mov-jr.is-anim .is-now .mov-smp-n, .mov .mov-jr.is-anim .is-now .mov-qend-n, .mov .mov-jr.is-anim .is-now .mov-btnc, .mov .mov-jr.is-anim .is-now .mov-lq, .mov .mov-jr.is-anim .is-now .mov-lq-c > span { transition: none !important; animation: none !important; }
+.mov .mov-jr.is-anim .mov-pn.is-now .mov-pn-no { opacity: 1; }
 /* reduced motion: nothing moves, nothing is hidden (the script never sets .is-anim; this holds if it ever did) */
 @media (prefers-reduced-motion: reduce) {
-  .mov .mov-jr.is-anim > .mov-pn, .mov .mov-jr.is-anim .mov-trunk::after, .mov .mov-jr.is-anim > .mov-pn .mov-pn-no, .mov .mov-jr.is-anim > .mov-pn .mov-pn-art, .mov .mov-jr.is-anim > .mov-pn .mov-pn-h, .mov .mov-jr.is-anim > .mov-pn .mov-pn-p, .mov .mov-jr.is-anim > .mov-pn .mov-xw, .mov .mov-jr.is-anim > .mov-pn .mov-xcell, .mov .mov-jr.is-anim > .mov-pn .mov-ms, .mov .mov-jr.is-anim > .mov-pn .mov-cut, .mov .mov-jr.is-anim > .mov-pn .mov-smp-e, .mov .mov-jr.is-anim > .mov-pn .mov-smp-n, .mov .mov-jr.is-anim > .mov-pn .mov-brk2, .mov .mov-jr.is-anim > .mov-pn .mov-qend-n, .mov .mov-jr.is-anim > .mov-pn .mov-btnc, .mov .mov-jr.is-anim > .mov-pn .mov-lq, .mov .mov-jr.is-anim > .mov-pn .mov-lq-c > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
-  .mov .mov-jr.is-anim > .mov-pn .mov-brk2-t { opacity: 1 !important; transition: none !important; }
-  .mov .mov-jr.is-anim > .mov-pn.is-in .mov-cuts.is-ex .mov-cut, .mov .mov-jr.is-anim > .mov-pn .mov-cuts.is-ex .mov-cut { opacity: .6 !important; }
+  .mov .mov-jr.is-anim .mov-pn, .mov .mov-jr.is-anim .mov-trunk::after, .mov .mov-jr.is-anim .mov-pn .mov-pn-no, .mov .mov-jr.is-anim .mov-pn .mov-pn-art, .mov .mov-jr.is-anim .mov-pn .mov-pn-h, .mov .mov-jr.is-anim .mov-pn .mov-pn-p, .mov .mov-jr.is-anim .mov-pn .mov-xw, .mov .mov-jr.is-anim .mov-pn .mov-xcell, .mov .mov-jr.is-anim .mov-pn .mov-ms, .mov .mov-jr.is-anim .mov-pn .mov-cut, .mov .mov-jr.is-anim .mov-pn .mov-smp-e, .mov .mov-jr.is-anim .mov-pn .mov-smp-n, .mov .mov-jr.is-anim .mov-pn .mov-qend-n, .mov .mov-jr.is-anim .mov-pn .mov-btnc, .mov .mov-jr.is-anim .mov-pn .mov-lq, .mov .mov-jr.is-anim .mov-pn .mov-lq-c > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
+  .mov .mov-jr.is-anim .mov-pn.is-in .mov-cuts.is-ex .mov-cut, .mov .mov-jr.is-anim .mov-pn .mov-cuts.is-ex .mov-cut { opacity: .6 !important; }
   .mov .mov-xc, .mov .mov-ms { transition: none; }
   .mov .mov-xc:hover { transform: none !important; }
 }
@@ -536,6 +528,49 @@
 .mov .mov-jnav button:hover span, .mov .mov-jnav button:focus-visible span { opacity: 1; }
 /* the drawings start 46px outside their panel and slide in: clip the panel's sides while that can happen, so nothing
    reaches into the navigator's gutter (the number still sits over the top edge — only x is clipped) */
-.mov .mov-jr.is-anim > .mov-pn { overflow-x: clip; }
+.mov .mov-jr.is-anim .mov-pn { overflow-x: clip; }
 @media (max-width: 1100px) { .mov .mov-jnav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mov .mov-jnav, .mov .mov-jnav button, .mov .mov-jnav button.is-ring i, .mov .mov-jnav span { transition: none; } }
+
+/* ══ v4 (brief 3 of materials-four-tabs-v1, 11 Dec): day one ════════════════════════════════════════════════════
+   The ref's values where the app has no token: the outline's tint rgba(42,58,82,.05), the tag's clay #7a3f31 on
+   #dab29f, the gate's grey #6b6058. ══ */
+/* §2.2 · material type first: the band names the type; the writer's name is the body's first line */
+.mov .mov-xc-nm { display: block; margin-bottom: 6px; font: 400 20px/1.25 var(--sp-type); overflow-wrap: anywhere; }
+.mov .mov-cuts-t { display: block; margin-top: 18px; font: 400 24px/1.2 var(--sp-type); }
+.mov .mov-q5-k { display: block; margin-bottom: 4px; font: 600 14px/1.2 var(--sp-serif); color: var(--mov-body); }
+/* tags beside a step's heading: Start here, and the sample's "Goes with the query, not the package" */
+.mov .mov-pn-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mov .mov-out { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #fff; color: #7a3f31; box-shadow: inset 0 0 0 1px #dab29f; font: 600 14px/1 var(--sp-serif); }
+/* §2.6 · each step's adds (the ref's `.adds .b2`), and the Packages gate line */
+.mov .mov-adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.mov .mov-add { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #fff; color: var(--mov-navy); box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 15px/1 var(--sp-serif); white-space: nowrap; }
+.mov .mov-add:hover { background: #f1f3f6; }
+.mov .mov-add:focus-visible, .mov .mov-ot-add:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 2px; }
+.mov .mov-add svg { width: 14px !important; height: 14px !important; flex: none; }
+.mov .mov-add.is-p { background: var(--mov-navy); color: var(--mov-cream); }
+.mov .mov-add.is-p:hover { background: #33465f; }
+.mov .mov-gate { display: block; margin-top: 10px; font-size: 15.5px; color: #6b6058; }
+.mov .mov-btnc svg { width: 15px !important; height: 15px !important; margin-right: 8px; vertical-align: -2px; }
+/* §2.4 · the one outline round steps 1 to 3 (the ref's `.pw`): dashed navy, a faint navy tint, the label on its bottom
+   edge; the trunk below it runs on to Packages */
+.mov .mov-pw { position: relative; margin: 0 -22px; padding: 26px 22px 48px; border: 2.5px dashed var(--mov-navy); border-radius: 34px; background: rgba(42, 58, 82, .05); }
+.mov .mov-pw-t { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translate(-50%, 50%); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 3px 22px 0; border-radius: 22px; background: var(--mov-navy); color: var(--mov-cream); font: 400 18px/1.2 var(--sp-type); white-space: nowrap; }
+.mov .mov-pw-t svg { width: 18px; height: 18px; margin-top: -3px; flex: none; }
+/* §2.5 · two into one (the ref's `.mg`): the labels, a curve from each to the centre, the caption, the point down */
+.mov .mov-mg { display: grid; justify-items: center; width: 100%; max-width: 820px; margin: 22px auto 22px; }
+.mov .mov-mg-l { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; width: 100%; }
+.mov .mov-mg-l span { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 16px; border-radius: 19px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 15.5px/1.2 var(--sp-serif); text-align: center; }
+.mov .mov-mg-l svg { flex: none; width: 17px !important; height: 17px !important; color: var(--mov-navy); }
+.mov .mov-mg > svg { display: block; width: 100%; height: 46px; }
+.mov .mov-mg path { fill: none; stroke: var(--mov-navy); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mov .mov-mg-c { display: inline-flex; align-items: center; min-height: 38px; margin: 0; padding: 3px 20px 0; border-radius: 19px; background: var(--mov-navy); color: var(--mov-cream); font: 400 17px/1.2 var(--sp-type); text-align: center; }
+.mov .mov-mg-a { width: 0; height: 0; margin-top: 5px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--mov-navy); }
+@media (max-width: 1100px) { .mov .mov-pw { margin: 0 -10px; padding-left: 10px; padding-right: 10px; } }
+/* v4 · the header's line is a sentence now ("Everything you send to agents will live here"): it takes the ruled line's
+   full width before it ellipsises (the Query Centre's 70% was sized for "for {title}") */
+.mov .qc151.qc153.wsnh .qc1531-for span { max-width: 100%; }
+/* the next step's number circle sits 22px above its panel: the merge's point clears it, as the outline's label clears
+   step 4's (the trunk below the outline is the label's half-height longer) */
+.mov .mov-mg { margin-bottom: 44px; }
+.mov .mov-pw + .mov-trunk { height: 98px; }

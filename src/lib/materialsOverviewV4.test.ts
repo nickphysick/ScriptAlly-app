@@ -32,3 +32,15 @@ describe("the header's line", () => {
     expect(OVERVIEW_LINE_NONE).toBe("Everything you send to agents will live here");
   });
 });
+
+/* Nick's correction 6: every tile counts what its shelf counts */
+import { materialsTallies, selectMaterialsOverview } from "./materialsOverview";
+import { extrasOf } from "./packagesV26";
+describe("Supplementary counts what the shelf counts (extrasOf)", () => {
+  it("an extra with no name yet is on the shelf, so it is in the count", () => {
+    const book = ms({ extras: [{ id: "x1", name: "Author bio" }, { id: "x2", name: "  " }] } as Partial<Manuscript>);
+    const o = selectMaterialsOverview({ ms: book, queries: [], materials: [], packages: [], agents: [], rows: new Map() });
+    expect(o.extras.count).toBe(extrasOf(book).length);
+    expect(materialsTallies([book], book, [], []).library).toBe(extrasOf(book).length);
+  });
+});
