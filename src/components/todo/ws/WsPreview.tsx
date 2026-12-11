@@ -256,6 +256,8 @@ export const NextFoot: React.FC<{ n: DeskNext; disc: string }> = ({ n, disc }) =
   </div>
 );
 
+/** To-do one screen v1: the shortest the query card is drawn (screen px); a shorter panel clips it at the bottom */
+export const CARD_MIN = 250;
 export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOpen: () => void; children: React.ReactNode; focusKey: string;
   /** To-do desks v1 · 1.5 — the Next foot, at the card's base (query cards on the desks) */
   next?: React.ReactNode }> = ({ kind, label, onOpen, children, focusKey, next }) => {
@@ -302,7 +304,8 @@ export const ScaledCard: React.FC<{ kind: "query" | "agent"; label: string; onOp
       }
       if (w <= 0 || hh <= 0) return;
       const zz = Math.min(1, w / TRUE_W(kind));
-      setZ(zz); setH(hh / zz);
+      /* To-do one screen v1: the query card is never shorter than CARD_MIN; below that the side panel clips it */
+      setZ(zz); setH((kind === "query" ? Math.max(hh, CARD_MIN) : hh) / zz);
     };
     fit();
     const ro = new ResizeObserver(fit);

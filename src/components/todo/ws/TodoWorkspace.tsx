@@ -62,6 +62,7 @@ import "./todoWs54.css";
 import { thingsTitleWithSetUp } from "./WsHeader56";
 import { MaterialsPageHeader } from "../../materials/MaterialsPageHeader";
 import "./todoWsOnly.css";
+import "./todoOneScreen.css";
 import { useTodoLoad, TrayOutline, TrayStill, TrayFailed, DeskOutline, LOAD_WORDS } from "./WsLoading";
 import { loadHoldFor } from "../../../lib/todoLoad";
 import { useLoadFailure } from "../../notes/useLoadFailure";
@@ -119,6 +120,8 @@ const MENTOR = "/images/todo/mentor.webp";
 /** To-do nudge desk v1: the way back's overview mark (four squares) */
 /** Tasks overview v1 · Part B: how long a chosen task may be missing (a save in flight) before the first task takes the desk */
 const GONE_MS = 800;
+/** To-do one screen v1: the workspace's foot sits this far above the window's */
+const WINDOW_FOOT = 24;
 /** Part D: the add card's height before it has been drawn once (its real height replaces it) */
 const THOUGHT_GUESS_H = 110;
 /** Part D: how long the Your tasks ring and the Corkboard tab mark last */
@@ -501,11 +504,19 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const root = rootRef.current;
     const sc = root?.querySelector<HTMLElement>(".wpg-scroll");
     if (!root || !sc) return undefined;
-    const put = () => { const h = sc.clientHeight; if (h > 0) root.style.setProperty("--tws-port", `${h}px`); };
+    /* To-do one screen v1: the page's foot pays what puts the workspace's foot 24px above the WINDOW's — 24 less the
+       shell's own gap under the scroller, measured (never a constant) */
+    const put = () => {
+      const h = sc.clientHeight;
+      if (h > 0) root.style.setProperty("--tws-port", `${h}px`);
+      const gap = window.innerHeight - sc.getBoundingClientRect().bottom;
+      root.style.setProperty("--tws-foot", `${Math.max(0, Math.round((WINDOW_FOOT - gap) * 10) / 10)}px`);
+    };
     put();
     const ro = new ResizeObserver(put);
     ro.observe(sc);
-    return () => ro.disconnect();
+    window.addEventListener("resize", put);
+    return () => { ro.disconnect(); window.removeEventListener("resize", put); };
   }, []);
 
   /* ── v53 (D1): the questions scroll above the pinned footer; the footer takes a soft shadow while more is hidden
@@ -521,6 +532,31 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     const ro = new ResizeObserver(f); ro.observe(el);
     const mo = new MutationObserver(f); mo.observe(el, { subtree: true, childList: true, characterData: true });
     return () => { el.removeEventListener("scroll", f); ro.disconnect(); mo.disconnect(); };
+  }, [wqEl]);
+  /* To-do one screen v1 — WHEN A STEP BECOMES THE ACTIVE ONE (an answer, or a question moving on by itself), it is brought
+     wholly into view inside the questions area: that scroller only, never scrollIntoView (which would move the page).
+     Every desk marks its open step `data-st="open"`; the step open when the desk arrives is left where it is. */
+  useEffect(() => {
+    const el = wqEl;
+    if (!el || typeof MutationObserver === "undefined") return undefined;
+    const openStep = () => el.querySelector<HTMLElement>('[data-st="open"]');
+    let last = openStep();
+    const bring = () => {
+      const st = openStep();
+      if (!st || st === last) return;
+      last = st;
+      const box = el.getBoundingClientRect(), r = st.getBoundingClientRect();
+      const top = r.top - box.top + el.scrollTop, bottom = top + r.height;
+      let want = el.scrollTop;
+      if (bottom > el.scrollTop + el.clientHeight - 8) want = bottom - el.clientHeight + 8;
+      if (top < want + 8) want = top - 8;
+      want = Math.max(0, Math.min(want, el.scrollHeight - el.clientHeight));
+      if (Math.abs(want - el.scrollTop) < 1) return;
+      el.scrollTo({ top: want, behavior: reducedMotion() ? "auto" : "smooth" });
+    };
+    const mo = new MutationObserver(() => window.requestAnimationFrame(bring));
+    mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-st"] });
+    return () => mo.disconnect();
   }, [wqEl]);
   /* v1.2.2 — the open step kept in view as a step opens or the desk advances */
   useStepInView(wqEl);

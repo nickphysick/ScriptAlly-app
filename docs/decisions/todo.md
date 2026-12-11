@@ -2,6 +2,17 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do one screen v1, 11 Dec 2026 — branch `todo-one-screen-v1`, on dev, NOT merged; refs design-refs/todo-one-screen-v1)
+
+At 768px wide and up, `/todo` never scrolls the page (`todoOneScreen.css`, scoped `.tws.tws56:not(.tov)` so the Overview is untouched):
+- The page is a column exactly the scrollport's height. Its foot pays `--tws-foot`, which is 24 less the shell's gap under the scroller, measured in TodoWorkspace (`WINDOW_FOOT`), so the workspace's foot sits 24px above the window's.
+- The workspace fills what the header leaves: capped at 744, floor 360 (at the floor the page scrolls as before). The narrow fold keeps its movement; the workspace fills the freed height in place of its `port − 24` height.
+- Under 800px tall, the header is one row: title 30px with its line on the same baseline 18px apart, 40px buttons, padding 4px 2px 14px, 22px above and 18px below.
+- Only the list, the questions area (`.tws-wq`) and the Setting up desk's body scroll. The footer shadow while there is more is `0 -12px 14px -12px rgba(40,50,72,.28)`.
+- A newly active step (`data-st="open"`) is brought wholly into view inside `.tws-wq` (smooth, or instant under reduced motion). The step open on arrival is left alone.
+- The query card is never shorter than `CARD_MIN` (250, WsPreview); below that the side panel clips it. Its thread has no scrollbar.
+- Lock: `tests/e2e/todoOneScreen.measure.ts` (18 cases: four sizes × nudge/send desks, then the other desks and states at 1288×660 and 1600×720).
+
 ## Current state (To-do welcome v1, 5 Dec 2026 — branch `todo-welcome-v1`, on dev, NOT merged; report reports/todo-welcome-v1/REPORT.md)
 
 Nick's rulings, 5 Dec ("to-do opens and throws the user in too quickly… help it feel more like a welcome"):
