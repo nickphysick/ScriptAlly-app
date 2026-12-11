@@ -2,7 +2,7 @@
 
 **Branch:** `materials-overview-v4`, cut from the line dev was serving: `dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1` @ 5f9d8b8f2, `index-B0z0u9og.js`. Briefs 1 (c51521978) and 2 (7e80007bc) and Tasks overview v1 (7fd1c17ce) are on it. NOT merged to main. Step 0: [STEP0.md](STEP0.md). Pack hashes: all 8 OK.
 
-**Dev deploy:** see "The dev link" below.
+**Dev:** https://scriptally-dev.web.app now serves `index-BwUrBVQp.js`, built from `dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1-tos1-tov11-qct1-mov4` @ 0ef607492. Hosting only.
 
 ---
 
@@ -94,7 +94,26 @@ These are mine, and each is easy to change.
 
 ## 6. The dev link
 
-See "Deploy" at the end of this report.
+https://scriptally-dev.web.app/#/materials
+
+**Dev moved twice while this brief ran.**
+
+| When | Dev served | Line | My response |
+| --- | --- | --- | --- |
+| At the start | `index-B0z0u9og.js` | the msh1 line | cut the branch from it |
+| By the time I merged | `index-D_5Sh9Qe.js` | `…-tos1-tov11` (Tasks overview v1.1, another session) | merged onto it as `…-tov11-mov4` @ 847cc9dfd, pushed, and ran the full suite on it |
+| Just before deploying | `index-DSCIkyx0.js` | `…-tov11-qct1` @ 59a528d84 (Query card thread v1, another session) | the deploy check stopped; merged onto it as `…-tov11-qct1-mov4` |
+
+**`…-tov11-mov4` is superseded.** It is pushed but was never deployed. It lacks Query card thread v1, so it must never be deployed. Delete it when convenient.
+
+**What was deployed**
+- Line: `…-tov11-qct1-mov4` @ 0ef607492. Clean merge.
+- Gates on the merged line: tsc 0; the full suite with only the known three failures (14917 passed); dev build clean.
+- Deployed from a clean checkout of the pushed tip.
+- Before: dev served `index-DSCIkyx0.js`. After: `index-BwUrBVQp.js`, matching the build.
+- Served chunk `AppRoot-CfuVt9sW.js` carries the brief's code: "Currently being sent", "Queries with materials missing", "How everything comes together", `packages-hero-boxes.png`.
+
+**Next dev deploy** builds on `…-qct1-mov4`.
 
 ## 7. Screenshots
 
