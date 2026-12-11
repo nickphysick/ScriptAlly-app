@@ -79,4 +79,13 @@ Baseline before edits: tsc 0; build 0; Vitest 3 failed / 14,849 passed (marketin
 
 ## Deploy
 
-DEPLOY_PLACEHOLDER
+- Between cutting the branch and deploying, dev moved on: it served `index-D_5Sh9Qe.js`. I confirmed that came from `dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1-tos1-tov11` @ ee80645c4 (Tasks overview v1.1) by building that tip and matching the hash.
+- I merged `query-card-thread-v1` into it as **`dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1-tos1-tov11-qct1` @ 59a528d84**. The merge was clean. On the merged line, tsc was 0 and Vitest over queries, todo, marketing and the new libs had 1 red: the baseline marketingTokens.
+- I pushed that line, built `build:dev` from a clean checkout of the pushed tip and deployed hosting only, `--project scriptally-dev`.
+- **https://scriptally-dev.web.app** now serves **`index-DSCIkyx0.js`**, built from that branch.
+- I ran checks a and b on the deployed landing at 1680 with reduced motion: 0 airmail, 0 postmarks, rotations `none ×4, −1.2deg` on the newest step.
+- Nothing merged to main. No prod deploy of anything.
+
+## Clean-up
+
+The worktree `/Users/nickphysick/ScriptAlly-qct1`, the throwaway baseline worktree and the deploy checkout are all removed after this commit. The branch is pushed.
