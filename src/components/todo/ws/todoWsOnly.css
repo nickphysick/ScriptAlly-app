@@ -67,7 +67,8 @@
     background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #e4ddd2, 0 8px 20px -8px rgba(40, 50, 72, .22);
   }
   .tws-thw .tws-thead { flex: none; padding-top: 1px; }
-  .tws-thw .tws-thead h3 { margin: 0; font: 400 24px var(--sp-type); letter-spacing: -.01em; white-space: nowrap; }
+  /* brand.tsx forces h1–h3 with !important: the heading answers it in kind, with two classes */
+  .tws-layer.tws-thw .tws-thead h3 { margin: 0; font: 400 24px var(--sp-type) !important; letter-spacing: -.01em; white-space: nowrap; }
   .tws-thw .tws-thead p { margin: 6px 0 0; font: 16px var(--tw-serif); color: #6b6058; white-space: nowrap; }
   .tws-thw .tws-tform { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .tws-thw .tws-tfield { position: relative; flex: 1; min-width: 0; display: flex; }

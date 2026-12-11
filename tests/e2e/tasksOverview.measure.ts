@@ -357,7 +357,7 @@ for (const vp of [{ width: 3425, height: 1283 }, { width: 1512, height: 982 }, {
       const card = document.querySelector<HTMLElement>('[data-tws="thought"]');
       const c = card?.getBoundingClientRect();
       return { win: innerHeight, winW: innerWidth, wsBottom: ws.bottom, wsLeft: ws.left, wsW: ws.width, card: c ? { top: c.top, bottom: c.bottom, left: c.left, w: c.width, h: c.height } : null,
-        heading: card?.querySelector("h3")?.textContent ?? null, sub: card?.querySelector("p")?.textContent ?? null,
+        heading: card?.querySelector("h3")?.textContent ?? null, headFace: card ? getComputedStyle(card.querySelector("h3")!).fontFamily : null, sub: card?.querySelector("p")?.textContent ?? null,
         ph: card?.querySelector("input")?.getAttribute("placeholder") ?? null, go: card?.querySelector('[data-tws="thought-go"]')?.textContent ?? null };
     });
     out[`D1 ${at}`] = r; save();
@@ -368,6 +368,7 @@ for (const vp of [{ width: 3425, height: 1283 }, { width: 1512, height: 982 }, {
       expect(r.card!.top).toBeGreaterThanOrEqual(0);
       expect(Math.abs(r.card!.left - r.wsLeft)).toBeLessThanOrEqual(1);
       expect(r.heading).toBe("Thought of something else?");
+      expect(r.headFace, "the typewriter face").toMatch(/Special Elite/);
       expect(r.sub).toBe("Add it to your list now.");
       expect(r.ph).toBe("What do you need to do?");
       expect(r.go).toBe("Add to my list");
