@@ -43,6 +43,7 @@ import { MsHeader } from "../v27/Msv27Parts";
 import { MsVitals, writeClipboard } from "../v29/Msv29Parts";
 import { DetailsCard, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
 import { BOOK } from "../../../lib/manuscriptV30";
+import { isRetired } from "../../../lib/packagesOverview";
 import { MS_VIEW_PATH, MsSwitch, type MsView } from "../v30/MsSwitch";
 import { VersionsV2Page, versionsLocked } from "../../versions/VersionsV2Page";
 import { readVersions } from "../../../lib/bookVersions";
@@ -213,8 +214,8 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
   const book = view === "book";
   /* the switch's count: live versions on the book (lib/versionsV2's `live`, read straight off the manuscript) */
   const liveVersions = readVersions(ms).filter((v) => !v.archived).length;
-  /* the synopses strip's count: every synopsis saved for this book (Synopses' own documents, retired ones included) */
-  const synopses = versions.filter((v) => v.manuscriptId === ms.id && v.componentType === ComponentType.SYNOPSIS).length;
+  /* the synopses strip's count: this book's live synopses (Synopses' own documents; a retired one is not counted — Nick, 11 Dec) */
+  const synopses = versions.filter((v) => v.manuscriptId === ms.id && v.componentType === ComponentType.SYNOPSIS && !isRetired(v)).length;
   /** the page's own classes: on the column for The book only — never an ancestor of the Versions view, whose sheets
    *  were written without `.msv12-own`'s face reset or `.ms21`'s button and margin resets */
   const OWN = "msv12-own ms21 ms27 ms29";

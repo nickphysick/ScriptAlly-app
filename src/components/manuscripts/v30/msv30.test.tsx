@@ -151,7 +151,7 @@ const Qs = (n: number) => Array.from({ length: n }, (_, i) => ({
   id: `q${i}`, userId: "smoke-user", manuscriptId: "m1", agentId: "a1", packageId: "", status: "Queried",
   dateSent: i === 0 ? "2026-03-10T09:00:00.000Z" : "2026-04-01T00:00:00.000Z", personalisationNotes: "", materialsWanted: [],
 }));
-const SYNDOC = (id: string, manuscriptId: string, componentType = "Synopsis") => ({ id, userId: "smoke-user", manuscriptId, componentType, versionName: id, contentType: "text", createdDate: "2026-02-01" });
+const SYNDOC = (id: string, manuscriptId: string, componentType = "Synopsis", status?: string) => ({ id, userId: "smoke-user", manuscriptId, componentType, versionName: id, contentType: "text", createdDate: "2026-02-01", ...(status ? { status } : {}) });
 const renderBook = (ms: Manuscript, more: Record<string, unknown> = {}) => {
   setActiveManuscript("m1");
   return renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} view="book" />, "/manuscripts", { manuscripts: [ms], ...more });
@@ -163,7 +163,7 @@ const probe = (html: string, p: string) => {
 };
 
 describe("MS30-P3 The book", () => {
-  const html = renderBook(BOOKMS(), { queries: Qs(14), versions: [SYNDOC("s1", "m1"), SYNDOC("s2", "m1"), SYNDOC("s3", "other"), SYNDOC("l1", "m1", "Query Letter")] });
+  const html = renderBook(BOOKMS(), { queries: Qs(14), versions: [SYNDOC("s1", "m1"), SYNDOC("s2", "m1"), SYNDOC("s3", "other"), SYNDOC("l1", "m1", "Query Letter"), SYNDOC("s4", "m1", "Synopsis", "Retired")] });
   it("P3a in order under the switch: the logline, the two cards (pitch then details), the synopses strip", () => {
     const order = [...html.matchAll(/data-ms30="(switch|book|logline|cards|pitch|details|synopses)"/g)].map((m) => m[1]);
     expect(order).toEqual(["switch", "book", "logline", "cards", "pitch", "details", "synopses"]);
@@ -199,7 +199,7 @@ describe("MS30-P3 The book", () => {
     expect(card).toMatch(/<div class="ms30-q" data-ms30="cell" data-k="queries">/);
     expect(card).toContain('aria-label="Edit the details"');
   });
-  it("P3e the synopses strip counts this book's synopses only (not another book's, not a letter)", () => {
+  it("P3e the synopses strip counts this book's live synopses only (not a retired one, not another book's, not a letter)", () => {
     expect(text(probe(html, "synopses").slice(0, 1200))).toMatch(/^Your synopses are kept with your materials\. You have 2 saved\. Open synopses/);
   });
   it("P3f the stored pitch synopsis is not drawn; v29's Synopsis row and Your manuscripts are gone, and their frames deleted", () => {
