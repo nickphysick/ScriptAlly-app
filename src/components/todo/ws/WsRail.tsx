@@ -19,8 +19,8 @@ export const RAIL_GROUPS: readonly { id: WsGroupId; word: string; name: string }
   { id: "wait", word: "Waiting", name: "Agents are waiting" },
   { id: "nudge", word: "Nudges", name: "Nudges" },
   { id: "quiet", word: "Quiet", name: "Gone quiet" },
-  { id: "yours", word: "Tasks", name: "Your tasks" },
-  { id: "house", word: "Tidy", name: "Housekeeping" },
+  { id: "yours", word: "Your tasks", name: "Your tasks" },
+  { id: "house", word: "Housekeeping", name: "Housekeeping" }, /* Tasks overview v1.1: "Housekeeping", not "Tidy" */
 ];
 
 /** the groups the rail shows: only those with tasks, in RAIL_GROUPS' order */

@@ -50,12 +50,13 @@ describe("while loading, no empty state", () => {
   });
   /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one (no hawk), the list is open while loading, and the
      page always opens on a task's desk, so the outline is the desk's */
-  it("the frame is drawn at once: the plain header and both buttons, the tabs with no count, the desk's navy bar", () => {
+  it("the frame is drawn at once: the plain header and its one button, the tabs with no count, the desk's navy bar", () => {
     const html = render();
     expect(html).toContain('data-mph="header"');
     expect(html).not.toContain('data-tws56="art"');
     expect(html).toContain("+ Add a task");
-    expect(html).toContain("Quick fill");
+    /* Tasks overview v1.1: Quick fill is on the Housekeeping band, never in the header */
+    expect(html).not.toContain('data-mph="quick-fill"');
     /* RE-POINTED (Tasks overview v1 · Part B): the list is open from the start; no count anywhere until the tasks are in */
     expect(html).not.toContain('data-twr="rail"');
     expect(html).toMatch(/data-tws55-tab="todo"[^>]*>\s*To do<\/button>/);

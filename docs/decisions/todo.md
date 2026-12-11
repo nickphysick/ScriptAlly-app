@@ -2,6 +2,15 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Tasks overview v1.1, 11 Dec 2026 — branch `tasks-overview-v1-1`, on dev, NOT merged; refs design-refs/tasks-overview-v1-1)
+
+- The Overview's navy header has the hawk at the desk again, in the Materials overview header's drawing box (190 × 142, 39 from the panel's left, 42.5 from its top, measured). WsHeader56 no longer has an `art` switch.
+- No greeting and no Mentor on the Overview; First up runs the full width of its white card.
+- Quick fill is a Housekeeping action, never a header button: on the Overview's Housekeeping heading (before "Open") and on the list's Housekeeping band. Both open the "Fill in what you sent" batch in its table, as the header's did; the band's no longer unfolds the group. No housekeeping, no button.
+- The folded list is the labelled rail on every width (v55's 64px strip of four unlabelled counts is deleted, with `stripCounts`): five piles, labels Waiting, Nudges, Quiet, Your tasks, Housekeeping, 108px wide; a pile unfolds the list at that pile.
+- Timeline: the heading sits on the page (`.twn-tl` has no white); a pill's name takes the ellipsis by itself and its day count never shortens.
+- Lock: `tests/e2e/tasksOverview11.measure.ts` (C1–C5). `tests/e2e/todoV55.measure.ts` still reads the deleted strip.
+
 ## Current state (To-do one screen v1, 11 Dec 2026 — branch `todo-one-screen-v1`, on dev, NOT merged; refs design-refs/todo-one-screen-v1)
 
 At 768px wide and up, `/todo` never scrolls the page (`todoOneScreen.css`, scoped `.tws.tws56:not(.tov)` so the Overview is untouched):

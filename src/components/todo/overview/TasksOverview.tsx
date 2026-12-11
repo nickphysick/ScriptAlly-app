@@ -6,17 +6,20 @@
  * Desktop and tablet (768px up); a phone is sent to its own To do (App.tsx).
  *
  * Top to bottom:
- *   1. THE NAVY HEADER, moved from the To-do list as it was (WsHeader56): the count, "for {book}", "+ Add a task" and
- *      "Quick fill" (each taking the writer to the To-do list, where they need the desk), and the "What needs doing"
- *      ring. One change: NO DRAWING (`art={false}`).
- *   2. THE GREETING STRIP (the ref's `.ostart`): one white card, the Mentor 112px tall on his wash, the built greeting and
- *      line (lib/todoStart3 `startWords`, `needLine`), and the built First up (WsStart `StartFirst`), whose filled
- *      "Start with {First} →" opens the list with that task on the desk. The page's one filled button.
+ *   1. THE NAVY HEADER, moved from the To-do list as it was (WsHeader56): the hawk at the desk, the count, "for {book}",
+ *      "+ Add a task" (taking the writer to the To-do list, where they need the desk), and the "What needs doing" ring.
+ *      v1.1: the drawing is back, in the Materials overview header's drawing box (tasksOverview.css); Quick fill is a
+ *      Housekeeping action (3, below), not a header button.
+ *   2. FIRST UP (the ref's `.ostart`): one white card at the page's width holding the built First up (WsStart
+ *      `StartFirst`), whose filled "Start with {First} →" opens the list with that task on the desk. The page's one
+ *      filled button. v1.1: no greeting and no Mentor (Nick, 11 Dec).
  *   3. THE PILES (`.ogrid`): a section per pile with anything in it, in the piles' order (WsRail `RAIL_GROUPS`: Agents are
  *      waiting, Nudges, Gone quiet, Your tasks, Housekeeping). Its heading on the page in the typewriter face (count, name,
  *      "Open ›"); beneath, a white card of its next three, in the list's own order (wsSections "category", longest
  *      waited first) and drawn by the list's own row face (wsShared `RowFace`); then "and {n} more". Your tasks ends in an
- *      add field instead: a dated own task for today, through the built create (`addUserTask`).
+ *      add field instead: a dated own task for today, through the built create (`addUserTask`). Housekeeping's heading
+ *      carries "Quick fill" (v1.1), before "Open", doing what the header's did: the list, on the "Fill in what you sent"
+ *      batch.
  *   4. THE TIMELINE (WsStart `StartLine`) at the page's full width, its heading in the typewriter face.
  * Day one and all caught up: the workspace's own "Nothing to do yet" and "You're all caught up." under the header.
  *
@@ -27,8 +30,7 @@ import { useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../../lib/db";
 import { breakdownOf, stageVars, wsSections, wsStage, type WsGroupId, type WsTask } from "../../../lib/todoWs";
 import { deskMode, needsYou } from "../../../lib/todoArrival";
-import { needLine, startWords } from "../../../lib/todoStart3";
-import { needYou } from "../../../lib/todoHeader54";
+import { startWords } from "../../../lib/todoStart3";
 import { todoLinkTo, type TodoLink } from "../../../lib/todoLinks";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
@@ -44,7 +46,6 @@ import "../ws/todoStart3.css";
 import "../ws/todoJourneys.css";
 import "./tasksOverview.css";
 
-const MENTOR = "/images/todo/mentor.webp";
 const HOUR = "/images/todo/hour.webp";
 const NO_BREAKDOWN = { wait: 0, nudge: 0, quiet: 0, house: 0, late: 0, need: 0 } as const;
 /** how many of a pile's tasks its card shows */
@@ -88,6 +89,8 @@ export const TasksOverview: React.FC = () => {
   const mode = deskMode({ loaded, all, selected: false });
   const first = mode === "run" ? order[0] ?? all.find(needsYou) ?? null : null;
   const piles = overviewPiles(catSections);
+  /* v1.1 — Quick fill, on Housekeeping's heading: the header's old action, unchanged (the "Fill in what you sent" batch) */
+  const quickFill = all.some((x) => x.key === "materials-batch") ? () => go({ quickFill: true }) : null;
 
   /* ── Your tasks' add field: a dated own task for today, through the built create; it shows at the top of its card ── */
   const [addText, setAddText] = useState("");
@@ -121,6 +124,9 @@ export const TasksOverview: React.FC = () => {
             <section key={p.id} className="gcard" data-tov-pile={p.id} style={{ gridColumn: `span ${pileSpan(i, piles.length)}` }} aria-label={`${p.name}, ${p.tasks.length}`}>
               <div className="gb">
                 <span className="n" data-tov="count">{p.tasks.length}</span><b>{p.name}</b>
+                {p.id === "house" ? (
+                  <button type="button" className="tov-qf" data-tov="quick-fill" disabled={!quickFill} onClick={() => quickFill?.()}>Quick fill</button>
+                ) : null}
                 <button type="button" className="op" data-tov="open" onClick={() => go({ pile: p.id })} aria-label={`Open ${p.name}`}>Open {CHEVRON}</button>
               </div>
               <div className="orows">
@@ -150,7 +156,6 @@ export const TasksOverview: React.FC = () => {
     /* day one, and all caught up: the workspace's own states, moved with the header */
     if (mode === "empty") return (
       <div className="tov-calm ocard" data-tov="empty"><div className="tws-calm">
-        <img src={MENTOR} alt="" />
         <div><h2>Nothing to do yet</h2><p>Tasks show up here when something needs doing. You pick one from the tray and finish it right here.</p>
           <div className="tws-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={() => go({ compose: true })}>+ Add a task</button></div></div>
       </div></div>
@@ -169,10 +174,6 @@ export const TasksOverview: React.FC = () => {
     return (
       <>
         <div className="ocard ostart" data-tov="start">
-          <div className="ohello" data-tov="hello">
-            <span className="gm" aria-hidden="true"><img src={MENTOR} alt="" data-tov="mentor" /></span>
-            <div className="tsv-hi"><h2 data-tsv="greeting">{words.greeting}</h2>{needLine(needYou(bd)) ? <p data-tsv="need">{needLine(needYou(bd))}</p> : null}</div>
-          </div>
           <StartFirst first={first} reason={words.reason} stage={stageVars(wsStage(first), first.query?.status) as React.CSSProperties | undefined} glyph={taskGlyph} onOpen={open} />
         </div>
         {pilesGrid}
@@ -188,10 +189,9 @@ export const TasksOverview: React.FC = () => {
     <div className="tws-root tov-root" data-tov="root">
       <WorkspacePageGrid className="tws-wpg tov-wpg" scrollLabel="Tasks overview" masthead={null}>
         <div className="tws tws56 tov" data-tov="page">
-          <WsHeader56 art={false} todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"}
+          <WsHeader56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0} loading={loaded ? null : load.phase === "outline" ? "outline" : "blank"}
             bd={loaded ? bd : NO_BREAKDOWN} book={statBook}
             onAdd={() => go({ compose: true })}
-            onQuickFill={all.some((x) => x.key === "materials-batch") ? () => go({ quickFill: true }) : null}
             onJump={(k) => go({ pile: k })} />
           {body}
         </div>

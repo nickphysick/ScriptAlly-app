@@ -17,7 +17,7 @@ describe("Phase 1 — the rail", () => {
       { id: "wait", tasks: [T("w1", "wait")] }, { id: "nudge", tasks: [] }, { id: "quiet", tasks: [T("q1", "quiet")] },
       { id: "house", tasks: [T("h1", "house"), T("h2", "house")] }, { id: "yours", tasks: [T("y1", "yours")] },
     ]);
-    expect(g.map((x) => [x.id, x.word, x.tasks.length])).toEqual([["wait", "Waiting", 1], ["quiet", "Quiet", 1], ["yours", "Tasks", 1], ["house", "Tidy", 2]]);
+    expect(g.map((x) => [x.id, x.word, x.tasks.length])).toEqual([["wait", "Waiting", 1], ["quiet", "Quiet", 1], ["yours", "Your tasks", 1], ["house", "Housekeeping", 2]]);
   });
   it("covers every category group the tray draws", () => {
     expect(RAIL_GROUPS.map((g) => g.id).sort()).toEqual(["house", "nudge", "quiet", "wait", "yours"]);
@@ -27,7 +27,10 @@ describe("Phase 1 — the rail", () => {
     expect(src).toContain('const fold: "open" | "strip" | "rail" =');
     expect(src).toContain('data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined}');
     const css = readFileSync("src/components/todo/ws/todoStart.css", "utf8");
-    expect(css).toContain(".tws .tws-ws.tws-ws[data-rail] { grid-template-columns: 96px minmax(0, 1fr); }");
+    /* Tasks overview v1.1: 108 wide (room for "Housekeeping"), and the wide page's fold is the same rail */
+    expect(css).toContain(".tws .tws-ws.tws-ws:is([data-rail], [data-slim]) { grid-template-columns: 108px minmax(0, 1fr); }");
+    expect(src).toContain("<WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND} onUnfold={() => setSlim(false)}");
+    expect(src).not.toContain("tws55-sdot");
   });
 });
 

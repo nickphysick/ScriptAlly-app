@@ -1604,7 +1604,11 @@
     "design-refs/packages-synopses-v69/packages-synopses-v69.html": "60bced115f171eafdcefe478b25ab175b2bc171e11a306bf1a28f3fe1b54ad56",
     "design-refs/materials-four-tabs-v1/materials-four-tabs-v1.html": "294297c8931c3b35867f236f61cdf8cb623caef44bec5fe63f43e7b325ce5591",
     "design-refs/tasks-overview-v1/tasks-overview-v1.html": "cbfa770405606a1f3b119bd1a13a76e905a38008061bcfb24e744a76a1f70de0",
-    "design-refs/todo-one-screen-v1/todo-one-screen-v1.html": "379dc1d1d19d325821fc65571c0a3a1dc1529c7d00382096fdd7ce9e03ee7db4"
+    "design-refs/todo-one-screen-v1/todo-one-screen-v1.html": "379dc1d1d19d325821fc65571c0a3a1dc1529c7d00382096fdd7ce9e03ee7db4",
+    "design-refs/tasks-overview-v1-1/tasks-overview-v1-1.html": "5808f1bd67d139fe39406087d0a18e0bdbcec21bf1560f9853e5c916465fd904",
+    "design-refs/tasks-overview-v1-1/screens/01-overview-1920.png": "3a88f116e9bba2a6d2daeedb4048afaab3fbc66a5aef938361d002ed2c72f0d0",
+    "design-refs/tasks-overview-v1-1/screens/02-todo-list-open-1920.png": "0e193de6f5ca8e75709845f7a5c0e41833b9ff41d794ac02afd00159679fa8c2",
+    "design-refs/tasks-overview-v1-1/screens/03-todo-folded-1920.png": "05d4298366327f63cebb2e463422a3f28c0e7a4a93388a534ca145071802c175"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

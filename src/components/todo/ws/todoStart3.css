@@ -101,7 +101,12 @@
   .tws .tsv-lab i { margin-left: 2px; font-weight: 400; color: var(--sp-quiet); }
   .tws .tsv-past { position: absolute; right: 18px; top: 0; height: 94px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 4px; }
   .tws .tsv-pill { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; max-width: 220px; padding: 4px 12px 4px 6px; border-radius: 20px; background: #fbf1ec; box-shadow: inset 0 0 0 1px #ecc9b8; font: 14.5px/1.3 var(--tw-serif); color: var(--tw-ink); white-space: nowrap; }
-  .tws .tsv-pill > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Tasks overview v1.1 — THE NAME SHORTENS, THE DAYS NEVER DO: the name (an agent's first name, or an own task's title)
+     takes the ellipsis by itself and the count stays whole. `clip`, not `hidden`: a hidden box is a scroll container
+     the browser can scroll (a focus, a find), showing a slice from the middle of the name. */
+  .tws .tsv-pill > span:last-child { min-width: 0; display: inline-flex; align-items: baseline; gap: 0.3em; overflow: clip; }
+  .tws .tsv-pill > span:last-child > b { min-width: 0; overflow: clip; text-overflow: ellipsis; }
+  .tws .tsv-pill > span:last-child > i { flex: none; }
   .tws .tsv-pill:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1.5px var(--sp-rust); }
   .tws .tsv-pill b { font: inherit; font-weight: 600; }
   .tws .tsv-pill i { color: var(--sp-rust); }

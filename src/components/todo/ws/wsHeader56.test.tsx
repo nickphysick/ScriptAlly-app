@@ -14,11 +14,11 @@ import type { Breakdown } from "../../../lib/todoWs";
 const BD: Breakdown = { wait: 2, nudge: 1, quiet: 2, house: 31, late: 3, need: 0 };
 const noop = () => {};
 const html = (bd: Breakdown, book: string | null = "Murphy’s Day Out") =>
-  renderToStaticMarkup(<WsHeader56 todo={38} bd={bd} book={book} onAdd={noop} onQuickFill={noop} onJump={noop} />);
+  renderToStaticMarkup(<WsHeader56 todo={38} bd={bd} book={book} onAdd={noop} onJump={noop} />);
 const read = (f: string) => readFileSync(resolve(__dirname, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("the navy header (WsHeader56)", () => {
-  it("renders through the Query Centre's frame: the cut-out at 190, the title, the for line, the two buttons", () => {
+  it("renders through the Query Centre's frame: the cut-out at 190, the title, the for line, one button", () => {
     const h = html(BD);
     expect(h).toContain('<div class="qc151 tws56-hdw tws-hd" data-tws="header"><header class="qc1531-hd tws56-hd" data-tws56="header">');
     expect(h).toContain(`<img src="${TODO_HEADER_ART}" alt="" width="190"`);
@@ -26,7 +26,8 @@ describe("the navy header (WsHeader56)", () => {
     expect(h).toContain(`data-page-title="true" data-tws54="title">${thingsTitle(38)}</h1>`);
     expect(h).toContain("<em>for</em> Murphy’s Day Out");
     expect(h).toMatch(/class="qc1531-b qc1531-b--n tws-addb"[^>]*>\+ Add a task<\/button>/);
-    expect(h).toMatch(/class="qc1531-b qc1531-b--g"[^>]*>Quick fill<\/button>/);
+    /* Tasks overview v1.1: Quick fill is a Housekeeping action, never a header button */
+    expect(h).not.toContain("Quick fill");
   });
   it("no book in scope: no for line", () => {
     expect(html(BD, null)).not.toContain("qc1531-for");
