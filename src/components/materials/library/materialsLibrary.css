@@ -1,0 +1,80 @@
+/*
+ * Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, the Materials tab) — the page and its shelves.
+ * Sizes and colours are the reference's (`.sheet`, `.mh`, `.shelf`, `.sh`, `.sh-b`, `.cnt`, `.chev`, `.b2`, `.grid`,
+ * `.vr`, `.li`, `.use`, `.seg`, `.lnk`). The page's plain header is materials/MaterialsPageHeader (`.mph`), as on Query letters.
+ * ⚠️ BRAND FONTS: brand.tsx forces h1/h2/h3 and bare spans with !important, so the heading and every span that sets a
+ *    face here names it with !important under two classes.
+ */
+.msh { position: relative; padding-top: 28px; padding-bottom: 120px; color: var(--sp-ink); }
+.msh .mph { margin-bottom: 28px; }
+
+/* the "+ Add material" menu */
+.msh .msh-addw { position: relative; }
+.msh .msh-addw > .mph-b { cursor: pointer; }
+.msh .msh-pick { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: 280px; padding: 6px; background: #fff; color: var(--sp-ink); border-radius: 12px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .12), 0 18px 36px -16px rgba(28, 19, 15, .4); }
+.msh .msh-pick button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 40px; padding: 9px 10px; border: 0; border-radius: 8px; background: none; text-align: left; font: 600 15px/1.2 var(--sp-serif); color: var(--sp-ink); cursor: pointer; }
+.msh .msh-pick button:hover, .msh .msh-pick button:focus-visible { background: #faf6f1; }
+.msh .msh-pick svg { width: 18px; height: 18px; flex: none; color: var(--sp-anthracite); }
+.msh .msh-pick b { font: inherit !important; }
+
+/* a shelf */
+.msh .msh-shelf { padding: 22px 0; border-top: 1px solid #d8cfc2; scroll-margin-top: 16px; }
+.msh .mph + .msh-shelf { border-top: 0; padding-top: 0; }
+.msh .msh-sh { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 0; }
+.msh .msh-sh .msh-sp { flex: 1; }
+.msh .msh-h2.msh-h2 { margin: 0; font: 400 32px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
+.msh .msh-sh-b { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 48px; cursor: pointer; border-radius: 10px; }
+.msh .msh-sh-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 4px; }
+.msh .msh-sh-b .msh-name { font: 400 32px/1.15 var(--sp-type) !important; }
+.msh .msh-cnt { flex: none; min-width: 36px; height: 36px; padding: 3px 8px 0; border-radius: 18px; display: grid; place-items: center; background: var(--sp-anthracite); color: #f4eee5; font: 400 19px/1 var(--sp-type) !important; }
+.msh .msh-chev { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .3); background: #fff; transition: transform .15s; }
+.msh .msh-chev svg { width: 15px; height: 15px; }
+.msh .msh-sh-b:hover .msh-chev { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
+.msh .msh-sh-b[aria-expanded="false"] .msh-chev { transform: rotate(-90deg); }
+.msh .msh-b2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; white-space: nowrap; height: 40px; padding: 0 18px; border-radius: 10px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); font: 600 15px/1 var(--sp-serif); cursor: pointer; }
+.msh .msh-b2:hover { background: #f1f3f6; }
+.msh .msh-b2 svg { width: 15px; height: 15px; }
+.msh .msh-sh-p { max-width: 720px; margin: 6px 0 18px; font: 400 17px/1.5 var(--sp-serif); color: #5b4f47; }
+.msh .msh-lnk { padding: 0; border: 0; background: none; color: var(--sp-anthracite); font: 400 15px/1.5 var(--sp-serif); text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); min-height: 28px; cursor: pointer; }
+.msh .msh-lnk:hover { text-decoration-color: var(--sp-anthracite); }
+.msh .msh-foot { margin-top: 14px; }
+
+/* the cards */
+.msh .msh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; align-items: start; }
+.msh .msh-vr { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; align-items: center; width: 100%; padding: 13px 16px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px #dfd7ca; text-align: left; color: var(--sp-ink); font: 400 16px/1.5 var(--sp-serif); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.msh .msh-vr:hover { background: #fff; box-shadow: inset 0 0 0 1px #b9ad9e; }
+.msh .msh-vr:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+.msh .msh-vr > .msh-li, .msh .msh-vr > .msh-cover { grid-row: 1 / 3; }
+.msh .msh-li { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f8e9e3; color: #8a4a3c; box-shadow: inset 0 0 0 1px #e6c9ba; }
+.msh .msh-li svg { width: 20px; height: 20px; }
+.msh .msh-cover { width: 44px; height: 44px; display: grid; place-items: center; }
+.msh .msh-vr-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.msh .msh-vr-n > span:first-child { min-width: 0; font: 400 19px/1.25 var(--sp-type) !important; overflow-wrap: anywhere; }
+.msh .msh-vr-s { font: 400 14.5px/1.5 var(--sp-serif) !important; color: #5b4f47; }
+.msh .msh-vr-x { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ece5da; font: 400 14.5px/1.4 var(--sp-serif) !important; color: #5b4f47; }
+.msh .msh-use { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--sp-anthracite); color: #f4eee5; font: 600 13px/1 var(--sp-serif) !important; white-space: nowrap; }
+.msh .msh-seg { grid-column: 1 / -1; display: flex; gap: 3px; height: 8px; margin-top: 10px; }
+.msh .msh-seg i { min-width: 5px; border-radius: 4px; }
+.msh .msh-seg .f { background: #7f95b3; }
+.msh .msh-seg .p { background: #dba994; }
+.msh .msh-seg .c { background: #cfc9bf; }
+.msh .msh-seg .q { background: #efe6d6; box-shadow: inset 0 0 0 1px #d8ccb6; }
+.msh .msh-seg.none { background: repeating-linear-gradient(90deg, #e4dccf 0 6px, transparent 6px 12px); height: 2px; margin-top: 13px; margin-bottom: 3px; border-radius: 1px; }
+.msh .msh-vr[aria-pressed="true"] { background: var(--sp-anthracite); color: #f4eee5; box-shadow: 0 16px 28px -16px rgba(42, 58, 82, .75); }
+.msh .msh-vr[aria-pressed="true"] .msh-vr-s, .msh .msh-vr[aria-pressed="true"] .msh-vr-x { color: rgba(244, 238, 229, .8); }
+.msh .msh-vr[aria-pressed="true"] .msh-vr-x { border-top-color: rgba(244, 238, 229, .18); }
+.msh .msh-vr[aria-pressed="true"] .msh-li { background: #f4eee5; color: var(--sp-anthracite); box-shadow: none; }
+.msh .msh-vr[aria-pressed="true"] .msh-use { background: #f4eee5; color: var(--sp-ink); }
+.msh .msh-vr[aria-pressed="true"]:focus-visible { outline-color: #c9836f; }
+.msh .msh-vr.is-retired { opacity: .85; }
+
+/* the open item: in place, full width, under the grid */
+.msh .msh-open { margin-top: 16px; scroll-margin-top: 16px; }
+.msh .msh-open-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.msh .msh-x { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 10px; border: 0; border-radius: 17px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .3); font: 600 14px/1 var(--sp-serif); cursor: pointer; }
+.msh .msh-x:hover { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
+.msh .msh-x svg { width: 14px; height: 14px; }
+.msh .msh-x span { font: inherit !important; }
+
+/* a notice at the top of a shelf keeps its own page's look; only its spacing is the shelf's */
+.msh .msh-body > .ql7-nq, .msh .msh-body > .msh-notice { margin: 0 0 16px; }

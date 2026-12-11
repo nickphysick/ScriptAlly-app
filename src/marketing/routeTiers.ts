@@ -37,6 +37,8 @@ export const WORKSPACE_PATHS = new Set([
   "/materials/letters",
   // Synopses v1 (9 Dec): the Materials section's Synopses page.
   "/materials/synopses",
+  // Materials shelves v1 (11 Dec): the Materials page, four shelves.
+  "/materials/library",
   // Your notes v1 (9 Nov): the founding writer's notes, under More › Founding writer.
   "/your-notes",
   "/account", "/plans", "/help",

@@ -66,6 +66,7 @@ import "./v6/qlv6.css";
 import "./v7/qlv7.css";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { holdInPlace, revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
+import { Shelf, type ShelfHost } from "../materials/library/Shelf";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
 /** The explainer card's words (v7, final) */
@@ -106,7 +107,12 @@ function usePortHeight(el: React.RefObject<HTMLDivElement | null>, active: boole
 type Pop = { kind: "att"; q: Query; anchor: HTMLElement };
 type Journey = { kind: "new"; n: number } | { kind: "pick"; n: number };
 
-export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
+/**
+ * Materials shelves v1 (11 Dec; brief 2): with `shelf`, this page draws the Query letters SHELF of the Materials page
+ * (`/materials/library`) instead of itself — the count, the cards and the open letter in place — through every one of
+ * its own derivations, writers and journeys, unchanged. Without it, the page is as it was (now unrouted).
+ */
+export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = ({ active = true, shelf }) => {
   const db = useScriptAllyDb();
   const {
     manuscripts, packages, queries, activities, agents, versions, collectionsReady,
@@ -190,6 +196,9 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     clearToasts?.(QL_TOAST);
     setJourney({ kind, n: ++journeyN.current });
   };
+  /* the Materials page's "+ Add material" and `?new=letters` ask for a new letter */
+  const addSignal = shelf?.addSignal ?? 0;
+  useEffect(() => { if (addSignal > 0) openJourney("new"); }, [addSignal]); // eslint-disable-line react-hooks/exhaustive-deps
   /* choosing a letter brings the fitted workspace into view (the ref's reveal()) */
   const select = (id: string) => { setSelId(id); requestAnimationFrame(() => revealWorkspace(dkRef.current)); };
 
@@ -511,6 +520,37 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
     "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint,
   } as React.CSSProperties;
 
+  /* ── Materials shelves v1: the shelf ── */
+  const journeysEl = (
+    <>
+      {journey?.kind === "new" ? (
+        <JourneyPanel label="A new letter" data="new">
+          <NewLetterPanel key={journey.n} first={n === 0} names={letters.map((l) => l.versionName)} comps={compOptions}
+            onSave={saveNew} onUndo={undoNew}
+            renderCard={(id) => { const l = byId(id); return l ? <div className="ql6p"><LetterRow row={rowOf(l)} inUse={created.current.get(id)?.setUse ?? false} selected={false} still /></div> : null; }}
+            firstNote={(id) => { const c = firstNotes.current.get(id); return c ? firstLetterNote(c) : null; }}
+            inUseAfter={(id) => created.current.get(id)?.setUse ?? false}
+            onAgain={() => openJourney("new")}
+            onClose={() => setJourney(null)}
+            onDone={(id) => { setJourney(null); setSelId(id); }} />
+        </JourneyPanel>
+      ) : journey?.kind === "pick" ? (
+        <JourneyPanel label="Pick the letters" data="pick">
+          <PickPanel key={journey.n} queries={unpicked} agents={agents as Agent[]} letters={ordered}
+            onSave={savePicks} onUndo={undoPicks} onClose={() => setJourney(null)} />
+        </JourneyPanel>
+      ) : null}
+    </>
+  );
+  if (shelf) {
+    return (
+      <>
+        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading ? null : () => openJourney("new")} />
+        {journeysEl}
+      </>
+    );
+  }
+
   return (
     <div ref={pageRef} className={`ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-ql="page" data-ql5-state={loading ? "loading" : n === 0 ? "day-one" : n === 1 ? "one" : "many"}>
       <MaterialsPageHeader
@@ -551,23 +591,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean }> = ({ active = true
       <input ref={fileRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql5="file-input" onChange={(e) => void onFile(e.target.files?.[0])} />
       <input ref={lfRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql6="lf-input" onChange={(e) => void onLetterFile(e.target.files?.[0])} />
 
-      {journey?.kind === "new" ? (
-        <JourneyPanel label="A new letter" data="new">
-          <NewLetterPanel key={journey.n} first={n === 0} names={letters.map((l) => l.versionName)} comps={compOptions}
-            onSave={saveNew} onUndo={undoNew}
-            renderCard={(id) => { const l = byId(id); return l ? <div className="ql6p"><LetterRow row={rowOf(l)} inUse={created.current.get(id)?.setUse ?? false} selected={false} still /></div> : null; }}
-            firstNote={(id) => { const c = firstNotes.current.get(id); return c ? firstLetterNote(c) : null; }}
-            inUseAfter={(id) => created.current.get(id)?.setUse ?? false}
-            onAgain={() => openJourney("new")}
-            onClose={() => setJourney(null)}
-            onDone={(id) => { setJourney(null); setSelId(id); }} />
-        </JourneyPanel>
-      ) : journey?.kind === "pick" ? (
-        <JourneyPanel label="Pick the letters" data="pick">
-          <PickPanel key={journey.n} queries={unpicked} agents={agents as Agent[]} letters={ordered}
-            onSave={savePicks} onUndo={undoPicks} onClose={() => setJourney(null)} />
-        </JourneyPanel>
-      ) : null}
+      {journeysEl}
     </div>
   );
 };

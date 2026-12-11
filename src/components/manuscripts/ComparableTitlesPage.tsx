@@ -124,6 +124,7 @@ import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
 import { SidePanel } from "../shell/SidePanel";
 import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
+import { Shelf, type ShelfHost } from "../materials/library/Shelf";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
@@ -133,13 +134,19 @@ export const COVER_DELETE_AFTER = 6500;
 /** a comp a sent letter mentions cannot be removed (the edit drawer's words, also the panel's Remove) */
 export const REMOVE_BLOCKED = "You can’t remove this comp because a letter you’ve sent mentions it.";
 
+/**
+ * Materials shelves v1 (11 Dec; brief 2): with `shelf`, this page draws the Comparable titles SHELF of the Materials page
+ * (`/materials/library`) — the count, the cards, the comp's built detail view in place, "How it works" beside the
+ * heading — through its own rows, matches, writers and journeys, unchanged. Without it, the page is as it was (unrouted).
+ */
 export const ComparableTitlesPage: React.FC<{
   onNavigate?: (tab: string, subPageName?: string, opts?: { manuscriptId?: string }) => void;
-}> = ({ onNavigate }) => {
+  shelf?: ShelfHost;
+}> = ({ onNavigate, shelf }) => {
   const { currentUser, manuscripts, versions, packages, queries, activities, agents, updateManuscript, updateVersion, addVersion, deleteVersion, collectionsReady, updateUserPaths } = useScriptAllyDb();
   const { showToast } = useToast();
   const location = useLocation();
-  const routeActive = location.pathname === COMPS_ROUTE;
+  const routeActive = shelf ? shelf.active : location.pathname === COMPS_ROUTE;
 
   /* ⚠️ EVERY HOOK ABOVE THE FIRST EARLY RETURN. */
   const [show, setShow] = useState<Show46>("all");
@@ -244,6 +251,13 @@ export const ComparableTitlesPage: React.FC<{
   }, [anyLayer]);
   const openAddRef = useRef(openAdd);
   openAddRef.current = openAdd;
+  /* the Materials page's "+ Add material" and `?new=comps` ask for a new comp */
+  const addSignal = shelf?.addSignal ?? 0;
+  useEffect(() => {
+    if (addSignal <= 0) return;
+    /* "+ Add a comp"'s own rule: at the ceiling it says so instead of opening */
+    if (compsRef.current.length >= MAX_COMPS) showToast({ message: FULL_LINE57 }); else openAddRef.current();
+  }, [addSignal]); // eslint-disable-line react-hooks/exhaustive-deps
   const overlayRef = useRef(false);
   overlayRef.current = anyLayer;
 
@@ -575,57 +589,9 @@ export const ComparableTitlesPage: React.FC<{
   /* the Dashboard's band colours, as Query letters and Versions pass them (lib/stageColours) */
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
-  return (
-    <WorkspacePageGrid className="cp57-wpg" scrollLabel="Comparable titles" masthead={null}>
-      {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
-          its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
-      <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
-        {/* Only a writer with no manuscript at all still gets the plain header's title (there is nothing to list). */}
-        {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
-        {/* v69: the page heading (the page's only visible h1), the tabs row, the workspace card, the table, the Scout.
-            v78: day one is this same page (no tabs, the card's header says there are none yet, a dashed card and two
-            pale ones, no table); the slim bar shows once the heading has scrolled away. */}
-        {empty || listed ? (
-          <>
-            <CompsSlim78 label={empty ? ADD_FIRST78 : ADD_COMP57} onAdd={addComp} />
-            <CompsHeading69 onAdd={addComp} label={empty ? ADD_FIRST78 : ADD_COMP57} />
-            <CompsTabs69 tabs={empty ? [] : tabs} tab={tab} onTab={setShow} onHow={() => setHow(true)} />
-            <Workspace69 shown={shownItems.length} total={items.length} find={find} findRef={findRef} onFind={setFind}
-              group={group} onGroup={setGroup} sort={sort} onSort={setSort} zero={empty}
-              notice={listed && notice ? (
-                <div className="cp69-n-row" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
-                  <i aria-hidden="true" />
-                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST78}</p>
-                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
-                </div>
-              ) : null}>
-              {empty ? (
-                <div className="cp69-grid" data-cp="day-one">
-                  <button type="button" className="cp69-kc cp69-gho cp78-first" data-cp="add-tile" data-first="" data-cx-key="add-tile" onClick={addComp}>{I57.plus}<b>{ADD_FIRST_CARD78}</b></button>
-                  {[0, 1].map((n) => (
-                    <div key={n} className="cp69-kc cp78-gk" aria-hidden="true" data-cp="ghost-card">
-                      <span className="cp69-kc-t"><i className="cp78-gk-d" /><span className="cp78-gk-l"><i style={{ width: "62%" }} /><i style={{ width: "40%" }} /></span><i className="cp78-gk-r" /></span>
-                      <i className="cp78-gk-b" style={{ width: "46%" }} /><i className="cp78-gk-b" style={{ width: "78%" }} />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <CompsLibrary57
-                  groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
-                  results={resultsByKey}
-                  onOpen={openDetail}
-                  onAdd={tab === "all" && !find.trim() && !full ? openAdd : null}
-                />
-              )}
-            </Workspace69>
-            {listed ? <CompsPerf69 items={items} results={resultsByKey} onOpen={openDetail} /> : null}
-            <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
-          </>
-        ) : null}
-        {/* v78.1: the slim footer Versions shows (versions/v15/V15Foot, used as it is; its look here is comps78.css) */}
-        {empty || listed ? <V15Foot onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
-      </div>
-
+  /* ── Materials shelves v1: the shelf ── */
+  const layersEl = (
+    <>
       {activeMs && (
         <>
           <CompDrawer
@@ -690,6 +656,69 @@ export const ComparableTitlesPage: React.FC<{
           />
         </>
       )}
+    </>
+  );
+  if (shelf) {
+    return (
+      <>
+        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp} />
+        {layersEl}
+      </>
+    );
+  }
+
+  return (
+    <WorkspacePageGrid className="cp57-wpg" scrollLabel="Comparable titles" masthead={null}>
+      {/* ⚠️ v57: the root borrows Query letters' classes (`.ql5p.ql5s.ql6p.ql7p`), as Versions v11 does: the cool ground and
+          its watermark (qlv5.css), the tab's colour (inkShell.css reads `.ql5p`), the notice and the v7 parts (qlv7.css) */}
+      <div className={`cp46 cp57 ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} style={bands} data-cpv="page" data-cp="page" data-state={loading ? "loading" : empty ? "empty" : listed ? "listed" : "none"} ref={pageRef}>
+        {/* Only a writer with no manuscript at all still gets the plain header's title (there is nothing to list). */}
+        {!loading && !activeMs ? <MaterialsPageHeader title={COMPS_TITLE57} line={null} attrs={{ "data-cp": "header" }} primary={null} /> : null}
+        {/* v69: the page heading (the page's only visible h1), the tabs row, the workspace card, the table, the Scout.
+            v78: day one is this same page (no tabs, the card's header says there are none yet, a dashed card and two
+            pale ones, no table); the slim bar shows once the heading has scrolled away. */}
+        {empty || listed ? (
+          <>
+            <CompsSlim78 label={empty ? ADD_FIRST78 : ADD_COMP57} onAdd={addComp} />
+            <CompsHeading69 onAdd={addComp} label={empty ? ADD_FIRST78 : ADD_COMP57} />
+            <CompsTabs69 tabs={empty ? [] : tabs} tab={tab} onTab={setShow} onHow={() => setHow(true)} />
+            <Workspace69 shown={shownItems.length} total={items.length} find={find} findRef={findRef} onFind={setFind}
+              group={group} onGroup={setGroup} sort={sort} onSort={setSort} zero={empty}
+              notice={listed && notice ? (
+                <div className="cp69-n-row" data-cp="notice" data-letter={notice.letterId} data-n={notice.queries}>
+                  <i aria-hidden="true" />
+                  <p><b>{noticeLead57(notice.name, notice.queries)}</b> {NOTICE_REST78}</p>
+                  <button type="button" className="cp69-lk" data-cp="notice-go" data-cx-key="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
+                </div>
+              ) : null}>
+              {empty ? (
+                <div className="cp69-grid" data-cp="day-one">
+                  <button type="button" className="cp69-kc cp69-gho cp78-first" data-cp="add-tile" data-first="" data-cx-key="add-tile" onClick={addComp}>{I57.plus}<b>{ADD_FIRST_CARD78}</b></button>
+                  {[0, 1].map((n) => (
+                    <div key={n} className="cp69-kc cp78-gk" aria-hidden="true" data-cp="ghost-card">
+                      <span className="cp69-kc-t"><i className="cp78-gk-d" /><span className="cp78-gk-l"><i style={{ width: "62%" }} /><i style={{ width: "40%" }} /></span><i className="cp78-gk-r" /></span>
+                      <i className="cp78-gk-b" style={{ width: "46%" }} /><i className="cp78-gk-b" style={{ width: "78%" }} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <CompsLibrary57
+                  groups={groups} shownCount={shownItems.length} group={group} tabId={`cp67-tab-${tab}`}
+                  results={resultsByKey}
+                  onOpen={openDetail}
+                  onAdd={tab === "all" && !find.trim() && !full ? openAdd : null}
+                />
+              )}
+            </Workspace69>
+            {listed ? <CompsPerf69 items={items} results={resultsByKey} onOpen={openDetail} /> : null}
+            <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
+          </>
+        ) : null}
+        {/* v78.1: the slim footer Versions shows (versions/v15/V15Foot, used as it is; its look here is comps78.css) */}
+        {empty || listed ? <V15Foot onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
+      </div>
+
+      {layersEl}
     </WorkspacePageGrid>
   );
 };

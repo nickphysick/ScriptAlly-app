@@ -47,6 +47,7 @@ import { useScriptAllyDb } from "../../lib/db";
 import { Syn1Perf } from "./Syn1Perf";
 import { EXPLAINER_ART } from "../letters/QueryLettersPage";
 import { Syn1Drawer, type SynDrawer } from "./Syn1Drawer";
+import { Shelf, type ShelfHost } from "../materials/library/Shelf";
 import "../packages/v26/pk40.generated.css";
 import "../packages/v26/pk26.css";
 import "../packages/v41/pk41.css";
@@ -69,7 +70,12 @@ const tabId = (v: ListView) => `syn1-tab-${v}`;
 const PANEL_ID = "syn1-panel";
 const HELP_FILE = I6.file;
 
-export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActive = true }) => {
+/**
+ * Materials shelves v1 (11 Dec; brief 2): with `shelf`, this page draws the Synopses SHELF of the Materials page
+ * (`/materials/library`) — the live synopses' count, their cards, the open synopsis in place — through its own rows
+ * (lib/synopsesV1 `synRows`), writers and slide-in, unchanged. Without it, the page is as it was (now unrouted).
+ */
+export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = ({ active: routeActive = true, shelf }) => {
   const model = usePk26Model();
   const d = usePk62(model);
   const { activeMs, msId, msPkgs, msQueries, collectionsReady } = model;
@@ -112,7 +118,8 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
   useEffect(() => {
     if (!routeActive) return;
     const q = new URLSearchParams(location.search);
-    if (q.get("new") === "1") setDrawer({ m: "new" });
+    /* on the Materials page `?new=` is the page's own (it bumps `shelf.addSignal`) */
+    if (!shelf && q.get("new") === "1") setDrawer({ m: "new" });
     const s = q.get("syn");
     if (s) setPending(s);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -122,6 +129,10 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
     open(pending, true);
     setPending(null);
   }, [pending, rows]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* the Materials page's "+ Add material" and `?new=synopses` ask for a new synopsis */
+  const addSignal = shelf?.addSignal ?? 0;
+  useEffect(() => { if (addSignal > 0) setDrawer({ m: "new" }); }, [addSignal]);
 
   const rowFor = (id: string) => model.synopsesAll.find((m) => m.id === id) ?? null;
   const onCopy = async (r: Y.SynRow) => {
@@ -145,6 +156,20 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
   };
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
   const ready = !!activeMs && collectionsReady;
+
+  /* ── Materials shelves v1: the shelf ── */
+  const drawerEl = (
+    <Syn1Drawer view={routeActive ? drawer : null} model={model} rows={rows} versionsOf={(id) => model.synopsesAll.find((m) => m.id === id) ?? null}
+      onClose={() => setDrawer(null)} onMade={(id) => { setView("live"); setCurId(id); }} />
+  );
+  if (shelf) {
+    return (
+      <>
+        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null} />
+        {drawerEl}
+      </>
+    );
+  }
 
   return (
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Synopses" masthead={null}>
@@ -213,8 +238,7 @@ export const SynopsesPage: React.FC<{ active?: boolean }> = ({ active: routeActi
           <Syn1Perf rows={rows} rowsById={model.rowsById} agents={agentById} openId={cur?.id ?? null} onOpen={(id) => open(id, true)} />
         </div>
       </div>
-      <Syn1Drawer view={routeActive ? drawer : null} model={model} rows={rows} versionsOf={(id) => model.synopsesAll.find((m) => m.id === id) ?? null}
-        onClose={() => setDrawer(null)} onMade={(id) => { setView("live"); setCurId(id); }} />
+      {drawerEl}
     </WorkspacePageGrid>
   );
 };

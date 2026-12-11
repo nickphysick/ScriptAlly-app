@@ -73,6 +73,8 @@ import { closeAgentCard } from "./lib/agentCardStore";
 import { PhoneSectionLanding, phoneSectionFor } from "./components/phone/PhoneSectionLanding";
 import { desktopV5Redirect, phoneV5Redirect } from "./lib/phoneV5";
 import { MaterialsRoute } from "./components/phone/v5/MaterialsV5";
+import { MaterialsLibraryPage } from "./components/materials/library/MaterialsLibraryPage";
+import { LIBRARY_PATH } from "./lib/materialsLibrary";
 import { PhoneMaterialsHost } from "./components/phone/materials/PhoneMaterialsHost";
 import { StatusDotDemo } from "./components/StatusDotDemo";
 import { PlansPage } from "./components/PlansPage";
@@ -664,6 +666,9 @@ function AppContent() {
   const materialsOverview = routeBase(path) === "/materials" && !isPhoneNow;
   /* Synopses v1 (9 Dec): its own Materials page on a computer; on a phone `/materials/*` stays the dock's Materials tab */
   const materialsSynopses = path === "/materials/synopses" && !isPhoneNow;
+  /* Materials shelves v1 (11 Dec): the Materials page — four shelves — on a computer; on a phone `/materials/*` stays the
+     dock's Materials tab */
+  const materialsLibrary = path === LIBRARY_PATH && !isPhoneNow;
   const manuscriptsVersions = path === "/manuscripts/versions";
 
   return (
@@ -805,8 +810,12 @@ function AppContent() {
         {/* Sidebar materials v1 (6 Nov) — the Materials section's own route. Query letters is a placeholder until the
             Query letters pack; Comparable titles and Submission packages keep their old addresses. */}
         {/* Phone app v5: below 768px `/materials` is the dock's Materials tab (MaterialsRoute chooses by width) */}
-        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview && !materialsSynopses}>
-          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview && !materialsSynopses} /></MaterialsLock></MaterialsRoute>
+        <StagePage name="materials" active={routeKey === "materials" && !materialsOverview && !materialsSynopses && !materialsLibrary}>
+          <MaterialsRoute><MaterialsLock page="letters"><QueryLettersPage active={routeKey === "materials" && !materialsOverview && !materialsSynopses && !materialsLibrary} /></MaterialsLock></MaterialsRoute>
+        </StagePage>
+        {/* Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, brief 2): the Materials page, four shelves */}
+        <StagePage name="materials-library" active={materialsLibrary}>
+          <MaterialsLock page="letters"><MaterialsLibraryPage active={materialsLibrary} onNavigate={handleNavigate} /></MaterialsLock>
         </StagePage>
         {/* Synopses v1 (9 Dec; design-refs/packages-synopses-v69/, the Synopses tab): the same gate as Query letters */}
         <StagePage name="synopses" active={materialsSynopses} layout="fill" clip>

@@ -133,6 +133,10 @@ export interface User {
        written ONLY by its dotted-path builders (lib/contactPrefs). `later` keys are
        "{agentId}:{gap}" → "YYYY-MM-DD"; `settled` holds "{agentId}:reply" ("Say it's not stated"). */
     contacts?: { later?: Record<string, string>; settled?: string[]; wishlistEvery?: number; wishlistNextOn?: string };
+    /* Materials shelves v1 (11 Dec): the Materials page's shelves the writer has folded shut — shelf keys ("letters",
+       "comps", "synopses", "supplementary"). Absent: all open. The same unconstrained map, one leaf, NO rules change.
+       Read through lib/materialsLibrary `shutShelvesOf` (total). */
+    materials?: { shut?: string[] };
     /* Submission packages v41 — the founding writer strip's dismissal, on the user so it stays hidden on every device;
        the same unconstrained map, NO rules change, written as one leaf (lib/packagesV41 FOUNDING_NOTE_PATH) */
     packages?: { foundingNoteHidden?: boolean };
