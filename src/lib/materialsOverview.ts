@@ -25,7 +25,10 @@ import { sampleOfMaterials } from "./sentSample";
 import { dayOfStored, isMore, isReply, versionsModel } from "./versionsV2";
 import { agentInitials, agentPrimary, agentSecondary } from "./agentDisplay";
 import { ageDisplay, mainGenre } from "./manuscriptV29";
-import { extrasOf } from "./packagesV26";
+import { extrasOf, packageExtras } from "./packagesV26";
+import { resolveActivePackage } from "./packageMetrics";
+import { inUseId } from "./versionsV2";
+import { formatDate } from "./dates";
 
 /* ══ results ════════════════════════════════════════════════════════════════════════════════════════════════ */
 
@@ -346,3 +349,230 @@ export function overviewMode(ms: Pick<Manuscript, "id"> | null, queries: readonl
 export const OVERVIEW_LINE_NONE = "Everything you send to agents will live here";
 /** the line under the header's title */
 export const overviewLine = (title: string | null | undefined): string => (title ? `Everything saved for ${title}` : OVERVIEW_LINE_NONE);
+
+/* ══ v4 Phase 3 · up and running ═══════════════════════════════════════════════════════════════════════════════
+   What is in use, the in-use card, Most used, Not in use and the missing counts. Every reader is the one its own page
+   uses: the in-use version `versionsV2.inUseId`, the in-use letter `queryLetters.inUseLetter`, the package
+   `packageMetrics.resolveActivePackage`; a query's version `versionsModel` (resolved), its letter `resolveLetters`, its
+   sample `sampleOfMaterials`, its package `sentRecordOf`. A comparable title goes out with a query when the query's
+   letter names it (`compsInLetter`); a supplementary material when the query's package ticks it — a query records
+   extras no other way. */
+
+export const NONE_IN_USE = "None in use";
+export const NONE_SAVED = "None saved yet";
+export const NOT_SAVED = "Not saved as a package.";
+export const NONE_CHOSEN = "None chosen";
+export const CARD_PACKAGE = "Current package";
+export const CARD_SENDING = "Currently being sent";
+
+export interface RunInput extends OverviewInput {
+  /** the clock, for "last sent this week" */
+  now: number;
+}
+export type StripKey = "versions" | "letters" | "synopsis" | "extras" | "packages";
+export type Strip = { use: string } | { none: typeof NONE_IN_USE | typeof NONE_SAVED };
+export interface CardRow {
+  kind: "version" | "sample" | "letter" | "synopsis" | "supplementary";
+  /** the item, where it has one (the version, the letter, the synopsis, the first extra) */
+  id: string | null;
+  name: string;
+  /** the line after the name ("89,100 words", "mentions two comparable titles"), or "" */
+  sub: string;
+  /** differs from the active package (the card's second form) */
+  changed: boolean;
+  /** nothing of this kind is in use */
+  off: boolean;
+}
+export interface InUseCard {
+  form: "package" | "sending";
+  title: typeof CARD_PACKAGE | typeof CARD_SENDING;
+  /** the active package, and the counted queries sent with it */
+  pkg: { id: string; name: string; sent: number } | null;
+  note: string;
+  rows: CardRow[];
+  /** "Go back to {package}": what the existing setters would set, or null when it cannot be offered */
+  goBack: { id: string; name: string; versionId: string | null; letterId: string | null } | null;
+}
+export type MostKind = "version" | "letter" | "comp" | "sample" | "synopsis";
+export interface MostRow { kind: MostKind; id: string; name: string; n: number; pct: number }
+export type NotKind = "version" | "letter" | "synopsis" | "supplementary" | "package";
+export interface NotRow { kind: NotKind; id: string; name: string; last: string | null }
+export interface Missing { letter: number; version: number; sample: number; ids: string[] }
+export interface Running {
+  inUse: {
+    version: { id: string; name: string } | null;
+    letter: { id: string; name: string } | null;
+    package: { id: string; name: string } | null;
+    synopsis: { id: string; name: string } | null;
+    supplementary: { id: string; name: string }[];
+  };
+  strip: Record<StripKey, Strip>;
+  card: InUseCard;
+  mostUsed: { total: number; line: string; rows: MostRow[] };
+  notInUse: NotRow[];
+  missing: Missing | null;
+}
+
+const WEEK = 7 * 86_400_000;
+/** "last sent this week" within seven days; else the month, and the year when it is not this one */
+export function lastSentLabel(at: number, now: number): string {
+  if (now - at < WEEK) return "last sent this week";
+  const sameYear = new Date(at).getUTCFullYear() === new Date(now).getUTCFullYear();
+  return `last sent in ${formatDate(at, sameYear ? { month: "long", timeZone: "UTC" } : { month: "long", year: "numeric", timeZone: "UTC" })}`;
+}
+export const mostUsedLine = (n: number): string => `What has gone out with the most of your ${plural(n, "query", "queries")}.`;
+const NUM_WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const mentions = (n: number) => (n ? `mentions ${NUM_WORD[n] ?? n} comparable ${n === 1 ? "title" : "titles"}` : "");
+const MOST_ORDER: MostKind[] = ["version", "letter", "comp", "sample", "synopsis"];
+
+export function selectRunning(i: RunInput): Running {
+  const { ms, queries, materials, packages, rows, now } = i;
+  const msId = ms?.id ?? "";
+  const msQueries = ms ? queries.filter((q) => q.manuscriptId === msId) : [];
+  const live = msQueries.filter(counted);
+  const mats = materials.filter((m) => m.manuscriptId === msId);
+  const msPkgs = packages.filter((p) => p.manuscriptId === msId);
+  const livePkgs = msPkgs.filter(isLivePkg);
+  const versionsAll = readVersions(ms);
+  const liveVersions = versionsAll.filter((v) => !v.archived);
+  const vm = versionsModel(ms, msQueries, msPkgs, mats, rows);
+  const resolved = ms ? resolveLetters(msId, msQueries, mats, msPkgs) : new Map();
+  const liveLetters = lettersFor(msId, mats).filter(isLiveLetter);
+  const liveSyn = mats.filter((m) => m.componentType === ComponentType.SYNOPSIS && (m.status ?? "Active") !== "Retired");
+  const extras = extrasOf(ms);
+  const shelf: CompTitle[] = ms ? manuscriptComps(ms) : [];
+  const matOf = (id: string | null | undefined) => (id ? mats.find((m) => m.id === id) ?? null : null);
+  const sampleOf = (q: Query): Sample | null => { const s = sampleOfMaterials(q.materialsWanted); return s && s.unit !== "none" ? s : null; };
+
+  /* ── in use ── */
+  const vId = inUseId(ms, msPkgs);
+  const v = vId ? versionsAll.find((x) => x.id === vId) ?? null : null;
+  const l = inUseLetter(ms, mats, msPkgs);
+  const pkg = ms ? resolveActivePackage(ms, msPkgs as SubmissionPackage[]) : null;
+  const synDoc = pkg ? liveSyn.find((m) => m.id === pkg.synopsisVersionId) ?? null : null;
+  const sups = pkg ? packageExtras(pkg, extras) : [];
+  const inUse: Running["inUse"] = {
+    version: v ? { id: v.id, name: v.name } : null,
+    letter: l ? { id: l.id, name: l.versionName } : null,
+    package: pkg ? { id: pkg.id, name: pkg.packageName } : null,
+    synopsis: synDoc ? { id: synDoc.id, name: synDoc.versionName } : null,
+    supplementary: sups.map((x) => ({ id: x.id, name: x.name })),
+  };
+
+  /* ── the tiles' strips ── */
+  const stripOf = (use: string | null, saved: number): Strip => (use ? { use } : { none: saved ? NONE_IN_USE : NONE_SAVED });
+  const strip: Record<StripKey, Strip> = {
+    versions: stripOf(inUse.version?.name ?? null, liveVersions.length),
+    letters: stripOf(inUse.letter?.name ?? null, liveLetters.length),
+    synopsis: stripOf(inUse.synopsis?.name ?? null, liveSyn.length),
+    extras: stripOf(inUse.supplementary.length ? inUse.supplementary.map((x) => x.name).join(", ") : null, extras.length),
+    packages: stripOf(inUse.package?.name ?? null, livePkgs.length),
+  };
+
+  /* ── the card ── */
+  const vDiff = !!pkg && (pkg.bookVersionId || null) !== (v?.id ?? null);
+  const lDiff = !!pkg && (pkg.queryLetterVersionId || null) !== (l?.id ?? null);
+  const form: InUseCard["form"] = pkg && !vDiff && !lDiff ? "package" : "sending";
+  const credited = pkg ? live.filter((q) => { const r = sentRecordOf(q); return r.how === "package" && r.packageId === pkg.id; }).length : 0;
+  const diffWords = vDiff && lDiff ? "The version and the query letter are" : vDiff ? "The version is" : "The query letter is";
+  const note = form === "package" ? `${plural(credited, "query", "queries")} sent with it`
+    : pkg ? `${NOT_SAVED} ${diffWords} different from ${pkg.packageName}.` : NOT_SAVED;
+  const words = v?.wordCount ? `${v.wordCount.toLocaleString("en-GB")} words` : "";
+  const cardRows: CardRow[] = [
+    { kind: "version", id: v?.id ?? null, name: v?.name ?? NONE_CHOSEN, sub: words, changed: form === "sending" && vDiff, off: !v },
+    { kind: "sample", id: null, name: v ? `Cut from ${v.name} to what each agent asks for` : "Cut to what each agent asks for", sub: "", changed: false, off: false },
+    { kind: "letter", id: l?.id ?? null, name: l?.versionName ?? NONE_CHOSEN, sub: l ? mentions(compsInLetter(shelf, l).length) : "", changed: form === "sending" && lDiff, off: !l },
+    { kind: "synopsis", id: synDoc?.id ?? null, name: synDoc?.versionName ?? NONE_CHOSEN, sub: "", changed: false, off: !synDoc },
+    { kind: "supplementary", id: sups[0]?.id ?? null, name: sups.length ? sups.map((x) => x.name).join(", ") : NONE_CHOSEN, sub: "", changed: false, off: !sups.length },
+  ];
+  /* "Go back" sets what the package holds; it can only be offered when each differing piece names a live one */
+  const pkgV = pkg?.bookVersionId && liveVersions.some((x) => x.id === pkg.bookVersionId) ? pkg.bookVersionId : null;
+  const pkgL = pkg?.queryLetterVersionId && liveLetters.some((x) => x.id === pkg.queryLetterVersionId) ? pkg.queryLetterVersionId : null;
+  const goBack = pkg && form === "sending" && (!vDiff || pkgV) && (!lDiff || pkgL)
+    ? { id: pkg.id, name: pkg.packageName, versionId: pkgV, letterId: pkgL } : null;
+  const card: InUseCard = { form, title: form === "package" ? CARD_PACKAGE : CARD_SENDING, pkg: pkg ? { id: pkg.id, name: pkg.packageName, sent: credited } : null, note, rows: cardRows, goBack };
+
+  /* ── what each counted query carried ── */
+  const pkgOfQ = (q: Query) => { const r = sentRecordOf(q); return r.how === "package" && r.packageId ? msPkgs.find((p) => p.id === r.packageId) ?? null : null; };
+  const synOfQ = (q: Query): string[] => {
+    const r = sentRecordOf(q); const p = pkgOfQ(q);
+    const ids = new Set([...(r.versions ?? []), ...(p?.synopsisVersionId ? [p.synopsisVersionId] : [])]);
+    return [...ids].filter((id) => matOf(id)?.componentType === ComponentType.SYNOPSIS);
+  };
+  const carried = (q: Query) => {
+    const lid = resolved.get(q.id)?.letterId ?? null;
+    const s = sampleOf(q);
+    const p = pkgOfQ(q);
+    return {
+      version: vm.resolved.get(q.id) ?? null,
+      letter: lid,
+      comps: lid ? compsInLetter(shelf, matOf(lid)).map((c) => c.id as string) : [],
+      sample: s ? sampleName(s) : null,
+      synopses: synOfQ(q),
+      extras: p ? (p.extraIds ?? []) : [],
+      pkg: p?.id ?? null,
+    };
+  };
+  const tally = new Map<string, { n: number; last: number }>();
+  const bump = (k: string, at: number) => { const t = tally.get(k) ?? { n: 0, last: 0 }; t.n += 1; t.last = Math.max(t.last, at); tally.set(k, t); };
+  for (const q of live) {
+    const at = sentDay(q, rows);
+    const c = carried(q);
+    if (c.version) bump(`version:${c.version}`, at);
+    if (c.letter) bump(`letter:${c.letter}`, at);
+    for (const id of c.comps) bump(`comp:${id}`, at);
+    if (c.sample) bump(`sample:${c.sample}`, at);
+    for (const id of c.synopses) bump(`synopsis:${id}`, at);
+    for (const id of c.extras) bump(`supplementary:${id}`, at);
+    if (c.pkg) bump(`package:${c.pkg}`, at);
+  }
+
+  /* ── Most used ── */
+  const nameOf = (kind: MostKind, id: string): string => {
+    switch (kind) {
+      case "version": return versionsAll.find((x) => x.id === id)?.name ?? id;
+      case "letter": case "synopsis": return matOf(id)?.versionName ?? id;
+      case "comp": return shelf.find((c) => c.id === id)?.title ?? id;
+      case "sample": return capFirst(id);
+      default: { const unhandled: never = kind; return unhandled; }
+    }
+  };
+  const total = live.length;
+  const most: MostRow[] = [];
+  for (const kind of MOST_ORDER) {
+    let best: { id: string; n: number; last: number } | null = null;
+    for (const [k, t] of tally) {
+      if (!k.startsWith(`${kind}:`)) continue;
+      const id = k.slice(kind.length + 1);
+      if (!best || t.n > best.n || (t.n === best.n && t.last > best.last)) best = { id, ...t };
+    }
+    if (best) most.push({ kind, id: best.id, name: nameOf(kind, best.id), n: best.n, pct: total ? Math.round((best.n / total) * 100) : 0 });
+  }
+  most.sort((a, b) => (b.n - a.n) || (MOST_ORDER.indexOf(a.kind) - MOST_ORDER.indexOf(b.kind)));
+
+  /* ── Not in use ── */
+  const lastOf = (kind: NotKind, id: string) => tally.get(`${kind}:${id}`)?.last ?? 0;
+  const group = (kind: NotKind, items: { id: string; name: string }[], inUseIds: readonly string[]): NotRow[] => items
+    .filter((x) => !inUseIds.includes(x.id))
+    .map((x, i) => ({ x, i, at: lastOf(kind, x.id) }))
+    .sort((a, b) => (b.at - a.at) || (a.i - b.i))
+    .map(({ x, at }) => ({ kind, id: x.id, name: x.name, last: at ? lastSentLabel(at, now) : null }));
+  const notInUse: NotRow[] = [
+    ...group("version", [...liveVersions].sort((a, b) => b.num - a.num).map((x) => ({ id: x.id, name: x.name })), v ? [v.id] : []),
+    ...group("letter", liveLetters.map((x) => ({ id: x.id, name: x.versionName })), l ? [l.id] : []),
+    ...group("synopsis", liveSyn.map((x) => ({ id: x.id, name: x.versionName })), synDoc ? [synDoc.id] : []),
+    ...group("supplementary", extras.map((x) => ({ id: x.id, name: x.name })), inUse.supplementary.map((x) => x.id)),
+    ...group("package", livePkgs.map((x) => ({ id: x.id, name: x.packageName })), pkg ? [pkg.id] : []),
+  ];
+
+  /* ── Queries with materials missing: the two notices' own counts, and the sample the Overview reads ── */
+  const noLetter = ms ? unpickedQueries(msId, msQueries, mats, msPkgs) : [];
+  const noVersion = vm.unrecorded;
+  const noSample = live.filter((q) => !sampleOf(q));
+  const idSet = new Set([...noLetter, ...noVersion, ...noSample].map((q) => q.id));
+  const missing = noLetter.length || noVersion.length || noSample.length
+    ? { letter: noLetter.length, version: noVersion.length, sample: noSample.length, ids: msQueries.filter((q) => idSet.has(q.id)).map((q) => q.id) }
+    : null;
+
+  return { inUse, strip, card, mostUsed: { total, line: mostUsedLine(total), rows: most }, notInUse, missing };
+}

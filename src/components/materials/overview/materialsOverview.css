@@ -574,3 +574,66 @@
    step 4's (the trunk below the outline is the label's half-height longer) */
 .mov .mov-mg { margin-bottom: 44px; }
 .mov .mov-pw + .mov-trunk { height: 98px; }
+
+/* ══ v4 Phase 3 · up and running (the ref's v7: `.ft-u`, `.r2`, `.card`, `.cp`, `.pc`, `.chgd`, `.mur`, `.niu`, `.ni`,
+   `.card.blush`, `.m3`). The ref's values where the app has no token: sand #f7f3ec / #e8e1d6, the fill #e3e9f1, the
+   join line #cfc5b7, the Changed tag's clay #7a3f31 on #f6e5dc, the Never-sent tag #e9e6e0, the blush #f6e5dc / #e6c9ba. ══ */
+.mov .mov-ot-use { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mov .mov-ot-use .mov-use { margin: 0 8px 0 0; vertical-align: 1px; }
+.mov .mov-ot-none { color: #6b6058; }
+.mov .mov-run { display: grid; gap: 22px; }
+.mov .mov-r2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+.mov .mov-r2.is-b { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.mov .mov-r2.is-b.is-one { grid-template-columns: minmax(0, 1fr); }
+.mov .mov-card { min-width: 0; padding: 22px 26px 24px; border-radius: 20px; background: #fff; color: var(--mov-ink); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); }
+.mov .mov-card-h { font-size: 27px !important; line-height: 1.2 !important; }
+.mov .mov-card-p { max-width: 760px; margin: 4px 0 12px; font-size: 16px; color: #5b4f47; }
+.mov .mov-card-none { margin-top: 6px; font-size: 16px; color: var(--mov-body); }
+/* the in-use card: a sand head, five joined rows, the buttons */
+.mov .mov-cp { padding: 0; }
+.mov .mov-cp-h { padding: 22px 24px 20px; border-radius: 20px 20px 0 0; background: #f7f3ec; border-bottom: 1px solid #e8e1d6; }
+.mov .mov-cp-n { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 15.5px; color: #5b4f47; }
+.mov .mov-cp-n svg { flex: none; width: 22px !important; height: 22px !important; color: var(--mov-navy); }
+.mov .mov-cp-n b { margin-right: 4px; font: 400 22px/1.2 var(--sp-type); color: var(--mov-ink); }
+.mov .mov-pcs { padding: 10px 14px 8px; }
+.mov .mov-pc { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 11px 10px; border-radius: 12px; }
+.mov .mov-pc:hover { background: #f7f3ec; }
+.mov .mov-pc:focus-visible, .mov .mov-mur:focus-visible, .mov .mov-ni:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 2px; }
+.mov .mov-d { position: relative; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--mov-navy); color: var(--mov-cream); }
+.mov .mov-d svg { width: 19px !important; height: 19px !important; }
+.mov .mov-pc + .mov-pc::before { content: ""; position: absolute; left: 30px; top: -11px; width: 2px; height: 22px; background: #cfc5b7; }
+.mov .mov-pc-t { min-width: 0; }
+.mov .mov-pc-t b { display: block; font: 400 19px/1.25 var(--sp-type); }
+.mov .mov-pc-t span { display: block; font-size: 15.5px; line-height: 1.35; color: #5b4f47; overflow-wrap: anywhere; }
+.mov .mov-pc.is-off .mov-d { background: #fff; color: #8a7f74; box-shadow: inset 0 0 0 1.5px #cfc5b7; }
+.mov .mov-chgd { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #f6e5dc; color: #7a3f31; box-shadow: inset 0 0 0 1px #dab29f; font: 600 13px/1 var(--sp-serif); }
+.mov .mov-cp-f { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 16px 24px 20px; border-top: 1px solid #ece5da; }
+.mov .mov-cp-f .mov-lnk { min-height: 28px; font-size: 15px; color: var(--mov-navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
+/* Most used: each row filled to its share of the queries */
+.mov .mov-mur { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; margin-top: 8px; padding: 12px 18px; overflow: hidden; border-radius: 12px; background: #fbf9f5; box-shadow: inset 0 0 0 1px #ece5da; }
+.mov .mov-mur::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: #e3e9f1; }
+.mov .mov-mur:hover { box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
+.mov .mov-mur > * { position: relative; min-width: 0; }
+.mov .mov-mur-t b { display: block; font: 400 19px/1.25 var(--sp-type); }
+.mov .mov-mur-t span { display: block; font-size: 15.5px; color: var(--mov-body); overflow-wrap: anywhere; }
+.mov .mov-mur em { font-style: normal; font-size: 15px; color: var(--mov-body); white-space: nowrap; }
+.mov .mov-mur em b { margin-right: 6px; font: 400 32px/1 var(--sp-type); }
+/* Not in use: two columns of rows */
+.mov .mov-niu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mov .mov-ni { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 12px; align-items: center; min-width: 0; padding: 11px 14px; border-radius: 12px; background: #fbf9f5; box-shadow: inset 0 0 0 1px #ece5da; }
+.mov .mov-ni:hover { box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
+.mov .mov-ni .mov-d { grid-row: 1 / 3; width: 38px; height: 38px; background: #fff; color: var(--mov-navy); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .3); }
+.mov .mov-ni .mov-d svg { width: 17px !important; height: 17px !important; }
+.mov .mov-ni b { font: 400 18px/1.25 var(--sp-type); }
+.mov .mov-ni > span:last-child { min-width: 0; font-size: 15px; color: #5b4f47; overflow-wrap: anywhere; }
+.mov .mov-ni u { display: inline-flex; align-items: center; height: 22px; margin-left: 8px; padding: 0 9px; border-radius: 11px; background: #e9e6e0; color: #3d332d; text-decoration: none; font: 600 12.5px/1 var(--sp-serif); vertical-align: 1px; }
+.mov .mov-see-all { margin-top: 12px; min-height: 28px; font-size: 15px; color: var(--mov-navy); text-decoration: underline; text-underline-offset: 3px; }
+/* the missing card: the only blush on the page */
+.mov .mov-card.is-blush { background: #f6e5dc; box-shadow: inset 0 0 0 1px #e6c9ba; }
+.mov .mov-card.is-blush .mov-card-p { color: #3d332d; }
+.mov .mov-m3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 18px; }
+.mov .mov-m3 div { padding: 14px 14px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e6c9ba; }
+.mov .mov-m3 b { display: block; font: 400 42px/1 var(--sp-type); }
+.mov .mov-m3 span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.3; color: #3d332d; }
+@media (max-width: 1100px) { .mov .mov-r2, .mov .mov-r2.is-b { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .mov .mov-niu { grid-template-columns: 1fr; } }

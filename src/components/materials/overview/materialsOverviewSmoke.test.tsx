@@ -45,13 +45,14 @@ describe("/materials (the overview) renders", () => {
 
 /* v2 (design-refs/materials-overview-v2.html): the page's order, and the sample as its own step — never a box inside
    "What goes with it", never inside the package outline. */
+/* v4: up and running reaches the journey through "How everything comes together" (`startHow` here) */
 describe("materials overview v2 — the structure", () => {
-  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage startHow />, "/materials"); };
   const at = (html: string, id: string) => html.indexOf(`data-mov="${id}"`);
 
-  it("draws the tiles, then the steps in the ref's order: 1, 2, the sample, 3, 4, 5", () => {
+  it("draws the steps in the ref's order: 1, 2, the sample, 3, 4, 5 (v4: the journey view has no tiles)", () => {
     const html = seeded();
-    const ids = ["tiles", "s1", "s2", "ss", "s3", "s4", "s5"];
+    const ids = ["s1", "s2", "ss", "s3", "s4", "s5"];
     const pos = ids.map((id) => at(html, id));
     expect(pos.every((x) => x >= 0), JSON.stringify(Object.fromEntries(ids.map((id, i) => [id, pos[i]])))).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
@@ -98,11 +99,13 @@ describe("materials overview v2 — the structure", () => {
 
 /* v3 Phase 1 (design-refs/materials-overview-v3.html): the summary tiles under the header, and the slim bar */
 describe("materials overview v3 — the summary tiles", () => {
-  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage startHow />, "/materials"); };
   const tilesOf = (html: string) => { const a = html.indexOf('data-mov="tiles"'); return html.slice(a, html.indexOf('data-mov="card"', a)); };
 
   it("five tiles in the ref's order, Comparable titles inside Query letters, before the heading", () => {
-    const html = seeded();
+    /* v4: the tiles and the journey together are day one's (the journey view has no tiles) */
+    setActiveManuscript();
+    const html = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] });
     const t = tilesOf(html);
     const order = [...t.matchAll(/data-mov="tile-([a-z]+)"/g)].map((m) => m[1]).filter((k) => k !== "add");
     expect(order).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
@@ -113,7 +116,9 @@ describe("materials overview v3 — the summary tiles", () => {
   });
 
   it("a tile is its icon, its count and its name, then its strip (v4)", () => {
-    const t = tilesOf(seeded());
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    const t = html.slice(html.indexOf('data-mov="tiles"'), html.indexOf('data-mov="running"'));
     for (const w of ["to pick", "mov-flag", "mov-use"]) expect(t, w).not.toContain(w);
     expect(t.match(/class="mov-ot-i"/g)?.length).toBe(6);
     expect(t.match(/class="mov-ot-n"/g)?.length).toBe(6);
@@ -206,7 +211,7 @@ describe("materials overview v3 — the summary tiles", () => {
 describe("materials overview v2 — the step navigator", () => {
   it("lists 1, 2, the sample's ring, 3, 4, 5, each naming its step", () => {
     setActiveManuscript();
-    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    const html = renderPageSeeded(<MaterialsOverviewPage startHow />, "/materials");
     const at = html.lastIndexOf("<nav", html.indexOf('data-mov="jnav"'));
     const nav = html.slice(at, html.indexOf("</nav>", at));
     expect(nav).toContain('aria-label="Steps on this page"');
@@ -410,5 +415,42 @@ describe("Versions opens its New version panel from ?new=1 (the Overview's Add a
     expect(effect).toContain('sp.delete("new")');
     expect(effect).toContain("{ replace: true }");
     expect(effect).toContain("openNew(null)");
+  });
+});
+
+/* v4 Phase 3 (brief 3 §3): up and running */
+import { MOST_USED, NOT_IN_USE, MISSING_TITLE, CHANGE_PACKAGE, SAVE_AS_PACKAGE } from "./MaterialsOverviewPage";
+describe("materials overview v4 — up and running", () => {
+  const running = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  it("the tiles, then the in-use card beside Most used, then Not in use; no journey", () => {
+    const html = running();
+    expect(html).toContain('data-mov-state="running"');
+    const at = (k: string) => html.indexOf(`data-mov="${k}"`);
+    expect(at("tiles")).toBeGreaterThan(0);
+    expect(at("in-use")).toBeGreaterThan(at("tiles"));
+    expect(at("most-used")).toBeGreaterThan(at("in-use"));
+    expect(at("not-in-use")).toBeGreaterThan(at("most-used"));
+    expect(html).toContain(`>${MOST_USED}<`);
+    expect(html).toContain(`>${NOT_IN_USE}<`);
+    expect(html).not.toContain('data-mov="s1"');
+    expect(html).not.toContain('data-mov="jnav"');
+  });
+  it("the in-use card has five rows in order, and its form's buttons", () => {
+    const html = running();
+    const card = html.slice(html.indexOf('data-mov="in-use"'), html.indexOf('data-mov="most-used"'));
+    expect([...card.matchAll(/data-mov="in-use-row" data-kind="([a-z]+)"/g)].map((m) => m[1])).toEqual(["version", "sample", "letter", "synopsis", "supplementary"]);
+    const form = /data-form="([a-z]+)"/.exec(card)![1];
+    if (form === "package") expect(card).toContain(`>${CHANGE_PACKAGE}<`);
+    else expect(card).toContain(`>${SAVE_AS_PACKAGE}<`);
+  });
+  it("every tile strip says what is in use, or None in use / None saved yet", () => {
+    const html = running();
+    const t = html.slice(html.indexOf('data-mov="tiles"'), html.indexOf('data-mov="running"'));
+    expect((t.match(/data-mov="strip-use"/g)?.length ?? 0) + (t.match(/data-mov="strip-none"/g)?.length ?? 0)).toBe(5);
+  });
+  it("the missing card is the only blush, and shows only with a count above nought", () => {
+    const html = running();
+    expect(html.match(/is-blush/g)?.length ?? 0).toBeLessThanOrEqual(1);
+    if (html.includes(MISSING_TITLE)) expect(html).toContain('data-mov="see-these"');
   });
 });

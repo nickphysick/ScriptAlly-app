@@ -34,8 +34,14 @@ import { PACKAGES_PATH } from "../../../lib/packagesRoute";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import { ADD_MENU, SHELVES, NEW_PARAM, LIBRARY_PATH, type ShelfKey } from "../../../lib/materialsLibrary";
+import { queriesForIds } from "../../../lib/queriesFilterParam";
+import { setInUse, versionSnapshot } from "../../../lib/bookVersions";
+import { deleteField } from "firebase/firestore";
+import { useToast } from "../../toast/ToastProvider";
+import { versionsLocked } from "../../versions/VersionsV2Page";
 import {
-  compsLine, overviewLine, overviewMode, pickLine, selectMaterialsOverview,
+  compsLine, overviewLine, overviewMode, pickLine, selectMaterialsOverview, selectRunning,
+  type CardRow, type MostKind, type NotKind, type Running,
   type LatestQuery, type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
@@ -115,6 +121,30 @@ export const ADD_MANUSCRIPT = "+ Add your manuscript";
 export const HOW_BUTTON = "How everything comes together";
 export const BACK_BUTTON = "Back to what\u2019s saved";
 export const howLine = (title: string): string => `How it all fits together for ${title}`;
+
+/* ══ v4 Phase 3 · up and running: the words ══ */
+export const MOST_USED = "Most used";
+export const NOT_IN_USE = "Not in use";
+export const NOT_IN_USE_LINE = "Saved, but not part of what\u2019s going out now.";
+export const MISSING_TITLE = "Queries with materials missing";
+export const MISSING_LINE = "Queries you\u2019ve logged that don\u2019t say which of these went with them.";
+export const MISSING_WORDS = { letter: "with no query letter", version: "with no version", sample: "with no sample" } as const;
+export const SEE_THESE = "See these queries";
+/** the Query Centre's chip for the missing queries (`queriesForIds`' `from`) */
+export const MISSING_CHIP = "With materials missing";
+export const NOT_IN_USE_SHOWN = 8;
+export const SEE_ALL = "See all";
+export const NEVER_SENT = "Never sent";
+export const CHANGED = "Changed";
+export const CHANGE_PACKAGE = "Change package";
+export const SAVE_AS_PACKAGE = "Save as a package";
+export const goBackLabel = (name: string): string => `Go back to ${name}`;
+export const ALL_IN_USE = "Everything saved is in use.";
+export const NOTHING_RECORDED = "None of these queries records a version, letter, comparable title, sample or synopsis yet.";
+export const TYPE_WORD: Record<CardRow["kind"] | MostKind | NotKind, string> = {
+  version: "Version", sample: "Sample", letter: "Query letter", synopsis: "Synopsis", supplementary: "Supplementary",
+  comp: "Comparable title", package: "Package",
+};
 
 /* where each box goes */
 export const GO = {
@@ -396,7 +426,10 @@ export const MaterialsOverviewPage: React.FC<{
   active?: boolean;
   /** the app's navigation, for "+ Add your manuscript" (App.tsx's "Add a manuscript" door) */
   onNavigate?: (tab: string, subPageName?: string) => void;
-}> = ({ active = true, onNavigate }) => {
+  /** open up and running on "How everything comes together" (the render tests' way into the journey with a writer's
+   *  own things in it; the app never passes it) */
+  startHow?: boolean;
+}> = ({ active = true, onNavigate, startHow = false }) => {
   const db = useScriptAllyDb();
   const { manuscripts, versions, packages, queries, agents, activities, collectionsReady } = db;
   const location = useLocation();
@@ -413,11 +446,28 @@ export const MaterialsOverviewPage: React.FC<{
      arrays drew Day one over a real account mid-load). Both must hold; absent (test contexts), `collectionsReady` alone. */
   const loading = !collectionsReady || db.materialsReady === false;
   const go = (path: string) => () => navigate(path);
+  /* v4 Phase 3: what is in use, Most used, Not in use, the missing counts (lib/materialsOverview `selectRunning`) */
+  const run: Running = useMemo(
+    () => selectRunning({ ms, queries: msQueries, materials: versions, packages, agents: agents as Agent[], rows, now: Date.now() }),
+    [ms, msQueries, versions, packages, agents, rows],
+  );
+  const { showToast } = useToast();
   /* v4: which state shows (day one until the manuscript's first logged query), and up and running's "How everything
      comes together", which opens the journey with the writer's own things in it */
   const mode = overviewMode(ms, queries as Query[]);
-  const [how, setHow] = useState(false);
+  const [how, setHow] = useState(startHow);
   useEffect(() => { if (!active) setHow(false); }, [active]);
+  const howView = how && mode === "running";
+  /* the view changes in place: start it at the top of the page */
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !active) return;
+    const sc = scrollerOf(el);
+    (sc ?? window).scrollTo({ top: 0 });
+  }, [howView]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [allNotInUse, setAllNotInUse] = useState(false);
+  useEffect(() => { if (!active) setAllNotInUse(false); }, [active]);
 
   /* the Add menu */
   const [addOpen, setAddOpen] = useState(false);
@@ -563,7 +613,12 @@ export const MaterialsOverviewPage: React.FC<{
     {id === "s4" && pkgGate ? <span className="mov-gate" data-mov="package-gate">{PACKAGE_GATE}</span> : null}
   </>) : null);
   /* the tiles' strips: on day one their adds (Phase 3 fills up and running's) */
-  const tileStrip = (k: StripTile): React.ReactNode => (!showAdds ? null :
+  const tileStrip = (k: StripTile): React.ReactNode => mode === "running" ? (() => {
+    const st = run.strip[k];
+    return "use" in st
+      ? <span className="mov-ot-use" data-mov="strip-use"><InUse />{st.use}</span>
+      : <span className="mov-ot-none" data-mov="strip-none">{st.none}</span>;
+  })() : (!showAdds ? null :
     <span className="mov-ot-adds">
       {TILE_ADDS[k].map((a) => <button key={a} type="button" className="mov-lnk mov-ot-add" data-mov="tile-add" data-k={a} onClick={() => runAdd(a)}>+ {ADD_LABEL[a]}</button>)}
     </span>
@@ -744,12 +799,132 @@ export const MaterialsOverviewPage: React.FC<{
     </section>
   );
 
+  /* ── v4 Phase 3 · up and running: the in-use card (5 of 12) beside Most used (7 of 12); Not in use (7) beside the
+     missing card (5), which shows only when one of its counts is above nought ── */
+  const rowPath = (kind: CardRow["kind"] | MostKind | NotKind, id: string | null): string => {
+    switch (kind) {
+      case "version": case "sample": return GO.versions;
+      case "letter": return GO.letters;
+      case "comp": return GO.comps;
+      case "synopsis": return id ? `${LIBRARY_PATH}?syn=${encodeURIComponent(id)}#synopses` : GO.synopsis;
+      case "supplementary": return GO.extras;
+      case "package": return GO.packages;
+      default: { const unhandled: never = kind; return unhandled; }
+    }
+  };
+  const kindIcon = (kind: CardRow["kind"] | MostKind | NotKind) =>
+    kind === "version" ? IC.vers : kind === "sample" ? IC.chap : kind === "letter" ? IC.letter : kind === "synopsis" ? IC.syn
+      : kind === "supplementary" ? IC.bio : kind === "comp" ? IC.comps : IC.pkg;
+  const card = run.card;
+  /* "Go back to {package}": the setters Versions and Query letters use (`setInUse` through writeVersionChange; the
+     manuscript's `inUseLetterId`), both put back by one Undo. Versions keeps its own gate: locked, it is not offered
+     when the version would have to change. */
+  const vLocked = versionsLocked(db.entitlement);
+  const goBack = card.goBack && !(vLocked && card.goBack.versionId && card.goBack.versionId !== run.inUse.version?.id) ? card.goBack : null;
+  const [goingBack, setGoingBack] = useState(false);
+  const onGoBack = async () => {
+    if (!goBack || !ms || goingBack) return;
+    setGoingBack(true);
+    const beforeV = versionSnapshot(ms);
+    const beforeL = ms.inUseLetterId;
+    const failed = () => showToast({ message: "That didn\u2019t save. Check your connection and try again." });
+    try {
+      if (goBack.versionId && goBack.versionId !== run.inUse.version?.id) {
+        const f = setInUse(ms, goBack.versionId);
+        if (typeof f === "string" || !(await db.writeVersionChange(ms.id, f))) { failed(); return; }
+      }
+      if (goBack.letterId && goBack.letterId !== run.inUse.letter?.id) await db.updateManuscriptQuiet(ms.id, { inUseLetterId: goBack.letterId });
+      showToast({
+        message: `Back to ${goBack.name}: its version and query letter are in use again.`,
+        undo: async () => {
+          await db.writeVersionChange(ms.id, beforeV);
+          await db.updateManuscriptQuiet(ms.id, { inUseLetterId: beforeL ?? (deleteField() as unknown as string) });
+        },
+        undoneMessage: "Undone.",
+      });
+    } finally { setGoingBack(false); }
+  };
+  /* "Save as a package": the New package journey, pre-filled with the in-use version (the one piece it takes) */
+  const savePath = `${PACKAGES_PATH}?new=1${run.inUse.version ? `&version=${encodeURIComponent(run.inUse.version.id)}` : ""}`;
+  const shownNot = allNotInUse ? run.notInUse : run.notInUse.slice(0, NOT_IN_USE_SHOWN);
+  const runningCards = (
+    <div className="mov-run" data-mov="running">
+      <div className="mov-r2">
+        <section className="mov-card mov-cp" data-mov="in-use" data-form={card.form} aria-label={card.title}>
+          <div className="mov-cp-h">
+            <h2 className="mov-h mov-card-h">{card.title}</h2>
+            <p className="mov-cp-n" data-mov="in-use-note">{card.form === "package" && card.pkg ? <>{IC.pkg}<b>{card.pkg.name}</b>{card.note}</> : card.note}</p>
+          </div>
+          <div className="mov-pcs">
+            {card.rows.map((r) => (
+              <button key={r.kind} type="button" className={`mov-pc${r.off ? " is-off" : ""}`} data-mov="in-use-row" data-kind={r.kind} onClick={go(rowPath(r.kind, r.id))}>
+                <span className="mov-d">{kindIcon(r.kind)}</span>
+                <span className="mov-pc-t"><b>{TYPE_WORD[r.kind]}</b><span>{r.name}{r.sub ? ` \u00b7 ${r.sub}` : ""}</span></span>
+                {r.changed ? <span className="mov-chgd" data-mov="changed">{CHANGED}</span> : <span />}
+              </button>
+            ))}
+          </div>
+          <div className="mov-cp-f">
+            {card.form === "package" ? (
+              <button type="button" className="mov-add" data-mov="change-package" onClick={go(PACKAGES_PATH)}>{CHANGE_PACKAGE}</button>
+            ) : (<>
+              <button type="button" className="mov-add" data-mov="save-package" onClick={go(savePath)}>{SAVE_AS_PACKAGE}</button>
+              {goBack ? <button type="button" className="mov-lnk" data-mov="go-back" disabled={goingBack} onClick={() => void onGoBack()}>{goBackLabel(goBack.name)}</button> : null}
+            </>)}
+          </div>
+        </section>
+        <section className="mov-card" data-mov="most-used">
+          <h2 className="mov-h mov-card-h">{MOST_USED}</h2>
+          <p className="mov-card-p">{run.mostUsed.line}</p>
+          {run.mostUsed.rows.length ? run.mostUsed.rows.map((r) => (
+            <button key={r.kind} type="button" className="mov-mur" data-mov="most-row" data-kind={r.kind} style={{ "--w": `${r.pct}%` } as React.CSSProperties} onClick={go(rowPath(r.kind, r.id))}>
+              <span className="mov-mur-t"><b>{TYPE_WORD[r.kind]}</b><span>{r.name}</span></span>
+              <em><b>{r.n}</b>{r.n === 1 ? "query" : "queries"}</em>
+            </button>
+          )) : <p className="mov-card-none" data-mov="most-none">{NOTHING_RECORDED}</p>}
+        </section>
+      </div>
+      <div className={`mov-r2 is-b${run.missing ? "" : " is-one"}`}>
+        <section className="mov-card" data-mov="not-in-use">
+          <h2 className="mov-h mov-card-h">{NOT_IN_USE}</h2>
+          <p className="mov-card-p">{NOT_IN_USE_LINE}</p>
+          {run.notInUse.length ? (<>
+            <div className="mov-niu">
+              {shownNot.map((r) => (
+                <button key={`${r.kind}:${r.id}`} type="button" className="mov-ni" data-mov="not-row" data-kind={r.kind} onClick={go(rowPath(r.kind, r.id))}>
+                  <span className="mov-d">{kindIcon(r.kind)}</span>
+                  <b>{TYPE_WORD[r.kind]}</b>
+                  <span>{r.name}{r.last ? ` \u00b7 ${r.last}` : <u data-mov="never">{NEVER_SENT}</u>}</span>
+                </button>
+              ))}
+            </div>
+            {run.notInUse.length > NOT_IN_USE_SHOWN && !allNotInUse ? (
+              <button type="button" className="mov-lnk mov-see-all" data-mov="see-all" onClick={() => setAllNotInUse(true)}>{SEE_ALL} ({run.notInUse.length})</button>
+            ) : null}
+          </>) : <p className="mov-card-none" data-mov="not-none">{ALL_IN_USE}</p>}
+        </section>
+        {run.missing ? (
+          <section className="mov-card is-blush" data-mov="missing">
+            <h2 className="mov-h mov-card-h">{MISSING_TITLE}</h2>
+            <p className="mov-card-p">{MISSING_LINE}</p>
+            <div className="mov-m3">
+              {(["letter", "version", "sample"] as const).map((k) => (
+                <div key={k} data-mov="missing-n" data-k={k}><b>{run.missing![k]}</b><span>{MISSING_WORDS[k]}</span></div>
+              ))}
+            </div>
+            <button type="button" className="mov-add" data-mov="see-these" onClick={go(queriesForIds(run.missing.ids, MISSING_CHIP))}>{SEE_THESE}</button>
+          </section>
+        ) : null}
+      </div>
+    </div>
+  );
+
   const vN = noVersions ? 1 : vSlots.length;
   const pN = noPkgs ? 1 : pSlots.length;
   const tc = tileCounts(o);
 
   return (
-    <div className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={how && mode === "running" ? "1" : undefined}>
+    <div ref={rootRef} className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
         forLine={{ text: <span data-mov="for" title={ms?.title}>{ms && how && mode === "running" ? howLine(ms.title) : overviewLine(ms?.title)}</span> }}
@@ -780,8 +955,10 @@ export const MaterialsOverviewPage: React.FC<{
 
       {loading ? <Skeleton /> : (<>
         {/* v4: the tiles on day one and up and running; not in "How everything comes together" (the ref's) */}
-        {how && mode === "running" ? null : <Tiles ref={tilesRef} c={tc} dim={!ms} strip={tileStrip} go={go} nav={navigate} />}
+        {howView ? null : <Tiles ref={tilesRef} c={tc} dim={!ms} strip={tileStrip} go={go} nav={navigate} />}
 
+        {/* up and running shows what is saved and in use; "How everything comes together" swaps the journey in */}
+        {mode === "running" && !howView ? runningCards : (
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>
           {active ? <JourneyNav on={navOn} go={goStep} /> : null}
@@ -834,6 +1011,7 @@ export const MaterialsOverviewPage: React.FC<{
 
           {queryPanel}
         </div>
+        )}
       </>)}
     </div>
   );
