@@ -66,7 +66,7 @@ import "./v6/qlv6.css";
 import "./v7/qlv7.css";
 import { MATERIALS_MARGINS } from "../materials/materialsMargins";
 import { holdInPlace, revealWorkspace, useWorkspaceSize } from "./v7/workspaceSize";
-import { MI, Shelf, ShelfBar, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfBar, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
 import { letterCardExtra, letterCardSub } from "../../lib/materialsLibrary";
 
 export const QUERY_LETTERS_TITLE = "Query letters";
@@ -523,6 +523,21 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
   } as React.CSSProperties;
 
   /* ── Materials shelves v1: the shelf ── */
+  /* the attach pop-up and the two file choosers, which the open letter uses wherever it is drawn */
+  const popEl = (
+    <>
+      {pop?.kind === "att" && pop.q.sentLetterFile ? (
+        <QlPop anchor={pop.anchor} label="The letter you sent" data="att-pop" onClose={() => setPop(null)}>
+          <p><b>{pop.q.sentLetterFile}</b><br />The letter {firstOf(pop.q)} got.</p>
+          <button type="button" className="ql5-opt" data-ql5="att-replace" onClick={() => attach(pop.q)}>{I.swap}Replace it</button>
+          <button type="button" className="ql5-opt danger" data-ql5="att-remove" onClick={() => void removeFile(pop.q)}>{I.bin}Remove it</button>
+          <small>QueryHawk keeps the file's name so you know which one went. The file itself stays where it is.</small>
+        </QlPop>
+      ) : null}
+      <input ref={fileRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql5="file-input" onChange={(e) => void onFile(e.target.files?.[0])} />
+      <input ref={lfRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql6="lf-input" onChange={(e) => void onLetterFile(e.target.files?.[0])} />
+    </>
+  );
   const journeysEl = (
     <>
       {journey?.kind === "new" ? (
@@ -558,12 +573,24 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
                     sub={letterCardSub(f?.sent ?? 0, f?.more ?? 0)}
                     bar={<ShelfBar g={f ? resultGroups(f, rows) : { full: 0, partial: 0, waiting: 0, closed: 0 }} />}
                     extra={letterCardExtra(namedOf(l.compIds).map((c) => c.title))}
-                    selected={l.id === sel} onSelect={() => setSelId(l.id === sel ? null : l.id)} />
+                    selected={l.id === sel} onSelect={() => (l.id === sel ? setSelId(null) : select(l.id))} />
                 );
               })}
             </ShelfGrid>
           ) : null}
+          {/* the open letter, in place: the page's own open-letter card (The letter / Results) and, with two or more live
+              letters, "How your letters compare" (v9), unchanged */}
+          {!loading && selLetter && desk ? (
+            <ShelfOpen k="letters" id={selLetter.id} name={selLetter.versionName} onClose={() => setSelId(null)}>
+              <div ref={dkRef} className={`ql6-dk msh-dk${sizeH ? " ql7-sized" : tab === "letter" ? " ql7-nat" : ""}`} data-ql6="workspace" data-size={sizeH ?? undefined}
+                style={sizeH ? ({ "--dkh": `${sizeH}px` } as React.CSSProperties) : undefined}>
+                {desk}
+              </div>
+              {compareCols.length ? <CompareV9 cols={compareCols} active={active} onOpen={openFromCompare} /> : null}
+            </ShelfOpen>
+          ) : null}
         </Shelf>
+        {popEl}
         {journeysEl}
       </>
     );
@@ -598,16 +625,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
         </div>
       )}
       {!loading && compareCols.length ? <CompareV9 cols={compareCols} active={active} onOpen={openFromCompare} /> : null}
-      {pop?.kind === "att" && pop.q.sentLetterFile ? (
-        <QlPop anchor={pop.anchor} label="The letter you sent" data="att-pop" onClose={() => setPop(null)}>
-          <p><b>{pop.q.sentLetterFile}</b><br />The letter {firstOf(pop.q)} got.</p>
-          <button type="button" className="ql5-opt" data-ql5="att-replace" onClick={() => attach(pop.q)}>{I.swap}Replace it</button>
-          <button type="button" className="ql5-opt danger" data-ql5="att-remove" onClick={() => void removeFile(pop.q)}>{I.bin}Remove it</button>
-          <small>QueryHawk keeps the file's name so you know which one went. The file itself stays where it is.</small>
-        </QlPop>
-      ) : null}
-      <input ref={fileRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql5="file-input" onChange={(e) => void onFile(e.target.files?.[0])} />
-      <input ref={lfRef} type="file" hidden accept={LETTER_FILE_ACCEPT} data-ql6="lf-input" onChange={(e) => void onLetterFile(e.target.files?.[0])} />
+      {popEl}
 
       {journeysEl}
     </div>

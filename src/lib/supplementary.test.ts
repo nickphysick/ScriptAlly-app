@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import type { PackageExtra, SubmissionPackage } from "../types";
 import {
   SOMETHING_ELSE, SUP_ERR_NAME, SUP_ERR_OTHER, SUP_ERR_TYPE, SUP_KINDS, SUP_KIND_MAX, SUP_TEXT_MAX,
-  supCardExtra, supCardSub, supDraftOf, supError, supExtraFrom, supKindOf, supPackages, supWords,
+  supCardExtra, supCardSub, supDraftOf, supError, supExtraFrom, supKindOf, supPackages, supQueries, supWentOut, supWords,
 } from "./supplementary";
 
 const P = (id: string, extraIds: string[] | undefined, status: SubmissionPackage["status"] = "Active") => ({ id, extraIds, status }) as SubmissionPackage;
@@ -70,5 +70,16 @@ describe("saving", () => {
     expect(supDraftOf({ name: "Author bio" })).toEqual({ type: "Author bio", other: "", name: "Author bio", text: "" });
     expect(supDraftOf({ name: "Plan", kind: "Marketing plan", text: "x" })).toEqual({ type: SOMETHING_ELSE, other: "Marketing plan", name: "Plan", text: "x" });
     expect(supDraftOf({ name: "Full manuscript" })).toEqual({ type: SOMETHING_ELSE, other: "Full manuscript", name: "Full manuscript", text: "" });
+  });
+});
+
+describe("the open material", () => {
+  it("counts the queries sent in a package that sends it (Submission packages' own rule: the sent package, else the package)", () => {
+    const ps = [P("a", ["x1"]), P("b", undefined), P("c", ["x2"])];
+    const qs = [{ id: "q1", packageId: "a" }, { id: "q2", packageId: "b", sentPackageId: "a" }, { id: "q3", packageId: "a", sentPackageId: "b" }, { id: "q4", packageId: "zz" }];
+    expect(supQueries("x1", ps, qs).map((q) => q.id)).toEqual(["q1", "q2"]);
+    expect(supQueries("x2", ps, qs)).toEqual([]);
+    expect(supWentOut(2, 1)).toBe("queries went out with it, 1 asked for more");
+    expect(supWentOut(1, 0)).toBe("query went out with it, 0 asked for more");
   });
 });

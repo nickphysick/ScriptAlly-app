@@ -47,7 +47,7 @@ import { useScriptAllyDb } from "../../lib/db";
 import { Syn1Perf } from "./Syn1Perf";
 import { EXPLAINER_ART } from "../letters/QueryLettersPage";
 import { Syn1Drawer, type SynDrawer } from "./Syn1Drawer";
-import { MI, Shelf, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
 import { synCardExtra } from "../../lib/materialsLibrary";
 import "../packages/v26/pk40.generated.css";
 import "../packages/v26/pk26.css";
@@ -109,6 +109,14 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
     if (!r) return;
     setView(r.retired ? "ret" : "live");
     setCurId(id);
+    /* on the Materials page: the shelf unfolds and the synopsis, open in place, comes into view */
+    if (shelf) {
+      shelf.reveal();
+      if (toTop) requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.getElementById("shelf-synopses")?.querySelector<HTMLElement>('[data-msh="open"]')?.scrollIntoView({ block: "start", behavior: "auto" });
+      }));
+      return;
+    }
     if (toTop) requestAnimationFrame(() => {
       rootRef.current?.querySelector<HTMLElement>('[data-syn1="mine"]')?.scrollIntoView({ block: "start", behavior: "auto" });
       rootRef.current?.querySelector<HTMLElement>(`[data-syn1-row="${id}"]`)?.focus({ preventScroll: true });
@@ -174,9 +182,23 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
               {live.map((r) => (
                 <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}
                   extra={synCardExtra(r.pkgs.length, r.counts.sent)}
-                  selected={view === "live" && r.id === cur?.id} onSelect={() => { setView("live"); setCurId(r.id === cur?.id && view === "live" ? null : r.id); }} />
+                  selected={view === "live" && r.id === cur?.id} onSelect={() => (view === "live" && r.id === cur?.id ? setCurId(null) : open(r.id, true))} />
               ))}
             </ShelfGrid>
+          ) : null}
+          {/* the synopsis, in place: the Synopses page's own open view (SynOpen), in its own card's frame */}
+          {cur && ready ? (
+            <ShelfOpen k="synopses" id={cur.id} name={cur.name} onClose={() => setCurId(null)}>
+              <div className="pk43 pk62 pk63 pk65 syn1 msh-syn" style={bands}>
+                <div className="pk68-card msh-card1" data-syn1="card">
+                  <div className="pk68-work" data-syn1="work">
+                    <SynOpen r={cur} d={d} agents={agentById} rowsById={model.rowsById} activeId={activeMs?.activePackageId ?? null}
+                      onEdit={() => setDrawer({ m: "edit", id: cur.id })} onCopy={() => void onCopy(cur)} onRetire={() => void onRetire(cur)}
+                      onBringBack={() => void onBringBack(cur)} onPackage={goPackage} />
+                  </div>
+                </div>
+              </div>
+            </ShelfOpen>
           ) : null}
         </Shelf>
         {drawerEl}

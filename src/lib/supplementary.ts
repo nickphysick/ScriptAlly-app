@@ -88,3 +88,22 @@ export function supExtraFrom(d: SupDraft, id: string, nowIso: string, prev?: Pac
   if (prev?.files?.length) x.files = prev.files;
   return x;
 }
+
+/* ── the open material (the reference's `desk` for `sup`) ── */
+export const SUP_TEXT_HEADING = "The text";
+export const SUP_PKGS_HEADING = "Packages that send it";
+export const SUP_PKG_SENDS = "Sent if the agent asks for it";
+export const SUP_NO_PKGS = "It isn’t in a package yet. Add it to one and it goes out whenever an agent asks for it.";
+export const SUP_DOING = "How it’s doing";
+export const SUP_NOT_GONE = "It hasn’t gone out with a query yet.";
+export const SUP_FILE_KEPT = "Kept as a file";
+export const EDIT = "Edit";
+/** "{n} queries went out with it, {m} asked for more" — the figure's words after its number */
+export const supWentOut = (sent: number, asked: number): string => `${sent === 1 ? "query" : "queries"} went out with it, ${asked} asked for more`;
+/**
+ * The queries that went out in a package sending it — Submission packages' own rule (packages/v26/usePk26Model `wentTo`,
+ * "ext"): the query's sent package (else its package) ticks this extra.
+ */
+export function supQueries<Q extends { sentPackageId?: string; packageId?: string }>(id: string, pkgs: readonly SubmissionPackage[], queries: readonly Q[]): Q[] {
+  return queries.filter((q) => { const p = pkgs.find((x) => x.id === (q.sentPackageId || q.packageId)); return !!p && (p.extraIds ?? []).includes(id); });
+}

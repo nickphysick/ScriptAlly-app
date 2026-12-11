@@ -68,6 +68,9 @@ export const CompPanel57: React.FC<{
   onAddToLetter: () => void;
   onWhy: () => void;
   onOpenQuery: (id: string) => void;
+  /** Materials shelves v1 (11 Dec): drawn in place on the Materials page's shelf — the same head and body, in a card
+   *  instead of the half drawer */
+  inline?: boolean;
 }> = (p) => {
   const { row, m } = p;
   const open = !!row && !!m;
@@ -96,6 +99,16 @@ export const CompPanel57: React.FC<{
     </div>
   ) : null;
 
+  if (p.inline) {
+    return row && m && c ? (
+      <section className="cp57-inline" data-cp="comp-detail" data-inline="1" aria-label={c.title}>
+        {head}
+        <div className="ql5s ql6p ql7p cp57-layer cp57-pnb" data-cp="detail-body" data-tab={p.tab}>
+          {p.tab === "comp" ? <TheComp {...p} row={row} m={m} /> : <Results results={p.results} onOpenQuery={p.onOpenQuery} />}
+        </div>
+      </section>
+    ) : null;
+  }
   return (
     <HalfDrawer probe="comp-detail" open={open} onClose={p.onClose} onDim={p.onClose} label={c ? c.title : "A comp"} width={PANEL_WIDTH57} head={head}>
       {row && m && c ? (

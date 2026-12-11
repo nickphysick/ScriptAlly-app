@@ -124,7 +124,7 @@ import { recordComps78, type RecordPlan78 } from "./comps78/recordComps78";
 import { SidePanel } from "../shell/SidePanel";
 import { ADD_FIRST78, ADD_FIRST_CARD78, NOTICE_REST78, nowNone78, nowRef78 } from "./comps78/compsCopy78";
 import "./comps78/comps78.css";
-import { MI, Shelf, ShelfCard, ShelfGrid, type ShelfHost } from "../materials/library/Shelf";
+import { MI, Shelf, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "../materials/library/Shelf";
 import { compByLine, compCardExtra } from "../../lib/materialsLibrary";
 
 /** Shared with the sidebar's switcher and the packages page — the section's one active-manuscript key. */
@@ -593,6 +593,15 @@ export const ComparableTitlesPage: React.FC<{
   const bands = { "--ql7-blue": STAGE_COLOURS.full.bandRequested, "--ql7-sand": STAGE_COLOURS.queried.band, "--ql7-hero": STAGE_COLOURS.full.tint } as React.CSSProperties;
 
   /* ── Materials shelves v1: the shelf ── */
+  const shelfRow = shelfKey ? rows.find((r) => r.key === shelfKey) ?? null : null;
+  const shelfLetters: PanelLetter57[] = shelfRow ? shelfRow.letters.map((l) => ({ id: l.id, name: l.name, inUse: l.id === nowLetter?.id })) : [];
+  /* choosing a card opens it on "The comp" and brings it into view; choosing it again closes it */
+  const openShelfItem = (key: string) => {
+    if (key === shelfKey) { setShelfKey(null); return; }
+    setDetailTab("comp");
+    setShelfKey(key);
+    requestAnimationFrame(() => document.getElementById("shelf-comps")?.querySelector<HTMLElement>('[data-msh="open"]')?.scrollIntoView({ block: "nearest", behavior: "auto" }));
+  };
   const layersEl = (
     <>
       {activeMs && (
@@ -673,9 +682,30 @@ export const ComparableTitlesPage: React.FC<{
                   cover={row.comp.coverUrl ? <span className="msh-cover" aria-hidden="true"><img className="msh-cover-img" src={row.comp.coverUrl} alt="" loading="lazy" data-msh="cover" /></span> : undefined}
                   name={row.comp.title} sub={compByLine(row.comp.author, row.comp.year)}
                   extra={compCardExtra(m.n, m.of, row.letters.length)}
-                  selected={row.key === shelfKey} onSelect={() => setShelfKey(row.key === shelfKey ? null : row.key)} />
+                  selected={row.key === shelfKey} onSelect={() => openShelfItem(row.key)} />
               ))}
             </ShelfGrid>
+          ) : null}
+          {/* the comp, in place: the comps page's own detail view (CompPanel57 — The comp / Results), drawn as a card */}
+          {listed && shelfRow && activeMs ? (
+            <ShelfOpen k="comps" id={shelfRow.key} name={shelfRow.comp.title} onClose={() => setShelfKey(null)}>
+              <CompPanel57 inline
+                row={shelfRow} m={matchByKey.get(shelfRow.key) ?? null} bookTitle={activeMs.title}
+                tab={detailTab} letters={shelfLetters} results={resultsByKey.get(shelfRow.key) ?? null}
+                onTab={setDetailTab}
+                onClose={() => setShelfKey(null)}
+                onToggle={(k) => toggleShare(shelfRow.key, k)}
+                onEdit={(focus) => openEdit(shelfRow.key, focus)}
+                onRemove={() => {
+                  if (shelfRow.where === "sent") { showToast({ message: REMOVE_BLOCKED }); return; }
+                  setShelfKey(null);
+                  remove(shelfRow.key);
+                }}
+                onAddToLetter={() => openPicker(null, shelfRow.key)}
+                onWhy={() => setWhy(true)}
+                onOpenQuery={(id) => openQueryPanel(id, "other")}
+              />
+            </ShelfOpen>
           ) : null}
         </Shelf>
         {layersEl}
