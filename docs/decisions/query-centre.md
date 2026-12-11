@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The Tracking thread (Query card thread v1, 11 Dec 2026; branch `query-card-thread-v1`, NOT merged):** no airmail slip and no postmark on any query card thread. The newest full step is in focus (tilted 1.2deg, larger, lifted); every earlier one is flat and quieter. The agent's step is a speech bubble from their seal; the date and the step's 13px glyph sit in the bottom-right corner; materials are chips; a send that matches its request says "Matches what they asked for". Supersedes v169's rule 2 and v169.1's rule 3 for the thread. Section below.
 - **The Next cell (Next cell pill v1, 4 Dec 2026; branch `next-cell-pill-v1`, NOT merged):** where the query is in Needs action, the cell is the 28 Nov pill again (`.qr170-act.t-navy` / `.t-nudge` by `rowAct` tone, one line, an arrow) with its reason in italics under it, outside the button; the 30 Nov box (`.qld-nx`) is gone. One component (`QcNext172`), one rule, on the row and the card footer. The `close` pile reads "Consider closing" (and so does Birds-eye's bar, which is this value).
 - **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
 - **The List's headings under What's next (Query list headings v1, 4 Dec 2026; branch `query-list-headings-v1`, NOT merged):** Needs action, No action needed and Closed are one top-level look; each pile under Needs action is a Birds-eye line. Section below.
@@ -15,6 +16,26 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query card thread v1 — focus, not a slip (11 Dec 2026)
+
+Ref: design-refs/query-card-thread-v1/query-card-thread-v1.html (sha256 880443b6…b433) and its seven screens; the ref's switches are states, all built. Report: reports/query-card-thread-v1/REPORT.md. Branch `query-card-thread-v1`, cut from the dev line `dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1-tos1` (dd363ecda), NOT merged.
+
+Current state (Nick's baked decisions B1–B16; do not reopen):
+1. **Roles** (`roles169`, lib/qcard169): the newest full step on either side is `now` (`nudge` when it is a nudge, which quotes its query); every earlier one is `past`. A holding reply (kind "reply") has no role and never moves the focus. The agent's latest offer or pass keeps `offer` / `pass`. `slip`, `old` and `big` are gone.
+2. **No airmail, no postmark** on any query card thread (`.k169-slip`, `.k169-pm`, `.k169-old`, `.k169-big`, `postmark()`, `--pmc` and `STAGE_TRACKING` are deleted). Other stamps (Query letters' `ql5-post`, the Contact list stamp, the Responses date column, the phone's Stamp) are different things and stay. The Materials tab's pending request keeps its striped box (not a thread).
+3. **The bubble** (`.k169-t` in QcBubble152 + qcard169.css section A2): yours white, `#e6ddd0` hairline, content-wide up to 80%, corners 16 16 5 16. Theirs: the stage's `tint` (`--sb`) with a hairline of its `edge` (`--sx` mixed 55% with white), the seal (`.qc152-av`, 40px) outside on the left with the inbound marker, a small pointer to it. No disc behind any glyph; no outbound marker on a thread bubble.
+4. **The corner**: how it went (via icon), the date, the glyph (13px), in that order, bottom-right; the hidden copy (`.qc152-tsp`) keeps its room on the last line. Hovering the date gives the full date (`fullDay`: "Thursday 25 June 2026").
+5. **In focus**: rotate 1.2deg (theirs −1.2deg on the left edge, yours on the right), title 19px, the lifted shadow, 5px/7px margin. **Past**: flat, title `#3d332c`, quieter chips, the agent's tint at half strength and a 32px seal. Hover changes neither the tilt nor a box.
+6. **Offer and pass** keep v169's designs exactly (the offer card's own −1.5deg included: it never takes the focus tilt). **Reading of B11 to confirm with Nick:** "never tilt" was taken as "never takes the focus tilt"; if the offer card should be flat too, it is one rule (`.k169-offer .qc152-bx { rotate }`).
+7. **Materials are chips** (`.k169-ch`, the existing chip button with its tip) with `chipIcon`; the full manuscript is its status glyph. No paperclip line on the desktop card.
+8. **The match** (lib/sendMatch `matchingSends`, unit-locked with a red-before proof): a send (Partial sent, Full sent, Resubmitted) against the agent's most recent request before it (Partial requested, Full requested, Revise & Resubmit), in `orderSteps` order. Same set of kinds (every sample is one kind; free text by its wording) and, for a sample, the same amount and unit. Nothing recorded on either side, extra or missing: no pill. The card never says a send does not match. The pill: navy tick, paper `#f5f1ea`, no green; on a past step without its fill. Each step's stored materials reach it as `ThreadStepIn.mats` (qcCardView).
+9. **"N days later"** sits on the dotted path at its middle (QcThread169 sets `--k169-gx`), 12.5px italic on white, a 30px row (38px between boxes with the thread's gap).
+10. **The pencil** shows outside the bubble at its middle on hover (left of yours, right of theirs); it takes no room.
+11. **Unchanged**: the arrival motion (the ref's animation is not ported), the countdown, gone quiet, the header, tabs and footer, the phone (below 768px), the agent card's History (QcThreadRead), the record form's draft bubble (no `q169`).
+12. **The landing card** (src/marketing, `mk-qc-pile--desk`) draws the same: `mk-t`, `mk-now`/`mk-was` set by the story's `focus()`, the pill on the send that matches (`TRACK_MATCHES`, the card's own words). The phone's pile is unchanged.
+
+Locks: src/lib/qcard169.test.ts (roles), src/lib/sendMatch.test.ts (the match), src/marketing/landingTrackCard.test.ts, tests/e2e/qcThread1.measure.ts (a–e at 1288 and 1680), qc169.measure.ts T2/T3 and qc1691.measure.ts B1/B2 (rewritten to these facts). Seeds `q169-pdiff` and `q169-fdiff` are the sends that differ.
 
 ## Next cell pill v1 — the action is the 28 Nov pill again (4 Dec 2026)
 
@@ -40,9 +61,9 @@ Locks: tests/e2e/queryListDefault.measure.ts, the "headings at …" tests (`QLH_
 
 Ref: design-refs/query-card-v169-1/ (html sha256 69639963…7511). Report: reports/query-card-v169-1/REPORT.md. Branch `query-card-v169-1`, NOT merged. It amends v169 below.
 
-1. **No mark behind the thread, on any card.** `STAGE_TRACKING` keeps only the postmark; `dayWord` is gone.
+1. **No mark behind the thread, on any card.** `STAGE_TRACKING` keeps only the postmark; `dayWord` is gone. *(Thread v1, 11 Dec: `STAGE_TRACKING` is deleted.)*
 2. **The countdown** is drawn only for a Queried query whose thread is one event, waiting, with a reply date: min(176, free − 40), not under 96. Never once gone quiet.
-3. **Lifted:** the query while it is the only event (`big`); the newest nudge while it is the newest event (`nudge`, which also wears `k169-big`), quoting the query. No nudge on this card draws "Following up"; other readers of the thread keep it.
+3. *(Superseded by Query card thread v1: the focus roles.)* **Lifted:** the query while it is the only event (`big`); the newest nudge while it is the newest event (`nudge`, which also wears `k169-big`), quoting the query. No nudge on this card draws "Following up"; other readers of the thread keep it.
 4. **The bare nib** (`NIB_FILL` + `NIB`, StatusDot). A step not reached is its outline. **(v169.1.1)** Under 16px drawn it is the solid silhouette (`NIB_CUT_FROM`); a caller whose CSS draws it bigger states the drawn size. The phone keeps lib/phoneOffer.
 5. **Gone quiet, desktop:** flat band, `data-k169-quiet`, the z's in Track169, one footer row (`Foot` `inline`). "Nudge" until there has been one, then "Nudge again"; the date is the last nudge's or the last thing sent. **(v169.1.1)** Where no reply means no (`foot.policyClose`, v2.1's one rule) there is no nudge: "No reply means no from {first}", and "Record it" takes its place, outlined. Elsewhere "Heard back? Record it" is a link under the line. "{First} replied" stays in the strip's ⋯ on both.
 6. **Notes** open at the newest.
@@ -56,8 +77,8 @@ Ref: design-refs/query-card-v169/query-card-v169.html (the right-hand card, `#pf
 
 The rules (Nick's baked decisions; do not reopen):
 1. **Desktop only, two guards.** Every rule is inside `min-width: 768px` and keyed to `.k169`, which QcCard152 sets only when `useIsMobile()` is false (the phone's To-do sheet draws the same component). The shared tabs (Agent, Materials, Notes) take the look through an opt-in `k169` prop: the agent card and the phone sheet pass none. P1 (qc169Phone.measure.ts) compares every element's styles at 390 with the base build.
-2. **Tracking.** `roles169` (lib/qcard169) names each bubble: `slip` / `offer` / `pass` the agent's latest reply, `old` an earlier one, `big` the query before any reply. The newest sits above the footer (a growing `::before`, never `justify-content: flex-end`, which cannot scroll). The mark behind and the dotted path are measured off the thread (QcThread169), absolute, and take no room.
-3. **Colours come from lib/stageColours**: `STAGE_TRACKING` (postmark, the mark behind, its day count); the stripe is the stage's `edge`, the inside its `tint`. A tab's disc is `softOf(stage)`: the requested shade, the pale navy for an Offer.
+2. *(Superseded by Query card thread v1 for the thread's look and roles.)* **Tracking.** `roles169` (lib/qcard169) names each bubble: `slip` / `offer` / `pass` the agent's latest reply, `old` an earlier one, `big` the query before any reply. The newest sits above the footer (a growing `::before`, never `justify-content: flex-end`, which cannot scroll). The mark behind and the dotted path are measured off the thread (QcThread169), absolute, and take no room.
+3. **Colours come from lib/stageColours**: `STAGE_TRACKING` (postmark, the mark behind, its day count; deleted by thread v1); the stripe is the stage's `edge`, the inside its `tint`. A tab's disc is `softOf(stage)`: the requested shade, the pale navy for an Offer.
 4. **Offer is navy `#2a3a52`** (`bandInk` / `stageInk` give cream on it; `lightBand` is the pale navy wherever a light shade is needed), and its mark is the nib. `offer169.css` holds the cream for surfaces whose own sheets state ink. Below 768 the Offer is lib/phoneOffer's, read at the moment of use; nothing else may read it.
 5. **"Congratulations!"** is the one place the app voices a view on news. The hawk is one asset, `OFFER_HAWK` (QcBubble152): replace the file, bump `?v=`.
 6. **A pass keeps its status badge and has no marker** (the mock; the brief's "no badge" is the marker).

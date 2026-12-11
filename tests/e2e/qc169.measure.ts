@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Query card v169 (design-refs/query-card-v169/) — the locks, on the rendered page, over seedQc169.
- *   T1 the newest event's foot within 24px of the footer's top, at each stage · T2 the latest reply has the airmail edge and
- *   a postmark, earlier ones neither, with a tint · T3 every reply's seal carries its status badge, and the inbound marker
- *   (a pass's has the badge alone: Part D) · H1 the capsule holds the status name, the seal is 56px, the buttons are discs ·
+ *   T1 the newest event's foot within 24px of the footer's top, at each stage · T2 (thread v1) no airmail edge and no
+ *   postmark; the newest full step alone is tilted · T3 (thread v1) the agent's seal beside the bubble with the inbound
+ *   marker, every glyph 13px on nothing in the corner, no outbound marker (a pass and the offer keep v169's seal) · H1 the capsule holds the status name, the seal is 56px, the buttons are discs ·
  *   C1 on an Offer nothing on Agent, Materials or Notes is darker than #c9d0da, and its text reads at 4.5:1 · C2 the
  *   Materials groups per stage · D1 every Offer mark on the card and the list is the nib, nothing paints duck egg · D2 the
  *   offer card's words and hawk · E1 every door opens the shared card · M1 reduced motion: nothing animates on open or save.
@@ -62,12 +62,17 @@ test("T1 · the newest event sits above the footer", async ({ page }) => {
       const last = [...th.querySelectorAll<HTMLElement>(":scope > [data-qc152='msg']")].pop()!;
       return { gap: body.clientHeight - (th.offsetTop - body.offsetTop + last.offsetTop + last.offsetHeight - body.scrollTop), end: body.scrollHeight - body.clientHeight - body.scrollTop };
     }, CARD);
-    L.check(k, r.gap >= 0 && r.gap <= 24, r);
+    /* Query card thread v1: the step in focus carries 7px of extra margin below it (B9), so the room under the newest is
+       the ref's ~27px (screen 1: 55px at 2x), not v169's 24 */
+    L.check(k, r.gap >= 0 && r.gap <= 28, r);
   }
   L.done(9);
 });
 
-test("T2 · the latest reply is the airmail slip; earlier ones are a soft tint", async ({ page }) => {
+/* Query card thread v1 — T2 and T3 describe the thread as it now is (design-refs/query-card-thread-v1): no airmail and
+   no postmark; the newest full step is the one tilted; the agent's seal sits beside the bubble with the inbound marker;
+   no glyph has a disc and none carries the outbound marker; the offer and the pass keep v169's seal in the bubble. */
+test("T2 · no airmail, no postmark; the newest full step alone is tilted", async ({ page }) => {
   test.skip(!on("T2"));
   const L = new Ledger("T2");
   await start(page, "T2");
@@ -75,34 +80,39 @@ test("T2 · the latest reply is the airmail slip; earlier ones are a soft tint",
     await card(page, k);
     const more = page.locator(`${CARD} [data-qc152='fold']`);
     if (await more.count()) { await more.click(); await page.waitForTimeout(400); }
-    const rs = await page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg'].them:not([data-kind])`)].map((m) => {
+    const rs = await page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']:not(.oc-note)`)].map((m) => {
       const bx = m.querySelector<HTMLElement>(":scope > .qc152-bx")!, s = getComputedStyle(bx);
-      return { status: m.dataset.status, air: /repeating-linear-gradient/.test(s.backgroundImage), border: s.borderTopWidth, pm: !!m.querySelector("[data-k169='postmark']"), bg: s.backgroundColor, rot: s.rotate, shadow: s.boxShadow };
+      return { side: m.dataset.side, status: m.dataset.status ?? m.dataset.kind, role: m.dataset.k169Role, air: /repeating-linear-gradient/.test(s.backgroundImage), border: s.borderTopWidth, pm: !!m.querySelector("[data-k169='postmark']"), rot: s.rotate };
     }), CARD);
-    const last = rs[rs.length - 1], old = rs.slice(0, -1);
-    if (last.status !== "Offer") L.check(`${k}: latest`, last.air && last.border === "6px" && last.pm && last.rot === "-1.5deg", last);
-    else L.check(`${k}: the offer is the white card`, !last.air && last.bg === "rgb(255, 255, 255)" && !last.pm, last);
-    for (const o of old) L.check(`${k}: earlier ${o.status}`, !o.air && !o.pm && o.border === "0px" && o.rot === "none" && !/rgba\(0, 0, 0, 0\)|rgb\(255, 255, 255\)/.test(o.bg) && /inset/.test(o.shadow) && !/14px 22px/.test(o.shadow), o);
+    L.check(`${k}: no airmail edge and no postmark`, rs.every((r) => !r.air && !r.pm && r.border !== "6px"), rs);
+    /* the offer keeps v169's own card, its -1.5deg included (B11: it never takes the focus tilt) */
+    const last = rs[rs.length - 1], tilted = rs.filter((r) => r.rot !== "none" && r.role !== "offer");
+    if (last.status === "Offer") L.check(`${k}: the offer keeps its own card and nothing tilts into focus`, tilted.length === 0 && last.role === "offer", rs.map((r) => [r.status, r.role, r.rot]));
+    else L.check(`${k}: the newest full step alone is tilted, 1.2deg its way`, tilted.length === 1 && tilted[0] === last && last.rot === (last.side === "me" ? "1.2deg" : "-1.2deg"), rs.map((r) => [r.status, r.role, r.rot]));
   }
-  L.done(14);
+  L.done(16);
 });
 
-test("T3 · every reply's seal carries its badge and the inbound marker", async ({ page }) => {
+test("T3 · the agent's seal beside the bubble with the inbound marker; no disc, no outbound marker", async ({ page }) => {
   test.skip(!on("T3"));
   const L = new Ledger("T3");
   await start(page, "T3");
   for (const k of ["partial", "full", "offer", "rr", "signed", "withdrew", "closed"]) {
     await card(page, k);
-    if (mut("T3")) await css(page, ".k169 [data-qc152='glyph'] [data-k169='marker'] { display: none !important; }");
+    if (mut("T3")) await css(page, ".k169 [data-k169='seal'] [data-k169='marker'] { display: none !important; }");
     const rs = await page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']:not(.oc-note)`)].map((m) => {
-      const mk = m.querySelector<HTMLElement>("[data-qc152='glyph'] [data-k169='marker']"), svg = m.querySelector<SVGElement>("[data-qc152='glyph'] svg");
-      const seal = m.querySelector<HTMLElement>("[data-k169='seal']");
-      return { side: m.dataset.side, status: m.dataset.status, dir: mk?.dataset.dir ?? null, shown: !!mk && mk.offsetWidth > 0, badge: !!svg && svg.getBoundingClientRect().width >= 12, seal: seal ? seal.textContent : null };
+      const t1 = m.classList.contains("k169-t"), seal = m.querySelector<HTMLElement>(":scope > [data-k169='seal']"), inSeal = m.querySelector<HTMLElement>("[data-qc152='glyph'] [data-k169='seal']");
+      const mk = seal?.querySelector<HTMLElement>("[data-k169='marker']") ?? m.querySelector<HTMLElement>("[data-qc152='glyph'] [data-k169='marker']");
+      const g = m.querySelector<HTMLElement>("[data-qc152='glyph']"), corner = !!g?.closest("[data-qc152='msg-date']");
+      const svg = g?.querySelector<SVGElement>("svg");
+      return { side: m.dataset.side, status: m.dataset.status, t1, seal: seal?.textContent ?? inSeal?.textContent ?? null, outside: !!seal, dir: mk?.dataset.dir ?? null, shown: !!mk && mk.offsetWidth > 0,
+        corner, w: svg ? Math.round(parseFloat(getComputedStyle(svg).width)) : null /* its own size: a rect would add the 1.2deg tilt */, disc: g ? getComputedStyle(g).backgroundColor : null, anyOut: !!m.querySelector("[data-k169='marker'][data-dir='out']") };
     }), CARD);
     for (const r of rs) {
-      if (r.status === "Rejected") L.check(`${k}: a pass has its badge and no marker`, r.badge && !r.dir && !!r.seal, r);
-      else if (r.side === "them") L.check(`${k}: ${r.status}`, r.badge && r.dir === "in" && r.shown && !!r.seal, r);
-      else L.check(`${k}: yours`, r.badge && r.dir === "out" && r.shown && !r.seal, r);
+      if (r.status === "Rejected") L.check(`${k}: a pass keeps its seal and badge, no marker`, !r.t1 && !!r.seal && !r.dir, r);
+      else if (r.status === "Offer" && !r.t1) L.check(`${k}: the offer keeps its seal in the card with the inbound marker`, !!r.seal && !r.outside && r.dir === "in" && r.shown, r);
+      else if (r.side === "them") L.check(`${k}: ${r.status}`, r.t1 && r.outside && r.dir === "in" && r.shown && r.corner && r.w === 13 && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
+      else L.check(`${k}: yours`, r.t1 && !r.seal && !r.anyOut && r.corner && r.w === 13 && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
     }
   }
   L.done(16);
@@ -348,7 +358,7 @@ test("E1c · a journey over the card: the new event, the earlier reply, the new 
   await page.locator("[data-cj='root'] [data-cj='done-btn']").click(); await page.waitForTimeout(2500);
   const s = await state();
   await page.screenshot({ path: `${DIR}/captures/journey-send-after.png` });
-  L.check("after Mark full sent: the card moved on", !!s && s.k169 && s.cap && s.word === "Full sent" && s.roles[s.roles.length - 1] === "Full Sent:-" && s.roles[s.roles.length - 2] === "Full Requested:slip", s ?? "no card");
+  L.check("after Mark full sent: the card moved on", !!s && s.k169 && s.cap && s.word === "Full sent" && s.roles[s.roles.length - 1] === "Full Sent:now" && s.roles[s.roles.length - 2] === "Full Requested:past", s ?? "no card");
   /* Record a response: the full asked for, on a query whose partial went */
   await card(page, "psent");
   /* RE-POINTED (v169.1): on a gone-quiet card this door is in the strip's ⋯ */
@@ -369,7 +379,7 @@ test("E1c · a journey over the card: the new event, the earlier reply, the new 
   await page.waitForTimeout(3200);
   const t = await state();
   await page.screenshot({ path: `${DIR}/captures/journey-record-after.png` });
-  L.check("after Record a response: the old reply goes quiet, the new one is the slip", !!t && t.k169 && t.word === "Full requested" && t.roles.includes("Partial Requested:old") && t.roles[t.roles.length - 1] === "Full Requested:slip", t ?? "no card");
+  L.check("after Record a response: the old reply goes quiet, the new one is in focus", !!t && t.k169 && t.word === "Full requested" && t.roles.includes("Partial Requested:past") && t.roles[t.roles.length - 1] === "Full Requested:now", t ?? "no card");
   seed169();
   L.done(3);
 });

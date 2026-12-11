@@ -2,7 +2,7 @@
  {
   "name": "offer: the card",
   "ok": true,
-  "got": "{\"nibs\":4,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":3,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "told: the card",
@@ -22,31 +22,31 @@
  {
   "name": "the list: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":132,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":144,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "Responses: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":127,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":139,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "the Dashboard: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":127,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":139,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "the Contact list: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":127,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":139,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "the To-do list: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":131,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":136,\"stars\":0,\"egg\":0}"
  },
  {
   "name": "Analytics: no star, no duck egg",
   "ok": true,
-  "got": "{\"nibs\":127,\"stars\":0,\"egg\":0}"
+  "got": "{\"nibs\":139,\"stars\":0,\"egg\":0}"
  }
 ]

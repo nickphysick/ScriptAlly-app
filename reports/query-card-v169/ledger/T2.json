@@ -1,77 +1,82 @@
 [
  {
-  "name": "partial: latest",
+  "name": "partial: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Partial Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(226, 176, 156) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"-1.2deg\"}]"
  },
  {
-  "name": "full: latest",
+  "name": "partial: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"now\",\"-1.2deg\"]]"
  },
  {
-  "name": "full: earlier Partial Requested",
+  "name": "full: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"-1.2deg\"}]"
  },
  {
-  "name": "fsent: latest",
+  "name": "full: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"Full Requested\",\"now\",\"-1.2deg\"]]"
  },
  {
-  "name": "fsent: earlier Partial Requested",
+  "name": "fsent: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
  },
  {
-  "name": "rr: latest",
+  "name": "fsent: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Revise & Resubmit\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"now\",\"1.2deg\"]]"
  },
  {
-  "name": "rr: earlier Full Requested",
+  "name": "rr: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Revise & Resubmit\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"-1.2deg\"}]"
  },
  {
-  "name": "resub: latest",
+  "name": "rr: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Revise & Resubmit\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"Revise & Resubmit\",\"now\",\"-1.2deg\"]]"
  },
  {
-  "name": "resub: earlier Full Requested",
+  "name": "resub: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Revise & Resubmit\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Resubmitted\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
  },
  {
-  "name": "offer: the offer is the white card",
+  "name": "resub: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(255, 255, 255)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.5) 0px 18px 26px -16px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"Revise & Resubmit\",\"past\",\"none\"],[\"Resubmitted\",\"now\",\"1.2deg\"]]"
  },
  {
-  "name": "offer: earlier Partial Requested",
+  "name": "offer: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"rot\":\"-1.5deg\"}]"
  },
  {
-  "name": "offer: earlier Full Requested",
+  "name": "offer: the offer keeps its own card and nothing tilts into focus",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(239, 243, 247)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.623529 0.701961 0.784314 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"Offer\",\"offer\",\"-1.5deg\"]]"
  },
  {
-  "name": "told: the offer is the white card",
+  "name": "told: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(255, 255, 255)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(227, 219, 207) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.5) 0px 18px 26px -16px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"rot\":\"-1.5deg\"},{\"side\":\"me\",\"status\":\"told\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
  },
  {
-  "name": "long: latest",
+  "name": "told: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "{\"status\":\"Full Requested\",\"air\":true,\"border\":\"6px\",\"pm\":true,\"bg\":\"rgba(0, 0, 0, 0)\",\"rot\":\"-1.5deg\",\"shadow\":\"rgb(159, 179, 200) 0px 0px 0px 1px inset, rgba(28, 19, 15, 0.45) 0px 14px 22px -14px, rgba(28, 19, 15, 0.06) 0px 2px 4px 0px\"}"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Offer\",\"offer\",\"-1.5deg\"],[\"told\",\"now\",\"1.2deg\"]]"
  },
  {
-  "name": "long: earlier Partial Requested",
+  "name": "long: no airmail edge and no postmark",
   "ok": true,
-  "got": "{\"status\":\"Partial Requested\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"bg\":\"rgb(249, 240, 236)\",\"rot\":\"none\",\"shadow\":\"color(srgb 0.886275 0.690196 0.611765 / 0.45) 0px 0px 0px 1px inset\"}"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"nudge\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"nudge\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"nudge\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"nudge\",\"role\":\"nudge\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
+ },
+ {
+  "name": "long: the newest full step alone is tilted, 1.2deg its way",
+  "ok": true,
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"nudge\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"nudge\",\"past\",\"none\"],[\"nudge\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"nudge\",\"nudge\",\"1.2deg\"]]"
  }
 ]

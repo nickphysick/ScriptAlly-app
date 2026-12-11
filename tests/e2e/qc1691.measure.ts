@@ -5,7 +5,7 @@
  * Query card v169.1 (design-refs/query-card-v169-1/) — the locks, on the rendered page, over seedQc169. (The phone, P1, is
  * qc169Phone.measure.ts against the base build.)
  *   A1 no mark behind the thread · A2 the countdown: only a query with nothing after it, dotted and navy, never clipped ·
- *   B1 a nudge settles the query and lifts, with its quote · B2 only the newest nudge lifts · C1 the bare nib ·
+ *   B1 a nudge settles the query and is in focus (thread v1), with its quote · B2 only the newest nudge is in focus · C1 the bare nib ·
  *   D1 notes ascending, opened at the newest · E1 gone quiet
  * QC1691_MUTATE=<lock> (a comma list or ALL) applies that lock's own break; the lock must go red. QC1691_ONLY=<locks>.
  * ⚠️ LAYOUT SIZES, NOT BOUNDING BOXES: the panel leans. The captures (Part F and the screens) are the "shots" case.
@@ -69,24 +69,26 @@ test("A2 · the countdown", async ({ page }) => {
   L.done(26);
 });
 
-const bubbles = (page: Page) => page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']`)].map((m) => { const b = m.querySelector<HTMLElement>(":scope > .qc152-bx")!, s = getComputedStyle(b), q = m.querySelector<HTMLElement>("[data-k169='quote']"), i = m.querySelector<HTMLElement>(".k169-nqi"), qs = q ? getComputedStyle(q) : null; return { k: m.dataset.status ?? m.dataset.kind, big: m.classList.contains("k169-big"), lift: /14px 22px/.test(s.boxShadow), rot: s.rotate, size: getComputedStyle(m.querySelector("[data-qc152='msg-title']")!).fontSize, fol: !!m.querySelector("[data-qc152='follows']"), marker: m.querySelector<HTMLElement>("[data-k169='marker']")?.dataset.dir ?? null, chips: !!m.querySelector("[data-qc152='chips']"),
+const bubbles = (page: Page) => page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']`)].map((m) => { const b = m.querySelector<HTMLElement>(":scope > .qc152-bx")!, s = getComputedStyle(b), q = m.querySelector<HTMLElement>("[data-k169='quote']"), i = m.querySelector<HTMLElement>(".k169-nqi"), qs = q ? getComputedStyle(q) : null; return { k: m.dataset.status ?? m.dataset.kind, big: m.classList.contains("k169-now"), lift: /10px 22px/.test(s.boxShadow), rot: s.rotate, size: getComputedStyle(m.querySelector("[data-qc152='msg-title']")!).fontSize, fol: !!m.querySelector("[data-qc152='follows']"), marker: m.querySelector<HTMLElement>("[data-k169='marker']")?.dataset.dir ?? null, chips: !!m.querySelector("[data-qc152='chips']"),
   quote: q ? { t: q.querySelector(".k169-nqt")!.textContent, d: q.querySelector("[data-k169='quote-date']")?.textContent ?? null, bg: qs!.backgroundColor, bar: /3px 0px 0px 0px inset/.test(qs!.boxShadow), r: qs!.borderRadius, disc: i!.offsetWidth, one: q.offsetHeight < 44, above: q.offsetTop < m.querySelector<HTMLElement>(".qc152-bw")!.offsetTop } : null, stamp: m.querySelector("[data-qc152='msg-date']")?.textContent ?? null }; }), CARD);
-test("B1 · a nudge settles the query, and lifts with its quote", async ({ page }) => {
+test("B1 · a nudge settles the query, and is in focus with its quote", async ({ page }) => {
   test.skip(!on("B1")); const L = new Ledger("B1"); await start(page, "B1");
   await card(page, "queried");
-  const a = await bubbles(page); L.check("alone, the query is lifted", a.length === 1 && a[0].big && a[0].lift && a[0].rot === "1.3deg", a);
+  /* Query card thread v1 — "lifted" is now the step in focus: k169-now, tilted 1.2deg, the 19px title, the lifted shadow */
+  const a = await bubbles(page); L.check("alone, the query is in focus", a.length === 1 && a[0].big && a[0].lift && a[0].rot === "1.2deg" && a[0].size === "19px", a);
   for (const k of ["nudge1", "nudgebare", "quiet1"]) {
     await card(page, k);
     const [q, n] = await bubbles(page);
-    L.check(`${k}: the query is a normal bubble`, !q.big && !q.lift && q.rot === "none" && !q.quote, q);
-    L.check(`${k}: the nudge is lifted`, n.big && n.lift && n.rot === "1.3deg" && n.size === "18.5px" && n.marker === "out" && !n.fol && !n.chips, n);
+    L.check(`${k}: the query is past, flat`, !q.big && !q.lift && q.rot === "none" && !q.quote, q);
+    /* thread v1 (B3): no outbound marker on a thread bubble */
+    L.check(`${k}: the nudge is in focus`, n.big && n.lift && n.rot === "1.2deg" && n.size === "19px" && n.marker === null && !n.fol && !n.chips, n);
     L.check(`${k}: it quotes the query`, !!n.quote && n.quote.t === (k === "nudgebare" ? "Your query" : "Your query · Query letter, synopsis, first 3 chapters") && n.quote.d === q.stamp && n.quote.bg === "rgb(248, 244, 237)" && n.quote.bar && n.quote.r === "8px" && n.quote.disc === 20 && n.quote.one && n.quote.above, n.quote ?? "none");
   }
   await card(page, "nudgerep");
-  const r = await bubbles(page); L.check("a reply settles the nudge; the reply is the slip", !r[0].big && !r[1].big && !r[1].lift && !r[1].quote && !r[1].fol && r[2].k === "Partial Requested", r);
+  const r = await bubbles(page); L.check("a reply settles the nudge; the reply is in focus", !r[0].big && !r[1].big && !r[1].lift && !r[1].quote && !r[1].fol && r[2].k === "Partial Requested" && r[2].big && r[2].rot === "-1.2deg", r);
   L.done(11);
 });
-test("B2 · only the newest nudge lifts", async ({ page }) => {
+test("B2 · only the newest nudge is in focus", async ({ page }) => {
   test.skip(!on("B2")); const L = new Ledger("B2"); await start(page, "B2");
   for (const k of ["nudges", "quiet2"]) { await card(page, k); const r = await bubbles(page); L.check(k, JSON.stringify(r.map((x) => x.big && x.lift)) === "[false,false,true]" && JSON.stringify(r.map((x) => !!x.quote)) === "[false,false,true]" && r.every((x) => !x.fol), r); }
   await card(page, "long"); const b = page.locator(`${CARD} [data-qc152='fold']`); if (await b.count()) { await b.click(); await page.waitForTimeout(400); }
