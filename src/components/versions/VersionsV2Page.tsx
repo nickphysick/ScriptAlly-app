@@ -406,6 +406,18 @@ export const VersionsV2Page: React.FC<{
     setJourney({ kind: "new", n: ++jn.current });
   };
   const openPick = () => { if (!locked && m.unrecorded.length) { setPop(null); setJourney({ kind: "pick", n: ++jn.current }); } };
+  /* Materials overview v4 (11 Dec): `?new=1` is a fifth door — the Overview's "Add a version" and its Versions tile's
+     strip. Read once the manuscript and the data are in, then dropped from the address (the panel is not an address
+     of its own). Locked, it opens nothing: Versions keeps its own gate. */
+  const wantsNew = new URLSearchParams(location.search).get("new") === "1";
+  useEffect(() => {
+    if (!wantsNew || !active || !collectionsReady || !ms) return;
+    const sp = new URLSearchParams(location.search);
+    sp.delete("new");
+    const rest = sp.toString();
+    navigate({ pathname: location.pathname, search: rest ? `?${rest}` : "", hash: location.hash }, { replace: true });
+    openNew(null);
+  }, [wantsNew, active, collectionsReady, ms?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const attrs = { "data-page": "v", "data-tier": locked ? "free" : "pro", "data-ms": fresh ? "fresh" : "full" };
   const state = !collectionsReady ? "loading" : locked ? "locked" : fresh ? (msQueries.length ? "pre" : "fresh") : "filled";

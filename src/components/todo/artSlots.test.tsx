@@ -49,7 +49,7 @@ const NAMES: ArtSlotName[] = [
   "dash-mentor-pointing",
   // RE-POINTED (Workspace headers v1, 14 Nov): the navy header's drawing on six workspace pages — placeholders, 190 × 142
   "responses-header", "analytics-header", "discover-header", "comps-header", "versions-header", "manuscripts-header",
-  // Materials overview v1 (4 Dec): the Overview's header — a placeholder (v3 removed the banner's slot)
+  // Materials overview v1 (4 Dec): the Overview's header — a real asset since v4 (11 Dec)
   "materials-header",
   // Materials overview v2 (4 Dec): a drawing beside each of the page's six steps — placeholders
   "materials-step-manuscript", "materials-step-versions", "materials-step-sample",
@@ -120,7 +120,9 @@ describe("⚠️ ONE component, TEN slots — the briefs are the contract", () =
     }
     // exactly THREE slots carry an asset today — the plan card's mark, (Dashboard feed v1) the Top tip's Mentor, and
     // (Analytics v26 §A) the Archivist in the Analytics header
-    expect(NAMES.filter((n) => !!ART_SLOTS[n].src)).toEqual(["seize-the-day", "dash-mentor-pointing", "analytics-header"]);
+    expect(NAMES.filter((n) => !!ART_SLOTS[n].src)).toEqual(["seize-the-day", "dash-mentor-pointing", "analytics-header", "materials-header"]);
+    /* Materials overview v4: the Overview's header carries the stack-of-boxes hawk */
+    expect(ART_SLOTS["materials-header"].src).toBe("/images/packages/packages-hero-boxes.png");
     expect(ART_SLOTS["analytics-header"].src).toBe("/images/analytics/analytics-archivist.webp?v=1");
     expect(ART_SLOTS["seize-the-day"].src).toBe("/todo-seize-the-day.png");
     // and when one DOES land, an onError flips it back to the caption rather than the glyph

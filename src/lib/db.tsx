@@ -736,6 +736,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     let unsubUserTasks: () => void = () => {};
     let unsubDismissed: () => void = () => {};
     let unsubTaskFlags: () => void = () => {};
+    /* Materials overview v4: the six confirmation listeners beside the materials readers (see MAT_SYNC below) */
+    let matSync: (() => void)[] = [];
+    const stopMatSync = () => { matSync.forEach((u) => u()); matSync = []; };
 
     const unsubAuth = onAuthStateChanged(auth, async (firebaseUser) => {
       /* Crash reporting v1: error reports carry the uid and nothing else, and none once signed out */
@@ -773,6 +776,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         unsubNotes();
         unsubDismissed();
         unsubTaskFlags();
+        stopMatSync();
         return;
       }
 
@@ -786,6 +790,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       setMaterialsReads(0);
       setUserTasksReady(false); setTaskFlagsReady(false); setTasksReady(false); setTasksReadFailed(false);
       let mLoaded = false, aLoaded = false, qLoaded = false;
+
       const markCollectionsLoaded = () => {
         if (mLoaded && aLoaded && qLoaded) setCollectionsReady(true);
       };
@@ -1061,6 +1066,34 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
           handleFirestoreError(error, OperationType.GET, `users/${uid}/taskFlags`);
         });
 
+        /**
+         * ⚠️ AN EMPTY COLLECTION THE SERVER HAS CONFIRMED IS LOADED (Materials overview v4, 11 Dec).
+         *
+         * On a reload the persisted cache already holds a synced, empty result, so a reader's first snapshot is that
+         * cached empty one — refused by `snapshotIsLoaded` below, rightly — and the server's confirmation changes metadata
+         * only, which a listener without `includeMetadataChanges` is never told. `materialsReady` (which the safety net
+         * never sets) then waited for ever on any account with an empty collection: a writer with no packages yet saw the
+         * Materials overview's skeleton after every reload. Found measuring the Overview with no manuscript.
+         *
+         * Beside each of the six readers, a listener on the SAME collection hears only that confirmation, sets the read's
+         * bit, and stops. Firestore serves identical queries from one watch target, so it costs no reads. The readers,
+         * their arrays and `collectionsReady` are unchanged. Locked by materialsReadySync.test.ts.
+         *
+         * ⚠️ REGISTERED AFTER EVERY READER, so the order the app asks for its data is unchanged: first, they queued the
+         * user document behind them on a slow network and held sign-in (found by MOV-HOLD). The order is locked.
+         */
+        stopMatSync();
+        const MAT_SYNC: readonly [string, number][] = [["manuscripts", 1], ["agents", 2], ["queries", 4], ["versions", 8], ["packages", 16], ["activities", 32]];
+        matSync = MAT_SYNC.map(([c, bit]) => {
+          let stopped = false, off: () => void = () => {};
+          const stop = () => { stopped = true; off(); };
+          off = onSnapshot(collection(db, "users", uid, c), { includeMetadataChanges: true }, (snap) => {
+            if (!snap.metadata.fromCache && !stopped) { matLoaded(bit); stop(); }
+          }, () => stop());
+          if (stopped) off();
+          return stop;
+        });
+
       } catch (err) {
         console.error("Bootstrapping/authentication loading failures:", err);
         setAuthReady(true);          // never strand the app on the boot splash
@@ -1086,6 +1119,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       unsubUserTasks();
       unsubDismissed();
       unsubTaskFlags();
+      stopMatSync();
     };
   }, []);
 

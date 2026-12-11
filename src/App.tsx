@@ -833,7 +833,7 @@ function AppContent() {
         {/* Materials overview v1 (4 Dec; design-refs/materials-overview-v1.html): the section's index on a computer.
             The same gate as the pages it leads to (read-only on Free). */}
         <StagePage name="materials-overview" active={materialsOverview}>
-          <MaterialsLock page="overview" desktop={!isPhoneNow}><MaterialsOverviewPage active={materialsOverview} /></MaterialsLock>
+          <MaterialsLock page="overview" desktop={!isPhoneNow}><MaterialsOverviewPage active={materialsOverview} onNavigate={handleNavigate} /></MaterialsLock>
         </StagePage>
 
         {/* Secondary pages mount on demand (same lifecycle as the old conditional render).
