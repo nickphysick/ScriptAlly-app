@@ -3,13 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * To-do list v55 (design-refs/todo-list-v55/todo-tray-head-v2.html) — the tray head's words and the two derivations it
- * draws: the filter line (D4) and the collapsed strip's counts (D5). Pure: no React, no IO.
- *
- * ⚠️ THE STRIP'S COUNTS ARE THE CATEGORY GROUPS' OWN, read off `wsSections(all, "category")` — the derivation the
- *    tray's group headers and the page header's legend already read, so the three cannot disagree. They count every
- *    task (a filter narrows the list, never the strip), as the "To do" count does.
+ * draws: the filter line (D4). Pure: no React, no IO. (The collapsed strip's counts, D5, went with the strip in Tasks
+ * overview v1.1: the folded list is the labelled rail, WsRail.)
  */
-import { wsSections, type WsFilters, type WsGrouping, type WsTask, type WsWhen } from "./todoWs";
+import { type WsFilters, type WsGrouping, type WsTask, type WsWhen } from "./todoWs";
 
 /** the "Group by" hints, verbatim from the mock */
 export const TRAY_GROUP_HINT: Record<WsGrouping, string> = {
@@ -32,17 +29,4 @@ export function filterWords(f: WsFilters): string[] {
 export function filterLine(f: WsFilters, shown: number, total: number): string | null {
   const w = filterWords(f);
   return w.length ? `Showing ${shown} of ${total}: ${w.join(", ")}` : null;
-}
-
-/** the four groups the collapsed strip counts, with their names (the tooltip) */
-export const STRIP_GROUPS: readonly { id: "wait" | "nudge" | "quiet" | "house"; name: string }[] = [
-  { id: "wait", name: "Agents are waiting" },
-  { id: "nudge", name: "Nudges" },
-  { id: "quiet", name: "Gone quiet" },
-  { id: "house", name: "Housekeeping" },
-];
-
-export function stripCounts(all: readonly WsTask[]): { id: string; name: string; n: number }[] {
-  const secs = wsSections(all, "category");
-  return STRIP_GROUPS.map((g) => ({ ...g, n: secs.find((s) => s.id === g.id)?.tasks.length ?? 0 }));
 }

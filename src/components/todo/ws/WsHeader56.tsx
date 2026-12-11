@@ -4,8 +4,9 @@
  *
  * To-do list v56 (design-refs/todo-list-v56/todo-navy-header-v1.html, "Ring and words") — THE NAVY HEADER: the Query
  * Centre's own panel on the To-do list. The hawk at the desk (the cut-out) over the 268px column, "{n} things to do" in
- * the 54px typewriter, "for {book}" between rules (only when one book is in scope), "+ Add a task" (cream, filled) and
- * "Quick fill" (cream ring), then on the right a 140px ring of what needs you beside "What needs doing" and one line.
+ * the 54px typewriter, "for {book}" between rules (only when one book is in scope), "+ Add a task" (cream, filled), then
+ * on the right a 140px ring of what needs you beside "What needs doing" and one line. (Tasks overview v1.1: "Quick fill"
+ * is a Housekeeping action now, on the Overview's Housekeeping heading and the list's Housekeeping band.)
  *
  * ⚠️ IT WEARS THE QUERY CENTRE'S RULES, NOT A COPY OF THEM. The frame is `shell/OpenHeader` (the one `QcHeader1531` and
  *    `ContactHeaderQc` render through); the navy panel, the typewriter title, the cream buttons and the grid are
@@ -76,32 +77,27 @@ export const WsHeader56: React.FC<{
   /** null: the count is not known (overnight fixes v1, Part 2: a read failed), so the title and the ring's figure are
    *  blank, never 0 — the Query Centre header's own " " while it has no counts */
   todo: number | null; bd: Breakdown; book: string | null;
-  onAdd: () => void; onQuickFill: (() => void) | null; onJump: (k: RingKey56) => void;
+  onAdd: () => void; onJump: (k: RingKey56) => void;
   /** To-do load v1: while the tasks load, "blank" (the frame only) then "outline" (a still bar where the title, the ring's
    *  figure and the two lines will land); null once loaded. The hawk, the "for" line and both buttons draw at once. */
   loading?: "blank" | "outline" | null;
   /** Dashboard first days v1: the set-up steps left (0 once finished or hidden) */
   setUp?: number;
-  /** Tasks overview v1: false draws the panel with NO drawing (the Overview's header); the art slot is not rendered */
-  art?: boolean;
-}> = ({ todo, bd, book, onAdd, onQuickFill, onJump, loading = null, setUp = 0, art = true }) => {
+}> = ({ todo, bd, book, onAdd, onJump, loading = null, setUp = 0 }) => {
   /* only set-up left: no "need you" figure (the page has no task that needs the writer) */
   const onlySetUp = !loading && todo === 0 && setUp > 0;
   const parts = wordsLine56(bd);
   return (
-    <div className={`qc151 tws56-hdw tws-hd${art ? "" : " tws56-noart"}`} data-tws="header" data-twl-head={loading ?? undefined}>
+    <div className="qc151 tws56-hdw tws-hd" data-tws="header" data-twl-head={loading ?? undefined}>
       <OpenHeader
         className="tws56-hd"
         attrs={{ "data-tws56": "header" }}
-        art={art ? <img src={TODO_HEADER_ART} alt="" width={TODO_ART_W} draggable={false} data-tws56="art" /> : null}
+        art={<img src={TODO_HEADER_ART} alt="" width={TODO_ART_W} draggable={false} data-tws56="art" />}
         artClassName="tws56-art"
         title={loading ? <i className="twl-b" data-on="navy" data-twl="htitle" aria-hidden="true" /> : todo === null ? " " : thingsTitleWithSetUp(todo, setUp)}
         titleAttrs={{ "data-tws54": "title" }}
         forLine={book ? { lead: "for", text: book, attrs: { "data-tws54": "for" } } : null}
-        actions={<>
-          <button type="button" className="qc1531-b qc1531-b--n tws-addb" data-tws54="add" onClick={onAdd}>+ Add a task</button>
-          <button type="button" className="qc1531-b qc1531-b--g" data-tws54="quick-fill" disabled={!onQuickFill} onClick={() => onQuickFill?.()}>Quick fill</button>
-        </>}
+        actions={<button type="button" className="qc1531-b qc1531-b--n tws-addb" data-tws54="add" onClick={onAdd}>+ Add a task</button>}
         ring={onlySetUp ? null : (
           <div className="tws56-rc" data-tws56="rc">
             <NeedRing56 bd={bd} onJump={onJump} blank={todo === null} hold={loading ? <i className="twl-b" data-on="navy" data-twl="hneed" aria-hidden="true" /> : null} />

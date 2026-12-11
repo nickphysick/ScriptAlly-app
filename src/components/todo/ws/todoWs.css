@@ -535,6 +535,7 @@
   background: #fff; box-shadow: inset 0 0 0 1.5px var(--tw-navy); color: var(--tw-navy); font: 600 14px var(--tw-serif); cursor: pointer; white-space: nowrap;
 }
 .tws-qfb:hover { background: linear-gradient(var(--sp-btn-line-hov), var(--sp-btn-line-hov)), #fff; }
+.tws-qfb:disabled { opacity: .5; cursor: default; } /* Tasks overview v1.1: no batch to fill, as the header's was */
 
 /* v53 (D3): the breakdown — one thin bar in the groups' header colours, then the words */
 .tws-bd { margin: 2px 2px 0; }

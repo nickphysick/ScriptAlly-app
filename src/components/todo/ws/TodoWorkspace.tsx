@@ -73,7 +73,6 @@ import "./todoWs55.css";
 import "./todoWs57.css";
 import "./todoWs58.css";
 import { WsGroupRow, WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
-import { stripCounts } from "../../../lib/todoTrayHead55";
 import { shortDate } from "../../../lib/todoNudgeDesk";
 import { deskMode, needsYou, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
@@ -1124,6 +1123,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const openAdd = () => { setMile(null); setAdding(true); };
   /* v54 (D1): "Quick fill" opens the "Fill in what you sent" batch (there is one: v51.1 folds every gap into it) */
   const quickFill = () => { setTab("todo"); go("materials-batch"); setBatchView("table"); };
+  const hasBatch = all.some((x) => x.key === "materials-batch");
   /* D9: a pick is remembered (todoPrefs.batchView, one leaf) and used from then on */
   const savedBatchView = (currentUser?.todoPrefs as { batchView?: BatchView } | undefined)?.batchView ?? null;
   const pickBatchView = (v: BatchView) => { setBatchView(v); void updateUserPaths({ "todoPrefs.batchView": v }).catch(() => flash("Couldn’t save that choice.")); };
@@ -1183,10 +1183,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             <button type="button" className="tws-gb" data-band={s.band} aria-expanded={!isShut} onClick={() => setShut((x) => toggleSet(x, s.id))}>
               <b>{s.name}</b><em>{s.tasks.length}</em><span className="tws58-rule" data-tws58="rule" aria-hidden="true" /><span className="tws-cv" aria-hidden="true">⌄</span>
             </button>
-            {/* v53 (D4): Housekeeping's Quick fill opens the group on its first task */}
+            {/* Tasks overview v1.1: Housekeeping's Quick fill is the page's Quick fill (the header's, before): the "Fill in what
+                you sent" batch, in its table. A sibling of the band's own button, so it never folds or unfolds the group. */}
             {s.id === "house" && s.tasks.length ? (
-              <button type="button" className="tws-qfb" data-tws="quick-fill-group"
-                onClick={() => { setShut((x) => { const n = new Set(x); n.delete("house"); return n; }); go(s.tasks[0].key); }}>Quick fill</button>
+              <button type="button" className="tws-qfb" data-tws="quick-fill-group" disabled={!hasBatch} onClick={quickFill}>Quick fill</button>
             ) : null}
           </div>
           {isShut ? null : (
@@ -1687,13 +1687,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
           {/* Tasks overview v1 · Part B — THE PLAIN HEADER (the Materials pages' MaterialsPageHeader, at Submission packages'
               placement: todoWsOnly.css): "To-do list", "{n} things to do for {book}" (one book only, as the navy header said
-              it), Quick fill outlined and "+ Add a task" in navy. The navy panel and its ring are the Overview's now.
+              it) and "+ Add a task" in navy (v1.1: Quick fill is on the Housekeeping band). The navy panel and its ring are the
+              Overview's now.
               `data-tws="header"` keeps the narrow fold (todoJourneys.css) folding it while a task is open. */}
           <MaterialsPageHeader title="To-do list" className="tws-phd" attrs={{ "data-tws": "header" }}
             lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}{statBook ? <> for <b className="tws-phd-bk" data-tws="book">{statBook}</b></> : null}
               {/* Part C: what was finished today (the Done tab's own count, from London's midnight), hidden at 0 */}
               {doneToday > 0 ? <span data-tws="done-today"> · {doneToday} done today</span> : null}</> : <span aria-hidden="true">&nbsp;</span>}
-            secondary={{ label: "Quick fill", probe: "quick-fill", onClick: quickFill, disabled: !all.some((x) => x.key === "materials-batch") }}
             primary={{ label: "+ Add a task", probe: "add", onClick: openAdd }} />
 
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
@@ -1707,14 +1707,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
                 desk={deskRail ? { current: sel?.group ?? null, expanded: !!listOver,
                   onUnfold: (el) => (listOver ? closeOver() : openOver(el)), onGroup: (id, el) => openOver(el, id) } : undefined} />
             ) : fold === "strip" ? (
-              /* v55 (D5): the tray as a 64px strip — » and one round count per category group (the name is its
-                 tooltip); a click anywhere on the strip opens the tray again */
-              <aside className="tws-tray tws55-strip" data-tws="tray" data-slim="" aria-label="Your tasks" onClick={() => setSlim(false)}>
-                <button type="button" className="tws55-ic" data-tws="expand" aria-label="Open the list" title="Open the list" onClick={(e) => { e.stopPropagation(); setSlim(false); }}>{SVG_EXPAND}</button>
-                {stripCounts(all).map((g) => (
-                  <span key={g.id} className="tws55-sdot" data-k={g.id} data-tws55-strip={g.id} title={g.name} aria-label={`${g.name}: ${g.n}`}>{g.n}</span>
-                ))}
-              </aside>
+              /* Tasks overview v1.1 — THE LIST FOLDED, ON THE WIDE PAGE, IS THE RAIL (it was v55's 64px strip of four
+                 unlabelled counts, which left out Your tasks): every pile with something in it, its count on its disc and
+                 its label under it; the open task's pile on a white tile. » unfolds the list; a pile unfolds it at that pile. */
+              <WsRail sections={loaded ? catSections : []} glyph={avatar} expandIcon={SVG_EXPAND} onUnfold={() => setSlim(false)} onOpen={() => {}}
+                desk={{ current: sel?.group ?? null, expanded: false, onUnfold: () => setSlim(false),
+                  onGroup: (id) => { setSlim(false); window.setTimeout(() => jump(id), UNFOLD_MS + 40); } }} />
             ) : (
             fullTray(false)
             )}

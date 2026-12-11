@@ -80,12 +80,4 @@
 /* ── the collapse (D5): 340 ↔ 64, the mock's easing ── */
 .tws .tws-ws { transition: grid-template-columns 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .tws .tws-ws[data-slim] { grid-template-columns: 64px minmax(0, 1fr); }
-.tws .tws55-strip { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 8px; overflow: hidden; cursor: pointer; }
-.tws .tws55-sdot {
-  width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 400 14px var(--tw-type); color: var(--tw-ink);
-}
-.tws .tws55-sdot[data-k="wait"] { background: var(--tw-rose); }
-.tws .tws55-sdot[data-k="nudge"] { background: var(--tw-sand); }
-.tws .tws55-sdot[data-k="quiet"] { background: var(--tw-stone-fade); }
-.tws .tws55-sdot[data-k="house"] { background: #e4ebf1; color: #2f4357; }
 @media (prefers-reduced-motion: reduce) { .tws .tws-ws { transition: none; } }
