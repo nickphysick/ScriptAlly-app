@@ -15,6 +15,7 @@ vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke"))
 vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
+import { ADD_ITEMS, ADD_MANUSCRIPT, BACK_BUTTON, HOW_BUTTON, addPath } from "./MaterialsOverviewPage";
 import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_NONE, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
@@ -104,7 +105,7 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(order).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
     const wrap = t.slice(t.indexOf('data-mov="tile-letters-wrap"'), t.indexOf('data-mov="tile-synopsis"'));
     expect(wrap).toContain('data-mov="tile-comps"');
-    expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf(MO_HEADING));
+    expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf('mov-jr-h')); /* v4: the header's button says MO_HEADING too */
     expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopsis", "Supplementary", "Packages"]);
   });
 
@@ -255,5 +256,44 @@ describe("materials overview v3.1 — data held in loading", () => {
     });
     expect(html).toContain("No queries yet");
     expect(html).toContain(TILE_NONE);
+  });
+});
+
+/* v4 Phase 1 (brief 3, materials-four-tabs-v1): the navy header in both states */
+describe("materials overview v4 — the header", () => {
+  const head = (html: string) => html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="tiles"') > 0 ? html.indexOf('data-mov="tiles"') : undefined);
+  it("titled Materials, with the stack-of-boxes hawk in the drawing's slot (no placeholder)", () => {
+    setActiveManuscript();
+    const h = head(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
+    expect(h).toContain(">Materials<");
+    expect(h).toContain('src="/images/packages/packages-hero-boxes.png"');
+    expect(h).not.toContain("art-phk");
+  });
+  it("up and running: the book's line, + Add material and How everything comes together", () => {
+    setActiveManuscript();
+    const h = head(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
+    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">+ Add material<");
+    expect(h).toContain(`>${HOW_BUTTON}<`);
+    expect(h).not.toContain(BACK_BUTTON);
+  });
+  it("day one with a manuscript: the line and + Add material, no How button", () => {
+    setActiveManuscript();
+    const h = head(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }));
+    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">+ Add material<");
+    expect(h).not.toContain(HOW_BUTTON);
+  });
+  it("no manuscript: where things will live, and + Add your manuscript", () => {
+    const h = head(renderPage(<MaterialsOverviewPage />, "/materials"));
+    expect(h).toContain("Everything you send to agents will live here");
+    expect(h).toContain(`>${ADD_MANUSCRIPT}<`);
+    expect(h).not.toContain(">+ Add material<");
+  });
+  it("+ Add material is the Materials page's own menu: the four shelves' add journeys", () => {
+    expect(ADD_ITEMS.map((x) => [x.k, x.label])).toEqual([
+      ["letters", "A query letter"], ["comps", "A comparable title"], ["synopses", "A synopsis"], ["supplementary", "A supplementary material"],
+    ]);
+    expect(addPath("supplementary")).toBe("/materials/library?new=supplementary");
   });
 });

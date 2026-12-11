@@ -207,7 +207,10 @@ export const ART_SLOTS: Record<ArtSlotName, SlotBrief> = {
   "materials-header": {
     caption: "The Materials overview header — a hawk laying out a letter, a synopsis and pages, cut out, for the navy panel.",
     w: 190, h: 142,
-    alt: "A hawk laying out a query letter, a synopsis and a sample of pages",
+    /* Materials overview v4 (Nick's correction 4): the stack-of-boxes hawk, the Submission packages drawing (560 × 696),
+       standing on the header's bottom edge (materialsOverview.css sizes it, as a26.css does the Archivist) */
+    src: "/images/packages/packages-hero-boxes.png",
+    alt: "A hawk carrying a tall stack of boxes",
   },
   /* Materials overview v2: the six step drawings (design-refs/materials-overview-v2.html, its `.artx` boxes: 300 × 225,
      the sample's 320 × 240). The briefs are the build prompt's, verbatim. */

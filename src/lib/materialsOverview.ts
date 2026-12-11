@@ -329,3 +329,17 @@ export const compsLine = (c: MaterialsOverview["comps"]): string =>
       : c.named.join(c.named.length === 2 ? " and " : "");
 /** "39 queries sent" */
 export const sentTitle = (n: number): string => `${plural(n, "query", "queries")} sent`;
+
+/* ══ Materials overview v4 (11 Dec; brief 3 of design-refs/materials-four-tabs-v1/) ═════════════════════════════
+   Two states: DAY ONE (the journey, with tiles and an add on every step) and UP AND RUNNING (what is saved and what is
+   in use). Every figure below is a pure function, unit-tested in materialsOverviewV4.test.ts. */
+
+export type OverviewMode = "day-one" | "running";
+/** Day one with no manuscript, or none of the manuscript's queries logged; up and running from the first logged query.
+ *  A withdrawn query was logged, so it counts here (the counts below leave it out, as every page does). */
+export function overviewMode(ms: Pick<Manuscript, "id"> | null, queries: readonly Pick<Query, "manuscriptId">[]): OverviewMode {
+  return ms && queries.some((q) => q.manuscriptId === ms.id) ? "running" : "day-one";
+}
+export const OVERVIEW_LINE_NONE = "Everything you send to agents will live here";
+/** the line under the header's title */
+export const overviewLine = (title: string | null | undefined): string => (title ? `Everything saved for ${title}` : OVERVIEW_LINE_NONE);

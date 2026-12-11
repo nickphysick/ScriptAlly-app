@@ -54,6 +54,13 @@
 @media (min-width: 768px) {
   .mov .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 30px; }
 }
+/* v4 · the header's drawing (Nick's correction 4): the stack-of-boxes hawk standing on the navy's bottom edge (the
+   ref's `.head .art{align-self:end} img{width:176px;margin-bottom:-2px}`). The shared column was built for a placeholder
+   (wsnh.css sizes `.art-box`); a real image is ArtSlot's absolutely placed `.art-img`, so it is put back in flow here,
+   as a26.css does for the Archivist. 560 × 696 at 160 wide is 199 tall, inside the header. */
+.mov .qc151.qc153.wsnh .wsnh-art { align-self: end; display: flex; justify-content: center; }
+.mov .qc151.qc153.wsnh .wsnh-art .art { position: relative; width: 160px; }
+.mov .qc151.qc153.wsnh .wsnh-art .art .art-img { position: static; display: block; width: 160px !important; height: auto !important; margin-bottom: -2px; object-fit: contain; }
 .mov .mov-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
 .mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
 .mov .mov-ot:hover { transform: translateY(-4px); box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .16), 0 28px 34px -24px rgba(28, 19, 15, .6); }

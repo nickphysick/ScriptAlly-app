@@ -33,8 +33,9 @@ import { dayMonth } from "../../../lib/dates";
 import { PACKAGES_PATH } from "../../../lib/packagesRoute";
 import { openQueryDrawer } from "../../../lib/queryActions/drawerStore";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
+import { ADD_MENU, SHELVES, NEW_PARAM, LIBRARY_PATH, type ShelfKey } from "../../../lib/materialsLibrary";
 import {
-  compsLine, pickLine, selectMaterialsOverview,
+  compsLine, overviewLine, overviewMode, pickLine, selectMaterialsOverview,
   type LatestQuery, type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
@@ -86,13 +87,13 @@ export const Q5_EXAMPLE: readonly (readonly ["version" | "sample" | "letter" | "
   ["version", "First draft"], ["sample", "First three chapters"], ["letter", "Hook-first"], ["synopsis", "One page"],
 ];
 export const SAMPLE_NONE = "Nothing to set up here. The lengths you send will show up once you log a query.";
-export const ADD_ITEMS = [
-  { k: "version", label: "A version" },
-  { k: "letter", label: "A query letter" },
-  { k: "synopsis", label: "A synopsis" },
-  { k: "comp", label: "A comparable title" },
-  { k: "package", label: "A package" },
-] as const;
+/** Materials overview v4: the header's "+ Add material" is the Materials page's own menu (its four add journeys) */
+export const ADD_ITEMS: readonly { k: ShelfKey; label: string }[] = SHELVES.map((k) => ({ k, label: ADD_MENU[k] }));
+export const addPath = (k: ShelfKey): string => `${LIBRARY_PATH}?${NEW_PARAM}=${k}`;
+export const ADD_MANUSCRIPT = "+ Add your manuscript";
+export const HOW_BUTTON = "How everything comes together";
+export const BACK_BUTTON = "Back to what\u2019s saved";
+export const howLine = (title: string): string => `How it all fits together for ${title}`;
 
 /* where each box goes */
 export const GO = {
@@ -101,15 +102,13 @@ export const GO = {
   /* Materials shelves v1 (11 Dec): the Materials page's shelves (lib/materialsLibrary shelfPath) */
   letters: "/materials/library#letters",
   comps: "/materials/library#comps",
-  synopsis: "/manuscripts",
-  extras: PACKAGES_PATH,
+  /* Materials overview v4 (correction 5): the synopses and supplementary shelves */
+  synopsis: "/materials/library#synopses",
+  extras: "/materials/library#supplementary",
   sample: "/queries",
   packages: PACKAGES_PATH,
   queries: "/queries",
 } as const;
-const ADD_GO: Record<(typeof ADD_ITEMS)[number]["k"], string> = {
-  version: GO.versions, letter: GO.letters, synopsis: GO.synopsis, comp: GO.comps, package: `${PACKAGES_PATH}?new=1`,
-};
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
@@ -340,7 +339,11 @@ const JourneyNav: React.FC<{ on: StepId | null; go: (id: StepId) => void }> = ({
 );
 
 /* ══ the page ══════════════════════════════════════════════════════════════════════════════════════════════════ */
-export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active = true }) => {
+export const MaterialsOverviewPage: React.FC<{
+  active?: boolean;
+  /** the app's navigation, for "+ Add your manuscript" (App.tsx's "Add a manuscript" door) */
+  onNavigate?: (tab: string, subPageName?: string) => void;
+}> = ({ active = true, onNavigate }) => {
   const db = useScriptAllyDb();
   const { manuscripts, versions, packages, queries, agents, activities, collectionsReady } = db;
   const location = useLocation();
@@ -357,6 +360,11 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
      arrays drew Day one over a real account mid-load). Both must hold; absent (test contexts), `collectionsReady` alone. */
   const loading = !collectionsReady || db.materialsReady === false;
   const go = (path: string) => () => navigate(path);
+  /* v4: which state shows (day one until the manuscript's first logged query), and up and running's "How everything
+     comes together", which opens the journey with the writer's own things in it */
+  const mode = overviewMode(ms, queries as Query[]);
+  const [how, setHow] = useState(false);
+  useEffect(() => { if (!active) setHow(false); }, [active]);
 
   /* the Add menu */
   const [addOpen, setAddOpen] = useState(false);
@@ -658,8 +666,12 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
       {loading ? null : <SlimBar c={tc} on={tilesGone} go={go} />}
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
-        forLine={ms ? { lead: "for", text: <span data-mov="for" title={ms.title}>{ms.title}</span> } : null}
-        actions={
+        forLine={{ text: <span data-mov="for" title={ms?.title}>{ms && how && mode === "running" ? howLine(ms.title) : overviewLine(ms?.title)}</span> }}
+        actions={!ms && !loading ? (
+          <button type="button" className="qc1531-b qc1531-b--n" data-mov="add-ms" onClick={() => onNavigate?.("manuscripts", "Add a manuscript")}>{ADD_MANUSCRIPT}</button>
+        ) : how && mode === "running" ? (
+          <button type="button" className="qc1531-b qc1531-b--n" data-mov="back" onClick={() => setHow(false)}>{BACK_BUTTON}</button>
+        ) : (<>
           <div className="mov-addw">
             <button ref={addBtn} type="button" className="qc1531-b qc1531-b--n" data-mov="add" aria-haspopup="menu" aria-expanded={addOpen} disabled={loading}
               onClick={() => setAddOpen((v) => !v)}>+ Add material</button>
@@ -667,14 +679,17 @@ export const MaterialsOverviewPage: React.FC<{ active?: boolean }> = ({ active =
               <div ref={addMenu} className="mov-pick" role="menu" aria-label="Add material" data-mov="add-menu" onKeyDown={onMenuKey}>
                 {ADD_ITEMS.map((it) => (
                   <button key={it.k} type="button" role="menuitem" data-mov="add-item" data-k={it.k}
-                    onClick={() => { setAddOpen(false); navigate(ADD_GO[it.k]); }}>
-                    {it.k === "version" ? IC.vers : it.k === "letter" ? IC.letter : it.k === "synopsis" ? IC.syn : it.k === "comp" ? IC.comps : IC.pkg}<b>{it.label}</b>
+                    onClick={() => { setAddOpen(false); navigate(addPath(it.k)); }}>
+                    {it.k === "letters" ? IC.letter : it.k === "synopses" ? IC.syn : it.k === "comps" ? IC.comps : IC.bio}<b>{it.label}</b>
                   </button>
                 ))}
               </div>
             ) : null}
           </div>
-        }
+          {mode === "running" && !loading ? (
+            <button type="button" className="qc1531-b qc1531-b--g" data-mov="how" onClick={() => setHow(true)}>{HOW_BUTTON}</button>
+          ) : null}
+        </>)}
         bar={null} />
 
       {loading ? <Skeleton /> : (<>
