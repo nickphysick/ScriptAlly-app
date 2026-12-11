@@ -11,23 +11,31 @@ import { STAGE_COLOURS, STAGE_TRACKING, lightBand, stageOf, type Stage } from ".
 import { slipDir, type SlipDir } from "./qc153";
 import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
 
-/** `slip` the agent's latest reply (airmail), `offer` / `pass` the same place for those two, `old` an earlier reply,
- *  `big` the writer's own query while it is the only event, `nudge` the writer's newest
- *  nudge while it is the newest event (both lifted) */
-export type Role169 = "slip" | "offer" | "pass" | "old" | "big" | "nudge" | null;
+/** Query card thread v1 (design-refs/query-card-thread-v1) — FOCUS, NOT A SLIP. The newest full step in the thread, on
+ *  either side, is in focus (`now`; `nudge` when that step is a nudge, which quotes its query); every earlier full step
+ *  is `past`. The agent's latest reply keeps its own role when it is an offer (`offer`) or a pass (`pass`): those two keep
+ *  their v169 designs and are never in focus. A holding reply (kind "reply") is a note between steps: it has no role and
+ *  never changes which step is in focus. */
+export type Role169 = "now" | "nudge" | "past" | "offer" | "pass" | null;
 
-/** Each message's treatment. A holding reply (kind "reply") moves nothing and keeps its own note. */
+type Msg169 = Extract<ThreadItem, { t: "msg" }>;
+/** Each message's treatment. Pure: the order of `items` is the thread's (byEventOrder, via buildThread). */
 export function roles169(items: readonly ThreadItem[]): Map<string, Role169> {
   const out = new Map<string, Role169>();
-  const replies = items.filter((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.side === "them" && !x.kind && !!x.status);
-  const last = replies[replies.length - 1] ?? null;
-  for (const m of replies) out.set(m.key, m !== last ? "old" : m.status === QueryStatus.OFFER ? "offer" : m.status === QueryStatus.REJECTED ? "pass" : "slip");
-  const msgs = items.filter((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg");
-  const newest = msgs[msgs.length - 1];
-  if (msgs.length === 1 && newest.side === "me" && newest.status === QueryStatus.QUERIED && !newest.kind) out.set(newest.key, "big");
-  if (newest?.kind === "nudge") out.set(newest.key, "nudge");
+  const full = items.filter((x): x is Msg169 => x.t === "msg" && x.kind !== "reply");
+  const replies = full.filter((x) => x.side === "them" && !x.kind && !!x.status);
+  const lastReply = replies[replies.length - 1] ?? null;
+  const newest = full[full.length - 1] ?? null;
+  for (const m of full) {
+    if (m === lastReply && m.status === QueryStatus.OFFER) out.set(m.key, "offer");
+    else if (m === lastReply && m.status === QueryStatus.REJECTED) out.set(m.key, "pass");
+    else if (m === newest) out.set(m.key, m.kind === "nudge" ? "nudge" : "now");
+    else out.set(m.key, "past");
+  }
   return out;
 }
+/** in focus: tilted, larger, lifted (offer and pass never are) */
+export const inFocus169 = (r: Role169): boolean => r === "now" || r === "nudge";
 
 /** The shade the tabs, the discs and the small marks draw a status in: its band, but never an Offer's navy — that is the
  *  pale navy (the Offer's tint). Requested and sent keep their own shades. */

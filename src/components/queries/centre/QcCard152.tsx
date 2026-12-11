@@ -588,10 +588,10 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     const at = (() => { for (let j = l.before.length - 1; j >= 0; j--) { const ix = acc.findIndex((x) => x.key === l.before[j]); if (ix >= 0) return ix + 1; } return 0; })();
     return [...acc.slice(0, at), l.item, ...acc.slice(at)];
   }, shown0);
-  /* v169 — the agent's latest reply is the big slip, earlier ones are quiet; before any reply the query itself is */
+  /* Query card thread v1 — the newest full step is in focus, every earlier one is past (lib/qcard169 roles169) */
   const roles = k169 ? roles169(thread) : null;
-  if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "old") roles.set(k, "slip");
-  if (roles && mut168("169B1")) { for (const x of thread) if (x.t === "msg" && x.status === QueryStatus.QUERIED) roles.set(x.key, "big"); }
+  if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "past") roles.set(k, "now");
+  if (roles && mut168("169B1")) { for (const x of thread) if (x.t === "msg" && x.status === QueryStatus.QUERIED) roles.set(x.key, "now"); }
   if (roles && mut168("169B2")) { for (const x of thread) if (x.t === "msg" && x.kind === "nudge") roles.set(x.key, "nudge"); }
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
   /* v169.1 — the countdown: only a query with nothing after it, waiting (never once it has gone quiet), with a date to count to */

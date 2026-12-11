@@ -103,8 +103,8 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const note = b0.kind === "reply";
   const b: BubbleProps = note ? { ...b0, noteSub: b0.noteSub ?? b0.sub ?? null, sub: null, className: ["oc oc-note", b0.className].filter(Boolean).join(" ") } : b0;
   const q = b.q169 ?? null;
-  const reply = !!q?.role && q.role !== "big" && q.role !== "nudge";
-  const pm = q?.role === "slip" && b.stamp ? postmark(b.stamp) : null;
+  const reply = !!q?.role && b.side === "them";
+  const pm = q?.role === "now" && b.side === "them" && b.stamp ? postmark(b.stamp) : null;
   const style = b.tint || q ? ({ ...(b.tint ? { ["--bt" as string]: b.tint.fill, ["--be" as string]: b.tint.edge } : {}), ...(q?.vars ?? {}) } as React.CSSProperties) : undefined;
   const icon = b.side === "me" && b.viaIcon ? <i className="qc152-via" data-qc152="via-icon" data-via={b.viaIcon}>{VIA_ICON[b.viaIcon]}</i> : null;
   /* the stamp sits in the bubble's bottom-right corner; a hidden copy at the end of the last line keeps its room, so the
@@ -118,7 +118,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const tail = b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
   const quote = b.quote ? <div className="qc152-qt" data-qc152="quote">“{b.quote}”{tail === "quote" ? room : null}</div> : null;
   return (
-    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${q?.role ? ` ${reply ? "k169-r " : q.role === "nudge" ? "k169-big " : ""}k169-${q.role}${q.role === "slip" && !pm ? " k169-nopm" : ""}` : ""}`} data-k169-role={q?.role ?? undefined}>
+    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${q?.role ? ` ${reply ? "k169-r " : q.role === "nudge" ? "k169-big " : ""}k169-${q.role}${q.role === "now" && b.side === "them" && !pm ? " k169-nopm" : ""}` : ""}`} data-k169-role={q?.role ?? undefined}>
       {b.side === "them" ? <span className="qc152-av" aria-hidden="true">{b.initials}</span> : null}
       <div className={`qc152-bx${b.tint ? " tinted" : ""}`} data-qc152="bubble" style={style}>
         {/* v169.1 — the writer's newest nudge quotes the query it follows; no nudge on this card draws "Following up" */}
@@ -133,7 +133,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           <div className="qc152-fq" data-qc152="follows"><i /><b>Following up</b><span>{b.follows}</span></div>
         ) : null}
         <div className="qc152-bw">
-          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind, size: q?.role === "old" ? 13 : 18 })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
+          <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind, size: q?.role === "past" ? 13 : 18 })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>
           <div className="qc152-qx">
             <div className="qc152-r1">
               {q?.role === "offer" ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}

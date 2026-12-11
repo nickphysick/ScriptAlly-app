@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-m="yes" data-stage="partial" data-fill="tint" data-last="you">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk materials request v6</title>
+<meta name="claude:search" content="A design mock of the QueryHawk slide-out query card, Tracking tab, as a message thread where the latest step is tilted, larger and lifted while earlier steps stay flat and quieter. The agent's request is a tinted speech bubble from their seal; the writer's reply lists the materials sent. Switches change which step is latest, the stage and whether the materials match. Light, paper-toned app styling in navy, rose and sand.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1310;--muted:#6d655d;--navy:#2d3a50;--paper:#f4f1eb;--page:#f5f1eb;--line:#e4ddd3;--ochre:#9a7233;
+  --st:#dab29f;--tint:#f7f0ec;--disc:#e2c1b1;--strip:#eddad0;--hbtn:#deccc2;
+  --serif:"Source Serif 4",Georgia,serif;--type:"Special Elite","Courier New",monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+/* layout: switches on the left, the query card as built on the right; stacks under 860px */
+:root[data-stage="full"]{--st:#9fb3c6;--tint:#eef2f6;--disc:#c5d2de;--strip:#d6e0e9;--hbtn:#c3d0dc}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.4;padding:28px 20px 56px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:960px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,560px);gap:44px;justify-content:center;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,560px)}}
+h1{font-size:25px;line-height:1.15;margin:0 0 18px;font-weight:700;text-wrap:balance}
+.sw{margin:0 0 15px}
+.sw h2{font-size:15px;font-weight:600;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 11px;text-align:left;font-size:15px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+<div class="wrap">
+<div class="side">
+  <h1>The Tracking thread, settled</h1>
+  <div class="sw"><h2>Latest step</h2><div class="opts" data-set="last">
+    <button data-val="you" aria-pressed="true">Your reply</button><button data-val="greg" aria-pressed="false">Greg's request</button></div></div>
+  <div class="sw"><h2>What you sent</h2><div class="opts" data-set="m">
+    <button data-val="yes" aria-pressed="true">Matches the request</button><button data-val="no" aria-pressed="false">Differs</button></div></div>
+  <div class="sw"><h2>Stage</h2><div class="opts" data-set="stage">
+    <button data-val="partial" aria-pressed="true">Partial</button><button data-val="full" aria-pressed="false">Full</button></div></div>
+</div>
+
+<style>
+.card{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #ead9cf,0 18px 44px rgba(27,19,16,.16);padding:6px;overflow:hidden}
+.strip{background:var(--strip);border-radius:17px 17px 0 0;padding:16px 14px 16px 18px;display:flex;align-items:center;gap:8px}
+.track{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.track i{width:14px;height:1.5px;background:var(--ink);opacity:.75;flex:none}
+.cap{position:relative;background:#faf5f2;border-radius:99px;padding:8px 14px 8px 9px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 1px 2px rgba(27,19,16,.12)}
+.cap .bdg{position:absolute;top:-4px;right:-4px}
+.hb{width:34px;height:34px;border-radius:50%;background:var(--hbtn);border:0;display:grid;place-items:center;flex:none;font-size:17px;line-height:1}
+.bdg{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;flex:none}
+.bdg.in{background:var(--navy);box-shadow:0 0 0 1.5px #fff}
+.bdg.out{background:#fff;box-shadow:0 0 0 1.3px var(--navy)}
+.id{display:flex;align-items:center;gap:14px;padding:18px 20px 16px 14px}
+.seal{position:relative;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);display:grid;place-items:center;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #cfc8c0}
+.seal.lg{width:52px;height:52px;font-size:13px}
+.id .nm{font-size:23px;font-weight:700;line-height:1.1}
+.id .ag,.since{font-style:italic;color:var(--muted);font-size:14.5px}
+.since{margin-left:auto;white-space:nowrap}
+.book{background:var(--paper);border-radius:10px;margin:0 16px;padding:14px;display:flex;gap:14px;align-items:center}
+.book .ic{width:32px;height:32px;border-radius:6px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.book .t{font-family:var(--type);font-size:20px;line-height:1.2}
+.book .m{color:var(--muted);font-size:14.5px}
+.tabs{display:flex;gap:26px;margin:4px 16px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:#8c837a}
+.tabs span{padding:10px 0 9px}
+.tabs .on{color:var(--ink);font-weight:600;box-shadow:0 2px 0 var(--ink)}
+.tabs em{font-style:normal;font-size:12px;background:var(--tint);border-radius:99px;padding:1px 7px;margin-left:4px;color:var(--ink)}
+</style>
+<div class="card" id="card">
+  <div class="strip">
+    <div class="track">
+      <svg width="16" height="16"><use href="#g-ring"/></svg><i></i>
+      <div class="cap"><svg width="18" height="18"><use id="capG" href="#g-req-half"/></svg><span id="capT">Partial requested</span>
+        <span class="bdg in"><svg width="9" height="9"><use href="#a-in"/></svg></span></div>
+      <i></i><svg width="16" height="16"><use id="trkG" href="#g-full"/></svg><i></i><svg width="12" height="16"><use href="#g-nib"/></svg>
+    </div>
+    <button class="hb" aria-label="Previous query">‹</button><button class="hb" aria-label="Next query">›</button><button class="hb" aria-label="More">⋯</button><button class="hb" aria-label="Close">×</button>
+  </div>
+  <div class="id">
+    <div class="seal lg">GP</div>
+    <div><div class="nm">Greg Panetta</div><div class="ag">No agency</div></div>
+    <div class="since">With you since 28 Jun</div>
+  </div>
+  <div class="book">
+    <div class="ic"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#1b1310" stroke-width="1.3"><path d="M9 3C7 1.6 4 1.4 1.5 2v11c2.500-.6 5.500-.4 7.500 1 2-1.400 5-1.600 7.500-1V2C14 1.400 11 1.600 9 3zm0 0v11"/></svg></div>
+    <div><div class="t">Murphy's Day Out</div><div class="m">Young adult · Thriller · 50,000 words</div></div>
+  </div>
+  <div class="tabs"><span class="on">Tracking</span><span>Agent</span><span>Materials<em>1</em></span><span>Notes</span></div>
+
+<style>
+/* the thread: one spacing scale, dates and glyphs in the bottom corner */
+:root{--py:10px;--px:14px;--gaph:38px;--t1:16px;--t2:19px;--chip:26px;--edge:color-mix(in srgb,var(--st) 55%,#fff)}
+.thread{padding:18px 16px 20px;display:flex;flex-direction:column}
+.thread>*{animation:rise .36s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.bub,.box{position:relative;display:flex;gap:10px;align-items:flex-start;padding:var(--py) var(--px) calc(var(--py) - 2px);transition:box-shadow .15s}
+.bub{align-self:flex-end;max-width:80%;background:#fff;border:1px solid var(--line);border-radius:16px 16px 5px 16px;box-shadow:0 1px 1.500px rgba(27,19,16,.07)}
+.bub:hover{box-shadow:0 1px 1.500px rgba(27,19,16,.07),0 4px 12px rgba(27,19,16,.08)}
+.ct{min-width:0;flex:1}
+.ttl{font-weight:600;font-size:var(--t1);line-height:1.3}
+
+.meta{float:right;display:inline-flex;align-items:center;gap:5px;margin:6px 0 0 16px;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:400}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin-top:7px}
+.row .meta{float:none;margin:0 0 0 auto;padding-left:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:var(--chip);background:#fff;border:1px solid var(--line);border-radius:7px;padding:0 9px 0 7px;font-size:13.500px}
+.box .chip{border-color:var(--edge)}
+.ok{display:inline-flex;align-items:center;gap:5px;height:22px;font-size:12.500px;background:var(--paper);border-radius:99px;padding:0 10px 0 4px}
+/* Greg */
+.reply{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.seal.sm{width:40px;height:40px;font-size:11px;margin-top:2px;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfc8c0}
+.seal.sm .bdg{position:absolute;top:-4px;right:-4px}
+.box{--bg:var(--tint);flex:0 1 auto;min-width:0;background:var(--bg);border:1px solid var(--edge);border-radius:16px;box-shadow:0 1px 1.500px rgba(27,19,16,.06)}
+.box:hover{box-shadow:0 1px 1.500px rgba(27,19,16,.07),0 4px 12px rgba(27,19,16,.08)}
+.box::before{content:"";position:absolute;left:-6.500px;top:16px;width:11px;height:11px;background:var(--bg);border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg);border-radius:0 0 0 3px}
+/* the latest step: larger, lifted and tilted. Earlier steps: flat and quieter */
+:root{--tilt:1.200deg;--lift:0 1px 2px rgba(27,19,16,.07),0 10px 22px rgba(27,19,16,.12)}
+.now{margin:5px 0 7px}
+.now .ttl{font-size:var(--t2);line-height:1.25}
+.bub.now{transform:rotate(var(--tilt));transform-origin:100% 50%;box-shadow:var(--lift);padding:12px 15px 10px 16px}
+.reply.now .box{transform:rotate(calc(var(--tilt)*-1));transform-origin:0 50%;box-shadow:var(--lift);padding:12px 15px 10px 16px}
+.bub.now:hover,.reply.now .box:hover{box-shadow:var(--lift)}
+.past .ttl{color:#3f3732}
+.past .chip{color:#5c534c;border-color:color-mix(in srgb,var(--line) 70%,#fff)}
+.past .chip svg{opacity:.7}
+.past .ok{background:none;padding-left:0;color:var(--muted)}
+.bub.past{box-shadow:none}
+.reply.past .box{--bg:color-mix(in srgb,var(--tint) 50%,#fff);border-color:color-mix(in srgb,var(--edge) 55%,#fff);box-shadow:none}
+.reply.past .box .chip{border-color:color-mix(in srgb,var(--edge) 55%,#fff)}
+.reply.past .seal.sm{width:32px;height:32px;font-size:9.500px;margin-top:3px}
+.reply.past .box::before{top:12px}
+[hidden]{display:none!important}
+/* the pencil arrives on hover, outside the bubble, so nothing moves */
+.pen{position:absolute;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s;padding:0}
+.bub .pen{left:-34px}.box .pen{right:-34px}
+.bub:hover .pen,.box:hover .pen,.pen:focus-visible{opacity:1}
+/* days between */
+.gap{position:relative;height:var(--gaph);color:var(--muted);font-style:italic;font-size:12.500px}
+.gap svg{position:absolute;inset:0;width:100%;height:100%}
+.gap span{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 9px;white-space:nowrap}
+
+.foot{border-top:1px solid var(--line);padding:12px 10px 10px;display:flex;gap:10px;align-items:stretch}
+.todo{flex:1;background:var(--paper);border-radius:12px;padding:9px 14px;display:flex;gap:11px;align-items:center}
+.todo .fg{display:grid;place-items:center;flex:none}
+.todo b{font-size:16px;font-weight:600;display:block;line-height:1.25}
+.todo small{font-style:italic;color:var(--muted);font-size:13px}
+.go{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:600;font-size:15.500px;white-space:nowrap}
+.go:hover{background:#243044}
+@media (max-width:480px){.since{display:none}.foot{flex-direction:column}.go{padding:12px}.hb{width:28px;height:28px}.reply,.bub{max-width:100%}.pen{display:none}}
+</style>
+  <div class="thread">
+    <div class="bub past" style="--i:0;--dc:#ede6d8"><button class="pen" aria-label="Edit this step"><svg width="13" height="13"><use href="#i-pen"/></svg></button>
+      <div class="ct"><span class="ttl">You sent Greg your query</span><span class="meta" title="Thursday 25 June 2026"><svg width="12" height="9" viewBox="0 0 13 10" fill="none" stroke="#6d655d" stroke-width="1.100"><rect x=".6" y=".6" width="11.800" height="8.800" rx="1.500"/><path d="M1 1.500l5.500 4 5.500-4"/></svg>25 Jun<svg class="mg" width="13" height="13"><use href="#g-ring"/></svg></span></div>
+    </div>
+    <div class="gap" style="--i:1"><svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M70 0C70 22 22 14 20 46" fill="none" stroke="#c4bbb1" stroke-width="1.500" stroke-linecap="round" stroke-dasharray="0.1 6" vector-effect="non-scaling-stroke"/></svg><span>3 days later</span></div>
+
+    <div class="reply past" id="gregR" style="--i:2">
+      <div class="seal sm">GP<span class="bdg in"><svg width="9" height="9"><use href="#a-in"/></svg></span></div>
+      <div class="box"><button class="pen" aria-label="Edit this step"><svg width="13" height="13"><use href="#i-pen"/></svg></button>
+        <div class="ct"><div class="ttl" id="repT">Greg asked for a partial</div>
+          <div class="row" id="reqR"><span class="chip"><svg width="13" height="14"><use href="#m-pages"/></svg>10 pages</span><span class="chip"><svg width="11" height="14"><use href="#m-syn"/></svg>Synopsis</span><span class="meta" title="Sunday 28 June 2026">28 Jun<svg class="mg" width="13" height="13"><use class="reqG" href="#g-req-half"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gap" id="gap2" style="--i:3"><svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M22 0C24 26 70 16 72 46" fill="none" stroke="#c4bbb1" stroke-width="1.500" stroke-linecap="round" stroke-dasharray="0.1 6" vector-effect="non-scaling-stroke"/></svg><span>108 days later</span></div>
+    <div class="bub now" id="sentBub" style="--i:4"><button class="pen" aria-label="Edit this step"><svg width="13" height="13"><use href="#i-pen"/></svg></button>
+      <div class="ct"><div class="ttl" id="sentT">You sent Greg your partial</div>
+        <div id="sentB"><div class="row"><span class="chip"><svg width="13" height="14"><use href="#m-pages"/></svg>10 pages</span><span class="chip"><svg width="11" height="14"><use href="#m-syn"/></svg>Synopsis</span></div><div class="row"><span class="ok"><svg width="15" height="15"><use href="#i-tick"/></svg>Matches what they asked for</span><span class="meta" title="Wednesday 14 October 2026">14 Oct<svg class="mg" width="13" height="13"><use class="sntG" href="#g-sent-half"/></svg></span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="todo"><span class="fg"><svg width="18" height="18"><use class="reqG" href="#g-req-half"/></svg></span><div><b id="footT">Send your partial</b><small>No date set</small></div></div>
+    <button class="go" id="goT">Mark partial sent →</button>
+  </div>
+</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-ring" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#1b1310" stroke-width="1.600"/></symbol>
+  <symbol id="g-req-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600" stroke-dasharray="3 2.200"/><path d="M9 4.500a4.500 4.500 0 010 9z" fill="#1b1310"/></symbol>
+  <symbol id="g-sent-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><path d="M9 4.500a4.500 4.500 0 010 9z" fill="#1b1310"/></symbol>
+  <symbol id="g-req-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600" stroke-dasharray="3 2.200"/><circle cx="9" cy="9" r="4.300" fill="#1b1310"/></symbol>
+  <symbol id="g-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><circle cx="9" cy="9" r="4.300" fill="#1b1310"/></symbol>
+  <symbol id="g-nib" viewBox="0 0 12 16"><path d="M6 1l4 6.500c.6 1 .5 2.200-.1 3.100L6 15l-3.900-4.400c-.6-.9-.7-2.100-.1-3.100zM6 15V8.500" fill="none" stroke="#1b1310" stroke-width="1.300" stroke-linejoin="round"/></symbol>
+  <symbol id="a-in" viewBox="0 0 9 9"><path d="M6.500 2.500l-4 4m0-3v3h3" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-out" viewBox="0 0 9 9"><path d="M2.500 6.500l4-4m-3 0h3v3" fill="none" stroke="#2d3a50" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 13 14"><path d="M11 6.500L6.300 11.200a2.700 2.700 0 01-3.800-3.800l5-5a1.800 1.800 0 012.600 2.600L5.200 9.800a.9.9 0 01-1.300-1.300l4.300-4.300" fill="none" stroke="#6d655d" stroke-width="1.200" stroke-linecap="round"/></symbol>
+  <symbol id="m-pages" viewBox="0 0 15 16"><path d="M4 3.500V1.700h9.300v10.800H11" fill="none" stroke="#9a7233" stroke-width="1.200" stroke-linejoin="round"/><rect x="1.700" y="3.500" width="9.300" height="10.800" fill="#fff" stroke="#9a7233" stroke-width="1.200" stroke-linejoin="round"/></symbol>
+  <symbol id="m-syn" viewBox="0 0 13 16"><rect x="1.600" y="1.600" width="9.800" height="12.800" rx="1" fill="#fff" stroke="#9a7233" stroke-width="1.200"/><path d="M4 5.500h5M4 8h5M4 10.500h3" stroke="#9a7233" stroke-width="1.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.400" fill="none" stroke="#2d3a50" stroke-width="1.300"/><path d="M5 8.300l2.100 2.100L11 6.200" fill="none" stroke="#2d3a50" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 13 13"><path d="M2 11l.6-2.600 6.200-6.200a1.200 1.200 0 011.700 0l.3.3a1.200 1.200 0 010 1.700L4.600 10.400z" fill="none" stroke="#6d655d" stroke-width="1.100" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>
+(function(){
+  var root=document.documentElement, st={last:'you',m:'yes',stage:'partial'};
+  var copy={
+    partial:{cap:'Partial requested',rep:'Greg asked for a partial',req:[['m-pages','10 pages'],['m-syn','Synopsis']],diff:[['m-pages','30 pages'],['m-syn','Synopsis']],sent:'You sent Greg your partial',foot:'Send your partial',go:'Mark partial sent →',rq:'#g-req-half',snt:'#g-sent-half',trk:'#g-full'},
+    full:{cap:'Full requested',rep:'Greg asked for the full manuscript',req:[['g-full','Full manuscript'],['m-syn','Synopsis']],diff:[['g-full','Full manuscript']],sent:'You sent Greg your full manuscript',foot:'Send your full manuscript',go:'Mark full sent →',rq:'#g-req-full',snt:'#g-full',trk:'#g-sent-half'}};
+  function t(id,v){document.getElementById(id).textContent=v}
+  function chips(list){return list.map(function(m){return '<span class="chip"><svg width="13" height="14"><use href="#'+m[0]+'"/></svg>'+m[1]+'</span>'}).join('')}
+  function meta(full,short,cls,href){return '<span class="meta" title="'+full+'">'+short+'<svg class="mg" width="13" height="13"><use class="'+cls+'" href="'+href+'"/></svg></span>'}
+  function draw(){
+    for(var k in st) root.dataset[k]=st[k];
+    var c=copy[st.stage], you=st.last==='you';
+    document.getElementById('gregR').className='reply '+(you?'past':'now');
+    document.getElementById('sentBub').hidden=!you;document.getElementById('gap2').hidden=!you;
+    t('capT',c.cap);t('repT',c.rep);t('sentT',c.sent);t('footT',c.foot);t('goT',c.go);
+    document.getElementById('reqR').innerHTML=chips(c.req)+meta('Sunday 28 June 2026','28 Jun','reqG',c.rq);
+    var m=meta('Wednesday 14 October 2026','14 Oct','sntG',c.snt);
+    document.getElementById('sentB').innerHTML = st.m==='yes'
+      ? '<div class="row">'+chips(c.req)+'</div><div class="row"><span class="ok"><svg width="15" height="15"><use href="#i-tick"/></svg>Matches what they asked for</span>'+m+'</div>'
+      : '<div class="row">'+chips(c.diff)+m+'</div>';
+    document.querySelectorAll('.reqG').forEach(function(u){u.setAttribute('href',c.rq)});
+    document.querySelectorAll('.sntG').forEach(function(u){u.setAttribute('href',c.snt)});
+    document.getElementById('capG').setAttribute('href',c.rq);
+    document.getElementById('trkG').setAttribute('href',c.trk);
+    document.querySelectorAll('.opts').forEach(function(g){
+      g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.val===st[g.dataset.set]))});
+    });
+  }
+  document.querySelectorAll('.opts button').forEach(function(b){
+    b.addEventListener('click',function(){st[b.parentNode.dataset.set]=b.dataset.val;draw()});
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
