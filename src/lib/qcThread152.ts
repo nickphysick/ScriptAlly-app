@@ -22,6 +22,7 @@ import { STATUS_FILL, statusKind } from "./qc1512";
 import { STAGE_COLOURS, stageOf, lightBand } from "./stageColours";
 import { classifyMaterial } from "./agentMaterials";
 import type { QueryState } from "./queryState";
+import type { StepMaterial } from "./qc152Write";
 import { waitWords } from "./qc1522";
 import { replyDateLine, replyHeardWords, replyTitle, type ChaseOf, type ReplyKind } from "./agentReply";
 
@@ -63,6 +64,9 @@ export interface ThreadStepIn {
   sub?: string | null;
   /** the step's event key, where the status alone cannot say what it was (a declined offer is Withdrawn) */
   event?: string | null;
+  /** Query card thread v1 — the step's own recorded materials as stored (lib/qc152Write storeMats); what lib/sendMatch
+   *  compares a send with its request by. Absent or empty when nothing structured is recorded. */
+  mats?: readonly StepMaterial[] | null;
 }
 
 const THEM = new Set<string>([QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT, QueryStatus.OFFER, QueryStatus.REJECTED]);

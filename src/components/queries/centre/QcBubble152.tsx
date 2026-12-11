@@ -54,6 +54,9 @@ export const VIA_ICON: Record<"email" | "form" | "post", React.ReactNode> = {
   post: <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 5.5 8 2.5l5.5 3v6L8 14.5l-5.5-3z" /><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v6" /></svg>,
 };
 
+/** Query card thread v1 — the confirmation's tick: navy, on nothing (no green anywhere) */
+const TICK_OK = <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#2a3a52" aria-hidden="true"><circle cx="8" cy="8" r="6.4" strokeWidth="1.3" /><path d="M5 8.3l2.1 2.1L11 6.2" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
 /** Query card v169 — the offer card's picture: ONE swappable asset (the illustrator's art replaces the file; bump the ?v=) */
 export const OFFER_HAWK = "/images/offer-hawk.png?v=1";
 
@@ -99,6 +102,9 @@ export interface BubbleProps {
   q169?: { role: Role169; vars: Record<string, string>; quote?: { went: string | null; date: string | null } | null } | null;
   /** Query card thread v1 — the full date the corner's date gives on hover ("Thursday 25 June 2026") */
   fullDate?: string | null;
+  /** Query card thread v1 (B7) — a send that matches the request it answers (lib/sendMatch): "Matches what they asked
+   *  for" under its chips. Never anything when it does not match. */
+  confirm?: boolean;
 }
 
 export const Bubble: React.FC<BubbleProps> = (b0) => {
@@ -124,7 +130,8 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const viaText = b.via && !(b.side === "me" && b.viaIcon) ? b.via : null;
   /* v164 (`wordsFirst`, the slide-in card only) — their words sit under the title, before what went; the stamp's room goes
      on whichever line is last */
-  const tail = b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
+  const ok = t1 && !!b.confirm;
+  const tail = ok ? "ok" : b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
   const quote = b.quote ? <div className="qc152-qt" data-qc152="quote">“{b.quote}”{tail === "quote" ? room : null}</div> : null;
   const roleCls = q?.role ? ` ${t1 ? `k169-t ${q.role === "past" ? "k169-was" : "k169-now"} ` : reply ? "k169-r " : ""}k169-${q.role}` : "";
   return (
@@ -158,6 +165,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
             {b.wordsFirst ? null : quote}
             {q?.role === "offer" && b.stamp ? <div className="k169-odt" data-k169="offer-date">{b.stamp}</div> : null}
             {b.sub ? <div className="qc1522-sb" data-qc1522="sub">{b.sub}{tail === "sub" ? room : null}</div> : null}
+            {ok ? <div className="qc152-r2 k169-okr"><span className="k169-ok" data-k169="matches">{TICK_OK}Matches what they asked for</span>{room}</div> : null}
           </div>
         </div>
         {ts ? <span className="qc152-ts" data-qc152="msg-date">{ts}</span> : null}

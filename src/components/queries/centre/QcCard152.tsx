@@ -34,6 +34,7 @@ import { MatChips, PopCtx, useOutsideClose, type MatEnv } from "./QcEdit152";
 import type { StepMaterial } from "../../../lib/qc152Write";
 import { Bubble, StepGlyph, chipIcon } from "./QcBubble152";
 import { StatusDot } from "../../StatusDot";
+import { matchingSends } from "../../../lib/sendMatch";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 /* Stage colours v1 — last, so the stage colours sit over every earlier layer of the card */
 import "./sc1card.css";
@@ -601,6 +602,8 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   }, shown0);
   /* Query card thread v1 — the newest full step is in focus, every earlier one is past (lib/qcard169 roles169) */
   const roles = k169 ? roles169(thread) : null;
+  /* Query card thread v1 (B7, B8) — the sends that match the request they answer */
+  const matched = k169 ? matchingSends(d.steps) : null;
   if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "past") roles.set(k, "now");
   if (roles && mut168("169B1")) { for (const x of thread) if (x.t === "msg" && x.status === QueryStatus.QUERIED) roles.set(x.key, "now"); }
   if (roles && mut168("169B2")) { for (const x of thread) if (x.t === "msg" && x.kind === "nudge") roles.set(x.key, "nudge"); }
@@ -635,6 +638,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
               stamp={it.stamp} viaIcon={it.side === "me" ? viaKind(it.via) : null}
               q169={roles ? { role: roles.get(it.key) ?? null, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: it.side === "them" && it.status ? slipVars(it.status) : {} } : null}
               fullDate={k169 && it.dayMs != null ? fullDay(it.dayMs) : null}
+              confirm={!!matched?.has(it.key)}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub}
               className={[(p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
               mark={checking ? <span className="qc153-chkw" data-qc153="checking">Checking</span> : stamped ? <span className="qc153-stamp" data-qc153="logged">Logged</span> : null}

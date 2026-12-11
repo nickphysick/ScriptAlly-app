@@ -105,10 +105,15 @@
 .k169[data-qc164] .qc152-m.k169-t.k169-now.them .qc152-bx { rotate: -1.2deg; transform-origin: 0 50%; }
 .k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-r1 b { font-size: 19px !important; line-height: 1.25 !important; }
 .k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-ts { right: 15px; bottom: 10px; }
+/* a send that matches what was asked for: a small paper pill with a navy tick (B7). No match: nothing. */
+.k169[data-qc164] .qc152-m.k169-t .qc152-r2.k169-okr { margin-top: 6px; }
+.k169 .k169-ok { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px 0 4px; border-radius: 99px; background: #f5f1ea; font: 400 12.5px/1 var(--sp-serif) !important; color: #1c130f; white-space: nowrap; }
+.k169 .k169-ok > svg { flex: none; }
 /* every earlier step: flat and quieter */
 .k169[data-qc164] .qc152-m.k169-was .qc152-r1 b { color: #3d332c; }
 .k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch { color: #5c534c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6ddd0 70%, #fff); }
 .k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch > :is(svg, span) { opacity: 0.7; }
+.k169[data-qc164] .qc152-m.k169-was .k169-ok { background: none; padding-left: 0; color: #6f655c; }
 .k169[data-qc164] .qc152-m.k169-was.me .qc152-bx { box-shadow: none !important; }
 .k169[data-qc164] .qc152-m.k169-was.them .qc152-bx { --k169-bg: color-mix(in srgb, var(--sb, #f6f5f3) 50%, #fff); border-color: color-mix(in srgb, var(--k169-e) 55%, #fff); box-shadow: none !important; }
 .k169[data-qc164] .qc152-m.k169-was.them .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k169-e) 55%, #fff); }
