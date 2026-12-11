@@ -452,21 +452,21 @@
   .tws .tjr-f { margin-top: 0; }
 }
 
-/* ── v1.2.1 · below the breakpoint, with a task open (v3.1: or on Where to start), the page header and the slim bar fold away (`data-tj-fold` on the
+/* ── v1.2.1 · below the breakpoint, with a task open, the page header (Tasks overview v1 · Part B: the plain `.mph.tws-phd`) and the slim bar fold away (`data-tj-fold` on the
    page) and the workspace takes their height: 12px under the scroller's top, 12px above its foot. The header slides up out
    of the scroller and the workspace's own top margin follows it, in one 200ms movement; `--tj-head` is the workspace's
    measured place under the header. Nothing here reaches 1459px and up, or the phone. ── */
 @media (min-width: 768px) and (max-width: 1458.98px) {
   .tws .tws-ws { margin-top: 0; transition: grid-template-columns 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.2s ease, height 0.2s ease, top 0.2s ease; }
   .tws .tws-ws[data-twr-ease] { transition-duration: 0.34s, 0.2s, 0.2s, 0.2s; }
-  .tws > .qc151.tws56-hdw { transition: transform 0.2s ease, visibility 0s; }
+  .tws > :is(.qc151.tws56-hdw, .mph.tws-phd) { transition: transform 0.2s ease, visibility 0s; }
   .tws[data-tj-fold] > .tws-ws.tws-ws { margin-top: calc(12px - var(--tj-head, 12px)); top: 12px; height: calc(var(--tws-port, 800px) - 24px); }
-  .tws[data-tj-fold] > .qc151.tws56-hdw { transform: translateY(calc(12px - var(--tj-head, 12px))); visibility: hidden; transition: transform 0.2s ease, visibility 0s linear 0.2s; }
-  .tws.tws[data-tj-still] > .tws-ws.tws-ws, .tws.tws[data-tj-still] > .qc151.tws56-hdw { transition: none; }
+  .tws[data-tj-fold] > :is(.qc151.tws56-hdw, .mph.tws-phd) { transform: translateY(calc(12px - var(--tj-head, 12px))); visibility: hidden; transition: transform 0.2s ease, visibility 0s linear 0.2s; }
+  .tws.tws[data-tj-still] > .tws-ws.tws-ws, .tws.tws[data-tj-still] > :is(.qc151.tws56-hdw, .mph.tws-phd) { transition: none; }
   .tws.tws56[data-tj-slimoff] > .qc156-slim.qc156-slim.qc156-slim { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
 }
 @media (min-width: 768px) and (max-width: 1458.98px) and (prefers-reduced-motion: reduce) {
-  .tws .tws-ws, .tws > .qc151.tws56-hdw, .tws[data-tj-fold] > .qc151.tws56-hdw { transition: none; }
+  .tws .tws-ws, .tws > :is(.qc151.tws56-hdw, .mph.tws-phd), .tws[data-tj-fold] > :is(.qc151.tws56-hdw, .mph.tws-phd) { transition: none; }
 }
 
 /* ── To-do welcome v1 · Phase 3 (design-refs/todo-welcome-v1/, the mock's `#rail`, `#main`, `.ti.cur`; Nick 5 Dec: "lifted

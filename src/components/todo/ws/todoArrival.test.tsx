@@ -39,19 +39,28 @@ vi.mock("../../../lib/db", () => ({
 import { TodoWorkspace } from "./TodoWorkspace";
 
 const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/todo"]}><TodoWorkspace onNavigate={() => {}} /></MemoryRouter>);
+const wsSrc = readFileSync(join(__dirname, "TodoWorkspace.tsx"), "utf8");
 /* the scope the page uses: the account, and the active book (none here) */
 const SCOPE = todoTaskScope("u1", null);
 afterEach(() => { store.userTasks = []; forgetTodoTask(); });
 
-describe("arrival opens no task (the page)", () => {
-  it("with tasks: no row is open and the desk is Where to start", () => {
+/* RE-POINTED (Tasks overview v1 · Part B, 11 Dec): ARRIVAL OPENS THE FIRST TASK. "Where to start" is gone; the list is open
+   and, with nothing asked for, the first task in the list's order is put on the desk by a layout effect (before paint). A
+   static render runs no effect, so it shows the frame that effect fills: the open list and the desk's outline. */
+describe("arrival (the page)", () => {
+  it("with tasks: the list is open, nothing says Where to start, and the desk waits for the first task", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
     const html = render();
-    expect(html).toContain("Where to start");
-    /* RE-POINTED (To-do nudge desk v1): the way back row wears the open look while Where to start shows; no TASK row does */
-    expect(html, "no task row is open").not.toMatch(/data-tws-row="[^"]*"[^>]*aria-current="true"/);
-    expect(html, "no task's desk").not.toContain('data-tws="desk-title"');
-    expect(html).not.toContain("Tick it off") /* RE-POINTED (To-do desks v1 · 2.5): your own task's button reads "Tick it off" */;
+    expect(html).not.toContain("Where to start");
+    expect(html).toContain('data-tws-row="t1"');
+    expect(html, "the list is open, not the rail").not.toContain('data-twr="rail"');
+    expect(html, "the desk's outline, never all caught up").toContain('data-twl-out="desk"');
+    expect(html).not.toContain("You’re all caught up.");
+  });
+  it("the effect opens the first task in the list's order when nothing is chosen or asked for (source)", () => {
+    expect(wsSrc).toMatch(/if \(!selKey\) \{ openFromStart\(firstT\.key\); return undefined; \}/);
+    expect(wsSrc).toContain("const firstT = order[0] ?? seq[0] ?? all.find(needsYou) ?? null;");
+    expect(wsSrc).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(location\.pathname !== TODO_PATH \|\| !loaded \|\| adding \|\| suOpen \|\| sel \|\| !firstT/);
   });
   it("coming back in the same visit reopens the task that was open", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
@@ -64,17 +73,18 @@ describe("arrival opens no task (the page)", () => {
     /* RE-POINTED (To-do nudge desk v1): "Where to start" is also the tray's way-back row; the desk is what is asserted */
     expect(html).not.toContain('data-twa="run"');
   });
-  it("coming back after that task was finished: Where to start", () => {
+  it("coming back after that task was finished: no desk for it (the first task takes the desk once no save holds it)", () => {
     store.userTasks = [own("t1", "Tighten the synopsis")];
     rememberTodoTask(SCOPE, "t9-finished");
     const html = render();
-    expect(html).toContain("Where to start");
+    expect(html).not.toContain("Where to start");
     expect(html).not.toContain('data-tws="desk-title"');
+    expect(wsSrc).toContain("const t = window.setTimeout(() => openFromStart(firstT.key), GONE_MS);");
   });
   it("another account's (or book's) memory is not read", () => {
     store.userTasks = [own("t1", "Tighten the synopsis")];
     rememberTodoTask(todoTaskScope("u2", null), "t1");
-    expect(render()).toContain("Where to start");
+    expect(render()).not.toContain('data-tws="desk-title"');
   });
   /* RE-POINTED (Dashboard first days v1, Phase 4): this account has no manuscript yet, so set-up is left — the Setting
      up pile and its desk replace "Nothing to do yet" */

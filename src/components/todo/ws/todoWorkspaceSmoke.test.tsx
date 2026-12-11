@@ -48,14 +48,13 @@ describe("the To-do workspace renders", () => {
     expect(html).toContain('data-tsu="desk"');
     expect(html).not.toContain("Nothing to do yet");
   });
-  /* RE-POINTED (To-do arrival v1): arriving opens no task — the populated page opens on "Where to start" */
-  it("with a task of your own: the row, and the desk opens on Where to start", () => {
+  /* RE-POINTED (Tasks overview v1 · Part B): the list is open on arrival, its row drawn; the first task's desk follows
+     from an effect (a static render shows the desk's outline), and nothing says "Where to start" */
+  it("with a task of your own: the open list and its row, and no Where to start", () => {
     seed.userTasks = [{ id: "t1", userId: "u1", text: "Tighten the synopsis", done: false, dueDate: today, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
     const html = render();
-    /* RE-POINTED (To-do start v2): the list arrives as a rail — its "Tasks" group, its count — and the row is drawn
-       once the list is open */
-    expect(html).toMatch(/data-twr-group="yours"[^>]*aria-label="Your tasks, 1 task"/);
-    expect(html).toContain("Where to start");
+    expect(html).toContain('data-tws-row="t1"');
+    expect(html).not.toContain("Where to start");
     rememberTodoTask(todoTaskScope("u1", null), "t1");
     expect(render()).toContain("Tighten the synopsis");
     forgetTodoTask();
@@ -129,10 +128,9 @@ describe("one count on the page, and the badge says what it counts", () => {
     /* RE-POINTED (To-do load v1): the tab shows no count until the tasks are in */
     /* RE-POINTED (Dashboard first days v1, Phase 4): the To do tab counts the tasks and the set-up steps left */
     expect(w).toContain("<WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}");
-    /* v56 re-pointed: the header is WsHeader56 (the navy panel), still counting every task */
-    /* RE-POINTED (overnight fixes v1, Part 2): null — a blank count — only while a read is down;
-       (To-do load v1, B1) or while the tasks are not yet in */
-    expect(w).toContain("<WsHeader56 todo={loaded ? all.length : null} setUp={loaded ? suLeft.length : 0}");
+    /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one; its line counts every task and the set-up steps
+       left, and is blank while the tasks are not yet in (or a read is down) */
+    expect(w).toContain("lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}");
     expect(w).toMatch(/<b>\{seqPos \+ 1\}<\/b>\/\{seq\.length\}/);
     expect(w, "the tab no longer reads the board's card count").not.toContain("boardFigures(");
   });

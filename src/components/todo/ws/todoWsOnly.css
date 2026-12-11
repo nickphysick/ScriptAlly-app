@@ -1,0 +1,31 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Tasks overview v1 · Part B — THE TO-DO LIST AS A WORKSPACE ONLY (design-refs/tasks-overview-v1).
+ *
+ * 1. The plain header (the Materials pages' MaterialsPageHeader, `.mph.tws-phd`) at Submission packages' placement (Nick's
+ *    ruling, 9 Dec; tests/e2e/materialsHeading.measure.ts): h1 58 under the sheet's top at 30px / 34.5px, the line under
+ *    it at 15px / 21px, the buttons 38 tall and centred on the two lines together, no hairline. The reference's `.ph2`
+ *    sets the title at 34px: the standard wins, and the report says so.
+ * 2. The workspace keeps its built height rule (todoWs54.css: sticky, the port less 84) and is never taller than 744px.
+ *
+ * Desktop and tablet only (768 and up); nothing below changes.
+ */
+@media (min-width: 768px) {
+  .tws .mph.tws-phd {
+    flex: none; flex-wrap: nowrap; align-items: center; gap: 24px; margin: 0 0 24px; padding: 58px 0 0; border-bottom: 0;
+  }
+  .tws .mph.tws-phd .mph-t { flex: 1; }
+  .tws .mph.tws-phd .mph-t > .mph-h { font: 400 30px/34.5px var(--sp-type) !important; }
+  .tws .mph.tws-phd .mph-t > .mph-l {
+    margin: 6px 0 0; font: 400 15px/21px var(--sp-serif); color: #4a3f38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* the book in the typewriter face, as the navy header's "for" line set it */
+  .tws .mph.tws-phd .tws-phd-bk { font: 400 15px/21px var(--sp-type); color: var(--sp-ink); }
+  .tws .mph.tws-phd .mph-a { flex: none; flex-wrap: nowrap; gap: 10px; }
+  .tws .mph.tws-phd .mph-b { height: 38px; padding: 0 16px; border-radius: 8px; font: 600 14.5px/1 var(--sp-serif); }
+  .tws .mph.tws-phd .mph-b:disabled { opacity: .5; cursor: default; }
+
+  .tws .tws-ws { max-height: 744px; }
+}

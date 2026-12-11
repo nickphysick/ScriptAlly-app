@@ -37,18 +37,7 @@ const anyMs = (v: unknown): number | null => {
   return null;
 };
 
-/* ── the way back (Phase 1) ─────────────────────────────────────────────────────────────────────────────────── */
-
-/** the "Where to start" row exists while "Where to start" does: something on the list needs the writer (arrival v1) */
-export const wayBackShown = (all: readonly { group: string }[]): boolean => all.some((t) => t.group !== "house");
-/**
- * Esc goes back to "Where to start" from an open task. The caller has already let a text field, a pop, a menu or a journey
- * keep its own Esc (the escape stack); a dialog does too (`modal`), and so does the new-task form (`adding`) and a task
- * being stamped (`held`). Nothing happens on "Where to start" itself.
- */
-export function escGoesBack(s: { key: string; selected: boolean; held: boolean; adding: boolean; startShown: boolean; modal: boolean }): boolean {
-  return s.key === "Escape" && s.selected && !s.held && !s.adding && !s.modal && s.startShown;
-}
+/* Tasks overview v1 · Part B (11 Dec): the way back ("Where to start" and its Esc) is retired with Where to start */
 
 /* ── the facts the desk reads ──────────────────────────────────────────────────────────────────────────────────── */
 

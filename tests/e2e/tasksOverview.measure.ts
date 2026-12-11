@@ -13,6 +13,13 @@
  *   A4 links   a pile row lands on /todo with that task on the desk; Open lands on that pile's first task
  *                                                                                 (mutation: ignore the task in the link)
  *
+ *   B1 arrival /todo shows the open list and a task on the desk; nothing reads "Where to start"; /todo has no navy panel;
+ *              its plain header sits at Submission packages' placement; below the breakpoint (1280×800) the folded rail
+ *              has no Start item                                                  (mutation: leave the Start item)
+ *   B2 height  the workspace is ≤744 at both sizes; at 3425×1283 its bottom edge is above the window's; at 1280×800 it is
+ *              no taller than the built rule without the cap (the base's rule, read in the same run)
+ *                                                                                 (mutation: remove the cap)
+ *
  * ⚠️ THE BRIEF'S FIXTURE (3/7/1/3/30) IS NOT SEEDED: the harness account is the fixture, and A3 compares the Overview with
  * the To-do list's own groups on the same data (both counts and order), after proving the harness has tasks in them.
  */
@@ -157,5 +164,82 @@ for (const vp of SIZES) {
     expect(open.start).toBe(false);
     expect(open.title).toContain(nudge.titles[0].replace(/^Nudge /, ""));
     if (open.current) expect(open.current).toBe(nudge.keys[0]);
+  });
+}
+
+/** the To-do list's page, its header and its workspace, against the page scroller's content box at scroll 0 */
+async function todoFrame(page: Page) {
+  return page.evaluate(() => {
+    const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
+    const sc = root.closest<HTMLElement>(".wpg-scroll")!;
+    const scBox = sc.getBoundingClientRect(), cs = getComputedStyle(sc);
+    const top0 = scBox.top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) - sc.scrollTop;
+    const r = (el: Element | null) => { if (!el) return null; const b = el.getBoundingClientRect(); return { top: Math.round((b.top - top0) * 10) / 10, h: Math.round(b.height * 10) / 10, bottom: Math.round(b.bottom * 10) / 10 }; };
+    const h1 = root.querySelector('[data-tws="header"] h1'), line = root.querySelector('[data-tws="header"] [data-mph="line"]');
+    const ws = root.querySelector<HTMLElement>('[data-tws="workspace"]');
+    return {
+      text: root.innerText,
+      navy: root.querySelectorAll('[data-tws56="header"], .qc151, [data-tws56="ring"]').length,
+      h1: r(h1), h1Font: h1 ? getComputedStyle(h1).fontSize : null, line: r(line), lineFont: line ? getComputedStyle(line).fontSize : null,
+      lineText: line?.textContent ?? null,
+      buttons: [...root.querySelectorAll<HTMLElement>('[data-tws="header"] button')].map((b) => ({ label: b.textContent, ...r(b)! })),
+      ws: ws ? { ...r(ws)!, rectBottom: Math.round(ws.getBoundingClientRect().bottom) } : null, innerH: window.innerHeight,
+      rail: !!root.querySelector('[data-twr="rail"]'), start: root.querySelectorAll('[data-twr="start"]').length,
+      tray: !!root.querySelector('[data-tws="tray"]:not([data-twr="rail"])'), rows: root.querySelectorAll("[data-tws-row]").length,
+      desk: root.querySelector('[data-tws="desk-title"]')?.textContent ?? null,
+    };
+  });
+}
+
+for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
+  const at = `${vp.width}x${vp.height}`;
+  test(`B1 arrival · ${at}`, async ({ page }) => {
+    await openRoute(page, "/todo", vp);
+    await page.locator(`${TODO} [data-tws="desk-title"]`).first().waitFor({ state: "visible", timeout: 30_000 }).catch(() => {});
+    const f = await todoFrame(page);
+    let railStart: number | null = null;
+    if (vp.width < 1459) {
+      /* below the breakpoint, a task open folds the list to the rail (built): the rail carries no Start item */
+      railStart = f.rail ? f.start : -1;
+    }
+    out[`B1 ${at}`] = { ...f, text: undefined, railStart }; save();
+    expect(f.text).not.toContain("Where to start");
+    expect(f.navy, "no navy panel on /todo").toBe(0);
+    expect(f.desk, "a task on the desk").toBeTruthy();
+    expect(f.lineText).toMatch(/^\d+ things? to /);
+    if (vp.width >= 1459) {
+      expect(f.tray, "the list is open").toBe(true);
+      expect(f.rows).toBeGreaterThan(0);
+      expect(f.start).toBe(0);
+      /* the plain header at Submission packages' placement (1px) */
+      expect(Math.abs(f.h1!.top - 58), `h1 top ${f.h1!.top}`).toBeLessThanOrEqual(1);
+      expect(f.h1Font).toBe("30px");
+      expect(Math.abs(f.line!.top - 98.5), `line top ${f.line!.top}`).toBeLessThanOrEqual(1);
+      expect(f.lineFont).toBe("15px");
+      for (const b of f.buttons) {
+        expect(b.h, b.label ?? "").toBe(38);
+        expect(Math.abs(b.top + b.h / 2 - 88.8), `${b.label} centre`).toBeLessThanOrEqual(1);
+      }
+      expect(f.buttons.map((b) => b.label)).toEqual(["Quick fill", "+ Add a task"]);
+    } else {
+      expect(railStart, "the folded rail is drawn, with no Start item").toBe(0);
+    }
+  });
+
+  test(`B2 height · ${at}`, async ({ page }) => {
+    await openRoute(page, "/todo", vp);
+    await page.locator(`${TODO} [data-tws="desk-title"]`).first().waitFor({ state: "visible", timeout: 30_000 }).catch(() => {});
+    const f = await todoFrame(page);
+    /* the built rule without the cap, read in the same run: the base's height */
+    await page.addStyleTag({ content: ".tws .tws-ws { max-height: none !important; }" });
+    await page.waitForTimeout(300);
+    const uncapped = (await todoFrame(page)).ws!.h;
+    out[`B2 ${at}`] = { ws: f.ws, uncapped, innerH: f.innerH }; save();
+    expect(f.ws!.h).toBeLessThanOrEqual(744);
+    expect(f.ws!.h).toBeLessThanOrEqual(uncapped + 0.5);
+    if (vp.width === 3425) {
+      expect(uncapped, "the cap is what holds it: the built rule alone is taller").toBeGreaterThan(744);
+      expect(f.ws!.rectBottom).toBeLessThan(f.innerH);
+    }
   });
 }

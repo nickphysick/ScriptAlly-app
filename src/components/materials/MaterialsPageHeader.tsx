@@ -20,11 +20,17 @@ export interface MaterialsHeaderAction {
   onClick: () => void;
   /** a data attribute value for probes (`data-mph`) */
   probe?: string;
+  /** Tasks overview v1: drawn but not pressable (the To-do list's Quick fill with nothing to fill) */
+  disabled?: boolean;
 }
 
 export interface MaterialsPageHeaderProps {
   title: string;
   line?: string | null;
+  /** Tasks overview v1: the line as markup (a book's name in the typewriter face), in place of `line` */
+  lineNode?: React.ReactNode;
+  /** Tasks overview v1: a class beside `mph`, for a page that places the header its own way */
+  className?: string;
   primary?: MaterialsHeaderAction | null;
   secondary?: MaterialsHeaderAction | null;
   /** extra attributes for the header element (probes) */
@@ -32,16 +38,16 @@ export interface MaterialsPageHeaderProps {
   titleRef?: React.Ref<HTMLHeadingElement>;
 }
 
-export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, primary, secondary, attrs, titleRef }) => (
-  <header className="mph" data-mph="header" {...attrs}>
+export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, lineNode, className, primary, secondary, attrs, titleRef }) => (
+  <header className={className ? `mph ${className}` : "mph"} data-mph="header" {...attrs}>
     <div className="mph-t">
       <h1 ref={titleRef} className="mph-h" data-mph="title" tabIndex={-1}>{title}</h1>
-      {line ? <p className="mph-l" data-mph="line">{line}</p> : null}
+      {lineNode ? <p className="mph-l" data-mph="line">{lineNode}</p> : line ? <p className="mph-l" data-mph="line">{line}</p> : null}
     </div>
     {primary || secondary ? (
       <div className="mph-a">
-        {secondary ? <button type="button" className="mph-b mph-b--o" data-mph={secondary.probe ?? "secondary"} onClick={secondary.onClick}>{secondary.label}</button> : null}
-        {primary ? <button type="button" className="mph-b mph-b--p" data-mph={primary.probe ?? "primary"} onClick={primary.onClick}>{primary.label}</button> : null}
+        {secondary ? <button type="button" className="mph-b mph-b--o" data-mph={secondary.probe ?? "secondary"} disabled={secondary.disabled} onClick={secondary.onClick}>{secondary.label}</button> : null}
+        {primary ? <button type="button" className="mph-b mph-b--p" data-mph={primary.probe ?? "primary"} disabled={primary.disabled} onClick={primary.onClick}>{primary.label}</button> : null}
       </div>
     ) : null}
   </header>

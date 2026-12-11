@@ -233,7 +233,8 @@ describe("Phase 3 — the calendar for Another day (logic)", () => {
     const ws = readFileSync(join(__dirname, "TodoWorkspace.tsx"), "utf8");
     const guard = ws.indexOf("isEditableTarget(e.target) || escapeDepth() > 0");
     expect(guard).toBeGreaterThan(0);
-    expect(ws.indexOf("if (escGoesBack({"), "the page's Esc is asked only after the escape stack is empty").toBeGreaterThan(guard);
+    /* RE-POINTED (Tasks overview v1 · Part B): the page's Esc no longer goes back anywhere — Esc on a desk does nothing */
+    expect(ws).not.toMatch(/escGoesBack|goBack\(/);
   });
   it("Another day only opens the calendar: nothing changes until a day is picked there; a click outside changes nothing", () => {
     expect(src).toContain('if (k === "other") { setOtherOpen(true); return; }');
