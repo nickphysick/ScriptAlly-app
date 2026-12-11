@@ -133,3 +133,20 @@
 .msh .msh-ret-r em { display: block; font-style: normal; font: 400 14.5px/1.4 var(--sp-serif) !important; color: #5b4f47; }
 /* the notices at a shelf's top sit 18 above its cards */
 .msh .msh-shelf .ql7-nq { margin: 0 0 18px; }
+/* the comp in place closes from the shelf's own Close bar, so the drawer's × stands down (one close per open item) */
+.msh .cp57-inline [data-cp="detail-close"] { display: none; }
+
+/* ══ the supplementary material panel (portalled to <body>, so scoped to its own class): the reference's `.nj-pills`,
+   `.nj-pill`, the optional tag and the current-package note; the frame, rows and textarea are pk70's and syn1's ══ */
+.msh-sup-dr .msh-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.msh-sup-dr .msh-pill { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #d9d0c2; font: 600 14px/1 var(--sp-serif); color: #1c130f; cursor: pointer; }
+.msh-sup-dr .msh-pill[aria-pressed="true"] { background: #2a3a52; color: #fff; box-shadow: none; }
+.msh-sup-dr .msh-pill:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+.msh-sup-dr .msh-sup-o { margin-top: 10px; }
+.msh-sup-dr .pk70-lab em { margin-left: 6px; font: 400 13px/1 var(--sp-serif); font-style: normal; color: #6b6058; }
+.msh-sup-dr .pk70-row[disabled] { cursor: not-allowed; background: #f7f5f1; }
+.msh-sup-dr .pk70-row[disabled]:hover { border-color: #e4dfd6; }
+.msh-sup-dr .pk70-row[disabled] .pk70-rt em { white-space: normal; }
+.msh-sup-dr .msh-sup-note { margin: 12px 0 0; }
+.msh-sup-dr .pk70-ti svg, .msh-sup-dr .msh-sup-note svg { width: 16px; height: 16px; }
+.msh-sup-dr .pk70-ck svg { width: 13px; height: 13px; }

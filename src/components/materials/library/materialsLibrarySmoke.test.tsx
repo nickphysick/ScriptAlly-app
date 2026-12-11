@@ -72,7 +72,8 @@ describe("/materials/library renders", () => {
     expect(t).toContain("+ Add material");
     /* live letters, every comp, live synopses, every supplementary material */
     expect(counts(h)).toEqual([["letters", "2"], ["comps", "2"], ["synopses", "1"], ["supplementary", "2"]]);
-    for (const w of ["Query letters", "Comparable titles", "Synopses", "Supplementary materials", "New letter", "Add a comparable title", "New synopsis"]) expect(t).toContain(w);
+    for (const w of ["Query letters", "Comparable titles", "Synopses", "Supplementary materials", "New letter", "Add a comparable title", "New synopsis", "Add supplementary material"]) expect(t).toContain(w);
+    expect([...h.matchAll(/data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
     expect(t).toContain("Every letter you’ve sent out, with the comparable titles each one mentions.");
   });
   it("populated: the cards, with their own pages' figures; nothing open until a card is chosen", () => {

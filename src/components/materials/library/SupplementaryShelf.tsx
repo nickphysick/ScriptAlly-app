@@ -10,7 +10,7 @@
  *    shelf does NOT call usePk26Model — the Synopses shelf on the same page already does, and that hook runs the
  *    one-time otherMaterials migration, which must not run twice at once.
  */
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useScriptAllyDb } from "../../../lib/db";
 import { extrasOf } from "../../../lib/packagesV26";
@@ -23,6 +23,7 @@ import {
   supCardExtra, supCardSub, supPackages, supQueries, supWentOut,
 } from "../../../lib/supplementary";
 import { MI, Shelf, ShelfCard, ShelfGrid, ShelfOpen, type ShelfHost } from "./Shelf";
+import { SupDrawer, type SupView } from "./SupDrawer";
 
 const ACTIVE_MS_KEY = "scriptally_active_manuscript_id";
 
@@ -44,14 +45,23 @@ export const SupplementaryShelf: React.FC<{ shelf: ShelfHost }> = ({ shelf }) =>
   /* the open one's queries and their answers: Submission packages' own rule and counts (packagesV62 countsOf) */
   const msQueries = useMemo(() => (queries as Query[]).filter((q) => q.manuscriptId === activeMs?.id), [queries, activeMs]);
   const rowsById = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
+  const toOpen = () => requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.getElementById("shelf-supplementary")?.querySelector<HTMLElement>('[data-msh="open"]')?.scrollIntoView({ block: "nearest", behavior: "auto" })));
   const select = (id: string) => {
     if (id === sel) { setSelId(null); return; }
     setSelId(id);
-    requestAnimationFrame(() => document.getElementById("shelf-supplementary")?.querySelector<HTMLElement>('[data-msh="open"]')?.scrollIntoView({ block: "nearest", behavior: "auto" }));
+    toOpen();
   };
+  /* the add and edit panel (SupDrawer); "+ Add material" and ?new=supplementary bump the page's addSignal */
+  const [drawer, setDrawer] = useState<SupView | null>(null);
+  const addSignal = shelf.addSignal;
+  useEffect(() => { if (addSignal > 0 && activeMs) setDrawer({ m: "new" }); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [addSignal]);
+  /* saving opens the item on its shelf: the shelf unfolds, the card is chosen, the open view comes into view */
+  const onSaved = (id: string) => { shelf.reveal(); setSelId(id); toOpen(); };
 
   return (
-    <Shelf k="supplementary" count={ready ? extras.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={null}>
+    <>
+    <Shelf k="supplementary" count={ready ? extras.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null}>
       {ready && extras.length ? (
         <ShelfGrid label="Your supplementary materials">
           {/* in the manuscript's own order; the packages are those whose extraIds hold it (lib/supplementary supPackages) */}
@@ -64,10 +74,12 @@ export const SupplementaryShelf: React.FC<{ shelf: ShelfHost }> = ({ shelf }) =>
       ) : null}
       {ready && selX ? (
         <ShelfOpen k="supplementary" id={selX.id} name={selX.name} onClose={() => setSelId(null)}>
-          <SupOpen x={selX} pkgs={supPackages(selX.id, msPkgs)} counts={countsOf(supQueries(selX.id, msPkgs, msQueries), (q) => rowsById.get((q as Query).id))} onEdit={null} />
+          <SupOpen x={selX} pkgs={supPackages(selX.id, msPkgs)} counts={countsOf(supQueries(selX.id, msPkgs, msQueries), (q) => rowsById.get((q as Query).id))} onEdit={() => setDrawer({ m: "edit", id: selX.id })} />
         </ShelfOpen>
       ) : null}
     </Shelf>
+    {activeMs ? <SupDrawer view={drawer} ms={activeMs} extras={extras} pkgs={msPkgs} onClose={() => setDrawer(null)} onSaved={onSaved} /> : null}
+    </>
   );
 };
 

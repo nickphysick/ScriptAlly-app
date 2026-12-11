@@ -10,6 +10,7 @@
  * Here: the kinds, the card lines, and the panel's words and save rules (the reference's `openSup`, `drawSup`, save).
  */
 import type { PackageExtra, SubmissionPackage } from "../types";
+import { extrasLine } from "./packagesV26";
 
 export const SUP_KINDS = ["Author bio", "Pitch sheet", "Chapter outline", "Series overview"] as const;
 export const SOMETHING_ELSE = "Something else";
@@ -107,3 +108,37 @@ export const supWentOut = (sent: number, asked: number): string => `${sent === 1
 export function supQueries<Q extends { sentPackageId?: string; packageId?: string }>(id: string, pkgs: readonly SubmissionPackage[], queries: readonly Q[]): Q[] {
   return queries.filter((q) => { const p = pkgs.find((x) => x.id === (q.sentPackageId || q.packageId)); return !!p && (p.extraIds ?? []).includes(id); });
 }
+
+/* ── "Add it to a package": which are offered, and what saving writes ── */
+/** Gone out: its contents are fixed (packagesV40 `isLocked` for a live package; the rules freeze extraIds once sent). */
+export const isSentPkg = (p: Pick<SubmissionPackage, "firstSentAt">): boolean => !!p.firstSentAt;
+/** The packages the panel lists: the manuscript's live ones (a retired package is not offered), in their own order. */
+export const supOffered = <P extends Pick<SubmissionPackage, "status">>(pkgs: readonly P[]): P[] => pkgs.filter((p) => p.status !== "Retired");
+type PkgContents = { extraIds: string[]; otherMaterials: string };
+export interface SupPkgUpdate { id: string; prev: PkgContents; next: PkgContents }
+/**
+ * What saving writes to packages (Submission packages' own pair, usePk26Model `toggleExtra`: the ids in the extras'
+ * order and the names mirror, `extrasLine`). Only unsent live packages are ever written: one whose tick changed, or —
+ * when the name changed — one that ticks it, so its mirror takes the new name (`renameExtra`'s rule; a sent package
+ * keeps the name it went with).
+ */
+export function supPackagePlan(id: string, ticked: ReadonlySet<string>, pkgs: readonly SubmissionPackage[], list: readonly PackageExtra[], renamed: boolean): SupPkgUpdate[] {
+  const out: SupPkgUpdate[] = [];
+  for (const p of supOffered(pkgs)) {
+    if (isSentPkg(p)) continue;
+    const ids = new Set(p.extraIds ?? []);
+    const had = ids.has(id), want = ticked.has(p.id);
+    if (had === want && !(had && renamed)) continue;
+    if (want) ids.add(id); else ids.delete(id);
+    const next = list.filter((e) => ids.has(e.id)).map((e) => e.id);
+    out.push({ id: p.id, prev: { extraIds: [...(p.extraIds ?? [])], otherMaterials: p.otherMaterials ?? "" }, next: { extraIds: next, otherMaterials: extrasLine(next, list) } });
+  }
+  return out;
+}
+
+/** Never two of one name (packagesV26 `extraNamed`'s rule, which the New package journey's list relies on). */
+export const SUP_ERR_TAKEN = "You already have one with that name.";
+export const supNameTaken = (name: string, id: string | null, extras: readonly PackageExtra[]): boolean => {
+  const n = name.trim().toLowerCase();
+  return !!n && extras.some((e) => e.id !== id && e.name.trim().toLowerCase() === n);
+};

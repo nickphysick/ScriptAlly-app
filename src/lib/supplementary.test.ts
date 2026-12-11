@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import type { PackageExtra, SubmissionPackage } from "../types";
 import {
   SOMETHING_ELSE, SUP_ERR_NAME, SUP_ERR_OTHER, SUP_ERR_TYPE, SUP_KINDS, SUP_KIND_MAX, SUP_TEXT_MAX,
-  supCardExtra, supCardSub, supDraftOf, supError, supExtraFrom, supKindOf, supPackages, supQueries, supWentOut, supWords,
+  SUP_ERR_TAKEN, isSentPkg, supNameTaken, supCardExtra, supCardSub, supDraftOf, supError, supExtraFrom, supKindOf, supOffered, supPackagePlan, supPackages, supQueries, supWentOut, supWords,
 } from "./supplementary";
 
 const P = (id: string, extraIds: string[] | undefined, status: SubmissionPackage["status"] = "Active") => ({ id, extraIds, status }) as SubmissionPackage;
@@ -81,5 +81,37 @@ describe("the open material", () => {
     expect(supQueries("x2", ps, qs)).toEqual([]);
     expect(supWentOut(2, 1)).toBe("queries went out with it, 1 asked for more");
     expect(supWentOut(1, 0)).toBe("query went out with it, 0 asked for more");
+  });
+});
+
+describe("ticking packages", () => {
+  const L = [{ id: "x1", name: "Author bio" }, { id: "x2", name: "Pitch sheet" }];
+  const Q = (id: string, extraIds: string[] | undefined, more: Partial<SubmissionPackage> = {}) =>
+    ({ id, extraIds, status: "Active", queryLetterVersionId: "", synopsisVersionId: "", samplePagesVersionId: "", otherMaterials: undefined, ...more }) as unknown as SubmissionPackage;
+  it("offers a package's live ones; a sent one is shown ticked as it went and cannot change; retired ones are not offered", () => {
+    const ps = [Q("a", ["x1"]), Q("b", undefined, { firstSentAt: "2026-11-01" } as Partial<SubmissionPackage>), Q("c", ["x1"], { status: "Retired" } as Partial<SubmissionPackage>)];
+    expect(supOffered(ps).map((p) => [p.id, isSentPkg(p)])).toEqual([["a", false], ["b", true]]);
+  });
+  it("writes only the unsent packages whose ticks changed, or that tick it when its name changed, with the names mirror", () => {
+    const ps = [Q("a", ["x1"]), Q("b", ["x2"]), Q("c", ["x1", "x2"], { firstSentAt: "2026-11-01" } as Partial<SubmissionPackage>), Q("d", undefined)];
+    const renamed = [{ id: "x1", name: "Short bio" }, L[1]];
+    const plan = supPackagePlan("x1", new Set(["b", "c", "d"]), ps, renamed, true);
+    expect(plan.map((u) => u.id)).toEqual(["a", "b", "d"]);
+    expect(plan[0].next).toEqual({ extraIds: [], otherMaterials: "" });
+    expect(plan[1].next).toEqual({ extraIds: ["x1", "x2"], otherMaterials: "Short bio, Pitch sheet" });
+    expect(plan[2].next).toEqual({ extraIds: ["x1"], otherMaterials: "Short bio" });
+    expect(plan[1].prev).toEqual({ extraIds: ["x2"], otherMaterials: "" });
+    expect(supPackagePlan("x1", new Set(["a"]), ps, L, false)).toEqual([]);
+  });
+});
+
+describe("one name, one material", () => {
+  it("refuses a name another material already has (any case), as extraNamed keeps the list; its own name is fine", () => {
+    const L = [{ id: "x1", name: "Author bio" }, { id: "x2", name: "Pitch sheet" }];
+    expect(supNameTaken(" author BIO ", null, L)).toBe(true);
+    expect(supNameTaken("Author bio", "x1", L)).toBe(false);
+    expect(supNameTaken("Pitch sheet", "x1", L)).toBe(true);
+    expect(supNameTaken("Synopsis notes", null, L)).toBe(false);
+    expect(SUP_ERR_TAKEN).toBe("You already have one with that name.");
   });
 });
