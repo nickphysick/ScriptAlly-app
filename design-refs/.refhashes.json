@@ -1603,7 +1603,8 @@
     "design-refs/versions-v15/screens/19-page-footer.png": "ee6d2b4e38b3afc274d964da8d17d0f23e5cf1a61578b967de3101226fe3e892",
     "design-refs/packages-synopses-v69/packages-synopses-v69.html": "60bced115f171eafdcefe478b25ab175b2bc171e11a306bf1a28f3fe1b54ad56",
     "design-refs/materials-four-tabs-v1/materials-four-tabs-v1.html": "294297c8931c3b35867f236f61cdf8cb623caef44bec5fe63f43e7b325ce5591",
-    "design-refs/tasks-overview-v1/tasks-overview-v1.html": "cbfa770405606a1f3b119bd1a13a76e905a38008061bcfb24e744a76a1f70de0"
+    "design-refs/tasks-overview-v1/tasks-overview-v1.html": "cbfa770405606a1f3b119bd1a13a76e905a38008061bcfb24e744a76a1f70de0",
+    "design-refs/todo-one-screen-v1/todo-one-screen-v1.html": "379dc1d1d19d325821fc65571c0a3a1dc1529c7d00382096fdd7ce9e03ee7db4"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
