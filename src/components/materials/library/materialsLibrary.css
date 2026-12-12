@@ -26,7 +26,6 @@
 /* nothing inside a shelf adds its own bottom margin to the 48px */
 .msh .msh-shelf > :last-child, .msh .msh-body > :last-child { margin-bottom: 0; }
 .msh .msh-sh { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 0; }
-.msh .msh-sh .msh-sp { flex: 1; }
 /* A2: the shelf headings in bold serif (Source Serif 4, 600, 24px); the count circle 30px with a 15px serif figure */
 .msh .msh-h2.msh-h2 { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
 .msh .msh-sh-b { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 48px; cursor: pointer; border-radius: 10px; }
@@ -37,9 +36,21 @@
 .msh .msh-chev svg { width: 15px; height: 15px; }
 .msh .msh-sh-b:hover .msh-chev { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
 .msh .msh-sh-b[aria-expanded="false"] .msh-chev { transform: rotate(-90deg); }
-.msh .msh-b2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; white-space: nowrap; height: 40px; padding: 0 18px; border-radius: 10px; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite); font: 600 15px/1 var(--sp-serif); cursor: pointer; }
-.msh .msh-b2:hover { background: #f1f3f6; }
-.msh .msh-b2 svg { width: 15px; height: 15px; }
+/* A4: the ghost add card, last in each grid and the height of its row */
+.msh .msh-ghost {
+  box-sizing: border-box; align-self: stretch; display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0;
+  padding: 16px 22px; border: 1.5px dashed #c9bdac; border-radius: 14px; background: transparent; color: var(--sp-anthracite);
+  text-align: left; cursor: pointer; transition: border-color .12s, background-color .12s;
+}
+.msh .msh-ghost-c {
+  flex: none; box-sizing: border-box; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid #c9bdac; background: #fff; color: var(--sp-anthracite); transition: border-color .12s, background-color .12s, color .12s;
+}
+.msh .msh-ghost-c svg { width: 16px; height: 16px; }
+.msh .msh-ghost-l.msh-ghost-l { font: 600 16px/1.3 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-anthracite); }
+.msh .msh-ghost:hover { border-color: var(--sp-anthracite); background: rgba(255, 255, 255, .55); }
+.msh .msh-ghost:hover .msh-ghost-c { border-color: var(--sp-anthracite); background: var(--sp-anthracite); color: #fff; }
+.msh .msh-ghost:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 3px; border-color: var(--sp-anthracite); }
 .msh .msh-sh-p { max-width: 720px; margin: 6px 0 18px; font: 400 17px/1.5 var(--sp-serif); color: #5b4f47; }
 .msh .msh-lnk { padding: 0; border: 0; background: none; color: var(--sp-anthracite); font: 400 15px/1.5 var(--sp-serif); text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); min-height: 28px; cursor: pointer; }
 .msh .msh-lnk:hover { text-decoration-color: var(--sp-anthracite); }

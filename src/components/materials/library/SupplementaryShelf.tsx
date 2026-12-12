@@ -61,9 +61,10 @@ export const SupplementaryShelf: React.FC<{ shelf: ShelfHost }> = ({ shelf }) =>
 
   return (
     <>
-    <Shelf k="supplementary" count={ready ? extras.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null}>
-      {ready && extras.length ? (
-        <ShelfGrid label="Your supplementary materials">
+    <Shelf k="supplementary" count={ready ? extras.length : null} open={shelf.open} onToggle={shelf.onToggle}>
+      {/* Materials fixes v2 (A4): the grid ends with the ghost add card; with nothing saved it shows the card alone */}
+      {ready ? (
+        <ShelfGrid label="Your supplementary materials" add={{ k: "supplementary", onAdd: () => setDrawer({ m: "new" }) }}>
           {/* in the manuscript's own order; the packages are those whose extraIds hold it (lib/supplementary supPackages) */}
           {extras.map((x) => (
             <ShelfCard key={x.id} k="supplementary" id={x.id} icon={MI.supplementary} name={x.name} sub={supCardSub(x)}

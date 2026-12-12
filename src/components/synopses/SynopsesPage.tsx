@@ -189,9 +189,10 @@ export const SynopsesPage: React.FC<{ active?: boolean; shelf?: ShelfHost }> = (
   if (shelf) {
     return (
       <>
-        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle} onAdd={ready ? () => setDrawer({ m: "new" }) : null}>
-          {ready && live.length ? (
-            <ShelfGrid label={Y.LIST_LABEL.live}>
+        <Shelf k="synopses" count={ready ? live.length : null} open={shelf.open} onToggle={shelf.onToggle}>
+          {/* Materials fixes v2 (A4): the grid ends with the ghost add card; with no live synopses it shows the card alone */}
+          {ready ? (
+            <ShelfGrid label={Y.LIST_LABEL.live} add={{ k: "synopses", onAdd: () => setDrawer({ m: "new" }) }}>
               {/* every figure is synRows': words (wordsLine), pkgs, counts.sent */}
               {live.map((r) => (
                 <ShelfCard key={r.id} k="synopses" id={r.id} icon={MI.synopses} name={r.name} sub={Y.wordsLine(r.words)}

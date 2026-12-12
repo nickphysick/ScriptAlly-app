@@ -106,3 +106,27 @@ describe("/materials/library renders", () => {
     expect([...WORKSPACE_SHELL_PATHS]).toContain("/materials/library");
   });
 });
+
+// ── A4 ── Materials fixes v2: the add is the grid's last card, never in the heading
+describe("materials fixes v2 — the ghost add card (A4)", () => {
+  const grids = (h: string) => [...h.matchAll(/data-msh="grid">([\s\S]*?)<\/div><\/div>/g)];
+  it("each shelf's live grid ends with its ghost card, in shelf order; no heading holds an add button", () => {
+    state.data = populated();
+    const h = render();
+    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
+    for (const m of h.matchAll(/data-msh="shelf-head">([\s\S]*?)<\/div>/g)) expect(m[1]).not.toContain('data-msh="add"');
+    /* the ghost card is the last thing in its grid: nothing but closing tags after it */
+    for (const k of ["letters", "comps", "synopses", "supplementary"]) {
+      const i = h.indexOf(`class="msh-ghost" data-msh="add" data-k="${k}"`);
+      const after = h.slice(i, h.indexOf("</div>", h.indexOf("</button>", i)) + 6);
+      expect(after.match(/data-msh="card"/g), k).toBeNull();
+    }
+    expect(grids(h).length).toBeGreaterThan(0);
+  });
+  it("an empty shelf shows the ghost card alone", () => {
+    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
+    const h = render();
+    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
+    expect(h).not.toContain('data-msh="card"');
+  });
+});
