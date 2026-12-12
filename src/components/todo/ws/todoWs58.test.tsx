@@ -89,25 +89,26 @@ const styleOf = (tag: string): Record<string, string> => {
   return Object.fromEntries(s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").split(/;(?![^(]*\))/).filter(Boolean).map((d) => { const i = d.indexOf(":"); return [d.slice(0, i).trim(), d.slice(i + 1).trim()]; }));
 };
 
-describe("v58 phase 2 — the glyph's disc is the query's stage", () => {
-  it("a Partial requested, a Full requested and a Queried row carry their status band and their stage's edge", () => {
+/* RE-POINTED (To-do workspace v2 · A5): list icons carry no colour. The row has no stage band or edge; its icon is the
+   query's stage glyph (StatusDot) on a white disc, in ink, with its corner mark (todoWorkspace2.css draws the disc). */
+describe("v58 phase 2 — the glyph's disc is the query's stage (To-do workspace v2: no colour)", () => {
+  it("a Partial requested, a Full requested and a Queried row carry no stage colour, and draw the stage glyph", () => {
     const rows = rowsOf(populated()).filter((r) => r.title in STAGE_OF_ROW);
     expect(rows.map((r) => r.title).sort()).toEqual(Object.keys(STAGE_OF_ROW).sort());
     for (const r of rows) {
-      const st = STAGE_OF_ROW[r.title];
-      expect(r.tag, r.title).toContain(`data-tws58-stage="${st}"`);
-      const v = styleOf(r.tag);
-      expect(v["--tws58-band"], r.title).toBe(BAND_OF_ROW[r.title]);
-      expect(v["--tws58-edge"], r.title).toBe(STAGE_COLOURS[st].edge);
+      expect(r.tag, r.title).not.toContain("data-tws58-stage");
+      expect(styleOf(r.tag)["--tws58-band"], r.title).toBeUndefined();
+      expect(r.body, r.title).toMatch(/class="tw2-gi" data-tws="glyph" data-tw2-k="glyph"><span class="tws-av" data-k="glyph" aria-hidden="true"><span[^>]*><svg /);
+      expect(r.body, r.title).toMatch(/class="tw2-mk" data-tw2-mark="(in|out|late)" role="img" aria-label="(They asked|You sent|Past its date)"/);
     }
   });
-  it("an offer row's band is the offer's flat navy, its ink cream (Query card v169)", () => {
+  it("an offer row has no navy band either", () => {
     seed.tasks = [task("t9", "offer_received", "q9")]; seed.agents = [agent("a9", "Marcus Hale")];
     seed.queries = [query("q9", "a9", QueryStatus.OFFER)];
     const rows = rowsOf(withListOpen(render, todoTaskScope("u1", "m1")));  /* RE-POINTED (To-do start v2): the list opened first */
     expect(rows.length).toBeGreaterThan(0);
-    expect(styleOf(rows[0].tag)["--tws58-band"]).toBe(STAGE_COLOURS.offer.band);
-    expect(styleOf(rows[0].tag)["--tws58-ink"]).toBe("#f4eee5");
+    expect(styleOf(rows[0].tag)["--tws58-band"]).toBeUndefined();
+    expect(rows[0].tag).not.toContain("data-tws58-stage");
   });
 });
 
@@ -150,7 +151,7 @@ describe("v58 phase 5 — the row and the desk say the same thing, and nothing s
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
     expect(src).toContain("const f = startFigure(t, countOf(t), now); return f ? { b: f.n, s: f.words, late: f.late } : null;");
     expect(readFileSync("src/components/todo/ws/wsShared.tsx", "utf8")).toContain("const fig = startFigure(t, count, nowMs);"); /* the row face (RowFace) is fed countOf(t) */
-    expect(src).toContain("<RowFace t={t} count={countOf(t)} nowMs={now} />");
+    expect(src).toContain("<RowFace t={t} count={countOf(t)} nowMs={now} glyph={listGlyph(t, stage)} />");
     expect(src).not.toMatch(/\bdueChip\(/);
   });
   it("no string from dayBit, dueFigure (through trayFigure), dueChip or trayFigure matches /\\blate\\b/", () => {

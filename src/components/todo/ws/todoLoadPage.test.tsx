@@ -50,11 +50,14 @@ describe("while loading, no empty state", () => {
   });
   /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one (no hawk), the list is open while loading, and the
      page always opens on a task's desk, so the outline is the desk's */
-  it("the frame is drawn at once: the plain header and its one button, the tabs with no count, the desk's navy bar", () => {
+  /* RE-POINTED (To-do workspace v2 · A2–A3): the header is the title alone; the two buttons are at the foot of the list */
+  it("the frame is drawn at once: the plain header (the title alone), the foot buttons, the tabs with no count, the desk's navy bar", () => {
     const html = render();
     expect(html).toContain('data-mph="header"');
     expect(html).not.toContain('data-tws56="art"');
-    expect(html).toContain("+ Add a task");
+    expect(html).not.toContain('data-mph="line"');
+    expect(html).not.toContain('data-mph="add"');
+    expect(html).toMatch(/data-tw2="add-task">\+ Add task<\/button><button type="button" class="tw2-fb" data-tw2="make-note">\+ Make note</);
     /* Tasks overview v1.1: Quick fill is on the Housekeeping band, never in the header */
     expect(html).not.toContain('data-mph="quick-fill"');
     /* RE-POINTED (Tasks overview v1 · Part B): the list is open from the start; no count anywhere until the tasks are in */
@@ -78,14 +81,16 @@ describe("while loading, no empty state", () => {
 
 describe("the header's ring while loading", () => {
   /* RE-POINTED (Tasks overview v1 · Part B): the ring is the Overview's now; on the To-do list the header's line carries the
-     count, and it is blank until the tasks are in */
+     count, and it is blank until the tasks are in.
+     RE-POINTED (To-do workspace v2 · A2): the header has no line; the count is the To do tab's alone */
   it("a list already in hand (a nudge) draws no count until the page has loaded", () => {
     store.agents = [{ id: "a1", userId: "u1", name: "William Fox", agency: "Fox Literary", status: "Active", createdAt: ISO(-200), updatedAt: ISO(-200), responseTimeWeeks: 4 } as unknown as Agent];
     store.queries = [{ id: "q1", userId: "u1", agentId: "a1", manuscriptId: "m1", status: QueryStatus.QUERIED, dateSent: ISO(-120).slice(0, 10), createdAt: ISO(-120), updatedAt: ISO(-10) } as unknown as Query];
     store.tasks = [{ id: "t1", priority: "urgent", title: "", description: "", manuscriptTitle: "", context: "", relatedRecordId: "q1", taskType: "nudge_overdue", actionLabel: "", actionPath: "" } as Task];
     store.tasksReady = true;
     const loaded = render();
-    expect(loaded, "loaded: the line counts the nudge").toMatch(/data-mph="line">\d+ things? to/);
+    expect(loaded, "loaded: the tab counts the nudge").toMatch(/data-tws="todo-count">\d+</);
+    expect(loaded, "the header has no count line").not.toContain('data-mph="line"');
     store.tasksReady = false;
     const loading = render();
     expect(loading).not.toMatch(/data-mph="line">\d/);

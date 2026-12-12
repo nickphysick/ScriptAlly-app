@@ -60,7 +60,7 @@ describe("arrival (the page)", () => {
   it("the effect opens the first task in the list's order when nothing is chosen or asked for (source)", () => {
     expect(wsSrc).toMatch(/if \(!selKey\) \{ openFromStart\(firstT\.key\); return undefined; \}/);
     expect(wsSrc).toContain("const firstT = order[0] ?? seq[0] ?? all.find(needsYou) ?? null;");
-    expect(wsSrc).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(location\.pathname !== TODO_PATH \|\| !loaded \|\| adding \|\| suOpen \|\| sel \|\| !firstT/);
+    expect(wsSrc).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(location\.pathname !== TODO_PATH \|\| !loaded \|\| suOpen \|\| sel \|\| !firstT/);
   });
   it("coming back in the same visit reopens the task that was open", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];

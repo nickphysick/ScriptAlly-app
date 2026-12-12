@@ -217,7 +217,9 @@ for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
     expect(f.text).not.toContain("Where to start");
     expect(f.navy, "no navy panel on /todo").toBe(0);
     expect(f.desk, "a task on the desk").toBeTruthy();
-    expect(f.lineText).toMatch(/^\d+ things? to /);
+    /* RE-POINTED (To-do workspace v2 · A2–A3): the header is the title alone — no line, no buttons */
+    expect(f.lineText).toBeNull();
+    expect(f.buttons).toEqual([]);
     if (vp.width >= 1459) {
       expect(f.tray, "the list is open").toBe(true);
       expect(f.rows).toBeGreaterThan(0);
@@ -225,13 +227,6 @@ for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
       /* the plain header at Submission packages' placement (1px) */
       expect(Math.abs(f.h1!.top - 58), `h1 top ${f.h1!.top}`).toBeLessThanOrEqual(1);
       expect(f.h1Font).toBe("30px");
-      expect(Math.abs(f.line!.top - 98.5), `line top ${f.line!.top}`).toBeLessThanOrEqual(1);
-      expect(f.lineFont).toBe("15px");
-      for (const b of f.buttons) {
-        expect(b.h, b.label ?? "").toBe(38);
-        expect(Math.abs(b.top + b.h / 2 - 88.8), `${b.label} centre`).toBeLessThanOrEqual(1);
-      }
-      expect(f.buttons.map((b) => b.label)).toEqual(["Quick fill", "+ Add a task"]);
     } else {
       expect(railStart, "the folded rail is drawn, with no Start item").toBe(0);
     }
@@ -246,10 +241,11 @@ for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
     await page.waitForTimeout(300);
     const uncapped = (await todoFrame(page)).ws!.h;
     out[`B2 ${at}`] = { ws: f.ws, uncapped, innerH: f.innerH }; save();
-    expect(f.ws!.h).toBeLessThanOrEqual(744);
+    /* RE-POINTED (To-do workspace v2 · A1): the risen workspace's cap is 778 + the 70.5 rise; folded to the rail, 744 */
+    expect(f.ws!.h).toBeLessThanOrEqual(f.rail ? 744 : 848.5);
     expect(f.ws!.h).toBeLessThanOrEqual(uncapped + 0.5);
     if (vp.width === 3425) {
-      expect(uncapped, "the cap is what holds it: the built rule alone is taller").toBeGreaterThan(744);
+      expect(uncapped, "the cap is what holds it: the built rule alone is taller").toBeGreaterThan(848.5);
       expect(f.ws!.rectBottom).toBeLessThan(f.innerH);
     }
   });
@@ -305,7 +301,7 @@ for (const vp of SIZES) {
     await page.waitForTimeout(500);
     const second = (await page.locator(`${TODO} [data-tws="pos"]`).first().textContent())?.replace(/\s+/g, " ").trim();
     const done = await page.locator(`${TODO} [data-tws="done-count"]`).first().textContent().catch(() => null);
-    const line = await page.locator(`${TODO} [data-tws="header"] [data-mph="line"]`).first().textContent();
+    const line = await page.locator(`${TODO} [data-tws="header"] [data-mph="line"]`).count(); /* To-do workspace v2: none */
     out[`C2 ${at}`] = { n, first, second, done, line }; save();
     expect(first).toBe(`1 of ${n}`);
     expect(second).toBe(`2 of ${n}`);

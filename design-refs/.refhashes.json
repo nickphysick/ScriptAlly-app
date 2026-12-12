@@ -1617,7 +1617,15 @@
     "design-refs/corkboard-v17/screens/03-just-started-1280.png": "25870e53e1c61d24bfbfa874a3158a83ebff5d1a84a64a31a847779566cbfcf6",
     "design-refs/corkboard-v17/screens/03-just-started-1512.png": "97142457d7006bc7c6f874be60e8fd565c283b3d3dcc97054977dd37055efc0e",
     "design-refs/corkboard-v17/screens/04-day-one-1280.png": "a00bd8d013532eb04ec01a3ff5372b1e6159758f6442ff774d83911e321f70ea",
-    "design-refs/corkboard-v17/screens/04-day-one-1512.png": "4ac5de282c4a9da448df814d99b7ac5a8d549a77d1a90394c546793980516c66"
+    "design-refs/corkboard-v17/screens/04-day-one-1512.png": "4ac5de282c4a9da448df814d99b7ac5a8d549a77d1a90394c546793980516c66",
+    "design-refs/todo-workspace-v2/todo-workspace-v2.html": "fd2d5ba8e7d5fc8cbb9e2364ff8a05bfeb74fe09df1ef6116daa828255e993af",
+    "design-refs/todo-workspace-v2/screens/01-1288x660.png": "bfebd869d2563d1e3251ce4a663d56133ace3d065c9587e32210224dbbd50f8a",
+    "design-refs/todo-workspace-v2/screens/02-1512x860.png": "3b526270de4703e4e3654c7416102e7fb2ae932ea7aa2acf751dfb53cd062a90",
+    "design-refs/todo-workspace-v2/screens/03-1920x1000.png": "ff3cc29d21bf0456d060418b1ed3f4c09c4ccd73bc9b80ad17aa1bc913924a38",
+    "design-refs/todo-workspace-v2/screens/04-1920x1400.png": "8186ef4385f7eb33c0be20a164cd2ca2c6446450621beccc9eb9610d352233db",
+    "design-refs/todo-workspace-v2/screens/05-drawer-task.png": "0b5253fe4f44c79c271b11d51a62de1591367cce1c890fc45a5de2a337950993",
+    "design-refs/todo-workspace-v2/screens/06-drawer-note.png": "5547de1eba352b866463b05b45bab46444990a19aaf57fc8ee5cbf036982082c",
+    "design-refs/todo-workspace-v2/screens/07-note-confirmed.png": "b818557f1397379ed8d043297f13173717bce7890686ae3efdaa1fe5c3ade78a"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

@@ -11,8 +11,8 @@
  *       name cut; the line's heading; nothing scrolls
  *   T3  Start opens the first task: the card is drawn, the Mentor is not; back on Where to start: the reverse
  *   T4  two panels: the tray and the workspace separate, page between them (14px), the tray's lift exactly, no inset
- *   T5  the slip: with the list a column and a task open, the open row meets the workspace's edge at three rows; with
- *       the rail, no row is drawn and no slip
+ *   T5  the open row (To-do workspace v2 · A4: a plain highlight, no slip): with the list a column and a task open, at
+ *       three rows; with the rail, no row is drawn and no slip
  *   T6  a group hovered lights its group on the folded list
  *   T7  keyboard: Start, the Then rows, the group cells, the line's discs, in that order; the Mentor never
  *   T8  contrast: the count line and the reason on their grounds
@@ -166,14 +166,10 @@ for (const [w, h] of SIZES) test(`T3–T5 · after Start, the panels and the sli
       const s = await slip(page); got.push(s);
       if (i === 1) await page.screenshot({ path: `${DIR}/shots/after-list-${w}.png` });
       expect.soft(s.row, `${k}: the open row is drawn`).toBe(true);
-      expect.soft(s.slip, `${k}: the slip shows`).not.toBeNull();
-      if (!s.slip) continue;
-      expect.soft(Math.abs(s.slip.l - s.rowR), `${k}: the slip starts where the row ends`).toBeLessThan(1);
-      expect.soft(s.slip.r - s.deskL, `${k}: and covers the workspace's 1px edge`).toBeGreaterThanOrEqual(0.5);
-      expect.soft(Math.abs(s.slip.t - s.rowT) + Math.abs(s.slip.h - s.rowH), `${k}: at the row's height`).toBeLessThan(1);
-      expect.soft(s.page, `${k}: no page shows between them`).toBe("slip");
-      expect.soft(s.rowBg).toBe("rgb(255, 255, 255)");
-      expect.soft(s.rowShadow, "a hairline above and below, no shadow of its own").toBe("rgb(228, 221, 210) 0px 1px 0px 0px inset, rgb(228, 221, 210) 0px -1px 0px 0px inset");
+      /* RE-POINTED (To-do workspace v2 · A4): the open row is a plain highlight; no slip crosses the gap (WsSlip is deleted) */
+      expect.soft(s.slip, `${k}: no slip`).toBeNull();
+      expect.soft(s.rowBg).toBe("rgb(237, 240, 245)");
+      expect.soft(s.rowShadow, "no hairlines, no shadow").toBe("none");
     }
     readings[`T5-${w}`] = got;
     expect.soft(new Set(got.map((g) => (g as { key: string }).key)).size, "three different rows").toBe(3);

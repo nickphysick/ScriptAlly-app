@@ -38,9 +38,11 @@
   .tws .tjl-tray .tws-ti:not([aria-current="true"]) + .tws-ti:not([aria-current="true"])::before { left: 55px; right: 12px; }
   .tws .tjl-tray .tws-ti:hover:not([aria-current="true"]) { background: #faf7f2; box-shadow: none; }
   .tws .tjl-tray > :last-child:is(.tws-ti, .tws-more, .tws-addt) { border-radius: 0 0 14px 14px; }
+  /* To-do workspace v2 · A4 — the open row is a plain highlight: #edf0f5 and a 3px navy edge on its left, inside the row,
+     exactly as wide as the other rows. Nothing joins it to the desk (the join and its slip are gone). */
   .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover {
-    margin: 0; background: #fff; box-shadow: inset 0 1px 0 var(--tw-hair), inset 0 -1px 0 var(--tw-hair); }
-  .tws .tjl-tray .tws-ti[aria-current="true"]::after { top: 0; bottom: 0; width: 4px; border-radius: 0; }
+    margin: 0; background: #edf0f5; box-shadow: none; }
+  .tws .tjl-tray .tws-ti[aria-current="true"]::after { top: 0; bottom: 0; width: 3px; border-radius: 0; }
   .tws .tjl-tray .tws-more { border-top: 1px solid #ece6dc; }
   .tws .tjl-tray .tws-addt { width: calc(100% - 24px); margin: 8px 12px 12px; }
   .tws .tjl-tray .tws-qfb { right: 40px; }
@@ -67,15 +69,6 @@
   .tws .tws-tray .tws-tl { overflow-x: hidden; padding-right: var(--tj-lpr, 11px); }
   .tws .tjl-tray .tws-ti:hover:not([aria-current="true"]) { background: #faf7f2; }
 
-  /* the open row joins the desk: it runs to the list's right edge (past the list's own right padding), no right border,
-     a 4px navy edge on its left, and opens straight into the desk's white */
-  .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover {
-    z-index: 1; width: calc(100% + var(--tj-lpr, 11px)); margin-right: calc(0px - var(--tj-lpr, 11px)); padding-right: calc(12px + var(--tj-lpr, 11px)); }
-  /* To-do welcome v1 · Phase 3 — the slip: the open row is the workspace's white with a #e4ddd2 hairline above and below,
-     no shadow of its own; it runs out over 350ms when the open task changes, and the gap is crossed by `WsSlip` */
-  .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover { box-shadow: inset 0 1px 0 #e4ddd2, inset 0 -1px 0 #e4ddd2; }
-  .tws .tws-ws:not([data-rail]):not([data-slim]) > .tws-tray .tjl-tray .tws-ti[aria-current="true"] { animation: tjl-slip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes tjl-slip { from { width: 100%; margin-right: 0; } }
 
   /* the desk with a task open sits flush against the list: no inset, no separate card look */
   .tws .tws-desk:has(> [data-tws="desk"]) { padding: 0; background: #fff; }
@@ -314,7 +307,6 @@
   @container tws581tray (max-width: 360px) {
     .tws .tws-tray .tws-tl { --tj-lpr: 6px; padding-left: 8px; }
     .tws .tjl-tray .tws-ti { padding: 9px 7px 9px 9px; gap: 8px; }
-    .tws .tjl-tray .tws-ti[aria-current="true"], .tws .tjl-tray .tws-ti[aria-current="true"]:hover { padding-right: calc(7px + var(--tj-lpr, 11px)); }
     .tws .tws-ti .tws-du.tjl-chip { padding: 0 8px; }
     .tws .tjl-tray .tws-ti:not([aria-current="true"]) + .tws-ti:not([aria-current="true"])::before { left: 49px; right: 7px; }
   }
@@ -482,14 +474,4 @@
   .tws .tws-ws > .tj-scrim { border-radius: 14px; }
   /* the folded list's current tile (Start, or the open task's group): white, on its own small lift */
   .tws .twr-b[data-on] { background: #fff; box-shadow: 0 0 0 1px #e0d7c9, 0 4px 10px -5px rgba(42, 58, 82, 0.35); }
-
-  /* the slip across the gap (WsSlip): the open row's white, from the row's end to the workspace's edge and over its 1px
-     edge, so the two read as one surface; a hairline above and below, no shadow; it runs out with the row */
-  .tws .tws-ws > .twm-slip { position: absolute; z-index: 4; pointer-events: none; background: #fff; box-shadow: inset 0 1px 0 #e4ddd2, inset 0 -1px 0 #e4ddd2;
-    transform-origin: 0 50%; animation: twm-slip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .tws .tws-ws > .twm-slip[hidden] { display: none; }
-  @keyframes twm-slip { from { transform: scaleX(0); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tws .tws-ws > .twm-slip, .tws .tws-ws > .tws-tray .tjl-tray .tws-ti[aria-current="true"] { animation: none; }
 }

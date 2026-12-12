@@ -24,6 +24,7 @@ import { StatusDot } from "../../StatusDot";
 import { FORM, QUIET_MARK, TICK } from "./WsControls";
 import { deskCount, startFigure, type DeskCount } from "./wsStartDays";
 import type { QuietFacts } from "../../../lib/todoWs";
+import { ROW_MARK_WORDS, rowMark } from "../../../lib/todoRowMark";
 
 const initialsOf = (n: string) => { const w = n.trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? "").slice(0, 2)).toUpperCase() || "··"; };
 
@@ -95,11 +96,34 @@ export function taskGlyph(t: WsTask, cls?: string): React.ReactNode {
  * The row's face: its glyph, its title and agency line, and its figure — Housekeeping's "Quick fill", else the days chip
  * (To-do journeys v1 · Phase 1: "{n} days" in a pill, the whole wording its title and accessible name).
  */
-export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: number }> = ({ t, count, nowMs }) => {
+/**
+ * To-do workspace v2 · A5 (design-refs/todo-workspace-v2 `.gi`) — THE TO-DO LIST ROW'S ICON: no colour. A 30px white disc
+ * with a #bfb6a8 ring holding the row's glyph in ink: a row about a query shows that query's stage (the StatusDot mark)
+ * at `stage`, the stage the page's query card preview reads (TodoWorkspace's `cardRows`), so the row and the card agree;
+ * an own task keeps its tick and housekeeping its form. At the top right, the corner mark (lib/todoRowMark): "They
+ * asked", "You sent" or "Past its date", each with its words as the text alternative.
+ * The list only: the folded rail, the Overview and Where to start's discs keep `taskGlyph`.
+ */
+const MARK_IN = <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 2L2.5 7.5M2.5 3.6v3.9h3.9" /></svg>;
+const MARK_OUT = <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8l5.5-5.5M3.6 2.5h3.9v3.9" /></svg>;
+export function listGlyph(t: WsTask, stage: QueryStatus | null): React.ReactNode {
+  const k = t.kind === "own" ? "own" : t.group === "house" ? "form" : stage ? "glyph" : undefined;
+  const mark = rowMark(t);
+  return (
+    <span className="tw2-gi" data-tws="glyph" data-tw2-k={k}>
+      <span className="tws-av" data-k={k} aria-hidden="true">
+        {k === "own" ? TICK : k === "form" ? FORM : stage ? <StatusDot status={stage} overrideSize={18} decorative /> : initialsOf(t.agentName || t.title)}
+      </span>
+      {mark ? <i className="tw2-mk" data-tw2-mark={mark} role="img" aria-label={ROW_MARK_WORDS[mark]} title={ROW_MARK_WORDS[mark]}>{mark === "late" ? <span aria-hidden="true">!</span> : mark === "in" ? MARK_IN : MARK_OUT}</i> : null}
+    </span>
+  );
+}
+
+export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: number; glyph?: React.ReactNode }> = ({ t, count, nowMs, glyph }) => {
   const fig = startFigure(t, count, nowMs);
   return (
     <>
-      {taskGlyph(t)}
+      {glyph ?? taskGlyph(t)}
       <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
       {t.group === "house" ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
         : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (

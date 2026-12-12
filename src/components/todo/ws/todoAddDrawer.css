@@ -1,0 +1,67 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do workspace v2 · B — the add drawer's content (design-refs/todo-workspace-v2 `.drh`, `.drb`, `.dd2`, `.drf`) inside
+ * the built shell (shell/halfDrawer.css draws the panel, the dim and the slide). The drawer portals to the body, so every
+ * colour here is a literal or a token with its fallback (the To-do palette is declared on `.tws` only).
+ * And the confirmation after (`.tw2-snack`, the reference's `.snack`): bottom left over the list, the built stamp.
+ */
+.tw2d-head { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 16px 0 26px; background: #2a3a52; color: #fff; }
+/* ⚠️ the brand sheet sets every h1–h3's family with !important: two classes and !important to keep the typewriter */
+.tw2d-head .tw2d-h.tw2d-h { margin: 0; font: 400 20px/1.2 var(--sp-type, "Special Elite", monospace) !important; letter-spacing: 0; color: #fff; }
+.tw2d-x {
+  margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 9px;
+  background: none; color: #fff; box-shadow: inset 0 0 0 1.5px #7d8598; cursor: pointer;
+}
+.tw2d-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tw2d-x:focus-visible { outline: 2px solid #e2a184; outline-offset: 2px; }
+
+.tw2d-body { display: flex; flex-direction: column; gap: 22px; padding: 26px 26px 20px; }
+.tw2d-text {
+  box-sizing: border-box; width: 100%; margin: 0; padding: 4px 0 12px; border: 0; border-bottom: 2px solid #2a3a52; border-radius: 0;
+  background: none; font: 400 24px/1.25 var(--sp-type, "Special Elite", monospace); color: #1c130f; outline: none;
+}
+.tw2d-text::placeholder { color: #a79d90; }
+.tw2d-text:focus-visible { border-bottom-color: #a2452a; }
+.tw2d-sec { display: block; }
+.tw2d-lab { display: block; margin: 0 0 9px; font: 600 15.5px var(--sp-serif, Georgia, serif); color: #1c130f; }
+.tw2d-lab em { font-weight: 400; font-style: normal; color: #6f665d; }
+.tw2d-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.tw2d-opts button {
+  box-sizing: border-box; height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px #d6cdc0; font: 16px var(--sp-serif, Georgia, serif); color: #1c130f;
+}
+.tw2d-opts button[aria-checked="true"] { box-shadow: inset 0 0 0 2px #2a3a52; font-weight: 600; }
+.tw2d-opts button:focus-visible, .tw2d-foot button:focus-visible, .tw2d-ta:focus-visible { outline: 2px solid #a2452a; outline-offset: 2px; }
+.tw2d-cal { margin-top: 12px; }
+.tw2d-ta {
+  box-sizing: border-box; display: block; width: 100%; height: 120px; resize: none; margin: 0; padding: 12px 14px; border: 0; border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px #d6cdc0; font: 16px/1.4 var(--sp-serif, Georgia, serif); color: #1c130f; background: #fff;
+}
+.tw2d-ta[data-tall] { height: 200px; }
+.tw2d-ta::placeholder { color: #a79d90; }
+.tw2d-note { margin: -8px 0 0; font: 15px/1.4 var(--sp-serif, Georgia, serif); color: #6f665d; }
+.tw2d-fail { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fbefe9; box-shadow: inset 0 0 0 1px #e8c4b4; font: 15px/1.4 var(--sp-serif, Georgia, serif); color: #8a3a22; }
+
+.tw2d-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 26px 22px; border-top: 1px solid #ebe5db; }
+.tw2d-sw {
+  padding: 4px 0; border: 0; background: none; cursor: pointer; font: 15.5px var(--sp-serif, Georgia, serif); color: #2a3a52;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.tw2d-go {
+  height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: #2a3a52; color: #fff; cursor: pointer;
+  font: 600 16px var(--sp-serif, Georgia, serif);
+}
+.tw2d-go:disabled { opacity: .4; cursor: default; }
+
+/* the confirmation, bottom left over the list (placed by TodoWorkspace from the list's own box) */
+.tw2-snack {
+  position: fixed; z-index: 80; display: flex; align-items: center; gap: 12px; max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 16px 10px 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e4ddd2, 0 14px 30px -12px rgba(27, 32, 45, .45);
+  font: 15.5px/1.35 var(--sp-serif, Georgia, serif); color: #1c130f;
+}
+.tw2-snack .tws-stamp { width: 36px; height: 36px; }
+.tw2-snack b { font-weight: 600; }
+.tw2-snack button { margin-left: 8px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 15.5px var(--sp-serif, Georgia, serif); color: #2a3a52; }
+.tw2-snack button:hover { text-decoration: underline; }

@@ -52,7 +52,8 @@ type Said =
   | { kind: "empty" };
 
 const CAL = <svg className="tws-tdi" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" /><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" /></svg>;
-const STAMP = <span className="tws-stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 2.8L12.5 5" /></svg></span>;
+/** the stamp of a thing added (To-do workspace v2: the add drawer's confirmation wears it too) */
+export const STAMP = <span className="tws-stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 2.8L12.5 5" /></svg></span>;
 
 export function WsThought(p: {
   today: Date; todayYmd: string;

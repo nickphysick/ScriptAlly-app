@@ -96,7 +96,8 @@ describe("each page draws the error before its day-one or empty state (source)",
     expect(td).toContain("if (loadFail) loadFail.retry();");
     /* RE-POINTED (To-do load v1, B1): the count is blank while a read is down OR the tasks are not yet in */
     /* RE-POINTED (Tasks overview v1 · Part B): the To-do list's plain header draws its count line only once loaded */
-    expect(td).toContain("lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}");
+    /* RE-POINTED (To-do workspace v2 · A2): no count line in the header; the tab's count is blank until loaded */
+    expect(td).toContain("todo={loaded ? all.length + suLeft.length : null}");
     expect(td).toContain("const readFailed = !!loadFail || !!tasksReadFailed;");
     expect(src("src/components/QueryAnalytics.tsx")).toMatch(/if \(anFail\) \{\n\s+body = <LoadFailed/);
     expect(src("src/components/import/ImportPage.tsx")).toContain("if (importFail && !inFlow) {");
