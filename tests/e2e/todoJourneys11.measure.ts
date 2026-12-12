@@ -104,7 +104,7 @@ const contrast = (a: string, b: string) => {
 };
 /* the plumage tokens (lib/stageColours) */
 const GROUND: Record<string, string> = {
-  partial: "rgb(232, 192, 175)", full: "rgb(185, 201, 218)", revision: "rgb(185, 201, 218)", nudge: "rgb(239, 230, 214)", closed: "rgb(236, 234, 230)", paper: "rgb(246, 242, 236)",
+  partial: "rgb(235, 176, 174)", full: "rgb(185, 201, 218)", revision: "rgb(185, 201, 218)", nudge: "rgb(239, 230, 214)", closed: "rgb(236, 234, 230)", paper: "rgb(246, 242, 236)",
 };
 function covers(s: NonNullable<Awaited<ReturnType<typeof success>>>) {
   expect.soft(s.box && s.body && Math.abs(s.box.l - s.body.l) <= 1 && Math.abs(s.box.r - s.body.r) <= 1 && Math.abs(s.box.t - s.body.t) <= 1 && Math.abs(s.box.b - s.body.b) <= 1, `it covers both columns: ${JSON.stringify([s.box, s.body])}`).toBe(true);

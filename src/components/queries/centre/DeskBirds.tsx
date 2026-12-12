@@ -34,7 +34,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, setAxis,
+  REPLAY_MS, bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, ringOf, setAxis,
   fadedEdge, hatchOf, markOf, replayAt, replayStart, searchRows, seenLabel,
   type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
@@ -758,7 +758,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
    *  reached, on the pass's grey */
   const disc = (r: BwRow, sz: number, g: number) => {
     const st = reachedStatus(r), on = r.closed ? QueryStatus.REJECTED : st;
-    return <span className="dbw-dsc" data-dbw="disc" data-st={st} style={{ width: sz, height: sz, background: bandOf(on), color: r.closed ? STAGE_INK : bandInk(st), boxShadow: `0 0 0 1px ${edgeOf(on)}` }}><StatusDot status={st} overrideSize={g} decorative tone="inherit" /></span>;
+    return <span className="dbw-dsc" data-dbw="disc" data-st={st} style={{ width: sz, height: sz, background: bandOf(on), color: r.closed ? STAGE_INK : bandInk(st), boxShadow: `0 0 0 1px ${ringOf(on)}` }}><StatusDot status={st} overrideSize={g} decorative tone="inherit" /></span>;
   };
 
   /* v1.4 — the card (the landing page's): the disc, the name and agency, one sentence, the one action, "Open query card" */

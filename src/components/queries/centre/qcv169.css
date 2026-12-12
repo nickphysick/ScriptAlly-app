@@ -115,7 +115,7 @@
   .qr170-sp.is-fut::before { opacity: 0.2 !important; }
   .qr170-sp.is-skip::before, .qr170-sp.is-skip + .qr170-sp::before { background: repeating-linear-gradient(90deg, #1c130f 0 2px, transparent 2px 5px); opacity: 0.5; }
   .qr170-sn { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; }
-  .qr170-sp.is-cur .qr170-sn { background: var(--c); box-shadow: inset 0 0 0 1.5px var(--e), 0 0 0 3px #fff, 0 0 0 4px var(--e); }
+  .qr170-sp.is-cur .qr170-sn { background: var(--c); box-shadow: inset 0 0 0 1.5px var(--e), 0 0 0 3px #fff, 0 0 0 4px var(--r, var(--e)); }
   .qr170-sp.is-fut .qr170-sn, .qr170-sp.is-skip .qr170-sn { opacity: 0.35; box-shadow: none; background: none; }
   .qc151 .qr170-sp b { font: 400 12px/1.15 var(--sp-type) !important; color: rgba(28, 19, 15, 0.7); white-space: nowrap; }
   .qc151 .qr170-sp.is-cur b { color: #1c130f; font-size: 12.5px !important; }

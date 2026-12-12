@@ -131,7 +131,7 @@
    label's Tint, --sb the bubble's Band, --dp the quote mark's Edge; words and marks in ink */
 .rsp15 [data-tone] { --tk: #1c130f; }
 .rsp15 [data-tone="queried"] { --st: #f8f4ed; --sb: #efe6d6; --dp: #e0d2bb; }
-.rsp15 [data-tone="partial"] { --st: #f9f0ec; --sb: #e8c0af; --dp: #e2b09c; }
+.rsp15 [data-tone="partial"] { --st: #f9f0ec; --sb: #ebb0ae; --dp: #e2b09c; }
 .rsp15 [data-tone="full"] { --st: #eff3f7; --sb: #b9c9da; --dp: #9fb3c8; }
 .rsp15 [data-tone="offer"] { --st: #e4e8ee; --sb: #e4e8ee; --dp: #c9d0da; }
 .rsp15 [data-tone="closed"] { --st: #f6f5f3; --sb: #eceae6; --dp: #dedbd5; }

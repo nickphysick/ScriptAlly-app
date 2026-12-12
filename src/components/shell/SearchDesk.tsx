@@ -19,7 +19,7 @@ import {
 import { FeedIcon } from "../shared/FeedIcon";
 import { StatusDot } from "../StatusDot";
 import { QueryStatus } from "../../types";
-import { STAGE_COLOURS, bandInk, stageOf, statusBand } from "../../lib/stageColours";
+import { bandInk, stageOf, statusBand, statusEdge } from "../../lib/stageColours";
 import { kindTileStyle } from "../../lib/kindColours";
 import {
   GROUP_LABEL, PaletteItem, PaletteResult, PaletteRow, PaletteScope, SCOPE_CHIPS, highlightParts, isSelectable,
@@ -80,7 +80,7 @@ const Marked: React.FC<{ parts: HighlightPart[] }> = ({ parts }) => (
 const StatusChip: React.FC<{ status: string }> = ({ status }) => {
   const st = stageOf(status);
   return (
-    <span className="sv1-chip" data-stage={st} style={{ background: statusBand(status), color: bandInk(status), borderColor: STAGE_COLOURS[st].edge }}>
+    <span className="sv1-chip" data-stage={st} style={{ background: statusBand(status), color: bandInk(status), borderColor: statusEdge(status) }}>
       <StatusDot status={status as QueryStatus} overrideSize={14} tone="inherit" decorative />
       {status}
     </span>
@@ -300,7 +300,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
         <>
           {head(p.sub)}
           {p.status && st ? (
-            <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
+            <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: statusEdge(p.status) }}>
               <StatusDot status={p.status as QueryStatus} overrideSize={22} tone="inherit" decorative />
               <div><b>{p.status}</b><span>{p.queriedLine}</span></div>
             </div>
@@ -312,7 +312,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
       const st = stageOf(p.status);
       body = (
         <>
-          <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: STAGE_COLOURS[st].edge }}>
+          <div className="sv1-pk-band" data-stage={st} style={{ background: statusBand(p.status), color: bandInk(p.status), borderColor: statusEdge(p.status) }}>
             <StatusDot status={p.status as QueryStatus} overrideSize={22} tone="inherit" decorative />
             <div><b>{p.status}</b><span>{p.who}</span></div>
           </div>

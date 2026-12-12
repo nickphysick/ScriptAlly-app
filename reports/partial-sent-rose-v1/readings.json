@@ -1,0 +1,215 @@
+[
+ {
+  "check": "Partial Sent: query card strip = rgb(235, 176, 174)",
+  "ok": true,
+  "got": {
+   "background-color": "rgb(235, 176, 174)",
+   "color": "rgb(28, 19, 15)",
+   "id": "seed-pkgq-4"
+  }
+ },
+ {
+  "check": "d: text on the rose inside a Partial sent card (reported)",
+  "ok": true,
+  "got": [
+   {
+    "where": "qc152-band",
+    "text": "Partial sent",
+    "color": "rgb(28, 19, 15)",
+    "ratio": 9.88
+   },
+   {
+    "where": "qc152-band",
+    "text": "⋯",
+    "color": "rgb(28, 19, 15)",
+    "ratio": 9.88
+   },
+   {
+    "where": "qc152-band",
+    "text": "✕",
+    "color": "rgb(28, 19, 15)",
+    "ratio": 9.88
+   },
+   {
+    "where": "qc152-bx",
+    "text": "You sent Priya your partial",
+    "color": "rgb(28, 19, 15)",
+    "ratio": 9.88
+   },
+   {
+    "where": "qc152-bx",
+    "text": "20 Aug",
+    "color": "rgb(111, 101, 92)",
+    "ratio": 3.08
+   }
+  ]
+ },
+ {
+  "check": "Partial Requested: query card strip = rgb(241, 217, 207)",
+  "ok": true,
+  "got": {
+   "background-color": "rgb(241, 217, 207)",
+   "color": "rgb(28, 19, 15)",
+   "id": "seed-query-7"
+  }
+ },
+ {
+  "check": "Partial Sent: Birds-eye bar = rgb(235, 176, 174)",
+  "ok": true,
+  "got": {
+   "n": 8,
+   "first": {
+    "background-color": "rgb(235, 176, 174)",
+    "box-shadow": "rgb(217, 143, 147) 0px 1px 0px 0px inset, rgb(217, 143, 147) 0px -1px 0px 0px inset",
+    "id": "seed-pkgq-4"
+   }
+  }
+ },
+ {
+  "check": "Partial Sent: Birds-eye bar edges are rgb(217, 143, 147)",
+  "ok": true,
+  "got": {
+   "n": 22,
+   "first": {
+    "box-shadow": "rgb(217, 143, 147) 0px 1px 0px 0px inset, rgb(217, 143, 147) 0px -1px 0px 0px inset",
+    "background-image": "none",
+    "id": "seed-pkgq-4"
+   }
+  }
+ },
+ {
+  "check": "Partial Sent: earlier-stage pieces' faded edge (reported)",
+  "ok": true,
+  "got": {
+   "n": 7,
+   "values": [
+    "color(srgb 0.92549 0.780392 0.788235)"
+   ]
+  }
+ },
+ {
+  "check": "Partial Sent: hatched stretches (edge rgb(217, 143, 147), stripes of the band)",
+  "ok": true,
+  "got": {
+   "n": 14,
+   "first": {
+    "box-shadow": "rgb(217, 143, 147) 0px 1px 0px 0px inset, rgb(217, 143, 147) 0px -1px 0px 0px inset, rgb(217, 143, 147) -1px 0px 0px 0px inset",
+    "background-image": "repeating-linear-gradient(135deg, rgb(235, 176, 174) -1.776px, rgb(235, 176, 174) 2.224px, rgb(255, 255, 255) 2.224px, rgb(255, 255, 255) 5.224px)",
+    "id": "seed-pkgq-4"
+   }
+  }
+ },
+ {
+  "check": "Partial Sent: Birds-eye disc ring = rgb(201, 118, 125)",
+  "ok": true,
+  "got": {
+   "n": 8,
+   "first": {
+    "background-color": "rgb(235, 176, 174)",
+    "box-shadow": "rgb(201, 118, 125) 0px 0px 0px 1px",
+    "id": "seed-pkgq-4"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: Birds-eye bar = rgb(241, 217, 207)",
+  "ok": true,
+  "got": {
+   "n": 6,
+   "first": {
+    "background-color": "rgb(241, 217, 207)",
+    "box-shadow": "rgb(226, 176, 156) 0px 1px 0px 0px inset, rgb(226, 176, 156) 0px -1px 0px 0px inset",
+    "id": "seed-query-7"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: Birds-eye bar edges are rgb(226, 176, 156)",
+  "ok": true,
+  "got": {
+   "n": 7,
+   "first": {
+    "box-shadow": "rgb(226, 176, 156) 0px 1px 0px 0px inset, rgb(226, 176, 156) 0px -1px 0px 0px inset",
+    "background-image": "none",
+    "id": "seed-query-7"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: earlier-stage pieces' faded edge (reported)",
+  "ok": true,
+  "got": {
+   "n": 8,
+   "values": [
+    "color(srgb 0.943137 0.845098 0.805882)"
+   ]
+  }
+ },
+ {
+  "check": "Partial Requested: hatched stretches (edge rgb(226, 176, 156), stripes of the band)",
+  "ok": true,
+  "got": {
+   "n": 1,
+   "first": {
+    "box-shadow": "rgb(226, 176, 156) 0px 1px 0px 0px inset, rgb(226, 176, 156) 0px -1px 0px 0px inset, rgb(226, 176, 156) -1px 0px 0px 0px inset",
+    "background-image": "repeating-linear-gradient(135deg, rgb(241, 217, 207) -5.159px, rgb(241, 217, 207) -1.159px, rgb(255, 255, 255) -1.159px, rgb(255, 255, 255) 1.841px)",
+    "id": "seed-query-7"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: Birds-eye disc ring = rgb(226, 176, 156)",
+  "ok": true,
+  "got": {
+   "n": 6,
+   "first": {
+    "background-color": "rgb(241, 217, 207)",
+    "box-shadow": "rgb(226, 176, 156) 0px 0px 0px 1px",
+    "id": "seed-query-7"
+   }
+  }
+ },
+ {
+  "check": "Partial Sent: grid card band = rgb(235, 176, 174)",
+  "ok": true,
+  "got": {
+   "n": 2,
+   "first": {
+    "background-color": "rgb(235, 176, 174)",
+    "border-bottom-color": "rgb(217, 143, 147)",
+    "id": "cv25-q-05"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: grid card band = rgb(241, 217, 207)",
+  "ok": true,
+  "got": {
+   "n": 2,
+   "first": {
+    "background-color": "rgb(241, 217, 207)",
+    "border-bottom-color": "rgb(226, 176, 156)",
+    "id": "cv25-q-07"
+   }
+  }
+ },
+ {
+  "check": "Partial Sent: Coming up bar = rgb(235, 176, 174)",
+  "ok": true,
+  "got": {
+   "n": 1,
+   "first": {
+    "background-color": "rgb(235, 176, 174)",
+    "box-shadow": "rgb(217, 143, 147) 0px 1px 0px 0px inset, rgb(217, 143, 147) 0px -1px 0px 0px inset, rgb(217, 143, 147) 1px 0px 0px 0px inset",
+    "id": "cu1-q-psent"
+   }
+  }
+ },
+ {
+  "check": "Partial Requested: Coming up bar = rgb(241, 217, 207)",
+  "ok": false,
+  "got": {
+   "n": 0
+  }
+ }
+]

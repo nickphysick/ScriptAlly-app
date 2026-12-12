@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk rose Partial sent</title>
+<meta name="claude:search" content="Before and after pictures of QueryHawk screens with the Partial sent colour changed from a peach blush to rose. Shows the query card and its header, the grid cards, Birds-eye bars, the Dashboard's Coming up panel and the stage mark, each as now beside the rose version. A plain comparison page on a paper background.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1310;--muted:#6d655d;--page:#f5f1eb;--line:#e4ddd3;--now:#e8c0af;--rose:#ebb0ae}
+/* layout: one section per place in the app, as now on the left and rose on the right; stacks on narrow screens */
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.45;padding:32px 20px 64px}
+main{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:0;color:var(--muted);max-width:68ch}
+.sw{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sw span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px 5px 6px;font-size:14.500px;font-variant-numeric:tabular-nums}
+.sw i{width:22px;height:22px;border-radius:50%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;align-items:start}
+.pair.tall{max-width:880px}
+figure{margin:0;min-width:0}
+figcaption{font-size:14px;font-weight:600;margin-bottom:6px}
+img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Partial sent in rose, across the app</h1>
+  <p>These are the app's own captures from the repo, with only the Partial sent colour changed. Nothing else is redrawn.</p>
+  <div class="sw"><span><i style="background:var(--now)"></i>As now #e8c0af</span><span><i style="background:var(--rose)"></i>Rose #ebb0ae</span></div>
+</header>
+<section><h2>The query card</h2><p>The header strip, your latest bubble and the footer's disc all take it.</p>
+  <div class="pair tall"><figure><figcaption>As now</figcaption><img src="card-now.png" alt="Query card at Partial sent with a peach header and bubble"></figure><figure><figcaption>Rose</figcaption><img src="card-rose.png" alt="The same card with a rose header and bubble"></figure></div></section>
+<section><h2>The Query Centre's grid cards</h2><p>Greg's card, in the middle of the row, is the one at Partial sent. Its band changes.</p>
+  <div class="pair"><figure><figcaption>As now</figcaption><img src="grid-now.png" alt="Grid cards with a peach Partial sent band"></figure><figure><figcaption>Rose</figcaption><img src="grid-rose.png" alt="Grid cards with a rose Partial sent band"></figure></div></section>
+<section><h2>Birds-eye</h2><p>The solid part of each Partial sent bar turns rose. The hatched part ahead of it is drawn from the stage's edge colour, so it stays orange unless that follows.</p>
+  <div class="pair"><figure><figcaption>As now</figcaption><img src="birds-now.png" alt="Birds-eye bars with peach Partial sent bars"></figure><figure><figcaption>Rose</figcaption><img src="birds-rose.png" alt="Birds-eye bars with rose Partial sent bars and orange hatching"></figure></div></section>
+<section><h2>The Dashboard's Coming up</h2><p>Ruth's bar, at the bottom, is at Partial sent. Daniel's Partial requested bar keeps its blush.</p>
+  <div class="pair"><figure><figcaption>As now</figcaption><img src="dash-now.png" alt="Coming up panel with a peach bar"></figure><figure><figcaption>Rose</figcaption><img src="dash-rose.png" alt="Coming up panel with a rose bar"></figure></div></section>
+<section><h2>The stage mark</h2><p>The disc turns rose, but its ring is the stage's orange rim, so the two no longer match.</p>
+  <div class="pair tall"><figure><figcaption>As now</figcaption><img src="mark-now.png" alt="Partial sent mark with a peach disc and orange ring"></figure><figure><figcaption>Rose</figcaption><img src="mark-rose.png" alt="Partial sent mark with a rose disc and orange ring"></figure></div></section>
+</main>
+</body>
+</html>

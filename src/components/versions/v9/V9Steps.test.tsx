@@ -30,7 +30,7 @@ describe("Versions v9 — the three steps", () => {
   });
   it("the fills: #d9ccb6, then the partial and full stage bands", () => {
     expect(STEP_FILLS).toEqual(["#d9ccb6", STAGE_COLOURS.partial.band, STAGE_COLOURS.full.band]);
-    expect(STAGE_COLOURS.partial.band.toLowerCase()).toBe("#e8c0af");
+    expect(STAGE_COLOURS.partial.band.toLowerCase()).toBe("#ebb0ae");
     expect(STAGE_COLOURS.full.band.toLowerCase()).toBe("#b9c9da");
   });
   it("the funnel and its shared scale are gone", () => {

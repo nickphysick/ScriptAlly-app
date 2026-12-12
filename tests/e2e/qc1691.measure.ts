@@ -138,7 +138,7 @@ test("E1 · gone quiet", async ({ page }) => {
   for (const k of ["quiet", "quiet1", "quiet2", "quietp"]) {
     await card(page, k); await page.mouse.move(2, 2); await page.waitForTimeout(500);
     const band = await bandOf();
-    L.check(`${k}: the strip is flat`, band[1] === "none" && (k === "quietp" ? band[0] === "rgb(232, 192, 175)" : band[0] === sand[0]), band);
+    L.check(`${k}: the strip is flat`, band[1] === "none" && (k === "quietp" ? band[0] === "rgb(235, 176, 174)" : band[0] === sand[0]), band);
     const r = await page.evaluate((c) => { const e = document.querySelector<HTMLElement>(c)!, z = e.querySelector<HTMLElement>("[data-k169='zz']"), f = e.querySelector<HTMLElement>("[data-qc152='reply']")!; return { word: e.querySelector("[data-qc152='band-word']")?.textContent, zz: z ? getComputedStyle(z).opacity : null, sizes: z ? [...z.children].map((i) => getComputedStyle(i).fontSize) : [], joins: [...e.querySelectorAll(".k169-l")].map((l) => getComputedStyle(l).backgroundImage), marker: e.querySelector<HTMLElement>("[data-k169='capsule'] [data-k169='marker']")?.dataset.dir ?? null,
       lead: f.querySelector("[data-qc152='reply-lead']")?.textContent, sub: f.querySelector("[data-qc152='reply-sub']")?.textContent, btns: [...f.querySelectorAll("button")].map((b) => `${b.textContent}:${b.classList.contains("nv") ? "navy" : "outline"}:${b.dataset.act}`), fits: f.scrollWidth <= f.clientWidth + 1 && [...f.querySelectorAll<HTMLElement>("b, span, button")].every((x) => x.scrollWidth <= x.clientWidth + 1), events: [...e.querySelectorAll("[data-qc152='thread'] > [data-qc152='msg']")].length, cd: !!e.querySelector("[data-k169='countdown']") }; }, CARD);
     const stamps = (await bubbles(page)).map((b) => b.stamp);

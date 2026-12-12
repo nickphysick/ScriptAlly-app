@@ -21,7 +21,7 @@ import type { QcRow } from "../../../lib/qcSummary";
 import { shortDate } from "../../../lib/qc151";
 import { slipTrack } from "../../../lib/qc153";
 import { isQuietCard } from "../../../lib/qc154";
-import { STAGE_COLOURS, stageOf, statusBand } from "../../../lib/stageColours";
+import { STAGE_COLOURS, stageOf, statusBand, statusEdge, statusRing } from "../../../lib/stageColours";
 import { StatusDot } from "../../StatusDot";
 import { A_IN, A_OUT, A_END } from "./QcSlip153";
 
@@ -59,7 +59,7 @@ export const QcSteps170: React.FC<{ row: QcRow; nowMs: number; closed?: boolean;
   return (
     <span className="qr170-steps" data-size={inRow ? undefined : size} aria-label={closed ? `Got as far as: ${STEP_NAME[t.cur]}` : `Where it stands: ${word}`}>
       {all.map((x, i) => (
-        <span key={i} className={`qr170-sp is-${x.n}`} style={{ ...(x.n === "cur" ? { "--c": statusBand(r.status), "--e": STAGE_COLOURS[stage].edge } : {}), ...(x.n === "reached" || x.n === "cur" ? { "--k": turn++ } : {}) } as React.CSSProperties}>
+        <span key={i} className={`qr170-sp is-${x.n}`} style={{ ...(x.n === "cur" ? { "--c": statusBand(r.status), "--e": statusEdge(r.status), "--r": statusRing(r.status) } : {}), ...(x.n === "reached" || x.n === "cur" ? { "--k": turn++ } : {}) } as React.CSSProperties}>
           <span className="qr170-sn"><StatusDot status={x.status} overrideSize={x.n === "cur" ? 18 : 15} tone="inherit" reached={i === 3 ? x.n === "cur" : true} decorative />
             {x.n === "cur" ? <b className={`qr170-arw d-${quiet ? "quiet" : dir}`} aria-hidden="true">{quiet ? ZZZ : dir === "in" ? A_IN : dir === "out" ? A_OUT : A_END}</b> : null}</span>
           <b>{x.n === "cur" ? curWord(x.name) : x.name}</b>

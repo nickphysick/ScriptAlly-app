@@ -18,7 +18,7 @@ import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { nextCell172 } from "../../../lib/nextCell172";
 import { materialGroups } from "../../../lib/qc1533";
 import { standWords } from "../../../lib/qc153";
-import { STAGE_COLOURS, bandBackground, stageOf } from "../../../lib/stageColours";
+import { STAGE_COLOURS, bandBackground, stageOf, statusEdge } from "../../../lib/stageColours";
 import { MatTile, PillIcons } from "./QcMatTile";
 import { QcNext172 } from "./QcNext172";
 import { rowAct } from "../../../lib/qc1512";
@@ -44,7 +44,7 @@ export const QcCard173: React.FC<{
   };
   return (
     <div ref={ref} className={`qc173${selected ? " is-sel" : ""}`} data-qc173="card" data-status={r.status} data-court={r.court} data-preview={preview ? "" : undefined}
-      style={{ "--c": bandBackground(r.status), "--e": STAGE_COLOURS[stageOf(r.status)].edge, "--qr-d": replayStep170(r) } as React.CSSProperties}
+      style={{ "--c": bandBackground(r.status), "--e": statusEdge(r.status), "--qr-d": replayStep170(r) } as React.CSSProperties}
       aria-label={preview ? undefined : `${r.agentName}, ${r.agency}, ${word}`} {...ctl}>
       <span className="qc173-lab" data-qc173="label" aria-hidden="true">{word}</span>
       <div className="qc173-in">

@@ -8,7 +8,7 @@
  *    the colour of the strip across the preview card's head — and the card column's ground starts at the stage's tint.
  *    An own task and a housekeeping row have no single stage: no line, the neutral ground (null here).
  */
-import { STAGE_COLOURS, lightBand } from "./stageColours";
+import { STAGE_COLOURS, lightBand, statusEdge } from "./stageColours";
 import { wsStage, type WsTask } from "./todoWs";
 
 export interface ThreadColours { band: string; tint: string; edge: string }
@@ -16,7 +16,7 @@ export interface ThreadColours { band: string; tint: string; edge: string }
 export function stageThread(t: WsTask): ThreadColours | null {
   const s = wsStage(t);
   if (!s || !t.query) return null;
-  return { band: lightBand(t.query.status), tint: STAGE_COLOURS[s].tint, edge: STAGE_COLOURS[s].edge };
+  return { band: lightBand(t.query.status), tint: STAGE_COLOURS[s].tint, edge: statusEdge(t.query.status) };
 }
 
 /** the custom properties todoJourneys.css reads for the thread; undefined where the task has none */

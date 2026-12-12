@@ -28,7 +28,7 @@
  * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks over" (v1.2).
  */
 import { QueryStatus } from "../types";
-import { STAGE_COLOURS, stageOf, statusBand } from "./stageColours";
+import { statusBand, statusEdge, statusRing } from "./stageColours";
 import { STAGE_NAME, tileCourt } from "./qcSummary";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import type { QcRow } from "./qcSummary";
@@ -46,7 +46,10 @@ export const MAXZ_MIN = 6.5;
 
 /* ── colours: the Plumage table, read ── */
 export const bandOf = (status: string): string => statusBand(status);
-export const edgeOf = (status: string): string => STAGE_COLOURS[stageOf(status)].edge;
+/** Partial sent rose v1: the edge beside a status's band (`statusEdge`: the deeper rose for Partial sent) */
+export const edgeOf = (status: string): string => statusEdge(status);
+/** the ring round a status disc (`statusRing`: the deepest rose for Partial sent) */
+export const ringOf = (status: string): string => statusRing(status);
 export const hatchOf = (status: string): string => `repeating-linear-gradient(135deg,${bandOf(status)} 0 4px,#fff 4px 7px)`;
 /** an earlier stage, faded so the current one reads as the live one (ref `segBg`) */
 export const fadedBand = (status: string): string => `color-mix(in srgb,${bandOf(status)} 45%,#fff)`;

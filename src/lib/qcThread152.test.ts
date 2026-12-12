@@ -18,7 +18,7 @@ describe("the thread (v152 §2.3)", () => {
   it("the disc is the status's cap colour; Query sent and a nudge have none (the record form's options)", () => {
     expect(discFill({ status: QueryStatus.QUERIED, kind: null })).toBe("transparent");
     expect(discFill({ status: null, kind: "nudge" })).toBe("transparent");
-    expect(discFill({ status: QueryStatus.PARTIAL_REQUESTED, kind: null })).toBe("#e8c0af");
+    expect(discFill({ status: QueryStatus.PARTIAL_REQUESTED, kind: null })).toBe("#ebb0ae");
     expect(discFill({ status: QueryStatus.FULL_SENT, kind: null })).toBe("#b9c9da");
   });
   it("v152.1 §2.1 only events: no Day 1, no today, no ending; your Query sent first and the latest step last", () => {

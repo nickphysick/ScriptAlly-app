@@ -30,7 +30,7 @@ export interface StageColour { band: string; bandRequested: string; tint: string
 
 export const STAGE_COLOURS: Record<Stage, StageColour> = {
   queried: { band: "#efe6d6", bandRequested: "#efe6d6", tint: "#f8f4ed", edge: "#e0d2bb", mark: "#dccdb3", rim: "#bfa87e", rimHi: "#f3ead9" },
-  partial: { band: "#e8c0af", bandRequested: "#f1d9cf", tint: "#f9f0ec", edge: "#e2b09c", mark: "#d1805f", rim: "#d1805f", rimHi: "#f1d9cf" },
+  partial: { band: "#ebb0ae", bandRequested: "#f1d9cf", tint: "#f9f0ec", edge: "#e2b09c", mark: "#d1805f", rim: "#d1805f", rimHi: "#f1d9cf" },
   full: { band: "#b9c9da", bandRequested: "#d3deea", tint: "#eff3f7", edge: "#9fb3c8", mark: "#6f8fb0", rim: "#6f8fb0", rimHi: "#d3deea" },
   offer: { band: "#2a3a52", bandRequested: "#2a3a52", tint: "#e4e8ee", edge: "#c9d0da", mark: "#2a3a52", rim: "#2a3a52", rimHi: "#e4e8ee" },
   closed: { band: "#eceae6", bandRequested: "#eceae6", tint: "#f6f5f3", edge: "#dedbd5", mark: "#a8a199", rim: "#857e74", rimHi: "#e6e3de" },
@@ -73,6 +73,20 @@ export const statusBand = (status: QueryStatus | string | null | undefined): str
   const c = STAGE_COLOURS[stageOf(status ?? QueryStatus.QUERIED)];
   return status && REQUESTED.has(status) ? c.bandRequested : c.band;
 };
+
+/** Partial sent rose v1 (design-refs/partial-sent-rose-v1) — Partial sent's band is rose, and the two colours drawn beside
+ *  it follow for Partial sent only: a deeper rose for the hairline or hatched edge beside its band, and a deeper one again
+ *  for the ring round its stage mark. Partial requested keeps the stage's own. */
+export const PARTIAL_SENT_EDGE = "#d98f93";
+export const PARTIAL_SENT_RING = "#c9767d";
+/** the edge drawn beside a status's band (a hairline round a band or bubble, Birds-eye's edges): the stage's edge, but
+ *  the deeper rose for Partial sent */
+export const statusEdge = (status: QueryStatus | string | null | undefined): string =>
+  status === QueryStatus.PARTIAL_SENT ? PARTIAL_SENT_EDGE : STAGE_COLOURS[stageOf(status ?? QueryStatus.QUERIED)].edge;
+/** the ring round a status's stage mark (the query card's current step, Birds-eye's status disc): the stage's edge, as it
+ *  was, but the deepest rose for Partial sent */
+export const statusRing = (status: QueryStatus | string | null | undefined): string =>
+  status === QueryStatus.PARTIAL_SENT ? PARTIAL_SENT_RING : STAGE_COLOURS[stageOf(status ?? QueryStatus.QUERIED)].edge;
 
 /** text and marks on the Offer's navy */
 export const CREAM_INK = "#f4eee5";

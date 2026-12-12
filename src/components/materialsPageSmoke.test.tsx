@@ -419,7 +419,7 @@ describe("/queries/packages renders", () => {
     expect(html).toContain("<span><b>1</b><em>of 3</em></span>");
     expect(html).toContain('data-pk63="stmt"><b>1 of 3</b> asked for more</p>');
     const legend = [...html.matchAll(/data-g="(\w+)" data-n="(\d+)"><i style="background:(#[0-9a-f]+)"/g)];
-    expect(legend.map((m) => [m[1], m[3]])).toEqual([["full", "#b9c9da"], ["partial", "#e8c0af"], ["waiting", "#efe6d6"], ["closed", "#eceae6"]]);
+    expect(legend.map((m) => [m[1], m[3]])).toEqual([["full", "#b9c9da"], ["partial", "#ebb0ae"], ["waiting", "#efe6d6"], ["closed", "#eceae6"]]);
     expect(legend.reduce((n, m) => n + Number(m[2]), 0)).toBe(3);
     expect(html).toContain('data-pk65="replied">2 replied, 1 still to reply</p>');
     expect(html).toContain('data-pk63="verdict"');

@@ -27,7 +27,7 @@ describe("the colour scheme", () => {
   it("one colour per status family; requested and sent share it", () => {
     expect(STATUS_FILL[statusKind(QueryStatus.QUERIED)]).toBe("#efe6d6"); // Stage colours v1: the stage table's Bands
     expect(statusKind(QueryStatus.PARTIAL_REQUESTED)).toBe(statusKind(QueryStatus.PARTIAL_SENT));
-    expect(STATUS_FILL[statusKind(QueryStatus.PARTIAL_SENT)]).toBe("#e8c0af");
+    expect(STATUS_FILL[statusKind(QueryStatus.PARTIAL_SENT)]).toBe("#ebb0ae");
     expect(statusKind(QueryStatus.FULL_REQUESTED)).toBe(statusKind(QueryStatus.FULL_SENT));
     expect(STATUS_FILL[statusKind(QueryStatus.FULL_SENT)]).toBe("#b9c9da");
     expect(STATUS_FILL[statusKind(QueryStatus.OFFER)]).toBe("#2a3a52"); /* Query card v169: navy */

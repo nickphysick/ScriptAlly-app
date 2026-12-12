@@ -40,7 +40,8 @@ describe("Plumage colours v3 · the table", () => {
   it("Queried, Partial and Closed are v1's pack hex for hex (band = the sent shade); Full is v3's; the Offer is navy (Query card v169)", () => {
     for (const k of ["queried", "partial", "closed"] as const) {
       const p = PACK.stages[k];
-      const band = p.band ?? p.bandSent;
+      /* Partial sent rose v1: the partial's sent band is rose (#ebb0ae); every other value is still the pack's */
+      const band = k === "partial" ? "#ebb0ae" : p.band ?? p.bandSent;
       expect([k, STAGE_COLOURS[k]]).toEqual([k, { band, bandRequested: p.bandRequested ?? band, tint: p.tint, edge: p.edge, mark: p.mark, rim: p.rim, rimHi: p.rimHi }]);
     }
     expect(STAGE_COLOURS.full).toEqual(V3.stages.full);
@@ -63,10 +64,10 @@ describe("Plumage colours v3 · the table", () => {
 describe("Plumage colours v3 · the status band", () => {
   it("is v1's statusBand with the Offer navy (Query card v169) and Full from v3, and covers every status", () => {
     expect(Object.keys(V2_BAND).map((k) => STATUS_OF[k]).sort()).toEqual([...Object.values(QueryStatus)].sort());
-    for (const [name, hex] of Object.entries(V2_BAND)) expect([name, statusBand(STATUS_OF[name])]).toEqual([name, name === "Offer" || name === "Signed" ? "#2a3a52" : hex]);
+    for (const [name, hex] of Object.entries(V2_BAND)) expect([name, statusBand(STATUS_OF[name])]).toEqual([name, name === "Offer" || name === "Signed" ? "#2a3a52" : STATUS_OF[name] === QueryStatus.PARTIAL_SENT ? "#ebb0ae" /* Partial sent rose v1 */ : hex]);
   });
   it("partial and full have two shades; every other stage one", () => {
-    expect([statusBand(QueryStatus.PARTIAL_REQUESTED), statusBand(QueryStatus.PARTIAL_SENT)]).toEqual(["#f1d9cf", "#e8c0af"]);
+    expect([statusBand(QueryStatus.PARTIAL_REQUESTED), statusBand(QueryStatus.PARTIAL_SENT)]).toEqual(["#f1d9cf", "#ebb0ae"]);
     expect([statusBand(QueryStatus.FULL_REQUESTED), statusBand(QueryStatus.FULL_SENT)]).toEqual(["#d3deea", "#b9c9da"]);
     expect([statusBand(QueryStatus.REVISE_RESUBMIT), statusBand(QueryStatus.RESUBMITTED)]).toEqual(["#d3deea", "#b9c9da"]);
     expect([statusBand(QueryStatus.OFFER), statusBand(QueryStatus.SIGNED)]).toEqual(["#2a3a52", "#2a3a52"]);
@@ -76,7 +77,7 @@ describe("Plumage colours v3 · the status band", () => {
   });
   it("quiet fades the status band to white", () => {
     expect(quietBackground(QueryStatus.QUERIED)).toBe("linear-gradient(90deg, #efe6d6 0, #efe6d6 26%, #fff 82%)");
-    expect(quietBackground(QueryStatus.PARTIAL_SENT)).toBe("linear-gradient(90deg, #e8c0af 0, #e8c0af 26%, #fff 82%)");
+    expect(quietBackground(QueryStatus.PARTIAL_SENT)).toBe("linear-gradient(90deg, #ebb0ae 0, #ebb0ae 26%, #fff 82%)");
   });
   it("text and marks: ink on every band, cream on the offer's navy (Query card v169)", () => {
     expect([STAGE_INK, V2.ink, V2.offerInk, V3.ink]).toEqual(["#1c130f", "#1c130f", "#1c130f", "#1c130f"]);
@@ -225,8 +226,8 @@ describe("Plumage colours v1 · Dashboard and Responses restate the table", () =
   it("the Dashboard's week breakdown is the stages' (sent) bands", async () => {
     const { BREAKDOWN_COLOR } = await import("./dash2");
     const { WEEK_GROUPS } = await import("./dashHover");
-    expect(BREAKDOWN_COLOR).toMatchObject({ queried: "#efe6d6", partial: "#e8c0af", full: "#b9c9da" });
-    expect(WEEK_GROUPS.map((g) => g.color)).toEqual(["#efe6d6", "#e8c0af", "#b9c9da"]);
+    expect(BREAKDOWN_COLOR).toMatchObject({ queried: "#efe6d6", partial: "#ebb0ae", full: "#b9c9da" });
+    expect(WEEK_GROUPS.map((g) => g.color)).toEqual(["#efe6d6", "#ebb0ae", "#b9c9da"]);
   });
   it("the Dashboard feed tints an agent's move with its stage's Tint", () => {
     for (const f of ["src/components/dashboard/v2/dash2Feed.css", "src/components/dashboard/f1/df1.css"]) {
@@ -310,7 +311,7 @@ describe("Plumage colours v1 · the Query Centre's stylesheets restate the table
     expect(LEGACY_TONE_FILL_153).toEqual({ sand: "#efe7da", rose: "#ecd6d2", blue: "#d9e1ea", heather: "#e7d6dc" });
   });
   it("STATUS_FILL and STATUS_PALE are the five stages' band and tint (Who replied's cap reads them)", () => {
-    expect(STATUS_FILL).toEqual({ sand: "#efe6d6", pink: "#e8c0af", navy: "#b9c9da", sage: "#2a3a52", grey: "#eceae6" });
+    expect(STATUS_FILL).toEqual({ sand: "#efe6d6", pink: "#ebb0ae", navy: "#b9c9da", sage: "#2a3a52", grey: "#eceae6" });
     expect(STATUS_PALE).toEqual({ sand: "#f8f4ed", pink: "#f9f0ec", navy: "#eff3f7", sage: "#e4e8ee", grey: "#f6f5f3" });
     expect(readFileSync("src/lib/qc1512.ts", "utf8").match(/export const STATUS_(FILL|PALE)[^;]*;/gs)!.join("")).not.toMatch(/#[0-9a-f]{6}/i);
   });
@@ -348,5 +349,19 @@ describe("Plumage colours v1 · Phase 4 · the To-do desk and Versions", () => {
     /* Versions v9 replaced the funnel with three steps: "Asked for more" and "Asked for the full" take the partial and
        full stage BANDS from this table in code (Replied is the brief's own #d9ccb6) */
     expect(read("src/components/versions/v9/V9Steps.tsx")).toContain('["#d9ccb6", STAGE_COLOURS.partial.band, STAGE_COLOURS.full.band]');
+  });
+});
+
+describe("Partial sent rose v1", () => {
+  it("Partial sent's band is rose; its edge and its mark's ring follow; every other status keeps its stage's edge", () => {
+    const { STAGE_COLOURS: T, statusBand: band, statusEdge, statusRing, stageOf: st } = TABLE;
+    expect(band(QueryStatus.PARTIAL_SENT)).toBe("#ebb0ae");
+    expect([statusEdge(QueryStatus.PARTIAL_SENT), statusRing(QueryStatus.PARTIAL_SENT)]).toEqual(["#d98f93", "#c9767d"]);
+    /* Partial requested is untouched: its band, and the stage's edge as both its edge and its ring */
+    expect([band(QueryStatus.PARTIAL_REQUESTED), statusEdge(QueryStatus.PARTIAL_REQUESTED), statusRing(QueryStatus.PARTIAL_REQUESTED)]).toEqual(["#f1d9cf", "#e2b09c", "#e2b09c"]);
+    expect([T.partial.edge, T.partial.mark, T.partial.rim, T.partial.tint]).toEqual(["#e2b09c", "#d1805f", "#d1805f", "#f9f0ec"]);
+    for (const s of Object.values(QueryStatus).filter((x) => x !== QueryStatus.PARTIAL_SENT)) {
+      expect([s, statusEdge(s), statusRing(s)]).toEqual([s, T[st(s)].edge, T[st(s)].edge]);
+    }
   });
 });

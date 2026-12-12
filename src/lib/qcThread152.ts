@@ -19,7 +19,7 @@ import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { STAGE_RESPONSE_WINDOWS } from "./queryAmbient";
 import { STATUS_FILL, statusKind } from "./qc1512";
-import { STAGE_COLOURS, stageOf, lightBand } from "./stageColours";
+import { STAGE_COLOURS, stageOf, lightBand, statusEdge } from "./stageColours";
 import { classifyMaterial } from "./agentMaterials";
 import type { QueryState } from "./queryState";
 import type { StepMaterial } from "./qc152Write";
@@ -144,8 +144,7 @@ export const MY_PAPER = "#f6f3ee";
  *  requested band; asked for the full → Full requested; R&R → Full sent; an offer → the pale navy; a pass →
  *  closed), with its stage's Edge. No outline on a bubble. Every value is read from lib/stageColours; no stage hex here. */
 export const agentTint = (status: QueryStatus | string): { fill: string; edge: string } => {
-  const c = STAGE_COLOURS[stageOf(status)];
-  return { fill: lightBand(status), edge: c.edge };
+  return { fill: lightBand(status), edge: statusEdge(status) };
 };
 /** a holding reply: white, the agent hairline */
 export const HOLDING_TINT = { fill: "#ffffff", edge: "#e3dbd0" };
