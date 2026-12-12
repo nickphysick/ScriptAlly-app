@@ -8,6 +8,7 @@
  * (cardJourneySave `saveJourney`), so every field the journey writes is written, and Undo is its snapshot.
  * Nothing here writes.
  */
+import { lastPagesSent } from "../../../lib/stageDates";
 import React, { useState } from "react";
 import { QueryStatus } from "../../../types";
 import { andList } from "../../../lib/todoWs";
@@ -228,13 +229,9 @@ function offerShape(s: OfferState, c: CJCtx, today: Date) {
   const offered = dayOf(offerCameMs(c));
   const qMs = anyMs(c.q.dateSent);
   const by = deadlineOf(c);
-  /* the stages reached before the offer, from the query's own feed (a partial or a full sent), in order */
-  const reached: { status: QueryStatus; ms: number }[] = [];
-  for (const r of c.log) {
-    const st = (r as { resultingStatus?: string }).resultingStatus;
-    if (st === QueryStatus.PARTIAL_SENT || st === QueryStatus.FULL_SENT || st === QueryStatus.RESUBMITTED) { const ms = anyMs(r.date); if (ms != null) reached.push({ status: st as QueryStatus, ms }); }
-  }
-  const last = reached[reached.length - 1] ?? null;
+  /* the last pages sent before the offer. Query stage source v1 — from the query's recomputed sent dates (lib/stageDates
+     `lastPagesSent`), never the top-level feed */
+  const last = lastPagesSent(c.q);
   const answered = s.ans && s.whenMs != null ? dayOf(s.whenMs) : null;
   const points: TlPoint[] = [{ key: "queried", x: 0, glyph: { k: "status", status: QueryStatus.QUERIED }, label: "Queried", date: qMs != null ? dm(new Date(qMs)) : "", row: "dn", align: "lft" }];
   const segs: TlSeg[] = [];

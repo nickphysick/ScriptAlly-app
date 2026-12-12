@@ -13,7 +13,8 @@
 import { dayDiff } from "../../../lib/queryActions/dates";
 import { nudgeFacts } from "../../../lib/todoNudgeDesk";
 import { lineDays, tuckFigure } from "../../../lib/todoArrival";
-import { QueryStatus, type Activity, type Query } from "../../../types";
+import { type Activity, type Query } from "../../../types";
+import { requestAskedAt } from "../../../lib/stageDates";
 import { trayFigure, type QuietFacts, type TrayFigure, type WsTask } from "../../../lib/todoWs";
 import { offerMs } from "../../queries/centre/cjOffer";
 import type { CJCtx } from "../../queries/centre/QcCardJourney";
@@ -24,17 +25,16 @@ const anyMs = (v: unknown): number | null => {
   const t = typeof v === "object" && v && "toMillis" in (v as object) ? (v as { toMillis: () => number }).toMillis() : new Date(v as string).getTime();
   return Number.isFinite(t) ? t : null;
 };
-const REQ: readonly string[] = [QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT];
 
 /**
- * The day the agent asked: the request's step on the feed, as the send's journey reads it; where the feed has none, the
- * query's own request date, then when its status last moved. ⚠️ The journey alone would fall back to the day the QUERY
- * went out, and the desk would say the agent asked then.
+ * The day the agent asked. Query stage source v1 — THE QUERY'S RECOMPUTED REQUEST DATE (lib/stageDates
+ * `requestAskedAt`: `partialRequestedDate` / `fullRequestedDate`, an R&R's `lastStatusChange`), derived from the query's
+ * own log, then when its status last moved, then the day the query went. ⚠️ Never the top-level `activities` feed: its
+ * request row can carry another date than the log's (18 Nov on the feed against 28 Jun in the log), and the desk then
+ * disagreed with the card's "With you since".
  */
-export function sendAskMs(q: Query, log: readonly Activity[], nowMs: number): number {
-  const row = [...log].reverse().find((x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
-  const stored = q.status === QueryStatus.PARTIAL_REQUESTED ? q.partialRequestedDate : q.status === QueryStatus.FULL_REQUESTED ? q.fullRequestedDate : null;
-  return anyMs(row?.date) ?? anyMs(stored) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? nowMs;
+export function sendAskMs(q: Query, nowMs: number): number {
+  return requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? nowMs;
 }
 
 /**
@@ -72,7 +72,7 @@ export function deskCount(t: WsTask, f: DeskDayFacts): DeskCount | null {
     return d == null || !fig ? null : { days: d, words: tuckFigure(fig).rest };
   };
   switch (t.kind) {
-    case "send": case "rr": return t.query ? as(since(sendAskMs(t.query, f.logOf(t.query.id), f.nowMs)), "waiting") : listed();
+    case "send": case "rr": return t.query ? as(since(sendAskMs(t.query, f.nowMs)), "waiting") : listed();
     case "nudge": {
       if (!t.query) return listed();
       const n = nudgeFacts(t.query, t.agent ?? null, t.first);

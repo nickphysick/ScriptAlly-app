@@ -191,6 +191,12 @@ const ids = {
 };
 
 if (CLEAN) {
+  /* Query stage source v1 — A QUERY'S LOG GOES WITH IT. Deleting a query document leaves its `activity` subcollection, so a
+     re-seed wrote `status: "Full Requested"` over a log that still held the "Full Sent" steps an earlier journey run had
+     logged (seed-pkgq-3): the card's thread said sent while the stored stage, the task and the desk said requested. */
+  for (const id of ids.queries) {
+    for (const a of (await getDocs(collection(db, "users", uid, "queries", id, "activity"))).docs) await deleteDoc(a.ref);
+  }
   for (const [coll, list] of Object.entries(ids)) {
     for (const id of list) await deleteDoc(doc(db, "users", uid, coll, id));
     console.log(`removed ${list.length} from ${coll}`);

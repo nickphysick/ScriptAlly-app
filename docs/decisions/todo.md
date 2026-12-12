@@ -11,6 +11,10 @@ More rows in view on `/todo` at 768px wide and up (todoDenserList.css, loaded af
 - **Small title**: 22px/24px typewriter, header padding 8px 2px 6px = 38px; its top unchanged. `--tw2-hd` 38px, so the rise is 44px and the desk's maximum 822 (778 + 44).
 - Measured by tests/e2e/todoDenserList.measure.ts (D1–D6, and the tabs row at 768).
 
+## Query stage source v1 (12 Dec 2026 — branch `query-stage-source-v1`, NOT merged)
+
+- The desk's "asked" date and its day count, the list row's chip and the tray's request figure read the query's recomputed fields (`src/lib/stageDates.ts`), never the top-level `activities` feed; the quiet desk's last nudge is `lastNudgeSentDate`. Full rule in docs/decisions/query-centre.md, Current state. Supersedes v58.2 A4's feed fallback.
+
 ## Earlier state (To-do workspace v2, 12 Dec 2026 — branch `todo-workspace-v2`, on dev, NOT merged; refs design-refs/todo-workspace-v2)
 
 At 768px wide and up (todoWorkspace2.css, loaded last; tasksPlainHeader.css `tph--solo`):
