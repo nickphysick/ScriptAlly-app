@@ -51,15 +51,15 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     const t = text(h);
     expect(h).toContain('data-state="filled"');
     expect(h).not.toContain('data-wsnh-page="versions"');
-    /* Manuscript v30: one heading row — "Versions" (an h2: the Manuscript page's h1 is the book's title), the live count
-       in a navy circle, "+ New version" on the right; no h1, no subheading, no "My versions", no How it works in it */
+    /* Manuscript v31 (B3): no heading row — the Manuscript page's header carries "+ New version" and its tab the count;
+       the Live / Archived row is the first thing; no h1, no subheading, no "My versions" */
     expect(h).not.toMatch(/<h1[\s>]/);
-    expect(h).toMatch(/<div class="v30-vhd" data-vv14="head" data-vv2="header"><h2 data-vv14="h2">Versions<\/h2><span class="v30-cnt" data-vv14="count" aria-label="3 live">3<\/span>/);
+    expect(h).not.toContain('data-vv14="head"');
+    expect(h).not.toContain('data-vv14="new"');
+    expect(h).not.toContain('class="v30-vhd"');
+    expect(h).toContain('data-vv14="tabs-row"');
     expect(h).not.toContain('class="v12-sr"');
     expect(t).not.toContain("Keep every version of your manuscript");
-    const head = h.slice(h.indexOf('data-vv14="head"'), h.indexOf('data-vv14="tabs-row"'));
-    expect(head).toMatch(/data-mph="new" data-vv14="new"[^>]*><svg[^]*<\/svg>New version<\/button>/);
-    expect(head).not.toContain("How it works");
     /* the retired: the explainer card, Your versions and its count line, the band, the Archived section */
     expect(h).not.toContain('data-mex="card"');
     expect(t).not.toContain("Save each change to your manuscript as a version");
@@ -109,7 +109,7 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(t).not.toContain("Batch tracking");
     /* the slim header waits, hidden, at the top */
     expect(h).toContain('data-vv15="slim" data-on="false"');
-    expect(h.indexOf('data-vv15="slim"')).toBeLessThan(h.indexOf('data-vv14="head"'));
+    expect(h.indexOf('data-vv15="slim"')).toBeLessThan(h.indexOf('data-vv14="tabs-row"'));
     expect(t).not.toContain("When they went and where they're at");
     expect(h).not.toContain("data-vv6");
   });
@@ -268,5 +268,18 @@ describe("/manuscripts/versions renders (Versions v14)", () => {
     expect(h).not.toContain('data-vv12="lp-new"');
     expect(h).not.toContain('data-vv12="lp-end-new"');
     expect(h).not.toContain("v12-lp-end");
+  });
+});
+
+/* Manuscript v31 (B3): the two readers of the retired heading row point at the Manuscript page's plain header */
+import { readFileSync as readSrc } from "node:fs";
+import { fileURLToPath as toPath } from "node:url";
+describe("Manuscript v31 — the heading row's readers (B3)", () => {
+  const src = (rel: string) => readSrc(toPath(new URL(rel, import.meta.url)), "utf8");
+  it("the pinned bar shows once the Manuscript header has gone under it; the guide's add step points at its + New version", () => {
+    expect(src("./v15/V15Slim.tsx")).toContain(`row.closest('[data-ms30="page"]')?.querySelector<HTMLElement>('[data-ms31="header"]')`);
+    expect(src("./v15/V15Slim.tsx")).not.toContain(`[data-vv14="head"]')`);
+    expect(src("./VersionsV2Page.tsx")).toContain(`querySelector<HTMLElement>('[data-ms31="header"] [data-mph="new"]')`);
+    expect(src("../manuscripts/v12/ManuscriptPage.tsx")).toMatch(/"data-mph": "new"/);
   });
 });

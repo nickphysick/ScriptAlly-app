@@ -7,8 +7,9 @@
  *
  * v15.2 (Nick, 9 Dec): it behaves as Comparable titles v78's pinned bar (comps78/CompsSlim78), COPIED, not imported —
  * that component is Comps' own (its title, its classes, its probes) and is not changed here. Copied exactly:
- *   · the reader is the shared `shell/slimReveal` (`useSlimReveal`, imported unchanged): shown once the title row
- *     (`[data-vv14="head"]`) has gone fully under the bar's line, hidden when it is back;
+ *   · the reader is the shared `shell/slimReveal` (`useSlimReveal`, imported unchanged): shown once the Manuscript
+ *     page's plain header (`[data-ms31="header"]`, since v31; v30's title row is gone) has gone fully under the bar's
+ *     line, hidden when it is back;
  *   · the ground is the sheet's colour edge to edge, measured from the page content's edges out to the scroller's
  *     (`--v15-bl` / `--v15-br`, on a `::before`), with a 1px hairline along its bottom;
  *   · a height-0 sticky box, so it takes no room and nothing moves when it shows; a 160ms fade with an 8px slide down,
@@ -16,7 +17,7 @@
  * It writes no `--pin-cover`: the list's offset is fixed in CSS (52 + 12).
  *
  * ⚠️ HIDDEN IS INERT: `inert` and `aria-hidden` while not shown, so its button is not clickable or in the Tab order.
- * ⚠️ THE BUTTON IS THE HEADING'S: the same label and handler as the title row's "+ New version".
+ * ⚠️ THE BUTTON IS THE HEADER'S: the same label and journey as the Manuscript header's "+ New version".
  */
 import React, { useCallback, useLayoutEffect, useRef } from "react";
 import { useSlimReveal } from "../../shell/slimReveal";
@@ -25,7 +26,9 @@ import { V15 } from "../../../lib/versionsV15";
 
 export const V15Slim: React.FC<{ onNew: () => void }> = ({ onNew }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const header = useCallback((row: HTMLElement) => row.parentElement?.querySelector<HTMLElement>('[data-vv14="head"]'), []);
+  /* Manuscript v31 (B3): the title row is gone; the bar shows once the Manuscript page's plain header (which holds
+     "+ New version") has gone under its line */
+  const header = useCallback((row: HTMLElement) => row.closest('[data-ms30="page"]')?.querySelector<HTMLElement>('[data-ms31="header"]') ?? null, []);
   const cover = useCallback(() => null, []);
   const shown = useSlimReveal(ref, { header, cover });
   /* the ground's reach: from the page content's edges out to the sheet's (measured, as Comparable titles' bar does) */
