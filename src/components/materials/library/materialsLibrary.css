@@ -18,8 +18,13 @@
 .msh .msh-pick b { font: inherit !important; }
 
 /* a shelf */
-.msh .msh-shelf { padding: 22px 0; border-top: 1px solid #d8cfc2; scroll-margin-top: 16px; }
+/* A3: 48px above and below the hairline between shelves; none above the first */
+.msh .msh-shelf { padding: 48px 0; border-top: 1px solid #d8cfc2; scroll-margin-top: 16px; }
 .msh .pph + .msh-shelf { border-top: 0; padding-top: 0; }
+/* the last shelf's 48px would sit over the footer's own room */
+.msh .msh-shelf:last-of-type { padding-bottom: 0; }
+/* nothing inside a shelf adds its own bottom margin to the 48px */
+.msh .msh-shelf > :last-child, .msh .msh-body > :last-child { margin-bottom: 0; }
 .msh .msh-sh { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 0; }
 .msh .msh-sh .msh-sp { flex: 1; }
 /* A2: the shelf headings in bold serif (Source Serif 4, 600, 24px); the count circle 30px with a 15px serif figure */
