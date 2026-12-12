@@ -393,6 +393,25 @@ export interface Running {
 
 export const mostUsedLine = (n: number): string => `What has gone out with the most of your ${plural(n, "query", "queries")}.`;
 
+/* ══ v5 · the ranking ══════════════════════════════════════════════════════════════════════════════════════════ */
+export type RankBy = "sent" | "rate";
+/** the most rows the sidebar shows */
+export const RANK_SHOWN = 6;
+/** Response rate leaves out anything sent with fewer queries than this */
+export const RATE_FLOOR = 5;
+/**
+ * The sidebar's rows. Most sent: items that went out with at least one query, most first. Response rate: items sent with
+ * at least `RATE_FLOOR` queries, the highest share asked for more first (compared exactly, not rounded). Ties: more
+ * queries first, then the name A to Z (then the id, so the order never depends on input order).
+ */
+export function rankItems(items: readonly RankItem[], by: RankBy, shown = RANK_SHOWN): RankItem[] {
+  const byName = (a: RankItem, b: RankItem) => a.name.localeCompare(b.name, "en-GB", { sensitivity: "base" }) || a.id.localeCompare(b.id);
+  if (by === "sent") return items.filter((i) => i.n > 0).sort((a, b) => (b.n - a.n) || byName(a, b)).slice(0, shown);
+  return items.filter((i) => i.n >= RATE_FLOOR).sort((a, b) => (b.more * a.n - a.more * b.n) || (b.n - a.n) || byName(a, b)).slice(0, shown);
+}
+/** the share asked for more, as a whole percentage */
+export const ratePct = (i: Pick<RankItem, "n" | "more">): number => (i.n ? Math.round((i.more / i.n) * 100) : 0);
+
 export function selectRunning(i: RunInput): Running {
   const { ms, queries, materials, packages, rows } = i;
   const msId = ms?.id ?? "";

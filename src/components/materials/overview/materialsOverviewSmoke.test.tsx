@@ -457,6 +457,39 @@ describe("materials overview v5 — up and running", () => {
   });
 });
 
+/* v5 Phase 2: the ranked sidebar */
+import { RANK_TABS, RANK_TYPE, RATE_LINE, RATE_NONE, SENT_NONE } from "./MaterialsOverviewPage";
+describe("materials overview v5 — the ranked sidebar", () => {
+  const running = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
+  const side = (html: string) => { const a = html.indexOf('data-mov="side"'); return a < 0 ? "" : html.slice(a, html.indexOf("</aside>", a)); };
+  it("up and running: beside the list, Most sent pressed by default, its sentence, then at most six rows or one sentence", () => {
+    const html = running();
+    const sd = side(html);
+    expect(html.indexOf('data-mov="side"')).toBeGreaterThan(html.indexOf('data-mov="list"'));
+    expect(html).toContain('class="mov5" data-mov="v5"');
+    expect(RANK_TABS.map((t) => t.label)).toEqual(["Most sent", "Response rate"]);
+    expect(sd).toMatch(/aria-pressed="true" data-mov="rank-by" data-by="sent">Most sent</);
+    expect(sd).toMatch(/aria-pressed="false" data-mov="rank-by" data-by="rate">Response rate</);
+    expect(sd).toMatch(/data-mov="rank-line">What has gone out with the most of your \d+ quer(y|ies)\.</);
+    const rows = [...sd.matchAll(/data-mov="rank-row" data-kind="([a-z]+)" data-n="(\d+)"/g)];
+    expect(rows.length).toBeLessThanOrEqual(6);
+    if (!rows.length) expect(sd).toContain(`>${SENT_NONE}<`);
+    const ns = rows.map((m) => Number(m[2]));
+    expect(ns).toEqual([...ns].sort((x, y) => y - x));
+    for (const m of rows) expect(sd).toContain(`<small>${RANK_TYPE[m[1] as keyof typeof RANK_TYPE]}</small>`);
+  });
+  it("the words are the brief's", () => {
+    expect(RATE_LINE).toBe("The share of queries where the agent asked for more. Materials sent with fewer than five queries are left out.");
+    expect(RATE_NONE).toBe("Nothing has gone out with five queries yet.");
+    expect(Object.values(RANK_TYPE)).toEqual(["Version", "Query letter", "Comparable title", "Synopsis", "Supplementary", "Package"]);
+  });
+  it("the choice is the page's state, never stored", () => {
+    const src = readFileSync(fileURLToPath(new URL("./MaterialsOverviewPage.tsx", import.meta.url)), "utf8");
+    expect(src).toMatch(/const \[rankBy, setRankBy\] = useState<RankBy>\("sent"\);/);
+    expect(src).not.toMatch(/localStorage\.setItem/);
+  });
+});
+
 /* v4 measurement found it (MOV-NAV): `${PANELS}[data-mov="s5"]` puts the id on the LAST alternative only, so the first
    (`:scope > .mov-pn`) matched step 4 for any id and the navigator's 5 jumped to 4. Each alternative carries the id. */
 describe("materials overview v4 — the navigator's panel selector", () => {

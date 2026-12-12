@@ -37,7 +37,7 @@ import { ADD_MENU, SHELVES, NEW_PARAM, LIBRARY_PATH, type ShelfKey } from "../..
 import { queriesForIds } from "../../../lib/queriesFilterParam";
 import {
   compsLine, overviewLine, overviewMode, pickLine, selectMaterialsOverview, selectRunning,
-  NONE_IN_USE, type Running, type Strip,
+  NONE_IN_USE, askedSentence, rankItems, ratePct, type RankBy, type RankItem, type RankKind, type Running, type Strip,
   type LatestQuery, type MaterialsOverview, type PackageSlot, type Result, type SampleRow, type VersionSlot,
 } from "../../../lib/materialsOverview";
 import { StatusDot } from "../../StatusDot";
@@ -139,6 +139,16 @@ export const ADD_LINE = {
   version: "+ Add a version", letter: "+ Add a query letter", comp: "+ Add a comparable title", synopsis: "+ Add a synopsis",
   supplementary: "+ Add supplementary material", package: "+ Create a package",
 } as const;
+/* the ranked sidebar (Phase 2) */
+export const RANK_TABS: readonly { by: RankBy; label: string }[] = [{ by: "sent", label: "Most sent" }, { by: "rate", label: "Response rate" }];
+export const RATE_LINE = "The share of queries where the agent asked for more. Materials sent with fewer than five queries are left out.";
+export const RATE_NONE = "Nothing has gone out with five queries yet.";
+/** Most sent with nothing to rank (not in the ref, which never shows it): says what the list counts */
+export const SENT_NONE = "None of your queries records a saved version, letter, comparable title, synopsis, supplementary material or package yet.";
+/** the type, in small text on every row (the ref's TT map) */
+export const RANK_TYPE: Record<RankKind, string> = {
+  version: "Version", letter: "Query letter", comp: "Comparable title", synopsis: "Synopsis", supplementary: "Supplementary", package: "Package",
+};
 export const SEE_THESE = "See these queries";
 /** the Query Centre's chip for the missing queries (`queriesForIds`' `from`) */
 export const MISSING_CHIP = "With materials missing";
@@ -384,6 +394,41 @@ const EverythingOnFile = React.forwardRef<HTMLElement, { rows: readonly ListRowV
   </nav>
 ));
 EverythingOnFile.displayName = "EverythingOnFile";
+
+/* ══ v5 Phase 2 · the ranked sidebar (the ref's `.os`, square-cornered as `.cx-d .os`) ══════════════════════════════
+   Most sent / Response rate, a sentence, then up to six rows: rank, the type's tinted icon, the type, the item's name,
+   the value. The order is `rankItems` (lib/materialsOverview); each row opens the list row's place for its type. */
+export const RANK_ROW: Record<RankKind, ListKey> = { version: "versions", letter: "letters", comp: "comps", synopsis: "synopsis", supplementary: "extras", package: "packages" };
+const Ranked: React.FC<{ by: RankBy; setBy: (b: RankBy) => void; items: readonly RankItem[]; sentLine: string; go: (path: string) => () => void }> = ({ by, setBy, items, sentLine, go }) => {
+  const rows = rankItems(items, by);
+  return (
+    <aside className="os" aria-label="Ranked materials" data-mov="side" data-by={by}>
+      <div className="os-sw" role="group" aria-label="Rank by">
+        {RANK_TABS.map((t) => <button key={t.by} type="button" aria-pressed={by === t.by} data-mov="rank-by" data-by={t.by} onClick={() => setBy(t.by)}>{t.label}</button>)}
+      </div>
+      <p className="os-p" data-mov="rank-line">{by === "sent" ? sentLine : RATE_LINE}</p>
+      {rows.length ? (
+        <ol className="os-l">
+          {rows.map((r, i) => {
+            const k = RANK_ROW[r.kind];
+            return (
+              <li key={`${r.kind}:${r.id}`}>
+                <button type="button" data-mov="rank-row" data-kind={r.kind} data-n={r.n} onClick={go(LIST_ROWS.find((x) => x.k === k)!.go)}>
+                  <span className="os-r">{i + 1}</span>
+                  <span className="os-i" data-t={r.kind}>{listIcon(k)}</span>
+                  <span className="os-m"><small>{RANK_TYPE[r.kind]}</small><b>{r.name}</b></span>
+                  {by === "sent"
+                    ? <span className="os-v"><b>{r.n}</b><small>{r.n === 1 ? "query" : "queries"}</small></span>
+                    : <span className="os-v"><b>{ratePct(r)}%</b><small>{askedSentence({ more: r.more, sent: r.n })}</small></span>}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      ) : <p className="os-none" data-mov="rank-none">{by === "sent" ? SENT_NONE : RATE_NONE}</p>}
+    </aside>
+  );
+};
 /** the nearest ancestor that scrolls (the app's stage), or null for the window */
 const scrollerOf = (el: HTMLElement): HTMLElement | null => {
   let sc: HTMLElement | null = el.parentElement;
@@ -449,6 +494,10 @@ export const MaterialsOverviewPage: React.FC<{
     const sc = scrollerOf(el);
     (sc ?? window).scrollTo({ top: 0 });
   }, [howView]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* v5 · the sidebar's ranking: Most sent each time the page is opened (never stored) */
+  const [rankBy, setRankBy] = useState<RankBy>("sent");
+  useEffect(() => { if (!active) setRankBy("sent"); }, [active]);
 
   /* the Add menu */
   const [addOpen, setAddOpen] = useState(false);
@@ -821,6 +870,7 @@ export const MaterialsOverviewPage: React.FC<{
         {howView ? null : (
           <div className={`mov5${dayOne ? " is-one" : ""}`} data-mov="v5">
             <EverythingOnFile ref={tilesRef} rows={listRows} />
+            {dayOne ? null : <Ranked by={rankBy} setBy={setRankBy} items={run.items} sentLine={run.sent.line} go={go} />}
           </div>
         )}
 
