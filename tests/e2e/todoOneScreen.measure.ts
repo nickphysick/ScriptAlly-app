@@ -74,7 +74,7 @@ for (const vp of SIZES) {
       expect(m.go!.bottom).toBeLessThanOrEqual(m.win);
       /* S3 */ const gap = m.win - m.ws!.bottom;
       /* RE-POINTED (To-do workspace v2 · A1): the risen workspace's cap is the list's 778 plus the rise (70.5); folded, 744 */
-      if (Math.abs(m.ws!.h - 848.5) > 1 && Math.abs(m.ws!.h - 744) > 1) expect(Math.abs(gap - 24), `foot ${gap}px above the window`).toBeLessThanOrEqual(2);
+      if (Math.abs(m.ws!.h - 822) > 1 && Math.abs(m.ws!.h - 744) > 1) expect(Math.abs(gap - 24), `foot ${gap}px above the window`).toBeLessThanOrEqual(2);
       else expect(gap).toBeGreaterThanOrEqual(22);
       /* S4 — the shadow exactly when the questions area has more to scroll (the nudge desk fits even at 1288×660: its
          questions are exactly full there, so it carries none); nothing to scroll and no shadow at 1920×1000 */

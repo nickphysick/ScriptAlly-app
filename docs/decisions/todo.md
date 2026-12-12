@@ -2,7 +2,16 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
-## Current state (To-do workspace v2, 12 Dec 2026 — branch `todo-workspace-v2`, on dev, NOT merged; refs design-refs/todo-workspace-v2)
+## Current state (To-do denser list v1, 12 Dec 2026 — branch `todo-denser-list-v1`, on dev, NOT merged; refs design-refs/todo-denser-list-v1)
+
+More rows in view on `/todo` at 768px wide and up (todoDenserList.css, loaded after todoWorkspace2.css; tasksPlainHeader.css `tph--solo`):
+- **No breakdown bar** in the list card, and no click-to-filter: `pileOnly`, the "Showing … only" line and the bar's CSS are deleted. `pilesInOrder` and `breakdownOf` stay (the Overview reads them).
+- **Group is an icon in the tabs row** (`WsGroupIcon`, two stacked rounded bars: the app had no grouping icon), after search and before the fold arrow, the search icon's size; it opens the built Group by menu under it. Its name and tooltip are "Group: {choice}". `WsGroupRow` is deleted. The groups start 10px under the tabs row.
+- **Slim group bands**: 30px open and shut, padding 0 10px 0 12px, gap 9px; count 15px typewriter, name 14.5px serif 600, chevron 13px; cards 10px corners, 8px apart. Rows unchanged.
+- **Small title**: 22px/24px typewriter, header padding 8px 2px 6px = 38px; its top unchanged. `--tw2-hd` 38px, so the rise is 44px and the desk's maximum 822 (778 + 44).
+- Measured by tests/e2e/todoDenserList.measure.ts (D1–D6, and the tabs row at 768).
+
+## Earlier state (To-do workspace v2, 12 Dec 2026 — branch `todo-workspace-v2`, on dev, NOT merged; refs design-refs/todo-workspace-v2)
 
 At 768px wide and up (todoWorkspace2.css, loaded last; tasksPlainHeader.css `tph--solo`):
 - **The header is the title alone** at every height (`tph--solo`: 44px above, 14px/16px inside, 10px under; the title at its built 30/34.5 and its built 58px place), as wide as the list column (`--tph-w`). No count line, no "· done today", no button; the count is the To do tab's. The short window's one-row rule no longer applies to the To-do list (the Corkboard keeps it).

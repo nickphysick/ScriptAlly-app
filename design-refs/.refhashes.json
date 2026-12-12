@@ -1625,7 +1625,11 @@
     "design-refs/todo-workspace-v2/screens/04-1920x1400.png": "8186ef4385f7eb33c0be20a164cd2ca2c6446450621beccc9eb9610d352233db",
     "design-refs/todo-workspace-v2/screens/05-drawer-task.png": "0b5253fe4f44c79c271b11d51a62de1591367cce1c890fc45a5de2a337950993",
     "design-refs/todo-workspace-v2/screens/06-drawer-note.png": "5547de1eba352b866463b05b45bab46444990a19aaf57fc8ee5cbf036982082c",
-    "design-refs/todo-workspace-v2/screens/07-note-confirmed.png": "b818557f1397379ed8d043297f13173717bce7890686ae3efdaa1fe5c3ade78a"
+    "design-refs/todo-workspace-v2/screens/07-note-confirmed.png": "b818557f1397379ed8d043297f13173717bce7890686ae3efdaa1fe5c3ade78a",
+    "design-refs/todo-denser-list-v1/todo-denser-list-v1.html": "dfd9e854938f55f1558a3c7a9eba5f5590ffc05b5754d0d621470549c1fa0e85",
+    "design-refs/todo-denser-list-v1/screens/01-1288x660.png": "93106c7ca59855bd9128f9a1a3f190adb869c52901a1882c427683aa01758aa5",
+    "design-refs/todo-denser-list-v1/screens/02-1512x860.png": "a28fb701d09e00e51fb7b7f54e815ae74a1ee792750adbb1baa237ad84af07cb",
+    "design-refs/todo-denser-list-v1/screens/03-1920x1000.png": "06765a2788becad668d50e4aaf8f872efd71280f628e9110b53632ad1a751370"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

@@ -5,7 +5,7 @@
  * Checks (once each, every size):
  *   K1 the page's scroller cannot scroll
  *   K2 the desk's top is 4px (±1) under the page header's top; the desk's and the list's bottoms are level, 24px (±2)
- *      above the window's or at their maximums (list 778, desk 848.5). Below 1459 wide a task open folds the header
+ *      above the window's or at their maximums (list 778, desk 822 since To-do denser list v1; was 848.5). Below 1459 wide a task open folds the header
  *      away and the list to the rail (built): read and reported, not held to K2.
  *   K3 both foot buttons wholly inside the list card and the window, with the list scrollable behind them (below 1459 wide:
  *      the list opened over the desk)
@@ -144,7 +144,7 @@ for (const vp of SIZES) {
         expect.soft(Math.abs(m.desk!.bottom - m.tray!.bottom), "K2 bottoms level").toBeLessThanOrEqual(1);
         const gap = m.win.h - m.tray!.bottom;
         if (Math.abs(m.tray!.h - 778) > 1) expect.soft(Math.abs(gap - 24), `K2 ${gap}px above the window`).toBeLessThanOrEqual(2);
-        else expect.soft(m.desk!.h).toBeCloseTo(848.5, 0);
+        else expect.soft(m.desk!.h).toBeCloseTo(822, 0);
         expect.soft(m.header!.w, "the header is as wide as the list").toBeCloseTo(m.tray!.w, 0);
         /* K5 */
         expect.soft(m.open, "a row is open").not.toBeNull();
