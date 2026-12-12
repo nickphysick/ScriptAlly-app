@@ -316,11 +316,6 @@ export const DAY_ONE_EXAMPLES: readonly { body: string; paper: "butter" | "blush
   { body: "Address each agent by name, and say in a line why you chose them.", paper: "powder" },
 ];
 
-/** The "Everything else" / "Your notes" sub-line: "{n} notes, newest first", with " of {total}" while filtering. */
-export function sectionLine(n: number, total: number | null, sort: BoardSort): string {
-  return `${n}${total !== null ? ` of ${total}` : ""} ${n === 1 ? "note" : "notes"}, ${SORT_LABEL[sort].toLowerCase()}`;
-}
-
 /** A find's matches in a run of words: the pieces, each marked when it matches (case-insensitive). Total: the pieces
  *  join back to the words. */
 export function findPieces(text: string, q: string): { t: string; hit: boolean }[] {

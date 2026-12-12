@@ -39,14 +39,17 @@ export interface MaterialsPageHeaderProps {
   /** Materials shelves v1: the actions as given, in place of `primary`/`secondary` (the Materials page's "+ Add material"
    *  and its menu, which sits under the button) */
   actions?: React.ReactNode;
+  /** Corkboard v17: something drawn between the text and the actions (the Corkboard's "Pick a colour" and its papers) */
+  aside?: React.ReactNode;
 }
 
-export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, lineNode, className, primary, secondary, attrs, titleRef, actions }) => (
+export const MaterialsPageHeader: React.FC<MaterialsPageHeaderProps> = ({ title, line, lineNode, className, primary, secondary, attrs, titleRef, actions, aside }) => (
   <header className={className ? `mph ${className}` : "mph"} data-mph="header" {...attrs}>
     <div className="mph-t">
       <h1 ref={titleRef} className="mph-h" data-mph="title" tabIndex={-1}>{title}</h1>
       {lineNode ? <p className="mph-l" data-mph="line">{lineNode}</p> : line ? <p className="mph-l" data-mph="line">{line}</p> : null}
     </div>
+    {aside ? <div className="mph-x" data-mph="aside">{aside}</div> : null}
     {actions ? <div className="mph-a">{actions}</div> : primary || secondary ? (
       <div className="mph-a">
         {secondary ? <button type="button" className="mph-b mph-b--o" data-mph={secondary.probe ?? "secondary"} disabled={secondary.disabled} onClick={secondary.onClick}>{secondary.label}</button> : null}

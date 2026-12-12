@@ -13,19 +13,10 @@
  * Desktop and tablet only (768 and up); nothing below changes.
  */
 @media (min-width: 768px) {
-  .tws .mph.tws-phd {
-    flex: none; flex-wrap: nowrap; align-items: center; gap: 24px; margin: 0 0 24px; padding: 58px 0 0; border-bottom: 0;
-  }
-  .tws .mph.tws-phd .mph-t { flex: 1; }
-  .tws .mph.tws-phd .mph-t > .mph-h { font: 400 30px/34.5px var(--sp-type) !important; }
-  .tws .mph.tws-phd .mph-t > .mph-l {
-    margin: 6px 0 0; font: 400 15px/21px var(--sp-serif); color: #4a3f38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
+  /* Corkboard v17: the header's own rules are the Tasks pages' shared sheet now (todo/tasksPlainHeader.css, `.mph.tph`),
+     unchanged in value. What stays here is the To-do list's own markup in its line: */
   /* the book in the typewriter face, as the navy header's "for" line set it */
   .tws .mph.tws-phd .tws-phd-bk { font: 400 15px/21px var(--sp-type); color: var(--sp-ink); }
-  .tws .mph.tws-phd .mph-a { flex: none; flex-wrap: nowrap; gap: 10px; }
-  .tws .mph.tws-phd .mph-b { height: 38px; padding: 0 16px; border-radius: 8px; font: 600 14.5px/1 var(--sp-serif); }
-  .tws .mph.tws-phd .mph-b:disabled { opacity: .5; cursor: default; }
 
   .tws .tws-ws { max-height: 744px; }
 

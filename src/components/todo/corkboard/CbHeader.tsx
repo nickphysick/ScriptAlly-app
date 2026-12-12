@@ -21,7 +21,7 @@ import React from "react";
 import { boardSentence, glanceRows, figureRows, type Figures, type FigureKey, type Glance, type GlanceKey, CORKBOARD_RING_ART } from "../../../lib/corkboard";
 import { NOTE_PAPERS } from "../../../lib/noteboard";
 import type { NoteColour } from "../../../types";
-import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
+import { TasksPlainHeader } from "../TasksPlainHeader";
 
 export interface CbHeaderProps {
   /** null while the notes are loading: the sentence holds its box and the right-hand side is hidden */
@@ -88,17 +88,15 @@ export const CbHeader: React.FC<CbHeaderProps> = ({ count, glance, special, onSp
   );
 };
 
-/* ══ Workspace headers v1 (design-refs/workspace-headers-v1, "Corkboard") — the desktop's navy header: "<n> notes"
-   (the board's count) "on your board"; + New note and Add a task (none while the board is empty, as before). The bar:
-   the headline and + New note. Its place, height and the gap beneath it are the app's header locks (wsHeaders).
-
-   CORKBOARD v15 (ref design-refs/corkboard-v15/, `.brk` / `.pick`) — THE RIGHT-HAND BLOCK: up to three typewriter
-   figures in a row, split by hairlines, each with its icon and words (lib/corkboard `figureRows`: linked to agents, on
-   your to-do list, pinned to top; ⚠️ A FIGURE AT ZERO IS NOT SHOWN). Each is a button that filters the board to those
-   notes (pressed: the figure turns terracotta and its words underline); pressing it again clears the filter. With no
-   figure above zero it is "Pick a colour" and the five papers; on an empty board, "Pick a colour to start". ══ */
-export const cbTitle = (n: number): string => `${n} ${n === 1 ? "note" : "notes"}`;
-export const CB_EMPTY_TITLE = "No notes yet";
+/* ══ CORKBOARD v17 (design-refs/corkboard-v17) — THE DESKTOP'S HEADER IS THE TASKS PAGES' PLAIN ONE (TasksPlainHeader,
+   the To-do list's own component, placed and sized as there; no navy panel, no drawing). "Corkboard"; the line "{n}
+   notes on your board" then the breakdown, each a middle dot and a button: "{n} linked to agents", "{n} on your to-do
+   list", "{n} pinned to top" (lib/corkboard `figureRows`; ⚠️ A FIGURE AT ZERO IS NOT SHOWN). A figure filters the board to
+   those notes and pressing it again clears the filter (pressed: its number rust, its words underlined). An empty board's
+   line is "Nothing pinned yet".
+   Right: "+ Add a task" (outlined, none while the board is empty) and "+ New note" (navy). With no figure above zero,
+   "Pick a colour" (an empty board: "Pick a colour to start") and the five papers sit before the buttons; below 1180 wide
+   they drop onto their own row under the line (tasksPlainHeader.css). The phone keeps CbHeader's panel above. ══ */
 const ico = (d: React.ReactNode, w = 1.8) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
@@ -118,9 +116,7 @@ export const CB15_ICON = {
   board: ico(<><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></>),
   back: ico(<path d="M19 12H5M11 6l-6 6 6 6" />, 2),
 } as const;
-const FIG_ICON: Readonly<Record<FigureKey, React.ReactNode>> = { linked: CB15_ICON.link, onTodo: CB15_ICON.tick, pinned: CB15_ICON.pin };
-
-export interface CbNavyHeaderProps {
+export interface CbPlainHeaderProps {
   /** null while the notes are loading */
   count: number | null;
   figures: Figures;
@@ -130,43 +126,46 @@ export interface CbNavyHeaderProps {
   onNew: (colour?: NoteColour) => void;
   onTask: () => void;
 }
-export const CbNavyHeader: React.FC<CbNavyHeaderProps> = ({ count, figures: f, special, onSpecial, onNew, onTask }) => {
+export const CB_EMPTY_LINE = "Nothing pinned yet";
+export const cbCountLine = (n: number): string => `${n} ${n === 1 ? "note" : "notes"} on your board`;
+export const CbPlainHeader: React.FC<CbPlainHeaderProps> = ({ count, figures: f, special, onSpecial, onNew, onTask }) => {
   const loading = count === null;
   const empty = count === 0;
-  const title = loading ? " " : empty ? CB_EMPTY_TITLE : cbTitle(count);
-  const rows = figureRows(f);
-  const right = rows.length && !empty ? (
-    <div className="cb15-brk" data-cb15="figures">
-      {rows.map((r) => (
-        <button key={r.k} type="button" className={special === r.k ? "cb15-on" : undefined} data-fig={r.k} aria-pressed={special === r.k}
-          title="Show only these" onClick={() => onSpecial(r.k)}>
-          <b>{r.n}</b><span>{FIG_ICON[r.k]}{r.words}</span>
-        </button>
-      ))}
-    </div>
-  ) : (
-    <div className="cb15-pick" data-cb15="pick" data-cb2="pick">
-      <div className="cb15-st">{empty ? "Pick a colour to start" : "Pick a colour"}</div>
-      <div className="cb15-sl">Each one starts a new note on that paper.</div>
-      <div className="cb15-psws">
-        {NOTE_PAPERS.map((p) => (
-          <button key={p.v} type="button" className="cb2-hsw" data-paper={p.v} aria-label={`New ${p.name.toLowerCase()} note`} onClick={() => onNew(p.v)}>
-            <i style={{ ["--c" as string]: p.hex }} aria-hidden="true" /><span aria-hidden="true">{p.name}</span>
-          </button>
-        ))}
-      </div>
-    </div>
+  const rows = empty ? [] : figureRows(f);
+  const line = loading ? <span aria-hidden="true">&nbsp;</span> : empty ? CB_EMPTY_LINE : (
+    <>
+      {cbCountLine(count)}
+      {rows.length ? (
+        <span data-cb15="figures">
+          {rows.map((r) => (
+            <React.Fragment key={r.k}>
+              {" · "}
+              <button type="button" className="tph-fig" data-fig={r.k} aria-pressed={special === r.k} title="Show only these" onClick={() => onSpecial(r.k)}>
+                <b>{r.n}</b> <span>{r.words}</span>
+              </button>
+            </React.Fragment>
+          ))}
+        </span>
+      ) : null}
+    </>
   );
+  const pick = !loading && !rows.length ? (
+    <div className="tph-pk" data-cb15="pick" data-cb2="pick" data-cb17="pick">
+      <span className="tph-pick" data-cb17="pick-words">{empty ? "Pick a colour to start" : "Pick a colour"}</span>
+      <span className="tph-sws">
+        {NOTE_PAPERS.map((p) => (
+          <button key={p.v} type="button" className="tph-sw" data-paper={p.v} style={{ background: p.hex }}
+            aria-label={`New ${p.name.toLowerCase()} note`} title={p.name} onClick={() => onNew(p.v)} />
+        ))}
+      </span>
+    </div>
+  ) : null;
   return (
-    <WorkspaceNavyHeader page="corkboard" art="corkboard-header" loading={loading}
-      title={title}
-      forLine={{ text: "on your board" }}
+    <TasksPlainHeader title="Corkboard" attrs={{ "data-cb17": "header" }} lineNode={line} aside={pick}
       actions={<>
-        <button type="button" className="qc1531-b qc1531-b--n" data-cb2="new-note" onClick={() => onNew()}>+ New note</button>
-        {empty ? null : <button type="button" className="qc1531-b qc1531-b--g" data-cb2="add-task" disabled={loading} onClick={onTask}>Add a task</button>}
-      </>}
-      right={right}
-      bar={{ title, button: { label: "+ New note", onClick: () => onNew() } }} />
+        {empty ? null : <button type="button" className="mph-b mph-b--o" data-mph="secondary" data-cb2="add-task" disabled={loading} onClick={onTask}>+ Add a task</button>}
+        <button type="button" className="mph-b mph-b--p" data-mph="primary" data-cb2="new-note" onClick={() => onNew()}>+ New note</button>
+      </>} />
   );
 };
 

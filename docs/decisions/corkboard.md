@@ -2,6 +2,22 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (Corkboard v17, 12 Dec 2026 — branch `corkboard-v17`, on dev, NOT merged; refs design-refs/corkboard-v17)
+
+- **From 768px up the header is the To-do list's**: `todo/TasksPlainHeader.tsx`, one component for both pages (the
+  Materials `MaterialsPageHeader` with the To-do list's placement), styled only by `todo/tasksPlainHeader.css` (the
+  To-do list's own header rules moved there unchanged). No navy panel, no drawing, no hairline (the To-do list has none).
+  Measured equal to `/todo` at 1280, 1512, 1920 and the short 1280 × 760 (tests/e2e/corkboardV17.measure.ts).
+- The line: "{n} notes on your board" then " · {n} linked to agents · {n} on your to-do list · {n} pinned to top", each
+  a button (`.tph-fig`) that filters and clears as v15's figures did; a zero figure is not shown; pressed, the number is
+  rust `#a2452a` and the words underline. An empty board: "Nothing pinned yet".
+- Buttons: "+ Add a task" (outlined, none at zero notes) then "+ New note" (navy). With no figure above zero, "Pick a
+  colour" ("… to start" at zero) and five 30px papers sit before them (`aside`); below 1180 wide they drop under the line.
+- No italic line after any section heading (`H2` has none; `sectionLine` is deleted).
+- `CbNavyHeader`, v15's `.cb15-brk` / `.cb15-pick` rules and the `.wsnh` margin rule are deleted. `corkboard-header`
+  stays in the art registry, mounted by nothing. The phone (below 768px) keeps `CbHeader`'s panel.
+- ⚠️ No rule may restyle the plain header from one page's scope: corkboardV17.test.ts scans every sheet.
+
 ## Current state (Corkboard v15, 18 Nov 2026)
 
 - **Route** `/todo/corkboard`, page `src/components/todo/TodoNoteboardPage.tsx`. Ref: `design-refs/corkboard-v15/`

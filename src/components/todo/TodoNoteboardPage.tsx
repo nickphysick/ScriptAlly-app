@@ -42,7 +42,7 @@ import { openQueryPanel } from "../../lib/queryPanelStore";
 import { loadHoldForReview, onlyForReview } from "../../lib/corkboardReviewAid";
 import { NoteColour, UserTask } from "../../types";
 import { formatDate } from "../../lib/dates";
-import { CbHeader, CbNavyHeader, useCbWide } from "./corkboard/CbHeader";
+import { CbHeader, CbPlainHeader, useCbWide } from "./corkboard/CbHeader";
 import { CbToolRow } from "./corkboard/CbToolRow";
 import { CbWall, type WallNote } from "./corkboard/CbWall";
 import { CbPiles } from "./corkboard/CbPiles";
@@ -714,9 +714,9 @@ export const TodoNoteboardPage: React.FC<TodoNoteboardPageProps> = ({ onNavigate
       <div className={`tdb-wrap today-off nb-scope cb2${wide ? " cb15" : ""}`} ref={rootRef}>
         <WorkspacePageGrid className="tpl-wpg nb-wpg" scrollLabel="Corkboard" masthead={null}>
           <div className="nb-group cb2-page" data-cb="page" data-cb2="page" data-loading={settled ? undefined : ""}>
-            {/* Workspace headers v1: the desktop opens on the shared navy header; the phone keeps its panel */}
+            {/* Corkboard v17: the desktop opens on the Tasks pages' plain header (the To-do list's); the phone keeps its panel */}
             {wide ? (
-              <CbNavyHeader count={settled ? board.length : null} figures={figuresOf(board)} special={special}
+              <CbPlainHeader count={settled ? board.length : null} figures={figuresOf(board)} special={special}
                 onSpecial={(k) => { setSpecial((cur) => (cur === k ? null : k)); setOpenPile(null); if (view !== "board") void setBoardView("board"); window.setTimeout(toTools, 0); }}
                 onNew={(c) => openComposer15(c)} onTask={openTaskComposer} />
             ) : (

@@ -190,7 +190,9 @@ describe("the To-do pages RENDER — the check the source-string tests cannot ma
        (held by corkboardV2Page.test.tsx's phone render) */
     /* RE-POINTED (Corkboard v15, 18 Nov): the empty board's navy header shows "Pick a colour to start" on the right,
        and the desk is day one — "A few to get you going" and the three examples */
-    expect(html).toContain(">No notes yet</h1>");
+    /* RE-POINTED (Corkboard v17, 12 Dec): the plain header — "Corkboard", "Nothing pinned yet", Pick a colour to start */
+    expect(html).toContain(">Corkboard</h1>");
+    expect(html).toContain("Nothing pinned yet");
     expect(html).toContain("Pick a colour to start");
     expect(html).toContain("A few to get you going");
     expect(html).not.toContain("<aside");             // the contract's optional sidebar, absent
