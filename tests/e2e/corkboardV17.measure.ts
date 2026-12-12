@@ -3,9 +3,9 @@
  * with the shell, once each at 1280, 1512 and 1920 wide:
  *
  *   C1 the Corkboard has no navy header panel
- *   C2 against `/todo` at the same window: the title's left and top, size and family; the line's top and size; each
- *      button's height, radius and size; the hairline's top; the first content element's top; the content's left and
- *      right edges — all equal (±1px)
+ *   C2 against `/todo` at the same window: the title's left and top, size and family, and the hairline (none) — equal
+ *      (±1px). (To-do workspace v2: the To-do list's header is the title alone, so its line, buttons and content no longer
+ *      compare.)
  *   C3 with notes linked to agents: pressing "linked to agents" leaves only those notes and turns its number rust;
  *      pressing it again restores them all
  *   C4 (the emptied account, last: it wipes the harness account in the local emulator) the line reads "Nothing pinned
@@ -108,11 +108,9 @@ async function openCork(page: Page, vp: { width: number; height: number }) {
 const CMP: [string, (r: NonNullable<Awaited<ReturnType<typeof readHeader>>>) => number | string | null | undefined][] = [
   ["title left", (r) => r.title?.left], ["title top", (r) => r.title?.top], ["title size", (r) => r.title?.size], ["title family", (r) => r.title?.family],
   ["title weight", (r) => r.title?.weight], ["title spacing", (r) => r.title?.spacing], ["title colour", (r) => r.title?.colour],
-  ["line top", (r) => r.line?.top], ["line size", (r) => r.line?.size], ["line family", (r) => r.line?.family], ["line colour", (r) => r.line?.colour],
-  ["button h", (r) => r.buttons.at(-1)?.h], ["button radius", (r) => r.buttons.at(-1)?.radius], ["button size", (r) => r.buttons.at(-1)?.size],
-  ["button family", (r) => r.buttons.at(-1)?.family], ["button padding", (r) => r.buttons.at(-1)?.padding], ["button top", (r) => r.buttons.at(-1)?.top],
-  ["hairline", (r) => r.header.borderBottom.split(" ").slice(0, 2).join(" ")], ["header bottom", (r) => r.header.bottom],
-  ["content top", (r) => r.content?.top], ["content left", (r) => r.content?.left], ["content right", (r) => r.content?.right],
+  /* RE-POINTED (To-do workspace v2 · A1–A3): the To-do list's header is the title alone (`tph--solo`: no line, no buttons,
+     the desk rising beside it), so only the title and the hairline are compared; the Corkboard's header is unchanged */
+  ["hairline", (r) => r.header.borderBottom.split(" ").slice(0, 2).join(" ")],
 ];
 const same = (a: unknown, b: unknown) => (typeof a === "number" && typeof b === "number" ? Math.abs(a - b) <= 1 : a === b);
 

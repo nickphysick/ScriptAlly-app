@@ -1,0 +1,59 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do workspace v2 (design-refs/todo-workspace-v2) — 768px wide and up only; nothing below changes. Loaded last.
+ *
+ * A1 · THE DESK RISES BESIDE THE TITLE. The header is the title alone (`tph--solo`, tasksPlainHeader.css: 64.5px tall,
+ *      10px above the list), as wide as the list column (`--tph-w`, the workspace grid's own list column). The workspace
+ *      is lifted by `--tw2-rise` (the header's height and its 10px, less 4px), and the list is put back down by the same
+ *      amount, so the list stays under the title and the desk (bar, questions, footer, card panel) starts 4px under the
+ *      header's top; the two still end level, 24px above the window (To-do one screen v1's foot). Maximums: the list 778
+ *      (was the workspace's 744), the desk 778 + the rise; the 360 floor is the list's.
+ *      Only with the list open as a column: folded to the rail or the strip, or with the narrow fold on (the header folds
+ *      away while a task is open, as built), the header and the workspace stack as before.
+ * A3 · THE FOOT BUTTONS: a white row pinned inside the foot of the list card, every tab; the rows scroll behind it.
+ * A5 · THE ROW ICON: a 30px white disc, a 1.2px #bfb6a8 ring, the glyph in ink; the 15px corner mark at its top right.
+ */
+.tw2-foot { display: none; }
+@media (min-width: 768px) {
+  .tws.tws56:not(.tov) { --tw2-hd: 64.5px; --tw2-gap: 10px; --tw2-rise: calc(var(--tw2-hd) + var(--tw2-gap) - 4px); --tph-w: clamp(340px, 29%, 396px); }
+  .tws.tws56:not(.tov):has(> .tws-ws:is([data-slim], [data-rail])) { --tph-w: auto; }
+
+  .tws.tws56:not(.tov):not([data-tj-fold]) > .tws-ws.tws-ws:not([data-slim]):not([data-rail]) {
+    margin-top: calc(0px - var(--tw2-rise)); min-height: calc(360px + var(--tw2-rise)); max-height: calc(778px + var(--tw2-rise));
+  }
+  .tws.tws56:not(.tov):not([data-tj-fold]) > .tws-ws:not([data-slim]):not([data-rail]) > .tws-tray:not([data-tj="list-over"]) { margin-top: var(--tw2-rise); }
+  /* the folded list (strip or rail) keeps the built 744 */
+  .tws.tws56:not(.tov) > .tws-ws.tws-ws:is([data-slim], [data-rail]) { max-height: 744px; }
+
+  /* A3 · the foot of the list */
+  .tws .tws-tray > .tw2-foot {
+    flex: none; position: relative; z-index: 2; display: flex; gap: 8px; padding: 12px; background: #fff;
+    border-top: 1px solid #e6dfd3; box-shadow: 0 -10px 14px -12px rgba(40, 50, 72, .25);
+  }
+  .tws .tw2-fb {
+    flex: 1 1 0; min-width: 0; height: 42px; margin: 0; padding: 0 10px; border: 0; border-radius: 10px; cursor: pointer;
+    font: 600 15.5px/1 var(--tw-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tws .tw2-fb[data-tw2="add-task"] { background: var(--tw-navy); color: #fff; }
+  .tws .tw2-fb[data-tw2="make-note"] { background: #fff; color: var(--tw-navy); box-shadow: inset 0 0 0 1.5px var(--tw-navy); }
+  .tws .tw2-fb:hover { filter: brightness(1.08); }
+  .tws .tw2-fb:focus-visible { outline: 2px solid #a2452a; outline-offset: 2px; }
+
+  /* A5 · the row icon: no colour, the corner mark */
+  .tws .tws-ti .tw2-gi { position: relative; display: grid; place-items: center; width: 32px; height: 32px; }
+  .tws .tws-ti .tw2-gi > .tws-av.tws-av {
+    width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.2px #bfb6a8; color: var(--tw-ink);
+  }
+  .tws .tws-ti .tw2-gi > .tws-av svg { width: 18px; height: 18px; }
+  .tws .tws-ti .tw2-gi > .tws-av[data-k="own"] svg { width: 13px; height: 13px; stroke: currentColor; }
+  .tws .tws-ti .tw2-gi > .tws-av[data-k="form"] svg { width: 17px; height: 17px; }
+  .tws .tws-ti .tw2-gi > .tws-av[data-k="form"] svg { stroke: currentColor; }
+  .tws .tws-ti .tw2-mk {
+    position: absolute; top: -3px; right: -4px; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center;
+    background: #fff; box-shadow: inset 0 0 0 1.2px var(--tw-ink); color: var(--tw-ink); font: normal 700 10.5px/1 var(--tw-serif);
+  }
+  .tws .tws-ti .tw2-mk svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tws .tws-ti .tw2-mk[data-tw2-mark="late"] { background: var(--tw-ink); color: #fff; box-shadow: none; }
+}

@@ -4,11 +4,12 @@
  *
  *   S1 the page's scroller cannot scroll (scrollHeight = clientHeight ±1)
  *   S2 the desk's primary button and the whole footer are inside the window
- *   S3 the workspace's foot is 24px (±2) above the window's, or the workspace is 744px tall, whichever comes first
+ *   S3 the workspace's foot is 24px (±2) above the window's, or the workspace is at its cap, whichever comes first (To-do
+ *      workspace v2: 778 + the 70.5 rise with the list open as a column, 744 folded)
  *   S4 the footer carries the shadow exactly when the questions area has more to scroll (the send desk at 1288×660 does;
  *      the nudge desk fits there); at 1920×1000 neither
- *   S7 every other desk and state (housekeeping, gone quiet, your own task, a new task, the empty workspace) at 1288×660
- *      and 1600×720 (short, unfolded: the one-row header): the page cannot scroll and the footer is in the window
+ *   S7 every other desk and state (housekeeping, gone quiet, your own task, the empty workspace) at 1288×660 and 1600×720:
+ *      the page cannot scroll and the footer is in the window (To-do workspace v2: the one-row header is retired)
  *   S5 "Thought of something else?" is drawn at 1920×1400 and not at the other three
  *   S6 the query card's head and its "Next" foot are inside the card's panel, and the card is at least 250px tall
  *
@@ -72,7 +73,8 @@ for (const vp of SIZES) {
       expect(m.foot!.bottom, "the whole footer is in the window").toBeLessThanOrEqual(m.win);
       expect(m.go!.bottom).toBeLessThanOrEqual(m.win);
       /* S3 */ const gap = m.win - m.ws!.bottom;
-      if (Math.abs(m.ws!.h - 744) > 1) expect(Math.abs(gap - 24), `foot ${gap}px above the window`).toBeLessThanOrEqual(2);
+      /* RE-POINTED (To-do workspace v2 · A1): the risen workspace's cap is the list's 778 plus the rise (70.5); folded, 744 */
+      if (Math.abs(m.ws!.h - 848.5) > 1 && Math.abs(m.ws!.h - 744) > 1) expect(Math.abs(gap - 24), `foot ${gap}px above the window`).toBeLessThanOrEqual(2);
       else expect(gap).toBeGreaterThanOrEqual(22);
       /* S4 — the shadow exactly when the questions area has more to scroll (the nudge desk fits even at 1288×660: its
          questions are exactly full there, so it carries none); nothing to scroll and no shadow at 1920×1000 */
@@ -116,18 +118,15 @@ async function readState(page: Page) {
       head: h1 && ln ? { titleTop: Math.round(h1.top), lineTop: Math.round(ln.top), oneRow: Math.abs(h1.top - ln.top) < 20, gap: Math.round(ln.left - h1.right) } : null };
   });
 }
-const STATES = ["house", "quiet", "yours", "add"] as const;
+/* RE-POINTED (To-do workspace v2 · B): "a new task" is the add drawer now, over the desk (todoWorkspace2.measure.ts);
+   the desk itself no longer turns into a form, so there is no "add" state here */
+const STATES = ["house", "quiet", "yours"] as const;
 for (const vp of [{ width: 1288, height: 660 }, { width: 1600, height: 720 }]) {
   for (const st of STATES) {
     test(`state ${st} · ${vp.width}x${vp.height}`, async ({ page }) => {
-      const pile = st === "add" ? "wait" : st;
+      const pile = st;
       await openRoute(page, `/todo?pile=${pile}`, vp);
       await page.locator('[data-tws="page"]:visible:not([data-tov="page"]) [data-tws="desk-title"]').first().waitFor({ state: "visible", timeout: 30_000 });
-      /* the header's "+ Add a task" (folded out of view below 1459 while a task is open: its own click, not a pointer) */
-      if (st === "add") {
-        const hit = await page.evaluate(() => { const b = [...document.querySelectorAll<HTMLButtonElement>('[data-tws="page"]:not([data-tov="page"]) [data-mph="add"]')].find((e) => e.closest<HTMLElement>('[data-tws="page"]')!.getBoundingClientRect().width > 0); b?.click(); return !!b; });
-        expect(hit, "the header's add button").toBe(true);
-      }
       await page.waitForTimeout(1500);
       const m = await readState(page);
       writeFileSync(`${DIR}/${TAG}-state-${st}-${vp.width}x${vp.height}.json`, JSON.stringify(m, null, 2));
@@ -149,6 +148,7 @@ test("state empty · 1288x660 and 1600x720", async ({ page }) => {
     expect(Math.abs(m.sh - m.ch), `the page cannot scroll at ${vp.width}`).toBeLessThanOrEqual(1);
     /* nothing inside the workspace is cut off: whatever overflows can scroll */
     for (const x of m.inner.filter((e) => /tws-desk|tsu-/.test(e.cls))) expect(x.oy, `${x.cls} cut off`).toMatch(/auto|scroll/);
-    if (vp.height < 800 && !m.fold) expect(m.head?.oneRow, "one-row header under 800 tall").toBe(true);
+    /* RE-POINTED (To-do workspace v2 · A1): the short window's one-row header is retired; the header is the title alone */
+    expect(m.head, "no line under the title").toBeNull();
   }
 });

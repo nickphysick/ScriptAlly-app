@@ -47,7 +47,7 @@ import { QueryStatus, type UserTask } from "../../../types";
 import { type Answers, type Draft, type Flow, type FlowDone } from "./wsFlows";
 import { useWsCore, useWsBatch } from "./useWsCore";
 import { DatePick, DeskTiles, DIS, TICK, ZZ, dayFromYmd } from "./WsControls";
-import { RowFace, SHUT_ON_ARRIVAL, pilesInOrder, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "./wsShared";
+import { RowFace, SHUT_ON_ARRIVAL, listGlyph, pilesInOrder, savedGrouping, taskGlyph, useDeskCounts, useSetUpLeft } from "./wsShared";
 import { NextFoot, PreviewAgentCard, PreviewQueryCard, ScaledCard, useQueryLog } from "./WsPreview";
 import { stampedCardRows } from "../../queries/centre/qcCardView";
 import { quietWeeksOf } from "../../../lib/queryState";
@@ -59,7 +59,6 @@ import { THOUGHT_BELOW, WsThought, thoughtFits, type ThoughtKind } from "./WsTho
 import TagsPane from "../TagsSheet";
 import "./todoWs.css";
 import "./todoWs54.css";
-import { thingsTitleWithSetUp } from "./WsHeader56";
 import { TasksPlainHeader } from "../TasksPlainHeader";
 import "./todoWsOnly.css";
 import "./todoOneScreen.css";
@@ -94,7 +93,6 @@ import { arrivePaper, leavePaper, type LeftPaper } from "./wsWelcomeSwap";
 import { needLine, startWords } from "../../../lib/todoStart3";
 import { needYou } from "../../../lib/todoHeader54";
 import { sendAskMs, startFigure } from "./wsStartDays";
-import { clearedToday } from "../../../lib/todoCleared";
 import { holdPage, placePage, useStepInView } from "./wsGlide";
 import { SaveNext, SendThem, WsAsksDesk } from "./WsHouseDesks";
 import { asksDone, blankHouse, fillDone, houseAny, houseToAgent, type HouseAnswer } from "../../../lib/todoHouse";
@@ -104,7 +102,6 @@ import { bookOf } from "../../../lib/queryActions/sample";
 import "./todoHouse.css";
 import "./todoStart3.css";
 import { WsRail } from "./WsRail";
-import { WsSlip } from "./WsSlip";
 import { WsSuccess, type SuccessWords } from "./WsSuccess";
 import { STAGE_COLOURS, statusBand } from "../../../lib/stageColours";
 import { WsNudgeDesk } from "./WsNudgeDesk";
@@ -113,6 +110,9 @@ import "./todoNudgeDesk.css";
 import "./todoStart.css";
 import "./todoJourneys.css";
 import "./todoDesks.css";
+/* To-do workspace v2 (design-refs/todo-workspace-v2): the desk beside the title, the foot buttons, the plain open row, the
+   uncoloured icons. Loaded last. */
+import "./todoWorkspace2.css";
 import { stageThread, stepsToGo, threadVars } from "../../../lib/todoDeskParts";
 
 const MENTOR = "/images/todo/mentor.webp";
@@ -928,9 +928,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     return () => window.removeEventListener("keydown", on);
   });
 
-  /* ── v53 (D2): the thin header names the page, and the book beside it only when the account has one (the tray spans
-     every book, so a book's name over all of them would be false) ── */
-  const statBook = manuscripts.length === 1 ? (manuscripts[0].title ?? "").trim() || null : null;
   /* ── v53 (D3): the breakdown bar reads the category groups the tray draws, so its counts are the groups' counts ── */
   /* v55 (D4): read off EVERY task, never the filtered view — a search or a filter narrows the list, never the counts */
   const catSections = useMemo(() => wsSections(all, "category", daysOf), [all, counts]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1081,8 +1078,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     ro.observe(ws);
     return () => ro.disconnect();
   }, []);
-  /* done today: the app's own count (lib/todoCleared, the Done tab's source), from London's midnight */
-  const doneToday = useMemo(() => clearedToday({ activities, taskFlags, userTasks, queries, agents }, now).length, [activities, taskFlags, userTasks, queries, agents, now]);
   const openFromStart = (key: string) => {
     go(key);
     /* its group opens too (Housekeeping starts folded), so the open row is drawn and brought into view */
@@ -1121,6 +1116,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
 
   /* v56: the header's (and the slim bar's) "+ Add a task" — one action */
   const openAdd = () => { setMile(null); setAdding(true); };
+  /* To-do workspace v2 · A3: the list foot's "+ Add task" and "+ Make note" */
+  const openAddFrom = (_form: "task" | "note", _opener: HTMLElement) => openAdd();
   /* v54 (D1): "Quick fill" opens the "Fill in what you sent" batch (there is one: v51.1 folds every gap into it) */
   const quickFill = () => { setTab("todo"); go("materials-batch"); setBatchView("table"); };
   const hasBatch = all.some((x) => x.key === "materials-batch");
@@ -1145,15 +1142,15 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* v3.1: a "Then" row is the list's row on its desk's own count */
     /* v3.1: a "Then" row on its desk's own count; v3.2: every row */
     const on = !!sel && sel.key === t.key && !adding;
-    /* v58: the query's stage, as custom properties the glyph's disc reads (none for an own task or housekeeping) */
-    const stage = wsStage(t);
+    /* To-do workspace v2 · A5: no stage colour on the row (v58's tint is gone); its icon is the stage glyph in ink, at the
+       stage the query card preview reads (`cardRows`, the Query Centre's stamped row), with its corner mark */
+    const stage = t.query ? ((cardRows.get(t.query.id)?.status ?? t.query.status) as QueryStatus) : null;
     return (
       <div key={t.key} className="tws-ti" role="button" tabIndex={0} data-tws-row={onOpen ? undefined : t.key} data-tsv-then={onOpen ? t.key : undefined} data-twa-open={onOpen ? t.key : undefined} data-kind={t.kind} aria-current={on ? "true" : undefined}
-        data-tws58-stage={stage ?? undefined} style={stageVars(stage, t.query?.status) as React.CSSProperties | undefined}
         data-ticked={held?.task.key === t.key ? "" : undefined} data-leaving={held?.task.key === t.key && held.phase === "leave" ? "" : undefined}
         onClick={() => (onOpen ?? go)(t.key)} onKeyDown={(e) => { if (e.key === "Enter") (onOpen ?? go)(t.key); }} title={t.title}>
         {/* Tasks overview v1: the glyph, the words and the chip are wsShared's `RowFace` (moved), which the overview draws too */}
-        <RowFace t={t} count={countOf(t)} nowMs={now} />
+        <RowFace t={t} count={countOf(t)} nowMs={now} glyph={listGlyph(t, stage)} />
         {onOpen ? null : <span className="tws-qact">
           {/* To-do desks v1.1 · ruling 5 — Snooze only on the rows whose desks have it (send, own, housekeeping) */}
           {snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}
@@ -1676,6 +1673,12 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
                 ) : null}
               </div>
               <div className="tws-tl" data-tws="list">{trayBody}</div>
+              {/* To-do workspace v2 · A3 — the two buttons pinned to the foot of the list, on every tab; the list scrolls
+                  behind them */}
+              <div className="tw2-foot" data-tw2="foot">
+                <button type="button" className="tw2-fb" data-tw2="add-task" onClick={(e) => openAddFrom("task", e.currentTarget)}>+ Add task</button>
+                <button type="button" className="tw2-fb" data-tw2="make-note" onClick={(e) => openAddFrom("note", e.currentTarget)}>+ Make note</button>
+              </div>
             </aside>
   );
 
@@ -1685,16 +1688,11 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         <div className="tws tws56" data-tws="page" data-tj-fold={foldOn ? "" : undefined}>
           {/* To-do journeys v1 · Phase 5: the full-screen moment, inside the page so it reads the page's tokens */}
           {signed ? <WsSigned first={signed.first} on={signed.on} userFirst={userFirst} others={signed.others} onBack={signedBack} onUndo={() => void signedUndo()} /> : null}
-          {/* Tasks overview v1 · Part B — THE PLAIN HEADER (Corkboard v17: TasksPlainHeader, the Tasks pages' shared one, the
-              Materials pages' MaterialsPageHeader at Submission packages' placement: tasksPlainHeader.css): "To-do list", "{n} things to do for {book}" (one book only, as the navy header said
-              it) and "+ Add a task" in navy (v1.1: Quick fill is on the Housekeeping band). The navy panel and its ring are the
-              Overview's now.
+          {/* Tasks overview v1 · Part B — THE PLAIN HEADER (Corkboard v17: TasksPlainHeader, the Tasks pages' shared one).
+              To-do workspace v2 · A1–A3: the title alone (`tph--solo`), as wide as the list column, at every height: no
+              count line, no "+ Add a task" (the list's foot has the buttons); the desk rises beside it (todoWorkspace2.css).
               `data-tws="header"` keeps the narrow fold (todoJourneys.css) folding it while a task is open. */}
-          <TasksPlainHeader title="To-do list" className="tws-phd" attrs={{ "data-tws": "header" }}
-            lineNode={loaded ? <>{thingsTitleWithSetUp(all.length, suLeft.length)}{statBook ? <> for <b className="tws-phd-bk" data-tws="book">{statBook}</b></> : null}
-              {/* Part C: what was finished today (the Done tab's own count, from London's midnight), hidden at 0 */}
-              {doneToday > 0 ? <span data-tws="done-today"> · {doneToday} done today</span> : null}</> : <span aria-hidden="true">&nbsp;</span>}
-            primary={{ label: "+ Add a task", probe: "add", onClick: openAdd }} />
+          <TasksPlainHeader title="To-do list" className="tws-phd tph--solo" attrs={{ "data-tws": "header" }} />
 
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}
@@ -1716,8 +1714,6 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             ) : (
             fullTray(false)
             )}
-            {/* To-do welcome v1 · Phase 3: with the list open as a column, the open row's slip crosses the gap to the workspace */}
-            {fold === "open" && sel ? <WsSlip key={sel.key} openKey={sel.key} /> : null}
             {/* v1.2 · Phase 4: below the breakpoint, the full list over the desk, anchored to the workspace's left edge at its
                 normal width; the desk dimmed behind it; a click outside folds it back */}
             {deskRail && listOver ? <><div className="tj-scrim" data-tj="scrim" aria-hidden="true" onClick={closeOver} />{fullTray(true)}</> : null}

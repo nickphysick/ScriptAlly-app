@@ -67,3 +67,13 @@
   .mph.tph .mph-t > .mph-l { margin: 0; min-width: 0; }
   .mph.tph .mph-b { height: 40px; }
 }
+
+/* ── To-do workspace v2 (design-refs/todo-workspace-v2 `.ph2`) — THE TITLE ALONE (`tph--solo`, the To-do list's): no line,
+   no buttons, the same at every height (the short window's one row above does not apply to it). The title keeps its built
+   size (30px / 34.5px) and its built place, 58px under the page's top (44px above the header, 14px inside it); 16px
+   inside its foot and 10px under it, so the header is 64.5px tall. Its width is the page's `--tph-w` (the To-do list's:
+   the list column's), else its own. The Corkboard does not use it. ── */
+@media (min-width: 768px) {
+  .mph.tph.tph.tph--solo { margin: 44px 0 10px; padding: 14px 2px 16px; width: var(--tph-w, auto); max-width: 100%; box-sizing: border-box; }
+  .mph.tph.tph--solo .mph-t { display: block; }
+}

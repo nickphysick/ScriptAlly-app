@@ -143,7 +143,9 @@ export const PreviewQueryCard: React.FC<QueryCardProps> = ({ q, row, agent, quer
   }
   const desk = {
     bookRow: true,
-    typing: mode === "typing",
+    /* To-do workspace v2 · A6: no pending bubble — the thread ends on its last real event. The dots are QcCard152's
+       `desk.typing`, which only this preview turns on (the slide-out card passes no `desk`), so it stays off here */
+    typing: false,
     /* the step being checked is the future thread's newest step of the save's kind — found in the card's own steps, so
        it is the bubble the card draws for it (the history can date it from the feed, not the new log entry) */
     checkKey: mode === "future" ? newStepKey(view.v152.steps, draft?.ghost ?? null) : null,
