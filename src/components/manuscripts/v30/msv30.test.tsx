@@ -67,17 +67,17 @@ describe("MS30-P1 one page, two views", () => {
     expect(root).not.toMatch(/mat-margins/);
     expect(h.match(/class="wpg-scroll/g), "one scroller: the Manuscript page's").toHaveLength(1);
   });
-  it("P1c the header and switch are the same markup on both views but for which segment is pressed (nothing above moves)", () => {
-    const b = top(render("book")), v = top(render("versions"));
-    const norm = (s: string) => s.replace(/aria-pressed="(true|false)"/g, "aria-pressed");
-    expect(b.length).toBeGreaterThan(200);
+  it("P1c (v31) the plain header is the same markup on both views but for its one button, which follows the view", () => {
+    const hd = (h: string) => h.slice(h.indexOf('data-ms31="header"'), h.indexOf("</header>", h.indexOf('data-ms31="header"')));
+    const b = hd(render("book")), v = hd(render("versions"));
+    expect(b.length).toBeGreaterThan(100);
+    const norm = (s: string) => s.replace(/<button[\s\S]*?<\/button>/, "<button/>");
     expect(norm(v)).toBe(norm(b));
+    expect(text(b)).toContain("Manuscript");
   });
-  it("P1d Edit details is the header's on both views, and the page's one drawer serves both (no second drawer for Versions)", () => {
-    for (const view of ["book", "versions"] as const) {
-      const h = render(view);
-      expect(h, view).toMatch(/data-ms29="edit-details"[^>]*>[\s\S]*?Edit details/);
-    }
+  it("P1d (v31) Edit details is the header's button on The book, + New version on Versions; the page's one drawer serves both", () => {
+    expect(render("book")).toMatch(/data-ms31="header-button" data-ms29="edit-details"[^>]*>Edit details</);
+    expect(render("versions")).toMatch(/data-ms31="header-button" data-mph="new"[^>]*>\+ New version</);
     const page = src("../v12/ManuscriptPage.tsx");
     expect(page.match(/<MsEditDrawer /g)).toHaveLength(1);
     /* the drawer is rendered after the view, outside the `book ? … : …` choice */
@@ -113,14 +113,12 @@ describe("MS30-P1 the route", () => {
 });
 
 describe("MS30-P2 the header, with no drawing", () => {
-  it("P2a no drawing slot on either view (nor the empty state); the no-drawing class is on the header; the vitals stay right", () => {
+  it("P2a (v31) no navy header on either view — the plain header — and the empty state keeps its navy one with no drawing", () => {
     for (const view of ["book", "versions"] as const) {
       const h = render(view);
-      const hd = h.slice(h.indexOf("<header"), h.indexOf("</header>"));
-      expect(hd, view).not.toContain("qc1531-art");
-      expect(hd, view).not.toContain('data-art=');
-      expect(hd, view).toMatch(/class="qc1531-hd wsnh-hd wsnh-hd--wrap wsnh-hd--noart"/);
-      expect(hd.indexOf('data-ms29="vitals"'), view).toBeGreaterThan(hd.indexOf('data-ms29="edit-details"'));
+      expect(h, view).not.toContain('data-wsnh="header"');
+      expect(h, view).not.toContain("qc1531-art");
+      expect(h, view).toContain('class="pph" data-pph="header" data-ms31="header"');
     }
     setActiveManuscript(null);
     const empty = renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} />, "/manuscripts", { manuscripts: [] });

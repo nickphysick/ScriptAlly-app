@@ -26,7 +26,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom";
 import { useScriptAllyDb } from "../../../lib/db";
 import { queryingSince, scopedManuscript } from "../../../lib/manuscriptSummary";
-import { msGuideDone, statusWord, wordsOf, wordsText } from "../../../lib/manuscriptV27";
+import { msGuideDone } from "../../../lib/manuscriptV27";
 import { COPY_FAILED, PITCH, type PitchKey } from "../../../lib/manuscriptV29";
 import { invokeCapture } from "../../shell/railNav";
 import { ActivityType, ComponentType } from "../../../types";
@@ -40,7 +40,9 @@ import { EmptyPreviews, MsBanner } from "./Msv21Parts";
 import { Msv21AddManuscript } from "./Msv21Dialogs";
 import { MsEditDrawer, type EditField } from "../v28/MsEditDrawer";
 import { MsHeader } from "../v27/Msv27Parts";
-import { MsVitals, writeClipboard } from "../v29/Msv29Parts";
+import { writeClipboard } from "../v29/Msv29Parts";
+import { PlainPageHeader } from "../../shell/PlainPageHeader";
+import { MS_HEADER, msHeaderLine } from "../../../lib/manuscriptV31";
 import { DetailsCard, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
 import { BOOK } from "../../../lib/manuscriptV30";
 import { isRetired } from "../../../lib/packagesOverview";
@@ -209,8 +211,6 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
     );
   }
 
-  const w = wordsOf(ms);
-  const words = w > 0 ? wordsText(w) : null;
   const book = view === "book";
   /* the switch's count: live versions on the book (lib/versionsV2's `live`, read straight off the manuscript) */
   const liveVersions = readVersions(ms).filter((v) => !v.archived).length;
@@ -241,9 +241,14 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
       <div className={`ms30-col${book ? ` msv12-root ${OWN}` : ""}`} data-msv12="page" data-ms21="page" data-ms27="page" data-ms30="page"
         data-view={view} data-state="filled">
         <div className={OWN} data-ms30="top">
-          <MsHeader kind="book" title={ms.title} byline={author} words={words} status={statusWord(ms)}
-            vitals={<MsVitals ms={ms} since={since} onAddWords={() => openEdit("wordCount")} />}
-            onEdit={() => openEdit("basics")} />
+          {/* Manuscript v31 (B1): the plain header shared with Materials and Submission packages' size, in place of the navy
+              one, on both views. Its one button follows the view: Edit details on The book (the drawer, Undo as before),
+              + New version on Versions (Versions' own `?new=1` door: the existing journey; locked, it opens nothing). */}
+          <PlainPageHeader title={MS_HEADER.title} line={msHeaderLine(ms.title, author)} attrs={{ "data-ms31": "header" }}
+            button={book
+              ? { label: MS_HEADER.edit, onClick: () => openEdit("basics"), attrs: { "data-ms31": "header-button", "data-ms29": "edit-details" } }
+              : { label: MS_HEADER.newVersion, onClick: () => navigate(`${MS_VIEW_PATH.versions}?new=1`),
+                attrs: { "data-ms31": "header-button", "data-mph": "new", disabled: versionsLocked(entitlement) || undefined } }} />
           <MsSwitch view={view} versions={liveVersions} locked={versionsLocked(entitlement)}
             onView={(v) => navigate(MS_VIEW_PATH[v])} />
         </div>
