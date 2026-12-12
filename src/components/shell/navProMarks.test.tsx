@@ -60,7 +60,7 @@ describe("shell nav v3 — the nav's Pro marks", () => {
     user.founding = false;
     const h = render("/manuscripts/versions");
     expect(taggedHeads(h)).toEqual([]);
-    /* Manuscript v30: no Versions row — its tag is the Manuscript page's "Versions" segment now (v30/MsSwitch) */
+    /* Manuscript v30: no Versions row — its tag is the Manuscript page's "Versions" tab now (v31/MsTabs; v30's segment) */
     /* Materials shelves v1 (Nick's correction 2): MATERIALS_ALL_OPEN takes the tag off Overview, Materials and Submission
        packages; the Scout keeps its (materialsOpenOff.test.tsx proves the tags return with it off) */
     expect(taggedRows(h)).toEqual(["Discover"]);

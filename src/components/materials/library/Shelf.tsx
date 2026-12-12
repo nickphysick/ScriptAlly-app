@@ -4,11 +4,13 @@
  *
  * Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, the Materials tab's `layA`) — the shelf's parts,
  * shared by the four shelves:
- *   · `Shelf` — the heading (the name in 32px typewriter, the count in a navy circle, the fold chevron; anything the
- *     shelf adds beside it, such as Comparable titles' "How it works"; the shelf's add button on the right), the line
- *     beneath saying what the shelf is for, and the body while it is open (`.shelf`, `.sh`, `.sh-b`, `.cnt`, `.chev`, `.b2`);
+ *   · `Shelf` — the heading (the name in bold serif, the count in a navy circle, the fold chevron; anything the
+ *     shelf adds beside it, such as Comparable titles' "How it works"), the line beneath saying what the shelf is for,
+ *     and the body while it is open (`.shelf`, `.sh`, `.sh-b`, `.cnt`, `.chev`);
  *   · `ShelfGrid` and `ShelfCard` — the cards, in a grid that fills by 290px minimum (`.grid`, `.vr`); the selected card
- *     is navy;
+ *     is navy. Materials fixes v2 (A4, design-refs/materials-four-tabs-v5): the shelf's add is no longer in its heading
+ *     but the grid's last card, a dashed ghost card the height of its row (`ShelfGhost`); an empty shelf shows it alone.
+ *     It opens the journey the heading's button opened, so MATERIALS_ALL_OPEN governs it exactly as before;
  *   · `ShelfOpen` — the open item, in place, full width beneath the grid, with its close button. What it holds is the
  *     page's own open view, built and unchanged.
  * The heading is an h2 holding the fold button (the reference puts the h2 inside the button, which a button may not hold).
@@ -51,12 +53,10 @@ export const Shelf: React.FC<{
   count: number | null;
   open: boolean;
   onToggle: () => void;
-  /** the shelf's add button; null hides it (loading) */
-  onAdd: (() => void) | null;
-  /** beside the heading, before the add button (Comparable titles' "How it works") */
+  /** beside the heading (Comparable titles' "How it works") */
   headExtra?: React.ReactNode;
   children?: React.ReactNode;
-}> = ({ k, count, open, onToggle, onAdd, headExtra, children }) => (
+}> = ({ k, count, open, onToggle, headExtra, children }) => (
   <section className="msh-shelf" id={`shelf-${k}`} data-msh="shelf" data-k={k} data-open={open ? "1" : "0"} aria-labelledby={`msh-h-${k}`}>
     <div className="msh-sh" data-msh="shelf-head">
       <h2 className="msh-h2" id={`msh-h-${k}`}>
@@ -67,8 +67,6 @@ export const Shelf: React.FC<{
         </button>
       </h2>
       {headExtra}
-      <span className="msh-sp" />
-      {onAdd ? <button type="button" className="msh-b2" data-msh="add" data-k={k} onClick={onAdd}>{MI.plus}{SHELF_ADD[k]}</button> : null}
     </div>
     {open ? (
       <div className="msh-body" id={`msh-body-${k}`} data-msh="body">
@@ -79,8 +77,20 @@ export const Shelf: React.FC<{
   </section>
 );
 
-export const ShelfGrid: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <div className="msh-grid" role="group" aria-label={label} data-msh="grid">{children}</div>
+/** The ghost add card (A4): last in the grid, the row's height, a dashed edge, a plus in a circle, the shelf's add words. */
+export const ShelfGhost: React.FC<{ k: ShelfKey; onAdd: () => void }> = ({ k, onAdd }) => (
+  <button type="button" className="msh-ghost" data-msh="add" data-k={k} onClick={onAdd}>
+    <span className="msh-ghost-c" aria-hidden="true">{MI.plus}</span>
+    <span className="msh-ghost-l">{SHELF_ADD[k]}</span>
+  </button>
+);
+
+/** The grid; `add` puts the ghost card last (null while loading, or where the shelf cannot add). */
+export const ShelfGrid: React.FC<{ label: string; children?: React.ReactNode; add?: { k: ShelfKey; onAdd: () => void } | null }> = ({ label, children, add }) => (
+  <div className="msh-grid" role="group" aria-label={label} data-msh="grid">
+    {children}
+    {add ? <ShelfGhost k={add.k} onAdd={add.onAdd} /> : null}
+  </div>
 );
 
 export const ShelfCard: React.FC<{

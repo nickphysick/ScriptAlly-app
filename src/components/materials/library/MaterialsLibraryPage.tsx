@@ -22,9 +22,10 @@ import { useScriptAllyDb } from "../../../lib/db";
 import { scopedManuscript } from "../../../lib/manuscriptSummary";
 import { ESC_LEVEL, useEscapeLayer } from "../../../lib/escapeStack";
 import {
-  ADD_MATERIAL, ADD_MENU, NEW_PARAM, PAGE_TITLE, SHELVES, headerLine, isShelfKey, shelfOfHash, shutShelvesOf, shutWrite, type ShelfKey,
+  ADD_MATERIAL, ADD_MENU, HEADER_LINE, NEW_PARAM, PAGE_TITLE, SHELVES, isShelfKey, shelfOfHash, shutShelvesOf, shutWrite, type ShelfKey,
 } from "../../../lib/materialsLibrary";
-import { MaterialsPageHeader } from "../MaterialsPageHeader";
+import { PlainPageHeader } from "../../shell/PlainPageHeader";
+import { AppFooter } from "../../shell/AppFooter";
 import { MATERIALS_MARGINS } from "../materialsMargins";
 import { QueryLettersPage } from "../../letters/QueryLettersPage";
 import { ComparableTitlesPage } from "../../manuscripts/ComparableTitlesPage";
@@ -131,24 +132,26 @@ export const MaterialsLibraryPage: React.FC<{
 
   return (
     <div ref={rootRef} className={`msh ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} data-msh="page">
-      <MaterialsPageHeader title={PAGE_TITLE} line={ms ? headerLine(ms.title) : null} attrs={{ "data-msh": "header" }}
-        actions={loading ? null : (
-          <div className="msh-addw">
-            <button ref={addBtn} type="button" className="mph-b mph-b--p" data-msh="add-material" aria-haspopup="menu" aria-expanded={menu}
-              onClick={() => setMenu((v) => !v)}>{ADD_MATERIAL}</button>
-            {menu ? (
-              <div ref={menuRef} className="msh-pick" role="menu" aria-label="Add material" data-msh="add-menu" onKeyDown={onMenuKey}>
-                {SHELVES.map((k) => (
-                  <button key={k} type="button" role="menuitem" data-msh="add-item" data-k={k} onClick={() => pick(k)}>{MI[k]}<b>{ADD_MENU[k]}</b></button>
-                ))}
-              </div>
-            ) : null}
+      {/* Materials fixes v2 (A1): the plain header shared with Manuscript, at Submission packages' size; the button keeps
+          its menu of the four add journeys */}
+      <PlainPageHeader title={PAGE_TITLE} line={HEADER_LINE} attrs={{ "data-msh": "header" }}
+        button={loading ? null : {
+          label: ADD_MATERIAL, onClick: () => setMenu((v) => !v), buttonRef: addBtn,
+          attrs: { "data-msh": "add-material", "aria-haspopup": "menu", "aria-expanded": menu },
+        }}
+        under={menu ? (
+          <div ref={menuRef} className="msh-pick" role="menu" aria-label="Add material" data-msh="add-menu" onKeyDown={onMenuKey}>
+            {SHELVES.map((k) => (
+              <button key={k} type="button" role="menuitem" data-msh="add-item" data-k={k} onClick={() => pick(k)}>{MI[k]}<b>{ADD_MENU[k]}</b></button>
+            ))}
           </div>
-        )} />
+        ) : null} />
       <QueryLettersPage active={active} shelf={host("letters")} />
       <ComparableTitlesPage onNavigate={onNavigate} shelf={host("comps")} />
       <SynopsesPage active={active} shelf={host("synopses")} />
       <SupplementaryShelf shelf={host("supplementary")} />
+      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
+      <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />
     </div>
   );
 };

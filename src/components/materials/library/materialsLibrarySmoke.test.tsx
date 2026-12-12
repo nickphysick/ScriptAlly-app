@@ -67,7 +67,7 @@ describe("/materials/library renders", () => {
     const h = render(), t = text(h);
     expect(h.match(/<h1\b/g)).toHaveLength(1);
     expect(t).toContain("Materials");
-    expect(t).toContain("Everything you send alongside Harbour of Glass, by type");
+    expect(t).toContain("Your query letters, comparable titles, synopses and supplementary materials, kept by type");
     expect(h).toContain('data-msh="add-material"');
     expect(t).toContain("+ Add material");
     /* live letters, every comp, live synopses, every supplementary material */
@@ -104,5 +104,39 @@ describe("/materials/library renders", () => {
   it("is a routed workspace page", () => {
     expect([...WORKSPACE_PATHS]).toContain("/materials/library");
     expect([...WORKSPACE_SHELL_PATHS]).toContain("/materials/library");
+  });
+});
+
+// ── A4 ── Materials fixes v2: the add is the grid's last card, never in the heading
+describe("materials fixes v2 — the ghost add card (A4)", () => {
+  const grids = (h: string) => [...h.matchAll(/data-msh="grid">([\s\S]*?)<\/div><\/div>/g)];
+  it("each shelf's live grid ends with its ghost card, in shelf order; no heading holds an add button", () => {
+    state.data = populated();
+    const h = render();
+    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
+    for (const m of h.matchAll(/data-msh="shelf-head">([\s\S]*?)<\/div>/g)) expect(m[1]).not.toContain('data-msh="add"');
+    /* the ghost card is the last thing in its grid: nothing but closing tags after it */
+    for (const k of ["letters", "comps", "synopses", "supplementary"]) {
+      const i = h.indexOf(`class="msh-ghost" data-msh="add" data-k="${k}"`);
+      const after = h.slice(i, h.indexOf("</div>", h.indexOf("</button>", i)) + 6);
+      expect(after.match(/data-msh="card"/g), k).toBeNull();
+    }
+    expect(grids(h).length).toBeGreaterThan(0);
+  });
+  it("an empty shelf shows the ghost card alone", () => {
+    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
+    const h = render();
+    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
+    expect(h).not.toContain('data-msh="card"');
+  });
+});
+
+// ── A7 ── Materials fixes v2: the shared footer at the page's foot
+describe("materials fixes v2 — the footer (A7)", () => {
+  it("the shared AppFooter is the last thing in the page", () => {
+    state.data = populated();
+    const t = text(render());
+    expect(t).toContain("© 2026 QueryHawk");
+    expect(t.trim().endsWith("hello@queryhawk.net")).toBe(true);
   });
 });

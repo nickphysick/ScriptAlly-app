@@ -1,0 +1,3222 @@
+{
+ "rows": [
+  {
+   "lock": "H Materials found @1100",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":164,\"left\":162.5,\"right\":851.5,\"bottom\":198.5,\"width\":689,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":162.5,\"inR\":248.5},\"line\":{\"top\":204.5,\"left\":162.5,\"right\":851.5,\"bottom\":225.5,\"width\":689,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":162.5,\"inR\":248.5},\"btn\":{\"top\":175.8,\"left\":875.5,\"right\":1009.5,\"bottom\":213.8,\"width\":134,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":875.5,\"inR\":90.5},\"hdr\":{\"top\":164,\"left\":162.5,\"right\":1009.5,\"bottom\":225.5,\"width\":847,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":162.5,\"inR\":90.5},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Materials title top = Submission packages' @1100",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Materials title height and face = Submission packages' @1100",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Materials line top, height and face @1100",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button top, height and face @1100",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button's right edge on the header's @1100",
+   "ok": true,
+   "detail": "[1009.5,1009.5,874.5,874.5]"
+  },
+  {
+   "lock": "H Materials header bottom @1100",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Manuscript found @1100",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":58,\"left\":32,\"right\":845.8,\"bottom\":92.5,\"width\":813.8,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":112,\"inR\":166.2},\"line\":{\"top\":98.5,\"left\":32,\"right\":845.8,\"bottom\":119.5,\"width\":813.8,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":112,\"inR\":166.2},\"btn\":{\"top\":69.8,\"left\":869.8,\"right\":980,\"bottom\":107.8,\"width\":110.2,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":949.8,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":980,\"bottom\":119.5,\"width\":948,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Manuscript title top = Submission packages' @1100",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Manuscript title height and face = Submission packages' @1100",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Manuscript line top, height and face @1100",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button top, height and face @1100",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button's right edge on the header's @1100",
+   "ok": true,
+   "detail": "[980,980,874.5,874.5]"
+  },
+  {
+   "lock": "H Manuscript header bottom @1100",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Materials found @1288",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":164,\"left\":176,\"right\":1026,\"bottom\":198.5,\"width\":850,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":176,\"inR\":262},\"line\":{\"top\":204.5,\"left\":176,\"right\":1026,\"bottom\":225.5,\"width\":850,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":176,\"inR\":262},\"btn\":{\"top\":175.8,\"left\":1050,\"right\":1184,\"bottom\":213.8,\"width\":134,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":1050,\"inR\":104},\"hdr\":{\"top\":164,\"left\":176,\"right\":1184,\"bottom\":225.5,\"width\":1008,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":176,\"inR\":104},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Materials title top = Submission packages' @1288",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Materials title height and face = Submission packages' @1288",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Materials line top, height and face @1288",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button top, height and face @1288",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button's right edge on the header's @1288",
+   "ok": true,
+   "detail": "[1184,1184,1040,1040]"
+  },
+  {
+   "lock": "H Materials header bottom @1288",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Materials line is one line @1288",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "lock": "H Manuscript found @1288",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":58,\"left\":32,\"right\":1033.8,\"bottom\":92.5,\"width\":1001.8,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":112,\"inR\":166.2},\"line\":{\"top\":98.5,\"left\":32,\"right\":1033.8,\"bottom\":119.5,\"width\":1001.8,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":112,\"inR\":166.2},\"btn\":{\"top\":69.8,\"left\":1057.8,\"right\":1168,\"bottom\":107.8,\"width\":110.2,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":1137.8,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":1168,\"bottom\":119.5,\"width\":1136,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Manuscript title top = Submission packages' @1288",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Manuscript title height and face = Submission packages' @1288",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Manuscript line top, height and face @1288",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button top, height and face @1288",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button's right edge on the header's @1288",
+   "ok": true,
+   "detail": "[1168,1168,1040,1040]"
+  },
+  {
+   "lock": "H Manuscript header bottom @1288",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Manuscript line is one line @1288",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "lock": "H Materials found @1680",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":164,\"left\":176,\"right\":1418,\"bottom\":198.5,\"width\":1242,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":176,\"inR\":262},\"line\":{\"top\":204.5,\"left\":176,\"right\":1418,\"bottom\":225.5,\"width\":1242,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":176,\"inR\":262},\"btn\":{\"top\":175.8,\"left\":1442,\"right\":1576,\"bottom\":213.8,\"width\":134,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":1442,\"inR\":104},\"hdr\":{\"top\":164,\"left\":176,\"right\":1576,\"bottom\":225.5,\"width\":1400,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":176,\"inR\":104},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Materials title top = Submission packages' @1680",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Materials title height and face = Submission packages' @1680",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Materials line top, height and face @1680",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button top, height and face @1680",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Materials button's right edge on the header's @1680",
+   "ok": true,
+   "detail": "[1576,1576,1432,1432]"
+  },
+  {
+   "lock": "H Materials header bottom @1680",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Materials line is one line @1680",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "lock": "H Manuscript found @1680",
+   "ok": true,
+   "detail": "{\"title\":{\"top\":58,\"left\":32,\"right\":1425.8,\"bottom\":92.5,\"width\":1393.8,\"height\":34.5,\"vTop\":164,\"vBottom\":198.5,\"vLeft\":112,\"inR\":166.2},\"line\":{\"top\":98.5,\"left\":32,\"right\":1425.8,\"bottom\":119.5,\"width\":1393.8,\"height\":21,\"vTop\":204.5,\"vBottom\":225.5,\"vLeft\":112,\"inR\":166.2},\"btn\":{\"top\":69.8,\"left\":1449.8,\"right\":1560,\"bottom\":107.8,\"width\":110.2,\"height\":38,\"vTop\":175.8,\"vBottom\":213.8,\"vLeft\":1529.8,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":1560,\"bottom\":119.5,\"width\":1528,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32},\"tFont\":\"normal 400 30px/34.5px Special Elite\",\"lFont\":\"normal 400 15px/21px Source Serif 4\",\"bFont\":\"normal 600 14.5px/14.5px Source Serif 4\"}"
+  },
+  {
+   "lock": "H Manuscript title top = Submission packages' @1680",
+   "ok": true,
+   "detail": "[164,164]"
+  },
+  {
+   "lock": "H Manuscript title height and face = Submission packages' @1680",
+   "ok": true,
+   "detail": "[34.5,34.5,\"normal 400 30px/34.5px Special Elite\",\"normal 400 30px/34.5px Special Elite\"]"
+  },
+  {
+   "lock": "H Manuscript line top, height and face @1680",
+   "ok": true,
+   "detail": "[204.5,204.5,\"normal 400 15px/21px Source Serif 4\",\"normal 400 15px/21px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button top, height and face @1680",
+   "ok": true,
+   "detail": "[175.8,175.8,38,38,\"normal 600 14.5px/14.5px Source Serif 4\",\"normal 600 14.5px/14.5px Source Serif 4\"]"
+  },
+  {
+   "lock": "H Manuscript button's right edge on the header's @1680",
+   "ok": true,
+   "detail": "[1560,1560,1432,1432]"
+  },
+  {
+   "lock": "H Manuscript header bottom @1680",
+   "ok": true,
+   "detail": "[225.5,225.5]"
+  },
+  {
+   "lock": "H Manuscript line is one line @1680",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "lock": "S four shelves @1100",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "S shelf-letters heading Source Serif 4 600 24px @1100",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-letters count 30px with a 15px serif figure @1100",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-letters no add button in the heading @1100",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-letters nothing above the first shelf @1100",
+   "ok": true,
+   "detail": "[0,\"0px none\"]"
+  },
+  {
+   "lock": "S shelf-letters ends with its ghost card @1100",
+   "ok": true,
+   "detail": "[\"letters\",\"New letter\"]"
+  },
+  {
+   "lock": "S shelf-letters ghost is its row's height @1100",
+   "ok": true,
+   "detail": "[131,[131]]"
+  },
+  {
+   "lock": "S shelf-letters ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1100",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-comps heading Source Serif 4 600 24px @1100",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-comps count 30px with a 15px serif figure @1100",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-comps no add button in the heading @1100",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-comps 48px under the hairline @1100",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-comps 48px above the hairline @1100",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-comps ends with its ghost card @1100",
+   "ok": true,
+   "detail": "[\"comps\",\"Add a comparable title\"]"
+  },
+  {
+   "lock": "S shelf-comps ghost is its row's height @1100",
+   "ok": true,
+   "detail": "[113,[113]]"
+  },
+  {
+   "lock": "S shelf-comps ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1100",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-synopses heading Source Serif 4 600 24px @1100",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-synopses count 30px with a 15px serif figure @1100",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-synopses no add button in the heading @1100",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-synopses 48px under the hairline @1100",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-synopses 48px above the hairline @1100",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-synopses ends with its ghost card @1100",
+   "ok": true,
+   "detail": "[\"synopses\",\"New synopsis\"]"
+  },
+  {
+   "lock": "S shelf-synopses ghost is its row's height @1100",
+   "ok": true,
+   "detail": "[96,[]]"
+  },
+  {
+   "lock": "S shelf-synopses ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1100",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-supplementary heading Source Serif 4 600 24px @1100",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-supplementary count 30px with a 15px serif figure @1100",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-supplementary no add button in the heading @1100",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-supplementary 48px under the hairline @1100",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-supplementary 48px above the hairline @1100",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-supplementary ends with its ghost card @1100",
+   "ok": true,
+   "detail": "[\"supplementary\",\"Add supplementary material\"]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost is its row's height @1100",
+   "ok": true,
+   "detail": "[113,[113]]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1100",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S the footer at the foot @1100",
+   "ok": true,
+   "detail": "[true,true]"
+  },
+  {
+   "lock": "S four shelves @1288",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "S shelf-letters heading Source Serif 4 600 24px @1288",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-letters count 30px with a 15px serif figure @1288",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-letters no add button in the heading @1288",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-letters nothing above the first shelf @1288",
+   "ok": true,
+   "detail": "[0,\"0px none\"]"
+  },
+  {
+   "lock": "S shelf-letters ends with its ghost card @1288",
+   "ok": true,
+   "detail": "[\"letters\",\"New letter\"]"
+  },
+  {
+   "lock": "S shelf-letters ghost is its row's height @1288",
+   "ok": true,
+   "detail": "[96,[]]"
+  },
+  {
+   "lock": "S shelf-letters ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1288",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-comps heading Source Serif 4 600 24px @1288",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-comps count 30px with a 15px serif figure @1288",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-comps no add button in the heading @1288",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-comps 48px under the hairline @1288",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-comps 48px above the hairline @1288",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-comps ends with its ghost card @1288",
+   "ok": true,
+   "detail": "[\"comps\",\"Add a comparable title\"]"
+  },
+  {
+   "lock": "S shelf-comps ghost is its row's height @1288",
+   "ok": true,
+   "detail": "[96,[]]"
+  },
+  {
+   "lock": "S shelf-comps ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1288",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-synopses heading Source Serif 4 600 24px @1288",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-synopses count 30px with a 15px serif figure @1288",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-synopses no add button in the heading @1288",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-synopses 48px under the hairline @1288",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-synopses 48px above the hairline @1288",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-synopses ends with its ghost card @1288",
+   "ok": true,
+   "detail": "[\"synopses\",\"New synopsis\"]"
+  },
+  {
+   "lock": "S shelf-synopses ghost is its row's height @1288",
+   "ok": true,
+   "detail": "[113,[113,113]]"
+  },
+  {
+   "lock": "S shelf-synopses ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1288",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-supplementary heading Source Serif 4 600 24px @1288",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-supplementary count 30px with a 15px serif figure @1288",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-supplementary no add button in the heading @1288",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-supplementary 48px under the hairline @1288",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-supplementary 48px above the hairline @1288",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-supplementary ends with its ghost card @1288",
+   "ok": true,
+   "detail": "[\"supplementary\",\"Add supplementary material\"]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost is its row's height @1288",
+   "ok": true,
+   "detail": "[113,[113]]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1288",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S the footer at the foot @1288",
+   "ok": true,
+   "detail": "[true,true]"
+  },
+  {
+   "lock": "S ghost hover: navy border and circle",
+   "ok": true,
+   "detail": "{\"b\":\"rgb(42, 58, 82)\",\"c\":\"rgb(42, 58, 82)|rgb(42, 58, 82)|rgb(255, 255, 255)\"}"
+  },
+  {
+   "lock": "S ghost focus: a visible ring",
+   "ok": true,
+   "detail": "{\"o\":\"solid 2px\",\"s\":\"none\",\"focus\":true}"
+  },
+  {
+   "lock": "S the letters ghost opens its journey",
+   "ok": true,
+   "detail": "{\"before\":0,\"d\":{\"n\":1,\"title\":\"A new letter\",\"probe\":\"data-side-panel= data-dim=true data-ql5=panel data-journey=new\"}}"
+  },
+  {
+   "lock": "S the comps ghost opens its journey",
+   "ok": true,
+   "detail": "{\"before\":0,\"d\":{\"n\":1,\"title\":\"Add a comp\",\"probe\":\"data-side-panel= data-dim=true data-cp=add-panel\"}}"
+  },
+  {
+   "lock": "S the synopses ghost opens its journey",
+   "ok": true,
+   "detail": "{\"before\":0,\"d\":{\"n\":1,\"title\":\"A new synopsis. Let’s get it down.\",\"probe\":\"data-syn1=drawer data-m=new\"}}"
+  },
+  {
+   "lock": "S the supplementary ghost opens its journey",
+   "ok": true,
+   "detail": "{\"before\":0,\"d\":{\"n\":1,\"title\":\"Something extra. For when an agent asks.\",\"probe\":\"data-msh=sup-drawer data-m=new\"}}"
+  },
+  {
+   "lock": "S four shelves @1680",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "lock": "S shelf-letters heading Source Serif 4 600 24px @1680",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-letters count 30px with a 15px serif figure @1680",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-letters no add button in the heading @1680",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-letters nothing above the first shelf @1680",
+   "ok": true,
+   "detail": "[0,\"0px none\"]"
+  },
+  {
+   "lock": "S shelf-letters ends with its ghost card @1680",
+   "ok": true,
+   "detail": "[\"letters\",\"New letter\"]"
+  },
+  {
+   "lock": "S shelf-letters ghost is its row's height @1680",
+   "ok": true,
+   "detail": "[131,[131,131,131]]"
+  },
+  {
+   "lock": "S shelf-letters ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1680",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-comps heading Source Serif 4 600 24px @1680",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-comps count 30px with a 15px serif figure @1680",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-comps no add button in the heading @1680",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-comps 48px under the hairline @1680",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-comps 48px above the hairline @1680",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-comps ends with its ghost card @1680",
+   "ok": true,
+   "detail": "[\"comps\",\"Add a comparable title\"]"
+  },
+  {
+   "lock": "S shelf-comps ghost is its row's height @1680",
+   "ok": true,
+   "detail": "[133,[133,133,133]]"
+  },
+  {
+   "lock": "S shelf-comps ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1680",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-synopses heading Source Serif 4 600 24px @1680",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-synopses count 30px with a 15px serif figure @1680",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-synopses no add button in the heading @1680",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-synopses 48px under the hairline @1680",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-synopses 48px above the hairline @1680",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-synopses ends with its ghost card @1680",
+   "ok": true,
+   "detail": "[\"synopses\",\"New synopsis\"]"
+  },
+  {
+   "lock": "S shelf-synopses ghost is its row's height @1680",
+   "ok": true,
+   "detail": "[113,[113,113]]"
+  },
+  {
+   "lock": "S shelf-synopses ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1680",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S shelf-supplementary heading Source Serif 4 600 24px @1680",
+   "ok": true,
+   "detail": "600 24px Source Serif 4"
+  },
+  {
+   "lock": "S shelf-supplementary count 30px with a 15px serif figure @1680",
+   "ok": true,
+   "detail": "{\"w\":30,\"h\":30,\"f\":\"600 15px Source Serif 4\"}"
+  },
+  {
+   "lock": "S shelf-supplementary no add button in the heading @1680",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "S shelf-supplementary 48px under the hairline @1680",
+   "ok": true,
+   "detail": "[48,\"1px solid\",48]"
+  },
+  {
+   "lock": "S shelf-supplementary 48px above the hairline @1680",
+   "ok": true,
+   "detail": "48"
+  },
+  {
+   "lock": "S shelf-supplementary ends with its ghost card @1680",
+   "ok": true,
+   "detail": "[\"supplementary\",\"Add supplementary material\"]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost is its row's height @1680",
+   "ok": true,
+   "detail": "[113,[113]]"
+  },
+  {
+   "lock": "S shelf-supplementary ghost: 1.5px dashed #c9bdac, radius 14, 40px circle @1680",
+   "ok": true,
+   "detail": "[\"dashed 1.5px rgb(201, 189, 172) r14px\",40]"
+  },
+  {
+   "lock": "S the footer at the foot @1680",
+   "ok": true,
+   "detail": "[true,true]"
+  },
+  {
+   "lock": "O the card directly under the navy header ms-only @1100",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row ms-only @1100",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer ms-only @1100",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript ms-only @1100",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header ms-only @1100",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together ms-only @1100",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 ms-only @1100",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O ms-only: the empty tiles and the comps inset carry the dash ms-only @1100",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header few @1100",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row few @1100",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer few @1100",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript few @1100",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header few @1100",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together few @1100",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 few @1100",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header running @1100",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row running @1100",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer running @1100",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript running @1100",
+   "ok": true,
+   "detail": "{\"state\":\"running\",\"navyText\":\"Materials Everything you send to agents + Add material How everything comes together\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"Harbour of Glass\",\"by\":\"by harness\",\"facts\":\"ThrillerAdult50,000 wordsQuerying\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":null,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header running @1100",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material How everything comes together"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 running @1100",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}]"
+  },
+  {
+   "lock": "O the How view's navy line, no book title @1100",
+   "ok": true,
+   "detail": "Materials How it all fits together Back to what’s saved"
+  },
+  {
+   "lock": "O the card directly under the navy header no-ms @1100",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row no-ms @1100",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer no-ms @1100",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O no manuscript: the empty card no-ms @1100",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents will live here + Add your manuscript\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"0\",\"title\":\"No manuscript yet\",\"by\":\"Add the book you’re querying and everything else here will belong to it.\",\"facts\":null,\"cover\":\"mov-msc-cv is-e\",\"openMs\":null,\"addMs\":true,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no manuscript: the navy line no-ms @1100",
+   "ok": true,
+   "detail": "Materials Everything you send to agents will live here + Add your manuscript"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together no-ms @1100",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O the card directly under the navy header ms-only @1288",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row ms-only @1288",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer ms-only @1288",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript ms-only @1288",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header ms-only @1288",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together ms-only @1288",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 ms-only @1288",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O ms-only: the empty tiles and the comps inset carry the dash ms-only @1288",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header few @1288",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row few @1288",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer few @1288",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript few @1288",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header few @1288",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together few @1288",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 few @1288",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header running @1288",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row running @1288",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer running @1288",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript running @1288",
+   "ok": true,
+   "detail": "{\"state\":\"running\",\"navyText\":\"Materials Everything you send to agents + Add material How everything comes together\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"Harbour of Glass\",\"by\":\"by harness\",\"facts\":\"ThrillerAdult50,000 wordsQuerying\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":null,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header running @1288",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material How everything comes together"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 running @1288",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}]"
+  },
+  {
+   "lock": "O the How view's navy line, no book title @1288",
+   "ok": true,
+   "detail": "Materials How it all fits together Back to what’s saved"
+  },
+  {
+   "lock": "O the card directly under the navy header no-ms @1288",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row no-ms @1288",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer no-ms @1288",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O no manuscript: the empty card no-ms @1288",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents will live here + Add your manuscript\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"0\",\"title\":\"No manuscript yet\",\"by\":\"Add the book you’re querying and everything else here will belong to it.\",\"facts\":null,\"cover\":\"mov-msc-cv is-e\",\"openMs\":null,\"addMs\":true,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no manuscript: the navy line no-ms @1288",
+   "ok": true,
+   "detail": "Materials Everything you send to agents will live here + Add your manuscript"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together no-ms @1288",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O the card directly under the navy header ms-only @1680",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row ms-only @1680",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer ms-only @1680",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript ms-only @1680",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header ms-only @1680",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together ms-only @1680",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 ms-only @1680",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O ms-only: the empty tiles and the comps inset carry the dash ms-only @1680",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header few @1680",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row few @1680",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer few @1680",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript few @1680",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents + Add material\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"DB60 Pre-query\",\"by\":\"by harness\",\"facts\":\"FantasyAdultDrafting\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header few @1680",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together few @1680",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 few @1680",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}]"
+  },
+  {
+   "lock": "O the card directly under the navy header running @1680",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row running @1680",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer running @1680",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O the card's top row: cover, title, by, facts, Open manuscript running @1680",
+   "ok": true,
+   "detail": "{\"state\":\"running\",\"navyText\":\"Materials Everything you send to agents + Add material How everything comes together\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"1\",\"title\":\"Harbour of Glass\",\"by\":\"by harness\",\"facts\":\"ThrillerAdult50,000 wordsQuerying\",\"cover\":\"mov-msc-cv\",\"openMs\":\"Open manuscript\",\"addMs\":false,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":null,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no book title in the navy header running @1680",
+   "ok": true,
+   "detail": "Materials Everything you send to agents + Add material How everything comes together"
+  },
+  {
+   "lock": "O empty tiles show – with none yet in #9a8f85, never 0 running @1680",
+   "ok": true,
+   "detail": "[{\"tile\":\"tile-versions\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-letters\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-comps\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-synopsis\",\"text\":\"2\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-extras\",\"text\":\"1\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"},{\"tile\":\"tile-packages\",\"text\":\"3\",\"label\":null,\"colour\":\"rgb(28, 19, 15)\"}]"
+  },
+  {
+   "lock": "O the How view's navy line, no book title @1680",
+   "ok": true,
+   "detail": "Materials How it all fits together Back to what’s saved"
+  },
+  {
+   "lock": "O the card directly under the navy header no-ms @1680",
+   "ok": true,
+   "detail": "[30,\"rgb(255, 255, 255)\"]"
+  },
+  {
+   "lock": "O the tiles inside the card, under its top row no-ms @1680",
+   "ok": true,
+   "detail": "[true,null]"
+  },
+  {
+   "lock": "O the footer no-ms @1680",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "O no manuscript: the empty card no-ms @1680",
+   "ok": true,
+   "detail": "{\"state\":\"day-one\",\"navyText\":\"Materials Everything you send to agents will live here + Add your manuscript\",\"cardBelowNavy\":30,\"cardBg\":\"rgb(255, 255, 255)\",\"has\":\"0\",\"title\":\"No manuscript yet\",\"by\":\"Add the book you’re querying and everything else here will belong to it.\",\"facts\":null,\"cover\":\"mov-msc-cv is-e\",\"openMs\":null,\"addMs\":true,\"tilesInCard\":true,\"tilesBelowTop\":null,\"toHow\":56,\"zeros\":[{\"tile\":\"tile-versions\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-letters\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-comps\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-synopsis\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-extras\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"},{\"tile\":\"tile-packages\",\"text\":\"–\",\"label\":\"none yet\",\"colour\":\"rgb(154, 143, 133)\"}],\"footer\":true}"
+  },
+  {
+   "lock": "O no manuscript: the navy line no-ms @1680",
+   "ok": true,
+   "detail": "Materials Everything you send to agents will live here + Add your manuscript"
+  },
+  {
+   "lock": "O 56px from the card to How everything comes together no-ms @1680",
+   "ok": true,
+   "detail": "56"
+  },
+  {
+   "lock": "M no navy header on The book @1100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M header line @1100",
+   "ok": true,
+   "detail": "The Salt Ledger, by harness"
+  },
+  {
+   "lock": "M Edit details on The book @1100",
+   "ok": true,
+   "detail": "Edit details"
+  },
+  {
+   "lock": "M the band holds only cover, title, author and genres @1100",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the band: sand, radius 20, 24/32, a 120px 2:3 cover beside the text, title 44px typewriter @1100",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the drawing sits left of the logline, 150px @1100",
+   "ok": true,
+   "detail": "{\"art\":{\"top\":574.5,\"left\":32,\"right\":182,\"bottom\":712.9,\"width\":150,\"height\":138.4,\"vTop\":680.5,\"vBottom\":818.9,\"vLeft\":112,\"inR\":830},\"lt\":{\"top\":606.9,\"left\":206,\"right\":980,\"bottom\":682.5,\"width\":774,\"height\":75.6,\"vTop\":712.9,\"vBottom\":788.5,\"vLeft\":286,\"inR\":32}}"
+  },
+  {
+   "lock": "M stacked: details under the pitch, its left edge on the logline's, full width @1100",
+   "ok": true,
+   "detail": "{\"lg\":{\"top\":519.5,\"left\":32,\"right\":980,\"bottom\":706.9,\"width\":948,\"height\":187.4,\"vTop\":625.5,\"vBottom\":812.9,\"vLeft\":112,\"inR\":32},\"det\":{\"top\":970.4,\"left\":32,\"right\":980,\"bottom\":1354,\"width\":948,\"height\":383.5,\"vTop\":1076.4,\"vBottom\":1460,\"vLeft\":112,\"inR\":32},\"pitch\":{\"top\":742.9,\"left\":32,\"right\":980,\"bottom\":934.4,\"width\":948,\"height\":191.5,\"vTop\":848.9,\"vBottom\":1040.4,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M Book details rows @1100",
+   "ok": true,
+   "detail": "[\"Where it stands\",\"Genre\",\"Age category\",\"Word count\",\"Series\",\"Queries sent\"]"
+  },
+  {
+   "lock": "M The book's controls are styled (Copy 36px, its icon 14, the strip's icon 20, Edit underlined navy) @1100",
+   "ok": true,
+   "detail": "{\"copyH\":36,\"copyIcon\":14,\"synIcon\":20,\"edit\":\"rgb(42, 58, 82) underline\"}"
+  },
+  {
+   "lock": "M ArrowRight moves to Versions, focused and selected @1100",
+   "ok": true,
+   "detail": "{\"focus\":\"Versions5\",\"sel\":\"true\",\"url\":\"http://127.0.0.1:4321/manuscripts/versions\"}"
+  },
+  {
+   "lock": "M + New version on Versions @1100",
+   "ok": true,
+   "detail": "+ New version"
+  },
+  {
+   "lock": "M no navy header on Versions, no heading row @1100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M the tab bar spans the header's width @1100",
+   "ok": true,
+   "detail": "{\"tabsUnder\":{\"top\":153.5,\"left\":32,\"right\":980,\"bottom\":205.5,\"width\":948,\"height\":52,\"vTop\":259.5,\"vBottom\":311.5,\"vLeft\":112,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":980,\"bottom\":119.5,\"width\":948,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M the Live / Archived row, the notice bar on the workspace's width @1100",
+   "ok": true,
+   "detail": "{\"tr\":{\"top\":245.5,\"left\":32,\"right\":980,\"bottom\":287.5,\"width\":948,\"height\":42,\"vTop\":351.5,\"vBottom\":393.5,\"vLeft\":112,\"inR\":32},\"nq\":{\"top\":309.5,\"left\":32,\"right\":980,\"bottom\":373.5,\"width\":948,\"height\":64,\"vTop\":415.5,\"vBottom\":479.5,\"vLeft\":112,\"inR\":32},\"ws\":{\"top\":395.5,\"left\":32,\"right\":980,\"bottom\":1788.5,\"width\":948,\"height\":1393,\"vTop\":501.5,\"vBottom\":1894.5,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M ArrowLeft back to The book, Edit details again @1100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M Home and End @1100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M no navy header on The book @1288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M header line @1288",
+   "ok": true,
+   "detail": "The Salt Ledger, by harness"
+  },
+  {
+   "lock": "M Edit details on The book @1288",
+   "ok": true,
+   "detail": "Edit details"
+  },
+  {
+   "lock": "M the band holds only cover, title, author and genres @1288",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the band: sand, radius 20, 24/32, a 120px 2:3 cover beside the text, title 44px typewriter @1288",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the drawing sits left of the logline, 150px @1288",
+   "ok": true,
+   "detail": "{\"art\":{\"top\":574.5,\"left\":32,\"right\":182,\"bottom\":712.9,\"width\":150,\"height\":138.4,\"vTop\":680.5,\"vBottom\":818.9,\"vLeft\":112,\"inR\":1018},\"lt\":{\"top\":588,\"left\":206,\"right\":724.4,\"bottom\":701.4,\"width\":518.4,\"height\":113.4,\"vTop\":694,\"vBottom\":807.4,\"vLeft\":286,\"inR\":475.6}}"
+  },
+  {
+   "lock": "M two columns: the details panel's top on the Logline section's @1288",
+   "ok": true,
+   "detail": "{\"lg\":{\"top\":519.5,\"left\":32,\"right\":724.4,\"bottom\":706.9,\"width\":692.4,\"height\":187.4,\"vTop\":625.5,\"vBottom\":812.9,\"vLeft\":112,\"inR\":475.6},\"det\":{\"top\":519.5,\"left\":772.4,\"right\":1168,\"bottom\":903,\"width\":395.6,\"height\":383.5,\"vTop\":625.5,\"vBottom\":1009,\"vLeft\":852.4,\"inR\":32}}"
+  },
+  {
+   "lock": "M Book details rows @1288",
+   "ok": true,
+   "detail": "[\"Where it stands\",\"Genre\",\"Age category\",\"Word count\",\"Series\",\"Queries sent\"]"
+  },
+  {
+   "lock": "M The book's controls are styled (Copy 36px, its icon 14, the strip's icon 20, Edit underlined navy) @1288",
+   "ok": true,
+   "detail": "{\"copyH\":36,\"copyIcon\":14,\"synIcon\":20,\"edit\":\"rgb(42, 58, 82) underline\"}"
+  },
+  {
+   "lock": "M ArrowRight moves to Versions, focused and selected @1288",
+   "ok": true,
+   "detail": "{\"focus\":\"Versions5\",\"sel\":\"true\",\"url\":\"http://127.0.0.1:4321/manuscripts/versions\"}"
+  },
+  {
+   "lock": "M + New version on Versions @1288",
+   "ok": true,
+   "detail": "+ New version"
+  },
+  {
+   "lock": "M no navy header on Versions, no heading row @1288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M the tab bar spans the header's width @1288",
+   "ok": true,
+   "detail": "{\"tabsUnder\":{\"top\":153.5,\"left\":32,\"right\":1168,\"bottom\":205.5,\"width\":1136,\"height\":52,\"vTop\":259.5,\"vBottom\":311.5,\"vLeft\":112,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":1168,\"bottom\":119.5,\"width\":1136,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M the Live / Archived row, the notice bar on the workspace's width @1288",
+   "ok": true,
+   "detail": "{\"tr\":{\"top\":245.5,\"left\":32,\"right\":1168,\"bottom\":287.5,\"width\":1136,\"height\":42,\"vTop\":351.5,\"vBottom\":393.5,\"vLeft\":112,\"inR\":32},\"nq\":{\"top\":309.5,\"left\":32,\"right\":1168,\"bottom\":373.5,\"width\":1136,\"height\":64,\"vTop\":415.5,\"vBottom\":479.5,\"vLeft\":112,\"inR\":32},\"ws\":{\"top\":395.5,\"left\":32,\"right\":1168,\"bottom\":1744,\"width\":1136,\"height\":1348.5,\"vTop\":501.5,\"vBottom\":1850,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M ArrowLeft back to The book, Edit details again @1288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M Home and End @1288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M + New version opens New version",
+   "ok": true,
+   "detail": "[\"Create a new version of your manuscript\"]"
+  },
+  {
+   "lock": "M Edit details opens the details drawer",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "M Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M no navy header on The book @1680",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M header line @1680",
+   "ok": true,
+   "detail": "The Salt Ledger, by harness"
+  },
+  {
+   "lock": "M Edit details on The book @1680",
+   "ok": true,
+   "detail": "Edit details"
+  },
+  {
+   "lock": "M the band holds only cover, title, author and genres @1680",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the band: sand, radius 20, 24/32, a 120px 2:3 cover beside the text, title 44px typewriter @1680",
+   "ok": true,
+   "detail": "{\"kids\":[\"cover\",\"jacket-title\",\"jacket-by\",\"genres\",\"genre-main\"],\"text\":\"The Salt Ledger harness The Salt Ledger by harness Thriller\",\"bg\":\"rgb(239, 230, 216)\",\"radius\":\"20px\",\"pad\":\"24px 32px\",\"cover\":{\"w\":120,\"h\":180},\"beside\":true,\"tFont\":\"44px \\\"Special Elite\\\"\"}"
+  },
+  {
+   "lock": "M the drawing sits left of the logline, 150px @1680",
+   "ok": true,
+   "detail": "{\"art\":{\"top\":574.5,\"left\":32,\"right\":182,\"bottom\":712.9,\"width\":150,\"height\":138.4,\"vTop\":680.5,\"vBottom\":818.9,\"vLeft\":112,\"inR\":1410},\"lt\":{\"top\":606.9,\"left\":206,\"right\":973.8,\"bottom\":682.5,\"width\":767.8,\"height\":75.6,\"vTop\":712.9,\"vBottom\":788.5,\"vLeft\":286,\"inR\":618.2}}"
+  },
+  {
+   "lock": "M two columns: the details panel's top on the Logline section's @1680",
+   "ok": true,
+   "detail": "{\"lg\":{\"top\":519.5,\"left\":32,\"right\":973.8,\"bottom\":706.9,\"width\":941.8,\"height\":187.4,\"vTop\":625.5,\"vBottom\":812.9,\"vLeft\":112,\"inR\":618.2},\"det\":{\"top\":519.5,\"left\":1021.8,\"right\":1560,\"bottom\":903,\"width\":538.2,\"height\":383.5,\"vTop\":625.5,\"vBottom\":1009,\"vLeft\":1101.8,\"inR\":32}}"
+  },
+  {
+   "lock": "M Book details rows @1680",
+   "ok": true,
+   "detail": "[\"Where it stands\",\"Genre\",\"Age category\",\"Word count\",\"Series\",\"Queries sent\"]"
+  },
+  {
+   "lock": "M The book's controls are styled (Copy 36px, its icon 14, the strip's icon 20, Edit underlined navy) @1680",
+   "ok": true,
+   "detail": "{\"copyH\":36,\"copyIcon\":14,\"synIcon\":20,\"edit\":\"rgb(42, 58, 82) underline\"}"
+  },
+  {
+   "lock": "M ArrowRight moves to Versions, focused and selected @1680",
+   "ok": true,
+   "detail": "{\"focus\":\"Versions5\",\"sel\":\"true\",\"url\":\"http://127.0.0.1:4321/manuscripts/versions\"}"
+  },
+  {
+   "lock": "M + New version on Versions @1680",
+   "ok": true,
+   "detail": "+ New version"
+  },
+  {
+   "lock": "M no navy header on Versions, no heading row @1680",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M the tab bar spans the header's width @1680",
+   "ok": true,
+   "detail": "{\"tabsUnder\":{\"top\":153.5,\"left\":32,\"right\":1560,\"bottom\":205.5,\"width\":1528,\"height\":52,\"vTop\":259.5,\"vBottom\":311.5,\"vLeft\":112,\"inR\":32},\"hdr\":{\"top\":58,\"left\":32,\"right\":1560,\"bottom\":119.5,\"width\":1528,\"height\":61.5,\"vTop\":164,\"vBottom\":225.5,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M the Live / Archived row, the notice bar on the workspace's width @1680",
+   "ok": true,
+   "detail": "{\"tr\":{\"top\":245.5,\"left\":32,\"right\":1560,\"bottom\":287.5,\"width\":1528,\"height\":42,\"vTop\":351.5,\"vBottom\":393.5,\"vLeft\":112,\"inR\":32},\"nq\":{\"top\":309.5,\"left\":32,\"right\":1560,\"bottom\":373.5,\"width\":1528,\"height\":64,\"vTop\":415.5,\"vBottom\":479.5,\"vLeft\":112,\"inR\":32},\"ws\":{\"top\":395.5,\"left\":32,\"right\":1560,\"bottom\":1727.2,\"width\":1528,\"height\":1331.7,\"vTop\":501.5,\"vBottom\":1833.2,\"vLeft\":112,\"inR\":32}}"
+  },
+  {
+   "lock": "M ArrowLeft back to The book, Edit details again @1680",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M Home and End @1680",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "M PRO on the Versions tab only",
+   "ok": true,
+   "detail": "{\"pro\":1,\"bookPro\":0}"
+  },
+  {
+   "lock": "M the Versions view is the lock card, its workspace inert",
+   "ok": true,
+   "detail": "{\"shown\":true,\"inert\":\"\",\"disabled\":true}"
+  },
+  {
+   "lock": "M + New version is disabled while locked",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "lock": "M pinned bar hidden at the top @1288",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":238,\"headBottom\":120}"
+  },
+  {
+   "lock": "M pinned bar shown at the scroller's top once the header has gone @1288",
+   "ok": true,
+   "detail": "{\"y\":400,\"on\":\"true\",\"barTop\":0,\"headBottom\":-280}"
+  },
+  {
+   "lock": "M pinned bar hidden again @1288",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":238,\"headBottom\":120}"
+  },
+  {
+   "lock": "M pinned bar hidden at the top @1680",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":238,\"headBottom\":120}"
+  },
+  {
+   "lock": "M pinned bar shown at the scroller's top once the header has gone @1680",
+   "ok": true,
+   "detail": "{\"y\":400,\"on\":\"true\",\"barTop\":0,\"headBottom\":-280}"
+  },
+  {
+   "lock": "M pinned bar hidden again @1680",
+   "ok": true,
+   "detail": "{\"y\":0,\"on\":\"false\",\"barTop\":238,\"headBottom\":120}"
+  },
+  {
+   "lock": "ledger: every lock read",
+   "ok": true,
+   "detail": "295"
+  }
+ ],
+ "out": {
+  "head@1100": {
+   "pk": {
+    "title": {
+     "top": 58,
+     "left": 137.5,
+     "right": 716.3,
+     "bottom": 92.5,
+     "width": 578.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 217.5,
+     "inR": 295.7
+    },
+    "line": {
+     "top": 98.5,
+     "left": 137.5,
+     "right": 716.3,
+     "bottom": 119.5,
+     "width": 578.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 217.5,
+     "inR": 295.7
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 740.3,
+     "right": 874.5,
+     "bottom": 107.8,
+     "width": 134.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 820.3,
+     "inR": 137.5
+    },
+    "hdr": {
+     "top": 58,
+     "left": 137.5,
+     "right": 874.5,
+     "bottom": 119.5,
+     "width": 737,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 217.5,
+     "inR": 137.5
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "mat": {
+    "title": {
+     "top": 164,
+     "left": 162.5,
+     "right": 851.5,
+     "bottom": 198.5,
+     "width": 689,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 162.5,
+     "inR": 248.5
+    },
+    "line": {
+     "top": 204.5,
+     "left": 162.5,
+     "right": 851.5,
+     "bottom": 225.5,
+     "width": 689,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 162.5,
+     "inR": 248.5
+    },
+    "btn": {
+     "top": 175.8,
+     "left": 875.5,
+     "right": 1009.5,
+     "bottom": 213.8,
+     "width": 134,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 875.5,
+     "inR": 90.5
+    },
+    "hdr": {
+     "top": 164,
+     "left": 162.5,
+     "right": 1009.5,
+     "bottom": 225.5,
+     "width": 847,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 162.5,
+     "inR": 90.5
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "ms": {
+    "title": {
+     "top": 58,
+     "left": 32,
+     "right": 845.8,
+     "bottom": 92.5,
+     "width": 813.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "line": {
+     "top": 98.5,
+     "left": 32,
+     "right": 845.8,
+     "bottom": 119.5,
+     "width": 813.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 869.8,
+     "right": 980,
+     "bottom": 107.8,
+     "width": 110.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 949.8,
+     "inR": 32
+    },
+    "hdr": {
+     "top": 58,
+     "left": 32,
+     "right": 980,
+     "bottom": 119.5,
+     "width": 948,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 32
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   }
+  },
+  "head@1288": {
+   "pk": {
+    "title": {
+     "top": 58,
+     "left": 160,
+     "right": 881.8,
+     "bottom": 92.5,
+     "width": 721.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 240,
+     "inR": 318.2
+    },
+    "line": {
+     "top": 98.5,
+     "left": 160,
+     "right": 881.8,
+     "bottom": 119.5,
+     "width": 721.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 240,
+     "inR": 318.2
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 905.8,
+     "right": 1040,
+     "bottom": 107.8,
+     "width": 134.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 985.8,
+     "inR": 160
+    },
+    "hdr": {
+     "top": 58,
+     "left": 160,
+     "right": 1040,
+     "bottom": 119.5,
+     "width": 880,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 240,
+     "inR": 160
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "mat": {
+    "title": {
+     "top": 164,
+     "left": 176,
+     "right": 1026,
+     "bottom": 198.5,
+     "width": 850,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 176,
+     "inR": 262
+    },
+    "line": {
+     "top": 204.5,
+     "left": 176,
+     "right": 1026,
+     "bottom": 225.5,
+     "width": 850,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 176,
+     "inR": 262
+    },
+    "btn": {
+     "top": 175.8,
+     "left": 1050,
+     "right": 1184,
+     "bottom": 213.8,
+     "width": 134,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 1050,
+     "inR": 104
+    },
+    "hdr": {
+     "top": 164,
+     "left": 176,
+     "right": 1184,
+     "bottom": 225.5,
+     "width": 1008,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 176,
+     "inR": 104
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "ms": {
+    "title": {
+     "top": 58,
+     "left": 32,
+     "right": 1033.8,
+     "bottom": 92.5,
+     "width": 1001.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "line": {
+     "top": 98.5,
+     "left": 32,
+     "right": 1033.8,
+     "bottom": 119.5,
+     "width": 1001.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 1057.8,
+     "right": 1168,
+     "bottom": 107.8,
+     "width": 110.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 1137.8,
+     "inR": 32
+    },
+    "hdr": {
+     "top": 58,
+     "left": 32,
+     "right": 1168,
+     "bottom": 119.5,
+     "width": 1136,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 32
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   }
+  },
+  "head@1680": {
+   "pk": {
+    "title": {
+     "top": 58,
+     "left": 160,
+     "right": 1273.8,
+     "bottom": 92.5,
+     "width": 1113.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 240,
+     "inR": 318.2
+    },
+    "line": {
+     "top": 98.5,
+     "left": 160,
+     "right": 1273.8,
+     "bottom": 119.5,
+     "width": 1113.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 240,
+     "inR": 318.2
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 1297.8,
+     "right": 1432,
+     "bottom": 107.8,
+     "width": 134.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 1377.8,
+     "inR": 160
+    },
+    "hdr": {
+     "top": 58,
+     "left": 160,
+     "right": 1432,
+     "bottom": 119.5,
+     "width": 1272,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 240,
+     "inR": 160
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "mat": {
+    "title": {
+     "top": 164,
+     "left": 176,
+     "right": 1418,
+     "bottom": 198.5,
+     "width": 1242,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 176,
+     "inR": 262
+    },
+    "line": {
+     "top": 204.5,
+     "left": 176,
+     "right": 1418,
+     "bottom": 225.5,
+     "width": 1242,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 176,
+     "inR": 262
+    },
+    "btn": {
+     "top": 175.8,
+     "left": 1442,
+     "right": 1576,
+     "bottom": 213.8,
+     "width": 134,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 1442,
+     "inR": 104
+    },
+    "hdr": {
+     "top": 164,
+     "left": 176,
+     "right": 1576,
+     "bottom": 225.5,
+     "width": 1400,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 176,
+     "inR": 104
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   },
+   "ms": {
+    "title": {
+     "top": 58,
+     "left": 32,
+     "right": 1425.8,
+     "bottom": 92.5,
+     "width": 1393.8,
+     "height": 34.5,
+     "vTop": 164,
+     "vBottom": 198.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "line": {
+     "top": 98.5,
+     "left": 32,
+     "right": 1425.8,
+     "bottom": 119.5,
+     "width": 1393.8,
+     "height": 21,
+     "vTop": 204.5,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 166.2
+    },
+    "btn": {
+     "top": 69.8,
+     "left": 1449.8,
+     "right": 1560,
+     "bottom": 107.8,
+     "width": 110.2,
+     "height": 38,
+     "vTop": 175.8,
+     "vBottom": 213.8,
+     "vLeft": 1529.8,
+     "inR": 32
+    },
+    "hdr": {
+     "top": 58,
+     "left": 32,
+     "right": 1560,
+     "bottom": 119.5,
+     "width": 1528,
+     "height": 61.5,
+     "vTop": 164,
+     "vBottom": 225.5,
+     "vLeft": 112,
+     "inR": 32
+    },
+    "tFont": "normal 400 30px/34.5px Special Elite",
+    "lFont": "normal 400 15px/21px Source Serif 4",
+    "bFont": "normal 600 14.5px/14.5px Source Serif 4"
+   }
+  },
+  "shelves@1100": {
+   "n": 4,
+   "shelves": [
+    {
+     "id": "shelf-letters",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 0,
+     "padBottom": 48,
+     "border": "0px none",
+     "gapAbove": null,
+     "spaceBelowPrev": null,
+     "lastIsGhost": true,
+     "ghostKey": "letters",
+     "ghostText": "New letter",
+     "ghostH": 131,
+     "rowH": [
+      131
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-comps",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "comps",
+     "ghostText": "Add a comparable title",
+     "ghostH": 113,
+     "rowH": [
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-synopses",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "synopses",
+     "ghostText": "New synopsis",
+     "ghostH": 96,
+     "rowH": [],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-supplementary",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 0,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "supplementary",
+     "ghostText": "Add supplementary material",
+     "ghostH": 113,
+     "rowH": [
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    }
+   ],
+   "footer": true,
+   "footerLast": true,
+   "keys": [
+    "letters",
+    "comps",
+    "synopses",
+    "supplementary"
+   ]
+  },
+  "shelves@1288": {
+   "n": 4,
+   "shelves": [
+    {
+     "id": "shelf-letters",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 0,
+     "padBottom": 48,
+     "border": "0px none",
+     "gapAbove": null,
+     "spaceBelowPrev": null,
+     "lastIsGhost": true,
+     "ghostKey": "letters",
+     "ghostText": "New letter",
+     "ghostH": 96,
+     "rowH": [],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-comps",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "comps",
+     "ghostText": "Add a comparable title",
+     "ghostH": 96,
+     "rowH": [],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-synopses",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "synopses",
+     "ghostText": "New synopsis",
+     "ghostH": 113,
+     "rowH": [
+      113,
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-supplementary",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 0,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "supplementary",
+     "ghostText": "Add supplementary material",
+     "ghostH": 113,
+     "rowH": [
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    }
+   ],
+   "footer": true,
+   "footerLast": true,
+   "keys": [
+    "letters",
+    "comps",
+    "synopses",
+    "supplementary"
+   ]
+  },
+  "journey-letters": {
+   "before": 0,
+   "d": {
+    "n": 1,
+    "title": "A new letter",
+    "probe": "data-side-panel= data-dim=true data-ql5=panel data-journey=new"
+   }
+  },
+  "journey-comps": {
+   "before": 0,
+   "d": {
+    "n": 1,
+    "title": "Add a comp",
+    "probe": "data-side-panel= data-dim=true data-cp=add-panel"
+   }
+  },
+  "journey-synopses": {
+   "before": 0,
+   "d": {
+    "n": 1,
+    "title": "A new synopsis. Let’s get it down.",
+    "probe": "data-syn1=drawer data-m=new"
+   }
+  },
+  "journey-supplementary": {
+   "before": 0,
+   "d": {
+    "n": 1,
+    "title": "Something extra. For when an agent asks.",
+    "probe": "data-msh=sup-drawer data-m=new"
+   }
+  },
+  "shelves@1680": {
+   "n": 4,
+   "shelves": [
+    {
+     "id": "shelf-letters",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 0,
+     "padBottom": 48,
+     "border": "0px none",
+     "gapAbove": null,
+     "spaceBelowPrev": null,
+     "lastIsGhost": true,
+     "ghostKey": "letters",
+     "ghostText": "New letter",
+     "ghostH": 131,
+     "rowH": [
+      131,
+      131,
+      131
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-comps",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "comps",
+     "ghostText": "Add a comparable title",
+     "ghostH": 133,
+     "rowH": [
+      133,
+      133,
+      133
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-synopses",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 48,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "synopses",
+     "ghostText": "New synopsis",
+     "ghostH": 113,
+     "rowH": [
+      113,
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    },
+    {
+     "id": "shelf-supplementary",
+     "heading": "600 24px Source Serif 4",
+     "count": {
+      "w": 30,
+      "h": 30,
+      "f": "600 15px Source Serif 4"
+     },
+     "headAdd": 0,
+     "padTop": 48,
+     "padBottom": 0,
+     "border": "1px solid",
+     "gapAbove": 48,
+     "spaceBelowPrev": 48,
+     "lastIsGhost": true,
+     "ghostKey": "supplementary",
+     "ghostText": "Add supplementary material",
+     "ghostH": 113,
+     "rowH": [
+      113
+     ],
+     "ghostBorder": "dashed 1.5px rgb(201, 189, 172) r14px",
+     "ghostCircle": 40
+    }
+   ],
+   "footer": true,
+   "footerLast": true,
+   "keys": [
+    "letters",
+    "comps",
+    "synopses",
+    "supplementary"
+   ]
+  },
+  "overview-ms-only @1100": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-few @1100": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-running @1100": {
+   "state": "running",
+   "navyText": "Materials Everything you send to agents + Add material How everything comes together",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "Harbour of Glass",
+   "by": "by harness",
+   "facts": "ThrillerAdult50,000 wordsQuerying",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": null,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "2",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-no-ms @1100": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents will live here + Add your manuscript",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "0",
+   "title": "No manuscript yet",
+   "by": "Add the book you’re querying and everything else here will belong to it.",
+   "facts": null,
+   "cover": "mov-msc-cv is-e",
+   "openMs": null,
+   "addMs": true,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-ms-only @1288": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-few @1288": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-running @1288": {
+   "state": "running",
+   "navyText": "Materials Everything you send to agents + Add material How everything comes together",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "Harbour of Glass",
+   "by": "by harness",
+   "facts": "ThrillerAdult50,000 wordsQuerying",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": null,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "2",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-no-ms @1288": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents will live here + Add your manuscript",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "0",
+   "title": "No manuscript yet",
+   "by": "Add the book you’re querying and everything else here will belong to it.",
+   "facts": null,
+   "cover": "mov-msc-cv is-e",
+   "openMs": null,
+   "addMs": true,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-ms-only @1680": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-few @1680": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents + Add material",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "DB60 Pre-query",
+   "by": "by harness",
+   "facts": "FantasyAdultDrafting",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-running @1680": {
+   "state": "running",
+   "navyText": "Materials Everything you send to agents + Add material How everything comes together",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "1",
+   "title": "Harbour of Glass",
+   "by": "by harness",
+   "facts": "ThrillerAdult50,000 wordsQuerying",
+   "cover": "mov-msc-cv",
+   "openMs": "Open manuscript",
+   "addMs": false,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": null,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "2",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "1",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "3",
+     "label": null,
+     "colour": "rgb(28, 19, 15)"
+    }
+   ],
+   "footer": true
+  },
+  "overview-no-ms @1680": {
+   "state": "day-one",
+   "navyText": "Materials Everything you send to agents will live here + Add your manuscript",
+   "cardBelowNavy": 30,
+   "cardBg": "rgb(255, 255, 255)",
+   "has": "0",
+   "title": "No manuscript yet",
+   "by": "Add the book you’re querying and everything else here will belong to it.",
+   "facts": null,
+   "cover": "mov-msc-cv is-e",
+   "openMs": null,
+   "addMs": true,
+   "tilesInCard": true,
+   "tilesBelowTop": null,
+   "toHow": 56,
+   "zeros": [
+    {
+     "tile": "tile-versions",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-letters",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-comps",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-synopsis",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-extras",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    },
+    {
+     "tile": "tile-packages",
+     "text": "–",
+     "label": "none yet",
+     "colour": "rgb(154, 143, 133)"
+    }
+   ],
+   "footer": true
+  },
+  "jacket@1100": {
+   "kids": [
+    "cover",
+    "jacket-title",
+    "jacket-by",
+    "genres",
+    "genre-main"
+   ],
+   "text": "The Salt Ledger harness The Salt Ledger by harness Thriller",
+   "bg": "rgb(239, 230, 216)",
+   "radius": "20px",
+   "pad": "24px 32px",
+   "cover": {
+    "w": 120,
+    "h": 180
+   },
+   "beside": true,
+   "tFont": "44px \"Special Elite\""
+  },
+  "cols@1100": {
+   "lg": {
+    "top": 519.5,
+    "left": 32,
+    "right": 980,
+    "bottom": 706.9,
+    "width": 948,
+    "height": 187.4,
+    "vTop": 625.5,
+    "vBottom": 812.9,
+    "vLeft": 112,
+    "inR": 32
+   },
+   "det": {
+    "top": 970.4,
+    "left": 32,
+    "right": 980,
+    "bottom": 1354,
+    "width": 948,
+    "height": 383.5,
+    "vTop": 1076.4,
+    "vBottom": 1460,
+    "vLeft": 112,
+    "inR": 32
+   },
+   "pitch": {
+    "top": 742.9,
+    "left": 32,
+    "right": 980,
+    "bottom": 934.4,
+    "width": 948,
+    "height": 191.5,
+    "vTop": 848.9,
+    "vBottom": 1040.4,
+    "vLeft": 112,
+    "inR": 32
+   }
+  },
+  "styles@1100": {
+   "copyH": 36,
+   "copyIcon": 14,
+   "synIcon": 20,
+   "edit": "rgb(42, 58, 82) underline"
+  },
+  "jacket@1288": {
+   "kids": [
+    "cover",
+    "jacket-title",
+    "jacket-by",
+    "genres",
+    "genre-main"
+   ],
+   "text": "The Salt Ledger harness The Salt Ledger by harness Thriller",
+   "bg": "rgb(239, 230, 216)",
+   "radius": "20px",
+   "pad": "24px 32px",
+   "cover": {
+    "w": 120,
+    "h": 180
+   },
+   "beside": true,
+   "tFont": "44px \"Special Elite\""
+  },
+  "cols@1288": {
+   "lg": {
+    "top": 519.5,
+    "left": 32,
+    "right": 724.4,
+    "bottom": 706.9,
+    "width": 692.4,
+    "height": 187.4,
+    "vTop": 625.5,
+    "vBottom": 812.9,
+    "vLeft": 112,
+    "inR": 475.6
+   },
+   "det": {
+    "top": 519.5,
+    "left": 772.4,
+    "right": 1168,
+    "bottom": 903,
+    "width": 395.6,
+    "height": 383.5,
+    "vTop": 625.5,
+    "vBottom": 1009,
+    "vLeft": 852.4,
+    "inR": 32
+   },
+   "pitch": {
+    "top": 742.9,
+    "left": 32,
+    "right": 724.4,
+    "bottom": 934.4,
+    "width": 692.4,
+    "height": 191.5,
+    "vTop": 848.9,
+    "vBottom": 1040.4,
+    "vLeft": 112,
+    "inR": 475.6
+   }
+  },
+  "styles@1288": {
+   "copyH": 36,
+   "copyIcon": 14,
+   "synIcon": 20,
+   "edit": "rgb(42, 58, 82) underline"
+  },
+  "jacket@1680": {
+   "kids": [
+    "cover",
+    "jacket-title",
+    "jacket-by",
+    "genres",
+    "genre-main"
+   ],
+   "text": "The Salt Ledger harness The Salt Ledger by harness Thriller",
+   "bg": "rgb(239, 230, 216)",
+   "radius": "20px",
+   "pad": "24px 32px",
+   "cover": {
+    "w": 120,
+    "h": 180
+   },
+   "beside": true,
+   "tFont": "44px \"Special Elite\""
+  },
+  "cols@1680": {
+   "lg": {
+    "top": 519.5,
+    "left": 32,
+    "right": 973.8,
+    "bottom": 706.9,
+    "width": 941.8,
+    "height": 187.4,
+    "vTop": 625.5,
+    "vBottom": 812.9,
+    "vLeft": 112,
+    "inR": 618.2
+   },
+   "det": {
+    "top": 519.5,
+    "left": 1021.8,
+    "right": 1560,
+    "bottom": 903,
+    "width": 538.2,
+    "height": 383.5,
+    "vTop": 625.5,
+    "vBottom": 1009,
+    "vLeft": 1101.8,
+    "inR": 32
+   },
+   "pitch": {
+    "top": 742.9,
+    "left": 32,
+    "right": 973.8,
+    "bottom": 934.4,
+    "width": 941.8,
+    "height": 191.5,
+    "vTop": 848.9,
+    "vBottom": 1040.4,
+    "vLeft": 112,
+    "inR": 618.2
+   }
+  },
+  "styles@1680": {
+   "copyH": 36,
+   "copyIcon": 14,
+   "synIcon": 20,
+   "edit": "rgb(42, 58, 82) underline"
+  },
+  "free": {
+   "shown": true,
+   "inert": "",
+   "disabled": true
+  },
+  "slim@1288": {
+   "a0": {
+    "y": 0,
+    "on": "false",
+    "barTop": 238,
+    "headBottom": 120
+   },
+   "past": {
+    "y": 400,
+    "on": "true",
+    "barTop": 0,
+    "headBottom": -280
+   },
+   "back": {
+    "y": 0,
+    "on": "false",
+    "barTop": 238,
+    "headBottom": 120
+   }
+  },
+  "slim@1680": {
+   "a0": {
+    "y": 0,
+    "on": "false",
+    "barTop": 238,
+    "headBottom": 120
+   },
+   "past": {
+    "y": 400,
+    "on": "true",
+    "barTop": 0,
+    "headBottom": -280
+   },
+   "back": {
+    "y": 0,
+    "on": "false",
+    "barTop": 238,
+    "headBottom": 120
+   }
+  }
+ }
+}

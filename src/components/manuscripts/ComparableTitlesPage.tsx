@@ -673,7 +673,7 @@ export const ComparableTitlesPage: React.FC<{
   if (shelf) {
     return (
       <>
-        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading || !activeMs ? null : addComp}
+        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle}
           headExtra={<ShelfLink probe="how" onClick={() => setHow(true)}>{HOW_IT_WORKS}</ShelfLink>}>
           {/* the old page's notice (a sent letter with no comps recorded), at the top of the shelf, in the letters notice's form */}
           {listed && notice ? (
@@ -682,8 +682,9 @@ export const ComparableTitlesPage: React.FC<{
               <button type="button" className="ql7-b2" data-cp="notice-go" onClick={() => openChoose(notice.letterId)}>{NOTICE_BUTTON57}</button>
             </div>
           ) : null}
-          {listed ? (
-            <ShelfGrid label="Your comparable titles">
+          {/* Materials fixes v2 (A4): the grid ends with the ghost add card; with no comps it shows the card alone */}
+          {listed || empty ? (
+            <ShelfGrid label="Your comparable titles" add={{ k: "comps", onAdd: addComp }}>
               {/* in the writer's own order; every figure is the page's own: matchComp (n of of), buildRows (letters) */}
               {items.map(({ row, m }) => (
                 <ShelfCard key={row.key} k="comps" id={row.key} icon={row.kind === "tv" ? MI.tv : MI.comps}

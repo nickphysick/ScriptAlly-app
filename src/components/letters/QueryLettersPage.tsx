@@ -562,7 +562,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
   if (shelf) {
     return (
       <>
-        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle} onAdd={loading ? null : () => openJourney("new")}>
+        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle}>
           {/* the old page's notice for sent queries with no letter recorded, at the top of the shelf */}
           {!loading && notice ? (
             <div className="ql7-nq" data-ql7="notice" data-n={noLetter}>
@@ -570,8 +570,9 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
               <button type="button" className="ql7-b2" data-ql7="pick" onClick={() => openJourney("pick")}>{notice.button}</button>
             </div>
           ) : null}
-          {!loading && n ? (
-            <ShelfGrid label="Your query letters">
+          {/* Materials fixes v2 (A4): the grid ends with the ghost add card; with no letters it shows the card alone */}
+          {!loading ? (
+            <ShelfGrid label="Your query letters" add={{ k: "letters", onAdd: () => openJourney("new") }}>
               {/* every figure is the page's own: letterFacts (sent, more), resultGroups (the bar), the letter's compIds */}
               {ordered.map((l) => {
                 const f = facts.get(l.id);

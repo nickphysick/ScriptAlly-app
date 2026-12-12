@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  ADD_MENU, LIBRARY_PATH, compByLine, compCardExtra, letterCardExtra, letterCardSub, synCardExtra, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, headerLine, libraryRedirectFor, shelfOfHash, shelfPath, shutShelvesOf, shutWrite,
+  ADD_MENU, LIBRARY_PATH, compByLine, compCardExtra, letterCardExtra, letterCardSub, synCardExtra, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, HEADER_LINE, libraryRedirectFor, shelfOfHash, shelfPath, shutShelvesOf, shutWrite,
 } from "./materialsLibrary";
 import { byLine57 } from "../components/manuscripts/comps57/CompCard57";
 
@@ -17,7 +17,7 @@ describe("the Materials page", () => {
     expect(SHELVES.map((k) => SHELF_ADD[k])).toEqual(["New letter", "Add a comparable title", "New synopsis", "Add supplementary material"]);
     expect(SHELF_WHAT.supplementary).toBe("Anything else an agent asks for, like an author bio or a chapter outline.");
     expect(SHELVES.map((k) => ADD_MENU[k])).toHaveLength(4);
-    expect(headerLine("Harbour of Glass")).toBe("Everything you send alongside Harbour of Glass, by type");
+    expect(HEADER_LINE).toBe("Your query letters, comparable titles, synopses and supplementary materials, kept by type");
   });
   it("remembers the shelves folded shut per writer, as one leaf of todoPrefs (total reader)", () => {
     expect([...shutShelvesOf(null)]).toEqual([]);

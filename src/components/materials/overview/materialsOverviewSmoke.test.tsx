@@ -126,7 +126,7 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(t.match(/class="mov-ot-u"/g)?.length).toBe(5);
   });
 
-  it("no manuscript: every count is 0, greyed; every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
+  it("no manuscript: every count is greyed (a dash since Materials fixes v2); every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
     const t = tilesOf(renderPage(<MaterialsOverviewPage />, "/materials"));
     expect(t.match(/class="mov-ot-c is-zero"/g)?.length).toBe(6);
     expect(t.match(new RegExp(TILE_DIM, "g"))?.length).toBe(5);
@@ -281,10 +281,10 @@ describe("materials overview v4 — the header", () => {
     expect(h).toContain('src="/images/packages/packages-hero-boxes.png"');
     expect(h).not.toContain("art-phk");
   });
-  it("up and running: the book's line, + Add material and How everything comes together", () => {
+  it("up and running: the line, + Add material and How everything comes together", () => {
     setActiveManuscript();
     const h = head(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
-    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">Everything you send to agents<");
     expect(h).toContain(">+ Add material<");
     expect(h).toContain(`>${HOW_BUTTON}<`);
     expect(h).not.toContain(BACK_BUTTON);
@@ -292,7 +292,7 @@ describe("materials overview v4 — the header", () => {
   it("day one with a manuscript: the line and + Add material, no How button", () => {
     setActiveManuscript();
     const h = head(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }));
-    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">Everything you send to agents<");
     expect(h).toContain(">+ Add material<");
     expect(h).not.toContain(HOW_BUTTON);
   });
@@ -471,5 +471,57 @@ describe("materials overview v4 — the navigator's panel selector", () => {
       for (const a of alts) expect(a.endsWith(`[data-mov="${id}"]`), a).toBe(true);
     }
     expect(src).toMatch(/querySelector<HTMLElement>\(panelOf\(id\)\)/);
+  });
+});
+
+// ── A5 ── Materials fixes v2: the manuscript container under the navy header, in every state
+import { MS_NONE_TITLE, MS_NONE_LINE, OPEN_MANUSCRIPT } from "./MaterialsOverviewPage";
+describe("materials fixes v2 — the manuscript container (A5)", () => {
+  const card = (html: string) => html.slice(html.indexOf('data-mov="ms-card"'), html.indexOf('data-mov="tiles"'));
+  it("no manuscript: No manuscript yet, its line, a hatched cover and + Add your manuscript, the tiles inside", () => {
+    const html = renderPage(<MaterialsOverviewPage />, "/materials");
+    const c = card(html);
+    expect(c).toContain(`>${MS_NONE_TITLE}<`);
+    expect(c).toContain(MS_NONE_LINE.replace("’", "’"));
+    expect(c).toContain('class="mov-msc-cv is-e"');
+    expect(c).toContain(`>${ADD_MANUSCRIPT}<`);
+    expect(html.indexOf('data-mov="tiles"')).toBeGreaterThan(html.indexOf('data-mov="ms-card"'));
+    expect(html).toContain(">Everything you send to agents will live here<");
+  });
+  it("a manuscript, day one and up and running: the cover, the title, by the author, the facts and Open manuscript", () => {
+    setActiveManuscript();
+    for (const html of [renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }), renderPageSeeded(<MaterialsOverviewPage />, "/materials")]) {
+      const c = card(html);
+      expect(c).toContain('data-mov="ms-cover">The Smoke Test<');
+      expect(c).toContain('data-mov="ms-title">The Smoke Test<');
+      expect(c).toContain(">by Nick Physick<");
+      expect(c).toMatch(/data-mov="ms-facts"><span>[^<]+<\/span><span>[^<]+<\/span><span>[\d,]+ words<\/span><span>[^<]+<\/span>/);
+      expect(c).toContain(`>${OPEN_MANUSCRIPT}<`);
+      /* the navy header no longer names the book */
+      const navy = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="ms-card"'));
+      expect(navy).not.toContain("The Smoke Test");
+    }
+  });
+});
+
+// ── A6 ── Materials fixes v2: nothing yet is a dash
+import { NONE_MARK, NONE_LABEL } from "./MaterialsOverviewPage";
+describe("materials fixes v2 — an empty tile reads as a dash (A6)", () => {
+  it("every empty tile and the Comparable titles inset shows – read as none yet, never 0", () => {
+    const html = renderPage(<MaterialsOverviewPage />, "/materials");
+    const t = html.slice(html.indexOf('data-mov="tiles"'));
+    expect(t.match(new RegExp(`class="mov-ot-c is-zero" data-count="0" aria-label="${NONE_LABEL}">${NONE_MARK}<`, "g"))?.length).toBe(6);
+    expect(t).not.toMatch(/>0<\/b>/);
+  });
+});
+
+// ── A7 ── Materials fixes v2: the shared footer
+describe("materials fixes v2 — the footer (A7)", () => {
+  it("the Overview ends with the shared AppFooter; loading draws none", () => {
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    expect(html).toContain("© 2026 QueryHawk");
+    const loading = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: true, materialsReady: false });
+    expect(loading).not.toContain("© 2026 QueryHawk");
   });
 });

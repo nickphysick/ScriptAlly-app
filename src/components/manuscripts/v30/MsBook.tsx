@@ -2,12 +2,12 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1, the Manuscript tab, The book) — THE BOOK under the switch,
- * ported from the reference (`.logp`, `.pd`, `.ep`, `.dc`, `.bh`, `.dg2`, `.synr`; sheet msv30.css):
- *   1. the logline written straight on the page, a drawing to its left, Copy and Edit at the top right, a hairline;
- *   2. the Elevator pitch card (7 of 12) and the Details card (5 of 12), banded in sand, ending level;
- *   3. the synopses strip.
- * It replaces Manuscripts v29's three frames (The pitch, Details, Your manuscripts), deleted in the same commit.
+ * Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1, the Manuscript tab, The book) — THE BOOK under the tabs.
+ * Since Manuscript v31 (12 Dec; design-refs/materials-four-tabs-v5, B4–B6; sheet v31/msv31.css):
+ *   0. the jacket band (cover, title, author, genres);
+ *   1. two columns: the Logline and Elevator pitch sections on the left, the Book details panel on the right;
+ *   2. the synopses strip, full width (v30's, unchanged; msv30.css).
+ * v31 replaced v30's logline row and its Elevator pitch and Details cards, deleted in the same commit.
  *
  * ⚠️ EVERY VALUE IS THE STORED ONE, and every edit is the page's one Edit details drawer opened on a field (the page
  *    passes `onEdit`); Copy writes the writer's own words verbatim, as v29's did (the page passes `onCopy`, which toasts).
@@ -22,6 +22,10 @@ import {
 } from "../../../lib/manuscriptV29";
 import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import { BOOK, pitchFootLine, synopsesLine } from "../../../lib/manuscriptV30";
+/* The book's own sheet (the column, Copy, the links, the synopses strip, the flash). It was imported by v30's MsSwitch
+   until v31 deleted it, which left The book unstyled while every source gate stayed green; it lives here, with the parts
+   that use it. Locked in v31/msv31.test.tsx. */
+import "./msv30.css";
 
 /** BRIEF-1: Query letters' header drawing stands in for the logline's own */
 export const LOGLINE_ART = "/images/letters/query-letters-header.webp";
@@ -58,64 +62,100 @@ const EditLink: React.FC<{ k: PitchKey | "basics"; label: string; onEdit: () => 
   <button type="button" className="ms30-lnk" data-ms30="edit" data-k={k} aria-label={label} onClick={onEdit}>{text}</button>
 );
 
-/* ══ 1 · the logline, on the page ══════════════════════════════════════════════════════════════════════════════════ */
+/* ══ 0 · the jacket band (Manuscript v31, B4) ══════════════════════════════════════════════════════════════════════
+   The ref's `.jb`: a sand panel holding a navy book (2:3, a darker 10px spine, the title in the typewriter face at its
+   top left, a rule and the author in italic at its foot) and beside it the title at 44px, "by {author}" in italic, and
+   the genres as chips — the main one filled navy, the others it fits as white outlines. NOTHING ELSE: no word count,
+   age, series, dates or counts (the Book details panel holds those). */
+export const JacketBand: React.FC<{ ms: Manuscript; author: string | null }> = ({ ms, author }) => {
+  const genre = mainGenre(ms), also = alsoGenres(ms);
+  return (
+    <section className="ms31-jb" aria-label="The book" data-ms31="jacket">
+      <div className="ms31-bcv" aria-hidden="true" data-ms31="cover">
+        <span className="ms31-bcv-t">{ms.title}</span>
+        <span className="ms31-bcv-r" />
+        {author ? <span className="ms31-bcv-a">{author}</span> : null}
+      </div>
+      <div className="ms31-jb-m">
+        <h2 className="ms31-jb-t" data-ms31="jacket-title">{ms.title}</h2>
+        {author ? <p className="ms31-jb-by" data-ms31="jacket-by">by {author}</p> : null}
+        {genre || also.length ? (
+          <ul className="ms31-chips" aria-label="Genres" data-ms31="genres">
+            {genre ? <li className="ms31-ch is-m" data-ms31="genre-main">{genre}</li> : null}
+            {also.map((g) => <li key={g} className="ms31-ch" data-ms31="genre-also">{g}</li>)}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+};
 
-export const LoglineRow: React.FC<{ ms: Manuscript; flash: boolean; onEdit: (k: PitchKey) => void; onCopy: OnCopy }> = ({ ms, flash, onEdit, onCopy }) => {
+/* ══ 1 · the two columns (Manuscript v31, B5) ═══════════════════════════════════════════════════════════════════════
+   Under the band, 7 : 4 with a 48px gap. Left, two sections, each with a heading row (the name in serif 600 at 20px,
+   Copy, Edit, then a hairline): the Logline (Query letters' drawing at 150px to the left of the line in italic serif at
+   28px) and the Elevator pitch (the text at 19/1.65, then v30's "{n} words · about {s} seconds read aloud"). Right,
+   "Book details": a white panel on a hairline ring with its own heading row and a list, the label 120px left of the
+   value, hairlines between. The ref's `.jb2`, `.bsec`, `.bsec-h`, `.jbl`, `.gr-q`, `.gr-p`, `.bside`, `.bdl`.
+   v30's LoglineRow, PitchCard and DetailsCard (the logline row and the banded cards) are replaced by these. */
+
+const SecHead: React.FC<{ id: string; name: string; children?: React.ReactNode }> = ({ id, name, children }) => (
+  <div className="ms31-bsec-h" data-ms31="sec-head">
+    <h2 id={id}>{name}</h2>
+    {children}
+  </div>
+);
+
+export const LoglineSection: React.FC<{ ms: Manuscript; flash: boolean; onEdit: (k: PitchKey) => void; onCopy: OnCopy }> = ({ ms, flash, onEdit, onCopy }) => {
   const text = (ms.logline ?? "").trim();
   const { head, last } = splitLastWord(unquoted(text));
   return (
-    <section className={`ms30-logp${flash ? " is-flash" : ""}`} aria-label="Logline" data-ms30="logline" data-state={text ? "written" : "none"}>
-      <img className="ms30-logp-i" src={LOGLINE_ART} alt="" aria-hidden="true" draggable={false} data-ms30="logline-art" />
+    <section className={`ms31-bsec${flash ? " is-flash" : ""}`} aria-labelledby="ms31-logH" data-ms31="logline" data-state={text ? "written" : "none"}>
+      <SecHead id="ms31-logH" name={BOOK.logline}>
+        {text ? <><CopyButton k="logline" text={text} onCopy={onCopy} /><EditLink k="logline" label="Edit the logline" onEdit={() => onEdit("logline")} /></> : null}
+      </SecHead>
+      <div className="ms31-jbl">
+        <img className="ms31-jbl-i" src={LOGLINE_ART} alt="" aria-hidden="true" draggable={false} data-ms31="logline-art" />
+        {text ? (
+          <p className="ms31-q" data-ms31="logline-text">“{head}<span className="ms31-qend">{last}”</span></p>
+        ) : (
+          <p className="ms31-q is-none">
+            <button type="button" className="ms30-lnk ms30-add" data-ms30="add" data-k="logline" onClick={() => onEdit("logline")}>{BOOK.addLogline}</button>
+          </p>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export const PitchSection: React.FC<{ ms: Manuscript; flash: boolean; onEdit: (k: PitchKey) => void; onCopy: OnCopy }> = ({ ms, flash, onEdit, onCopy }) => {
+  const text = (ms.elevatorPitch ?? "").trim();
+  return (
+    <section className={`ms31-bsec${flash ? " is-flash" : ""}`} aria-labelledby="ms31-epH" data-ms31="pitch" data-state={text ? "written" : "none"}>
+      <SecHead id="ms31-epH" name={BOOK.pitch}>
+        {text ? <><CopyButton k="elevatorPitch" text={text} onCopy={onCopy} /><EditLink k="elevatorPitch" label="Edit the elevator pitch" onEdit={() => onEdit("elevatorPitch")} /></> : null}
+      </SecHead>
       {text ? (
         <>
-          <p className="ms30-logq" data-ms30="logline-text">“{head}<span className="ms30-qend">{last}”</span></p>
-          <div className="ms30-logp-a">
-            <CopyButton k="logline" text={text} onCopy={onCopy} />
-            <EditLink k="logline" label="Edit the logline" onEdit={() => onEdit("logline")} />
-          </div>
+          <p className="ms31-p" data-ms31="pitch-text">{text}</p>
+          <p className="ms31-pf" data-ms31="pitch-foot">{pitchFootLine(countWords(text))}</p>
         </>
       ) : (
-        <p className="ms30-logq is-none">
-          <button type="button" className="ms30-lnk ms30-add" data-ms30="add" data-k="logline" onClick={() => onEdit("logline")}>{BOOK.addLogline}</button>
+        <p className="ms31-p is-none">
+          <button type="button" className="ms30-lnk ms30-add" data-ms30="add" data-k="elevatorPitch" onClick={() => onEdit("elevatorPitch")}>{BOOK.addPitch}</button>
         </p>
       )}
     </section>
   );
 };
 
-/* ══ 2 · the elevator pitch and the details ════════════════════════════════════════════════════════════════════════ */
-
-export const PitchCard: React.FC<{ ms: Manuscript; flash: boolean; onEdit: (k: PitchKey) => void; onCopy: OnCopy }> = ({ ms, flash, onEdit, onCopy }) => {
-  const text = (ms.elevatorPitch ?? "").trim();
-  return (
-    <section className={`ms30-card ms30-ep${flash ? " is-flash" : ""}`} aria-labelledby="ms30-epH" data-ms30="pitch" data-state={text ? "written" : "none"}>
-      <div className="ms30-bh" data-ms30="band">
-        <h2 id="ms30-epH">{BOOK.pitch}</h2>
-        {text ? <><CopyButton k="elevatorPitch" text={text} onCopy={onCopy} /><EditLink k="elevatorPitch" label="Edit the elevator pitch" onEdit={() => onEdit("elevatorPitch")} /></> : null}
-      </div>
-      {text ? (
-        <>
-          <p className="ms30-ep-t" data-ms30="pitch-text">{text}</p>
-          <p className="ms30-ep-f" data-ms30="pitch-foot">{pitchFootLine(countWords(text))}</p>
-        </>
-      ) : (
-        <div className="ms30-ep-t is-none">
-          <button type="button" className="ms30-lnk ms30-add" data-ms30="add" data-k="elevatorPitch" onClick={() => onEdit("elevatorPitch")}>{BOOK.addPitch}</button>
-        </div>
-      )}
-    </section>
-  );
-};
-
-const Cell: React.FC<{ k: string; label: string; value: React.ReactNode; sub?: string | null; muted?: boolean }> = ({ k, label, value, sub, muted }) => (
-  <div data-ms30="cell" data-k={k}>
-    <span>{label}</span>
-    <b className={muted ? "is-mu" : undefined}>{value}</b>
-    {sub ? <em>{sub}</em> : null}
+const Row: React.FC<{ k: string; label: string; children: React.ReactNode; muted?: boolean; sub?: string | null }> = ({ k, label, children, muted, sub }) => (
+  <div data-ms31="row" data-k={k}>
+    <dt>{label}</dt>
+    <dd className={muted ? "is-mu" : undefined}>{children}{sub ? <em>{sub}</em> : null}</dd>
   </div>
 );
 
-export const DetailsCard: React.FC<{
+export const BookDetails: React.FC<{
   ms: Manuscript; since: string | null; queries: number;
   onEdit: () => void; onSeeQueries: () => void; onLogQuery: () => void;
 }> = ({ ms, since, queries, onEdit, onSeeQueries, onLogQuery }) => {
@@ -125,28 +165,27 @@ export const DetailsCard: React.FC<{
   const w = wordsOf(ms);
   const foot = queryFoot(queries);
   return (
-    <section className="ms30-card ms30-dc" aria-labelledby="ms30-dcH" data-ms30="details">
-      <div className="ms30-bh" data-ms30="band">
-        <h2 id="ms30-dcH">{BOOK.details}</h2>
-        <EditLink k="basics" label="Edit the details" onEdit={onEdit} />
-      </div>
-      <div className="ms30-dg2" data-ms30="grid">
-        <Cell k="status" label="Where it stands" value={<><i aria-hidden="true" />{status}</>} sub={day ? `since ${day}` : null} />
-        <Cell k="genre" label="Genre" value={genre || "Not set"} muted={!genre} sub={also.length ? `also fits ${also.join(", ")}` : null} />
-        <Cell k="age" label="Age category" value={age || "Not set"} muted={!age} />
-        <Cell k="words" label="Word count" value={w > 0 ? wordsText(w) : "Not set"} muted={w <= 0} />
-        <Cell k="series" label="Series" value={seriesWord(ms)} />
-        <div className="ms30-q" data-ms30="cell" data-k="queries">
-          <span>Queries sent for this book</span>
-          <b data-ms30="queries-n">{queries}</b>
-          <button type="button" className="ms30-lnk" data-ms30="queries-link" onClick={foot.n !== null ? onSeeQueries : onLogQuery}>{foot.link}</button>
-        </div>
-      </div>
+    <section className="ms31-bsec is-side" aria-labelledby="ms31-bdH" data-ms31="details">
+      <SecHead id="ms31-bdH" name={BOOK.bookDetails}>
+        <EditLink k="basics" label="Edit the book details" onEdit={onEdit} />
+      </SecHead>
+      <dl className="ms31-bdl" data-ms31="list">
+        <Row k="status" label="Where it stands" sub={day ? `since ${day}` : null}><i aria-hidden="true" />{status}</Row>
+        <Row k="genre" label="Genre" muted={!genre} sub={also.length ? `also fits ${also.join(", ")}` : null}>{genre || NOT_SET}</Row>
+        <Row k="age" label="Age category" muted={!age}>{age || NOT_SET}</Row>
+        <Row k="words" label="Word count" muted={w <= 0}>{w > 0 ? wordsText(w) : NOT_SET}</Row>
+        <Row k="series" label="Series">{seriesWord(ms)}</Row>
+        <Row k="queries" label="Queries sent">
+          <span data-ms31="queries-n">{queries}</span>
+          <button type="button" className="ms30-lnk" data-ms31="queries-link" onClick={foot.n !== null ? onSeeQueries : onLogQuery}>{foot.link}</button>
+        </Row>
+      </dl>
     </section>
   );
 };
+export const NOT_SET = "Not set";
 
-/* ══ 3 · the synopses strip ════════════════════════════════════════════════════════════════════════════════════════ */
+/* ══ 2 · the synopses strip ════════════════════════════════════════════════════════════════════════════════════════ */
 
 export const SynopsesStrip: React.FC<{ n: number; onOpen: () => void }> = ({ n, onOpen }) => (
   <div className="ms30-synr" data-ms30="synopses">

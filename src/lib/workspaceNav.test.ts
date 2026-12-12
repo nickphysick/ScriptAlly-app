@@ -379,7 +379,7 @@ describe("shell nav v3 — the model everything reads", () => {
        materialsOpenOff.test.tsx proves they come back with it off) */
     expect(pro).toEqual(["Discover:discover"]);
     expect(nav.some((s) => "pro" in s)).toBe(false);
-    /* Manuscript v30: Versions' own gate left the nav for the Manuscript page's "Versions" segment (v30/MsSwitch) */
+    /* Manuscript v30: Versions' own gate left the nav for the Manuscript page's "Versions" tab (v31/MsTabs) */
     expect(nav.flatMap((s) => s.children ?? []).some((c) => c.pro === "versions")).toBe(false);
   });
   it("SNV3-M6 no per-page rail flags survive", () => {

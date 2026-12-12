@@ -5,14 +5,15 @@
  * Versions v14 (8 Dec; design-refs/versions-v14 `leadCard()`) — THE HEADING ROW AND THE TABS ROW.
  *
  * Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1 `.vhd`, BRIEF-1 Phase 4 and Nick's ruling): Versions is a
- * view of the Manuscript page, under its navy header and switch, so v14's h1, subheading and "My versions" are gone.
- * One row instead: "Versions" (an h2; the page's h1 is the book's title), the live count in a navy circle, and on the
- * right "+ New version". Then a real tablist on a hairline: Live and
+ * view of the Manuscript page, so v14's h1, subheading and "My versions" are gone. Manuscript v31 (12 Dec, B3): v30's
+ * heading row ("Versions", its count, "+ New version") is gone too — the Manuscript page's plain header carries
+ * "+ New version" and its Versions tab the count. What is left is a real tablist on a hairline: Live and
  * Archived (Archived only while something is archived), each with its count in a chip; at the right end the tree toggle
  * (Live, two or more versions) and "How it works" as a quiet link with a question mark.
  *
- * ⚠️ THE PROBES MOVE WITH THE CONTROLS: "+ New version" keeps `data-mph="new"` (the guide and older locks press it) and
- *    "How it works" `data-vv12="how"` (the page returns focus to it on leaving the landing page).
+ * ⚠️ THE PROBES MOVE WITH THE CONTROLS: "+ New version" is the Manuscript header's button now, with `data-mph="new"`
+ *    (the guide points at it); "How it works" keeps `data-vv12="how"` (the page returns focus to it on leaving the
+ *    landing page).
  * ⚠️ THE TAB IS NOT SAVED: the page holds it in plain state and opens on Live every visit.
  * ⚠️ NOTHING HERE WRITES.
  */
@@ -31,11 +32,6 @@ const HELP = (
   </svg>
 );
 
-/* the ref's plus (`.b2 svg`, 13px) — the label is "+ New version" with the plus drawn */
-const PLUS = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-);
-
 export const V14Head: React.FC<{
   tab: ListTab;
   live: number;
@@ -44,9 +40,8 @@ export const V14Head: React.FC<{
   onTab: (t: ListTab) => void;
   onConnect: () => void;
   onHow: () => void;
-  onNew: () => void;
   howRef: React.Ref<HTMLButtonElement>;
-}> = ({ tab, live, archived, connect, onTab, onConnect, onHow, onNew, howRef }) => {
+}> = ({ tab, live, archived, connect, onTab, onConnect, onHow, howRef }) => {
   const shown = archived > 0 ? TABS : TABS.slice(0, 1);
   const refs = useRef<Record<ListTab, HTMLButtonElement | null>>({ live: null, archived: null });
   const move = (e: React.KeyboardEvent, from: ListTab) => {
@@ -60,13 +55,6 @@ export const V14Head: React.FC<{
   };
   return (
     <>
-      {/* the ref's `.vhd`: v15's pinned bar still reads this row (`data-vv14="head"`) */}
-      <div className="v30-vhd" data-vv14="head" data-vv2="header">
-        <h2 data-vv14="h2">{V14.title}</h2>
-        <span className="v30-cnt" data-vv14="count" aria-label={`${live} live`}>{live}</span>
-        <span className="v30-sp" aria-hidden="true" />
-        <button type="button" className="v30-b2" data-mph="new" data-vv14="new" onClick={onNew}>{PLUS}New version</button>
-      </div>
       <div className="v14-pt" data-vv14="tabs-row">
         <div role="tablist" aria-label={V14.title} data-vv14="tabs">
           {shown.map((t) => (

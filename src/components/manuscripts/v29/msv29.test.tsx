@@ -117,18 +117,16 @@ describe("R — the pure rules", () => {
 
 describe("Everyday — all three written, a long synopsis, further genres, Querying since 10 Mar, 14 queries", () => {
   const html = render(FULL(), Q(14));
-  it("A1 the header has ONE button, Edit details, with the pen; Edit and View summary are gone", () => {
-    /* Manuscript v30: the switch follows the header now, so the header ends where the switch starts */
-    const hd = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-ms30="switch"'));
+  it("A1 (v31) the plain header has ONE button, Edit details; Edit and View summary are gone", () => {
+    const hd = html.slice(html.indexOf('data-ms31="header"'), html.indexOf("</header>", html.indexOf('data-ms31="header"')));
     const btns = [...hd.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => text(m[1]));
     expect(btns).toEqual(["Edit details"]);
-    expect(hd).toMatch(/data-ms29="edit-details"[^>]*><svg/);
+    expect(hd).toContain('data-ms29="edit-details"');
     expect(text(html)).not.toMatch(/View summary/);
     expect(html).not.toContain('data-ms27="full"');
   });
-  it("A2 the vitals: 84,000 words, the genre, the age, Querying since 10 Mar 2026", () => {
-    const v = part(html, "vitals");
-    expect(text(v.slice(0, v.indexOf("</div></div>") + 12))).toBe("84,000 words Literary mystery Adult Querying since 10 Mar 2026");
+  it("A2 (v31) the header's vitals left with the navy header", () => {
+    expect(html).not.toContain('data-ms29="vitals"');
   });
   it("D3 the retired parts are gone: the book view, the logline strip, the foot and its tiles", () => {
     for (const p of ['data-ms27="book"', 'data-ms27="logline"', 'data-ms28="foot"', 'data-ms28="tile-versions"', "ms27-bx"]) expect(html).not.toContain(p);
@@ -141,9 +139,9 @@ describe("Everyday — all three written, a long synopsis, further genres, Query
 
 describe("Just added — none written, no word count, Drafting, no queries", () => {
   const html = render(NEW());
-  it("A3 Add a word count replaces the numeral; the status is Drafting with no since", () => {
-    expect(html).toMatch(/data-ms29="add-words"[^>]*>Add a word count<\/button>/);
-    expect(text(part(html, "vit-status").slice(0, 200))).toMatch(/^Drafting\b/);
+  it("A3 (v31) the header's Add a word count left with the navy header; the status is Drafting with no since", () => {
+    expect(html).not.toContain('data-ms29="add-words"');
+    expect(text(html)).toMatch(/\bDrafting\b/);
     expect(text(html)).not.toMatch(/since/);
   });
 });
@@ -163,8 +161,8 @@ describe("F — the drawer: Undo, the word-count entry, the flash", () => {
     expect(u).not.toMatch(/\bupdateManuscript\(/);
     expect(u).toContain("deleteActivity(id)");
   });
-  it("F3 Add a word count opens the drawer on the word count input", () => {
-    expect(page).toContain('onAddWords={() => openEdit("wordCount")}');
+  it("F3 (v31) the word count is reached through Edit details: the drawer still opens on its input when asked", () => {
+    expect(page).not.toContain("onAddWords");
     expect(drawer).toContain('field === "wordCount" ? "#ms21-f-words"');
   });
 });

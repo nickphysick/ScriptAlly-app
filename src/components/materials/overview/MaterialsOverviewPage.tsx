@@ -48,6 +48,9 @@ import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
+import { AppFooter } from "../../shell/AppFooter";
+import { mainGenre, statusWord, ageDisplay } from "../../../lib/manuscriptV29";
+import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import "./materialsOverview.css";
 
 /* ══ words (the ref's, verbatim) ══════════════════════════════════════════════════════════════════════════════ */
@@ -120,7 +123,15 @@ export const addPath = (k: ShelfKey): string => `${LIBRARY_PATH}?${NEW_PARAM}=${
 export const ADD_MANUSCRIPT = "+ Add your manuscript";
 export const HOW_BUTTON = "How everything comes together";
 export const BACK_BUTTON = "Back to what\u2019s saved";
-export const howLine = (title: string): string => `How it all fits together for ${title}`;
+/** Materials fixes v2 (A5): the How view's line names no book either */
+export const HOW_LINE = "How it all fits together";
+/** Materials fixes v2 (A5): the manuscript container's words */
+export const MS_NONE_TITLE = "No manuscript yet";
+export const MS_NONE_LINE = "Add the book you\u2019re querying and everything else here will belong to it.";
+export const OPEN_MANUSCRIPT = "Open manuscript";
+/** A6: an empty tile's count, and what a screen reader hears for it */
+export const NONE_MARK = "\u2013";
+export const NONE_LABEL = "none yet";
 
 /* ══ v4 Phase 3 · up and running: the words ══ */
 export const MOST_USED = "Most used";
@@ -360,12 +371,13 @@ const tileIcon = (k: TileKey, size: number): React.ReactNode => {
   }
 };
 const tileOf = (k: TileKey) => TILES.find((t) => t.k === k)!;
-/** a tile's three things: the icon, the count and the name. v4: a zero is the numeral, greyed (the ref's `.zero`) —
- *  the strip below now says what is missing, so "None yet" would say it twice */
+/** a tile's three things: the icon, the count and the name. v4: a zero is greyed (the ref's `.zero`); since Materials
+ *  fixes v2 (A6) it is a dash, read as "none yet" — the strip below says what is missing */
 const TileIn: React.FC<{ k: TileKey; c: number; small?: boolean }> = ({ k, c, small }) => (<>
   <span className="mov-ot-r">
     <span className="mov-ot-i">{tileIcon(k, small ? 28 : 44)}</span>
-    {c === 0 ? <b className="mov-ot-c is-zero" data-count={0}>0</b> : <CountUp to={c} delay={0} className="mov-ot-c" />}
+    {/* Materials fixes v2 (A6): nothing yet is a dash, not a 0 */}
+    {c === 0 ? <b className="mov-ot-c is-zero" data-count={0} aria-label={NONE_LABEL}>{NONE_MARK}</b> : <CountUp to={c} delay={0} className="mov-ot-c" />}
   </span>
   <span className="mov-ot-n">{tileOf(k).n}</span>
 </>);
@@ -439,6 +451,13 @@ export const MaterialsOverviewPage: React.FC<{
   const navigate = useNavigate();
   const stored = useMemo(() => { try { return localStorage.getItem(ACTIVE_MS_KEY); } catch { return null; } }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, stored), [manuscripts, stored]);
+  /* Materials fixes v2 (A5): the container's line — genre · age category · word count · where it stands */
+  const author = (db.currentUser?.name ?? "").trim() || null;
+  const msFacts = useMemo(() => {
+    if (!ms) return [] as string[];
+    const w = wordsOf(ms);
+    return [mainGenre(ms), ageDisplay(ms.ageCategory), w > 0 ? `${wordsText(w)} words` : "", statusWord(ms)].filter(Boolean);
+  }, [ms]);
   const msQueries = useMemo(() => (ms ? (queries as Query[]).filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
   const rows = useMemo(() => new Map(buildRows(msQueries, activities, agents as Agent[], Date.now()).map((r) => [r.id, r])), [msQueries, activities, agents]);
   const o: MaterialsOverview = useMemo(
@@ -930,7 +949,7 @@ export const MaterialsOverviewPage: React.FC<{
     <div ref={rootRef} className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
-        forLine={{ text: <span data-mov="for" title={ms?.title}>{ms && how && mode === "running" ? howLine(ms.title) : overviewLine(ms?.title)}</span> }}
+        forLine={{ text: <span data-mov="for">{ms && how && mode === "running" ? HOW_LINE : overviewLine(ms?.title)}</span> }}
         actions={!ms && !loading ? (
           <button type="button" className="qc1531-b qc1531-b--n" data-mov="add-ms" onClick={() => onNavigate?.("manuscripts", "Add a manuscript")}>{ADD_MANUSCRIPT}</button>
         ) : how && mode === "running" ? (
@@ -958,7 +977,33 @@ export const MaterialsOverviewPage: React.FC<{
 
       {loading ? <Skeleton /> : (<>
         {/* v4: the tiles on day one and up and running; not in "How everything comes together" (the ref's) */}
-        {howView ? null : <Tiles ref={tilesRef} c={tc} dim={!ms} strip={tileStrip} go={go} nav={navigate} />}
+        {/* Materials fixes v2 (A5): one card under the navy header, in every state but the How view — the book (or "No
+            manuscript yet") along its top, the five tiles inside it beneath */}
+        {howView ? null : (
+          <section className="mov-msc" aria-label="Your manuscript" data-mov="ms-card" data-has={ms ? "1" : "0"}>
+            {ms ? (
+              <div className="mov-msc-t">
+                <span className="mov-msc-cv" aria-hidden="true" data-mov="ms-cover">{ms.title}</span>
+                <div className="mov-msc-m">
+                  <h2 className="mov-msc-h" data-mov="ms-title">{ms.title}</h2>
+                  {author ? <p className="mov-msc-by" data-mov="ms-by">by {author}</p> : null}
+                  {msFacts.length ? <p className="mov-msc-d" data-mov="ms-facts">{msFacts.map((f) => <span key={f}>{f}</span>)}</p> : null}
+                </div>
+                <button type="button" className="mov-msc-b" data-mov="open-ms" onClick={() => navigate("/manuscripts")}>{OPEN_MANUSCRIPT}</button>
+              </div>
+            ) : (
+              <div className="mov-msc-t is-none">
+                <span className="mov-msc-cv is-e" aria-hidden="true" data-mov="ms-cover" />
+                <div className="mov-msc-m">
+                  <h2 className="mov-msc-h" data-mov="ms-title">{MS_NONE_TITLE}</h2>
+                  <p className="mov-msc-by" data-mov="ms-by">{MS_NONE_LINE}</p>
+                </div>
+                <button type="button" className="mov-msc-b is-p" data-mov="add-ms-card" onClick={() => onNavigate?.("manuscripts", "Add a manuscript")}>{ADD_MANUSCRIPT}</button>
+              </div>
+            )}
+            <Tiles ref={tilesRef} c={tc} dim={!ms} strip={tileStrip} go={go} nav={navigate} />
+          </section>
+        )}
 
         {/* up and running shows what is saved and in use; "How everything comes together" swaps the journey in */}
         {mode === "running" && !howView ? runningCards : (
@@ -1016,6 +1061,8 @@ export const MaterialsOverviewPage: React.FC<{
         </div>
         )}
       </>)}
+      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
+      {loading ? null : <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />}
     </div>
   );
 };

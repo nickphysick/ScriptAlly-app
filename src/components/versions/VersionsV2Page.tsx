@@ -111,7 +111,7 @@ const reviewFree = (): boolean => {
 };
 
 /** Versions' own gate (Pro, or a founding writer): the page's lock card, and since Manuscript v30 the "Versions"
- *  segment's PRO tag (manuscripts/v30/MsSwitch) — one rule for both, the dev review aid included. */
+ *  tab's PRO tag (manuscripts/v31/MsTabs; v30's segment) — one rule for both, the dev review aid included. */
 export const versionsLocked = (e: Parameters<typeof versionsUnlocked>[0]): boolean => reviewFree() || !versionsUnlocked(e);
 
 type Pop = { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;
@@ -242,7 +242,8 @@ export const VersionsV2Page: React.FC<{
     /* Versions v11: edit is the open version's add box, use its "Use for new queries" (else the in-use tile), check
        the first tile that has gone out */
     const tiles = [...(page?.querySelectorAll<HTMLElement>('[data-vv11="tile"]') ?? [])].filter(live);
-    const el = k === "add" ? q('[data-vv2="header"] [data-mph="new"]')
+    /* Manuscript v31 (B3): "+ New version" is the Manuscript page's header button now, outside this page's root */
+    const el = k === "add" ? page?.closest('[data-ms30="page"]')?.querySelector<HTMLElement>('[data-ms31="header"] [data-mph="new"]') ?? null
       : k === "edit" ? q('[data-vv11="open"] [data-vv8="add-in"]') ?? q('[data-vv11="open"] [data-vv14="add"]')
         : k === "use" ? q('[data-vv11="use"]') ?? q('[data-vv11="tile"][aria-pressed="true"]')
           : tiles.find((c) => !c.querySelector('[data-vv11="tile-line"]')?.textContent?.startsWith("Not sent")) ?? tiles[0] ?? null;
@@ -483,7 +484,7 @@ export const VersionsV2Page: React.FC<{
                   <V15Slim onNew={() => openNew(null)} />
                   <V14Head tab={onArc ? "archived" : "live"} live={m.live.length} archived={m.archived.length} connect={connect}
                     onTab={(t) => { setLtab(t); setAPicked(null); setPop(null); }} onConnect={() => setConnect((c) => !c)}
-                    onHow={() => { setPop(null); setHow(true); }} onNew={() => openNew(null)} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />
+                    onHow={() => { setPop(null); setHow(true); }} howRef={locked ? null : howBtn} /* locked: howBtn is the lock card's (VV12-14) */ />
                   {/* Manuscript v30: the notice left the list for a full-width bar above the workspace card (Query
                       letters' blush notice and its outline button), on the Live tab only, as it was */}
                   {!onArc && un ? (
