@@ -67,7 +67,7 @@ describe("/materials/library renders", () => {
     const h = render(), t = text(h);
     expect(h.match(/<h1\b/g)).toHaveLength(1);
     expect(t).toContain("Materials");
-    expect(t).toContain("Everything you send alongside Harbour of Glass, by type");
+    expect(t).toContain("Your query letters, comparable titles, synopses and supplementary materials, kept by type");
     expect(h).toContain('data-msh="add-material"');
     expect(t).toContain("+ Add material");
     /* live letters, every comp, live synopses, every supplementary material */

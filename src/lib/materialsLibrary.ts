@@ -22,7 +22,8 @@ export const isShelfKey = (x: string | null | undefined): x is ShelfKey => !!x &
 
 /* ── the reference's words ── */
 export const PAGE_TITLE = "Materials";
-export const headerLine = (title: string): string => `Everything you send alongside ${title}, by type`;
+/** Materials fixes v2 (A1): the plain header's one line, the same for every book */
+export const HEADER_LINE = "Your query letters, comparable titles, synopses and supplementary materials, kept by type";
 export const ADD_MATERIAL = "+ Add material";
 export const SHELF_NAME: Record<ShelfKey, string> = {
   letters: "Query letters", comps: "Comparable titles", synopses: "Synopses", supplementary: "Supplementary materials",

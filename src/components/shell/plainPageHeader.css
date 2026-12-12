@@ -1,0 +1,31 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The plain page header (shell/PlainPageHeader): Submission packages' `.pk68-top` values, copied (pk68.css). Faces and the
+ * navy are the app's `:root` tokens (shell/primitives.css), so it renders the same under any page's own classes.
+ * `--pph-top` is the room above the title; a page whose column starts at a different height sets it, so the title
+ * sits the same distance under the tabs' hairline as Submission packages' (measured: materialsFixesV2.measure.ts H1).
+ */
+.pph {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 6px; align-items: center;
+  margin: var(--pph-top, 58px) 0 0; padding: 0; border: 0;
+}
+.pph .pph-h.pph-h {
+  grid-column: 1; grid-row: 1; min-width: 0; margin: 0; padding: 0; font: 400 30px/1.15 var(--sp-type) !important;
+  letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none;
+}
+.pph .pph-h:focus { outline: none; }
+.pph .pph-l.pph-l {
+  grid-column: 1; grid-row: 2; margin: 0; padding: 0; font: 400 15px/1.4 var(--sp-serif) !important; letter-spacing: 0 !important;
+  color: #4a3f38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pph .pph-a { grid-column: 2; grid-row: 1 / 3; align-self: center; position: relative; }
+.pph .pph-b.pph-b {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; margin: 0; border: 0; border-radius: 8px;
+  background: var(--sp-anthracite); box-shadow: none; color: #fff; font: 600 14.5px/1 var(--sp-serif) !important;
+  letter-spacing: 0 !important; white-space: nowrap; cursor: pointer;
+}
+.pph .pph-b:hover { background: #1f2c40; }
+.pph .pph-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+@media (max-width: 1099px) { .pph .pph-l.pph-l { white-space: normal; } }

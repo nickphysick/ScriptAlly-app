@@ -1,16 +1,16 @@
 /*
  * Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, the Materials tab) — the page and its shelves.
  * Sizes and colours are the reference's (`.sheet`, `.mh`, `.shelf`, `.sh`, `.sh-b`, `.cnt`, `.chev`, `.b2`, `.grid`,
- * `.vr`, `.li`, `.use`, `.seg`, `.lnk`). The page's plain header is materials/MaterialsPageHeader (`.mph`), as on Query letters.
+ * `.vr`, `.li`, `.use`, `.seg`, `.lnk`). The page's plain header is shell/PlainPageHeader (`.pph`) since Materials fixes v2.
  * ⚠️ BRAND FONTS: brand.tsx forces h1/h2/h3 and bare spans with !important, so the heading and every span that sets a
  *    face here names it with !important under two classes.
  */
 .msh { position: relative; padding-top: 28px; padding-bottom: 120px; color: var(--sp-ink); }
-.msh .mph { margin-bottom: 28px; }
+/* Materials fixes v2 (A1): the plain header is shell/PlainPageHeader (`.pph`, Submission packages' size) */
+.msh .pph { margin-bottom: 40px; }
 
 /* the "+ Add material" menu */
 .msh .msh-addw { position: relative; }
-.msh .msh-addw > .mph-b { cursor: pointer; }
 .msh .msh-pick { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: 280px; padding: 6px; background: #fff; color: var(--sp-ink); border-radius: 12px; box-shadow: 0 0 0 1px rgba(28, 19, 15, .12), 0 18px 36px -16px rgba(28, 19, 15, .4); }
 .msh .msh-pick button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 40px; padding: 9px 10px; border: 0; border-radius: 8px; background: none; text-align: left; font: 600 15px/1.2 var(--sp-serif); color: var(--sp-ink); cursor: pointer; }
 .msh .msh-pick button:hover, .msh .msh-pick button:focus-visible { background: #faf6f1; }
@@ -19,7 +19,7 @@
 
 /* a shelf */
 .msh .msh-shelf { padding: 22px 0; border-top: 1px solid #d8cfc2; scroll-margin-top: 16px; }
-.msh .mph + .msh-shelf { border-top: 0; padding-top: 0; }
+.msh .pph + .msh-shelf { border-top: 0; padding-top: 0; }
 .msh .msh-sh { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 0; }
 .msh .msh-sh .msh-sp { flex: 1; }
 .msh .msh-h2.msh-h2 { margin: 0; font: 400 32px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
