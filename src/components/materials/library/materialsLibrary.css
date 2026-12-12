@@ -7,7 +7,9 @@
  */
 .msh { position: relative; padding-top: 28px; padding-bottom: 120px; color: var(--sp-ink); }
 /* Materials fixes v2 (A1): the plain header is shell/PlainPageHeader (`.pph`, Submission packages' size) */
-.msh .pph { margin-bottom: 40px; }
+/* this page's root sits 28px lower in the stage than Submission packages' (its sheet has 28 of top padding that
+   Packages' has not), so its header starts 28 nearer: the titles then share one top in the window (MFX2 H) */
+.msh .pph { --pph-top: 30px; margin-bottom: 40px; }
 
 /* the "+ Add material" menu */
 .msh .msh-addw { position: relative; }
