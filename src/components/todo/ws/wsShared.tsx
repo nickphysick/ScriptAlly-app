@@ -138,7 +138,7 @@ export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: numb
 /**
  * Tasks overview v1 — THE PILES, IN THE PILES' ORDER (the rail's: Agents are waiting, Nudges, Gone quiet, Your tasks,
  * Housekeeping), each with its tasks in the list's order; only the piles with anything in them. The Overview's sections
- * and the To-do list's breakdown bar both read it.
+ * read it (the To-do list's breakdown bar, its other reader, went in To-do denser list v1).
  */
 export function pilesInOrder(catSections: readonly { id: string; tasks: WsTask[] }[]): { id: WsGroupId; name: string; tasks: WsTask[] }[] {
   const byId = new Map(catSections.map((s) => [s.id, s.tasks]));

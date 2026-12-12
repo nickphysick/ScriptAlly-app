@@ -241,11 +241,11 @@ for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
     await page.waitForTimeout(300);
     const uncapped = (await todoFrame(page)).ws!.h;
     out[`B2 ${at}`] = { ws: f.ws, uncapped, innerH: f.innerH }; save();
-    /* RE-POINTED (To-do workspace v2 · A1): the risen workspace's cap is 778 + the 70.5 rise; folded to the rail, 744 */
-    expect(f.ws!.h).toBeLessThanOrEqual(f.rail ? 744 : 848.5);
+    /* RE-POINTED (To-do workspace v2 · A1): the risen workspace's cap is 778 + the 44 rise (To-do denser list v1; it was 70.5); folded to the rail, 744 */
+    expect(f.ws!.h).toBeLessThanOrEqual(f.rail ? 744 : 822);
     expect(f.ws!.h).toBeLessThanOrEqual(uncapped + 0.5);
     if (vp.width === 3425) {
-      expect(uncapped, "the cap is what holds it: the built rule alone is taller").toBeGreaterThan(848.5);
+      expect(uncapped, "the cap is what holds it: the built rule alone is taller").toBeGreaterThan(822);
       expect(f.ws!.rectBottom).toBeLessThan(f.innerH);
     }
   });
@@ -253,42 +253,17 @@ for (const vp of [...SIZES, { width: 1280, height: 800 }]) {
 
 for (const vp of SIZES) {
   const at = `${vp.width}x${vp.height}`;
-  test(`C1 the breakdown bar · ${at}`, async ({ page }) => {
+  /* RE-POINTED (To-do denser list v1): the breakdown bar, its filter and "Showing … only" are gone; the full checks are
+     tests/e2e/todoDenserList.measure.ts (D1, D2) */
+  test(`C1 no breakdown bar · ${at}`, async ({ page }) => {
     await openRoute(page, "/todo", vp);
-    await page.locator(`${TODO} [data-tws="pbar"]`).first().waitFor({ state: "visible", timeout: 30_000 });
-    const bar = await page.evaluate(() => {
+    await page.locator(`${TODO} [data-tws="desk-title"]`).first().waitFor({ state: "visible", timeout: 30_000 });
+    const got = await page.evaluate(() => {
       const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
-      const b = root.querySelector<HTMLElement>('[data-tws="pbar"]')!;
-      const segs = [...b.querySelectorAll<HTMLElement>("[data-pile]")].map((x) => ({ id: x.dataset.pile!, w: x.getBoundingClientRect().width, h: x.getBoundingClientRect().height, label: x.getAttribute("aria-label"), n: Number(/, (\d+)$/.exec(x.getAttribute("aria-label") ?? "")?.[1]) }));
-      return { w: b.getBoundingClientRect().width, gap: parseFloat(getComputedStyle(b).columnGap) || 0, segs,
-        groups: [...root.querySelectorAll<HTMLElement>("[data-tjl]")].map((x) => x.dataset.tjl) };
+      return { bar: !!root.querySelector('[data-tws="pbar"]'), showing: !!root.querySelector('[data-tws="showing"]'), row: !!root.querySelector('[data-tws="group-row"]') };
     });
-    const total = bar.segs.reduce((a, x) => a + x.n, 0), room = bar.w - bar.gap * (bar.segs.length - 1);
-    const off = bar.segs.map((x) => ({ id: x.id, want: Math.round((room * x.n / total) * 10) / 10, got: Math.round(x.w * 10) / 10 }));
-    await page.locator(`${TODO} [data-tws="pbar"] [data-pile="nudge"]`).click();
-    await page.waitForTimeout(400);
-    const filtered = await page.evaluate(() => {
-      const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
-      return { groups: [...root.querySelectorAll<HTMLElement>("[data-tjl]")].map((x) => x.dataset.tjl), showing: root.querySelector('[data-tws="showing"]')?.textContent ?? null,
-        on: [...root.querySelectorAll<HTMLElement>('[data-tws="pbar"] [data-on]')].map((x) => x.dataset.pile), dim: getComputedStyle(root.querySelector('[data-tws="pbar"] [data-pile="wait"]')!).opacity };
-    });
-    await page.locator(`${TODO} [data-tws="show-all"]`).click();
-    await page.waitForTimeout(400);
-    const back = await page.evaluate(() => {
-      const root = [...document.querySelectorAll<HTMLElement>('[data-tws="page"]')].find((e) => !e.matches('[data-tov="page"]') && e.getBoundingClientRect().width > 0)!;
-      return { groups: [...root.querySelectorAll<HTMLElement>("[data-tjl]")].map((x) => x.dataset.tjl), showing: !!root.querySelector('[data-tws="showing"]') };
-    });
-    out[`C1 ${at}`] = { bar, off, filtered, back }; save();
-    expect(bar.segs.length, "a segment per pile with anything in it").toBe(5);
-    for (const x of bar.segs) expect(x.h).toBe(12);
-    for (const o of off) expect(Math.abs(o.got - o.want), `${o.id}: ${o.got} vs ${o.want}`).toBeLessThanOrEqual(2);
-    expect(bar.segs.map((x) => x.label)).toEqual(expect.arrayContaining([expect.stringMatching(/^Show only Nudges, \d+$/)]));
-    expect(filtered.groups).toEqual(["nudge"]);
-    expect(filtered.showing).toBe("Showing Nudges only · Show all");
-    expect(filtered.on).toEqual(["nudge"]);
-    expect(Number(filtered.dim)).toBeLessThan(1);
-    expect(back.groups.length).toBe(5);
-    expect(back.showing).toBe(false);
+    out[`C1 ${at}`] = got; save();
+    expect(got).toEqual({ bar: false, showing: false, row: false });
   });
 
   test(`C2 the place in the queue · ${at}`, async ({ page }) => {

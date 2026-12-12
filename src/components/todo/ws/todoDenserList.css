@@ -1,0 +1,45 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * To-do denser list v1 (design-refs/todo-denser-list-v1) — more rows in view. 768px wide and up only; nothing below
+ * changes. Loaded after todoWorkspace2.css. The To-do list only (`.tws56:not(.tov)`): the Overview keeps its own headings.
+ *
+ * 1 · The breakdown bar and its "Showing … only" line are gone (TodoWorkspace.tsx), and the gap they took with them.
+ * 2 · Group is an icon in the tabs row (WsTrayHead55.tsx `WsGroupIcon`); the "Group:" row and its gap are gone. The
+ *     groups start 10px under the tabs row. The built menu hangs under the icon, its right edge at the icon's.
+ * 3 · Slim group headers: the band 30px, open and shut, padding 0 10px 0 12px, 9px between its parts; the count 15px
+ *     typewriter, the name 14.5px serif semibold, the chevron 13px. Colours, chevron and fold as built. The card's corners
+ *     10px, 8px between cards. Rows unchanged.
+ * 4 · The title 22px typewriter; the header's padding 8px 2px 6px, so 38px tall (todoWorkspace2.css `--tw2-hd`, which
+ *     the desk's rise reads: the desk still starts 4px under the header's top, and the list takes the height it gains).
+ */
+@media (min-width: 768px) {
+  /* 2 · the Group icon and its menu */
+  .tws .tws-gic { position: relative; display: flex; }
+  .tws .tws-gic > .tws55-menu { top: 36px; right: 0; left: auto; }
+  /* the tabs row holds on one line at the narrowest list (340px: 316px inside): below 360px inside, the built 16px gaps
+     between the tabs and before the icons close to 10px and 8px. Wider, it is exactly as built. */
+  .tws.tws56:not(.tov) .tws-tray .tws55-th { container-type: inline-size; container-name: tws-th; }
+  @container tws-th (max-width: 360px) {
+    .tws .tws55-head { gap: 8px; }
+    .tws .tws55-tabs { gap: 10px; }
+  }
+
+  /* 2 · the groups start 10px under the tabs row; 3 · 8px between group cards */
+  .tws.tws56:not(.tov) .tws-tray .tws-tl > .tjl-tray { margin-top: 8px; }
+  .tws.tws56:not(.tov) .tws-tray .tws-tl > .tjl-tray:first-child { margin-top: 10px; }
+
+  /* 3 · slim group headers */
+  .tws.tws56:not(.tov) .tjl-tray { border-radius: 10px; }
+  .tws.tws56:not(.tov) .tjl-tray .tws-gb, .tws.tws56:not(.tov) .tjl-tray .tws-gb[data-band] {
+    height: 30px; padding: 0 10px 0 12px; gap: 9px; border-radius: 10px 10px 0 0;
+  }
+  .tws.tws56:not(.tov) .tjl-tray[data-shut] .tws-gb { border-radius: 10px; }
+  .tws.tws56:not(.tov) .tjl-tray .tws-gb b { font: 600 14.5px/1.2 var(--tw-serif); }
+  .tws.tws56:not(.tov) .tjl-tray .tws-gb em, .tws.tws56:not(.tov) .tjl-tray .tws-gb[data-band] em { padding: 2px 0 0; min-width: 0; font: normal 400 15px/1 var(--tw-type); }
+  .tws.tws56:not(.tov) .tjl-tray .tws-gb .tws-cv { font-size: 13px; line-height: 1; }
+  .tws.tws56:not(.tov) .tjl-tray > :last-child:is(.tws-ti, .tws-more, .tws-addt) { border-radius: 0 0 10px 10px; }
+
+  /* 4 · the small title: the shared sheet's `tph--solo` (tasksPlainHeader.css), which only this page uses */
+}

@@ -4,7 +4,7 @@
  *
  * To-do workspace v2 (design-refs/todo-workspace-v2) — 768px wide and up only; nothing below changes. Loaded last.
  *
- * A1 · THE DESK RISES BESIDE THE TITLE. The header is the title alone (`tph--solo`, tasksPlainHeader.css: 64.5px tall,
+ * A1 · THE DESK RISES BESIDE THE TITLE. The header is the title alone (`tph--solo`; 38px tall since To-do denser list v1,
  *      10px above the list), as wide as the list column (`--tph-w`, the workspace grid's own list column). The workspace
  *      is lifted by `--tw2-rise` (the header's height and its 10px, less 4px), and the list is put back down by the same
  *      amount, so the list stays under the title and the desk (bar, questions, footer, card panel) starts 4px under the
@@ -17,7 +17,7 @@
  */
 .tw2-foot { display: none; }
 @media (min-width: 768px) {
-  .tws.tws56:not(.tov) { --tw2-hd: 64.5px; --tw2-gap: 10px; --tw2-rise: calc(var(--tw2-hd) + var(--tw2-gap) - 4px); --tph-w: clamp(340px, 29%, 396px); }
+  .tws.tws56:not(.tov) { --tw2-hd: 38px; --tw2-gap: 10px; --tw2-rise: calc(var(--tw2-hd) + var(--tw2-gap) - 4px); --tph-w: clamp(340px, 29%, 396px); }
   .tws.tws56:not(.tov):has(> .tws-ws:is([data-slim], [data-rail])) { --tph-w: auto; }
 
   .tws.tws56:not(.tov):not([data-tj-fold]) > .tws-ws.tws-ws:not([data-slim]):not([data-rail]) {
