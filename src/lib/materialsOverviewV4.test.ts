@@ -26,8 +26,8 @@ describe("which state shows — day one until the first logged query", () => {
 });
 
 describe("the header's line", () => {
-  it("names the book, or says where things will live", () => {
-    expect(overviewLine("Murphy's Day Out")).toBe("Everything saved for Murphy's Day Out");
+  it("names no book (Materials fixes v2: the container under it does), or says where things will live", () => {
+    expect(overviewLine("Murphy's Day Out")).toBe("Everything you send to agents");
     expect(overviewLine(null)).toBe(OVERVIEW_LINE_NONE);
     expect(OVERVIEW_LINE_NONE).toBe("Everything you send to agents will live here");
   });

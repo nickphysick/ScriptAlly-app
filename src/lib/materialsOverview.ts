@@ -348,7 +348,9 @@ export function overviewMode(ms: Pick<Manuscript, "id"> | null, queries: readonl
 }
 export const OVERVIEW_LINE_NONE = "Everything you send to agents will live here";
 /** the line under the header's title */
-export const overviewLine = (title: string | null | undefined): string => (title ? `Everything saved for ${title}` : OVERVIEW_LINE_NONE);
+/** Materials fixes v2 (A5): the navy header no longer names the book (the manuscript container under it does) */
+export const OVERVIEW_LINE = "Everything you send to agents";
+export const overviewLine = (title: string | null | undefined): string => (title ? OVERVIEW_LINE : OVERVIEW_LINE_NONE);
 
 /* ══ v4 Phase 3 · up and running ═══════════════════════════════════════════════════════════════════════════════
    What is in use, the in-use card, Most used, Not in use and the missing counts. Every reader is the one its own page

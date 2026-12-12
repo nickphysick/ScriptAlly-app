@@ -281,10 +281,10 @@ describe("materials overview v4 — the header", () => {
     expect(h).toContain('src="/images/packages/packages-hero-boxes.png"');
     expect(h).not.toContain("art-phk");
   });
-  it("up and running: the book's line, + Add material and How everything comes together", () => {
+  it("up and running: the line, + Add material and How everything comes together", () => {
     setActiveManuscript();
     const h = head(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
-    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">Everything you send to agents<");
     expect(h).toContain(">+ Add material<");
     expect(h).toContain(`>${HOW_BUTTON}<`);
     expect(h).not.toContain(BACK_BUTTON);
@@ -292,7 +292,7 @@ describe("materials overview v4 — the header", () => {
   it("day one with a manuscript: the line and + Add material, no How button", () => {
     setActiveManuscript();
     const h = head(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }));
-    expect(h).toContain("Everything saved for The Smoke Test");
+    expect(h).toContain(">Everything you send to agents<");
     expect(h).toContain(">+ Add material<");
     expect(h).not.toContain(HOW_BUTTON);
   });
@@ -471,5 +471,35 @@ describe("materials overview v4 — the navigator's panel selector", () => {
       for (const a of alts) expect(a.endsWith(`[data-mov="${id}"]`), a).toBe(true);
     }
     expect(src).toMatch(/querySelector<HTMLElement>\(panelOf\(id\)\)/);
+  });
+});
+
+// ── A5 ── Materials fixes v2: the manuscript container under the navy header, in every state
+import { MS_NONE_TITLE, MS_NONE_LINE, OPEN_MANUSCRIPT } from "./MaterialsOverviewPage";
+describe("materials fixes v2 — the manuscript container (A5)", () => {
+  const card = (html: string) => html.slice(html.indexOf('data-mov="ms-card"'), html.indexOf('data-mov="tiles"'));
+  it("no manuscript: No manuscript yet, its line, a hatched cover and + Add your manuscript, the tiles inside", () => {
+    const html = renderPage(<MaterialsOverviewPage />, "/materials");
+    const c = card(html);
+    expect(c).toContain(`>${MS_NONE_TITLE}<`);
+    expect(c).toContain(MS_NONE_LINE.replace("’", "’"));
+    expect(c).toContain('class="mov-msc-cv is-e"');
+    expect(c).toContain(`>${ADD_MANUSCRIPT}<`);
+    expect(html.indexOf('data-mov="tiles"')).toBeGreaterThan(html.indexOf('data-mov="ms-card"'));
+    expect(html).toContain(">Everything you send to agents will live here<");
+  });
+  it("a manuscript, day one and up and running: the cover, the title, by the author, the facts and Open manuscript", () => {
+    setActiveManuscript();
+    for (const html of [renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }), renderPageSeeded(<MaterialsOverviewPage />, "/materials")]) {
+      const c = card(html);
+      expect(c).toContain('data-mov="ms-cover">The Smoke Test<');
+      expect(c).toContain('data-mov="ms-title">The Smoke Test<');
+      expect(c).toContain(">by Nick Physick<");
+      expect(c).toMatch(/data-mov="ms-facts"><span>[^<]+<\/span><span>[^<]+<\/span><span>[\d,]+ words<\/span><span>[^<]+<\/span>/);
+      expect(c).toContain(`>${OPEN_MANUSCRIPT}<`);
+      /* the navy header no longer names the book */
+      const navy = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="ms-card"'));
+      expect(navy).not.toContain("The Smoke Test");
+    }
   });
 });
