@@ -17,6 +17,17 @@
 - Submission packages (`/queries/packages`, desktop): v68 (8 Dec, branch `submission-packages-v68`, NOT merged) — the page rebuilt clean: h1 "Submission packages" with a line under it, "My packages" over the Live / Retired tabs, one workspace card (a list of cards beside the open package, whose 96px sand header carries the hawk and labelled buttons), Package performance restyled; dev serves it via `dev/line2-vv14-pk68` (`index-wX3W9U2k.js`; the dev-line names restart as `line2` — the old scheme passed GitHub's 255-byte ref limit). See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
 
+## Materials tabs v1.1 and the journey's checks (12 Dec 2026; branch `materials-tabs-v1-1`, NOT merged; run logs reports/materials-tabs-v1-1/)
+
+- **Tab labels never wrap.** The type is 16px, with 14px side padding and 8px between icon, label and pill. The four fit on one row at 1288 (852 of 880px).
+  - The tabs no longer shrink.
+  - ⚠️ The bar needs `contain: inline-size`. Without it, unshrinkable tabs widen the page's column, and the sheet clips the overflow, so every scroll-width reading stays 0. MTB1 W now checks that the bar stays inside the stage.
+  - At 1100 and 900 the bar scrolls by 115px and 265px.
+- **The journey's checks are restored** as tests/e2e/materialsJourney.measure.ts, from materialsOverview.measure.ts, without its tile and card parts. They cover lines, trunk, clipping and targets; motion timing; the navigator; the loading skeleton.
+  - Run on two day-one books, and on the "How everything comes together" view of two running ones (the How button still exists).
+  - Clipping and targets now read the journey only.
+  - The navigator stays hidden while the day-one list is in view.
+
 ## Materials tabs v1 and Overview v5.1 (12 Dec 2026; ref design-refs/materials-overview-v5/, the Materials tab's `.mtab`, `.shelf.tabd`, `layA()`; report reports/materials-tabs-v1/REPORT.md; branch `materials-tabs-v1`, NOT merged)
 
 - **The tabs.** A tablist under the plain header: Query letters, Comparable titles, Synopses, Supplementary materials, each with its icon, name and count pill. The selected tab has a 3px navy rule and a navy pill.

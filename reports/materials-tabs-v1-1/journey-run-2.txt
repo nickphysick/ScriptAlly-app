@@ -1,0 +1,43 @@
+✓ 4338 modules transformed.
+✓ built in 19.54s
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (18.2s)
+[MOV] fixture: wrote 344
+[MOV] db60-pre 1512: day-one, settled in 49ms
+[MOV-SELF] M1: M1 2-fan top @795.00 → the panel's centre line: dx 3.00 dy 0.00 | M1 2-fan bottom @795.00 → its box: dx 3.00 dy 0.00
+[MOV-SELF] M2: M2 trunk 2-s ends 6.00px from the panel below
+[MOV-SELF] M3 clipped: M3 clipped: mov-xc-n 115×29 in 20×29
+[MOV-SELF] M3 overlap: M3 overlap in s3: mov-pn-tx × mov-pn-art (212.00×223.19)
+[MOV-SELF] M4: M1 3-down top @792.00 → its box: dx 0.01 dy 100.00 | M3 clipped: mov-ms 112×659 in 12×12
+[MOV-SELF] M5: M5 the navigator covers content by 26.00px
+[MOV-SELF] S1: S1 not side by side: art 1298.00 | text 286.00–1298.00 | card 286.00 | S1 not one row: the three share -168.69px of height
+[MOV-SELF] M3 overlap: M3 overlap in s5: mov-q5-m × mov-pn-art (200.00×250.00) | M3 overlap in s5: mov-q5-r × mov-pn-art (200.00×44.00)
+[MOV-SELF] S5: M3 clipped: B 146×25 in 30×25 | S5 cut: "Marcus Okafor" 146×25 in 30×25
+  ✓  2 [measure] › tests/e2e/materialsJourney.measure.ts:242:1 › MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, an overlap, a small button (5.1s)
+[MOV] db60-pre 1512: day-one, settled in 31ms
+[MOV-T] day-one 1512: s1 672ms (start 21px in) · s2 699ms (start 24px in) · ss 633ms (start 24px in) · s3 678ms (start 36px in) · s4 698ms (start 36px in) · s5 667ms (start 24px in)
+[MOV] cv25-ms-empty 1512: day-one, settled in 38ms
+[MOV-T] day-one-ms 1512: s1 666ms (start 17px in) · s2 698ms (start 24px in) · ss 632ms (start 24px in) · s3 678ms (start 36px in) · s4 698ms (start 36px in) · s5 664ms (start 24px in)
+[MOV] seed-ms-1 1512: running, settled in 38ms
+[MOV-T] how 1512: s1 694ms (start at load) · s2 699ms (start 30px in) · ss 651ms (start 24px in) · s3 698ms (start 36px in) · s4 699ms (start 36px in) · s5 566ms (start 18px in)
+[MOV] busy-ms 1512: running, settled in 35ms
+[MOV-T] how-busy 1512: s1 856ms (start at load) · s2 686ms (start 36px in) · ss 646ms (start 24px in) · s3 699ms (start 42px in) · s4 696ms (start 36px in) · s5 577ms (start 18px in)
+[MOV] db60-pre 1280: day-one, settled in 43ms
+[MOV-T] day-one 1280: s1 677ms (start 18px in) · s2 699ms (start 24px in) · ss 650ms (start 30px in) · s3 697ms (start 42px in) · s4 699ms (start 36px in) · s5 666ms (start 24px in)
+[MOV] cv25-ms-empty 1280: day-one, settled in 33ms
+[MOV-T] day-one-ms 1280: s1 692ms (start 18px in) · s2 699ms (start 24px in) · ss 649ms (start 30px in) · s3 680ms (start 42px in) · s4 699ms (start 36px in) · s5 665ms (start 24px in)
+[MOV] seed-ms-1 1280: running, settled in 25ms
+[MOV-T] how 1280: s1 660ms (start at load) · s2 698ms (start 36px in) · ss 650ms (start 30px in) · s3 693ms (start 48px in) · s4 697ms (start 36px in) · s5 564ms (start 18px in)
+[MOV] busy-ms 1280: running, settled in 29ms
+[MOV-T] how-busy 1280: s1 683ms (start at load) · s2 697ms (start 30px in) · ss 650ms (start 30px in) · s3 687ms (start 42px in) · s4 697ms (start 36px in) · s5 566ms (start 18px in)
+[MOV] db60-pre 1512: day-one, settled in 44ms
+[MOV-T] focus in s4: s1 true 1 · s2 true 1 · ss true 1 · s3 true 1 · s4 true 1
+[MOV] db60-pre 1512: day-one, settled in 55ms
+[MOV-T] motion stripped: clean
+[MOV] db60-pre 1512: day-one, settled in 40ms
+[MOV-T] planted 2s: s1 2267 · s2 2267 · ss 2417 · s3 2278 · s4 2283 · s5 2283
+  ✓  3 [measure] › tests/e2e/materialsJourney.measure.ts:370:1 › MOV-T motion on: each panel starts as its top edge enters and is final within 0.9s; a planted 2s delay is caught (1.9m)
+[MOV-HOLD] 1 listen request(s) held 14s; from the shell: (24ms) loading
+[MOV-HOLD] planted Day-one words seen: No queries yet
+[MOV] restore: removed 344
+  ✓  4 [measure] › tests/e2e/materialsJourney.measure.ts:423:1 › MOV-HOLD queries, packages and versions held past the 6s net: the skeleton, never Day one (13.4s)
+  9 passed (6.8m)

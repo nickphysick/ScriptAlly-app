@@ -11,6 +11,8 @@
  *      Synopses selects the Synopses tab and opens its journey; the tab bar's left and right edges on the header's,
  *      and the header where Submission packages' is (the margins); no sideways page scroll.
  *   N  at 1100: no sideways page scroll; the bar scrolls within itself if the four do not fit.
+ *   W  (v1.1) at 1288, 1440 and 1680: every tab's label one line high, all four tabs on one row, the bar not scrolling
+ *      (all four fit); the tab's type 16px, 14px side padding, 8px between icon, label and pill.
  *   L  the Overview's links (seed-ms-1 and the other harness books): each list row for a Materials type, and one
  *      sidebar row of each type found, land on that type's tab.
  *   Z  no manuscript (a fresh account): the Overview at 1288 — "+ Add your manuscript" and the six dimmed rows; a
@@ -312,3 +314,56 @@ test("Z · no manuscript: the Overview at 1288", async ({ page }) => {
     void ms; void six;
   });
 });
+
+test("W · v1.1: one line, one row at 1288, 1440 and 1680", async ({ page }) => {
+  const readW = () => page.evaluate(() => {
+    const bar = [...document.querySelectorAll<HTMLElement>('[data-msh="tabs"]')].find((e) => e.offsetParent)!;
+    const tabs = [...bar.querySelectorAll<HTMLElement>('[role="tab"]')].map((t) => {
+      const lab = t.querySelector<HTMLElement>(".msh-tab-n")!, cs = getComputedStyle(t), ls = getComputedStyle(lab);
+      const lh = parseFloat(ls.lineHeight) || parseFloat(ls.fontSize);
+      const b = t.getBoundingClientRect();
+      return { k: t.dataset.k, top: Math.round(b.top * 10) / 10, w: Math.round(b.width * 10) / 10, labelH: lab.getBoundingClientRect().height, lines: Math.round(lab.getBoundingClientRect().height / lh),
+        font: ls.fontSize, pad: `${cs.paddingLeft} ${cs.paddingRight}`, gap: cs.columnGap };
+    });
+    const stage = document.querySelector<HTMLElement>("#app-stage-scroll")!.getBoundingClientRect();
+    const sheet = bar.closest<HTMLElement>('[data-msh="page"]')!.parentElement!.getBoundingClientRect();
+    const br = bar.getBoundingClientRect();
+    /* the bar inside the stage and inside the page's own box (an overflow the sheet clips reads 0 on every scroll width) */
+    const inside = br.right <= Math.min(stage.right, sheet.right) + 0.5 && br.left >= Math.max(stage.left, sheet.left) - 0.5;
+    return { tabs, inside, barRight: br.right, stageRight: stage.right, sheetRight: sheet.right, barW: bar.clientWidth, barScroll: bar.scrollWidth - bar.clientWidth, used: Math.round(tabs.reduce((n, t) => n + t.w, 0) + 6 * (tabs.length - 1)) };
+  });
+  const oneLine = (r: Awaited<ReturnType<typeof readW>>) => r.tabs.every((t) => t.lines === 1);
+  const oneRow = (r: Awaited<ReturnType<typeof readW>>) => r.inside && r.tabs.length === 4 && r.tabs.every((t) => Math.abs(t.top - r.tabs[0].top) <= 0.5) && r.barScroll <= 0;
+  const sizes = (r: Awaited<ReturnType<typeof readW>>) => r.tabs.every((t) => t.font === "16px" && t.pad === "14px 14px" && t.gap === "8px");
+  for (const w of [1288, 1440, 1680]) {
+    await open(page, "/materials/library", w);
+    await settleTabs(page);
+    const r = await readW();
+    out[`W @${w}`] = r;
+    check(`W every tab one line high @${w}`, oneLine(r), r.tabs.map((t) => [t.k, t.labelH, t.lines]));
+    check(`W all four on one row, the bar not scrolling @${w}`, oneRow(r), [r.tabs.map((t) => t.top), r.barW, r.used, r.barScroll]);
+    check(`W 16px labels, 14px side padding, 8px gaps @${w}`, sizes(r), r.tabs.map((t) => [t.font, t.pad, t.gap]));
+    await page.screenshot({ path: `${DIR}/shots/v11-tabs-${w}.png`, clip: { x: 0, y: 0, width: w, height: 420 } });
+    if (w === 1288) {
+      /* the breaks: a label made to wrap, and four tabs too wide to fit (they may not shrink now) */
+      await style(page, `${PAGE} .msh-tabs .msh-tab-n { white-space: normal !important; display: inline-block; width: 60px; }`);
+      sham("one line (a label made to wrap)", oneLine(await readW()));
+      await unstyle(page);
+      await style(page, `${PAGE} .msh-tabs [role="tab"] { min-width: 260px !important; }`);
+      sham("one row, no scroll (four 260px tabs)", oneRow(await readW()));
+      await unstyle(page);
+      await style(page, `${PAGE} .msh-tabs [role="tab"] { font-size: 17px !important; }`);
+      sham("the sizes (17px type)", sizes(await readW()));
+      await unstyle(page);
+    }
+  }
+  /* below where they fit: the bar scrolls, the page does not (1100, and 900 if 1100 still fits) */
+  for (const w of [1100, 900]) {
+    await open(page, "/materials/library", w);
+    await settleTabs(page);
+    const r = await readW(), t = await readTabs(page);
+    out[`W @${w}`] = { ...r, hScroll: t.hScroll };
+    check(`W @${w}: labels still one line; ${r.barScroll > 0 ? "the bar scrolls within itself" : "the four still fit"}, inside the stage; the page does not scroll`, r.inside && oneLine(r) && ok.noSideways(t) && (r.barScroll > 0 || oneRow(r)), [r.barW, r.used, r.barScroll, r.barRight, r.stageRight, r.sheetRight, t.hScroll]);
+  }
+});
+

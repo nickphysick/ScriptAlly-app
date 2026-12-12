@@ -21,16 +21,21 @@
 .msh .msh-pick b { font: inherit !important; }
 
 /* Materials tabs v1 — the tab bar (the ref's `.mtab`): 34 below the header (its 40 less the ref's 6), a 1px hairline,
-   34 to the panel. Each tab 52 tall; its label may wrap to two lines to let the four fit (as the ref does at 1288);
-   narrower than that, the bar scrolls sideways within itself and the page never does. */
+   34 to the panel. Each tab 52 tall.
+   v1.1 (Nick, 12 Dec): a label NEVER wraps; the tabs are tightened so the four sit on one row at 1288 (16px labels,
+   14px side padding, 8px between icon, label and pill). Narrower than they fit, the bar scrolls sideways within itself
+   and the page never does. */
 .msh .msh-tabs {
   display: flex; gap: 6px; margin: -6px 0 34px; padding: 0; border-bottom: 1px solid #d8cfc2;
   overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+  /* v1.1: the tabs no longer shrink, so without this the bar's content would widen the page's column (and be clipped by
+     the sheet) instead of scrolling: the bar takes its width from the column, never from its tabs */
+  contain: inline-size;
 }
 .msh .msh-tabs [role="tab"] {
-  flex: 0 1 auto; display: inline-flex; align-items: center; gap: 10px; height: 52px; margin: 0; padding: 0 18px;
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 52px; margin: 0; padding: 0 14px; white-space: nowrap;
   border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; cursor: pointer; color: #5b4f47;
-  font: 600 17px/1 var(--sp-serif) !important; letter-spacing: 0 !important; text-align: center;
+  font: 600 16px/1 var(--sp-serif) !important; letter-spacing: 0 !important; text-align: center;
 }
 .msh .msh-tabs .msh-tab-n.msh-tab-n { font: inherit !important; }
 .msh .msh-tabs [role="tab"] svg { flex: none; width: 17px; height: 17px; }

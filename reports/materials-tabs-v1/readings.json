@@ -111,7 +111,7 @@
    "detail": "/materials"
   },
   {
-   "lock": "T + Add material \u2192 Synopses: its tab selected and New synopsis open @1288",
+   "lock": "T + Add material → Synopses: its tab selected and New synopsis open @1288",
    "ok": true,
    "detail": "[[\"synopses\"],\"#synopses\",1]"
   },
@@ -191,7 +191,7 @@
    "detail": "/materials"
   },
   {
-   "lock": "T + Add material \u2192 Synopses: its tab selected and New synopsis open @1680",
+   "lock": "T + Add material → Synopses: its tab selected and New synopsis open @1680",
    "ok": true,
    "detail": "[[\"synopses\"],\"#synopses\",1]"
   },
@@ -203,15 +203,15 @@
   {
    "lock": "N the bar scrolls sideways within itself (overflow-x auto), on the header's edges @1100",
    "ok": true,
-   "detail": "[\"auto\",0,{\"l\":217.5,\"r\":966.53125,\"t\":259.5,\"b\":312.5,\"w\":749.03125},{\"l\":217.5,\"r\":966.53125,\"t\":164,\"b\":225.5,\"w\":749.03125}]"
+   "detail": "[\"auto\",115,{\"l\":217.5,\"r\":954.5,\"t\":259.5,\"b\":312.5,\"w\":737},{\"l\":217.5,\"r\":954.5,\"t\":164,\"b\":225.5,\"w\":737}]"
   },
   {
    "lock": "N four tabs too wide: the bar scrolls, the page does not @1100",
    "ok": true,
-   "detail": "[22,{\"doc\":0,\"stage\":0,\"page\":0}]"
+   "detail": "[881,{\"doc\":0,\"stage\":0,\"page\":0}]"
   },
   {
-   "lock": "L list row letters \u2192 the letters tab @1288",
+   "lock": "L list row letters → the letters tab @1288",
    "ok": true,
    "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
   },
@@ -221,57 +221,57 @@
    "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
   },
   {
-   "lock": "L list row comps \u2192 the comps tab @1288",
+   "lock": "L list row comps → the comps tab @1288",
    "ok": true,
    "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
   },
   {
-   "lock": "L list row synopsis \u2192 the synopses tab @1288",
+   "lock": "L list row synopsis → the synopses tab @1288",
    "ok": true,
    "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
   },
   {
-   "lock": "L list row extras \u2192 the supplementary tab @1288",
+   "lock": "L list row extras → the supplementary tab @1288",
    "ok": true,
    "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
   },
   {
-   "lock": "L list row letters \u2192 the letters tab @1680",
+   "lock": "L list row letters → the letters tab @1680",
    "ok": true,
    "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
   },
   {
-   "lock": "L list row comps \u2192 the comps tab @1680",
+   "lock": "L list row comps → the comps tab @1680",
    "ok": true,
    "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
   },
   {
-   "lock": "L list row synopsis \u2192 the synopses tab @1680",
+   "lock": "L list row synopsis → the synopses tab @1680",
    "ok": true,
    "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
   },
   {
-   "lock": "L list row extras \u2192 the supplementary tab @1680",
+   "lock": "L list row extras → the supplementary tab @1680",
    "ok": true,
    "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
   },
   {
-   "lock": "L sidebar row (letter, seed-ms-1, sent) \u2192 the letters tab",
+   "lock": "L sidebar row (letter, seed-ms-1, sent) → the letters tab",
    "ok": true,
    "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
   },
   {
-   "lock": "L sidebar row (synopsis, seed-ms-1, sent) \u2192 the synopses tab",
+   "lock": "L sidebar row (synopsis, seed-ms-1, sent) → the synopses tab",
    "ok": true,
    "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
   },
   {
-   "lock": "L sidebar row (supplementary, msv12-ms, sent) \u2192 the supplementary tab",
+   "lock": "L sidebar row (supplementary, msv12-ms, sent) → the supplementary tab",
    "ok": true,
    "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
   },
   {
-   "lock": "L sidebar row (comp, cv25-ms, sent) \u2192 the comps tab",
+   "lock": "L sidebar row (comp, cv25-ms, sent) → the comps tab",
    "ok": true,
    "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
   },
@@ -289,18 +289,88 @@
    "lock": "SHAM no manuscript (a row's line changed) (must read red)",
    "ok": true,
    "detail": ""
+  },
+  {
+   "lock": "W every tab one line high @1288",
+   "ok": true,
+   "detail": "[[\"letters\",16,1],[\"comps\",16,1],[\"synopses\",16,1],[\"supplementary\",16,1]]"
+  },
+  {
+   "lock": "W all four on one row, the bar not scrolling @1288",
+   "ok": true,
+   "detail": "[[259.5,259.5,259.5,259.5],880,852,0]"
+  },
+  {
+   "lock": "W 16px labels, 14px side padding, 8px gaps @1288",
+   "ok": true,
+   "detail": "[[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"]]"
+  },
+  {
+   "lock": "SHAM one line (a label made to wrap) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM one row, no scroll (four 260px tabs) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM the sizes (17px type) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "W every tab one line high @1440",
+   "ok": true,
+   "detail": "[[\"letters\",16,1],[\"comps\",16,1],[\"synopses\",16,1],[\"supplementary\",16,1]]"
+  },
+  {
+   "lock": "W all four on one row, the bar not scrolling @1440",
+   "ok": true,
+   "detail": "[[259.5,259.5,259.5,259.5],1032,852,0]"
+  },
+  {
+   "lock": "W 16px labels, 14px side padding, 8px gaps @1440",
+   "ok": true,
+   "detail": "[[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"]]"
+  },
+  {
+   "lock": "W every tab one line high @1680",
+   "ok": true,
+   "detail": "[[\"letters\",16,1],[\"comps\",16,1],[\"synopses\",16,1],[\"supplementary\",16,1]]"
+  },
+  {
+   "lock": "W all four on one row, the bar not scrolling @1680",
+   "ok": true,
+   "detail": "[[259.5,259.5,259.5,259.5],1272,852,0]"
+  },
+  {
+   "lock": "W 16px labels, 14px side padding, 8px gaps @1680",
+   "ok": true,
+   "detail": "[[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"],[\"16px\",\"14px 14px\",\"8px\"]]"
+  },
+  {
+   "lock": "W @1100: labels still one line; the bar scrolls within itself, inside the stage; the page does not scroll",
+   "ok": true,
+   "detail": "[737,852,115,954.5,1092,1092,{\"doc\":0,\"stage\":0,\"page\":0}]"
+  },
+  {
+   "lock": "W @900: labels still one line; the bar scrolls within itself, inside the stage; the page does not scroll",
+   "ok": true,
+   "detail": "[587,852,265,779.5,892,892,{\"doc\":0,\"stage\":0,\"page\":0}]"
   }
  ],
  "out": {
   "1100": {
    "bar": {
     "l": 217.5,
-    "r": 966.53125,
+    "r": 954.5,
     "t": 259.5,
     "b": 312.5,
-    "w": 749.03125
+    "w": 737
    },
-   "barScroll": 0,
+   "barScroll": 115,
    "barOverflow": "auto",
    "hScroll": {
     "doc": 0,
@@ -675,7 +745,271 @@
     "disabled": true,
     "line": "Once your manuscript is in"
    }
-  ]
- },
- "note": "N re-run alone after its forcing step was fixed (padding is held by the page's older button resets; min-width used instead)"
+  ],
+  "W @1288": {
+   "tabs": [
+    {
+     "k": "letters",
+     "top": 259.5,
+     "w": 183.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "comps",
+     "top": 259.5,
+     "w": 218.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "synopses",
+     "top": 259.5,
+     "w": 154.8,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "supplementary",
+     "top": 259.5,
+     "w": 276.9,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    }
+   ],
+   "inside": true,
+   "barRight": 1120,
+   "stageRight": 1280,
+   "sheetRight": 1280,
+   "barW": 880,
+   "barScroll": 0,
+   "used": 852
+  },
+  "W @1440": {
+   "tabs": [
+    {
+     "k": "letters",
+     "top": 259.5,
+     "w": 183.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "comps",
+     "top": 259.5,
+     "w": 218.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "synopses",
+     "top": 259.5,
+     "w": 154.8,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "supplementary",
+     "top": 259.5,
+     "w": 276.9,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    }
+   ],
+   "inside": true,
+   "barRight": 1272,
+   "stageRight": 1432,
+   "sheetRight": 1432,
+   "barW": 1032,
+   "barScroll": 0,
+   "used": 852
+  },
+  "W @1680": {
+   "tabs": [
+    {
+     "k": "letters",
+     "top": 259.5,
+     "w": 183.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "comps",
+     "top": 259.5,
+     "w": 218.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "synopses",
+     "top": 259.5,
+     "w": 154.8,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "supplementary",
+     "top": 259.5,
+     "w": 276.9,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    }
+   ],
+   "inside": true,
+   "barRight": 1512,
+   "stageRight": 1672,
+   "sheetRight": 1672,
+   "barW": 1272,
+   "barScroll": 0,
+   "used": 852
+  },
+  "W @1100": {
+   "tabs": [
+    {
+     "k": "letters",
+     "top": 259.5,
+     "w": 183.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "comps",
+     "top": 259.5,
+     "w": 218.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "synopses",
+     "top": 259.5,
+     "w": 154.8,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "supplementary",
+     "top": 259.5,
+     "w": 276.9,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    }
+   ],
+   "inside": true,
+   "barRight": 954.5,
+   "stageRight": 1092,
+   "sheetRight": 1092,
+   "barW": 737,
+   "barScroll": 115,
+   "used": 852,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "W @900": {
+   "tabs": [
+    {
+     "k": "letters",
+     "top": 280.5,
+     "w": 183.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "comps",
+     "top": 280.5,
+     "w": 218.6,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "synopses",
+     "top": 280.5,
+     "w": 154.8,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    },
+    {
+     "k": "supplementary",
+     "top": 280.5,
+     "w": 276.9,
+     "labelH": 16,
+     "lines": 1,
+     "font": "16px",
+     "pad": "14px 14px",
+     "gap": "8px"
+    }
+   ],
+   "inside": true,
+   "barRight": 779.5,
+   "stageRight": 892,
+   "sheetRight": 892,
+   "barW": 587,
+   "barScroll": 265,
+   "used": 852,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  }
+ }
 }
