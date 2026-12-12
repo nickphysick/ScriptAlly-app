@@ -94,8 +94,8 @@ describe("⚠️ the band is REHOMED, not drawn — the chassis already owns the
     const html = render();
     /* RE-POINTED (Workspace headers v1, 14 Nov): at 768px and up the header is the shared navy header — "1 note", "on
        your board" on its ruled line; the v13 sentence is the phone panel's */
-    expect(html).toContain(">1 note</h1>");
-    expect(html).toContain("on your board");
+    /* RE-POINTED (Corkboard v17, 12 Dec): the plain header's line, "1 note on your board" */
+    expect(html).toContain(">1 note on your board");
     expect(html).not.toContain(CORKBOARD_SUBLINE);
     expect(html).not.toContain(NOTEBOARD_SUBTITLE);
   });
@@ -122,12 +122,13 @@ describe("⚠️ the FILTERED count exists only while something narrows; the boa
     /* RE-POINTED (Corkboard v2): the count is the header's sentence ("2 notes on your board."), stated once */
     /* RE-POINTED (Workspace headers v1, 14 Nov): the navy header's headline ("2 notes"), stated once; "on your board"
        is its ruled line */
-    expect(html).toContain(">2 notes</h1>");
+    /* RE-POINTED (Corkboard v17, 12 Dec): the plain header's line, "2 notes on your board", stated once */
+    expect(html).toContain(">2 notes on your board");
     expect([...html.matchAll(/on your board/g)].length).toBe(1);
     expect(html).not.toMatch(/["\s`](nb-fcount|cb2-fcount)["\s`]/);
     expect(html).not.toMatch(/["\s`]tpl-eyebrow["\s`]/);
     seed.userTasks = [note({ id: "a" })];
-    expect(render()).toContain(">1 note</h1>");
+    expect(render()).toContain(">1 note on your board");
   });
 
   it("…and the source only mounts the count behind the narrowing condition", () => {

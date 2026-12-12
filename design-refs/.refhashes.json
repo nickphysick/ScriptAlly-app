@@ -1608,7 +1608,16 @@
     "design-refs/tasks-overview-v1-1/tasks-overview-v1-1.html": "5808f1bd67d139fe39406087d0a18e0bdbcec21bf1560f9853e5c916465fd904",
     "design-refs/tasks-overview-v1-1/screens/01-overview-1920.png": "3a88f116e9bba2a6d2daeedb4048afaab3fbc66a5aef938361d002ed2c72f0d0",
     "design-refs/tasks-overview-v1-1/screens/02-todo-list-open-1920.png": "0e193de6f5ca8e75709845f7a5c0e41833b9ff41d794ac02afd00159679fa8c2",
-    "design-refs/tasks-overview-v1-1/screens/03-todo-folded-1920.png": "05d4298366327f63cebb2e463422a3f28c0e7a4a93388a534ca145071802c175"
+    "design-refs/tasks-overview-v1-1/screens/03-todo-folded-1920.png": "05d4298366327f63cebb2e463422a3f28c0e7a4a93388a534ca145071802c175",
+    "design-refs/corkboard-v17/corkboard-v17.html": "fc7ad5299628cae81c8c9dee19d8a00c0927b67f19842fc9fb57d4459cd06113",
+    "design-refs/corkboard-v17/screens/01-everyday-1280.png": "a3ebb07d8c987c5b8693cd26cc05759b6de2321138c773824db7a4982ac3adaa",
+    "design-refs/corkboard-v17/screens/01-everyday-1512.png": "07fa37a0d70889aabac1f7ae4affbf1d6a0f0928807886737120c7be8e98c2e2",
+    "design-refs/corkboard-v17/screens/02-filtered-linked-1280.png": "a5858dd1ef3e6aa7a3e9093e182eb91f9d6edfa41a9c34fa5ea1a311586f7045",
+    "design-refs/corkboard-v17/screens/02-filtered-linked-1512.png": "8c1b8951fefc8f9abad301a3696a279a38747b1480fbed387713b00419017aa8",
+    "design-refs/corkboard-v17/screens/03-just-started-1280.png": "25870e53e1c61d24bfbfa874a3158a83ebff5d1a84a64a31a847779566cbfcf6",
+    "design-refs/corkboard-v17/screens/03-just-started-1512.png": "97142457d7006bc7c6f874be60e8fd565c283b3d3dcc97054977dd37055efc0e",
+    "design-refs/corkboard-v17/screens/04-day-one-1280.png": "a00bd8d013532eb04ec01a3ff5372b1e6159758f6442ff774d83911e321f70ea",
+    "design-refs/corkboard-v17/screens/04-day-one-1512.png": "4ac5de282c4a9da448df814d99b7ac5a8d549a77d1a90394c546793980516c66"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",

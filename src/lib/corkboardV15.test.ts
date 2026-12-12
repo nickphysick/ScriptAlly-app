@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import {
   aboutRows, aboutOf, addedWhen, columnCount, dealColumns, DAY_ONE_EXAMPLES, figureRows, figures, findPieces, inFigure,
-  quietBoard, sectionLine, sortBoard, wallSections, FIGURE_CHIP,
+  quietBoard, sortBoard, wallSections, FIGURE_CHIP,
 } from "./corkboard";
 import type { UserTask } from "../types";
 
@@ -57,10 +57,6 @@ describe("the wall", () => {
     expect(dealColumns(ids, 3)).toEqual([[0, 3, 6, 9], [1, 4, 7], [2, 5, 8]]);
     expect(dealColumns(ids, 2).flat().sort((a, b) => a - b)).toEqual(ids);
     expect(dealColumns([], 4)).toEqual([[], [], [], []]);
-  });
-  it("the section line names the count, the total while filtering, and the order", () => {
-    expect(sectionLine(12, null, "new")).toBe("12 notes, newest first");
-    expect(sectionLine(1, 14, "mine")).toBe("1 of 14 note, my order");
   });
 });
 

@@ -13,7 +13,8 @@
  * 3. Below the built breakpoint, with a task open, the header fold stays as built (todoJourneys.css). The workspace
  *    takes the freed height through the same fill, in place of the fold's own `port − 24` height.
  * 4. Under 800px tall, the page header goes onto one row: the title at 30px with its line beside it on one baseline,
- *    18px apart; buttons 40px tall; padding 4px 2px 14px; 22px above the header and 18px under it.
+ *    18px apart; buttons 40px tall; padding 4px 2px 14px; 22px above the header and 18px under it. (Corkboard v17: those
+ *    rules are the Tasks pages' shared header sheet now, todo/tasksPlainHeader.css, so the Corkboard's header does it too.)
  * 5. The desk's footer shadow, while the questions area has more to scroll, is the prompt's value.
  * 6. The query card is never shorter than 250px (WsPreview `CARD_MIN`). Below that, the side panel clips it at the
  *    bottom. Its thread is clipped with no scrollbar, anchored to its newest end as built.
@@ -36,10 +37,4 @@
 }
 @media (min-width: 768px) and (max-width: 1458.98px) {
   .tws.tws56:not(.tov)[data-tj-fold] > .tws-ws.tws-ws.tws-ws { top: auto; height: auto; }
-}
-@media (min-width: 768px) and (max-height: 799.98px) {
-  .tws.tws56:not(.tov) > .mph.tws-phd.tws-phd { margin: 22px 0 18px; padding: 4px 2px 14px; }
-  .tws.tws56:not(.tov) > .mph.tws-phd .mph-t { display: flex; align-items: baseline; gap: 18px; min-width: 0; }
-  .tws.tws56:not(.tov) > .mph.tws-phd .mph-t > .mph-l { margin: 0; min-width: 0; }
-  .tws.tws56:not(.tov) > .mph.tws-phd .mph-b { height: 40px; }
 }

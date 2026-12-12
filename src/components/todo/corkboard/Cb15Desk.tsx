@@ -30,7 +30,7 @@ import { createPortal } from "react-dom";
 import type { NoteColour, UserTask } from "../../../types";
 import { NOTE_PAPERS, linkifyBody, paperHex } from "../../../lib/noteboard";
 import {
-  SORTS, SORT_LABEL, FIGURE_CHIP, columnCount, dealColumns, findPieces, sectionLine, wallSections, dayLabel,
+  SORTS, SORT_LABEL, FIGURE_CHIP, columnCount, dealColumns, findPieces, wallSections, dayLabel,
   type BoardSort, type BoardView, type FigureKey, type Pile,
 } from "../../../lib/corkboard";
 import { StatusDot } from "../../StatusDot";
@@ -102,9 +102,10 @@ function words(text: string, q: string): React.ReactNode {
   });
 }
 
-/** The section heading (`.h2`): an optional lead (the back button), the title, the italic line. */
-const H2: React.FC<{ cls?: string; t: React.ReactNode; p?: React.ReactNode; lead?: React.ReactNode; probe?: string }> = ({ cls = "", t, p, lead, probe }) => (
-  <div className={`cb15-h2 ${cls}`} data-cb15={probe}>{lead}<h2>{t}</h2>{p !== undefined ? <p>{p}</p> : null}</div>
+/** The section heading (`.h2`): an optional lead (the back button) and the title. Corkboard v17: no italic line after
+ *  it, on any section ("It stays first, whatever the order.", "{n} of {m} notes, newest first", a stack's "{n} notes"…). */
+const H2: React.FC<{ cls?: string; t: React.ReactNode; lead?: React.ReactNode; probe?: string }> = ({ cls = "", t, lead, probe }) => (
+  <div className={`cb15-h2 ${cls}`} data-cb15={probe}>{lead}<h2>{t}</h2></div>
 );
 
 /* ══ the pop-overs (`.pop`): Change colour and More. Portalled, fixed to their button; Escape, a press outside and a
@@ -350,7 +351,7 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
   if (p.board.length === 0) {
     return (
       <div className="cb15-desk" data-cb15="desk" data-state="day-one">
-        <H2 cls="cb15-first" t="A few to get you going" p="General querying advice to start your board. Keep any you like, or write your own." probe="day-one" />
+        <H2 cls="cb15-first" t="A few to get you going" probe="day-one" />
         <div ref={wallRef}>
           {wall([
             ...p.examples.map((e, i) => (
@@ -438,14 +439,12 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
   );
 
   /* ── the wall, the open stack, or the stacks ── */
-  const total = p.board.length;
-  const of = p.narrowing || stacksView ? total : null;
   let body: React.ReactNode;
   const clearAll = () => { p.onFind(""); p.onTag(null); p.onClearSpecial(); p.onAbout(null); };
   if (stacksView && p.openStack === null && !p.narrowing) {
     body = (
       <>
-        <H2 cls="cb15-first" t="Your stacks" p="Each stack is a tag. Open one to read it." probe="stacks" />
+        <H2 cls="cb15-first" t="Your stacks" probe="stacks" />
         <div className="cb15-piles" data-cb15="piles">
           {p.stacks.map((s) => {
             const l = s.notes;
@@ -477,7 +476,6 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
     if (stacksView) {
       const name = p.openStack === null ? "Across your stacks" : p.openStack ? `#${p.tagLabel(p.openStack)}` : "Loose notes";
       head.push(<H2 key="h" cls="cb15-first" t={name} probe="stack-open"
-        p={`${nNotes(list.length)}${p.openStack === "" ? " with no tag" : ""}`}
         lead={<button type="button" className="cb15-back" data-cb15="all-stacks" onClick={() => { p.onOpenStack(null); clearAll(); }}>{I.back}All stacks</button>} />);
     }
     if (!list.length) {
@@ -485,7 +483,7 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
       body = (
         <>
           {head}
-          {stacksView ? null : <H2 cls="cb15-first" t="Your notes" p={`0${of !== null ? ` of ${of}` : ""} notes`} />}
+          {stacksView ? null : <H2 cls="cb15-first" t="Your notes" />}
           {emptyStack ? (
             <div className="cb15-none" data-cb15="stack-empty"><b>Nothing in this stack yet</b>Drag a note onto it, or pick this stack when you write one. <button type="button" onClick={p.onNew}>Write a note for it</button></div>
           ) : (
@@ -498,16 +496,16 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
     } else if (pinned.length) {
       body = (
         <>
-          <H2 cls="cb15-first" t="Pinned to top" p={pinned.length === 1 ? "It stays first, whatever the order." : "They stay first, whatever the order."} probe="sec-pinned" />
+          <H2 cls="cb15-first" t="Pinned to top" probe="sec-pinned" />
           {wall(pinned.map(note), "wall-pinned")}
-          <H2 cls="cb15-next" t="Everything else" p={sectionLine(rest.length, of, p.sort)} probe="sec-rest" />
+          <H2 cls="cb15-next" t="Everything else" probe="sec-rest" />
           {wall([...rest.map(note), ghost], "wall")}
         </>
       );
     } else {
       body = (
         <>
-          <H2 cls="cb15-first" t="Your notes" p={sectionLine(rest.length, of, p.sort)} probe="sec-all" />
+          <H2 cls="cb15-first" t="Your notes" probe="sec-all" />
           {wall([...rest.map(note), ghost], "wall")}
         </>
       );
@@ -521,7 +519,7 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
       <div ref={wallRef} data-cb15="board">{body}</div>
       {p.quiet ? <How sundayYmd={p.sundayYmd} /> : !stacksView && p.aboutRows.length ? (
         <>
-          <H2 t="Who your notes are about" p="Notes you’ve linked to an agent or a query. Pick a name to see only theirs." probe="about-head" />
+          <H2 t="Who your notes are about" probe="about-head" />
           <div className="cb15-abs" data-cb15="about">
             {p.aboutRows.map((a) => {
               const on = p.about?.id === a.id;
@@ -548,7 +546,7 @@ export const Cb15Desk: React.FC<Cb15DeskProps> = (p) => {
 /* ══ "What you can do with a note" (`.how`), the ref's copy ══ */
 const How: React.FC<{ sundayYmd: string }> = ({ sundayYmd }) => (
   <>
-    <H2 t="What you can do with a note" p="" probe="how-head" />
+    <H2 t="What you can do with a note" probe="how-head" />
     <div className="cb15-how" data-cb15="how">
       <div>
         <div className="cb15-demo">

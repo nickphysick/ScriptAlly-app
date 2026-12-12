@@ -23,37 +23,8 @@
 .cb15 [hidden], .cb15-layer [hidden] { display: none !important; }
 .cb15 svg { flex: none; }
 
-/* ═════════ the header's right-hand block (`.brk`, `.pick`) — inside the shared navy header ═════════ */
-.cb15 .qc151.qc153.wsnh .wsnh-rc { max-width: 560px; grid-template-columns: minmax(0, 1fr); }
-/* Consistency roll-out v1, Phase 5 (ruling 2): the tools' first button sits 40 under the header. The tools' box starts
-   12 above its buttons (padding 12, margin −12), so the header's margin is 40 where wsnh.css gives 48. */
-@media (min-width: 768px) { .cb15 .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 40px; } }
-.cb15 .cb15-brk { display: flex; justify-content: flex-end; }
-.cb15 .cb15-brk button { display: block; min-width: 150px; min-height: 32px; padding: 6px 30px 8px; border-left: 1px solid rgba(244, 238, 229, .28); border-radius: 0; color: rgba(244, 238, 229, .86); transition: background .15s; }
-.cb15 .cb15-brk button:first-child { border-left: 0; }
-.cb15 .cb15-brk button:last-child { padding-right: 10px; }
-.cb15 .cb15-brk b { display: block; font: 400 48px/1 var(--c15-type) !important; color: #fbf7f0; }
-.cb15 .cb15-brk span { display: flex; align-items: center; gap: 7px; margin-top: 10px; font: 400 15px/1.3 var(--c15-serif) !important; white-space: nowrap; color: inherit; }
-.cb15 .cb15-brk svg { width: 16px; height: 16px; flex: none; opacity: .8; }
-.cb15 .cb15-brk button:hover span, .cb15 .cb15-brk button.cb15-on span { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.cb15 .cb15-brk button.cb15-on b { color: var(--c15-terra); }
-.cb15 .cb15-brk button:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
-/* the narrower desk (the ref at 1280): the figures sit tighter so the title and its two buttons keep one line each */
-@media (max-width: 1440px) {
-  .cb15 .cb15-brk button { min-width: 0; padding: 6px 16px 8px; }
-  .cb15 .cb15-brk button:last-child { padding-right: 4px; }
-  .cb15 .cb15-brk b { font-size: 40px !important; }
-  .cb15 .cb15-brk span { gap: 6px; margin-top: 8px; font-size: 14px !important; }
-}
-.cb15 .cb15-pick { color: #f4eee5; }
-.cb15 .cb15-pick .cb15-st { font: 400 28px/1.05 var(--c15-type) !important; color: #fbf7f0; white-space: nowrap; }
-.cb15 .cb15-pick .cb15-sl { margin-top: 4px; font: italic 400 15.5px/1.35 var(--c15-serif) !important; color: rgba(244, 238, 229, .88); }
-.cb15 .cb15-psws { display: flex; gap: 12px; margin-top: 16px; }
-.cb15 .cb15-psws .cb2-hsw { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; border-radius: 6px; }
-.cb15 .cb15-psws .cb2-hsw i { display: block; width: 54px; height: 54px; border-radius: 2px; background: var(--c); box-shadow: 0 10px 12px -8px rgba(0, 0, 0, .7); transition: transform .15s; }
-.cb15 .cb15-psws .cb2-hsw:hover i { transform: translateY(-3px); }
-.cb15 .cb15-psws .cb2-hsw span { font: 400 14px/1 var(--c15-serif) !important; color: rgba(244, 238, 229, .88); }
-.cb15 .cb15-psws .cb2-hsw:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
+/* Corkboard v17: the header is the Tasks pages' plain one (todo/tasksPlainHeader.css); v15's right-hand block under the
+   navy header (`.brk`, `.pick`) and the navy header's margin here went with it. */
 
 /* ═════════ the page ═════════ */
 .cb15 .cb15-desk { padding-bottom: 90px; color: var(--c15-ink); font: 400 16px/1.45 var(--c15-serif); }
@@ -102,7 +73,7 @@
 .cb15 .cb15-h2.cb15-first { margin-top: 34px; }
 .cb15 .cb15-h2.cb15-next { margin-top: 52px; }
 /* Consistency roll-out v1, Phase 7: the section heading */ .cb15 .cb15-h2 h2 { margin: 0; font: var(--sp-h-section) !important; color: var(--c15-ink); }
-.cb15 .cb15-h2 p { margin: 0; font: italic 400 var(--sp-body-size)/1.4 var(--c15-serif) !important; color: var(--sp-muted); }
+/* Corkboard v17: no italic line after a section heading (Cb15Desk `H2`), so no rule for one */
 .cb15 .cb15-h2 .cb15-back { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #d4cabd; font: 600 14.5px/1 var(--c15-serif) !important; align-self: center; white-space: nowrap; flex: none; }
 .cb15 .cb15-h2 .cb15-back svg { width: 16px; height: 16px; }
 
