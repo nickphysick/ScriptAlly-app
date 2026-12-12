@@ -22,7 +22,7 @@ import { type QueryState } from "../../../lib/queryState";
 import { STAGE_COLOURS, bandBackground, bandInk, lightBand, quietBackground, stageOf, statusBand } from "../../../lib/stageColours";
 import { isQuietCard } from "../../../lib/qc154";
 import {
-  askChips, buildThread, dayLabel, materialGroups, replyBox, viaKind,
+  askChips, buildThread, materialGroups, replyBox, viaKind,
   type ReplyAct, type ThreadChip, type ThreadItem, type ThreadStepIn,
 } from "../../../lib/qcThread152";
 import "./qcv152card.css";
@@ -57,7 +57,7 @@ import "./qcv167.css";
 import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } from "./QcEdit168";
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
-import { fullDay, offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, materialCount, roles169, sinceLine, slipVars, softBand, waitShare } from "../../../lib/qcard169";
+import { fullDay, offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, inFocus169, lifeVars, materialCount, roles169, sinceLine, waitShare } from "../../../lib/qcard169";
 import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
@@ -607,14 +607,14 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   if (roles && mut168("169T2")) for (const [k, v] of roles) if (v === "past") roles.set(k, "now");
   if (roles && mut168("169B1")) { for (const x of thread) if (x.t === "msg" && x.status === QueryStatus.QUERIED) roles.set(x.key, "now"); }
   if (roles && mut168("169B2")) { for (const x of thread) if (x.t === "msg" && x.kind === "nudge") roles.set(x.key, "nudge"); }
+  /* Thread lifecycle v2 (L1) — the one live step: what roles169 puts in focus; with none in focus, the offer or the pass,
+     which roles169 gives its own role when it is the agent's latest reply (it is then the newest step). roles169 is not
+     changed. */
+  const liveKey = roles ? ([...roles].find(([, v]) => inFocus169(v))?.[0] ?? [...roles].find(([, v]) => v === "offer" || v === "pass")?.[0] ?? null) : null;
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
-  /* v169.1 — the countdown: only a query with nothing after it, waiting (never once it has gone quiet), with a date to count to */
-  const alone = thread.filter((x) => x.t === "msg").length === 1;
-  const cdShare = k169 && r.status === QueryStatus.QUERIED && (alone || mut168("169A2")) && (d.state === "agent" || d.state === "nudge") ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
-  const countdown = cdShare != null && d.replyMs != null ? { share: cdShare, date: dayLabel(d.replyMs, nowMs) } : null;
   const trackingPane = (
     <div className={`qc152-th${buildId === r.id && !k169 ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
-      {k169 ? <Behind169 countdown={countdown}
+      {k169 ? <Behind169
         sig={`${r.id}|${shown.map((x) => x.key).join()}|${unfold}|${showDraft}|${p.editingId ?? ""}`} /> : null}
       {folded ? (
         <button type="button" className="qc152-coll" data-qc152="fold" onClick={() => setUnfold(true)}>{folded} earlier {folded === 1 ? "step" : "steps"} · show</button>
@@ -636,7 +636,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <React.Fragment key={rk(it.key)}>
             <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={clip ? `You sent ${first} your materials` : roles?.get(it.key) === "offer" ? offerLine169(first) : it.title} date={it.date} dated={it.dated}
               stamp={it.stamp} viaIcon={it.side === "me" ? viaKind(it.via) : null}
-              q169={roles ? { role: roles.get(it.key) ?? null, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: it.side === "them" ? (it.status ? slipVars(it.status) : {}) : { ...slipVars(it.status ?? QueryStatus.QUERIED), "--dc": softBand(it.status ?? QueryStatus.QUERIED) } } : null}
+              q169={roles ? { role: roles.get(it.key) ?? null, live: it.key === liveKey, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: lifeVars(it.status, it.side, it.kind) } : null}
               fullDate={k169 && it.dayMs != null ? fullDay(it.dayMs) : null}
               confirm={!!matched?.has(it.key)}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub}
@@ -779,7 +779,9 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           const primary = ft.button ? { label: ft.button.label, tone: ft.button.tone, act: ft.button.act as string, run: () => g168(() => p.onFoot?.(ft.button!.act)), hook: { "data-qc152": "reply-btn", ...(p.practice ? { "data-door": ft.button.act } : {}) } as Record<string, string> } : null;
           const linkA = ft.link ? { label: ft.link.label, act: ft.link.act as string, run: () => g168(() => p.onFoot?.(ft.link!.act)), hook: { "data-qc1522": "foot-link" } } : null;
           const repliedA = ft.replied ? { label: ft.replied.label, act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-replied" } } : null;
-          return <Foot late={ft.late} icon={ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
+          /* Thread lifecycle v2 (L10) — the reply date is drawn once: where the footer shows the wait bar, its icon is the
+             query's plain status glyph, never the progress ring as well */
+          return <Foot late={ft.late} icon={share != null ? { k: "stage", status: r.status } : ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
             outer={{ "data-qc1522": "footer", "data-act": ft.button?.act ?? "none" }} />;
         })() : (
           <Foot late={box.late} icon={box.icon} lead={box.lead} sub={box.sub}

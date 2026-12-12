@@ -1,0 +1,62 @@
+[
+ {
+  "name": "1288 responses: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 responses: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 responses: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 responses: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 responses: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Queried\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 responses: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 responses: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 responses: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 responses: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 responses: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 responses: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Queried\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 responses: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ }
+]

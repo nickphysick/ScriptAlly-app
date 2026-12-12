@@ -82,7 +82,7 @@
  {
   "name": "quietp: the strip is flat",
   "ok": true,
-  "got": "[\"rgb(232, 192, 175)\",\"none\"]"
+  "got": "[\"rgb(235, 176, 174)\",\"none\"]"
  },
  {
   "name": "quietp: the capsule keeps its name and marker; z's hidden at rest",

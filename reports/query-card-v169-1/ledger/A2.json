@@ -1,132 +1,122 @@
 [
  {
-  "name": "queried",
+  "name": "queried: one wait bar, \"Reply expected by\" once, the status glyph beside it",
   "ok": true,
-  "got": "{\"drawn\":true,\"free\":175,\"w\":135,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.0 100\"],\"words\":\"Reply expected9 Jan 2027\"}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":1,\"icon\":\"stage\",\"ring\":false,\"foot\":1}"
  },
  {
-  "name": "nudge1: none",
+  "name": "nudge1: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":29}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":1,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "nudges: none",
+  "name": "nudges: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":1,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "quiet: none",
+  "name": "quiet: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":167}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "quiet1: none",
+  "name": "quiet1: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":21}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "quiet2: none",
+  "name": "quiet2: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "quietp: none",
+  "name": "quietp: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "partial: none",
+  "name": "partial: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":52}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "psent: none",
+  "name": "psent: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "full: none",
+  "name": "full: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "fsent: none",
+  "name": "fsent: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "offer: none",
+  "name": "offer: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":24}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "told: none",
+  "name": "told: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "signed: none",
+  "name": "signed: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "closed: none",
+  "name": "closed: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":72}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"grey\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "withdrew: none",
+  "name": "withdrew: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"grey\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "rr: none",
+  "name": "rr: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "resub: none",
+  "name": "resub: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":20}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "undated: none",
+  "name": "undated: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":65}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "long: none",
+  "name": "long: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":24}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"clock\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "nomats: none",
+  "name": "nomats: no countdown in the thread",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":122}"
+  "got": "{\"cd\":0,\"said\":0,\"bar\":0,\"icon\":\"stage\",\"ring\":false,\"foot\":0}"
  },
  {
-  "name": "queried at 760",
+  "name": "queried at 760: no countdown",
   "ok": true,
-  "got": "{\"drawn\":true,\"free\":175,\"w\":135,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.0 100\"],\"words\":\"Reply expected9 Jan 2027\"}"
+  "got": ""
  },
  {
-  "name": "queried at 700",
+  "name": "queried at 620: no countdown",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":119}"
+  "got": ""
  },
  {
-  "name": "queried at 660",
+  "name": "queried at 560: no countdown",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":79}"
- },
- {
-  "name": "queried at 620",
-  "ok": true,
-  "got": "{\"drawn\":false,\"free\":39}"
- },
- {
-  "name": "queried at 560",
-  "ok": true,
-  "got": "{\"drawn\":false,\"free\":30}"
+  "got": ""
  }
 ]

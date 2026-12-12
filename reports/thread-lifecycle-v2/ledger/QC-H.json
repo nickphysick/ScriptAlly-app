@@ -1,0 +1,77 @@
+[
+ {
+  "name": "1288: h · before: the Partial requested step is live",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Partial Requested\",true]]"
+ },
+ {
+  "name": "1288: h · the bubble eases its tilt, block, line and colours over half a second",
+  "ok": true,
+  "got": "[\"rotate, box-shadow, background-color, border-color, border-width, padding\",\"0.5s, 0.5s, 0.5s, 0.5s, 0.45s, 0.45s\",\"cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1)\"]"
+ },
+ {
+  "name": "1288: h · the step was recorded",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1288: h · the new step is live (Partial sent, yours)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\"]"
+ },
+ {
+  "name": "1288: h · the previous step has no rotation, block or tile",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"kind\":null,\"role\":\"past\",\"live\":false,\"look\":\"them\",\"rot\":\"none\",\"fill\":[247.999995,235.99995,230.99991],\"bw\":1,\"bcol\":[233.25003,195.74998499999998,180.75012],\"shadows\":[],\"tile\":null,\"w\":259,\"h\":77,\"pill\":false,\"asAsked\":false,\"title\":\"Greg asked for a partial\"}"
+ },
+ {
+  "name": "1288: h · no other bubble's size changed",
+  "ok": true,
+  "got": "{\"before\":[\"Queried:368x109\"],\"after\":[\"Queried:368x109\"]}"
+ },
+ {
+  "name": "1288: h · Undo restores it (Partial requested live again)",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Partial Requested\",true]]"
+ },
+ {
+  "name": "1680: h · before: the Partial requested step is live",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Partial Requested\",true]]"
+ },
+ {
+  "name": "1680: h · the bubble eases its tilt, block, line and colours over half a second",
+  "ok": true,
+  "got": "[\"rotate, box-shadow, background-color, border-color, border-width, padding\",\"0.5s, 0.5s, 0.5s, 0.5s, 0.45s, 0.45s\",\"cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1)\"]"
+ },
+ {
+  "name": "1680: h · the step was recorded",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1680: h · the new step is live (Partial sent, yours)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\"]"
+ },
+ {
+  "name": "1680: h · the previous step has no rotation, block or tile",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"kind\":null,\"role\":\"past\",\"live\":false,\"look\":\"them\",\"rot\":\"none\",\"fill\":[247.999995,235.99995,230.99991],\"bw\":1,\"bcol\":[233.25003,195.74998499999998,180.75012],\"shadows\":[],\"tile\":null,\"w\":259,\"h\":77,\"pill\":false,\"asAsked\":false,\"title\":\"Greg asked for a partial\"}"
+ },
+ {
+  "name": "1680: h · no other bubble's size changed",
+  "ok": true,
+  "got": "{\"before\":[\"Queried:390x109\"],\"after\":[\"Queried:390x109\"]}"
+ },
+ {
+  "name": "1680: h · Undo restores it (Partial requested live again)",
+  "ok": true,
+  "got": "[[\"Queried\",false],[\"Partial Requested\",true]]"
+ },
+ {
+  "name": "reduced motion: no easing",
+  "ok": true,
+  "got": "0s"
+ }
+]

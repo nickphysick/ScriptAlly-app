@@ -1,0 +1,1282 @@
+[
+ {
+  "name": "1288 queried: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 queried: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 queried: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 queried: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 queried: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Queried\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 queried: v1.1 · every row between steps is 38px with words (0)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 queried: g · no countdown; \"Reply expected by\" once in the footer, one wait bar, the status glyph not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":1,\"bars\":1,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 queried: b · the seed: the live step is Queried, yours",
+  "ok": true,
+  "got": "[\"q169-queried\",\"Queried\",\"me\"]"
+ },
+ {
+  "name": "1288 queried: b · the tile is #e0d2bb, the block #e0d2bb at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(224, 210, 187)\",\"want\":\"rgb(224, 210, 187)\",\"block\":\"rgb(232, 221, 204)\",\"wantBlock\":\"rgb(232, 221, 204)\"}"
+ },
+ {
+  "name": "1288 queried: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1288 queried: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":null,\"want\":\"#e0d2bb\",\"rows\":[]}"
+ },
+ {
+  "name": "1288 partial: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 partial: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 partial: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 partial: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[226,176,156],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 partial: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1288 partial: v1.1 · every row between steps is 38px with words (1)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 partial: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 partial: b · the seed: the live step is Partial Requested, the agent's",
+  "ok": true,
+  "got": "[\"q169-partial\",\"Partial Requested\",\"them\"]"
+ },
+ {
+  "name": "1288 partial: b · the tile is #e2b09c, the block #e2b09c at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(226, 176, 156)\",\"want\":\"rgb(226, 176, 156)\",\"block\":\"rgb(233, 196, 181)\",\"wantBlock\":\"rgb(233, 196, 181)\"}"
+ },
+ {
+  "name": "1288 partial: b · inside the bubble: #f9f0ec",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(249, 240, 236)\",\"want\":\"rgb(249, 240, 236)\"}"
+ },
+ {
+  "name": "1288 partial: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(226, 176, 156) 2px\",\"want\":\"#e2b09c\",\"rows\":[true]}"
+ },
+ {
+  "name": "1288 partial: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 psent: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 psent: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 psent: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 psent: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 psent: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 psent: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 psent: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1288 psent: b · the seed: the live step is Partial Sent, yours",
+  "ok": true,
+  "got": "[\"q169-psent\",\"Partial Sent\",\"me\"]"
+ },
+ {
+  "name": "1288 psent: b · the tile is #ebb0ae, the block #ebb0ae at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(235, 176, 174)\",\"want\":\"rgb(235, 176, 174)\",\"block\":\"rgb(240, 196, 194)\",\"wantBlock\":\"rgb(240, 196, 194)\"}"
+ },
+ {
+  "name": "1288 psent: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1288 psent: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(235, 176, 174) 2px\",\"want\":\"#ebb0ae\",\"rows\":[false,true]}"
+ },
+ {
+  "name": "1288 psent: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1288 psent: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 psent: f · the live matching send shows the pill",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Partial Sent\",\"kind\":null,\"role\":\"now\",\"live\":true,\"look\":\"me\",\"rot\":\"1.2deg\",\"fill\":[245,241,235],\"bw\":1,\"bcol\":[28,19,15],\"shadows\":[{\"col\":[239.99988,195.74998499999998,194.250075],\"x\":5,\"y\":6,\"blur\":0}],\"tile\":{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}},\"w\":320,\"h\":109,\"pill\":true,\"asAsked\":false,\"title\":\"You sent Greg your partial\"}"
+ },
+ {
+  "name": "1288 full: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 full: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",false,false,false,false,1],[\"Full Requested\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 full: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 full: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 full: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1288 full: v1.1 · every row between steps is 38px with words (3)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 full: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 full: b · the seed: the live step is Full Requested, the agent's",
+  "ok": true,
+  "got": "[\"q169-full\",\"Full Requested\",\"them\"]"
+ },
+ {
+  "name": "1288 full: b · the tile is #9fb3c8, the block #9fb3c8 at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(159, 179, 200)\",\"want\":\"rgb(159, 179, 200)\",\"block\":\"rgb(183, 198, 214)\",\"wantBlock\":\"rgb(183, 198, 214)\"}"
+ },
+ {
+  "name": "1288 full: b · inside the bubble: #eff3f7",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(239, 243, 247)\",\"want\":\"rgb(239, 243, 247)\"}"
+ },
+ {
+  "name": "1288 full: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(159, 179, 200) 2px\",\"want\":\"#9fb3c8\",\"rows\":[false,false,true]}"
+ },
+ {
+  "name": "1288 full: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1288 full: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Partial Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 fsent: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 fsent: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 fsent: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 fsent: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[185,201,218],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 fsent: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 fsent: v1.1 · every row between steps is 38px with words (4)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 fsent: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1288 fsent: b · the seed: the live step is Full Sent, yours",
+  "ok": true,
+  "got": "[\"q169-fsent\",\"Full Sent\",\"me\"]"
+ },
+ {
+  "name": "1288 fsent: b · the tile is #b9c9da, the block #b9c9da at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\",\"block\":\"rgb(203, 215, 227)\",\"wantBlock\":\"rgb(203, 215, 227)\"}"
+ },
+ {
+  "name": "1288 fsent: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1288 fsent: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(185, 201, 218) 2px\",\"want\":\"#b9c9da\",\"rows\":[false,false,false,true]}"
+ },
+ {
+  "name": "1288 fsent: d · the agent's earlier requests are bandRequested at 50% (2)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"],[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1288 fsent: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Partial Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 fsent: f · the settled matching send shows \"As asked\" and no pill; the live one the pill",
+  "ok": true,
+  "got": "{\"settled\":[true,false],\"live\":[true,false]}"
+ },
+ {
+  "name": "1288 offer: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 offer: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Offer\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 offer: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 offer: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[228,232,238],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 offer: e · the live offer is rotated 1.2deg",
+  "ok": true,
+  "got": "-1.2deg"
+ },
+ {
+  "name": "1288 offer: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 offer: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 offer: b · the seed: the live step is Offer, the agent's",
+  "ok": true,
+  "got": "[\"q169-offer\",\"Offer\",\"them\"]"
+ },
+ {
+  "name": "1288 offer: b · the tile is #e4e8ee, the block #2a3a52 at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(228, 232, 238)\",\"want\":\"rgb(228, 232, 238)\",\"block\":\"rgb(95, 107, 125)\",\"wantBlock\":\"rgb(95, 107, 125)\"}"
+ },
+ {
+  "name": "1288 offer: b · inside the bubble: #fff",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(255, 255, 255)\",\"want\":\"rgb(255, 255, 255)\"}"
+ },
+ {
+  "name": "1288 offer: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(42, 58, 82) 2px\",\"want\":\"#2a3a52\",\"rows\":[false,true]}"
+ },
+ {
+  "name": "1288 offer: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1288 offer: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 nudges: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 nudges: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"me\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 nudges: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 nudges: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 nudges: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 nudges: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 nudges: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":1,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 nudges: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"nudge\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 rr: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 rr: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Revise & Resubmit\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 rr: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 rr: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 rr: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Revise & Resubmit\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1288 rr: v1.1 · every row between steps is 38px with words (3)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 rr: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 rr: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1288 rr: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 closed: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 closed: a · exactly one live step, the newest (a pass: never lifted)",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Rejected\",true,false,false,false,1]]"
+ },
+ {
+  "name": "1288 closed: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 closed: c · a live pass has no tile (nothing to clip)",
+  "ok": true,
+  "got": "no tile"
+ },
+ {
+  "name": "1288 closed: e · the live pass: no ink line, block, tile or rotation",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Rejected\",\"kind\":null,\"role\":\"pass\",\"live\":true,\"look\":\"pass\",\"rot\":\"none\",\"fill\":[236,234,230],\"bw\":1,\"bcol\":[222,219,213],\"shadows\":[],\"tile\":null,\"w\":175,\"h\":58,\"pill\":false,\"asAsked\":false,\"title\":\"Greg passed\"}"
+ },
+ {
+  "name": "1288 closed: v1.1 · every row between steps is 38px with words (1)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 closed: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"grey\",\"ring\":false}"
+ },
+ {
+  "name": "1288 closed: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 told: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 told: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Offer\",false,false,false,false,1],[\"me\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 told: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 told: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 told: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 told: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 told: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 told: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 signed: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 signed: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Offer\",false,false,false,false,1],[\"Signed\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 signed: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 signed: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[228,232,238],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 signed: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Signed\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 signed: v1.1 · every row between steps is 38px with words (4)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 signed: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1288 signed: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1288 signed: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1288 same: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 same: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 same: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 same: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 same: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1288 same: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1288 same: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":1,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1288 same: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1288 same: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 queried: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 queried: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 queried: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 queried: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 queried: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Queried\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 queried: v1.1 · every row between steps is 38px with words (0)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 queried: g · no countdown; \"Reply expected by\" once in the footer, one wait bar, the status glyph not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":1,\"bars\":1,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 queried: b · the seed: the live step is Queried, yours",
+  "ok": true,
+  "got": "[\"q169-queried\",\"Queried\",\"me\"]"
+ },
+ {
+  "name": "1680 queried: b · the tile is #e0d2bb, the block #e0d2bb at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(224, 210, 187)\",\"want\":\"rgb(224, 210, 187)\",\"block\":\"rgb(232, 221, 204)\",\"wantBlock\":\"rgb(232, 221, 204)\"}"
+ },
+ {
+  "name": "1680 queried: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1680 queried: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":null,\"want\":\"#e0d2bb\",\"rows\":[]}"
+ },
+ {
+  "name": "1680 partial: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 partial: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 partial: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 partial: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[226,176,156],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 partial: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1680 partial: v1.1 · every row between steps is 38px with words (1)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 partial: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 partial: b · the seed: the live step is Partial Requested, the agent's",
+  "ok": true,
+  "got": "[\"q169-partial\",\"Partial Requested\",\"them\"]"
+ },
+ {
+  "name": "1680 partial: b · the tile is #e2b09c, the block #e2b09c at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(226, 176, 156)\",\"want\":\"rgb(226, 176, 156)\",\"block\":\"rgb(233, 196, 181)\",\"wantBlock\":\"rgb(233, 196, 181)\"}"
+ },
+ {
+  "name": "1680 partial: b · inside the bubble: #f9f0ec",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(249, 240, 236)\",\"want\":\"rgb(249, 240, 236)\"}"
+ },
+ {
+  "name": "1680 partial: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(226, 176, 156) 2px\",\"want\":\"#e2b09c\",\"rows\":[true]}"
+ },
+ {
+  "name": "1680 partial: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 psent: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 psent: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 psent: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 psent: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 psent: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 psent: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 psent: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1680 psent: b · the seed: the live step is Partial Sent, yours",
+  "ok": true,
+  "got": "[\"q169-psent\",\"Partial Sent\",\"me\"]"
+ },
+ {
+  "name": "1680 psent: b · the tile is #ebb0ae, the block #ebb0ae at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(235, 176, 174)\",\"want\":\"rgb(235, 176, 174)\",\"block\":\"rgb(240, 196, 194)\",\"wantBlock\":\"rgb(240, 196, 194)\"}"
+ },
+ {
+  "name": "1680 psent: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1680 psent: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(235, 176, 174) 2px\",\"want\":\"#ebb0ae\",\"rows\":[false,true]}"
+ },
+ {
+  "name": "1680 psent: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1680 psent: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 psent: f · the live matching send shows the pill",
+  "ok": true,
+  "got": "{\"side\":\"me\",\"status\":\"Partial Sent\",\"kind\":null,\"role\":\"now\",\"live\":true,\"look\":\"me\",\"rot\":\"1.2deg\",\"fill\":[245,241,235],\"bw\":1,\"bcol\":[28,19,15],\"shadows\":[{\"col\":[239.99988,195.74998499999998,194.250075],\"x\":5,\"y\":6,\"blur\":0}],\"tile\":{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}},\"w\":320,\"h\":109,\"pill\":true,\"asAsked\":false,\"title\":\"You sent Greg your partial\"}"
+ },
+ {
+  "name": "1680 full: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 full: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",false,false,false,false,1],[\"Full Requested\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 full: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 full: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 full: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1680 full: v1.1 · every row between steps is 38px with words (3)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 full: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 full: b · the seed: the live step is Full Requested, the agent's",
+  "ok": true,
+  "got": "[\"q169-full\",\"Full Requested\",\"them\"]"
+ },
+ {
+  "name": "1680 full: b · the tile is #9fb3c8, the block #9fb3c8 at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(159, 179, 200)\",\"want\":\"rgb(159, 179, 200)\",\"block\":\"rgb(183, 198, 214)\",\"wantBlock\":\"rgb(183, 198, 214)\"}"
+ },
+ {
+  "name": "1680 full: b · inside the bubble: #eff3f7",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(239, 243, 247)\",\"want\":\"rgb(239, 243, 247)\"}"
+ },
+ {
+  "name": "1680 full: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(159, 179, 200) 2px\",\"want\":\"#9fb3c8\",\"rows\":[false,false,true]}"
+ },
+ {
+  "name": "1680 full: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1680 full: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Partial Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 fsent: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 fsent: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 fsent: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 fsent: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[185,201,218],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 fsent: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 fsent: v1.1 · every row between steps is 38px with words (4)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 fsent: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1680 fsent: b · the seed: the live step is Full Sent, yours",
+  "ok": true,
+  "got": "[\"q169-fsent\",\"Full Sent\",\"me\"]"
+ },
+ {
+  "name": "1680 fsent: b · the tile is #b9c9da, the block #b9c9da at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\",\"block\":\"rgb(203, 215, 227)\",\"wantBlock\":\"rgb(203, 215, 227)\"}"
+ },
+ {
+  "name": "1680 fsent: b · inside the bubble: var(--sp-cream)",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(245, 241, 235)\",\"want\":\"rgb(245, 241, 235)\"}"
+ },
+ {
+  "name": "1680 fsent: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(185, 201, 218) 2px\",\"want\":\"#b9c9da\",\"rows\":[false,false,false,true]}"
+ },
+ {
+  "name": "1680 fsent: d · the agent's earlier requests are bandRequested at 50% (2)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"],[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1680 fsent: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Partial Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 fsent: f · the settled matching send shows \"As asked\" and no pill; the live one the pill",
+  "ok": true,
+  "got": "{\"settled\":[true,false],\"live\":[true,false]}"
+ },
+ {
+  "name": "1680 offer: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 offer: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Offer\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 offer: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 offer: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[228,232,238],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 offer: e · the live offer is rotated 1.2deg",
+  "ok": true,
+  "got": "-1.2deg"
+ },
+ {
+  "name": "1680 offer: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 offer: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 offer: b · the seed: the live step is Offer, the agent's",
+  "ok": true,
+  "got": "[\"q169-offer\",\"Offer\",\"them\"]"
+ },
+ {
+  "name": "1680 offer: b · the tile is #e4e8ee, the block #2a3a52 at 75%",
+  "ok": true,
+  "got": "{\"tile\":\"rgb(228, 232, 238)\",\"want\":\"rgb(228, 232, 238)\",\"block\":\"rgb(95, 107, 125)\",\"wantBlock\":\"rgb(95, 107, 125)\"}"
+ },
+ {
+  "name": "1680 offer: b · inside the bubble: #fff",
+  "ok": true,
+  "got": "{\"fill\":\"rgb(255, 255, 255)\",\"want\":\"rgb(255, 255, 255)\"}"
+ },
+ {
+  "name": "1680 offer: b · the dotted path into it is 2px in its colour, its words in ink",
+  "ok": true,
+  "got": "{\"path\":\"rgb(42, 58, 82) 2px\",\"want\":\"#2a3a52\",\"rows\":[false,true]}"
+ },
+ {
+  "name": "1680 offer: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1680 offer: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 nudges: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 nudges: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"me\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 nudges: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 nudges: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 nudges: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 nudges: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 nudges: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":1,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 nudges: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"nudge\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 rr: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 rr: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Revise & Resubmit\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 rr: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 rr: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":15,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 rr: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Revise & Resubmit\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1680 rr: v1.1 · every row between steps is 38px with words (3)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 rr: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 rr: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1680 rr: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 closed: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 closed: a · exactly one live step, the newest (a pass: never lifted)",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Rejected\",true,false,false,false,1]]"
+ },
+ {
+  "name": "1680 closed: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 closed: c · a live pass has no tile (nothing to clip)",
+  "ok": true,
+  "got": "no tile"
+ },
+ {
+  "name": "1680 closed: e · the live pass: no ink line, block, tile or rotation",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":\"Rejected\",\"kind\":null,\"role\":\"pass\",\"live\":true,\"look\":\"pass\",\"rot\":\"none\",\"fill\":[236,234,230],\"bw\":1,\"bcol\":[222,219,213],\"shadows\":[],\"tile\":null,\"w\":175,\"h\":58,\"pill\":false,\"asAsked\":false,\"title\":\"Greg passed\"}"
+ },
+ {
+  "name": "1680 closed: v1.1 · every row between steps is 38px with words (1)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 closed: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"grey\",\"ring\":false}"
+ },
+ {
+  "name": "1680 closed: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 told: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 told: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Offer\",false,false,false,false,1],[\"me\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 told: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 told: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[224,210,187],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 told: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 told: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 told: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 told: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 signed: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 signed: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Full Requested\",false,false,false,false,1],[\"Full Sent\",false,false,false,false,1],[\"Offer\",false,false,false,false,1],[\"Signed\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 signed: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 signed: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[228,232,238],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 signed: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Signed\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 signed: v1.1 · every row between steps is 38px with words (4)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 signed: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680 signed: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Full Requested\",\"rgb(233, 238, 245)\",\"rgb(233, 239, 245)\"]]"
+ },
+ {
+  "name": "1680 signed: d · your settled bubbles are white, no tile (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false],[\"Full Sent\",\"rgb(255, 255, 255)\",false]]"
+ },
+ {
+  "name": "1680 same: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 same: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1],[\"Partial Requested\",false,false,false,false,1],[\"Partial Sent\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 same: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 same: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[235,176,174],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 same: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Partial Sent\",\"me\",\"1.2deg\"]"
+ },
+ {
+  "name": "1680 same: v1.1 · every row between steps is 38px with words (2)",
+  "ok": true,
+  "got": "ok"
+ },
+ {
+  "name": "1680 same: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":1,\"bars\":0,\"icon\":\"clock\",\"ring\":false}"
+ },
+ {
+  "name": "1680 same: d · the agent's earlier requests are bandRequested at 50% (1)",
+  "ok": true,
+  "got": "[[\"Partial Requested\",\"rgb(248, 236, 231)\",\"rgb(248, 236, 231)\"]]"
+ },
+ {
+  "name": "1680 same: d · your settled bubbles are white, no tile (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\",false]]"
+ }
+]

@@ -33,17 +33,21 @@ const MSG_BEATS = TRACK_STORY.filter((b) => !!b.msg);
 const LAST_MSG = TRACK_STORY.map((b) => !!b.msg).lastIndexOf(true);
 const html = (__html: string) => ({ dangerouslySetInnerHTML: { __html } });
 /** the confirmation's tick: navy, on nothing (the app's QcBubble152 TICK_OK) */
+const TICK_AS = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke-width="1.3"></circle><path d="M5 8.3l2.1 2.1L11 6.2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const TICK_OK = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke-width="1.3"></circle><path d="M5 8.3l2.1 2.1L11 6.2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
-/** `desk` (Query card thread v1): the agent's seal beside the bubble with its marker, the glyph after the date in the
- *  corner, chips with their icons, the newest step tilted (`now`) and every earlier one quiet; a send that matches the
- *  request carries the pill (`ok`). The phone's pile draws what it drew. The markup is the story's end with no script. */
+/** `desk` (Query card thread v1): the agent's seal beside the bubble with its marker, the glyph over the date at the
+ *  right, chips with their icons. Thread lifecycle v2: the newest step is LIVE (`mk-now`: ink line, offset block, the tile
+ *  over its edge with the date in an ink pill) and every earlier one SETTLED (`mk-was`); a send that matches the request
+ *  carries the pill while live and "As asked" once settled (`ok`: both are drawn, the class shows one). The story's script
+ *  moves `mk-now`. The phone's pile draws what it drew. The markup is the story's end with no script. */
 const Message: React.FC<{ m: TrackMessage; desk: boolean; now: boolean; ok: boolean }> = ({ m, desk, now, ok }) => {
   /* thread v1.1 (C1): on the desk the glyph sits at the right over the date, one column, so no room is kept on the last line */
   const room = desk ? null : <span className="mk-qc-tsp">{m.date}</span>;
   return (
   <div className={"mk-qc-m mk-" + m.side + (desk ? (now ? " mk-t mk-now" : " mk-t mk-was") : "")} data-hc="msg"
-    style={({ ...(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft } : {}) } : {}), ...(desk && m.sent ? { "--mk-qc-dc": m.sent.band, "--mk-qc-sx": m.sent.edge } : {}) }) as React.CSSProperties}>
+    style={({ ...(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge } : {}),
+      ...(desk ? { "--mk-qc-lt": m.life.tile, "--mk-qc-lk": m.life.block, "--mk-qc-li": m.life.inside, "--mk-qc-lr": m.life.rest, "--mk-qc-le": m.life.edge } : {}) }) as React.CSSProperties}>
     {m.side === "them" && (desk ? <span className="mk-qc-av" {...html(TRACK_AGENT.ini + msgMarker(m))} /> : <span className="mk-qc-av">{TRACK_AGENT.ini}</span>)}
     <div className="mk-qc-bx">
       <div className="mk-qc-bw">
@@ -57,10 +61,10 @@ const Message: React.FC<{ m: TrackMessage; desk: boolean; now: boolean; ok: bool
             </span>
             {desk && ok ? null : room}
           </div>
-          {desk && ok ? <div className="mk-qc-r2 mk-qc-okr" data-hc="ok"><span className="mk-qc-ok" {...html(TICK_OK + "Matches what they asked for")} />{room}</div> : null}
+          {desk && ok ? <div className="mk-qc-r2 mk-qc-okr" data-hc="ok"><span className="mk-qc-ok" data-hc="matches" {...html(TICK_OK + "Matches what they asked for")} /><span className="mk-qc-as" data-hc="as-asked" {...html(TICK_AS + "As asked")} />{room}</div> : null}
         </div>
       </div>
-      {desk ? <span className="mk-qc-ts mk-qc-meta" data-hc="meta"><span className="mk-qc-mg" data-hc="glyph" {...html(m.glyph)} /><span data-hc="date">{m.date}</span></span> : <span className="mk-qc-ts">{m.date}</span>}
+      {desk ? <span className="mk-qc-ts mk-qc-meta" data-hc="meta"><span className="mk-qc-mg" data-hc="glyph" {...html(m.glyph)} /><span className="mk-qc-md" data-hc="date">{m.date}</span></span> : <span className="mk-qc-ts">{m.date}</span>}
     </div>
   </div>
   );

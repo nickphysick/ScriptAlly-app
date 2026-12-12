@@ -24,20 +24,11 @@
 .k169 .qc1522-lt.them { margin-left: 6px; }
 .k169 .qc152-g0 { position: relative; }
 
-/* the dotted path; the countdown, on a query with nothing after it (v169.1: no mark behind the thread) */
-.k169 .qc152-th > .k169-cdn { position: absolute; z-index: 0; pointer-events: none; }
-.k169 .k169-cdn svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.k169 .k169-cdn circle { fill: none; stroke-linecap: round; }
-.k169 .k169-cdn .tr { stroke: #b9ad9e; stroke-width: 2.2; stroke-dasharray: 0.1 6; }
-.k169 .k169-cdn .ac { stroke: #2a3a52; stroke-width: 3; }
-.k169 .k169-cdn .ct { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; }
-.k169 .k169-cdn .ct i { max-width: 110px; font: italic 400 13.5px/1.2 var(--sp-serif) !important; color: #6f655c; }
-.k169 .k169-cdn .ct b { font: 400 23px/1 var(--sp-type) !important; color: #2a3a52; }
-.k169 .k169-cdn.sm .ct { gap: 3px; }
-.k169 .k169-cdn.sm .ct i { max-width: 80px; font-size: 12px !important; }
-.k169 .k169-cdn.sm .ct b { font-size: 19px !important; }
+/* the dotted path (the reply date is the footer's alone: Thread lifecycle v2 L10) */
 .k169 .qc152-th > .k169-fp { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .k169 .k169-fp path { fill: none; stroke: #b9ad9e; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.1, 6; }
+/* Thread lifecycle v2 (L3): the stretch into the live step, 2px in its colour (set on the path from its bubble's `--lp`) */
+.k169 .k169-fp path.hot { stroke-width: 2; }
 
 /* v169.1 — the newest nudge is lifted the same way, and quotes the query across its top */
 .k169 .k169-nq { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 10px 7px 8px; border-radius: 8px; background: #f8f4ed; box-shadow: inset 3px 0 0 #e0d2bb; font: 400 13.5px/1.25 var(--sp-serif) !important; color: #6f655c; }
@@ -47,44 +38,21 @@
 .k169 .k169-nqd { flex: none; font: 400 12px/1 var(--sp-type) !important; color: #6f655c; }
 .k169[data-qc164] .qc152-m.k169-nudge .qc152-bx { min-width: 0; }
 
-/* the offer and the pass (v169, kept exactly): the seal in the bubble (the seal beside it goes), the reply's mark as its badge */
-.k169 .qc152-m.k169-r > .qc152-av { display: none; }
-.k169[data-qc164] .qc152-m.k169-r { max-width: 100%; width: calc(100% - 14px); }
-.k169[data-qc164] .qc152-m.k169-r .qc152-bx { flex: 1 1 0%; border-radius: 16px 16px 16px 5px; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-bw { gap: 14px; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-g0 { width: 50px; height: 50px; margin: 2px 4px 2px 3px; border-radius: 50%; background: #2a3a52; box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(42, 58, 82, 0.35); }
-.k169 .k169-sl { display: block; font: 400 14px/1 var(--sp-type) !important; color: #f4eee5; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-g0 > span:not(.k169-sl) { position: absolute; right: -9px; bottom: -7px; width: 24px !important; height: 24px !important; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-g0 > span:not(.k169-sl) svg { width: 24px; height: 24px; padding: 3px; box-sizing: border-box; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--be); }
-.k169 .qc152-m.k169-r .k169-ab { top: -3px; right: -5px; width: 18px; height: 18px; background-size: 10px auto; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-r1 b { font: 600 18.5px/1.25 var(--sp-serif) !important; }
-.k169[data-qc164] .qc152-m.k169-r .qc152-r2 { margin-top: 6px; }
 
 /* ═══ A2 · Query card thread v1 (design-refs/query-card-thread-v1, ported from the ref's `.thread`) ═══
-   Every step but the offer and the pass is one bubble: yours white with a hairline, as wide as its words up to 80%; the
+   Every step is one bubble (Thread lifecycle v2: the offer and the pass too): yours white with a hairline, as wide as its words up to 80%; the
    agent's in their stage's tint with a hairline in its colour, their seal outside on the left joined by a small
-   pointer. The step's glyph (18px, on nothing) sits at the right over the date (thread v1.1). The newest step is tilted
-   1.2deg (theirs anticlockwise on its left edge, yours clockwise on its right), larger and lifted; every earlier one is
-   flat and quieter. Hover never changes the tilt or a box. */
+   pointer. The step's glyph (18px, on nothing) sits at the right over the date (thread v1.1). How the live step and the
+   settled ones look is A3, below. Hover never changes the tilt or a box. */
 .k169[data-qc164] .qc152-th > .qc152-m.k169-t { gap: 10px; }
 .k169[data-qc164] .qc152-m.k169-t.me { max-width: 80%; }
 .k169[data-qc164] .qc152-m.k169-t.them { max-width: 88%; }
-/* thread v1.1 (C3): the step in focus has 10px above and 9px below, on top of the row, so its tilt clears its neighbours */
-.k169[data-qc164] .qc152-m.k169-t.k169-now { margin-top: 10px; margin-bottom: 9px; }
-.k169[data-qc164] .qc152-m.k169-t .qc152-bx { flex: 0 1 auto; min-width: 0; box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; transition: box-shadow 0.15s; }
 .k169[data-qc164] .qc152-m.k169-t .qc152-bw { display: block; }
 /* thread v1.1 (C1): two columns — what happened on the left, and on the right one column, the glyph over the date,
    centred on the bubble's height and 8px clear; the title and chips wrap beside it, never under it */
 .k169[data-qc164] .qc152-m.k169-t > .qc152-bx { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: start; }
 .k169[data-qc164] .qc152-m.k169-t > .qc152-bx > :not(.k169-meta) { grid-column: 1; }
 .k169[data-qc164] .qc152-m.k169-t > .qc152-bx > .k169-meta { position: static; grid-column: 2; grid-row: 1 / span 4; align-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
-.k169[data-qc164] .qc152-m.k169-t.me .qc152-bx { background: #fff; border: 1px solid #e6ddd0; border-radius: 16px 16px 5px 16px; box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.07) !important; }
-.k169[data-qc164] .qc152-m.k169-t.them .qc152-bx {
-  --k169-e: color-mix(in srgb, var(--sx, #dedbd5) 55%, #fff); --k169-bg: var(--sb, #f6f5f3);
-  background: var(--k169-bg); border: 1px solid var(--k169-e); box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.06) !important;
-}
-.k169[data-qc164] .qc152-m.k169-t.them .qc152-bx::before { content: ""; position: absolute; left: -6.5px; top: 16px; width: 11px; height: 11px; box-sizing: border-box; background: var(--k169-bg); border-left: 1px solid var(--k169-e); border-bottom: 1px solid var(--k169-e); border-radius: 0 0 0 3px; rotate: 45deg; }
-.k169[data-qc164] .qc152-m.k169-t:not(.k169-now)[data-qc152="msg"]:hover .qc152-bx { box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.07), 0 4px 12px rgba(28, 19, 15, 0.08) !important; }
 /* the agent's seal, outside the bubble, with the inbound marker */
 .k169[data-qc164] .qc152-m.k169-t > .qc152-av { position: relative; width: 40px; height: 40px; margin-top: 2px; border-radius: 50%; background: #2a3a52; color: #f4eee5; font: 400 13px/1 var(--sp-type) !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(42, 58, 82, 0.35); }
 .k169 .qc152-m.k169-t > .qc152-av > .k169-ab { top: -4px; right: -4px; width: 15px; height: 15px; background-size: 9px auto; }
@@ -94,7 +62,6 @@
 .k169[data-qc164] .qc152-m.k169-t .qc152-r2 { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-top: 7px; }
 .k169 .k169-chs { display: contents; }
 .k169[data-qc164] .qc152-ch.k169-ch { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0; font: 400 13.5px/1 var(--sp-serif) !important; letter-spacing: 0; text-transform: none; color: #1c130f; white-space: nowrap; }
-.k169[data-qc164] .qc152-m.k169-t.them .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px var(--k169-e); }
 .k169[data-qc164] .qc152-ch.k169-ch > :is(svg, span) { flex: none; }
 .k169[data-qc164] .qc152-ch.k169-ch:hover { text-decoration: underline; text-underline-offset: 2px; }
 .k169[data-qc164] .qc152-ch.k169-ch:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
@@ -102,32 +69,93 @@
 .k169 .k169-md { display: inline-flex; align-items: center; gap: 5px; }
 .k169 .k169-dt { font: inherit !important; color: inherit; }
 .k169 .k169-mg { display: inline-grid; place-items: center; width: 18px; height: 18px; color: #1c130f; }
-.k169 .k169-mg > span, .k169 .k169-mg svg { width: 18px !important; height: 18px !important; }
 .k169 .k169-mg.grey { color: #8a8076; }
-/* the step in focus: larger, lifted, tilted */
-.k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-bx { padding: 12px 15px 10px 16px; box-shadow: 0 1px 2px rgba(28, 19, 15, 0.07), 0 10px 22px rgba(28, 19, 15, 0.12) !important; }
-/* the tilt, and (thread v1.1 C4) your newest bubble in its status colour: the soft band `--dc`, a hairline in the stage's edge `--sx` */
-.k169[data-qc164] .qc152-m.k169-t.k169-now.me .qc152-bx { rotate: 1.2deg; transform-origin: 100% 50%; background: var(--dc, #fff); border-color: var(--sx, #e6ddd0); }
-.k169[data-qc164] .qc152-m.k169-t.k169-now.them .qc152-bx { rotate: -1.2deg; transform-origin: 0 50%; }
-.k169[data-qc164] .qc152-m.k169-t.k169-now .qc152-r1 b { font-size: 19px !important; line-height: 1.25 !important; }
-/* thread v1.1 (C4): your newest bubble takes its status colour — the soft band (`--dc`), a hairline in the stage's edge
-   colour (`--sx`), chips white on it, the pill white at 75%. Your earlier bubbles stay white; the agent's keeps its tint. */
-.k169[data-qc164] .qc152-m.k169-t.k169-now.me .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px var(--sx, #e6ddd0); }
-.k169[data-qc164] .qc152-m.k169-t.k169-now.me .k169-ok { background: rgba(255, 255, 255, 0.75); }
 /* a send that matches what was asked for: a small paper pill with a navy tick (B7). No match: nothing. */
 .k169[data-qc164] .qc152-m.k169-t .qc152-r2.k169-okr { margin-top: 6px; }
 .k169 .k169-ok { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px 0 4px; border-radius: 99px; background: #f5f1ea; font: 400 12.5px/1 var(--sp-serif) !important; color: #1c130f; white-space: nowrap; }
 .k169 .k169-ok > svg { flex: none; }
-/* every earlier step: flat and quieter */
-.k169[data-qc164] .qc152-m.k169-was .qc152-r1 b { color: #3d332c; }
-.k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch { color: #5c534c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6ddd0 70%, #fff); }
-.k169[data-qc164] .qc152-m.k169-was .qc152-ch.k169-ch > :is(svg, span) { opacity: 0.7; }
-.k169[data-qc164] .qc152-m.k169-was .k169-ok { background: none; padding-left: 0; color: #6f655c; }
-.k169[data-qc164] .qc152-m.k169-was.me .qc152-bx { box-shadow: none !important; }
-.k169[data-qc164] .qc152-m.k169-was.them .qc152-bx { --k169-bg: color-mix(in srgb, var(--sb, #f6f5f3) 50%, #fff); border-color: color-mix(in srgb, var(--k169-e) 55%, #fff); box-shadow: none !important; }
-.k169[data-qc164] .qc152-m.k169-was.them .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k169-e) 55%, #fff); }
-.k169[data-qc164] .qc152-m.k169-was.them .qc152-bx::before { top: 12px; border-color: color-mix(in srgb, var(--k169-e) 55%, #fff); }
-.k169[data-qc164] .qc152-m.k169-was > .qc152-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px !important; }
+.k169[data-qc164] .qc152-m.k169-live .k169-ok { background: #fff; }
+/* ═══ A3 · Thread lifecycle v2 (design-refs/thread-lifecycle-v2/thread-lifecycle-v3.html, ported) ═══
+   One rule for every step: while it is the latest it is LIVE (`k169-live`), and once a newer step arrives it is SETTLED
+   (`k169-set`), easing between the two. Every stage colour arrives from lib/qcard169 lifeVars (STAGE_COLOURS by token):
+   --lt the tile · --lk the offset block (mixed 75% with white here) · --li inside, live · --lr settled fill · --le the
+   settled border · --lp the path in. Ink is --sp-ink; paper (--sp-cream) arrives as --li; white is the card's #fff.
+   ⚠️ GOING LIVE OR SETTLING CHANGES NO OTHER BUBBLE'S BOX: only the live step's own margin, border and padding move. */
+.k169[data-qc164] .qc152-m.k169-t { transition: margin 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.k169[data-qc164] .qc152-m.k169-t .qc152-bx {
+  --k169-e: var(--le, #e6ddd0); --k169-bg: var(--lr, #fff);
+  flex: 0 1 auto; min-width: 0; box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px;
+  background: var(--k169-bg); border: 1px solid var(--k169-e); box-shadow: none !important;
+  transition: rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.k169[data-qc164] .qc152-m.k169-t.me .qc152-bx { border-radius: 16px 16px 5px 16px; }
+/* qcv164 paints your bubble white at 0-7-0 (`.me:not(.qc1522-draft):not(.drf)`): this outranks it, so the live paper and
+   the settled white both come from --k169-bg */
+.k169[data-qc164] .qc152-m.k169-t.me:not(.qc1522-draft):not(.drf) .qc152-bx { background: var(--k169-bg); }
+/* the agent's settled step keeps more of its colour (L3): its stage's requested band at half, the edge at three quarters */
+.k169[data-qc164] .qc152-m.k169-t.k169-lk-them .qc152-bx { --k169-e: color-mix(in srgb, var(--le) 75%, #fff); --k169-bg: color-mix(in srgb, var(--lr) 50%, #fff); }
+.k169[data-qc164] .qc152-m.k169-t.them .qc152-bx::before { content: ""; position: absolute; left: -6.5px; top: 16px; width: 11px; height: 11px; box-sizing: border-box; background: var(--k169-bg); border-left: 1px solid var(--k169-e); border-bottom: 1px solid var(--k169-e); border-radius: 0 0 0 3px; rotate: 45deg; transition: inherit; }
+.k169[data-qc164] .qc152-m.k169-set.them .qc152-bx::before { top: 12px; }
+.k169[data-qc164] .qc152-m.k169-t.k169-set[data-qc152="msg"]:hover .qc152-bx { box-shadow: 0 1px 1.5px rgba(28, 19, 15, 0.07), 0 4px 12px rgba(28, 19, 15, 0.08) !important; }
+.k169[data-qc164] .qc152-m.k169-t .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px var(--k169-e); transition: color 0.45s; }
+/* the seal: 40px live, 32px settled */
+.k169[data-qc164] .qc152-m.k169-t > .qc152-av { transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.45s, font-size 0.45s; }
+.k169[data-qc164] .qc152-m.k169-set > .qc152-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px !important; }
+/* the title: 19px live; 16px settled, a shade softer */
+.k169[data-qc164] .qc152-m.k169-t .qc152-r1 b { transition: font-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.45s; }
+.k169[data-qc164] .qc152-m.k169-live .qc152-r1 b { font-size: 19px !important; line-height: 1.25 !important; }
+.k169[data-qc164] .qc152-m.k169-set .qc152-r1 b { color: #3d332c; }
+.k169[data-qc164] .qc152-m.k169-set .qc152-ch.k169-ch { color: #5c534c; }
+.k169[data-qc164] .qc152-m.k169-set.me .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k169-e) 70%, #fff); }
+.k169[data-qc164] .qc152-m.k169-set .qc152-ch.k169-ch > :is(svg, span) { opacity: 0.7; }
+/* the glyph over the date: 18px over a muted date settled, 24px over the date pill live */
+.k169 .k169-mg > span, .k169 .k169-mg svg { width: 18px !important; height: 18px !important; transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.k169[data-qc164] .qc152-m.k169-t > .qc152-bx > .k169-meta { border-radius: 13px; transition: background-color 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), gap 0.45s; }
+.k169 .k169-t .k169-md { border-radius: 6px; transition: background-color 0.5s, color 0.5s, padding 0.45s; }
+/* a settled send that matched what was asked for: a small muted line (L5) */
+.k169 .k169-as { display: flex; align-items: center; gap: 5px; margin-top: 4px; font: 400 13.5px/1.2 var(--sp-serif) !important; color: #6f655c; }
+.k169 .k169-as > svg { flex: none; }
+
+/* LIVE (every step but a pass): a 1.5px ink line, an offset block of its colour at 75%, no blur; the tilt as built */
+.k169[data-qc164] .qc152-m.k169-live:not(.k169-lk-pass) { margin-top: 10px; margin-bottom: 9px; }
+.k169[data-qc164] .qc152-m.k169-live.me:not(.k169-lk-pass) { margin-right: 16px; }
+.k169[data-qc164] .qc152-m.k169-live:not(.k169-lk-pass) .qc152-bx {
+  --k169-e: var(--sp-ink); --k169-bg: var(--li);
+  padding: 12px 15px 10px 16px; border-width: 1.5px; box-shadow: 5px 6px 0 color-mix(in srgb, var(--lk) 75%, #fff) !important;
+}
+.k169[data-qc164] .qc152-m.k169-live:not(.k169-lk-pass) .qc152-ch.k169-ch { box-shadow: inset 0 0 0 1px var(--le); color: #1c130f; }
+.k169[data-qc164] .qc152-m.k169-live:not(.k169-lk-pass).them .qc152-bx::before { border-width: 1.5px; left: -7px; }
+.k169[data-qc164] .qc152-m.k169-live.me .qc152-bx { rotate: 1.2deg; transform-origin: 100% 50%; }
+.k169[data-qc164] .qc152-m.k169-live.them:not(.k169-lk-pass) .qc152-bx { rotate: -1.2deg; transform-origin: 0 50%; }
+/* THE TILE: the glyph-and-date column as a rounded square in the step's colour, over the bubble's right edge by 30px,
+   centred on its height, a 3px white gap and a thin ink ring round it; the date in a solid ink pill */
+.k169[data-qc164] .qc152-m.k169-live:not(.k169-lk-pass) > .qc152-bx > .k169-meta { background: var(--lt); padding: 9px 8px 8px; margin: -4px -30px -4px 12px; gap: 6px; box-shadow: 0 0 0 3px #fff, 0 0 0 4.2px var(--sp-ink); }
+.k169 .k169-live:not(.k169-lk-pass) .k169-mg > span, .k169 .k169-live:not(.k169-lk-pass) .k169-mg svg { width: 24px !important; height: 24px !important; }
+.k169 .k169-live:not(.k169-lk-pass) .k169-mg { width: 24px; height: 24px; }
+.k169[data-qc164] .k169-live:not(.k169-lk-pass) .k169-md { background: var(--sp-ink); color: #fff; padding: 2px 7px 1px; font: 500 11px/16px var(--sp-mono) !important; letter-spacing: 0.02em; }
+.k169[data-qc164] .k169-live:not(.k169-lk-pass) .k169-md .k169-dt { font: inherit !important; }
+
+/* THE OFFER (L6): live, white inside, the Offer band's block, the tile in the Offer tint so the navy nib shows, the
+   headline and the picture to the left of the tile; settled, one line in the Offer tint with its edge */
+.k169[data-qc164] .qc152-m.k169-lk-offer.k169-live .qc152-bx { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; min-height: 128px; padding: 18px 15px 18px 18px; }
+.k169[data-qc164] .qc152-m.k169-lk-offer.k169-live .qc152-r1 b { display: block; font: 600 23px/1.15 var(--sp-serif) !important; color: #1c130f; }
+.k169 .qc152-m.k169-lk-offer .k169-ot2 { display: block; margin-top: 5px; font: 400 16px/1.3 var(--sp-serif) !important; color: #3d332c; }
+.k169[data-qc164] .qc152-m.k169-lk-offer :is(.qc152-r2, .qc1522-sb) { display: none; }
+.k169[data-qc164] .qc152-m.k169-lk-offer > .qc152-bx > .k169-hawk { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 100px; height: 100px; margin-left: 4px; border-radius: 50%; object-fit: contain; box-shadow: 0 0 0 1px #e3dbcf; }
+.k169[data-qc164] .qc152-m.k169-lk-offer.k169-live > .qc152-bx > .k169-meta { grid-column: 3; }
+.k169[data-qc164] .qc152-m.k169-lk-offer .k169-mg svg { color: #2a3a52 !important; }
+
+/* A PASS (L7): never lifted — no ink line, block, tile, pill or tilt; the Closed band live, its tint settled, its edge both */
+.k169[data-qc164] .qc152-m.k169-lk-pass .qc152-bx { --k169-e: var(--le); }
+.k169[data-qc164] .qc152-m.k169-lk-pass.k169-live .qc152-bx { --k169-bg: var(--li); }
+.k169[data-qc164] .qc152-m.k169-lk-pass .k169-mg.grey { color: #1c130f; }
+
+/* L9 — nothing eases under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .k169 .qc152-m.k169-t, .k169 .qc152-m.k169-t * , .k169 .qc152-m.k169-t .qc152-bx::before { transition: none !important; }
+}
+.k169[data-qc164] .qc1522-lt[data-k169-hot] > .k169-gl { color: #1c130f; }
+
 /* the pencil: outside the bubble, at its middle, on hover (it takes no room, so nothing moves) */
 .k169[data-qc164] .qc152-m.k169-t > .qc152-bx > .qc168-pen { top: 50%; margin-top: -13px; right: auto; left: -34px; }
 .k169[data-qc164] .qc152-m.k169-t.them > .qc152-bx > .qc168-pen { left: auto; right: -34px; }
@@ -221,26 +249,12 @@
 .k169[data-stage="offer"] .k169-n.cur { background: #fff; box-shadow: none; color: #2a3a52; }
 .k169[data-stage="offer"] .qc152-rb :is(.qc152-fg, .qc152-fc) { color: #2a3a52; }
 .k169[data-stage="offer"] .qc152-rb .qc152-fg svg { color: #2a3a52 !important; }
-.k169[data-qc164] .qc152-m.k169-offer .qc152-bx { display: flex; align-items: center; min-height: 128px; padding: 20px 132px 20px 18px; rotate: -1.5deg; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf, 0 18px 26px -16px rgba(28, 19, 15, 0.5), 0 2px 4px rgba(28, 19, 15, 0.06) !important; }
-.k169[data-qc164] .qc152-m.k169-offer .qc152-bw { gap: 16px; position: relative; z-index: 1; }
-.k169[data-qc164] .qc152-m.k169-offer .qc152-r1 b { display: block; font: 600 23px/1.15 var(--sp-serif) !important; color: #1c130f; }
 .k169 .qc152-m.k169-offer .k169-ot2 { display: block; margin-top: 5px; font: 400 16px/1.3 var(--sp-serif) !important; color: #3d332c; }
-.k169 .k169-odt { margin-top: 7px; font: 400 13.5px/1 var(--sp-type) !important; color: #6f655c; }
-.k169[data-qc164] .qc152-m.k169-offer :is(.qc152-r2, .qc1522-sb, .qc152-ts, .qc152-tsp) { display: none; }
-.k169[data-qc164] .qc152-m.k169-r:is(.k169-offer, [data-status="Offer"]) .qc152-g0 > span:not(.k169-sl) svg { color: #2a3a52 !important; box-shadow: 0 0 0 1px #c9d0da; }
 .k169[data-qc164] .qc152-m.me:is([data-status="Signed"], [data-kind="told"]) .qc152-g0 svg { color: #2a3a52 !important; }
 .k169[data-qc164] .qc152-m.me[data-kind="told"] .qc152-g0 { background: #e4e8ee; }
-.k169 .k169-hawk { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 100px; height: 100px; border-radius: 50%; object-fit: contain; box-shadow: 0 0 0 1px #e3dbcf; }
-.k169[data-qc164] .qc152-m.k169-pass .qc152-bx { padding: 13px 16px 13px 14px; border-radius: 14px 14px 14px 5px; background: #eceae6; box-shadow: inset 0 0 0 1px #d9d5cd !important; }
-.k169[data-qc164] .qc152-m.k169-pass .qc152-g0 { background: #8a8580; box-shadow: 0 0 0 2.5px #fff, 0 0 0 3.5px rgba(28, 19, 15, 0.18); }
-.k169[data-qc164] .qc152-m.k169-pass .qc152-g0.grey svg { color: #1c130f !important; stroke: currentColor; }
-.k169[data-qc164] .qc152-m.k169-pass .qc152-r1 b { font: 400 18px/1.25 var(--sp-serif) !important; color: #3f3a35; }
-.k169[data-qc164] .qc152-m.k169-pass .qc152-ts { right: 16px; bottom: 11px; color: #6f6a65; }
 
-/* v169.1 — the bare nib: 24 in the capsule, 25 on the offer card's seal, 20 in the footer's disc */
+/* v169.1 — the bare nib: 24 in the capsule, 20 in the footer's disc */
 .k169[data-stage="offer"] .k169-n.cur > span:first-child, .k169[data-stage="offer"] .k169-n.cur > span:first-child svg { width: 24px !important; height: 24px !important; }
-.k169[data-qc164] .qc152-m.k169-r.k169-offer .qc152-g0 > span:not(.k169-sl) { right: -9px; bottom: -8px; width: 25px !important; height: 25px !important; }
-.k169[data-qc164] .qc152-m.k169-r.k169-offer .qc152-g0 > span:not(.k169-sl) svg { width: 25px; height: 25px; }
 .k169[data-stage="offer"] .qc152-rb .qc152-fg > span, .k169[data-stage="offer"] .qc152-rb .qc152-fg svg { width: 20px !important; height: 20px !important; }
 
 /* ═══ v169.1 · gone quiet: dotted joins, three z's on hover, one row in the footer; the strip is flat ═══ */
@@ -285,9 +299,8 @@
 /* ═══ the arrival, once, as the card opens ═══ */
 @media (prefers-reduced-motion: no-preference) {
   .k169.k169-play .qc152-th > :is(.qc152-m, .qc1522-lt) { animation: k169In 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-  .k169.k169-play .qc152-th > :is(.k169-now, .k169-offer, .k169-pass) { animation: k169Pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; transform-origin: left bottom; }
-  .k169.k169-play .k169-cdn .ac { animation: k169Cdn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
   .k169.k169-play .qc152-th > .k169-fp { animation: k169Fp 0.8s ease 1s both; }
+  .k169.k169-play .qc152-th > .k169-live { animation: k169Pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; transform-origin: left bottom; }
   .k169.k169-play .k169-trk { animation: k169Trk 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
   .k169.k169-play .k169-n.cur { animation: k169Cur 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
   .k169.k169-play .k169-wb > i { animation: k169Wb 1s cubic-bezier(0.2, 0.8, 0.3, 1) 0.5s both; }
@@ -296,7 +309,6 @@
 
 @keyframes k169In { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 @keyframes k169Pop { 0% { opacity: 0; scale: 0.86; translate: 0 16px; } 60% { opacity: 1; scale: 1.03; translate: 0 0; } 100% { opacity: 1; scale: 1; } }
-@keyframes k169Cdn { from { stroke-dasharray: 0 100; } }
 @keyframes k169Fp { from { opacity: 0; } to { opacity: 1; } }
 @keyframes k169Wb { from { width: 0; } }
 @keyframes k169Trk { from { clip-path: inset(-24px 100% -24px 0); } to { clip-path: inset(-24px -12px -24px 0); } }

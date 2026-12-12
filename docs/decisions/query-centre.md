@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The thread's live and settled steps, and the reply date once (Thread lifecycle v2, 12 Dec 2026; branch `thread-lifecycle-v2`, NOT merged):** the one latest step is LIVE — a 1.5px ink line, a hard offset block in its colour at 75% with white, the tilt, and its glyph and date on a tile over its right edge with the date in an ink pill; every earlier step is SETTLED and flat. The offer and the pass are thread bubbles too (v169's seal-in-the-bubble designs are gone); a pass is never lifted. Every colour is a STAGE_COLOURS token via `lifeColours` (lib/stageColours). The countdown circle is gone: the reply date is the footer's alone, its icon the status glyph beside the wait bar. Supersedes v1.1's filled newest bubble (C4) and v1's half-strength agent tint (B10). Section below.
 - **The Tracking thread's spacing and colour (Query card thread v1.1, 12 Dec 2026; branch `query-card-thread-v1-1`, NOT merged):** the glyph (18px) sits at the right over the date in every thread bubble; every two dated steps have a 38px row with words, "Same day" included (desktop card only); 10px above and 9px below the step in focus; your newest bubble in its status's soft band. Supersedes v1's corner placement. Section below.
 - **The Tracking thread (Query card thread v1, 11 Dec 2026; branch `query-card-thread-v1`, NOT merged):** no airmail slip and no postmark on any query card thread. The newest full step is in focus (tilted 1.2deg, larger, lifted); every earlier one is flat and quieter. The agent's step is a speech bubble from their seal; the date and the step's 13px glyph sit in the bottom-right corner; materials are chips; a send that matches its request says "Matches what they asked for". Supersedes v169's rule 2 and v169.1's rule 3 for the thread. Section below.
 - **The Next cell (Next cell pill v1, 4 Dec 2026; branch `next-cell-pill-v1`, NOT merged):** where the query is in Needs action, the cell is the 28 Nov pill again (`.qr170-act.t-navy` / `.t-nudge` by `rowAct` tone, one line, an arrow) with its reason in italics under it, outside the button; the 30 Nov box (`.qld-nx`) is gone. One component (`QcNext172`), one rule, on the row and the card footer. The `close` pile reads "Consider closing" (and so does Birds-eye's bar, which is this value).
@@ -17,6 +18,21 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Thread lifecycle v2 — live and settled, and the reply date once (12 Dec 2026)
+
+Refs: design-refs/thread-lifecycle-v2 (thread-lifecycle-v3.html, reply-date-once-v1.html, screens 1–11). Desktop only (the `.k169` card) and the landing card.
+
+1. **One live step.** It is the step `roles169` puts in focus (`now`, `nudge`); when none is, the offer or the pass that `roles169` gives its own role (the agent's latest reply, then the newest step). `roles169` is unchanged. QcCard152 computes `liveKey` and passes `q169.live`; Bubble draws `k169-live` or `k169-set` and a look class (`k169-lk-me|them|offer|pass`).
+2. **Colours by token only** — lib/stageColours `lifeColours(status, side, kind, paper)`; lib/qcard169 `lifeVars` sets `--lt` (tile), `--lk` (block, mixed 75% with white in CSS), `--li` (inside, live), `--lr` (settled fill), `--le` (settled border), `--lp` (the path in). Yours: the status band (the Queried edge for a query or nudge; the Offer stage's light shade for Signed or telling others, so no navy sits under ink), paper inside (`--sp-cream`, the nearest paper token), white with the hairline settled. The agent's: the stage edge, its tint inside; settled, bandRequested at 50% with an edge at 75%. Offer: white inside, the Offer band's block, the Offer tint's tile; settled, the tint with the Offer edge. Pass: the Closed band live, its tint settled, the Closed edge both. Ink `--sp-ink`; white is the card's literal `#fff` (no white token exists).
+3. **The tile** overlaps the bubble's right edge by 30px (`margin: -4px -30px -4px 12px`); your live bubble keeps 16px on its right so the thread's `overflow: hidden` never clips it.
+4. **Settling folds** the nudge's quote (as built), the offer's headline and picture, and the match pill (to a muted "As asked" line).
+5. **The offer tilts 1.2deg** like every live step (its -1.5deg is gone); its picture sits to the left of the tile; its date is in the tile (the `k169-odt` line is gone).
+6. **Eased**: every property the change touches transitions over 0.5s `cubic-bezier(.2,.7,.2,1)`; nothing under reduced motion. Steps keep their keys, so the same element changes class.
+7. **The reply date once**: the thread's countdown (`Behind169`'s circle, `.k169-cdn`, the 169A2 mutant) is deleted; where the footer shows the wait bar its icon is the plain status glyph (`{ k: "stage" }`), never the ring.
+8. **The path into the live step** is its own SVG path, 2px in `--lp`, its row's words in ink (`data-k169-hot`); none into a pass.
+
+Locks: tests/e2e/qcThread1.measure.ts (a–h), qc169 T2/T3/D2, qc1691 A2/B1/C1; src/lib/qcard169.test.ts (lifeColours), src/marketing/landingTrackCard.test.ts.
 
 ## Query card thread v1.1 — room, and the glyph over the date (12 Dec 2026)
 

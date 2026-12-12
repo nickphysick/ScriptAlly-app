@@ -7,7 +7,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { QueryStatus } from "../types";
-import { inFocus169, roles169 } from "./qcard169";
+import { inFocus169, lifeVars, roles169 } from "./qcard169";
+import { STAGE_COLOURS, lifeColours, statusBand } from "./stageColours";
 import type { ThreadItem } from "./qcThread152";
 
 type K = "nudge" | "reply" | "told" | null;
@@ -59,5 +60,30 @@ describe("Query card thread v1 · roles169", () => {
   });
   it("an empty thread has no roles", () => {
     expect(roles169([]).size).toBe(0);
+  });
+});
+
+/** Thread lifecycle v2 (L3) — every colour a thread step is drawn in, live and settled, is a STAGE_COLOURS token */
+describe("Thread lifecycle v2 · lifeColours", () => {
+  const S = STAGE_COLOURS;
+  it("yours: the tile and block are the status's band, the Queried edge for a query or a nudge; paper inside; white and the hairline settled", () => {
+    expect(lifeColours(QueryStatus.PARTIAL_SENT, "me", null)).toMatchObject({ look: "me", tile: statusBand(QueryStatus.PARTIAL_SENT), block: statusBand(QueryStatus.PARTIAL_SENT), inside: "var(--sp-cream)", rest: "#fff", edge: "#e6ddd0" });
+    expect(lifeColours(QueryStatus.FULL_SENT, "me", null).tile).toBe(S.full.band);
+    expect(lifeColours(QueryStatus.QUERIED, "me", null).tile).toBe(S.queried.edge);
+    expect(lifeColours(QueryStatus.PARTIAL_SENT, "me", "nudge").tile).toBe(S.queried.edge);
+  });
+  it("the agent's: the stage edge live with its tint inside; its requested band and edge settled (the CSS mixes them with white)", () => {
+    expect(lifeColours(QueryStatus.PARTIAL_REQUESTED, "them", null)).toMatchObject({ look: "them", tile: S.partial.edge, block: S.partial.edge, inside: S.partial.tint, rest: S.partial.bandRequested, edge: S.partial.edge, path: S.partial.edge });
+    expect(lifeColours(QueryStatus.FULL_REQUESTED, "them", null)).toMatchObject({ tile: S.full.edge, inside: S.full.tint, rest: S.full.bandRequested });
+  });
+  it("an offer: white inside, the Offer band's block, the Offer tint's tile; the tint and edge settled", () => {
+    expect(lifeColours(QueryStatus.OFFER, "them", null)).toMatchObject({ look: "offer", tile: S.offer.tint, block: S.offer.band, inside: "#fff", rest: S.offer.tint, edge: S.offer.edge });
+  });
+  it("a pass: the Closed band live, its tint settled, its edge both; no path colour", () => {
+    expect(lifeColours(QueryStatus.REJECTED, "them", null)).toMatchObject({ look: "pass", inside: S.closed.band, rest: S.closed.tint, edge: S.closed.edge, path: null });
+    expect(lifeVars(QueryStatus.REJECTED, "them", null)).not.toHaveProperty("--lp");
+  });
+  it("lifeVars carries the same values as the CSS's custom properties", () => {
+    expect(lifeVars(QueryStatus.FULL_SENT, "me", null)).toEqual({ "--lt": S.full.band, "--lk": S.full.band, "--li": "var(--sp-cream)", "--lr": "#fff", "--le": "#e6ddd0", "--lp": S.full.band });
   });
 });

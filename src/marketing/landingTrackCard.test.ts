@@ -7,9 +7,9 @@ import React from "react";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NO_QUERY_RIM, STAGE_COLOURS, lightBand, quietBackground } from "../lib/stageColours";
+import { NO_QUERY_RIM, STAGE_COLOURS, lifeColours, quietBackground, statusBand } from "../lib/stageColours";
 import { QueryStatus } from "../types";
-import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
+import { LANDING_PAPER, TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
 import { TRACK_MS } from "./trackCardStory";
 import { HeroCard } from "./HeroCard";
 
@@ -93,7 +93,13 @@ describe("the card", () => {
     expect(/\.mk-qc-pile \.mk-qc-w \{([^}]*)\}/.exec(read("trackCard.css"))?.[1]).toMatch(/font:\s*400 19px\/1 var\(--mk-f-display\)/);
     expect(/--mk-f-display:\s*([^;]*);/.exec(read("marketing.css"))?.[1]).toMatch(/^"Special Elite"/);
   });
-  it("has no capital-letter or mono type", () => { expect(bare(read("trackCard.css"))).not.toMatch(/uppercase|--mk-f-mono/); });
+  /* Thread lifecycle v2 (L2) — the one mono type is the live step's date pill, the app's own (`.mk-qc-md`) */
+  it("has no capital-letter type, and mono only in the live step's date pill", () => {
+    const css = bare(read("trackCard.css"));
+    expect(css).not.toMatch(/uppercase/);
+    const mono = [...css.matchAll(/(?:^|\n)([^{}\n]*)\{[^{}]*--mk-f-mono[^{}]*\}/g)].map((m) => m[1].trim());
+    expect(mono).toEqual([".mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-md"]);
+  });
   it("is decoration with nothing to press, and renders the end with no script", () => {
     const h = markup();
     expect(h).toMatch(/^<div class="mk-qc-pile[^>]*aria-hidden="true"/);
@@ -120,10 +126,10 @@ describe("the card", () => {
     const phone = renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "phone" }));
     expect(phone).not.toMatch(/mk-now|mk-was|Matches what they asked for/);
   });
-  it("draws Query card thread v1.1 on the desktop: the glyph over the date, the 38px rows, room for the tilt, your newest in its status colour", () => {
+  it("draws Query card thread v1.1 on the desktop: the glyph over the date, the 38px rows, room for the tilt", () => {
     const h = markup(), css = bare(read("trackCard.css"));
     /* C1 — every desk message has one meta column, the glyph first (above) and the date under it; no hidden room copy */
-    const metas = h.match(/<span class="mk-qc-ts mk-qc-meta" data-hc="meta"><span class="mk-qc-mg" data-hc="glyph">[\s\S]*?<\/span><span data-hc="date">/g) ?? [];
+    const metas = h.match(/<span class="mk-qc-ts mk-qc-meta" data-hc="meta"><span class="mk-qc-mg" data-hc="glyph">[\s\S]*?<\/span><span class="mk-qc-md" data-hc="date">/g) ?? [];
     expect(metas).toHaveLength(5);
     expect(h, "no room kept on the last line on the desk").not.toContain("mk-qc-tsp");
     expect(css).toMatch(/\.mk-qc-meta \{[^}]*grid-column: 2;[^}]*align-self: center;[^}]*flex-direction: column;/);
@@ -131,15 +137,31 @@ describe("the card", () => {
     /* C2 and C3 — the row at 38px, never collapsing; the step in focus 10px above and 9px below */
     expect(css).toMatch(/\.mk-qc-later \{[^}]*flex: none; height: 38px;/);
     expect(css).toMatch(/\.mk-qc-m\.mk-now \{ margin: 10px 0 9px; \}/);
-    /* C4 — your messages carry their status's soft band and the stage's edge, from the app's tokens */
-    const mine = TRACK_STORY.filter((b) => b.msg?.side === "me").map((b) => b.msg!.sent);
-    expect(mine).toEqual([
-      { band: lightBand(QueryStatus.QUERIED), edge: STAGE_COLOURS.queried.edge },
-      { band: lightBand(QueryStatus.PARTIAL_SENT), edge: STAGE_COLOURS.partial.edge },
-      { band: lightBand(QueryStatus.QUERIED), edge: STAGE_COLOURS.queried.edge },
+  });
+  it("draws Thread lifecycle v2 on the desktop: the live step lined, blocked and tiled; every earlier one settled", () => {
+    const h = markup(), css = bare(read("trackCard.css"));
+    /* L3 — every message's colours are the app's (lib/stageColours lifeColours, with the landing's paper) */
+    const life = TRACK_STORY.flatMap((b) => (b.msg ? [b.msg.life] : []));
+    expect(life).toEqual([
+      lifeColours(QueryStatus.QUERIED, "me", null, LANDING_PAPER),
+      lifeColours(QueryStatus.PARTIAL_REQUESTED, "them", null, LANDING_PAPER),
+      lifeColours(QueryStatus.PARTIAL_SENT, "me", null, LANDING_PAPER),
+      lifeColours(QueryStatus.QUERIED, "me", "nudge", LANDING_PAPER),
+      lifeColours(QueryStatus.FULL_REQUESTED, "them", null, LANDING_PAPER),
     ]);
-    expect(css).toMatch(/\.mk-qc-m\.mk-now\.mk-me \.mk-qc-bx \{ background: var\(--mk-qc-dc\); border-color: var\(--mk-qc-sx\); \}/);
-    expect(css).toMatch(/\.mk-qc-m\.mk-now\.mk-me \.mk-qc-ok \{ background: rgba\(255,255,255,\.75\); \}/);
+    expect(life.map((l) => l.tile)).toEqual([STAGE_COLOURS.queried.edge, STAGE_COLOURS.partial.edge, statusBand(QueryStatus.PARTIAL_SENT), STAGE_COLOURS.queried.edge, STAGE_COLOURS.full.edge]);
+    expect(h.match(/--mk-qc-lt:/g)).toHaveLength(5);
+    /* L2 — live: the ink line, the hard block at 75%, the tilt; the tile over the edge; the date in an ink pill */
+    expect(css).toMatch(/\.mk-qc-m\.mk-now \.mk-qc-bx \{[^}]*--mk-qc-e: var\(--mk-ink\);[^}]*border-width: 1\.5px; box-shadow: 5px 6px 0 color-mix\(in srgb, var\(--mk-qc-lk\) 75%, var\(--mk-white\)\);/);
+    expect(css).toMatch(/\.mk-qc-m\.mk-now \.mk-qc-bx > \.mk-qc-meta \{ background: var\(--mk-qc-lt\);[^}]*margin: -4px -30px -4px 12px;[^}]*box-shadow: 0 0 0 3px var\(--mk-white\), 0 0 0 4\.2px var\(--mk-ink\);/);
+    expect(css).toMatch(/\.mk-qc-m\.mk-now \.mk-qc-md \{ background: var\(--mk-ink\); color: var\(--mk-white\);[^}]*font: 500 11px\/16px var\(--mk-f-mono\);/);
+    /* L3 — the agent's settled step: its requested band at half with white, its edge at three quarters */
+    expect(css).toMatch(/\.mk-qc-m\.mk-was\.mk-them \.mk-qc-bx \{ --mk-qc-e: color-mix\(in srgb, var\(--mk-qc-le\) 75%, #fff\); --mk-qc-bg: color-mix\(in srgb, var\(--mk-qc-lr\) 50%, #fff\); \}/);
+    /* L5 — the matching send: the pill live, "As asked" settled */
+    expect(h).toContain('data-hc="as-asked"');
+    expect(css).toMatch(/\.mk-qc-m\.mk-was \.mk-qc-ok, \.mk-qc-pile\.mk-qc-pile--desk \.mk-qc-m\.mk-now \.mk-qc-as \{ display: none; \}/);
+    /* v1.1's filled newest bubble is gone */
+    expect(css).not.toMatch(/--mk-qc-dc|--mk-qc-sx|--mk-qc-soft/);
   });
   it("does not import the app's card or its styles", () => {
     expect(CARD.slice(0, 3).map(read).join("\n")).not.toMatch(/from "\.\.\/components\/(?!shared\/MaterialIcon")|heroCard\.css|qcv1/);

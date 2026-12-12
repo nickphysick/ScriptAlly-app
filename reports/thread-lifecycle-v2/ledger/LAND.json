@@ -1,0 +1,102 @@
+[
+ {
+  "name": "1288 landing: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 landing: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"me\",false,false,false,false,1],[\"them\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"them\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1288 landing: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 landing: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":15,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 landing: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,null,\"-1.2deg\"]"
+ },
+ {
+  "name": "1288 landing: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":null,\"ring\":false}"
+ },
+ {
+  "name": "1288 landing: d · the agent's earlier ask is bandRequested at 50%",
+  "ok": true,
+  "got": "rgb(248, 236, 231)"
+ },
+ {
+  "name": "1288 landing: d · your settled bubbles are white with no tile",
+  "ok": true,
+  "got": "[\"rgb(255, 255, 255)\",\"rgb(255, 255, 255)\",\"rgb(255, 255, 255)\"]"
+ },
+ {
+  "name": "1288 landing: f · the settled matching send shows \"As asked\", no pill",
+  "ok": true,
+  "got": "[[\"You sent Eleanor your query\",false,false],[\"You sent Eleanor the partial\",true,false],[\"You nudged Eleanor\",false,false]]"
+ },
+ {
+  "name": "1288 landing: b · the live step (Full requested) has the Full edge's tile and block",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":null,\"kind\":null,\"role\":null,\"live\":true,\"look\":null,\"rot\":\"-1.2deg\",\"fill\":[239,243,247],\"bw\":1,\"bcol\":[28,19,15],\"shadows\":[{\"col\":[182.999985,198.00010500000002,213.749925],\"x\":5,\"y\":6,\"blur\":0}],\"tile\":{\"fill\":[159,179,200],\"ring\":true,\"outside\":15,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}},\"w\":379,\"h\":153,\"pill\":false,\"asAsked\":false,\"title\":\"Eleanor asked for your full manuscript\"}"
+ },
+ {
+  "name": "1680 landing: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 landing: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"me\",false,false,false,false,1],[\"them\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"me\",false,false,false,false,1],[\"them\",true,true,true,true,1]]"
+ },
+ {
+  "name": "1680 landing: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 landing: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":15,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 landing: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[null,null,\"-1.2deg\"]"
+ },
+ {
+  "name": "1680 landing: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":null,\"ring\":false}"
+ },
+ {
+  "name": "1680 landing: d · the agent's earlier ask is bandRequested at 50%",
+  "ok": true,
+  "got": "rgb(248, 236, 231)"
+ },
+ {
+  "name": "1680 landing: d · your settled bubbles are white with no tile",
+  "ok": true,
+  "got": "[\"rgb(255, 255, 255)\",\"rgb(255, 255, 255)\",\"rgb(255, 255, 255)\"]"
+ },
+ {
+  "name": "1680 landing: f · the settled matching send shows \"As asked\", no pill",
+  "ok": true,
+  "got": "[[\"You sent Eleanor your query\",false,false],[\"You sent Eleanor the partial\",true,false],[\"You nudged Eleanor\",false,false]]"
+ },
+ {
+  "name": "1680 landing: b · the live step (Full requested) has the Full edge's tile and block",
+  "ok": true,
+  "got": "{\"side\":\"them\",\"status\":null,\"kind\":null,\"role\":null,\"live\":true,\"look\":null,\"rot\":\"-1.2deg\",\"fill\":[239,243,247],\"bw\":1,\"bcol\":[28,19,15],\"shadows\":[{\"col\":[182.999985,198.00010500000002,213.749925],\"x\":5,\"y\":6,\"blur\":0}],\"tile\":{\"fill\":[159,179,200],\"ring\":true,\"outside\":15,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}},\"w\":379,\"h\":153,\"pill\":false,\"asAsked\":false,\"title\":\"Eleanor asked for your full manuscript\"}"
+ }
+]
