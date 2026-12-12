@@ -123,9 +123,12 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   /* the stamp sits in the bubble's bottom-right corner; a hidden copy at the end of the last line keeps its room, so the
      two share the line when there is space and the stamp drops below it when there is not. Thread v1: how it went, the
      date, then the step's glyph at 13px on nothing (no disc), in that order; hovering the date gives the full date. */
-  const mg = (live: boolean) => <span className={`k169-mg${b.grey ? " grey" : ""}`} data-qc152={live ? "glyph" : undefined}>{StepGlyph({ status: b.status, kind: b.kind, size: 13 })}</span>;
-  const ts = t1 ? <>{icon}{b.stamp ? <span className="k169-dt" title={b.fullDate ?? undefined}>{b.stamp}</span> : null}{mg(true)}</> : b.stamp ? <>{b.stamp}{icon}</> : null;
-  const room = ts ? <span className="qc152-tsp" aria-hidden="true">{t1 ? <>{icon}{b.stamp}{mg(false)}</> : ts}</span> : null;
+  /* Thread v1.1 (C1, supersedes v1's B3/B4): in a thread bubble the glyph (18px, bare) sits at the right OVER the date
+     (how it went, then the date), one column centred on the bubble's height; the title and chips wrap beside it, so
+     these bubbles keep no room on their last line (`.qc152-tsp` is gone from them) */
+  const mg = <span className={`k169-mg${b.grey ? " grey" : ""}`} data-qc152="glyph">{StepGlyph({ status: b.status, kind: b.kind, size: 18 })}</span>;
+  const ts = t1 ? <>{mg}<span className="k169-md">{icon}{b.stamp ? <span className="k169-dt" title={b.fullDate ?? undefined}>{b.stamp}</span> : null}</span></> : b.stamp ? <>{b.stamp}{icon}</> : null;
+  const room = ts && !t1 ? <span className="qc152-tsp" aria-hidden="true">{ts}</span> : null;
   /* the via WORDS stay only where they are not a method (a close's reason, an offer deadline) */
   const viaText = b.via && !(b.side === "me" && b.viaIcon) ? b.via : null;
   /* v164 (`wordsFirst`, the slide-in card only) — their words sit under the title, before what went; the stamp's room goes
@@ -168,7 +171,7 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
             {ok ? <div className="qc152-r2 k169-okr"><span className="k169-ok" data-k169="matches">{TICK_OK}Matches what they asked for</span>{room}</div> : null}
           </div>
         </div>
-        {ts ? <span className="qc152-ts" data-qc152="msg-date">{ts}</span> : null}
+        {ts ? <span className={`qc152-ts${t1 ? " k169-meta" : ""}`} data-qc152="msg-date">{ts}</span> : null}
         {q?.role === "offer" ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
         {b.mark}
         {b.after}

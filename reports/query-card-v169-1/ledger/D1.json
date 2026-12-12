@@ -2,41 +2,41 @@
  {
   "name": "partial: ascending",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"3 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
+  "got": "{\"dates\":[\"11 Jul\",\"4 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
  },
  {
   "name": "partial: the newest is above the box",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"3 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
+  "got": "{\"dates\":[\"11 Jul\",\"4 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
  },
  {
   "name": "full: ascending",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"3 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
+  "got": "{\"dates\":[\"11 Jul\",\"4 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
  },
  {
   "name": "full: the newest is above the box",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"3 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
+  "got": "{\"dates\":[\"11 Jul\",\"4 Dec\"],\"asc\":true,\"over\":false,\"end\":0,\"gap\":36.14306640625,\"oy\":399,\"n\":2}"
  },
  {
   "name": "offer: ascending",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"2 Dec\",\"9 Dec\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":0.91473388671875,\"oy\":487,\"n\":3}"
+  "got": "{\"dates\":[\"11 Jul\",\"3 Dec\",\"10 Dec\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":0.91473388671875,\"oy\":487,\"n\":3}"
  },
  {
   "name": "offer: the newest is above the box, scrolled to",
   "ok": true,
-  "got": "{\"dates\":[\"10 Jul\",\"2 Dec\",\"9 Dec\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":0.91473388671875,\"oy\":487,\"n\":3}"
+  "got": "{\"dates\":[\"11 Jul\",\"3 Dec\",\"10 Dec\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":0.91473388671875,\"oy\":487,\"n\":3}"
  },
  {
   "name": "rr: ascending",
   "ok": true,
-  "got": "{\"dates\":[\"12 Oct\",\"17 Oct\",\"22 Oct\",\"27 Oct\",\"1 Nov\",\"6 Nov\",\"11 Nov\",\"16 Nov\",\"21 Nov\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":-3.74432373046875,\"oy\":1290,\"n\":10}"
+  "got": "{\"dates\":[\"13 Oct\",\"18 Oct\",\"23 Oct\",\"28 Oct\",\"2 Nov\",\"7 Nov\",\"12 Nov\",\"17 Nov\",\"22 Nov\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":-3.74432373046875,\"oy\":1290,\"n\":10}"
  },
  {
   "name": "rr: the newest is above the box, scrolled to",
   "ok": true,
-  "got": "{\"dates\":[\"12 Oct\",\"17 Oct\",\"22 Oct\",\"27 Oct\",\"1 Nov\",\"6 Nov\",\"11 Nov\",\"16 Nov\",\"21 Nov\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":-3.74432373046875,\"oy\":1290,\"n\":10}"
+  "got": "{\"dates\":[\"13 Oct\",\"18 Oct\",\"23 Oct\",\"28 Oct\",\"2 Nov\",\"7 Nov\",\"12 Nov\",\"17 Nov\",\"22 Nov\"],\"asc\":true,\"over\":true,\"end\":0,\"gap\":-3.74432373046875,\"oy\":1290,\"n\":10}"
  }
 ]

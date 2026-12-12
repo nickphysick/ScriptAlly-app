@@ -7,7 +7,7 @@ import React from "react";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NO_QUERY_RIM, STAGE_COLOURS, quietBackground } from "../lib/stageColours";
+import { NO_QUERY_RIM, STAGE_COLOURS, lightBand, quietBackground } from "../lib/stageColours";
 import { QueryStatus } from "../types";
 import { TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, footHtml } from "./trackCard";
 import { TRACK_MS } from "./trackCardStory";
@@ -119,6 +119,27 @@ describe("the card", () => {
     /* the phone's pile draws what it drew */
     const phone = renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "phone" }));
     expect(phone).not.toMatch(/mk-now|mk-was|Matches what they asked for/);
+  });
+  it("draws Query card thread v1.1 on the desktop: the glyph over the date, the 38px rows, room for the tilt, your newest in its status colour", () => {
+    const h = markup(), css = bare(read("trackCard.css"));
+    /* C1 — every desk message has one meta column, the glyph first (above) and the date under it; no hidden room copy */
+    const metas = h.match(/<span class="mk-qc-ts mk-qc-meta" data-hc="meta"><span class="mk-qc-mg" data-hc="glyph">[\s\S]*?<\/span><span data-hc="date">/g) ?? [];
+    expect(metas).toHaveLength(5);
+    expect(h, "no room kept on the last line on the desk").not.toContain("mk-qc-tsp");
+    expect(css).toMatch(/\.mk-qc-meta \{[^}]*grid-column: 2;[^}]*align-self: center;[^}]*flex-direction: column;/);
+    expect(css).toMatch(/\.mk-qc-mg \{[^}]*width: 18px; height: 18px;/);
+    /* C2 and C3 — the row at 38px, never collapsing; the step in focus 10px above and 9px below */
+    expect(css).toMatch(/\.mk-qc-later \{[^}]*flex: none; height: 38px;/);
+    expect(css).toMatch(/\.mk-qc-m\.mk-now \{ margin: 10px 0 9px; \}/);
+    /* C4 — your messages carry their status's soft band and the stage's edge, from the app's tokens */
+    const mine = TRACK_STORY.filter((b) => b.msg?.side === "me").map((b) => b.msg!.sent);
+    expect(mine).toEqual([
+      { band: lightBand(QueryStatus.QUERIED), edge: STAGE_COLOURS.queried.edge },
+      { band: lightBand(QueryStatus.PARTIAL_SENT), edge: STAGE_COLOURS.partial.edge },
+      { band: lightBand(QueryStatus.QUERIED), edge: STAGE_COLOURS.queried.edge },
+    ]);
+    expect(css).toMatch(/\.mk-qc-m\.mk-now\.mk-me \.mk-qc-bx \{ background: var\(--mk-qc-dc\); border-color: var\(--mk-qc-sx\); \}/);
+    expect(css).toMatch(/\.mk-qc-m\.mk-now\.mk-me \.mk-qc-ok \{ background: rgba\(255,255,255,\.75\); \}/);
   });
   it("does not import the app's card or its styles", () => {
     expect(CARD.slice(0, 3).map(read).join("\n")).not.toMatch(/from "\.\.\/components\/(?!shared\/MaterialIcon")|heroCard\.css|qcv1/);

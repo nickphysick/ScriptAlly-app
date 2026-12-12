@@ -12,7 +12,7 @@
  {
   "name": "told: no ring, the mock's transform",
   "ok": true,
-  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":13,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":13,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":18,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
  },
  {
   "name": "told: 24, 25, 20",
@@ -22,7 +22,7 @@
  {
   "name": "signed: no ring, the mock's transform",
   "ok": true,
-  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":null,\"w\":13,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":null,\"w\":13,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
+  "got": "[{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":24,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":25,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":18,\"vis\":true},{\"ring\":false,\"tr\":\"translate(12 11.3) scale(1.55) translate(-12 -11.3)\",\"rule\":\"evenodd\",\"w\":20,\"vis\":true}]"
  },
  {
   "name": "signed: 24, 25, 20",
@@ -37,7 +37,7 @@
  {
   "name": "the list: no ring",
   "ok": true,
-  "got": "116 nibs, smallest 15"
+  "got": "118 nibs, smallest 15"
  },
  {
   "name": "Responses: no ring",

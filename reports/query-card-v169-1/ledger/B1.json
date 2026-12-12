@@ -2,56 +2,56 @@
  {
   "name": "alone, the query is in focus",
   "ok": true,
-  "got": "[{\"k\":\"Queried\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"13 Nov\"}]"
+  "got": "[{\"k\":\"Queried\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"14 Nov\"}]"
  },
  {
   "name": "nudge1: the query is past, flat",
   "ok": true,
-  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"13 Sep\"}"
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"14 Sep\"}"
  },
  {
   "name": "nudge1: the nudge is in focus",
   "ok": true,
-  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"13 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"19 Nov\"}"
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"14 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"20 Nov\"}"
  },
  {
   "name": "nudge1: it quotes the query",
   "ok": true,
-  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"13 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"14 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
  },
  {
   "name": "nudgebare: the query is past, flat",
   "ok": true,
-  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"13 Sep\"}"
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"14 Sep\"}"
  },
  {
   "name": "nudgebare: the nudge is in focus",
   "ok": true,
-  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query\",\"d\":\"13 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"19 Nov\"}"
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query\",\"d\":\"14 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"20 Nov\"}"
  },
  {
   "name": "nudgebare: it quotes the query",
   "ok": true,
-  "got": "{\"t\":\"Your query\",\"d\":\"13 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+  "got": "{\"t\":\"Your query\",\"d\":\"14 Sep\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
  },
  {
   "name": "quiet1: the query is past, flat",
   "ok": true,
-  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"13 Aug\"}"
+  "got": "{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"14 Aug\"}"
  },
  {
   "name": "quiet1: the nudge is in focus",
   "ok": true,
-  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"13 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"12 Oct\"}"
+  "got": "{\"k\":\"nudge\",\"big\":true,\"lift\":true,\"rot\":\"1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"14 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true},\"stamp\":\"13 Oct\"}"
  },
  {
   "name": "quiet1: it quotes the query",
   "ok": true,
-  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"13 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
+  "got": "{\"t\":\"Your query · Query letter, synopsis, first 3 chapters\",\"d\":\"14 Aug\",\"bg\":\"rgb(248, 244, 237)\",\"bar\":true,\"r\":\"8px\",\"disc\":20,\"one\":true,\"above\":true}"
  },
  {
   "name": "a reply settles the nudge; the reply is in focus",
   "ok": true,
-  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"13 Sep\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"11 Nov\"},{\"k\":\"Partial Requested\",\"big\":true,\"lift\":true,\"rot\":\"-1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":\"in\",\"chips\":true,\"quote\":null,\"stamp\":\"7 Dec\"}]"
+  "got": "[{\"k\":\"Queried\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":true,\"quote\":null,\"stamp\":\"14 Sep\"},{\"k\":\"nudge\",\"big\":false,\"lift\":false,\"rot\":\"none\",\"size\":\"16px\",\"fol\":false,\"marker\":null,\"chips\":false,\"quote\":null,\"stamp\":\"12 Nov\"},{\"k\":\"Partial Requested\",\"big\":true,\"lift\":true,\"rot\":\"-1.2deg\",\"size\":\"19px\",\"fol\":false,\"marker\":\"in\",\"chips\":true,\"quote\":null,\"stamp\":\"8 Dec\"}]"
  }
 ]

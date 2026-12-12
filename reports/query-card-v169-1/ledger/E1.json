@@ -12,7 +12,7 @@
  {
   "name": "quiet: the capsule keeps its name and marker; z's hidden at rest",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 25 May\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 26 May\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
  },
  {
   "name": "quiet: the joins are navy dots",
@@ -22,7 +22,7 @@
  {
   "name": "quiet: the footer",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 25 May\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 26 May\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":1,\"cd\":false}"
  },
  {
   "name": "quiet: the z's show on hover",
@@ -37,7 +37,7 @@
  {
   "name": "quiet1: the capsule keeps its name and marker; z's hidden at rest",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 12 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 13 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
  },
  {
   "name": "quiet1: the joins are navy dots",
@@ -47,7 +47,7 @@
  {
   "name": "quiet1: the footer",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 12 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 13 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":2,\"cd\":false}"
  },
  {
   "name": "quiet1: the z's show on hover",
@@ -62,7 +62,7 @@
  {
   "name": "quiet2: the capsule keeps its name and marker; z's hidden at rest",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 12 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 13 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
  },
  {
   "name": "quiet2: the joins are navy dots",
@@ -72,7 +72,7 @@
  {
   "name": "quiet2: the footer",
   "ok": true,
-  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 12 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+  "got": "{\"word\":\"Queried\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 13 Oct\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge again:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
  },
  {
   "name": "quiet2: the z's show on hover",
@@ -87,7 +87,7 @@
  {
   "name": "quietp: the capsule keeps its name and marker; z's hidden at rest",
   "ok": true,
-  "got": "{\"word\":\"Partial sent\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 8 Mar\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+  "got": "{\"word\":\"Partial sent\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 9 Mar\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
  },
  {
   "name": "quietp: the joins are navy dots",
@@ -97,7 +97,7 @@
  {
   "name": "quietp: the footer",
   "ok": true,
-  "got": "{\"word\":\"Partial sent\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 8 Mar\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
+  "got": "{\"word\":\"Partial sent\",\"zz\":\"0\",\"sizes\":[\"11px\",\"13px\",\"15px\"],\"joins\":[\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\",\"repeating-linear-gradient(90deg, rgb(42, 58, 82) 0px, rgb(42, 58, 82) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 5px)\"],\"marker\":\"out\",\"lead\":\"Gone quiet\",\"sub\":\"No reply since 9 Mar\",\"btns\":[\"Heard back? Record it:outline:resp\",\"Nudge:outline:nudge\",\"Close the query:navy:close\"],\"fits\":true,\"events\":3,\"cd\":false}"
  },
  {
   "name": "quietp: the z's show on hover",

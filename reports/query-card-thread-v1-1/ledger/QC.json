@@ -1,0 +1,842 @@
+[
+ {
+  "name": "1288 queried: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 queried: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 queried: a · glyph above date, one column at the right, centred (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 queried: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Queried\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":863.0764770507812,\"t\":540.0682983398438,\"r\":1236.1572265625,\"b\":670.91015625}]]}"
+ },
+ {
+  "name": "1288 queried: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Queried\",\"fill\":\"rgb(239, 230, 214)\",\"want\":\"rgb(239, 230, 214)\"}"
+ },
+ {
+  "name": "1288 queried: d · your earlier bubbles are white (0)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "1288 partial: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 partial: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 partial: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":1,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 partial: b · every pair of dated steps has its 38px row with words (1 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":0}"
+ },
+ {
+  "name": "1288 partial: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":867.5090942382812,\"t\":424.77239990234375,\"r\":1238.4090576171875,\"b\":544.0050659179688}],[\"Partial Requested\",{\"l\":822.5482788085938,\"t\":588.5205688476562,\"r\":1098.4195556640625,\"b\":671.4406127929688}]]}"
+ },
+ {
+  "name": "1288 partial: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 partial: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1288 psent: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 psent: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 psent: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 psent: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1288 psent: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":872.240966796875,\"t\":255.36972045898438,\"r\":1243.140869140625,\"b\":374.6023864746094}],[\"Partial Requested\",{\"l\":818.8260498046875,\"t\":408.9132080078125,\"r\":1079.8282470703125,\"b\":493.11358642578125}],[\"Partial Sent\",{\"l\":928.5269165039062,\"t\":538.7871704101562,\"r\":1236.2401123046875,\"b\":662.4462890625}]]}"
+ },
+ {
+  "name": "1288 psent: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1288 psent: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 psent: v1 · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true]]"
+ },
+ {
+  "name": "1288 psent: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1288 pdiff: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 pdiff: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 pdiff: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 pdiff: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1288 pdiff: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":871.4591064453125,\"t\":283.3587951660156,\"r\":1242.359130859375,\"b\":402.5914611816406}],[\"Partial Requested\",{\"l\":818.0442504882812,\"t\":436.90228271484375,\"r\":1079.04638671875,\"b\":521.1026611328125}],[\"Partial Sent\",{\"l\":928.8198852539062,\"t\":566.7650146484375,\"r\":1235.165283203125,\"b\":662.45751953125}]]}"
+ },
+ {
+  "name": "1288 pdiff: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1288 pdiff: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 pdiff: v1 · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,false]]"
+ },
+ {
+  "name": "1288 full: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 full: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 full: a · glyph above date, one column at the right, centred (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 full: b · every pair of dated steps has its 38px row with words (3 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":3,\"same\":0}"
+ },
+ {
+  "name": "1288 full: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":875.8428344726562,\"t\":126.4200210571289,\"r\":1246.7427978515625,\"b\":245.65269470214844}],[\"Partial Requested\",{\"l\":822.427978515625,\"t\":279.9635009765625,\"r\":1083.4300537109375,\"b\":364.16387939453125}],[\"Partial Sent\",{\"l\":961.4996337890625,\"t\":406.9179382324219,\"r\":1238.9805908203125,\"b\":519.5458374023438}],[\"Full Requested\",{\"l\":822.8126831054688,\"t\":564.0569458007812,\"r\":1178.333984375,\"b\":671.5313110351562}]]}"
+ },
+ {
+  "name": "1288 full: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 fsent: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 fsent: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 fsent: a · glyph above date, one column at the right, centred (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 fsent: b · every pair of dated steps has its 38px row with words (4 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":4,\"same\":0}"
+ },
+ {
+  "name": "1288 fsent: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":880.5615844726562,\"t\":-42.51408767700195,\"r\":1251.4615478515625,\"b\":76.71857833862305}],[\"Partial Requested\",{\"l\":827.146728515625,\"t\":111.0293960571289,\"r\":1088.1488037109375,\"b\":195.22976684570312}],[\"Partial Sent\",{\"l\":966.2184448242188,\"t\":237.9838409423828,\"r\":1243.6993408203125,\"b\":350.61175537109375}],[\"Full Requested\",{\"l\":819.4962158203125,\"t\":384.9225769042969,\"r\":1159.98291015625,\"b\":471.3431396484375}],[\"Full Sent\",{\"l\":863.1036376953125,\"t\":511.61871337890625,\"r\":1237.161376953125,\"b\":662.4366455078125}]]}"
+ },
+ {
+  "name": "1288 fsent: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Full Sent\",\"fill\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\"}"
+ },
+ {
+  "name": "1288 fsent: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 fsent: v1 · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",1,false],[\"Full Sent\",1,true]]"
+ },
+ {
+  "name": "1288 fdiff: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 fdiff: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 fdiff: a · glyph above date, one column at the right, centred (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 fdiff: b · every pair of dated steps has its 38px row with words (4 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":4,\"same\":0}"
+ },
+ {
+  "name": "1288 fdiff: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":879.77978515625,\"t\":-14.525004386901855,\"r\":1250.6798095703125,\"b\":104.70766162872314}],[\"Partial Requested\",{\"l\":826.3649291992188,\"t\":139.0184783935547,\"r\":1087.3670654296875,\"b\":223.21885681152344}],[\"Partial Sent\",{\"l\":965.4365844726562,\"t\":265.9729309082031,\"r\":1242.9176025390625,\"b\":378.600830078125}],[\"Full Requested\",{\"l\":818.7144165039062,\"t\":412.9116516113281,\"r\":1159.201171875,\"b\":499.3322448730469}],[\"Full Sent\",{\"l\":863.3966674804688,\"t\":539.5965576171875,\"r\":1236.0865478515625,\"b\":662.4478759765625}]]}"
+ },
+ {
+  "name": "1288 fdiff: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Full Sent\",\"fill\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\"}"
+ },
+ {
+  "name": "1288 fdiff: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 fdiff: v1 · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",2,false],[\"Full Sent\",1,false]]"
+ },
+ {
+  "name": "1288 nudges: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 nudges: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"me\",\"nudge\",\"past\",\"none\"],[\"me\",\"nudge\",\"nudge\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 nudges: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"nudge\",{\"above\":true,\"column\":0.5,\"right\":13,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}],[\"nudge\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 nudges: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1288 nudges: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"nudge\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":871.5429077148438,\"t\":280.3599853515625,\"r\":1242.44287109375,\"b\":399.5926513671875}],[\"nudge\",{\"l\":1028.2017822265625,\"t\":439.75653076171875,\"r\":1238.114990234375,\"b\":503.5520935058594}],[\"nudge\",{\"l\":863.7630615234375,\"t\":541.59130859375,\"r\":1235.91552734375,\"b\":653.455810546875}]]}"
+ },
+ {
+  "name": "1288 nudges: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Queried\",\"fill\":\"rgb(239, 230, 214)\",\"want\":\"rgb(239, 230, 214)\"}"
+ },
+ {
+  "name": "1288 nudges: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"nudge\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 nudges: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1288 rr: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 rr: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"past\",\"none\"],[\"them\",\"Revise & Resubmit\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 rr: a · glyph above date, one column at the right, centred (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Revise & Resubmit\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":0.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 rr: b · every pair of dated steps has its 38px row with words (3 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":3,\"same\":0}"
+ },
+ {
+  "name": "1288 rr: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Revise & Resubmit\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":876.28955078125,\"t\":110.42626190185547,\"r\":1247.1895751953125,\"b\":229.65892028808594}],[\"Full Requested\",{\"l\":822.8746948242188,\"t\":263.9697570800781,\"r\":1170.9678955078125,\"b\":350.602783203125}],[\"Full Sent\",{\"l\":896.2220458984375,\"t\":389.0883483886719,\"r\":1239.4273681640625,\"b\":503.5520935058594}],[\"Revise & Resubmit\",{\"l\":822.9873046875,\"t\":548.0603637695312,\"r\":1178.617431640625,\"b\":671.1280517578125}]]}"
+ },
+ {
+  "name": "1288 rr: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Full Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 same: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 same: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 same: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 same: b · every pair of dated steps has its 38px row with words (2 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":1}"
+ },
+ {
+  "name": "1288 same: b · the seed is there (two steps on one day, first in the thread)",
+  "ok": true,
+  "got": "[[\"Queried\",\"13 Oct\"],[\"Partial Requested\",\"13 Oct\"],[\"Partial Sent\",\"22 Nov\"]]"
+ },
+ {
+  "name": "1288 same: b · \"Same day\" between them, the bubbles at least 38px apart",
+  "ok": true,
+  "got": "{\"w\":{\"t\":\"wait\",\"label\":\"Same day\",\"h\":38,\"shown\":true},\"gap\":46}"
+ },
+ {
+  "name": "1288 same: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":871.7383422851562,\"t\":273.3627014160156,\"r\":1242.6383056640625,\"b\":392.5953674316406}],[\"Partial Requested\",{\"l\":818.323486328125,\"t\":426.90618896484375,\"r\":1083.1522216796875,\"b\":511.2134704589844}],[\"Partial Sent\",{\"l\":924.2943725585938,\"t\":556.5977172851562,\"r\":1235.7374267578125,\"b\":680.4392700195312}]]}"
+ },
+ {
+  "name": "1288 same: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1288 same: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 same: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1288 sameask: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 sameask: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 sameask: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 sameask: b · every pair of dated steps has its 38px row with words (1 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":1}"
+ },
+ {
+  "name": "1288 sameask: b · the seed is there (two steps on one day, first in the thread)",
+  "ok": true,
+  "got": "[[\"Queried\",\"12 Nov\"],[\"Full Requested\",\"12 Nov\"]]"
+ },
+ {
+  "name": "1288 sameask: b · \"Same day\" between them, the bubbles at least 38px apart",
+  "ok": true,
+  "got": "{\"w\":{\"t\":\"wait\",\"label\":\"Same day\",\"h\":38,\"shown\":true},\"gap\":56}"
+ },
+ {
+  "name": "1288 sameask: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":867.2578125,\"t\":433.7688903808594,\"r\":1238.1578369140625,\"b\":553.0015869140625}],[\"Full Requested\",{\"l\":822.4540405273438,\"t\":597.5186767578125,\"r\":1177.7449951171875,\"b\":671.9938354492188}]]}"
+ },
+ {
+  "name": "1288 sameask: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 queried: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 queried: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 queried: a · glyph above date, one column at the right, centred (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 queried: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Queried\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1216.714111328125,\"t\":588.8628540039062,\"r\":1612.15869140625,\"b\":720.7984619140625}]]}"
+ },
+ {
+  "name": "1680 queried: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Queried\",\"fill\":\"rgb(239, 230, 214)\",\"want\":\"rgb(239, 230, 214)\"}"
+ },
+ {
+  "name": "1680 queried: d · your earlier bubbles are white (0)",
+  "ok": true,
+  "got": "[]"
+ },
+ {
+  "name": "1680 partial: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 partial: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 partial: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":1,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 partial: b · every pair of dated steps has its 38px row with words (1 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":0}"
+ },
+ {
+  "name": "1680 partial: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1221.1287841796875,\"t\":474.0355224609375,\"r\":1614.41064453125,\"b\":593.8933715820312}],[\"Partial Requested\",{\"l\":1170.560791015625,\"t\":637.6270751953125,\"r\":1446.4320068359375,\"b\":720.547119140625}]]}"
+ },
+ {
+  "name": "1680 partial: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 partial: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1680 psent: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 psent: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 psent: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 psent: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1680 psent: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1225.860595703125,\"t\":304.6328430175781,\"r\":1619.1424560546875,\"b\":424.4906921386719}],[\"Partial Requested\",{\"l\":1166.8385009765625,\"t\":458.01971435546875,\"r\":1427.8406982421875,\"b\":542.2200927734375}],[\"Partial Sent\",{\"l\":1304.5284423828125,\"t\":588.6754760742188,\"r\":1612.2415771484375,\"b\":712.3345947265625}]]}"
+ },
+ {
+  "name": "1680 psent: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1680 psent: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 psent: v1 · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true]]"
+ },
+ {
+  "name": "1680 psent: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1680 pdiff: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 pdiff: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 pdiff: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 pdiff: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1680 pdiff: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1225.078857421875,\"t\":332.6219482421875,\"r\":1618.3607177734375,\"b\":452.47979736328125}],[\"Partial Requested\",{\"l\":1166.0567626953125,\"t\":486.0087890625,\"r\":1427.058837890625,\"b\":570.2091674804688}],[\"Partial Sent\",{\"l\":1304.8214111328125,\"t\":616.6533203125,\"r\":1611.1668701171875,\"b\":712.3458251953125}]]}"
+ },
+ {
+  "name": "1680 pdiff: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1680 pdiff: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 pdiff: v1 · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,false]]"
+ },
+ {
+  "name": "1680 full: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 full: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 full: a · glyph above date, one column at the right, centred (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 full: b · every pair of dated steps has its 38px row with words (3 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":3,\"same\":0}"
+ },
+ {
+  "name": "1680 full: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1229.4625244140625,\"t\":175.6831512451172,\"r\":1622.744384765625,\"b\":295.541015625}],[\"Partial Requested\",{\"l\":1170.4404296875,\"t\":329.07000732421875,\"r\":1431.442626953125,\"b\":413.2703857421875}],[\"Partial Sent\",{\"l\":1337.501220703125,\"t\":456.8062438964844,\"r\":1614.982177734375,\"b\":569.4341430664062}],[\"Full Requested\",{\"l\":1170.8251953125,\"t\":613.1634521484375,\"r\":1550.9864501953125,\"b\":720.809814453125}]]}"
+ },
+ {
+  "name": "1680 full: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 fsent: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 fsent: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 fsent: a · glyph above date, one column at the right, centred (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 fsent: b · every pair of dated steps has its 38px row with words (4 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":4,\"same\":0}"
+ },
+ {
+  "name": "1680 fsent: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1233.5111083984375,\"t\":30.73968505859375,\"r\":1626.79296875,\"b\":150.5975341796875}],[\"Partial Requested\",{\"l\":1174.4891357421875,\"t\":184.1265411376953,\"r\":1435.4912109375,\"b\":268.3269348144531}],[\"Partial Sent\",{\"l\":1341.5498046875,\"t\":311.86279296875,\"r\":1619.03076171875,\"b\":424.4906921386719}],[\"Full Requested\",{\"l\":1166.8385009765625,\"t\":458.01971435546875,\"r\":1507.3253173828125,\"b\":544.4403076171875}],[\"Full Sent\",{\"l\":1232.536376953125,\"t\":585.1544799804688,\"r\":1612.2415771484375,\"b\":712.3345947265625}]]}"
+ },
+ {
+  "name": "1680 fsent: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Full Sent\",\"fill\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\"}"
+ },
+ {
+  "name": "1680 fsent: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 fsent: v1 · matches: the pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",1,false],[\"Full Sent\",1,true]]"
+ },
+ {
+  "name": "1680 fdiff: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 fdiff: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 fdiff: a · glyph above date, one column at the right, centred (5 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 fdiff: b · every pair of dated steps has its 38px row with words (4 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":4,\"same\":0}"
+ },
+ {
+  "name": "1680 fdiff: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1232.7293701171875,\"t\":58.72876739501953,\"r\":1626.01123046875,\"b\":178.5866241455078}],[\"Partial Requested\",{\"l\":1173.707275390625,\"t\":212.11563110351562,\"r\":1434.7093505859375,\"b\":296.3160095214844}],[\"Partial Sent\",{\"l\":1340.76806640625,\"t\":339.85186767578125,\"r\":1618.2490234375,\"b\":452.47979736328125}],[\"Full Requested\",{\"l\":1166.0567626953125,\"t\":486.0087890625,\"r\":1506.54345703125,\"b\":572.4293823242188}],[\"Full Sent\",{\"l\":1232.829345703125,\"t\":613.13232421875,\"r\":1611.1668701171875,\"b\":712.3458251953125}]]}"
+ },
+ {
+  "name": "1680 fdiff: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Full Sent\",\"fill\":\"rgb(185, 201, 218)\",\"want\":\"rgb(185, 201, 218)\"}"
+ },
+ {
+  "name": "1680 fdiff: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Partial Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 fdiff: v1 · differs: chips and no pill",
+  "ok": true,
+  "got": "[[\"Queried\",3,false],[\"Partial Requested\",2,false],[\"Partial Sent\",2,true],[\"Full Requested\",2,false],[\"Full Sent\",1,false]]"
+ },
+ {
+  "name": "1680 nudges: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 nudges: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"me\",\"nudge\",\"past\",\"none\"],[\"me\",\"nudge\",\"nudge\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 nudges: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":13,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"nudge\",{\"above\":true,\"column\":0.5,\"right\":13,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}],[\"nudge\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 nudges: b · every pair of dated steps has its 38px row with words (2 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":0}"
+ },
+ {
+  "name": "1680 nudges: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"nudge\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1224.6878662109375,\"t\":346.6164855957031,\"r\":1617.9697265625,\"b\":466.4743347167969}],[\"nudge\",{\"l\":1403.728759765625,\"t\":506.6382141113281,\"r\":1613.6419677734375,\"b\":570.4337768554688}],[\"nudge\",{\"l\":1216.926025390625,\"t\":607.3792724609375,\"r\":1611.4423828125,\"b\":720.3375244140625}]]}"
+ },
+ {
+  "name": "1680 nudges: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Queried\",\"fill\":\"rgb(239, 230, 214)\",\"want\":\"rgb(239, 230, 214)\"}"
+ },
+ {
+  "name": "1680 nudges: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"nudge\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 nudges: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1680 rr: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 rr: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"past\",\"none\"],[\"me\",\"Full Sent\",\"past\",\"none\"],[\"them\",\"Revise & Resubmit\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 rr: a · glyph above date, one column at the right, centred (4 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":13,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Sent\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Revise & Resubmit\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":0.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 rr: b · every pair of dated steps has its 38px row with words (3 pairs, 0 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":3,\"same\":0}"
+ },
+ {
+  "name": "1680 rr: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Revise & Resubmit\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1229.9093017578125,\"t\":159.68939208984375,\"r\":1623.191162109375,\"b\":279.5472412109375}],[\"Full Requested\",{\"l\":1170.88720703125,\"t\":313.0762634277344,\"r\":1518.9803466796875,\"b\":399.70928955078125}],[\"Full Sent\",{\"l\":1272.2236328125,\"t\":438.9766540527344,\"r\":1615.428955078125,\"b\":553.4404296875}],[\"Revise & Resubmit\",{\"l\":1170.999755859375,\"t\":597.1668701171875,\"r\":1551.2698974609375,\"b\":720.4066162109375}]]}"
+ },
+ {
+  "name": "1680 rr: d · your earlier bubbles are white (2)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"],[\"Full Sent\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 same: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 same: v1 · exactly one tilted, the newest full step (yours)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Partial Requested\",\"past\",\"none\"],[\"me\",\"Partial Sent\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 same: a · glyph above date, one column at the right, centred (3 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":13,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Requested\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Partial Sent\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 same: b · every pair of dated steps has its 38px row with words (2 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":2,\"same\":1}"
+ },
+ {
+  "name": "1680 same: b · the seed is there (two steps on one day, first in the thread)",
+  "ok": true,
+  "got": "[[\"Queried\",\"13 Oct\"],[\"Partial Requested\",\"13 Oct\"],[\"Partial Sent\",\"22 Nov\"]]"
+ },
+ {
+  "name": "1680 same: b · \"Same day\" between them, the bubbles at least 38px apart",
+  "ok": true,
+  "got": "{\"w\":{\"t\":\"wait\",\"label\":\"Same day\",\"h\":38,\"shown\":true},\"gap\":46}"
+ },
+ {
+  "name": "1680 same: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Partial Sent\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1225.3580322265625,\"t\":322.6258239746094,\"r\":1618.639892578125,\"b\":442.4836730957031}],[\"Partial Requested\",{\"l\":1166.3359375,\"t\":476.0126953125,\"r\":1431.1646728515625,\"b\":560.3199462890625}],[\"Partial Sent\",{\"l\":1300.2958984375,\"t\":606.4860229492188,\"r\":1611.739013671875,\"b\":730.3275756835938}]]}"
+ },
+ {
+  "name": "1680 same: d · your newest bubble is its status's soft band",
+  "ok": true,
+  "got": "{\"status\":\"Partial Sent\",\"fill\":\"rgb(232, 192, 175)\",\"want\":\"rgb(232, 192, 175)\"}"
+ },
+ {
+  "name": "1680 same: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 same: e · hovering each of 3 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "3"
+ },
+ {
+  "name": "1680 sameask: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 sameask: v1 · exactly one tilted, the newest full step (the agent's)",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 sameask: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 sameask: b · every pair of dated steps has its 38px row with words (1 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":1}"
+ },
+ {
+  "name": "1680 sameask: b · the seed is there (two steps on one day, first in the thread)",
+  "ok": true,
+  "got": "[[\"Queried\",\"12 Nov\"],[\"Full Requested\",\"12 Nov\"]]"
+ },
+ {
+  "name": "1680 sameask: b · \"Same day\" between them, the bubbles at least 38px apart",
+  "ok": true,
+  "got": "{\"w\":{\"t\":\"wait\",\"label\":\"Same day\",\"h\":38,\"shown\":true},\"gap\":56}"
+ },
+ {
+  "name": "1680 sameask: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1220.87744140625,\"t\":483.0320129394531,\"r\":1614.1593017578125,\"b\":602.889892578125}],[\"Full Requested\",{\"l\":1170.466552734375,\"t\":646.6251831054688,\"r\":1550.3974609375,\"b\":721.2723999023438}]]}"
+ },
+ {
+  "name": "1680 sameask: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ }
+]

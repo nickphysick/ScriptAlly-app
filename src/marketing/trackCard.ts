@@ -8,7 +8,7 @@
  * ⚠️ THE MARKS ARE StatusDot'S DRAWINGS AS THE CARD DRAWS THEM, copied from the ref (the public pages load their own
  * bundle and do not pull in the app's status component). Strings, not JSX: the story redraws the track as it plays.
  */
-import { STAGE_COLOURS, quietBackground, statusBand } from "../lib/stageColours";
+import { STAGE_COLOURS, lightBand, quietBackground, statusBand } from "../lib/stageColours";
 import { QueryStatus } from "../types";
 import type { MaterialIconKind } from "../lib/materialIcon";
 
@@ -86,19 +86,24 @@ export interface TrackMessage {
   chips: readonly { kind: MaterialIconKind | null; text: string }[];
   /** The agent's bubble: the status's requested shade, and the stage's edge. The writer's stay paper. */
   tint?: { fill: string; edge: string; soft: string };
+  /** Query card thread v1.1 (C4): your message, when it is the newest, fills with its status's soft band (the app's
+   *  `softBand`, lib/stageColours `lightBand`) and takes a hairline in the stage's edge colour */
+  sent?: { band: string; edge: string };
 }
 /** One beat: the day it lands on, the stage it moves to, and (unless the query only went quiet) its message. */
 export interface TrackBeat { day: number; stage: Exclude<TrackStage, "passed">; later?: string; press?: boolean; msg?: TrackMessage }
 const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge, soft: STAGE_COLOURS[s].tint });
+/** a send of yours: its status's soft band and its stage's edge (a nudge reads as Queried, as the app's card does) */
+const yours = (st: QueryStatus, s: "queried" | "partial" | "full") => ({ band: lightBand(st), edge: STAGE_COLOURS[s].edge });
 export const TRACK_STORY: readonly TrackBeat[] = [
   { day: 1, stage: "queried", msg: { side: "me", glyph: MARK.ring(22), title: "You sent Eleanor your query", date: "2 Apr",
-    chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }] } },
+    chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }], sent: yours(QueryStatus.QUERIED, "queried") } },
   { day: 37, stage: "partialRequested", later: "36 days later", msg: { side: "them", glyph: MARK.half(22, true), title: "Eleanor asked for a partial", date: "8 May",
     chips: [{ kind: "chapters", text: "First 3 chapters" }], tint: requested("partial") } },
   { day: 39, stage: "partialSent", later: "2 days later", press: true, msg: { side: "me", glyph: MARK.half(22), title: "You sent Eleanor the partial", date: "10 May",
-    chips: [{ kind: "chapters", text: "First 3 chapters" }] } },
+    chips: [{ kind: "chapters", text: "First 3 chapters" }], sent: yours(QueryStatus.PARTIAL_SENT, "partial") } },
   { day: 97, stage: "quiet" },
-  { day: 97, stage: "nudged", later: "58 days later", press: true, msg: { side: "me", glyph: MARK.nudge(22), title: "You nudged Eleanor", date: "7 Jul", chips: [] } },
+  { day: 97, stage: "nudged", later: "58 days later", press: true, msg: { side: "me", glyph: MARK.nudge(22), title: "You nudged Eleanor", date: "7 Jul", chips: [], sent: yours(QueryStatus.QUERIED, "queried") } },
   { day: 110, stage: "fullRequested", later: "13 days later", msg: { side: "them", glyph: MARK.full(22, true), title: "Eleanor asked for your full manuscript", date: "20 Jul",
     quote: "“Loved the first three chapters. Please send the rest when you can.”", chips: [{ kind: null, text: "Full manuscript" }], tint: requested("full") } },
 ];

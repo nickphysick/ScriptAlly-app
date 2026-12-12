@@ -90,6 +90,10 @@ const CASES = {
      synopsis that was asked with it (psent and fsent above are the sends that match) */
   pdiff: ["Greg Panetta", "Partial Sent", [q(158), preq(155), ["psent", "Partial Sent", 47, { materials: [{ kind: "sample", unit: "pages", n: 30 }, { kind: "synopsis" }] }]], {}],
   fdiff: ["Greg Panetta", "Full Sent", [q(158), preq(155), psent(47), ["freq", "Full Requested", 9, { materials: [{ kind: "full" }, { kind: "synopsis" }] }], fsent(8)], {}],
+  /* Query card thread v1.1 (C2) — two steps on one day: the query and the request both on day 60, then your send; and
+     (the ref's screen 6) a request the same day as the query, with nothing recorded, as the newest step */
+  same: ["Greg Panetta", "Partial Sent", [q(60), ["preq", "Partial Requested", 60, { materials: P, h: 4 }], psent(20)], {}],
+  sameask: ["Greg Panetta", "Full Requested", [q(30), ["freq", "Full Requested", 30, { h: 4 }]], {}],
 };
 const NOTES = [
   ["queried", "n1", 21, "Met Greg at the Bath festival. Greg remembered the pitch."],
@@ -116,11 +120,14 @@ for (const [k, [name, status, steps, extra]] of Object.entries(CASES)) {
   });
   b.set(doc(db, "users", uid, "queries", Q), { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: first != null ? iso(first) : "", status, sendMethod: "Email",
     personalisationNotes: "QC169 fixture", packageId: "", materialsWanted: k === "nomats" || k === "nudgebare" ? [] : ["Query letter", "Synopsis", "First 3 chapters"], lastStatusChange: iso(last), ...extra });
-  for (const [sk, type, ago, x] of steps) {
+  for (const [sk, type, ago, x0] of steps) {
+    /* thread v1.1: `h` puts a step later on its day (two steps on one day keep their real order, not their ids') */
+    const { h = 0, ...x } = x0 ?? {};
+    const atH = (a) => at(a) + h * 3600e3, isoH = (a) => new Date(atH(a)).toISOString();
     const act = `${Q}-${sk}`, res = type === NUDGE || type === TOLD ? null : type;
     if (ago != null) b.set(doc(db, "users", uid, "activities", act), { id: act, userId: uid, queryId: Q, manuscriptId: "seed-ms-1", activityType: type === "Queried" ? "Query Sent" : type === NUDGE ? "Nudge Sent" : "Status Changed",
-      description: `${type} · ${name}`, date: iso(ago), details: "", ...(res ? { resultingStatus: res } : {}) });
-    b.set(doc(db, "users", uid, "queries", Q, "activity", act), { type, ...(res ? { resultingStatus: res } : {}), createdAt: ago != null ? new Date(at(ago)) : "", note: `${type} · ${name}`, queryId: Q, agentName: name, manuscriptTitle: "seed", ...x });
+      description: `${type} · ${name}`, date: isoH(ago), details: "", ...(res ? { resultingStatus: res } : {}) });
+    b.set(doc(db, "users", uid, "queries", Q, "activity", act), { type, ...(res ? { resultingStatus: res } : {}), createdAt: ago != null ? new Date(atH(ago)) : "", note: `${type} · ${name}`, queryId: Q, agentName: name, manuscriptTitle: "seed", ...x });
   }
 }
 for (const [k, n, ago, text] of NOTES) b.set(doc(db, "users", uid, "journalEntries", `${PREFIX}${k}-${n}`), { id: `${PREFIX}${k}-${n}`, userId: uid, queryId: `${PREFIX}${k}`, entryText: text, createdAt: iso(ago) });

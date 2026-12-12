@@ -4,6 +4,7 @@
 
 ## Current state
 
+- **The Tracking thread's spacing and colour (Query card thread v1.1, 12 Dec 2026; branch `query-card-thread-v1-1`, NOT merged):** the glyph (18px) sits at the right over the date in every thread bubble; every two dated steps have a 38px row with words, "Same day" included (desktop card only); 10px above and 9px below the step in focus; your newest bubble in its status's soft band. Supersedes v1's corner placement. Section below.
 - **The Tracking thread (Query card thread v1, 11 Dec 2026; branch `query-card-thread-v1`, NOT merged):** no airmail slip and no postmark on any query card thread. The newest full step is in focus (tilted 1.2deg, larger, lifted); every earlier one is flat and quieter. The agent's step is a speech bubble from their seal; the date and the step's 13px glyph sit in the bottom-right corner; materials are chips; a send that matches its request says "Matches what they asked for". Supersedes v169's rule 2 and v169.1's rule 3 for the thread. Section below.
 - **The Next cell (Next cell pill v1, 4 Dec 2026; branch `next-cell-pill-v1`, NOT merged):** where the query is in Needs action, the cell is the 28 Nov pill again (`.qr170-act.t-navy` / `.t-nudge` by `rowAct` tone, one line, an arrow) with its reason in italics under it, outside the button; the 30 Nov box (`.qld-nx`) is gone. One component (`QcNext172`), one rule, on the row and the card footer. The `close` pile reads "Consider closing" (and so does Birds-eye's bar, which is this value).
 - **The slide-in card and the Offer (Query card v169, 30 Nov 2026; branch `query-card-v169`, NOT merged):** the eye-catching Tracking tab, the white capsule header, soft tabs; Offer navy with the nib app-wide on desktop. It supersedes Plumage colours v2/v3 on the Offer and status marks v3 on its mark. Section below.
@@ -16,6 +17,16 @@
 - **The filter panel (Query Centre v172.5, 28 Nov 2026; branch `query-centre-v172-5`, NOT merged):** the top block is the "What's next" ring (seven parts, `stand172`); every section under it folds; the list's top group is "Action needed" and takes in the waiting with no reply date. Section "Query Centre v172.5" below.
 - Stage colours come from one table, `src/lib/stageColours.ts` (band, tint, mark per stage). The grid card reads `band` only; `tint` and `mark` wait for the next pack.
 - Not yet on the slate ladder (they move in the next pack): the stage ring, Birds-eye, the log-a-query slip preview, the pull-out query card, Dashboard, activity feed, Analytics, Contact list, Responses, To-do, phone pages.
+
+## Query card thread v1.1 — room, and the glyph over the date (12 Dec 2026)
+
+Design ref `design-refs/query-card-thread-v1-1` (sha256 872e3a39…). Look and layout only; v1's rules stand except where these say.
+
+1. **C1, the glyph over the date.** In every thread bubble (`k169-t`) the bubble is a two-column grid: what happened on the left; on the right one column, the status glyph (18px, bare) over the date (the via icon just before the date), centred on the bubble's height, 8px clear. The title and chips wrap beside it. `.qc152-tsp` is gone from these bubbles. Supersedes v1's rule on the corner (B3/B4).
+2. **C2, the row between steps.** 38px, never collapsing, its words on the dotted path. Two steps on one day read "Same day" — **on the desktop card only**, through `ThreadCtx.sameDay` (lib/qcThread152 `buildThread`). The agent card's History and the phone sheet keep v53 D9: no same-day row (Nick's ruling, 12 Dec). Two steps where either is undated still have no row; Nick has not ruled on that case.
+3. **C3, room for the tilt.** The step in focus has 10px above and 9px below, on top of the row; its tilted box touches no other bubble.
+4. **C4, the latest in its colour.** Your newest bubble fills with its status's soft band (`--dc` = `softBand`, i.e. lib/stageColours `lightBand`: Partial sent, Full sent, and Queried for a lone query or the newest nudge), with a hairline in the stage's edge (`--sx` = `STAGE_COLOURS[stage].edge`). Chips stay white on it, and the pill is white at 75%. Your earlier bubbles stay white; the agent's latest keeps its stage tint. The code's band is deeper than the ref's `color-mix(st 30%, #fff)`; the code wins, as the brief says.
+5. **The landing card** takes the same four (trackCard.css / trackCard.ts `sent` / HeroCard). It has no same-day pair and draws no dotted path, so its rows are 38px lines with their words.
 
 ## Query card thread v1 — focus, not a slip (11 Dec 2026)
 

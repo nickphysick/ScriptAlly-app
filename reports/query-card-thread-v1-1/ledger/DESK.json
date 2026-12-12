@@ -1,0 +1,92 @@
+[
+ {
+  "name": "1288: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1288 desk: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 desk: v1 · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1288 desk: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 desk: b · every pair of dated steps has its 38px row with words (1 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":1}"
+ },
+ {
+  "name": "1288 desk: b · same-day pairs on this card (recorded, not seeded)",
+  "ok": true,
+  "got": "1"
+ },
+ {
+  "name": "1288 desk: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":985.6166381835938,\"t\":575.5345458984375,\"r\":1198.5853271484375,\"b\":618.53369140625}],[\"Full Requested\",{\"l\":941.9935302734375,\"t\":646.5011596679688,\"r\":1161.9490966796875,\"b\":693.908447265625}]]}"
+ },
+ {
+  "name": "1288 desk: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1288 desk: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ },
+ {
+  "name": "1680: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1680 desk: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 desk: v1 · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"past\",\"none\"],[\"them\",\"Full Requested\",\"now\",\"-1.2deg\"]]"
+ },
+ {
+  "name": "1680 desk: a · glyph above date, one column at the right, centred (2 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}],[\"Full Requested\",{\"above\":true,\"column\":0,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 desk: b · every pair of dated steps has its 38px row with words (1 pairs, 1 same-day)",
+  "ok": true,
+  "got": "{\"pairs\":1,\"same\":1}"
+ },
+ {
+  "name": "1680 desk: b · same-day pairs on this card (recorded, not seeded)",
+  "ok": true,
+  "got": "1"
+ },
+ {
+  "name": "1680 desk: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Full Requested\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1331.827880859375,\"t\":641.9989013671875,\"r\":1586.709716796875,\"b\":693.14501953125}],[\"Full Requested\",{\"l\":1257.618408203125,\"t\":726.09814453125,\"r\":1540.227294921875,\"b\":782.6922607421875}]]}"
+ },
+ {
+  "name": "1680 desk: d · your earlier bubbles are white (1)",
+  "ok": true,
+  "got": "[[\"Queried\",\"rgb(255, 255, 255)\"]]"
+ },
+ {
+  "name": "1680 desk: e · hovering each of 2 bubbles moves and resizes nothing",
+  "ok": true,
+  "got": "2"
+ }
+]

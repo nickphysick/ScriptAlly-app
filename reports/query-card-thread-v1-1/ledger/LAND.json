@@ -1,0 +1,32 @@
+[
+ {
+  "name": "1288 landing: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 landing: a · glyph above date, one column at the right, centred (5)",
+  "ok": true,
+  "got": "[{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0.5,\"right\":13,\"centre\":0.5,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18}]"
+ },
+ {
+  "name": "1288 landing: c · one tilted, the newest, touching no other bubble",
+  "ok": true,
+  "got": "[[\"me\",\"none\",{\"l\":177.13064575195312,\"t\":2117.766845703125,\"r\":432.36614990234375,\"b\":2201.69091796875}],[\"them\",\"none\",{\"l\":146.56231689453125,\"t\":2223.4140625,\"r\":336.03570556640625,\"b\":2283.330810546875}],[\"me\",\"none\",{\"l\":240.11871337890625,\"t\":2297.90869140625,\"r\":441.70562744140625,\"b\":2377.093505859375}],[\"me\",\"none\",{\"l\":294.3957824707031,\"t\":2396.35546875,\"r\":445.21734619140625,\"b\":2441.5263671875}],[\"them\",\"-1.2deg\",{\"l\":163.85916137695312,\"t\":2466.731689453125,\"r\":415.341064453125,\"b\":2584.516357421875}]]"
+ },
+ {
+  "name": "1680 landing: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 landing: a · glyph above date, one column at the right, centred (5)",
+  "ok": true,
+  "got": "[{\"above\":true,\"column\":0.5,\"right\":13,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0,\"right\":14,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0.5,\"right\":14,\"centre\":0.5,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0.5,\"right\":15,\"centre\":1,\"clear\":8,\"gw\":18},{\"above\":true,\"column\":0,\"right\":14,\"centre\":1.5,\"clear\":8,\"gw\":18}]"
+ },
+ {
+  "name": "1680 landing: c · one tilted, the newest, touching no other bubble",
+  "ok": true,
+  "got": "[[\"me\",\"none\",{\"l\":305.0592041015625,\"t\":2059.990234375,\"r\":592.59716796875,\"b\":2154.53564453125}],[\"them\",\"none\",{\"l\":270.62213134765625,\"t\":2179.718994140625,\"r\":470.5111083984375,\"b\":2246.5078125}],[\"me\",\"none\",{\"l\":390.1162109375,\"t\":2262.9306640625,\"r\":603.1187744140625,\"b\":2351.398193359375}],[\"me\",\"none\",{\"l\":449.153076171875,\"t\":2373.8369140625,\"r\":607.0748291015625,\"b\":2424.09619140625}],[\"them\",\"-1.2deg\",{\"l\":290.1232604980469,\"t\":2453.118896484375,\"r\":573.3262329101562,\"b\":2584.360595703125}]]"
+ }
+]

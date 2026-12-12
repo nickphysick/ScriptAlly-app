@@ -39,10 +39,11 @@ const TICK_OK = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" str
  *  corner, chips with their icons, the newest step tilted (`now`) and every earlier one quiet; a send that matches the
  *  request carries the pill (`ok`). The phone's pile draws what it drew. The markup is the story's end with no script. */
 const Message: React.FC<{ m: TrackMessage; desk: boolean; now: boolean; ok: boolean }> = ({ m, desk, now, ok }) => {
-  const room = <span className="mk-qc-tsp">{m.date}{desk ? <span className="mk-qc-mg" {...html(m.glyph)} /> : null}</span>;
+  /* thread v1.1 (C1): on the desk the glyph sits at the right over the date, one column, so no room is kept on the last line */
+  const room = desk ? null : <span className="mk-qc-tsp">{m.date}</span>;
   return (
   <div className={"mk-qc-m mk-" + m.side + (desk ? (now ? " mk-t mk-now" : " mk-t mk-was") : "")} data-hc="msg"
-    style={(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft } : {}) } : {}) as React.CSSProperties}>
+    style={({ ...(m.tint ? { "--mk-qc-bt": m.tint.fill, "--mk-qc-be": m.tint.edge, ...(desk ? { "--mk-qc-soft": m.tint.soft } : {}) } : {}), ...(desk && m.sent ? { "--mk-qc-dc": m.sent.band, "--mk-qc-sx": m.sent.edge } : {}) }) as React.CSSProperties}>
     {m.side === "them" && (desk ? <span className="mk-qc-av" {...html(TRACK_AGENT.ini + msgMarker(m))} /> : <span className="mk-qc-av">{TRACK_AGENT.ini}</span>)}
     <div className="mk-qc-bx">
       <div className="mk-qc-bw">
@@ -59,7 +60,7 @@ const Message: React.FC<{ m: TrackMessage; desk: boolean; now: boolean; ok: bool
           {desk && ok ? <div className="mk-qc-r2 mk-qc-okr" data-hc="ok"><span className="mk-qc-ok" {...html(TICK_OK + "Matches what they asked for")} />{room}</div> : null}
         </div>
       </div>
-      <span className="mk-qc-ts">{m.date}{desk ? <span className="mk-qc-mg" {...html(m.glyph)} /> : null}</span>
+      {desk ? <span className="mk-qc-ts mk-qc-meta" data-hc="meta"><span className="mk-qc-mg" data-hc="glyph" {...html(m.glyph)} /><span data-hc="date">{m.date}</span></span> : <span className="mk-qc-ts">{m.date}</span>}
     </div>
   </div>
   );

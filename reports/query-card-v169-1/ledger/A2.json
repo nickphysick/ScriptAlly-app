@@ -2,12 +2,12 @@
  {
   "name": "queried",
   "ok": true,
-  "got": "{\"drawn\":true,\"free\":187,\"w\":147,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.6 100\"],\"words\":\"Reply expected8 Jan 2027\"}"
+  "got": "{\"drawn\":true,\"free\":175,\"w\":135,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.0 100\"],\"words\":\"Reply expected9 Jan 2027\"}"
  },
  {
   "name": "nudge1: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":50}"
+  "got": "{\"drawn\":false,\"free\":29}"
  },
  {
   "name": "nudges: none",
@@ -17,12 +17,12 @@
  {
   "name": "quiet: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":179}"
+  "got": "{\"drawn\":false,\"free\":167}"
  },
  {
   "name": "quiet1: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":42}"
+  "got": "{\"drawn\":false,\"free\":21}"
  },
  {
   "name": "quiet2: none",
@@ -37,7 +37,7 @@
  {
   "name": "partial: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":77}"
+  "got": "{\"drawn\":false,\"free\":52}"
  },
  {
   "name": "psent: none",
@@ -72,7 +72,7 @@
  {
   "name": "closed: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":90}"
+  "got": "{\"drawn\":false,\"free\":72}"
  },
  {
   "name": "withdrew: none",
@@ -92,7 +92,7 @@
  {
   "name": "undated: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":76}"
+  "got": "{\"drawn\":false,\"free\":65}"
  },
  {
   "name": "long: none",
@@ -102,31 +102,31 @@
  {
   "name": "nomats: none",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":157}"
+  "got": "{\"drawn\":false,\"free\":122}"
  },
  {
   "name": "queried at 760",
   "ok": true,
-  "got": "{\"drawn\":true,\"free\":187,\"w\":147,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.6 100\"],\"words\":\"Reply expected8 Jan 2027\"}"
+  "got": "{\"drawn\":true,\"free\":175,\"w\":135,\"inside\":true,\"track\":[\"rgb(185, 173, 158)\",\"0.1px, 6px\",\"round\"],\"arc\":[\"rgb(42, 58, 82)\",\"3px\",\"round\",\"50.0 100\"],\"words\":\"Reply expected9 Jan 2027\"}"
  },
  {
   "name": "queried at 700",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":131}"
+  "got": "{\"drawn\":false,\"free\":119}"
  },
  {
   "name": "queried at 660",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":91}"
+  "got": "{\"drawn\":false,\"free\":79}"
  },
  {
   "name": "queried at 620",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":51}"
+  "got": "{\"drawn\":false,\"free\":39}"
  },
  {
   "name": "queried at 560",
   "ok": true,
-  "got": "{\"drawn\":false,\"free\":25}"
+  "got": "{\"drawn\":false,\"free\":30}"
  }
 ]

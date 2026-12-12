@@ -62,9 +62,9 @@ test("T1 · the newest event sits above the footer", async ({ page }) => {
       const last = [...th.querySelectorAll<HTMLElement>(":scope > [data-qc152='msg']")].pop()!;
       return { gap: body.clientHeight - (th.offsetTop - body.offsetTop + last.offsetTop + last.offsetHeight - body.scrollTop), end: body.scrollHeight - body.clientHeight - body.scrollTop };
     }, CARD);
-    /* Query card thread v1: the step in focus carries 7px of extra margin below it (B9), so the room under the newest is
-       the ref's ~27px (screen 1: 55px at 2x), not v169's 24 */
-    L.check(k, r.gap >= 0 && r.gap <= 28, r);
+    /* Query card thread v1.1 (C3): the step in focus carries 9px of margin below it, so the room under the newest is
+       ~29px (v1's 7px gave 27; v169's bound was 24) */
+    L.check(k, r.gap >= 0 && r.gap <= 30, r);
   }
   L.done(9);
 });
@@ -111,8 +111,8 @@ test("T3 · the agent's seal beside the bubble with the inbound marker; no disc,
     for (const r of rs) {
       if (r.status === "Rejected") L.check(`${k}: a pass keeps its seal and badge, no marker`, !r.t1 && !!r.seal && !r.dir, r);
       else if (r.status === "Offer" && !r.t1) L.check(`${k}: the offer keeps its seal in the card with the inbound marker`, !!r.seal && !r.outside && r.dir === "in" && r.shown, r);
-      else if (r.side === "them") L.check(`${k}: ${r.status}`, r.t1 && r.outside && r.dir === "in" && r.shown && r.corner && r.w === 13 && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
-      else L.check(`${k}: yours`, r.t1 && !r.seal && !r.anyOut && r.corner && r.w === 13 && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
+      else if (r.side === "them") L.check(`${k}: ${r.status}`, r.t1 && r.outside && r.dir === "in" && r.shown && r.corner && r.w === 18 /* thread v1.1 C1: 18px, over the date */ && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
+      else L.check(`${k}: yours`, r.t1 && !r.seal && !r.anyOut && r.corner && r.w === 18 /* thread v1.1 C1: 18px, over the date */ && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
     }
   }
   L.done(16);

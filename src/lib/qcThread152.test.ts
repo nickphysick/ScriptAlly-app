@@ -36,6 +36,14 @@ describe("the thread (v152 §2.3)", () => {
     expect(w.filter((x) => x.t === "wait").map((x) => x.t === "wait" ? [x.label, x.side] : null)).toEqual([["1 day later", "me"]]);
     expect(t.find((x) => x.t === "msg" && x.key === "pr")).toMatchObject({ date: "Not dated", dated: false, stamp: null, dayMs: null });
   });
+  /* Query card thread v1.1 (C2) — the desktop card asks for "Same day"; an undated neighbour still has no row */
+  it("thread v1.1 C2: with sameDay, two steps on one day have a 'Same day' row; none beside an undated step; off by default", () => {
+    const steps = [st("q", QueryStatus.QUERIED, 10), st("pr", QueryStatus.PARTIAL_REQUESTED, 10), st("ps", QueryStatus.PARTIAL_SENT, 9), st("fr", QueryStatus.FULL_REQUESTED, 0, { ms: null })];
+    const on = buildThread(steps, { ...ctx, state: "agent", replyMs: null, sameDay: true });
+    expect(on.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "Same day", "pr", "1 day later", "ps", "fr"]);
+    const off = buildThread(steps, { ...ctx, state: "agent", replyMs: null });
+    expect(off.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "pr", "1 day later", "ps", "fr"]);
+  });
   it("v152.1 §2.2 yours paper (no tint), theirs the band of the status the reply set (Plumage colours v3); a pass and your closes grey", () => {
     const t = buildThread([st("q", QueryStatus.QUERIED, 90), st("fr", QueryStatus.FULL_REQUESTED, 60), st("rr", QueryStatus.REVISE_RESUBMIT, 40), st("x", QueryStatus.REJECTED, 20)], { ...ctx, state: "closed", replyMs: null });
     const m = t.filter((x) => x.t === "msg") as Extract<(typeof t)[number], { t: "msg" }>[];

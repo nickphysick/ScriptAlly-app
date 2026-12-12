@@ -189,6 +189,9 @@ export interface ThreadCtx {
   replyMs: number | null;
   /** the agent's stated reply time, weeks; null when not stated */
   agentWeeks: number | null;
+  /** Query card thread v1.1 (C2) — the desktop card asks for a "Same day" row between two steps on one day. Off
+   *  everywhere else (the agent card's History, the phone sheet), where v53 D9 stands: the day pill says it. */
+  sameDay?: boolean;
 }
 
 /** what the step before is called in a tip */
@@ -266,8 +269,9 @@ export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): Threa
     if (i) {
       const p = S[i - 1];
       /* v152.2 §2.2 — one italic line on the next message's side; none when either neighbour has no date.
-         v53 (D9): none for the same day either ("Same day" is dropped; the day pill says it) */
-      if (p.ms != null && s.ms != null && days(s.ms, p.ms) > 0) {
+         v53 (D9): none for the same day either ("Same day" is dropped; the day pill says it) — except on the desktop
+         card, which asks for it (thread v1.1 C2: every two dated steps have their row) */
+      if (p.ms != null && s.ms != null && (days(s.ms, p.ms) > 0 || (!!c.sameDay && days(s.ms, p.ms) === 0))) {
         const n = Math.max(0, days(s.ms, p.ms));
         out.push({ t: "wait", key: `w-${s.key}`, label: waitWords(n), tip: waitTip(p, s, n, c), side: sideOf(s) });
       }

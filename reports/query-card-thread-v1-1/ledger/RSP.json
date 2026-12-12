@@ -1,0 +1,42 @@
+[
+ {
+  "name": "1288 responses: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 responses: v1 · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1288 responses: a · glyph above date, one column at the right, centred (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":16,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1288 responses: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Queried\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":880.4666748046875,\"t\":601.8621215820312,\"r\":1233.9202880859375,\"b\":680.9267578125}]]}"
+ },
+ {
+  "name": "1680 responses: v1 · no airmail, no postmark",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 responses: v1 · exactly one tilted, the newest full step",
+  "ok": true,
+  "got": "[[\"me\",\"Queried\",\"now\",\"1.2deg\"]]"
+ },
+ {
+  "name": "1680 responses: a · glyph above date, one column at the right, centred (1 bubbles)",
+  "ok": true,
+  "got": "[[\"Queried\",{\"above\":true,\"column\":0.5,\"right\":16,\"centre\":1,\"clear\":8,\"gw\":18,\"disc\":false}]]"
+ },
+ {
+  "name": "1680 responses: c · the rotated bubble's box touches no other bubble's",
+  "ok": true,
+  "got": "{\"rot\":\"Queried\",\"touching\":[],\"boxes\":[[\"Queried\",{\"l\":1256.46826171875,\"t\":651.7504272460938,\"r\":1609.9217529296875,\"b\":730.8150634765625}]]}"
+ }
+]
