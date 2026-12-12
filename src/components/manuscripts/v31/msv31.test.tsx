@@ -90,3 +90,14 @@ describe("Manuscript v31 — 1100px and narrower (B6)", () => {
     expect(narrow).not.toContain(".ms31-jb");
   });
 });
+
+// ── the sheets are imported by the parts that use them ──
+describe("Manuscript v31 — the sheets load", () => {
+  it("MsBook imports msv30.css (The book's Copy, links and strip) and MsTabs imports msv31.css; ManuscriptPage imports both parts", () => {
+    expect(src("../v30/MsBook.tsx")).toMatch(/^import "\.\/msv30\.css";$/m);
+    expect(src("MsTabs.tsx")).toMatch(/^import "\.\/msv31\.css";$/m);
+    const page = src("../v12/ManuscriptPage.tsx");
+    expect(page).toMatch(/from "\.\.\/v30\/MsBook"/);
+    expect(page).toMatch(/from "\.\.\/v31\/MsTabs"/);
+  });
+});

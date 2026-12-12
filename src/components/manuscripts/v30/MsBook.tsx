@@ -22,6 +22,10 @@ import {
 } from "../../../lib/manuscriptV29";
 import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import { BOOK, pitchFootLine, synopsesLine } from "../../../lib/manuscriptV30";
+/* The book's own sheet (the column, Copy, the links, the synopses strip, the flash). It was imported by v30's MsSwitch
+   until v31 deleted it, which left The book unstyled while every source gate stayed green; it lives here, with the parts
+   that use it. Locked in v31/msv31.test.tsx. */
+import "./msv30.css";
 
 /** BRIEF-1: Query letters' header drawing stands in for the logline's own */
 export const LOGLINE_ART = "/images/letters/query-letters-header.webp";
