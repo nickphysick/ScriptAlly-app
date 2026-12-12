@@ -6,6 +6,7 @@
 - Figures are lib/packageReplies; data and writes are usePackagesModel.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - **Materials fixes v2 (12 Dec, branch `materials-fixes-v2`, NOT merged)** over Materials shelves v1 and Overview v4: the Materials page's plain header, serif shelf headings, 48px shelf gaps, ghost add cards; the Overview's manuscript card and "–" for empty counts; AppFooter on both. See its section below.
+- **Materials page (`/materials/library`, desktop): Materials tabs v1 (12 Dec, branch `materials-tabs-v1`, NOT merged)**: the four shelves are tabs, one type on the page at a time, the selected one in the hash. See its section below.
 - **Materials overview (`/materials`, desktop): v5 (12 Dec, branch `materials-overview-v5`, NOT merged)**: the tiles, the manuscript container and v4's up-and-running cards are replaced by one list, "Everything on file", a 372px ranked sidebar (Most sent / Response rate) and a blush line. See its section below.
 - **Materials overview (`/materials`, desktop): v4 (11 Dec, branch `materials-overview-v4`, NOT merged)** — two states: day one (no query yet: tiles with add links, the journey with each step's adds) and up and running (tiles with what is in use, the in-use card, Most used, Not in use, Queries with materials missing); the journey is behind "How everything comes together". See its section below.
 - **Materials page (`/materials/library`, desktop): Materials shelves v1 (11 Dec, branch `materials-shelves-v1`, NOT merged)** — one page with four folding shelves (Query letters, Comparable titles, Synopses, Supplementary materials) replaces the three desktop pages `/materials/letters`, `/materials/synopses`, `/manuscripts/comps`, which now redirect to their shelf on a computer (the phone is unchanged). Everything in Materials is open to every account while `MATERIALS_ALL_OPEN` is on. See its section below.
@@ -15,6 +16,26 @@
 - Submission packages, New package: v70 (9 Dec, branch `submission-packages-v70`, NOT merged) — a six-step journey (Name, Letter, Sample, Synopsis, Supplementary, Save) in the look of Log a query, replacing v68.1's one drawer; Edit in the same frame without steps. See its section below.
 - Submission packages (`/queries/packages`, desktop): v68 (8 Dec, branch `submission-packages-v68`, NOT merged) — the page rebuilt clean: h1 "Submission packages" with a line under it, "My packages" over the Live / Retired tabs, one workspace card (a list of cards beside the open package, whose 96px sand header carries the hawk and labelled buttons), Package performance restyled; dev serves it via `dev/line2-vv14-pk68` (`index-wX3W9U2k.js`; the dev-line names restart as `line2` — the old scheme passed GitHub's 255-byte ref limit). See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Materials tabs v1 and Overview v5.1 (12 Dec 2026; ref design-refs/materials-overview-v5/, the Materials tab's `.mtab`, `.shelf.tabd`, `layA()`; report reports/materials-tabs-v1/REPORT.md; branch `materials-tabs-v1`, NOT merged)
+
+- **The tabs.** A tablist under the plain header: Query letters, Comparable titles, Synopses, Supplementary materials, each with its icon, name and count pill. The selected tab has a 3px navy rule and a navy pill.
+  - Built from the ref, not shared with the Manuscript page's `MsTabs`, which is hard-wired to The book / Versions. The values are the same.
+  - Labels may wrap to two lines so the four fit, as the ref does at 1288. When they still don't fit, the bar scrolls within itself.
+- **The hash is the tab.** `#letters`, `#comps`, `#synopses`, `#supplementary`; no hash means Query letters.
+  - Choosing a tab replaces the hash, so Back leaves the page.
+  - `?new=` selects that type's tab, opens its journey, and puts the tab into the hash as the query comes off.
+  - A shelf that opens something itself (a save, a deep link) asks for its tab through `ShelfHost.reveal`.
+- **Every shelf stays mounted.** A panel that isn't selected is `hidden` and draws nothing. Each shelf reports its count to its tab through `ShelfTabsContext`, so the count is still its old page's own.
+  - The counts arrive by effect, so SSR tests cannot see them; MTB1 measures them against the data.
+- **The fold is gone:** `shutShelvesOf`, `shutWrite`, the heading, the count circle and the chevron.
+  - `types.ts` still declares `todoPrefs.materials.shut`. types.ts is locked, and old user documents may carry the field; nothing reads it.
+- **Overview v5.1.** Most sent with nothing to rank now says "Nothing you’ve saved has gone out with a query yet."
+- **Measurements.** materialsOverview.measure.ts (with its fixture movEmu.mjs) and materialsOverviewV4.measure.ts were deleted.
+  - ⚠️ The first also held the journey's lines to 1px, its motion timing and its navigator. Recover it from git history before changing the journey.
+  - materialsFixesV2 lost its shelf-heading, hairline and Overview card and tile checks.
+  - materialsShelves lost its folding checks (M1's fold, H1) and R2.
+- Lock: tests/e2e/materialsTabs.measure.ts (MTB1).
 
 ## Materials overview v5 — the list and the ranked sidebar (12 Dec 2026; pack design-refs/materials-overview-v5/, Overview tab only; report reports/materials-overview-v5/REPORT.md; branch `materials-overview-v5`, NOT merged)
 

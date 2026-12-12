@@ -18,8 +18,9 @@
  * ⚠️ DAY ONE IS PER BOX. Each box swaps from its empty state (what it is for, and a faded sample tagged "Example") to
  *    the writer's own the moment that kind of thing first exists; the page is never all-or-nothing. The Example
  *    contents are the ref's fixed text, the only words from the ref's mock data in this file.
- * ⚠️ THE LINES ARE MEASURED, NOT GUESSED: each leg sits on its column's centre, and materialsOverview.measure.ts holds
- *    every end within 1px of the box it joins and the trunk continuous between panels. Below 1100px the boxes stack and
+ * ⚠️ THE LINES ARE MEASURED, NOT GUESSED: each leg sits on its column's centre. materialsOverview.measure.ts held every
+ *    end within 1px of the box it joins and the trunk continuous between panels until Overview v5.1 (12 Dec) deleted it
+ *    with the retired tiles it also read; recover it from git history before changing the lines. Below 1100px the boxes stack and
  *    the thin lines go; the trunk stays.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -144,7 +145,7 @@ export const RANK_TABS: readonly { by: RankBy; label: string }[] = [{ by: "sent"
 export const RATE_LINE = "The share of queries where the agent asked for more. Materials sent with fewer than five queries are left out.";
 export const RATE_NONE = "Nothing has gone out with five queries yet.";
 /** Most sent with nothing to rank (not in the ref, which never shows it): says what the list counts */
-export const SENT_NONE = "None of your queries records a saved version, letter, comparable title, synopsis, supplementary material or package yet.";
+export const SENT_NONE = "Nothing you’ve saved has gone out with a query yet.";
 /** the type, in small text on every row (the ref's TT map) */
 export const RANK_TYPE: Record<RankKind, string> = {
   version: "Version", letter: "Query letter", comp: "Comparable title", synopsis: "Synopsis", supplementary: "Supplementary", package: "Package",
@@ -202,7 +203,7 @@ const partIcon = (k: string) => (k === "version" ? IC.vers : k === "letter" ? IC
    v2: ONE TRUNK straight down the page (`Trunk`, between panels), and inside a panel thinner lines that fan from the
    centre to each box and gather again beneath them. A row's legs are its columns' centres in a viewBox 24 units wide
    stretched over the row (`preserveAspectRatio: none`, `vector-effect: non-scaling-stroke`), so x = (i + .5) / n of the
-   row whatever its pixel width; materialsOverview.measure.ts holds every end within 1px of the box it joins. */
+   row whatever its pixel width (the 1px measurement of every end was materialsOverview.measure.ts, deleted 12 Dec). */
 const Wire: React.FC<{ d: string; h: number; probe: string }> = ({ d, h, probe }) => (
   <svg className="mov-xw" style={{ height: h }} viewBox={`0 0 24 ${h}`} preserveAspectRatio="none" aria-hidden="true" data-mov-wire={probe}>
     <path d={d} />

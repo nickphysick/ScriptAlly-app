@@ -474,6 +474,8 @@ describe("materials overview v5 — the ranked sidebar", () => {
     const rows = [...sd.matchAll(/data-mov="rank-row" data-kind="([a-z]+)" data-n="(\d+)"/g)];
     expect(rows.length).toBeLessThanOrEqual(6);
     if (!rows.length) expect(sd).toContain(`>${SENT_NONE}<`);
+    /* Overview v5.1: the words themselves */
+    expect(SENT_NONE).toBe("Nothing you’ve saved has gone out with a query yet.");
     const ns = rows.map((m) => Number(m[2]));
     expect(ns).toEqual([...ns].sort((x, y) => y - x));
     for (const m of rows) expect(sd).toContain(`<small>${RANK_TYPE[m[1] as keyof typeof RANK_TYPE]}</small>`);

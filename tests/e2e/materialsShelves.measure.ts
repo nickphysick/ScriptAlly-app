@@ -4,6 +4,9 @@
  *
  * Materials shelves v1 (brief 2, design-refs/materials-four-tabs-v1) — the Materials page at /materials/library,
  * measured at 1288, 1680 and 1100 on the emulator harness.
+ * Materials tabs v1 (12 Dec): the shelves are tabs now, so M1 selects each type's tab before reading its cards; the
+ * folding checks (M1's fold and reload, H1), the shelf names and count circles M1 read, and R2 (the Overview's retired
+ * tiles) are removed. The tabs themselves, their counts and the hashes are tests/e2e/materialsTabs.measure.ts.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -241,7 +244,7 @@ test("S3 the New package journey lists a supplementary material added on the Mat
   expect(r.wrote, "the journey was closed: nothing written").toBe(0);
 });
 
-/* ══ M — the page at each width: four shelves, their counts against the data, the cards, the open views, folding ══ */
+/* ══ M — the page at each width: four shelves, the cards on each tab, the open views ══ */
 const SHELVES = ["letters", "comps", "synopses", "supplementary"] as const;
 const userRef = () => admin().db.doc(`users/${UID}`);
 const expectedCounts = async (ms: string) => {
@@ -253,30 +256,31 @@ const expectedCounts = async (ms: string) => {
 };
 
 for (const width of [1288, 1680, 1100]) {
-  test(`M1 the four shelves, their counts and cards, each open view, and folding remembered at ${width}`, async ({ page }) => {
-    const prefs0 = (await get(userRef())).todoPrefs?.materials;
+  test(`M1 the four shelves, the cards on each tab and each open view at ${width}`, async ({ page }) => {
     const r: Record<string, unknown> = {};
-    try {
+    {
       await pin(page, MS);
       await openRoute(page, ROUTE, { width, height: HEIGHT });
       const root = vis(page);
       await expect(root).toBeVisible();
       r.order = await root.locator('[data-msh="shelf"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-k")));
-      r.names = await root.locator('[data-msh="name"]').allInnerTexts();
       const want = await expectedCounts(MS);
-      const got: Record<string, unknown> = {}, cards: Record<string, number> = {};
+      const cards: Record<string, number> = {};
+      const tab = async (k: string) => { await root.locator(`[data-msh="tab"][data-k="${k}"]`).click(); await expect(root.locator(`#shelf-${k} [data-msh="body"]`)).toBeVisible(); };
       for (const k of SHELVES) {
-        got[k] = Number(await root.locator(`#shelf-${k} [data-msh="count"]`).innerText());
+        await tab(k);
         cards[k] = await root.locator(`#shelf-${k} [data-msh="grid"]`).first().locator('[data-msh="card"]').count();
       }
-      r.counts = got; r.want = want; r.cards = cards;
+      r.want = want; r.cards = cards;
       r.overflowX = await page.evaluate(() => { const e = document.querySelector('[data-msh="page"]') as HTMLElement | null; return e ? e.scrollWidth - e.clientWidth : -1; });
+      await tab("letters");
       r.cardMinW = await root.locator('[data-msh="card"]').evaluateAll((els) => Math.min(...els.map((e) => Math.round(e.getBoundingClientRect().width))));
       await page.screenshot({ path: `${SHOTS}/page-${width}.png` });
-      for (const k of SHELVES) await root.locator(`#shelf-${k}`).screenshot({ path: `${SHOTS}/shelf-${k}-${width}.png` });
+      for (const k of SHELVES) { await tab(k); await root.locator(`#shelf-${k}`).screenshot({ path: `${SHOTS}/shelf-${k}-${width}.png` }); }
       /* each shelf's first card opens its open view in place; choosing it again closes it */
       const opened: Record<string, unknown> = {};
       for (const k of SHELVES) {
+        await tab(k);
         const card = root.locator(`#shelf-${k} [data-msh="card"]`).first();
         await card.click();
         const open = root.locator(`#shelf-${k} [data-msh="open"]`);
@@ -292,60 +296,15 @@ for (const width of [1288, 1680, 1100]) {
         opened[k] = { sel, navy: bg, fullWidth: w === gw, closed: await open.count() === 0 };
       }
       r.opened = opened;
-      /* folding: the letters shelf shut stays shut after a reload, then opens again */
-      await root.locator('#shelf-letters [data-msh="fold"]').click();
-      r.shut = { expanded: await root.locator('#shelf-letters [data-msh="fold"]').getAttribute("aria-expanded"), body: await root.locator('#shelf-letters [data-msh="body"]').count() };
-      await page.waitForTimeout(800);
-      r.stored = (await get(userRef())).todoPrefs?.materials?.shut ?? null;
-      await page.reload();
-      await page.waitForTimeout(2500);
-      const root2 = vis(page);
-      r.afterReload = await root2.locator('#shelf-letters [data-msh="fold"]').getAttribute("aria-expanded");
-      await root2.locator('#shelf-letters [data-msh="fold"]').click();
-      await page.waitForTimeout(800);
-      r.reopened = { expanded: await root2.locator('#shelf-letters [data-msh="fold"]').getAttribute("aria-expanded"), stored: (await get(userRef())).todoPrefs?.materials?.shut ?? null };
-    } finally {
-      await userRef().update({ "todoPrefs.materials": putBack(prefs0) });
     }
     console.log(`[M1 ${width}]`, JSON.stringify(r));
     expect(r.order).toEqual([...SHELVES]);
-    expect(r.names).toEqual(["Query letters", "Comparable titles", "Synopses", "Supplementary materials"]);
-    expect(r.counts, "each shelf's count is its old page's").toEqual(r.want);
     expect(r.cards, "one card per item").toEqual(r.want);
     expect(r.overflowX, "no sideways scroll").toBeLessThanOrEqual(0);
     expect(Number(r.cardMinW)).toBeGreaterThanOrEqual(290);
     for (const k of SHELVES) expect((r.opened as any)[k], k).toEqual({ sel: "true", navy: "rgb(42, 58, 82)", fullWidth: true, closed: true });
-    expect(r.shut).toEqual({ expanded: "false", body: 0 });
-    expect(r.stored).toEqual(["letters"]);
-    expect(r.afterReload, "folding is remembered").toBe("false");
-    expect(r.reopened).toEqual({ expanded: "true", stored: [] });
   });
 }
-
-/* ══ H — each hash opens its shelf (even one folded shut) and brings it into view ══ */
-test("H1 #letters, #comps, #synopses and #supplementary each open their shelf and scroll to it", async ({ page }) => {
-  const prefs0 = (await get(userRef())).todoPrefs?.materials;
-  const r: Record<string, unknown> = {};
-  try {
-    await userRef().update({ "todoPrefs.materials": { shut: [...SHELVES] } });
-    await pin(page, MS);
-    await openRoute(page, ROUTE, { width: 1288, height: HEIGHT });
-    r.allShut = await vis(page).locator('[data-msh="fold"][aria-expanded="false"]').count();
-    for (const k of SHELVES) {
-      await page.goto(`${ROUTE}#${k}`);
-      await page.waitForTimeout(1500);
-      const sh = vis(page).locator(`#shelf-${k}`);
-      /* on screen: its heading inside the window (the last, short shelves cannot scroll to the very top) */
-      const top = await sh.evaluate((e) => Math.round(e.getBoundingClientRect().top));
-      r[k] = { open: await sh.locator('[data-msh="fold"]').getAttribute("aria-expanded"), inView: top >= 0 && top < HEIGHT - 120 };
-    }
-  } finally {
-    await userRef().update({ "todoPrefs.materials": putBack(prefs0) });
-  }
-  console.log("[H1]", JSON.stringify(r));
-  expect(r.allShut).toBe(4);
-  for (const k of SHELVES) expect(r[k], k).toEqual({ open: "true", inView: true });
-});
 
 /* ══ R — every old address and deep link lands in the right place ══ */
 test("R1 the old addresses, their deep links and the repointed links land on the right shelf, item or journey", async ({ page }) => {
@@ -406,23 +365,4 @@ test("R1 the old addresses, their deep links and the repointed links land on the
   expect(r.strip).toEqual({ path: "/materials/library", hash: "#synopses", inView: true });
   expect(r.tabs).toEqual(["m-overview", "m-ms", "m-lib", "q-pkg"]);
   expect(r.current).toBe("m-lib");
-});
-
-/* ══ R2 — the Overview's letters and comps tiles land on their shelves (in-app links, not the redirect) ══ */
-test("R2 the Overview's Query letters and Comps tiles open their shelf on the Materials page", async ({ page }) => {
-  await pin(page, MS);
-  await openRoute(page, "/materials", { width: 1288, height: HEIGHT });
-  const r: Record<string, unknown> = {};
-  for (const [k, probe] of [["letters", "tile-letters"], ["comps", "tile-comps"]] as const) {
-    await page.goto("/materials");
-    await page.waitForTimeout(2000);
-    await page.locator(`[data-mov="${probe}"]`).locator("visible=true").first().click();
-    await page.waitForTimeout(1500);
-    const u = new URL(page.url());
-    const top = await vis(page).locator(`#shelf-${k}`).evaluate((e) => Math.round(e.getBoundingClientRect().top));
-    r[k] = { path: u.pathname, hash: u.hash, inView: top >= 0 && top < HEIGHT - 120 };
-  }
-  console.log("[R2]", JSON.stringify(r));
-  expect(r.letters).toEqual({ path: "/materials/library", hash: "#letters", inView: true });
-  expect(r.comps).toEqual({ path: "/materials/library", hash: "#comps", inView: true });
 });

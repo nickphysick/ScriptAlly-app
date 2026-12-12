@@ -1,0 +1,681 @@
+{
+ "rows": [
+  {
+   "lock": "T four tabs in order, each with its icon @1288",
+   "ok": true,
+   "detail": "[[\"letters\",\"Query letters\",true],[\"comps\",\"Comparable titles\",true],[\"synopses\",\"Synopses\",true],[\"supplementary\",\"Supplementary materials\",true]]"
+  },
+  {
+   "lock": "T each pill is the count the data gives @1288",
+   "ok": true,
+   "detail": "[[[\"letters\",\"3\"],[\"comps\",\"3\"],[\"synopses\",\"2\"],[\"supplementary\",\"1\"]],{\"letters\":3,\"comps\":3,\"synopses\":2,\"supplementary\":1}]"
+  },
+  {
+   "lock": "T no hash opens Query letters, and only its cards are on the page @1288",
+   "ok": true,
+   "detail": "[[\"letters\"],[{\"k\":\"letters\",\"shown\":true,\"hidden\":false},{\"k\":\"comps\",\"shown\":false,\"hidden\":true},{\"k\":\"synopses\",\"shown\":false,\"hidden\":true},{\"k\":\"supplementary\",\"shown\":false,\"hidden\":true}],[\"letters\",\"letters\",\"letters\"],[\"letters\"]]"
+  },
+  {
+   "lock": "T the selected tab: a 3px navy rule and a navy pill; the others neither @1288",
+   "ok": true,
+   "detail": "[[\"letters\",\"true\",\"3px rgb(42, 58, 82)\",\"rgb(42, 58, 82)\"],[\"comps\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"],[\"synopses\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"],[\"supplementary\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"]]"
+  },
+  {
+   "lock": "T the tab bar's left and right edges on the header's @1288",
+   "ok": true,
+   "detail": "[{\"l\":240,\"r\":1120,\"t\":259.5,\"b\":312.5,\"w\":880},{\"l\":240,\"r\":1120,\"t\":164,\"b\":225.5,\"w\":880}]"
+  },
+  {
+   "lock": "T no sideways page scroll @1288",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "T the Materials header's edges where Submission packages' are (margins unchanged) @1288",
+   "ok": true,
+   "detail": "[{\"l\":240,\"r\":1120},{\"l\":240,\"r\":1120,\"t\":164,\"b\":225.5,\"w\":880}]"
+  },
+  {
+   "lock": "T #letters opens its tab, only its cards on the page @1288",
+   "ok": true,
+   "detail": "[[\"letters\"],[\"letters\",\"letters\",\"letters\"],[\"letters\"]]"
+  },
+  {
+   "lock": "T #comps opens its tab, only its cards on the page @1288",
+   "ok": true,
+   "detail": "[[\"comps\"],[\"comps\",\"comps\",\"comps\"],[\"comps\"]]"
+  },
+  {
+   "lock": "SHAM only the selected type (read as if #synopses) (must read red)",
+   "ok": true,
+   "detail": "[\"comps\"]"
+  },
+  {
+   "lock": "SHAM pill counts (one more comp expected) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM tab bar edges (bar moved 3px) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM no sideways scroll (a 3000px line) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM tab order (Synopses moved first) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM selected look (rule taken off) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "T #synopses opens its tab, only its cards on the page @1288",
+   "ok": true,
+   "detail": "[[\"synopses\"],[\"synopses\",\"synopses\"],[\"synopses\"]]"
+  },
+  {
+   "lock": "T #supplementary opens its tab, only its cards on the page @1288",
+   "ok": true,
+   "detail": "[[\"supplementary\"],[\"supplementary\"],[\"supplementary\"]]"
+  },
+  {
+   "lock": "T choosing a tab sets the hash and shows only that type @1288",
+   "ok": true,
+   "detail": "[[\"#comps\",\"#supplementary\",\"#synopses\"],[\"synopses\"]]"
+  },
+  {
+   "lock": "T choosing a tab adds nothing to history @1288",
+   "ok": true,
+   "detail": "[15,15]"
+  },
+  {
+   "lock": "SHAM history (expecting it to grow by three) (must read red)",
+   "ok": true,
+   "detail": "[15,15]"
+  },
+  {
+   "lock": "T Left / Right (wrapping), Home / End move the focus and select @1288",
+   "ok": true,
+   "detail": "[[\"ArrowRight\",\"supplementary/supplementary\"],[\"ArrowRight\",\"letters/letters\"],[\"ArrowLeft\",\"supplementary/supplementary\"],[\"Home\",\"letters/letters\"],[\"End\",\"supplementary/supplementary\"]]"
+  },
+  {
+   "lock": "T Back leaves the page (to the Overview) @1288",
+   "ok": true,
+   "detail": "/materials"
+  },
+  {
+   "lock": "T + Add material \u2192 Synopses: its tab selected and New synopsis open @1288",
+   "ok": true,
+   "detail": "[[\"synopses\"],\"#synopses\",1]"
+  },
+  {
+   "lock": "T four tabs in order, each with its icon @1680",
+   "ok": true,
+   "detail": "[[\"letters\",\"Query letters\",true],[\"comps\",\"Comparable titles\",true],[\"synopses\",\"Synopses\",true],[\"supplementary\",\"Supplementary materials\",true]]"
+  },
+  {
+   "lock": "T each pill is the count the data gives @1680",
+   "ok": true,
+   "detail": "[[[\"letters\",\"3\"],[\"comps\",\"3\"],[\"synopses\",\"2\"],[\"supplementary\",\"1\"]],{\"letters\":3,\"comps\":3,\"synopses\":2,\"supplementary\":1}]"
+  },
+  {
+   "lock": "T no hash opens Query letters, and only its cards are on the page @1680",
+   "ok": true,
+   "detail": "[[\"letters\"],[{\"k\":\"letters\",\"shown\":true,\"hidden\":false},{\"k\":\"comps\",\"shown\":false,\"hidden\":true},{\"k\":\"synopses\",\"shown\":false,\"hidden\":true},{\"k\":\"supplementary\",\"shown\":false,\"hidden\":true}],[\"letters\",\"letters\",\"letters\"],[\"letters\"]]"
+  },
+  {
+   "lock": "T the selected tab: a 3px navy rule and a navy pill; the others neither @1680",
+   "ok": true,
+   "detail": "[[\"letters\",\"true\",\"3px rgb(42, 58, 82)\",\"rgb(42, 58, 82)\"],[\"comps\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"],[\"synopses\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"],[\"supplementary\",\"false\",\"3px rgba(0, 0, 0, 0)\",\"rgba(28, 19, 15, 0.08)\"]]"
+  },
+  {
+   "lock": "T the tab bar's left and right edges on the header's @1680",
+   "ok": true,
+   "detail": "[{\"l\":240,\"r\":1512,\"t\":259.5,\"b\":312.5,\"w\":1272},{\"l\":240,\"r\":1512,\"t\":164,\"b\":225.5,\"w\":1272}]"
+  },
+  {
+   "lock": "T no sideways page scroll @1680",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "T the Materials header's edges where Submission packages' are (margins unchanged) @1680",
+   "ok": true,
+   "detail": "[{\"l\":240,\"r\":1512},{\"l\":240,\"r\":1512,\"t\":164,\"b\":225.5,\"w\":1272}]"
+  },
+  {
+   "lock": "T #letters opens its tab, only its cards on the page @1680",
+   "ok": true,
+   "detail": "[[\"letters\"],[\"letters\",\"letters\",\"letters\"],[\"letters\"]]"
+  },
+  {
+   "lock": "T #comps opens its tab, only its cards on the page @1680",
+   "ok": true,
+   "detail": "[[\"comps\"],[\"comps\",\"comps\",\"comps\"],[\"comps\"]]"
+  },
+  {
+   "lock": "T #synopses opens its tab, only its cards on the page @1680",
+   "ok": true,
+   "detail": "[[\"synopses\"],[\"synopses\",\"synopses\"],[\"synopses\"]]"
+  },
+  {
+   "lock": "T #supplementary opens its tab, only its cards on the page @1680",
+   "ok": true,
+   "detail": "[[\"supplementary\"],[\"supplementary\"],[\"supplementary\"]]"
+  },
+  {
+   "lock": "T choosing a tab sets the hash and shows only that type @1680",
+   "ok": true,
+   "detail": "[[\"#comps\",\"#supplementary\",\"#synopses\"],[\"synopses\"]]"
+  },
+  {
+   "lock": "T choosing a tab adds nothing to history @1680",
+   "ok": true,
+   "detail": "[28,28]"
+  },
+  {
+   "lock": "T Left / Right (wrapping), Home / End move the focus and select @1680",
+   "ok": true,
+   "detail": "[[\"ArrowRight\",\"supplementary/supplementary\"],[\"ArrowRight\",\"letters/letters\"],[\"ArrowLeft\",\"supplementary/supplementary\"],[\"Home\",\"letters/letters\"],[\"End\",\"supplementary/supplementary\"]]"
+  },
+  {
+   "lock": "T Back leaves the page (to the Overview) @1680",
+   "ok": true,
+   "detail": "/materials"
+  },
+  {
+   "lock": "T + Add material \u2192 Synopses: its tab selected and New synopsis open @1680",
+   "ok": true,
+   "detail": "[[\"synopses\"],\"#synopses\",1]"
+  },
+  {
+   "lock": "N no sideways page scroll @1100",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "N the bar scrolls sideways within itself (overflow-x auto), on the header's edges @1100",
+   "ok": true,
+   "detail": "[\"auto\",0,{\"l\":217.5,\"r\":966.53125,\"t\":259.5,\"b\":312.5,\"w\":749.03125},{\"l\":217.5,\"r\":966.53125,\"t\":164,\"b\":225.5,\"w\":749.03125}]"
+  },
+  {
+   "lock": "N four tabs too wide: the bar scrolls, the page does not @1100",
+   "ok": true,
+   "detail": "[22,{\"doc\":0,\"stage\":0,\"page\":0}]"
+  },
+  {
+   "lock": "L list row letters \u2192 the letters tab @1288",
+   "ok": true,
+   "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
+  },
+  {
+   "lock": "SHAM list row landing (expecting the comps tab) (must read red)",
+   "ok": true,
+   "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
+  },
+  {
+   "lock": "L list row comps \u2192 the comps tab @1288",
+   "ok": true,
+   "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
+  },
+  {
+   "lock": "L list row synopsis \u2192 the synopses tab @1288",
+   "ok": true,
+   "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
+  },
+  {
+   "lock": "L list row extras \u2192 the supplementary tab @1288",
+   "ok": true,
+   "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
+  },
+  {
+   "lock": "L list row letters \u2192 the letters tab @1680",
+   "ok": true,
+   "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
+  },
+  {
+   "lock": "L list row comps \u2192 the comps tab @1680",
+   "ok": true,
+   "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
+  },
+  {
+   "lock": "L list row synopsis \u2192 the synopses tab @1680",
+   "ok": true,
+   "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
+  },
+  {
+   "lock": "L list row extras \u2192 the supplementary tab @1680",
+   "ok": true,
+   "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
+  },
+  {
+   "lock": "L sidebar row (letter, seed-ms-1, sent) \u2192 the letters tab",
+   "ok": true,
+   "detail": "{\"hash\":\"#letters\",\"sel\":[\"letters\"]}"
+  },
+  {
+   "lock": "L sidebar row (synopsis, seed-ms-1, sent) \u2192 the synopses tab",
+   "ok": true,
+   "detail": "{\"hash\":\"#synopses\",\"sel\":[\"synopses\"]}"
+  },
+  {
+   "lock": "L sidebar row (supplementary, msv12-ms, sent) \u2192 the supplementary tab",
+   "ok": true,
+   "detail": "{\"hash\":\"#supplementary\",\"sel\":[\"supplementary\"]}"
+  },
+  {
+   "lock": "L sidebar row (comp, cv25-ms, sent) \u2192 the comps tab",
+   "ok": true,
+   "detail": "{\"hash\":\"#comps\",\"sel\":[\"comps\"]}"
+  },
+  {
+   "lock": "L sidebar: types the harness never ranks (reported, not failed)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "Z Manuscript reads + Add your manuscript; the other six dimmed with Once your manuscript is in",
+   "ok": true,
+   "detail": "[{\"k\":\"manuscript\",\"dim\":false,\"disabled\":false,\"line\":\"+ Add your manuscript\"},{\"k\":\"versions\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"},{\"k\":\"letters\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"},{\"k\":\"comps\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"},{\"k\":\"synopsis\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"},{\"k\":\"extras\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"},{\"k\":\"packages\",\"dim\":true,\"disabled\":true,\"line\":\"Once your manuscript is in\"}]"
+  },
+  {
+   "lock": "SHAM no manuscript (a row's line changed) (must read red)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "out": {
+  "1100": {
+   "bar": {
+    "l": 217.5,
+    "r": 966.53125,
+    "t": 259.5,
+    "b": 312.5,
+    "w": 749.03125
+   },
+   "barScroll": 0,
+   "barOverflow": "auto",
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "want": {
+   "letters": 3,
+   "comps": 3,
+   "synopses": 2,
+   "supplementary": 1
+  },
+  "nohash @1288": {
+   "hash": "",
+   "tabs": [
+    {
+     "k": "letters",
+     "name": "Query letters",
+     "n": "3",
+     "sel": "true",
+     "tabindex": "0",
+     "icon": true,
+     "rule": "3px rgb(42, 58, 82)",
+     "pill": "rgb(42, 58, 82)"
+    },
+    {
+     "k": "comps",
+     "name": "Comparable titles",
+     "n": "3",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    },
+    {
+     "k": "synopses",
+     "name": "Synopses",
+     "n": "2",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    },
+    {
+     "k": "supplementary",
+     "name": "Supplementary materials",
+     "n": "1",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    }
+   ],
+   "panels": [
+    {
+     "k": "letters",
+     "shown": true,
+     "hidden": false
+    },
+    {
+     "k": "comps",
+     "shown": false,
+     "hidden": true
+    },
+    {
+     "k": "synopses",
+     "shown": false,
+     "hidden": true
+    },
+    {
+     "k": "supplementary",
+     "shown": false,
+     "hidden": true
+    }
+   ],
+   "cards": [
+    "letters",
+    "letters",
+    "letters"
+   ],
+   "ghosts": [
+    "letters"
+   ],
+   "bar": {
+    "l": 240,
+    "r": 1120,
+    "t": 259.5,
+    "b": 312.5,
+    "w": 880
+   },
+   "header": {
+    "l": 240,
+    "r": 1120,
+    "t": 164,
+    "b": 225.5,
+    "w": 880
+   },
+   "barScroll": 0,
+   "barOverflow": "auto",
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   },
+   "focus": null
+  },
+  "#letters @1288": {
+   "sel": [
+    "letters"
+   ],
+   "cards": [
+    "letters",
+    "letters",
+    "letters"
+   ],
+   "ghosts": [
+    "letters"
+   ],
+   "hash": "#letters"
+  },
+  "#comps @1288": {
+   "sel": [
+    "comps"
+   ],
+   "cards": [
+    "comps",
+    "comps",
+    "comps"
+   ],
+   "ghosts": [
+    "comps"
+   ],
+   "hash": "#comps"
+  },
+  "#synopses @1288": {
+   "sel": [
+    "synopses"
+   ],
+   "cards": [
+    "synopses",
+    "synopses"
+   ],
+   "ghosts": [
+    "synopses"
+   ],
+   "hash": "#synopses"
+  },
+  "#supplementary @1288": {
+   "sel": [
+    "supplementary"
+   ],
+   "cards": [
+    "supplementary"
+   ],
+   "ghosts": [
+    "supplementary"
+   ],
+   "hash": "#supplementary"
+  },
+  "nohash @1680": {
+   "hash": "",
+   "tabs": [
+    {
+     "k": "letters",
+     "name": "Query letters",
+     "n": "3",
+     "sel": "true",
+     "tabindex": "0",
+     "icon": true,
+     "rule": "3px rgb(42, 58, 82)",
+     "pill": "rgb(42, 58, 82)"
+    },
+    {
+     "k": "comps",
+     "name": "Comparable titles",
+     "n": "3",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    },
+    {
+     "k": "synopses",
+     "name": "Synopses",
+     "n": "2",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    },
+    {
+     "k": "supplementary",
+     "name": "Supplementary materials",
+     "n": "1",
+     "sel": "false",
+     "tabindex": "-1",
+     "icon": true,
+     "rule": "3px rgba(0, 0, 0, 0)",
+     "pill": "rgba(28, 19, 15, 0.08)"
+    }
+   ],
+   "panels": [
+    {
+     "k": "letters",
+     "shown": true,
+     "hidden": false
+    },
+    {
+     "k": "comps",
+     "shown": false,
+     "hidden": true
+    },
+    {
+     "k": "synopses",
+     "shown": false,
+     "hidden": true
+    },
+    {
+     "k": "supplementary",
+     "shown": false,
+     "hidden": true
+    }
+   ],
+   "cards": [
+    "letters",
+    "letters",
+    "letters"
+   ],
+   "ghosts": [
+    "letters"
+   ],
+   "bar": {
+    "l": 240,
+    "r": 1512,
+    "t": 259.5,
+    "b": 312.5,
+    "w": 1272
+   },
+   "header": {
+    "l": 240,
+    "r": 1512,
+    "t": 164,
+    "b": 225.5,
+    "w": 1272
+   },
+   "barScroll": 0,
+   "barOverflow": "auto",
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   },
+   "focus": null
+  },
+  "#letters @1680": {
+   "sel": [
+    "letters"
+   ],
+   "cards": [
+    "letters",
+    "letters",
+    "letters"
+   ],
+   "ghosts": [
+    "letters"
+   ],
+   "hash": "#letters"
+  },
+  "#comps @1680": {
+   "sel": [
+    "comps"
+   ],
+   "cards": [
+    "comps",
+    "comps",
+    "comps"
+   ],
+   "ghosts": [
+    "comps"
+   ],
+   "hash": "#comps"
+  },
+  "#synopses @1680": {
+   "sel": [
+    "synopses"
+   ],
+   "cards": [
+    "synopses",
+    "synopses"
+   ],
+   "ghosts": [
+    "synopses"
+   ],
+   "hash": "#synopses"
+  },
+  "#supplementary @1680": {
+   "sel": [
+    "supplementary"
+   ],
+   "cards": [
+    "supplementary"
+   ],
+   "ghosts": [
+    "supplementary"
+   ],
+   "hash": "#supplementary"
+  },
+  "sidebarFound": {
+   "letter": {
+    "ms": "seed-ms-1",
+    "by": "sent"
+   },
+   "synopsis": {
+    "ms": "seed-ms-1",
+    "by": "sent"
+   },
+   "supplementary": {
+    "ms": "msv12-ms",
+    "by": "sent"
+   },
+   "comp": {
+    "ms": "cv25-ms",
+    "by": "sent"
+   }
+  },
+  "noManuscript": [
+   {
+    "k": "manuscript",
+    "dim": false,
+    "disabled": false,
+    "line": "+ Add your manuscript"
+   },
+   {
+    "k": "versions",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   },
+   {
+    "k": "letters",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   },
+   {
+    "k": "comps",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   },
+   {
+    "k": "synopsis",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   },
+   {
+    "k": "extras",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   },
+   {
+    "k": "packages",
+    "dim": true,
+    "disabled": true,
+    "line": "Once your manuscript is in"
+   }
+  ]
+ },
+ "note": "N re-run alone after its forcing step was fixed (padding is held by the page's older button resets; min-width used instead)"
+}

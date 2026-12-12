@@ -20,6 +20,11 @@
  *       left of the logline; the details panel's top (two columns) or left edge (stacked) on the Logline section's;
  *       the notice bar on the workspace's width; the pinned Versions bar once the header has gone
  *
+ * Materials tabs v1 (12 Dec) removed the checks on parts that are gone: S's serif shelf headings, count circles, "no add
+ * in the heading" and the 48px hairlines between stacked shelves (the shelves are tabs now; S reads each tab in turn),
+ * and O's manuscript card, tiles, "–" tiles and the card-to-journey gap (Overview v5 replaced them with the list). What
+ * is left of O: the navy header's line, no book title in it, the How view, the footer.
+ *
  * Readings go to reports/materials-fixes-v2/readings.json, screenshots to reports/materials-fixes-v2/shots/. Each lock is
  * a ledger row; a lock that cannot find its subject is red, never skipped. Every write is put back in the same run.
  */
@@ -212,27 +217,19 @@ for (const w of WIDTHS) {
   test(`S the Materials page @${w}`, async ({ page }) => {
     const k = `@${w}`;
     await open(page, "/materials/library", w, { ms: "msv12-ms" });
-    const r = await page.evaluate((keys) => {
+    const read = () => page.evaluate((keys) => {
       const root = [...document.querySelectorAll<HTMLElement>('[data-msh="page"]')].find((e) => e.getBoundingClientRect().width > 0)!;
       const shelves = [...root.querySelectorAll<HTMLElement>(".msh-shelf")].filter((e) => e.getBoundingClientRect().width > 0);
-      const f = (e: Element | null) => { if (!e) return null; const c = getComputedStyle(e); return `${c.fontWeight} ${c.fontSize} ${c.fontFamily.split(",")[0].replace(/"/g, "")}`; };
       return {
         n: shelves.length,
-        shelves: shelves.map((s, i) => {
-          const h = s.querySelector<HTMLElement>("h2"), cnt = s.querySelector<HTMLElement>(".msh-count, [data-msh='count']");
-          const sr = s.getBoundingClientRect(), cs = getComputedStyle(s);
+        shelves: shelves.map((s) => {
           const grid = s.querySelector<HTMLElement>('[data-msh="grid"]');
           const kids = grid ? [...grid.children].filter((c) => (c as HTMLElement).getBoundingClientRect().width > 0) as HTMLElement[] : [];
           const last = kids[kids.length - 1];
           const lr = last?.getBoundingClientRect();
           const rowMates = lr ? kids.filter((c) => Math.abs(c.getBoundingClientRect().top - lr.top) < 2 && c !== last) : [];
-          const prev = shelves[i - 1];
           return {
-            id: s.id, heading: f(h), count: cnt ? { w: cnt.getBoundingClientRect().width, h: cnt.getBoundingClientRect().height, f: f(cnt) } : null,
-            headAdd: s.querySelectorAll('header [data-msh="add"], .msh-shelf-h [data-msh="add"]').length,
-            padTop: parseFloat(cs.paddingTop), padBottom: parseFloat(cs.paddingBottom), border: cs.borderTopWidth + " " + cs.borderTopStyle,
-            gapAbove: prev ? Math.round(h!.getBoundingClientRect().top - sr.top - parseFloat(cs.borderTopWidth)) : null,
-            spaceBelowPrev: prev ? Math.round(sr.top - (() => { const pg = prev.querySelector<HTMLElement>('[data-msh="grid"]') ?? prev; return pg.getBoundingClientRect().bottom; })()) : null,
+            id: s.id,
             lastIsGhost: last?.getAttribute("data-msh") === "add", ghostKey: last?.getAttribute("data-k"), ghostText: last?.innerText.replace(/\s+/g, " ").trim(),
             ghostH: lr ? Math.round(lr.height) : null, rowH: rowMates.map((c) => Math.round(c.getBoundingClientRect().height)),
             /* the width as authored: Chrome draws a 1.5px border at 1px on a 1x screen, so the computed width reads 1px */
@@ -248,17 +245,17 @@ for (const w of WIDTHS) {
         keys,
       };
     }, [...SHELVES]);
-    out[`shelves${k}`] = r;
-    check(`S four shelves ${k}`, r.n === 4, r.n);
-    r.shelves.forEach((s, i) => {
-      check(`S ${s.id} heading Source Serif 4 600 24px ${k}`, s.heading === "600 24px Source Serif 4", s.heading);
-      check(`S ${s.id} count 30px with a 15px serif figure ${k}`, !!s.count && near(s.count.w, 30) && near(s.count.h, 30) && /15px Source Serif 4$/.test(s.count.f ?? ""), s.count);
-      check(`S ${s.id} no add button in the heading ${k}`, s.headAdd === 0, s.headAdd);
-      if (i === 0) check(`S ${s.id} nothing above the first shelf ${k}`, s.padTop === 0 && /^0px/.test(s.border), [s.padTop, s.border]);
-      else {
-        check(`S ${s.id} 48px under the hairline ${k}`, s.padTop === 48 && /^1px solid/.test(s.border) && s.gapAbove === 48, [s.padTop, s.border, s.gapAbove]);
-        check(`S ${s.id} 48px above the hairline ${k}`, s.spaceBelowPrev === 48, s.spaceBelowPrev);
-      }
+    /* Materials tabs v1: one type on the page at a time, so each tab is read in turn */
+    let r = await read();
+    const per: typeof r.shelves = [];
+    for (const s of SHELVES) {
+      await page.locator(`[data-msh="page"]:visible [data-msh="tab"][data-k="${s}"]`).first().click();
+      await page.waitForTimeout(300);
+      r = await read();
+      per.push(r.shelves[0]);
+    }
+    out[`shelves${k}`] = { ...r, shelves: per };
+    per.forEach((s, i) => {
       check(`S ${s.id} ends with its ghost card ${k}`, s.lastIsGhost && s.ghostKey === SHELVES[i] && s.ghostText === GHOST[SHELVES[i]], [s.ghostKey, s.ghostText]);
       check(`S ${s.id} ghost is its row's height ${k}`, s.rowH.length === 0 ? (s.ghostH ?? 0) >= 96 : s.rowH.every((h) => near(h, s.ghostH, 1)), [s.ghostH, s.rowH]);
       check(`S ${s.id} ghost: 1.5px dashed #c9bdac, radius 14, 40px circle ${k}`, s.ghostBorder === "dashed 1.5px rgb(201, 189, 172) r14px" && near(s.ghostCircle, 40), [s.ghostBorder, s.ghostCircle]);
@@ -268,6 +265,7 @@ for (const w of WIDTHS) {
 
     if (w === 1288) {
       /* hover and focus on a ghost: navy border and circle; a visible focus ring */
+      await page.locator('[data-msh="page"]:visible [data-msh="tab"][data-k="letters"]').first().click();
       const g = page.locator('[data-msh="page"]:visible [data-msh="add"][data-k="letters"]').first();
       await g.hover();
       await page.waitForTimeout(250);
@@ -283,7 +281,7 @@ for (const w of WIDTHS) {
       const want: Record<string, RegExp> = { letters: /letter/i, comps: /comp|title/i, synopses: /synopsis/i, supplementary: /supplementary|sup-drawer/i };
       for (const s of SHELVES) {
         await page.goto("about:blank");
-        await open(page, "/materials/library", 1288, { ms: "msv12-ms" });
+        await open(page, `/materials/library#${s}`, 1288, { ms: "msv12-ms" });
         const before = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"]')].filter((e) => (e as HTMLElement).getBoundingClientRect().width > 0).length);
         await page.locator(`[data-msh="page"]:visible [data-msh="add"][data-k="${s}"]`).first().click();
         await page.waitForTimeout(1200);
@@ -310,30 +308,9 @@ const readOverview = (page: Page) => page.evaluate(() => {
   const root = [...document.querySelectorAll<HTMLElement>('.mov[data-mov="page"]')].find((e) => e.getBoundingClientRect().width > 0)!;
   /* the navy box: the tallest element of the header's own classes (the `.wsnh` wrapper itself draws no box) */
   const navy = [...root.querySelectorAll<HTMLElement>('[class*="wsnh"]')].filter((e) => !e.closest('[data-mov="ms-card"]')).sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0] ?? null;
-  const card = root.querySelector<HTMLElement>('[data-mov="ms-card"]');
-  const tiles = root.querySelector<HTMLElement>('[data-mov="tiles"]');
-  const how = root.querySelector<HTMLElement>(".mov-jr-h");
-  const nb = navy?.getBoundingClientRect(), cb = card?.getBoundingClientRect();
-  const zeros = [...root.querySelectorAll<HTMLElement>(".mov-ot-c")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => ({
-    tile: e.closest("[data-mov^='tile-']")?.getAttribute("data-mov"), text: e.textContent?.trim(), label: e.getAttribute("aria-label"), colour: getComputedStyle(e).color,
-  }));
-  const top = root.querySelector<HTMLElement>(".mov-msc-top, [data-mov='ms-top']");
   return {
     state: root.getAttribute("data-mov-state"),
     navyText: navy?.innerText.replace(/\s+/g, " ").trim() ?? null,
-    cardBelowNavy: nb && cb ? Math.round(cb.top - nb.bottom) : null,
-    cardBg: card ? getComputedStyle(card).backgroundColor : null,
-    has: card?.getAttribute("data-has"),
-    title: card?.querySelector('[data-mov="ms-title"]')?.textContent?.trim() ?? null,
-    by: card?.querySelector('[data-mov="ms-by"]')?.textContent?.trim() ?? null,
-    facts: card?.querySelector('[data-mov="ms-facts"]')?.textContent ?? null,
-    cover: card?.querySelector('[data-mov="ms-cover"]')?.className ?? null,
-    openMs: card?.querySelector<HTMLElement>("a[href*='manuscripts'], [data-mov='open-ms']")?.innerText.trim() ?? null,
-    addMs: card?.innerText.includes("Add your manuscript") ?? false,
-    tilesInCard: !!card && !!tiles && card.contains(tiles),
-    tilesBelowTop: top && tiles ? tiles.getBoundingClientRect().top >= top.getBoundingClientRect().bottom - 1 : null,
-    toHow: cb && how ? Math.round(how.getBoundingClientRect().top - cb.bottom) : null,
-    zeros,
     footer: !!root.querySelector('[data-probe="app-footer"]') && root.querySelector<HTMLElement>('[data-probe="app-footer"]')!.getBoundingClientRect().height > 0,
   };
 });
@@ -341,26 +318,15 @@ async function overview(page: Page, s: OState, w: number, msTitle: string | null
   const k = `${s} @${w}`;
   await open(page, "/materials", w, s === "no-ms" ? {} : { ms: OMS[s] });
   await expect(page.locator('.mov[data-mov="page"]:visible').first()).toHaveAttribute("data-mov-state", /day-one|running/, { timeout: 30_000 });
-  if (s === "few") await expect(page.locator('.mov[data-mov="page"]:visible [data-mov="tile-versions"] .mov-ot-c').first()).toHaveText("1", { timeout: 30_000 });
+  if (s === "few") await expect(page.locator('.mov[data-mov="page"]:visible [data-mov="row"][data-k="versions"] [data-mov="row-n"]').first()).toHaveText("1", { timeout: 30_000 });
   await page.waitForTimeout(1500);
   const r = await readOverview(page);
   out[`overview-${k}`] = r;
-  check(`O the card directly under the navy header ${k}`, r.cardBelowNavy !== null && r.cardBelowNavy >= 0 && r.cardBelowNavy <= 40 && r.cardBg === "rgb(255, 255, 255)", [r.cardBelowNavy, r.cardBg]);
-  check(`O the tiles inside the card, under its top row ${k}`, r.tilesInCard && r.tilesBelowTop !== false, [r.tilesInCard, r.tilesBelowTop]);
   check(`O the footer ${k}`, r.footer, r.footer);
   if (s === "no-ms") {
-    check(`O no manuscript: the empty card ${k}`, r.has === "0" && r.title === "No manuscript yet" && r.by === "Add the book you’re querying and everything else here will belong to it." && /is-e/.test(r.cover ?? "") && r.addMs, r);
     check(`O no manuscript: the navy line ${k}`, (r.navyText ?? "").includes("Everything you send to agents will live here"), r.navyText);
   } else {
-    check(`O the card's top row: cover, title, by, facts, Open manuscript ${k}`, r.has === "1" && r.title === msTitle && /^by /.test(r.by ?? "") && !!r.facts && r.openMs === "Open manuscript", r);
     check(`O no book title in the navy header ${k}`, !!msTitle && !(r.navyText ?? "").includes(msTitle) && /Everything you send to agents(?! will)/.test(r.navyText ?? ""), r.navyText);
-  }
-  if (r.state === "day-one") check(`O 56px from the card to How everything comes together ${k}`, r.toHow === 56, r.toHow);
-  const empties = r.zeros.filter((z) => z.label === "none yet");
-  const zeroText = r.zeros.filter((z) => z.text === "0");
-  if (s !== "no-ms") {
-    check(`O empty tiles show – with none yet in #9a8f85, never 0 ${k}`, zeroText.length === 0 && empties.every((z) => z.text === "–" && z.colour === "rgb(154, 143, 133)"), r.zeros);
-    if (s === "ms-only") check(`O ms-only: the empty tiles and the comps inset carry the dash ${k}`, empties.length >= 3 && empties.some((z) => z.tile === "tile-comps"), empties);
   }
   await shot(page, `overview-${s}-${w}`, true);
 }
@@ -496,6 +462,7 @@ for (const w of [1288, 1680]) {
 }
 
 test("ledger", () => {
-  check("ledger: every lock read", rows.length >= 150, rows.length);
+  /* Materials tabs v1: 150 until the retired parts' checks were removed (about 60 in S and 50 in O) */
+  check("ledger: every lock read", rows.length >= 80, rows.length);
   expect(rows.filter((r) => !r.ok).map((r) => `${r.lock} — ${r.detail}`)).toEqual([]);
 });
