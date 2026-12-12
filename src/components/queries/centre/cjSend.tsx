@@ -11,6 +11,7 @@
  *    `writerExpectedSetAt`, or the Unknown stamp (`writerExpectedUnknownWrite`) — the card then shows "No date yet" — and
  *    `nudgeDate`, cleared when no reminder is wanted.
  */
+import { requestAskedAt } from "../../../lib/stageDates";
 import React from "react";
 import { QueryStatus, type Query } from "../../../types";
 import { planRecord, matLabel, UNIT, type StepMaterial } from "../../../lib/qc152Write";
@@ -56,13 +57,14 @@ const anyMs = (v: unknown): number | null => {
   const t = typeof v === "object" && v && "toMillis" in (v as object) ? (v as { toMillis: () => number }).toMillis() : new Date(v as string).getTime();
   return Number.isFinite(t) ? t : null;
 };
-/** the request this send answers: its step on the feed, with what was asked */
+/** the request this send answers: what was asked (its step on the feed), and when. Query stage source v1 — the WHEN is the
+ *  query's recomputed request date (lib/stageDates `requestAskedAt`), never the feed row's date */
 function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number } {
   const q = c.q;
   const row = [...c.log].reverse().find((x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
   const raw = (row as { materials?: unknown } | undefined)?.materials;
   const stored = Array.isArray(raw) ? raw.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x) : [];
-  const ms = anyMs(row?.date) ?? anyMs(q.dateSent) ?? c.nowMs;
+  const ms = requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? c.nowMs;
   if (stored.length) return { mats: stored.map((m) => ({ ...m })), ms };
   if (k !== "partial") return { mats: [{ kind: "full" }], ms };
   const u = String(q.materialsRequestedType ?? "").toLowerCase(), n = Number(q.materialsRequestedQuantity);

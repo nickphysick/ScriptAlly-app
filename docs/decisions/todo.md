@@ -2,6 +2,10 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Query stage source v1 (12 Dec 2026 — branch `query-stage-source-v1`, NOT merged)
+
+- The desk's "asked" date and its day count, the list row's chip and the tray's request figure read the query's recomputed fields (`src/lib/stageDates.ts`), never the top-level `activities` feed; the quiet desk's last nudge is `lastNudgeSentDate`. Full rule in docs/decisions/query-centre.md, Current state. Supersedes v58.2 A4's feed fallback.
+
 ## Current state (Tasks overview v1.1, 11 Dec 2026 — branch `tasks-overview-v1-1`, on dev, NOT merged; refs design-refs/tasks-overview-v1-1)
 
 - The Overview's navy header has the hawk at the desk again, in the Materials overview header's drawing box (190 × 142, 39 from the panel's left, 42.5 from its top, measured). WsHeader56 no longer has an `art` switch.

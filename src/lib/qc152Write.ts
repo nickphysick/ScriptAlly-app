@@ -266,12 +266,36 @@ export async function readLog(uid: string, queryId: string): Promise<RawActivity
 }
 
 /**
+ * Query stage source v1 — THE COMMIT RECOMPUTES. Every plan that sets, deletes or patches a step in a query's own
+ * `activity` log carries the derived fields (`computeRecomputedFields`, the single writer's own derivation) over the log
+ * AS THE COMMIT READ IT (its undo snapshot) with every earlier plan in the same batch applied, then this plan's changes.
+ * A plan builder that forgot `withRecompute`, or ran it over a stale or partial log, can no longer land a step while the
+ * query's stored stage stays where it was. Plans in order; each one's changes are applied to `log` for the next.
+ */
+export function recomputeAtCommit(uid: string, plans: readonly WritePlan[], log: Map<string, DocumentData>): WritePlan[] {
+  const out: WritePlan[] = [];
+  for (const plan of plans) {
+    for (const s of plan.set) log.set(`users/${uid}/${s.path}`, s.data);
+    for (const p of plan.del) log.delete(`users/${uid}/${p}`);
+    for (const u of plan.update ?? []) { const k = `users/${uid}/${u.path}`; const cur = log.get(k); if (cur) log.set(k, { ...cur, ...u.data }); }
+    const rel = `queries/${plan.queryId}/activity/`;
+    const touches = plan.set.some((x) => x.path.startsWith(rel)) || plan.del.some((x) => x.startsWith(rel)) || (plan.update ?? []).some((x) => x.path.startsWith(rel));
+    if (!touches) { out.push(plan); continue; }
+    const full = `users/${uid}/${rel}`;
+    const raw: RawActivityDoc[] = [...log].filter(([k]) => k.startsWith(full) && !k.slice(full.length).includes("/")).map(([k, data]) => ({ id: k.slice(full.length), data }));
+    out.push({ ...plan, query: { ...plan.query, ...recomputedPatch(computeRecomputedFields(raw)) } });
+  }
+  return out;
+}
+
+/**
  * Commit a plan: snapshot first, then ONE batch. Returns the snapshot for Undo. `after` runs once the batch has
  * landed, best-effort (anything that cannot join it); its failure never fails the save, and Undo restores it too,
  * because the snapshot was taken before either.
  */
 export async function commitPlan(uid: string, plan: WritePlan, after?: () => Promise<void>, extraQueryIds: string[] = []): Promise<Snapshot> {
   const snap = await takeSnapshot(uid, [plan.queryId, ...extraQueryIds]);
+  [plan] = recomputeAtCommit(uid, [plan], new Map(snap.docs));
   const b = writeBatch(db);
   for (const s of plan.set) b.set(doc(db, `users/${uid}/${s.path}`), s.data);
   for (const p of plan.del) b.delete(doc(db, `users/${uid}/${p}`));
@@ -433,7 +457,7 @@ export async function commitMany(uid: string, plans: readonly WritePlan[], extra
   const ids = [...new Set([...plans.map((p) => p.queryId), ...extraQueryIds])];
   const snap = await takeSnapshot(uid, ids);
   const b = writeBatch(db);
-  for (const plan of plans) {
+  for (const plan of recomputeAtCommit(uid, plans, new Map(snap.docs))) {
     for (const s of plan.set) b.set(doc(db, `users/${uid}/${s.path}`), s.data);
     for (const p of plan.del) b.delete(doc(db, `users/${uid}/${p}`));
     for (const u of plan.update ?? []) b.update(doc(db, `users/${uid}/${u.path}`), u.data);

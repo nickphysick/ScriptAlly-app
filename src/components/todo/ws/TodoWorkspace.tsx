@@ -643,7 +643,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     [jKind, view?.key, !!sel]); // eslint-disable-line react-hooks/exhaustive-deps
   /* To-do desks v1.1 · ruling 1 — with a reply time saved for the agent, "When might {First} reply?" starts answered (the
      journey's own `replyOk`, at the saved weeks): it folds like a finished step and counts for nothing; Change opens it */
-  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.log, jCtx.nowMs), ...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined) } : null;
+  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.nowMs), ...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined) } : null;
   const jOffer: OfferState | null = jKind === "offer" && jCtx ? { ...OFFER_SPEC.init(jCtx), ...(A.cj as Partial<OfferState> | undefined) } : null;
   const setJ = (p: Record<string, unknown>) => setA((a) => ({ ...a, cj: { ...((a.cj as object | undefined) ?? {}), ...p } }));
   const jUi = (A.ui as Record<string, unknown> | undefined) ?? {};

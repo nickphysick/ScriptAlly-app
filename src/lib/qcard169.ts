@@ -60,11 +60,14 @@ export function waitShare(sentMs: number | null, replyMs: number | null, nowMs: 
 
 /** "With you since 28 Jun" / "With the agent since 2 Nov" / "Closed 14 Jul" (Signed: "Signed 4 Dec"). No date recorded
  *  anywhere: the court alone. */
-export function sinceLine(status: QueryStatus | string, steps: readonly ThreadStepIn[], closedMs: number | null, nowMs: number): string {
+export function sinceLine(status: QueryStatus | string, steps: readonly ThreadStepIn[], closedMs: number | null, nowMs: number, stageAtMs: number | null = null): string {
   const day = (ms: number | null) => (ms != null ? dayLabel(ms, nowMs) : null);
   const dir: SlipDir = slipDir(status);
   const of = steps.filter((s) => !s.kind && s.status === status && s.ms != null).map((s) => s.ms!);
-  const at = of.length ? Math.max(...of) : null;
+  /* Query stage source v1 — the stage's own time first: the query's recomputed `lastStatusChange` (the step that set the
+     stage, which the desk and the list read too); the thread's steps only where the query has none. The thread keeps the
+     EARLIEST of repeated steps, so three Full Sent steps said "since 21 Aug" while the derived send was 23 Aug. */
+  const at = stageAtMs ?? (of.length ? Math.max(...of) : null);
   if (status === QueryStatus.SIGNED) { const d = day(at ?? closedMs); return d ? `Signed ${d}` : "Signed"; }
   if (dir === "end") { const d = day(closedMs ?? at); return d ? `Closed ${d}` : "Closed"; }
   const side = dir === "in" ? "them" : "me";

@@ -83,36 +83,38 @@ const dbOf = (q: Partial<Query>, activities: Activity[]): TrayDb => ({
 });
 const daysOf = (i: TrayItem) => (i.waitMs == null ? null : Math.round((NOW - i.waitMs) / DAY));
 
-describe("v58.2 A4 — a request with no stored request date counts from the log", () => {
+/* Query stage source v1 (12 Dec) replaces v58.2 A4's fallback to the top-level feed: a request's figure counts from the
+   query's RECOMPUTED fields only (lib/stageDates `requestAskedAt`) — its stored request date, else `lastStatusChange`, which
+   only the derivation writes and which is the request step's own time while the request is still the stage. */
+describe("Query stage source v1 — a request counts from the query's recomputed fields, never the feed", () => {
   it("a stored request date wins", () => {
     const db = dbOf({ status: QueryStatus.PARTIAL_REQUESTED, partialRequestedDate: ago(40), lastStatusChange: ago(3) } as Partial<Query>, [act("a1", QueryStatus.PARTIAL_REQUESTED, 147)]);
     expect(daysOf(trayItem(card("partial_requested"), db, NOW))).toBe(40);
   });
-  it("no stored date and a logged request: counts from the EARLIEST logged request, not from lastStatusChange", () => {
-    const logs = [act("a1", QueryStatus.PARTIAL_REQUESTED, 147), act("a2", QueryStatus.PARTIAL_REQUESTED, 60), act("a3", QueryStatus.PARTIAL_SENT, 39)];
-    expect(logs.filter((a) => a.resultingStatus === QueryStatus.PARTIAL_REQUESTED).length).toBeGreaterThan(0);
-    const db = dbOf({ status: QueryStatus.PARTIAL_REQUESTED, lastStatusChange: ago(3) } as Partial<Query>, logs);
-    expect(daysOf(trayItem(card("partial_requested"), db, NOW))).toBe(147);
+  it("a feed request on another day is ignored", () => {
+    const db = dbOf({ status: QueryStatus.FULL_REQUESTED, fullRequestedDate: ago(160) } as Partial<Query>, [act("a1", QueryStatus.FULL_REQUESTED, 24)]);
+    expect(daysOf(trayItem(card("full_requested"), db, NOW))).toBe(160);
   });
-  it("a later status write does not move it", () => {
-    const logs = [act("a1", QueryStatus.FULL_REQUESTED, 90)];
-    const before = daysOf(trayItem(card("full_requested"), dbOf({ status: QueryStatus.FULL_REQUESTED, lastStatusChange: ago(80) } as Partial<Query>, logs), NOW));
-    const after = daysOf(trayItem(card("full_requested"), dbOf({ status: QueryStatus.FULL_REQUESTED, lastStatusChange: ago(1) } as Partial<Query>, logs), NOW));
-    expect(before).toBe(90);
-    expect(after).toBe(before);
+  it("no stored date: the step that set the stage (lastStatusChange), never the feed", () => {
+    const db = dbOf({ status: QueryStatus.PARTIAL_REQUESTED, lastStatusChange: ago(12) } as Partial<Query>, [act("a1", QueryStatus.PARTIAL_REQUESTED, 147)]);
+    expect(daysOf(trayItem(card("partial_requested"), db, NOW))).toBe(12);
   });
-  it("an R&R counts from its logged R&R", () => {
-    const db = dbOf({ status: QueryStatus.REVISE_RESUBMIT, lastStatusChange: ago(2) } as Partial<Query>, [act("a1", QueryStatus.REVISE_RESUBMIT, 33)]);
+  it("an R&R counts from the step that set it", () => {
+    const db = dbOf({ status: QueryStatus.REVISE_RESUBMIT, lastStatusChange: ago(33) } as Partial<Query>, [act("a1", QueryStatus.REVISE_RESUBMIT, 2)]);
     expect(daysOf(trayItem(card("revise_resubmit"), db, NOW))).toBe(33);
   });
-  it("with neither a stored date nor a logged request: no figure (lastStatusChange is no longer a fallback)", () => {
-    const db = dbOf({ status: QueryStatus.FULL_REQUESTED, lastStatusChange: ago(58) } as Partial<Query>, [act("other", QueryStatus.QUERIED, 200)]);
+  it("a query no longer at the request (its history ends in a send) has no request figure", () => {
+    const db = dbOf({ status: QueryStatus.FULL_SENT, fullRequestedDate: ago(90), fullSentDate: ago(30), lastStatusChange: ago(30) } as Partial<Query>, []);
+    expect(trayItem(card("full_requested"), db, NOW).waitMs).toBeNull();
+  });
+  it("nothing recorded: no figure", () => {
+    const db = dbOf({ status: QueryStatus.FULL_REQUESTED } as Partial<Query>, [act("a1", QueryStatus.FULL_REQUESTED, 58)]);
     const i = trayItem(card("full_requested"), db, NOW);
     expect(i.waitMs).toBeNull();
     expect(trayFigure(task("send", {}, i), NOW)).toBeNull();
   });
   it("a task that is not a request keeps its own anchor (requestAskedMs answers undefined)", () => {
-    expect(requestAskedMs(card("nudge_overdue"), undefined, [])).toBeUndefined();
+    expect(requestAskedMs(card("nudge_overdue"), undefined)).toBeUndefined();
   });
 });
 

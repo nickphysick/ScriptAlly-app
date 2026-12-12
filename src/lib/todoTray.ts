@@ -14,6 +14,7 @@
  *    the agent's first name or the agency. A fact the record does not hold is left out of the
  *    sentence, never guessed into it. `LEDE_FORBIDDEN` is what the lock sweeps for.
  */
+import { requestAskedAt } from "./stageDates";
 import { MUTED_UNTIL } from "./taskFlags";
 import type { Agent, Manuscript, Query, SubmissionPackage, TaskFlag, UserTask, Activity } from "../types";
 import { QueryStatus } from "../types";
@@ -21,7 +22,6 @@ import type { BoardCard } from "./todoBoard";
 import { cardBucket, taskDeed, type Bucket } from "./todoBuckets";
 import { listRowInputs, dueFor, type TaskData } from "./taskCardFacts";
 import type { DueSource } from "./taskDue";
-import { dropSupersededProvisional, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
 import { ticketFacts } from "./ticketFacts";
 import { elapsedPhrase } from "./elapsed";
 import { agentPrimary } from "./agentDisplay";
@@ -200,30 +200,20 @@ const weekEndYmd = (now: number): string => {
 };
 
 /**
- * To-do list v58.2 (A4) — WHEN THE AGENT ASKED, FOR A REQUEST'S FIGURE. The stored request date when the record holds one
- * (`partialRequestedDate` / `fullRequestedDate`; an R&R has none); else the EARLIEST matching request in the query's
- * activity log (the Tracking tab keeps the earliest of each status too); else null, and the row shows no figure.
- * ⚠️ NEVER `lastStatusChange`: any later status write moves it, so a figure counted from it restarted ("3 days waiting"
- *    on a request asked for in June). A PURE READ: nothing is written and `recomputeQuery` is not touched.
- * ⚠️ THE LOG READ IS `users/{uid}/activities` (resultingStatus + date) — the log `recomputeQuery` derives from, and the
- *    one the page holds. The Tracking tab reads its mirror, `queries/{id}/activity` (type + createdAt), written in the same
- *    batch; where an old or seeded record has only the mirror, this finds nothing (reports/todo-list-v58-2/REPORT.md, A4).
+ * To-do list v58.2 (A4) — WHEN THE AGENT ASKED, FOR A REQUEST'S FIGURE. Query stage source v1 — the query's recomputed
+ * request date (lib/stageDates `requestAskedAt`: `partialRequestedDate` / `fullRequestedDate`, an R&R's `lastStatusChange`
+ * while it is still the stage), else null and the row shows no figure. ⚠️ Never the top-level `activities` feed, whose
+ * request rows can carry another date than the query's own log. A PURE READ.
  * Returns undefined for a task that is not a request, so its anchor stays as it was.
  */
-export function requestAskedMs(card: BoardCard, q: Query | undefined, activities: readonly Activity[]): number | null | undefined {
+export function requestAskedMs(card: BoardCard, q: Query | undefined): number | null | undefined {
   const status = card.taskType === "partial_requested" ? QueryStatus.PARTIAL_REQUESTED
     : card.taskType === "full_requested" ? QueryStatus.FULL_REQUESTED
     : card.taskType === "revise_resubmit" ? QueryStatus.REVISE_RESUBMIT
     : undefined;
   if (!status) return undefined;
-  const stored = status === QueryStatus.PARTIAL_REQUESTED ? q?.partialRequestedDate : status === QueryStatus.FULL_REQUESTED ? q?.fullRequestedDate : undefined;
-  const storedMs = stored ? Date.parse(String(stored)) : NaN;
-  if (Number.isFinite(storedMs)) return storedMs;
-  if (!q) return null;
-  const mine = activities.filter((a) => a.queryId === q.id);
-  const kept = dropSupersededProvisional(mine, (a) => ({ status: normalizeResultingStatus(a.resultingStatus), provisional: (a as { dateProvisional?: boolean }).dateProvisional === true }));
-  const times = kept.filter((a) => normalizeResultingStatus(a.resultingStatus) === status).map((a) => getActivityTime(a.date)).filter((t) => Number.isFinite(t) && t > 0);
-  return times.length ? Math.min(...times) : null;
+  if (!q || q.status !== status) return null;
+  return requestAskedAt(q);
 }
 
 export function dialFor(dueYmd: string | null, anchorMs: number, now: number): Dial {
@@ -252,7 +242,7 @@ export function trayItem(card: BoardCard, db: TrayDb, now: number): TrayItem {
   const due = dueFor(card, db, db.taskFlags);
   const anchorMs = typeof inp.days === "number" ? now - inp.days * DAY : NaN;
   /* v58.2 (A4): a request's figure counts from when the agent asked — never from the status's last move */
-  const asked = requestAskedMs(card, query, db.activities ?? []);
+  const asked = requestAskedMs(card, query);
   const dial = dialFor(due.ymd, anchorMs, now);
   const own = !!card.userTaskId;
   const name = agent ? agentPrimary(agent) : "";

@@ -87,6 +87,13 @@ async function clearFlags() {
  * only works on an empty account is a seeder that fails exactly when it is needed.
  */
 async function removeAll() {
+  /* Query stage source v1 — A QUERY'S LOG GOES WITH IT. Deleting the query document leaves its `activity` subcollection,
+     so a re-seed wrote `status: "Full Requested"` over the "Full Sent" step an earlier journey run had logged (rj-dupe):
+     the card's thread said sent while the stored stage, the task and the desk said requested. The duplicate guard's
+     fixture is the FEED row `rj-dupe-sent`, which this keeps writing. */
+  for (const id of IDS) {
+    for (const s of (await getDocs(collection(db, "users", uid, "queries", id, "activity"))).docs) await deleteDoc(s.ref);
+  }
   for (const id of IDS) await deleteDoc(q(id));
   for (const a of ["rj-dupe-sent", "rj-send-asked", "rj-nudge-sent"]) {
     await deleteDoc(doc(db, "users", uid, "activities", a));
