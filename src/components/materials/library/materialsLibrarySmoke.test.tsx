@@ -130,3 +130,13 @@ describe("materials fixes v2 — the ghost add card (A4)", () => {
     expect(h).not.toContain('data-msh="card"');
   });
 });
+
+// ── A7 ── Materials fixes v2: the shared footer at the page's foot
+describe("materials fixes v2 — the footer (A7)", () => {
+  it("the shared AppFooter is the last thing in the page", () => {
+    state.data = populated();
+    const t = text(render());
+    expect(t).toContain("© 2026 QueryHawk");
+    expect(t.trim().endsWith("hello@queryhawk.net")).toBe(true);
+  });
+});

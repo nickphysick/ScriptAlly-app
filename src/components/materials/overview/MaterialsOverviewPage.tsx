@@ -48,6 +48,7 @@ import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
+import { AppFooter } from "../../shell/AppFooter";
 import { mainGenre, statusWord, ageDisplay } from "../../../lib/manuscriptV29";
 import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import "./materialsOverview.css";
@@ -1060,6 +1061,8 @@ export const MaterialsOverviewPage: React.FC<{
         </div>
         )}
       </>)}
+      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
+      {loading ? null : <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />}
     </div>
   );
 };

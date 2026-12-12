@@ -25,6 +25,7 @@ import {
   ADD_MATERIAL, ADD_MENU, HEADER_LINE, NEW_PARAM, PAGE_TITLE, SHELVES, isShelfKey, shelfOfHash, shutShelvesOf, shutWrite, type ShelfKey,
 } from "../../../lib/materialsLibrary";
 import { PlainPageHeader } from "../../shell/PlainPageHeader";
+import { AppFooter } from "../../shell/AppFooter";
 import { MATERIALS_MARGINS } from "../materialsMargins";
 import { QueryLettersPage } from "../../letters/QueryLettersPage";
 import { ComparableTitlesPage } from "../../manuscripts/ComparableTitlesPage";
@@ -149,6 +150,8 @@ export const MaterialsLibraryPage: React.FC<{
       <ComparableTitlesPage onNavigate={onNavigate} shelf={host("comps")} />
       <SynopsesPage active={active} shelf={host("synopses")} />
       <SupplementaryShelf shelf={host("supplementary")} />
+      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
+      <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />
     </div>
   );
 };

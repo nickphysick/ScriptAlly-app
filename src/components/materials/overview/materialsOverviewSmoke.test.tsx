@@ -514,3 +514,14 @@ describe("materials fixes v2 — an empty tile reads as a dash (A6)", () => {
     expect(t).not.toMatch(/>0<\/b>/);
   });
 });
+
+// ── A7 ── Materials fixes v2: the shared footer
+describe("materials fixes v2 — the footer (A7)", () => {
+  it("the Overview ends with the shared AppFooter; loading draws none", () => {
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    expect(html).toContain("© 2026 QueryHawk");
+    const loading = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: true, materialsReady: false });
+    expect(loading).not.toContain("© 2026 QueryHawk");
+  });
+});
