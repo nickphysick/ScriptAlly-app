@@ -1,0 +1,97 @@
+✓ 4338 modules transformed.
+✓ built in 17.57s
+  ✓   1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (2.5s)
+[MOV] fixture: wrote 344
+[MOV] db60-pre 1512: day-one, settled in 46ms
+[MOV-M] day-one 1512: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   2 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1512×982: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] cv25-ms-empty 1512: day-one, settled in 38ms
+[MOV-M] day-one-ms 1512: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   3 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1512×982: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] seed-ms-1 1512: running, settled in 39ms
+[MOV-M] how 1512: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   4 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1512×982: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] busy-ms 1512: running, settled in 38ms
+[MOV-M] how-busy 1512: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   5 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1512×982: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] db60-pre 1280: day-one, settled in 39ms
+[MOV-M] day-one 1280: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   6 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1280×800: lines, the trunk, clipping and overlap, targets (3.6s)
+[MOV] cv25-ms-empty 1280: day-one, settled in 43ms
+[MOV-M] day-one-ms 1280: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   7 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1280×800: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] seed-ms-1 1280: running, settled in 32ms
+[MOV-M] how 1280: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   8 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1280×800: lines, the trunk, clipping and overlap, targets (3.7s)
+[MOV] busy-ms 1280: running, settled in 42ms
+[MOV-M] how-busy 1280: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   9 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1280×800: lines, the trunk, clipping and overlap, targets (4.1s)
+[MOV] db60-pre 1440: day-one, settled in 48ms
+[MOV-M] day-one 1440: 16 line ends, 4 trunks, 27 targets · clean
+  ✓  10 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1440×900: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] cv25-ms-empty 1440: day-one, settled in 38ms
+[MOV-M] day-one-ms 1440: 16 line ends, 4 trunks, 27 targets · clean
+  ✓  11 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1440×900: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] seed-ms-1 1440: running, settled in 34ms
+[MOV-M] how 1440: 24 line ends, 4 trunks, 25 targets · clean
+  ✓  12 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1440×900: lines, the trunk, clipping and overlap, targets (4.7s)
+[MOV] busy-ms 1440: running, settled in 45ms
+[MOV-M] how-busy 1440: 24 line ends, 4 trunks, 25 targets · clean
+  ✓  13 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1440×900: lines, the trunk, clipping and overlap, targets (4.4s)
+[MOV] db60-pre 1512: day-one, settled in 51ms
+[MOV-SELF] M1: M1 2-fan top @795.00 → the panel's centre line: dx 3.00 dy 0.00 | M1 2-fan bottom @795.00 → its box: dx 3.00 dy 0.00
+[MOV-SELF] M2: M2 trunk 2-s ends 6.00px from the panel below
+[MOV-SELF] M3 clipped: M3 clipped: mov-xc-n 115×29 in 20×29
+[MOV-SELF] M3 overlap: M3 overlap in s3: mov-pn-tx × mov-pn-art (212.00×223.19)
+[MOV-SELF] M4: M1 3-down top @792.00 → its box: dx 0.01 dy 100.00 | M3 clipped: mov-ms 112×659 in 12×12
+[MOV-SELF] M5: 
+[MOV] restore: removed 344
+  ✘  14 [measure] › tests/e2e/materialsJourney.measure.ts:242:1 › MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, an overlap, a small button (5.2s)
+[MOV] fixture: wrote 344
+[MOV] db60-pre 1512: day-one, settled in 58ms
+[MOV-RM] day-one: clean
+[MOV] cv25-ms-empty 1512: day-one, settled in 49ms
+[MOV-RM] day-one-ms: clean
+[MOV] seed-ms-1 1512: running, settled in 32ms
+[MOV-RM] how: clean
+[MOV] busy-ms 1512: running, settled in 40ms
+[MOV-RM] how-busy: clean
+  ✓  15 [measure] › tests/e2e/materialsJourney.measure.ts:288:1 › MOV-RM reduced motion: nothing hidden or moved, without scrolling (14.8s)
+[MOV] db60-pre 1512: day-one, settled in 30ms
+[MOV-NOIO] clean
+  ✓  16 [measure] › tests/e2e/materialsJourney.measure.ts:300:1 › MOV-NOIO no IntersectionObserver: the final state, motion preference on (4.5s)
+[MOV] db60-pre 1512: day-one, settled in 43ms
+[MOV-T] day-one 1512: s1 675ms (start 18px in) · s2 698ms (start 24px in) · ss 649ms (start 24px in) · s3 679ms (start 36px in) · s4 697ms (start 36px in) · s5 665ms (start 24px in)
+[MOV] cv25-ms-empty 1512: day-one, settled in 47ms
+[MOV-T] day-one-ms 1512: s1 666ms (start 17px in) · s2 697ms (start 24px in) · ss 649ms (start 24px in) · s3 674ms (start 36px in) · s4 699ms (start 36px in) · s5 663ms (start 24px in)
+[MOV] seed-ms-1 1512: running, settled in 51ms
+[MOV-T] how 1512: s1 833ms (start at load) · s2 693ms (start 30px in) · ss 649ms (start 24px in) · s3 678ms (start 36px in) · s4 693ms (start 36px in) · s5 563ms (start 18px in)
+[MOV] busy-ms 1512: running, settled in 58ms
+[MOV-T] how-busy 1512: s1 758ms (start at load) · s2 747ms (start 30px in) · ss 658ms (start 24px in) · s3 697ms (start 42px in) · s4 673ms (start 36px in) · s5 558ms (start 18px in)
+[MOV] db60-pre 1280: day-one, settled in 61ms
+[MOV-T] day-one 1280: s1 3848ms (start 18px in) [still moving at .85s: mov-pn:opacity,mov-pn:transform,mov-pn-art:opacity,mov-pn-art:transform,mov-h:opacity,mov-h:transform,mov-pn-p:opacity,mov-pn-p:transform,mov-ms:opacity,mov-ms:transform,[object:clip-path,mov-pn-no:mov-stamp] · s2 744ms (start 24px in) · ss 664ms (start 30px in) · s3 681ms (start 42px in) · s4 696ms (start 36px in) · s5 665ms (start 24px in)
+[MOV] cv25-ms-empty 1280: day-one, settled in 30ms
+[MOV-T] day-one-ms 1280: s1 698ms (start 18px in) · s2 699ms (start 24px in) · ss 648ms (start 30px in) · s3 680ms (start 42px in) · s4 699ms (start 36px in) · s5 681ms (start 24px in)
+[MOV] seed-ms-1 1280: running, settled in 23ms
+[MOV-T] how 1280: s1 840ms (start at load) · s2 697ms (start 36px in) · ss 648ms (start 30px in) · s3 679ms (start 42px in) · s4 694ms (start 36px in) · s5 562ms (start 18px in)
+[MOV] busy-ms 1280: running, settled in 34ms
+[MOV-T] how-busy 1280: s1 718ms (start at load) · s2 730ms (start 30px in) · ss 649ms (start 30px in) · s3 676ms (start 42px in) · s4 694ms (start 36px in) · s5 560ms (start 18px in)
+[MOV] db60-pre 1512: day-one, settled in 39ms
+[MOV-T] focus in s4: s1 true 1 · s2 true 1 · ss true 1 · s3 true 1 · s4 true 1
+[MOV] db60-pre 1512: day-one, settled in 38ms
+[MOV-T] motion stripped: clean
+[MOV] db60-pre 1512: day-one, settled in 95ms
+[MOV-T] planted 2s: s1 2276 · s2 2247 · ss 2270 · s3 2281 · s4 2269 · s5 2268
+[MOV] restore: removed 344
+  ✘  17 [measure] › tests/e2e/materialsJourney.measure.ts:369:1 › MOV-T motion on: each panel starts as its top edge enters and is final within 0.9s; a planted 2s delay is caught (2.1m)
+[MOV] restore: removed 185
+  ✘  18 [measure] › tests/e2e/materialsJourney.measure.ts:422:1 › MOV-HOLD queries, packages and versions held past the 6s net: the skeleton, never Day one (0ms)
+    Error: the break (M5) is seen
+    Expected: true
+    Received: false
+    Error: day-one 1280 s1 settles
+    Expected: <= 900
+    Received:    3848
+    Error: spawnSync node ETIMEDOUT
+  3 failed
+  20 passed (10.4m)
