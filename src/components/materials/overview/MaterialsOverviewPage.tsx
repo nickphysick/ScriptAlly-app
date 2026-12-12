@@ -149,6 +149,9 @@ export const SENT_NONE = "None of your queries records a saved version, letter, 
 export const RANK_TYPE: Record<RankKind, string> = {
   version: "Version", letter: "Query letter", comp: "Comparable title", synopsis: "Synopsis", supplementary: "Supplementary", package: "Package",
 };
+/* the blush line (Phase 3): the old missing card's count — a query with no letter, no version or no sample */
+export const blushLine = (n: number): [string, string] =>
+  [`${n} ${n === 1 ? "query" : "queries"}`, ` ${n === 1 ? "isn\u2019t" : "aren\u2019t"} linked to a saved letter, version or sample.`];
 export const SEE_THESE = "See these queries";
 /** the Query Centre's chip for the missing queries (`queriesForIds`' `from`) */
 export const MISSING_CHIP = "With materials missing";
@@ -875,6 +878,17 @@ export const MaterialsOverviewPage: React.FC<{
         )}
 
         {/* up and running shows what is saved and in use; "How everything comes together" swaps the journey in */}
+        {/* v5 Phase 3: one blush line under the list and the sidebar, up and running only, and only above nought */}
+        {mode === "running" && !howView && run.missing && run.missing.ids.length ? (() => {
+          const [n, rest] = blushLine(run.missing.ids.length);
+          return (
+            <div className="onote" data-mov="blush">
+              <span><b data-mov="blush-n">{n}</b>{rest}</span>
+              <button type="button" className="b2" data-mov="see-these" onClick={go(queriesForIds(run.missing.ids, MISSING_CHIP))}>{SEE_THESE}</button>
+            </div>
+          );
+        })() : null}
+
         {mode === "running" && !howView ? null : (
         <div ref={jrRef} className="mov-jr" data-mov="card">
           <h2 className="mov-h mov-jr-h">{MO_HEADING}</h2>

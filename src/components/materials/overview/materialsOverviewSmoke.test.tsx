@@ -490,6 +490,28 @@ describe("materials overview v5 — the ranked sidebar", () => {
   });
 });
 
+/* v5 Phase 3: the blush line */
+import { blushLine, SEE_THESE } from "./MaterialsOverviewPage";
+describe("materials overview v5 — the blush line", () => {
+  it("up and running, under the list and the sidebar: the missing queries' count and See these queries, hidden at nought", () => {
+    setActiveManuscript();
+    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    /* the seeded writer has queries with no letter, version or sample recorded */
+    expect(html).toContain('data-mov="blush"');
+    {
+      expect(html.indexOf('data-mov="blush"')).toBeGreaterThan(html.indexOf('data-mov="side"'));
+      expect(html).toMatch(/data-mov="blush-n">\d+ quer(y|ies)<\/b> (aren|isn)’t linked to a saved letter, version or sample\.</);
+      expect(html).toContain(`data-mov="see-these">${SEE_THESE}<`);
+      expect(html).not.toMatch(/data-mov="blush-n">0 /);
+    }
+    expect(blushLine(15).join("")).toBe("15 queries aren’t linked to a saved letter, version or sample.");
+    expect(blushLine(1).join("")).toBe("1 query isn’t linked to a saved letter, version or sample.");
+    const src = readFileSync(fileURLToPath(new URL("./MaterialsOverviewPage.tsx", import.meta.url)), "utf8");
+    expect(src).toMatch(/run\.missing && run\.missing\.ids\.length \?/);
+    expect(src).toContain("go(queriesForIds(run.missing.ids, MISSING_CHIP))");
+  });
+});
+
 /* v4 measurement found it (MOV-NAV): `${PANELS}[data-mov="s5"]` puts the id on the LAST alternative only, so the first
    (`:scope > .mov-pn`) matched step 4 for any id and the navigator's 5 jumped to 4. Each alternative carries the id. */
 describe("materials overview v4 — the navigator's panel selector", () => {
