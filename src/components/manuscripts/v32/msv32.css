@@ -1,0 +1,98 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Manuscript v32 (12 Dec; design-refs/materials-four-tabs-v10, the Manuscript tab, The book: `.bn`, `.bk-tl`, `.bn-id`,
+ * `.bn-st`, `.bn-log`, `.bn-p`, `.bn-d`, `.bk-sh`, `.bk-ia`, `.bk-rd`, `.bk-mt`, `.ndl`) — The book as tiles.
+ * Faces carry `!important` on two classes: lib/brand.tsx forces bare headings, buttons and spans on every route.
+ * Desktop only (768px and up).
+ */
+@media (min-width: 768px) {
+  .ms30-book .ms32-bn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; margin: 0; }
+  /* every tile: white, radius 20, 26/28, a 1px ring and a soft shadow */
+  .ms30-book .ms32-tl {
+    box-sizing: border-box; min-width: 0; margin: 0; padding: 26px 28px; border-radius: 20px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(28, 19, 15, .07), 0 10px 24px -18px rgba(28, 19, 15, .35);
+  }
+
+  /* 1 · Identity: sand, no shadow; a 110px navy cover beside the title, "by", the genres */
+  .ms30-book .ms32-id { grid-column: span 8; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 28px; align-items: center; background: #efe6d8; box-shadow: none; }
+  .ms30-book .ms32-bcv {
+    position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3;
+    width: 100%; min-width: 0; padding: 12px 10px 10px 18px; border-radius: 3px 10px 10px 3px; overflow: hidden;
+    background: linear-gradient(90deg, #1f2c40 0 10px, #2a3a52 10px); color: #f4eee5;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .2), 10px 14px 28px -14px rgba(28, 19, 15, .6);
+  }
+  .ms30-book .ms32-bcv::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: rgba(244, 238, 229, .18); }
+  .ms30-book .ms32-bcv .ms32-bcv-t.ms32-bcv-t { font: 400 15px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: #f4eee5; overflow-wrap: anywhere; }
+  .ms30-book .ms32-bcv .ms32-bcv-r { flex: none; height: 1px; margin: auto 0 12px; background: rgba(244, 238, 229, .35); }
+  .ms30-book .ms32-bcv .ms32-bcv-a.ms32-bcv-a { font: italic 400 12px/1.1 var(--sp-serif) !important; letter-spacing: 0 !important; opacity: .9; overflow-wrap: anywhere; }
+  .ms30-book .ms32-id-m { min-width: 0; }
+  .ms30-book .ms32-t.ms32-t { margin: 0; font: 400 40px/1.1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; overflow-wrap: break-word; }
+  .ms30-book .ms32-by.ms32-by { margin: 6px 0 0; font: italic 400 19px/1.3 var(--sp-serif) !important; color: #4a3f38; }
+  .ms30-book .ms32-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .ms30-book .ms32-ch.ms32-ch {
+    display: inline-flex; align-items: center; min-height: 38px; max-width: 100%; box-sizing: border-box; margin: 0; padding: 6px 12px; border-radius: 19px;
+    background: #fff; box-shadow: inset 0 0 0 1px #d8cfc2; color: var(--sp-ink); font: 600 14px/1 var(--sp-serif) !important; letter-spacing: 0 !important;
+  }
+  .ms30-book .ms32-ch.is-m { background: var(--sp-anthracite); box-shadow: none; color: #fff; }
+
+  /* 2 · Status: the status with the navy dot, the count in typewriter 56, the line under it, the link */
+  .ms30-book .ms32-st { grid-column: span 4; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .ms30-book .ms32-st .ms32-k.ms32-k { font: 600 15px/1.3 var(--sp-serif) !important; color: var(--sp-ink); }
+  .ms30-book .ms32-k::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--sp-anthracite); vertical-align: 1px; }
+  .ms30-book .ms32-st b { margin-top: 10px; font: 400 56px/1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink); }
+  .ms30-book .ms32-st .ms32-sub.ms32-sub { font: 400 15px/1.4 var(--sp-serif) !important; color: #5b4f47; }
+  .ms30-book .ms32-st .ms32-sub.is-none { margin-top: 10px; }
+  .ms30-book .ms32-st .ms32-go { align-self: flex-start; margin-top: 10px; }
+
+  /* 3 · Logline: full width, the drawing at 130 beside the heading row and the line in italic serif 27 */
+  .ms30-book .ms32-log { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .ms30-book .ms32-log-i { display: block; width: 130px; height: auto; }
+  .ms30-book .ms32-log-m { min-width: 0; }
+  .ms30-book p.ms32-q { margin: 0; font: italic 400 27px/1.38 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: break-word; }
+  .ms30-book p.ms32-q .ms32-qend { font: inherit !important; white-space: nowrap; }
+
+  /* 4 · Elevator pitch: 8 columns; the pitch at 19/1.7, then the words-and-seconds line at 14 */
+  .ms30-book .ms32-p { grid-column: span 8; }
+  .ms30-book p.ms32-rd { margin: 0; max-width: 36em; font: 400 19px/1.7 var(--sp-serif) !important; color: #2a211c; white-space: pre-line; overflow-wrap: break-word; }
+  .ms30-book p.ms32-mt { margin: 12px 0 0; font: 400 14px/1.5 var(--sp-serif) !important; color: #6b6058; }
+  .ms30-book :is(.ms32-q, .ms32-rd).is-none { font-style: normal !important; }
+  .ms30-book .ms32-tl .ms30-add { font: 600 19px/1.3 var(--sp-serif) !important; font-style: normal !important; }
+
+  /* 5 · Book details: 4 columns, top-aligned at its own height; label 110 left of the value, hairlines between */
+  .ms30-book .ms32-d { grid-column: span 4; align-self: start; }
+  .ms30-book .ms32-dl { margin: 0; }
+  .ms30-book .ms32-dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee6da; }
+  .ms30-book .ms32-dl > div:last-child { border-bottom: 0; }
+  .ms30-book .ms32-dl dt { margin: 0; font: 400 14px/1.4 var(--sp-serif) !important; color: #6b6058; }
+  .ms30-book .ms32-dl dd { margin: 0; min-width: 0; font: 600 15.5px/1.35 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: break-word; hyphens: manual; }
+  .ms30-book .ms32-dl dd > span { font: inherit !important; }
+  .ms30-book .ms32-dl dd.is-mu { font-weight: 400 !important; font-style: italic !important; color: #5b4f47; }
+  .ms30-book .ms32-dl dd i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--sp-anthracite); vertical-align: 1px; }
+  .ms30-book .ms32-dl dd em { display: block; font: normal 400 13.5px/1.4 var(--sp-serif) !important; color: #6b6058; }
+  .ms30-book .ms32-dl dd .ms30-lnk { margin-left: 10px; font-size: 15px !important; }
+
+  /* the heading rows (the ref's `.bk-sh`): the name in serif 600 20, the quiet buttons on the right, a hairline under */
+  .ms30-book .ms32-sh { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #d8cfc2; }
+  .ms30-book .ms32-sh.is-bare { margin: 0 0 10px; padding: 0; border: 0; }
+  .ms30-book .ms32-sh h2 { margin: 0; font: 600 20px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
+  /* Copy and Edit (the ref's `.bk-ia`): quiet text buttons with a small icon, ink on a 6% tint on hover, the app's focus ring */
+  .ms30-book .ms32-ia { flex: none; display: inline-flex; gap: 4px; margin-left: auto; }
+  .ms30-book .ms32-b.ms32-b {
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; margin: 0; padding: 0 10px; border: 0; border-radius: 8px; background: none;
+    box-shadow: none; cursor: pointer; color: #5b4f47; font: 600 14px/1 var(--sp-serif) !important; letter-spacing: 0 !important; white-space: nowrap;
+  }
+  .ms30-book .ms32-b span { font: inherit !important; }
+  .ms30-book .ms32-b svg { flex: none; width: 15px; height: 15px; }
+  .ms30-book .ms32-b:hover { background: rgba(28, 19, 15, .06); color: var(--sp-ink); }
+  .ms30-book .ms32-b:focus-visible { outline: 2px solid var(--ms30-navy, #2a3a52); outline-offset: 2px; }
+
+  /* the synopses strip (as built) under the tiles: the ref's 22 */
+  .ms30-book .ms32-bn + .ms30-synr { margin-top: 22px; }
+}
+
+/* below 1280px every tile takes the full row, in the same order */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .ms30-book .ms32-id, .ms30-book .ms32-st, .ms30-book .ms32-p, .ms30-book .ms32-d { grid-column: 1 / -1; }
+}

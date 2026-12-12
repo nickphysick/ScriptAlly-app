@@ -398,43 +398,8 @@ for (const w of WIDTHS) {
     check(`M header line ${k}`, /^.+, by .+$/.test((await v.locator('[data-pph="line"]').innerText()).trim()), await v.locator('[data-pph="line"]').innerText());
     check(`M Edit details on The book ${k}`, (await v.locator('[data-pph="button"]').innerText()).trim() === "Edit details", await v.locator('[data-pph="button"]').innerText());
 
-    /* the jacket band: cover, title, author, genres; nothing else */
-    const jb = await page.evaluate(() => {
-      const j = [...document.querySelectorAll<HTMLElement>('[data-ms31="jacket"]')].find((e) => e.getBoundingClientRect().width > 0)!;
-      const c = j.querySelector<HTMLElement>('[data-ms31="cover"]')!.getBoundingClientRect();
-      const kids = [...j.querySelectorAll<HTMLElement>("[data-ms31]")].map((e) => e.getAttribute("data-ms31"));
-      const cs = getComputedStyle(j);
-      const t = j.querySelector<HTMLElement>('[data-ms31="jacket-title"]')!, m = j.querySelector<HTMLElement>(".ms31-jb-m")!.getBoundingClientRect();
-      return { kids: [...new Set(kids)], text: j.innerText.replace(/\s+/g, " ").trim(), bg: cs.backgroundColor, radius: cs.borderTopLeftRadius, pad: cs.padding,
-        cover: { w: Math.round(c.width), h: Math.round(c.height) }, beside: m.left > c.right && m.top < c.bottom, tFont: `${getComputedStyle(t).fontSize} ${getComputedStyle(t).fontFamily.split(",")[0]}` };
-    });
-    out[`jacket${k}`] = jb;
-    check(`M the band holds only cover, title, author and genres ${k}`, jb.kids.every((x) => ["cover", "jacket-title", "jacket-by", "genres", "genre-main", "genre-also"].includes(x!)) && !/\d{2},\d{3}|words|Adult|Young adult|Series|Standalone|since|quer/i.test(jb.text), jb);
-    check(`M the band: sand, radius 20, 24/32, a 120px 2:3 cover beside the text, title 44px typewriter ${k}`, jb.bg === "rgb(239, 230, 216)" && jb.radius === "20px" && jb.pad === "24px 32px" && jb.cover.w === 120 && jb.cover.h === 180 && jb.beside && /^44px "?Special Elite/.test(jb.tFont), jb);
-
-    /* the drawing left of the logline */
-    const art = await boxOf(page, `${PAGE} [data-ms31="logline-art"]`), lt = await boxOf(page, `${PAGE} [data-ms31="logline-text"]`);
-    check(`M the drawing sits left of the logline, 150px ${k}`, !!art && !!lt && art.right <= lt.left && near(art.width, 150) && art.top < lt.bottom && art.bottom > lt.top, { art, lt });
-    /* the details panel lines up with the Logline section: its top in two columns, its left edge stacked */
-    const lg = await boxOf(page, `${PAGE} [data-ms31="logline"]`), det = await boxOf(page, `${PAGE} [data-ms31="details"]`), pitch = await boxOf(page, `${PAGE} [data-ms31="pitch"]`);
-    out[`cols${k}`] = { lg, det, pitch };
-    if (w <= 1100) check(`M stacked: details under the pitch, its left edge on the logline's, full width ${k}`, !!det && !!pitch && !!lg && det.top >= pitch.bottom && near(det.left, lg.left) && near(det.right, lg.right), { lg, det, pitch });
-    else check(`M two columns: the details panel's top on the Logline section's ${k}`, !!det && !!lg && near(det.top, lg.top) && det.left > lg.right, { lg, det });
-    const rowsText = await v.locator('[data-ms31="row"] dt').allInnerTexts();
-    check(`M Book details rows ${k}`, JSON.stringify(rowsText) === JSON.stringify(["Where it stands", "Genre", "Age category", "Word count", "Series", "Queries sent"]), rowsText);
-    /* the sheets loaded (msv30.css lost its only import once, in this very build, and every source gate stayed green):
-       Copy is a 36px button with a 14px icon on one line, the strip's icon is 20px, Edit is a navy serif link */
-    const sty = await page.evaluate(() => {
-      const pg = [...document.querySelectorAll<HTMLElement>('[data-ms30="page"]')].find((e) => e.getBoundingClientRect().width > 0)!;
-      const cp = pg.querySelector<HTMLElement>('[data-ms31="logline"] .ms30-cpy'), ic = cp?.querySelector("svg")?.getBoundingClientRect();
-      const syn = pg.querySelector<HTMLElement>(".ms30-synr svg")?.getBoundingClientRect();
-      const ed = pg.querySelector<HTMLElement>('[data-ms31="logline"] .ms30-lnk');
-      return { copyH: cp ? Math.round(cp.getBoundingClientRect().height) : null, copyIcon: ic ? Math.round(ic.width) : null, synIcon: syn ? Math.round(syn.width) : null,
-        edit: ed ? `${getComputedStyle(ed).color} ${getComputedStyle(ed).textDecorationLine}` : null };
-    });
-    out[`styles${k}`] = sty;
-    check(`M The book's controls are styled (Copy 36px, its icon 14, the strip's icon 20, Edit underlined navy) ${k}`,
-      sty.copyH === 36 && sty.copyIcon === 14 && sty.synIcon === 20 && sty.edit === "rgb(42, 58, 82) underline", sty);
+    /* The book's band, columns, details panel and controls (v31) were replaced by Manuscript v32's tiles: measured in
+       tests/e2e/manuscriptV32.measure.ts */
     await shot(page, `manuscript-book-${w}`, true);
 
     /* the tab bar by keyboard: ArrowRight to Versions, the header button follows */

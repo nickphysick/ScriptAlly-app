@@ -10,7 +10,7 @@
  *
  * THE NAVY HEADER (no drawing; one button, "Edit details"; the book's vitals on the right) and THE SWITCH under it
  * (v31/MsTabs since Manuscript v31, a tab bar: "The book" at /manuscripts, "Versions" at /manuscripts/versions), then the view:
- *   · The book (v30/MsBook) — the logline on the page, the Elevator pitch and Details cards, the synopses strip;
+ *   · The book (v30/MsBook) — five tiles (Manuscript v32), the synopses strip;
  *   · Versions — the Versions page (versions/VersionsV2Page), rendered `embedded`.
  * Every edit is the one Edit details drawer (`v28/MsEditDrawer`, on the shared HalfDrawer), opened on a field from
  * either view; a save's toast carries Undo. No footer on a book's page.
@@ -45,7 +45,7 @@ import { MsHeader } from "../v27/Msv27Parts";
 import { writeClipboard } from "../v29/Msv29Parts";
 import { PlainPageHeader } from "../../shell/PlainPageHeader";
 import { MS_HEADER, msHeaderLine } from "../../../lib/manuscriptV31";
-import { BookDetails, JacketBand, LoglineSection, PitchSection, SynopsesStrip } from "../v30/MsBook";
+import { BookTiles, SynopsesStrip } from "../v30/MsBook";
 import { BOOK } from "../../../lib/manuscriptV30";
 import { isRetired } from "../../../lib/packagesOverview";
 import { MS_PANEL_ID, MS_VIEW_PATH, MsTabs, msTabId, type MsView } from "../v31/MsTabs";
@@ -280,23 +280,11 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
                 { label: "Build a package", onClick: toPackages, attrs: { "data-ms27": "final-packages" } },
               ],
             }} />
-            {/* The book (Manuscript v31): the jacket band, the two columns, the synopses strip. The stored pitch synopsis is
-                untouched (v30). */}
+            {/* The book (Manuscript v32): five tiles, then the synopses strip. The stored pitch synopsis is untouched (v30). */}
             <div className="ms30-book" data-ms30="book">
-              {/* Manuscript v31 (B4): the jacket band — cover, title, author and genres, nothing else */}
-              <JacketBand ms={ms} author={author} />
-              {/* Manuscript v31 (B5): two columns, 7 : 4 — the Logline and Elevator pitch on the left, Book details on the
-                  right; below 1100px the panel drops under the pitch, full width (B6) */}
-              <div className="ms31-cols" data-ms31="cols">
-                <div className="ms31-cl" data-ms31="left">
-                  <LoglineSection ms={ms} flash={flash.includes("logline")} onEdit={(k) => openEdit(k)} onCopy={copy} />
-                  <PitchSection ms={ms} flash={flash.includes("elevatorPitch")} onEdit={(k) => openEdit(k)} onCopy={copy} />
-                </div>
-                <aside className="ms31-cr" aria-label="Book details" data-ms31="right">
-                  <BookDetails ms={ms} since={since} queries={msQueries.length} onEdit={() => openEdit("basics")}
-                    onSeeQueries={() => onNavigate("queries")} onLogQuery={() => invokeCapture("query", onNavigate)} />
-                </aside>
-              </div>
+              <BookTiles ms={ms} author={author} since={since} queries={msQueries.length} flash={flash}
+                onEdit={(k) => openEdit(k)} onCopy={copy}
+                onSeeQueries={() => onNavigate("queries")} onLogQuery={() => invokeCapture("query", onNavigate)} />
               <SynopsesStrip n={synopses} onOpen={() => navigate(BOOK.synopsesPath)} />
             </div>
             {/* Materials margins v1: the slim footer, once, at The book's foot. The Versions tab draws its own (VersionsV2Page),

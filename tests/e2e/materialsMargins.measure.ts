@@ -11,8 +11,7 @@
  *      against Submission packages', to the pixel (0.5px). The Overview's header is the navy box: its left and right.
  *   F  one slim footer on each view (none on Packages, which shows no footer: reported), no AppFooter on any of them,
  *      the same distance below the content each time, the footer's look (hairline, 13.5px serif, 56px above)
- *   C  Manuscript's The book: one column below 1280 (the details panel full width under the pitch), 7fr / 4fr from 1280
- *      with the details panel at least 300px wide, and no value broken mid-word
+ *   (C, The book's v31 columns, moved to tests/e2e/manuscriptV32.measure.ts when v32 replaced them with tiles)
  * Readings go to reports/materials-margins-v1/readings.json, screenshots (all five views at each width) to
  * reports/materials-margins-v1/shots/.
  */
@@ -102,31 +101,7 @@ for (const w of WIDTHS) {
       await page.screenshot({ path: `${DIR}/shots/${v.key}-${w}.png` });
       await page.setViewportSize({ width: w, height: HEIGHT });
 
-      if (v.key === "book") {
-        /* C — the columns */
-        const c = await page.evaluate(() => {
-          const pg = [...document.querySelectorAll<HTMLElement>('[data-ms30="page"]')].find((e) => e.getBoundingClientRect().width > 0)!;
-          const b = (s: string) => { const e = pg.querySelector<HTMLElement>(s); if (!e) return null; const x = e.getBoundingClientRect(); return { l: Math.round(x.left * 10) / 10, r: Math.round(x.right * 10) / 10, t: Math.round(x.top * 10) / 10, b: Math.round(x.bottom * 10) / 10, w: Math.round(x.width * 10) / 10 }; };
-          /* a word broken across lines: any word whose own text range draws on more than one line */
-          const broken: string[] = [];
-          for (const dd of pg.querySelectorAll<HTMLElement>('[data-ms31="details"] dd')) {
-            const walker = document.createTreeWalker(dd, NodeFilter.SHOW_TEXT);
-            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-              const s = n.textContent ?? ""; const re = /\S+/g; let m: RegExpExecArray | null;
-              while ((m = re.exec(s))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
-                const tops = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))); if (tops.size > 1) broken.push(m[0]); }
-            }
-          }
-          return { lg: b('[data-ms31="logline"]'), pitch: b('[data-ms31="pitch"]'), det: b('[data-ms31="details"]'), cols: getComputedStyle(pg.querySelector('[data-ms31="cols"]')!).gridTemplateColumns, broken };
-        });
-        out[`cols${k}`] = c;
-        if (w < 1280) check(`C below 1280 one column: details full width under the pitch ${k}`, !!c.det && !!c.pitch && !!c.lg && c.det.t >= c.pitch.b && near(c.det.l, c.lg.l) && near(c.det.r, c.lg.r), c);
-        else {
-          check(`C from 1280 two columns, 7fr / 4fr, details beside the logline ${k}`, !!c.det && !!c.lg && near(c.det.t, c.lg.t) && c.det.l > c.lg.r && c.cols.split(" ").length === 2, c);
-          check(`C the details panel at least 300px ${k}`, (c.det?.w ?? 0) >= 300, c.det?.w);
-        }
-        check(`C no value broken mid-word ${k}`, c.broken.length === 0, c.broken);
-      }
+      /* C (The book's v31 columns) was replaced by Manuscript v32's tiles: tests/e2e/manuscriptV32.measure.ts */
     }
     out[`views${k}`] = r;
     const pk = r.packages;
