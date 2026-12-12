@@ -2,6 +2,18 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
+## Current state (To-do workspace v2, 12 Dec 2026 — branch `todo-workspace-v2`, on dev, NOT merged; refs design-refs/todo-workspace-v2)
+
+At 768px wide and up (todoWorkspace2.css, loaded last; tasksPlainHeader.css `tph--solo`):
+- **The header is the title alone** at every height (`tph--solo`: 44px above, 14px/16px inside, 10px under; the title at its built 30/34.5 and its built 58px place), as wide as the list column (`--tph-w`). No count line, no "· done today", no button; the count is the To do tab's. The short window's one-row rule no longer applies to the To-do list (the Corkboard keeps it).
+- **The desk rises beside it**: the workspace is lifted by `--tw2-rise` (64.5 + 10 − 4 = 70.5px) and the list put back down by the same, so the desk starts 4px under the header's top and both end level 24px above the window. Caps: list 778, desk 778 + rise; the 360 floor is the list's. Only with the list open as a column — folded (strip, rail, or the narrow fold below 1459 with a task open, which hides the header) it stacks as built.
+- **The list's foot**: "+ Add task" (navy) and "+ Make note" (outlined), a white row pinned inside the list card on every tab.
+- **The open row is a plain highlight** (#edf0f5, a 3px navy edge inside it, as wide as the other rows). WsSlip and the row's join are deleted.
+- **List icons carry no colour** (wsShared `listGlyph`): 30px white disc, #bfb6a8 ring, glyph in ink; a query row shows the stage the query card preview reads (`cardRows`). Corner mark from lib/todoRowMark: in (the agent asked: the waiting pile), late ("!": a due nudge, gone quiet, anything past its date; wins), out (a nudge not yet due). The rail, the Overview and Where to start keep `taskGlyph`.
+- **No pending bubble** in the preview card's thread (WsPreview `desk.typing: false`; QcCard152 untouched — only this preview passes `desk`).
+- **The add drawer** (WsAddDrawer, on shell/HalfDrawer) replaces the old add form on the To-do list: the foot's two buttons, Your tasks' "+ Add a task", both empty states, N, the shell's "+ Task" and the Overview's "+ Add a task" (the compose key) all open it. Task form: words (80), Today / Another day (DatePick), Notes → `detail`; note form: words, More → `detail` (the Corkboard draws it), no date. Writes through `addUserTask`; Undo is `deleteUserTask` and reopens the drawer on the same form with the words. The draft is the page's until the writer leaves `/todo`. The confirmation (`.tw2-snack`, WsThought's STAMP) sits bottom left over the list. `AddTask` stays exported for the Corkboard's own add only.
+- Locks: src/components/todo/ws/todoAddDrawer.test.ts (L1–L4, red-first by mutation), src/lib/todoRowMark.test.ts; tests/e2e/todoWorkspace2.measure.ts (K1–K7 at 1288×660, 1512×860, 1920×1000; L1–L4 rendered, every write undone in the run).
+
 ## Current state (Tasks overview v1.1, 11 Dec 2026 — branch `tasks-overview-v1-1`, on dev, NOT merged; refs design-refs/tasks-overview-v1-1)
 
 - The Overview's navy header has the hawk at the desk again, in the Materials overview header's drawing box (190 × 142, 39 from the panel's left, 42.5 from its top, measured). WsHeader56 no longer has an `art` switch.

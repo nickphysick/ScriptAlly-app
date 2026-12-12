@@ -114,7 +114,7 @@ describe("Phase 3 — the nudge and gone-quiet desks have no Dismiss; Snooze sta
   it("noDismiss is the nudge and the gone-quiet task, and it drops the footer's Dismiss and its D key", () => {
     expect(src).toContain('const noDismiss = (x: WsTask | null): boolean => !!x && (x.kind === "nudge" || x.kind === "quiet");');
     expect(src).toContain('noDismiss(t) ? null : <button ref={disRef} type="button" className="tws-sb" aria-label={own ? "Delete" : "Dismiss"}');
-    expect(src).toMatch(/todoDismiss, e\) && sel && !held && !adding && !noDismiss\(sel\)/);
+    expect(src).toMatch(/todoDismiss, e\) && sel && !held && !addOpen && !noDismiss\(sel\)/);
     expect(src).toMatch(/<button ref=\{snzRef\} type="button" className="tws-sb" aria-label="Snooze"/);
   });
   it("the switch is the desk's answers: the flow and the close desk are built as the other kind", () => {

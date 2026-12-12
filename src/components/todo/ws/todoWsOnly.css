@@ -98,11 +98,12 @@
   .tws-thw .tws-tstat b { color: var(--tw-ink); font-weight: 600; }
   .tws-thw .tws-tstat button { margin-left: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 15px var(--tw-serif); color: var(--sp-anthracite); white-space: nowrap; }
   .tws-thw .tws-tstat button:hover { text-decoration: underline; }
-  .tws-thw .tws-stamp {
+  /* To-do workspace v2: the add drawer's confirmation (`.tw2-snack`) wears the same stamp */
+  :is(.tws-thw, .tw2-snack) .tws-stamp {
     flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-10deg);
     box-shadow: inset 0 0 0 2px #a4502f, inset 0 0 0 5px #fff, inset 0 0 0 6px #a4502f; animation: tws-stamp .26s cubic-bezier(.2, .9, .3, 1.2) both;
   }
-  .tws-thw .tws-stamp svg { width: 18px; height: 18px; fill: none; stroke: #a4502f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  :is(.tws-thw, .tw2-snack) .tws-stamp svg { width: 18px; height: 18px; fill: none; stroke: #a4502f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   @keyframes tws-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.7); } to { opacity: 1; transform: rotate(-10deg) scale(1); } }
   @keyframes tws-rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .tws-tcal { padding: 6px 8px; }
