@@ -68,11 +68,18 @@ const { matLabel } = await imp("lib/qc152Write.ts");
 
 /* ── sign in ── */
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+/* ONE reader for every question: a second reader would lose a line the first had already buffered. The prompts go to
+   standard error, so standard out carries only the report. While the password is typed, nothing is echoed. */
+let muted = false, rl: ReturnType<typeof createInterface> | null = null, lines: AsyncIterator<string> | null = null;
 async function ask(q: string, hidden = false): Promise<string> {
-  let muted = false;
-  const out = new Writable({ write(c, e, cb) { if (!muted) process.stderr.write(c, e as BufferEncoding); cb(); } });
-  const rl = createInterface({ input: process.stdin, output: out, terminal: true });
-  return new Promise((res) => { rl.question(q, (a) => { rl.close(); if (hidden) process.stderr.write("\n"); res(a.trim()); }); muted = hidden; });
+  rl ??= createInterface({ input: process.stdin, output: new Writable({ write(c, e, cb) { if (!muted) process.stderr.write(c, e as BufferEncoding); cb(); } }), terminal: !!process.stdin.isTTY });
+  lines ??= rl[Symbol.asyncIterator]();
+  process.stderr.write(q);
+  muted = hidden;
+  const r = await lines.next();
+  muted = false;
+  if (hidden) process.stderr.write("\n");
+  return r.done ? "" : String(r.value).trim();
 }
 let email: string, password: string;
 if (process.argv.includes("--harness")) {
@@ -82,6 +89,7 @@ if (process.argv.includes("--harness")) {
 } else {
   email = arg("--email") ?? process.env.SA_AUDIT_EMAIL ?? (await ask("Email: "));
   password = process.env.SA_AUDIT_PASSWORD ?? (await ask("Password (not shown): ", true));
+  rl?.close();
 }
 const env = targetEnv();
 const app = initializeApp({
