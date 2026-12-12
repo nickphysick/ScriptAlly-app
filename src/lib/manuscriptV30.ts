@@ -8,7 +8,9 @@ export const BOOK = {
   addLogline: "Add your logline",
   addPitch: "Add your elevator pitch",
   pitch: "Elevator pitch",
-  details: "Details",
+  /* Manuscript v31: the section and panel headings */
+  logline: "Logline",
+  bookDetails: "Book details",
   openSynopses: "Open synopses",
   /* Materials shelves v1 (11 Dec): the Synopses shelf of the Materials page (the old page redirects there too) */
   synopsesPath: "/materials/library#synopses",

@@ -45,7 +45,7 @@ describe("Manuscript v31 — the jacket band (B4)", () => {
   it("first in The book: the navy cover (title, rule, author), the title, by the author, the main genre filled and the others outlined", () => {
     const h = render();
     const book = h.slice(h.indexOf('data-ms30="book"'));
-    expect(book.indexOf('data-ms31="jacket"')).toBeLessThan(book.indexOf('data-ms30="logline"'));
+    expect(book.indexOf('data-ms31="jacket"')).toBeLessThan(book.indexOf('data-ms31="logline"'));
     const jb = part(h, "jacket");
     expect(jb).toMatch(/data-ms31="cover"><span class="ms31-bcv-t">Murphy’s Day Out<\/span><span class="ms31-bcv-r"><\/span><span class="ms31-bcv-a">Nick Physick<\/span>/);
     expect(jb).toContain('data-ms31="jacket-title">Murphy’s Day Out<');
@@ -60,5 +60,23 @@ describe("Manuscript v31 — the jacket band (B4)", () => {
   });
   it("no genre at all: no chips", () => {
     expect(part(render(MS({ genre: "", subGenres: [] })), "jacket")).not.toContain('data-ms31="genres"');
+  });
+});
+
+// ── B5 ── the two columns
+describe("Manuscript v31 — the two columns (B5)", () => {
+  it("left: the Logline then the Elevator pitch; right: the Book details panel; then the synopses strip full width", () => {
+    const h = render();
+    const cols = h.slice(h.indexOf('data-ms31="cols"'), h.indexOf('data-ms30="synopses"'));
+    expect(cols.indexOf('data-ms31="left"')).toBeLessThan(cols.indexOf('data-ms31="logline"'));
+    expect(cols.indexOf('data-ms31="logline"')).toBeLessThan(cols.indexOf('data-ms31="pitch"'));
+    expect(cols.indexOf('data-ms31="pitch"')).toBeLessThan(cols.indexOf('data-ms31="right"'));
+    expect(cols.indexOf('data-ms31="right"')).toBeLessThan(cols.indexOf('data-ms31="details"'));
+    expect(h.indexOf('data-ms30="synopses"')).toBeGreaterThan(h.indexOf('data-ms31="details"'));
+  });
+  it("v30's logline row and its Elevator pitch and Details cards are gone from the code", () => {
+    const book = src("../v30/MsBook.tsx");
+    for (const gone of ["export const LoglineRow", "export const PitchCard", "export const DetailsCard", "ms30-logp", "ms30-dg2", "ms30-bh"]) expect(book, gone).not.toContain(gone);
+    expect(src("../v30/msv30.css")).not.toMatch(/ms30-(logp|pd|card|bh|ep-t|dg2)\b/);
   });
 });

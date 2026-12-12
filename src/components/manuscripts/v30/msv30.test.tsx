@@ -165,42 +165,51 @@ const probe = (html: string, p: string) => {
   return html.slice(html.lastIndexOf("<", i));
 };
 
+const probe31 = (html: string, p: string) => {
+  const i = html.indexOf(`data-ms31="${p}"`);
+  expect(i, `${p} is on the page`).toBeGreaterThan(-1);
+  return html.slice(html.lastIndexOf("<", i));
+};
+
 describe("MS30-P3 The book", () => {
   const html = renderBook(BOOKMS(), { queries: Qs(14), versions: [SYNDOC("s1", "m1"), SYNDOC("s2", "m1"), SYNDOC("s3", "other"), SYNDOC("l1", "m1", "Query Letter"), SYNDOC("s4", "m1", "Synopsis", "Retired")] });
-  it("P3a in order under the tab bar (v31): the logline, the two cards (pitch then details), the synopses strip", () => {
-    const order = [...html.matchAll(/data-ms3[01]="(tabs|book|logline|cards|pitch|details|synopses)"/g)].map((m) => m[1]);
-    expect(order).toEqual(["tabs", "book", "logline", "cards", "pitch", "details", "synopses"]);
+  it("P3a (v31) in order under the tab bar: the jacket band, the two columns (logline, pitch | details), the synopses strip", () => {
+    const order = [...html.matchAll(/data-ms3[01]="(tabs|book|jacket|cols|logline|pitch|details|synopses)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["tabs", "book", "jacket", "cols", "logline", "pitch", "details", "synopses"]);
   });
-  it("P3b the logline on the page: the stand-in drawing, the line in one pair of curly quotes, Copy and Edit — no heading", () => {
-    const l = probe(html, "logline");
-    const row = l.slice(0, l.indexOf("</section>"));
-    expect(row).toContain('src="/images/letters/query-letters-header.webp"');
-    expect(row).toMatch(/<p class="ms30-logq" data-ms30="logline-text">“Murphy has [^<]*<span class="ms30-qend">them\.”<\/span><\/p>/);
-    expect(row).toContain('aria-label="Copy the logline"');
-    expect(row).toContain('aria-label="Edit the logline"');
-    expect(row).not.toMatch(/<h[1-6]/);
+  it("P3b (v31) the Logline section: its heading row (Logline, Copy, Edit), the drawing left of the line in one pair of curly quotes", () => {
+    const l = probe31(html, "logline");
+    const sec = l.slice(0, l.indexOf("</section>"));
+    expect(text(sec.slice(0, sec.indexOf('<div class="ms31-jbl"')))).toBe("Logline Copy Edit");
+    expect(sec).toContain('src="/images/letters/query-letters-header.webp"');
+    expect(sec.indexOf('data-ms31="logline-art"')).toBeLessThan(sec.indexOf('data-ms31="logline-text"'));
+    expect(sec).toMatch(/<p class="ms31-q" data-ms31="logline-text">“Murphy has [^<]*<span class="ms31-qend">them\.”<\/span><\/p>/);
+    expect(sec).toContain('aria-label="Copy the logline"');
+    expect(sec).toContain('aria-label="Edit the logline"');
   });
-  it("P3c the Elevator pitch card: band heading, Copy and Edit in the band, the text, and its words-and-seconds line", () => {
-    const c = probe(html, "pitch");
-    const card = c.slice(0, c.indexOf("</section>"));
-    expect(text(card.slice(0, card.indexOf('<p class="ms30-ep-t"')))).toBe("Elevator pitch Copy Edit");
-    expect(card).toContain('aria-label="Copy the elevator pitch"');
-    expect(text(probe(card, "pitch-foot").slice(0, 200))).toMatch(/^59 words · about 25 seconds read aloud/);
+  it("P3c (v31) the Elevator pitch section: its heading row, the text, and its words-and-seconds line", () => {
+    const c = probe31(html, "pitch");
+    const sec = c.slice(0, c.indexOf("</section>"));
+    expect(text(sec.slice(0, sec.indexOf('<p class="ms31-p"')))).toBe("Elevator pitch Copy Edit");
+    expect(sec).toContain('aria-label="Copy the elevator pitch"');
+    expect(text(probe31(sec, "pitch-foot").slice(0, 200))).toMatch(/^59 words · about 25 seconds read aloud/);
   });
-  it("P3d the Details card: Edit in the band; six cells — five facts, then the navy queries cell with See them", () => {
-    const d = probe(html, "details");
-    const card = d.slice(0, d.indexOf("</section>"));
-    const cells = [...card.matchAll(/data-ms30="cell" data-k="(\w+)">([\s\S]*?)<\/div>/g)].map((m) => [m[1], text(m[2]).replace(/&#x27;/g, "'")]);
-    expect(cells).toEqual([
+  it("P3d (v31) Book details: its heading row with Edit, then six rows — label then value, Queries sent with See them", () => {
+    const d = probe31(html, "details");
+    const sec = d.slice(0, d.indexOf("</section>"));
+    expect(text(sec.slice(0, sec.indexOf("<dl")))).toBe("Book details Edit");
+    const rows = [...sec.matchAll(/data-ms31="row" data-k="(\w+)">([\s\S]*?)<\/dd><\/div>/g)].map((m) => [m[1], text(m[2]).replace(/&#x27;/g, "'")]);
+    expect(rows).toEqual([
       ["status", "Where it stands Querying since 10 March 2026"],
       ["genre", "Genre Literary mystery also fits Book club, Crime"],
       ["age", "Age category Adult"],
       ["words", "Word count 84,000"],
       ["series", "Series Standalone"],
-      ["queries", "Queries sent for this book 14 See them"],
+      ["queries", "Queries sent 14 See them"],
     ]);
-    expect(card).toMatch(/<div class="ms30-q" data-ms30="cell" data-k="queries">/);
-    expect(card).toContain('aria-label="Edit the details"');
+    expect(sec).toContain('aria-label="Edit the book details"');
+    /* v30's banded cards and logline row are gone */
+    for (const p of ["cards", "band", "cell", "logline-art"]) expect(html, p).not.toContain(`data-ms30="${p}"`);
   });
   it("P3e the synopses strip counts this book's live synopses only (not a retired one, not another book's, not a letter)", () => {
     expect(text(probe(html, "synopses").slice(0, 1200))).toMatch(/^Your synopses are kept with your materials\. You have 2 saved\. Open synopses/);
@@ -217,28 +226,28 @@ describe("MS30-P3 The book", () => {
 
 describe("MS30-P3 The book, nothing written yet", () => {
   const html = renderBook(BOOKMS({ logline: "", elevatorPitch: "", wordCount: 0, status: ManuscriptStatus.DRAFTING } as Partial<Manuscript>), { queries: [] });
-  it("P3g no logline: Add your logline where the sentence would be, and no Copy; no pitch: Add your elevator pitch", () => {
-    const l = probe(html, "logline");
+  it("P3g (v31) no logline: Add your logline in its place and no Copy; no pitch: Add your elevator pitch", () => {
+    const l = probe31(html, "logline");
     expect(l.slice(0, l.indexOf("</section>"))).toMatch(/data-ms30="add" data-k="logline"[^>]*>Add your logline</);
     expect(html).not.toContain('data-ms30="copy"');
     expect(html).toMatch(/data-ms30="add" data-k="elevatorPitch"[^>]*>Add your elevator pitch</);
-    expect(html).not.toContain('data-ms30="pitch-foot"');
+    expect(html).not.toContain('data-ms31="pitch-foot"');
   });
-  it("P3h no word count reads Not set; no queries: 0 and Log a query; no synopses: You have 0 saved.", () => {
-    const d = probe(html, "details");
-    expect(text(d.slice(0, d.indexOf("</section>")))).toMatch(/Word count Not set .*Queries sent for this book 0 Log a query/);
+  it("P3h (v31) unset values read Not set; no queries: 0 and Log a query; no synopses: You have 0 saved.", () => {
+    const d = probe31(html, "details");
+    expect(text(d.slice(0, d.indexOf("</section>")))).toMatch(/Word count Not set .*Queries sent 0 Log a query/);
     expect(text(probe(html, "synopses").slice(0, 1200))).toMatch(/You have 0 saved\./);
   });
 });
 
 describe("MS30-P3 the sheet", () => {
-  const css = src("msv30.css");
-  it("P3i the ref's sizes: logline 38px italic serif, drawing 168, cards 7:5 stretched, stacking at 1100; the flash off under reduced motion", () => {
-    expect(css).toMatch(/p\.ms30-logq \{[^}]*font: italic 400 38px\/1\.32 var\(--sp-serif\) !important/);
-    expect(css).toMatch(/\.ms30-logp-i \{ flex: none; width: 168px;/);
-    expect(css).toMatch(/\.ms30-pd \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(0, 5fr\); gap: 22px; align-items: stretch; \}/);
-    expect(css).toMatch(/max-width: 1100px\) \{\s*\.ms30-book \.ms30-pd \{ grid-template-columns: minmax\(0, 1fr\); \}/);
-    expect(css).toMatch(/\.ms30-ep-t \{[^}]*font: 400 19px\/1\.65/);
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ms30-book \.is-flash \{ animation: none !important; \}/);
+  const css = src("../v31/msv31.css");
+  it("P3i (v31) the ref's sizes: logline 28px italic serif, drawing 150, columns 7:4 with 48 between, pitch 19/1.65, label 120", () => {
+    expect(css).toMatch(/p\.ms31-q \{[^}]*font: italic 400 28px\/1\.35 var\(--sp-serif\) !important/);
+    expect(css).toMatch(/\.ms31-jbl-i \{ flex: none; width: 150px;/);
+    expect(css).toMatch(/\.ms31-cols \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(0, 4fr\); gap: 48px; align-items: start;/);
+    expect(css).toMatch(/p\.ms31-p \{[^}]*font: 400 19px\/1\.65/);
+    expect(css).toMatch(/\.ms31-bdl > div \{ display: grid; grid-template-columns: 120px minmax\(0, 1fr\);/);
+    expect(src("msv30.css")).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ms30-book \.is-flash \{ animation: none !important; \}/);
   });
 });

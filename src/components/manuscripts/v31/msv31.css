@@ -52,3 +52,38 @@
   }
   .ms30-book .ms31-ch.is-m { background: var(--sp-anthracite); box-shadow: none; color: #fff; }
 }
+
+/* ══ B5 · the two columns (the ref's `.jb2`, `.bsec`, `.bsec-h`, `.jbl`, `.gr-q`, `.gr-p`, `.ep-f`, `.bside`, `.bdl`) ══
+   7 : 4 with a 48px gap; each column's first section stands 36px under the band's 10, so the details panel's top and
+   the Logline section's top are one line. */
+@media (min-width: 768px) {
+  .ms30-book .ms31-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: start; margin: 10px 0 0; }
+  .ms30-book .ms31-cl, .ms30-book .ms31-cr { min-width: 0; }
+  .ms30-book .ms31-bsec { margin: 36px 0 0; padding: 0; }
+  .ms30-book .ms31-bsec-h { display: flex; align-items: center; gap: 12px; padding: 0 0 10px; margin: 0 0 16px; border-bottom: 1px solid #d8cfc2; }
+  .ms30-book .ms31-bsec-h h2 { margin: 0; font: 600 20px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; }
+  /* the logline: the drawing at 150px to the left of the line in italic serif at 28px */
+  .ms30-book .ms31-jbl { display: flex; align-items: center; gap: 24px; }
+  .ms30-book .ms31-jbl-i { flex: none; width: 150px; height: auto; margin: -8px 0 -6px; }
+  .ms30-book p.ms31-q { flex: 1 1 0; min-width: 0; max-width: 30em; margin: 0; font: italic 400 28px/1.35 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: anywhere; }
+  .ms30-book p.ms31-q .ms31-qend { font: inherit !important; white-space: nowrap; }
+  /* the pitch: 19 / 1.65, then the read-aloud line */
+  .ms30-book p.ms31-p { margin: 0; max-width: 38em; font: 400 19px/1.65 var(--sp-serif) !important; color: #2a211c; white-space: pre-line; overflow-wrap: anywhere; }
+  .ms30-book p.ms31-pf { margin: 12px 0 0; font: 400 15px/1.5 var(--sp-serif) !important; color: #5b4f47; }
+  .ms30-book .ms31-q.is-none, .ms30-book .ms31-p.is-none { font-style: normal !important; }
+  .ms30-book .ms31-bsec .ms30-add { font: 600 19px/1.3 var(--sp-serif) !important; font-style: normal !important; }
+  /* Book details: a white panel on a hairline ring, its own heading row, then the list */
+  .ms30-book .ms31-bsec.is-side { padding: 4px 24px 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); }
+  .ms30-book .ms31-bsec.is-side .ms31-bsec-h { padding-top: 16px; }
+  .ms30-book .ms31-bdl { margin: 0; }
+  .ms30-book .ms31-bdl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid #e6ded2; }
+  .ms30-book .ms31-bdl > div:last-child { border-bottom: 0; }
+  .ms30-book .ms31-bdl dt { margin: 0; font: 400 15px/1.4 var(--sp-serif) !important; color: #6b6058; }
+  .ms30-book .ms31-bdl dd { margin: 0; min-width: 0; font: 600 16px/1.4 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: anywhere; }
+  .ms30-book .ms31-bdl dd > span { font: inherit !important; }
+  .ms30-book .ms31-bdl dd.is-mu { font-weight: 400 !important; font-style: italic !important; color: #5b4f47; }
+  .ms30-book .ms31-bdl dd i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--sp-anthracite); vertical-align: 1px; }
+  .ms30-book .ms31-bdl dd em { display: block; font: normal 400 14px/1.4 var(--sp-serif) !important; color: #6b6058; }
+  .ms30-book .ms31-bdl dd .ms30-lnk { margin-left: 10px; font-size: 15px !important; }
+  .ms30-book .ms31-cols + .ms30-synr { margin-top: 36px; }
+}

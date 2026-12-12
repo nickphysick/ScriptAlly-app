@@ -26,38 +26,8 @@
   .ms30-book .ms30-lnk:hover { text-decoration-color: var(--ms30-navy); }
   .ms30-book :is(.ms30-cpy, .ms30-lnk):focus-visible { outline: 2px solid var(--ms30-navy); outline-offset: 2px; }
 
-  /* 1 · the logline on the page (`.logp`): the drawing 168 wide, the line in italic Source Serif 4 at 38, a hairline */
-  .ms30-book .ms30-logp { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: nowrap;
-    margin: 10px 0 30px; padding: 0 4px 22px; border-bottom: 1px solid #d8cfc2; }
-  .ms30-book .ms30-logp-i { flex: none; width: 168px; height: auto; margin: -6px 0 -4px -6px; }
-  .ms30-book p.ms30-logq { flex: 1 1 0; min-width: 0; max-width: 27em; margin: 0; font: italic 400 38px/1.32 var(--sp-serif) !important; color: var(--ms30-ink); overflow-wrap: anywhere; }
-  .ms30-book p.ms30-logq .ms30-qend { font: inherit !important; white-space: nowrap; }
-  .ms30-book .ms30-logp-a { flex: none; align-self: flex-start; display: flex; align-items: center; gap: 12px; padding-top: 8px; }
-  .ms30-book .ms30-add { font: 600 19px/1.3 var(--sp-serif) !important; font-style: normal !important; }
-
-  /* 2 · the two cards, 7 : 5, ending level (`.pd`, `.card`, `.bh`) */
-  .ms30-book .ms30-pd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 22px; align-items: stretch; }
-  .ms30-book .ms30-card { display: flex; flex-direction: column; min-width: 0; padding: 0; border-radius: 20px; background: #fff;
-    box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); }
-  /* both bands one height (67: the pitch band's 36px Copy plus the ref's padding and hairline), so the two headings sit level */
-  .ms30-book .ms30-bh { display: flex; align-items: center; gap: 12px; min-height: 67px; box-sizing: border-box; padding: 16px 22px 14px 24px; border-radius: 20px 20px 0 0; background: #f4e6d6; border-bottom: 1px solid #e9d8c3; }
-  .ms30-book .ms30-bh h2 { flex: 1; margin: 0; padding-top: 3px; font: 400 24px/1.2 var(--sp-type) !important; color: var(--ms30-ink); }
-  .ms30-book .ms30-ep-t { flex: 1; margin: 0; padding: 24px 28px 22px; font: 400 19px/1.65 var(--sp-serif) !important; color: #2a211c; white-space: pre-line; overflow-wrap: anywhere; }
-  .ms30-book .ms30-ep-f { margin: 0; padding: 12px 28px 14px; border-top: 1px solid #ece5da; font: 400 15px/1.5 var(--sp-serif) !important; color: var(--ms30-mut); }
-  .ms30-book .ms30-dg2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
-  .ms30-book .ms30-dg2 > div { min-width: 0; padding: 16px 22px 14px; border-top: 1px solid #ece5da; border-left: 1px solid #ece5da; }
-  .ms30-book .ms30-dg2 > div:nth-child(-n+2) { border-top: 0; }
-  .ms30-book .ms30-dg2 > div:nth-child(odd) { border-left: 0; }
-  .ms30-book .ms30-dg2 span { display: block; font: 400 15px/1.5 var(--sp-serif) !important; color: var(--ms30-mut); }
-  .ms30-book .ms30-dg2 b { display: block; margin-top: 5px; font: 400 20px/1.25 var(--sp-type) !important; color: var(--ms30-ink); overflow-wrap: anywhere; }
-  .ms30-book .ms30-dg2 b.is-mu { font: italic 400 17px/1.3 var(--sp-serif) !important; color: var(--ms30-mut); }
-  .ms30-book .ms30-dg2 em { display: block; margin-top: 3px; font: normal 400 14.5px/1.35 var(--sp-serif) !important; color: var(--ms30-mut); }
-  .ms30-book .ms30-dg2 b i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--ms30-navy); vertical-align: 2px; }
-  .ms30-book .ms30-dg2 > .ms30-q { background: var(--ms30-navy); color: var(--ms30-cream); border-radius: 0 0 20px 0; border-color: var(--ms30-navy); }
-  .ms30-book .ms30-dg2 > .ms30-q span { color: rgba(244, 238, 229, .8); }
-  .ms30-book .ms30-dg2 > .ms30-q b { font-size: 34px !important; line-height: 1 !important; color: var(--ms30-cream); }
-  .ms30-book .ms30-dg2 > .ms30-q .ms30-lnk { margin-top: 2px; font-size: 14.5px !important; color: var(--ms30-cream); text-decoration-color: rgba(244, 238, 229, .5); }
-  .ms30-book .ms30-dg2 > .ms30-q :focus-visible { outline-color: #e8bdb4; }
+  /* The book's jacket band, two columns and sections are Manuscript v31's (v31/msv31.css); v30's logline row and its
+     two banded cards are gone. */
 
   /* 3 · the synopses strip (`.synr`) */
   .ms30-book .ms30-synr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding: 14px 22px; border-radius: 14px;
@@ -67,18 +37,8 @@
 
   /* v29's "just added": a save's changed piece flashes once */
   .ms30-book .is-flash { animation: ms30-fl 1.1s ease-out; }
-  .ms30-book .ms30-card.is-flash { animation-name: ms30-flc; }
 }
 @keyframes ms30-fl { 0% { background-color: #f3e6da; } 100% { background-color: transparent; } }
-@keyframes ms30-flc { 0% { background-color: #f3e6da; } 100% { background-color: #fff; } }
-@media (min-width: 768px) and (max-width: 1100px) {
-  .ms30-book .ms30-pd { grid-template-columns: minmax(0, 1fr); }
-}
-@media (min-width: 768px) and (max-width: 900px) {
-  .ms30-book .ms30-logp { flex-wrap: wrap; }
-  .ms30-book .ms30-logp-i { width: 110px; }
-  .ms30-book p.ms30-logq { font-size: 28px !important; }
-}
 @media (prefers-reduced-motion: reduce) {
   .ms30-book .is-flash { animation: none !important; }
 }
