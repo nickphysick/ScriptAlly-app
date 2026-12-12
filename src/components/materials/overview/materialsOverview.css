@@ -46,10 +46,8 @@
 .mov .mov-pick svg { width: 18px; height: 18px; flex: none; color: var(--mov-berry); }
 .mov .mov-pick b { font: 600 15px/1.2 var(--sp-serif); }
 
-/* ══ v3 · the summary tiles (ref v18 `.ov`/`.ot`): white, a navy top edge, navy icon, ink numerals; nothing on file is
-   dashed and greyed with "None yet". 30px under the header (the ref's gap — this page's header keeps 30, not 48), 40
-   above the heading. Five across; from 1400px three, Query letters spanning two; below 900px two. The ref's values
-   where the app has no token: the grey #a2978a, the inset's cream #f6f1e8 and its edge #e3dbcf. ══ */
+/* ══ the header: 30px under it (the ref's gap — this page's header keeps 30, not 48). v5 replaced the v3 summary tiles
+   that sat there with the list (§ v5 at the foot of this sheet). ══ */
 @media (min-width: 768px) {
   .mov .qc151.qc153.wsnh > .qc1531-hd.wsnh-hd.wsnh-hd { margin-bottom: 30px; }
 }
@@ -60,67 +58,6 @@
 .mov .qc151.qc153.wsnh .wsnh-art { align-self: end; display: flex; justify-content: center; }
 .mov .qc151.qc153.wsnh .wsnh-art .art { position: relative; width: 160px; }
 .mov .qc151.qc153.wsnh .wsnh-art .art .art-img { position: static; display: block; width: 160px !important; height: auto !important; margin-bottom: -2px; object-fit: contain; }
-.mov .mov-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
-.mov .mov-ot { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border-radius: 14px; background: #fff; color: var(--mov-ink); text-align: left; box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .1), 0 20px 28px -24px rgba(28, 19, 15, .55); transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
-.mov .mov-ot:hover { transform: translateY(-4px); box-shadow: inset 0 4px 0 var(--mov-navy), 0 0 0 1px rgba(28, 19, 15, .16), 0 28px 34px -24px rgba(28, 19, 15, .6); }
-.mov .mov-ot:focus-visible, .mov .mov-ot-main:focus-visible, .mov .mov-ot-in:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 3px; }
-.mov .mov-ot-r { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.mov .mov-ot-i { flex: none; display: grid; color: var(--mov-navy); }
-.mov .mov-ot-i svg { width: 44px !important; height: 44px !important; stroke-width: 1.35 !important; }
-.mov .mov-ot-c { display: block; font: 400 64px/.8 var(--sp-type); letter-spacing: -.02em; white-space: nowrap; }
-.mov .mov-ot-n { display: block; margin-top: 22px; font: 400 19px/1.15 var(--sp-type); white-space: nowrap; }
-.mov .mov-ot-zn { font: 400 19px/1.1 var(--sp-type); color: #a2978a; text-align: right; white-space: nowrap; }
-/* nothing on file yet: dashed, no navy edge, no shadow, the icon greyed */
-.mov .mov-ot.is-z { background: var(--mov-card); box-shadow: none; outline: 2px dashed #cfc5b7; outline-offset: -2px; }
-.mov .mov-ot.is-z:hover { background: #fff; box-shadow: 0 22px 30px -24px rgba(28, 19, 15, .45); }
-.mov .mov-ot.is-z .mov-ot-i { color: #a2978a; }
-.mov .mov-ot.is-z .mov-ot-n { color: var(--mov-body); }
-/* v4 · every tile is a card: its own button (`.mov-ot-main`) over the padding the tile had, then the strip. Query
-   letters is the wide one, its button on the left and Comparable titles inset on the right, the strip under both. */
-.mov .mov-ot { cursor: pointer; }
-.mov .mov-ot-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px 22px; }
-.mov .mov-ot.is-wd { display: grid; grid-template-columns: minmax(0, 1fr) 45%; grid-template-rows: 1fr auto; padding: 0; }
-.mov .mov-ot.is-wd > .mov-ot-u { grid-column: 1 / -1; }
-.mov .mov-ot-in { flex: none; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; margin: 18px 14px 14px 0; padding: 14px 16px; border-radius: 10px; background: #f6f1e8; color: var(--mov-ink); box-shadow: inset 0 0 0 1px #e3dbcf; transition: background-color .2s, box-shadow .2s; }
-.mov .mov-ot-in:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
-.mov .mov-ot-in .mov-ot-i svg { width: 28px !important; height: 28px !important; stroke-width: 1.5 !important; }
-.mov .mov-ot-in .mov-ot-c { font-size: 38px; }
-.mov .mov-ot-in .mov-ot-r { min-height: 30px; }
-.mov .mov-ot-in .mov-ot-n { margin-top: 12px; font-size: 15px; }
-.mov .mov-ot-in .mov-ot-zn { font-size: 16px; }
-.mov .mov-ot-in.is-z { background: none; box-shadow: none; outline: 1.5px dashed #cfc5b7; outline-offset: -1.5px; }
-.mov .mov-ot-in.is-z .mov-ot-i { color: #a2978a; }
-.mov .mov-ot-in.is-z:hover { background: #fff; }
-@media (max-width: 1500px) and (min-width: 1401px) {
-  .mov .mov-ot-in .mov-ot-n { font-size: 14px; }
-  .mov .mov-ot-in { padding-left: 12px; padding-right: 12px; }
-  .mov .mov-ot-main { padding-left: 18px; padding-right: 18px; }
-}
-@media (max-width: 1400px) { .mov .mov-ov { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mov .mov-ov .is-wd { grid-column: span 2; } }
-/* v3.1 (Nick, 5 Dec): at 900px and below Versions and Packages span both columns too, so the rows are Versions / Query
-   letters / Synopsis + Supplementary / Packages — no empty cell, and the DOM (tab) order is the screen order. Never reorder. */
-@media (max-width: 900px) { .mov .mov-ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mov .mov-ov > [data-mov="tile-versions-wrap"], .mov .mov-ov > [data-mov="tile-packages-wrap"] { grid-column: span 2; } }
-/* the strip (the ref's `.ft-u`): sand, a hairline above, at least 52px; on day one the tile's adds, one per line;
-   up and running what is in use. A zero count is the numeral, greyed (the ref's `.zero`). */
-.mov .mov-ot-u { display: flex; align-items: center; min-height: 52px; margin-top: auto; padding: 8px 22px; background: #f7f3ec; border-top: 1px solid #e8e1d6; font-size: 15px; line-height: 1.35; color: var(--mov-body); }
-.mov .mov-ot-adds { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.mov .mov-ot-add { min-height: 28px; font-weight: 600; font-size: 15.5px; }
-.mov .mov-ot-c.is-zero { color: #a89d92; }
-.mov .mov-ot.is-z .mov-ot-u { background: #f4efe6; }
-/* no manuscript: greyed, nothing opens, the strip says why */
-.mov .mov-ot.is-dim { cursor: default; }
-.mov .mov-ot.is-dim:hover { transform: none; }
-.mov .mov-ot.is-dim > .mov-ot-main, .mov .mov-ot.is-dim > .mov-ot-in { opacity: .45; }
-.mov .mov-ot-dim { color: #6b6058; }
-/* loading: the same boxes, blank */
-.mov .mov-ov.is-sk .mov-ot { box-shadow: 0 0 0 1px rgba(28, 19, 15, .08); padding: 26px 22px 22px; }
-.mov .mov-ov.is-sk .mov-ot.is-wd { display: flex; flex-direction: row; padding: 0; }
-.mov .mov-ov.is-sk .mov-ot-in { box-shadow: none; background: var(--mov-card); }
-.mov .mov-sk--ic { width: 44px; height: 44px; border-radius: 50%; }
-.mov .mov-ot-in .mov-sk--ic { width: 28px; height: 28px; }
-
-/* v4 (§2.9): the slim bar that followed the tiles down the page is gone */
-@media (prefers-reduced-motion: reduce) { .mov .mov-ot, .mov .mov-ot-in { transition: none; } .mov .mov-ot:hover { transform: none; } }
 
 /* links */
 .mov .mov-lnk { flex: none; align-self: flex-start; min-height: 32px; color: var(--mov-navy); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
@@ -513,7 +450,7 @@
    largest (26px × 1.15) never covers the page. Every marker is a 26×26 target; the sample's 14px ring is drawn inside
    its button, never the button itself. Hidden from 1100px down, where the gutter goes. */
 .mov .mov-jnav { position: fixed; right: 11px; top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; transition: opacity .2s; }
-/* v3 · the navigator stays out of the way while any of the summary tiles is in view, and fades in once they have scrolled away */
+/* the navigator stays out of the way while the list (v3–v4: the summary tiles) is in view, and fades in once it has scrolled away */
 .mov.is-top .mov-jnav { opacity: 0; pointer-events: none; }
 .mov .mov-jnav button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9ad9e; color: #5b4f47; transition: background-color .2s, box-shadow .2s, transform .2s; }
 .mov .mov-jnav i { font: 400 13px/1 var(--sp-type); font-style: normal; }
@@ -545,7 +482,7 @@
 .mov .mov-adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .mov .mov-add { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #fff; color: var(--mov-navy); box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 15px/1 var(--sp-serif); white-space: nowrap; }
 .mov .mov-add:hover { background: #f1f3f6; }
-.mov .mov-add:focus-visible, .mov .mov-ot-add:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 2px; }
+.mov .mov-add:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 2px; }
 .mov .mov-add svg { width: 14px !important; height: 14px !important; flex: none; }
 .mov .mov-add.is-p { background: var(--mov-navy); color: var(--mov-cream); }
 .mov .mov-add.is-p:hover { background: #33465f; }
@@ -574,106 +511,93 @@
 .mov .mov-mg { margin-bottom: 44px; }
 .mov .mov-pw + .mov-trunk { height: 98px; }
 
-/* ══ v4 Phase 3 · up and running (the ref's v7: `.ft-u`, `.r2`, `.card`, `.cp`, `.pc`, `.chgd`, `.mur`, `.niu`, `.ni`,
-   `.card.blush`, `.m3`). The ref's values where the app has no token: sand #f7f3ec / #e8e1d6, the fill #e3e9f1, the
-   join line #cfc5b7, the Changed tag's clay #7a3f31 on #f6e5dc, the Never-sent tag #e9e6e0, the blush #f6e5dc / #e6c9ba. ══ */
-.mov .mov-ot-use { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mov .mov-ot-use .mov-use { margin: 0 8px 0 0; vertical-align: 1px; }
-.mov .mov-ot-none { color: #6b6058; }
-.mov .mov-run { display: grid; gap: 22px; }
-.mov .mov-r2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
-.mov .mov-r2.is-b { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.mov .mov-r2.is-b.is-one { grid-template-columns: minmax(0, 1fr); }
+/* ⚠️ KEPT FROM v4 PHASE 3 FOR THE JOURNEY: the up-and-running cards this rule was written for are gone (v5), but the
+   journey's Query letters box is `.mov-xc.mov-card`, and as the last rule of its weight this one set that box's padding,
+   radius, ground and shadow. These two stay, last before v5, so "How everything comes together" renders as built. */
 .mov .mov-card { min-width: 0; padding: 22px 26px 24px; border-radius: 20px; background: #fff; color: var(--mov-ink); box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45); }
-.mov .mov-card-h { font-size: 27px !important; line-height: 1.2 !important; }
-.mov .mov-card-p { max-width: 760px; margin: 4px 0 12px; font-size: 16px; color: #5b4f47; }
-.mov .mov-card-none { margin-top: 6px; font-size: 16px; color: var(--mov-body); }
-/* the in-use card: a sand head, five joined rows, the buttons */
-.mov .mov-cp { padding: 0; }
-.mov .mov-cp-h { padding: 22px 24px 20px; border-radius: 20px 20px 0 0; background: #f7f3ec; border-bottom: 1px solid #e8e1d6; }
-.mov .mov-cp-n { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 15.5px; color: #5b4f47; }
-.mov .mov-cp-n svg { flex: none; width: 22px !important; height: 22px !important; color: var(--mov-navy); }
-.mov .mov-cp-n b { margin-right: 4px; font: 400 22px/1.2 var(--sp-type); color: var(--mov-ink); }
+/* and the same for the package boxes' parts (`.mov-lens.mov-pcs`), whose padding this rule of the in-use card set */
 .mov .mov-pcs { padding: 10px 14px 8px; }
-.mov .mov-pc { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 11px 10px; border-radius: 12px; }
-.mov .mov-pc:hover { background: #f7f3ec; }
-.mov .mov-pc:focus-visible, .mov .mov-mur:focus-visible, .mov .mov-ni:focus-visible { outline: 3px solid var(--mov-navy); outline-offset: 2px; }
-.mov .mov-d { position: relative; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--mov-navy); color: var(--mov-cream); }
-.mov .mov-d svg { width: 19px !important; height: 19px !important; }
-.mov .mov-pc + .mov-pc::before { content: ""; position: absolute; left: 30px; top: -11px; width: 2px; height: 22px; background: #cfc5b7; }
-.mov .mov-pc-t { min-width: 0; }
-.mov .mov-pc-t b { display: block; font: 400 19px/1.25 var(--sp-type); }
-.mov .mov-pc-t span { display: block; font-size: 15.5px; line-height: 1.35; color: #5b4f47; overflow-wrap: anywhere; }
-.mov .mov-pc.is-off .mov-d { background: #fff; color: #8a7f74; box-shadow: inset 0 0 0 1.5px #cfc5b7; }
-.mov .mov-chgd { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #f6e5dc; color: #7a3f31; box-shadow: inset 0 0 0 1px #dab29f; font: 600 13px/1 var(--sp-serif); }
-.mov .mov-cp-f { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 16px 24px 20px; border-top: 1px solid #ece5da; }
-.mov .mov-cp-f .mov-lnk { min-height: 28px; font-size: 15px; color: var(--mov-navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); }
-/* Most used: each row filled to its share of the queries */
-.mov .mov-mur { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; margin-top: 8px; padding: 12px 18px; overflow: hidden; border-radius: 12px; background: #fbf9f5; box-shadow: inset 0 0 0 1px #ece5da; }
-.mov .mov-mur::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: #e3e9f1; }
-.mov .mov-mur:hover { box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
-.mov .mov-mur > * { position: relative; min-width: 0; }
-.mov .mov-mur-t b { display: block; font: 400 19px/1.25 var(--sp-type); }
-.mov .mov-mur-t span { display: block; font-size: 15.5px; color: var(--mov-body); overflow-wrap: anywhere; }
-.mov .mov-mur em { font-style: normal; font-size: 15px; color: var(--mov-body); white-space: nowrap; }
-.mov .mov-mur em b { margin-right: 6px; font: 400 32px/1 var(--sp-type); }
-/* Not in use: two columns of rows */
-.mov .mov-niu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.mov .mov-ni { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 12px; align-items: center; min-width: 0; padding: 11px 14px; border-radius: 12px; background: #fbf9f5; box-shadow: inset 0 0 0 1px #ece5da; }
-.mov .mov-ni:hover { box-shadow: inset 0 0 0 1.5px var(--mov-navy); }
-.mov .mov-ni .mov-d { grid-row: 1 / 3; width: 38px; height: 38px; background: #fff; color: var(--mov-navy); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .3); }
-.mov .mov-ni .mov-d svg { width: 17px !important; height: 17px !important; }
-.mov .mov-ni b { font: 400 18px/1.25 var(--sp-type); }
-.mov .mov-ni > span:last-child { min-width: 0; font-size: 15px; color: #5b4f47; overflow-wrap: anywhere; }
-.mov .mov-ni u { display: inline-flex; align-items: center; height: 22px; margin-left: 8px; padding: 0 9px; border-radius: 11px; background: #e9e6e0; color: #3d332d; text-decoration: none; font: 600 12.5px/1 var(--sp-serif); vertical-align: 1px; }
-.mov .mov-see-all { margin-top: 12px; min-height: 28px; font-size: 15px; color: var(--mov-navy); text-decoration: underline; text-underline-offset: 3px; }
-/* the missing card: the only blush on the page */
-.mov .mov-card.is-blush { background: #f6e5dc; box-shadow: inset 0 0 0 1px #e6c9ba; }
-.mov .mov-card.is-blush .mov-card-p { color: #3d332d; }
-.mov .mov-m3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 18px; }
-.mov .mov-m3 div { padding: 14px 14px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e6c9ba; }
-.mov .mov-m3 b { display: block; font: 400 42px/1 var(--sp-type); }
-.mov .mov-m3 span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.3; color: #3d332d; }
-@media (max-width: 1100px) { .mov .mov-r2, .mov .mov-r2.is-b { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 900px) { .mov .mov-niu { grid-template-columns: 1fr; } }
 
-/* ══ Materials fixes v2 (12 Dec; design-refs/materials-four-tabs-v5 `.msc.in`) ══════════════════════════════════════
-   A5 · the manuscript container: one white card under the navy header holding the book along its top and the five tiles
-   beneath (the brief says white; the reference's card is #fbf8f3). The ring and shadow are the reference's `.card`.
-   56px from its foot to "How everything comes together" on day one (40 + the heading's 16). */
-.mov .mov-msc {
-  margin: 0 0 40px; padding: 22px; border-radius: 20px; background: #fff;
-  box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45);
-}
-.mov .mov-msc > .mov-ov { margin: 20px 0 0; }
-/* 56px from the card to "How everything comes together": the card's 40 + this 16 of padding. Padding, not the
-   heading's margin — a margin here collapsed into the card's 40 and measured 40 (MFX2 O). */
-.mov .mov-msc + .mov-jr { padding-top: 16px; }
-.mov .mov-msc + .mov-jr .mov-jr-h { margin-top: 0; }
-.mov .mov-msc-t { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; }
-.mov .mov-msc-cv {
-  box-sizing: border-box; flex: none; width: 86px; height: 112px; display: grid; place-items: center; padding: 8px;
-  border-radius: 4px 8px 8px 4px; background: #fff; overflow: hidden; overflow-wrap: anywhere;
-  box-shadow: inset 0 0 0 1px #d8cfc2, 5px 5px 0 -1px #efe6d8, 5px 5px 0 0 #d8cfc2;
-  font: 400 13px/1.25 var(--sp-type) !important; text-align: center; color: var(--sp-ink);
-}
-.mov .mov-msc-cv.is-e { background: repeating-linear-gradient(135deg, #f4eee5 0 8px, #fbf8f3 8px 16px); box-shadow: inset 0 0 0 1.5px #d8cfc2; }
-.mov .mov-msc-m { min-width: 0; }
-.mov .mov-msc-h.mov-msc-h { margin: 0; font: 400 34px/1.1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; overflow-wrap: anywhere; }
-.mov .mov-msc-t.is-none .mov-msc-h.mov-msc-h { font-size: 27px !important; }
-.mov .mov-msc-m > p { margin: 6px 0 0; font: 400 17px/1.4 var(--sp-serif); color: #4a3f38; }
-.mov .mov-msc-d { display: flex; flex-wrap: wrap; row-gap: 6px; }
-.mov .mov-msc-d > span { font: inherit; }
-.mov .mov-msc-d > span + span::before { content: "\00b7"; margin: 0 10px; color: #9a8f85; }
-.mov .mov-msc-b {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; margin: 0; border: 0;
-  border-radius: 10px; white-space: nowrap; background: #fff; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px var(--sp-anthracite);
-  font: 600 14.5px/1 var(--sp-serif) !important; cursor: pointer;
-}
-.mov .mov-msc-b:hover { background: #f1f3f6; }
-.mov .mov-msc-b.is-p { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
-.mov .mov-msc-b.is-p:hover { background: #1f2c40; }
-.mov .mov-msc-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
-@media (max-width: 820px) { .mov .mov-msc-t { grid-template-columns: auto minmax(0, 1fr); } .mov .mov-msc-t > .mov-msc-b { grid-column: 1 / -1; justify-self: start; } }
-/* A6 · an empty tile's dash */
-.mov .mov-ot-c.is-zero { color: #9a8f85; }
+/* ══ Materials overview v5 · the list and the ranked sidebar (design-refs/materials-overview-v5, the Overview tab, its
+   `.ov3`, `.omn.ml-g.ct-d`, `.om*`, `.os*`, `.cx-d .os` and `.onote`). Ported with the ref's values; faces and the navy
+   are the app's (--sp-type, --sp-serif, --mov-navy, --mov-ink). The ref's group headings and illustration are not
+   drawn (baked decisions), so its `.omn-b/.omg/.omg-r` wrappers are not ported: the rows sit straight in the sheet. ══ */
+.mov .mov5 { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px; align-items: stretch; margin-top: 0; }
+.mov .mov5.is-one { grid-template-columns: minmax(0, 1fr); }
+/* the ref drops the sidebar beneath the list below a 1200px window */
+@media (max-width: 1199px) { .mov .mov5 { grid-template-columns: minmax(0, 1fr); } }
+
+/* the list: a stack of sheets (`.ct-d`), the sheet behind turned a degree */
+.mov .omn { position: relative; isolation: isolate; min-width: 0; padding: 10px 14px 18px; border-radius: 3px; background: none;
+  box-shadow: 0 0 0 1px rgba(28, 19, 15, .13), 0 14px 22px -18px rgba(28, 19, 15, .6); }
+.mov .omn::before, .mov .omn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .13); }
+.mov .omn::before { transform: rotate(-1deg) translate(-3px, 5px); background: #fbf8f2; }
+.mov .omn-h { display: block; margin: 14px 14px 8px; padding-bottom: 12px; border-bottom: 3px double #cfc5b8; text-align: center; }
+.mov .omn-h b { font: 400 15px/1 var(--sp-type); letter-spacing: .22em; text-transform: uppercase; color: var(--mov-ink); }
+
+/* a row: one button (`.om`), Versions and Comparable titles indented under their parent with the elbow line (`.ml-g`) */
+.mov .om { all: unset; position: relative; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+  gap: 14px; align-items: center; width: 100%; margin-top: 6px; padding: 12px 12px 12px 14px; border-radius: 12px; font-family: var(--sp-serif); color: var(--mov-ink); }
+.mov .om:hover { background: #f7f3ec; }
+.mov .om:focus-visible { outline: 2px solid var(--mov-navy); outline-offset: -2px; }
+.mov .om.sub { margin-top: 0; padding-left: 62px; grid-template-columns: 36px minmax(0, 1fr) auto 20px; }
+.mov .om.sub::before { content: ""; position: absolute; left: 35px; top: -12px; width: 20px; height: 44px; border-left: 1.5px solid #c9bfb2; border-bottom: 1.5px solid #c9bfb2; border-radius: 0 0 0 10px; }
+.mov .om-i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--mov-navy); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .45); }
+.mov .om-i svg { width: 21px; height: 21px; }
+.mov .om.sub .om-i { width: 36px; height: 36px; }
+.mov .om.sub .om-i svg { width: 18px; height: 18px; }
+.mov .om-m { min-width: 0; }
+.mov .om-m b { display: block; font: 600 19px/1.25 var(--sp-serif); }
+.mov .om.sub .om-m b { font-size: 17px; }
+.mov .om-m > span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.5; color: #5b4f47; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mov .om-m i { font: 600 12px/1 var(--sp-serif); font-style: normal; padding: 3px 7px; margin-right: 7px; border-radius: 999px; background: var(--mov-navy); color: #fff; }
+.mov .om-m u { font-weight: 600; color: var(--mov-navy); text-underline-offset: 3px; }
+.mov .om-n { font: 400 26px/1 var(--sp-type); }
+.mov .om-n.z { color: #a89d92; }
+.mov .om-c { display: grid; color: #a89d92; }
+.mov .om-c svg { width: 18px; height: 18px; }
+.mov .om:hover .om-c { color: var(--mov-navy); }
+.mov .om.dim { cursor: default; }
+.mov .om.dim:hover { background: none; }
+.mov .om.dim .om-i, .mov .om.dim b { opacity: .45; }
+
+/* the sidebar (`.os`, square-cornered as `.cx-d .os`, no second sheet) */
+.mov .os { align-self: start; min-width: 0; padding: 18px 20px 10px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(28, 19, 15, .13), 0 14px 22px -18px rgba(28, 19, 15, .6); font-family: var(--sp-serif); color: var(--mov-ink); }
+.mov .os-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #efeae2; }
+.mov .os-sw button { height: 38px; border: 0; border-radius: 9px; background: none; text-align: center; font: 600 15px/1 var(--sp-serif); color: #5b4f47; }
+.mov .os-sw button[aria-pressed="true"] { background: #fff; color: var(--mov-ink); box-shadow: 0 0 0 1px rgba(28, 19, 15, .1), 0 2px 4px rgba(28, 19, 15, .08); }
+.mov .os-p { margin: 14px 2px 6px; font-size: 14.5px; line-height: 1.45; color: #5b4f47; }
+.mov .os-l { list-style: none; margin: 0; padding: 0; }
+.mov .os-l li + li { border-top: 1px solid #eee6da; }
+.mov .os-l button { display: grid; grid-template-columns: 16px 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 13px 0; }
+.mov .os-r { font: 400 15px/1 var(--sp-type); color: #8b8076; }
+.mov .os-i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--t); color: var(--i); }
+.mov .os-i svg { width: 20px; height: 20px; }
+.mov .os-m { min-width: 0; }
+.mov .os-m small { display: block; font-size: 13.5px; line-height: 1.5; color: #6b6058; }
+.mov .os-m b { display: block; font: 600 15.5px/1.3 var(--sp-serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mov .os-v { text-align: right; }
+.mov .os-v b { display: block; font: 400 22px/1 var(--sp-type); }
+.mov .os-v small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: #6b6058; white-space: nowrap; }
+.mov .os-none { margin: 4px 2px 10px; font-size: 14.5px; line-height: 1.45; color: #5b4f47; }
+/* the ref's tints (its TT map) */
+.mov [data-t="version"] { --t: #e3e9f1; --i: #4f6480; }
+.mov [data-t="letter"] { --t: #f6e4dc; --i: #8a4a3c; }
+.mov [data-t="comp"] { --t: #f4e6d6; --i: #8a6a3a; }
+.mov [data-t="synopsis"] { --t: #dcebe7; --i: #3f6f6a; }
+.mov [data-t="supplementary"] { --t: #ece6dd; --i: #6b5d4f; }
+.mov [data-t="package"] { --t: #dfe3ec; --i: #2a3a52; }
+
+/* the blush line (`.onote`) */
+.mov .onote { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 14px 16px 14px 24px; border-radius: 14px; background: #f6e4dc; font-size: 16px; }
+.mov .onote .b2 { display: inline-flex; align-items: center; justify-content: center; flex: none; height: 38px; padding: 0 14px; border-radius: 10px; background: #fff; color: var(--mov-navy);
+  box-shadow: inset 0 0 0 1.5px var(--mov-navy); font: 600 14.5px/1 var(--sp-serif); white-space: nowrap; }
+.mov .onote .b2:hover { background: #f1f3f6; }
+
+/* 56px from the list to "How everything comes together" on day one (the ref's `.ov3+.jh2`): 40 of margin + the
+   journey's 16 of padding, as the manuscript card it replaces had it (MFX2 O) */
+.mov .mov5 + .mov-jr { margin-top: 40px; padding-top: 16px; }
+.mov .mov5 + .mov-jr .mov-jr-h { margin-top: 0; }
+/* loading: the list's sheet, blank */
+.mov .omn.is-sk .om { cursor: default; }
+.mov .omn.is-sk .om-i { box-shadow: none; }
