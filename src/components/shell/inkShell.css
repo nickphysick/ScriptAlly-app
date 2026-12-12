@@ -46,7 +46,9 @@
      v62's page (`.pk62`) paints none, so the window's `--ws-page` is under the tab and the tab takes it (Versions v11.1
      fix A: the rule named `.pk39-wpg` alone and drew a #fbf9f5 tab over the #f2eee8 sheet). */
   .ws-app:has(:is(.d58.d2, .pk39-wpg > .wpg-scroll > .p41):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-sheet); }
-  .ws-app:has(:is(.qlp, .ql5p, .vv11, .mov):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
+  /* Materials backgrounds v1 (12 Dec): the Materials group's roots carry `.mgr` (shell/materialsGround), the one rule for
+     their ground, so the current tab takes it on every one of them — The book included, which painted the warm paper. */
+  .ws-app:has(:is(.qlp, .ql5p, .vv11, .mov, .mgr):not([data-stage-off] *)) .ws-main { --ink-tab: var(--ws-ground-cool); }
 
   .ws-app { background: var(--ink-shell); }
   /* ⚠️ THE FRAME PAINTS ITS GROUND INLINE (`--shell-chrome`, AppShell), and an inline style beats any

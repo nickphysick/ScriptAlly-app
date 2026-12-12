@@ -23,12 +23,11 @@
   --mov-line: #dfd7ca; --mov-line2: #ece5da; --mov-line3: #d8cfc2; --mov-berry: #8f4a5a; --mov-mut: var(--sp-muted); --mov-quiet: var(--sp-quiet);
   --mov-body: #3d332d; --mov-blush: #f8e8ea; --mov-blush-line: #e9cfd3; --mov-wire: #a99d8e;
   position: relative; box-sizing: border-box; min-width: 0; min-height: 100%;
-  padding: 0 var(--work-gutter) 64px;
+  /* Materials backgrounds v1: 20 above the navy header, so its top sits 58 below the tab row, where the Materials page's,
+     The book's, Versions' and Submission packages' headers sit (it was 38: the header wrapper's own 30 and 8) */
+  padding: 20px var(--work-gutter) 64px;
   font: 16px/1.5 var(--sp-serif); color: var(--mov-ink);
-  background-color: var(--ws-ground-cool);
-  background-image: linear-gradient(rgba(245, 245, 243, .45), rgba(245, 245, 243, .45)), url("/images/qc/doodle-tile.svg");
-  background-repeat: repeat, repeat;
-  background-size: auto, 340px 360px;
+  /* the ground is the Materials group's one rule (shell/materialsGround: the root carries MATERIALS_GROUND) */
 }
 .mov :where(span, p, div, b, i, em, small, button, a, label, li, ul, ol, section, kbd) { font-family: inherit; }
 .mov *, .mov *::before, .mov *::after { box-sizing: border-box; }

@@ -67,7 +67,7 @@ describe("MS30-P1 one page, two views", () => {
     /* the column carries none of the book's resets on this view (only Packages' margins, Materials margins v1); the top
        part carries them itself */
     const col = h.match(/<div class="([^"]*)"[^>]*data-ms30="page"/)![1];
-    expect(col.split(" ")).toEqual(["ms30-col", "pk65-margins"]);
+    expect(col.split(" ")).toEqual(["ms30-col", "pk65-margins", "mgr"]);
     /* the embedded view has no Materials margins and no grid of its own */
     const root = h.match(/<div[^>]*class="([^"]*)"[^>]*data-vv2="page"/)![1];
     expect(root).not.toMatch(/mat-margins/);
