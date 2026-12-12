@@ -16,7 +16,7 @@ vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSm
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
 import { ADD_ITEMS, ADD_MANUSCRIPT, BACK_BUTTON, HOW_BUTTON, addPath } from "./MaterialsOverviewPage";
-import { MaterialsOverviewPage, MO_HEADING, STEPS, TILES, TILE_DIM, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
+import { MaterialsOverviewPage, MO_HEADING, STEPS, LIST_ROWS, LIST_TITLE, ADD_LINE, COMPS_LINE, SAVED, TILE_DIM, Q5_TITLE, Q5_EX_TITLE, Q5_LABEL, STAND_INS, legsOf, fanD, mergeD } from "./MaterialsOverviewPage";
 
 afterEach(() => setActiveManuscript(null));
 
@@ -98,40 +98,57 @@ describe("materials overview v2 — the structure", () => {
 });
 
 /* v3 Phase 1 (design-refs/materials-overview-v3.html): the summary tiles under the header, and the slim bar */
-describe("materials overview v3 — the summary tiles", () => {
+/* Materials overview v5 (12 Dec): "Everything on file" replaced v3's summary tiles and v4's cards */
+const listOf = (html: string) => { const a = html.indexOf('data-mov="list"'); return html.slice(a, html.indexOf("</nav>", a)); };
+const rowsOf = (html: string) => [...listOf(html).matchAll(/<button[^>]*data-mov="row" data-k="([a-z]+)"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => ({ k: m[1], tag: m[0].slice(0, m[0].indexOf(">")), body: m[2] }));
+describe("materials overview v5 — the list", () => {
   const seeded = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage startHow />, "/materials"); };
-  const tilesOf = (html: string) => { const a = html.indexOf('data-mov="tiles"'); return html.slice(a, html.indexOf('data-mov="card"', a)); };
 
-  it("five tiles in the ref's order, Comparable titles inside Query letters, before the heading", () => {
-    /* v4: the tiles and the journey together are day one's (the journey view has no tiles) */
+  it("seven rows in the brief's order, Versions and Comparable titles indented under their parents, before the heading", () => {
     setActiveManuscript();
     const html = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] });
-    const t = tilesOf(html);
-    const order = [...t.matchAll(/data-mov="tile-([a-z]+)"/g)].map((m) => m[1]).filter((k) => k !== "add");
-    expect(order).toEqual(["versions", "letters", "comps", "synopsis", "extras", "packages"]);
-    const wrap = t.slice(t.indexOf('data-mov="tile-letters-wrap"'), t.indexOf('data-mov="tile-synopsis"'));
-    expect(wrap).toContain('data-mov="tile-comps"');
-    expect(html.indexOf('data-mov="tiles"')).toBeLessThan(html.indexOf('mov-jr-h')); /* v4: the header's button says MO_HEADING too */
-    expect(TILES.map((x) => x.n)).toEqual(["Versions", "Query letters", "Comparable titles", "Synopses", "Supplementary", "Packages"]);
+    expect(rowsOf(html).map((r) => r.k)).toEqual(["manuscript", "versions", "letters", "comps", "synopsis", "extras", "packages"]);
+    expect(rowsOf(html).filter((r) => / sub[ "]/.test(r.tag)).map((r) => r.k)).toEqual(["versions", "comps"]);
+    expect(LIST_ROWS.map((r) => r.name)).toEqual(["Manuscript", "Versions", "Query letters", "Comparable titles", "Synopses", "Supplementary materials", "Submission packages"]);
+    expect(listOf(html)).toContain(`>${LIST_TITLE}<`);
+    expect(LIST_TITLE).toBe("Everything on file");
+    expect(html.indexOf('data-mov="list"')).toBeLessThan(html.indexOf("mov-jr-h"));
+    /* the ref's three group headings are not drawn */
+    for (const h of ["The book", "What goes with it", "Saved together"]) expect(listOf(html), h).not.toContain(`>${h}<`);
   });
 
-  it("a tile is its icon, its count and its name, then its strip (v4)", () => {
+  it("a row is one button: its icon, its name, one line, a count (none on Manuscript; a dash for nought) and a chevron", () => {
     setActiveManuscript();
-    const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
-    const t = html.slice(html.indexOf('data-mov="tiles"'), html.indexOf('data-mov="running"'));
-    for (const w of ["to pick", "mov-flag", "mov-use"]) expect(t, w).not.toContain(w);
-    expect(t.match(/class="mov-ot-i"/g)?.length).toBe(6);
-    expect(t.match(/class="mov-ot-n"/g)?.length).toBe(6);
-    expect(t.match(/class="mov-ot-c[ "]/g)?.length).toBe(6);
-    expect(t.match(/class="mov-ot-u"/g)?.length).toBe(5);
+    const rows = rowsOf(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
+    for (const r of rows) {
+      expect(r.body, r.k).toMatch(/^<span class="om-i"><svg/);
+      expect(r.body.match(/data-mov="row-line"/g)?.length, r.k).toBe(1);
+      expect(r.body.match(/data-mov="row-n"/g)?.length ?? 0, r.k).toBe(r.k === "manuscript" ? 0 : 1);
+      expect(r.body, r.k).toMatch(/<span class="om-c" aria-hidden="true"><svg[^>]*lucide-chevron-right/);
+      expect(r.body, r.k).not.toContain("<button");
+      expect(r.body, r.k).not.toMatch(/>0<\/span>/);
+    }
+    expect(rows.find((r) => r.k === "manuscript")!.body).toMatch(/>The Smoke Test · [\d,]+ words</);
+    expect(rows.find((r) => r.k === "comps")!.body).toMatch(new RegExp(`>${COMPS_LINE}<|>${ADD_LINE.comp}<`));
   });
 
-  it("no manuscript: every count is greyed (a dash since Materials fixes v2); every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
-    const t = tilesOf(renderPage(<MaterialsOverviewPage />, "/materials"));
-    expect(t.match(/class="mov-ot-c is-zero"/g)?.length).toBe(6);
-    expect(t.match(new RegExp(TILE_DIM, "g"))?.length).toBe(5);
-    expect(t.match(/ is-dim/g)?.length).toBe(5);
-    expect(t).not.toContain("<button");
+  it("up and running: each of the five reads In use and the name, or None in use (or its add when nothing is saved)", () => {
+    setActiveManuscript();
+    const rows = rowsOf(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
+    for (const r of rows.filter((x) => ["versions", "letters", "synopsis", "extras", "packages"].includes(x.k))) {
+      expect(r.body, r.k).toMatch(/data-mov="row-line"><i data-mov="in-use">In use<\/i>[^<]+<|data-mov="row-line">None in use<|data-mov="row-line"><u>\+ /);
+    }
+  });
+
+  it("no manuscript: Manuscript reads + Add your manuscript; the other six are dimmed, open nothing, and read Once your manuscript is in", () => {
+    const rows = rowsOf(renderPage(<MaterialsOverviewPage />, "/materials"));
+    expect(rows[0].body).toContain(`<u>${ADD_MANUSCRIPT}</u>`);
+    expect(rows[0].tag).not.toContain("disabled");
+    for (const r of rows.slice(1)) {
+      expect(r.tag, r.k).toMatch(/class="om( sub)? dim"/);
+      expect(r.tag, r.k).toContain("disabled");
+      expect(r.body, r.k).toContain(`>${TILE_DIM}<`);
+    }
   });
 
   it("v4: the slim bar is gone", () => {
@@ -195,15 +212,15 @@ describe("materials overview v3 — the summary tiles", () => {
     for (const st of STEPS) expect(existsSync(fileURLToPath(new URL(`../../../../public${STAND_INS[st.id].src}`, import.meta.url))), st.id).toBe(true);
   });
 
-  it("the navigator starts hidden: the page opens with the tiles in view", () => {
+  it("the navigator starts hidden: the page opens with the list in view", () => {
     const html = seeded();
     expect(html).toContain('class="mov pk65-margins mgr is-top" data-mov="page"');
     const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
     expect(css).toMatch(/\.mov\.is-top \.mov-jnav \{ opacity: 0; pointer-events: none; \}/);
   });
 
-  it("the loading skeleton holds the tile row", () => {
-    expect(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: false })).toContain('data-mov="tiles-skeleton"');
+  it("the loading skeleton holds the list's sheet", () => {
+    expect(renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: false })).toContain('data-mov="list-skeleton"');
   });
 });
 
@@ -267,13 +284,13 @@ describe("materials overview v3.1 — data held in loading", () => {
     });
     expect(html).toContain("No queries yet");
     expect(html).toContain('data-mov-state="day-one"');
-    expect(html).toContain('class="mov-ot-c is-zero"');
+    expect(html).toContain('class="om-n z"');
   });
 });
 
 /* v4 Phase 1 (brief 3, materials-four-tabs-v1): the navy header in both states */
 describe("materials overview v4 — the header", () => {
-  const head = (html: string) => html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="tiles"') > 0 ? html.indexOf('data-mov="tiles"') : undefined);
+  const head = (html: string) => html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="list"') > 0 ? html.indexOf('data-mov="list"') : undefined);
   it("titled Materials, with the stack-of-boxes hawk in the drawing's slot (no placeholder)", () => {
     setActiveManuscript();
     const h = head(renderPageSeeded(<MaterialsOverviewPage />, "/materials"));
@@ -311,7 +328,7 @@ describe("materials overview v4 — the header", () => {
 });
 
 /* v4 Phase 2 (brief 3 §2): day one */
-import { ADD_LABEL, MERGE_CAP, MERGE_IN, PACKAGE_BRACKET, PACKAGE_GATE, SAMPLE_NONE, SAMPLE_OUT, START_HERE, STEP_ADDS, TILE_ADDS } from "./MaterialsOverviewPage";
+import { ADD_LABEL, MERGE_CAP, MERGE_IN, PACKAGE_BRACKET, PACKAGE_GATE, SAMPLE_NONE, SAMPLE_OUT, START_HERE, STEP_ADDS } from "./MaterialsOverviewPage";
 describe("materials overview v4 — day one", () => {
   const dayOne = () => { setActiveManuscript(); return renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }); };
   const noMs = () => renderPage(<MaterialsOverviewPage />, "/materials");
@@ -361,11 +378,21 @@ describe("materials overview v4 — day one", () => {
     expect(PACKAGE_GATE).toBe("A package needs a version and a query letter to put in it.");
   });
 
-  it("the tiles' strips hold their adds; Query letters has two", () => {
-    const t = between(dayOne(), 'data-mov="tiles"', 'data-mov="card"');
-    expect([...t.matchAll(/data-mov="tile-add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["version", "letter", "comp", "synopsis", "supplementary", "package"]);
-    expect(TILE_ADDS.letters).toEqual(["letter", "comp"]);
-    expect(t).toContain(">+ Add a query letter<");
+  it("v5: a row with nothing saved shows its add as its line and a dash; one with something saved reads Saved (the ref's)", () => {
+    const rows = rowsOf(dayOne());
+    for (const r of rows.slice(1)) {
+      const add = LIST_ROWS.find((x) => x.k === r.k)!.add!;
+      if (/data-mov="row-n" aria-label="none yet">–</.test(r.body)) expect(r.body, r.k).toContain(`<u>${ADD_LINE[add]}</u>`);
+      else expect(r.body, r.k).toMatch(new RegExp(`data-mov="row-line">(${SAVED}|${COMPS_LINE})<`));
+    }
+    expect(Object.values(ADD_LINE)).toEqual(["+ Add a version", "+ Add a query letter", "+ Add a comparable title", "+ Add a synopsis", "+ Add supplementary material", "+ Create a package"]);
+  });
+
+  it("v5: day one draws the list at the full width, with no sidebar and no blush line", () => {
+    const html = dayOne();
+    expect(html).toContain('class="mov5 is-one" data-mov="v5"');
+    expect(html).not.toContain('data-mov="side"');
+    expect(html).not.toContain('data-mov="blush"');
   });
 
   it("Start here only on Your manuscript, only with none; then no add anywhere else", () => {
@@ -374,15 +401,13 @@ describe("materials overview v4 — day one", () => {
     expect(between(none, 'data-mov="s1"', 'data-mov="s2"')).toContain(START_HERE);
     expect(none).toContain('data-mov="add-ms-step"');
     expect(none).not.toContain('data-mov="add-step"');
-    expect(none).not.toContain('data-mov="tile-add"');
     expect(dayOne()).not.toContain(START_HERE);
   });
 
-  it("up and running draws no adds", () => {
+  it("up and running draws no journey adds (the list's own adds show only on a row with nothing saved)", () => {
     setActiveManuscript();
     const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
     expect(html).not.toContain('data-mov="add-step"');
-    expect(html).not.toContain('data-mov="tile-add"');
   });
 
   it("material type first: each box's band names its type, the writer's name beneath", () => {
@@ -418,40 +443,17 @@ describe("Versions opens its New version panel from ?new=1 (the Overview's Add a
   });
 });
 
-/* v4 Phase 3 (brief 3 §3): up and running */
-import { MOST_USED, NOT_IN_USE, MISSING_TITLE, CHANGE_PACKAGE, SAVE_AS_PACKAGE } from "./MaterialsOverviewPage";
-describe("materials overview v4 — up and running", () => {
+/* v4 Phase 3 (brief 3 §3) → v5: up and running is the list (and Phase 2's sidebar, Phase 3's blush line) */
+describe("materials overview v5 — up and running", () => {
   const running = () => { setActiveManuscript(); return renderPageSeeded(<MaterialsOverviewPage />, "/materials"); };
-  it("the tiles, then the in-use card beside Most used, then Not in use; no journey", () => {
+  it("the list, no journey; v4's in-use card, Most used, Not in use and missing card are gone", () => {
     const html = running();
     expect(html).toContain('data-mov-state="running"');
-    const at = (k: string) => html.indexOf(`data-mov="${k}"`);
-    expect(at("tiles")).toBeGreaterThan(0);
-    expect(at("in-use-card")).toBeGreaterThan(at("tiles"));
-    expect(at("most-used")).toBeGreaterThan(at("in-use-card"));
-    expect(at("not-in-use")).toBeGreaterThan(at("most-used"));
-    expect(html).toContain(`>${MOST_USED}<`);
-    expect(html).toContain(`>${NOT_IN_USE}<`);
+    expect(html).toContain('data-mov="list"');
+    for (const k of ["ms-card", "tiles", "in-use-card", "most-used", "not-in-use", "missing", "running"]) expect(html, k).not.toContain(`data-mov="${k}"`);
+    for (const w of ["Most used", "Not in use", "Current package", "Currently being sent", "Queries with materials missing"]) expect(html, w).not.toContain(`>${w}<`);
     expect(html).not.toContain('data-mov="s1"');
     expect(html).not.toContain('data-mov="jnav"');
-  });
-  it("the in-use card has five rows in order, and its form's buttons", () => {
-    const html = running();
-    const card = html.slice(html.indexOf('data-mov="in-use-card"'), html.indexOf('data-mov="most-used"'));
-    expect([...card.matchAll(/data-mov="in-use-row" data-kind="([a-z]+)"/g)].map((m) => m[1])).toEqual(["version", "sample", "letter", "synopsis", "supplementary"]);
-    const form = /data-form="([a-z]+)"/.exec(card)![1];
-    if (form === "package") expect(card).toContain(`>${CHANGE_PACKAGE}<`);
-    else expect(card).toContain(`>${SAVE_AS_PACKAGE}<`);
-  });
-  it("every tile strip says what is in use, or None in use / None saved yet", () => {
-    const html = running();
-    const t = html.slice(html.indexOf('data-mov="tiles"'), html.indexOf('data-mov="running"'));
-    expect((t.match(/data-mov="strip-use"/g)?.length ?? 0) + (t.match(/data-mov="strip-none"/g)?.length ?? 0)).toBe(5);
-  });
-  it("the missing card is the only blush, and shows only with a count above nought", () => {
-    const html = running();
-    expect(html.match(/is-blush/g)?.length ?? 0).toBeLessThanOrEqual(1);
-    if (html.includes(MISSING_TITLE)) expect(html).toContain('data-mov="see-these"');
   });
 });
 
@@ -474,44 +476,18 @@ describe("materials overview v4 — the navigator's panel selector", () => {
   });
 });
 
-// ── A5 ── Materials fixes v2: the manuscript container under the navy header, in every state
-import { MS_NONE_TITLE, MS_NONE_LINE, OPEN_MANUSCRIPT } from "./MaterialsOverviewPage";
-describe("materials fixes v2 — the manuscript container (A5)", () => {
-  const card = (html: string) => html.slice(html.indexOf('data-mov="ms-card"'), html.indexOf('data-mov="tiles"'));
-  it("no manuscript: No manuscript yet, its line, a hatched cover and + Add your manuscript, the tiles inside", () => {
-    const html = renderPage(<MaterialsOverviewPage />, "/materials");
-    const c = card(html);
-    expect(c).toContain(`>${MS_NONE_TITLE}<`);
-    expect(c).toContain(MS_NONE_LINE.replace("’", "’"));
-    expect(c).toContain('class="mov-msc-cv is-e"');
-    expect(c).toContain(`>${ADD_MANUSCRIPT}<`);
-    expect(html.indexOf('data-mov="tiles"')).toBeGreaterThan(html.indexOf('data-mov="ms-card"'));
-    expect(html).toContain(">Everything you send to agents will live here<");
-  });
-  it("a manuscript, day one and up and running: the cover, the title, by the author, the facts and Open manuscript", () => {
-    setActiveManuscript();
-    for (const html of [renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { queries: [] }), renderPageSeeded(<MaterialsOverviewPage />, "/materials")]) {
-      const c = card(html);
-      expect(c).toContain('data-mov="ms-cover">The Smoke Test<');
-      expect(c).toContain('data-mov="ms-title">The Smoke Test<');
-      expect(c).toContain(">by Nick Physick<");
-      expect(c).toMatch(/data-mov="ms-facts"><span>[^<]+<\/span><span>[^<]+<\/span><span>[\d,]+ words<\/span><span>[^<]+<\/span>/);
-      expect(c).toContain(`>${OPEN_MANUSCRIPT}<`);
-      /* the navy header no longer names the book */
-      const navy = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="ms-card"'));
-      expect(navy).not.toContain("The Smoke Test");
-    }
-  });
-});
-
-// ── A6 ── Materials fixes v2: nothing yet is a dash
+// ── A6 ── Materials fixes v2: nothing yet is a dash (v5: the list's counts)
 import { NONE_MARK, NONE_LABEL } from "./MaterialsOverviewPage";
-describe("materials fixes v2 — an empty tile reads as a dash (A6)", () => {
-  it("every empty tile and the Comparable titles inset shows – read as none yet, never 0", () => {
+describe("materials fixes v2 — nought reads as a dash (A6), in the list since v5", () => {
+  it("with no manuscript every count is – read as none yet, never 0; the navy header names no book", () => {
     const html = renderPage(<MaterialsOverviewPage />, "/materials");
-    const t = html.slice(html.indexOf('data-mov="tiles"'));
-    expect(t.match(new RegExp(`class="mov-ot-c is-zero" data-count="0" aria-label="${NONE_LABEL}">${NONE_MARK}<`, "g"))?.length).toBe(6);
-    expect(t).not.toMatch(/>0<\/b>/);
+    const l = listOf(html);
+    expect(l.match(new RegExp(`class="om-n z" data-mov="row-n" aria-label="${NONE_LABEL}">${NONE_MARK}<`, "g"))?.length).toBe(6);
+    expect(l).not.toMatch(/>0<\/span>/);
+    expect(html).toContain(">Everything you send to agents will live here<");
+    setActiveManuscript();
+    const seeded = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
+    expect(seeded.slice(seeded.indexOf('data-wsnh="header"'), seeded.indexOf('data-mov="list"'))).not.toContain("The Smoke Test");
   });
 });
 

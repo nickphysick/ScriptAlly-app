@@ -49,7 +49,7 @@ describe("Supplementary counts what the shelf counts (extrasOf)", () => {
 import { ComponentType } from "../types";
 import type { BookVersion, CompTitle, ManuscriptVersion, SubmissionPackage } from "../types";
 import {
-  selectRunning, lastSentLabel, mostUsedLine, NONE_IN_USE, NONE_SAVED, NOT_SAVED, type RunInput,
+  selectRunning, mostUsedLine, NONE_IN_USE, NONE_SAVED, type RunInput,
 } from "./materialsOverview";
 
 const DAY = 86_400_000;
@@ -75,63 +75,25 @@ const QS = (id: string, day: string, x: Partial<Query> & { letter?: string; samp
 const viaPkg = (pkgId: string) => ({ sentHow: "package", sentPackageId: pkgId, packageId: pkgId } as Partial<Query>);
 const R = (x: Partial<RunInput>) => selectRunning({ ms: ms(), queries: [], materials: [], packages: [], agents: [], rows: new Map(), now: NOW, ...x });
 
-describe("in use — the readers, and the card's two forms", () => {
+describe("in use — the readers each page uses (v5 removed the card that drew them; the list reads them)", () => {
   const book = (x: Partial<Manuscript> = {}) => ms({ bookVersions: [BV(1), BV(2)], comps: [comp("c1"), comp("c2")], extras: [{ id: "x1", name: "Author bio" }, { id: "x2", name: "Chapter outline" }], ...x } as Partial<Manuscript>);
   const mats = [L("Hook-first", { compIds: ["c1", "c2"] } as Partial<ManuscriptVersion>), L("Character-led"), SY("One page"), SY("Long")];
   const std = P("std", { packageName: "Standard UK", bookVersionId: "v2", queryLetterVersionId: "Hook-first", synopsisVersionId: "One page", extraIds: ["x1"] });
 
-  it("the package's own version and letter in use: Current package, its name, the queries sent with it, five rows", () => {
-    const r = R({ ms: book({ activePackageId: "std", inUseBookVersionId: "v2", inUseLetterId: "Hook-first" }), materials: mats, packages: [std],
-      queries: [QS("a", "2026-11-01", viaPkg("std")), QS("b", "2026-11-02", viaPkg("std")), QS("w", "2026-11-03", { ...viaPkg("std"), status: QueryStatus.WITHDRAWN })] });
-    expect(r.card.form).toBe("package");
-    expect(r.card.title).toBe("Current package");
-    expect(r.card.pkg).toEqual({ id: "std", name: "Standard UK", sent: 2 });
-    expect(r.card.note).toBe("2 queries sent with it");
-    expect(r.card.rows.map((x) => [x.kind, x.name, x.changed, x.off])).toEqual([
-      ["version", "Draft 2", false, false], ["sample", "Cut from Draft 2 to what each agent asks for", false, false],
-      ["letter", "Hook-first", false, false], ["synopsis", "One page", false, false], ["supplementary", "Author bio", false, false],
-    ]);
-    expect(r.card.rows.find((x) => x.kind === "letter")?.sub).toBe("mentions two comparable titles");
-  });
-
-  it("a letter other than the package's: Currently being sent, not saved, the letter is different, its row Changed, and Go back is offered", () => {
-    const r = R({ ms: book({ activePackageId: "std", inUseBookVersionId: "v2", inUseLetterId: "Character-led" }), materials: mats, packages: [std] });
-    expect(r.card.form).toBe("sending");
-    expect(r.card.title).toBe("Currently being sent");
-    expect(r.card.note).toBe("Not saved as a package. The query letter is different from Standard UK.");
-    expect(r.card.rows.filter((x) => x.changed).map((x) => x.kind)).toEqual(["letter"]);
-    expect(r.card.goBack).toEqual({ id: "std", name: "Standard UK", versionId: "v2", letterId: "Hook-first" });
-  });
-
-  it("both differ: the version and the query letter are different", () => {
-    const r = R({ ms: book({ activePackageId: "std", inUseBookVersionId: "v1", inUseLetterId: "Character-led" }), materials: mats, packages: [std] });
-    expect(r.card.note).toBe("Not saved as a package. The version and the query letter are different from Standard UK.");
-    expect(r.card.rows.filter((x) => x.changed).map((x) => x.kind)).toEqual(["version", "letter"]);
-  });
-
-  it("no active package: Currently being sent, Not saved as a package. alone; synopsis and supplementary none; no Go back", () => {
+  it("no active package: the version and letter the pages set; synopsis and supplementary none", () => {
     const r = R({ ms: book({ inUseBookVersionId: "v1" }), materials: mats, packages: [std] });
-    expect(r.card.form).toBe("sending");
-    expect(r.card.note).toBe(NOT_SAVED);
-    expect(NOT_SAVED).toBe("Not saved as a package.");
-    expect(r.card.goBack).toBeNull();
-    expect(r.card.rows.filter((x) => x.off).map((x) => [x.kind, x.name])).toEqual([["synopsis", "None chosen"], ["supplementary", "None chosen"]]);
     expect(r.inUse.version?.id).toBe("v1");
     expect(r.inUse.letter?.id).toBe("Hook-first");
+    expect(r.inUse.synopsis).toBeNull();
+    expect(r.inUse.supplementary).toEqual([]);
   });
 
   it("a retired active package is not in use (resolveActivePackage)", () => {
     const r = R({ ms: book({ activePackageId: "std" }), materials: mats, packages: [{ ...std, status: "Retired" } as SubmissionPackage] });
     expect(r.inUse.package).toBeNull();
-    expect(r.card.form).toBe("sending");
   });
 
-  it("Go back is not offered when the package has no live letter to go back to", () => {
-    const r = R({ ms: book({ activePackageId: "std", inUseBookVersionId: "v2", inUseLetterId: "Character-led" }), materials: [L("Hook-first", { status: "Retired" }), ...mats.slice(1)], packages: [std] });
-    expect(r.card.goBack).toBeNull();
-  });
-
-  it("the tiles' strips: In use and the name; None in use; None saved yet", () => {
+  it("the list's lines: In use and the name; None in use; None saved yet", () => {
     const r = R({ ms: book({ activePackageId: "std", inUseBookVersionId: "v2", inUseLetterId: "Hook-first" }), materials: mats, packages: [std] });
     expect(r.strip).toEqual({ versions: { use: "Draft 2" }, letters: { use: "Hook-first" }, synopsis: { use: "One page" }, extras: { use: "Author bio" }, packages: { use: "Standard UK" } });
     const none = R({ ms: ms(), materials: [SY("One page")], packages: [P("p1")] });
@@ -140,61 +102,35 @@ describe("in use — the readers, and the card's two forms", () => {
   });
 });
 
-describe("Most used — the one with the most queries per kind, largest first, a fill of count ÷ total", () => {
-  it("each kind's top, ties to the most recent, empty kinds left out, withdrawn queries not counted", () => {
-    const book = ms({ bookVersions: [BV(1), BV(2)], comps: [comp("c1"), comp("c2")] } as Partial<Manuscript>);
-    const mats = [L("A", { compIds: ["c1"] } as Partial<ManuscriptVersion>), L("B", { compIds: ["c1", "c2"] } as Partial<ManuscriptVersion>)];
+describe("what each saved item went out with — Most used's tally, item by item (v5)", () => {
+  it("every saved item of the six kinds, its queries and its asked-for-more; withdrawn queries not counted; archived and retired left out", () => {
+    const book = ms({ bookVersions: [BV(1), BV(2), BV(3, { archived: true } as Partial<BookVersion>)], comps: [comp("c1"), comp("c2")],
+      extras: [{ id: "x1", name: "Author bio" }] } as Partial<Manuscript>);
+    const mats = [L("A", { compIds: ["c1"] } as Partial<ManuscriptVersion>), L("B", { compIds: ["c1", "c2"] } as Partial<ManuscriptVersion>), L("R", { status: "Retired" }), SY("S1")];
+    const pkgs = [P("p1", { bookVersionId: "v2", queryLetterVersionId: "B", synopsisVersionId: "S1", extraIds: ["x1"] }), P("p9", { status: "Retired" })];
     const qs = [
-      QS("1", "2026-10-01", { bookVersionId: "v1", letter: "A", sample: ["chapters", 3] }),
-      QS("2", "2026-10-02", { bookVersionId: "v1", letter: "B", sample: ["chapters", 3] }),
-      QS("3", "2026-10-03", { bookVersionId: "v2", letter: "B", sample: ["pages", 50] }),
-      QS("4", "2026-10-04", { bookVersionId: "v2" }),
+      QS("1", "2026-10-01", { bookVersionId: "v1", letter: "A" }),
+      QS("2", "2026-10-02", { bookVersionId: "v1", letter: "B" }),
+      QS("3", "2026-10-03", viaPkg("p1")),
       QS("w", "2026-10-05", { bookVersionId: "v2", letter: "A", status: QueryStatus.WITHDRAWN }),
     ];
-    const r = R({ ms: book, materials: mats, queries: qs });
-    expect(r.mostUsed.total).toBe(4);
-    expect(r.mostUsed.line).toBe("What has gone out with the most of your 4 queries.");
-    expect(r.mostUsed.rows.map((x) => [x.kind, x.name, x.n, x.pct])).toEqual([
-      ["comp", "Title c1", 3, 75],
-      ["version", "Draft 2", 2, 50],          /* v1 and v2 tie on 2: v2 went out most recently */
-      ["letter", "B", 2, 50],
-      ["sample", "First 3 chapters", 2, 50],
+    /* "asked for more" is the analytics row's reachedRequest (isMore): query 1 reached a request */
+    const rows = new Map([["1", { id: "1", reachedRequest: true }]]) as unknown as RunInput["rows"];
+    const r = R({ ms: book, materials: mats, packages: pkgs, queries: qs, rows });
+    expect(r.sent).toEqual({ total: 3, line: "What has gone out with the most of your 3 queries." });
+    expect(r.items.map((x) => [x.kind, x.name, x.n, x.more])).toEqual([
+      ["version", "Draft 1", 2, 1], ["version", "Draft 2", 1, 0],
+      ["letter", "A", 1, 1], ["letter", "B", 2, 0],
+      ["comp", "Title c1", 3, 1], ["comp", "Title c2", 2, 0],
+      ["synopsis", "S1", 1, 0],
+      ["supplementary", "Author bio", 1, 0],
+      ["package", "p1", 1, 0],
     ]);
   });
-  it("nothing sent: no rows", () => {
-    expect(R({ ms: ms({ bookVersions: [BV(1)] } as Partial<Manuscript>) }).mostUsed.rows).toEqual([]);
+  it("nothing sent: every item at nought", () => {
+    const r = R({ ms: ms({ bookVersions: [BV(1)] } as Partial<Manuscript>), materials: [L("A")] });
+    expect(r.items.map((x) => [x.kind, x.n, x.more])).toEqual([["version", 0, 0], ["letter", 0, 0]]);
     expect(mostUsedLine(1)).toBe("What has gone out with the most of your 1 query.");
-  });
-});
-
-describe("Not in use — live things outside the in-use set, with when each last went out", () => {
-  it("versions, letters, synopses, supplementary, packages in that order; archived and retired left out; Never sent", () => {
-    const book = ms({ bookVersions: [BV(1), BV(2), BV(3, { archived: true } as Partial<BookVersion>)], inUseBookVersionId: "v2", inUseLetterId: "A",
-      activePackageId: "p1", extras: [{ id: "x1", name: "Author bio" }, { id: "x2", name: "Outline" }] } as Partial<Manuscript>);
-    const mats = [L("A"), L("B"), L("R", { status: "Retired" }), SY("S1"), SY("S2")];
-    const pkgs = [P("p1", { bookVersionId: "v2", queryLetterVersionId: "A", synopsisVersionId: "S1", extraIds: ["x1"] }), P("p2", { extraIds: ["x2"], synopsisVersionId: "S2" }), P("p3", { status: "Retired" })];
-    const qs = [
-      QS("1", "2026-09-14", { bookVersionId: "v1", letter: "B" }),
-      QS("2", "2026-12-08", viaPkg("p2")),
-    ];
-    const r = R({ ms: book, materials: mats, packages: pkgs, queries: qs });
-    expect(r.notInUse.map((x) => [x.kind, x.name, x.last])).toEqual([
-      ["version", "Draft 1", "last sent in September"],
-      ["letter", "B", "last sent in September"],
-      ["synopsis", "S2", "last sent this week"],
-      ["supplementary", "Outline", "last sent this week"],
-      ["package", "p2", "last sent this week"],
-    ]);
-    const never = R({ ms: book, materials: mats, packages: pkgs });
-    expect(never.notInUse.every((x) => x.last === null)).toBe(true);
-  });
-  it("the in-use set alone: empty", () => {
-    expect(R({ ms: ms({ bookVersions: [BV(1)] } as Partial<Manuscript>), materials: [L("A")] }).notInUse).toEqual([]);
-  });
-  it("last sent: within seven days is this week; another year names it", () => {
-    expect(lastSentLabel(NOW - 6 * DAY, NOW)).toBe("last sent this week");
-    expect(lastSentLabel(Date.parse("2026-11-20T12:00:00Z"), NOW)).toBe("last sent in November");
-    expect(lastSentLabel(Date.parse("2025-11-20T12:00:00Z"), NOW)).toBe("last sent in November 2025");
   });
 });
 
