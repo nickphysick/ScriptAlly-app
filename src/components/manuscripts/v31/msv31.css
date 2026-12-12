@@ -7,8 +7,8 @@
  * Desktop only (768px and up).
  */
 @media (min-width: 768px) {
-  /* B2 · full width, directly under the header, on a 1px hairline; 34 to the view below (the ref's `.mtab`) */
-  .ms31-tabs.ms31-tabs { display: flex; gap: 6px; margin: 24px 0 34px; padding: 0; border-bottom: 1px solid #d8cfc2; }
+  /* B2 · full width, directly under the header (34 below it), on a 1px hairline; 40 to the view below (the ref's `.mtab` 34 + `.jb` 6) */
+  .ms31-tabs.ms31-tabs { display: flex; gap: 6px; margin: 34px 0 40px; padding: 0; border-bottom: 1px solid #d8cfc2; }
   .ms31-tabs [role="tab"] {
     display: inline-flex; align-items: center; gap: 10px; height: 52px; margin: 0 0 -1px; padding: 0 18px; border: 0;
     border-bottom: 3px solid transparent; border-radius: 0; background: none; cursor: pointer; color: #5b4f47;
@@ -24,4 +24,31 @@
   /* the Versions gate's mark (v30's, moved unchanged) */
   .ms31-tabs .ms31-pro.ms31-pro { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: #f5e2da; color: #8a3b2a;
     font: 600 11px/1 var(--font-mono) !important; letter-spacing: .08em !important; }
+}
+
+/* ══ B4 · the jacket band (the ref's `.jb`, `.bcv`, `.gr-t`, `.gr-by`, `.chips`, `.ch`) ══ */
+@media (min-width: 768px) {
+  .ms30-book .ms31-jb {
+    display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 36px; align-items: center; margin: 0; padding: 24px 32px;
+    border-radius: 20px; background: #efe6d8;
+  }
+  .ms30-book .ms31-bcv {
+    position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3;
+    width: 100%; min-width: 0; padding: 12px 10px 10px 18px; border-radius: 3px 10px 10px 3px; overflow: hidden;
+    background: linear-gradient(90deg, #1f2c40 0 10px, #2a3a52 10px); color: #f4eee5;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .2), 10px 14px 28px -14px rgba(28, 19, 15, .6);
+  }
+  .ms30-book .ms31-bcv::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: rgba(244, 238, 229, .18); }
+  .ms30-book .ms31-bcv .ms31-bcv-t.ms31-bcv-t { font: 400 16px/1.15 var(--sp-type) !important; letter-spacing: 0 !important; color: #f4eee5; overflow-wrap: anywhere; }
+  .ms30-book .ms31-bcv .ms31-bcv-r { flex: none; height: 1px; margin: auto 0 12px; background: rgba(244, 238, 229, .35); }
+  .ms30-book .ms31-bcv .ms31-bcv-a.ms31-bcv-a { font: italic 400 13px/1.1 var(--sp-serif) !important; letter-spacing: 0 !important; opacity: .9; overflow-wrap: anywhere; }
+  .ms30-book .ms31-jb-m { min-width: 0; }
+  .ms30-book .ms31-jb-t.ms31-jb-t { margin: 0; font: 400 44px/1.1 var(--sp-type) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; text-transform: none; overflow-wrap: anywhere; }
+  .ms30-book .ms31-jb-by.ms31-jb-by { margin: 8px 0 0; font: italic 400 20px/1.3 var(--sp-serif) !important; color: #4a3f38; }
+  .ms30-book .ms31-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .ms30-book .ms31-ch.ms31-ch {
+    display: inline-flex; align-items: center; min-height: 38px; max-width: 100%; box-sizing: border-box; margin: 0; padding: 6px 12px; border-radius: 19px;
+    background: #fff; box-shadow: inset 0 0 0 1px #d8cfc2; color: var(--sp-ink); font: 600 14px/1 var(--sp-serif) !important; letter-spacing: 0 !important;
+  }
+  .ms30-book .ms31-ch.is-m { background: var(--sp-anthracite); box-shadow: none; color: #fff; }
 }

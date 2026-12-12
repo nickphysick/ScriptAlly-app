@@ -43,7 +43,7 @@ import { MsHeader } from "../v27/Msv27Parts";
 import { writeClipboard } from "../v29/Msv29Parts";
 import { PlainPageHeader } from "../../shell/PlainPageHeader";
 import { MS_HEADER, msHeaderLine } from "../../../lib/manuscriptV31";
-import { DetailsCard, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
+import { DetailsCard, JacketBand, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
 import { BOOK } from "../../../lib/manuscriptV30";
 import { isRetired } from "../../../lib/packagesOverview";
 import { MS_PANEL_ID, MS_VIEW_PATH, MsTabs, msTabId, type MsView } from "../v31/MsTabs";
@@ -281,6 +281,8 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
             {/* Manuscript v30 Phase 3: The book — the logline on the page, the pitch and details cards, the synopses strip.
                 v29's Synopsis row and "Your manuscripts" are gone from the page; the stored pitch synopsis is untouched. */}
             <div className="ms30-book" data-ms30="book">
+              {/* Manuscript v31 (B4): the jacket band — cover, title, author and genres, nothing else */}
+              <JacketBand ms={ms} author={author} />
               <LoglineRow ms={ms} flash={flash.includes("logline")} onEdit={(k) => openEdit(k)} onCopy={copy} />
               <div className="ms30-pd" data-ms30="cards">
                 <PitchCard ms={ms} flash={flash.includes("elevatorPitch")} onEdit={(k) => openEdit(k)} onCopy={copy} />

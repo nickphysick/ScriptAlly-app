@@ -1,0 +1,64 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Manuscript v31 (12 Dec; design-refs/materials-four-tabs-v5) — The book's locks: the jacket band (B4), the two columns
+ * (B5) and the narrow layout (B6). Rendered through the real page with the smoke harness; the layout itself is measured
+ * in tests/e2e/materialsFixesV2.measure.ts.
+ */
+import { describe, it, expect, vi, afterEach } from "vitest";
+import React from "react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderPageSeededWith, noNavigate, setActiveManuscript, restoreSmokeUser } from "../../../test/pageSmoke";
+
+vi.mock("../../../lib/db", async () => (await import("../../../test/pageSmoke")).dbMock());
+vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSmoke")).firebaseMock());
+vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
+
+import { ManuscriptPage } from "../v12/ManuscriptPage";
+import { ManuscriptStatus } from "../../../types";
+import type { Manuscript } from "../../../types";
+
+afterEach(() => { restoreSmokeUser(); });
+const MS = (over: Partial<Manuscript> = {}): Manuscript => ({
+  id: "m1", userId: "smoke-user", title: "Murphy’s Day Out", genre: "Literary mystery", subGenres: ["Book club", "Crime"], ageCategory: "Adult",
+  wordCount: 84000, status: ManuscriptStatus.QUERYING, statusChangedDate: "2026-03-10T00:00:00.000Z", createdDate: "2026-01-01T00:00:00.000Z",
+  logline: "Murphy has twelve hours to get his father’s ashes across the Irish Sea.", elevatorPitch: "It’s a road trip with an urn.",
+  series: "", bookVersions: [],
+  ...over,
+} as unknown as Manuscript);
+const render = (ms: Manuscript = MS()) => {
+  setActiveManuscript("m1");
+  return renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} view="book" />, "/manuscripts", { manuscripts: [ms] });
+};
+const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
+const part = (h: string, probe: string) => {
+  const i = h.indexOf(`data-ms31="${probe}"`);
+  expect(i, probe).toBeGreaterThan(-1);
+  return h.slice(h.lastIndexOf("<", i), h.indexOf("</section>", i) + 10);
+};
+const src = (rel: string) => readFileSync(join(__dirname, rel), "utf8");
+
+// ── B4 ── the jacket band
+describe("Manuscript v31 — the jacket band (B4)", () => {
+  it("first in The book: the navy cover (title, rule, author), the title, by the author, the main genre filled and the others outlined", () => {
+    const h = render();
+    const book = h.slice(h.indexOf('data-ms30="book"'));
+    expect(book.indexOf('data-ms31="jacket"')).toBeLessThan(book.indexOf('data-ms30="logline"'));
+    const jb = part(h, "jacket");
+    expect(jb).toMatch(/data-ms31="cover"><span class="ms31-bcv-t">Murphy’s Day Out<\/span><span class="ms31-bcv-r"><\/span><span class="ms31-bcv-a">Nick Physick<\/span>/);
+    expect(jb).toContain('data-ms31="jacket-title">Murphy’s Day Out<');
+    expect(jb).toContain('data-ms31="jacket-by">by Nick Physick<');
+    expect([...jb.matchAll(/class="ms31-ch( is-m)?" data-ms31="genre-(main|also)">([^<]+)</g)].map((m) => `${m[2]}:${m[3]}`))
+      .toEqual(["main:Literary mystery", "also:Book club", "also:Crime"]);
+  });
+  it("holds nothing else: no word count, age, series, dates or counts", () => {
+    const t = text(part(render(MS({ series: "The Ferry Books" })), "jacket"));
+    expect(t).toBe("Murphy’s Day Out Nick Physick Murphy’s Day Out by Nick Physick Literary mystery Book club Crime");
+    for (const w of ["84,000", "Adult", "Ferry", "2026", "Querying", "since"]) expect(t, w).not.toContain(w);
+  });
+  it("no genre at all: no chips", () => {
+    expect(part(render(MS({ genre: "", subGenres: [] })), "jacket")).not.toContain('data-ms31="genres"');
+  });
+});

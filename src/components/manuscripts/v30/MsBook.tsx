@@ -58,6 +58,34 @@ const EditLink: React.FC<{ k: PitchKey | "basics"; label: string; onEdit: () => 
   <button type="button" className="ms30-lnk" data-ms30="edit" data-k={k} aria-label={label} onClick={onEdit}>{text}</button>
 );
 
+/* ══ 0 · the jacket band (Manuscript v31, B4) ══════════════════════════════════════════════════════════════════════
+   The ref's `.jb`: a sand panel holding a navy book (2:3, a darker 10px spine, the title in the typewriter face at its
+   top left, a rule and the author in italic at its foot) and beside it the title at 44px, "by {author}" in italic, and
+   the genres as chips — the main one filled navy, the others it fits as white outlines. NOTHING ELSE: no word count,
+   age, series, dates or counts (the Book details panel holds those). */
+export const JacketBand: React.FC<{ ms: Manuscript; author: string | null }> = ({ ms, author }) => {
+  const genre = mainGenre(ms), also = alsoGenres(ms);
+  return (
+    <section className="ms31-jb" aria-label="The book" data-ms31="jacket">
+      <div className="ms31-bcv" aria-hidden="true" data-ms31="cover">
+        <span className="ms31-bcv-t">{ms.title}</span>
+        <span className="ms31-bcv-r" />
+        {author ? <span className="ms31-bcv-a">{author}</span> : null}
+      </div>
+      <div className="ms31-jb-m">
+        <h2 className="ms31-jb-t" data-ms31="jacket-title">{ms.title}</h2>
+        {author ? <p className="ms31-jb-by" data-ms31="jacket-by">by {author}</p> : null}
+        {genre || also.length ? (
+          <ul className="ms31-chips" aria-label="Genres" data-ms31="genres">
+            {genre ? <li className="ms31-ch is-m" data-ms31="genre-main">{genre}</li> : null}
+            {also.map((g) => <li key={g} className="ms31-ch" data-ms31="genre-also">{g}</li>)}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+};
+
 /* ══ 1 · the logline, on the page ══════════════════════════════════════════════════════════════════════════════════ */
 
 export const LoglineRow: React.FC<{ ms: Manuscript; flash: boolean; onEdit: (k: PitchKey) => void; onCopy: OnCopy }> = ({ ms, flash, onEdit, onCopy }) => {
