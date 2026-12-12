@@ -8,6 +8,10 @@
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
 
+## Manuscript v32 — The book as tiles (12 Dec; pack design-refs/materials-four-tabs-v10; report reports/manuscript-v32/REPORT.md)
+- The book is five tiles in v30/MsBook.tsx (sheet v32/msv32.css), on a 12-column grid with 20px gaps: Identity 8, Status 4, Logline 12, Elevator pitch 8, Book details 4 (`align-self: start`). Below 1280 every tile takes the full row. v31's band, columns and panel are gone, so msv31.css holds only the tab bar.
+- "See them" opens the Query Centre unfiltered: no per-book filter exists. Locks: v32/msv32.test.tsx, tests/e2e/manuscriptV32.measure.ts.
+
 ## Materials margins v1 on Manuscript (12 Dec; report reports/materials-margins-v1/REPORT.md)
 - The column carries `PK65_MARGINS` on both tabs. The book's columns stack below 1280 (was ≤1100); from 1280 they are `minmax(0, 7fr) minmax(300px, 4fr)`; details values use `overflow-wrap: break-word`. The book ends with the slim footer (once; Versions draws its own).
 

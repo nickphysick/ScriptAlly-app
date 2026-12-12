@@ -1,0 +1,853 @@
+{
+ "rows": [
+  {
+   "lock": "T five tiles in order @1100",
+   "ok": true,
+   "detail": "[\"identity\",\"status\",\"logline\",\"pitch\",\"details\"]"
+  },
+  {
+   "lock": "T 12 columns, 20px gaps @1100",
+   "ok": true,
+   "detail": "{\"l\":217.5,\"r\":954.5,\"w\":737,\"gap\":\"20px\",\"cols\":12}"
+  },
+  {
+   "lock": "T below 1280 every tile the full row, stacked in order @1100",
+   "ok": true,
+   "detail": "[[\"identity\",217.5,954.5,351.5,568.5],[\"status\",217.5,954.5,588.5,791],[\"logline\",217.5,954.5,811,1016.8],[\"pitch\",217.5,954.5,1036.8,1275.6],[\"details\",217.5,954.5,1295.6,1681.1]]"
+  },
+  {
+   "lock": "L the Logline tile spans the full width @1100",
+   "ok": true,
+   "detail": "[217.5,954.5,{\"l\":217.5,\"r\":954.5,\"w\":737,\"gap\":\"20px\",\"cols\":12}]"
+  },
+  {
+   "lock": "L the details tile is no taller than its content @1100",
+   "ok": true,
+   "detail": "{\"key\":\"details\",\"l\":217.5,\"r\":954.5,\"t\":1295.6,\"b\":1681.1,\"w\":737,\"h\":385.5,\"contentB\":1655.1,\"padB\":26,\"alignSelf\":\"start\",\"bg\":\"rgb(255, 255, 255)\",\"radius\":\"20px\",\"pad\":\"26px 28px\",\"shadow\":\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\",\"over\":[]}"
+  },
+  {
+   "lock": "L nothing overflows its tile @1100",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "T the tiles: white (Identity sand, no shadow), radius 20, 26/28, the ring @1100",
+   "ok": true,
+   "detail": "[[\"identity\",\"rgb(239, 230, 216)\",\"20px\",\"26px 28px\",\"none\"],[\"status\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"logline\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"pitch\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"details\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"]]"
+  },
+  {
+   "lock": "T faces: title 40 typewriter, by 19 italic, count 56 typewriter, cover 110, logline 27 italic, drawing 130, pitch 19, foot 14 @1100",
+   "ok": true,
+   "detail": "{\"title\":{\"font\":\"normal 400 40px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":44,\"w\":543,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"by\":{\"font\":\"italic 400 19px Source Serif 4\",\"color\":\"rgb(74, 63, 56)\",\"h\":25,\"w\":543,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"n\":{\"font\":\"normal 400 56px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":56,\"w\":681,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"cover\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(244, 238, 229)\",\"h\":165,\"w\":110,\"pad\":\"12px 10px 10px 18px\",\"radius\":\"3px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"q\":{\"font\":\"italic 400 27px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":112,\"w\":523,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"art\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":120,\"w\":130,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"rd\":{\"font\":\"normal 400 19px Source Serif 4\",\"color\":\"rgb(42, 33, 28)\",\"h\":97,\"w\":681,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"mt\":{\"font\":\"normal 400 14px Source Serif 4\",\"color\":\"rgb(107, 96, 88)\",\"h\":21,\"w\":681,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"b\":{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"statusLine\":\"Querying 52 queries sent since 1 March 2026 See them\"}"
+  },
+  {
+   "lock": "T the quiet buttons: 32 high, 0 10, radius 8, no fill, serif 600 14, #5b4f47 @1100",
+   "ok": true,
+   "detail": "{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"}"
+  },
+  {
+   "lock": "T Status: the status, the count, queries sent since…, See them @1100",
+   "ok": true,
+   "detail": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  {
+   "lock": "T five tiles in order @1288",
+   "ok": true,
+   "detail": "[\"identity\",\"status\",\"logline\",\"pitch\",\"details\"]"
+  },
+  {
+   "lock": "T 12 columns, 20px gaps @1288",
+   "ok": true,
+   "detail": "{\"l\":240,\"r\":1120,\"w\":880,\"gap\":\"20px\",\"cols\":12}"
+  },
+  {
+   "lock": "T Identity 8 columns, from the grid's left @1288",
+   "ok": true,
+   "detail": "[580,580]"
+  },
+  {
+   "lock": "T Status 4 columns, to the grid's right, beside Identity @1288",
+   "ok": true,
+   "detail": "[280,280]"
+  },
+  {
+   "lock": "T Elevator pitch 8 columns, Book details 4, one row @1288",
+   "ok": true,
+   "detail": "[580,280]"
+  },
+  {
+   "lock": "L Identity and Status end level @1288",
+   "ok": true,
+   "detail": "[568.5,568.5]"
+  },
+  {
+   "lock": "L the Logline tile spans the full width @1288",
+   "ok": true,
+   "detail": "[240,1120,{\"l\":240,\"r\":1120,\"w\":880,\"gap\":\"20px\",\"cols\":12}]"
+  },
+  {
+   "lock": "L the details tile is no taller than its content @1288",
+   "ok": true,
+   "detail": "{\"key\":\"details\",\"l\":840,\"r\":1120,\"t\":780.4,\"b\":1184.8,\"w\":280,\"h\":404.4,\"contentB\":1158.8,\"padB\":26,\"alignSelf\":\"start\",\"bg\":\"rgb(255, 255, 255)\",\"radius\":\"20px\",\"pad\":\"26px 28px\",\"shadow\":\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\",\"over\":[]}"
+  },
+  {
+   "lock": "L nothing overflows its tile @1288",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "T the tiles: white (Identity sand, no shadow), radius 20, 26/28, the ring @1288",
+   "ok": true,
+   "detail": "[[\"identity\",\"rgb(239, 230, 216)\",\"20px\",\"26px 28px\",\"none\"],[\"status\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"logline\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"pitch\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"details\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"]]"
+  },
+  {
+   "lock": "T faces: title 40 typewriter, by 19 italic, count 56 typewriter, cover 110, logline 27 italic, drawing 130, pitch 19, foot 14 @1288",
+   "ok": true,
+   "detail": "{\"title\":{\"font\":\"normal 400 40px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":44,\"w\":386,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"by\":{\"font\":\"italic 400 19px Source Serif 4\",\"color\":\"rgb(74, 63, 56)\",\"h\":25,\"w\":386,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"n\":{\"font\":\"normal 400 56px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":56,\"w\":224,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"cover\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(244, 238, 229)\",\"h\":165,\"w\":110,\"pad\":\"12px 10px 10px 18px\",\"radius\":\"3px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"q\":{\"font\":\"italic 400 27px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":75,\"w\":666,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"art\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":120,\"w\":130,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"rd\":{\"font\":\"normal 400 19px Source Serif 4\",\"color\":\"rgb(42, 33, 28)\",\"h\":129,\"w\":524,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"mt\":{\"font\":\"normal 400 14px Source Serif 4\",\"color\":\"rgb(107, 96, 88)\",\"h\":21,\"w\":524,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"b\":{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"statusLine\":\"Querying 52 queries sent since 1 March 2026 See them\"}"
+  },
+  {
+   "lock": "T the quiet buttons: 32 high, 0 10, radius 8, no fill, serif 600 14, #5b4f47 @1288",
+   "ok": true,
+   "detail": "{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"}"
+  },
+  {
+   "lock": "T Status: the status, the count, queries sent since…, See them @1288",
+   "ok": true,
+   "detail": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  {
+   "lock": "C Copy on the logline copies its text and says Copied",
+   "ok": true,
+   "detail": "{\"said\":\"Copied\",\"clip\":\"Murphy has twelve hours to get his father’s ashes across the Irish Sea before his sister finds out he took them.\"}"
+  },
+  {
+   "lock": "C the logline's Copy on hover: ink on a 6% tint",
+   "ok": true,
+   "detail": "{\"bg\":\"rgba(28, 19, 15, 0.06)\",\"color\":\"rgb(28, 19, 15)\"}"
+  },
+  {
+   "lock": "C Edit on the logline opens the details drawer",
+   "ok": true,
+   "detail": "{\"opened\":true,\"focused\":\"ms21-f-logline\"}"
+  },
+  {
+   "lock": "C Escape closes the drawer (logline)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "C Copy on the pitch copies its text and says Copied",
+   "ok": true,
+   "detail": "{\"said\":\"Copied\",\"clip\":\"It’s a road trip with an urn. Murphy steals his father’s ashes on the morning of the funeral to scatter them where the old man actually wanted, and has one day, one ferry and one very determined sister between him and Holyhead.\"}"
+  },
+  {
+   "lock": "C the pitch's Copy on hover: ink on a 6% tint",
+   "ok": true,
+   "detail": "{\"bg\":\"rgba(28, 19, 15, 0.06)\",\"color\":\"rgb(28, 19, 15)\"}"
+  },
+  {
+   "lock": "C Edit on the pitch opens the details drawer",
+   "ok": true,
+   "detail": "{\"opened\":true,\"focused\":\"ms21-f-title\"}"
+  },
+  {
+   "lock": "C Escape closes the drawer (pitch)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "C Copy shows the app's focus ring by keyboard",
+   "ok": true,
+   "detail": "{\"probe\":\"copy\",\"outline\":\"solid 2px rgb(42, 58, 82)\"}"
+  },
+  {
+   "lock": "T five tiles in order @1680",
+   "ok": true,
+   "detail": "[\"identity\",\"status\",\"logline\",\"pitch\",\"details\"]"
+  },
+  {
+   "lock": "T 12 columns, 20px gaps @1680",
+   "ok": true,
+   "detail": "{\"l\":240,\"r\":1512,\"w\":1272,\"gap\":\"20px\",\"cols\":12}"
+  },
+  {
+   "lock": "T Identity 8 columns, from the grid's left @1680",
+   "ok": true,
+   "detail": "[841.3,841.3333333333334]"
+  },
+  {
+   "lock": "T Status 4 columns, to the grid's right, beside Identity @1680",
+   "ok": true,
+   "detail": "[410.7,410.6666666666667]"
+  },
+  {
+   "lock": "T Elevator pitch 8 columns, Book details 4, one row @1680",
+   "ok": true,
+   "detail": "[841.3,410.7]"
+  },
+  {
+   "lock": "L Identity and Status end level @1680",
+   "ok": true,
+   "detail": "[568.5,568.5]"
+  },
+  {
+   "lock": "L the Logline tile spans the full width @1680",
+   "ok": true,
+   "detail": "[240,1512,{\"l\":240,\"r\":1512,\"w\":1272,\"gap\":\"20px\",\"cols\":12}]"
+  },
+  {
+   "lock": "L the details tile is no taller than its content @1680",
+   "ok": true,
+   "detail": "{\"key\":\"details\",\"l\":1101.3,\"r\":1512,\"t\":780.4,\"b\":1165.9,\"w\":410.7,\"h\":385.5,\"contentB\":1139.9,\"padB\":26,\"alignSelf\":\"start\",\"bg\":\"rgb(255, 255, 255)\",\"radius\":\"20px\",\"pad\":\"26px 28px\",\"shadow\":\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\",\"over\":[]}"
+  },
+  {
+   "lock": "L nothing overflows its tile @1680",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "T the tiles: white (Identity sand, no shadow), radius 20, 26/28, the ring @1680",
+   "ok": true,
+   "detail": "[[\"identity\",\"rgb(239, 230, 216)\",\"20px\",\"26px 28px\",\"none\"],[\"status\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"logline\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"pitch\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"],[\"details\",\"rgb(255, 255, 255)\",\"20px\",\"26px 28px\",\"rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px\"]]"
+  },
+  {
+   "lock": "T faces: title 40 typewriter, by 19 italic, count 56 typewriter, cover 110, logline 27 italic, drawing 130, pitch 19, foot 14 @1680",
+   "ok": true,
+   "detail": "{\"title\":{\"font\":\"normal 400 40px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":44,\"w\":647,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"by\":{\"font\":\"italic 400 19px Source Serif 4\",\"color\":\"rgb(74, 63, 56)\",\"h\":25,\"w\":647,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"n\":{\"font\":\"normal 400 56px Special Elite\",\"color\":\"rgb(28, 19, 15)\",\"h\":56,\"w\":355,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"cover\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(244, 238, 229)\",\"h\":165,\"w\":110,\"pad\":\"12px 10px 10px 18px\",\"radius\":\"3px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"q\":{\"font\":\"italic 400 27px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":75,\"w\":1058,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"art\":{\"font\":\"normal 400 16px Source Serif 4\",\"color\":\"rgb(28, 19, 15)\",\"h\":120,\"w\":130,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"rd\":{\"font\":\"normal 400 19px Source Serif 4\",\"color\":\"rgb(42, 33, 28)\",\"h\":97,\"w\":684,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"mt\":{\"font\":\"normal 400 14px Source Serif 4\",\"color\":\"rgb(107, 96, 88)\",\"h\":21,\"w\":785,\"pad\":\"0px\",\"radius\":\"0px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"b\":{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"},\"statusLine\":\"Querying 52 queries sent since 1 March 2026 See them\"}"
+  },
+  {
+   "lock": "T the quiet buttons: 32 high, 0 10, radius 8, no fill, serif 600 14, #5b4f47 @1680",
+   "ok": true,
+   "detail": "{\"font\":\"normal 600 14px Source Serif 4\",\"color\":\"rgb(91, 79, 71)\",\"h\":32,\"w\":75,\"pad\":\"0px 10px\",\"radius\":\"8px\",\"bg\":\"rgba(0, 0, 0, 0)\"}"
+  },
+  {
+   "lock": "T Status: the status, the count, queries sent since…, See them @1680",
+   "ok": true,
+   "detail": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  {
+   "lock": "E no logline: Add your logline @1288",
+   "ok": true,
+   "detail": "Logline Add your logline"
+  },
+  {
+   "lock": "E no pitch: Add your elevator pitch @1288",
+   "ok": true,
+   "detail": "Elevator pitch Add your elevator pitch"
+  },
+  {
+   "lock": "E no queries: No queries sent yet, Log a query @1288",
+   "ok": true,
+   "detail": "Querying No queries sent yet Log a query"
+  },
+  {
+   "lock": "E the three links show, no Copy @1288",
+   "ok": true,
+   "detail": "{\"logline\":\"Logline Add your logline\",\"pitch\":\"Elevator pitch Add your elevator pitch\",\"status\":\"Querying No queries sent yet Log a query\",\"copies\":0,\"links\":[\"Log a query\",\"Add your logline\",\"Add your elevator pitch\"]}"
+  },
+  {
+   "lock": "E nothing overflows its tile @1288",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "E Identity and Status still end level",
+   "ok": true,
+   "detail": "[568.5,568.5]"
+  },
+  {
+   "lock": "E no logline: Add your logline @1100",
+   "ok": true,
+   "detail": "Logline Add your logline"
+  },
+  {
+   "lock": "E no pitch: Add your elevator pitch @1100",
+   "ok": true,
+   "detail": "Elevator pitch Add your elevator pitch"
+  },
+  {
+   "lock": "E no queries: No queries sent yet, Log a query @1100",
+   "ok": true,
+   "detail": "Querying No queries sent yet Log a query"
+  },
+  {
+   "lock": "E the three links show, no Copy @1100",
+   "ok": true,
+   "detail": "{\"logline\":\"Logline Add your logline\",\"pitch\":\"Elevator pitch Add your elevator pitch\",\"status\":\"Querying No queries sent yet Log a query\",\"copies\":0,\"links\":[\"Log a query\",\"Add your logline\",\"Add your elevator pitch\"]}"
+  },
+  {
+   "lock": "E nothing overflows its tile @1100",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "ledger: every lock read",
+   "ok": true,
+   "detail": "56"
+  }
+ ],
+ "out": {
+  "tiles@1100": {
+   "grid": {
+    "l": 217.5,
+    "r": 954.5,
+    "w": 737,
+    "gap": "20px",
+    "cols": 12
+   },
+   "tiles": [
+    {
+     "key": "identity",
+     "l": 217.5,
+     "r": 954.5,
+     "t": 351.5,
+     "b": 568.5,
+     "w": 737,
+     "h": 217,
+     "contentB": 542.5,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(239, 230, 216)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "none",
+     "over": []
+    },
+    {
+     "key": "status",
+     "l": 217.5,
+     "r": 954.5,
+     "t": 588.5,
+     "b": 791,
+     "w": 737,
+     "h": 202.5,
+     "contentB": 765,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "logline",
+     "l": 217.5,
+     "r": 954.5,
+     "t": 811,
+     "b": 1016.8,
+     "w": 737,
+     "h": 205.8,
+     "contentB": 990.8,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "pitch",
+     "l": 217.5,
+     "r": 954.5,
+     "t": 1036.8,
+     "b": 1275.6,
+     "w": 737,
+     "h": 238.9,
+     "contentB": 1249.6,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "details",
+     "l": 217.5,
+     "r": 954.5,
+     "t": 1295.6,
+     "b": 1681.1,
+     "w": 737,
+     "h": 385.5,
+     "contentB": 1655.1,
+     "padB": 26,
+     "alignSelf": "start",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    }
+   ]
+  },
+  "faces@1100": {
+   "title": {
+    "font": "normal 400 40px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 44,
+    "w": 543,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "by": {
+    "font": "italic 400 19px Source Serif 4",
+    "color": "rgb(74, 63, 56)",
+    "h": 25,
+    "w": 543,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "n": {
+    "font": "normal 400 56px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 56,
+    "w": 681,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "cover": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(244, 238, 229)",
+    "h": 165,
+    "w": 110,
+    "pad": "12px 10px 10px 18px",
+    "radius": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "q": {
+    "font": "italic 400 27px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 112,
+    "w": 523,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "art": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 120,
+    "w": 130,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "rd": {
+    "font": "normal 400 19px Source Serif 4",
+    "color": "rgb(42, 33, 28)",
+    "h": 97,
+    "w": 681,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "mt": {
+    "font": "normal 400 14px Source Serif 4",
+    "color": "rgb(107, 96, 88)",
+    "h": 21,
+    "w": 681,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "b": {
+    "font": "normal 600 14px Source Serif 4",
+    "color": "rgb(91, 79, 71)",
+    "h": 32,
+    "w": 75,
+    "pad": "0px 10px",
+    "radius": "8px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "statusLine": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  "tiles@1288": {
+   "grid": {
+    "l": 240,
+    "r": 1120,
+    "w": 880,
+    "gap": "20px",
+    "cols": 12
+   },
+   "tiles": [
+    {
+     "key": "identity",
+     "l": 240,
+     "r": 820,
+     "t": 351.5,
+     "b": 568.5,
+     "w": 580,
+     "h": 217,
+     "contentB": 542.5,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(239, 230, 216)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "none",
+     "over": []
+    },
+    {
+     "key": "status",
+     "l": 840,
+     "r": 1120,
+     "t": 351.5,
+     "b": 568.5,
+     "w": 280,
+     "h": 217,
+     "contentB": 535.3,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "logline",
+     "l": 240,
+     "r": 1120,
+     "t": 588.5,
+     "b": 760.4,
+     "w": 880,
+     "h": 171.9,
+     "contentB": 734.4,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "pitch",
+     "l": 240,
+     "r": 820,
+     "t": 780.4,
+     "b": 1184.8,
+     "w": 580,
+     "h": 404.4,
+     "contentB": 1025.6,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "details",
+     "l": 840,
+     "r": 1120,
+     "t": 780.4,
+     "b": 1184.8,
+     "w": 280,
+     "h": 404.4,
+     "contentB": 1158.8,
+     "padB": 26,
+     "alignSelf": "start",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    }
+   ]
+  },
+  "faces@1288": {
+   "title": {
+    "font": "normal 400 40px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 44,
+    "w": 386,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "by": {
+    "font": "italic 400 19px Source Serif 4",
+    "color": "rgb(74, 63, 56)",
+    "h": 25,
+    "w": 386,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "n": {
+    "font": "normal 400 56px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 56,
+    "w": 224,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "cover": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(244, 238, 229)",
+    "h": 165,
+    "w": 110,
+    "pad": "12px 10px 10px 18px",
+    "radius": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "q": {
+    "font": "italic 400 27px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 75,
+    "w": 666,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "art": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 120,
+    "w": 130,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "rd": {
+    "font": "normal 400 19px Source Serif 4",
+    "color": "rgb(42, 33, 28)",
+    "h": 129,
+    "w": 524,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "mt": {
+    "font": "normal 400 14px Source Serif 4",
+    "color": "rgb(107, 96, 88)",
+    "h": 21,
+    "w": 524,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "b": {
+    "font": "normal 600 14px Source Serif 4",
+    "color": "rgb(91, 79, 71)",
+    "h": 32,
+    "w": 75,
+    "pad": "0px 10px",
+    "radius": "8px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "statusLine": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  "tiles@1680": {
+   "grid": {
+    "l": 240,
+    "r": 1512,
+    "w": 1272,
+    "gap": "20px",
+    "cols": 12
+   },
+   "tiles": [
+    {
+     "key": "identity",
+     "l": 240,
+     "r": 1081.3,
+     "t": 351.5,
+     "b": 568.5,
+     "w": 841.3,
+     "h": 217,
+     "contentB": 542.5,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(239, 230, 216)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "none",
+     "over": []
+    },
+    {
+     "key": "status",
+     "l": 1101.3,
+     "r": 1512,
+     "t": 351.5,
+     "b": 568.5,
+     "w": 410.7,
+     "h": 217,
+     "contentB": 535.3,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "logline",
+     "l": 240,
+     "r": 1512,
+     "t": 588.5,
+     "b": 760.4,
+     "w": 1272,
+     "h": 171.9,
+     "contentB": 734.4,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "pitch",
+     "l": 240,
+     "r": 1081.3,
+     "t": 780.4,
+     "b": 1165.9,
+     "w": 841.3,
+     "h": 385.5,
+     "contentB": 993.3,
+     "padB": 26,
+     "alignSelf": "auto",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    },
+    {
+     "key": "details",
+     "l": 1101.3,
+     "r": 1512,
+     "t": 780.4,
+     "b": 1165.9,
+     "w": 410.7,
+     "h": 385.5,
+     "contentB": 1139.9,
+     "padB": 26,
+     "alignSelf": "start",
+     "bg": "rgb(255, 255, 255)",
+     "radius": "20px",
+     "pad": "26px 28px",
+     "shadow": "rgba(28, 19, 15, 0.07) 0px 0px 0px 1px, rgba(28, 19, 15, 0.35) 0px 10px 24px -18px",
+     "over": []
+    }
+   ]
+  },
+  "faces@1680": {
+   "title": {
+    "font": "normal 400 40px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 44,
+    "w": 647,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "by": {
+    "font": "italic 400 19px Source Serif 4",
+    "color": "rgb(74, 63, 56)",
+    "h": 25,
+    "w": 647,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "n": {
+    "font": "normal 400 56px Special Elite",
+    "color": "rgb(28, 19, 15)",
+    "h": 56,
+    "w": 355,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "cover": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(244, 238, 229)",
+    "h": 165,
+    "w": 110,
+    "pad": "12px 10px 10px 18px",
+    "radius": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "q": {
+    "font": "italic 400 27px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 75,
+    "w": 1058,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "art": {
+    "font": "normal 400 16px Source Serif 4",
+    "color": "rgb(28, 19, 15)",
+    "h": 120,
+    "w": 130,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "rd": {
+    "font": "normal 400 19px Source Serif 4",
+    "color": "rgb(42, 33, 28)",
+    "h": 97,
+    "w": 684,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "mt": {
+    "font": "normal 400 14px Source Serif 4",
+    "color": "rgb(107, 96, 88)",
+    "h": 21,
+    "w": 785,
+    "pad": "0px",
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "b": {
+    "font": "normal 600 14px Source Serif 4",
+    "color": "rgb(91, 79, 71)",
+    "h": 32,
+    "w": 75,
+    "pad": "0px 10px",
+    "radius": "8px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "statusLine": "Querying 52 queries sent since 1 March 2026 See them"
+  },
+  "empty@1288": {
+   "logline": "Logline Add your logline",
+   "pitch": "Elevator pitch Add your elevator pitch",
+   "status": "Querying No queries sent yet Log a query",
+   "copies": 0,
+   "links": [
+    "Log a query",
+    "Add your logline",
+    "Add your elevator pitch"
+   ]
+  },
+  "empty@1100": {
+   "logline": "Logline Add your logline",
+   "pitch": "Elevator pitch Add your elevator pitch",
+   "status": "Querying No queries sent yet Log a query",
+   "copies": 0,
+   "links": [
+    "Log a query",
+    "Add your logline",
+    "Add your elevator pitch"
+   ]
+  }
+ }
+}
