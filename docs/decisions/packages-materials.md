@@ -6,6 +6,7 @@
 - Figures are lib/packageReplies; data and writes are usePackagesModel.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - **Materials fixes v2 (12 Dec, branch `materials-fixes-v2`, NOT merged)** over Materials shelves v1 and Overview v4: the Materials page's plain header, serif shelf headings, 48px shelf gaps, ghost add cards; the Overview's manuscript card and "–" for empty counts; AppFooter on both. See its section below.
+- **Materials overview (`/materials`, desktop): v5 (12 Dec, branch `materials-overview-v5`, NOT merged)**: the tiles, the manuscript container and v4's up-and-running cards are replaced by one list, "Everything on file", a 372px ranked sidebar (Most sent / Response rate) and a blush line. See its section below.
 - **Materials overview (`/materials`, desktop): v4 (11 Dec, branch `materials-overview-v4`, NOT merged)** — two states: day one (no query yet: tiles with add links, the journey with each step's adds) and up and running (tiles with what is in use, the in-use card, Most used, Not in use, Queries with materials missing); the journey is behind "How everything comes together". See its section below.
 - **Materials page (`/materials/library`, desktop): Materials shelves v1 (11 Dec, branch `materials-shelves-v1`, NOT merged)** — one page with four folding shelves (Query letters, Comparable titles, Synopses, Supplementary materials) replaces the three desktop pages `/materials/letters`, `/materials/synopses`, `/manuscripts/comps`, which now redirect to their shelf on a computer (the phone is unchanged). Everything in Materials is open to every account while `MATERIALS_ALL_OPEN` is on. See its section below.
 - Query letters (`/materials/letters`): v5 (2 Dec, branch `query-letters-v5`, NOT merged) — letters you track, not write. See its section below.
@@ -14,6 +15,23 @@
 - Submission packages, New package: v70 (9 Dec, branch `submission-packages-v70`, NOT merged) — a six-step journey (Name, Letter, Sample, Synopsis, Supplementary, Save) in the look of Log a query, replacing v68.1's one drawer; Edit in the same frame without steps. See its section below.
 - Submission packages (`/queries/packages`, desktop): v68 (8 Dec, branch `submission-packages-v68`, NOT merged) — the page rebuilt clean: h1 "Submission packages" with a line under it, "My packages" over the Live / Retired tabs, one workspace card (a list of cards beside the open package, whose 96px sand header carries the hawk and labelled buttons), Package performance restyled; dev serves it via `dev/line2-vv14-pk68` (`index-wX3W9U2k.js`; the dev-line names restart as `line2` — the old scheme passed GitHub's 255-byte ref limit). See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Materials overview v5 — the list and the ranked sidebar (12 Dec 2026; pack design-refs/materials-overview-v5/, Overview tab only; report reports/materials-overview-v5/REPORT.md; branch `materials-overview-v5`, NOT merged)
+
+- **The list ("Everything on file")** sits under the navy header in both states. It is a stack of sheets with seven rows as a tree: Manuscript, then Versions under it; Query letters, then Comparable titles under it; Synopses, Supplementary materials, Submission packages.
+  - Each row is one button. Its line is In use and the name, or None in use; on day one, Saved (the ref's word). Comparable titles says "Mentioned in your letters".
+  - A row with nothing saved shows its add and opens that type's existing add journey, in either state.
+  - With no manuscript, the six other rows are dimmed and open nothing.
+  - Day one runs the list at the full width, with the journey beneath.
+- **The sidebar** shows up and running only. It drops beneath the list below a 1200px window (the ref's media step, not a container query).
+  - The order is `rankItems` (lib/materialsOverview): Most sent ranks items with at least one query; Response rate ranks items with at least `RATE_FLOOR` (5), by the exact share.
+  - Ties: more queries, then the name A to Z, then the id.
+  - The counts are selectRunning's tally (Most used's since v4), per saved item, with `isMore` for asked for more.
+- **The blush line** reuses `run.missing.ids` and `queriesForIds`. It is hidden at nought.
+- **Removed:** the in-use card (Go back, Save as a package), Most used, Not in use, the missing card, the manuscript container and the tiles. Their selector parts were deleted with them.
+- ⚠️ Two of the removed sheet's rules (`.mov .mov-card`, `.mov .mov-pcs`) also styled the journey's boxes. They are kept, labelled, so the journey renders as built.
+- Locks: materialsOverviewRank.test.ts, materialsOverviewV4.test.ts (the tally), materialsOverviewSmoke.test.tsx. Measurement: tests/e2e/materialsOverviewV5.measure.ts (MOV5), whose every check also runs once against a page broken on purpose.
+- The older Overview measurements (materialsOverview, materialsOverviewV4, materialsFixesV2) read the tiles and cards and are now stale for the Overview.
 
 ## Materials backgrounds v1 (12 Dec 2026; report reports/materials-backgrounds-v1/REPORT.md; branch `materials-backgrounds-v1`, NOT merged)
 

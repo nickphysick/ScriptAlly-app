@@ -1,0 +1,1208 @@
+{
+ "rows": [
+  {
+   "lock": "R seven rows in the stated order @1288",
+   "ok": true,
+   "detail": "[\"manuscript\",\"versions\",\"letters\",\"comps\",\"synopsis\",\"extras\",\"packages\"]"
+  },
+  {
+   "lock": "R Versions and Comparable titles indented, each with its elbow from its parent's icon @1288",
+   "ok": true,
+   "detail": "[[\"manuscript\",false,null,268],[\"versions\",true,{\"bl\":\"1px\",\"bb\":\"1px\",\"left\":35,\"h\":44},316],[\"letters\",false,null,268],[\"comps\",true,{\"bl\":\"1px\",\"bb\":\"1px\",\"left\":35,\"h\":44},316],[\"synopsis\",false,null,268],[\"extras\",false,null,268],[\"packages\",false,null,268]]"
+  },
+  {
+   "lock": "R list and sidebar tops level @1288",
+   "ok": true,
+   "detail": "[434.84375,434.84375]"
+  },
+  {
+   "lock": "R 20px between list and sidebar @1288",
+   "ok": true,
+   "detail": "[728,748]"
+  },
+  {
+   "lock": "R sidebar 372px wide @1288",
+   "ok": true,
+   "detail": "372"
+  },
+  {
+   "lock": "R no sideways scroll @1288",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "R Most sent by default, rows ordered by queries @1288",
+   "ok": true,
+   "detail": "[{\"kind\":\"letter\",\"n\":33,\"v\":\"33queries\"},{\"kind\":\"synopsis\",\"n\":8,\"v\":\"8queries\"},{\"kind\":\"version\",\"n\":8,\"v\":\"8queries\"},{\"kind\":\"package\",\"n\":4,\"v\":\"4queries\"},{\"kind\":\"package\",\"n\":2,\"v\":\"2queries\"},{\"kind\":\"package\",\"n\":1,\"v\":\"1query\"}]"
+  },
+  {
+   "lock": "R the blush line under the list and sidebar @1288",
+   "ok": true,
+   "detail": "[1063.34375,1043.34375,974.375]"
+  },
+  {
+   "lock": "R Response rate lists nothing with fewer than five queries @1288",
+   "ok": true,
+   "detail": "[[{\"kind\":\"letter\",\"n\":33,\"v\":\"52%17 of 33 asked for more\"},{\"kind\":\"synopsis\",\"n\":8,\"v\":\"38%3 of 8 asked for more\"},{\"kind\":\"version\",\"n\":8,\"v\":\"38%3 of 8 asked for more\"}],null]"
+  },
+  {
+   "lock": "SHAM Response rate floor (a row reading 4 queries) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM 20px gap (gap made 24) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM 372px sidebar (made 380) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM tops level (sidebar 3px down) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM elbow lines (removed) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM row order (Synopses moved after Supplementary) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "SHAM no sideways scroll (the list made 3000 wide) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "R manuscript → /manuscripts @1288",
+   "ok": true,
+   "detail": "/manuscripts"
+  },
+  {
+   "lock": "SHAM row landing (expecting /queries) (must read red)",
+   "ok": true,
+   "detail": "/manuscripts"
+  },
+  {
+   "lock": "R versions → /manuscripts/versions @1288",
+   "ok": true,
+   "detail": "/manuscripts/versions"
+  },
+  {
+   "lock": "R letters → the Materials page, its shelf open and in view @1288",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":121.5,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "SHAM shelf landing (expecting the synopses shelf) (must read red)",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#letters\"}"
+  },
+  {
+   "lock": "R comps: nothing saved, so its add journey opens (/materials/library?new=comps) @1288",
+   "ok": true,
+   "detail": "[\"/materials/library?new=comps\",\"/materials/library\"]"
+  },
+  {
+   "lock": "R synopsis → the Materials page, its shelf open and in view @1288",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":231.34375,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "R extras → the Materials page, its shelf open and in view @1288",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":514.640625,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "R packages → /queries/packages @1288",
+   "ok": true,
+   "detail": "/queries/packages"
+  },
+  {
+   "lock": "R seven rows in the stated order @1680",
+   "ok": true,
+   "detail": "[\"manuscript\",\"versions\",\"letters\",\"comps\",\"synopsis\",\"extras\",\"packages\"]"
+  },
+  {
+   "lock": "R Versions and Comparable titles indented, each with its elbow from its parent's icon @1680",
+   "ok": true,
+   "detail": "[[\"manuscript\",false,null,268],[\"versions\",true,{\"bl\":\"1px\",\"bb\":\"1px\",\"left\":35,\"h\":44},316],[\"letters\",false,null,268],[\"comps\",true,{\"bl\":\"1px\",\"bb\":\"1px\",\"left\":35,\"h\":44},316],[\"synopsis\",false,null,268],[\"extras\",false,null,268],[\"packages\",false,null,268]]"
+  },
+  {
+   "lock": "R list and sidebar tops level @1680",
+   "ok": true,
+   "detail": "[434.84375,434.84375]"
+  },
+  {
+   "lock": "R 20px between list and sidebar @1680",
+   "ok": true,
+   "detail": "[1120,1140]"
+  },
+  {
+   "lock": "R sidebar 372px wide @1680",
+   "ok": true,
+   "detail": "372"
+  },
+  {
+   "lock": "R no sideways scroll @1680",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "R Most sent by default, rows ordered by queries @1680",
+   "ok": true,
+   "detail": "[{\"kind\":\"letter\",\"n\":33,\"v\":\"33queries\"},{\"kind\":\"synopsis\",\"n\":8,\"v\":\"8queries\"},{\"kind\":\"version\",\"n\":8,\"v\":\"8queries\"},{\"kind\":\"package\",\"n\":4,\"v\":\"4queries\"},{\"kind\":\"package\",\"n\":2,\"v\":\"2queries\"},{\"kind\":\"package\",\"n\":1,\"v\":\"1query\"}]"
+  },
+  {
+   "lock": "R the blush line under the list and sidebar @1680",
+   "ok": true,
+   "detail": "[1063.34375,1043.34375,974.375]"
+  },
+  {
+   "lock": "R Response rate lists nothing with fewer than five queries @1680",
+   "ok": true,
+   "detail": "[[{\"kind\":\"letter\",\"n\":33,\"v\":\"52%17 of 33 asked for more\"},{\"kind\":\"synopsis\",\"n\":8,\"v\":\"38%3 of 8 asked for more\"},{\"kind\":\"version\",\"n\":8,\"v\":\"38%3 of 8 asked for more\"}],null]"
+  },
+  {
+   "lock": "R manuscript → /manuscripts @1680",
+   "ok": true,
+   "detail": "/manuscripts"
+  },
+  {
+   "lock": "R versions → /manuscripts/versions @1680",
+   "ok": true,
+   "detail": "/manuscripts/versions"
+  },
+  {
+   "lock": "R letters → the Materials page, its shelf open and in view @1680",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":121.5,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "R comps: nothing saved, so its add journey opens (/materials/library?new=comps) @1680",
+   "ok": true,
+   "detail": "[\"/materials/library?new=comps\",\"/materials/library\"]"
+  },
+  {
+   "lock": "R synopsis → the Materials page, its shelf open and in view @1680",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":210.546875,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "R extras → the Materials page, its shelf open and in view @1680",
+   "ok": true,
+   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":514.140625,\"vTop\":106,\"vBottom\":992}}"
+  },
+  {
+   "lock": "R packages → /queries/packages @1680",
+   "ok": true,
+   "detail": "/queries/packages"
+  },
+  {
+   "lock": "N sidebar beneath the list, at its width @1100",
+   "ok": true,
+   "detail": "[{\"l\":217.5,\"t\":464.9375,\"r\":954.5,\"b\":1073.4375,\"w\":737,\"h\":608.5},{\"l\":217.5,\"t\":1093.4375,\"r\":954.5,\"b\":1611.953125,\"w\":737,\"h\":518.515625}]"
+  },
+  {
+   "lock": "N no sideways scroll @1100",
+   "ok": true,
+   "detail": "{\"doc\":0,\"stage\":0,\"page\":0}"
+  },
+  {
+   "lock": "SHAM beneath (read at 1288, side by side) (must read red)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "lock": "D no sidebar, no blush line; seven rows; every dash has its add link @1288",
+   "ok": true,
+   "detail": "[[\"manuscript\",null,false,\"Murphy's Day Out · 50,000 words\"],[\"versions\",\"–\",true,\"+ Add a version\"],[\"letters\",\"–\",true,\"+ Add a query letter\"],[\"comps\",\"–\",true,\"+ Add a comparable title\"],[\"synopsis\",\"–\",true,\"+ Add a synopsis\"],[\"extras\",\"–\",true,\"+ Add supplementary material\"],[\"packages\",\"–\",true,\"+ Create a package\"]]"
+  },
+  {
+   "lock": "D the list runs the full width @1288",
+   "ok": true,
+   "detail": "880"
+  },
+  {
+   "lock": "D seven rows in order @1288",
+   "ok": true,
+   "detail": "[\"manuscript\",\"versions\",\"letters\",\"comps\",\"synopsis\",\"extras\",\"packages\"]"
+  },
+  {
+   "lock": "D no sidebar, no blush line; seven rows; every dash has its add link @1680",
+   "ok": true,
+   "detail": "[[\"manuscript\",null,false,\"Murphy's Day Out · 50,000 words\"],[\"versions\",\"–\",true,\"+ Add a version\"],[\"letters\",\"–\",true,\"+ Add a query letter\"],[\"comps\",\"–\",true,\"+ Add a comparable title\"],[\"synopsis\",\"–\",true,\"+ Add a synopsis\"],[\"extras\",\"–\",true,\"+ Add supplementary material\"],[\"packages\",\"–\",true,\"+ Create a package\"]]"
+  },
+  {
+   "lock": "D the list runs the full width @1680",
+   "ok": true,
+   "detail": "1272"
+  },
+  {
+   "lock": "D seven rows in order @1680",
+   "ok": true,
+   "detail": "[\"manuscript\",\"versions\",\"letters\",\"comps\",\"synopsis\",\"extras\",\"packages\"]"
+  },
+  {
+   "lock": "SHAM day one (read on the running page) (must read red)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "out": {
+  "run @1288": {
+   "list": {
+    "l": 240,
+    "t": 434.84375,
+    "r": 728,
+    "b": 1043.34375,
+    "w": 488,
+    "h": 608.5
+   },
+   "side": {
+    "l": 748,
+    "t": 434.84375,
+    "r": 1120,
+    "b": 974.375,
+    "w": 372,
+    "h": 539.53125
+   },
+   "blush": {
+    "l": 240,
+    "t": 1063.34375,
+    "r": 1120,
+    "b": 1129.34375,
+    "w": 880,
+    "h": 66
+   },
+   "rows": [
+    {
+     "k": "manuscript",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 519.59375,
+      "r": 312,
+      "b": 563.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 505.84375,
+      "r": 714,
+      "b": 577.34375,
+      "w": 460,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "The Smoke Test · 92,000 words",
+     "add": false,
+     "n": null
+    },
+    {
+     "k": "versions",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 593.84375,
+      "r": 352,
+      "b": 629.84375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 577.34375,
+      "r": 714,
+      "b": 646.34375,
+      "w": 460,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "In usePost-R&R (T. Marsh)",
+     "add": false,
+     "n": "3"
+    },
+    {
+     "k": "letters",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 666.09375,
+      "r": 312,
+      "b": 710.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 652.34375,
+      "r": 714,
+      "b": 723.84375,
+      "w": 460,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "In useUntitled draft",
+     "add": false,
+     "n": "3"
+    },
+    {
+     "k": "comps",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 740.34375,
+      "r": 352,
+      "b": 776.34375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 723.84375,
+      "r": 714,
+      "b": 792.84375,
+      "w": 460,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a comparable title",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "synopsis",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 812.59375,
+      "r": 312,
+      "b": 856.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 798.84375,
+      "r": 714,
+      "b": 870.34375,
+      "w": 460,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "1"
+    },
+    {
+     "k": "extras",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 890.09375,
+      "r": 312,
+      "b": 934.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 876.34375,
+      "r": 714,
+      "b": 947.84375,
+      "w": 460,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "1"
+    },
+    {
+     "k": "packages",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 967.59375,
+      "r": 312,
+      "b": 1011.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 953.84375,
+      "r": 714,
+      "b": 1025.34375,
+      "w": 460,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "3"
+    }
+   ],
+   "sideRows": [
+    {
+     "kind": "letter",
+     "n": 33,
+     "v": "33queries"
+    },
+    {
+     "kind": "synopsis",
+     "n": 8,
+     "v": "8queries"
+    },
+    {
+     "kind": "version",
+     "n": 8,
+     "v": "8queries"
+    },
+    {
+     "kind": "package",
+     "n": 4,
+     "v": "4queries"
+    },
+    {
+     "kind": "package",
+     "n": 2,
+     "v": "2queries"
+    },
+    {
+     "kind": "package",
+     "n": 1,
+     "v": "1query"
+    }
+   ],
+   "by": "sent",
+   "sideNone": null,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "rate @1288": [
+   {
+    "kind": "letter",
+    "n": 33,
+    "v": "52%17 of 33 asked for more"
+   },
+   {
+    "kind": "synopsis",
+    "n": 8,
+    "v": "38%3 of 8 asked for more"
+   },
+   {
+    "kind": "version",
+    "n": 8,
+    "v": "38%3 of 8 asked for more"
+   }
+  ],
+  "run @1680": {
+   "list": {
+    "l": 240,
+    "t": 434.84375,
+    "r": 1120,
+    "b": 1043.34375,
+    "w": 880,
+    "h": 608.5
+   },
+   "side": {
+    "l": 1140,
+    "t": 434.84375,
+    "r": 1512,
+    "b": 974.375,
+    "w": 372,
+    "h": 539.53125
+   },
+   "blush": {
+    "l": 240,
+    "t": 1063.34375,
+    "r": 1512,
+    "b": 1129.34375,
+    "w": 1272,
+    "h": 66
+   },
+   "rows": [
+    {
+     "k": "manuscript",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 519.59375,
+      "r": 312,
+      "b": 563.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 505.84375,
+      "r": 1106,
+      "b": 577.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "The Smoke Test · 92,000 words",
+     "add": false,
+     "n": null
+    },
+    {
+     "k": "versions",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 593.84375,
+      "r": 352,
+      "b": 629.84375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 577.34375,
+      "r": 1106,
+      "b": 646.34375,
+      "w": 852,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "In usePost-R&R (T. Marsh)",
+     "add": false,
+     "n": "3"
+    },
+    {
+     "k": "letters",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 666.09375,
+      "r": 312,
+      "b": 710.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 652.34375,
+      "r": 1106,
+      "b": 723.84375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "In useUntitled draft",
+     "add": false,
+     "n": "3"
+    },
+    {
+     "k": "comps",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 740.34375,
+      "r": 352,
+      "b": 776.34375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 723.84375,
+      "r": 1106,
+      "b": 792.84375,
+      "w": 852,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a comparable title",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "synopsis",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 812.59375,
+      "r": 312,
+      "b": 856.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 798.84375,
+      "r": 1106,
+      "b": 870.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "1"
+    },
+    {
+     "k": "extras",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 890.09375,
+      "r": 312,
+      "b": 934.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 876.34375,
+      "r": 1106,
+      "b": 947.84375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "1"
+    },
+    {
+     "k": "packages",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 967.59375,
+      "r": 312,
+      "b": 1011.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 953.84375,
+      "r": 1106,
+      "b": 1025.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "None in use",
+     "add": false,
+     "n": "3"
+    }
+   ],
+   "sideRows": [
+    {
+     "kind": "letter",
+     "n": 33,
+     "v": "33queries"
+    },
+    {
+     "kind": "synopsis",
+     "n": 8,
+     "v": "8queries"
+    },
+    {
+     "kind": "version",
+     "n": 8,
+     "v": "8queries"
+    },
+    {
+     "kind": "package",
+     "n": 4,
+     "v": "4queries"
+    },
+    {
+     "kind": "package",
+     "n": 2,
+     "v": "2queries"
+    },
+    {
+     "kind": "package",
+     "n": 1,
+     "v": "1query"
+    }
+   ],
+   "by": "sent",
+   "sideNone": null,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "rate @1680": [
+   {
+    "kind": "letter",
+    "n": 33,
+    "v": "52%17 of 33 asked for more"
+   },
+   {
+    "kind": "synopsis",
+    "n": 8,
+    "v": "38%3 of 8 asked for more"
+   },
+   {
+    "kind": "version",
+    "n": 8,
+    "v": "38%3 of 8 asked for more"
+   }
+  ],
+  "run @1100": {
+   "list": {
+    "l": 217.5,
+    "t": 464.9375,
+    "r": 954.5,
+    "b": 1073.4375,
+    "w": 737,
+    "h": 608.5
+   },
+   "side": {
+    "l": 217.5,
+    "t": 1093.4375,
+    "r": 954.5,
+    "b": 1611.953125,
+    "w": 737,
+    "h": 518.515625
+   },
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "day @1288": {
+   "list": {
+    "l": 240,
+    "t": 434.84375,
+    "r": 1120,
+    "b": 1043.34375,
+    "w": 880,
+    "h": 608.5
+   },
+   "side": null,
+   "blush": null,
+   "rows": [
+    {
+     "k": "manuscript",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 519.59375,
+      "r": 312,
+      "b": 563.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 505.84375,
+      "r": 1106,
+      "b": 577.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "Murphy's Day Out · 50,000 words",
+     "add": false,
+     "n": null
+    },
+    {
+     "k": "versions",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 593.84375,
+      "r": 352,
+      "b": 629.84375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 577.34375,
+      "r": 1106,
+      "b": 646.34375,
+      "w": 852,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a version",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "letters",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 666.09375,
+      "r": 312,
+      "b": 710.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 652.34375,
+      "r": 1106,
+      "b": 723.84375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add a query letter",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "comps",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 740.34375,
+      "r": 352,
+      "b": 776.34375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 723.84375,
+      "r": 1106,
+      "b": 792.84375,
+      "w": 852,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a comparable title",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "synopsis",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 812.59375,
+      "r": 312,
+      "b": 856.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 798.84375,
+      "r": 1106,
+      "b": 870.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add a synopsis",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "extras",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 890.09375,
+      "r": 312,
+      "b": 934.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 876.34375,
+      "r": 1106,
+      "b": 947.84375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add supplementary material",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "packages",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 967.59375,
+      "r": 312,
+      "b": 1011.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 953.84375,
+      "r": 1106,
+      "b": 1025.34375,
+      "w": 852,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Create a package",
+     "add": true,
+     "n": "–"
+    }
+   ],
+   "sideRows": [],
+   "by": null,
+   "sideNone": null,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  },
+  "day @1680": {
+   "list": {
+    "l": 240,
+    "t": 434.84375,
+    "r": 1512,
+    "b": 1043.34375,
+    "w": 1272,
+    "h": 608.5
+   },
+   "side": null,
+   "blush": null,
+   "rows": [
+    {
+     "k": "manuscript",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 519.59375,
+      "r": 312,
+      "b": 563.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 505.84375,
+      "r": 1498,
+      "b": 577.34375,
+      "w": 1244,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "Murphy's Day Out · 50,000 words",
+     "add": false,
+     "n": null
+    },
+    {
+     "k": "versions",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 593.84375,
+      "r": 352,
+      "b": 629.84375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 577.34375,
+      "r": 1498,
+      "b": 646.34375,
+      "w": 1244,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a version",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "letters",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 666.09375,
+      "r": 312,
+      "b": 710.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 652.34375,
+      "r": 1498,
+      "b": 723.84375,
+      "w": 1244,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add a query letter",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "comps",
+     "sub": true,
+     "icon": {
+      "l": 316,
+      "t": 740.34375,
+      "r": 352,
+      "b": 776.34375,
+      "w": 36,
+      "h": 36
+     },
+     "box": {
+      "l": 254,
+      "t": 723.84375,
+      "r": 1498,
+      "b": 792.84375,
+      "w": 1244,
+      "h": 69
+     },
+     "elbow": {
+      "bl": "1px",
+      "bb": "1px",
+      "left": 35,
+      "h": 44
+     },
+     "line": "+ Add a comparable title",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "synopsis",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 812.59375,
+      "r": 312,
+      "b": 856.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 798.84375,
+      "r": 1498,
+      "b": 870.34375,
+      "w": 1244,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add a synopsis",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "extras",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 890.09375,
+      "r": 312,
+      "b": 934.09375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 876.34375,
+      "r": 1498,
+      "b": 947.84375,
+      "w": 1244,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Add supplementary material",
+     "add": true,
+     "n": "–"
+    },
+    {
+     "k": "packages",
+     "sub": false,
+     "icon": {
+      "l": 268,
+      "t": 967.59375,
+      "r": 312,
+      "b": 1011.59375,
+      "w": 44,
+      "h": 44
+     },
+     "box": {
+      "l": 254,
+      "t": 953.84375,
+      "r": 1498,
+      "b": 1025.34375,
+      "w": 1244,
+      "h": 71.5
+     },
+     "elbow": null,
+     "line": "+ Create a package",
+     "add": true,
+     "n": "–"
+    }
+   ],
+   "sideRows": [],
+   "by": null,
+   "sideNone": null,
+   "hScroll": {
+    "doc": 0,
+    "stage": 0,
+    "page": 0
+   }
+  }
+ }
+}
