@@ -1,0 +1,72 @@
+[
+ {
+  "name": "1288: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1288 desk: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1288 desk: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1.59494],[\"Full Requested\",true,true,true,true,1.59494]]"
+ },
+ {
+  "name": "1288 desk: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1288 desk: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":13,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1288 desk: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1288 desk: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ },
+ {
+  "name": "1680: a desk card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "name": "1680 desk: no airmail, no postmark (v1)",
+  "ok": true,
+  "got": "{\"airmail\":0,\"postmarks\":0}"
+ },
+ {
+  "name": "1680 desk: a · exactly one live step, the newest, the only one with ink line, block and tile",
+  "ok": true,
+  "got": "[[\"Queried\",false,false,false,false,1.33005],[\"Full Requested\",true,true,true,true,1.33005]]"
+ },
+ {
+  "name": "1680 desk: a · no blurred shadow in a stage colour",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "name": "1680 desk: c · the tile overlaps the bubble's right edge and is wholly visible",
+  "ok": true,
+  "got": "{\"fill\":[159,179,200],\"ring\":true,\"outside\":14,\"clipped\":[],\"pill\":{\"bg\":[28,19,15],\"fg\":[255,255,255],\"mono\":true,\"size\":\"11px\"}}"
+ },
+ {
+  "name": "1680 desk: e · no live pass or offer on this card (recorded)",
+  "ok": true,
+  "got": "[\"Full Requested\",\"them\",\"-1.2deg\"]"
+ },
+ {
+  "name": "1680 desk: g · no countdown in the thread; any wait bar has the status glyph, not the ring",
+  "ok": true,
+  "got": "{\"cd\":0,\"inThread\":0,\"foot\":0,\"bars\":0,\"icon\":\"stage\",\"ring\":false}"
+ }
+]

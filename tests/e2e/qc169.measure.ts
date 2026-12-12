@@ -85,10 +85,9 @@ test("T2 · no airmail, no postmark; the newest full step alone is tilted", asyn
       return { side: m.dataset.side, status: m.dataset.status ?? m.dataset.kind, role: m.dataset.k169Role, air: /repeating-linear-gradient/.test(s.backgroundImage), border: s.borderTopWidth, pm: !!m.querySelector("[data-k169='postmark']"), rot: s.rotate };
     }), CARD);
     L.check(`${k}: no airmail edge and no postmark`, rs.every((r) => !r.air && !r.pm && r.border !== "6px"), rs);
-    /* the offer keeps v169's own card, its -1.5deg included (B11: it never takes the focus tilt) */
-    const last = rs[rs.length - 1], tilted = rs.filter((r) => r.rot !== "none" && r.role !== "offer");
-    if (last.status === "Offer") L.check(`${k}: the offer keeps its own card and nothing tilts into focus`, tilted.length === 0 && last.role === "offer", rs.map((r) => [r.status, r.role, r.rot]));
-    else L.check(`${k}: the newest full step alone is tilted, 1.2deg its way`, tilted.length === 1 && tilted[0] === last && last.rot === (last.side === "me" ? "1.2deg" : "-1.2deg"), rs.map((r) => [r.status, r.role, r.rot]));
+    /* Thread lifecycle v2 (L6): the live offer tilts 1.2deg like every other live step (its -1.5deg is gone) */
+    const last = rs[rs.length - 1], tilted = rs.filter((r) => r.rot !== "none");
+    L.check(`${k}: the newest full step alone is tilted, 1.2deg its way`, tilted.length === 1 && tilted[0] === last && last.rot === (last.side === "me" ? "1.2deg" : "-1.2deg"), rs.map((r) => [r.status, r.role, r.rot]));
   }
   L.done(16);
 });
@@ -106,13 +105,15 @@ test("T3 · the agent's seal beside the bubble with the inbound marker; no disc,
       const g = m.querySelector<HTMLElement>("[data-qc152='glyph']"), corner = !!g?.closest("[data-qc152='msg-date']");
       const svg = g?.querySelector<SVGElement>("svg");
       return { side: m.dataset.side, status: m.dataset.status, t1, seal: seal?.textContent ?? inSeal?.textContent ?? null, outside: !!seal, dir: mk?.dataset.dir ?? null, shown: !!mk && mk.offsetWidth > 0,
+        live: m.classList.contains("k169-live") && !m.classList.contains("k169-lk-pass"),
         corner, w: svg ? Math.round(parseFloat(getComputedStyle(svg).width)) : null /* its own size: a rect would add the 1.2deg tilt */, disc: g ? getComputedStyle(g).backgroundColor : null, anyOut: !!m.querySelector("[data-k169='marker'][data-dir='out']") };
     }), CARD);
     for (const r of rs) {
-      if (r.status === "Rejected") L.check(`${k}: a pass keeps its seal and badge, no marker`, !r.t1 && !!r.seal && !r.dir, r);
-      else if (r.status === "Offer" && !r.t1) L.check(`${k}: the offer keeps its seal in the card with the inbound marker`, !!r.seal && !r.outside && r.dir === "in" && r.shown, r);
-      else if (r.side === "them") L.check(`${k}: ${r.status}`, r.t1 && r.outside && r.dir === "in" && r.shown && r.corner && r.w === 18 /* thread v1.1 C1: 18px, over the date */ && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
-      else L.check(`${k}: yours`, r.t1 && !r.seal && !r.anyOut && r.corner && r.w === 18 /* thread v1.1 C1: 18px, over the date */ && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
+      /* Thread lifecycle v2: the offer and the pass are thread bubbles too, their seal beside them; the glyph is 18px over
+         the date, 24px in the live step's tile (a live pass keeps the plain column) */
+      const gw = r.live ? 24 : 18;
+      if (r.side === "them") L.check(`${k}: ${r.status}`, r.t1 && r.outside && r.dir === "in" && r.shown && r.corner && r.w === gw && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
+      else L.check(`${k}: yours`, r.t1 && !r.seal && !r.anyOut && r.corner && r.w === gw && /rgba\(0, 0, 0, 0\)/.test(r.disc ?? ""), r);
     }
   }
   L.done(16);
@@ -235,20 +236,29 @@ test("D2 · the offer card, and the pass", async ({ page }) => {
   test.skip(!on("D2"));
   const L = new Ledger("D2");
   await start(page, "D2");
-  for (const [k, first] of [["offer", "Greg"], ["told", "Tom"], ["signed", "Sam"]] as const) {
+  /* Thread lifecycle v2 (L5, L6): live, the offer is the "Congratulations!" card with its picture to the left of the tile
+     and its date in the tile; once a later step takes the focus (telling others, signing) it settles to one line */
+  for (const [k, first, live] of [["offer", "Greg", true], ["told", "Tom", false], ["signed", "Sam", false]] as const) {
     await card(page, k);
     if (mut("D2")) await page.evaluate((c) => { const b = document.querySelector(`${c} .k169-offer [data-qc152='msg-title']`); if (b?.firstChild) b.firstChild.textContent = "Good news! "; document.querySelector(`${c} [data-k169='hawk']`)?.remove(); }, CARD);
     const r = await page.evaluate((c) => {
-      const m = document.querySelector<HTMLElement>(`${c} .k169-offer`)!, t = m.querySelector<HTMLElement>("[data-qc152='msg-title']")!, hawk = m.querySelector<HTMLImageElement>("[data-k169='hawk']");
-      return { lead: t.firstChild?.textContent, line: t.querySelector(".k169-ot2")?.textContent, hawk: hawk ? [hawk.naturalWidth > 0, hawk.offsetWidth, getComputedStyle(hawk).borderRadius] : null, font: getComputedStyle(t).font, date: m.querySelector("[data-k169='offer-date']")?.textContent ?? null };
+      const m = document.querySelector<HTMLElement>(`${c} .k169-offer`)!, t = m.querySelector<HTMLElement>("[data-qc152='msg-title']")!, hawk = m.querySelector<HTMLImageElement>("[data-k169='hawk']"), tile = m.querySelector<HTMLElement>("[data-k169='tile']");
+      return { live: m.classList.contains("k169-live"), lead: t.firstChild?.textContent, text: t.textContent, line: t.querySelector(".k169-ot2")?.textContent ?? null, hawk: hawk ? [hawk.naturalWidth > 0, hawk.offsetWidth, getComputedStyle(hawk).borderRadius, hawk.offsetLeft + hawk.offsetWidth <= (tile?.offsetLeft ?? 0)] : null, font: getComputedStyle(t).font, date: tile?.querySelector(".k169-dt")?.textContent ?? null };
     }, CARD);
-    L.check(`${k}: the words`, r.lead === "Congratulations!" && r.line === `${first} offered to represent you`, r);
-    L.check(`${k}: the hawk`, !!r.hawk && r.hawk[0] && r.hawk[1] === 100 && r.hawk[2] === "50%", r.hawk ?? "none");
-    L.check(`${k}: the type and the date`, /600/.test(r.font) && /23px/.test(r.font) && !!r.date, [r.font, r.date]);
+    if (live) {
+      L.check(`${k}: live, the words`, r.live && r.lead === "Congratulations!" && r.line === `${first} offered to represent you`, r);
+      L.check(`${k}: live, the hawk to the left of the tile`, !!r.hawk && r.hawk[0] && r.hawk[1] === 100 && r.hawk[2] === "50%" && r.hawk[3], r.hawk ?? "none");
+      L.check(`${k}: live, the type and the date in the tile`, /600/.test(r.font) && /23px/.test(r.font) && !!r.date, [r.font, r.date]);
+    } else {
+      L.check(`${k}: settled, one line`, !r.live && r.text === `${first} offered to represent you` && r.line === null, r);
+      L.check(`${k}: settled, no hawk, no tile`, !r.hawk && r.date === null, r);
+      L.check(`${k}: settled, the 16px title`, /16px/.test(r.font), r.font);
+    }
   }
   await card(page, "closed");
-  const p = await page.evaluate((c) => { const m = document.querySelector<HTMLElement>(`${c} .k169-pass`)!, b = m.querySelector<HTMLElement>(".qc152-bx")!, t = m.querySelector<HTMLElement>("[data-qc152='msg-title']")!, s = getComputedStyle(b); return { bg: s.backgroundColor, sh: s.boxShadow, rot: s.rotate, img: s.backgroundImage, f: getComputedStyle(t).fontSize, w: getComputedStyle(t).fontWeight, pm: !!m.querySelector("[data-k169='postmark']"), words: /Congratulations/.test(document.querySelector(c)!.textContent ?? "") }; }, CARD);
-  L.check("the pass is plain grey", p.bg === "rgb(236, 234, 230)" && /217, 213, 205/.test(p.sh) && p.rot === "none" && p.img === "none" && p.f === "18px" && p.w === "400" && !p.pm && !p.words, p);
+  const p = await page.evaluate((c) => { const m = document.querySelector<HTMLElement>(`${c} .k169-pass`)!, b = m.querySelector<HTMLElement>(".qc152-bx")!, t = m.querySelector<HTMLElement>("[data-qc152='msg-title']")!, s = getComputedStyle(b); return { live: m.classList.contains("k169-live"), bg: s.backgroundColor, bd: [s.borderTopWidth, s.borderTopColor], sh: s.boxShadow, rot: s.rotate, img: s.backgroundImage, f: getComputedStyle(t).fontSize, tile: !!m.querySelector("[data-k169='tile']"), pm: !!m.querySelector("[data-k169='postmark']"), words: /Congratulations/.test(document.querySelector(c)!.textContent ?? "") }; }, CARD);
+  /* L7: a live pass is the Closed band with the Closed edge, no ink line, block, tile or tilt; the 19px title */
+  L.check("the pass is plain grey", p.live && p.bg === "rgb(236, 234, 230)" && p.bd[0] === "1px" && p.bd[1] === "rgb(222, 219, 213)" && p.sh === "none" && p.rot === "none" && p.img === "none" && p.f === "19px" && !p.tile && !p.pm && !p.words, p);
   L.done(10);
 });
 

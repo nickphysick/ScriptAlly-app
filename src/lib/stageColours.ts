@@ -99,6 +99,42 @@ export const stageInk = (s?: Stage): string => (s === "offer" && !phoneView() ? 
 export const lightBand = (status: QueryStatus | string | null | undefined): string =>
   status && stageOf(status) === "offer" ? STAGE_COLOURS.offer.tint : statusBand(status);
 
+/** Thread lifecycle v2 (design-refs/thread-lifecycle-v2, L3) — the colours a thread step is drawn in while it is the latest
+ *  ("live") and once something newer arrives ("settled"), every one read from STAGE_COLOURS by token. Ink, paper and white
+ *  are the app's: `var(--sp-ink)`, `var(--sp-cream)` (the nearest paper token) and the card's white.
+ *   tile   live: the glyph-and-date tile's fill (yours: the status's band, the Queried stage's edge for a query or a nudge;
+ *          the agent's: the stage's edge; an offer: the Offer tint, so the navy nib shows)
+ *   block  live: the offset block's colour before it is mixed 75% with white (the tile's, but the Offer band for an offer)
+ *   inside live: the bubble's fill (yours: paper; the agent's: the stage tint; an offer: white; a pass: the Closed band)
+ *   rest   settled: the fill (yours: white; the agent's: its stage's bandRequested, mixed 50% with white by the CSS; an
+ *          offer: the Offer tint; a pass: the Closed tint)
+ *   edge   settled: the border (yours: the hairline; the agent's: the stage edge, mixed 75% with white by the CSS; an
+ *          offer: the Offer edge; a pass: the Closed edge, live too)
+ *   path   the dotted path into the live step (none into a pass: it stays grey) */
+export interface LifeColours { tile: string; block: string; inside: string; rest: string; edge: string; path: string | null; look: "me" | "them" | "offer" | "pass" }
+export const PAPER_VAR = "var(--sp-cream)";
+export const WHITE = "#fff";
+/** your settled bubble's hairline, as built (thread v1) */
+export const ME_HAIRLINE = "#e6ddd0";
+/** `paper` is the surface's own paper token (the landing card passes its own) */
+export function lifeColours(status: QueryStatus | string | null, side: "me" | "them", kind: string | null, paper: string = PAPER_VAR): LifeColours {
+  if (side === "them" && status === QueryStatus.REJECTED) {
+    const c = STAGE_COLOURS.closed;
+    return { look: "pass", tile: c.band, block: c.band, inside: c.band, rest: c.tint, edge: c.edge, path: null };
+  }
+  if (side === "them" && status === QueryStatus.OFFER) {
+    const c = STAGE_COLOURS.offer;
+    return { look: "offer", tile: c.tint, block: c.band, inside: WHITE, rest: c.tint, edge: c.edge, path: c.band };
+  }
+  if (side === "them") {
+    const c = STAGE_COLOURS[stageOf(status ?? QueryStatus.QUERIED)];
+    return { look: "them", tile: c.edge, block: c.edge, inside: c.tint, rest: c.bandRequested, edge: c.edge, path: c.edge };
+  }
+  /* yours: a query, or a nudge (which follows one), is the Queried stage's edge; every other send its status's band (the
+     Offer stage's light shade for Signed or telling others, so no navy sits under an ink mark) */
+  const tile = kind === "nudge" || !status || status === QueryStatus.QUERIED ? STAGE_COLOURS.queried.edge : lightBand(status);
+  return { look: "me", tile, block: tile, inside: paper, rest: WHITE, edge: ME_HAIRLINE, path: tile };
+}
 /** Revise & Resubmit's stripes (plumage-colours-v3.json `reviseResubmit.stripes`): the table's two Full shades, requested
  *  then sent, 22px each at 118°. They follow the table. Card bands only (`bandBackground`). */
 export const RR_STRIPES =

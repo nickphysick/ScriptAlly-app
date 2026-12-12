@@ -146,7 +146,7 @@
    track, the 56px seal and the markers; the thread is thread v1's (below). Copy and timing are the story's own. Desktop only: the phone's pile (`mk-qc-pile--phone`) is untouched, and
    every rule is inside `min-width: 768px`. ── */
 @media (min-width: 768px) {
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m { --mk-qc-soft: #fff; --mk-qc-dc: #fff; --mk-qc-sx: #e6ddd0; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m { --mk-qc-lt: #fff; --mk-qc-lk: #fff; --mk-qc-li: #fff; --mk-qc-lr: #fff; --mk-qc-le: #e6ddd0; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-stt > .mk-qc-w { display: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-band { min-height: 58px; padding: 10px 12px 10px 18px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-l { width: 16px; height: 1.5px; margin: 0 4px; }
@@ -168,11 +168,12 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them { max-width: 88%; }
 /* thread v1.1 (C3): 10px above the step in focus and 9px below, on top of the row */
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now { margin: 10px 0 9px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx { box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: start; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me { margin-right: 16px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx { --mk-qc-e: var(--mk-qc-le); --mk-qc-bg: var(--mk-qc-lr); box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: start; background: var(--mk-qc-bg); border: 1px solid var(--mk-qc-e); box-shadow: none; transition: rotate .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1), background-color .5s cubic-bezier(.2,.7,.2,1), border-color .5s cubic-bezier(.2,.7,.2,1), padding .45s cubic-bezier(.2,.7,.2,1); }
 /* thread v1.1 (C1): the glyph (18px) over the date, one column at the right, centred on the bubble, 8px clear */
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx > .mk-qc-meta { position: static; grid-column: 2; align-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me .mk-qc-bx { background: #fff; border: 1px solid #e6ddd0; border-radius: 16px 16px 5px 16px; box-shadow: 0 1px 1.5px rgba(28,19,15,.07); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-bx { --mk-qc-e: color-mix(in srgb, var(--mk-qc-be) 55%, #fff); --mk-qc-bg: var(--mk-qc-soft); background: var(--mk-qc-bg); border: 1px solid var(--mk-qc-e); box-shadow: 0 1px 1.5px rgba(28,19,15,.06); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me .mk-qc-bx { border-radius: 16px 16px 5px 16px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx { --mk-qc-e: color-mix(in srgb, var(--mk-qc-le) 75%, #fff); --mk-qc-bg: color-mix(in srgb, var(--mk-qc-lr) 50%, #fff); }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-bx::before { content: ""; position: absolute; left: -6.5px; top: 16px; width: 11px; height: 11px; box-sizing: border-box; background: var(--mk-qc-bg); border-left: 1px solid var(--mk-qc-e); border-bottom: 1px solid var(--mk-qc-e); border-radius: 0 0 0 3px; rotate: 45deg; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-g { display: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t > .mk-qc-av { position: relative; width: 40px; height: 40px; margin-top: 2px; font: 400 13px/1 var(--mk-f-display); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(42,58,82,.35); }
@@ -183,7 +184,7 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-chs { display: contents; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-chs::before { content: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; box-sizing: border-box; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0; font: 400 13.5px/1 var(--mk-f-serif); color: #1c130f; white-space: nowrap; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them .mk-qc-ch { box-shadow: inset 0 0 0 1px var(--mk-qc-e); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch { box-shadow: inset 0 0 0 1px var(--mk-qc-e); }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch svg { display: block; flex: none; width: 13px; height: 13px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ch + .mk-qc-ch::before { content: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-ts { font: 400 12px/16px var(--mk-f-serif); font-variant-numeric: tabular-nums; color: #6f655c; white-space: nowrap; }
@@ -192,23 +193,33 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-okr { margin-top: 6px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-ok { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px 0 4px; border-radius: 99px; background: #f5f1ea; font: 400 12.5px/1 var(--mk-f-serif); color: #1c130f; white-space: nowrap; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-ok svg { flex: none; color: var(--mk-navy); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-bx { padding: 12px 15px 10px 16px; box-shadow: 0 1px 2px rgba(28,19,15,.07), 0 10px 22px rgba(28,19,15,.12); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-r1 b { color: #3d332c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch { color: #5c534c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-me .mk-qc-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-e) 70%, #fff); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch svg { opacity: .7; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was > .mk-qc-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px; }
+/* Thread lifecycle v2 (design-refs/thread-lifecycle-v2) — the app's live and settled steps (qcard169.css A3). LIVE
+   (`mk-now`): a 1.5px ink line, an offset block of the step's colour at 75% with white, the tilt, and the tile over the
+   bubble's right edge with the date in an ink pill. SETTLED (`mk-was`): flat. Colours arrive as --mk-qc-l* from the app's
+   lib/stageColours lifeColours; ink, paper, white and mono are the landing's tokens. */
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-bx { --mk-qc-e: var(--mk-ink); --mk-qc-bg: var(--mk-qc-li); padding: 12px 15px 10px 16px; border-width: 1.5px; box-shadow: 5px 6px 0 color-mix(in srgb, var(--mk-qc-lk) 75%, var(--mk-white)); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-ch { box-shadow: inset 0 0 0 1px var(--mk-qc-le); color: var(--mk-ink); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-them .mk-qc-bx::before { border-width: 1.5px; left: -7px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx::before { top: 12px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me .mk-qc-bx { rotate: 1.2deg; transform-origin: 100% 50%; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-them .mk-qc-bx { rotate: -1.2deg; transform-origin: 0 50%; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-r1 b { font-size: 19px; line-height: 1.25; }
-/* thread v1.1 (C4): your newest message in its status's soft band with the stage's edge; chips white, the pill white at 75% */
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me .mk-qc-bx { background: var(--mk-qc-dc); border-color: var(--mk-qc-sx); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me .mk-qc-ch { box-shadow: inset 0 0 0 1px var(--mk-qc-sx); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me .mk-qc-ok { background: rgba(255,255,255,.75); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-r1 b { color: #3d332c; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch { color: #5c534c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6ddd0 70%, #fff); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch svg { opacity: .7; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ok { background: none; padding-left: 0; color: #6f655c; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-me .mk-qc-bx { box-shadow: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx { --mk-qc-bg: color-mix(in srgb, var(--mk-qc-soft) 50%, #fff); border-color: color-mix(in srgb, var(--mk-qc-e) 55%, #fff); box-shadow: none; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-e) 55%, #fff); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-them .mk-qc-bx::before { top: 12px; border-color: color-mix(in srgb, var(--mk-qc-e) 55%, #fff); }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was > .mk-qc-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx > .mk-qc-meta { border-radius: 13px; transition: background-color .5s, padding .45s, margin .45s, box-shadow .5s; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-bx > .mk-qc-meta { background: var(--mk-qc-lt); padding: 9px 8px 8px; margin: -4px -30px -4px 12px; gap: 6px; box-shadow: 0 0 0 3px var(--mk-white), 0 0 0 4.2px var(--mk-ink); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-mg, .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-mg svg { width: 24px; height: 24px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-md { border-radius: 6px; transition: background-color .5s, color .5s, padding .45s; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-md { background: var(--mk-ink); color: var(--mk-white); padding: 2px 7px 1px; font: 500 11px/16px var(--mk-f-mono); letter-spacing: .02em; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-ok { background: var(--mk-white); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ok, .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now .mk-qc-as { display: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-as { display: inline-flex; align-items: center; gap: 5px; font: 400 13.5px/1.2 var(--mk-f-serif); color: #6f655c; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-as svg { flex: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-later:has(+ .mk-qc-m.mk-now) { color: var(--mk-ink); }
+@media (prefers-reduced-motion: reduce) { .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t :is(.mk-qc-bx, .mk-qc-meta, .mk-qc-md) { transition: none; } }
 /* thread v1.1 (C2): each row between two steps at the ref's full 38px, its words in the middle */
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-later { align-self: stretch; display: flex; align-items: center; justify-content: center; flex: none; height: 38px; margin: 0; font-size: 12.5px; }
 }

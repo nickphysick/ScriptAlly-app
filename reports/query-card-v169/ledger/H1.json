@@ -2,7 +2,7 @@
  {
   "name": "1440 queried: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Queried\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With the agent since 13 Nov\",\"clear\":110}"
+  "got": "{\"inCap\":true,\"word\":\"Queried\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With the agent since 14 Nov\",\"clear\":110}"
  },
  {
   "name": "1440 queried: the seal is 56",
@@ -17,7 +17,7 @@
  {
   "name": "1440 queried: who has it",
   "ok": true,
-  "got": "With the agent since 13 Nov"
+  "got": "With the agent since 14 Nov"
  },
  {
   "name": "1440 queried: the track clears the buttons",
@@ -27,7 +27,7 @@
  {
   "name": "1440 partial: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Partial requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 9 Jul\",\"clear\":47}"
+  "got": "{\"inCap\":true,\"word\":\"Partial requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 10 Jul\",\"clear\":47}"
  },
  {
   "name": "1440 partial: the seal is 56",
@@ -42,7 +42,7 @@
  {
   "name": "1440 partial: who has it",
   "ok": true,
-  "got": "With you since 9 Jul"
+  "got": "With you since 10 Jul"
  },
  {
   "name": "1440 partial: the track clears the buttons",
@@ -52,7 +52,7 @@
  {
   "name": "1440 full: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Full requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 2 Dec\",\"clear\":66}"
+  "got": "{\"inCap\":true,\"word\":\"Full requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 3 Dec\",\"clear\":66}"
  },
  {
   "name": "1440 full: the seal is 56",
@@ -67,7 +67,7 @@
  {
   "name": "1440 full: who has it",
   "ok": true,
-  "got": "With you since 2 Dec"
+  "got": "With you since 3 Dec"
  },
  {
   "name": "1440 full: the track clears the buttons",
@@ -77,7 +77,7 @@
  {
   "name": "1440 offer: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Offer\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 7 Dec\",\"clear\":127}"
+  "got": "{\"inCap\":true,\"word\":\"Offer\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 8 Dec\",\"clear\":127}"
  },
  {
   "name": "1440 offer: the seal is 56",
@@ -92,7 +92,7 @@
  {
   "name": "1440 offer: who has it",
   "ok": true,
-  "got": "With you since 7 Dec"
+  "got": "With you since 8 Dec"
  },
  {
   "name": "1440 offer: the track clears the buttons",
@@ -102,7 +102,7 @@
  {
   "name": "1440 closed: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Passed\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Closed 25 Jul\",\"clear\":118}"
+  "got": "{\"inCap\":true,\"word\":\"Passed\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Closed 26 Jul\",\"clear\":118}"
  },
  {
   "name": "1440 closed: the seal is 56",
@@ -117,7 +117,7 @@
  {
   "name": "1440 closed: who has it",
   "ok": true,
-  "got": "Closed 25 Jul"
+  "got": "Closed 26 Jul"
  },
  {
   "name": "1440 closed: the track clears the buttons",
@@ -127,7 +127,7 @@
  {
   "name": "1440 rr: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Revise & resubmit\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 21 Nov\",\"clear\":40}"
+  "got": "{\"inCap\":true,\"word\":\"Revise & resubmit\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 22 Nov\",\"clear\":40}"
  },
  {
   "name": "1440 rr: the seal is 56",
@@ -142,7 +142,7 @@
  {
   "name": "1440 rr: who has it",
   "ok": true,
-  "got": "With you since 21 Nov"
+  "got": "With you since 22 Nov"
  },
  {
   "name": "1440 rr: the track clears the buttons",
@@ -152,7 +152,7 @@
  {
   "name": "1440 signed: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Signed\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Signed 6 Dec\",\"clear\":115}"
+  "got": "{\"inCap\":true,\"word\":\"Signed\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Signed 7 Dec\",\"clear\":115}"
  },
  {
   "name": "1440 signed: the seal is 56",
@@ -167,7 +167,7 @@
  {
   "name": "1440 signed: who has it",
   "ok": true,
-  "got": "Signed 6 Dec"
+  "got": "Signed 7 Dec"
  },
  {
   "name": "1440 signed: the track clears the buttons",
@@ -177,7 +177,7 @@
  {
   "name": "1366 queried: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Queried\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With the agent since 13 Nov\",\"clear\":110}"
+  "got": "{\"inCap\":true,\"word\":\"Queried\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With the agent since 14 Nov\",\"clear\":110}"
  },
  {
   "name": "1366 queried: the seal is 56",
@@ -192,7 +192,7 @@
  {
   "name": "1366 queried: who has it",
   "ok": true,
-  "got": "With the agent since 13 Nov"
+  "got": "With the agent since 14 Nov"
  },
  {
   "name": "1366 queried: the track clears the buttons",
@@ -202,7 +202,7 @@
  {
   "name": "1366 partial: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Partial requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 9 Jul\",\"clear\":47}"
+  "got": "{\"inCap\":true,\"word\":\"Partial requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 10 Jul\",\"clear\":47}"
  },
  {
   "name": "1366 partial: the seal is 56",
@@ -217,7 +217,7 @@
  {
   "name": "1366 partial: who has it",
   "ok": true,
-  "got": "With you since 9 Jul"
+  "got": "With you since 10 Jul"
  },
  {
   "name": "1366 partial: the track clears the buttons",
@@ -227,7 +227,7 @@
  {
   "name": "1366 full: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Full requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 2 Dec\",\"clear\":66}"
+  "got": "{\"inCap\":true,\"word\":\"Full requested\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 3 Dec\",\"clear\":66}"
  },
  {
   "name": "1366 full: the seal is 56",
@@ -242,7 +242,7 @@
  {
   "name": "1366 full: who has it",
   "ok": true,
-  "got": "With you since 2 Dec"
+  "got": "With you since 3 Dec"
  },
  {
   "name": "1366 full: the track clears the buttons",
@@ -252,7 +252,7 @@
  {
   "name": "1366 offer: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Offer\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 7 Dec\",\"clear\":127}"
+  "got": "{\"inCap\":true,\"word\":\"Offer\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 8 Dec\",\"clear\":127}"
  },
  {
   "name": "1366 offer: the seal is 56",
@@ -267,7 +267,7 @@
  {
   "name": "1366 offer: who has it",
   "ok": true,
-  "got": "With you since 7 Dec"
+  "got": "With you since 8 Dec"
  },
  {
   "name": "1366 offer: the track clears the buttons",
@@ -277,7 +277,7 @@
  {
   "name": "1366 closed: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Passed\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Closed 25 Jul\",\"clear\":118}"
+  "got": "{\"inCap\":true,\"word\":\"Passed\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Closed 26 Jul\",\"clear\":118}"
  },
  {
   "name": "1366 closed: the seal is 56",
@@ -292,7 +292,7 @@
  {
   "name": "1366 closed: who has it",
   "ok": true,
-  "got": "Closed 25 Jul"
+  "got": "Closed 26 Jul"
  },
  {
   "name": "1366 closed: the track clears the buttons",
@@ -302,7 +302,7 @@
  {
   "name": "1366 rr: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Revise & resubmit\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 21 Nov\",\"clear\":40}"
+  "got": "{\"inCap\":true,\"word\":\"Revise & resubmit\",\"seal\":56,\"bg\":\"rgba(255, 255, 255, 0.72)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"With you since 22 Nov\",\"clear\":40}"
  },
  {
   "name": "1366 rr: the seal is 56",
@@ -317,7 +317,7 @@
  {
   "name": "1366 rr: who has it",
   "ok": true,
-  "got": "With you since 21 Nov"
+  "got": "With you since 22 Nov"
  },
  {
   "name": "1366 rr: the track clears the buttons",
@@ -327,7 +327,7 @@
  {
   "name": "1366 signed: the capsule holds the name",
   "ok": true,
-  "got": "{\"inCap\":true,\"word\":\"Signed\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Signed 6 Dec\",\"clear\":115}"
+  "got": "{\"inCap\":true,\"word\":\"Signed\",\"seal\":56,\"bg\":\"rgb(255, 255, 255)\",\"r\":\"18px\",\"discs\":[[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"],[36,36,\"50%\"]],\"since\":\"Signed 7 Dec\",\"clear\":115}"
  },
  {
   "name": "1366 signed: the seal is 56",
@@ -342,7 +342,7 @@
  {
   "name": "1366 signed: who has it",
   "ok": true,
-  "got": "Signed 6 Dec"
+  "got": "Signed 7 Dec"
  },
  {
   "name": "1366 signed: the track clears the buttons",

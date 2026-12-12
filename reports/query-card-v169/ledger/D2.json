@@ -1,52 +1,52 @@
 [
  {
-  "name": "offer: the words",
+  "name": "offer: live, the words",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Greg offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"7 Dec\"}"
+  "got": "{\"live\":true,\"lead\":\"Congratulations!\",\"text\":\"Congratulations!Greg offered to represent you\",\"line\":\"Greg offered to represent you\",\"hawk\":[true,100,\"50%\",true],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"8 Dec\"}"
  },
  {
-  "name": "offer: the hawk",
+  "name": "offer: live, the hawk to the left of the tile",
   "ok": true,
-  "got": "[true,100,\"50%\"]"
+  "got": "[true,100,\"50%\",true]"
  },
  {
-  "name": "offer: the type and the date",
+  "name": "offer: live, the type and the date in the tile",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"7 Dec\"]"
+  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"8 Dec\"]"
  },
  {
-  "name": "told: the words",
+  "name": "told: settled, one line",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Tom offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"1 Dec\"}"
+  "got": "{\"live\":false,\"lead\":\"Tom offered to represent you\",\"text\":\"Tom offered to represent you\",\"line\":null,\"hawk\":null,\"font\":\"600 16px / 20.8px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":null}"
  },
  {
-  "name": "told: the hawk",
+  "name": "told: settled, no hawk, no tile",
   "ok": true,
-  "got": "[true,100,\"50%\"]"
+  "got": "{\"live\":false,\"lead\":\"Tom offered to represent you\",\"text\":\"Tom offered to represent you\",\"line\":null,\"hawk\":null,\"font\":\"600 16px / 20.8px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":null}"
  },
  {
-  "name": "told: the type and the date",
+  "name": "told: settled, the 16px title",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"1 Dec\"]"
+  "got": "600 16px / 20.8px \"Source Serif 4\", Georgia, serif"
  },
  {
-  "name": "signed: the words",
+  "name": "signed: settled, one line",
   "ok": true,
-  "got": "{\"lead\":\"Congratulations!\",\"line\":\"Sam offered to represent you\",\"hawk\":[true,100,\"50%\"],\"font\":\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":\"29 Nov\"}"
+  "got": "{\"live\":false,\"lead\":\"Sam offered to represent you\",\"text\":\"Sam offered to represent you\",\"line\":null,\"hawk\":null,\"font\":\"600 16px / 20.8px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":null}"
  },
  {
-  "name": "signed: the hawk",
+  "name": "signed: settled, no hawk, no tile",
   "ok": true,
-  "got": "[true,100,\"50%\"]"
+  "got": "{\"live\":false,\"lead\":\"Sam offered to represent you\",\"text\":\"Sam offered to represent you\",\"line\":null,\"hawk\":null,\"font\":\"600 16px / 20.8px \\\"Source Serif 4\\\", Georgia, serif\",\"date\":null}"
  },
  {
-  "name": "signed: the type and the date",
+  "name": "signed: settled, the 16px title",
   "ok": true,
-  "got": "[\"600 23px / 26.45px \\\"Source Serif 4\\\", Georgia, serif\",\"29 Nov\"]"
+  "got": "600 16px / 20.8px \"Source Serif 4\", Georgia, serif"
  },
  {
   "name": "the pass is plain grey",
   "ok": true,
-  "got": "{\"bg\":\"rgb(236, 234, 230)\",\"sh\":\"rgb(217, 213, 205) 0px 0px 0px 1px inset\",\"rot\":\"none\",\"img\":\"none\",\"f\":\"18px\",\"w\":\"400\",\"pm\":false,\"words\":false}"
+  "got": "{\"live\":true,\"bg\":\"rgb(236, 234, 230)\",\"bd\":[\"1px\",\"rgb(222, 219, 213)\"],\"sh\":\"none\",\"rot\":\"none\",\"img\":\"none\",\"f\":\"19px\",\"tile\":false,\"pm\":false,\"words\":false}"
  }
 ]

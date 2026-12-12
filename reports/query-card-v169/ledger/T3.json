@@ -2,116 +2,116 @@
  {
   "name": "partial: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "partial: Partial Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "full: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "full: Partial Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "full: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Partial Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Partial Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "full: Full Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "offer: Full Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "offer: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
-  "name": "offer: the offer keeps its seal in the card with the inbound marker",
+  "name": "offer: Offer",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"t1\":false,\"seal\":\"GP\",\"outside\":false,\"dir\":\"in\",\"shown\":true,\"corner\":false,\"w\":25,\"disc\":\"rgb(42, 58, 82)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "rr: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "rr: Full Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"RV\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"RV\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "rr: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "rr: Revise & Resubmit",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Revise & Resubmit\",\"t1\":true,\"seal\":\"RV\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Revise & Resubmit\",\"t1\":true,\"seal\":\"RV\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "signed: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "signed: Full Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"SO\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Full Requested\",\"t1\":true,\"seal\":\"SO\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "signed: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Full Sent\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
-  "name": "signed: the offer keeps its seal in the card with the inbound marker",
+  "name": "signed: Offer",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"t1\":false,\"seal\":\"SO\",\"outside\":false,\"dir\":\"in\",\"shown\":true,\"corner\":false,\"w\":25,\"disc\":\"rgb(42, 58, 82)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Offer\",\"t1\":true,\"seal\":\"SO\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "signed: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Signed\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Signed\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "withdrew: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "withdrew: Partial Requested",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"WP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Partial Requested\",\"t1\":true,\"seal\":\"WP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "withdrew: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Withdrawn\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Withdrawn\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":true,\"corner\":true,\"w\":24,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
   "name": "closed: yours",
   "ok": true,
-  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
+  "got": "{\"side\":\"me\",\"status\":\"Queried\",\"t1\":true,\"seal\":null,\"outside\":false,\"dir\":null,\"shown\":false,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  },
  {
-  "name": "closed: a pass keeps its seal and badge, no marker",
+  "name": "closed: Rejected",
   "ok": true,
-  "got": "{\"side\":\"them\",\"status\":\"Rejected\",\"t1\":false,\"seal\":\"GP\",\"outside\":false,\"dir\":null,\"shown\":false,\"corner\":false,\"w\":24,\"disc\":\"rgb(138, 133, 128)\",\"anyOut\":false}"
+  "got": "{\"side\":\"them\",\"status\":\"Rejected\",\"t1\":true,\"seal\":\"GP\",\"outside\":true,\"dir\":\"in\",\"shown\":true,\"live\":false,\"corner\":true,\"w\":18,\"disc\":\"rgba(0, 0, 0, 0)\",\"anyOut\":false}"
  }
 ]

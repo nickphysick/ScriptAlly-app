@@ -4,7 +4,8 @@
  *
  * Query card v169.1 (design-refs/query-card-v169-1/) — the locks, on the rendered page, over seedQc169. (The phone, P1, is
  * qc169Phone.measure.ts against the base build.)
- *   A1 no mark behind the thread · A2 the countdown: only a query with nothing after it, dotted and navy, never clipped ·
+ *   A1 no mark behind the thread · A2 no countdown (Thread lifecycle v2 L10: the reply date is the footer's alone, its icon
+ *   the plain status glyph beside the wait bar) ·
  *   B1 a nudge settles the query and is in focus (thread v1), with its quote · B2 only the newest nudge is in focus · C1 the bare nib ·
  *   D1 notes ascending, opened at the newest · E1 gone quiet
  * QC1691_MUTATE=<lock> (a comma list or ALL) applies that lock's own break; the lock must go red. QC1691_ONLY=<locks>.
@@ -49,32 +50,24 @@ test("A1 · no mark behind the thread", async ({ page }) => {
   L.done(21);
 });
 
-test("A2 · the countdown", async ({ page }) => {
+test("A2 · no countdown: the reply date is the footer's alone", async ({ page }) => {
   test.skip(!on("A2")); const L = new Ledger("A2"); await start(page, "A2");
-  const read = () => page.evaluate((c) => {
-    const e = document.querySelector<HTMLElement>(`${c} [data-k169='countdown']`), th = document.querySelector<HTMLElement>(`${c} [data-qc152='thread']`)!;
-    const first = [...th.children].find((x) => x.classList.contains("qc152-m") || x.classList.contains("qc152-coll")) as HTMLElement;
-    if (!e) return { drawn: false, free: first.offsetTop };
-    const tr = getComputedStyle(e.querySelector(".tr")!), ac = e.querySelector<SVGElement>(".ac")!, as = getComputedStyle(ac);
-    return { drawn: true, free: first.offsetTop, w: e.offsetWidth, inside: e.offsetLeft >= 0 && e.offsetTop >= 0 && e.offsetLeft + e.offsetWidth <= th.clientWidth && e.offsetTop + e.offsetHeight <= first.offsetTop,
-      track: [tr.stroke, tr.strokeDasharray, tr.strokeLinecap], arc: [as.stroke, as.strokeWidth, as.strokeLinecap, ac.getAttribute("stroke-dasharray")], words: e.textContent };
-  }, CARD);
   for (const k of ALL) {
     await card(page, k);
-    const r = await read();
-    if (k === "queried") L.check(k, r.drawn && r.inside && r.w === Math.min(176, Math.round(r.free - 40)) && r.track![0] === "rgb(185, 173, 158)" && /0\.1/.test(r.track![1]) && r.arc![0] === "rgb(42, 58, 82)" && r.arc![2] === "round" && /^Reply expected\d/.test(r.words ?? ""), r);
-    else L.check(`${k}: none`, !r.drawn, r);
+    const r = await page.evaluate((c) => { const e = document.querySelector<HTMLElement>(c)!, f = e.querySelector<HTMLElement>("[data-qc152='reply']"); return { cd: e.querySelectorAll("[data-k169='countdown'], .k169-cdn").length, said: ((e.querySelector<HTMLElement>("[data-qc152='thread']")?.textContent ?? "").match(/Reply expected/g) ?? []).length, bar: f?.querySelectorAll("[data-k169='wait']").length ?? 0, icon: f?.dataset.icon ?? null, ring: !!f?.querySelector(".qc152-fr"), foot: (f?.textContent ?? "").match(/Reply expected by/g)?.length ?? 0 }; }, CARD);
+    if (k === "queried") L.check(`${k}: one wait bar, "Reply expected by" once, the status glyph beside it`, r.cd === 0 && r.said === 0 && r.bar === 1 && r.foot === 1 && r.icon === "stage" && !r.ring, r);
+    else L.check(`${k}: no countdown in the thread`, r.cd === 0 && r.said === 0 && (r.bar === 0 || (r.icon === "stage" && !r.ring)), r);
   }
-  for (const h of [760, 700, 660, 620, 560]) { await page.setViewportSize({ width: 1440, height: h }); await card(page, "queried"); const r = await read(); const want = Math.round(Math.min(176, r.free - 40)); L.check(`queried at ${h}`, want >= 96 ? r.drawn && r.inside && r.w === want : !r.drawn, r); }
-  L.done(26);
+  for (const h of [760, 620, 560]) { await page.setViewportSize({ width: 1440, height: h }); await card(page, "queried"); L.check(`queried at ${h}: no countdown`, await page.evaluate((c) => document.querySelectorAll(`${c} [data-k169='countdown']`).length === 0, CARD), ""); }
+  L.done(24);
 });
 
-const bubbles = (page: Page) => page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']`)].map((m) => { const b = m.querySelector<HTMLElement>(":scope > .qc152-bx")!, s = getComputedStyle(b), q = m.querySelector<HTMLElement>("[data-k169='quote']"), i = m.querySelector<HTMLElement>(".k169-nqi"), qs = q ? getComputedStyle(q) : null; return { k: m.dataset.status ?? m.dataset.kind, big: m.classList.contains("k169-now"), lift: /10px 22px/.test(s.boxShadow), rot: s.rotate, size: getComputedStyle(m.querySelector("[data-qc152='msg-title']")!).fontSize, fol: !!m.querySelector("[data-qc152='follows']"), marker: m.querySelector<HTMLElement>("[data-k169='marker']")?.dataset.dir ?? null, chips: !!m.querySelector("[data-qc152='chips']"),
+const bubbles = (page: Page) => page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`${c} [data-qc152='thread'] > [data-qc152='msg']`)].map((m) => { const b = m.querySelector<HTMLElement>(":scope > .qc152-bx")!, s = getComputedStyle(b), q = m.querySelector<HTMLElement>("[data-k169='quote']"), i = m.querySelector<HTMLElement>(".k169-nqi"), qs = q ? getComputedStyle(q) : null; return { k: m.dataset.status ?? m.dataset.kind, big: m.classList.contains("k169-now"), lift: /5px 6px 0px/.test(s.boxShadow) /* Thread lifecycle v2 (L2): the live step's offset block */, rot: s.rotate, size: getComputedStyle(m.querySelector("[data-qc152='msg-title']")!).fontSize, fol: !!m.querySelector("[data-qc152='follows']"), marker: m.querySelector<HTMLElement>("[data-k169='marker']")?.dataset.dir ?? null, chips: !!m.querySelector("[data-qc152='chips']"),
   quote: q ? { t: q.querySelector(".k169-nqt")!.textContent, d: q.querySelector("[data-k169='quote-date']")?.textContent ?? null, bg: qs!.backgroundColor, bar: /3px 0px 0px 0px inset/.test(qs!.boxShadow), r: qs!.borderRadius, disc: i!.offsetWidth, one: q.offsetHeight < 44, above: q.offsetTop < m.querySelector<HTMLElement>(".qc152-bw")!.offsetTop } : null, stamp: m.querySelector("[data-qc152='msg-date']")?.textContent ?? null }; }), CARD);
 test("B1 · a nudge settles the query, and is in focus with its quote", async ({ page }) => {
   test.skip(!on("B1")); const L = new Ledger("B1"); await start(page, "B1");
   await card(page, "queried");
-  /* Query card thread v1 — "lifted" is now the step in focus: k169-now, tilted 1.2deg, the 19px title, the lifted shadow */
+  /* Query card thread v1 — "lifted" is now the step in focus: k169-now, tilted 1.2deg, the 19px title; Thread lifecycle v2: the offset block */
   const a = await bubbles(page); L.check("alone, the query is in focus", a.length === 1 && a[0].big && a[0].lift && a[0].rot === "1.2deg" && a[0].size === "19px", a);
   for (const k of ["nudge1", "nudgebare", "quiet1"]) {
     await card(page, k);
@@ -105,8 +98,9 @@ test("C1 · the bare nib", async ({ page }) => {
     if (mut("C1")) await page.evaluate((c) => document.querySelectorAll(`${c} svg`).forEach((s) => { if ([...s.querySelectorAll("path")].some((p) => (p.getAttribute("d") ?? "").startsWith("M12 5.2C"))) s.append(document.createElementNS("http://www.w3.org/2000/svg", "circle")); }), CARD);
     const n = await nibs(CARD);
     L.check(`${k}: no ring, the mock's transform`, n.length > 1 && n.every((x) => !x.ring && x.tr === TR), n);
-    const s = await page.evaluate((c) => { const w = (q: string) => { const e = document.querySelector(`${c} ${q}`); return e ? +getComputedStyle(e).width.replace("px", "") : null; }; return { cap: w("[data-k169='capsule'] > span svg"), seal: w(".k169-offer [data-qc152='glyph'] > span:not(.k169-sl) svg"), foot: w("[data-qc152='foot-icon'] svg") }; }, CARD);
-    L.check(`${k}: 24, 25, 20`, s.cap === 24 && Math.abs((s.seal ?? 0) - 25) <= 1 && s.foot === 20, s);
+    const s = await page.evaluate((c) => { const w = (q: string) => { const e = document.querySelector(`${c} ${q}`); return e ? +getComputedStyle(e).width.replace("px", "") : null; }; return { cap: w("[data-k169='capsule'] > span svg"), seal: w(".k169-offer.k169-live [data-k169='tile'] [data-qc152='glyph'] svg") /* Thread lifecycle v2: the live offer's nib in its tile */, foot: w("[data-qc152='foot-icon'] svg") }; }, CARD);
+    /* Thread lifecycle v2: the offer's nib is 24 in the live offer's tile; settled (told, signed), no tile */
+    L.check(`${k}: 24, ${k === "offer" ? "24" : "no tile"}, 20`, s.cap === 24 && (k === "offer" ? s.seal === 24 : s.seal === null) && s.foot === 20, s);
   }
   await card(page, "full");
   const f = await nibs(`${CARD} [data-qc164='track']`); L.check("a step not reached: the outline", f.length === 1 && !f[0].ring && f[0].rule === null && f[0].tr === TR, f);

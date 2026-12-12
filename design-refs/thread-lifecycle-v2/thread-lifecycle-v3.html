@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk thread lifecycle v3</title>
+<meta name="claude:search" content="A design assessment of the QueryHawk query card's Tracking thread: how each kind of step looks while it is the latest and how it settles once a newer step arrives. A playable campaign adds steps one at a time so the change can be watched, and a reference shows every step live beside settled with the reasoning. Light, paper-toned app styling in navy, rose, sand and slate blue.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1310;--muted:#6d655d;--navy:#2a3a52;--paper:#f4f1eb;--page:#f5f1eb;--line:#e4ddd3;
+  --serif:"Source Serif 4",Georgia,serif;--type:"Special Elite","Courier New",monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+/* layout: the rules and a playable card on top, then every step live beside settled */
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.45;padding:32px 20px 72px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1060px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:21px;margin:44px 0 6px}
+p{margin:0;color:var(--muted);max-width:66ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:40px;align-items:start;margin-top:22px}
+@media (max-width:880px){.top{grid-template-columns:1fr}}
+ol{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;max-width:60ch}
+ol b{font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-size:15px}
+.btn.nv{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+#said{margin-top:14px;font-size:15px;min-height:3em}
+</style>
+<main>
+<h1>How each step looks live, and how it settles</h1>
+<p>My read of what isn't convincing: the steps don't follow one rule. Some tilt and some don't, an earlier reply keeps colour while your own goes blank, and nothing eases from one state to the other. This page proposes one rule for every step and lets you watch it happen.</p>
+<div class="top">
+<div>
+  <ol>
+    <li><b>Only one step is live.</b> It is the newest step that moved the query on. A note or a holding reply never takes its place.</li>
+    <li><b>Live looks the same for everyone.</b> An ink line, an offset block in the colour of the status it set, the slight tilt, a larger title, and its glyph and date on a tile of that colour over the bubble's edge. Yours is paper inside; the agent's carries their stage tint.</li>
+    <li><b>Settled keeps who said it and what it was.</b> Flat, hairline edge, smaller, no glow. The agent's keeps a soft version of its colour; yours stays white with its glyph. Detail that only mattered in the moment folds away.</li>
+    <li><b>The change is eased, not swapped.</b> When a new step lands, the old one straightens and quietens over half a second while the new one rises.</li>
+    <li><b>Bad news is never dressed up.</b> A pass is live without the block, the tile or the tilt. An offer is the one step with an illustration.</li>
+  </ol>
+  <div class="ctl" role="group" aria-label="Which campaign"><button class="btn" data-end="offer" aria-pressed="true">Ends in an offer</button><button class="btn" data-end="pass" aria-pressed="false">Ends in a pass</button></div>
+  <div class="ctl"><button class="btn" id="back">Back</button><button class="btn nv" id="next">Next step →</button><button class="btn" id="reset">Start again</button></div>
+  <p id="said"></p>
+</div>
+
+<style>
+.card{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #ead9cf,0 18px 44px rgba(27,19,16,.14);padding:6px}
+.strip{border-radius:17px 17px 0 0;padding:15px 18px;font-weight:600;font-size:15px;display:flex;gap:9px;align-items:center;transition:background .45s,color .45s}
+.id{display:flex;align-items:center;gap:14px;padding:16px 18px 6px 14px}
+.seal{position:relative;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);display:grid;place-items:center;flex:none}
+.seal.lg{width:48px;height:48px;font-size:12.500px;box-shadow:0 0 0 3px #fff,0 0 0 4px #cfc8c0}
+.id b{font-size:22px;font-weight:700;display:block;line-height:1.1}.id i{color:var(--muted);font-size:14px}
+.thread{padding:14px 16px 20px;display:flex;flex-direction:column;min-height:200px}
+/* a step */
+.w{display:flex;gap:10px;align-items:flex-start;max-width:90%;transition:margin .45s}
+.w.me{align-self:flex-end;max-width:84%}
+.w.live{margin:10px 0 9px}
+.w .seal{width:32px;height:32px;font-size:9.500px;margin-top:3px;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfc8c0;transition:all .45s}
+.w.live .seal{width:40px;height:40px;font-size:11px}
+.b{position:relative;display:flex;gap:10px;align-items:center;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 13px 8px 14px;outline:1px solid transparent;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .5s,border-color .5s,outline-color .5s,padding .45s}
+.me .b{border-radius:16px 16px 5px 16px}
+.them .b{background:var(--s);border-color:var(--se)}
+.w.live .b{border-color:var(--o);outline-color:var(--o);box-shadow:0 10px 26px color-mix(in srgb,var(--o) 50%,transparent);padding:12px 15px 10px 16px;animation:glow 1.400s ease-out .15s 1 both}
+.w.live.me .b{transform:rotate(1.200deg);transform-origin:100% 50%}
+.w.live.them .b{transform:rotate(-1.200deg);transform-origin:0 50%;background:var(--f)}
+@keyframes glow{0%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 7px color-mix(in srgb,var(--o) 40%,transparent),0 12px 34px color-mix(in srgb,var(--o) 75%,transparent)}100%{box-shadow:0 10px 26px color-mix(in srgb,var(--o) 50%,transparent)}}
+.w.in{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.ct{min-width:0;flex:1}
+.ttl{font-weight:600;font-size:16px;line-height:1.3;color:#3f3732;transition:font-size .45s,color .45s}
+.live .ttl{font-size:19px;line-height:1.25;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:0 9px 0 7px;font-size:13.500px;color:#5c534c;transition:color .45s}
+.live .chip{color:var(--ink)}
+.meta{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;margin-left:8px;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta svg{width:18px;height:18px;transition:width .45s,height .45s}
+.live .meta svg{width:24px;height:24px}.live .meta span{color:var(--ink);font-weight:600}
+/* detail that only matters in the moment folds away; the settled line takes its place */
+.lo,.so{overflow:hidden;transition:max-height .45s,opacity .35s,margin .45s}
+.lo{max-height:140px;opacity:1;margin-top:7px}.set .lo{max-height:0;opacity:0;margin-top:0}
+.so{max-height:0;opacity:0}.set .so{max-height:40px;opacity:1;margin-top:3px}
+.so{font-size:13.500px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.ok{display:inline-flex;align-items:center;gap:5px;height:22px;font-size:12.500px;background:var(--paper);border-radius:99px;padding:0 10px 0 4px}
+.cd{font-size:13px;color:var(--muted)}.cd i{display:block;height:3px;border-radius:2px;margin-top:5px;background:linear-gradient(90deg,var(--navy) 38%,transparent 38%),repeating-linear-gradient(90deg,#c9c1b8 0 2px,transparent 2px 6px)}
+.qt{display:flex;gap:8px;align-items:center;background:#f8f4ed;box-shadow:inset 3px 0 0 #e0d2bb;border-radius:8px;padding:6px 10px;font-size:13.500px;color:var(--muted)}
+.hawk{width:64px;height:64px;border-radius:50%;background:#efe6d6;flex:none;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;line-height:1.1;transition:all .45s;overflow:hidden}
+.set .hawk{width:0;height:0;opacity:0;margin-left:-10px}
+.big{font-size:21px;font-weight:700;display:block}
+/* the live look: ink line, an offset block of the stage colour, paper inside yours, the status tile over the edge */
+.w.live:not(.pass) .b{border:1.500px solid var(--ink);outline-color:transparent;animation:none;box-shadow:5px 6px 0 color-mix(in srgb,var(--o) 75%,#fff)}
+.w.live.me:not(.pass) .b{background:#fbf9f5}
+.w.live:not(.pass) .meta{background:var(--o);border-radius:13px;padding:9px 8px 8px;margin:-4px -30px -4px 12px;box-shadow:0 0 0 3px #fff,0 0 0 4.200px var(--ink);gap:6px;align-self:center;order:2}
+.w.live:not(.pass) .meta span{background:var(--ink);color:#fff;border-radius:6px;padding:2px 7px 1px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em}
+.w.live.me{margin-right:16px}
+.w.live .hawk{order:1;margin-left:4px}
+.w.offer.live .meta{background:#e4e8ee}
+/* a pass: live without lift or tilt */
+.w.pass .b{background:#f6f5f3;border-color:#dedbd5}
+.w.pass.live .b{transform:none;box-shadow:none;animation:none;outline-color:transparent;background:#eceae6;border-color:#dedbd5}
+/* a note between steps: never live */
+.note{align-self:flex-start;margin:2px 0 2px 42px;display:inline-flex;gap:8px;align-items:center;background:var(--paper);border-radius:99px;padding:5px 12px 5px 9px;font-size:13.500px;color:#5c534c}
+.gap{position:relative;height:38px;color:var(--muted);font-style:italic;font-size:12.500px}
+.gap svg{position:absolute;inset:0;width:100%;height:100%}
+.gap path{fill:none;stroke:#c4bbb1;stroke-width:1.500;stroke-linecap:round;stroke-dasharray:.1 6;transition:stroke .45s}
+.gap.hot path{stroke:var(--o);stroke-width:2}.gap.hot span{color:var(--ink)}
+.gap span{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 9px;white-space:nowrap;transition:color .45s}
+</style>
+<div class="card">
+  <div class="strip" id="strip"></div>
+  <div class="id"><div class="seal lg">GP</div><div><b>Greg Panetta</b><i>No agency</i></div></div>
+  <div class="thread" id="thread"></div>
+</div>
+</div>
+
+<style>
+.ref{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:0 22px;margin-top:16px;background:#fff;border-radius:18px;border:1px solid var(--line);padding:6px 20px 12px}
+.ref>*{padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.ref>:nth-child(-n+3){border-top:0;padding-bottom:4px;font-size:14px;color:var(--muted)}
+.ref .nm b{display:block;font-weight:600}.ref .nm{font-size:14px;color:var(--muted)}
+.ref .cell{display:flex;flex-direction:column}
+.ref .w{max-width:100%}.ref .w.live .b{animation:none}
+.ref .why{grid-column:2/4;border-top:0;padding:0 0 16px;font-size:14.500px;color:var(--muted);max-width:none}
+@media (max-width:760px){.ref{grid-template-columns:1fr}.ref>:nth-child(-n+3){display:none}.ref .why{grid-column:1}.ref>*{border-top:0;padding:8px 0}.ref .nm{border-top:1px solid var(--line);padding-top:16px}}
+</style>
+<h2>Every step, live beside settled</h2>
+<p>The same rule applied to each kind of step, with what changes and why.</p>
+<div class="ref" id="ref"><div>Step</div><div>While it is the latest</div><div>Once something newer arrives</div></div>
+<p style="margin-top:14px">Not drawn: a revision request and a resubmission follow the Full rows in their own shades; closing a query yourself is a grey step like the pass; signing takes the offer's navy outline.</p>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-ring" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#1b1310" stroke-width="1.600"/></symbol>
+  <symbol id="g-req-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600" stroke-dasharray="3 2.200"/><path d="M9 4.500a4.500 4.500 0 010 9z" fill="#1b1310"/></symbol>
+  <symbol id="g-sent-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><path d="M9 4.500a4.500 4.500 0 010 9z" fill="#1b1310"/></symbol>
+  <symbol id="g-req-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600" stroke-dasharray="3 2.200"/><circle cx="9" cy="9" r="4.300" fill="#1b1310"/></symbol>
+  <symbol id="g-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><circle cx="9" cy="9" r="4.300" fill="#1b1310"/></symbol>
+  <symbol id="g-nib" viewBox="0 0 12 16"><path d="M6 1l4 6.500c.6 1 .5 2.200-.1 3.100L6 15l-3.900-4.400c-.6-.9-.7-2.100-.1-3.100zM6 15V8.500" fill="none" stroke="#1b1310" stroke-width="1.300" stroke-linejoin="round"/></symbol>
+  <symbol id="a-in" viewBox="0 0 9 9"><path d="M6.500 2.500l-4 4m0-3v3h3" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-out" viewBox="0 0 9 9"><path d="M2.500 6.500l4-4m-3 0h3v3" fill="none" stroke="#2d3a50" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 13 14"><path d="M11 6.500L6.300 11.200a2.700 2.700 0 01-3.800-3.800l5-5a1.800 1.800 0 012.600 2.600L5.200 9.800a.9.9 0 01-1.300-1.300l4.300-4.300" fill="none" stroke="#6d655d" stroke-width="1.200" stroke-linecap="round"/></symbol>
+  <symbol id="m-pages" viewBox="0 0 15 16"><path d="M4 3.500V1.700h9.300v10.800H11" fill="none" stroke="#9a7233" stroke-width="1.200" stroke-linejoin="round"/><rect x="1.700" y="3.500" width="9.300" height="10.800" fill="#fff" stroke="#9a7233" stroke-width="1.200" stroke-linejoin="round"/></symbol>
+  <symbol id="m-syn" viewBox="0 0 13 16"><rect x="1.600" y="1.600" width="9.800" height="12.800" rx="1" fill="#fff" stroke="#9a7233" stroke-width="1.200"/><path d="M4 5.500h5M4 8h5M4 10.500h3" stroke="#9a7233" stroke-width="1.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.400" fill="none" stroke="#2d3a50" stroke-width="1.300"/><path d="M5 8.300l2.100 2.100L11 6.200" fill="none" stroke="#2d3a50" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 13 13"><path d="M2 11l.6-2.600 6.200-6.200a1.200 1.200 0 011.700 0l.3.3a1.200 1.200 0 010 1.700L4.600 10.400z" fill="none" stroke="#6d655d" stroke-width="1.100" stroke-linejoin="round"/></symbol>
+  <symbol id="g-dash" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><path d="M5.500 9h7" stroke="#1b1310" stroke-width="1.800" stroke-linecap="round"/></symbol>
+  <symbol id="g-nudge" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.300" fill="none" stroke="#1b1310" stroke-width="1.600"/><path d="M5.500 6l3 3-3 3M9.500 6l3 3-3 3" fill="none" stroke="#1b1310" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-say" viewBox="0 0 18 18"><path d="M3 4.500h12v7.500H8l-3 2.500V12H3z" fill="none" stroke="#5c534c" stroke-width="1.400" stroke-linejoin="round"/></symbol>
+</svg>
+<script>
+(function(){
+  var C={q:{o:'#e0d2bb',band:'#efe6d6'},p:{o:'#ebb0ae',req:'#f1d9cf',f:'#f9f0ec',e:'#e2b09c',band:'#ebb0ae'},f:{o:'#9fb3c8',req:'#d3deea',f:'#eff3f7',e:'#9fb3c8',band:'#b9c9da'},offer:{o:'#2a3a52',f:'#fff',band:'#2a3a52'},closed:{band:'#eceae6'}};
+  var mix=function(c,p){return 'color-mix(in srgb,'+c+' '+p+'%,#fff)'};
+  var ic=function(id,w){return '<svg width="'+(w||14)+'" height="'+(w||14)+'"><use href="#'+id+'"/></svg>'};
+  var chip=function(i,t){return '<span class="chip">'+ic(i)+t+'</span>'};
+  var T={
+    q:{side:'me',o:C.q.o,g:'g-ring',title:'You sent Greg your query',date:'25 Jun',chips:chip('m-syn','Query letter')+chip('m-syn','Synopsis')+chip('m-pages','First 3 chapters'),
+       strip:['Queried',C.q.band,'g-ring'],gap:null,
+       say:'Your query is the only thing on the card, so it is live in the Queried sand. The reply date is in the card’s footer.',
+       why:'Live or settled, it says what you sent. The reply date is in the footer, once, not in the bubble or the thread.'},
+    n:{side:'me',o:C.q.o,g:'g-nudge',title:'You nudged Greg',date:'20 Aug',chips:'',
+       lo:'<div class="qt">'+ic('g-ring',13)+'<span><b>Your query</b> · Query letter, synopsis, first 3 chapters</span></div>',strip:['Queried · nudged',C.q.band,'g-ring'],gap:'56 days later',
+       say:'A nudge is something you did, so it takes over as the live step and your query settles above it. It quotes the query it follows.',
+       why:'Live, it quotes the query so the two read as one thought. Settled, it is a single line; the query is right above it.'},
+    pr:{side:'them',o:C.p.e,f:C.p.f,s:mix(C.p.req,50),se:mix(C.p.e,75),g:'g-req-half',title:'Greg asked for a partial',date:'28 Aug',chips:chip('m-pages','10 pages')+chip('m-syn','Synopsis'),
+       strip:['Partial requested',C.p.req,'g-req-half'],gap:'8 days later',
+       say:'Greg’s request goes live in his stage tint with the same line, block, tile and tilt. Your nudge straightens and quietens.',
+       why:'Live, it has his stage tint inside the ink line. Settled, it keeps a soft Partial requested colour so you can still find his replies at a glance.'},
+    ps:{side:'me',o:C.p.o,g:'g-sent-half',title:'You sent Greg your partial',date:'2 Sep',chips:chip('m-pages','10 pages')+chip('m-syn','Synopsis'),
+       lo:'<span class="ok">'+ic('i-tick',15)+'Matches what they asked for</span>',so:ic('i-tick',13)+'As asked',strip:['Partial sent',C.p.band,'g-sent-half'],gap:'5 days later',
+       say:'Your send is live in rose. Greg’s request settles to its soft colour, and loses its line, block, tile and tilt.',
+       why:'Live, the confirmation is a pill. Settled, it shrinks to a small "As asked" line: still true, no longer news.'},
+    fr:{side:'them',o:C.f.e,f:C.f.f,s:mix(C.f.req,50),se:mix(C.f.e,75),g:'g-req-full',title:'Greg asked for your full manuscript',date:'30 Sep',chips:chip('g-full','Full manuscript'),
+       strip:['Full requested',C.f.req,'g-req-full'],gap:'28 days later',
+       say:'The stage moves to Full, so the live colour moves to slate blue. The rose send settles to white with its glyph.',
+       why:'The same rule as the partial request, in slate blue.'},
+    fs:{side:'me',o:C.f.band,g:'g-full',title:'You sent Greg your full manuscript',date:'1 Oct',chips:chip('g-full','Full manuscript'),
+       lo:'<span class="ok">'+ic('i-tick',15)+'Matches what they asked for</span>',so:ic('i-tick',13)+'As asked',strip:['Full sent',C.f.band,'g-full'],gap:'1 day later',
+       say:'Your full is live. Everything before it is now flat and quiet, and the thread reads top to bottom as history.',
+       why:'The same rule as the partial send, in slate blue.'},
+    note:{note:true,title:'Greg replied: still reading, back to you by November',date:'12 Oct',gap:null,
+       say:'A holding reply is a small note. It does not take the focus: your full stays live, because that is still where the query stands.',
+       why:'A note never goes live and never changes. It sits between steps at one size, so it cannot be mistaken for progress.'},
+    offer:{side:'them',o:C.offer.o,f:'#fff',s:'#e4e8ee',se:'#c9d0da',g:'g-nib',title:'Greg offered to represent you',date:'14 Nov',chips:'',offer:true,strip:['Offer',C.offer.band,'g-nib',1],gap:'44 days later',
+       say:'The offer is live with a navy block and the one illustration on the card. It tilts like every other live step.',
+       why:'Live, it is the only step with an illustration and a headline. Settled (once you sign or tell other agents), it keeps the navy edge and the nib but lets the illustration go.'},
+    pass:{side:'them',pass:true,o:'#dedbd5',g:'g-dash',title:'Greg passed',date:'20 Oct',chips:'<span class="cd">Form rejection</span>',strip:['Closed',C.closed.band,'g-dash'],gap:'48 days later',
+       say:'A pass is live, but plainly: grey, flat, no block, no tile and no tilt. Your send above it settles as usual.',
+       why:'Bad news is not dressed up. Live and settled differ only in size and a shade of grey.'}
+  };
+  var SEQ={offer:['q','n','pr','ps','fr','fs','note','offer'],pass:['q','pr','ps','pass']}, end='offer', n=0;
+  function html(k,state,fresh){ var x=T[k];
+    if(x.note) return '<div class="note'+(fresh?' w in':'')+'" data-k="'+k+'">'+ic('g-say',15)+x.title+'<span style="color:#8c837a">· '+x.date+'</span></div>';
+    var style='--o:'+x.o+(x.f?';--f:'+x.f:'')+(x.s?';--s:'+x.s+';--se:'+x.se:'');
+    var ct='<div class="ct">'+(x.offer?'<div class="lo" style="margin:0 0 2px"><span class="big">Congratulations!</span></div>':'')+'<div class="ttl">'+x.title+'</div>'+(x.chips?'<div class="chips">'+x.chips+'</div>':'')+(x.lo?'<div class="lo">'+x.lo+'</div>':'')+(x.so?'<div class="so">'+x.so+'</div>':'')+'</div>';
+    var meta='<span class="meta">'+ic(x.g,18)+'<span>'+x.date+'</span></span>';
+    return '<div class="w '+x.side+' '+state+(x.pass?' pass':'')+(x.offer?' offer':'')+(fresh?' in':'')+'" data-k="'+k+'" style="'+style+'">'+(x.side==='them'?'<div class="seal">GP</div>':'')+'<div class="b">'+ct+meta+(x.offer?'<div class="hawk">hawk<br>art</div>':'')+'</div></div>'; }
+  function gap(k,flip){ var x=T[k]; if(!x.gap) return '<div class="gap" data-g="'+k+'" style="height:12px"></div>';
+    return '<div class="gap" data-g="'+k+'" style="--o:'+(x.pass?'#c4bbb1':x.o)+'"><svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="'+(flip?'M22 0C24 26 70 16 72 46':'M70 0C70 22 22 14 20 46')+'" vector-effect="non-scaling-stroke"/></svg><span>'+x.gap+'</span></div>'; }
+  var th=document.getElementById('thread');
+  function liveKey(){ var s=SEQ[end]; for(var i=n-1;i>=0;i--) if(!T[s[i]].note) return s[i]; return null; }
+  function sync(){ var lk=liveKey(), s=SEQ[end];
+    th.querySelectorAll('.w[data-k]').forEach(function(el){ if(el.classList.contains('note')) return; var on=el.dataset.k===lk; el.classList.toggle('live',on); el.classList.toggle('set',!on); });
+    th.querySelectorAll('.gap').forEach(function(g){ g.classList.toggle('hot',g.dataset.g===lk); });
+    var x=T[lk], st=x.strip, strip=document.getElementById('strip'); strip.style.background=st[1]; strip.style.color=st[3]?'#f4eee5':'#1b1310';
+    strip.innerHTML='<span style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.8)">'+ic(st[2],16)+'</span>'+st[0];
+    document.getElementById('said').textContent=T[s[n-1]].say;
+    document.getElementById('next').disabled=n>=s.length; document.getElementById('back').disabled=n<=1; }
+  function add(){ var s=SEQ[end]; if(n>=s.length) return; var k=s[n]; if(n) th.insertAdjacentHTML('beforeend',gap(k,T[k].side==='me')); th.insertAdjacentHTML('beforeend',html(k,T[k].note?'':'set',true)); n++; requestAnimationFrame(sync); }
+  function back(){ if(n<=1) return; th.lastElementChild.remove(); th.lastElementChild.remove(); n--; sync(); }
+  function reset(){ th.innerHTML=''; n=0; add(); }
+  document.getElementById('next').onclick=add; document.getElementById('back').onclick=back; document.getElementById('reset').onclick=reset;
+  document.querySelectorAll('[data-end]').forEach(function(b){ b.onclick=function(){ end=b.dataset.end; document.querySelectorAll('[data-end]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))}); reset(); }; });
+  var NAMES={q:'Query sent',n:'Nudge',pr:'Partial requested',ps:'Partial sent',fr:'Full requested',fs:'Full sent',note:'Holding reply or note',offer:'Offer',pass:'Pass'}, ref=document.getElementById('ref'), h='';
+  ['q','n','pr','ps','fr','fs','note','offer','pass'].forEach(function(k){ var x=T[k];
+    h+='<div class="nm"><b>'+NAMES[k]+'</b>'+(x.note?'Either side':x.side==='me'?'Yours':'The agent’s')+'</div><div class="cell">'+(x.note?'<span style="color:var(--muted);font-size:14px">Never live</span>':html(k,'live'))+'</div><div class="cell">'+html(k,'set')+'</div><p class="why">'+x.why+'</p>'; });
+  ref.insertAdjacentHTML('beforeend',h);
+  reset(); add(); add(); add();
+})();
+</script>
+</body>
+</html>

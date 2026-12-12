@@ -22,6 +22,7 @@ import { QueryStatus } from "../../../types";
 import "./qcv168oc.css";
 import { ReplyMark } from "./ReplyMark";
 import type { Role169 } from "../../../lib/qcard169";
+import { lifeColours } from "../../../lib/stageColours";
 
 /** §2.4 the nudge's glyph: a ring with "!" (nudge-icons.html, option A) */
 export const NUDGE_MARK = (
@@ -56,6 +57,8 @@ export const VIA_ICON: Record<"email" | "form" | "post", React.ReactNode> = {
 
 /** Query card thread v1 — the confirmation's tick: navy, on nothing (no green anywhere) */
 const TICK_OK = <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="#2a3a52" aria-hidden="true"><circle cx="8" cy="8" r="6.4" strokeWidth="1.3" /><path d="M5 8.3l2.1 2.1L11 6.2" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+/** Thread lifecycle v2 (L5) — the settled send's "As asked": a 13px tick in the line's own muted colour */
+const TICK_AS = <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.4" strokeWidth="1.3" /><path d="M5 8.3l2.1 2.1L11 6.2" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 /** Query card v169 — the offer card's picture: ONE swappable asset (the illustrator's art replaces the file; bump the ?v=) */
 export const OFFER_HAWK = "/images/offer-hawk.png?v=1";
@@ -99,7 +102,10 @@ export interface BubbleProps {
   /** Query card v169 (the slide-in card on a desktop only), and thread v1 — the step's role (lib/qcard169 roles169). In
    *  focus or past: the agent's seal beside the bubble with the inbound marker, the glyph at 13px after the date in the
    *  corner, no disc. Offer and pass: v169's seal in the bubble. Absent: the bubble's DOM is exactly what it was. */
-  q169?: { role: Role169; vars: Record<string, string>; quote?: { went: string | null; date: string | null } | null } | null;
+  q169?: { role: Role169; vars: Record<string, string>; quote?: { went: string | null; date: string | null } | null;
+    /** Thread lifecycle v2 (L1) — the one live step: the step roles169 puts in focus, or the offer or pass when it is the
+     *  newest step. Every other step with a role is settled. */
+    live?: boolean } | null;
   /** Query card thread v1 — the full date the corner's date gives on hover ("Thursday 25 June 2026") */
   fullDate?: string | null;
   /** Query card thread v1 (B7) — a send that matches the request it answers (lib/sendMatch): "Matches what they asked
@@ -114,10 +120,12 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   const note = b0.kind === "reply";
   const b: BubbleProps = note ? { ...b0, noteSub: b0.noteSub ?? b0.sub ?? null, sub: null, className: ["oc oc-note", b0.className].filter(Boolean).join(" ") } : b0;
   const q = b.q169 ?? null;
-  /* Query card thread v1 — a step in focus or past is the new bubble (`k169-t`); the offer and the pass keep v169's
-     seal-in-the-bubble designs (`k169-r`) exactly, and a holding reply keeps its note */
-  const t1 = !!q && (q.role === "now" || q.role === "nudge" || q.role === "past");
-  const reply = !!q?.role && !t1 && b.side === "them";
+  /* Query card thread v1 — a step with a role is the thread bubble (`k169-t`); a holding reply keeps its note. Thread
+     lifecycle v2 (L2–L7): the offer and the pass are thread bubbles too (v169's seal-in-the-bubble designs are gone), and
+     every one is live (`k169-live`, the one latest step) or settled (`k169-set`) */
+  const t1 = !!q?.role;
+  const live = t1 && !!q?.live;
+  const look = t1 ? lifeColours(b.status, b.side, b.kind).look : null;
   const style = b.tint || q ? ({ ...(b.tint ? { ["--bt" as string]: b.tint.fill, ["--be" as string]: b.tint.edge } : {}), ...(q?.vars ?? {}) } as React.CSSProperties) : undefined;
   const icon = b.side === "me" && b.viaIcon ? <i className="qc152-via" data-qc152="via-icon" data-via={b.viaIcon}>{VIA_ICON[b.viaIcon]}</i> : null;
   /* the stamp sits in the bubble's bottom-right corner; a hidden copy at the end of the last line keeps its room, so the
@@ -134,11 +142,13 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
   /* v164 (`wordsFirst`, the slide-in card only) — their words sit under the title, before what went; the stamp's room goes
      on whichever line is last */
   const ok = t1 && !!b.confirm;
+  /* L6 — the offer's headline and picture are the live offer's only; settled, it is one line like any other step */
+  const offerLive = live && q?.role === "offer";
   const tail = ok ? "ok" : b.sub ? "sub" : b.noteSub && !b.quote && !b.chips && !viaText ? "note" : b.wordsFirst ? (b.chips || viaText ? "r2" : b.quote ? "quote" : "r1") : b.quote ? "quote" : b.chips || viaText ? "r2" : "r1";
   const quote = b.quote ? <div className="qc152-qt" data-qc152="quote">“{b.quote}”{tail === "quote" ? room : null}</div> : null;
-  const roleCls = q?.role ? ` ${t1 ? `k169-t ${q.role === "past" ? "k169-was" : "k169-now"} ` : reply ? "k169-r " : ""}k169-${q.role}` : "";
+  const roleCls = t1 ? ` k169-t ${q!.role === "now" || q!.role === "nudge" ? "k169-now" : q!.role === "past" ? "k169-was" : ""} ${live ? "k169-live" : "k169-set"} k169-lk-${look} k169-${q!.role}` : "";
   return (
-    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${roleCls}`} data-k169-role={q?.role ?? undefined}>
+    <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${roleCls.replace(/ +/g, " ")}`} data-k169-role={q?.role ?? undefined} data-k169-life={t1 ? (live ? "live" : "settled") : undefined}>
       {/* thread v1: the agent's seal beside the bubble, the inbound marker on it */}
       {b.side === "them" ? <span className="qc152-av" data-k169={t1 ? "seal" : undefined} aria-hidden="true">{b.initials}{t1 ? <i className="k169-ab in" data-k169="marker" data-dir="in" aria-hidden="true" /> : null}</span> : null}
       <div className={`qc152-bx${b.tint ? " tinted" : ""}`} data-qc152="bubble" style={style}>
@@ -154,10 +164,10 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
           <div className="qc152-fq" data-qc152="follows"><i /><b>Following up</b><span>{b.follows}</span></div>
         ) : null}
         <div className="qc152-bw">
-          {t1 ? null : <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{reply ? <span className="k169-sl" data-k169="seal" aria-hidden="true">{b.initials}</span> : null}{StepGlyph({ status: b.status, kind: b.kind })}{q && q.role !== "pass" ? <i className={`k169-ab ${b.side === "me" ? "out" : "in"}`} data-k169="marker" data-dir={b.side === "me" ? "out" : "in"} aria-hidden="true" /> : null}</span>}
+          {t1 ? null : <span className={`qc152-g0${b.grey ? " grey" : ""}`} data-qc152="glyph">{StepGlyph({ status: b.status, kind: b.kind })}</span>}
           <div className="qc152-qx">
             <div className="qc152-r1">
-              {q?.role === "offer" ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}
+              {offerLive ? <b data-qc152="msg-title">Congratulations!<span className="k169-ot2">{b.title}</span></b> : <b data-qc152="msg-title">{b.title}</b>}
               {b.nth ? <span className="qc152-nth" data-qc152="nth">{b.nth}</span> : null}
               {b.draft ? <span className="qc152-drt" data-qc152="draft-mark">· draft</span> : null}
               {tail === "r1" ? room : null}
@@ -166,13 +176,14 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
             {b.wordsFirst ? quote : null}
             {b.chips || viaText ? <div className="qc152-r2">{b.chips}{viaText ? <em data-qc152="via">{viaText}</em> : null}{tail === "r2" ? room : null}</div> : null}
             {b.wordsFirst ? null : quote}
-            {q?.role === "offer" && b.stamp ? <div className="k169-odt" data-k169="offer-date">{b.stamp}</div> : null}
             {b.sub ? <div className="qc1522-sb" data-qc1522="sub">{b.sub}{tail === "sub" ? room : null}</div> : null}
-            {ok ? <div className="qc152-r2 k169-okr"><span className="k169-ok" data-k169="matches">{TICK_OK}Matches what they asked for</span>{room}</div> : null}
+            {ok && live ? <div className="qc152-r2 k169-okr"><span className="k169-ok" data-k169="matches">{TICK_OK}Matches what they asked for</span>{room}</div> : null}
+            {ok && !live ? <div className="k169-as" data-k169="as-asked">{TICK_AS}As asked</div> : null}
           </div>
         </div>
-        {ts ? <span className={`qc152-ts${t1 ? " k169-meta" : ""}`} data-qc152="msg-date">{ts}</span> : null}
-        {q?.role === "offer" ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
+        {/* L6 — the live offer's picture sits to the left of the tile */}
+        {offerLive ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
+        {ts ? <span className={`qc152-ts${t1 ? " k169-meta" : ""}`} data-qc152="msg-date" data-k169={live && look !== "pass" ? "tile" : undefined}>{ts}</span> : null}
         {b.mark}
         {b.after}
       </div>

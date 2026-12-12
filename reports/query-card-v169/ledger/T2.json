@@ -52,22 +52,22 @@
  {
   "name": "offer: no airmail edge and no postmark",
   "ok": true,
-  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"rot\":\"-1.5deg\"}]"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Partial Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Partial Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Full Requested\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"Full Sent\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"-1.2deg\"}]"
  },
  {
-  "name": "offer: the offer keeps its own card and nothing tilts into focus",
+  "name": "offer: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"Offer\",\"offer\",\"-1.5deg\"]]"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Partial Requested\",\"past\",\"none\"],[\"Partial Sent\",\"past\",\"none\"],[\"Full Requested\",\"past\",\"none\"],[\"Full Sent\",\"past\",\"none\"],[\"Offer\",\"offer\",\"-1.2deg\"]]"
  },
  {
   "name": "told: no airmail edge and no postmark",
   "ok": true,
-  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"0px\",\"pm\":false,\"rot\":\"-1.5deg\"},{\"side\":\"me\",\"status\":\"told\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
+  "got": "[{\"side\":\"me\",\"status\":\"Queried\",\"role\":\"past\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"them\",\"status\":\"Offer\",\"role\":\"offer\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"none\"},{\"side\":\"me\",\"status\":\"told\",\"role\":\"now\",\"air\":false,\"border\":\"1px\",\"pm\":false,\"rot\":\"1.2deg\"}]"
  },
  {
   "name": "told: the newest full step alone is tilted, 1.2deg its way",
   "ok": true,
-  "got": "[[\"Queried\",\"past\",\"none\"],[\"Offer\",\"offer\",\"-1.5deg\"],[\"told\",\"now\",\"1.2deg\"]]"
+  "got": "[[\"Queried\",\"past\",\"none\"],[\"Offer\",\"offer\",\"none\"],[\"told\",\"now\",\"1.2deg\"]]"
  },
  {
   "name": "long: no airmail edge and no postmark",

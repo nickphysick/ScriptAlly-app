@@ -8,7 +8,7 @@
  * ⚠️ THE MARKS ARE StatusDot'S DRAWINGS AS THE CARD DRAWS THEM, copied from the ref (the public pages load their own
  * bundle and do not pull in the app's status component). Strings, not JSX: the story redraws the track as it plays.
  */
-import { STAGE_COLOURS, lightBand, quietBackground, statusBand } from "../lib/stageColours";
+import { STAGE_COLOURS, lifeColours, quietBackground, statusBand, type LifeColours } from "../lib/stageColours";
 import { QueryStatus } from "../types";
 import type { MaterialIconKind } from "../lib/materialIcon";
 
@@ -85,27 +85,29 @@ export interface TrackMessage {
   /** `kind` is the app's icon for the material; the full manuscript has none (`materialIconKind`). */
   chips: readonly { kind: MaterialIconKind | null; text: string }[];
   /** The agent's bubble: the status's requested shade, and the stage's edge. The writer's stay paper. */
-  tint?: { fill: string; edge: string; soft: string };
-  /** Query card thread v1.1 (C4): your message, when it is the newest, fills with its status's soft band (the app's
-   *  `softBand`, lib/stageColours `lightBand`) and takes a hairline in the stage's edge colour */
-  sent?: { band: string; edge: string };
+  tint?: { fill: string; edge: string };
+  /** Thread lifecycle v2 (L3, the desk card): the colours the step is drawn in live and settled — the app's own
+   *  lib/qcard169 `lifeColours`, with the landing's paper */
+  life: LifeColours;
 }
 /** One beat: the day it lands on, the stage it moves to, and (unless the query only went quiet) its message. */
 export interface TrackBeat { day: number; stage: Exclude<TrackStage, "passed">; later?: string; press?: boolean; msg?: TrackMessage }
-const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge, soft: STAGE_COLOURS[s].tint });
-/** a send of yours: its status's soft band and its stage's edge (a nudge reads as Queried, as the app's card does) */
-const yours = (st: QueryStatus, s: "queried" | "partial" | "full") => ({ band: lightBand(st), edge: STAGE_COLOURS[s].edge });
+const requested = (s: "partial" | "full") => ({ fill: STAGE_COLOURS[s].bandRequested, edge: STAGE_COLOURS[s].edge });
+/** the landing's paper, for your live step (the app's is --sp-cream) */
+export const LANDING_PAPER = "var(--mk-cream)";
+/** a step's live and settled colours, as the app's card draws them (a nudge reads as Queried, as the app's card does) */
+const life = (st: QueryStatus, side: "me" | "them", kind: "nudge" | null = null) => lifeColours(st, side, kind, LANDING_PAPER);
 export const TRACK_STORY: readonly TrackBeat[] = [
   { day: 1, stage: "queried", msg: { side: "me", glyph: MARK.ring(22), title: "You sent Eleanor your query", date: "2 Apr",
-    chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }], sent: yours(QueryStatus.QUERIED, "queried") } },
+    chips: [{ kind: "letter", text: "Query letter" }, { kind: "synopsis", text: "Synopsis" }, { kind: "pages", text: "First 10 pages" }], life: life(QueryStatus.QUERIED, "me") } },
   { day: 37, stage: "partialRequested", later: "36 days later", msg: { side: "them", glyph: MARK.half(22, true), title: "Eleanor asked for a partial", date: "8 May",
-    chips: [{ kind: "chapters", text: "First 3 chapters" }], tint: requested("partial") } },
+    chips: [{ kind: "chapters", text: "First 3 chapters" }], tint: requested("partial"), life: life(QueryStatus.PARTIAL_REQUESTED, "them") } },
   { day: 39, stage: "partialSent", later: "2 days later", press: true, msg: { side: "me", glyph: MARK.half(22), title: "You sent Eleanor the partial", date: "10 May",
-    chips: [{ kind: "chapters", text: "First 3 chapters" }], sent: yours(QueryStatus.PARTIAL_SENT, "partial") } },
+    chips: [{ kind: "chapters", text: "First 3 chapters" }], life: life(QueryStatus.PARTIAL_SENT, "me") } },
   { day: 97, stage: "quiet" },
-  { day: 97, stage: "nudged", later: "58 days later", press: true, msg: { side: "me", glyph: MARK.nudge(22), title: "You nudged Eleanor", date: "7 Jul", chips: [], sent: yours(QueryStatus.QUERIED, "queried") } },
+  { day: 97, stage: "nudged", later: "58 days later", press: true, msg: { side: "me", glyph: MARK.nudge(22), title: "You nudged Eleanor", date: "7 Jul", chips: [], life: life(QueryStatus.QUERIED, "me", "nudge") } },
   { day: 110, stage: "fullRequested", later: "13 days later", msg: { side: "them", glyph: MARK.full(22, true), title: "Eleanor asked for your full manuscript", date: "20 Jul",
-    quote: "“Loved the first three chapters. Please send the rest when you can.”", chips: [{ kind: null, text: "Full manuscript" }], tint: requested("full") } },
+    quote: "“Loved the first three chapters. Please send the rest when you can.”", chips: [{ kind: null, text: "Full manuscript" }], tint: requested("full"), life: life(QueryStatus.FULL_REQUESTED, "them") } },
 ];
 /** Query card thread v1 (the app's lib/sendMatch, by the card's own words): a message of yours that sends what the agent's
  *  most recent message before it asked for, the same items and nothing else, carries "Matches what they asked for".

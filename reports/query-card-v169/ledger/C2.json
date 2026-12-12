@@ -32,7 +32,7 @@
  {
   "name": "partial: the line beneath, only where it is pending",
   "ok": true,
-  "got": "[\"Greg asked for these on 9 Jul. They’ll move up once you mark the partial sent.\"]"
+  "got": "[\"Greg asked for these on 10 Jul. They’ll move up once you mark the partial sent.\"]"
  },
  {
   "name": "partial: the tab's count",
@@ -52,7 +52,7 @@
  {
   "name": "full: the line beneath, only where it is pending",
   "ok": true,
-  "got": "[\"Greg asked for this on 2 Dec. It’ll move up once you mark the full sent.\"]"
+  "got": "[\"Greg asked for this on 3 Dec. It’ll move up once you mark the full sent.\"]"
  },
  {
   "name": "full: the tab's count",
@@ -132,7 +132,7 @@
  {
   "name": "rr: the line beneath, only where it is pending",
   "ok": true,
-  "got": "[\"Rhea asked for the revision on 21 Nov. It’ll move up once you mark the revision sent.\"]"
+  "got": "[\"Rhea asked for the revision on 22 Nov. It’ll move up once you mark the revision sent.\"]"
  },
  {
   "name": "rr: the tab's count",

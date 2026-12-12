@@ -7,7 +7,7 @@
  * tab draws a status in. The card (QcCard152 and its tabs) draws it; nothing here writes.
  */
 import { QueryStatus } from "../types";
-import { STAGE_COLOURS, lightBand, stageOf, type Stage } from "./stageColours";
+import { STAGE_COLOURS, lifeColours, lightBand, stageOf, type Stage } from "./stageColours";
 import { formatDate } from "./dates";
 import { slipDir, type SlipDir } from "./qc153";
 import { dayLabel, heardWhat, sideOf, type MatGroup, type ThreadItem, type ThreadStepIn } from "./qcThread152";
@@ -50,6 +50,12 @@ export const softOf = (stage: Stage): string => (stage === "offer" ? STAGE_COLOU
 export const slipVars = (status: QueryStatus | string): Record<string, string> => {
   const c = STAGE_COLOURS[stageOf(status)];
   return { "--sb": c.tint, "--sx": c.edge };
+};
+
+/** Thread lifecycle v2 (L3) — a step's live and settled colours (lib/stageColours lifeColours) as the custom properties the thread's CSS reads (`--lt`, `--lk`, `--li`, `--lr`, `--le`, `--lp`) */
+export const lifeVars = (status: QueryStatus | string | null, side: "me" | "them", kind: string | null): Record<string, string> => {
+  const c = lifeColours(status, side, kind);
+  return { "--lt": c.tile, "--lk": c.block, "--li": c.inside, "--lr": c.rest, "--le": c.edge, ...(c.path ? { "--lp": c.path } : {}) };
 };
 
 /** how far the wait has run, 0–1, or null when nothing says when a reply is due */

@@ -1,0 +1,62 @@
+[
+ {
+  "status": "Queried",
+  "tileToken": "#e0d2bb",
+  "tile": "rgb(224, 210, 187)",
+  "blockToken": "#e0d2bb at 75%",
+  "block": "rgb(232, 221, 204)",
+  "inside": "rgb(245, 241, 235)",
+  "insideToken": "var(--sp-cream)",
+  "path": null
+ },
+ {
+  "status": "Partial Requested",
+  "tileToken": "#e2b09c",
+  "tile": "rgb(226, 176, 156)",
+  "blockToken": "#e2b09c at 75%",
+  "block": "rgb(233, 196, 181)",
+  "inside": "rgb(249, 240, 236)",
+  "insideToken": "#f9f0ec",
+  "path": "rgb(226, 176, 156) 2px"
+ },
+ {
+  "status": "Partial Sent",
+  "tileToken": "#ebb0ae",
+  "tile": "rgb(235, 176, 174)",
+  "blockToken": "#ebb0ae at 75%",
+  "block": "rgb(240, 196, 194)",
+  "inside": "rgb(245, 241, 235)",
+  "insideToken": "var(--sp-cream)",
+  "path": "rgb(235, 176, 174) 2px"
+ },
+ {
+  "status": "Full Requested",
+  "tileToken": "#9fb3c8",
+  "tile": "rgb(159, 179, 200)",
+  "blockToken": "#9fb3c8 at 75%",
+  "block": "rgb(183, 198, 214)",
+  "inside": "rgb(239, 243, 247)",
+  "insideToken": "#eff3f7",
+  "path": "rgb(159, 179, 200) 2px"
+ },
+ {
+  "status": "Full Sent",
+  "tileToken": "#b9c9da",
+  "tile": "rgb(185, 201, 218)",
+  "blockToken": "#b9c9da at 75%",
+  "block": "rgb(203, 215, 227)",
+  "inside": "rgb(245, 241, 235)",
+  "insideToken": "var(--sp-cream)",
+  "path": "rgb(185, 201, 218) 2px"
+ },
+ {
+  "status": "Offer",
+  "tileToken": "#e4e8ee",
+  "tile": "rgb(228, 232, 238)",
+  "blockToken": "#2a3a52 at 75%",
+  "block": "rgb(95, 107, 125)",
+  "inside": "rgb(255, 255, 255)",
+  "insideToken": "#fff",
+  "path": "rgb(42, 58, 82) 2px"
+ }
+]
