@@ -647,8 +647,10 @@
   box-shadow: 0 0 0 1px rgba(28, 19, 15, .08), 0 22px 40px -28px rgba(28, 19, 15, .45);
 }
 .mov .mov-msc > .mov-ov { margin: 20px 0 0; }
-.mov .mov-msc + .mov-jr { padding-top: 0; }
-.mov .mov-msc + .mov-jr .mov-jr-h { margin-top: 16px; }
+/* 56px from the card to "How everything comes together": the card's 40 + this 16 of padding. Padding, not the
+   heading's margin — a margin here collapsed into the card's 40 and measured 40 (MFX2 O). */
+.mov .mov-msc + .mov-jr { padding-top: 16px; }
+.mov .mov-msc + .mov-jr .mov-jr-h { margin-top: 0; }
 .mov .mov-msc-t { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; }
 .mov .mov-msc-cv {
   box-sizing: border-box; flex: none; width: 86px; height: 112px; display: grid; place-items: center; padding: 8px;
