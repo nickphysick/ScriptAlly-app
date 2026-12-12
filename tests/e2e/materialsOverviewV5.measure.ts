@@ -8,7 +8,8 @@
  * Up and running is the harness's seed-ms-1 (52 queries); day one is cv25-ms-empty (a manuscript, no queries).
  *   R  at 1288 and 1680: seven rows in order; Versions and Comparable titles indented with their elbow lines; list and
  *      sidebar tops level, 20px apart, the sidebar 372 wide; no sideways scroll; each row lands where it should (a
- *      Materials shelf open, `data-open="1"`, and its top in view); Response rate lists nothing under five queries.
+ *      Materials type's tab selected and its panel showing, its top in view — Materials tabs v1; it read the fold's
+ *      `data-open` until then); Response rate lists nothing under five queries.
  *   N  at 1100: the sidebar beneath the list, at the list's width.
  *   D  day one: no sidebar, no blush line; the add links and the dashes.
  * EVERY CHECK IS SHOWN TO FAIL FIRST: each is a pure function of a reading, and each is also run once on a reading taken
@@ -195,7 +196,8 @@ test("R · up and running at 1288 and 1680", async ({ page }) => {
           while (sc && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
           const v = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
           const b = el.getBoundingClientRect();
-          return { open: el.dataset.open, top: b.top, vTop: v.top, vBottom: v.bottom };
+          const tab = document.getElementById(el.getAttribute("aria-labelledby") ?? "");
+          return { open: !el.hidden && el.dataset.sel === "1" && tab?.getAttribute("aria-selected") === "true" ? "1" : "0", top: b.top, vTop: v.top, vBottom: v.bottom };
         }, SHELF[key]);
         const landed = (p: string, s: typeof sh) => at.startsWith(`/materials/library#${p}`) && !!s && s.open === "1" && s.top >= s.vTop - 1 && s.top < s.vBottom - 40;
         check(`R ${key} → the Materials page, its shelf open and in view ${k}`, landed(SHELF[key], sh), { at, sh });

@@ -61,7 +61,7 @@ export const SupplementaryShelf: React.FC<{ shelf: ShelfHost }> = ({ shelf }) =>
 
   return (
     <>
-    <Shelf k="supplementary" count={ready ? extras.length : null} open={shelf.open} onToggle={shelf.onToggle}>
+    <Shelf k="supplementary" count={ready ? extras.length : null}>
       {/* Materials fixes v2 (A4): the grid ends with the ghost add card; with nothing saved it shows the card alone */}
       {ready ? (
         <ShelfGrid label="Your supplementary materials" add={{ k: "supplementary", onAdd: () => setDrawer({ m: "new" }) }}>

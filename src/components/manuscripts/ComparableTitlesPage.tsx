@@ -673,7 +673,7 @@ export const ComparableTitlesPage: React.FC<{
   if (shelf) {
     return (
       <>
-        <Shelf k="comps" count={loading ? null : comps.length} open={shelf.open} onToggle={shelf.onToggle}
+        <Shelf k="comps" count={loading ? null : comps.length}
           headExtra={<ShelfLink probe="how" onClick={() => setHow(true)}>{HOW_IT_WORKS}</ShelfLink>}>
           {/* the old page's notice (a sent letter with no comps recorded), at the top of the shelf, in the letters notice's form */}
           {listed && notice ? (

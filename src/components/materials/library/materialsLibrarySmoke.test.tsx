@@ -2,9 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Smoke — `/materials/library` (Materials shelves v1). The populated page (letters, comps, synopses and supplementary
- * materials on one book) and day one (nothing yet). Words and structure only; appearance is the measure's
- * (tests/e2e/materialsShelves.measure.ts).
+ * Smoke — `/materials/library` (Materials shelves v1; tabs since Materials tabs v1). The populated page (letters, comps,
+ * synopses and supplementary materials on one book) and day one (nothing yet), on each tab. Words and structure only;
+ * the tabs' counts arrive by effect, so they are the measure's (tests/e2e/materialsTabs.measure.ts), as is appearance.
  */
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
@@ -57,12 +57,16 @@ const populated = () => ({
   ],
   queries: [Q("q1", QueryStatus.FULL_REQUESTED, { sentHow: "individual", sentVersions: ["l1", "s1"] })],
 });
-const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={["/materials/library"]}><MaterialsLibraryPage active /></MemoryRouter>);
+const render = (at = "/materials/library") => renderToStaticMarkup(<MemoryRouter initialEntries={[at]}><MaterialsLibraryPage active /></MemoryRouter>);
+const KEYS = ["letters", "comps", "synopses", "supplementary"] as const;
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-const counts = (h: string) => [...h.matchAll(/data-msh="shelf" data-k="([a-z]+)"[\s\S]*?data-msh="count">([^<]*)</g)].map((m) => [m[1], m[2]]);
+const tabs = (h: string) => [...h.matchAll(/role="tab" id="msh-tab-([a-z]+)" aria-controls="shelf-\1" aria-selected="(true|false)" tabindex="(-?\d)"/g)].map((m) => [m[1], m[2], m[3]]);
+const panels = (h: string) => [...h.matchAll(/<section class="msh-shelf" id="shelf-([a-z]+)" role="tabpanel" aria-labelledby="msh-tab-\1"( hidden="")? data-msh="shelf" data-k="\1" data-sel="([01])">/g)].map((m) => [m[1], !!m[2], m[3]]);
+const cardsOf = (h: string) => [...h.matchAll(/data-msh="card" data-k="([a-z]+)" data-id="([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+const ghosts = (h: string) => [...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1]);
 
 describe("/materials/library renders", () => {
-  it("populated: the plain header and four shelves in order, each with its count and add button", () => {
+  it("populated: the plain header, then a tablist of the four types in order, Query letters selected with no hash", () => {
     state.data = populated();
     const h = render(), t = text(h);
     expect(h.match(/<h1\b/g)).toHaveLength(1);
@@ -70,17 +74,44 @@ describe("/materials/library renders", () => {
     expect(t).toContain("Your query letters, comparable titles, synopses and supplementary materials, kept by type");
     expect(h).toContain('data-msh="add-material"');
     expect(t).toContain("+ Add material");
-    /* live letters, every comp, live synopses, every supplementary material */
-    expect(counts(h)).toEqual([["letters", "2"], ["comps", "2"], ["synopses", "1"], ["supplementary", "2"]]);
-    for (const w of ["Query letters", "Comparable titles", "Synopses", "Supplementary materials", "New letter", "Add a comparable title", "New synopsis", "Add supplementary material"]) expect(t).toContain(w);
-    expect([...h.matchAll(/data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
-    expect(t).toContain("Every letter you’ve sent out, with the comparable titles each one mentions.");
+    expect(h).toMatch(/class="msh-tabs" role="tablist" aria-label="Material type" data-msh="tabs"/);
+    /* the tab bar sits after the header and before the first panel */
+    expect(h.indexOf('data-msh="header"')).toBeLessThan(h.indexOf('data-msh="tabs"'));
+    expect(h.indexOf('data-msh="tabs"')).toBeLessThan(h.indexOf('data-msh="shelf"'));
+    expect(tabs(h)).toEqual([["letters", "true", "0"], ["comps", "false", "-1"], ["synopses", "false", "-1"], ["supplementary", "false", "-1"]]);
+    expect([...h.matchAll(/class="msh-tab-n">([^<]+)</g)].map((m) => m[1])).toEqual(["Query letters", "Comparable titles", "Synopses", "Supplementary materials"]);
+    /* each tab carries its type's icon */
+    expect([...h.matchAll(/data-msh="tab" data-k="[a-z]+"><svg/g)]).toHaveLength(4);
+    expect(panels(h)).toEqual([["letters", false, "1"], ["comps", true, "0"], ["synopses", true, "0"], ["supplementary", true, "0"]]);
   });
-  it("populated: the cards, with their own pages' figures; nothing open until a card is chosen", () => {
+  it("no shelf heading, count circle or fold is left", () => {
     state.data = populated();
-    const h = render(), t = text(h);
-    const cards = [...h.matchAll(/data-msh="card" data-k="([a-z]+)" data-id="([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
-    expect(cards).toEqual(["letters:l2", "letters:l1", "comps:c1", "comps:c2", "synopses:s1", "supplementary:x1", "supplementary:x2"]);
+    const h = render();
+    for (const gone of ['data-msh="fold"', 'data-msh="shelf-head"', 'data-msh="count"', "msh-chev", "msh-cnt", "aria-expanded=\"true\" aria-controls=\"msh-body"]) expect(h).not.toContain(gone);
+    expect(h).not.toMatch(/<h2\b[^>]*msh-h2/);
+  });
+  it("only the selected type is on the page: its purpose line, its cards, its ghost card last — for each hash", () => {
+    state.data = populated();
+    const want: Record<(typeof KEYS)[number], string[]> = {
+      letters: ["letters:l2", "letters:l1"], comps: ["comps:c1", "comps:c2"], synopses: ["synopses:s1"], supplementary: ["supplementary:x1", "supplementary:x2"],
+    };
+    for (const k of KEYS) {
+      const h = render(`/materials/library#${k}`);
+      expect(tabs(h).filter((x) => x[1] === "true").map((x) => x[0]), k).toEqual([k]);
+      expect(panels(h).filter((x) => !x[1]).map((x) => x[0]), k).toEqual([k]);
+      expect(cardsOf(h), k).toEqual(want[k]);
+      expect(ghosts(h), k).toEqual([k]);
+      expect(h.match(/data-msh="what"/g), k).toHaveLength(1);
+      /* the ghost card is the last thing in its grid: nothing but closing tags after it */
+      const i = h.indexOf(`class="msh-ghost" data-msh="add" data-k="${k}"`);
+      expect(h.slice(i, h.indexOf("</div>", h.indexOf("</button>", i)) + 6).match(/data-msh="card"/g), k).toBeNull();
+    }
+    expect(text(render())).toContain("Every letter you’ve sent out, with the comparable titles each one mentions.");
+    expect(text(render("/materials/library#comps"))).toContain("How it works");
+  });
+  it("populated: the cards keep their own pages' figures; nothing open until a card is chosen", () => {
+    state.data = populated();
+    const t = KEYS.map((k) => text(render(`/materials/library#${k}`))).join(" ");
     expect(t).toContain("1 query · 1 asked for more");
     expect(t).toContain("Mentions The Salt Path");
     expect(t).toContain("No comparable titles in this one");
@@ -93,41 +124,24 @@ describe("/materials/library renders", () => {
     expect(t).toContain("Author bio · 0 words");
     expect(t).toContain("Author bio · 5 words");
     expect(t).toContain("Not in a package yet · not sent yet");
-    expect(h).not.toContain('aria-pressed="true"');
-    expect(h).not.toContain('data-msh="open"');
+    for (const k of KEYS) {
+      const h = render(`/materials/library#${k}`);
+      expect(h).not.toContain('aria-pressed="true"');
+      expect(h).not.toContain('data-msh="open"');
+    }
   });
-  it("day one: four shelves, each with nothing on it", () => {
+  it("day one: each type shows its purpose line and the ghost card alone", () => {
     state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
-    const h = render();
-    expect(counts(h)).toEqual([["letters", "0"], ["comps", "0"], ["synopses", "0"], ["supplementary", "0"]]);
+    for (const k of KEYS) {
+      const h = render(`/materials/library#${k}`);
+      expect(ghosts(h), k).toEqual([k]);
+      expect(h, k).not.toContain('data-msh="card"');
+      expect(h, k).toContain('data-msh="what"');
+    }
   });
   it("is a routed workspace page", () => {
     expect([...WORKSPACE_PATHS]).toContain("/materials/library");
     expect([...WORKSPACE_SHELL_PATHS]).toContain("/materials/library");
-  });
-});
-
-// ── A4 ── Materials fixes v2: the add is the grid's last card, never in the heading
-describe("materials fixes v2 — the ghost add card (A4)", () => {
-  const grids = (h: string) => [...h.matchAll(/data-msh="grid">([\s\S]*?)<\/div><\/div>/g)];
-  it("each shelf's live grid ends with its ghost card, in shelf order; no heading holds an add button", () => {
-    state.data = populated();
-    const h = render();
-    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
-    for (const m of h.matchAll(/data-msh="shelf-head">([\s\S]*?)<\/div>/g)) expect(m[1]).not.toContain('data-msh="add"');
-    /* the ghost card is the last thing in its grid: nothing but closing tags after it */
-    for (const k of ["letters", "comps", "synopses", "supplementary"]) {
-      const i = h.indexOf(`class="msh-ghost" data-msh="add" data-k="${k}"`);
-      const after = h.slice(i, h.indexOf("</div>", h.indexOf("</button>", i)) + 6);
-      expect(after.match(/data-msh="card"/g), k).toBeNull();
-    }
-    expect(grids(h).length).toBeGreaterThan(0);
-  });
-  it("an empty shelf shows the ghost card alone", () => {
-    state.data = { ...base(), manuscripts: [MS()], versions: [], queries: [] };
-    const h = render();
-    expect([...h.matchAll(/class="msh-ghost" data-msh="add" data-k="([a-z]+)"/g)].map((m) => m[1])).toEqual(["letters", "comps", "synopses", "supplementary"]);
-    expect(h).not.toContain('data-msh="card"');
   });
 });
 

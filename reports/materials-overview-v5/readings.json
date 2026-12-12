@@ -98,7 +98,7 @@
   {
    "lock": "R letters → the Materials page, its shelf open and in view @1288",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":121.5,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "SHAM shelf landing (expecting the synopses shelf) (must read red)",
@@ -108,17 +108,17 @@
   {
    "lock": "R comps: nothing saved, so its add journey opens (/materials/library?new=comps) @1288",
    "ok": true,
-   "detail": "[\"/materials/library?new=comps\",\"/materials/library\"]"
+   "detail": "[\"/materials/library?new=comps\",\"/materials/library#comps\",\"/materials/library?new=comps#comps\",\"/materials/library#comps\"]"
   },
   {
    "lock": "R synopsis → the Materials page, its shelf open and in view @1288",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":231.34375,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "R extras → the Materials page, its shelf open and in view @1288",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":514.640625,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "R packages → /queries/packages @1288",
@@ -183,22 +183,22 @@
   {
    "lock": "R letters → the Materials page, its shelf open and in view @1680",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":121.5,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#letters\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "R comps: nothing saved, so its add journey opens (/materials/library?new=comps) @1680",
    "ok": true,
-   "detail": "[\"/materials/library?new=comps\",\"/materials/library\"]"
+   "detail": "[\"/materials/library?new=comps\",\"/materials/library#comps\",\"/materials/library?new=comps#comps\",\"/materials/library#comps\"]"
   },
   {
    "lock": "R synopsis → the Materials page, its shelf open and in view @1680",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":210.546875,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#synopses\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "R extras → the Materials page, its shelf open and in view @1680",
    "ok": true,
-   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":514.140625,\"vTop\":106,\"vBottom\":992}}"
+   "detail": "{\"at\":\"/materials/library#supplementary\",\"sh\":{\"open\":\"1\",\"top\":346.5,\"vTop\":106,\"vBottom\":992}}"
   },
   {
    "lock": "R packages → /queries/packages @1680",

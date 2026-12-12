@@ -562,7 +562,7 @@ export const QueryLettersPage: React.FC<{ active?: boolean; shelf?: ShelfHost }>
   if (shelf) {
     return (
       <>
-        <Shelf k="letters" count={loading ? null : n} open={shelf.open} onToggle={shelf.onToggle}>
+        <Shelf k="letters" count={loading ? null : n}>
           {/* the old page's notice for sent queries with no letter recorded, at the top of the shelf */}
           {!loading && notice ? (
             <div className="ql7-nq" data-ql7="notice" data-n={noLetter}>

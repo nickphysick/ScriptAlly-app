@@ -1,7 +1,8 @@
 /*
  * Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, the Materials tab) — the page and its shelves.
- * Sizes and colours are the reference's (`.sheet`, `.mh`, `.shelf`, `.sh`, `.sh-b`, `.cnt`, `.chev`, `.b2`, `.grid`,
- * `.vr`, `.li`, `.use`, `.seg`, `.lnk`). The page's plain header is shell/PlainPageHeader (`.pph`) since Materials fixes v2.
+ * Sizes and colours are the reference's (`.sheet`, `.mh`, `.shelf`, `.b2`, `.grid`, `.vr`, `.li`, `.use`, `.seg`, `.lnk`).
+ * Since Materials tabs v1 (12 Dec; design-refs/materials-overview-v5, the Materials tab): the ref's `.mtab` tab bar and
+ * `.shelf.tabd` panel; the shelf headings, count circles and fold chevrons (`.sh`, `.sh-b`, `.cnt`, `.chev`) are gone. The page's plain header is shell/PlainPageHeader (`.pph`) since Materials fixes v2.
  * ⚠️ BRAND FONTS: brand.tsx forces h1/h2/h3 and bare spans with !important, so the heading and every span that sets a
  *    face here names it with !important under two classes.
  */
@@ -19,25 +20,31 @@
 .msh .msh-pick svg { width: 18px; height: 18px; flex: none; color: var(--sp-anthracite); }
 .msh .msh-pick b { font: inherit !important; }
 
-/* a shelf */
-/* A3: 48px above and below the hairline between shelves; none above the first */
-.msh .msh-shelf { padding: 48px 0; border-top: 1px solid #d8cfc2; scroll-margin-top: 16px; }
-.msh .pph + .msh-shelf { border-top: 0; padding-top: 0; }
-/* the last shelf's 48px would sit over the footer's own room */
-.msh .msh-shelf:last-of-type { padding-bottom: 0; }
-/* nothing inside a shelf adds its own bottom margin to the 48px */
-.msh .msh-shelf > :last-child, .msh .msh-body > :last-child { margin-bottom: 0; }
-.msh .msh-sh { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 0; }
-/* A2: the shelf headings in bold serif (Source Serif 4, 600, 24px); the count circle 30px with a 15px serif figure */
-.msh .msh-h2.msh-h2 { margin: 0; font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; color: var(--sp-ink) !important; }
-.msh .msh-sh-b { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 48px; cursor: pointer; border-radius: 10px; }
-.msh .msh-sh-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 4px; }
-.msh .msh-sh-b .msh-name.msh-name { font: 600 24px/1.2 var(--sp-serif) !important; letter-spacing: 0 !important; }
-.msh .msh-cnt.msh-cnt { flex: none; box-sizing: border-box; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; display: grid; place-items: center; background: var(--sp-anthracite); color: #f4eee5; font: 600 15px/1 var(--sp-serif) !important; letter-spacing: 0 !important; }
-.msh .msh-chev { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--sp-anthracite); box-shadow: inset 0 0 0 1.5px rgba(42, 58, 82, .3); background: #fff; transition: transform .15s; }
-.msh .msh-chev svg { width: 15px; height: 15px; }
-.msh .msh-sh-b:hover .msh-chev { background: var(--sp-anthracite); color: #fff; box-shadow: none; }
-.msh .msh-sh-b[aria-expanded="false"] .msh-chev { transform: rotate(-90deg); }
+/* Materials tabs v1 — the tab bar (the ref's `.mtab`): 34 below the header (its 40 less the ref's 6), a 1px hairline,
+   34 to the panel. Each tab 52 tall; its label may wrap to two lines to let the four fit (as the ref does at 1288);
+   narrower than that, the bar scrolls sideways within itself and the page never does. */
+.msh .msh-tabs {
+  display: flex; gap: 6px; margin: -6px 0 34px; padding: 0; border-bottom: 1px solid #d8cfc2;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+}
+.msh .msh-tabs [role="tab"] {
+  flex: 0 1 auto; display: inline-flex; align-items: center; gap: 10px; height: 52px; margin: 0; padding: 0 18px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; cursor: pointer; color: #5b4f47;
+  font: 600 17px/1 var(--sp-serif) !important; letter-spacing: 0 !important; text-align: center;
+}
+.msh .msh-tabs .msh-tab-n.msh-tab-n { font: inherit !important; }
+.msh .msh-tabs [role="tab"] svg { flex: none; width: 17px; height: 17px; }
+.msh .msh-tabs [role="tab"] b { flex: none; font: 600 14px/1 var(--sp-serif) !important; padding: 4px 8px; border-radius: 9px; background: rgba(28, 19, 15, .08); color: inherit; }
+.msh .msh-tabs [role="tab"][aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); cursor: default; }
+.msh .msh-tabs [role="tab"][aria-selected="true"] b { background: var(--sp-anthracite); color: #f4eee5; }
+.msh .msh-tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--sp-ink); }
+.msh .msh-tabs [role="tab"]:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: -2px; border-radius: 6px 6px 0 0; }
+/* the panel (the ref's `.shelf.tabd`): no rule, no padding; the line saying what the type is for 20 above its cards */
+.msh .msh-shelf { padding: 0; border: 0; }
+.msh .msh-shelf[hidden] { display: none; }
+.msh .msh-body > :last-child { margin-bottom: 0; }
+.msh .msh-what { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 20px; }
+.msh .msh-what .msh-sh-p { margin: 0; }
 /* A4: the ghost add card, last in each grid and the height of its row */
 .msh .msh-ghost {
   box-sizing: border-box; align-self: stretch; display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0;
@@ -53,7 +60,7 @@
 .msh .msh-ghost:hover { border-color: var(--sp-anthracite); background: rgba(255, 255, 255, .55); }
 .msh .msh-ghost:hover .msh-ghost-c { border-color: var(--sp-anthracite); background: var(--sp-anthracite); color: #fff; }
 .msh .msh-ghost:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 3px; border-color: var(--sp-anthracite); }
-.msh .msh-sh-p { max-width: 720px; margin: 6px 0 18px; font: 400 17px/1.5 var(--sp-serif); color: #5b4f47; }
+.msh .msh-sh-p { max-width: 720px; margin: 0; font: 400 17px/1.5 var(--sp-serif); color: #5b4f47; }
 .msh .msh-lnk { padding: 0; border: 0; background: none; color: var(--sp-anthracite); font: 400 15px/1.5 var(--sp-serif); text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(42, 58, 82, .4); min-height: 28px; cursor: pointer; }
 .msh .msh-lnk:hover { text-decoration-color: var(--sp-anthracite); }
 .msh .msh-foot { margin-top: 14px; }

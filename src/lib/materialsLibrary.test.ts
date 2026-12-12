@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  ADD_MENU, LIBRARY_PATH, compByLine, compCardExtra, letterCardExtra, letterCardSub, synCardExtra, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, HEADER_LINE, libraryRedirectFor, shelfOfHash, shelfPath, shutShelvesOf, shutWrite,
+  ADD_MENU, LIBRARY_PATH, compByLine, compCardExtra, letterCardExtra, letterCardSub, synCardExtra, SHELF_ADD, SHELF_NAME, SHELF_WHAT, SHELVES, HEADER_LINE, libraryRedirectFor, shelfOfHash, shelfPath, shelfTabStep, shelfTabId, shelfPanelId, DEFAULT_SHELF,
 } from "./materialsLibrary";
 import { byLine57 } from "../components/manuscripts/comps57/CompCard57";
 
@@ -19,10 +19,15 @@ describe("the Materials page", () => {
     expect(SHELVES.map((k) => ADD_MENU[k])).toHaveLength(4);
     expect(HEADER_LINE).toBe("Your query letters, comparable titles, synopses and supplementary materials, kept by type");
   });
-  it("remembers the shelves folded shut per writer, as one leaf of todoPrefs (total reader)", () => {
-    expect([...shutShelvesOf(null)]).toEqual([]);
-    expect([...shutShelvesOf({ todoPrefs: { materials: { shut: ["comps", "nonsense", 4] } } } as never)]).toEqual(["comps"]);
-    expect(shutWrite(new Set(["supplementary", "letters"]))).toEqual({ "todoPrefs.materials.shut": ["letters", "supplementary"] });
+  it("tabs: Query letters by default; Left and Right wrap, Home and End go to the ends; a tab names its panel", () => {
+    expect(DEFAULT_SHELF).toBe("letters");
+    expect(shelfTabStep("letters", "ArrowRight")).toBe("comps");
+    expect(shelfTabStep("supplementary", "ArrowRight")).toBe("letters");
+    expect(shelfTabStep("letters", "ArrowLeft")).toBe("supplementary");
+    expect(shelfTabStep("synopses", "Home")).toBe("letters");
+    expect(shelfTabStep("comps", "End")).toBe("supplementary");
+    expect(shelfTabStep("comps", "ArrowDown")).toBeNull();
+    expect([shelfTabId("comps"), shelfPanelId("comps")]).toEqual(["msh-tab-comps", "shelf-comps"]);
   });
   it("reads a shelf from the hash", () => {
     expect(shelfOfHash("#letters")).toBe("letters");

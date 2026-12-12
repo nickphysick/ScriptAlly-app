@@ -3,15 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, the Materials tab; brief 2) — ONE Materials page at
- * `/materials/library`, four shelves that fold: Query letters, Comparable titles, Synopses, Supplementary materials.
+ * `/materials/library`, four material types: Query letters, Comparable titles, Synopses, Supplementary materials. Since
+ * Materials tabs v1 (12 Dec; design-refs/materials-overview-v5, the Materials tab's `.mtab`) they are tabs, one type on
+ * the page at a time, the selected one in the hash; the fold and its stored preference are gone.
  *
- * Here: the page's words (the reference's `NAME`, `ADD`, `WHAT` and `matHead`), the shelves' order and hashes, the
- * folded-shut preference (per writer, on the user document like every other view preference), the desktop redirects
+ * Here: the page's words (the reference's `NAME`, `ADD`, `WHAT` and `matHead`), the shelves' order and hashes, the tabs'
+ * ids, the desktop redirects
  * from the three old addresses. The supplementary material's own words and rules are lib/supplementary.
  * ⚠️ NO NEW MATHS. Every number on a card is the derivation its old page already uses (named where each card is drawn).
  */
-import type { User } from "../types";
-import type { UserPaths } from "./userPaths";
 
 export const LIBRARY_PATH = "/materials/library";
 
@@ -47,13 +47,21 @@ export const CLOSE = "Close";
 export const retiredLink = (what: "letters" | "synopses", n: number): string => `Retired ${what} (${n})`;
 export const HOW_IT_WORKS = "How it works";
 
-/* ── folding: the shelves folded shut, per writer (todoPrefs.materials.shut, one leaf, no rules change) ── */
-export function shutShelvesOf(user: Pick<User, "todoPrefs"> | null | undefined): Set<ShelfKey> {
-  const raw = (user?.todoPrefs as { materials?: { shut?: unknown } } | undefined)?.materials?.shut;
-  return new Set(Array.isArray(raw) ? raw.filter((x): x is ShelfKey => typeof x === "string" && isShelfKey(x)) : []);
+/* ── the tabs (Materials tabs v1): the ref's `aria-label`, and the ids that tie a tab to its panel (`shelf-{k}`, as
+   before, so the open views that look their shelf up by id still find it) ── */
+export const TABS_LABEL = "Material type";
+export const DEFAULT_SHELF: ShelfKey = "letters";
+export const shelfTabId = (k: ShelfKey): string => `msh-tab-${k}`;
+export const shelfPanelId = (k: ShelfKey): string => `shelf-${k}`;
+/** Left / Right (wrapping), Home / End: the tab a key moves to, else null */
+export function shelfTabStep(from: ShelfKey, key: string): ShelfKey | null {
+  const i = SHELVES.indexOf(from);
+  if (key === "ArrowRight") return SHELVES[(i + 1) % SHELVES.length];
+  if (key === "ArrowLeft") return SHELVES[(i + SHELVES.length - 1) % SHELVES.length];
+  if (key === "Home") return SHELVES[0];
+  if (key === "End") return SHELVES[SHELVES.length - 1];
+  return null;
 }
-/** the one write: the whole list, in the shelves' order */
-export const shutWrite = (shut: ReadonlySet<ShelfKey>): UserPaths => ({ "todoPrefs.materials.shut": SHELVES.filter((k) => shut.has(k)) });
 
 /* ── addresses ── */
 /** the shelf a hash names (`#letters`, `#comps`, `#synopses`, `#supplementary`), else null */
