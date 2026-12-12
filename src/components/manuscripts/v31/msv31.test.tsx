@@ -82,11 +82,13 @@ describe("Manuscript v31 — the two columns (B5)", () => {
 });
 
 // ── B6 ── the narrow layout
-describe("Manuscript v31 — 1100px and narrower (B6)", () => {
+describe("Manuscript v31 — below 1280px (B6; Materials margins v1 moved it from 1100)", () => {
   it("the columns become one (the panel under the pitch, full width); the band's grid has no narrow rule", () => {
     const css = src("msv31.css");
-    expect(css).toMatch(/@media \(min-width: 768px\) and \(max-width: 1100px\) \{\s*\.ms30-book \.ms31-cols \{ grid-template-columns: minmax\(0, 1fr\); gap: 0; \}\s*\}/);
-    const narrow = css.slice(css.indexOf("max-width: 1100px"));
+    expect(css).toMatch(/@media \(min-width: 768px\) and \(max-width: 1279\.98px\) \{\s*\.ms30-book \.ms31-cols \{ grid-template-columns: minmax\(0, 1fr\); gap: 0; \}\s*\}/);
+    expect(css).toMatch(/\.ms31-cols \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(300px, 4fr\);/);
+    expect(css).not.toContain("max-width: 1100px");
+    const narrow = css.slice(css.indexOf("max-width: 1279.98px"));
     expect(narrow).not.toContain(".ms31-jb");
   });
 });
@@ -99,5 +101,22 @@ describe("Manuscript v31 — the sheets load", () => {
     const page = src("../v12/ManuscriptPage.tsx");
     expect(page).toMatch(/from "\.\.\/v30\/MsBook"/);
     expect(page).toMatch(/from "\.\.\/v31\/MsTabs"/);
+  });
+});
+
+// ── Materials margins v1 ── Packages' margins on the column; one slim footer on each tab
+describe("Materials margins v1 — The book's footer and margins", () => {
+  it("The book ends with the slim footer, once, and no AppFooter; the column carries Packages' margin class", () => {
+    const h = render();
+    expect(h.match(/data-probe="slim-footer"/g) ?? []).toHaveLength(1);
+    expect(h).not.toContain('data-probe="app-footer"');
+    expect(h.indexOf('data-probe="slim-footer"')).toBeGreaterThan(h.indexOf('data-ms30="synopses"'));
+    expect(h.match(/<div class="([^"]*)"[^>]*data-ms30="page"/)![1].split(" ")).toContain("pk65-margins");
+  });
+  it("Versions draws its own (VersionsV2Page) and The book's sits in the book branch only, so each tab shows one", () => {
+    const page = src("../v12/ManuscriptPage.tsx");
+    expect(page.match(/<SlimFooter /g) ?? []).toHaveLength(1);
+    expect(page.indexOf("<SlimFooter ")).toBeLessThan(page.indexOf("<VersionsV2Page embedded"));
+    expect(page.indexOf("<SlimFooter ")).toBeGreaterThan(page.indexOf("<SynopsesStrip "));
   });
 });

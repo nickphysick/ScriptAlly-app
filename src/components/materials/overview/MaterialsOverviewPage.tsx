@@ -48,7 +48,8 @@ import { StatusDot } from "../../StatusDot";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
-import { AppFooter } from "../../shell/AppFooter";
+import { SlimFooter } from "../../shell/SlimFooter";
+import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
 import { mainGenre, statusWord, ageDisplay } from "../../../lib/manuscriptV29";
 import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import "./materialsOverview.css";
@@ -946,7 +947,7 @@ export const MaterialsOverviewPage: React.FC<{
   const tc = tileCounts(o);
 
   return (
-    <div ref={rootRef} className={`mov${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
+    <div ref={rootRef} className={`mov ${PK65_MARGINS}${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
         forLine={{ text: <span data-mov="for">{ms && how && mode === "running" ? HOW_LINE : overviewLine(ms?.title)}</span> }}
@@ -1061,8 +1062,8 @@ export const MaterialsOverviewPage: React.FC<{
         </div>
         )}
       </>)}
-      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
-      {loading ? null : <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />}
+      {/* Materials margins v1: the slim footer every Materials page shows, last in the page's column (AppFooter until then) */}
+      {loading ? null : <SlimFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />}
     </div>
   );
 };

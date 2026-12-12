@@ -131,12 +131,19 @@ describe("materials fixes v2 — the ghost add card (A4)", () => {
   });
 });
 
-// ── A7 ── Materials fixes v2: the shared footer at the page's foot
-describe("materials fixes v2 — the footer (A7)", () => {
-  it("the shared AppFooter is the last thing in the page", () => {
+// ── Materials margins v1: the slim footer at the page's foot (AppFooter until then); Packages' margins on the root
+describe("materials margins v1 — the footer and the margins", () => {
+  it("the slim footer is the last thing in the page, once; no AppFooter", () => {
     state.data = populated();
-    const t = text(render());
-    expect(t).toContain("© 2026 QueryHawk");
-    expect(t.trim().endsWith("hello@queryhawk.net")).toBe(true);
+    const h = render();
+    expect(h.match(/data-probe="slim-footer"/g) ?? []).toHaveLength(1);
+    expect(h).not.toContain('data-probe="app-footer"');
+    expect(text(h).trim().endsWith("© 2026 QueryHawk Help centre Privacy Terms")).toBe(true);
+  });
+  it("the root carries Submission packages' margin class, not the Materials one", () => {
+    state.data = populated();
+    const cls = render().match(/<div class="([^"]*)" data-msh="page"/)![1].split(" ");
+    expect(cls).toContain("pk65-margins");
+    expect(cls).not.toContain("mat-margins");
   });
 });

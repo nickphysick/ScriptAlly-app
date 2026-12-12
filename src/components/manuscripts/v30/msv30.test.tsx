@@ -64,9 +64,10 @@ describe("MS30-P1 one page, two views", () => {
     expect(h).toMatch(/role="tabpanel" id="ms31-panel" aria-labelledby="ms31-tab-versions"/);
     expect(h).toContain('data-vv2="page"');
     expect(h).not.toContain('data-ms29="desk"');
-    /* the column carries none of the book's resets on this view; the top part carries them itself */
+    /* the column carries none of the book's resets on this view (only Packages' margins, Materials margins v1); the top
+       part carries them itself */
     const col = h.match(/<div class="([^"]*)"[^>]*data-ms30="page"/)![1];
-    expect(col.split(" ")).toEqual(["ms30-col"]);
+    expect(col.split(" ")).toEqual(["ms30-col", "pk65-margins"]);
     /* the embedded view has no Materials margins and no grid of its own */
     const root = h.match(/<div[^>]*class="([^"]*)"[^>]*data-vv2="page"/)![1];
     expect(root).not.toMatch(/mat-margins/);
@@ -245,7 +246,7 @@ describe("MS30-P3 the sheet", () => {
   it("P3i (v31) the ref's sizes: logline 28px italic serif, drawing 150, columns 7:4 with 48 between, pitch 19/1.65, label 120", () => {
     expect(css).toMatch(/p\.ms31-q \{[^}]*font: italic 400 28px\/1\.35 var\(--sp-serif\) !important/);
     expect(css).toMatch(/\.ms31-jbl-i \{ flex: none; width: 150px;/);
-    expect(css).toMatch(/\.ms31-cols \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(0, 4fr\); gap: 48px; align-items: start;/);
+    expect(css).toMatch(/\.ms31-cols \{ display: grid; grid-template-columns: minmax\(0, 7fr\) minmax\(300px, 4fr\); gap: 48px; align-items: start;/);
     expect(css).toMatch(/p\.ms31-p \{[^}]*font: 400 19px\/1\.65/);
     expect(css).toMatch(/\.ms31-bdl > div \{ display: grid; grid-template-columns: 120px minmax\(0, 1fr\);/);
     expect(src("msv30.css")).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ms30-book \.is-flash \{ animation: none !important; \}/);

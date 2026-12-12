@@ -197,7 +197,7 @@ describe("materials overview v3 — the summary tiles", () => {
 
   it("the navigator starts hidden: the page opens with the tiles in view", () => {
     const html = seeded();
-    expect(html).toContain('class="mov is-top" data-mov="page"');
+    expect(html).toContain('class="mov pk65-margins is-top" data-mov="page"');
     const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
     expect(css).toMatch(/\.mov\.is-top \.mov-jnav \{ opacity: 0; pointer-events: none; \}/);
   });
@@ -515,12 +515,14 @@ describe("materials fixes v2 — an empty tile reads as a dash (A6)", () => {
   });
 });
 
-// ── A7 ── Materials fixes v2: the shared footer
-describe("materials fixes v2 — the footer (A7)", () => {
-  it("the Overview ends with the shared AppFooter; loading draws none", () => {
+// ── Materials margins v1: the slim footer (AppFooter until then)
+describe("materials margins v1 — the footer", () => {
+  it("the Overview ends with the slim footer, once, and no AppFooter; loading draws none", () => {
     setActiveManuscript();
     const html = renderPageSeeded(<MaterialsOverviewPage />, "/materials");
-    expect(html).toContain("© 2026 QueryHawk");
+    expect(html.match(/data-probe="slim-footer"/g) ?? []).toHaveLength(1);
+    expect(html).not.toContain('data-probe="app-footer"');
+    expect(html.trim().endsWith("</footer></div>")).toBe(true);
     const loading = renderPageSeededWith(<MaterialsOverviewPage />, "/materials", { collectionsReady: true, materialsReady: false });
     expect(loading).not.toContain("© 2026 QueryHawk");
   });

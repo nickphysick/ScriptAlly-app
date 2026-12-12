@@ -33,6 +33,8 @@ import { ActivityType, ComponentType } from "../../../types";
 import type { MsGuideKey } from "../../../lib/manuscriptV27";
 import { MS_CHECKLIST, MS_GUIDE_HIDDEN_PATH, MS_GUIDE_SEEN_PATH, MS_GUIDE_UNHIDE_PATH, msGuideOf } from "../../../lib/pageChecklist";
 import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
+import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
+import { SlimFooter } from "../../shell/SlimFooter";
 import { AppFooter } from "../../shell/AppFooter";
 import { PageChecklist, type FlowCard } from "../../shell/guide/PageChecklist";
 import { useToast } from "../../toast/ToastProvider";
@@ -238,7 +240,7 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
      header's position is the same box on both (measured, tests/e2e/manuscriptV30.measure.ts). */
   return (
     <WorkspacePageGrid className="msv12-wpg ms30-wpg" masthead={null} scrollLabel={book ? "Manuscripts" : "Versions"}>
-      <div className={`ms30-col${book ? ` msv12-root ${OWN}` : ""}`} data-msv12="page" data-ms21="page" data-ms27="page" data-ms30="page"
+      <div className={`ms30-col ${PK65_MARGINS}${book ? ` msv12-root ${OWN}` : ""}`} data-msv12="page" data-ms21="page" data-ms27="page" data-ms30="page"
         data-view={view} data-state="filled">
         <div className={OWN} data-ms30="top">
           {/* Manuscript v31 (B1): the plain header shared with Materials and Submission packages' size, in place of the navy
@@ -297,6 +299,9 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
               </div>
               <SynopsesStrip n={synopses} onOpen={() => navigate(BOOK.synopsesPath)} />
             </div>
+            {/* Materials margins v1: the slim footer, once, at The book's foot. The Versions tab draws its own (VersionsV2Page),
+                so each tab shows exactly one. */}
+            <SlimFooter onNavigate={onNavigate} />
           </>
         ) : (
           <VersionsV2Page embedded onNavigate={onNavigate} active={active} />

@@ -1,0 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The slim footer (shell/SlimFooter.tsx). One sheet for every page that shows it, replacing the two identical copies
+ * Versions (versionsV15.css, `.vv12.vv15 .v15-f`) and Comparable titles (comps78.css, `.cp57 .v15-f`) each kept; the
+ * values are theirs (Versions' --v14-line, --v14-mut, --v14-ink and --v14-navy are these colours).
+ * The class is doubled so a page's own reset of bare footers, spans or buttons cannot outrank it.
+ */
+.sft.sft { display: flex; align-items: center; gap: 20px; margin-top: 56px; padding: 16px 0 24px; border-top: 1px solid #e7e0d5; font: 400 13.5px/1 var(--sp-serif); color: #6b6058; }
+.sft.sft i { flex: 1; }
+.sft.sft button { padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.sft.sft button:hover { color: #1c130f; text-decoration: underline; }
+.sft.sft button:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }

@@ -25,8 +25,8 @@ import {
   ADD_MATERIAL, ADD_MENU, HEADER_LINE, NEW_PARAM, PAGE_TITLE, SHELVES, isShelfKey, shelfOfHash, shutShelvesOf, shutWrite, type ShelfKey,
 } from "../../../lib/materialsLibrary";
 import { PlainPageHeader } from "../../shell/PlainPageHeader";
-import { AppFooter } from "../../shell/AppFooter";
-import { MATERIALS_MARGINS } from "../materialsMargins";
+import { SlimFooter } from "../../shell/SlimFooter";
+import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
 import { QueryLettersPage } from "../../letters/QueryLettersPage";
 import { ComparableTitlesPage } from "../../manuscripts/ComparableTitlesPage";
 import { SynopsesPage } from "../../synopses/SynopsesPage";
@@ -131,7 +131,7 @@ export const MaterialsLibraryPage: React.FC<{
   const loading = !collectionsReady;
 
   return (
-    <div ref={rootRef} className={`msh ql5p ql5s ql6p ql7p ${MATERIALS_MARGINS}`} data-msh="page">
+    <div ref={rootRef} className={`msh ql5p ql5s ql6p ql7p ${PK65_MARGINS}`} data-msh="page">
       {/* Materials fixes v2 (A1): the plain header shared with Manuscript, at Submission packages' size; the button keeps
           its menu of the four add journeys */}
       <PlainPageHeader title={PAGE_TITLE} line={HEADER_LINE} attrs={{ "data-msh": "header" }}
@@ -150,8 +150,8 @@ export const MaterialsLibraryPage: React.FC<{
       <ComparableTitlesPage onNavigate={onNavigate} shelf={host("comps")} />
       <SynopsesPage active={active} shelf={host("synopses")} />
       <SupplementaryShelf shelf={host("supplementary")} />
-      {/* Materials fixes v2 (A7): the shared footer, last in the page's column, as Query Centre and Analytics mount it */}
-      <AppFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />
+      {/* Materials margins v1: the slim footer every Materials page shows, last in the page's column (AppFooter until then) */}
+      <SlimFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} />
     </div>
   );
 };

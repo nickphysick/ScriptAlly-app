@@ -74,7 +74,7 @@ export const SHOW_VERSION_PERFORMANCE = false;
 export const SHOW_BATCH_TRACKING = false;
 import { V15 } from "../../lib/versionsV15";
 import { V15How } from "./v15/V15How";
-import { V15Foot } from "./v15/V15Foot";
+import { SlimFooter } from "../shell/SlimFooter";
 import { V12Landing } from "./v12/V12Landing";
 import { useHowItWorks } from "../materials/useHowItWorks";
 import { PickThemPanel } from "./v7/V7Journeys";
@@ -523,7 +523,7 @@ export const VersionsV2Page: React.FC<{
           </div>
           )}
 
-        {ms && collectionsReady && !(locked && hw.open) ? <V15Foot onNavigate={onNavigate} /> : null}
+        {ms && collectionsReady && !(locked && hw.open) ? <SlimFooter onNavigate={onNavigate} /> : null}
 
         {pop?.kind === "arch" && archV ? (
           <QlPop anchor={pop.anchor} label={`Archive ${archV.name}`} data="arch-pop" onClose={() => setPop(null)}>

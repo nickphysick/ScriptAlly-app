@@ -57,7 +57,9 @@
    7 : 4 with a 48px gap; each column's first section stands 36px under the band's 10, so the details panel's top and
    the Logline section's top are one line. */
 @media (min-width: 768px) {
-  .ms30-book .ms31-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: start; margin: 10px 0 0; }
+  /* Materials margins v1: at Packages' margins the column is narrower, so the details column never goes under 300 —
+     7 : 4 wherever that leaves it 300 or more, else the left column gives way */
+  .ms30-book .ms31-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: 48px; align-items: start; margin: 10px 0 0; }
   .ms30-book .ms31-cl, .ms30-book .ms31-cr { min-width: 0; }
   .ms30-book .ms31-bsec { margin: 36px 0 0; padding: 0; }
   .ms30-book .ms31-bsec-h { display: flex; align-items: center; gap: 12px; padding: 0 0 10px; margin: 0 0 16px; border-bottom: 1px solid #d8cfc2; }
@@ -79,7 +81,7 @@
   .ms30-book .ms31-bdl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid #e6ded2; }
   .ms30-book .ms31-bdl > div:last-child { border-bottom: 0; }
   .ms30-book .ms31-bdl dt { margin: 0; font: 400 15px/1.4 var(--sp-serif) !important; color: #6b6058; }
-  .ms30-book .ms31-bdl dd { margin: 0; min-width: 0; font: 600 16px/1.4 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: anywhere; }
+  .ms30-book .ms31-bdl dd { margin: 0; min-width: 0; font: 600 16px/1.4 var(--sp-serif) !important; color: var(--sp-ink); overflow-wrap: break-word; hyphens: manual; }
   .ms30-book .ms31-bdl dd > span { font: inherit !important; }
   .ms30-book .ms31-bdl dd.is-mu { font-weight: 400 !important; font-style: italic !important; color: #5b4f47; }
   .ms30-book .ms31-bdl dd i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--sp-anthracite); vertical-align: 1px; }
@@ -88,9 +90,9 @@
   .ms30-book .ms31-cols + .ms30-synr { margin-top: 36px; }
 }
 
-/* ══ B6 · 1100px and narrower: the Book details panel drops below the pitch, full width, its left edge on the
-   Logline's; the band keeps the cover beside the text (its grid never changes). 1100 itself stacks, as the reference
-   does and as v30 did (`max-width: 1100px`): at 1100 the 4fr column would be 282px, leaving the values 98px. ══ */
-@media (min-width: 768px) and (max-width: 1100px) {
+/* ══ B6, moved by Materials margins v1: below 1280px wide the Book details panel drops below the pitch, full width, its
+   left edge on the Logline's (at Packages' margins a 4fr column is under 300 there); the band keeps the cover beside the
+   text (its grid never changes). From 1280 up, 7fr / 4fr. ══ */
+@media (min-width: 768px) and (max-width: 1279.98px) {
   .ms30-book .ms31-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

@@ -72,7 +72,7 @@ import { deleteField } from "firebase/firestore";
 import { useScriptAllyDb } from "../../lib/db";
 import { CompShares, CompTitle, ManuscriptVersion } from "../../types";
 import { WorkspacePageGrid } from "../shell/WorkspacePageGrid";
-import { V15Foot } from "../versions/v15/V15Foot";
+import { SlimFooter } from "../shell/SlimFooter";
 import { isShelvedPresentation } from "../../lib/manuscriptPage";
 import { CompDraft, MAX_COMPS, manuscriptComps, normalizeComp, withCompAdded, withCompEdited, withCompRemoved } from "../../lib/comps";
 import { currentYear } from "../../lib/compsPage";
@@ -769,8 +769,8 @@ export const ComparableTitlesPage: React.FC<{
             <CompsScout67 asked={scoutAsked} onTell={toggleScout} />
           </>
         ) : null}
-        {/* v78.1: the slim footer Versions shows (versions/v15/V15Foot, used as it is; its look here is comps78.css) */}
-        {empty || listed ? <V15Foot onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
+        {/* v78.1: the slim footer Versions shows (shell/SlimFooter since Materials margins v1, one sheet for every page) */}
+        {empty || listed ? <SlimFooter onNavigate={(t, sub) => onNavigate?.(t, sub)} /> : null}
       </div>
 
       {layersEl}

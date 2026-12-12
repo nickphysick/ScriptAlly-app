@@ -193,13 +193,5 @@
 .laq.cj78-sn .laq-si:not(:last-child)::after { top: 11px; left: calc(50% + 18px); right: calc(-50% + 18px); height: 1.5px; }
 .laq.cj78-sn .laq-s.is-n .laq-nd { box-shadow: 0 0 0 3px rgba(255, 255, 255, .22); }
 
-/* ══ v78.1 · the slim page footer, as on Versions (`.v8f` in design-refs/comps-v78) ══════════════════════════════
- * The component is versions/v15/V15Foot, used as it is; its rules there are scoped to `.vv12.vv15`, so these are the
- * same values copied for this page's scope. This page has no tokens of its own for the hairline or the muted text (it
- * states #e7e0d5 and #6b6058 as literals throughout), so those are the same literals; ink and navy are the app's
- * `--sp-ink` and `--sp-anthracite` (#1c130f, #2a3a52, the values Versions' `--v14-ink` and `--v14-navy` hold). */
-.cp57 .v15-f { display: flex; align-items: center; gap: 20px; margin-top: 56px; padding: 16px 0 24px; border-top: 1px solid #e7e0d5; font: 400 13.5px/1 var(--sp-serif); color: #6b6058; }
-.cp57 .v15-f i { flex: 1; }
-.cp57 .v15-f button { padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.cp57 .v15-f button:hover { color: var(--sp-ink); text-decoration: underline; }
-.cp57 .v15-f button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+/* ══ v78.1 · the slim page footer (`.v8f` in design-refs/comps-v78): since Materials margins v1 it is shell/SlimFooter,
+   with its one sheet (shell/slimFooter.css) — the copy of its rules that stood here is gone. */
