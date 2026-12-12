@@ -1,0 +1,792 @@
+{
+ "rows": [
+  {
+   "lock": "C below 1280 one column: details full width under the pitch @1100",
+   "ok": true,
+   "detail": "{\"lg\":{\"l\":217.5,\"r\":954.5,\"t\":625.5,\"b\":812.9,\"w\":737},\"pitch\":{\"l\":217.5,\"r\":954.5,\"t\":848.9,\"b\":931.2,\"w\":737},\"det\":{\"l\":217.5,\"r\":954.5,\"t\":967.2,\"b\":1350.8,\"w\":737},\"cols\":\"737px\",\"broken\":[]}"
+  },
+  {
+   "lock": "C no value broken mid-word @1100",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "E overview header title's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E overview tab bar or first card's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E overview header button's right = Packages' @1100",
+   "ok": true,
+   "detail": "[954.5,954.5]"
+  },
+  {
+   "lock": "E overview one slim footer, no AppFooter @1100",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E overview the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1100",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":217.5,\"right\":954.5,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E overview footer spans the content: its left on the title's @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E library header title's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E library tab bar or first card's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E library header button's right = Packages' @1100",
+   "ok": true,
+   "detail": "[954.5,954.5]"
+  },
+  {
+   "lock": "E library one slim footer, no AppFooter @1100",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E library the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1100",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":217.5,\"right\":954.5,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E library footer spans the content: its left on the title's @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E book header title's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E book tab bar or first card's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E book header button's right = Packages' @1100",
+   "ok": true,
+   "detail": "[954.5,954.5]"
+  },
+  {
+   "lock": "E book one slim footer, no AppFooter @1100",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E book the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1100",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":217.5,\"right\":954.5,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E book footer spans the content: its left on the title's @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E versions header title's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E versions tab bar or first card's left = Packages' @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "E versions header button's right = Packages' @1100",
+   "ok": true,
+   "detail": "[954.5,954.5]"
+  },
+  {
+   "lock": "E versions one slim footer, no AppFooter @1100",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E versions the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1100",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":217.5,\"right\":954.5,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E versions footer spans the content: its left on the title's @1100",
+   "ok": true,
+   "detail": "[217.5,217.5]"
+  },
+  {
+   "lock": "F the same distance below the content on every view @1100",
+   "ok": true,
+   "detail": "{\"overview\":[56,\"div.mov-run\"],\"library\":[56,\"section.msh-shelf\"],\"book\":[56,\"div.ms30-book\"],\"versions\":[56,\"div.v7-lockwrap\"]}"
+  },
+  {
+   "lock": "C from 1280 two columns, 7fr / 4fr, details beside the logline @1288",
+   "ok": true,
+   "detail": "{\"lg\":{\"l\":240,\"r\":769.5,\"t\":625.5,\"b\":877.5,\"w\":529.5},\"pitch\":{\"l\":240,\"r\":769.5,\"t\":913.5,\"b\":995.8,\"w\":529.5},\"det\":{\"l\":817.5,\"r\":1120,\"t\":625.5,\"b\":1028.6,\"w\":302.5},\"cols\":\"529.453px 302.531px\",\"broken\":[]}"
+  },
+  {
+   "lock": "C the details panel at least 300px @1288",
+   "ok": true,
+   "detail": "302.5"
+  },
+  {
+   "lock": "C no value broken mid-word @1288",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "E overview header title's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E overview tab bar or first card's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E overview header button's right = Packages' @1288",
+   "ok": true,
+   "detail": "[1120,1120]"
+  },
+  {
+   "lock": "E overview one slim footer, no AppFooter @1288",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E overview the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1288",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1120,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E overview footer spans the content: its left on the title's @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library header title's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library tab bar or first card's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library header button's right = Packages' @1288",
+   "ok": true,
+   "detail": "[1120,1120]"
+  },
+  {
+   "lock": "E library one slim footer, no AppFooter @1288",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E library the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1288",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1120,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E library footer spans the content: its left on the title's @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book header title's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book tab bar or first card's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book header button's right = Packages' @1288",
+   "ok": true,
+   "detail": "[1120,1120]"
+  },
+  {
+   "lock": "E book one slim footer, no AppFooter @1288",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E book the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1288",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1120,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E book footer spans the content: its left on the title's @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions header title's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions tab bar or first card's left = Packages' @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions header button's right = Packages' @1288",
+   "ok": true,
+   "detail": "[1120,1120]"
+  },
+  {
+   "lock": "E versions one slim footer, no AppFooter @1288",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E versions the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1288",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1120,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E versions footer spans the content: its left on the title's @1288",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "F the same distance below the content on every view @1288",
+   "ok": true,
+   "detail": "{\"overview\":[56,\"div.mov-run\"],\"library\":[56,\"section.msh-shelf\"],\"book\":[56,\"div.ms30-book\"],\"versions\":[56,\"div.v7-lockwrap\"]}"
+  },
+  {
+   "lock": "C from 1280 two columns, 7fr / 4fr, details beside the logline @1680",
+   "ok": true,
+   "detail": "{\"lg\":{\"l\":240,\"r\":1018.9,\"t\":625.5,\"b\":812.9,\"w\":778.9},\"pitch\":{\"l\":240,\"r\":1018.9,\"t\":848.9,\"b\":931.2,\"w\":778.9},\"det\":{\"l\":1066.9,\"r\":1512,\"t\":625.5,\"b\":1009,\"w\":445.1},\"cols\":\"778.906px 445.094px\",\"broken\":[]}"
+  },
+  {
+   "lock": "C the details panel at least 300px @1680",
+   "ok": true,
+   "detail": "445.1"
+  },
+  {
+   "lock": "C no value broken mid-word @1680",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "lock": "E overview header title's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E overview tab bar or first card's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E overview header button's right = Packages' @1680",
+   "ok": true,
+   "detail": "[1512,1512]"
+  },
+  {
+   "lock": "E overview one slim footer, no AppFooter @1680",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E overview the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1680",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1512,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E overview footer spans the content: its left on the title's @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library header title's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library tab bar or first card's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E library header button's right = Packages' @1680",
+   "ok": true,
+   "detail": "[1512,1512]"
+  },
+  {
+   "lock": "E library one slim footer, no AppFooter @1680",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E library the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1680",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1512,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E library footer spans the content: its left on the title's @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book header title's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book tab bar or first card's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E book header button's right = Packages' @1680",
+   "ok": true,
+   "detail": "[1512,1512]"
+  },
+  {
+   "lock": "E book one slim footer, no AppFooter @1680",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E book the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1680",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1512,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E book footer spans the content: its left on the title's @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions header title's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions tab bar or first card's left = Packages' @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "E versions header button's right = Packages' @1680",
+   "ok": true,
+   "detail": "[1512,1512]"
+  },
+  {
+   "lock": "E versions one slim footer, no AppFooter @1680",
+   "ok": true,
+   "detail": "[1,0]"
+  },
+  {
+   "lock": "E versions the footer's look: 56 above a 1px #e7e0d5 hairline, 13.5px serif @1680",
+   "ok": true,
+   "detail": "{\"mt\":\"56px\",\"bt\":\"1px solid rgb(231, 224, 213)\",\"font\":\"13.5px Source Serif 4\",\"pad\":\"16px 0px 24px\",\"h\":66.5,\"left\":240,\"right\":1512,\"text\":\"© 2026 QueryHawk Help centre Privacy Terms\"}"
+  },
+  {
+   "lock": "E versions footer spans the content: its left on the title's @1680",
+   "ok": true,
+   "detail": "[240,240]"
+  },
+  {
+   "lock": "F the same distance below the content on every view @1680",
+   "ok": true,
+   "detail": "{\"overview\":[56,\"div.mov-run\"],\"library\":[56,\"section.msh-shelf\"],\"book\":[56,\"div.ms30-book\"],\"versions\":[56,\"div.v7-lockwrap\"]}"
+  },
+  {
+   "lock": "ledger: every lock read",
+   "ok": true,
+   "detail": "83"
+  }
+ ],
+ "out": {
+  "cols@1100": {
+   "lg": {
+    "l": 217.5,
+    "r": 954.5,
+    "t": 625.5,
+    "b": 812.9,
+    "w": 737
+   },
+   "pitch": {
+    "l": 217.5,
+    "r": 954.5,
+    "t": 848.9,
+    "b": 931.2,
+    "w": 737
+   },
+   "det": {
+    "l": 217.5,
+    "r": 954.5,
+    "t": 967.2,
+    "b": 1350.8,
+    "w": 737
+   },
+   "cols": "737px",
+   "broken": []
+  },
+  "views@1100": {
+   "packages": {
+    "titleL": 217.5,
+    "firstL": 217.5,
+    "btnR": 954.5,
+    "rootPad": "137.5px 137.5px",
+    "slim": 0,
+    "big": 0,
+    "above": null,
+    "prevTag": null,
+    "look": null
+   },
+   "overview": {
+    "titleL": 217.5,
+    "firstL": 217.5,
+    "btnR": 954.5,
+    "rootPad": "137.5px 137.5px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.mov-run",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 217.5,
+     "right": 954.5,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "library": {
+    "titleL": 217.5,
+    "firstL": 217.5,
+    "btnR": 954.5,
+    "rootPad": "137.5px 137.5px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "section.msh-shelf",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 217.5,
+     "right": 954.5,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "book": {
+    "titleL": 217.5,
+    "firstL": 217.5,
+    "btnR": 954.5,
+    "rootPad": "137.5px 137.5px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.ms30-book",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 217.5,
+     "right": 954.5,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "versions": {
+    "titleL": 217.5,
+    "firstL": 217.5,
+    "btnR": 954.5,
+    "rootPad": "137.5px 137.5px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.v7-lockwrap",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 217.5,
+     "right": 954.5,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   }
+  },
+  "packagesFooter@1100": {
+   "slim": 0,
+   "big": 0
+  },
+  "cols@1288": {
+   "lg": {
+    "l": 240,
+    "r": 769.5,
+    "t": 625.5,
+    "b": 877.5,
+    "w": 529.5
+   },
+   "pitch": {
+    "l": 240,
+    "r": 769.5,
+    "t": 913.5,
+    "b": 995.8,
+    "w": 529.5
+   },
+   "det": {
+    "l": 817.5,
+    "r": 1120,
+    "t": 625.5,
+    "b": 1028.6,
+    "w": 302.5
+   },
+   "cols": "529.453px 302.531px",
+   "broken": []
+  },
+  "views@1288": {
+   "packages": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1120,
+    "rootPad": "160px 160px",
+    "slim": 0,
+    "big": 0,
+    "above": null,
+    "prevTag": null,
+    "look": null
+   },
+   "overview": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1120,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.mov-run",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1120,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "library": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1120,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "section.msh-shelf",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1120,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "book": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1120,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.ms30-book",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1120,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "versions": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1120,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.v7-lockwrap",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1120,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   }
+  },
+  "packagesFooter@1288": {
+   "slim": 0,
+   "big": 0
+  },
+  "cols@1680": {
+   "lg": {
+    "l": 240,
+    "r": 1018.9,
+    "t": 625.5,
+    "b": 812.9,
+    "w": 778.9
+   },
+   "pitch": {
+    "l": 240,
+    "r": 1018.9,
+    "t": 848.9,
+    "b": 931.2,
+    "w": 778.9
+   },
+   "det": {
+    "l": 1066.9,
+    "r": 1512,
+    "t": 625.5,
+    "b": 1009,
+    "w": 445.1
+   },
+   "cols": "778.906px 445.094px",
+   "broken": []
+  },
+  "views@1680": {
+   "packages": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1512,
+    "rootPad": "160px 160px",
+    "slim": 0,
+    "big": 0,
+    "above": null,
+    "prevTag": null,
+    "look": null
+   },
+   "overview": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1512,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.mov-run",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1512,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "library": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1512,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "section.msh-shelf",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1512,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "book": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1512,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.ms30-book",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1512,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   },
+   "versions": {
+    "titleL": 240,
+    "firstL": 240,
+    "btnR": 1512,
+    "rootPad": "160px 160px",
+    "slim": 1,
+    "big": 0,
+    "above": 56,
+    "prevTag": "div.v7-lockwrap",
+    "look": {
+     "mt": "56px",
+     "bt": "1px solid rgb(231, 224, 213)",
+     "font": "13.5px Source Serif 4",
+     "pad": "16px 0px 24px",
+     "h": 66.5,
+     "left": 240,
+     "right": 1512,
+     "text": "© 2026 QueryHawk Help centre Privacy Terms"
+    }
+   }
+  },
+  "packagesFooter@1680": {
+   "slim": 0,
+   "big": 0
+  }
+ }
+}
