@@ -3,6 +3,11 @@
 Branch `materials-backgrounds-v1`, cut from the line dev served (`…-mmg1-msv32`, `index-CSaqJG11.js`, containing
 materials-margins-v1). Pushed, NOT merged to main.
 
+Dev: by deploy time, dev had moved to thread-lifecycle-v2's line (`…-msv32-tlc2`, `index-DkfnFFSK.js`). This branch
+was merged into it as `…-msv32-tlc2-mbg1` @ 1aeac3703, which had no file overlap with it. The merge was gated (tsc
+clean; 1,900 tests in shell, materials, manuscripts, packages and queries) and deployed as hosting only. Dev serves
+`index-Cyj3Qqmh.js`: https://scriptally-dev.web.app/materials
+
 The other sessions live today were thread-lifecycle-v2 (Query Centre cards) and query-stage-source-v1. Neither file set
 was touched. manuscript-v32 was this session's own work and was finished before this brief started.
 
