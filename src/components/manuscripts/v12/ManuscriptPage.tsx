@@ -34,6 +34,7 @@ import type { MsGuideKey } from "../../../lib/manuscriptV27";
 import { MS_CHECKLIST, MS_GUIDE_HIDDEN_PATH, MS_GUIDE_SEEN_PATH, MS_GUIDE_UNHIDE_PATH, msGuideOf } from "../../../lib/pageChecklist";
 import { WorkspacePageGrid } from "../../shell/WorkspacePageGrid";
 import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
+import { MATERIALS_GROUND, useGroundPort } from "../../shell/materialsGround";
 import { SlimFooter } from "../../shell/SlimFooter";
 import { AppFooter } from "../../shell/AppFooter";
 import { PageChecklist, type FlowCard } from "../../shell/guide/PageChecklist";
@@ -105,6 +106,9 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
   }, [location.key]);
   const ms = useMemo(() => scopedManuscript(manuscripts, openId ?? stored), [manuscripts, openId, stored]);
 
+  /* Materials backgrounds v1: the root paints the group's ground; its height follows the scroller on a short page */
+  const groundRef = useRef<HTMLDivElement | null>(null);
+  useGroundPort(groundRef);
   const msQueries = useMemo(() => (ms ? queries.filter((q) => q.manuscriptId === ms.id) : []), [ms, queries]);
   const since = useMemo(() => queryingSince(msQueries), [msQueries]);
   const author = (currentUser?.name ?? "").trim() || null;
@@ -240,7 +244,7 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
      header's position is the same box on both (measured, tests/e2e/manuscriptV30.measure.ts). */
   return (
     <WorkspacePageGrid className="msv12-wpg ms30-wpg" masthead={null} scrollLabel={book ? "Manuscripts" : "Versions"}>
-      <div className={`ms30-col ${PK65_MARGINS}${book ? ` msv12-root ${OWN}` : ""}`} data-msv12="page" data-ms21="page" data-ms27="page" data-ms30="page"
+      <div ref={groundRef} className={`ms30-col ${PK65_MARGINS} ${MATERIALS_GROUND}${book ? ` msv12-root ${OWN}` : ""}`} data-msv12="page" data-ms21="page" data-ms27="page" data-ms30="page"
         data-view={view} data-state="filled">
         <div className={OWN} data-ms30="top">
           {/* Manuscript v31 (B1): the plain header shared with Materials and Submission packages' size, in place of the navy

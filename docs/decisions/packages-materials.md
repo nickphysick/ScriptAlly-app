@@ -15,6 +15,14 @@
 - Submission packages (`/queries/packages`, desktop): v68 (8 Dec, branch `submission-packages-v68`, NOT merged) — the page rebuilt clean: h1 "Submission packages" with a line under it, "My packages" over the Live / Retired tabs, one workspace card (a list of cards beside the open package, whose 96px sand header carries the hawk and labelled buttons), Package performance restyled; dev serves it via `dev/line2-vv14-pk68` (`index-wX3W9U2k.js`; the dev-line names restart as `line2` — the old scheme passed GitHub's 255-byte ref limit). See its section below.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
 
+## Materials backgrounds v1 (12 Dec 2026; report reports/materials-backgrounds-v1/REPORT.md; branch `materials-backgrounds-v1`, NOT merged)
+
+- **One ground for the Materials group: `shell/materialsGround`.** `MATERIALS_GROUND` (`mgr`) is on the roots of Materials, the Overview, Manuscript (both tabs) and Submission packages. Desktop only, it paints Materials' cool doodled ground from the root's top-left, adds `flow-root` and fills a short page through `useGroundPort`. A nested `.ql5p` paints nothing.
+- The current tab reads it (inkShell.css `:has(… .mgr)`).
+- `.ql5p` keeps its own ground for the pages outside the group (Query letters, Comparable titles, Synopses).
+- Every Materials-group header sits 58 below the tab row; the Overview's took 20px of root padding.
+- Lock: materialsGround.test.ts; measurement: tests/e2e/materialsBackgrounds.measure.ts.
+
 ## Materials margins and footer v1 (12 Dec 2026; pack design-refs/materials-four-tabs-v9/; report reports/materials-margins-v1/REPORT.md; branch `materials-margins-v1`, NOT merged)
 
 - **One set of margins: Submission packages' own `PK65_MARGINS`** (clamp(24px, 12.5vw, 160px)) on the Overview, the Materials page and Manuscript's column. It is not `mat-margins-wide` (12.4vw), which Packages never carried. MMG1 holds every view's title, tab bar or first card, and button edges equal to Packages' at 1100, 1288 and 1680.

@@ -50,6 +50,7 @@ import { ArtSlot, type ArtSlotName } from "../../todo/ArtSlot";
 import { WorkspaceNavyHeader } from "../../shell/WorkspaceNavyHeader";
 import { SlimFooter } from "../../shell/SlimFooter";
 import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
+import { MATERIALS_GROUND, useGroundPort } from "../../shell/materialsGround";
 import { mainGenre, statusWord, ageDisplay } from "../../../lib/manuscriptV29";
 import { wordsOf, wordsText } from "../../../lib/manuscriptV27";
 import "./materialsOverview.css";
@@ -483,6 +484,7 @@ export const MaterialsOverviewPage: React.FC<{
   const howView = how && mode === "running";
   /* the view changes in place: start it at the top of the page */
   const rootRef = useRef<HTMLDivElement>(null);
+  useGroundPort(rootRef);
   useEffect(() => {
     const el = rootRef.current;
     if (!el || !active) return;
@@ -947,7 +949,7 @@ export const MaterialsOverviewPage: React.FC<{
   const tc = tileCounts(o);
 
   return (
-    <div ref={rootRef} className={`mov ${PK65_MARGINS}${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
+    <div ref={rootRef} className={`mov ${PK65_MARGINS} ${MATERIALS_GROUND}${tilesGone ? "" : " is-top"}`} data-mov="page" data-mov-state={state} data-mov-how={howView ? "1" : undefined}>
       <WorkspaceNavyHeader page="materials" art="materials-header" loading={loading} wrap
         title={<span data-mov="title">{MO_TITLE}</span>}
         forLine={{ text: <span data-mov="for">{ms && how && mode === "running" ? HOW_LINE : overviewLine(ms?.title)}</span> }}

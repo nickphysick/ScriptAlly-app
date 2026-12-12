@@ -1,0 +1,3294 @@
+{
+ "rows": [
+  {
+   "lock": "G overview: three sampled points match Materials' @1100",
+   "ok": true,
+   "detail": "{\"overview\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G overview: the same ground (colour, image, tile size) and origin @1100",
+   "ok": true,
+   "detail": "{\"overview\":{\"chain\":[\"div.mov.pk65-margins.mgr.is-top\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":2881.3,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"20px\",\"padBottom\":\"64px\",\"bottomGap\":-2095.3},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":2047.6,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1261.6}}"
+  },
+  {
+   "lock": "G overview: the pattern tile is identical, pixel for pixel @1100",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G overview: no step through the tab into the sheet, the tab the sheet's colour @1100",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G overview: the top corners match @1100",
+   "ok": true,
+   "detail": "{\"overview\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G overview: the header's top the same distance below the tab row @1100",
+   "ok": true,
+   "detail": "{\"overview\":{\"what\":\"header.qc1531-hd.wsnh-hd\",\"fromTabRow\":58,\"left\":137.5},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5}}"
+  },
+  {
+   "lock": "G overview: on a short page the ground reaches the window's foot @1100",
+   "ok": true,
+   "detail": "{\"gap\":-595.3,\"foot\":\"#f5f5f2\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G book: three sampled points match Materials' @1100",
+   "ok": true,
+   "detail": "{\"book\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G book: the same ground (colour, image, tile size) and origin @1100",
+   "ok": true,
+   "detail": "{\"book\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr.msv12-root\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":1670,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-884},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":2047.6,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1261.6}}"
+  },
+  {
+   "lock": "G book: the pattern tile is identical, pixel for pixel @1100",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G book: no step through the tab into the sheet, the tab the sheet's colour @1100",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G book: the top corners match @1100",
+   "ok": true,
+   "detail": "{\"book\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G book: the header's top the same distance below the tab row @1100",
+   "ok": true,
+   "detail": "{\"book\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5}}"
+  },
+  {
+   "lock": "G book: on a short page the ground reaches the window's foot @1100",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G versions: three sampled points match Materials' @1100",
+   "ok": true,
+   "detail": "{\"versions\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"],\"materials\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G versions: the same ground (colour, image, tile size) and origin @1100",
+   "ok": true,
+   "detail": "{\"versions\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":1643.6,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-857.6},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":2047.6,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1261.6}}"
+  },
+  {
+   "lock": "G versions: the pattern tile is identical, pixel for pixel @1100",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G versions: no step through the tab into the sheet, the tab the sheet's colour @1100",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\"],\"materials\":[\"#f5f5f3\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G versions: the top corners match @1100",
+   "ok": true,
+   "detail": "{\"versions\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G versions: the header's top the same distance below the tab row @1100",
+   "ok": true,
+   "detail": "{\"versions\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5}}"
+  },
+  {
+   "lock": "G versions: on a short page the ground reaches the window's foot @1100",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G packages: three sampled points match Materials' @1100",
+   "ok": true,
+   "detail": "{\"packages\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G packages: the same ground (colour, image, tile size) and origin @1100",
+   "ok": true,
+   "detail": "{\"packages\":{\"chain\":[\"div.pk43.pk62.pk63.pk65\",\"div.wpg-scroll\",\"div.wpg.pk39-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":1790.1,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"64px\",\"bottomGap\":-1004.1},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1012,\"h\":2047.6,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1261.6}}"
+  },
+  {
+   "lock": "G packages: the pattern tile is identical, pixel for pixel @1100",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G packages: no step through the tab into the sheet, the tab the sheet's colour @1100",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f5f5f2\",\"#f6f6f3\"],\"materials\":[\"#f5f5f3\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G packages: the top corners match @1100",
+   "ok": true,
+   "detail": "{\"packages\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G packages: the header's top the same distance below the tab row @1100",
+   "ok": true,
+   "detail": "{\"packages\":{\"what\":\"header.pk68-top\",\"fromTabRow\":58,\"left\":137.5},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":137.5}}"
+  },
+  {
+   "lock": "G packages: on a short page the ground reaches the window's foot @1100",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G Materials itself reaches the foot on a short page @1100",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "G overview: three sampled points match Materials' @1288",
+   "ok": true,
+   "detail": "{\"overview\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"],\"materials\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G overview: the same ground (colour, image, tile size) and origin @1288",
+   "ok": true,
+   "detail": "{\"overview\":{\"chain\":[\"div.mov.pk65-margins.mgr.is-top\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":2308.8,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"20px\",\"padBottom\":\"64px\",\"bottomGap\":-1522.8},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":2007,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1221}}"
+  },
+  {
+   "lock": "G overview: the pattern tile is identical, pixel for pixel @1288",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G overview: no step through the tab into the sheet, the tab the sheet's colour @1288",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G overview: the top corners match @1288",
+   "ok": true,
+   "detail": "{\"overview\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G overview: the header's top the same distance below the tab row @1288",
+   "ok": true,
+   "detail": "{\"overview\":{\"what\":\"header.qc1531-hd.wsnh-hd\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G overview: on a short page the ground reaches the window's foot @1288",
+   "ok": true,
+   "detail": "{\"gap\":-22.8,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G book: three sampled points match Materials' @1288",
+   "ok": true,
+   "detail": "{\"book\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G book: the same ground (colour, image, tile size) and origin @1288",
+   "ok": true,
+   "detail": "{\"book\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr.msv12-root\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":1313.1,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-527.1},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":2007,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1221}}"
+  },
+  {
+   "lock": "G book: the pattern tile is identical, pixel for pixel @1288",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G book: no step through the tab into the sheet, the tab the sheet's colour @1288",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G book: the top corners match @1288",
+   "ok": true,
+   "detail": "{\"book\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G book: the header's top the same distance below the tab row @1288",
+   "ok": true,
+   "detail": "{\"book\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G book: on a short page the ground reaches the window's foot @1288",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G versions: three sampled points match Materials' @1288",
+   "ok": true,
+   "detail": "{\"versions\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"],\"materials\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G versions: the same ground (colour, image, tile size) and origin @1288",
+   "ok": true,
+   "detail": "{\"versions\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":1540.8,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-754.8},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":2007,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1221}}"
+  },
+  {
+   "lock": "G versions: the pattern tile is identical, pixel for pixel @1288",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G versions: no step through the tab into the sheet, the tab the sheet's colour @1288",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G versions: the top corners match @1288",
+   "ok": true,
+   "detail": "{\"versions\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G versions: the header's top the same distance below the tab row @1288",
+   "ok": true,
+   "detail": "{\"versions\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G versions: on a short page the ground reaches the window's foot @1288",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G packages: three sampled points match Materials' @1288",
+   "ok": true,
+   "detail": "{\"packages\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f2\",\"#f5f5f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G packages: the same ground (colour, image, tile size) and origin @1288",
+   "ok": true,
+   "detail": "{\"packages\":{\"chain\":[\"div.pk43.pk62.pk63.pk65\",\"div.wpg-scroll\",\"div.wpg.pk39-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":1734.4,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"64px\",\"bottomGap\":-948.4},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1200,\"h\":2007,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-1221}}"
+  },
+  {
+   "lock": "G packages: the pattern tile is identical, pixel for pixel @1288",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G packages: no step through the tab into the sheet, the tab the sheet's colour @1288",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f5f5f2\",\"#f6f6f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G packages: the top corners match @1288",
+   "ok": true,
+   "detail": "{\"packages\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G packages: the header's top the same distance below the tab row @1288",
+   "ok": true,
+   "detail": "{\"packages\":{\"what\":\"header.pk68-top\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G packages: on a short page the ground reaches the window's foot @1288",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G Materials itself reaches the foot on a short page @1288",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "lock": "G overview: three sampled points match Materials' @1680",
+   "ok": true,
+   "detail": "{\"overview\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"],\"materials\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G overview: the same ground (colour, image, tile size) and origin @1680",
+   "ok": true,
+   "detail": "{\"overview\":{\"chain\":[\"div.mov.pk65-margins.mgr.is-top\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":2007,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"20px\",\"padBottom\":\"64px\",\"bottomGap\":-1221},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1661,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-875}}"
+  },
+  {
+   "lock": "G overview: the pattern tile is identical, pixel for pixel @1680",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G overview: no step through the tab into the sheet, the tab the sheet's colour @1680",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G overview: the top corners match @1680",
+   "ok": true,
+   "detail": "{\"overview\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G overview: the header's top the same distance below the tab row @1680",
+   "ok": true,
+   "detail": "{\"overview\":{\"what\":\"header.qc1531-hd.wsnh-hd\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G overview: on a short page the ground reaches the window's foot @1680",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G book: three sampled points match Materials' @1680",
+   "ok": true,
+   "detail": "{\"book\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G book: the same ground (colour, image, tile size) and origin @1680",
+   "ok": true,
+   "detail": "{\"book\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr.msv12-root\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1260.4,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-474.4},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1661,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-875}}"
+  },
+  {
+   "lock": "G book: the pattern tile is identical, pixel for pixel @1680",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G book: no step through the tab into the sheet, the tab the sheet's colour @1680",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f5f5f2\",\"#f6f6f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G book: the top corners match @1680",
+   "ok": true,
+   "detail": "{\"book\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G book: the header's top the same distance below the tab row @1680",
+   "ok": true,
+   "detail": "{\"book\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G book: on a short page the ground reaches the window's foot @1680",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G versions: three sampled points match Materials' @1680",
+   "ok": true,
+   "detail": "{\"versions\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"],\"materials\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G versions: the same ground (colour, image, tile size) and origin @1680",
+   "ok": true,
+   "detail": "{\"versions\":{\"chain\":[\"div.ms30-col.pk65-margins.mgr\",\"div.wpg-scroll\",\"div.wpg.msv12-wpg.ms30-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1496.2,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"0px\",\"bottomGap\":-710.2},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1661,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-875}}"
+  },
+  {
+   "lock": "G versions: the pattern tile is identical, pixel for pixel @1680",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G versions: no step through the tab into the sheet, the tab the sheet's colour @1680",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\",\"#f5f5f2\",\"#f6f6f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G versions: the top corners match @1680",
+   "ok": true,
+   "detail": "{\"versions\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G versions: the header's top the same distance below the tab row @1680",
+   "ok": true,
+   "detail": "{\"versions\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G versions: on a short page the ground reaches the window's foot @1680",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G packages: three sampled points match Materials' @1680",
+   "ok": true,
+   "detail": "{\"packages\":[\"#f5f5f3\",\"#f5f5f3\",\"#f5f5f3\"],\"materials\":[\"#f5f5f2\",\"#f6f6f3\",\"#f5f5f2\"]}"
+  },
+  {
+   "lock": "G packages: the same ground (colour, image, tile size) and origin @1680",
+   "ok": true,
+   "detail": "{\"packages\":{\"chain\":[\"div.pk43.pk62.pk63.pk65\",\"div.wpg-scroll\",\"div.wpg.pk39-wpg\",\"div.\",\"div.ws-work.ws-work--fit\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1683.9,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"0px\",\"padBottom\":\"64px\",\"bottomGap\":-897.9},\"materials\":{\"chain\":[\"div.msh.ql5p.ql5s.ql6p\",\"div.\",\"div.ws-work\",\"div.ws-wbody.sv2-stagepad\",\"div.ws-window\"],\"bgColor\":\"rgb(245, 245, 243)\",\"bgImage\":\"linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\\\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\\\")\",\"bgSize\":\"auto, 340px 360px\",\"bgPos\":\"0px 0px, 0px 0px\",\"bgRepeat\":\"repeat, repeat\",\"bgAttach\":\"scroll, scroll\",\"originX\":0,\"originY\":0,\"w\":1592,\"h\":1661,\"radius\":\"0px\",\"minHeight\":\"max(100%, 786px)\",\"padTop\":\"28px\",\"padBottom\":\"120px\",\"bottomGap\":-875}}"
+  },
+  {
+   "lock": "G packages: the pattern tile is identical, pixel for pixel @1680",
+   "ok": true,
+   "detail": "{\"diff\":0,\"n\":30600,\"where\":[]}"
+  },
+  {
+   "lock": "G packages: no step through the tab into the sheet, the tab the sheet's colour @1680",
+   "ok": true,
+   "detail": "{\"join\":[\"#f5f5f3\"],\"materials\":[\"#f5f5f3\",\"#f6f6f3\",\"#f5f5f2\"],\"tab\":\"rgb(245, 245, 243)\"}"
+  },
+  {
+   "lock": "G packages: the top corners match @1680",
+   "ok": true,
+   "detail": "{\"packages\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"],\"materials\":[\"14px 12px 12px\",[\"#1b2433\",\"#1b2433\"],\"0px\"]}"
+  },
+  {
+   "lock": "G packages: the header's top the same distance below the tab row @1680",
+   "ok": true,
+   "detail": "{\"packages\":{\"what\":\"header.pk68-top\",\"fromTabRow\":58,\"left\":160},\"materials\":{\"what\":\"header.pph\",\"fromTabRow\":58,\"left\":160}}"
+  },
+  {
+   "lock": "G packages: on a short page the ground reaches the window's foot @1680",
+   "ok": true,
+   "detail": "{\"gap\":0,\"foot\":\"#f5f5f3\",\"materials\":[0,\"#f5f5f3\"]}"
+  },
+  {
+   "lock": "G Materials itself reaches the foot on a short page @1680",
+   "ok": true,
+   "detail": "0"
+  }
+ ],
+ "out": {
+  "S materials @1288": {
+   "painter": {
+    "chain": [
+     "div.msh.ql5p.ql5s.ql6p",
+     "div.",
+     "div.ws-work",
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 2007,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "28px",
+    "padBottom": "120px",
+    "bottomGap": -1221
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -1101
+   },
+   "joinColumn": [
+    "#f5f5f3",
+    "#f6f6f3",
+    "#f5f5f2"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S overview @1288": {
+   "painter": {
+    "chain": [
+     "div.mov.pk65-margins.mgr.is-top",
+     "div.",
+     "div.ws-work",
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 2308.8,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "20px",
+    "padBottom": "64px",
+    "bottomGap": -1522.8
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -1458.8
+   },
+   "joinColumn": [
+    "#f5f5f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": -22.8,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2308.8
+   }
+  },
+  "S book @1288": {
+   "painter": {
+    "chain": [
+     "div.ms30-col.pk65-margins.mgr.msv12-root",
+     "div.wpg-scroll",
+     "div.wpg.msv12-wpg.ms30-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 1313.1,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": -527.1
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -527.1
+   },
+   "joinColumn": [
+    "#f5f5f3",
+    "#f6f6f3",
+    "#f5f5f2"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S versions @1288": {
+   "painter": {
+    "chain": [
+     "div.ms30-col.pk65-margins.mgr",
+     "div.wpg-scroll",
+     "div.wpg.msv12-wpg.ms30-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 1540.8,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": -754.8
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -690.8
+   },
+   "joinColumn": [
+    "#f5f5f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S packages @1288": {
+   "painter": {
+    "chain": [
+     "div.pk43.pk62.pk63.pk65",
+     "div.wpg-scroll",
+     "div.wpg.pk39-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 1734.4,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "64px",
+    "bottomGap": -948.4
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pk68-top",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f5f5f3",
+    "#f5f5f2",
+    "#f6f6f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S dashboard @1288": {
+   "painter": {
+    "chain": [
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgba(0, 0, 0, 0)",
+    "bgImage": "linear-gradient(rgb(251, 249, 245), rgb(238, 235, 229))",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "linear-gradient(rgb(251, 249, 245), rgb(238, 235, 229))"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(251, 249, 245)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(251, 249, 245)",
+     "rgb(251, 249, 245)"
+    ]
+   },
+   "header": {
+    "what": "header.d2-band",
+    "fromTabRow": 28,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#fbf9f5",
+    "#fbf9f4",
+    "#faf8f4"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#e3e0da",
+    "painterH": 2286
+   }
+  },
+  "S queryCentre @1288": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.qc-wpg.qc-wpg--v11",
+     "div.",
+     "div.w-full",
+     "div.w-full.flex.flex-col.overflow-hidden"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0% 0%, 0% 0%",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "local, local",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "qs172-f",
+    "fromWinBottom": -383.1
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#eae5df",
+    "painterH": 2286
+   }
+  },
+  "S contacts @1288": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.clq-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#eae6e0",
+    "painterH": 2286
+   }
+  },
+  "S analytics @1288": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -2291.4
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#e4e0da",
+    "painterH": 2286
+   }
+  },
+  "S responses @1288": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.rsp5-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit",
+     "div.ws-wbody.sv2-stagepad"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "340px 360px",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "local",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -1247.4
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S discover @1288": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "h1.dv1-aeh",
+    "fromTabRow": 119,
+    "left": 96
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -1082.9
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S todo @1288": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.tws-wpg",
+     "div.tws-root",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http://127.0.0.1:4321/images/todo/doodle-tile.svg\")",
+    "bgSize": "auto, auto",
+    "bgPos": "0% 0%, 0% 0%",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.mph.tph",
+    "fromTabRow": -131.5,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S corkboard @1288": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1200,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1200,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.mph.tph",
+    "fromTabRow": 0,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S materials @1680": {
+   "painter": {
+    "chain": [
+     "div.msh.ql5p.ql5s.ql6p",
+     "div.",
+     "div.ws-work",
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 1661,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "28px",
+    "padBottom": "120px",
+    "bottomGap": -875
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -755
+   },
+   "joinColumn": [
+    "#f5f5f3",
+    "#f6f6f3",
+    "#f5f5f2"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S overview @1680": {
+   "painter": {
+    "chain": [
+     "div.mov.pk65-margins.mgr.is-top",
+     "div.",
+     "div.ws-work",
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 2007,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "20px",
+    "padBottom": "64px",
+    "bottomGap": -1221
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -1157
+   },
+   "joinColumn": [
+    "#f5f5f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S book @1680": {
+   "painter": {
+    "chain": [
+     "div.ms30-col.pk65-margins.mgr.msv12-root",
+     "div.wpg-scroll",
+     "div.wpg.msv12-wpg.ms30-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 1260.4,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": -474.4
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -474.4
+   },
+   "joinColumn": [
+    "#f5f5f3",
+    "#f5f5f2",
+    "#f6f6f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S versions @1680": {
+   "painter": {
+    "chain": [
+     "div.ms30-col.pk65-margins.mgr",
+     "div.wpg-scroll",
+     "div.wpg.msv12-wpg.ms30-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 1496.2,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": -710.2
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pph",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": {
+    "what": "slim-footer",
+    "fromWinBottom": -646.2
+   },
+   "joinColumn": [
+    "#f5f5f3",
+    "#f5f5f2",
+    "#f6f6f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S packages @1680": {
+   "painter": {
+    "chain": [
+     "div.pk43.pk62.pk63.pk65",
+     "div.wpg-scroll",
+     "div.wpg.pk39-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(245, 245, 243)",
+    "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0px 0px, 0px 0px",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 1683.9,
+    "radius": "0px",
+    "minHeight": "max(100%, 786px)",
+    "padTop": "0px",
+    "padBottom": "64px",
+    "bottomGap": -897.9
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(245, 245, 243)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(245, 245, 243)",
+     "rgb(245, 245, 243)"
+    ]
+   },
+   "header": {
+    "what": "header.pk68-top",
+    "fromTabRow": 58,
+    "left": 160
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f5f5f3"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f5f5f3",
+    "painterH": 2286
+   }
+  },
+  "S dashboard @1680": {
+   "painter": {
+    "chain": [
+     "div.ws-wbody.sv2-stagepad",
+     "div.ws-window"
+    ],
+    "bgColor": "rgba(0, 0, 0, 0)",
+    "bgImage": "linear-gradient(rgb(251, 249, 245), rgb(238, 235, 229))",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "linear-gradient(rgb(251, 249, 245), rgb(238, 235, 229))"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(251, 249, 245)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(251, 249, 245)",
+     "rgb(251, 249, 245)"
+    ]
+   },
+   "header": {
+    "what": "header.d2-band",
+    "fromTabRow": 28,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#fbf9f5",
+    "#fbf9f4",
+    "#faf8f4"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#e3e0da",
+    "painterH": 2286
+   }
+  },
+  "S queryCentre @1680": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.qc-wpg.qc-wpg--v11",
+     "div.",
+     "div.w-full",
+     "div.w-full.flex.flex-col.overflow-hidden"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "auto, 340px 360px",
+    "bgPos": "0% 0%, 0% 0%",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "local, local",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "qs172-f",
+    "fromWinBottom": -367.6
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#eae5df",
+    "painterH": 2286
+   }
+  },
+  "S contacts @1680": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.clq-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#eae6e0",
+    "painterH": 2286
+   }
+  },
+  "S analytics @1680": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -1691.4
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#e4e0da",
+    "painterH": 2286
+   }
+  },
+  "S responses @1680": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.rsp5-wpg",
+     "div.",
+     "div.ws-work.ws-work--fit",
+     "div.ws-wbody.sv2-stagepad"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+    "bgSize": "340px 360px",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "local",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.qc1531-hd.wsnh-hd",
+    "fromTabRow": 38,
+    "left": 32
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -1233.9
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S discover @1680": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "h1.dv1-aeh",
+    "fromTabRow": 119,
+    "left": 96
+   },
+   "foot": {
+    "what": "app-footer",
+    "fromWinBottom": -1082.9
+   },
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S todo @1680": {
+   "painter": {
+    "chain": [
+     "div.wpg-scroll",
+     "div.wpg.tws-wpg",
+     "div.tws-root",
+     "div.",
+     "div.ws-work.ws-work--fit"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http://127.0.0.1:4321/images/todo/doodle-tile.svg\")",
+    "bgSize": "auto, auto",
+    "bgPos": "0% 0%, 0% 0%",
+    "bgRepeat": "repeat, repeat",
+    "bgAttach": "scroll, scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "0px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "wpg-scroll",
+    "bg": "rgb(242, 238, 232)",
+    "img": "linear-gradient(rgba(242, 238, 232, 0.45), rgba(242, 238, 232, 0.45)), url(\"http"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.mph.tph",
+    "fromTabRow": 0,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "S corkboard @1680": {
+   "painter": {
+    "chain": [
+     "div.ws-window"
+    ],
+    "bgColor": "rgb(242, 238, 232)",
+    "bgImage": "none",
+    "bgSize": "auto",
+    "bgPos": "0% 0%",
+    "bgRepeat": "repeat",
+    "bgAttach": "scroll",
+    "originX": 0,
+    "originY": 0,
+    "w": 1592,
+    "h": 786,
+    "radius": "14px 12px 12px",
+    "minHeight": "0px",
+    "padTop": "0px",
+    "padBottom": "0px",
+    "bottomGap": 0
+   },
+   "scroller": {
+    "cls": "ws-wbody.sv2-stagepad",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "none"
+   },
+   "window": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "14px 12px 12px",
+    "top": 106,
+    "left": 80,
+    "w": 1592,
+    "h": 786
+   },
+   "tab": {
+    "bg": "rgb(242, 238, 232)",
+    "radius": "11px 11px 0px 0px",
+    "top": 67,
+    "bottom": 107,
+    "overlap": 1,
+    "shadow": "none",
+    "curves": [
+     "rgb(242, 238, 232)",
+     "rgb(242, 238, 232)"
+    ]
+   },
+   "header": {
+    "what": "header.mph.tph",
+    "fromTabRow": 0,
+    "left": 32
+   },
+   "foot": null,
+   "joinColumn": [
+    "#f2eee8"
+   ],
+   "cornerTL": "#1b2433",
+   "cornerTR": "#1b2433",
+   "short": {
+    "painterBottomGap": 0,
+    "winH": 2286,
+    "footPixel": "#f2eee8",
+    "painterH": 2286
+   }
+  },
+  "G @1100": {
+   "materials": {
+    "painter": {
+     "chain": [
+      "div.msh.ql5p.ql5s.ql6p",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1012,
+     "h": 2047.6,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "28px",
+     "padBottom": "120px",
+     "bottomGap": -1261.6
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 137.5
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1012,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "overview": {
+    "painter": {
+     "chain": [
+      "div.mov.pk65-margins.mgr.is-top",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1012,
+     "h": 2881.3,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "20px",
+     "padBottom": "64px",
+     "bottomGap": -2095.3
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.qc1531-hd.wsnh-hd",
+     "fromTabRow": 58,
+     "left": 137.5
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1012,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": -595.3,
+    "shortFoot": "#f5f5f2"
+   },
+   "book": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr.msv12-root",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1012,
+     "h": 1670,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -884
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 137.5
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1012,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "versions": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1012,
+     "h": 1643.6,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -857.6
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 137.5
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1012,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "packages": {
+    "painter": {
+     "chain": [
+      "div.pk43.pk62.pk63.pk65",
+      "div.wpg-scroll",
+      "div.wpg.pk39-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1012,
+     "h": 1790.1,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "64px",
+     "bottomGap": -1004.1
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pk68-top",
+     "fromTabRow": 58,
+     "left": 137.5
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1012,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f5f5f2",
+     "#f6f6f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   }
+  },
+  "G @1288": {
+   "materials": {
+    "painter": {
+     "chain": [
+      "div.msh.ql5p.ql5s.ql6p",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1200,
+     "h": 2007,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "28px",
+     "padBottom": "120px",
+     "bottomGap": -1221
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1200,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f5f5f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "overview": {
+    "painter": {
+     "chain": [
+      "div.mov.pk65-margins.mgr.is-top",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1200,
+     "h": 2308.8,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "20px",
+     "padBottom": "64px",
+     "bottomGap": -1522.8
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.qc1531-hd.wsnh-hd",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1200,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": -22.8,
+    "shortFoot": "#f5f5f3"
+   },
+   "book": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr.msv12-root",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1200,
+     "h": 1313.1,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -527.1
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1200,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f5f5f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "versions": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1200,
+     "h": 1540.8,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -754.8
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1200,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "packages": {
+    "painter": {
+     "chain": [
+      "div.pk43.pk62.pk63.pk65",
+      "div.wpg-scroll",
+      "div.wpg.pk39-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1200,
+     "h": 1734.4,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "64px",
+     "bottomGap": -948.4
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pk68-top",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1200,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f5f5f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f5f5f2",
+     "#f6f6f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   }
+  },
+  "G @1680": {
+   "materials": {
+    "painter": {
+     "chain": [
+      "div.msh.ql5p.ql5s.ql6p",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1592,
+     "h": 1661,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "28px",
+     "padBottom": "120px",
+     "bottomGap": -875
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1592,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "overview": {
+    "painter": {
+     "chain": [
+      "div.mov.pk65-margins.mgr.is-top",
+      "div.",
+      "div.ws-work",
+      "div.ws-wbody.sv2-stagepad",
+      "div.ws-window"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1592,
+     "h": 2007,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "20px",
+     "padBottom": "64px",
+     "bottomGap": -1221
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.qc1531-hd.wsnh-hd",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1592,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "book": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr.msv12-root",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1592,
+     "h": 1260.4,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -474.4
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1592,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f5f5f2",
+     "#f6f6f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "versions": {
+    "painter": {
+     "chain": [
+      "div.ms30-col.pk65-margins.mgr",
+      "div.wpg-scroll",
+      "div.wpg.msv12-wpg.ms30-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1592,
+     "h": 1496.2,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "0px",
+     "bottomGap": -710.2
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pph",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1592,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f2",
+     "#f6f6f3",
+     "#f5f5f2"
+    ],
+    "join": [
+     "#f5f5f3",
+     "#f5f5f2",
+     "#f6f6f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   },
+   "packages": {
+    "painter": {
+     "chain": [
+      "div.pk43.pk62.pk63.pk65",
+      "div.wpg-scroll",
+      "div.wpg.pk39-wpg",
+      "div.",
+      "div.ws-work.ws-work--fit"
+     ],
+     "bgColor": "rgb(245, 245, 243)",
+     "bgImage": "linear-gradient(rgba(245, 245, 243, 0.45), rgba(245, 245, 243, 0.45)), url(\"http://127.0.0.1:4321/images/qc/doodle-tile.svg\")",
+     "bgSize": "auto, 340px 360px",
+     "bgPos": "0px 0px, 0px 0px",
+     "bgRepeat": "repeat, repeat",
+     "bgAttach": "scroll, scroll",
+     "originX": 0,
+     "originY": 0,
+     "w": 1592,
+     "h": 1683.9,
+     "radius": "0px",
+     "minHeight": "max(100%, 786px)",
+     "padTop": "0px",
+     "padBottom": "64px",
+     "bottomGap": -897.9
+    },
+    "tab": {
+     "bg": "rgb(245, 245, 243)",
+     "radius": "11px 11px 0px 0px",
+     "top": 67,
+     "bottom": 107,
+     "overlap": 1,
+     "shadow": "none",
+     "curves": [
+      "rgb(245, 245, 243)",
+      "rgb(245, 245, 243)"
+     ]
+    },
+    "header": {
+     "what": "header.pk68-top",
+     "fromTabRow": 58,
+     "left": 160
+    },
+    "window": {
+     "bg": "rgb(242, 238, 232)",
+     "radius": "14px 12px 12px",
+     "top": 106,
+     "left": 80,
+     "w": 1592,
+     "h": 786
+    },
+    "samples": [
+     "#f5f5f3",
+     "#f5f5f3",
+     "#f5f5f3"
+    ],
+    "join": [
+     "#f5f5f3"
+    ],
+    "corners": [
+     "#1b2433",
+     "#1b2433"
+    ],
+    "shortGap": 0,
+    "shortFoot": "#f5f5f3"
+   }
+  },
+  "hid materials @1100": {
+   "n": 32,
+   "was": []
+  },
+  "hid overview @1100": {
+   "n": 28,
+   "was": []
+  },
+  "hid book @1100": {
+   "n": 28,
+   "was": []
+  },
+  "hid versions @1100": {
+   "n": 28,
+   "was": []
+  },
+  "hid packages @1100": {
+   "n": 27,
+   "was": []
+  },
+  "hid materials @1288": {
+   "n": 32,
+   "was": []
+  },
+  "hid overview @1288": {
+   "n": 28,
+   "was": []
+  },
+  "hid book @1288": {
+   "n": 28,
+   "was": []
+  },
+  "hid versions @1288": {
+   "n": 28,
+   "was": []
+  },
+  "hid packages @1288": {
+   "n": 27,
+   "was": []
+  },
+  "hid materials @1680": {
+   "n": 32,
+   "was": []
+  },
+  "hid overview @1680": {
+   "n": 28,
+   "was": []
+  },
+  "hid book @1680": {
+   "n": 28,
+   "was": []
+  },
+  "hid versions @1680": {
+   "n": 28,
+   "was": []
+  },
+  "hid packages @1680": {
+   "n": 27,
+   "was": []
+  }
+ }
+}

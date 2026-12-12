@@ -40,6 +40,7 @@ import { usePk26Model } from "./packages/v26/usePk26Model";
 import { libTabFromParam } from "../lib/packagesV38";
 import { STAGE_COLOURS } from "../lib/stageColours";
 import { PK65_MARGINS } from "./packages/v65/pk65Margins";
+import { MATERIALS_GROUND, useGroundPort } from "./shell/materialsGround";
 import type { SubmissionPackage } from "../types";
 import { Pk26Drawer, type DrawerView as MatView } from "./packages/v26/Pk26Drawer";
 import { usePk62 } from "./packages/v62/usePk62";
@@ -141,6 +142,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
   }, [current]);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
+  useGroundPort(rootRef);
   const part = (k: string) => rootRef.current?.querySelector<HTMLElement>(`[data-pk62="${k}"]`) ?? null;
   const toDesk = () => {
     requestAnimationFrame(() => part("desk")?.scrollIntoView({ block: "start", behavior: "auto" }));
@@ -281,7 +283,7 @@ export const SubmissionPackages: React.FC<{ active?: boolean; onNavigate?: (tab:
 
   return (
     <WorkspacePageGrid className="pk39-wpg" scrollLabel="Submission packages" masthead={null}>
-      <div ref={rootRef} className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS}${dayOne ? " k62--day1" : ""}`} style={bands}
+      <div ref={rootRef} className={`pk43 pk62 pk63 pk65 ql5p ql5s ql6p ql7p ${PK65_MARGINS} ${MATERIALS_GROUND}${dayOne ? " k62--day1" : ""}`} style={bands}
         data-pk62="page" data-pk62-state={dayOne ? "day-one" : d.totals.sent ? "sent" : "nothing-sent"}>
         {/* v68: the workspace's h1 is the heading's (Pk68Head); on day one and How it works the hero's is the h1 */}
         {dayOne ? <Pk65Landing mode="day-one" onNew={() => setDrawer({ m: "new" })} /> : null}

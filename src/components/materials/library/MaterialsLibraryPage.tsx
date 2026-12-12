@@ -27,6 +27,7 @@ import {
 import { PlainPageHeader } from "../../shell/PlainPageHeader";
 import { SlimFooter } from "../../shell/SlimFooter";
 import { PK65_MARGINS } from "../../packages/v65/pk65Margins";
+import { MATERIALS_GROUND, useGroundPort } from "../../shell/materialsGround";
 import { QueryLettersPage } from "../../letters/QueryLettersPage";
 import { ComparableTitlesPage } from "../../manuscripts/ComparableTitlesPage";
 import { SynopsesPage } from "../../synopses/SynopsesPage";
@@ -76,6 +77,7 @@ export const MaterialsLibraryPage: React.FC<{
      the list can name another manuscript before the pinned one arrives (the shelves clear a journey when the
      manuscript changes). A change of hash alone keeps the router's key, so the hash is read as well. */
   const rootRef = useRef<HTMLDivElement | null>(null);
+  useGroundPort(rootRef);
   const [arrival, setArrival] = useState<{ k: ShelfKey | null; add: ShelfKey | null } | null>(null);
   useEffect(() => {
     if (!active) return;
@@ -131,7 +133,7 @@ export const MaterialsLibraryPage: React.FC<{
   const loading = !collectionsReady;
 
   return (
-    <div ref={rootRef} className={`msh ql5p ql5s ql6p ql7p ${PK65_MARGINS}`} data-msh="page">
+    <div ref={rootRef} className={`msh ql5p ql5s ql6p ql7p ${PK65_MARGINS} ${MATERIALS_GROUND}`} data-msh="page">
       {/* Materials fixes v2 (A1): the plain header shared with Manuscript, at Submission packages' size; the button keeps
           its menu of the four add journeys */}
       <PlainPageHeader title={PAGE_TITLE} line={HEADER_LINE} attrs={{ "data-msh": "header" }}

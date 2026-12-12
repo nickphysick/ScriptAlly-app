@@ -1,0 +1,26 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The Materials ground (shell/materialsGround.ts). Desktop only: the phone keeps what each page paints there.
+ *   · the ground: the cool off-white under an even .45 wash of itself, the doodle tile (public/images/qc/doodle-tile.svg,
+ *     340 × 360, #26304a strokes at 8.5%, 1.5px) repeated from the root's top-left — the Materials page's values;
+ *   · `display: flow-root`, so a header's top margin cannot collapse through the root and leave the window's warm paper
+ *     showing between the tab and the ground (the Overview did);
+ *   · the root at least as tall as its scroller (`--mgr-port-h`), so the ground reaches the foot of a short page;
+ *   · ONE GROUND PER PAGE: a part inside the root that borrows Query letters' `.ql5p` (the embedded Versions view)
+ *     paints none of its own, or its tile would restart at its own top-left, out of step with the root's.
+ * The class is doubled to outrank a page's single-class ground (`.ql5p`).
+ */
+@media (min-width: 768px) {
+  .mgr.mgr {
+    display: flow-root;
+    min-height: max(100%, var(--mgr-port-h, 0px));
+    background-color: var(--ws-ground-cool);
+    background-image: linear-gradient(rgba(245, 245, 243, .45), rgba(245, 245, 243, .45)), url("/images/qc/doodle-tile.svg");
+    background-repeat: repeat, repeat;
+    background-size: auto, 340px 360px;
+    background-position: 0 0, 0 0;
+  }
+  .mgr.mgr .ql5p { background: none; }
+}

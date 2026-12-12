@@ -197,7 +197,7 @@ describe("materials overview v3 — the summary tiles", () => {
 
   it("the navigator starts hidden: the page opens with the tiles in view", () => {
     const html = seeded();
-    expect(html).toContain('class="mov pk65-margins is-top" data-mov="page"');
+    expect(html).toContain('class="mov pk65-margins mgr is-top" data-mov="page"');
     const css = readFileSync(fileURLToPath(new URL("./materialsOverview.css", import.meta.url)), "utf8");
     expect(css).toMatch(/\.mov\.is-top \.mov-jnav \{ opacity: 0; pointer-events: none; \}/);
   });
