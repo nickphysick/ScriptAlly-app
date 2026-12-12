@@ -1,0 +1,27 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Manuscript v31 (12 Dec; design-refs/materials-four-tabs-v5, the Manuscript tab) — the tab bar (`.mtab`). Faces are the
+ * app's tokens with `!important` on two classes: lib/brand.tsx forces bare buttons and spans on every route.
+ * Desktop only (768px and up).
+ */
+@media (min-width: 768px) {
+  /* B2 · full width, directly under the header, on a 1px hairline; 34 to the view below (the ref's `.mtab`) */
+  .ms31-tabs.ms31-tabs { display: flex; gap: 6px; margin: 24px 0 34px; padding: 0; border-bottom: 1px solid #d8cfc2; }
+  .ms31-tabs [role="tab"] {
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; margin: 0 0 -1px; padding: 0 18px; border: 0;
+    border-bottom: 3px solid transparent; border-radius: 0; background: none; cursor: pointer; color: #5b4f47;
+    font: 600 17px/1 var(--sp-serif) !important; letter-spacing: 0 !important;
+  }
+  .ms31-tabs [role="tab"] .ms31-tl.ms31-tl { font: inherit !important; }
+  .ms31-tabs [role="tab"] svg { flex: none; width: 17px; height: 17px; }
+  .ms31-tabs [role="tab"] b { font: 600 14px/1 var(--sp-serif) !important; padding: 4px 8px; border-radius: 9px; background: rgba(28, 19, 15, .08); color: inherit; }
+  .ms31-tabs [role="tab"][aria-selected="true"] { color: var(--sp-ink); border-bottom-color: var(--sp-anthracite); cursor: default; }
+  .ms31-tabs [role="tab"][aria-selected="true"] b { background: var(--sp-anthracite); color: #f4eee5; }
+  .ms31-tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--sp-ink); }
+  .ms31-tabs [role="tab"]:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: -2px; border-radius: 6px 6px 0 0; }
+  /* the Versions gate's mark (v30's, moved unchanged) */
+  .ms31-tabs .ms31-pro.ms31-pro { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: #f5e2da; color: #8a3b2a;
+    font: 600 11px/1 var(--font-mono) !important; letter-spacing: .08em !important; }
+}

@@ -111,7 +111,7 @@ const reviewFree = (): boolean => {
 };
 
 /** Versions' own gate (Pro, or a founding writer): the page's lock card, and since Manuscript v30 the "Versions"
- *  segment's PRO tag (manuscripts/v30/MsSwitch) — one rule for both, the dev review aid included. */
+ *  tab's PRO tag (manuscripts/v31/MsTabs; v30's segment) — one rule for both, the dev review aid included. */
 export const versionsLocked = (e: Parameters<typeof versionsUnlocked>[0]): boolean => reviewFree() || !versionsUnlocked(e);
 
 type Pop = { kind: "arch"; id: string; anchor: HTMLElement } | { kind: "swap"; q: Query; from: string; anchor: HTMLElement } | null;

@@ -17,7 +17,7 @@ vi.mock("../../../lib/firebase", async () => (await import("../../../test/pageSm
 vi.mock("../../toast/ToastProvider", async () => (await import("../../../test/pageSmoke")).toastMock());
 
 import { ManuscriptPage } from "../v12/ManuscriptPage";
-import { MS_VIEW_PATH } from "./MsSwitch";
+import { MS_VIEW_PATH } from "../v31/MsTabs";
 import { ManuscriptStatus } from "../../../types";
 import type { Manuscript } from "../../../types";
 
@@ -35,28 +35,33 @@ const render = (view: "book" | "versions", ms: Manuscript = MS()) => {
   setActiveManuscript("m1");
   return renderPageSeededWith(<ManuscriptPage onNavigate={noNavigate} view={view} />, MS_VIEW_PATH[view], { manuscripts: [ms] });
 };
+/* v31: the segments are tabs now (v31/MsTabs) */
 const segment = (html: string, v: string) => {
-  const m = html.match(new RegExp(`<button[^>]*data-ms30="seg"[^>]*data-v="${v}"[^>]*>[\\s\\S]*?</button>`));
-  expect(m, `the ${v} segment`).toBeTruthy();
+  const m = html.match(new RegExp(`<button[^>]*data-ms31="tab"[^>]*data-v="${v}"[^>]*>[\\s\\S]*?</button>`));
+  expect(m, `the ${v} tab`).toBeTruthy();
   return m![0];
 };
 /** the navy header and the switch, up to the end of the switch */
-const top = (html: string) => html.slice(html.indexOf('data-ms30="top"'), html.indexOf("</div>", html.indexOf('data-ms30="switch"')));
 
 describe("MS30-P1 one page, two views", () => {
-  it("P1a The book: the switch under the header, The book pressed, Versions with the live count (2 of 3: one is archived)", () => {
+  it("P1a (v31) The book: the tab bar under the header, The book selected, Versions with the live count (2 of 3: one is archived)", () => {
     const h = render("book");
-    expect(h.indexOf('data-wsnh="header"')).toBeLessThan(h.indexOf('data-ms30="switch"'));
-    expect(segment(h, "book")).toContain('aria-pressed="true"');
-    expect(segment(h, "versions")).toContain('aria-pressed="false"');
+    expect(h.indexOf('data-ms31="header"')).toBeLessThan(h.indexOf('data-ms31="tabs"'));
+    expect(h).toMatch(/class="ms31-tabs" role="tablist" aria-label="Part of the page" data-ms31="tabs"/);
+    expect(segment(h, "book")).toContain('aria-selected="true"');
+    expect(segment(h, "book")).toContain('tabindex="0"');
+    expect(segment(h, "versions")).toContain('aria-selected="false"');
+    expect(segment(h, "versions")).toContain('tabindex="-1"');
+    expect(h).toMatch(/role="tabpanel" id="ms31-panel" aria-labelledby="ms31-tab-book"/);
     expect(text(segment(h, "versions"))).toBe("Versions 2");
     expect(text(segment(h, "book"))).toBe("The book");
     expect(h).toContain('data-ms30="page"');
     expect(h).not.toContain('data-vv2="page"');
   });
-  it("P1b Versions: the same header and switch, Versions pressed, then the Versions view — never inside the book's cascade", () => {
+  it("P1b (v31) Versions: the same header and tab bar, Versions selected, then the Versions view — never inside the book's cascade", () => {
     const h = render("versions");
-    expect(segment(h, "versions")).toContain('aria-pressed="true"');
+    expect(segment(h, "versions")).toContain('aria-selected="true"');
+    expect(h).toMatch(/role="tabpanel" id="ms31-panel" aria-labelledby="ms31-tab-versions"/);
     expect(h).toContain('data-vv2="page"');
     expect(h).not.toContain('data-ms29="desk"');
     /* the column carries none of the book's resets on this view; the top part carries them itself */
@@ -90,12 +95,12 @@ describe("MS30-P1 one page, two views", () => {
 
 describe("MS30-P1 the Versions gate is the segment's", () => {
   it("P1e a founding writer: no PRO tag; a Free writer: PRO on the Versions segment only, and the Versions view is its lock card", () => {
-    expect(render("book")).not.toContain('data-ms30="pro"');
+    expect(render("book")).not.toContain('data-ms31="pro"');
     useFreeWriterDb();
     const b = render("book");
-    expect(segment(b, "versions")).toContain('data-ms30="pro"');
+    expect(segment(b, "versions")).toContain('data-ms31="pro"');
     expect(segment(b, "versions")).toContain('data-locked="true"');
-    expect(segment(b, "book")).not.toContain('data-ms30="pro"');
+    expect(segment(b, "book")).not.toContain('data-ms31="pro"');
     const v = render("versions");
     expect(v).toContain('data-vv2="lock"');
     expect(v).toContain('data-tier="free"');
@@ -162,9 +167,9 @@ const probe = (html: string, p: string) => {
 
 describe("MS30-P3 The book", () => {
   const html = renderBook(BOOKMS(), { queries: Qs(14), versions: [SYNDOC("s1", "m1"), SYNDOC("s2", "m1"), SYNDOC("s3", "other"), SYNDOC("l1", "m1", "Query Letter"), SYNDOC("s4", "m1", "Synopsis", "Retired")] });
-  it("P3a in order under the switch: the logline, the two cards (pitch then details), the synopses strip", () => {
-    const order = [...html.matchAll(/data-ms30="(switch|book|logline|cards|pitch|details|synopses)"/g)].map((m) => m[1]);
-    expect(order).toEqual(["switch", "book", "logline", "cards", "pitch", "details", "synopses"]);
+  it("P3a in order under the tab bar (v31): the logline, the two cards (pitch then details), the synopses strip", () => {
+    const order = [...html.matchAll(/data-ms3[01]="(tabs|book|logline|cards|pitch|details|synopses)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["tabs", "book", "logline", "cards", "pitch", "details", "synopses"]);
   });
   it("P3b the logline on the page: the stand-in drawing, the line in one pair of curly quotes, Copy and Edit — no heading", () => {
     const l = probe(html, "logline");

@@ -9,7 +9,7 @@
  * (v29/msv29.test.tsx).
  *
  * THE NAVY HEADER (no drawing; one button, "Edit details"; the book's vitals on the right) and THE SWITCH under it
- * (v30/MsSwitch: "The book" at /manuscripts, "Versions" at /manuscripts/versions), then the view:
+ * (v31/MsTabs since Manuscript v31, a tab bar: "The book" at /manuscripts, "Versions" at /manuscripts/versions), then the view:
  *   · The book (v30/MsBook) — the logline on the page, the Elevator pitch and Details cards, the synopses strip;
  *   · Versions — the Versions page (versions/VersionsV2Page), rendered `embedded`.
  * Every edit is the one Edit details drawer (`v28/MsEditDrawer`, on the shared HalfDrawer), opened on a field from
@@ -46,7 +46,7 @@ import { MS_HEADER, msHeaderLine } from "../../../lib/manuscriptV31";
 import { DetailsCard, LoglineRow, PitchCard, SynopsesStrip } from "../v30/MsBook";
 import { BOOK } from "../../../lib/manuscriptV30";
 import { isRetired } from "../../../lib/packagesOverview";
-import { MS_VIEW_PATH, MsSwitch, type MsView } from "../v30/MsSwitch";
+import { MS_PANEL_ID, MS_VIEW_PATH, MsTabs, msTabId, type MsView } from "../v31/MsTabs";
 import { VersionsV2Page, versionsLocked } from "../../versions/VersionsV2Page";
 import { readVersions } from "../../../lib/bookVersions";
 import heroArt from "../../../assets/manuscripts/hero-archivist.png";
@@ -249,9 +249,12 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
               ? { label: MS_HEADER.edit, onClick: () => openEdit("basics"), attrs: { "data-ms31": "header-button", "data-ms29": "edit-details" } }
               : { label: MS_HEADER.newVersion, onClick: () => navigate(`${MS_VIEW_PATH.versions}?new=1`),
                 attrs: { "data-ms31": "header-button", "data-mph": "new", disabled: versionsLocked(entitlement) || undefined } }} />
-          <MsSwitch view={view} versions={liveVersions} locked={versionsLocked(entitlement)}
+          {/* Manuscript v31 (B2): the underlined tab bar, in place of v30's segmented control; Versions' PRO tag is on its tab */}
+          <MsTabs view={view} versions={liveVersions} locked={versionsLocked(entitlement)}
             onView={(v) => navigate(MS_VIEW_PATH[v])} />
         </div>
+        {/* the tab bar's panel: whichever view the address names */}
+        <div className="ms31-panel" role="tabpanel" id={MS_PANEL_ID} aria-labelledby={msTabId(view)} data-ms31="panel">
         {book ? (
           <>
             <PageChecklist page="Manuscripts" items={MS_CHECKLIST} done={done} seen={guide.seen} hidden={guide.hidden}
@@ -290,6 +293,7 @@ export const ManuscriptPage: React.FC<ManuscriptPageProps> = ({ onNavigate, acti
         ) : (
           <VersionsV2Page embedded onNavigate={onNavigate} active={active} />
         )}
+        </div>
 
         {/* the one Edit details drawer, from either view: its own cascade (the HalfDrawer draws in place) */}
         {edit ? (

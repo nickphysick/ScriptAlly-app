@@ -124,7 +124,7 @@ export function workspaceSections(input: WorkspaceNavInput): ShellSection[] {
         /* Manuscript v30 (11 Dec; design-refs/materials-four-tabs-v1): ONE page, "Manuscript", with two views under its
            header — The book (/manuscripts) and Versions (/manuscripts/versions). Versions is no longer a tab, rail row or
            sidebar row: /manuscripts/versions lights this row by prefix (shellHitFor step 4), and its Pro gate
-           ("versions") is the page's "Versions" segment (manuscripts/v30/MsSwitch), never a mark here. */
+           ("versions") is the page's "Versions" tab (manuscripts/v31/MsTabs), never a mark here. */
         { id: "m-ms", label: "Manuscript", path: "/manuscripts", icon: "library", group: "Your book", tally: input.materials?.manuscripts },
         /* Materials shelves v1 (11 Dec; design-refs/materials-four-tabs-v1, brief 2): ONE page, "Materials", with four
            shelves — Query letters, Comparable titles, Synopses, Supplementary materials — replaces the three rows that
