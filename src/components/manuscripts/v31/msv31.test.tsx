@@ -80,3 +80,13 @@ describe("Manuscript v31 — the two columns (B5)", () => {
     expect(src("../v30/msv30.css")).not.toMatch(/ms30-(logp|pd|card|bh|ep-t|dg2)\b/);
   });
 });
+
+// ── B6 ── the narrow layout
+describe("Manuscript v31 — 1100px and narrower (B6)", () => {
+  it("the columns become one (the panel under the pitch, full width); the band's grid has no narrow rule", () => {
+    const css = src("msv31.css");
+    expect(css).toMatch(/@media \(min-width: 768px\) and \(max-width: 1100px\) \{\s*\.ms30-book \.ms31-cols \{ grid-template-columns: minmax\(0, 1fr\); gap: 0; \}\s*\}/);
+    const narrow = css.slice(css.indexOf("max-width: 1100px"));
+    expect(narrow).not.toContain(".ms31-jb");
+  });
+});

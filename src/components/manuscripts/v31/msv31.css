@@ -87,3 +87,10 @@
   .ms30-book .ms31-bdl dd .ms30-lnk { margin-left: 10px; font-size: 15px !important; }
   .ms30-book .ms31-cols + .ms30-synr { margin-top: 36px; }
 }
+
+/* ══ B6 · 1100px and narrower: the Book details panel drops below the pitch, full width, its left edge on the
+   Logline's; the band keeps the cover beside the text (its grid never changes). 1100 itself stacks, as the reference
+   does and as v30 did (`max-width: 1100px`): at 1100 the 4fr column would be 282px, leaving the values 98px. ══ */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .ms30-book .ms31-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
