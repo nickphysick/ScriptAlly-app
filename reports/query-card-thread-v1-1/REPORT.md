@@ -16,6 +16,6 @@
    - The landing has no dotted path, as in v1, so its rows are just words in a 38px line.
    - Your newest bubble's fill is the code's band, deeper than the ref's 30% mix: the code wins, per the brief.
    - The brief asked for one commit; the branch also carries the merge of `query-card-thread-v1`'s report tip, which the brief required first.
-6. **Commit:** see the branch tip (`query-card-thread-v1-1`). The sha and the deploy are in the chat report.
-7. **Dev:** see the chat report for the URL and served branch.
+6. **Commit:** `0ff85d052` on `query-card-thread-v1-1`, pushed. Before it is the merge of the v1 report tip, f7424d8c8.
+7. **Dev:** https://scriptally-dev.web.app serves `index-BntpNAdq.js`, built from a clean checkout of `dev/line2-pk70-syn1-cv782-mh1-msv30-tov1-msh1-tos1-tov11-qct1-mov4-cb17-qct11` @ 0ff85d052. Before the deploy, dev served `…-cb17` (`index-CQUVWg2D.js`), which this line contains. Hosting only, `--project scriptally-dev`; nothing merged to main; no prod. On the deployed landing: no airmail or postmarks, and only the newest step tilted (−1.2deg).
 8. **Worktree:** `/Users/nickphysick/ScriptAlly-qct11` is removed after the deploy.
