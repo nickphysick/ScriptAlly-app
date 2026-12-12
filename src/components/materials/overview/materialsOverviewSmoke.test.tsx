@@ -126,7 +126,7 @@ describe("materials overview v3 — the summary tiles", () => {
     expect(t.match(/class="mov-ot-u"/g)?.length).toBe(5);
   });
 
-  it("no manuscript: every count is 0, greyed; every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
+  it("no manuscript: every count is greyed (a dash since Materials fixes v2); every tile is dashed and dim and reads Once your manuscript is in (v4)", () => {
     const t = tilesOf(renderPage(<MaterialsOverviewPage />, "/materials"));
     expect(t.match(/class="mov-ot-c is-zero"/g)?.length).toBe(6);
     expect(t.match(new RegExp(TILE_DIM, "g"))?.length).toBe(5);
@@ -501,5 +501,16 @@ describe("materials fixes v2 — the manuscript container (A5)", () => {
       const navy = html.slice(html.indexOf('data-wsnh="header"'), html.indexOf('data-mov="ms-card"'));
       expect(navy).not.toContain("The Smoke Test");
     }
+  });
+});
+
+// ── A6 ── Materials fixes v2: nothing yet is a dash
+import { NONE_MARK, NONE_LABEL } from "./MaterialsOverviewPage";
+describe("materials fixes v2 — an empty tile reads as a dash (A6)", () => {
+  it("every empty tile and the Comparable titles inset shows – read as none yet, never 0", () => {
+    const html = renderPage(<MaterialsOverviewPage />, "/materials");
+    const t = html.slice(html.indexOf('data-mov="tiles"'));
+    expect(t.match(new RegExp(`class="mov-ot-c is-zero" data-count="0" aria-label="${NONE_LABEL}">${NONE_MARK}<`, "g"))?.length).toBe(6);
+    expect(t).not.toMatch(/>0<\/b>/);
   });
 });

@@ -128,6 +128,9 @@ export const HOW_LINE = "How it all fits together";
 export const MS_NONE_TITLE = "No manuscript yet";
 export const MS_NONE_LINE = "Add the book you\u2019re querying and everything else here will belong to it.";
 export const OPEN_MANUSCRIPT = "Open manuscript";
+/** A6: an empty tile's count, and what a screen reader hears for it */
+export const NONE_MARK = "\u2013";
+export const NONE_LABEL = "none yet";
 
 /* ══ v4 Phase 3 · up and running: the words ══ */
 export const MOST_USED = "Most used";
@@ -367,12 +370,13 @@ const tileIcon = (k: TileKey, size: number): React.ReactNode => {
   }
 };
 const tileOf = (k: TileKey) => TILES.find((t) => t.k === k)!;
-/** a tile's three things: the icon, the count and the name. v4: a zero is the numeral, greyed (the ref's `.zero`) —
- *  the strip below now says what is missing, so "None yet" would say it twice */
+/** a tile's three things: the icon, the count and the name. v4: a zero is greyed (the ref's `.zero`); since Materials
+ *  fixes v2 (A6) it is a dash, read as "none yet" — the strip below says what is missing */
 const TileIn: React.FC<{ k: TileKey; c: number; small?: boolean }> = ({ k, c, small }) => (<>
   <span className="mov-ot-r">
     <span className="mov-ot-i">{tileIcon(k, small ? 28 : 44)}</span>
-    {c === 0 ? <b className="mov-ot-c is-zero" data-count={0}>0</b> : <CountUp to={c} delay={0} className="mov-ot-c" />}
+    {/* Materials fixes v2 (A6): nothing yet is a dash, not a 0 */}
+    {c === 0 ? <b className="mov-ot-c is-zero" data-count={0} aria-label={NONE_LABEL}>{NONE_MARK}</b> : <CountUp to={c} delay={0} className="mov-ot-c" />}
   </span>
   <span className="mov-ot-n">{tileOf(k).n}</span>
 </>);

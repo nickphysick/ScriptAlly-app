@@ -674,3 +674,5 @@
 .mov .mov-msc-b.is-p:hover { background: #1f2c40; }
 .mov .mov-msc-b:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
 @media (max-width: 820px) { .mov .mov-msc-t { grid-template-columns: auto minmax(0, 1fr); } .mov .mov-msc-t > .mov-msc-b { grid-column: 1 / -1; justify-self: start; } }
+/* A6 · an empty tile's dash */
+.mov .mov-ot-c.is-zero { color: #9a8f85; }
