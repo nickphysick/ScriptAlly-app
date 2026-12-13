@@ -1,0 +1,125 @@
+✓ 4339 modules transformed.
+✓ built in 24.14s
+  ✓   1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (3.2s)
+[MOV] fixture: wrote 344
+[MOV] db60-pre 1512: day-one, settled in 64ms
+[MOV-M] day-one 1512: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   2 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1512×982: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] cv25-ms-empty 1512: day-one, settled in 62ms
+[MOV-M] day-one-ms 1512: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   3 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1512×982: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] seed-ms-1 1512: running, settled in 43ms
+[MOV-M] how 1512: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   4 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1512×982: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] busy-ms 1512: running, settled in 34ms
+[MOV-M] how-busy 1512: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   5 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1512×982: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] db60-pre 1280: day-one, settled in 43ms
+[MOV-M] day-one 1280: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   6 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1280×800: lines, the trunk, clipping and overlap, targets (3.7s)
+[MOV] cv25-ms-empty 1280: day-one, settled in 45ms
+[MOV-M] day-one-ms 1280: 16 line ends, 4 trunks, 27 targets · clean
+  ✓   7 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1280×800: lines, the trunk, clipping and overlap, targets (3.7s)
+[MOV] seed-ms-1 1280: running, settled in 39ms
+[MOV-M] how 1280: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   8 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1280×800: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] busy-ms 1280: running, settled in 44ms
+[MOV-M] how-busy 1280: 24 line ends, 4 trunks, 25 targets · clean
+  ✓   9 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1280×800: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] db60-pre 1440: day-one, settled in 36ms
+[MOV-M] day-one 1440: 16 line ends, 4 trunks, 27 targets · clean
+  ✓  10 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one at 1440×900: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] cv25-ms-empty 1440: day-one, settled in 47ms
+[MOV-M] day-one-ms 1440: 16 line ends, 4 trunks, 27 targets · clean
+  ✓  11 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M day-one-ms at 1440×900: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] seed-ms-1 1440: running, settled in 38ms
+[MOV-M] how 1440: 24 line ends, 4 trunks, 25 targets · clean
+  ✓  12 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how at 1440×900: lines, the trunk, clipping and overlap, targets (3.8s)
+[MOV] busy-ms 1440: running, settled in 29ms
+[MOV-M] how-busy 1440: 24 line ends, 4 trunks, 25 targets · clean
+  ✓  13 [measure] › tests/e2e/materialsJourney.measure.ts:227:5 › MOV-M how-busy at 1440×900: lines, the trunk, clipping and overlap, targets (3.9s)
+[MOV] db60-pre 1512: day-one, settled in 45ms
+[MOV-SELF] M1: M1 2-fan top @795.00 → the panel's centre line: dx 3.00 dy 0.00 | M1 2-fan bottom @795.00 → its box: dx 3.00 dy 0.00
+[MOV-SELF] M2: M2 trunk 2-s ends 6.00px from the panel below
+[MOV-SELF] M3 clipped: M3 clipped: mov-xc-n 115×29 in 20×29
+[MOV-SELF] M3 overlap: M3 overlap in s3: mov-pn-tx × mov-pn-art (212.00×223.19)
+[MOV-SELF] M4: M1 3-down top @792.00 → its box: dx 0.01 dy 100.00 | M3 clipped: mov-ms 112×659 in 12×12
+[MOV-SELF] M5: M5 the navigator covers content by 26.00px
+[MOV-SELF] S1: S1 not side by side: art 1298.00 | text 286.00–1298.00 | card 286.00 | S1 not one row: the three share -168.69px of height
+[MOV-SELF] M3 overlap: M3 overlap in s5: mov-q5-m × mov-pn-art (200.00×250.00) | M3 overlap in s5: mov-q5-r × mov-pn-art (200.00×44.00)
+[MOV-SELF] S5: M3 clipped: B 146×25 in 30×25 | S5 cut: "Marcus Okafor" 146×25 in 30×25
+  ✓  14 [measure] › tests/e2e/materialsJourney.measure.ts:242:1 › MOV-SELF each claim can fail: a nudged wire, a broken trunk, an overflow, an overlap, a small button (4.7s)
+[MOV] db60-pre 1512: day-one, settled in 47ms
+[MOV-RM] day-one: clean
+[MOV] cv25-ms-empty 1512: day-one, settled in 48ms
+[MOV-RM] day-one-ms: clean
+[MOV] seed-ms-1 1512: running, settled in 52ms
+[MOV-RM] how: clean
+[MOV] busy-ms 1512: running, settled in 36ms
+[MOV-RM] how-busy: clean
+  ✓  15 [measure] › tests/e2e/materialsJourney.measure.ts:289:1 › MOV-RM reduced motion: nothing hidden or moved, without scrolling (13.1s)
+[MOV] db60-pre 1512: day-one, settled in 21ms
+[MOV-NOIO] clean
+  ✓  16 [measure] › tests/e2e/materialsJourney.measure.ts:301:1 › MOV-NOIO no IntersectionObserver: the final state, motion preference on (3.7s)
+[MOV] db60-pre 1512: day-one, settled in 42ms
+[MOV-T] day-one 1512: s1 681ms (start 18px in) · s2 700ms (start 24px in) · ss 650ms (start 24px in) · s3 677ms (start 36px in) · s4 700ms (start 36px in) · s5 666ms (start 24px in)
+[MOV] cv25-ms-empty 1512: day-one, settled in 26ms
+[MOV-T] day-one-ms 1512: s1 694ms (start 18px in) · s2 700ms (start 24px in) · ss 650ms (start 24px in) · s3 681ms (start 36px in) · s4 699ms (start 36px in) · s5 664ms (start 24px in)
+[MOV] seed-ms-1 1512: running, settled in 39ms
+[MOV-T] how 1512: s1 693ms (start at load) · s2 696ms (start 30px in) · ss 647ms (start 24px in) · s3 698ms (start 36px in) · s4 697ms (start 36px in) · s5 566ms (start 18px in)
+[MOV] busy-ms 1512: running, settled in 27ms
+[MOV-T] how-busy 1512: s1 798ms (start at load) · s2 698ms (start 30px in) · ss 642ms (start 24px in) · s3 699ms (start 42px in) · s4 692ms (start 36px in) · s5 600ms (start 18px in)
+[MOV] db60-pre 1280: day-one, settled in 24ms
+[MOV-T] day-one 1280: s1 699ms (start 18px in) · s2 699ms (start 24px in) · ss 634ms (start 30px in) · s3 698ms (start 42px in) · s4 699ms (start 36px in) · s5 665ms (start 24px in)
+[MOV] cv25-ms-empty 1280: day-one, settled in 25ms
+[MOV-T] day-one-ms 1280: s1 694ms (start 18px in) · s2 700ms (start 24px in) · ss 633ms (start 30px in) · s3 698ms (start 42px in) · s4 716ms (start 36px in) · s5 683ms (start 24px in)
+[MOV] seed-ms-1 1280: running, settled in 26ms
+[MOV-T] how 1280: s1 691ms (start at load) · s2 697ms (start 36px in) · ss 650ms (start 30px in) · s3 681ms (start 42px in) · s4 697ms (start 36px in) · s5 566ms (start 18px in)
+[MOV] busy-ms 1280: running, settled in 48ms
+[MOV-T] how-busy 1280: s1 686ms (start at load) · s2 697ms (start 30px in) · ss 649ms (start 30px in) · s3 697ms (start 42px in) · s4 697ms (start 36px in) · s5 565ms (start 18px in)
+[MOV] db60-pre 1512: day-one, settled in 35ms
+[MOV-T] focus in s4: s1 true 1 · s2 true 1 · ss true 1 · s3 true 1 · s4 true 1
+[MOV] db60-pre 1512: day-one, settled in 20ms
+[MOV-T] motion stripped: clean
+[MOV] db60-pre 1512: day-one, settled in 29ms
+[MOV-T] planted 2s: s1 2268 · s2 2267 · ss 2260 · s3 2266 · s4 2282 · s5 2283
+  ✓  17 [measure] › tests/e2e/materialsJourney.measure.ts:370:1 › MOV-T motion on: each panel starts as its top edge enters and is final within 0.9s; a planted 2s delay is caught (1.7m)
+[MOV-HOLD] 1 listen request(s) held 14s; from the shell: (15ms) loading
+[MOV-HOLD] planted Day-one words seen: No queries yet
+  ✓  18 [measure] › tests/e2e/materialsJourney.measure.ts:423:1 › MOV-HOLD queries, packages and versions held past the 6s net: the skeleton, never Day one (13.4s)
+[MOV] db60-pre 1512: day-one, settled in 47ms
+[MOV-FILTER] motion off: no filter on any drawing
+[MOV] db60-pre 1512: day-one, settled in 25ms
+[MOV-FILTER] motion on: no filter on any drawing
+  ✓  19 [measure] › tests/e2e/materialsJourney.measure.ts:472:1 › MOV-FILTER no drawing has a filter (6.9s)
+[MOV] db60-pre 1280: day-one, settled in 46ms
+[MOV-NAV] with the list in view: opacity 0
+[MOV-NAV] click 1512 → s1: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → ss: circle 12–36px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s3: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s4: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s5: circle 127–199px below the stage top, bar hidden (page at its end)
+[MOV-NAV] click 1280 → s1: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → ss: circle 12–36px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s3: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s4: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s5: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] Enter 1280 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] marks, names; click and Enter land each circle clear of the bar at 1512 and 1280; hidden at 1100
+[MOV-NAV] planted scroll-margin: circle 12px below the stage top
+[MOV] restore: removed 344
+  ✘  20 [measure] › tests/e2e/materialsJourney.measure.ts:485:1 › MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px (7.3s)
+  ✓  21 [measure] › tests/e2e/materialsTabs.measure.ts:157:1 › T · the tabs at 1288 and 1680 (1.5m)
+  ✓  22 [measure] › tests/e2e/materialsTabs.measure.ts:245:1 › N · at 1100 (6.5s)
+  ✓  23 [measure] › tests/e2e/materialsTabs.measure.ts:261:1 › L · the Overview's rows land on the right tab (1.9m)
+  ✓  24 [measure] › tests/e2e/materialsTabs.measure.ts:295:1 › Z · no manuscript: the Overview at 1288 (7.2s)
+[MTB1] 72/72 green
+  ✓  25 [measure] › tests/e2e/materialsTabs.measure.ts:318:1 › W · v1.1: one line, one row at 1288, 1440 and 1680 (27.7s)
+    Error: a jump that lands too low is seen
+    Expected: true
+    Received: false
+  1 failed
+  24 passed (7.5m)
+Error: Script "node tests/emulator-seed/authUser.mjs && 'node' 'scripts/emu-e2e-inner.mjs' 'tests/e2e/materialsTabs.measure.ts' 'tests/e2e/materialsJourney.measure.ts' '--project=measure' '--workers=1'" exited with code 1

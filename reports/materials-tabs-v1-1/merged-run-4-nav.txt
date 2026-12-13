@@ -1,0 +1,24 @@
+✓ 4339 modules transformed.
+✓ built in 20.55s
+  ✓  1 [setup] › tests/e2e/auth.setup.ts:73:1 › authenticate (16.7s)
+[MOV] fixture: wrote 344
+[MOV] db60-pre 1280: day-one, settled in 36ms
+[MOV-NAV] with the list in view: opacity 0
+[MOV-NAV] click 1512 → s1: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → ss: circle 12–36px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s3: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s4: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1512 → s5: circle 127–199px below the stage top, bar hidden (page at its end)
+[MOV-NAV] click 1280 → s1: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → ss: circle 12–36px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s3: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s4: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] click 1280 → s5: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] Enter 1280 → s2: circle 12–84px below the stage top, bar hidden
+[MOV-NAV] marks, names; click and Enter land each circle clear of the bar at 1512 and 1280; hidden at 1100
+[MOV-NAV] planted 200px shift: circle 212px below the stage top
+[MOV] restore: removed 344
+  ✓  2 [measure] › tests/e2e/materialsJourney.measure.ts:485:1 › MOV-NAV the navigator: marks, names, scrolls each step's circle clear of the bar; gone at 1100px (7.7s)
+  2 passed (27.7s)

@@ -547,11 +547,13 @@ test("MOV-NAV the navigator: marks, names, scrolls each step's circle clear of t
   console.log("[MOV-NAV] marks, names; click and Enter land each circle clear of the bar at 1512 and 1280; hidden at 1100");
   /* the breaks: a jump that lands too low, and a name that never shows, are each seen */
   await page.setViewportSize(SIZES[1]);
-  await page.addStyleTag({ content: ".mov .mov-jr .mov-pn { scroll-margin-top: 400px !important }" });
+  /* the jump is a scrollBy aimed at the circle's laid-out place (offsetTop), so a scroll margin would not move it:
+     the break shifts the drawn circle 200px down instead, and the jump then leaves it low */
+  await page.addStyleTag({ content: ".mov .mov-jr .mov-pn-no, .mov .mov-jr .mov-pn-dot { translate: 0 200px !important }" });
   await nav.locator('[data-to="s3"]').click();
   await settled();
   const low = await circle("s3");
-  console.log(`[MOV-NAV] planted scroll-margin: circle ${low.top}px below the stage top${low.atEnd ? " (page at its end)" : ""}`);
+  console.log(`[MOV-NAV] planted 200px shift: circle ${low.top}px below the stage top${low.atEnd ? " (page at its end)" : ""}`);
   expect(low.atEnd || low.top > 40, "a jump that lands too low is seen").toBe(true);
   await page.addStyleTag({ content: ".mov .mov-jnav button span { opacity: 0 !important }" });
   await nav.locator('[data-to="ss"]').hover();
