@@ -8,6 +8,7 @@
  * file only arranges them for the drawer: full-date day headings, the three summary figures, the
  * agent / you filter, and the step back to an earlier month.
  */
+import { firstStepIndex } from "./stepOf";
 import { QueryStatus } from "../types";
 import { FEED_DAYS, type FeedEntry, type FeedSeg } from "./dashFeed";
 import { STAGE_NAME, type QcRow } from "./qcSummary";
@@ -47,7 +48,7 @@ const passTag = (row: QcRow | undefined): string =>
 function earlierFact(e: FeedEntry, row: QcRow | undefined): string {
   if (!row) return "";
   const spans = row.history.spans;
-  const at = spans.findIndex((s) => s.status === e.status);
+  const at = firstStepIndex(spans, (s) => s.status === e.status); /* first: listed as a fault (Thread truth lock v1, Part 3), not proven by the lock */
   const prev = at > 0 ? spans[at - 1] : null;
   if (prev) return `${STAGE_NAME[prev.status]} ${shortDate(prev.startMs)}`;
   if (e.status !== QueryStatus.QUERIED && row.sentMs != null) return `Queried ${shortDate(row.sentMs)}`;

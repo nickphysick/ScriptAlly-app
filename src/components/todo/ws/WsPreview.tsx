@@ -12,6 +12,7 @@
  * ⚠️ THE PENDING CHANGE IS DRAWN BY THE CARD'S OWN RENDERERS: a draft step is a proposed activity in the timeline's
  *    activity shape (`__ghost`), drawn as the query card's own composer draft (dashed, in its colour); a filled field is the agent as it will be once saved.
  */
+import { latestStepOf } from "../../../lib/stepOf";
 import type { DeskNext, NextGlyph } from "../../../lib/todoDeskNext";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { collection, onSnapshot, orderBy, query as fsQuery } from "firebase/firestore";
@@ -166,7 +167,7 @@ function newStepKey(steps: readonly ThreadStepIn[], ghost: Record<string, unknow
   if (!ghost) return null;
   const nudge = ghost.type === NUDGE_NESTED_TYPE;
   const st = (ghost.resultingStatus ?? ghost.type) as string | undefined;
-  const hit = orderSteps(steps).filter((x) => (nudge ? x.kind === "nudge" : !x.kind && x.status === st)).pop();
+  const hit = latestStepOf(orderSteps(steps), (x) => (nudge ? x.kind === "nudge" : !x.kind && x.status === st));
   return hit ? hit.key : null;
 }
 

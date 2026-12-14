@@ -16,6 +16,7 @@
  * The only writer of the derived fields is `recomputeQuery` (src/lib/recomputeQuery.ts online,
  * db.tsx's offline twin). No other code may set `status`.
  */
+import { firstStepOf } from "./stepOf";
 import { QueryStatus } from "../types";
 import { STATUS_ORDER } from "./statusOrder";
 
@@ -187,7 +188,7 @@ export function deriveResponseFlags(activities: DerivableActivity[]): { hasAgent
  * derives true from the rung's existence — "responded, date unknown" is the honest pair.
  */
 export function deriveResponseReceivedAt(activities: DerivableActivity[]): string | null {
-  const first = orderedStatusBearing(activities).find((a) => AGENT_RESPONSE_STATUSES.has(a.status));
+  const first = firstStepOf(orderedStatusBearing(activities), (a) => AGENT_RESPONSE_STATUSES.has(a.status));
   if (!first) return null;
   return first.provisional ? null : new Date(first.time).toISOString();
 }

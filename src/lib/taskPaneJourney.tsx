@@ -19,6 +19,7 @@
  * for the act. Re-deriving any of them here would give the pane a second opinion about a card the
  * rest of the page has already settled.
  */
+import { firstStepIndex } from "./stepOf";
 import React from "react";
 import { QueryStatus } from "../types";
 import { BoardCard } from "./todoBoard";
@@ -194,7 +195,7 @@ export function toEntry(e: JourneyInputs["events"][number]): TaskPaneEvent {
  */
 export function withSendExtra<T extends { status?: string; extra?: React.ReactNode }>(events: T[], extra: React.ReactNode): T[] {
   if (!extra || !events.length) return events;
-  const i = Math.max(0, events.findIndex((e) => e.status === QueryStatus.QUERIED));
+  const i = Math.max(0, firstStepIndex(events, (e) => e.status === QueryStatus.QUERIED));
   return events.map((e, j) => (j === i ? { ...e, extra } : e));
 }
 

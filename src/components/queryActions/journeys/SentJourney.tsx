@@ -14,6 +14,7 @@
  * as a CHECK: a second partial to one agent is legitimate (a resend) and unusual, which is exactly
  * what a check is for.
  */
+import { latestStepOf } from "../../../lib/stepOf";
 import { STAGE_RESPONSE_WINDOWS } from "../../../lib/queryAmbient";
 import React, { useMemo, useState } from "react";
 import { saveSent } from "../../../lib/queryActions/stepSaves";
@@ -95,8 +96,9 @@ export function SentJourney({ req, today, children }: JourneyProps) {
   const target = kind === "partial" ? QueryStatus.PARTIAL_SENT : kind === "full" ? QueryStatus.FULL_SENT : QueryStatus.RESUBMITTED;
   const lab = kind === "full" ? "Full sent" : kind === "rr" ? "Resubmitted" : "Partial sent";
   const lastRead = kind === "rr"
-    ? db.activities.filter((a) => a.queryId === q.id && a.resultingStatus === QueryStatus.FULL_SENT && a.bookVersionId)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0]?.bookVersionId ?? null
+    /* latest FULL_SENT only: listed as a fault (Thread truth lock v1, Part 3: from round 3 it skips the previous resubmission), not proven by the lock */
+    ? latestStepOf([...db.activities].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).reverse(), /* ties keep the old pick */
+        (a) => a.queryId === q.id && a.resultingStatus === QueryStatus.FULL_SENT && !!a.bookVersionId)?.bookVersionId ?? null
     : null;
 
   /* ---------- the request ---------- */

@@ -14,6 +14,7 @@
  * Undo is delete-the-record (a `delete` op), never a compensating entry — so the corrected log derives
  * the corrected status. Exact QueryStatus enum strings throughout (in lockstep with emailImportCommit).
  */
+import { firstStepOf } from "./stepOf";
 import { withReminderStamp } from "./reminderStamp";
 import { Firestore, collection, doc, getDocs, writeBatch, updateDoc, deleteDoc, deleteField, Timestamp } from "firebase/firestore";
 import { QueryStatus, ActivityType, QueryMaterial } from "../types";
@@ -119,7 +120,7 @@ export function sentEntryMove(
     const e = ops.edits.find((ed) => ed.id === x.id);
     return { id: x.id, status: e?.status ?? x.data.resultingStatus ?? x.data.type, t: e?.timeMs ?? getActivityTime(x.data.createdAt), edited: e?.timeMs !== undefined };
   });
-  const sent = live.filter((x) => x.status === QueryStatus.QUERIED).sort((a, b) => a.t - b.t)[0];
+  const sent = firstStepOf([...live].sort((a, b) => a.t - b.t), (x) => x.status === QueryStatus.QUERIED);
   if (!sent || sent.edited) return null;
   const day = new Date(ops.dateSentMs);
   if (new Date(sent.t).toDateString() === day.toDateString()) return null;

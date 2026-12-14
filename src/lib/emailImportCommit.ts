@@ -19,6 +19,7 @@
  * (agent persists with importedNeedsReview; the error is thrown, never a silent partial). The rung
  * set itself is one writeBatch.
  */
+import { firstStepOf } from "./stepOf";
 import { collection, doc, getDocs, deleteDoc, writeBatch, query, where, Timestamp } from "firebase/firestore";
 import { db } from "./firebase";
 import { recomputeQuery } from "./recomputeQuery";
@@ -121,8 +122,8 @@ export async function commitEmailImport(
     // 1b. Create the query. Initial status = the most-advanced accepted rung; recomputeQuery
     //     confirms it from the rungs. Only pass dateSent when a real queried date is known.
     const initialStatus = (accepted[accepted.length - 1].resultingStatus as QueryStatus) || QueryStatus.QUERIED;
-    const queriedDated = accepted.find(
-      (r) => r.resultingStatus === QueryStatus.QUERIED && !r.dateProvisional && r.date
+    const queriedDated = firstStepOf(accepted,
+      (r) => r.resultingStatus === QueryStatus.QUERIED && !r.dateProvisional && !!r.date
     );
     const qRes = await deps.addQuery(
       {

@@ -14,6 +14,7 @@
  * ⚠️ "THEIR USUAL" IS SAID ONLY WHEN THE AGENT STATES A REPLY TIME (Nick's ruling): their weeks for the query stage,
  *    the house 12 for a partial or a full. Without one, the tip states the days and nothing else.
  */
+import { firstStepOf, latestStepOf } from "./stepOf";
 import { materialIconKind, type MaterialIconKind } from "./materialIcon";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
@@ -268,7 +269,7 @@ export function orderSteps(steps: readonly ThreadStepIn[]): ThreadStepIn[] {
 export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): ThreadItem[] {
   const S = orderSteps(steps);
   const out: ThreadItem[] = [];
-  const q0 = S.find((x) => x.status === QueryStatus.QUERIED && !x.kind) ?? null;
+  const q0 = firstStepOf(S, (x) => x.status === QueryStatus.QUERIED && !x.kind) ?? null;
   let nudges = 0;
   S.forEach((s, i) => {
     if (i) {
@@ -351,8 +352,8 @@ const FURTHEST: [QueryStatus, string][] = [
 export function replyBox(c: ReplyCtx): ReplyBox {
   const f = c.first;
   const S = orderSteps(c.steps ?? []);
-  const lastOf = (st: QueryStatus) => [...S].reverse().find((x) => x.status === st && !x.kind) ?? null;
-  const told = [...S].reverse().find((x) => x.kind === "told") ?? null;
+  const lastOf = (st: QueryStatus) => latestStepOf(S, (x) => x.status === st && !x.kind) ?? null;
+  const told = latestStepOf(S, (x) => x.kind === "told") ?? null;
   const base = { late: false, second: null };
   switch (c.state) {
     case "offer": {

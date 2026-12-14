@@ -12,6 +12,7 @@
  * derived from its code (queryReasonText / statusDirectionChoices) so copy stays consistent
  * run-to-run and the function payload stays tiny.
  */
+import { firstStepOf } from "./stepOf";
 import { MONTHS_SHORT } from "./dates";
 import { QueryStatus } from "../types";
 import { ParsedAgent, ParsedQuery, SmartImportResult, ReviewReasonCode, REVIEW_REASON_CODES, PageSource } from "../types/smartImport";
@@ -796,7 +797,7 @@ export function derivedCurrentStatus(rows: ReviewQuery[]): QueryStatus {
   const seed: ParsedQuery = {
     agentRef: rows[0]?.agentRef ?? "",
     status: ladderMax(rows.map((r) => r.status)),
-    sentDate: rows.find((r) => r.status === QueryStatus.QUERIED)?.sentDate ?? null,
+    sentDate: firstStepOf(rows, (r) => r.status === QueryStatus.QUERIED)?.sentDate ?? null,
     timeline: rows.flatMap((r) => [{ type: r.status, date: r.sentDate, raw: r.sentDateRaw }, ...r.timeline]),
     notes: "",
   };
@@ -813,7 +814,7 @@ export function derivedCurrentStatus(rows: ReviewQuery[]): QueryStatus {
 export function reconcileRows(rows: ReviewQuery[], keptStatus?: QueryStatus): ReviewQuery {
   // Every row becomes a timeline event at its own status/date, carrying its note (the harvest). A row
   // literally at QUERIED donates the spine date so the query's dateSent is set; otherwise unknown.
-  const queriedRow = rows.find((r) => r.status === QueryStatus.QUERIED);
+  const queriedRow = firstStepOf(rows, (r) => r.status === QueryStatus.QUERIED);
   const sentDate = queriedRow?.sentDate ?? null;
   const sentDateRaw = queriedRow?.sentDateRaw ?? null;
   const timeline: ReviewTimelineEvent[] = rows.flatMap((r) => [
@@ -821,7 +822,7 @@ export function reconcileRows(rows: ReviewQuery[], keptStatus?: QueryStatus): Re
     ...r.timeline,
   ]);
   const status = keptStatus ?? derivedCurrentStatus(rows);
-  const keeper = rows.find((r) => r.status === status) ?? rows[0];
+  const keeper = firstStepOf(rows, (r) => r.status === status) ?? rows[0];
   return { ...keeper, status, sentDate, sentDateRaw, timeline, notes: "", reasons: [], removed: false, removedReason: undefined };
 }
 

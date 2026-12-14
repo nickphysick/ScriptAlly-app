@@ -30,6 +30,7 @@
  * ⚠️ Change a thread, header, task or desk rule and this must stay green (threadTruth.test.ts and its generated run).
  *    Never edit an invariant to pass.
  */
+import { latestStepOf } from "./stepOf";
 import { Activity, Agent, Query, QueryStatus } from "../types";
 import { buildTimelineRows, type RowSpec } from "../components/reading-pane/QueryTimeline";
 import { orderSteps, type ThreadStepIn } from "./qcThread152";
@@ -115,7 +116,7 @@ export function threadTruth(t: TruthIn): Disagreement[] {
   const ctx = tasks.length ? buildJourneyCtx(t.stored.id, { queries: [t.stored], agents: t.agent ? [t.agent] : [], manuscripts: [], activities: t.feed as Activity[] }, t.nowMs) : null;
   for (const task of tasks) {
     const want = CAUSE_STATUS[task];
-    const cause = [...drawn].reverse().find((r) => r.status === want) ?? null;
+    const cause = latestStepOf(drawn, (r) => r.status === want) ?? null;
     if (!cause) { push("I3", `${task}: its cause, a ${want} step, is not drawn`, task, `drawn: ${drawn.map((r) => r.status).join(" → ")}`); continue; }
     if (cause !== last) push("I3", `${task}: its cause is not the step the stage stands on`, `${cause.status} · ${day(cause.timeMs)}`, `last drawn: ${last?.status} · ${day(last?.timeMs)}`);
     const deskMs = task === "offer_received" ? (ctx ? offerCameMs(ctx) : null) : sendAskMs(t.stored, t.nowMs);

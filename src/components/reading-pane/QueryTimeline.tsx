@@ -11,6 +11,7 @@
  * timeline style rather than diverging. The dashboard "Story so far" is a separate global card-feed,
  * intentionally not this pipeline presentation.
  */
+import { latestStepIndex } from "../../lib/stepOf";
 import { nrmnFor } from "../../lib/taskPrecedence";
 import React, { useState, useRef } from "react";
 import { useFixedMenu } from "../forms/useFixedMenu";
@@ -282,7 +283,7 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
     : [];
 
   /* the revision label goes on the LAST Full sent only: with repeats drawn, an earlier Full sent was the first round */
-  const lastFullSent = statusEvents.map((e) => e.type).lastIndexOf(QueryStatus.FULL_SENT);
+  const lastFullSent = latestStepIndex(statusEvents, (e) => e.type === QueryStatus.FULL_SENT);
   const statusRows: RowSpec[] = statusEvents.map((evt, i) => {
     const status = evt.type as QueryStatus;
     const baseTitle = TL_TITLES[status] || status;

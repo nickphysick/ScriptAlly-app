@@ -9,6 +9,7 @@
  *
  * ⚠️ ONE DERIVATION, TWO CALLERS. A change to what the card shows is made here, and both surfaces follow it.
  */
+import { latestStepOf } from "../../../lib/stepOf";
 import type { Agent, Manuscript, Query, SubmissionPackage } from "../../../types";
 import { QueryStatus } from "../../../types";
 import type { QcRow } from "../../../lib/qcSummary";
@@ -133,7 +134,7 @@ export function buildCardView(i: CardViewIn) {
     const LEGACY: Partial<Record<string, string | undefined>> = {
       [QueryStatus.REVISE_RESUBMIT]: q.rrNotes, [QueryStatus.REJECTED]: q.rejectionFeedbackText, [QueryStatus.OFFER]: q.offerNotes,
     };
-    const latestOf = (st: QueryStatus | null) => [...story].reverse().find((y) => y.status === st && !y.kind)?.key;
+    const latestOf = (st: QueryStatus | null) => latestStepOf(story, (y) => y.status === st && !y.kind)?.key;
     const quoteOf = (x: (typeof story)[number]): string | null => {
       const own = evData(x.activityId)?.replyNote;
       if (typeof own === "string" && own.trim()) return own.trim();
@@ -143,7 +144,7 @@ export function buildCardView(i: CardViewIn) {
     };
     /* §2.5 a close's reason, in italic: the close's first note, read as a phrase ("an offer elsewhere") */
     const reason = (() => { const r = (q.closingNotes ?? "").split(" · ")[0].trim(); return r ? r.charAt(0).toLowerCase() + r.slice(1) : null; })();
-    const latestKey = (st: QueryStatus) => [...story].reverse().find((y) => y.status === st && !y.kind)?.key;
+    const latestKey = (st: QueryStatus) => latestStepOf(story, (y) => y.status === st && !y.kind)?.key;
     const stepExtras152 = (x: (typeof story)[number]): Pick<ThreadStepIn, "askedFor" | "sub" | "event"> => {
       const e = evData(x.activityId) ?? {};
       const ev = typeof e.eventKey === "string" ? e.eventKey : null;
@@ -225,13 +226,13 @@ export function buildCardView(i: CardViewIn) {
       foot: (() => {
         /* v152.2 §3.2 — the footer's facts: an offer answered with time taken is Deciding; signed is Offer accepted */
         const toldStep = tSteps.some((x) => x.kind === "told");
-        const offerEv = [...(trackingEvents as { resultingStatus?: string; type?: string; tellLater?: unknown; createdAt?: unknown }[])]
-          .filter((e) => e.resultingStatus === QueryStatus.OFFER || e.type === QueryStatus.OFFER)
-          .sort((a, b) => getActivityTime(a.createdAt as never) - getActivityTime(b.createdAt as never)).pop();
+        const offerEv = latestStepOf([...(trackingEvents as { resultingStatus?: string; type?: string; tellLater?: unknown; createdAt?: unknown }[])]
+          .sort((a, b) => getActivityTime(a.createdAt as never) - getActivityTime(b.createdAt as never)),
+          (e) => e.resultingStatus === QueryStatus.OFFER || e.type === QueryStatus.OFFER);
         const toTell = queries.filter((x) => x.offerRefQueryId === q.id && x.offerTold === false).length;
         const phase = q.status === QueryStatus.SIGNED ? "signed" as const
           : q.status === QueryStatus.OFFER ? (toldStep || offerEv?.tellLater === true ? "deciding" as const : "offer" as const) : null;
-        const reqStep = [...tSteps].reverse().find((x) => x.status === QueryStatus.PARTIAL_REQUESTED && !x.kind);
+        const reqStep = latestStepOf(tSteps, (x) => x.status === QueryStatus.PARTIAL_REQUESTED && !x.kind);
         return {
           fullName: ag?.name || ag?.agency || row.agentName,
           phase,

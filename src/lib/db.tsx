@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { latestStepOf } from "./stepOf";
 import { freeWriterAid } from "./railReviewAid";
 import { MONTHS_SHORT } from "./dates";
 import { findExistingAgent } from "./importDuplicates";
@@ -3268,7 +3269,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         .filter(d => d.derivable.resultingStatus !== null && d.derivable.resultingStatus !== undefined)
         .sort((a, b) => getActivityTime(a.derivable.date) - getActivityTime(b.derivable.date));
       const target =
-        [...docs].reverse().find(d => d.derivable.resultingStatus === newStatus) ??
+        latestStepOf(docs, d => d.derivable.resultingStatus === newStatus) ??
         docs[docs.length - 1];
 
       if (target) {

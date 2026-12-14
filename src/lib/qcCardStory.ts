@@ -24,6 +24,7 @@
  *
  * ⚠️ NO GENDERED PRONOUN FOR AN AGENT: the sentences name the agent ("Nudge Sophie"), never "her" or "him".
  */
+import { latestStepIndex } from "./stepOf";
 import { QueryStatus, type Agent, type Manuscript, type Query } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { STAGE_NAME, type QcRow, type WhereKey } from "./qcSummary";
@@ -104,7 +105,7 @@ export function storySteps({ rows, query: q, manuscript, sentWithQuery }: StoryI
   const version = q.bookVersionId ? (manuscript?.bookVersions ?? []).find((v) => v.id === q.bookVersionId)?.name ?? null : null;
   /* Thread truth lock v1 — with every returning step drawn, a revision round names only the LAST full send: the one
      before the R&R was the first round's */
-  const lastFull = rows.map((r) => (r.kind ? null : r.status)).lastIndexOf(QueryStatus.FULL_SENT);
+  const lastFull = latestStepIndex(rows, (r) => !r.kind && r.status === QueryStatus.FULL_SENT);
   const revisedAt = (q.revisionRound ?? 1) >= 2 ? lastFull : -1;
   const asked: { partial: StoryChip[] | null; full: StoryChip[] | null } = { partial: null, full: null };
   /* the icon comes from the stored item, never the label (Material icons v1); Full manuscript keeps its own mark */
