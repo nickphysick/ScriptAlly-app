@@ -153,7 +153,8 @@ import { queriesMissingMaterials, isBulkMaterialsGap, MATERIALS_BULK_RECORD_ID, 
 import { agentPrimary } from "./agentDisplay";
 import { contactPrefsOf } from "./contactPrefs";
 import { agentTaskNeeds, taskSurvivesMute } from "./todoHousekeeping";
-import { buildOfferDecisionWrites, hasOfferDecision, OfferDecision } from "./offerDecision";
+import { buildOfferDecisionWrites, OfferDecision } from "./offerDecision";
+import { stageTasksFor } from "./stageTasks";
 import { applyUserPaths, type UserPaths } from "./userPaths";
 import { noteFirstWin } from "./firstWin";
 import { activeManuscriptOf, eventPath, logEvent } from "./events";
@@ -1210,8 +1211,10 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       // after the colon. agentPrimary exists precisely to answer "what do I call this record",
       // falling back to the agency; the engine was the one derivation still going around it.
       const aName = agentPrimary(agent);
+      /* Thread truth lock v1 — the stage tasks' conditions are lib/stageTasks', which the lock calls too */
+      const stageTasks = stageTasksFor(q, activities);
 
-      if (q.status === QueryStatus.OFFER && !hasOfferDecision(q.id, activities)) {
+      if (stageTasks.includes("offer_received")) {
         calculatedTasks.push({
           id: `task-offer-${q.id}`,
           priority: "urgent",
@@ -1279,7 +1282,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         });
       }
 
-      if (q.status === QueryStatus.PARTIAL_REQUESTED) {
+      if (stageTasks.includes("partial_requested")) {
         calculatedTasks.push({
           id: `task-partial-${q.id}`,
           priority: "urgent",
@@ -1294,7 +1297,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         });
       }
 
-      if (q.status === QueryStatus.FULL_REQUESTED) {
+      if (stageTasks.includes("full_requested")) {
         calculatedTasks.push({
           id: `task-full-${q.id}`,
           priority: "urgent",
@@ -1309,7 +1312,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         });
       }
 
-      if (q.status === QueryStatus.REVISE_RESUBMIT) {
+      if (stageTasks.includes("revise_resubmit")) {
         calculatedTasks.push({
           id: `task-rr-${q.id}`,
           priority: "urgent",

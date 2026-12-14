@@ -1,0 +1,150 @@
+/**
+ * THREAD TRUTH LOCK v1 — what the card draws, what the header says and what the task asks must always agree.
+ *
+ * The rule: a display may summarise, but it must never hide the step the app is acting on.
+ *
+ * Given one query's thread (its `activity` subcollection), its stored fields, its agent and its feed rows, this returns
+ * every disagreement between them. It calls the app's own functions, never copies:
+ *   the thread as drawn        `buildTimelineRows` (every thread in the app: card, panel, To-do preview, phone)
+ *   the card's step order      `orderSteps` (lib/qcThread152), over the steps the card builds (`undatedIds`)
+ *   the stored fields' truth   `planQueryRepair` → `computeRecomputedFields` (the single writer's derivation)
+ *   the stage tasks            `stageTasksFor` (lib/stageTasks — the engine's own conditions)
+ *   the desk's day             `sendAskMs` (the desk's count and bar) / `offerCameMs` (the offer desk)
+ *   the send desk's request    `buildJourneyCtx` → `SEND_SPEC.init` (the timeline's "asked", "what X asked for")
+ *
+ * The invariants:
+ *   I1 header          the stage the header shows (the stored status, `qcSummary` row.status) is the stage of the last
+ *                      stage step DRAWN in the thread
+ *   I2 nothing hidden  every stage step in the thread is drawn, or is the same step as the drawn row next to it (a run:
+ *                      one step recorded more than once with nothing different between, drawn once), or is an imported
+ *                      provisional rung a real one of its stage supersedes. A step that returns after a different step
+ *                      starts a run of its own, so it is always drawn
+ *   I3 visible cause   every stage task's cause is a drawn row, it is the step the stage stands on, and the day the task
+ *                      and its desk count from is that row's day
+ *   I4 desk            the send desk's request (its day and what was asked for) is that same step
+ *   I5 stored          the stored stage and step dates equal `computeRecomputedFields` over the thread
+ *   I6 order           drawn rows are in event order, and the card's steps never run backwards (a negative gap would read
+ *                      "Same day", hiding the misorder)
+ *   I7 latest in view  the card's last step — the one its fold always keeps in view — is the newest dated row
+ *
+ * ⚠️ Change a thread, header, task or desk rule and this must stay green (threadTruth.test.ts and its generated run).
+ *    Never edit an invariant to pass.
+ */
+import { Activity, Agent, Query, QueryStatus } from "../types";
+import { buildTimelineRows, type RowSpec } from "../components/reading-pane/QueryTimeline";
+import { orderSteps, type ThreadStepIn } from "./qcThread152";
+import { undatedIds } from "./qcCardStory";
+import { planQueryRepair } from "./recomputeRepair";
+import type { RawActivityDoc } from "./recomputeFields";
+import { byEventOrder, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
+import { stageTasksFor, CAUSE_STATUS, type StageTaskType } from "./stageTasks";
+import { sendAskMs, offerCameMs } from "../components/todo/ws/wsStartDays";
+import { buildJourneyCtx } from "../components/queries/centre/cardJourneySave";
+import { SEND_SPEC } from "../components/queries/centre/cjSend";
+
+export type Invariant = "I1" | "I2" | "I3" | "I4" | "I5" | "I6" | "I7";
+export interface Disagreement { inv: Invariant; what: string; a: string; b: string }
+export interface TruthIn {
+  /** the thread: the query's `activity` subcollection, as `{ id, data }` */
+  log: readonly RawActivityDoc[];
+  /** the query document as stored */
+  stored: Query;
+  agent: Agent | null;
+  /** the top-level feed rows for this query (`activities`) */
+  feed: readonly Activity[];
+  nowMs: number;
+}
+
+const day = (ms: number | null | undefined): string => (ms == null || !Number.isFinite(ms) || ms <= 0 ? "—" : new Date(ms).toISOString().slice(0, 10));
+const matKey = (m: unknown): string => {
+  const x = (m ?? {}) as Record<string, unknown>;
+  return [x.kind, x.unit ?? "", x.n ?? "", String(x.text ?? x.name ?? "").trim()].join(":");
+};
+const matsKey = (ms: readonly unknown[]): string => ms.map(matKey).sort().join(" + ");
+
+/** the rows every thread draws, and the ids among them that have no date (the card leaves those undated) */
+export function drawnThread(t: Pick<TruthIn, "log" | "stored" | "agent">): { rows: RowSpec[]; noDate: Set<string> } {
+  const events = t.log.map((d) => ({ id: d.id, ...d.data }));
+  return { rows: buildTimelineRows(events, t.stored, t.agent), noDate: undatedIds(events) };
+}
+
+export function threadTruth(t: TruthIn): Disagreement[] {
+  const out: Disagreement[] = [];
+  const push = (inv: Invariant, what: string, a: unknown, b: unknown) => out.push({ inv, what, a: String(a), b: String(b) });
+  const plan = planQueryRepair(t.stored as unknown as Record<string, unknown>, t.log);
+  /* a query whose thread holds no stage step is the repair's "no history": nothing is derived from it, so nothing can
+     disagree with it (the card draws the synthesised "Query sent" root from dateSent) */
+  if (plan.kind === "no-history") return out;
+
+  /* I5 stored */
+  if (plan.kind === "change") for (const c of plan.changes) push("I5", `stored ${c.field} differs from the thread's`, c.from ?? "—", c.to ?? "—");
+
+  const { rows, noDate } = drawnThread(t);
+  const drawn = rows.filter((r) => !r.kind);
+  const last = drawn[drawn.length - 1] ?? null;
+
+  /* I1 header */
+  if (!last) push("I1", "the header shows a stage but the thread draws no stage step", t.stored.status, "nothing drawn");
+  else if (last.status !== t.stored.status) push("I1", "the header's stage is not the last stage step drawn", t.stored.status, `${last.status} · ${day(last.timeMs)}`);
+
+  /* I2 nothing hidden */
+  const stage = t.log
+    .map((d, i) => ({ d, status: normalizeResultingStatus(d.data.resultingStatus ?? d.data.type), time: getActivityTime(d.data.createdAt), id: d.id, i }))
+    .filter((x): x is typeof x & { status: QueryStatus } => x.status !== null)
+    .sort(byEventOrder);
+  const real = new Set(stage.filter((x) => x.d.data.dateProvisional !== true).map((x) => x.status));
+  const superseded = (x: (typeof stage)[number]) => x.d.data.dateProvisional === true && real.has(x.status);
+  const drawnIds = new Set(drawn.map((r) => r.activityId).filter((x): x is string => !!x));
+  /* a RUN is one step recorded more than once with nothing different between: exactly one of it is drawn, and every
+     step that comes after a different one starts a run of its own, so it can never be the one left out */
+  const runs: (typeof stage)[] = [];
+  for (const x of stage) {
+    if (superseded(x)) continue;
+    const run = runs[runs.length - 1];
+    if (run && run[0].status === x.status) run.push(x); else runs.push([x]);
+  }
+  for (const run of runs) {
+    const n = run.filter((x) => drawnIds.has(x.id)).length;
+    if (n === 0) push("I2", `a ${run[0].status} step after a different step is not drawn`, run.map((x) => `${x.id} · ${day(x.time)}`).join(", "), `drawn: ${drawn.map((r) => r.status).join(" → ")}`);
+    else if (n > 1) push("I2", `a ${run[0].status} step recorded twice in a row is drawn twice`, run.map((x) => `${x.id} · ${day(x.time)}`).join(", "), `drawn: ${drawn.map((r) => r.status).join(" → ")}`);
+  }
+
+  /* I3 visible cause, I4 desk */
+  const tasks: StageTaskType[] = stageTasksFor(t.stored, t.feed as Activity[]);
+  /* the desks read the journey's context: the feed as `buildJourneyCtx` orders it */
+  const ctx = tasks.length ? buildJourneyCtx(t.stored.id, { queries: [t.stored], agents: t.agent ? [t.agent] : [], manuscripts: [], activities: t.feed as Activity[] }, t.nowMs) : null;
+  for (const task of tasks) {
+    const want = CAUSE_STATUS[task];
+    const cause = [...drawn].reverse().find((r) => r.status === want) ?? null;
+    if (!cause) { push("I3", `${task}: its cause, a ${want} step, is not drawn`, task, `drawn: ${drawn.map((r) => r.status).join(" → ")}`); continue; }
+    if (cause !== last) push("I3", `${task}: its cause is not the step the stage stands on`, `${cause.status} · ${day(cause.timeMs)}`, `last drawn: ${last?.status} · ${day(last?.timeMs)}`);
+    const deskMs = task === "offer_received" ? (ctx ? offerCameMs(ctx) : null) : sendAskMs(t.stored, t.nowMs);
+    const causeDay = cause.activityId && noDate.has(cause.activityId) ? "—" : day(cause.timeMs);
+    if (day(deskMs) !== causeDay) push("I3", `${task}: the day the task and its desk count from is not the cause's day`, day(deskMs), causeDay);
+    if (task === "partial_requested" || task === "full_requested") {
+      if (!ctx) continue;
+      const s = SEND_SPEC.init(ctx);
+      if (day(s.askMs) !== causeDay) push("I4", `${task}: the send desk's "asked" day is not the cause's day`, day(s.askMs), causeDay);
+      const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
+      if (Array.isArray(own) && own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
+    }
+  }
+
+  /* I6 order: the drawn rows, then the card's own order */
+  const dated = rows.filter((r) => !(r.activityId && noDate.has(r.activityId)) && typeof r.timeMs === "number" && r.timeMs > 0);
+  for (let i = 1; i < dated.length; i++) {
+    const a = dated[i - 1], b = dated[i];
+    if (b.timeMs! < a.timeMs!) push("I6", "drawn rows run backwards", `${a.status}${a.kind ? `/${a.kind}` : ""} · ${day(a.timeMs)}`, `${b.status}${b.kind ? `/${b.kind}` : ""} · ${day(b.timeMs)}`);
+  }
+  const ledger = rows.map((r) => (r.activityId && noDate.has(r.activityId) ? { ...r, timeMs: undefined } : r)).sort((a, b) => (a.timeMs ?? Infinity) - (b.timeMs ?? Infinity));
+  const steps: ThreadStepIn[] = ledger.map((r) => ({ key: r.key, activityId: r.activityId, status: r.kind ? null : r.status, kind: r.kind ?? null, ms: r.timeMs ?? null, chips: [] }));
+  const card = orderSteps(steps);
+  const cardDated = card.filter((s) => s.ms != null);
+  for (let i = 1; i < cardDated.length; i++) if (cardDated[i].ms! < cardDated[i - 1].ms!) push("I6", "the card's steps run backwards (a negative gap)", day(cardDated[i - 1].ms), day(cardDated[i].ms));
+
+  /* I7 latest in view */
+  const newest = dated.length ? [...dated].sort((a, b) => a.timeMs! - b.timeMs!).at(-1)! : null;
+  const end = card[card.length - 1] ?? null;
+  if (newest && end && end.key !== newest.key && !(end.ms != null && end.ms === newest.timeMs)) push("I7", "the card's last step is not the newest row", `${end.status ?? end.kind} · ${day(end.ms)}`, `${newest.status}${newest.kind ? `/${newest.kind}` : ""} · ${day(newest.timeMs)}`);
+  return out;
+}
