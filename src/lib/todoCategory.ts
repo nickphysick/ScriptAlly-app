@@ -129,6 +129,8 @@ export function taskCategory(card: BoardCard): Category {
     case "withdraw_tell":
     case "signed_tell":
     case "agent_recheck":
+    /* Asked again v1: a request recorded twice is a record to tidy */
+    case "request_twice":
       return "house";
     default: {
       const unhandled: never = t;

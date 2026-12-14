@@ -14,7 +14,7 @@
  */
 
 import { openRequestOf } from "./requestPictures";
-import { sendNextWords } from "./requestVoice";
+import { sendNextWords, TIDY_SUB } from "./requestVoice";
 import { Task, TaskReason, Query, Agent, Manuscript, UserTask, SurfaceOffset, TaskFlag, QueryStatus, Activity, ActivityType } from "../types";
 import { OFFER_RECEIVED_DESC_RE } from "./activityUtils";
 import { queryAmbientStatus } from "./queryAmbient";
@@ -48,7 +48,9 @@ const DO_NEXT_TYPES: ReadonlySet<string> = new Set(["offer_received", "partial_r
    `do` lane would make the urgent count disagree with what "urgent" means everywhere else. */
 const HK_TYPES: ReadonlySet<string> = new Set(["data_quality_poor", "no_response_close", "materials_unrecorded", "materials_unrecorded_bulk",
   /* Query actions v1 (K3) — courtesy and follow-up after a query closes */
-  "withdraw_tell", "signed_tell", "agent_recheck"]);
+  "withdraw_tell", "signed_tell", "agent_recheck",
+  /* Asked again v1 · Part 5 rule 2 — tidying a request recorded twice */
+  "request_twice"]);
 
 /**
  * ⚠️ THE SILENCE ANCHOR — how long an agent has been quiet, in whole days.
@@ -294,6 +296,9 @@ export function derivedCopy(task: Task, q: Query | undefined, ag: Agent | undefi
         status: undefined as QueryStatus | undefined,
         hk: true,
       };
+    /* Asked again v1 · Part 5 rule 2 — one request recorded twice: tidied on its desk */
+    case "request_twice":
+      return { kind: "RECORD GAP", title: task.title, who: name, subtitle: TIDY_SUB, due: "", warn: false, status: undefined as QueryStatus | undefined, hk: true };
     /* ── QUERY ACTIONS v1 (K3) — derived from the drawer's flat fields; each opens its journey ── */
     case "offer_tell":
       return { kind: "OFFER", title: `Tell ${name} about your offer`, who: name, subtitle: msTitle, due: "", warn: true, status: q?.status, hk: false };

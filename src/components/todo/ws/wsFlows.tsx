@@ -13,7 +13,13 @@
  *    the save writes; "Nudge {first}" is said only where a nudge date is written; "I'll suggest closing it" only where a
  *    "Consider closing" plan is. TD53 L4 compares the dates with the save's own writes.
  */
-import { askedTail, requestRowTitle } from "../../../lib/requestVoice";
+import { askedTail, requestRowTitle, TIDY_DISTINCT, TIDY_KEEP, TIDY_SUB, tidyDeskLine, tidyTitle } from "../../../lib/requestVoice";
+import { distinctOf, twicePairs, type FeedRow } from "../../../lib/requestPictures";
+import { TWICE_TASK } from "../../../lib/requestPicture";
+import { commitPlan, planFix, readFeed, readLog } from "../../../lib/qc152Write";
+import { taskFlagId, type TaskFlagKey } from "../../../lib/taskFlags";
+import { quietWeeksOf } from "../../../lib/queryState";
+
 import { materialIconKind } from "../../../lib/materialIcon";
 import { SAMPLE_MATERIAL } from "../../../lib/sentSample";
 import React from "react";
@@ -661,6 +667,51 @@ function materialsFlow(ctx: FlowCtx): Flow {
   };
 }
 
+/**
+ * Asked again v1 · Part 5 rule 2 — "TIDY {AGENT}'S HISTORY": one request recorded twice. The pair is read off the feed the
+ * app already holds (lib/requestPictures twicePairs). "Keep one" deletes the later entry and its feed twin through the
+ * built step delete (planFix), with the card's Undo (the snapshot); "They were two different requests" answers it for
+ * good (a resolved TWICE_TASK flag on the later step), and the pair is then read by rule 2, as a change.
+ */
+const poss = (n: string): string => (/s$/i.test(n) ? `${n}’` : `${n}’s`);
+function tidyFlow(ctx: FlowCtx): Flow {
+  const { t, A, set } = ctx;
+  const q = t.query!;
+  const pair = twicePairs(ctx.db.activities as unknown as FeedRow[], distinctOf(ctx.db.taskFlags)).get(q.id) ?? null;
+  const pick = A.tidy as "keep" | "two" | undefined;
+  const opts: TileOpt<"keep" | "two">[] = [{ k: "keep", label: TIDY_KEEP, sub: "Delete the second entry" }, { k: "two", label: TIDY_DISTINCT, sub: "Leave both" }];
+  return {
+    questions: [{
+      key: "tidy", title: pair ? tidyDeskLine(t.first, pair.ms) : TIDY_SUB, answered: !!pick, summary: pick === "keep" ? TIDY_KEEP : pick === "two" ? TIDY_DISTINCT : "",
+      body: <Tiles name={tidyTitle(t.first)} opts={opts} value={pick ?? null} onPick={(k) => set({ tidy: k })} />,
+    }],
+    sentence: pair ? <>{tidyDeskLine(t.first, pair.ms)}</> : null,
+    verb: "Save",
+    draft: {},
+    commit: async () => {
+      if (!pair || !ctx.uid || !pick) throw new Error("Nothing to tidy");
+      const uid = ctx.uid;
+      if (pick === "two") {
+        const key = { taskType: TWICE_TASK, queryId: pair.dupId } as TaskFlagKey;
+        await ctx.db.upsertTaskFlag(key, { resolvedAt: new Date().toISOString() });
+        return {
+          head: "Saved.", msg: `Both of ${poss(t.first)} requests stay.`,
+          snack: { msg: `Tidied ${poss(t.first)} history`, sub: TIDY_DISTINCT },
+          undo: async () => { await ctx.db.restoreTaskFlag(taskFlagId(key), null); },
+        };
+      }
+      const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
+      const plan = planFix({ uid, q, agent: t.agent ?? null, ms: ctx.manuscripts.find((m) => m.id === q.manuscriptId) ?? null, existing, feed, nowMs: Date.now(), quietWeeks: quietWeeksOf(ctx.db.currentUser) }, [], [pair.dupId], null);
+      const snap = await commitPlan(uid, plan);
+      return {
+        head: "Tidied.", msg: `${poss(t.first)} request is recorded once.`,
+        snack: { msg: `Tidied ${poss(t.first)} history`, sub: TIDY_KEEP },
+        undo: async () => { await restoreSnapshot(snap); },
+      };
+    },
+  };
+}
+
 export function buildFlow(ctx: FlowCtx, doors: { openPartial: () => void; openCard: () => void; openOther: (() => void) | null; openReply?: (() => void) | null }): Flow {
   const k = ctx.t.kind;
   if ((k === "send" || k === "rr") && ctx.t.query) return sendFlow(ctx);
@@ -670,6 +721,7 @@ export function buildFlow(ctx: FlowCtx, doors: { openPartial: () => void; openCa
   if (k === "fix" && ctx.t.agent) return fixFlow(ctx, doors.openCard);
   if (k === "batch" && ctx.t.query) return materialsFlow(ctx);
   /* the one-query materials row is filled in on the desk the same way, and is the last of its kind */
+  if (k === "other" && ctx.t.query && ctx.t.item.card.taskType === TWICE_TASK) return tidyFlow(ctx);
   if (k === "other" && ctx.t.query && (ctx.t.item.card.taskType === "materials_unrecorded" || ctx.t.item.card.taskType === "materials_unrecorded_bulk")) return materialsFlow(ctx);
   return {
     questions: [], sentence: null, draft: {}, commit: null,

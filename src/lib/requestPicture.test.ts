@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { QueryStatus } from "../types";
-import { requestPicture, requestMaterials, requestKindsOf, planRequestWrite, changedStepData, changedMsOf, withChangedNote, distinctKey } from "./requestPicture";
+import { requestPicture, requestMaterials, requestKindsOf, planRequestWrite, changedStepData, changedMsOf, withChangedNote } from "./requestPicture";
 
 const S = QueryStatus;
 let n = 0;
@@ -49,7 +49,7 @@ describe("the request picture", () => {
     expect(p.open?.twice).toMatchObject({ keepId: t[1].id, dupId: t[2].id });
     expect(p.open?.role).toBe("first");
     expect(p.open?.mats).toEqual(P10);
-    const q = requestPicture(t, { distinct: new Set([distinctKey(t[1].id, t[2].id)]) });
+    const q = requestPicture(t, { distinct: new Set([t[2].id]) });
     expect(q.open?.twice).toBeNull();
     expect(q.open?.role).toBe("changed");
   });

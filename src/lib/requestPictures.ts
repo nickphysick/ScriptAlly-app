@@ -19,7 +19,7 @@
  * the hawk, the starting ticks — and those read the full picture (lib/requestPicture) from it.
  */
 import { QueryStatus, type Query } from "../types";
-import { isRequestStatus, requestPicture, type PictureRequest, type RequestKind, type RequestPicture } from "./requestPicture";
+import { isRequestStatus, requestPicture, TWICE_TASK, type PictureRequest, type RequestKind, type RequestPicture } from "./requestPicture";
 
 /** what the stored fields say about a query's open request */
 export interface StoredRequest { kind: RequestKind; status: QueryStatus; more: boolean; askedMs: number | null }
@@ -80,3 +80,36 @@ export function feedRequestOf(a: FeedRow, rows: readonly FeedRow[], cache: Map<s
   const id = a.logEntryId || a.id;
   return { req: pic.byStep.get(id) ?? null, folded: pic.folded.has(id) };
 }
+
+/**
+ * Asked again v1 · Part 5 rule 2 — A REQUEST RECORDED TWICE, FROM THE FEED THE APP ALREADY HOLDS (no further read).
+ * "They were two different requests" is the writer's answer for good: a task flag of type TWICE_TASK keyed on the later
+ * step's id (`queryId` holds that step id), resolved. A later step on the query never brings the question back, and the
+ * pair is then read by rule 2, as a change.
+ */
+export function distinctOf(flags: readonly { taskType: string; queryId?: string; resolvedAt?: string }[]): Set<string> {
+  return new Set(flags.filter((f) => f.taskType === TWICE_TASK && f.resolvedAt && f.queryId).map((f) => f.queryId!));
+}
+
+/** each query whose request is recorded twice, with the pair: from the queries' own feed rows */
+export function twicePairs(rows: readonly FeedRow[], distinct: ReadonlySet<string> = new Set()): Map<string, NonNullable<PictureRequest["twice"]> & { kind: RequestKind }> {
+  const byQ = new Map<string, FeedRow[]>();
+  for (const r of rows) {
+    if (!r.queryId || !r.resultingStatus) continue;
+    const l = byQ.get(r.queryId); if (l) l.push(r); else byQ.set(r.queryId, [r]);
+  }
+  const out = new Map<string, NonNullable<PictureRequest["twice"]> & { kind: RequestKind }>();
+  for (const [qid, l] of byQ) {
+    if (l.filter((x) => isRequestStatus(x.resultingStatus)).length < 2) continue;
+    const pic = requestPicture(l.map((x) => ({ id: x.logEntryId || x.id, type: x.resultingStatus, resultingStatus: x.resultingStatus, createdAt: x.date, materials: x.materials })), { distinct });
+    const r = pic.requests.find((x) => x.twice);
+    if (r?.twice) out.set(qid, { ...r.twice, kind: r.kind });
+  }
+  return out;
+}
+
+/* the writer's "two different requests" answers, indexed by DbProvider each time its task flags change (as `indexQueries`
+   is: a set rebuild, no read, no listener), so every surface that reads a thread's picture honours them */
+let distinctIds: ReadonlySet<string> = new Set();
+export function indexDistinct(flags: Parameters<typeof distinctOf>[0]): void { distinctIds = distinctOf(flags); }
+export const distinctNow = (): ReadonlySet<string> => distinctIds;

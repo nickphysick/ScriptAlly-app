@@ -94,6 +94,8 @@ const TABLE: Record<TaskType, { onBoard: boolean; with: DueSource | null; owner:
   withdraw_tell:             { onBoard: true,  with: null,      owner: "none",   ownerUndated: "none" },
   signed_tell:               { onBoard: true,  with: null,      owner: "none",   ownerUndated: "none" },
   agent_recheck:             { onBoard: true,  with: null,      owner: "none",   ownerUndated: "none" },
+  /* Asked again v1 (14 Dec): tidying a request recorded twice has no natural date */
+  request_twice:             { onBoard: true,  with: null,      owner: "none",   ownerUndated: "none" },
 };
 
 /** for each type: a query that HOLDS its natural date, and one that does not */

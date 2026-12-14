@@ -120,8 +120,9 @@ export function requestMaterials(evt: Record<string, unknown>): { mats: StepMate
 
 const dayOf = (ms: number) => { const d = new Date(ms); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
 
-/** a pair the writer has said were two different requests (Housekeeping), keyed `${keepId}|${dupId}` */
-export const distinctKey = (keepId: string, dupId: string) => `${keepId}|${dupId}`;
+/** the Housekeeping task for a request recorded twice, and the flag the writer's "They were two different requests"
+ *  leaves: a task flag of this type keyed on the LATER step's id (lib/requestPictures distinctOf) */
+export const TWICE_TASK = "request_twice";
 
 /**
  * The picture, from a query's thread: loose events (`{ id, ...data }`, as `buildTimelineRows` takes them) or
@@ -160,7 +161,9 @@ export function requestPicture(
       const { mats, note } = requestMaterials(s.e);
       if (open && open.kind === kind) {
         const firstMs = open.askedMs;
-        const sameDay = prevWasOpen && dayOf(firstMs) === dayOf(s.time) && !(o.distinct?.has(distinctKey(open.ids[open.ids.length - 1], s.id)));
+        /* "They were two different requests" (Part 5 rule 2): the writer's answer, keyed on the later step, reads the pair
+           by rule 2 as a change */
+        const sameDay = prevWasOpen && dayOf(firstMs) === dayOf(s.time) && !o.distinct?.has(s.id);
         folded.add(s.id);
         open.ids.push(s.id);
         open.drawnId = s.id || open.drawnId;

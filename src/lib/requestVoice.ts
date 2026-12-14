@@ -143,3 +143,6 @@ export function sentAgainNote(firstMs: number, note: unknown): string {
   const rest = (typeof note === "string" ? note : "").replace(SENT_AGAIN_HEAD, "");
   return `Sent again. First sent ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}.${rest ? ` ${rest}` : ""}`;
 }
+/** the Tidy desk's two answers (Part 5 rule 2) */
+export const TIDY_KEEP = "Keep one";
+export const TIDY_DISTINCT = "They were two different requests";

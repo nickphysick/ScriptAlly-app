@@ -11,6 +11,7 @@
  * thread draws), when that step is a request. Its day is the day the card draws; its materials are the step's own.
  * null when the thread stands on anything else, or the step has no readable date.
  */
+import { distinctNow } from "./requestPictures";
 import { QueryStatus, type Agent, type Query } from "../types";
 import { buildTimelineRows } from "../components/reading-pane/QueryTimeline";
 import { latestStepOf } from "./stepOf";
@@ -42,7 +43,7 @@ export function threadAskOf(log: readonly { id: string; data: Record<string, unk
   if (last.activityId && undatedIds(events).has(last.activityId)) return null;
   /* Asked again v1 — the request the thread stands on, as the picture reads it: the desk reads ONLY this request (its first
      date, its own materials), never an earlier one's */
-  const open = requestPicture(events).open;
+  const open = requestPicture(events, { distinct: distinctNow() }).open;
   if (!open || (last.activityId && !open.ids.includes(last.activityId))) return null;
   if (typeof last.timeMs !== "number" || !Number.isFinite(last.timeMs) || last.timeMs <= 0) return null;
   /* Part 4 rule 1 — the request's FIRST day (a changed request keeps it, rule 2) and its materials as the picture reads
