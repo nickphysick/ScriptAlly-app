@@ -38,7 +38,7 @@ describe("the thread draws a stage that comes round again", () => {
     expect(statusRows(greg).at(-1)![0]).toBe(derived.status);
   });
 
-  it("a run of one status is one step (its earliest): the same request recorded twice on 28 Jun draws once", () => {
+  it("a run of one status is one step (its latest, thread truth lock v1): the same request recorded twice on 28 Jun draws once", () => {
     expect(statusRows(greg).filter(([s, d]) => s === QueryStatus.PARTIAL_REQUESTED && d === "2026-06-28")).toHaveLength(1);
   });
 

@@ -20,6 +20,10 @@ export interface LedgerRowLike {
   kind?: "nudge" | "reply";
   status: QueryStatus;
   reconstructed?: boolean;
+  /** Thread truth lock v1 — the step returns after a different one: the sentence reads "… again" */
+  again?: boolean;
+  /** a full send before the last one, in a query on a later revision round: not the revision */
+  earlierRound?: boolean;
   /** `buildTimelineRows`' title: for a nudge it carries the outcome ("Nudged — no reply"). */
   title: string;
   sub?: string;
@@ -59,12 +63,13 @@ export function sendManner(method: string | undefined | null): string | undefine
 export function ledgerSentence(row: LedgerRowLike, opts: { sendMethod?: string | null; revisionRound?: number | null } = {}): LedgerSentence {
   if (row.kind === "nudge") return { text: LEDGER_NUDGE, manner: /no reply/i.test(row.title) ? "no reply" : undefined };
   if (row.kind === "reply") return { text: LEDGER_HOLDING, manner: "no decision yet" };
-  const text = LEDGER_SENTENCE[row.status] ?? row.title;
+  const text = `${LEDGER_SENTENCE[row.status] ?? row.title}${row.again ? " again" : ""}`;
   /* a starting step the import wrote, never a recorded event: it keeps its sentence and says where it came from */
   if (row.reconstructed) return { text, manner: LEDGER_RECONSTRUCTED };
   if (row.status === S.QUERIED) return { text, manner: sendManner(opts.sendMethod) };
   if (row.status === S.NO_RESPONSE) return { text, manner: "no reply" };
-  if (row.status === S.FULL_SENT && (opts.revisionRound ?? 1) >= 2) return { text, manner: `version ${opts.revisionRound}` };
+  /* a full send from an earlier round (buildTimelineRows marks it) is not the revision: the version goes on the last */
+  if (row.status === S.FULL_SENT && (opts.revisionRound ?? 1) >= 2 && !row.earlierRound) return { text, manner: `version ${opts.revisionRound}` };
   return { text };
 }
 

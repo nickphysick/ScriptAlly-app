@@ -168,7 +168,7 @@ export function buildCardView(i: CardViewIn) {
     const standing = new Map<string, QueryStatus | null>();
     { let at: QueryStatus | null = null; for (const y of story) { if (y.kind === "reply") standing.set(y.key, at); else if (y.status && !y.kind) at = y.status; } }
     const tSteps: ThreadStepIn[] = story.map((x) => ({
-      key: x.key, activityId: x.activityId, status: x.status, kind: x.kind, ms: x.ms,
+      key: x.key, activityId: x.activityId, status: x.status, kind: x.kind, ms: x.ms, ...(x.again ? { again: true } : {}),
       reply: x.kind === "reply" && x.reply ? { kind: x.reply.kind, chase: chaseOf(standing.get(x.key)), dateMs: x.reply.dateMs,
         withYou: courtOf((standing.get(x.key) ?? QueryStatus.QUERIED) as QueryStatus) === "you", stage: standing.get(x.key) ?? null } : null,
       chips: x.status === QueryStatus.QUERIED && !x.kind ? (stepChips(x.activityId).length ? stepChips(x.activityId) : queryChips) : stepChips(x.activityId),

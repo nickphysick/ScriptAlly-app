@@ -48,6 +48,8 @@ export interface ThreadStepIn {
   status: QueryStatus | null;
   /** a step that is not a status: your nudge, their holding reply, and (v152.1 §2.5) telling other agents about an offer */
   kind: "nudge" | "reply" | "told" | null;
+  /** Thread truth lock v1 — a stage step that returns after a different step: its message reads "… again" */
+  again?: boolean;
   /** Controls: entry v1 — a `reply` step: its kind, what a chaser chases, its new date and which way the query faced */
   reply?: { kind: ReplyKind; chase: ChaseOf; dateMs: number | null; withYou: boolean; /** the status standing when it came */ stage?: QueryStatus | null } | null;
   ms: number | null;
@@ -104,7 +106,11 @@ export function stepTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & {
  * `stepTitle` (the composer's and the step editor's headings) is unchanged.
  */
 const capFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply" | "again"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+  const said = msgTitleOnce(s, first);
+  return s.again && s.status && !s.kind ? `${said} again` : said;
+}
+function msgTitleOnce(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
   const F = capFirst(first);
   if (s.kind === "nudge") return `You nudged ${first}`;
   if (s.kind === "told") return s.toldCount ? `You told ${pl(s.toldCount, "agent")} about the offer` : "You told other agents about the offer";

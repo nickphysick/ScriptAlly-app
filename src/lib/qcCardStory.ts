@@ -55,9 +55,11 @@ export interface StoryStep {
   /** the agent's or the writer's own words, quoted by the card */
   note: string | null;
   chips: StoryChip[];
+  /** Thread truth lock v1 — the step returns after a different one ("Greg asked for a partial again") */
+  again?: boolean;
 }
 /** a timeline row as buildTimelineRows makes it — only what the story reads */
-export interface StoryRow { key: string; activityId?: string; status: QueryStatus; kind?: "nudge" | "reply"; reply?: AgentReply; reconstructed?: boolean; timeMs?: number | null; title: string }
+export interface StoryRow { key: string; activityId?: string; status: QueryStatus; kind?: "nudge" | "reply"; reply?: AgentReply; reconstructed?: boolean; again?: boolean; timeMs?: number | null; title: string }
 
 const STEP_TITLE: Record<string, string> = {
   [QueryStatus.QUERIED]: "Query sent", [QueryStatus.PARTIAL_REQUESTED]: "Partial requested", [QueryStatus.PARTIAL_SENT]: "Partial sent",
@@ -100,15 +102,19 @@ export interface StoryInput {
 
 export function storySteps({ rows, query: q, manuscript, sentWithQuery }: StoryInput): StoryStep[] {
   const version = q.bookVersionId ? (manuscript?.bookVersions ?? []).find((v) => v.id === q.bookVersionId)?.name ?? null : null;
-  const revision = (q.revisionRound ?? 1) >= 2;
+  /* Thread truth lock v1 — with every returning step drawn, a revision round names only the LAST full send: the one
+     before the R&R was the first round's */
+  const lastFull = rows.map((r) => (r.kind ? null : r.status)).lastIndexOf(QueryStatus.FULL_SENT);
+  const revisedAt = (q.revisionRound ?? 1) >= 2 ? lastFull : -1;
   const asked: { partial: StoryChip[] | null; full: StoryChip[] | null } = { partial: null, full: null };
   /* the icon comes from the stored item, never the label (Material icons v1); Full manuscript keeps its own mark */
   const iconOf = (w: SentWith): ChipIcon | null => (w.item == null ? null : materialIconKind(w.item) ?? (/full manuscript/i.test(String(typeof w.item === "string" ? w.item : w.item.material)) ? "full" : null));
   /* the partial asked for, in the unit the agent asked in */
   const askedIcon: ChipIcon = materialIconKind({ material: SAMPLE_MATERIAL, type: (["pages", "chapters", "words"] as const).find((u) => u === String(q.materialsRequestedType ?? "").toLowerCase()) }) ?? "pages";
-  return rows.map((r) => {
+  return rows.map((r, ix) => {
+    const revision = ix === revisedAt;
     /* an empty or unreadable createdAt is no date (an undated step), never NaN on the page */
-    const base = { key: r.key, activityId: r.activityId, ms: typeof r.timeMs === "number" && Number.isFinite(r.timeMs) ? r.timeMs : null };
+    const base = { key: r.key, activityId: r.activityId, ms: typeof r.timeMs === "number" && Number.isFinite(r.timeMs) ? r.timeMs : null, ...(r.again ? { again: true } : {}) };
     if (r.kind === "nudge") return { ...base, status: null, kind: "nudge", title: "Nudge sent", qualifier: methodQualifier(q.sendMethod), note: null, chips: [] };
     if (r.kind === "reply") return { ...base, status: null, kind: "reply", reply: r.reply, title: "Reply", qualifier: null, note: r.reply?.words ?? null, chips: [] };
     const s = r.status;
