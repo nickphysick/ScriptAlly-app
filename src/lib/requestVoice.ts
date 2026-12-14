@@ -7,7 +7,8 @@
  * | thread row                 | "{A} asked for a partial" / "… your full manuscript" | "{A} asked for more"     | the first's line + "Changed {date}" |
  * | materials under it         | the materials asked for                | the materials, or "{A} didn't say what" | the latest materials                |
  * | card header                | the stage name                         | "More requested"                       | the stage name                      |
- * | To-do row, desk bar, Next  | "Send {A} your partial" / "… your full" | "Send {A} more pages" (pages asked) / "Send {A} more" | as first      |
+ * | To-do row, desk bar, Next  | "Send {A} your partial" / "… your full" | "Send {A} more" (one title everywhere) | as first                            |
+ * | the send that answers it   | as built                               | "You sent {A} more"                    | as built                            |
  * | desk hawk line             | as built                               | "{A} wants to read more."              | as built                            |
  * | desk line under it         | "{A} asked for {materials} on {date}." | the same, or "{A} asked on {date} and didn't say what to send." | "{A} asked on {first}, and changed it to {materials} on {change}." |
  * | feed                       | as built                               | "{A} asked for more"                   | no new feed line                    |
@@ -52,14 +53,17 @@ export const changedFlag = (r: Pick<PictureRequest, "changedMs">): string | null
 export const RECORDED_TWICE = "Recorded twice";
 
 /** the To-do row, the desk bar and the card's "Next" */
-export function sendTaskTitle(r: Pick<PictureRequest, "kind" | "more" | "mats"> | null, kind: RequestKind, first: string): string {
-  if (r?.more) return r.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? `Send ${first} more pages` : `Send ${first} more`;
+/* Ruling (14 Dec): ONE title for a request for more, everywhere — "Send {Agent} more". What was asked for shows only where
+   the query's history is loaded (the thread's chips, the desk's line under the hawk, the starting ticks), so no list
+   surface needs a request's materials, and every list reads `more` off the query's stored fields (lib/requestPictures). */
+export function sendTaskTitle(r: Pick<PictureRequest, "more"> | null, kind: RequestKind, first: string): string {
+  if (r?.more) return `Send ${first} more`;
   return kind === "partial" ? `Send ${first} your partial` : kind === "full" ? `Send ${first} your full` : `Send ${first} your revision`;
 }
 /** the same, where the agent is already named beside it (the Query Centre row's Next cell): "Send your partial",
- *  "Send more pages", "Send more" */
-export function sendNextWords(r: Pick<PictureRequest, "more" | "mats"> | null, kind: RequestKind): string {
-  if (r?.more) return r.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? "Send more pages" : "Send more";
+ *  "Send more" */
+export function sendNextWords(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more) return "Send more";
   return kind === "partial" ? "Send your partial" : kind === "full" ? "Send your full" : "Send your revision";
 }
 /** the desk's hawk line: null keeps the built line */
@@ -77,10 +81,10 @@ export function feedRequestLine(r: Pick<PictureRequest, "more" | "kind">, first:
   if (isChange) return null;
   return requestRowTitle(r, first);
 }
-/** a send that answers a request for more: "You sent {A} more pages" / "… more"; null keeps the built line */
-export function moreSentTitle(answered: Pick<PictureRequest, "more" | "mats"> | null, first: string): string | null {
+/** a send that answers a request for more: "You sent {A} more"; null keeps the built line */
+export function moreSentTitle(answered: Pick<PictureRequest, "more"> | null, first: string): string | null {
   if (!answered?.more) return null;
-  return answered.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? `You sent ${first} more pages` : `You sent ${first} more`;
+  return `You sent ${first} more`;
 }
 /** the "asked for" tick label on the send desk: nothing asked → "Tick what you send" */
 export const tickLabel = (r: Pick<PictureRequest, "mats"> | null): string => (r && !r.mats.length ? "Tick what you send" : "Tick what went");

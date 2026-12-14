@@ -253,10 +253,24 @@ export function derivePipelineDates(activities: DerivableActivity[]): DerivedPip
     }
     return null;
   };
+  /* Asked again v1 · rule 2 (ruling 14 Dec, Call 2) — A CHANGED REQUEST KEEPS ITS FIRST DATE. A request of a kind asked
+     again with nothing between (no send, no pass, no other stage) is the same request changed, or recorded twice: its
+     date is the first of that run, the day the agent asked. The request picture (lib/requestPicture) answers the same
+     (`askedMs`), locked over the generated threads. */
+  /* over the steps that decide the stage (a reconstructed step never outranks a real event), so a stand-in step dated
+     between two requests does not split one request in two */
+  const deciding = orderedStatusBearing(statusDeciders(activities));
+  const standing = (status: QueryStatus): string | null => {
+    let i = deciding.length - 1;
+    while (i >= 0 && deciding[i].status !== status) i--;
+    if (i < 0) return null;
+    while (i > 0 && deciding[i - 1].status === status) i--;
+    return new Date(deciding[i].time).toISOString();
+  };
   return {
-    partialRequestedDate: latest(QueryStatus.PARTIAL_REQUESTED),
+    partialRequestedDate: standing(QueryStatus.PARTIAL_REQUESTED),
     partialSentDate: latest(QueryStatus.PARTIAL_SENT),
-    fullRequestedDate: latest(QueryStatus.FULL_REQUESTED),
+    fullRequestedDate: standing(QueryStatus.FULL_REQUESTED),
     /* a resubmission is a full going back out — the latest of either is the latest full send */
     fullSentDate: [latest(QueryStatus.FULL_SENT), latest(QueryStatus.RESUBMITTED)].filter((d): d is string => d != null).sort().pop() ?? null,
   };

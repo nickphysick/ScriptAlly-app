@@ -6,9 +6,8 @@
  * while the request picture (lib/requestPicture, via lib/requestPictures) says that query's open request is a request
  * for more (rule 7: a label only; colours, glyphs, grouping, filters and counts keep the stored stage).
  */
-import { QueryStatus } from "../types";
+import { QueryStatus, type Query } from "../types";
 import { openRequestOf } from "./requestPictures";
-import type { PictureRequest } from "./requestPicture";
 
 export const STAGE_WORDS: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "Queried",
@@ -33,7 +32,7 @@ export const MORE_REQUESTED = "More requested";
  */
 export function stageName(
   status: QueryStatus | string | null | undefined,
-  q?: { id: string } | { open: Pick<PictureRequest, "more" | "status"> | null } | null,
+  q?: ({ id: string } & Partial<Pick<Query, "status" | "partialSentDate" | "fullSentDate">>) | { open: { more: boolean; status: QueryStatus | string } | null } | null,
   words: Partial<Record<string, string>> = STAGE_WORDS,
 ): string {
   const s = String(status ?? "");

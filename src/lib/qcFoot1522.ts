@@ -69,7 +69,7 @@ export interface FootCtx {
   /** agents still to tell about the offer (Deciding), or after accepting */
   toTell: number;
   /** Asked again v1 — the open request, as the request picture reads it (its words come from lib/requestVoice) */
-  request?: Pick<PictureRequest, "kind" | "more" | "mats"> | null;
+  request?: Pick<PictureRequest, "kind" | "more"> | null;
   /** when it closed, and how */
   closedMs: number | null;
   /** Query list default v1 — the writer's reminder that has come, said as a timing line while it waits on the agent */

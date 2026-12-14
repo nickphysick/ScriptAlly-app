@@ -1,72 +1,82 @@
 /**
- * Asked again v1 — THE REQUEST PICTURE OF EVERY OPEN QUERY, for the surfaces that hold only the query.
+ * Asked again v1 — A QUERY'S OPEN REQUEST, FOR THE SURFACES THAT HOLD ONLY THE QUERY: read off its stored fields.
  *
- * `DbProvider` listens to each open query's own thread (its `activity` subcollection) and keeps the picture here
- * (`useRequestPictureFeed`). When a picture changes it re-issues the queries array, so every memoised surface that reads
- * a query recomputes and reads the new picture through `openRequestOf` / `requestAskedMs`.
+ * Ruling (14 Dec): no per-query listener on sign-in and no rules change. Stage A listened to every open query's
+ * history (70 listeners on the harness, 320 at 300 open queries); this reads what `recomputeQuery` — the single writer
+ * of a query's derived fields — already stores from that same history:
  *
- * Nothing is stored on the query document: the picture is read, never written. A query not yet heard from (no thread
- * read yet) has no picture, and its readers fall back to the stored fields, which the derivation keeps on the same rule.
+ *  - the open request's KIND is the stage (`status` is the history's latest step: queryDerivation deriveStatus);
+ *  - it is a request for MORE when a send of that kind is on record on or before it (`partialSentDate` / `fullSentDate`,
+ *    which counts a resubmission as a full going back out). Locked against the request picture over the generated
+ *    threads (requestPictures.test.ts), with ONE named exception: a send whose date is unknown (an imported step, "date
+ *    needed") is not on the stored record, so the lists read the request after it as a first request while the
+ *    history's own surfaces say "asked for more";
+ *  - the day it was ASKED is the stored request date, which the derivation keeps on a changed request's FIRST date
+ *    (rule 2), and which the one-time heal (lib/requestHeal) brings up to date on old queries.
+ *
+ * A request's MATERIALS are not stored and no list surface needs them: a request for more is "Send {A} more" everywhere
+ * (ruling 14 Dec). What was asked for shows only where the history is loaded — the thread's chips, the desk's line under
+ * the hawk, the starting ticks — and those read the full picture (lib/requestPicture) from it.
  */
 import { QueryStatus, type Query } from "../types";
 import { isRequestStatus, requestPicture, type PictureRequest, type RequestKind, type RequestPicture } from "./requestPicture";
 
-const store = new Map<string, RequestPicture>();
-let version = 0;
+/** what the stored fields say about a query's open request */
+export interface StoredRequest { kind: RequestKind; status: QueryStatus; more: boolean; askedMs: number | null }
+type StoredFields = Pick<Query, "status"> & Partial<Pick<Query, "partialSentDate" | "fullSentDate" | "partialRequestedDate" | "fullRequestedDate">>;
 
-/** the open queries whose threads are listened to: everything not closed */
-const CLOSED = new Set<string>([QueryStatus.REJECTED, QueryStatus.WITHDRAWN, QueryStatus.NO_RESPONSE, QueryStatus.SIGNED]);
-export const listensTo = (q: Pick<Query, "status">): boolean => !CLOSED.has(String(q.status));
+const ms = (v: unknown): number | null => {
+  const t = typeof v === "string" ? Date.parse(v) : v && typeof v === "object" && "toMillis" in v ? (v as { toMillis(): number }).toMillis() : NaN;
+  return Number.isFinite(t) ? t : null;
+};
+const has = (v: unknown) => v != null && v !== "";
 
-/** a thread arrived (or changed): its picture replaces the last; true when anything a surface reads changed */
-export function putThread(queryId: string, thread: readonly Record<string, unknown>[]): boolean {
-  const next = requestPicture(thread);
-  const before = store.get(queryId);
-  store.set(queryId, next);
-  const changed = !before || sig(before) !== sig(next);
-  if (changed) version++;
-  return changed;
+/* a send of the kind on record ON OR BEFORE the request: the stage being the request puts every real send before it, but
+   a reconstructed send (history nobody recorded) can be dated after it, and does not answer it */
+const sentBefore = (sent: unknown, asked: number | null) => has(sent) && (asked == null || (ms(sent) ?? -Infinity) <= asked);
+export function storedRequestOf(q: StoredFields): StoredRequest | null {
+  switch (String(q.status)) {
+    case QueryStatus.PARTIAL_REQUESTED: { const a = ms(q.partialRequestedDate); return { kind: "partial", status: QueryStatus.PARTIAL_REQUESTED, more: sentBefore(q.partialSentDate, a), askedMs: a }; }
+    case QueryStatus.FULL_REQUESTED: { const a = ms(q.fullRequestedDate); return { kind: "full", status: QueryStatus.FULL_REQUESTED, more: sentBefore(q.fullSentDate, a), askedMs: a }; }
+    case QueryStatus.REVISE_RESUBMIT: return { kind: "rr", status: QueryStatus.REVISE_RESUBMIT, more: false, askedMs: null };
+    default: return null;
+  }
 }
-export function dropThread(queryId: string): void { if (store.delete(queryId)) version++; }
-export function clearPictures(): void { store.clear(); version++; }
-export const picturesVersion = (): number => version;
-const sig = (p: RequestPicture) => JSON.stringify(p.requests.map((r) => [r.kind, r.role, r.ids, r.askedMs, r.changedMs, r.mats, r.note, r.twice, r.open]));
 
-/** the query's whole picture, once its thread has been read */
-export const pictureOfQuery = (queryId: string): RequestPicture | null => store.get(queryId) ?? null;
-/** the query's open request, once its thread has been read */
-export const openRequestOf = (q: Pick<Query, "id">): PictureRequest | null => store.get(q.id)?.open ?? null;
+/* the queries by id, for the surfaces that hold only an id (the Query Centre row, Responses, search): set by DbProvider
+   each time its queries array changes — a map rebuild, no read and no listener */
+let byId = new Map<string, StoredFields>();
+export function indexQueries(qs: readonly (StoredFields & { id: string })[]): void { byId = new Map(qs.map((q) => [q.id, q])); }
 
-/** the stored request-date field for each kind (the derivation's, read only where no picture is in hand) */
+/** the query's open request, from its stored fields (or, given only an id, the indexed query's) */
+export function openRequestOf(q: { id: string } & Partial<StoredFields>): StoredRequest | null {
+  const f = q.status !== undefined ? (q as StoredFields) : byId.get(q.id);
+  return f ? storedRequestOf(f) : null;
+}
+
+/** the stored request date for each kind */
 const STORED: Record<RequestKind, keyof Query | null> = { partial: "partialRequestedDate", full: "fullRequestedDate", rr: null };
-const ms = (v: unknown): number | null => { const t = typeof v === "string" ? Date.parse(v) : NaN; return Number.isFinite(t) ? t : null; };
-/**
- * The day a request was asked (rule 2: a changed request keeps its first date), for every reader of a request's date:
- * the picture's open request of that kind, else the stored field (which catches up on the query's next save).
- */
+/** the day a request of `kind` was asked (rule 2: a changed request keeps its first date — the derivation stores it so) */
 export function requestAskedMs(q: Query, kind: RequestKind): number | null {
-  const open = openRequestOf(q);
-  if (open && open.kind === kind) return open.askedMs;
   const f = STORED[kind];
   return f ? ms(q[f]) : null;
 }
 
 /**
- * A feed row's request (the top-level `activities` row, whose `logEntryId` names its step): the picture of its query's
- * thread where that has been read, else the picture over that query's own feed rows. `folded`: the row is a change to
- * an open request, or the same request recorded twice — it makes no feed line of its own.
+ * A feed row's request (the top-level `activities` row): the picture over that query's own feed rows, which the feed
+ * already holds — the feed's own record, read with no further read. `folded`: the row is a change to an open request,
+ * or the same request recorded twice — it makes no feed line of its own.
  */
 export interface FeedRow { id: string; queryId?: string | null; logEntryId?: string | null; resultingStatus?: unknown; date?: unknown; materials?: unknown }
 export function feedRequestOf(a: FeedRow, rows: readonly FeedRow[], cache: Map<string, RequestPicture> = new Map()): { req: PictureRequest | null; folded: boolean } {
   const qid = a.queryId ?? "";
   if (!qid || !isRequestStatus(a.resultingStatus)) return { req: null, folded: false };
-  const own = store.get(qid);
-  const pic = own ?? cache.get(qid) ?? (() => {
+  const pic = cache.get(qid) ?? (() => {
     const p = requestPicture(rows.filter((x) => x.queryId === qid && x.resultingStatus)
       .map((x) => ({ id: x.logEntryId || x.id, type: x.resultingStatus, resultingStatus: x.resultingStatus, createdAt: x.date, materials: x.materials })));
     cache.set(qid, p);
     return p;
   })();
-  const id = (own ? a.logEntryId : a.logEntryId || a.id) || a.id;
+  const id = a.logEntryId || a.id;
   return { req: pic.byStep.get(id) ?? null, folded: pic.folded.has(id) };
 }

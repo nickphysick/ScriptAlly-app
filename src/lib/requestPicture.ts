@@ -77,7 +77,9 @@ const SEND_KIND: Partial<Record<QueryStatus, RequestKind>> = {
   [QueryStatus.FULL_SENT]: "full",
   [QueryStatus.RESUBMITTED]: "rr",
 };
-const CLOSERS = new Set<QueryStatus>([QueryStatus.REJECTED, QueryStatus.OFFER, QueryStatus.WITHDRAWN, QueryStatus.SIGNED, QueryStatus.NO_RESPONSE]);
+/* a pass, an offer, a withdrawal, the query closing — or the query being sent again (a re-query puts it back at Queried,
+   and the stage is no longer a request) — ends an open request */
+const CLOSERS = new Set<QueryStatus>([QueryStatus.REJECTED, QueryStatus.OFFER, QueryStatus.WITHDRAWN, QueryStatus.SIGNED, QueryStatus.NO_RESPONSE, QueryStatus.QUERIED]);
 
 export const requestKindOf = (s: unknown): RequestKind | null => KIND_OF[normalizeResultingStatus(s) as QueryStatus] ?? null;
 export const isRequestStatus = (s: unknown): boolean => requestKindOf(s) !== null;
@@ -131,8 +133,15 @@ export function requestPicture(
 ): RequestPicture {
   const events = thread.map((e) => (e && typeof e === "object" && "data" in e && e.data && typeof e.data === "object" ? { id: e.id, ...(e.data as Record<string, unknown>) } : e));
   const kept = dropSupersededProvisional(events, (e) => ({ status: e.resultingStatus ?? e.type, provisional: e.dateProvisional === true }));
+  /* the history as the derivation reads it (queryDerivation statusDeciders, recomputeFields subcollectionDocToDerivable):
+     a step's stage is its `resultingStatus`, else its type; and A RECONSTRUCTED STEP NEVER OUTRANKS A REAL EVENT (Nick,
+     28 Sep) — it counts only while the history holds no real stage step. So the picture and the query's stored fields
+     (lib/requestPictures) read the same history, locked over the generated threads (requestPictures.test.ts). */
+  const stageOf = (e: Record<string, unknown>) => normalizeResultingStatus(e.resultingStatus) ?? normalizeResultingStatus(e.type);
+  const real = kept.some((e) => e.reconstructed !== true && stageOf(e) !== null);
   const steps = kept
-    .map((e, i) => ({ e, status: normalizeResultingStatus(e.type) ?? normalizeResultingStatus(e.resultingStatus), time: getActivityTime(e.createdAt), id: typeof e.id === "string" ? e.id : "", i }))
+    .filter((e) => !real || e.reconstructed !== true)
+    .map((e, i) => ({ e, status: stageOf(e), time: getActivityTime(e.createdAt), id: typeof e.id === "string" ? e.id : "", i }))
     .filter((x): x is typeof x & { status: QueryStatus } => x.status !== null)
     .sort(byEventOrder);
 
@@ -189,6 +198,10 @@ export function requestPicture(
     prevWasOpen = false;
     const sendKind = SEND_KIND[s.status];
     if (sendKind) lastSend[sendKind] = { id: s.id, ms: s.time };
+    /* a resubmission is a full going back out (the derivation's own rule, queryDerivation derivePipelineDates'
+       fullSentDate), so a full asked for after it is asked for more — the same answer the query's stored fields give
+       (lib/requestPictures storedRequestOf), locked over the generated threads */
+    if (s.status === QueryStatus.RESUBMITTED) lastSend.full = { id: s.id, ms: s.time };
     /* rule 1: a send answers the open request; a pass, an offer, a withdrawal (or the query closing) ends it */
     if (open && (sendKind || CLOSERS.has(s.status))) { open.open = false; if (sendKind) open.answeredById = s.id || null; open = null; }
   }

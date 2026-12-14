@@ -13,6 +13,7 @@
  *      (`sendAskMs` / `deskCount`), the tray (`requestAskedMs`), the Query Centre's send journey (`SEND_SPEC.init`) and the
  *      card's "With you since" (`sinceLine` over the log's steps). Mutation: prefer the top-level row in `sendAskMs`.
  */
+import { openRequestOf } from "./requestPictures";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -157,13 +158,17 @@ describe("L3 — a request in both stores on different days shows the log's day 
     const steps = log.map((x) => ({ key: x.id, status: x.data.resultingStatus as QueryStatus, kind: null, ms: Date.parse(x.data.createdAt), chips: [] }));
     expect(sinceLine(q.status, steps as never, null, NOW, Date.parse(String(q.lastStatusChange)))).toBe("With you since 28 Jun");
   });
-  it("asked again: the log's later request is the day on the desk and on the card alike", () => {
+  /* RE-POINTED (Asked again v1 · Call 2, ruling 14 Dec): a second partial request with nothing between is the SAME
+     request changed (rule 2), and a changed request keeps its first date. Before: the desk and the card counted from
+     the later request (3 Sep). After: both count from the day the agent asked (28 Jun); the change is drawn on the card
+     as "Changed 3 Sep". */
+  it("asked again with nothing between: the request keeps its first day, on the desk and on the card alike", () => {
     const again = [...log, { id: "r2", data: { type: "Partial Requested", resultingStatus: "Partial Requested", createdAt: "2026-09-03T12:00:00.000Z" } }];
     const q2 = { ...q, ...recomputedPatch(computeRecomputedFields(again)) } as unknown as Query;
-    /* the thread keeps the earliest of repeated steps; the card's line reads the stage time all the same */
     const firstOnly = [{ key: "r", status: QueryStatus.PARTIAL_REQUESTED, kind: null, ms: Date.parse(LOG_ASKED), chips: [] }];
-    expect(day(sendAskMs(q2, NOW))).toBe("2026-09-03");
-    expect(sinceLine(q2.status, firstOnly as never, null, NOW, Date.parse(String(q2.lastStatusChange)))).toBe("With you since 3 Sep");
+    expect(day(sendAskMs(q2, NOW))).toBe("2026-06-28");
+    /* the card passes the request's asked day as the stage time (QcCard152 → requestPictures openRequestOf) */
+    expect(sinceLine(q2.status, firstOnly as never, null, NOW, openRequestOf(q2)?.askedMs ?? null)).toBe("With you since 28 Jun");
   });
 });
 
